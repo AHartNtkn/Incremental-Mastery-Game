@@ -32,21 +32,3 @@ def _is_rhombus(v):
 
 reg("def.rhombus_from", "infer", arity=None, run=_held("def.rhombus_from", _is_rhombus))
 PRODUCTIONS["def.rhombus_from"].update(ports=[_P4 + ["fact*"]], concludes=frozenset({"rh"}))
-
-
-def _same_angle_on_line(v):
-    """The reading fig.same_angle makes (E on the ray BA: the angle EBC is the angle ABC), where the straight
-    line through B, A and E is one a proposition proved (I.14, or a supposition denied), cited as the last input,
-    as fig.par_on_line and I.13 take one (a step reads a proved line only by citing it, note 61 F2). Inputs A, B,
-    C, E, then the fact that A, B, E are in one straight line."""
-    a, b, c, e, f = v
-    f = one_fact(f)
-    assert f is not None and f[0] == "line", "not a straight line"
-    A, B, C, Ee = names(v[:4])
-    assert {A, B, Ee} <= set(f[1]), "not the straight line through B, A and E"
-    assert on_ray(xy(e), xy(b), xy(a)) and triangle(xy(a), xy(b), xy(c))
-    return eq([ang(A, B, C)], [ang(Ee, B, C)])
-
-
-reg("fig.same_angle_on_line", "recognize", arity=5, run=_held("fig.same_angle_on_line", _same_angle_on_line))
-PRODUCTIONS["fig.same_angle_on_line"].update(ports=[_P4 + ["fact:line"]], concludes=frozenset({"=:a"}))

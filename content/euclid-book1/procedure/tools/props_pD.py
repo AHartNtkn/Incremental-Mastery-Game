@@ -762,7 +762,7 @@ def _d_lemma(t, name, inputs, reason):
     result = P.PRODUCTIONS[name]["run"]([i.value for i in inputs])
     with t.use(name, reason):
         # the lemma's proof is written on its own figure, as a cited proposition's is (Trace._cite)
-        saved = t._enter_figure(inputs, result)
+        saved = t._enter_figure(inputs, result, rule=name)
         try:
             refs = _d_PROOFS[name](t, list(inputs), result)
         finally:
@@ -1532,7 +1532,7 @@ def c_i45(t, inputs, result):
         pBX = t.step("fig.par_on_line", [q] + [R_[c] for c in (A, yp, yn)] + [lY], f"{yn} is on {A}{yp} produced, so {A}{yn} is parallel to {B}{xn}")
         pg = t.step("def.parallelogram_from", [R_[c] for c in (A, B, xn, yn)] + [pAB, pBX],
                     f"{A}{B} is parallel to {xn}{yn} and {B}{xn} to {A}{yn}: {A}{B}{xn}{yn} is a parallelogram")
-        sa = t.step("fig.same_angle_on_line", [R_[c] for c in (xp, B, A, xn)] + [lX], f"{xn} is on {B}{xp} produced, so the angle {A}{B}{xn} is the angle {A}{B}{xp}")
+        sa = t.step("fig.same_angle", [R_[c] for c in (xp, B, A, xn)] + [lX], f"{xn} is on {B}{xp} produced, so the angle {A}{B}{xn} is the angle {A}{B}{xp}")
         angB = t.step("ax.trans", [sa, angB], f"so the angle {A}{B}{xn} equals the angle {U}{V}{W}")
         sp = t.step("fig.area_split_any", [R_[c] for c in (A, B, xn, yn, xp, yp)] + [lX, lY],
                     f"{xp}{yp} cuts {A}{B}{xn}{yn} into the parallelograms {A}{B}{xp}{yp} and {yp}{xp}{xn}{yn}")

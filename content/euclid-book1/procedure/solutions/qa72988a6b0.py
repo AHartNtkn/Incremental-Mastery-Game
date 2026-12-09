@@ -190,11 +190,11 @@ def _middle_of_HC(t, R_, bis, lc, H, rH, pol, Q, rQ):
     Z = pol["Z"]
     hn, zn, qn = (x.value["pt"] for x in (H, Z, Q))
     ln = {}
-    ln["HKO"] = t.step("post.1.on_line", [bis["line"], O, Pp, H, K], f"{hn} is on OP, and K is on OP: {hn}, K, O are on one straight line")
-    ln["QHO"] = t.step("post.1.on_line", [ln["HKO"], O, K, Q, H], f"{qn} is on OK, and {hn} is on OK: {qn}, {hn}, O are on one straight line")
-    ln["QCO"] = t.step("post.1.on_line", [lc, O, K, Q, C], f"{qn} is on OK, and C is on OK: {qn}, C, O are on one straight line")
-    ln["OHC"] = t.step("post.1.two_lines", [ln["HKO"], lc, O, H, C], f"{hn} and C are both on OK: O, {hn}, C are on one straight line")
-    ln["HQC"] = t.step("post.1.two_lines", [ln["QHO"], ln["QCO"], H, Q, C], f"{hn}, {qn}, C are all on OK: they are on one straight line")
+    ln["HKO"] = t.step("post.1.one_line", [bis["line"], O, Pp, H, K], f"{hn} is on OP, and K is on OP: {hn}, K, O are on one straight line")
+    ln["QHO"] = t.step("post.1.one_line", [ln["HKO"], O, K, Q, H], f"{qn} is on OK, and {hn} is on OK: {qn}, {hn}, O are on one straight line")
+    ln["QCO"] = t.step("post.1.one_line", [lc, O, K, Q, C], f"{qn} is on OK, and C is on OK: {qn}, C, O are on one straight line")
+    ln["OHC"] = t.step("post.1.one_line", [ln["HKO"], O, K, C, H, lc], f"{hn} and C are both on OK: O, {hn}, C are on one straight line")
+    ln["HQC"] = t.step("post.1.one_line", [ln["QHO"], Q, O, C, H, ln["QCO"]], f"{hn}, {qn}, C are all on OK: they are on one straight line")
     rTHC = _carry_right(t, T, H, O, C, rH, ln["OHC"])
     t.step("g.join", [H, Z], f"join {hn}{zn}")
     eZH = middle_of_hypotenuse_as_far_from_right_angle_as_from_ends(t, T, H, C, Z, pol["eTZ"], rTHC,
@@ -222,7 +222,7 @@ def _touching(t, R_, kind, bis, lc, fx, H, rH, rHL, qT, pol):
     if ln_ == "T":
         # the given straight line touches X at T, which is L: the middle of LC is Z, and ZQ is at right angles to OK
         N, nn, eN, rNQO = Z, zn, pol["eTZ"], rQ
-        lQCO = t.step("post.1.on_line", [lc, O, K, Q, C], f"{qn} is on OK, and C is on OK: {qn}, C, O are on one straight line")
+        lQCO = t.step("post.1.one_line", [lc, O, K, Q, C], f"{qn} is on OK, and C is on OK: {qn}, C, O are on one straight line")
     else:
         hn = H.value["pt"]
         ln, eHQ = _middle_of_HC(t, R_, bis, lc, H, rH, pol, Q, rQ)
@@ -277,27 +277,27 @@ def _touching_at_foot(t, R_, kind, bis, lc, fx, H, rH, qT, pol):
     Q, rQ, eQ = _polar_foot(t, R_, pol, qT)
     qn = Q.value["pt"]
     ln, eHQ = _middle_of_HC(t, R_, bis, lc, H, rH, pol, Q, rQ)
-    lMQO = t.step("post.1.on_line", [ln["QHO"], O, H, M, Q], f"{mn} is on O{hn}: {mn}, {qn}, O are on one straight line")
+    lMQO = t.step("post.1.one_line", [ln["QHO"], O, H, M, Q], f"{mn} is on O{hn}: {mn}, {qn}, O are on one straight line")
     # MQ is half of OC
     if kind == "in":
-        lMQH = t.step("post.1.on_line", [ln["QHO"], H, O, M, Q], f"{mn} is on {hn}O: {mn}, {qn}, {hn} are on one straight line")
-        x = t.step("fig.seg_sum_on_line", [O, H, C, ln["OHC"]], f"{hn} is on OC: OC is O{hn}, {hn}C together")
+        lMQH = t.step("post.1.one_line", [ln["QHO"], H, O, M, Q], f"{mn} is on {hn}O: {mn}, {qn}, {hn} are on one straight line")
+        x = t.step("fig.seg_sum", [O, H, C, ln["OHC"]], f"{hn} is on OC: OC is O{hn}, {hn}C together")
         y = t.step("fig.seg_sum", [O, M, H], f"{mn} is on O{hn}: O{hn} is O{mn}, {mn}{hn} together")
         x = t.step("ax.subst", [x, y], f"so OC is O{mn}, {mn}{hn}, {hn}C together", out=seg("O", hn))
-        y = t.step("fig.seg_sum_on_line", [H, Q, C, ln["HQC"]], f"{qn} is on {hn}C: {hn}C is {hn}{qn}, {qn}C together")
+        y = t.step("fig.seg_sum", [H, Q, C, ln["HQC"]], f"{qn} is on {hn}C: {hn}C is {hn}{qn}, {qn}C together")
         x = t.step("ax.subst", [x, y], f"so OC is O{mn}, {mn}{hn}, {hn}{qn}, {qn}C together", out=seg(hn, "C"))
         x = t.step("ax.subst", [x, fx["eM"]], f"O{mn} equals {mn}{hn}: OC is {mn}{hn} twice and {hn}{qn}, {qn}C", out=seg("O", mn))
         x = t.step("ax.subst", [x, eHQ], f"{qn}C equals {hn}{qn}: OC is {mn}{hn} twice and {hn}{qn} twice", out=seg(qn, "C"))
-        y = t.step("fig.seg_sum_on_line", [M, H, Q, lMQH], f"{hn} is on {mn}{qn}: {mn}{qn} is {mn}{hn}, {hn}{qn} together")
+        y = t.step("fig.seg_sum", [M, H, Q, lMQH], f"{hn} is on {mn}{qn}: {mn}{qn} is {mn}{hn}, {hn}{qn} together")
     else:
-        x = t.step("fig.seg_sum_on_line", [O, Q, C, ln["QCO"]], f"{qn} is on OC: OC is O{qn}, {qn}C together")
+        x = t.step("fig.seg_sum", [O, Q, C, ln["QCO"]], f"{qn} is on OC: OC is O{qn}, {qn}C together")
         x = t.step("ax.subst", [x, eHQ], f"{qn}C equals {hn}{qn}: OC is O{qn}, {hn}{qn} together", out=seg(qn, "C"))
-        y = t.step("fig.seg_sum_on_line", [H, O, Q, ln["QHO"]], f"O is on {hn}{qn}: {hn}{qn} is {hn}O, O{qn} together")
+        y = t.step("fig.seg_sum", [H, O, Q, ln["QHO"]], f"O is on {hn}{qn}: {hn}{qn} is {hn}O, O{qn} together")
         x = t.step("ax.subst", [x, y], f"so OC is O{qn} twice and {hn}O", out=seg(hn, qn))
         y = t.step("fig.seg_sum", [H, M, O], f"{mn} is on {hn}O: {hn}O is {hn}{mn}, {mn}O together")
         x = t.step("ax.subst", [x, y], f"so OC is O{qn} twice and {hn}{mn}, {mn}O", out=seg(hn, "O"))
         x = t.step("ax.subst", [x, fx["eM"]], f"{hn}{mn} equals {mn}O: OC is O{qn} twice and {mn}O twice", out=seg(hn, mn))
-        y = t.step("fig.seg_sum_on_line", [M, O, Q, lMQO], f"O is on {mn}{qn}: {mn}{qn} is {mn}O, O{qn} together")
+        y = t.step("fig.seg_sum", [M, O, Q, lMQO], f"O is on {mn}{qn}: {mn}{qn} is {mn}O, O{qn} together")
     y = t.step("ax.add", [y, y], f"so twice {mn}{qn} is twice those two together", side=[seg(mn, qn), seg(mn, qn)])
     x = t.step("ax.trans", [x, y], f"so OC is twice {mn}{qn}")
     x = t.step("ax.trans", [x, pol["eC"]], f"and OC equals OA: twice {mn}{qn} equals OA")
@@ -311,7 +311,7 @@ def _touching_at_foot(t, R_, kind, bis, lc, fx, H, rH, qT, pol):
     t.step("g.join", [Q, N], f"join {qn}{nn}")
     pl = t.step("def.polar", [t.g("kX"), O, A, K, Q, N, eQ, rN],
                 f"{qn} is on OK, the rectangle OK, O{qn} is the square on the radius, and {qn}{nn} is at right angles to OK: {qn}{nn} is the polar of K with respect to X")
-    x = t.step("fig.same_angle_on_line", [O, Q, N, M, lMQO], f"{mn} is on {qn}O: the angle {mn}{qn}{nn} is the angle O{qn}{nn}")
+    x = t.step("fig.same_angle", [O, Q, N, M, lMQO], f"{mn} is on {qn}O: the angle {mn}{qn}{nn} is the angle O{qn}{nn}")
     rMQN = t.step("ax.trans", [x, rN], f"so the angle {mn}{qn}{nn} is a right angle")
     tch = _touches(t, kM, M, Z0, Q, N, rMQN, eMQ, onQ, f"the polar touches the circle about {mn} at {qn}")
     return [pl.value, tch.value]
@@ -404,7 +404,7 @@ def _carry_right(t, X, V, A, B, r, line):
     if line is None:
         x = t.step("fig.same_angle", [A, V, X, B], f"{b_} is on {v_}{a_}: the angle {x_}{v_}{b_} is the angle {x_}{v_}{a_}")
     else:
-        x = t.step("fig.same_angle_on_line", [A, V, X, B, line],
+        x = t.step("fig.same_angle", [A, V, X, B, line],
                    f"{b_} is on {v_}{a_}{on}: the angle {x_}{v_}{b_} is the angle {x_}{v_}{a_}")
     return t.step("ax.trans", [x, r], f"so the angle {x_}{v_}{b_} is a right angle")
 

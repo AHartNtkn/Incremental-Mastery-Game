@@ -8,44 +8,6 @@ right angle, so that it stands in the greater segment); the chords A1E, B1D cut 
 rectangles (lem:chords_cutting_within_circle_contain_equal_rectangles)."""
 
 
-def cut_off_beyond(t, A, V, X, Y, name):
-    """On the straight line AV produced beyond V cut off VN equal to XY (I.3), N named `name`. Where the straight
-    line is not yet drawn beyond V, AV is produced (Post. 2) and the part cut off (c.I3). Where a drawn straight line
-    of the figure already runs on beyond V, I.3 is done as Euclid does it: at V the straight line VM equal to XY is
-    placed (I.2), the circle about V through M is described, and N is marked where it meets the drawn line (produced
-    beyond its end, where the circle falls beyond it). Returns the step concluding VN equals XY."""
-    a, v, x, y = (p.value["pt"] for p in (A, V, X, Y))
-    m = t.coords
-    u = P.sub(m[v], m[a])
-    L = math.hypot(*u)
-    u = (u[0] / L, u[1] / L)
-    ell = math.dist(m[x], m[y])
-    near = P.add_at(m[v], u, 1e-3 * t.scale)
-    if t.on_drawn(a, v, near) is None and (t.segs.get("".join(sorted(a + v))) or not t.drawn(a, v)):
-        ray = t.produce(A, V, f"produce {a}{v} beyond {v}")
-        N = t.tool("c.I3", [ray, A, V, X, Y], name, f"cut off {v}{name} equal to {x}{y}")
-        return pick(N, eq([seg(v, name)], [seg(x, y)]))
-    R = t.points
-    mn = fresh_names(t, 1, avoid=name)[0]
-    M = t.tool("c.I2", [V, X, Y], mn, f"at {v} place {v}{mn} equal to {x}{y}")
-    c = t.step("g.circle", [V, M], f"with centre {v} and distance {v}{mn} describe a circle")
-    at = P.add_at(m[v], u, ell)
-    obj = t.on_drawn(a, v, at)
-    if obj is None:
-        # the drawn straight line beyond V ends short of the circle: produce it beyond that end
-        ends = [o for o in t.objs if o[0] == "seg" and P.collinear(m[a], m[v], m[o[1]]) and P.collinear(m[a], m[v], m[o[2]])]
-        far = max((p for o in ends for p in o[1:3]), key=lambda p: P.dot(P.sub(m[p], m[v]), u))
-        other = [p for o in ends for p in o[1:3] if p != far and (far in o[1:3])][0]
-        obj = t.produce(R[other], R[far], f"produce {other}{far} beyond {far}")
-        ends_ = (other, far)
-    else:
-        ends_ = tuple(obj.value.get("seg") or obj.value.get("ray"))
-    N = t.step("g.mark", [c, obj, V, M] + [R[p] for p in ends_], f"mark {name}, where the circle meets {a}{v} produced beyond {v}",
-               result=pt(name, *at))
-    r = t.step("def.circle", [c, V, M, N], f"{name} is on the circle: {v}{name} equals {v}{mn}")
-    return t.step("ax.trans", [r, pick(M, eq([seg(v, mn)], [seg(x, y)]))], f"and {v}{mn} equals {x}{y}: so {v}{name} equals {x}{y}")
-
-
 def equiangular_triangles_contain_equal_rectangles_crosswise(t, V1, A1, B1, V2, A2, B2, eV, eA, reason, as_rect=None):
     """eV: the angle A1 V1 B1 equals the angle A2 V2 B2; eA: the angle V1 A1 B1 equals the angle V2 A2 B2.
     Returns the step concluding the rectangle V1A1, V2B2 equals the rectangle V1B1, V2A2. `as_rect`: a dict from a

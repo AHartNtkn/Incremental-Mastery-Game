@@ -4,13 +4,13 @@ make the angles at the centre equal (I.8), and the angles at the circumference a
 (lem:angle_at_centre_double_angle_at_circumference)."""
 
 
-def equal_chords_subtend_equal_angles_at_circumference(t, k, O, W, X1, Y1, V1, X2, Y2, V2, e_chords, ons=None, reason=None):
+def equal_chords_subtend_equal_angles_in_segments_greater_than_semicircles(t, k, O, W, X1, Y1, V1, X2, Y2, V2, e_chords, ons=None, reason=None):
     """The chords X1Y1 and X2Y2 of the circle k (centre O, drawn through W) are equal (e_chords); V1, V2
     on the circle on their greater arcs. Returns the step concluding the angle X1 V1 Y1 equals the angle
     X2 V2 Y2."""
     On = O.value["pt"]
     a1, b1, c1, a2, b2, c2 = (x.value["pt"] for x in (X1, Y1, V1, X2, Y2, V2))
-    with t.use("lem:equal_chords_subtend_equal_angles_at_circumference",
+    with t.use("lem:equal_chords_subtend_equal_angles_in_segments_greater_than_semicircles",
                reason or f"the chords {a1}{b1} and {a2}{b2} are equal: the angles {a1}{c1}{b1} and {a2}{c2}{b2} on them are equal",
                inputs=[k, O, W, X1, Y1, V1, X2, Y2, V2, e_chords] + ons_of(ons)):
         for a, b in ((O, X1), (O, Y1), (O, X2), (O, Y2)):

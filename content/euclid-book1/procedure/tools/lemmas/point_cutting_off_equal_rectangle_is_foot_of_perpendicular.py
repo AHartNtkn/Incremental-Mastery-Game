@@ -18,7 +18,7 @@ def point_cutting_off_equal_rectangle_is_foot_of_perpendicular(t, V, Pv, Qv, F, 
         m = t.coords
         jn = fresh_names(t, 1)[0]
         named = list(dict.fromkeys([v, p, q, f, h]))
-        foot = _pcoer_foot(m[q], m[v], m[p])
+        foot = _foot(m[q], m[v], m[p])
         dfoot = math.dist(m[v], foot)
 
         def figure(acute):
@@ -60,9 +60,3 @@ def point_cutting_off_equal_rectangle_is_foot_of_perpendicular(t, V, Pv, Qv, F, 
                        f"suppose the angle {v}{h}{q} were greater than a right angle: the perpendicular from {q} on {v}{p} would fall beyond {h}",
                        argue(False))
         return t.step("ax.trichotomy", [no, na], f"the angle {v}{h}{q} is neither greater nor less than a right angle: it is a right angle")
-
-
-def _pcoer_foot(p, a, b):
-    w = P.sub(b, a)
-    k = P.dot(P.sub(p, a), w) / P.dot(w, w)
-    return (a[0] + k * w[0], a[1] + k * w[1])

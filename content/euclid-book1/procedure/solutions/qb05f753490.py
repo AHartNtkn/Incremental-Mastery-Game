@@ -70,7 +70,7 @@ def solve():
                                       (mid[0] + 2.2 * dP[0], mid[1] + 2.2 * dP[1]),
                                       f"{Pn} and D see AO under equal angles on the same side of it: {Pn} is on the circle through A, O, D")
     ons = dict(ons, **{Pn: oP})
-    s = angles_in_same_segment_equal(t, kc, F, A, O, D, A, Pp, ons,
+    s = angles_in_same_segment_greater_than_semicircle_equal(t, kc, F, A, O, D, A, Pp, ons,
                                   reason=f"A and {Pn} are in the same segment on OD: the angles OAD and O{Pn}D are equal")
     t.step("ax.trans", [s, eC], f"the angles OAD and OCD both equal the angle O{Pn}D, so they are equal")
     return g, [("carry_the_triangle_along_a_side", t)]

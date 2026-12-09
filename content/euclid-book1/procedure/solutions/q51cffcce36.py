@@ -181,6 +181,6 @@ def solve():
                   "BC on the side of C on which X lies: let it meet it at H between C and X (were it beyond X, the same "
                   "with H and X exchanged)", argue)
     s = t.step("ax.not_not", [n], "so Y is on the straight line XV")
-    t.step("post.1.on_line", [s, R["X"], R["V"], R["Z"], R["Y"]],
+    t.step("post.1.one_line", [s, R["X"], R["V"], R["Z"], R["Y"]],
            "V was marked on XZ: the straight lines XV and XZ are one, so Y is on XZ: X, Y, Z are in one straight line")
     return g, [("rectangles_of_proportionals", t)]

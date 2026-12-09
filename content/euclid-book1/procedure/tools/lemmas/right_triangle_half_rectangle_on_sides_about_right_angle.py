@@ -31,7 +31,8 @@ def right_triangle_half_rectangle_on_sides_about_right_angle(t, X, H, Y, rH, eqs
             whole = t.step("def.II.1", [pg, rH] + list(eqs),
                            f"{h}{xn}{zn}{yn} is right-angled at {h}: it is the rectangle contained by {h}{xn}, {h}{yn}" +
                            "".join(f", and {s} equals {n}" for s, n, e in zip((h + xn, h + yn), nm, by) if e is not None) +
-                           (f": by {nm[0]}, {nm[1]}" if any(by) else ""))
+                           (f": by {nm[0]}, {nm[1]}" if any(by) else ""),
+                           result=P.eq([P.quad(*P.one_fact(pg.value)[1])], [P.rect(*nm[0], *nm[1])]))
             what = f"the rectangle contained by {nm[0]}, {nm[1]}"
         else:
             # the two sides are equal to one straight line: the parallelogram is the square on it
@@ -55,7 +56,8 @@ def right_triangle_half_rectangle_on_sides_about_right_angle(t, X, H, Y, rH, eqs
             whole = t.step("ax.subst", [whole, t.step("lem.sq_of_equal", [by[0]], f"{h}{xn} equals {L}, so the squares on them are equal")],
                            f"so it is the square on {L}", out=P.sq(h, xn))
             what = f"the square on {L}"
-        t.step("g.join", [X, Y], f"join {xn}{yn}")
+        if not t.drawn(xn, yn):
+            t.step("g.join", [X, Y], f"join {xn}{yn}")
         o34 = t.step("I.34", [pg], f"the diameter {xn}{yn} bisects the parallelogram: the triangles {h}{xn}{yn} and {xn}{zn}{yn} are equal")
         hh = pick(o34, next(f for f in P.facts_of(o34.value) if P.tri(h, xn, yn) in f[1] + f[2]))
         w = t.step("fig.area_split", [H, X, Z, Y, X, Y], f"{xn}{yn} cuts {h}{xn}{zn}{yn} into the triangles {h}{xn}{yn} and {xn}{zn}{yn}")

@@ -98,7 +98,7 @@ def _angle_at_meeting(t, A, B, C, D, M, m):
 def _same_segment_given(t, a, kk, O, A, B, C, V, why):
     """The angles ACB and AVB, C and V in the same segment of the given circle on AB, are equal."""
     if a == "acute":
-        return angles_in_same_segment_equal(t, kk, O, A, A, B, C, V, reason=why)
+        return angles_in_same_segment_greater_than_semicircle_equal(t, kk, O, A, A, B, C, V, reason=why)
     if a == "obtuse":
         return angles_in_same_segment_less_than_semicircle_equal(t, kk, O, A, A, B, C, V, reason=why)
     c, v = C.value["pt"], V.value["pt"]
@@ -123,7 +123,7 @@ def _forward(places, a, b, c):
     s1 = _same_segment_given(t, a, kk, O, A, B, C, G, "C and G are in the same segment on AB: the angles ACB and AGB are equal")
     why2 = "the chords CD and GH are equal: the angles CBD and GBH at B on them are equal"
     if b == "acute":
-        s2 = equal_chords_subtend_equal_angles_at_circumference(t, kk, O, A, C, D, B, G, H, B, t.g("h1"), reason=why2)
+        s2 = equal_chords_subtend_equal_angles_in_segments_greater_than_semicircles(t, kk, O, A, C, D, B, G, H, B, t.g("h1"), reason=why2)
     elif b == "obtuse":
         s2 = equal_chords_subtend_equal_angles_in_segments_less_than_semicircles(t, kk, O, A, C, D, B, G, H, B, t.g("h1"), reason=why2)
     else:
@@ -176,7 +176,7 @@ def _converse(places, a, b, c):
     t.step("g.join", [X, Y], "join XY: AX and BY, which join its ends to the opposite ends of AB, meet at Z")
     why1 = "P and Z are in the same segment of the circle through A, B, P: the angles APB and AZB are equal"
     if c == "acute":
-        z1 = angles_in_same_segment_equal(t, kc, F, A, A, B, Pp, Z, ons, reason=why1)
+        z1 = angles_in_same_segment_greater_than_semicircle_equal(t, kc, F, A, A, B, Pp, Z, ons, reason=why1)
     elif c == "obtuse":
         z1 = angles_in_same_segment_less_than_semicircle_equal(t, kc, F, A, A, B, Pp, Z, ons, reason=why1)
     else:
@@ -191,7 +191,7 @@ def _converse(places, a, b, c):
                 result=eq([ang("C", "B", "D")], [ang("X", "B", "Y")]))
     why2 = "the angles CBD and XBY at the circumference are equal: the chords CD and XY are equal"
     if b == "acute":
-        ch = equal_angles_at_circumference_stand_on_equal_chords(t, kk, O, A, C, D, B, X, Y, B, e2, reason=why2)
+        ch = equal_angles_in_segments_greater_than_semicircles_stand_on_equal_chords(t, kk, O, A, C, D, B, X, Y, B, e2, reason=why2)
     elif b == "obtuse":
         ch = equal_angles_in_segments_less_than_semicircles_stand_on_equal_chords(t, kk, O, A, C, D, B, X, Y, B, e2, reason=why2)
     else:

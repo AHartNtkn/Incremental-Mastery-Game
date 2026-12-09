@@ -12,19 +12,18 @@ A1 B1 is parallel to A3 B3 (I.30), and the same steps backwards (I.37, Axiom 2) 
 equal, so the rectangles p1, q3 and q1, p3 (Axiom 6)."""
 
 
-def _ratios_rect_eq(a, b, c, d):
-    """The equality of the rectangle contained by the straight lines a, b with the one contained by c, d (each a
-    straight line named by its two ends)."""
-    return eq([P.rect(a[0], a[1], b[0], b[1])], [P.rect(c[0], c[1], d[0], d[1])])
-
-
 def ratios_the_same_as_one_ratio_are_the_same(t, e1, e2, r1, r2, r3, reason):
     """r1, r2, r3: the ratios (p1, q1), (p2, q2), (p3, q3), each straight line named by its two ends (e.g. "AB").
     e1: the rectangle p1, q2 equals the rectangle q1, p2; e2: the rectangle p2, q3 equals the rectangle q2, p3.
     Returns the ref of: the rectangle p1, q3 equals the rectangle q1, p3."""
+    def rect_eq(a, b, c, d):
+        """The equality of the rectangle contained by the straight lines a, b with the one contained by c, d (each a
+        straight line named by its two ends)."""
+        return eq([P.rect(a[0], a[1], b[0], b[1])], [P.rect(c[0], c[1], d[0], d[1])])
+
     (p1, q1), (p2, q2), (p3, q3) = r1, r2, r3
-    assert P.one_fact(e1.value) == _ratios_rect_eq(p1, q2, q1, p2), "e1 is not the rectangle p1, q2 equal to q1, p2"
-    assert P.one_fact(e2.value) == _ratios_rect_eq(p2, q3, q2, p3), "e2 is not the rectangle p2, q3 equal to q2, p3"
+    assert P.one_fact(e1.value) == rect_eq(p1, q2, q1, p2), "e1 is not the rectangle p1, q2 equal to q1, p2"
+    assert P.one_fact(e2.value) == rect_eq(p2, q3, q2, p3), "e2 is not the rectangle p2, q3 equal to q2, p3"
     m0 = t.coords
     ln = lambda u: P.dist(m0[u[0]], m0[u[1]])
     gap = lambda us: min(abs(ln(u) - ln(w)) for i, u in enumerate(us) for w in us[:i])

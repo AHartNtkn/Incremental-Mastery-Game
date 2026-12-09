@@ -72,19 +72,6 @@ def figure(O0, r1, E0, r2, rho, kinds, sgn=1, aA=110, aB=-60, where="off"):
     return g
 
 
-def vertical(t, A, B, C, D, E, lAB):
-    """The straight lines AB and CD cut at E, AB a straight line a proposition proved (it is read only by citing
-    it): the vertical angles AEC, BED are equal. This is I.15, but the step library's I.15 takes no proved straight
-    line as an input (productions.py _I15, arity 5; I.13 takes one), so its proof (I.13 twice, then take the
-    common angle away) is written here in its place: reported, and to be one I.15 step citing lAB once I.15 takes
-    it. Returns that step."""
-    a, b, c, d, e = (x.value["pt"] for x in (A, B, C, D, E))
-    s1 = t.step("I.13", [A, E, C, D], f"{a}{e} stands on {c}{d}: the angles {a}{e}{c}, {a}{e}{d} together equal two right angles")
-    s2 = t.step("I.13", [D, E, A, B, lAB], f"{d}{e} stands on {a}{b}: the angles {d}{e}{a}, {d}{e}{b} together equal two right angles")
-    s3 = t.step("ax.trans", [s1, s2], f"so the angles {a}{e}{c}, {a}{e}{d} together equal the angles {a}{e}{d}, {d}{e}{b} together")
-    return t.step("ax.cancel", [s3], f"take the common angle {a}{e}{d} away: the vertical angles {a}{e}{c}, {b}{e}{d} are equal")
-
-
 def fixed_point(t, O, A, E, B, k1, k2, h, sense):
     """The point S of the line of centres that the fixed circles alone determine: through E the radius EH of the
     circle with centre E parallel to the radius OA, drawn the same way (or the opposite way), and AH meets OE at S.
@@ -173,9 +160,9 @@ def nested_greater(t, O, A, E, B, X, Pp, Q, lP, lQ):
     and Q (the lines of centres through the contacts), so XP is greater than OP and EQ than XQ (the whole is greater
     than the part), and EB, EQ, XQ, XP, OP, OA follow one another down."""
     k1, k2, kW = t.g("k1"), t.g("k2"), t.g("kW")
-    s1 = t.step("fig.seg_sum_on_line", [X, O, Pp, lP], "O is on XP: XP is XO and OP together")
+    s1 = t.step("fig.seg_sum", [X, O, Pp, lP], "O is on XP: XP is XO and OP together")
     g1 = pick(t.step("ax.whole_part_sum", [s1], "the whole XP is greater than its part OP"), gt([seg("X", "P")], [seg("O", "P")]))
-    s2 = t.step("fig.seg_sum_on_line", [E, X, Q, lQ], "X is on EQ: EQ is EX and XQ together")
+    s2 = t.step("fig.seg_sum", [E, X, Q, lQ], "X is on EQ: EQ is EX and XQ together")
     g2 = pick(t.step("ax.whole_part_sum", [s2], "the whole EQ is greater than its part XQ"), gt([seg("E", "Q")], [seg("Q", "X")]))
     r1 = t.step("def.circle", [kW, X, Pp, Q], "Q is on the circle with centre X: XQ equals XP")
     g = t.step("ax.trans_unequal", [g2, r1], "so EQ is greater than XP")
@@ -194,9 +181,9 @@ def contact_line(t, kind, k, C, Tq, h):
         return line_of_centres_through_contact_without(
             t, C, X, Tq, h, f"the circles with centres {c} and X touch without at {tq}: {c}X passes through {tq}")
     if kind == "Win":
-        return line_of_centres_through_contact(
+        return line_of_centres_through_contact_within(
             t, k, C, X, Tq, h, f"the variable circle touches the circle with centre {c} through {k.value['circle'][1]} within at {tq}: {c}X produced falls on {tq}")
-    return line_of_centres_through_contact(
+    return line_of_centres_through_contact_within(
         t, kW, X, C, Tq, h, f"the circle with centre {c} through {k.value['circle'][1]} touches the variable circle within at {tq}: X{c} produced falls on {tq}")
 
 
@@ -226,7 +213,7 @@ def trace(name, O0, r1, E0, r2, rho, kinds, plan_i, aA=110, aB=-60, sgn=1, where
     if where == "one":
         lP = contact_line(t, kinds[0], k1, O, Pp, t.g("h1"))
         lQ = contact_line(t, kinds[1], k2, O, Q, t.g("h2"))
-        g["goal"] = t.step("post.1.on_line", [lQ, O, X, Pp, Q, lP],
+        g["goal"] = t.step("post.1.one_line", [lQ, O, X, Pp, Q, lP],
                            "Q is on the straight line OX, and so is P (each contact is on the line of the centres O, X): two "
                            "straight lines cannot enclose a space, so P, Q and O are in one straight line: PQ passes through "
                            "the common centre O").value
@@ -280,9 +267,9 @@ def trace(name, O0, r1, E0, r2, rho, kinds, plan_i, aA=110, aB=-60, sgn=1, where
     rQ = rQ or t.step("def.circle", [kW, X, Pp, Q], "Q is on the circle with centre X: XQ equals XP")
     e2 = t.step("I.5", [rQ], "XP equals XQ: the angles XPQ, XQP at the base of the triangle XPQ are equal")
     if kinds[0] == "out":
-        v = vertical(t, O, X, N, Q, Pp, lP)
+        v = t.step("I.15", [O, X, N, Q, Pp, lP], "the straight lines OX and NQ cut one another at P: the vertical angles OPN, XPQ are equal")
     else:
-        v1 = t.step("fig.same_angle_on_line", [O, Pp, N, X, lP], "O and X are on one straight line from P, on the same side: the angle OPN is the angle XPN")
+        v1 = t.step("fig.same_angle", [O, Pp, N, X, lP], "O and X are on one straight line from P, on the same side: the angle OPN is the angle XPN")
         v2 = t.step("fig.same_angle", [N, Pp, X, Q], "N and Q are on one straight line from P, on the same side: the angle XPN is the angle XPQ")
         v = t.step("ax.trans", [v1, v2], "so the angle OPN is the angle XPQ")
     c = t.step("ax.trans", [e1, v], "the angle ONP equals the angle OPN, that is the angle XPQ")

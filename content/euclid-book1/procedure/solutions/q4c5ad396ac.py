@@ -93,7 +93,7 @@ def _core(sub, V, onV, args):
     X = sub.step("def.inverse_figure", [invfig, O_, K_, V, onV],
                  f"{v} is a point of the circle into which APB is inverted (so not O, which is no point's inverse): it is the inverse of a point {x} of APB, on the ray from O through {v}",
                  result={"pt": x, "at": [round(at[0], 12), round(at[1], 12)], "facts": facts})
-    line = sub.step("post.1.on_line", [pick(X, facts[2]), O_, V, Q_, X],
+    line = sub.step("post.1.one_line", [pick(X, facts[2]), O_, V, Q_, X],
                     f"{v} is on the straight line OU, which is OQ: so {x}, on O{v}, is on the touching line OQ")
     no = touching_line_meets_circle_only_at_contact(
         sub, sub.g("k1"), C_, A_, Q_, O_, X, touch, line,

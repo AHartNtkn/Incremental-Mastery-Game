@@ -39,9 +39,15 @@ def rectangles_contained_by_equal_straight_lines_equal(t, A, B, C, D, eAB, eCD, 
         pBY = t.step("fig.par_on_line", [pick(Z, P.facts_of(Z.value)[0]), B, Z, Y], f"{ny} is on {b}{nz}, so {b}{ny} is parallel to {a}{nx}")
         pg = t.step("def.parallelogram_from", [A, B, Y, X, pXY, pBY],
                     f"{a}{b} is parallel to {nx}{ny} and {a}{nx} to {b}{ny}: {a}{b}{ny}{nx} is a parallelogram")
+        fig = P.quad(*P.one_fact(pg.value)[1])
+        # the step writes which side each equality puts another straight line for: where that line is the other
+        # side of the figure (CD or C'D' is AB itself) the definition reads the equality either way
         r1 = t.step("def.II.1", [pg, rA, eAX],
-                    f"{a}{b}{ny}{nx} is right-angled at {a}: it is contained by {a}{b}, {a}{nx}, and {a}{nx} equals {c}{d}, so it is the rectangle {a}{b}, {c}{d}")
+                    f"{a}{b}{ny}{nx} is right-angled at {a}: it is contained by {a}{b}, {a}{nx}, and {a}{nx} equals {c}{d}, so it is the rectangle {a}{b}, {c}{d}",
+                    result=eq([fig], [P.rect(a, b, c, d)]))
         e2 = t.step("ax.trans", [eAX, eCD], f"{a}{nx} equals {c}{d}, which equals {c2}: {a}{nx} equals {c2}") if eCD is not None else eAX
         r2 = t.step("def.II.1", [pg, rA, e2] + ([eAB] if eAB is not None else []),
-                    f"and, {a}{b} and {a}{nx} being equal to {a2} and {c2}, it is the rectangle {a2}, {c2}")
+                    (f"and, {a}{b} and {a}{nx} being equal to {a2} and {c2}, it is the rectangle {a2}, {c2}" if eAB is not None else
+                     f"and, {a}{nx} being equal to {c2}, it is the rectangle {a2}, {c2}"),
+                    result=eq([fig], [P.rect(*a2, *c2)]))
         return t.step("ax.trans", [r1, r2], f"so the rectangle {a}{b}, {c}{d} equals the rectangle {a2}, {c2}")

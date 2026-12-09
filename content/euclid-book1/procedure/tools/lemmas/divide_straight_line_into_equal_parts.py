@@ -11,7 +11,6 @@ def divide_straight_line_into_equal_parts(t, A, B, n, pnames, c_at, reason=None)
     n-1 points of division on AB, which are kept for the solution. Returns (the points of division as refs, the step
     concluding AB equals n times AP1, the steps concluding each later part equals AP1)."""
     An, Bn = A.value["pt"], B.value["pt"]
-    out = {}
     with t.use("lem:divide_straight_line_into_equal_parts", reason or f"divide {An}{Bn} into {n} equal parts",
                inputs=[A, B], keeps=list(pnames)):
         m = t.coords
@@ -62,5 +61,5 @@ def divide_straight_line_into_equal_parts(t, A, B, n, pnames, c_at, reason=None)
                 s = t.step("fig.seg_sum", [Pk, Pk1, B], f"{nPk1} is on {nPk}{Bn}: {nPk}{Bn} is {nPk}{nPk1} and {nPk1}{Bn} together")
                 w = t.step("ax.subst", [w, s], f"so {An}{Bn} is " + ", ".join(f"{P_all[j].value['pt']}{P_all[j + 1].value['pt']}" for j in range(k + 1)) + f" and {nPk1}{Bn} together", out=seg(nPk, Bn))
             w = t.step("ax.subst", [w, parts[k - 1]], f"put {An}{pnames[0]} for its equal {nPk}{nPk1}", out=seg(nPk, nPk1))
-        out.update(w=w, parts=parts)
-    return [t.points[x] for x in pnames], out["w"], out["parts"]
+    # the points as they come back to the figure that uses the lemma
+    return [t.points[x] for x in pnames], w, parts

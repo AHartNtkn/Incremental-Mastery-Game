@@ -110,8 +110,8 @@ def solve():
     k2 = t.step("I.4", [eOX_OF, eOA_OG, aAX],
                 "OX, OA equal OF, OG and contain equal angles: the triangles XOA and FOG are equal in every respect")
     # so the triangle CXA equals the triangle EFG, and so the triangle ABC
-    sp1 = t.step("fig.area_split_tri_on_line", [X, C, A, O, lAC], "O is on CA, so the triangle CXA is made up of the triangles XOC and XOA")
-    sp2 = t.step("fig.area_split_tri_on_line", [F, E, G_, O, lEG], "O is on EG, so the triangle EFG is made up of the triangles FOE and FOG")
+    sp1 = t.step("fig.area_split_tri", [X, C, A, O, lAC], "O is on CA, so the triangle CXA is made up of the triangles XOC and XOA")
+    sp2 = t.step("fig.area_split_tri", [F, E, G_, O, lEG], "O is on EG, so the triangle EFG is made up of the triangles FOE and FOG")
     s = t.step("ax.subst", [sp1, pick(k1, eq([tri("C", "O", "X")], [tri("E", "O", "F")]))], "the triangle XOC equals the triangle EOF",
                out=tri("C", "O", "X"))
     s = t.step("ax.subst", [s, pick(k2, eq([tri("A", "O", "X")], [tri("F", "O", "G")]))], "and the triangle XOA the triangle FOG: so the "

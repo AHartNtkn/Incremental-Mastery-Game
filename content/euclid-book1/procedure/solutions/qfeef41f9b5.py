@@ -138,7 +138,7 @@ def _by_circle(case, ab, cd):
 
 def _touching(cd):
     """Four times the square on AB equal to three times the square on CD (stated): the circle about E with the base
-    for its radius touches CD at its middle M, where the bisector of the angle CED cuts CD; EM is shown equal to AB,
+    for its radius touches CD at its middle M, where EM, joined, is at right angles to CD; EM is shown equal to AB,
     and the triangle CEM, with the angle DCE at C and CE equal to CD, is set up again on AB."""
     sq = P.sq
     g = _figure(cd * math.sqrt(3) / 2, cd, given=eq([sq("A", "B")] * 4, [sq("C", "D")] * 3))
@@ -149,24 +149,15 @@ def _touching(cd):
            "triangle on CD with the base for its radius touches the opposite side, at its middle")
     E, sCE, s3, _ = _on_second_line(t, C, D)
     eCE, eDE = pick(E, eq([seg("C", "E")], [seg("C", "D")])), pick(E, eq([seg("D", "E")], [seg("C", "D")]))
-    # the middle of CD, where the perpendicular from E falls: the bisector of the angle CED (I.10's argument, the
-    # equilateral triangle on CD being CDE itself)
-    m = t.coords
-    at = ((m["C"][0] + m["D"][0]) / 2, (m["C"][1] + m["D"][1]) / 2)
-    G = free_point(t, "c.I9", [C, E, D], "G", "bisect the angle CED by the straight line EG, taken beyond CD", past=[at],
-                   free="any point of the bisector beyond CD: the same argument")
-    jEG = t.step("g.join", [E, G], "join EG")
-    M = t.step("g.mark", [jEG, t.g("sCD"), E, G, C, D], "mark M where EG cuts CD", result=pt("M", *at))
-    y1 = t.step("fig.same_angle", [G, E, C, M], "M is on EG, so the angle CEM is the angle CEG")
-    y2 = t.step("fig.same_angle", [G, E, D, M], "and the angle DEM is the angle DEG")
-    y3 = t.step("ax.trans", [t.step("ax.trans", [y1, pick(G, G.value["facts"][0])], "so the angle CEM equals the angle GED"), y2],
-                "which is the angle DEM")
+    # the middle of CD, where the perpendicular from E falls
+    M = t.tool("c.I10", [C, D], "M", "bisect CD at M")
+    eM = pick(M, eq([seg("C", "M")], [seg("D", "M")]))
+    t.step("g.join", [E, M], "join EM")
     eE = t.step("ax.trans", [eCE, eDE], "CE and DE both equal CD, so EC equals ED")
     cEM = t.step("ax.common", [E, M], "EM is common to the triangles CEM and DEM")
-    k = t.step("I.4", [eE, cEM, y3],
-               "EC, EM equal ED, EM and contain equal angles: the triangles CEM, DEM are equal in every respect")
-    eM = pick(k, eq([seg("C", "M")], [seg("D", "M")]))
-    x = t.step("def.right", [pick(k, eq([ang("E", "M", "C")], [ang("E", "M", "D")])), C, M, D, E],
+    k = t.step("I.8", [eM, cEM, eE],
+               "CM, ME equal DM, ME and the bases EC, ED are equal: the angles EMC and EMD are equal")
+    x = t.step("def.right", [k, C, M, D, E],
                "EM stands on CD making the adjacent angles EMC, EMD equal: each is a right angle")
     rM = pick(x, eq([ang("E", "M", "C")], ["R"]))
     # the square on EM is three quarters of the square on CD

@@ -2,7 +2,7 @@
 centres, produced, falls on the point of contact (the touching entering by its definition, III Def. 3)."""
 
 
-def line_of_centres_through_contact(t, k1, O, Q, T, touch_in, reason):
+def line_of_centres_through_contact_within(t, k1, O, Q, T, touch_in, reason):
     """Two circles touch within at T: k1 (centre O) the greater, the less with centre Q, each drawn through T or
     through another point of it, as the touching names them (a circle drawn through another point has T on it by
     a step or a datum). The straight line from O through Q, produced, falls on T (III.11, proved from Book I).
@@ -12,7 +12,7 @@ def line_of_centres_through_contact(t, k1, O, Q, T, touch_in, reason):
     nO, nQ, nT = (x.value["pt"] for x in (O, Q, T))
     k1n, k2n = touch_in.value[1], touch_in.value[2]
     a1, a2 = k1n[1], k2n[1]
-    with t.use("lem:line_of_centres_through_contact", reason, inputs=[k1, O, Q, T, touch_in]):
+    with t.use("lem:line_of_centres_through_contact_within", reason, inputs=[k1, O, Q, T, touch_in]):
         m = t.coords
         nD = fresh_names(t, 1)[0]
         # the supposed figure (not drawn to scale): Q off the straight line OT

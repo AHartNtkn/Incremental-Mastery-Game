@@ -36,7 +36,7 @@ def _pd_area_split_any(v):
     """The reading fig.area_split makes (a diagonal or a cut splits a rectilineal figure without re-entrant
     angles into the two figures on either side of it), for a figure of any number of sides; where an end of the
     cut lies on a side only by a straight line a proposition proved (I.14), that fact cited last, as
-    fig.par_on_line and fig.same_angle_on_line take one (a step reads a proved line only by citing it, note 61
+    fig.par_on_line and fig.same_angle take one (a step reads a proved line only by citing it, note 61
     F2). Inputs: the figure's corners in order, the cut's two ends, then the proved straight lines, each through
     three of the points. Used in I.45, where the parallelograms laid side by side are shown to make one (I.14)
     and the figure is cut into triangles."""

@@ -403,7 +403,7 @@ def _trace(cfg, sd):
                     t.step("g.join", [R[a_], R[b_]], f"join {a_}{b_}")
             rAPT = angle_in_semicircle_right(t, k1, O, A, T, Pp, "P is on the circle on AT: the angle APT in the semicircle is a right angle")
             rBPC = angle_in_semicircle_right(t, k2, Q, B, C, Pp, "P is on the circle on BC: the angle BPC in the semicircle is a right angle")
-            x = t.step("fig.same_angle_on_line", [X_, Pp, U_, B, lX], f"B is on P{xn}, so the angle {xn}P{un} is the angle BP{un}")
+            x = t.step("fig.same_angle", [X_, Pp, U_, B, lX], f"B is on P{xn}, so the angle {xn}P{un} is the angle BP{un}")
             x = t.step("ax.trans", [rAPT, x], f"so the angle BP{un} is a right angle")
             x = t.step("ax.add", [x, rBPC], f"so the angles BP{un}, BPC together equal two right angles",
                        result=eq([ang("B", "P", un), ang("B", "P", "C")], ["R", "R"]))

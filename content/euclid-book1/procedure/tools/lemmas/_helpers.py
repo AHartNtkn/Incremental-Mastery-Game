@@ -62,6 +62,46 @@ def ray_circle(m, a, q, c, p):
     return (A_[0] + s * d[0], A_[1] + s * d[1])
 
 
+# ---------------------------------------------------------------- cutting off
+
+def cut_off_beyond(t, A, V, X, Y, name):
+    """On the straight line AV produced beyond V cut off VN equal to XY (I.3), N named `name`. Where the straight
+    line is not yet drawn beyond V, AV is produced (Post. 2) and the part cut off (c.I3). Where a drawn straight line
+    of the figure already runs on beyond V, I.3 is done as Euclid does it: at V the straight line VM equal to XY is
+    placed (I.2), the circle about V through M is described, and N is marked where it meets the drawn line (produced
+    beyond its end, where the circle falls beyond it). Returns the step concluding VN equals XY."""
+    a, v, x, y = (p.value["pt"] for p in (A, V, X, Y))
+    m = t.coords
+    u = P.sub(m[v], m[a])
+    L = math.hypot(*u)
+    u = (u[0] / L, u[1] / L)
+    ell = math.dist(m[x], m[y])
+    near = P.add_at(m[v], u, 1e-3 * t.scale)
+    if t.on_drawn(a, v, near) is None and (t.segs.get("".join(sorted(a + v))) or not t.drawn(a, v)):
+        ray = t.produce(A, V, f"produce {a}{v} beyond {v}")
+        N = t.tool("c.I3", [ray, A, V, X, Y], name, f"cut off {v}{name} equal to {x}{y}")
+        return pick(N, eq([seg(v, name)], [seg(x, y)]))
+    R = t.points
+    mn = fresh_names(t, 1, avoid=name)[0]
+    M = t.tool("c.I2", [V, X, Y], mn, f"at {v} place {v}{mn} equal to {x}{y}")
+    c = t.step("g.circle", [V, M], f"with centre {v} and distance {v}{mn} describe a circle")
+    at = P.add_at(m[v], u, ell)
+    obj = t.on_drawn(a, v, at)
+    if obj is None:
+        # the drawn straight line beyond V ends short of the circle: produce it beyond that end
+        ends = [o for o in t.objs if o[0] == "seg" and P.collinear(m[a], m[v], m[o[1]]) and P.collinear(m[a], m[v], m[o[2]])]
+        far = max((p for o in ends for p in o[1:3]), key=lambda p: P.dot(P.sub(m[p], m[v]), u))
+        other = [p for o in ends for p in o[1:3] if p != far and (far in o[1:3])][0]
+        obj = t.produce(R[other], R[far], f"produce {other}{far} beyond {far}")
+        ends_ = (other, far)
+    else:
+        ends_ = tuple(obj.value.get("seg") or obj.value.get("ray"))
+    N = t.step("g.mark", [c, obj, V, M] + [R[p] for p in ends_], f"mark {name}, where the circle meets {a}{v} produced beyond {v}",
+               result=pt(name, *at))
+    r = t.step("def.circle", [c, V, M, N], f"{name} is on the circle: {v}{name} equals {v}{mn}")
+    return t.step("ax.trans", [r, pick(M, eq([seg(v, mn)], [seg(x, y)]))], f"and {v}{mn} equals {x}{y}: so {v}{name} equals {x}{y}")
+
+
 # ---------------------------------------------------------------- conclusions and parallels
 
 def conclusion_naming(ref, term):
@@ -110,6 +150,59 @@ def left_of(t, a, b, x):
     when given a, b in that order)."""
     m = t.coords
     return P.cross(P.sub(m[b], m[a]), P.sub(m[x], m[a])) > 0
+
+
+# ---------------------------------------------------------------- a parallelogram and a point off its sides
+
+def parallelogram_doubles_from_point(t, pg, A, B, Y, X, Q, beyond):
+    """pg: ABYX a parallelogram (corners in order); Q between the straight lines AB, XY, or beyond AB from XY
+    (`beyond`). Through Q the parallel to AB meets XA, YB (produced beyond A, B where Q is beyond) at M, N; ABNM and
+    MNYX are parallelograms, double of the triangles QAB and QXY on the same bases and in the same parallels
+    (I.41). Returns the refs the two lemmas read, by name."""
+    a, b, y, x, q = (r.value["pt"] for r in (A, B, Y, X, Q))
+    m_, n_ = trace_fresh(t, 2, prefer="MN")
+    pr = " produced" if beyond else ""
+    pAB = t.step("def.parallelogram", [pg], f"the opposite sides {a}{b} and {x}{y} of the parallelogram are parallel", result=P.par(a + b, x + y))
+    pAX = t.step("def.parallelogram", [pg], f"the opposite sides {a}{x} and {b}{y} of the parallelogram are parallel", result=P.par(a + x, b + y))
+    M, fQM, line = parallel_meet(t, Q, A, B, *((X, A) if beyond else (A, X)), m_, None,
+                                 line_reason=f"through {q} draw a straight line parallel to {a}{b}", then=[(Y, B) if beyond else (B, Y)])
+    N = line_meet(t, Q, line["K"], *((Y, B) if beyond else (B, Y)), n_)
+    pMN = t.step("fig.par_on_line", [fQM, M, Q, N], f"{n_} is on {m_}{q} produced, so {m_}{n_} is parallel to {a}{b}")
+
+    def at_x():
+        pXM = t.step("fig.par_on_line", [pAX, X, A, M], f"{m_} is on {x}{a}{pr}, so {x}{m_} is parallel to {b}{y}")
+        return pXM, t.step("fig.par_on_line", [pXM, Y, B, N], f"{n_} is on {y}{b}{pr}, so {y}{n_} is parallel to {x}{m_}")
+
+    def at_a():
+        pAM = t.step("fig.par_on_line", [pAX, A, X, M], f"{m_} is on {x}{a}{pr}, so {a}{m_} is parallel to {b}{y}")
+        return pAM, t.step("fig.par_on_line", [pAM, B, Y, N], f"{n_} is on {y}{b}{pr}, so {b}{n_} is parallel to {a}{m_}")
+    if beyond:
+        (_, pYN), (_, pBN) = at_x(), at_a()
+    else:
+        (_, pBN), (_, pYN) = at_a(), at_x()
+    pMNXY = t.step("I.30", i30(t, pMN, pAB), f"{m_}{n_} and {x}{y} are both parallel to {a}{b}, so they are parallel to one another")
+    q1 = t.step("def.parallelogram_from", [A, B, N, M, pMN, pBN], f"{a}{b} is parallel to {m_}{n_} and {b}{n_} to {a}{m_}: {a}{b}{n_}{m_} is a parallelogram")
+    q2 = t.step("def.parallelogram_from", [M, N, Y, X, pMNXY, pYN], f"{m_}{n_} is parallel to {x}{y} and {y}{n_} to {x}{m_}: {m_}{n_}{y}{x} is a parallelogram")
+    for p_ in (a, b, x, y):
+        if not t.drawn(q, p_):
+            t.step("g.join", [Q, t.points[p_]], f"join {q}{p_}")
+    d1 = t.step("I.41", [pMN, q1, A, B, N, M, Q],
+                f"the parallelogram {a}{b}{n_}{m_} and the triangle {q}{a}{b} are on the same base {a}{b} and between the same parallels {a}{b}, {m_}{n_}: the parallelogram is double of the triangle")
+    d2 = t.step("I.41", [pMNXY, q2, X, Y, N, M, Q],
+                f"the parallelogram {x}{y}{n_}{m_} and the triangle {q}{x}{y} are on the same base {x}{y} and between the same parallels {x}{y}, {m_}{n_}: the parallelogram is double of the triangle")
+    return dict(M=M, N=N, m=m_, n=n_, d1=d1, d2=d2)
+
+
+def parallelogram_double_of_triangle_on_diameter(t, pg, A, B, Y, X):
+    """ABYX a parallelogram (pg): its diameter BX, joined if need be, bisects it (I.34), so it is double of the
+    triangle ABX. Returns the step."""
+    a, b, y, x = (r.value["pt"] for r in (A, B, Y, X))
+    if not t.drawn(b, x):
+        t.step("g.join", [B, X], f"join {b}{x}")
+    h = pick(t.step("I.34", [pg], f"the diameter {b}{x} bisects the parallelogram {a}{b}{y}{x}: the triangles {a}{b}{x}, {b}{y}{x} are equal"),
+             eq([tri(a, b, x)], [tri(b, y, x)]))
+    s = t.step("fig.area_split", [A, B, Y, X, B, X], f"{b}{x} cuts the parallelogram {a}{b}{y}{x} into the triangles {a}{b}{x}, {b}{y}{x}")
+    return t.step("ax.subst", [s, h], f"put {a}{b}{x} for its equal {b}{y}{x}: the parallelogram {a}{b}{y}{x} is double of the triangle {a}{b}{x}", out=tri(b, y, x))
 
 
 # ---------------------------------------------------------------- squares

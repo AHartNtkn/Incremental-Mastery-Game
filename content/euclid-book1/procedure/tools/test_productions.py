@@ -34,6 +34,11 @@ def run(rule, vals):
     return P.PRODUCTIONS[rule]["run"](vals)
 
 
+def readings(rule, vals):
+    """The results of a production that may read its inputs more than one way."""
+    return list(P.PRODUCTIONS[rule]["options"](vals))
+
+
 class Theorems(unittest.TestCase):
     def test_I5_under(self):
         A, B, C = pt("A", 0, 3), pt("B", -1, 0), pt("C", 1, 0)
@@ -499,21 +504,26 @@ class AreaDefinitions(unittest.TestCase):
     def test_def_II_1(self):
         ps = [pt("A", 0, 0), pt("B", 4, 0), pt("C", 4, 3), pt("D", 0, 3)]
         fg = ["pg", P.fig_name("pg", "ABCD")]
-        r = run("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], ["R"])])
+        r, = readings("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], ["R"])])
         self.assertEqual(r, P.eq([P.quad("A", "B", "C", "D")], [P.rect("A", "B", "A", "D")]))
         self.assertEqual(P.rect("A", "B", "A", "D"), "r:ABAD")
         self.assertEqual(P.fact_kind(r), "=:qr")
         self.assertTrue(true_in(r, *ps))
         with self.assertRaises(AssertionError):      # an angle not at a corner between its sides
-            run("def.II.1", [fg, P.eq([P.ang("A", "B", "D")], ["R"])])
+            readings("def.II.1", [fg, P.eq([P.ang("A", "B", "D")], ["R"])])
         with self.assertRaises(AssertionError):      # not a right angle
-            run("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], [P.ang("B", "C", "D")])])
+            readings("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], [P.ang("B", "C", "D")])])
         # contained by AB, AD, and AD equals EF: it is the rectangle AB, EF (Euclid's II.3: "AE is the
         # rectangle contained by AB, BC, for it is contained by AB, BE, and BE is equal to BC")
-        r = run("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], ["R"]), P.eq([P.seg("A", "D")], [P.seg("E", "F")])])
+        r, = readings("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], ["R"]), P.eq([P.seg("A", "D")], [P.seg("E", "F")])])
         self.assertEqual(r, P.eq([P.quad("A", "B", "C", "D")], [P.rect("A", "B", "E", "F")]))
         with self.assertRaises(AssertionError):      # an equality naming no side of the right angle
-            run("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], ["R"]), P.eq([P.seg("C", "D")], [P.seg("E", "F")])])
+            readings("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], ["R"]), P.eq([P.seg("C", "D")], [P.seg("E", "F")])])
+        # contained by AB, AD, and AD equals AB: the equality names both sides, so it is the rectangle AB, AB or
+        # the rectangle AD, AD, and the step writes which
+        self.assertEqual(sorted(readings("def.II.1", [fg, P.eq([P.ang("B", "A", "D")], ["R"]), P.eq([P.seg("A", "D")], [P.seg("A", "B")])])),
+                         sorted([P.eq([P.quad("A", "B", "C", "D")], [P.rect("A", "B", "A", "B")]),
+                                 P.eq([P.quad("A", "B", "C", "D")], [P.rect("A", "D", "A", "D")])]))
 
     def test_def_II_2(self):
         pts = dict(A=(0, 0), B=(4, 0), C=(6, 3), D=(2, 3), E=(1, 0), F=(4.5, 0.75), G=(3, 3), H=(0.5, 0.75), K=(1.5, 0.75))

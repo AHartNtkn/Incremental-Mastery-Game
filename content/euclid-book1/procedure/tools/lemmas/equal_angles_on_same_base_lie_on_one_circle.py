@@ -1,6 +1,6 @@
 """Lemma (the converse of III.21): if a point Q on the same side of AB as P sees AB under an
 angle equal to the angle APB, then Q lies on the circle through A, B, P. Proved by Book I
-with lem:angles_in_same_segment_equal, by contradiction: were Q within the circle, AQ
+with lem:angles_in_same_segment_greater_than_semicircle_equal, by contradiction: were Q within the circle, AQ
 produced would meet it at a point Q' with the angle AQ'B equal to APB, so to AQB, while AQB,
 an exterior angle of the triangle BQQ', is greater than AQ'B (I.16); were Q without, AQ
 would meet it at Q' between A and Q, and then the exterior angle AQ'B would be greater than
@@ -15,7 +15,7 @@ def equal_angles_on_same_base_lie_on_one_circle(t, kc, F, A, B, Pp, Q, e_angles,
     a supposed figure is not drawn to scale). Returns the step concluding Q is on kc.
 
     `segment`: the segment of kc on AB that P is in, which decides how the angle at P is compared with the angle at
-    the point marked on the circle: "greater" than a semicircle (lem:angles_in_same_segment_equal), "less"
+    the point marked on the circle: "greater" than a semicircle (lem:angles_in_same_segment_greater_than_semicircle_equal), "less"
     (lem:angles_in_same_segment_less_than_semicircle_equal), or "semicircle", F on AB (both are right angles,
     lem:angle_in_semicircle_right; `right` is the step saying the angle APB is right)."""
     Fn, An, Bn, Pn, Qn = (x.value["pt"] for x in (F, A, B, Pp, Q))
@@ -41,7 +41,7 @@ def equal_angles_on_same_base_lie_on_one_circle(t, kc, F, A, B, Pp, Q, e_angles,
         def same(sub, ons, k_, F_, A_, B_, P_, X, args):
             # the angle APB equals the angle AXB, X marked on the circle on the same side of AB as P
             if segment == "greater":
-                return angles_in_same_segment_equal(sub, k_, F_, A_, A_, B_, P_, X, ons)
+                return angles_in_same_segment_greater_than_semicircle_equal(sub, k_, F_, A_, A_, B_, P_, X, ons)
             if segment == "less":
                 return angles_in_same_segment_less_than_semicircle_equal(sub, k_, F_, A_, A_, B_, P_, X, ons)
             Xn = X.value["pt"]

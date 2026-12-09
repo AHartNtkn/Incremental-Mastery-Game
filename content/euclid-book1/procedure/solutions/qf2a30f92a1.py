@@ -56,7 +56,7 @@ def _beyond(g):
                result=eq([ang("A", "E", "C"), ang("A", "E", "F")], ["R", "R"]))
     ln = t.step("I.14", [s, A, E, C, F],
                 "at the point E of EA the straight lines EC, EF, on opposite sides of it, make the adjacent angles AEC, AEF together equal to two right angles: so CE and EF are in one straight line")
-    t.step("post.1.on_line", [ln, E, F, B, C],
+    t.step("post.1.one_line", [ln, E, F, B, C],
            "B is on the straight line EF (it is BE produced), and C is on it too (CE and EF are one straight line): two straight lines do not enclose a space, so B, C, E are in one straight line")
     return t
 

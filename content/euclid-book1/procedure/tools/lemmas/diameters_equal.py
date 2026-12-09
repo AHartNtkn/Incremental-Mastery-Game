@@ -12,9 +12,8 @@ def diameters_equal(t, k, O, W, X, Y, C, D, lines, ons=None, reason=None):
         def parts(A, B):
             An, Bn = A.value["pt"], B.value["pt"]
             L = lines.get(An + Bn)
-            if L is None:
-                return t.step("fig.seg_sum", [A, O, B], f"{On} is on {An}{Bn}: {An}{Bn} is {An}{On}, {On}{Bn} together")
-            return t.step("fig.seg_sum_on_line", [A, O, B, L], f"{On} is on {An}{Bn}: {An}{Bn} is {An}{On}, {On}{Bn} together")
+            return t.step("fig.seg_sum", [A, O, B] + ([L] if L is not None else []),
+                          f"{On} is on {An}{Bn}: {An}{Bn} is {An}{On}, {On}{Bn} together")
         s = parts(X, Y)
         r1 = equal_radii(t, k, O, W, X, C, ons)
         r2 = equal_radii(t, k, O, W, Y, D, ons)

@@ -34,8 +34,8 @@ def rectangle_less_than_square_on_one_side_has_other_side_less(t, fact, reason):
 
     def equal(sub, s_, args):
         Ua, Ub, Va, Vb = (sub.points[c] for c in (u[0], u[1], v0, v1))
-        e1 = rectangles_contained_by_equal_straight_lines_equal(sub, Va, Vb, Ua, Ub, s_, None,
-                                                                f"{V_} would equal {U_}, so the rectangle {V_}, {U_} would equal the rectangle {U_}, {U_}")
+        e1 = rectangles_contained_by_equal_straight_lines_equal(sub, Ua, Ub, Va, Vb, None, s_,
+                                                                f"{V_} would equal {U_}, so the rectangle {U_}, {V_} would equal the rectangle {U_}, {U_}")
         e2 = rectangle_contained_by_straight_line_and_itself_is_square_on_it(sub, Ua, Ub, f"the rectangle {U_}, {U_} is the square on {U_}")
         e = sub.step("ax.trans", [e1, e2], f"so the rectangle {U_}, {V_} would equal the square on {U_}")
         sub.step("ax.absurd", [e, args[0]], f"but the rectangle {U_}, {V_} is less than the square on {U_}: impossible")

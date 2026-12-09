@@ -5,17 +5,6 @@ median. The parallel meets the sides between the vertex and the base, beyond the
 (the sides produced through it); the triangles are put together from their parts differently in each."""
 
 
-def _where_on_side(m, O, X, x):
-    """Where x lies on the straight line OX: between O and X ("within"), beyond X ("beyond the base") or beyond O
-    ("beyond the vertex")."""
-    if P.between(m[O], m[x], m[X]):
-        return "within"
-    if P.between(m[O], m[X], m[x]):
-        return "beyond the base"
-    assert P.between(m[x], m[O], m[X])
-    return "beyond the vertex"
-
-
 def median_bisects_parallel(t, O, X, Y, Z, x, y, z, eXY, p_low, p_OB, p_Ox, reason):
     """O the vertex, XZ the base with Y on it and XY equal to YZ (eXY); x on OX, z on OZ and y on OY (each
     produced if need be) on one straight line parallel to the base (p_low: that line parallel to the base line);
@@ -26,9 +15,20 @@ def median_bisects_parallel(t, O, X, Y, Z, x, y, z, eXY, p_low, p_OB, p_Ox, reas
     lO = next(L for L in p_OB.value[1:] if nO in L)          # the parallel through O
     lB = next(L for L in p_OB.value[1:] if nO not in L)      # the base line
     lx = next(L for L in p_Ox.value[1:] if nO not in L)      # the line xz
+
+    def where_on_side(m, O, X, x):
+        """Where x lies on the straight line OX: between O and X ("within"), beyond X ("beyond the base") or beyond O
+        ("beyond the vertex")."""
+        if P.between(m[O], m[x], m[X]):
+            return "within"
+        if P.between(m[O], m[X], m[x]):
+            return "beyond the base"
+        assert P.between(m[x], m[O], m[X])
+        return "beyond the vertex"
+
     with t.use("lem:median_bisects_parallel", reason, inputs=[O, X, Y, Z, x, y, z, eXY, p_low, p_OB, p_Ox]):
         m = t.coords
-        where = _where_on_side(m, nO, nX, nx)
+        where = where_on_side(m, nO, nX, nx)
         for a_, n_ in ((x, nx), (z, nz)):
             if not t.drawn(n_, nY):
                 t.step("g.join", [a_, Y], f"join {n_}{nY}")
@@ -65,7 +65,7 @@ def median_bisects_parallel(t, O, X, Y, Z, x, y, z, eXY, p_low, p_OB, p_Ox, reas
         # part supposed the greater drawn so
         figure = {k: pt(k, *m[k]) for k in {nO, nY, nx, ny, nz} | set(lO + lx + lB)}
         nw = fresh_names(t, 1, avoid="".join(figure))[0]
-        wy = _where_on_side(m, nO, nY, ny)
+        wy = where_on_side(m, nO, nY, ny)
 
         def supposed(longer):
             f = dict(figure)

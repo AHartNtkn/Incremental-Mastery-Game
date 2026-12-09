@@ -18,21 +18,3 @@ def _area_split_reentrant(v):
 
 reg("fig.area_split_reentrant", "recognize", arity=4, run=_held("fig.area_split_reentrant", _area_split_reentrant))
 PRODUCTIONS["fig.area_split_reentrant"].update(ports=[_P4], concludes=frozenset({"=:qt"}))
-
-
-def _area_split_tri_on_line(v):
-    """The reading fig.area_split_tri makes (D on the side BC of the triangle ABC: the triangle is the triangles
-    ABD, ADC), where the straight line through B, D and C is one a proposition proved (I.14), cited as the last
-    input, as fig.same_angle_on_line and fig.par_on_line take one (a step reads a proved line only by citing it,
-    note 61 F2). Inputs A, B, C, D, then the fact that B, D, C are in one straight line."""
-    a, b, c, d, f = v
-    f = one_fact(f)
-    assert f is not None and f[0] == "line", "not a straight line"
-    A, B, C, D = names(v[:4])
-    assert {B, C, D} <= set(f[1]), "not the straight line through B, D and C"
-    assert between(xy(b), xy(d), xy(c)) and triangle(xy(a), xy(b), xy(c))
-    return eq([tri(A, B, C)], [tri(A, B, D), tri(A, D, C)])
-
-
-reg("fig.area_split_tri_on_line", "recognize", arity=5, run=_held("fig.area_split_tri_on_line", _area_split_tri_on_line))
-PRODUCTIONS["fig.area_split_tri_on_line"].update(ports=[_P4 + ["fact:line"]], concludes=frozenset({"=:t"}))

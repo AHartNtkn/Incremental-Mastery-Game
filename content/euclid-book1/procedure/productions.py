@@ -1519,9 +1519,12 @@ reg("g.point", "execute", arity=None, check=_point_on_check, gesture="point",
 # ---- reading the figure: where points lie (recognitions)
 
 def _seg_sum(v):
-    a, b, c = v
+    """B between A and C: AC is AB, BC together. Where the straight line through A, B and C is one a proposition
+    proved, that fact is cited last."""
+    a, b, c = v[:3]
+    A, B, C = names(v[:3])
+    _on_proved_line(v, 3, A + B + C)
     assert between(xy(a), xy(b), xy(c))
-    A, B, C = names(v)
     return eq([seg(A, C)], [seg(A, B), seg(B, C)])
 
 
@@ -1533,11 +1536,23 @@ def _ang_sum(v):
     return eq([ang(X, V, Z)], [ang(X, V, Y), ang(Y, V, Z)])
 
 
+def _on_proved_line(v, k, want):
+    """The inputs after the first k: none, or the fact that the points `want` lie on one straight line a
+    proposition proved (I.14, or a supposition denied), which a reading along that line cites (a step reads a
+    proved line only by citing it, note 61 F2), as fig.par_on_line and I.13 do."""
+    assert len(v) in (k, k + 1), f"{k} points, then at most the straight line they lie on"
+    if len(v) == k + 1:
+        f = one_fact(v[k])
+        assert f is not None and f[0] == "line" and set(want) <= set(f[1]), "not the straight line the reading is along"
+
+
 def _same_angle(v):
-    """E on the ray BA: the angle EBC is the angle ABC."""
-    a, b, c, e = v
+    """E on the ray BA: the angle EBC is the angle ABC. Where the straight line through B, A and E is one a
+    proposition proved, that fact is cited last."""
+    a, b, c, e = v[:4]
+    A, B, C, Ee = names(v[:4])
+    _on_proved_line(v, 4, A + B + Ee)
     assert on_ray(xy(e), xy(b), xy(a)) and triangle(xy(a), xy(b), xy(c))
-    A, B, C, Ee = names(v)
     return eq([ang(A, B, C)], [ang(Ee, B, C)])
 
 
@@ -1556,10 +1571,12 @@ def _whole_part_ang(v):
 
 
 def _area_split_tri(v):
-    """D on the side BC of the triangle ABC: the triangle is the triangles ABD, ADC."""
-    a, b, c, d = v
+    """D on the side BC of the triangle ABC: the triangle is the triangles ABD, ADC. Where the straight line
+    through B, D and C is one a proposition proved, that fact is cited last."""
+    a, b, c, d = v[:4]
+    A, B, C, D = names(v[:4])
+    _on_proved_line(v, 4, B + C + D)
     assert between(xy(b), xy(d), xy(c)) and triangle(xy(a), xy(b), xy(c))
-    A, B, C, D = names(v)
     return eq([tri(A, B, C)], [tri(A, B, D), tri(A, D, C)])
 
 
@@ -1649,10 +1666,10 @@ def _par_on_line(v):
 
 
 reg("fig.par_on_line", "recognize", arity=None, run=_par_on_line)
-reg("fig.seg_sum", "recognize", arity=3, run=_seg_sum)
+reg("fig.seg_sum", "recognize", arity=None, run=_seg_sum)
 reg("fig.ang_sum", "recognize", arity=4, run=_ang_sum)
-reg("fig.same_angle", "recognize", arity=4, run=_same_angle)
-reg("fig.area_split_tri", "recognize", arity=4, run=_area_split_tri)
+reg("fig.same_angle", "recognize", arity=None, run=_same_angle)
+reg("fig.area_split_tri", "recognize", arity=None, run=_area_split_tri)
 reg("fig.area_split", "recognize", arity=None, run=_area_split_quad)
 
 # Simson's Axiom 9: the whole is greater than its part.
@@ -2095,7 +2112,6 @@ def _I15(v):
         assert f is not None and f[0] == "line" and set(f[1]) in ({A, Ee, B}, {C, Ee, D}), "not one of the straight lines"
     assert between(xy(a), xy(e), xy(b)) and between(xy(c), xy(e), xy(d))
     assert not collinear(xy(a), xy(b), xy(c), ask=2)
-    A, B, C, D, Ee = names(v)
     return eq([ang(A, Ee, C)], [ang(B, Ee, D)])
 
 
@@ -3756,7 +3772,7 @@ def gnomon(*vs):
     return "n:" + quad(*vs)[2:]
 
 
-def _def_II_1(v):
+def _def_II_1_options(v):
     """Book II Def. 1: any rectangular parallelogram is said to be contained by
     the two straight lines containing the right angle. Inputs: the
     parallelogram, then the right angle at one of its corners (an angle whose
@@ -3767,7 +3783,10 @@ def _def_II_1(v):
     rectangle contained by AB, BC, for it is contained by AB, BE, and BE is
     equal to BC" (II.3; Heath's text). That two figures contained by equal
     straight lines are equal is a theorem (I.4, I.34), which no step here
-    takes: the definition names the one figure."""
+    takes: the definition names the one figure. An equality of the one side with
+    the other (AB equal to AD, of the figure contained by AB, AD) names either
+    side as the one it puts another line for, so it has two readings, and the
+    step writes the one it takes."""
     fg, fr = one_fact(v[0]), one_fact(v[1])
     assert fg is not None and fg[0] == "pg", "not a parallelogram"
     x, y = eq_sides_of(fr)
@@ -3778,21 +3797,30 @@ def _def_II_1(v):
     nm = fg[1]
     assert all(p in nm for p in (X, V, Y)) and _adjacent(nm, V, X) and _adjacent(nm, V, Y), \
         "not an angle of the parallelogram"
-    sides = [seg(X, V), seg(V, Y)]
-    used = [False, False]
+    eqs = []
     for f in v[2:]:
-        f = one_fact(f)
-        p, q = _match_sides(f)
+        p, q = _match_sides(one_fact(f))
         assert p.startswith("s:") and q.startswith("s:"), "not an equality of straight lines"
-        hit = False
+        eqs.append((p, q))
+
+    def readings(sides, used, rest):
+        # each equality puts the other straight line for a side of the right angle it names, a side once
+        if not rest:
+            yield sides
+            return
+        (p, q), more = rest[0], rest[1:]
         for i in (0, 1):
             if not used[i] and sides[i] in (p, q):
-                sides[i] = q if sides[i] == p else p
-                used[i] = hit = True
-                break
-        assert hit, "the equality names no side of the right angle"
-    (s1, s2) = (letters(z) for z in sides)
-    return eq([quad(*nm)], [rect(s1[0], s1[1], s2[0], s2[1])])
+                s2, u2 = list(sides), list(used)
+                s2[i], u2[i] = (q if sides[i] == p else p), True
+                yield from readings(s2, u2, more)
+    out = []
+    for s1, s2 in readings([seg(X, V), seg(V, Y)], [False, False], eqs):
+        r = eq([quad(*nm)], [rect(*letters(s1), *letters(s2))])
+        if r not in out:
+            out.append(r)
+    assert out, "an equality names no side of the right angle"
+    return out
 
 
 def _def_II_2(v):
@@ -3821,7 +3849,7 @@ def _def_II_2(v):
     return eq([gnomon(E_, B, C, D, H_, K_)], [quad(C, F_, K_, G_), quad(E_, B, F_, K_), quad(H_, K_, G_, D)])
 
 
-reg("def.II.1", "infer", arity=None, run=_def_II_1)
+reg("def.II.1", "infer", arity=None, options=_def_II_1_options, check=lambda v, r: r in _def_II_1_options(v))
 reg("def.II.2", "infer", arity=12, run=_def_II_2)
 
 
@@ -4557,10 +4585,10 @@ PAR, PG = "fact:par", "fact:pg"
 _P3, _P4, _P5, _P6, _P7 = [PT] * 3, [PT] * 4, [PT] * 5, [PT] * 6, [PT] * 7
 DECL = {
     "fig.par_on_line": ([[PAR] + _P3, [PAR] + _P3 + ["fact:line"]], {"par"}),
-    "fig.seg_sum": ([_P3], {"=:s"}),
+    "fig.seg_sum": ([_P3, _P3 + ["fact:line"]], {"=:s"}),
     "fig.ang_sum": ([_P4], {"=:a"}),
-    "fig.same_angle": ([_P4], {"=:a"}),
-    "fig.area_split_tri": ([_P4], {"=:t"}),
+    "fig.same_angle": ([_P4, _P4 + ["fact:line"]], {"=:a"}),
+    "fig.area_split_tri": ([_P4, _P4 + ["fact:line"]], {"=:t"}),
     "fig.area_split": ([["pt{3,4}", PT, PT]], {"=:t", "=:q", "=:qt"}),
     "ax.whole_part_seg": ([_P3], {">:s"}),
     "ax.whole_part_ang": ([_P4], {">:a"}),

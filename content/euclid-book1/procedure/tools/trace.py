@@ -117,6 +117,16 @@ def fresh(t, k=1, avoid=(), prefer=""):
     return out
 
 
+def _fact_inputs(rule, vals):
+    """The positions of the inputs that the production `rule` takes in a fact's port, by its declared ports."""
+    prod = P.PRODUCTIONS[rule]
+    for sig in prod["ports"]:
+        toks = P.expand(sig, vals, prod.get("extras"))
+        if toks is not None and all(P.port_ok(k, x) for k, x in zip(toks, vals)):
+            return {i for i, k in enumerate(toks) if k.startswith("fact")}
+    raise ValueError(f"{rule}: its inputs fit none of its ports")
+
+
 def pt(name, x, y):
     return {"pt": name, "at": [round(x, 9), round(y, 9)]}
 
@@ -306,7 +316,7 @@ class Trace:
         self.calls.append({"id": cid, "name": rule, "parent": self.open[-1] if self.open else None,
                            "reason": reason})
         self.open.append(cid)
-        saved = self._enter_figure(inputs, result)
+        saved = self._enter_figure(inputs, result, rule=rule)
         ok = False
         try:
             refs = PROOFS[rule](self, list(inputs), result)
@@ -356,23 +366,26 @@ class Trace:
     # leaves no F and G in the rider that cites it; only a construction's result is kept. The steps stay where
     # they are, beneath the citing step, each call's points named within its own figure.
 
-    def _enter_figure(self, inputs, result, keeps=()):
+    def _enter_figure(self, inputs, result, keeps=(), rule=None):
         saved = (dict(self.coords), dict(self.points), dict(self.segs), list(self.objs),
                  [set(L) for L in self.lines], list(self.pars))
         # no recognition made in the citing figure is known in this one (solve.ray_side's readings)
         self.__dict__.setdefault("_rays_stack", []).append(self.__dict__.get("rays", {}))
         self.__dict__["rays"] = {}
         names = set()
+        read_as_facts = _fact_inputs(rule, [i.value for i in inputs]) if rule is not None else set()
 
-        # the points the inputs name: a point input by its name and the facts its construction states (not the
-        # lines it was marked on, which belong to the figure it was made in), a fact or an object by the letters
-        # of its terms; a fact's kind ("par", "line", "=") names no point
-        def walk(v):
+        # the points the inputs name: a point input by its name (not the lines it was marked on, nor what its
+        # construction states, which belong to the figure it was made in), a fact or an object by the letters of
+        # its terms; a fact's kind ("par", "line", "=") names no point. A point that a cited proposition takes in a
+        # fact's port stands for the fact its construction states (productions.port_ok): it names that fact's
+        # points too
+        def walk(v, as_fact=False):
             if isinstance(v, dict):
                 if "pt" in v:
-                    # a point taken as the fact its construction states: the points that fact speaks of
                     names.add(v["pt"])
-                    walk(v.get("facts", []))
+                    if as_fact:
+                        walk(v.get("facts", []))
                     return
                 for x in v.values():
                     walk(x)
@@ -384,8 +397,8 @@ class Trace:
             elif isinstance(v, str):
                 body = v.split(":", 1)[1] if re.match(r"^[A-Za-z]:", v) else v
                 names.update(c for c in body if c in self.coords)
-        for i in inputs:
-            walk(i.value)
+        for k, i in enumerate(inputs):
+            walk(i.value, k in read_as_facts)
         keep = {k for k in names if k in self.coords}
         # changed in place: a helper that holds t.coords or t.points sees the figure it is working in
         _replace(self.coords, {k: v for k, v in self.coords.items() if k in keep})

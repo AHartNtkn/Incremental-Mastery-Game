@@ -11,11 +11,6 @@
 # without it. Where a straight line not yet drawn far enough falls against a circle is not shown by the figure
 # until it is drawn, as with rec.meets, so it is a reading of its own; it reads the gap between the line's
 # distance from the centre and the radius, which the margin keeps from the boundary (the line touching).
-#
-# post.1.two_lines: two straight lines cannot enclose a space (the uniqueness Postulate 1 assumes), where both
-# straight lines are proved ones sharing two points; post.1.on_line is the same principle where one of the two is a
-# straight line the trace knows (given or constructed), and a proved straight line is known only to the step that
-# cites it (note 61 F2), so two proved ones need this step.
 
 
 def _def_polar(v):
@@ -78,27 +73,3 @@ def circle_numeric(f, m):
 
 
 CIRCLE_KINDS = CIRCLE_KINDS + ("polar",)
-
-
-def _two_lines(v):
-    """Two straight lines cannot enclose a space (the uniqueness Postulate 1 assumes; post.1.on_line and
-    post.1.one_line are the same principle where the second line is one the trace knows): two straight lines
-    proved to pass through the same two points are one straight line, so any three of their points lie on one
-    straight line. Inputs: the fact that three points lie on one straight line, the fact that three points lie on
-    one straight line, the two facts sharing two points, then three of their points. Result: the straight line of
-    the three, in the order they lie."""
-    f1, f2 = one_fact(v[0]), one_fact(v[1])
-    assert f1 is not None and f2 is not None and f1[0] == "line" and f2[0] == "line", "not two straight lines"
-    assert len(set(f1[1])) == 3 and len(set(f2[1])) == 3, "not three points on each straight line"
-    shared = set(f1[1]) & set(f2[1])
-    assert len(shared) == 2, "the two straight lines do not share two points"
-    ps = v[2:5]
-    assert all(is_point(p) for p in ps)
-    A, B, C = names(ps)
-    assert len({A, B, C}) == 3 and {A, B, C} <= set(f1[1]) | set(f2[1]), "not three points of the two lines"
-    assert {A, B, C} != set(f1[1]) and {A, B, C} != set(f2[1]), "a straight line given already"
-    return norm(["line", order_on_line([A, B, C], coords(ps))])
-
-
-reg("post.1.two_lines", "infer", arity=5, run=_held("post.1.two_lines", _two_lines))
-PRODUCTIONS["post.1.two_lines"].update(ports=[["fact:line", "fact:line"] + _P3], concludes=frozenset({"line"}))

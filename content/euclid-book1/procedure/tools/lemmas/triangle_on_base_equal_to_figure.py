@@ -12,7 +12,6 @@ def triangle_on_base_equal_to_figure(t, D, E, M, eDM, angle, fig, names, reason)
     d, e, m = (x.value["pt"] for x in (D, E, M))
     x, y = names
     fn = "".join(p.value["pt"] for p in fig)
-    out = {}
     with t.use("lem:triangle_on_base_equal_to_figure", reason, inputs=[D, E, M, eDM] + list(angle) + list(fig), keeps=[x]):
         u, v, w = (p.value["pt"] for p in angle)
         r = t.tool("c.I45", [D, M] + list(angle) + list(fig), names,
@@ -32,5 +31,5 @@ def triangle_on_base_equal_to_figure(t, D, E, M, eDM, angle, fig, names, reason)
         s = t.step("ax.trans", [d1, s], f"both are double of the triangle {d}{m}{x}: the triangle {d}{e}{x} equals the parallelogram {d}{m}{x}{y}")
         s = t.step("ax.trans", [s, pick(r, eq([P.quad(d, m, x, y)], [P.quad(*fn)]))],
                    f"and the parallelogram equals the figure {fn}: so the triangle {d}{e}{x} equals the figure {fn}")
-        out["s"] = s
-    return t.points[x], out["s"]
+    # the vertex as it comes back to the figure that uses the lemma
+    return t.points[x], s

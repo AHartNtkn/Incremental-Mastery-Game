@@ -4,12 +4,12 @@ circumference stand on equal chords. Proved by Book I: the angles at the centre 
 equal, so the chords are (I.4)."""
 
 
-def equal_angles_at_circumference_stand_on_equal_chords(t, k, O, W, X1, Y1, V1, X2, Y2, V2, e_angles, ons=None, reason=None):
+def equal_angles_in_segments_greater_than_semicircles_stand_on_equal_chords(t, k, O, W, X1, Y1, V1, X2, Y2, V2, e_angles, ons=None, reason=None):
     """The angles X1 V1 Y1 and X2 V2 Y2 at the circumference of k (centre O, drawn through W), V1 and V2
     on the greater arcs, are equal (e_angles). Returns the step concluding X1Y1 equals X2Y2."""
     On = O.value["pt"]
     a1, b1, c1, a2, b2, c2 = (x.value["pt"] for x in (X1, Y1, V1, X2, Y2, V2))
-    with t.use("lem:equal_angles_at_circumference_stand_on_equal_chords",
+    with t.use("lem:equal_angles_in_segments_greater_than_semicircles_stand_on_equal_chords",
                reason or f"the angles {a1}{c1}{b1} and {a2}{c2}{b2} at the circumference are equal: the chords {a1}{b1} and {a2}{b2} are equal",
                inputs=[k, O, W, X1, Y1, V1, X2, Y2, V2, e_angles] + ons_of(ons)):
         for a, b in ((O, X1), (O, Y1), (O, X2), (O, Y2)):

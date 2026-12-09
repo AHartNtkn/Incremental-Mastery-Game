@@ -49,7 +49,7 @@ def _trace(g, on, case):
     t.plan(["on the side of AB towards T", "on AB", "beyond AB from T"], case,
            "where the centre O of the greater circle lies against the chord AB", f"the centre O lies {case}")
     # the line of centres passes through the contact
-    lOQT = line_of_centres_through_contact(t, k1, R["O"], R["Q"], R["T"], t.g("h1"),
+    lOQT = line_of_centres_through_contact_within(t, k1, R["O"], R["Q"], R["T"], t.g("h1"),
                                            "the circles touch within at T: the straight line through their centres O, Q falls on T")
     # TP produced meets the greater circle at M
     t.step("g.join", [R["T"], R["P"]], "join TP")
@@ -69,7 +69,7 @@ def _trace(g, on, case):
     t.step("g.join", [R["O"], M], "join OM")
     rM = t.step("def.circle", [k1, R["O"], R["T"], M], "M is on the greater circle: OM equals OT")
     e2 = t.step("I.5", [rM], "OM equals OT: the angles OTM, OMT of the triangle OTM are equal")
-    a1 = t.step("fig.same_angle_on_line", [R["O"], R["T"], R["P"], R["Q"], lOQT], "Q is on TO: the angle QTP is the angle OTP")
+    a1 = t.step("fig.same_angle", [R["O"], R["T"], R["P"], R["Q"], lOQT], "Q is on TO: the angle QTP is the angle OTP")
     a2 = t.step("fig.same_angle", [R["P"], R["T"], R["O"], M], "M is on TP produced: the angle OTM is the angle OTP")
     a3 = t.step("fig.same_angle", [R["T"], M, R["O"], R["P"]], "P is on MT: the angle OMP is the angle OMT")
     q = t.step("ax.trans", [e1, a1], "so the angle QPT equals the angle OTP")
@@ -130,7 +130,7 @@ def _trace(g, on, case):
     # equal chords subtend equal angles at T
     t.step("g.join", [R["T"], R["A"]], "join TA")
     t.step("g.join", [R["T"], R["B"]], "join TB")
-    h = equal_chords_subtend_equal_angles_at_circumference(t, k1, R["O"], R["T"], R["A"], M, R["T"], M, R["B"], R["T"], eM,
+    h = equal_chords_subtend_equal_angles_in_segments_greater_than_semicircles(t, k1, R["O"], R["T"], R["A"], M, R["T"], M, R["B"], R["T"], eM,
                                      reason="the chords AM, MB are equal: the angles ATM, MTB they subtend at T are equal")
     f1 = t.step("fig.same_angle", [M, R["T"], R["A"], R["P"]], "P is on TM: the angle ATP is the angle ATM")
     f2 = t.step("fig.same_angle", [M, R["T"], R["B"], R["P"]], "and the angle PTB is the angle MTB")
