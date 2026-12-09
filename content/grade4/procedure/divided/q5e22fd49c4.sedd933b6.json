@@ -37,74 +37,36 @@
         "s1",
         "s2"
       ],
-      "produces": "37 + 23: 7 + 3 = 10 ones"
+      "produces": "37 g + 23 g = 60 g",
+      "answers": "q138dfb551a"
     },
     {
       "id": "s6",
       "works_on": [
-        "s5"
-      ],
-      "produces": "37 + 23: 10 ones = 1 ten 0 ones"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s1",
-        "s2",
-        "s6"
-      ],
-      "produces": "37 + 23: 3 + 2 + 1 = 6 tens = 60: 37 g + 23 g = 60 g"
-    },
-    {
-      "id": "s8",
-      "works_on": [
         "s4",
-        "s7"
+        "s5"
       ],
       "produces": "1,200 g + 60 g = 1,260 g: 537 g + 723 g = 1,260 g"
     },
     {
-      "id": "s9",
+      "id": "s7",
       "works_on": [
-        "s8"
+        "s6"
       ],
       "produces": "1,260 g = 1 kg 260 g",
       "answers": "qe2b3cd02ae"
     },
     {
-      "id": "s10",
+      "id": "s8",
       "works_on": [
         "given:xs",
-        "s9"
+        "s7"
       ],
-      "produces": "25 + 5 + 1: 5 + 5 + 1 = 11 ones"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s10"
-      ],
-      "produces": "25 + 5 + 1: 11 ones = 1 ten 1 one"
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "given:xs",
-        "s9",
-        "s11"
-      ],
-      "produces": "25 + 5 + 1: 2 + 1 = 3 tens"
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "s12",
-        "s11"
-      ],
-      "produces": "3 tens 1 one = 31: 25 kg + 5 kg + 1 kg + 260 g = 31 kg 260 g"
+      "produces": "25 kg + 5 kg + 1 kg + 260 g = 31 kg 260 g",
+      "answers": "q3ded58876c"
     }
   ],
   "answer": [
-    "s13"
+    "s8"
   ]
 }

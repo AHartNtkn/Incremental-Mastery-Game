@@ -15,43 +15,52 @@
         "given:sides",
         "s1"
       ],
-      "produces": "the gap: 15 ft − 5 ft − 5 ft = 5 ft tall, so 12 ft by 5 ft"
+      "produces": "15 ft − 5 ft = 10 ft"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1",
+        "given:sides",
         "s2"
       ],
-      "produces": "A = (15 × 20) − (5 × 12)"
+      "produces": "the gap: 10 ft − 5 ft = 5 ft tall, so 12 ft by 5 ft"
     },
     {
       "id": "s4",
       "works_on": [
+        "s1",
         "s3"
+      ],
+      "produces": "A = (15 × 20) − (5 × 12)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
       ],
       "produces": "15 × 20 = 300",
       "answers": "q0747bd1732"
     },
     {
-      "id": "s5",
+      "id": "s6",
       "works_on": [
-        "s3"
+        "s4"
       ],
       "produces": "5 × 12 = 60",
       "answers": "q0be491d1aa"
     },
     {
-      "id": "s6",
+      "id": "s7",
       "works_on": [
-        "s3",
         "s4",
-        "s5"
+        "s5",
+        "s6"
       ],
-      "produces": "300 − 60 = 240: A = 240 ft²"
+      "produces": "300 − 60 = 240: A = 240 ft²",
+      "answers": "q05a340fd0a"
     }
   ],
   "answer": [
-    "s6"
+    "s7"
   ]
 }

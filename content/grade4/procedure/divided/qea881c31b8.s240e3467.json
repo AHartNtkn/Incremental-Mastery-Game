@@ -8,36 +8,37 @@
         "given:a",
         "given:b"
       ],
-      "produces": "40 = 4 tens, 20 = 2 tens: 40 × 20 = 4 tens × 2 tens"
+      "produces": "40 = 4 tens: 40 × 20 = 4 tens × 20"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "s1",
+        "given:b"
       ],
-      "produces": "1 ten × 1 ten = 10 × 10 = 100"
+      "produces": "4 × 2 tens = 8 tens"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1"
+        "s2"
       ],
-      "produces": "4 × 2 = 8"
+      "produces": "8 tens = 80: 4 × 20 = 80"
     },
     {
       "id": "s4",
       "works_on": [
-        "s2",
+        "s1",
         "s3"
       ],
-      "produces": "4 tens × 2 tens = 8 hundreds"
+      "produces": "4 tens × 20 = 80 tens"
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "8 hundreds = 800"
+      "produces": "80 tens = 800"
     }
   ],
   "answer": [

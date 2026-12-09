@@ -15,7 +15,8 @@
         "given:sides",
         "s1"
       ],
-      "produces": "middle piece: 20 ft − 12 ft = 8 ft wide"
+      "produces": "middle piece: 20 ft − 12 ft = 8 ft wide",
+      "answers": "q05a340fd0a"
     },
     {
       "id": "s3",
@@ -23,42 +24,51 @@
         "given:sides",
         "s1"
       ],
-      "produces": "middle piece: 15 ft − 5 ft − 5 ft = 5 ft tall"
+      "produces": "15 ft − 5 ft = 10 ft"
     },
     {
       "id": "s4",
       "works_on": [
-        "s1",
-        "s2",
+        "given:sides",
         "s3"
       ],
-      "produces": "A = (5 × 20) + (5 × 20) + (5 × 8)"
+      "produces": "middle piece: 10 ft − 5 ft = 5 ft tall"
     },
     {
       "id": "s5",
       "works_on": [
+        "s1",
+        "s2",
         "s4"
       ],
-      "produces": "5 × 20 = 100"
+      "produces": "A = (5 × 20) + (5 × 20) + (5 × 8)"
     },
     {
       "id": "s6",
       "works_on": [
-        "s4"
+        "s5"
       ],
-      "produces": "5 × 8 = 40"
+      "produces": "5 × 20 = 100"
     },
     {
       "id": "s7",
       "works_on": [
-        "s4",
-        "s5",
-        "s6"
+        "s5"
       ],
-      "produces": "100 + 100 + 40 = 240: A = 240 ft²"
+      "produces": "5 × 8 = 40"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "100 + 100 + 40 = 240: A = 240 ft²",
+      "answers": "q3ded58876c"
     }
   ],
   "answer": [
-    "s7"
+    "s8"
   ]
 }

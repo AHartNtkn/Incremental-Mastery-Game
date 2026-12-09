@@ -7,90 +7,37 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "24 + 9: 4 + 9 = 13 ones"
+      "produces": "24 lb 8 oz + 9 lb = 33 lb 8 oz",
+      "answers": "q138dfb551a"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "s1",
+        "given:xs"
       ],
-      "produces": "24 + 9: 13 ones = 1 ten 3 ones"
+      "produces": "33 lb 8 oz + 13 oz = 33 lb 21 oz",
+      "answers": "q138dfb551a"
     },
     {
       "id": "s3",
       "works_on": [
-        "given:xs",
         "s2"
-      ],
-      "produces": "24 + 9: 2 + 1 = 3 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "3 tens 3 ones = 33: 24 lb 8 oz + 9 lb = 33 lb 8 oz"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "given:xs"
-      ],
-      "produces": "8 + 13: 8 + 3 = 11 ones"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "8 + 13: 11 ones = 1 ten 1 one"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s4",
-        "given:xs",
-        "s6"
-      ],
-      "produces": "8 + 13: 1 + 1 = 2 tens"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "s6"
-      ],
-      "produces": "2 tens 1 one = 21: 33 lb 8 oz + 13 oz = 33 lb 21 oz"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s8"
       ],
       "produces": "21 oz = 1 lb 5 oz",
       "answers": "qe2b3cd02ae"
     },
     {
-      "id": "s10",
+      "id": "s4",
       "works_on": [
-        "s4",
-        "s9"
+        "s1",
+        "s3"
       ],
-      "produces": "33 + 1: 3 + 1 = 4 ones"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s10",
-        "s4",
-        "s9"
-      ],
-      "produces": "3 tens 4 ones = 34: 33 lb 21 oz = 33 lb + 1 lb 5 oz = 34 lb 5 oz"
+      "produces": "33 lb 21 oz = 33 lb + 1 lb 5 oz = 34 lb 5 oz",
+      "answers": "q226afab773"
     }
   ],
   "answer": [
-    "s11"
+    "s4"
   ]
 }

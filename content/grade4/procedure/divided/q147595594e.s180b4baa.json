@@ -33,65 +33,40 @@
         "s2",
         "s3"
       ],
-      "produces": "5 + 1 + 10 + 6: 5 + 1 + 6 = 12 ones"
+      "produces": "5 pt + 1 pt + 10 pt + 6 pt = 22 pt",
+      "answers": "q3ded58876c"
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "5 + 1 + 10 + 6: 12 ones = 1 ten 2 ones"
+      "produces": "22 pt = 16 pt + 6 pt"
     },
     {
       "id": "s6",
       "works_on": [
-        "given:xs",
-        "s1",
-        "s2",
-        "s3",
         "s5"
-      ],
-      "produces": "5 + 1 + 10 + 6: 1 + 1 = 2 tens"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "s5"
-      ],
-      "produces": "2 tens 2 ones = 22: 5 pt + 1 pt + 10 pt + 6 pt = 22 pt"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7"
-      ],
-      "produces": "22 pt = 16 pt + 6 pt"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s8"
       ],
       "produces": "16 pt = 2 gal (1 gal = 8 pt)"
     },
     {
-      "id": "s10",
+      "id": "s7",
       "works_on": [
-        "s8"
+        "s5"
       ],
       "produces": "6 pt = 3 qt (1 qt = 2 pt)"
     },
     {
-      "id": "s11",
+      "id": "s8",
       "works_on": [
-        "s9",
-        "s10"
+        "s6",
+        "s7"
       ],
       "produces": "22 pt = 2 gal 3 qt"
     }
   ],
   "answer": [
-    "s11"
+    "s8"
   ]
 }

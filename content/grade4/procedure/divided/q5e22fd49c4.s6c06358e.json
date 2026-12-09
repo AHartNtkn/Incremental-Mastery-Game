@@ -7,14 +7,15 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "25 + 5: 5 + 5 = 10 ones"
+      "produces": "25 kg + 5 kg = 30 kg",
+      "answers": "q138dfb551a"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "given:xs"
       ],
-      "produces": "25 + 5: 10 ones = 1 ten 0 ones"
+      "produces": "537 = 530 + 7"
     },
     {
       "id": "s3",
@@ -22,98 +23,36 @@
         "given:xs",
         "s2"
       ],
-      "produces": "25 + 5: 2 + 1 = 3 tens = 30: 25 kg + 5 kg = 30 kg"
+      "produces": "723 g + 7 g = 730 g",
+      "answers": "q138dfb551a"
     },
     {
       "id": "s4",
       "works_on": [
-        "given:xs"
+        "s2",
+        "s3"
       ],
-      "produces": "537 = 530 + 7"
+      "produces": "530 g + 730 g = 1,260 g: 537 g + 723 g = 1,260 g",
+      "answers": "q138dfb551a"
     },
     {
       "id": "s5",
       "works_on": [
-        "given:xs",
         "s4"
-      ],
-      "produces": "723 + 7: 3 + 7 = 10 ones"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "723 + 7: 10 ones = 1 ten 0 ones"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "given:xs",
-        "s4",
-        "s6"
-      ],
-      "produces": "723 + 7: 2 + 1 = 3 tens"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "s6",
-        "given:xs",
-        "s4"
-      ],
-      "produces": "7 hundreds 3 tens 0 ones = 730: 723 g + 7 g = 730 g"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s4",
-        "s8"
-      ],
-      "produces": "530 + 730: 3 + 3 = 6 tens"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s4",
-        "s8"
-      ],
-      "produces": "530 + 730: 5 + 7 = 12 hundreds"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s10"
-      ],
-      "produces": "530 + 730: 12 hundreds = 1 thousand 2 hundreds"
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "s11",
-        "s9"
-      ],
-      "produces": "1 thousand 2 hundreds 6 tens 0 ones = 1,260: 537 g + 723 g = 530 g + 730 g = 1,260 g"
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "s12"
       ],
       "produces": "1,260 g = 1 kg 260 g",
       "answers": "qe2b3cd02ae"
     },
     {
-      "id": "s14",
+      "id": "s6",
       "works_on": [
-        "s3",
-        "s13"
+        "s1",
+        "s5"
       ],
       "produces": "30 + 1 = 31: 30 kg + 1 kg + 260 g = 31 kg 260 g"
     }
   ],
   "answer": [
-    "s14"
+    "s6"
   ]
 }

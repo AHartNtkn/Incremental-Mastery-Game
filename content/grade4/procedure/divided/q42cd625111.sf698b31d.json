@@ -7,51 +7,37 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "12 − 11: 2 − 1 = 1 one"
+      "produces": "12 in − 11 in = 1 in: 11 in + 1 in = 12 in = 1 ft",
+      "answers": "qd78f219998"
     },
     {
       "id": "s2",
       "works_on": [
-        "given:xs"
-      ],
-      "produces": "12 − 11: 1 − 1 = 0 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "0 tens 1 one = 1: 11 in + 1 in = 12 in = 1 ft"
-    },
-    {
-      "id": "s4",
-      "works_on": [
         "given:xs",
-        "s3"
+        "s1"
       ],
       "produces": "4 in = 1 in + 3 in"
     },
     {
-      "id": "s5",
+      "id": "s3",
       "works_on": [
         "given:xs",
-        "s3",
-        "s4"
+        "s1",
+        "s2"
       ],
       "produces": "3 ft 11 in + 1 in = 3 ft + 1 ft = 4 ft"
     },
     {
-      "id": "s6",
+      "id": "s4",
       "works_on": [
-        "s5",
+        "s3",
         "given:xs",
-        "s4"
+        "s2"
       ],
       "produces": "4 ft + 4 ft 3 in = 8 ft 3 in"
     }
   ],
   "answer": [
-    "s6"
+    "s4"
   ]
 }

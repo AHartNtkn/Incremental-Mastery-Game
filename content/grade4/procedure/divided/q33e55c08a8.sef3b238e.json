@@ -7,143 +7,54 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "32 + 13: 2 + 3 = 5 ones"
+      "produces": "32 L + 13 L = 45 L",
+      "answers": "q226afab773"
     },
     {
       "id": "s2",
       "works_on": [
         "given:xs"
       ],
-      "produces": "32 + 13: 3 + 1 = 4 tens"
+      "produces": "600 mL − 585 mL = 15 mL: 585 mL + 15 mL = 600 mL",
+      "answers": "q09b83c9aab"
     },
     {
       "id": "s3",
       "works_on": [
-        "s2",
-        "s1"
+        "given:xs",
+        "s2"
       ],
-      "produces": "4 tens 5 ones = 45: 32 L + 13 L = 45 L"
+      "produces": "420 mL − 15 mL = 405 mL: 420 mL = 405 mL + 15 mL",
+      "answers": "q05a340fd0a"
     },
     {
       "id": "s4",
       "works_on": [
-        "given:xs"
+        "s3",
+        "s2"
       ],
-      "produces": "600 − 585: 6 hundreds 0 tens 0 ones renamed as 5 hundreds 9 tens 10 ones"
+      "produces": "405 mL + 600 mL = 1,005 mL: 420 mL + 585 mL = 1,005 mL",
+      "answers": "q138dfb551a"
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "600 − 585: 10 − 5 = 5 ones"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "600 − 585: 9 − 8 = 1 ten"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "600 − 585: 5 − 5 = 0 hundreds"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "s6",
-        "s5"
-      ],
-      "produces": "0 hundreds 1 ten 5 ones = 15: 585 mL + 15 mL = 600 mL"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "given:xs",
-        "s8"
-      ],
-      "produces": "420 − 15: 2 tens 0 ones renamed as 1 ten 10 ones"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s9"
-      ],
-      "produces": "420 − 15: 10 − 5 = 5 ones"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s9"
-      ],
-      "produces": "420 − 15: 1 − 1 = 0 tens"
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "s11",
-        "s10",
-        "given:xs",
-        "s8"
-      ],
-      "produces": "4 hundreds 0 tens 5 ones = 405: 420 mL = 405 mL + 15 mL"
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "s12",
-        "s8"
-      ],
-      "produces": "405 + 600: 4 + 6 = 10 hundreds"
-    },
-    {
-      "id": "s14",
-      "works_on": [
-        "s13"
-      ],
-      "produces": "405 + 600: 10 hundreds = 1 thousand 0 hundreds"
-    },
-    {
-      "id": "s15",
-      "works_on": [
-        "s14",
-        "s12",
-        "s8"
-      ],
-      "produces": "1 thousand 0 hundreds 0 tens 5 ones = 1,005: 420 mL + 585 mL = 405 mL + 600 mL = 1,005 mL"
-    },
-    {
-      "id": "s16",
-      "works_on": [
-        "s15"
-      ],
       "produces": "1,005 mL = 1 L 5 mL",
       "answers": "qec2166636c"
     },
     {
-      "id": "s17",
+      "id": "s6",
       "works_on": [
-        "s3",
-        "s16"
+        "s1",
+        "s5"
       ],
-      "produces": "45 + 1: 5 + 1 = 6 ones"
-    },
-    {
-      "id": "s18",
-      "works_on": [
-        "s17",
-        "s3",
-        "s16"
-      ],
-      "produces": "4 tens 6 ones = 46: 45 L + 1 L + 5 mL = 46 L 5 mL"
+      "produces": "45 L + 1 L 5 mL = 46 L 5 mL",
+      "answers": "q226afab773"
     }
   ],
   "answer": [
-    "s18"
+    "s6"
   ]
 }

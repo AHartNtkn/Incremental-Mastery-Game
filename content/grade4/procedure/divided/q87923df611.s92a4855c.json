@@ -7,14 +7,17 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "16 − 13: 6 − 3 = 3 ones"
+      "produces": "16 oz − 13 oz = 3 oz: 9 lb 13 oz + 3 oz = 9 lb 16 oz = 10 lb, so 9 lb 13 oz = 10 lb − 3 oz",
+      "answers": "qd78f219998"
     },
     {
       "id": "s2",
       "works_on": [
-        "given:xs"
+        "given:xs",
+        "s1"
       ],
-      "produces": "16 − 13: 1 − 1 = 0 tens"
+      "produces": "24 lb 8 oz + 10 lb = 34 lb 8 oz",
+      "answers": "q226afab773"
     },
     {
       "id": "s3",
@@ -22,35 +25,10 @@
         "s2",
         "s1"
       ],
-      "produces": "0 tens 3 ones = 3: 9 lb 13 oz + 3 oz = 9 lb 16 oz = 10 lb, so 9 lb 13 oz = 10 lb − 3 oz"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:xs",
-        "s3"
-      ],
-      "produces": "24 + 10: 2 + 1 = 3 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "given:xs",
-        "s3"
-      ],
-      "produces": "3 tens 4 ones = 34: 24 lb 8 oz + 10 lb = 34 lb 8 oz"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s3"
-      ],
       "produces": "8 oz − 3 oz = 5 oz: 34 lb 8 oz − 3 oz = 34 lb 5 oz"
     }
   ],
   "answer": [
-    "s6"
+    "s3"
   ]
 }
