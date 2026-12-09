@@ -4,7 +4,7 @@ pass").
 WRONG[skill id] lists the wrong ways of doing that skill that the research on children's arithmetic
 documents, each with its source. A wrong method is a function from a problem's givens (a dict, keyed and
 written as skills.json's `givens` says) to the answer it gives, or None where it gives none. Each skill's
-entries are written with its problems, by the job that writes them (procedure/tasks.md job 5). tools/problems.py refuses any
+entries are written by the job that finds its wrong methods (procedure/tasks.md job 6). tools/problems.py refuses any
 problem of the skill on which a listed wrong method reaches a passing answer.
 
 What is listed, and why (our rule):

@@ -177,7 +177,7 @@ Not built yet.
 
 A skill's problems are the finite set the game poses for it, each looked at
 before release: `procedure/problems/<node>.json`, written by a
-problem-writing thread (procedure/tasks.md rows 6–7): a family's figure in
+problem-writing thread (procedure/tasks.md job 5): a family's figure in
 its declared parameters, or one step posed alone, taken from a figure of any
 family, each with why it is in the set. `procedure/tools/problems.py` (the
 problems stage; P.md "A skill's problems") writes their worked solutions by
