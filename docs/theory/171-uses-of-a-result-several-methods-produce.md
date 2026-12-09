@@ -1,6 +1,6 @@
 # 171. What a skill needs when it uses a result several methods produce
 
-**Status:** answered (Claude, 2026-12-09). It needs a sentence added to P step 4 before `procedure/dag.py` may use it.
+**Status:** applied (Claude, 2026-12-09). Its sentence is in P step 4 (accepted 2026-12-09), built in `procedure/dag.py` (`method_of`).
 
 **The question.** P step 3 makes each method of a question its own skill. P step 4 says "Skill A comes before skill B when the solutions of B's problems, starting from what they give, use A." In grade 4, rect_area_lw has two kinds of problems. One problem's only solution multiplies 11 × 12 by partial products (product_partial), and others use the standard algorithm (product). Since a skill's problems must include every case, step 4 read literally puts both methods before rect_area_lw. What must actually come before B when B's solutions use a result that several methods produce?
 
