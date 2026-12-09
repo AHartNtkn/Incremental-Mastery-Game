@@ -34,8 +34,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "sub_fractions:[x.n, y.n],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -54,6 +58,7 @@
      ],
      "aux": [
       {
+       "key": "sub_fractions:x.n,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -71,7 +76,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -93,7 +99,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -120,7 +127,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -139,7 +147,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "aux": [
       {
@@ -173,7 +182,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -194,7 +204,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -212,8 +223,12 @@
      "reason": "11 parts of size 1/8 is 11/8",
      "aux": [
       {
+       "key": "sub_fractions:d,sub_any(t, x.n, y.n, 'the parts', 'the parts taken away')",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     }
@@ -221,24 +236,32 @@
    "calls": [
     {
      "id": 0,
-     "name": "sub_any",
+     "name": "sub_fractions",
      "parent": null,
      "params": [
-      "given:x#0",
-      "given:y#0"
+      "given:x",
+      "given:y"
      ],
      "values": [
-      13,
-      2
+      [
+       13,
+       8
+      ],
+      [
+       2,
+       8
+      ]
      ],
      "out": [
-      11
-     ],
-     "base": "add_sub_within_1000"
+      [
+       11,
+       8
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "column_sub",
+     "name": "sub_any",
      "parent": 0,
      "params": [
       "given:x#0",
@@ -255,8 +278,25 @@
     },
     {
      "id": 2,
-     "name": "sub_digits",
+     "name": "column_sub",
      "parent": 1,
+     "params": [
+      "given:x#0",
+      "given:y#0"
+     ],
+     "values": [
+      13,
+      2
+     ],
+     "out": [
+      11
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 2,
      "params": [
       "step:s2#0",
       "step:s3#0"

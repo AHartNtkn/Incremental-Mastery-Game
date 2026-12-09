@@ -41,10 +41,12 @@
      "result": 2,
      "reason": "2 × 1 is 2",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -72,8 +74,12 @@
      "reason": "2 parts of size 1/2 is 2/2",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -87,10 +93,12 @@
      "result": 2,
      "reason": "2 × 1 is 2",
      "in": [
-      1
+      2,
+      3
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -118,8 +126,12 @@
      "reason": "2 parts of size 1/4 is 2/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      2
      ],
      "base": "fraction_from_parts"
     },
@@ -133,10 +145,12 @@
      "result": 2,
      "reason": "2 × 1 is 2",
      "in": [
-      2
+      4,
+      5
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -164,8 +178,12 @@
      "reason": "2 parts of size 1/8 is 2/8",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      4
      ],
      "base": "fraction_from_parts"
     },
@@ -179,10 +197,12 @@
      "result": 4,
      "reason": "8 ÷ 2: 2 × 4 = 8",
      "in": [
-      3
+      6,
+      7
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -206,10 +226,12 @@
      "result": 8,
      "reason": "multiply the numerator by the scale: 2 × 4",
      "in": [
-      4
+      6,
+      8
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -233,10 +255,12 @@
      "result": 2,
      "reason": "8 ÷ 4: 4 × 2 = 8",
      "in": [
-      5
+      6,
+      9
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -260,10 +284,12 @@
      "result": 4,
      "reason": "multiply the numerator by the scale: 2 × 2",
      "in": [
-      6
+      6,
+      10
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -295,8 +321,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -312,7 +342,8 @@
       "step:s11"
      ],
      "in": [
-      7
+      6,
+      11
      ],
      "base": "add_sub_within_1000"
     },
@@ -332,7 +363,8 @@
       }
      ],
      "in": [
-      7
+      6,
+      11
      ],
      "base": "add_sub_within_1000"
     },
@@ -350,8 +382,12 @@
      "reason": "14 parts of size 1/8 is 14/8",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      6
      ],
      "base": "fraction_from_parts"
     }
@@ -359,8 +395,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#0#1"
+     ],
+     "values": [
+      2,
+      [
+       1,
+       2
+      ]
+     ],
+     "out": [
+      [
+       2,
+       2
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:xs#0#0",
       "given:xs#0#1#0"
@@ -375,9 +433,31 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
-     "name": "multiply",
+     "id": 2,
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:xs#1#0",
+      "given:xs#1#1"
+     ],
+     "values": [
+      2,
+      [
+       1,
+       4
+      ]
+     ],
+     "out": [
+      [
+       2,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 2,
      "params": [
       "given:xs#1#0",
       "given:xs#1#1#0"
@@ -392,9 +472,31 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
-     "name": "multiply",
+     "id": 4,
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:xs#2#0",
+      "given:xs#2#1"
+     ],
+     "values": [
+      2,
+      [
+       1,
+       8
+      ]
+     ],
+     "out": [
+      [
+       2,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 5,
+     "name": "multiply",
+     "parent": 4,
      "params": [
       "given:xs#2#0",
       "given:xs#2#1#0"
@@ -409,9 +511,39 @@
      "base": "one_digit_product"
     },
     {
-     "id": 3,
-     "name": "quotient",
+     "id": 6,
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "step:s2",
+      "step:s4",
+      "step:s6"
+     ],
+     "values": [
+      [
+       2,
+       2
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       2,
+       8
+      ]
+     ],
+     "out": [
+      [
+       14,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 7,
+     "name": "quotient",
+     "parent": 6,
      "params": [
       "step:s6#1",
       "step:s2#1"
@@ -426,9 +558,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 4,
+     "id": 8,
      "name": "multiply",
-     "parent": null,
+     "parent": 6,
      "params": [
       "step:s2#0",
       "step:s7"
@@ -443,9 +575,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 5,
+     "id": 9,
      "name": "quotient",
-     "parent": null,
+     "parent": 6,
      "params": [
       "step:s6#1",
       "step:s4#1"
@@ -460,9 +592,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 6,
+     "id": 10,
      "name": "multiply",
-     "parent": null,
+     "parent": 6,
      "params": [
       "step:s4#0",
       "step:s9"
@@ -477,9 +609,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 7,
+     "id": 11,
      "name": "add_many",
-     "parent": null,
+     "parent": 6,
      "params": [
       "step:s8",
       "step:s10",

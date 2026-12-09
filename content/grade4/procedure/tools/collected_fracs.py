@@ -1,6 +1,6 @@
 """Worked solutions of grade 4's collected fraction and decimal forms not covered in collected.py."""
 from catalog import items
-from teacher import (Ref, ans, multiply, quotient, add_many, add_any, sub_any, compare, factor_pairs, frac_compare,
+from teacher import (Ref, taught, ans, multiply, quotient, add_many, add_any, sub_any, compare, factor_pairs, frac_compare,
                      of_parts, to_improper, make_wholes, mixed_answer, read_dec, insert_all, common_scale, divides)
 from collected import (none_kept, form, amount, amounts, frac, fracs, Amt, as_parts, same_size, add_amounts, sub_amounts, times_amount,
                        parse_expr, evaluate, compare_amounts, least, fsay, OPS)
@@ -197,6 +197,7 @@ def _equiv_pair_among(t):
     raise ValueError("no two equal")
 
 
+@taught
 def dec_same(t, a, b):
     """Whether two decimals (or whole numbers) are equal: each written with the same number of places, then read."""
     k = max(len(a.value.partition(".")[2]), len(b.value.partition(".")[2]))

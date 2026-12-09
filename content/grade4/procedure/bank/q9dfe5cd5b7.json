@@ -34,10 +34,12 @@
      "result": 8,
      "reason": "multiply the number of groups by the parts in each: 2 × 4",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -65,8 +67,12 @@
      "reason": "8 parts of size 1/8 is 8/8",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -80,10 +86,12 @@
      "result": 8,
      "reason": "8 × 1 is 8",
      "in": [
-      1
+      2,
+      3
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -111,8 +119,12 @@
      "reason": "8 parts of size 1/8 is 8/8",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      2
      ],
      "base": "fraction_from_parts"
     },
@@ -139,8 +151,8 @@
       }
      ],
      "in": [
-      2,
-      3
+      4,
+      5
      ],
      "base": "compare_same_part"
     },
@@ -157,8 +169,8 @@
       "step:s5"
      ],
      "in": [
-      2,
-      4
+      4,
+      6
      ],
      "aux": [
       {
@@ -193,7 +205,7 @@
       }
      ],
      "in": [
-      2
+      4
      ],
      "base": "compare_same_part"
     }
@@ -201,8 +213,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:a#1",
+      "given:a#2"
+     ],
+     "values": [
+      2,
+      [
+       4,
+       8
+      ]
+     ],
+     "out": [
+      [
+       8,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:a#1",
       "given:a#2#0"
@@ -217,9 +251,31 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
-     "name": "multiply",
+     "id": 2,
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:b#1",
+      "given:b#2"
+     ],
+     "values": [
+      8,
+      [
+       1,
+       8
+      ]
+     ],
+     "out": [
+      [
+       8,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 2,
      "params": [
       "given:b#1",
       "given:b#2#0"
@@ -234,7 +290,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
+     "id": 4,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -255,9 +311,9 @@
      "base": "compare_same_part"
     },
     {
-     "id": 3,
+     "id": 5,
      "name": "common_scale",
-     "parent": 2,
+     "parent": 4,
      "params": [
       "step:s2#0",
       "step:s2#1",
@@ -277,9 +333,9 @@
      ]
     },
     {
-     "id": 4,
+     "id": 6,
      "name": "compare",
-     "parent": 2,
+     "parent": 4,
      "params": [
       "step:s2#0",
       "step:s4#0"
@@ -308,10 +364,12 @@
      "result": 8,
      "reason": "multiply the number of groups by the parts in each: 2 × 4",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -339,8 +397,12 @@
      "reason": "8 parts of size 1/8 is 8/8",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -354,10 +416,12 @@
      "result": 8,
      "reason": "8 × 1 is 8",
      "in": [
-      1
+      2,
+      3
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -385,8 +449,12 @@
      "reason": "8 parts of size 1/8 is 8/8",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      2
      ],
      "base": "fraction_from_parts"
     },
@@ -400,9 +468,9 @@
      "result": "=",
      "reason": "the first fraction against one whole: 8 parts against the 8 parts of the whole, so it is exactly 1",
      "in": [
-      2,
-      3,
-      4
+      4,
+      5,
+      6
      ],
      "base": "compare_same_part"
     },
@@ -416,9 +484,9 @@
      "result": "=",
      "reason": "the second fraction against one whole: 8 parts against the 8 parts of the whole, so it is exactly 1",
      "in": [
-      2,
-      5,
-      6
+      4,
+      7,
+      8
      ],
      "base": "compare_same_part"
     },
@@ -438,7 +506,7 @@
       }
      ],
      "in": [
-      2
+      4
      ],
      "base": "compare_same_part"
     }
@@ -446,8 +514,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:a#1",
+      "given:a#2"
+     ],
+     "values": [
+      2,
+      [
+       4,
+       8
+      ]
+     ],
+     "out": [
+      [
+       8,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:a#1",
       "given:a#2#0"
@@ -462,9 +552,31 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
-     "name": "multiply",
+     "id": 2,
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:b#1",
+      "given:b#2"
+     ],
+     "values": [
+      8,
+      [
+       1,
+       8
+      ]
+     ],
+     "out": [
+      [
+       8,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 2,
      "params": [
       "given:b#1",
       "given:b#2#0"
@@ -479,7 +591,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
+     "id": 4,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -494,50 +606,21 @@
       8,
       8
      ],
+     "method": [
+      "compare each with one whole"
+     ],
      "out": [
       "="
      ],
      "base": "compare_same_part"
     },
     {
-     "id": 3,
-     "name": "against_one",
-     "parent": 2,
-     "params": [
-      "step:s2#0",
-      "step:s2#1"
-     ],
-     "values": [
-      8,
-      8
-     ],
-     "out": [
-      "="
-     ]
-    },
-    {
-     "id": 4,
-     "name": "compare",
-     "parent": 3,
-     "params": [
-      "step:s2#0",
-      "step:s2#1"
-     ],
-     "values": [
-      8,
-      8
-     ],
-     "out": [
-      "="
-     ]
-    },
-    {
      "id": 5,
      "name": "against_one",
-     "parent": 2,
+     "parent": 4,
      "params": [
-      "step:s4#0",
-      "step:s4#1"
+      "step:s2#0",
+      "step:s2#1"
      ],
      "values": [
       8,
@@ -551,6 +634,38 @@
      "id": 6,
      "name": "compare",
      "parent": 5,
+     "params": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 7,
+     "name": "against_one",
+     "parent": 4,
+     "params": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "values": [
+      8,
+      8
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 8,
+     "name": "compare",
+     "parent": 7,
      "params": [
       "step:s4#0",
       "step:s4#1"

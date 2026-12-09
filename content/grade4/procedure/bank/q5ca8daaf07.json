@@ -28,8 +28,12 @@
      "reason": "2 tenths is 20 hundredths",
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "pv.tenths_as_hundredths"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -50,8 +54,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -68,7 +76,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -86,16 +95,45 @@
      "reason": "25 parts of size 1/100 is 25/100",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "given:xs#0",
+      "given:xs#1"
+     ],
+     "values": [
+      [
+       2,
+       10
+      ],
+      [
+       5,
+       100
+      ]
+     ],
+     "out": [
+      [
+       25,
+       100
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": 0,
      "params": [
       "step:s1",
       "given:xs#1#0"
@@ -110,9 +148,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "add_any",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "step:s1",
       "given:xs#1#0"

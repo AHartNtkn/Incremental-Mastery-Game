@@ -23,8 +23,12 @@
      "reason": "0.05: 5 hundredths",
      "aux": [
       {
+       "key": "dec_rel:a,b",
        "op": "dec.read"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -40,8 +44,12 @@
      "reason": "0.5: 5 tenths",
      "aux": [
       {
+       "key": "dec_rel:a,b",
        "op": "dec.read"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -62,8 +70,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "dec_rel:a,b",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -79,10 +91,12 @@
       "step:s3"
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "dec_rel:a,b",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -105,10 +119,12 @@
      "result": 50,
      "reason": "5 × 10: each digit moves 1 place up",
      "in": [
-      1
+      0,
+      2
      ],
      "aux": [
       {
+       "key": "dec_rel:a,b",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -133,11 +149,13 @@
      ],
      "reason": "write one number, 5, in the place-value chart, one digit per place",
      "in": [
-      2,
-      3
+      0,
+      3,
+      4
      ],
      "aux": [
       {
+       "key": "dec_rel:D,an,bn",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -160,8 +178,9 @@
      "result": 1,
      "reason": "count the places of one number: 1",
      "in": [
-      2,
-      3
+      0,
+      3,
+      4
      ],
      "base": "place_value_within_1000"
     },
@@ -177,8 +196,9 @@
      ],
      "reason": "write the other number, 50, in the place-value chart, one digit per place",
      "in": [
-      2,
-      3
+      0,
+      3,
+      4
      ],
      "base": "place_value_within_1000"
     },
@@ -191,8 +211,9 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "in": [
-      2,
-      3
+      0,
+      3,
+      4
      ],
      "base": "place_value_within_1000"
     },
@@ -212,8 +233,9 @@
       }
      ],
      "in": [
-      2,
-      3
+      0,
+      3,
+      4
      ],
      "base": "compare_within_1000"
     },
@@ -232,8 +254,9 @@
      ],
      "feature": "one number has more places",
      "in": [
-      2,
-      3
+      0,
+      3,
+      4
      ]
     },
     {
@@ -251,8 +274,12 @@
      ],
      "aux": [
       {
+       "key": "dec_rel:D,an,bn",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -268,8 +295,24 @@
    "calls": [
     {
      "id": 0,
-     "name": "quotient",
+     "name": "dec_rel",
      "parent": null,
+     "params": [
+      "given:x",
+      "given:y"
+     ],
+     "values": [
+      "0.05",
+      "0.5"
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": 0,
      "params": [
       "step:s1#1",
       "step:s2#1"
@@ -283,9 +326,9 @@
      ]
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "multiply",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s2#0",
       "step:s5"
@@ -300,9 +343,9 @@
      "base": "properties_within_100"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "compare",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s1#0",
       "step:s6"
@@ -316,9 +359,9 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "compare_big",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s1#0",
       "step:s6"
@@ -350,8 +393,12 @@
      "reason": "0.05: 5 hundredths",
      "aux": [
       {
+       "key": "dec_rel:a,b",
        "op": "dec.read"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -367,8 +414,12 @@
      "reason": "0.5: 5 tenths",
      "aux": [
       {
+       "key": "dec_rel:a,b",
        "op": "dec.read"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -389,8 +440,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "dec_rel:a,b",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -406,8 +461,12 @@
      ],
      "aux": [
       {
+       "key": "dec_rel:a,b",
        "op": "pv.tenths_as_hundredths"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -422,10 +481,12 @@
      "reason": "write one number, 5, in the place-value chart, one digit per place",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "aux": [
       {
+       "key": "dec_rel:D,an,bn",
        "op": "cmp.digits",
        "call": {
         "inputs": [
@@ -449,7 +510,8 @@
      "reason": "count the places of one number: 1",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "place_value_within_1000"
     },
@@ -466,7 +528,8 @@
      "reason": "write the other number, 50, in the place-value chart, one digit per place",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "place_value_within_1000"
     },
@@ -480,7 +543,8 @@
      "reason": "count the places of the other number: 2",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "place_value_within_1000"
     },
@@ -501,7 +565,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "compare_within_1000"
     },
@@ -521,7 +586,8 @@
      "feature": "one number has more places",
      "in": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -539,8 +605,12 @@
      ],
      "aux": [
       {
+       "key": "dec_rel:D,an,bn",
        "op": "frac.cmp_like"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -556,8 +626,27 @@
    "calls": [
     {
      "id": 0,
-     "name": "compare",
+     "name": "dec_rel",
      "parent": null,
+     "params": [
+      "given:x",
+      "given:y"
+     ],
+     "values": [
+      "0.05",
+      "0.5"
+     ],
+     "method": [
+      "each tenth is ten hundredths"
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 1,
+     "name": "compare",
+     "parent": 0,
      "params": [
       "step:s1#0",
       "step:s5"
@@ -571,9 +660,9 @@
      ]
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "compare_big",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "step:s1#0",
       "step:s5"

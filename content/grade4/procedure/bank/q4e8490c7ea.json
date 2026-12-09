@@ -196,8 +196,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -213,7 +217,8 @@
       "step:s13"
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "add_sub_within_1000"
     },
@@ -233,7 +238,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "add_sub_within_1000"
     },
@@ -253,7 +259,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "add_sub_within_1000"
     },
@@ -271,8 +278,12 @@
      "reason": "27 parts of size 1/8 is 27/8",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     }
@@ -280,8 +291,43 @@
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "step:s3",
+      "step:s6",
+      "step:s9",
+      "step:s12"
+     ],
+     "values": [
+      [
+       8,
+       8
+      ],
+      [
+       8,
+       8
+      ],
+      [
+       8,
+       8
+      ],
+      [
+       3,
+       8
+      ]
+     ],
+     "out": [
+      [
+       27,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": 0,
      "params": [
       "step:s3#0",
       "step:s6#0",

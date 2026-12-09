@@ -193,6 +193,7 @@ class Trace:
         self.calls = []    # the operation calls open (`helper`): the run whose text made each, and its where-step
         self.nest = []     # every method or operation call made, in order: {id, name, parent, params} (P step 2:
         self.open = []     # a step that uses another skill as a whole has that skill's solution beneath it)
+        self.top_method = []   # the methods taken outside every call (see pick)
 
     def enter(self, name, args):
         """Open a call of a taught method or an operation: the steps written until it closes are its solution."""
@@ -227,6 +228,11 @@ class Trace:
         key = f"{key}#{sum(1 for k, *_ in self.taken if k.partition('#')[0] == key)}"
         o = self.forced.get(key, options[0])
         self.taken.append((key, o, list(options), label))
+        if o != options[0]:
+            # the method taken, kept with the call that takes it (the first option is each choice's usual method,
+            # taken also where no other applies, so it is left unsaid): the skill a call is a solution of is
+            # one method, known here and never inferred (P: each method is a separate skill)
+            (self.nest[self.open[-1]].setdefault("method", []) if self.open else self.top_method).append(o)
         return o
 
     def g(self, name):

@@ -47,7 +47,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -62,7 +63,8 @@
      "reason": "add the parts in the wholes and the extra parts: 4 + 2",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "aux": [
       {
@@ -90,10 +92,12 @@
      "result": 12,
      "reason": "multiply the number of groups by the parts in each: 2 × 6",
      "in": [
-      2
+      0,
+      3
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -121,8 +125,12 @@
      "reason": "12 parts of size 1/4 is 12/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -144,8 +152,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -161,8 +173,9 @@
       "step:s5"
      ],
      "in": [
-      3,
-      4
+      4,
+      5,
+      6
      ],
      "base": "add_sub_within_1000"
     },
@@ -182,7 +195,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      6
+      4,
+      8
      ]
     },
     {
@@ -198,8 +212,9 @@
       "step:s7"
      ],
      "in": [
-      6,
-      7
+      4,
+      8,
+      9
      ]
     },
     {
@@ -212,9 +227,10 @@
      "result": 12,
      "reason": "3 groups of 4 use up 12",
      "in": [
-      6,
-      7,
-      8
+      4,
+      8,
+      9,
+      10
      ],
      "aux": [
       {
@@ -262,10 +278,11 @@
       }
      ],
      "in": [
-      6,
-      7,
+      4,
+      8,
       9,
-      10
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -287,10 +304,11 @@
       }
      ],
      "in": [
-      6,
-      7,
+      4,
+      8,
       9,
-      10
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -316,10 +334,11 @@
       }
      ],
      "in": [
-      6,
-      7,
+      4,
+      8,
       9,
-      10
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -336,11 +355,12 @@
       "step:s12"
      ],
      "in": [
-      6,
-      7,
+      4,
+      8,
       9,
-      10,
-      11
+      11,
+      12,
+      13
      ],
      "aux": [
       {
@@ -380,10 +400,11 @@
       }
      ],
      "in": [
-      6,
-      7,
+      4,
+      8,
       9,
-      10
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -400,11 +421,12 @@
       "step:s14"
      ],
      "in": [
-      6,
-      7,
+      4,
+      8,
       9,
-      10,
-      12
+      11,
+      12,
+      14
      ],
      "aux": [
       {
@@ -432,10 +454,12 @@
      "result": 5,
      "reason": "add the wholes the parts make and the wholes: 3 + 2",
      "in": [
-      13
+      4,
+      15
      ],
      "aux": [
       {
+       "key": "add_fractions:q,w",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -463,8 +487,12 @@
      "reason": "3 parts of size 1/4 are 3/4",
      "aux": [
       {
+       "key": "add_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      4
      ],
      "base": "fraction_from_parts"
     },
@@ -483,16 +511,43 @@
      "reason": "5 and 3/4: 5 3/4",
      "aux": [
       {
+       "key": "add_fractions:d,n,w",
        "op": "mix.write"
       }
+     ],
+     "in": [
+      4
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "to_improper",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:plot#1#1",
+      "given:plot#1#0"
+     ],
+     "values": [
+      2,
+      [
+       1,
+       2,
+       4
+      ]
+     ],
+     "out": [
+      [
+       12,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "to_improper",
+     "parent": 0,
      "params": [
       "given:plot#1#0#0",
       "given:plot#1#0#1",
@@ -509,9 +564,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "add_any",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "step:s1#0",
       "given:plot#1#0#1"
@@ -526,9 +581,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "multiply",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:plot#1#1",
       "step:s2"
@@ -543,43 +598,71 @@
      "base": "one_digit_product"
     },
     {
-     "id": 3,
-     "name": "add_many",
+     "id": 4,
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:plot#0#0#0",
-      "step:s4#0"
+      "given:plot#0#0",
+      "step:s4",
+      "given:plot#2#0"
      ],
      "values": [
-      3,
-      12
+      [
+       3,
+       4
+      ],
+      [
+       12,
+       4
+      ],
+      2
      ],
      "out": [
-      15
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": 4,
-     "name": "add_any",
-     "parent": 3,
-     "params": [
-      "given:plot#0#0#0",
-      "step:s4#0"
-     ],
-     "values": [
-      3,
-      12
-     ],
-     "out": [
-      15
-     ],
-     "base": "add_sub_within_1000"
+      [
+       5,
+       3,
+       4
+      ]
+     ]
     },
     {
      "id": 5,
      "name": "add_many",
-     "parent": null,
+     "parent": 4,
+     "params": [
+      "given:plot#0#0#0",
+      "step:s4#0"
+     ],
+     "values": [
+      3,
+      12
+     ],
+     "out": [
+      15
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "add_any",
+     "parent": 5,
+     "params": [
+      "given:plot#0#0#0",
+      "step:s4#0"
+     ],
+     "values": [
+      3,
+      12
+     ],
+     "out": [
+      15
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "add_many",
+     "parent": 4,
      "params": [
       "given:plot#2#0"
      ],
@@ -592,43 +675,43 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 6,
-     "name": "make_wholes",
-     "parent": null,
-     "params": [
-      "step:s7",
-      "given:plot#0#0#1"
-     ],
-     "values": [
-      15,
-      4
-     ],
-     "out": [
-      3,
-      3
-     ]
-    },
-    {
-     "id": 7,
-     "name": "divide",
-     "parent": 6,
-     "params": [
-      "step:s7",
-      "given:plot#0#0#1"
-     ],
-     "values": [
-      15,
-      4
-     ],
-     "out": [
-      3,
-      3
-     ]
-    },
-    {
      "id": 8,
+     "name": "make_wholes",
+     "parent": 4,
+     "params": [
+      "step:s7",
+      "given:plot#0#0#1"
+     ],
+     "values": [
+      15,
+      4
+     ],
+     "out": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": 9,
+     "name": "divide",
+     "parent": 8,
+     "params": [
+      "step:s7",
+      "given:plot#0#0#1"
+     ],
+     "values": [
+      15,
+      4
+     ],
+     "out": [
+      3,
+      3
+     ]
+    },
+    {
+     "id": 10,
      "name": "fact_or_one",
-     "parent": 7,
+     "parent": 9,
      "params": [
       "step:s9",
       "given:plot#0#0#1"
@@ -643,25 +726,8 @@
      "base": "one_digit_product"
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "sub_any",
-     "parent": 7,
-     "params": [
-      "step:s7",
-      "step:s10"
-     ],
-     "values": [
-      15,
-      12
-     ],
-     "out": [
-      3
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": 10,
-     "name": "column_sub",
      "parent": 9,
      "params": [
       "step:s7",
@@ -677,9 +743,26 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 11,
+     "id": 12,
+     "name": "column_sub",
+     "parent": 11,
+     "params": [
+      "step:s7",
+      "step:s10"
+     ],
+     "values": [
+      15,
+      12
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 13,
      "name": "sub_digits",
-     "parent": 10,
+     "parent": 12,
      "params": [
       "step:s11#0",
       "step:s12#0"
@@ -694,9 +777,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 12,
+     "id": 14,
      "name": "sub_digits",
-     "parent": 10,
+     "parent": 12,
      "params": [
       "step:s11#1",
       "step:s12#1"
@@ -711,9 +794,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 13,
+     "id": 15,
      "name": "add_any",
-     "parent": null,
+     "parent": 4,
      "params": [
       "given:plot#2#0",
       "step:s9"
@@ -751,7 +834,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -766,7 +850,8 @@
      "reason": "add the parts in the wholes and the extra parts: 4 + 2",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "aux": [
       {
@@ -794,10 +879,12 @@
      "result": 12,
      "reason": "multiply the number of groups by the parts in each: 2 × 6",
      "in": [
-      2
+      0,
+      3
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -825,8 +912,12 @@
      "reason": "12 parts of size 1/4 is 12/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -848,8 +939,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -868,8 +963,12 @@
      ],
      "aux": [
       {
+       "key": "add_fractions:d",
        "op": "frac.whole_as"
       }
+     ],
+     "in": [
+      4
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -883,10 +982,12 @@
      "result": 8,
      "reason": "multiply the wholes by the parts in one whole: 2 × 4",
      "in": [
-      3
+      4,
+      5
      ],
      "aux": [
       {
+       "key": "add_fractions:d",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -912,7 +1013,8 @@
      "reason": "write one of the parts, 3, in the place-value chart, one digit per place",
      "in": [
       4,
-      5
+      6,
+      7
      ],
      "base": "add_sub_within_1000"
     },
@@ -929,7 +1031,8 @@
      "reason": "write one of the parts, 12, in the place-value chart, one digit per place",
      "in": [
       4,
-      5
+      6,
+      7
      ],
      "base": "add_sub_within_1000"
     },
@@ -945,7 +1048,8 @@
      "reason": "write one of the parts, 8, in the place-value chart, one digit per place",
      "in": [
       4,
-      5
+      6,
+      7
      ],
      "base": "add_sub_within_1000"
     },
@@ -966,7 +1070,8 @@
      ],
      "in": [
       4,
-      5
+      6,
+      7
      ],
      "base": "add_sub_within_1000"
     },
@@ -987,7 +1092,8 @@
      ],
      "in": [
       4,
-      5
+      6,
+      7
      ],
      "base": "add_sub_within_1000"
     },
@@ -1004,7 +1110,8 @@
      "reason": "13 is 10 or more: keep the 3 in the ones and carry 1 to the tens",
      "in": [
       4,
-      5
+      6,
+      7
      ],
      "base": "add_sub_within_1000"
     },
@@ -1025,7 +1132,8 @@
      ],
      "in": [
       4,
-      5
+      6,
+      7
      ],
      "base": "add_sub_within_1000"
     },
@@ -1045,7 +1153,8 @@
      "feature": "the sum in this column is 10 or more",
      "in": [
       4,
-      5
+      6,
+      7
      ],
      "base": "add_sub_within_1000"
     },
@@ -1069,7 +1178,8 @@
      ],
      "in": [
       4,
-      5
+      6,
+      7
      ],
      "base": "add_sub_within_1000"
     },
@@ -1089,7 +1199,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      6
+      4,
+      8
      ]
     },
     {
@@ -1105,8 +1216,9 @@
       "step:s17"
      ],
      "in": [
-      6,
-      7
+      4,
+      8,
+      9
      ]
     },
     {
@@ -1119,9 +1231,10 @@
      "result": 20,
      "reason": "5 groups of 4 use up 20",
      "in": [
-      6,
-      7,
-      8
+      4,
+      8,
+      9,
+      10
      ],
      "aux": [
       {
@@ -1151,10 +1264,11 @@
      ],
      "reason": "write what is used, 20, in the place-value chart, one digit per place",
      "in": [
-      6,
-      7,
+      4,
+      8,
       9,
-      10
+      11,
+      12
      ],
      "aux": [
       {
@@ -1188,10 +1302,11 @@
       }
      ],
      "in": [
-      6,
-      7,
+      4,
+      8,
       9,
-      10
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -1217,10 +1332,11 @@
       }
      ],
      "in": [
-      6,
-      7,
+      4,
+      8,
       9,
-      10
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -1237,11 +1353,12 @@
       "step:s22"
      ],
      "in": [
-      6,
-      7,
+      4,
+      8,
       9,
-      10,
-      11
+      11,
+      12,
+      13
      ],
      "aux": [
       {
@@ -1273,8 +1390,12 @@
      "reason": "3 parts of size 1/4 are 3/4",
      "aux": [
       {
+       "key": "add_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      4
      ],
      "base": "fraction_from_parts"
     },
@@ -1293,16 +1414,43 @@
      "reason": "5 and 3/4: 5 3/4",
      "aux": [
       {
+       "key": "add_fractions:d,n,w",
        "op": "mix.write"
       }
+     ],
+     "in": [
+      4
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "to_improper",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:plot#1#1",
+      "given:plot#1#0"
+     ],
+     "values": [
+      2,
+      [
+       1,
+       2,
+       4
+      ]
+     ],
+     "out": [
+      [
+       12,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "to_improper",
+     "parent": 0,
      "params": [
       "given:plot#1#0#0",
       "given:plot#1#0#1",
@@ -1319,9 +1467,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "add_any",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "step:s1#0",
       "given:plot#1#0#1"
@@ -1336,9 +1484,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "multiply",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:plot#1#1",
       "step:s2"
@@ -1353,9 +1501,40 @@
      "base": "one_digit_product"
     },
     {
-     "id": 3,
-     "name": "multiply",
+     "id": 4,
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "given:plot#0#0",
+      "step:s4",
+      "given:plot#2#0"
+     ],
+     "values": [
+      [
+       3,
+       4
+      ],
+      [
+       12,
+       4
+      ],
+      2
+     ],
+     "method": [
+      "turn each into parts"
+     ],
+     "out": [
+      [
+       5,
+       3,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 5,
+     "name": "multiply",
+     "parent": 4,
      "params": [
       "given:plot#2#0",
       "step:s7#0"
@@ -1370,27 +1549,8 @@
      "base": "one_digit_product"
     },
     {
-     "id": 4,
+     "id": 6,
      "name": "add_many",
-     "parent": null,
-     "params": [
-      "given:plot#0#0#0",
-      "step:s4#0",
-      "step:s8"
-     ],
-     "values": [
-      3,
-      12,
-      8
-     ],
-     "out": [
-      23
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": 5,
-     "name": "column_add_many",
      "parent": 4,
      "params": [
       "given:plot#0#0#0",
@@ -1408,43 +1568,62 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 6,
-     "name": "make_wholes",
-     "parent": null,
-     "params": [
-      "step:s17",
-      "given:plot#0#0#1"
-     ],
-     "values": [
-      23,
-      4
-     ],
-     "out": [
-      5,
-      3
-     ]
-    },
-    {
      "id": 7,
-     "name": "divide",
+     "name": "column_add_many",
      "parent": 6,
      "params": [
-      "step:s17",
-      "given:plot#0#0#1"
+      "given:plot#0#0#0",
+      "step:s4#0",
+      "step:s8"
      ],
      "values": [
-      23,
-      4
+      3,
+      12,
+      8
      ],
      "out": [
-      5,
-      3
-     ]
+      23
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 8,
+     "name": "make_wholes",
+     "parent": 4,
+     "params": [
+      "step:s17",
+      "given:plot#0#0#1"
+     ],
+     "values": [
+      23,
+      4
+     ],
+     "out": [
+      5,
+      3
+     ]
+    },
+    {
+     "id": 9,
+     "name": "divide",
+     "parent": 8,
+     "params": [
+      "step:s17",
+      "given:plot#0#0#1"
+     ],
+     "values": [
+      23,
+      4
+     ],
+     "out": [
+      5,
+      3
+     ]
+    },
+    {
+     "id": 10,
      "name": "fact_or_one",
-     "parent": 7,
+     "parent": 9,
      "params": [
       "step:s19",
       "given:plot#0#0#1"
@@ -1459,25 +1638,8 @@
      "base": "one_digit_product"
     },
     {
-     "id": 9,
+     "id": 11,
      "name": "sub_any",
-     "parent": 7,
-     "params": [
-      "step:s17",
-      "step:s20"
-     ],
-     "values": [
-      23,
-      20
-     ],
-     "out": [
-      3
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": 10,
-     "name": "column_sub",
      "parent": 9,
      "params": [
       "step:s17",
@@ -1493,9 +1655,26 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 11,
+     "id": 12,
+     "name": "column_sub",
+     "parent": 11,
+     "params": [
+      "step:s17",
+      "step:s20"
+     ],
+     "values": [
+      23,
+      20
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 13,
      "name": "sub_digits",
-     "parent": 10,
+     "parent": 12,
      "params": [
       "step:s15",
       "step:s21#1"

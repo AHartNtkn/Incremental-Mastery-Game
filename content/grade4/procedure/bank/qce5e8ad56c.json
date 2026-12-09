@@ -37,10 +37,12 @@
      "result": 6,
      "reason": "multiply the number of groups by the parts in each: 2 × 3",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -68,8 +70,12 @@
      "reason": "6 parts of size 1/4 is 6/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -83,10 +89,12 @@
      "result": 18,
      "reason": "multiply the number of groups by the parts in each: 2 × 9",
      "in": [
-      1
+      2,
+      3
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -114,8 +122,12 @@
      "reason": "18 parts of size 1/4 is 18/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      2
      ],
      "base": "fraction_from_parts"
     },
@@ -137,8 +149,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -154,8 +170,9 @@
       "step:s5"
      ],
      "in": [
-      2,
-      3
+      4,
+      5,
+      6
      ],
      "base": "add_sub_within_1000"
     },
@@ -173,8 +190,12 @@
      "reason": "24 parts of size 1/4 is 24/4",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      4
      ],
      "base": "fraction_from_parts"
     }
@@ -182,8 +203,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:expr#1#1",
+      "given:expr#1#2"
+     ],
+     "values": [
+      2,
+      [
+       3,
+       4
+      ]
+     ],
+     "out": [
+      [
+       6,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:expr#1#1",
       "given:expr#1#2#0"
@@ -198,9 +241,31 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
-     "name": "multiply",
+     "id": 2,
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:expr#2#1",
+      "given:expr#2#2"
+     ],
+     "values": [
+      2,
+      [
+       9,
+       4
+      ]
+     ],
+     "out": [
+      [
+       18,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 2,
      "params": [
       "given:expr#2#1",
       "given:expr#2#2#0"
@@ -215,9 +280,34 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
-     "name": "add_many",
+     "id": 4,
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "step:s2",
+      "step:s4"
+     ],
+     "values": [
+      [
+       6,
+       4
+      ],
+      [
+       18,
+       4
+      ]
+     ],
+     "out": [
+      [
+       24,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_many",
+     "parent": 4,
      "params": [
       "step:s2#0",
       "step:s4#0"
@@ -232,9 +322,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 3,
+     "id": 6,
      "name": "add_any",
-     "parent": 2,
+     "parent": 5,
      "params": [
       "step:s2#0",
       "step:s4#0"

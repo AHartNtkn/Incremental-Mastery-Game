@@ -26,10 +26,12 @@
      "result": 6,
      "reason": "multiply the number of groups by the parts in each: 2 × 3",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -57,8 +59,12 @@
      "reason": "6 parts of size 1/2 is 6/2",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     }
@@ -66,8 +72,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:expr#1",
+      "given:expr#2"
+     ],
+     "values": [
+      2,
+      [
+       3,
+       2
+      ]
+     ],
+     "out": [
+      [
+       6,
+       2
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:expr#1",
       "given:expr#2#0"

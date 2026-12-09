@@ -37,8 +37,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -55,7 +59,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -73,8 +78,12 @@
      "reason": "3 parts of size 1/8 is 3/8",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -88,8 +97,12 @@
      "reason": "one whole fewer: 1 − 1",
      "aux": [
       {
+       "key": "sub_fractions:w1",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -106,8 +119,12 @@
      "reason": "a whole is 8/8",
      "aux": [
       {
+       "key": "sub_fractions:d",
        "op": "frac.whole_as"
       }
+     ],
+     "in": [
+      3
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -121,10 +138,12 @@
      "result": 5,
      "reason": "take the parts taken away from the parts: 8 − 3",
      "in": [
-      2
+      3,
+      4
      ],
      "aux": [
       {
+       "key": "sub_fractions:n1,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -152,8 +171,12 @@
      "reason": "5 parts of size 1/8 are 5/8",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      3
      ],
      "base": "fraction_from_parts"
     },
@@ -180,24 +203,32 @@
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:parts#0#0",
-      "given:parts#1#0"
+      "given:parts#0",
+      "given:parts#1"
      ],
      "values": [
-      2,
-      1
+      [
+       2,
+       8
+      ],
+      [
+       1,
+       8
+      ]
      ],
      "out": [
-      3
-     ],
-     "base": "add_sub_within_1000"
+      [
+       3,
+       8
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "given:parts#0#0",
@@ -214,8 +245,47 @@
     },
     {
      "id": 2,
-     "name": "sub_any",
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "given:parts#0#0",
+      "given:parts#1#0"
+     ],
+     "values": [
+      2,
+      1
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:whole",
+      "step:s3"
+     ],
+     "values": [
+      1,
+      [
+       3,
+       8
+      ]
+     ],
+     "out": [
+      [
+       5,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 3,
      "params": [
       "step:s6#0",
       "step:s3#0"
@@ -253,8 +323,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -271,7 +345,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -289,8 +364,12 @@
      "reason": "3 parts of size 1/8 is 3/8",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -307,8 +386,12 @@
      "reason": "a whole is 8/8",
      "aux": [
       {
+       "key": "sub_fractions:d",
        "op": "frac.whole_as"
       }
+     ],
+     "in": [
+      3
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -322,10 +405,12 @@
      "result": 5,
      "reason": "take the parts taken away from the first number's parts: 8 − 3",
      "in": [
-      2
+      3,
+      4
      ],
      "aux": [
       {
+       "key": "sub_fractions:as_parts(t, x, d),as_parts(t, y, d)",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -355,7 +440,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      3
+      3,
+      5
      ]
     },
     {
@@ -375,8 +461,12 @@
      ],
      "aux": [
       {
+       "key": "sub_fractions:d,n",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      3
      ],
      "base": "fraction_from_parts"
     },
@@ -403,24 +493,32 @@
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:parts#0#0",
-      "given:parts#1#0"
+      "given:parts#0",
+      "given:parts#1"
      ],
      "values": [
-      2,
-      1
+      [
+       2,
+       8
+      ],
+      [
+       1,
+       8
+      ]
      ],
      "out": [
-      3
-     ],
-     "base": "add_sub_within_1000"
+      [
+       3,
+       8
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "given:parts#0#0",
@@ -437,8 +535,50 @@
     },
     {
      "id": 2,
-     "name": "sub_any",
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "given:parts#0#0",
+      "given:parts#1#0"
+     ],
+     "values": [
+      2,
+      1
+     ],
+     "out": [
+      3
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:whole",
+      "step:s3"
+     ],
+     "values": [
+      1,
+      [
+       3,
+       8
+      ]
+     ],
+     "method": [
+      "turn each into parts"
+     ],
+     "out": [
+      [
+       5,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 3,
      "params": [
       "step:s5#0",
       "step:s3#0"
@@ -453,9 +593,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 3,
+     "id": 5,
      "name": "make_wholes",
-     "parent": null,
+     "parent": 3,
      "params": [
       "step:s6",
       "step:s3#1"

@@ -6313,8 +6313,12 @@
      "feature": "the first number's parts are fewer than the second's",
      "aux": [
       {
+       "key": "sub_fractions:n1,y.n",
        "op": "mix.decide_no_trade"
       }
+     ],
+     "in": [
+      170
      ]
     },
     {
@@ -6330,10 +6334,12 @@
       "step:s261"
      ],
      "in": [
-      170
+      170,
+      171
      ],
      "aux": [
       {
+       "key": "sub_fractions:n1,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -6357,10 +6363,12 @@
      "result": 5,
      "reason": "take the wholes taken away from the wholes: 6 − 1",
      "in": [
-      171
+      170,
+      172
      ],
      "aux": [
       {
+       "key": "sub_fractions:w1,y.w",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -9466,8 +9474,32 @@
     },
     {
      "id": 170,
-     "name": "sub_any",
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "step:s260",
+      "step:s129"
+     ],
+     "values": [
+      [
+       6,
+       6,
+       8
+      ],
+      [
+       1,
+       6,
+       8
+      ]
+     ],
+     "out": [
+      5
+     ]
+    },
+    {
+     "id": 171,
+     "name": "sub_any",
+     "parent": 170,
      "params": [
       "step:s260#1",
       "step:s129#1"
@@ -9482,9 +9514,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 171,
+     "id": 172,
      "name": "sub_any",
-     "parent": null,
+     "parent": 170,
      "params": [
       "step:s260#0",
       "step:s129#0"
@@ -15758,7 +15790,8 @@
       }
      ],
      "in": [
-      170
+      170,
+      171
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -15773,7 +15806,8 @@
      "reason": "multiply the wholes by the parts in one whole: 6 × 8",
      "in": [
       170,
-      171
+      171,
+      172
      ],
      "aux": [
       {
@@ -15802,7 +15836,8 @@
      "reason": "add the parts in the wholes and the extra parts: 48 + 6",
      "in": [
       170,
-      172
+      171,
+      173
      ],
      "aux": [
       {
@@ -15830,8 +15865,9 @@
      "result": 14,
      "reason": "add the parts in the wholes and the extra parts: 8 + 6",
      "in": [
-      173,
-      174
+      170,
+      174,
+      175
      ],
      "aux": [
       {
@@ -15862,6 +15898,7 @@
      "reason": "write the first number's parts, 54, in the place-value chart, one digit per place",
      "aux": [
       {
+       "key": "sub_fractions:as_parts(t, x, d),as_parts(t, y, d)",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -15878,8 +15915,9 @@
       }
      ],
      "in": [
-      175,
-      176
+      170,
+      176,
+      177
      ],
      "base": "add_sub_within_1000"
     },
@@ -15901,8 +15939,9 @@
       }
      ],
      "in": [
-      175,
-      176
+      170,
+      176,
+      177
      ],
      "base": "add_sub_within_1000"
     },
@@ -15928,8 +15967,9 @@
       }
      ],
      "in": [
-      175,
-      176
+      170,
+      176,
+      177
      ],
      "base": "add_sub_within_1000"
     },
@@ -15946,9 +15986,10 @@
       "step:s267"
      ],
      "in": [
-      175,
+      170,
       176,
-      177
+      177,
+      178
      ],
      "aux": [
       {
@@ -15988,8 +16029,9 @@
       }
      ],
      "in": [
-      175,
-      176
+      170,
+      176,
+      177
      ],
      "base": "add_sub_within_1000"
     },
@@ -16006,9 +16048,10 @@
       "step:s269"
      ],
      "in": [
-      175,
+      170,
       176,
-      178
+      177,
+      179
      ],
      "aux": [
       {
@@ -16042,8 +16085,9 @@
       }
      ],
      "in": [
-      175,
-      176
+      170,
+      176,
+      177
      ],
      "base": "add_sub_within_1000"
     },
@@ -16063,7 +16107,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      179
+      170,
+      180
      ]
     },
     {
@@ -16079,8 +16124,9 @@
       "step:s272"
      ],
      "in": [
-      179,
-      180
+      170,
+      180,
+      181
      ],
      "base": "fact_quotient"
     },
@@ -16094,9 +16140,10 @@
      "result": 40,
      "reason": "5 groups of 8 use up 40",
      "in": [
-      179,
+      170,
       180,
-      181
+      181,
+      182
      ],
      "aux": [
       {
@@ -16124,9 +16171,10 @@
      "result": 0,
      "reason": "take what is used from what there is: 40 − 40: nothing is left",
      "in": [
-      179,
+      170,
       180,
-      182
+      181,
+      183
      ],
      "aux": [
       {
@@ -19250,8 +19298,35 @@
     },
     {
      "id": 170,
-     "name": "to_improper",
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "step:s260",
+      "step:s129"
+     ],
+     "values": [
+      [
+       6,
+       6,
+       8
+      ],
+      [
+       1,
+       6,
+       8
+      ]
+     ],
+     "method": [
+      "turn each into parts"
+     ],
+     "out": [
+      5
+     ]
+    },
+    {
+     "id": 171,
+     "name": "to_improper",
+     "parent": 170,
      "params": [
       "step:s260#0",
       "step:s260#1",
@@ -19268,9 +19343,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 171,
+     "id": 172,
      "name": "multiply",
-     "parent": 170,
+     "parent": 171,
      "params": [
       "step:s260#0",
       "step:s262#0"
@@ -19285,9 +19360,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 172,
+     "id": 173,
      "name": "add_any",
-     "parent": 170,
+     "parent": 171,
      "params": [
       "step:s263",
       "step:s260#1"
@@ -19302,9 +19377,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 173,
+     "id": 174,
      "name": "to_improper",
-     "parent": null,
+     "parent": 170,
      "params": [
       "step:s129#0",
       "step:s129#1",
@@ -19321,9 +19396,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 174,
+     "id": 175,
      "name": "add_any",
-     "parent": 173,
+     "parent": 174,
      "params": [
       "step:s262#0",
       "step:s129#1"
@@ -19338,26 +19413,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 175,
-     "name": "sub_any",
-     "parent": null,
-     "params": [
-      "step:s264",
-      "step:s265"
-     ],
-     "values": [
-      54,
-      14
-     ],
-     "out": [
-      40
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 176,
-     "name": "column_sub",
-     "parent": 175,
+     "name": "sub_any",
+     "parent": 170,
      "params": [
       "step:s264",
       "step:s265"
@@ -19373,8 +19431,25 @@
     },
     {
      "id": 177,
-     "name": "sub_digits",
+     "name": "column_sub",
      "parent": 176,
+     "params": [
+      "step:s264",
+      "step:s265"
+     ],
+     "values": [
+      54,
+      14
+     ],
+     "out": [
+      40
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 178,
+     "name": "sub_digits",
+     "parent": 177,
      "params": [
       "step:s266#0",
       "step:s267#0"
@@ -19389,9 +19464,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 178,
+     "id": 179,
      "name": "sub_digits",
-     "parent": 176,
+     "parent": 177,
      "params": [
       "step:s266#1",
       "step:s267#1"
@@ -19406,9 +19481,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 179,
+     "id": 180,
      "name": "make_wholes",
-     "parent": null,
+     "parent": 170,
      "params": [
       "step:s272",
       "step:s260#2"
@@ -19423,9 +19498,9 @@
      ]
     },
     {
-     "id": 180,
+     "id": 181,
      "name": "divide",
-     "parent": 179,
+     "parent": 180,
      "params": [
       "step:s272",
       "step:s260#2"
@@ -19441,9 +19516,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 181,
+     "id": 182,
      "name": "fact_or_one",
-     "parent": 180,
+     "parent": 181,
      "params": [
       "step:s274",
       "step:s260#2"
@@ -19458,9 +19533,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 182,
+     "id": 183,
      "name": "sub_any",
-     "parent": 180,
+     "parent": 181,
      "params": [
       "step:s272",
       "step:s275"

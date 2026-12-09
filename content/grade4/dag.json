@@ -8,68 +8,13 @@
  ],
  "nodes": [
   {
-   "id": "difference(a, b)",
-   "title": "difference(a, b)",
-   "newUnit": "difference(a, b)",
+   "id": "amount_difference(x, y)#1",
+   "title": "amount_difference(x, y)#1: the first method",
+   "newUnit": "amount_difference(x, y)#1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "difference(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "difference",
-   "own_rules": [
-    "cnt.prev",
-    "pv.add_ten",
-    "pv.compose",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup"
-   ],
-   "problems": 366,
-   "same_method_as": [
-    "missing_addend(a, s)"
-   ],
-   "case_uses": [
-    "digit_value(g, n)"
-   ]
-  },
-  {
-   "id": "sum(a, b)",
-   "title": "sum(a, b)",
-   "newUnit": "sum(a, b)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "sum(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "sum",
-   "own_rules": [
-    "add.carry",
-    "add.decide_carry",
-    "add.digit_on",
-    "add.fact",
-    "pv.compose"
-   ],
-   "problems": 480,
-   "case_uses": [
-    "digit_value(g, n)"
-   ]
-  },
-  {
-   "id": "amount_difference(x, y)~27bc7b#1",
-   "title": "amount_difference(x, y)~27bc7b#1: the first method",
-   "newUnit": "amount_difference(x, y)~27bc7b#1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "amount_difference(x, y)~27bc7b#1"
+    "amount_difference(x, y)#1"
    ],
    "takes": [
     "x",
@@ -77,35 +22,31 @@
    ],
    "produces": "amount_difference",
    "own_rules": [
-    "frac.whole_as",
+    "cnt.prev",
+    "frac.decide_same",
     "mix.decide_keep",
     "mix.decide_no_trade",
     "mix.write",
-    "pv.wholes_and_rest"
+    "pv.tenths_as_hundredths"
    ],
-   "problems": 162,
-   "same_method_as": [
-    "amount_difference(x, y)~10e852#1",
-    "amount_difference(x, y)~3b89d4#1",
-    "amount_difference(x, y)~3c9abd#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "amount_difference(x, y)~8f8a33#1",
-    "amount_difference(x, y)~ab24c3#1"
-   ],
+   "problems": 115,
    "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "count_unit_in(u, x)",
     "difference(a, b)",
-    "k_times_x(k, x)~5f116d",
-    "quotient_ab(a, b)#2"
+    "frac_as_sum(k, x)",
+    "product(a, b)#1",
+    "quotient_remainder(a, b)"
    ]
   },
   {
-   "id": "amount_difference(x, y)~27bc7b#2",
-   "title": "amount_difference(x, y)~27bc7b#2: by turn each into parts",
-   "newUnit": "amount_difference(x, y)~27bc7b#2",
+   "id": "amount_difference(x, y)#2",
+   "title": "amount_difference(x, y)#2: by turn each into parts",
+   "newUnit": "amount_difference(x, y)#2",
    "composite": false,
    "prereqs": [],
    "components": [
-    "amount_difference(x, y)~27bc7b#2"
+    "amount_difference(x, y)#2"
    ],
    "takes": [
     "x",
@@ -113,74 +54,20 @@
    ],
    "produces": "amount_difference",
    "own_rules": [
-    "frac.whole_as",
     "mix.decide_keep",
     "mix.write",
     "pv.wholes_and_rest"
    ],
-   "problems": 32,
-   "same_method_as": [
-    "amount_difference(x, y)~10e852#2",
-    "amount_difference(x, y)~3b89d4#2",
-    "amount_difference(x, y)~3c9abd#2",
-    "amount_difference(x, y)~6cebb9#2",
-    "amount_difference(x, y)~8f8a33#2",
-    "amount_difference(x, y)~ab24c3#2"
-   ],
+   "problems": 90,
    "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "count_unit_in(u, x)",
     "difference(a, b)",
-    "k_times_x(k, x)~5f116d",
+    "frac_as_sum(k, x)",
+    "from_expanded(terms)",
     "product(a, b)#1",
-    "quotient_ab(a, b)#2",
+    "quotient_remainder(a, b)",
     "sum(a, b)"
-   ]
-  },
-  {
-   "id": "amount_difference(x, y)~292658",
-   "title": "amount_difference(x, y)~292658",
-   "newUnit": "amount_difference(x, y)~292658",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "amount_difference(x, y)~292658"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_difference",
-   "own_rules": [
-    "frac.decide_same"
-   ],
-   "problems": 8,
-   "case_uses": [
-    "difference(a, b)",
-    "k_times_x(k, x)~5f116d"
-   ]
-  },
-  {
-   "id": "amount_left(x, y)~6cebb9#1",
-   "title": "amount_left(x, y)~6cebb9#1: the first method",
-   "newUnit": "amount_left(x, y)~6cebb9#1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "amount_left(x, y)~6cebb9#1"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_left",
-   "own_rules": [
-    "mix.write"
-   ],
-   "problems": 8,
-   "same_method_as": [
-    "amount_left(x, y)~8f8a33#1"
-   ],
-   "case_uses": [
-    "amount_difference(x, y)~27bc7b#1"
    ]
   },
   {
@@ -200,54 +87,48 @@
    "own_rules": [
     "mul.one",
     "pv.place_product",
+    "pv.split",
     "pv.term",
     "pv.times_pow10"
    ],
-   "problems": 734,
-   "same_method_as": [
-    "product(a, b, known)"
-   ],
-   "case_uses": [
-    "digit_value(g, n)"
-   ],
+   "problems": 762,
    "minutes": {
     "lesson": 7.319996000000001,
     "review": 6.460000000000001
    }
   },
   {
-   "id": "amount_left_many(x, ys)~725c7e#1",
-   "title": "amount_left_many(x, ys)~725c7e#1: the first method",
-   "newUnit": "amount_left_many(x, ys)~725c7e#1",
+   "id": "difference(a, b)",
+   "title": "difference(a, b)",
+   "newUnit": "difference(a, b)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "amount_left_many(x, ys)~725c7e#1"
+    "difference(a, b)"
    ],
    "takes": [
-    "x",
-    "ys"
+    "a",
+    "b"
    ],
-   "produces": "amount_left_many",
+   "produces": "difference",
    "own_rules": [
-    "frac.decide_same",
-    "frac.whole_as"
+    "cnt.prev",
+    "pv.add_ten",
+    "pv.compose",
+    "pv.split",
+    "sub.decide_lend_here",
+    "sub.decide_no_regroup"
    ],
-   "problems": 4,
-   "case_uses": [
-    "k_times_x(k, x)~5f116d",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ]
+   "problems": 371
   },
   {
-   "id": "amount_sum(xs)~eab550",
-   "title": "amount_sum(xs)~eab550",
-   "newUnit": "amount_sum(xs)~eab550",
+   "id": "amount_sum(xs)#1",
+   "title": "amount_sum(xs)#1: the first method",
+   "newUnit": "amount_sum(xs)#1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "amount_sum(xs)~eab550"
+    "amount_sum(xs)#1"
    ],
    "takes": [
     "xs"
@@ -255,60 +136,42 @@
    "produces": "amount_sum",
    "own_rules": [
     "frac.decide_same",
-    "pv.tenths_as_hundredths"
+    "mix.decide_keep",
+    "mix.write",
+    "pv.tenths_as_hundredths",
+    "pv.wholes_and_rest"
    ],
-   "problems": 29,
+   "problems": 116,
+   "same_method_as": [
+    "amount_sum(xs)#2"
+   ],
    "case_uses": [
-    "k_times_x(k, x)~5f116d",
+    "angle_missing_part(known, n, whole)",
+    "count_unit_in(u, x)",
+    "frac_as_sum(k, x)",
+    "from_expanded(terms)",
+    "product(a, b)#1",
+    "quotient_remainder(a, b)",
     "sum(a, b)"
    ]
   },
   {
-   "id": "angle_kind_parts(parts)",
-   "title": "angle_kind_parts(parts)",
-   "newUnit": "angle_kind_parts(parts)",
+   "id": "angle_kind_d(d)",
+   "title": "angle_kind_d(d)",
+   "newUnit": "angle_kind_d(d)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "angle_kind_parts(parts)"
+    "angle_kind_d(d)"
    ],
    "takes": [
-    "parts"
+    "d"
    ],
-   "produces": "angle_kind_parts",
+   "produces": "angle_kind_d",
    "own_rules": [
     "ang.kind"
    ],
-   "problems": 4,
-   "same_method_as": [
-    "angle_kind_d(d)"
-   ],
-   "case_uses": [
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "angle_kind_drawn(angle)~92373a",
-   "title": "angle_kind_drawn(angle)~92373a",
-   "newUnit": "angle_kind_drawn(angle)~92373a",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "angle_kind_drawn(angle)~92373a"
-   ],
-   "takes": [
-    "angle"
-   ],
-   "produces": "angle_kind_drawn",
-   "own_rules": [
-    "ang.kind_seen"
-   ],
-   "problems": 5,
-   "same_method_as": [
-    "angle_kind_drawn(angle)~ac3a36",
-    "angle_kind_drawn(angle)~d9664e",
-    "polygon_angle_classify(shape)"
-   ]
+   "problems": 1
   },
   {
    "id": "angle_measure_drawn(d)",
@@ -329,30 +192,54 @@
    "problems": 2
   },
   {
-   "id": "quotient_ab(a, b)#2",
-   "title": "quotient_ab(a, b)#2: the first method",
-   "newUnit": "quotient_ab(a, b)#2",
+   "id": "angle_missing_part(known, n, whole)",
+   "title": "angle_missing_part(known, n, whole)",
+   "newUnit": "angle_missing_part(known, n, whole)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)"
    ],
    "takes": [
-    "a",
-    "b"
+    "known",
+    "n",
+    "whole"
    ],
-   "produces": "quotient_ab",
+   "produces": "angle_missing_part",
    "own_rules": [
     "div.one",
     "div.self",
     "pv.count_units",
     "pv.div10",
     "pv.place_ratio",
-    "pv.tens_count",
-    "pv.units_in",
-    "pv.wholes_and_rest"
+    "pv.units_in"
    ],
-   "problems": 364
+   "problems": 479,
+   "case_uses": [
+    "quotient_remainder(a, b)"
+   ]
+  },
+  {
+   "id": "angles_fill_turn(d)",
+   "title": "angles_fill_turn(d)",
+   "newUnit": "angles_fill_turn(d)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "angles_fill_turn(d)"
+   ],
+   "takes": [
+    "d"
+   ],
+   "produces": "angles_fill_turn",
+   "own_rules": [
+    "ang.full_turn"
+   ],
+   "problems": 4,
+   "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "quotient_remainder(a, b)"
+   ]
   },
   {
    "id": "angles_on_ray(d)",
@@ -373,69 +260,26 @@
    "problems": 1
   },
   {
-   "id": "digit_value(g, n)",
-   "title": "digit_value(g, n)",
-   "newUnit": "digit_value(g, n)",
+   "id": "blocks_for(cube, n)",
+   "title": "blocks_for(cube, n)",
+   "newUnit": "blocks_for(cube, n)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "digit_value(g, n)"
+    "blocks_for(cube, n)"
    ],
    "takes": [
-    "g",
+    "cube",
     "n"
    ],
-   "produces": "digit_value",
+   "produces": "blocks_for",
    "own_rules": [
     "pv.split",
-    "pv.term"
+    "pv.wholes_and_rest"
    ],
-   "problems": 19
-  },
-  {
-   "id": "times_as_many_test(a, b, k)",
-   "title": "times_as_many_test(a, b, k)",
-   "newUnit": "times_as_many_test(a, b, k)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "times_as_many_test(a, b, k)"
-   ],
-   "takes": [
-    "a",
-    "b",
-    "k"
-   ],
-   "produces": "times_as_many_test",
-   "own_rules": [
-    "test.equal"
-   ],
-   "problems": 3,
+   "problems": 6,
    "case_uses": [
-    "product(a, b)#1"
-   ]
-  },
-  {
-   "id": "area_model_read(parts, side)",
-   "title": "area_model_read(parts, side)",
-   "newUnit": "area_model_read(parts, side)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "area_model_read(parts, side)"
-   ],
-   "takes": [
-    "parts",
-    "side"
-   ],
-   "produces": "area_model_read",
-   "own_rules": [
-    "pv.term",
-    "pv.times_pow10"
-   ],
-   "problems": 4,
-   "case_uses": [
-    "sum(a, b)"
+    "angle_missing_part(known, n, whole)"
    ]
   },
   {
@@ -457,64 +301,30 @@
    "problems": 2
   },
   {
-   "id": "expr_equal_test(left, right)~830812#1",
-   "title": "expr_equal_test(left, right)~830812#1: the first method",
-   "newUnit": "expr_equal_test(left, right)~830812#1",
+   "id": "divides_test(k, n)#1",
+   "title": "divides_test(k, n)#1: the first method",
+   "newUnit": "divides_test(k, n)#1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "expr_equal_test(left, right)~830812#1"
+    "divides_test(k, n)#1"
    ],
    "takes": [
-    "left",
-    "right"
+    "k",
+    "n"
    ],
-   "produces": "expr_equal_test",
+   "produces": "divides_test",
    "own_rules": [
-    "frac.whole_as",
-    "test.rel_equal"
+    "pv.split",
+    "test.divides",
+    "test.ends_0",
+    "test.ends_0_or_5",
+    "test.even",
+    "test.zero"
    ],
-   "problems": 33,
-   "same_method_as": [
-    "expr_equal_test(left, right)~a5f9f7"
-   ],
+   "problems": 113,
    "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550",
-    "choose:amount_difference(x, y)~6cebb9",
-    "choose:frac_xy_relation(x, y)",
-    "difference(a, b)",
-    "from_expanded(terms)",
-    "k_times_x(k, x)~5f116d",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1",
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "frac_xy_relation(x, y)#1",
-   "title": "frac_xy_relation(x, y)#1: the first method",
-   "newUnit": "frac_xy_relation(x, y)#1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac_xy_relation(x, y)#1"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "frac_xy_relation",
-   "own_rules": [
-    "frac.cmp_like",
-    "frac.via_gap",
-    "frac.via_numerators"
-   ],
-   "problems": 58,
-   "case_uses": [
-    "amount_sum(xs)~eab550",
-    "difference(a, b)",
-    "measure_relation(a, b)#1"
+    "quotient_remainder(a, b)"
    ]
   },
   {
@@ -535,16 +345,16 @@
     "frac.decide_num_same",
     "frac.via_numerators"
    ],
-   "problems": 37
+   "problems": 38
   },
   {
-   "id": "frac_xy_relation(x, y)#8",
-   "title": "frac_xy_relation(x, y)#8: by compare what each is short of a whole",
-   "newUnit": "frac_xy_relation(x, y)#8",
+   "id": "frac_xy_relation(x, y)#7",
+   "title": "frac_xy_relation(x, y)#7: by compare what each is short of a whole",
+   "newUnit": "frac_xy_relation(x, y)#7",
    "composite": false,
    "prereqs": [],
    "components": [
-    "frac_xy_relation(x, y)#8"
+    "frac_xy_relation(x, y)#7"
    ],
    "takes": [
     "x",
@@ -555,135 +365,97 @@
     "frac.via_gap",
     "frac.via_numerators"
    ],
-   "problems": 16,
-   "same_method_as": [
-    "x_vs_b(b, x)~f5cc91#3"
-   ]
-  },
-  {
-   "id": "perimeter_from_attributes(shape)~067feb#1",
-   "title": "perimeter_from_attributes(shape)~067feb#1: the first method",
-   "newUnit": "perimeter_from_attributes(shape)~067feb#1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "perimeter_from_attributes(shape)~067feb#1"
-   ],
-   "takes": [
-    "shape"
-   ],
-   "produces": "perimeter_from_attributes",
-   "own_rules": [
-    "geo.length_unknown",
-    "geo.opposite_equal"
-   ],
-   "problems": 4,
-   "same_method_as": [
-    "perimeter_from_attributes(shape)~4d446c"
-   ],
-   "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550"
-   ]
-  },
-  {
-   "id": "crossing_angles(d)",
-   "title": "crossing_angles(d)",
-   "newUnit": "crossing_angles(d)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "crossing_angles(d)"
-   ],
-   "takes": [
-    "d"
-   ],
-   "produces": "crossing_angles",
-   "own_rules": [
-    "ang.straight_is"
-   ],
-   "problems": 1,
+   "problems": 18,
    "case_uses": [
     "difference(a, b)"
    ]
   },
   {
-   "id": "measure_relation(a, b)#1",
-   "title": "measure_relation(a, b)#1: the first method",
-   "newUnit": "measure_relation(a, b)#1",
+   "id": "model_of_dec(x)#1",
+   "title": "model_of_dec(x)#1: the first method",
+   "newUnit": "model_of_dec(x)#1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "measure_relation(a, b)#1"
+    "model_of_dec(x)#1"
+   ],
+   "takes": [
+    "x"
+   ],
+   "produces": "model_of_dec",
+   "own_rules": [
+    "dec.read",
+    "draw.frac_model",
+    "mix.decide_keep",
+    "pv.wholes_and_rest"
+   ],
+   "problems": 3,
+   "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
+   ]
+  },
+  {
+   "id": "model_of_dec(x)#2",
+   "title": "model_of_dec(x)#2: by each tenth is ten hundredths",
+   "newUnit": "model_of_dec(x)#2",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "model_of_dec(x)#2"
+   ],
+   "takes": [
+    "x"
+   ],
+   "produces": "model_of_dec",
+   "own_rules": [
+    "dec.read",
+    "draw.frac_model",
+    "mix.decide_keep",
+    "pv.tenths_as_hundredths",
+    "pv.wholes_and_rest"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "relation_ab(a, b)",
+   "title": "relation_ab(a, b)",
+   "newUnit": "relation_ab(a, b)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "relation_ab(a, b)"
    ],
    "takes": [
     "a",
     "b"
    ],
-   "produces": "measure_relation",
+   "produces": "relation_ab",
    "own_rules": [
     "cmp.decide_more_places",
-    "cmp.decide_next_place"
+    "cmp.decide_next_place",
+    "pv.split"
    ],
-   "problems": 525,
-   "case_uses": [
-    "digit_value(g, n)",
-    "product(a, b)#1"
-   ]
+   "problems": 563
   },
   {
-   "id": "in_unit(q, to, unit)~c7a2d3",
-   "title": "in_unit(q, to, unit)~c7a2d3",
-   "newUnit": "in_unit(q, to, unit)~c7a2d3",
+   "id": "frac_as_sum(k, x)",
+   "title": "frac_as_sum(k, x)",
+   "newUnit": "frac_as_sum(k, x)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "in_unit(q, to, unit)~c7a2d3"
-   ],
-   "takes": [
-    "q",
-    "to",
-    "unit"
-   ],
-   "produces": "in_unit",
-   "own_rules": [
-    "unit.factor",
-    "unit.smaller"
-   ],
-   "problems": 50,
-   "same_method_as": [
-    "unit_ratio(a, b)"
-   ],
-   "case_uses": [
-    "k_times_x(k, x)~5f116d",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "k_times_x(k, x)~5f116d",
-   "title": "k_times_x(k, x)~5f116d",
-   "newUnit": "k_times_x(k, x)~5f116d",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "k_times_x(k, x)~5f116d"
+    "frac_as_sum(k, x)"
    ],
    "takes": [
     "k",
     "x"
    ],
-   "produces": "k_times_x",
+   "produces": "frac_as_sum",
    "own_rules": [
     "frac.of_parts"
    ],
-   "problems": 81,
-   "same_method_as": [
-    "k_times_x(k, order, x)"
-   ],
-   "case_uses": [
-    "product(a, b)#1"
-   ]
+   "problems": 4
   },
   {
    "id": "comparison_to_equation(a, b, k)",
@@ -706,13 +478,13 @@
    "problems": 2
   },
   {
-   "id": "complete_symmetric(half)~f955f3",
-   "title": "complete_symmetric(half)~f955f3",
-   "newUnit": "complete_symmetric(half)~f955f3",
+   "id": "complete_symmetric(half)",
+   "title": "complete_symmetric(half)",
+   "newUnit": "complete_symmetric(half)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "complete_symmetric(half)~f955f3"
+    "complete_symmetric(half)"
    ],
    "takes": [
     "half"
@@ -721,13 +493,7 @@
    "own_rules": [
     "draw.reflect"
    ],
-   "problems": 9,
-   "same_method_as": [
-    "complete_symmetric(half)~5e4b85",
-    "complete_symmetric(half)~7db928",
-    "complete_symmetric(half)~7ee0a8",
-    "complete_symmetric(half)~c46b75"
-   ]
+   "problems": 5
   },
   {
    "id": "complete_to_symmetry(k, segments)",
@@ -749,13 +515,60 @@
    "problems": 5
   },
   {
-   "id": "count_corners(shape)~a0271b",
-   "title": "count_corners(shape)~a0271b",
-   "newUnit": "count_corners(shape)~a0271b",
+   "id": "quotient_remainder(a, b)",
+   "title": "quotient_remainder(a, b)",
+   "newUnit": "quotient_remainder(a, b)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "count_corners(shape)~a0271b"
+    "quotient_remainder(a, b)"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "quotient_remainder",
+   "own_rules": [
+    "div.decide_divide",
+    "div.qdigit",
+    "div.qdigit_2",
+    "pv.compose",
+    "pv.split",
+    "pv.tens_count",
+    "pv.wholes_and_rest"
+   ],
+   "problems": 439,
+   "case_uses": [
+    "difference(a, b)",
+    "product(a, b)#1"
+   ]
+  },
+  {
+   "id": "polygon_angle_classify(shape)",
+   "title": "polygon_angle_classify(shape)",
+   "newUnit": "polygon_angle_classify(shape)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "polygon_angle_classify(shape)"
+   ],
+   "takes": [
+    "shape"
+   ],
+   "produces": "polygon_angle_classify",
+   "own_rules": [
+    "ang.kind_seen"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "count_corners(shape)",
+   "title": "count_corners(shape)",
+   "newUnit": "count_corners(shape)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "count_corners(shape)"
    ],
    "takes": [
     "shape"
@@ -764,34 +577,7 @@
    "own_rules": [
     "cnt.corners"
    ],
-   "problems": 4,
-   "same_method_as": [
-    "count_corners(shape)~069744",
-    "count_corners(shape)~f858c1"
-   ]
-  },
-  {
-   "id": "count_multiples_upto(k, n)",
-   "title": "count_multiples_upto(k, n)",
-   "newUnit": "count_multiples_upto(k, n)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "count_multiples_upto(k, n)"
-   ],
-   "takes": [
-    "k",
-    "n"
-   ],
-   "produces": "count_multiples_upto",
-   "own_rules": [
-    "div.decide_divide",
-    "div.qdigit"
-   ],
-   "problems": 2,
-   "case_uses": [
-    "difference(a, b)"
-   ]
+   "problems": 2
   },
   {
    "id": "count_right_angles(shape)",
@@ -809,6 +595,25 @@
    "own_rules": [
     "ang.is_right",
     "cnt.listed"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "count_unit_in(u, x)",
+   "title": "count_unit_in(u, x)",
+   "newUnit": "count_unit_in(u, x)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "count_unit_in(u, x)"
+   ],
+   "takes": [
+    "u",
+    "x"
+   ],
+   "produces": "count_unit_in",
+   "own_rules": [
+    "frac.whole_as"
    ],
    "problems": 1
   },
@@ -858,27 +663,6 @@
    ]
   },
   {
-   "id": "frac_greatest(xs)",
-   "title": "frac_greatest(xs)",
-   "newUnit": "frac_greatest(xs)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "frac_greatest(xs)"
-   ],
-   "takes": [
-    "xs"
-   ],
-   "produces": "frac_greatest",
-   "own_rules": [
-    "sel.extreme"
-   ],
-   "problems": 11,
-   "case_uses": [
-    "choose:frac_xy_relation(x, y)"
-   ]
-  },
-  {
    "id": "dec_words(x)",
    "title": "dec_words(x)",
    "newUnit": "dec_words(x)",
@@ -899,53 +683,49 @@
    "problems": 3
   },
   {
-   "id": "line_for_unit(lines, x)",
-   "title": "line_for_unit(lines, x)",
-   "newUnit": "line_for_unit(lines, x)",
+   "id": "digit_place_among(g, ns, place)",
+   "title": "digit_place_among(g, ns, place)",
+   "newUnit": "digit_place_among(g, ns, place)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "line_for_unit(lines, x)"
+    "digit_place_among(g, ns, place)"
    ],
    "takes": [
-    "lines",
-    "x"
+    "g",
+    "ns",
+    "place"
    ],
-   "produces": "line_for_unit",
+   "produces": "digit_place_among",
    "own_rules": [
-    "test.divides"
+    "pv.split"
    ],
-   "problems": 6,
+   "problems": 3,
    "same_method_as": [
-    "digit_sum_multiple_of_9(n)",
-    "non_multiple_of(k)"
+    "needs_regroup(a, b)"
    ]
   },
   {
-   "id": "divides_test(k, n)",
-   "title": "divides_test(k, n)",
-   "newUnit": "divides_test(k, n)",
+   "id": "digit_value(g, n)",
+   "title": "digit_value(g, n)",
+   "newUnit": "digit_value(g, n)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "divides_test(k, n)"
+    "digit_value(g, n)"
    ],
    "takes": [
-    "k",
+    "g",
     "n"
    ],
-   "produces": "divides_test",
+   "produces": "digit_value",
    "own_rules": [
-    "test.divides",
-    "test.ends_0",
-    "test.ends_0_or_5",
-    "test.zero"
+    "pv.split",
+    "pv.term"
    ],
-   "problems": 107,
-   "case_uses": [
-    "digit_value(g, n)",
-    "pattern_term_parity(n, terms)",
-    "quotient_ab(a, b)#2"
+   "problems": 33,
+   "same_method_as": [
+    "expanded(n)"
    ]
   },
   {
@@ -1021,6 +801,26 @@
    "problems": 5
   },
   {
+   "id": "equation_shows_times(eq, k)",
+   "title": "equation_shows_times(eq, k)",
+   "newUnit": "equation_shows_times(eq, k)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "equation_shows_times(eq, k)"
+   ],
+   "takes": [
+    "eq",
+    "k"
+   ],
+   "produces": "equation_shows_times",
+   "own_rules": [
+    "eq.as_product",
+    "test.equal"
+   ],
+   "problems": 6
+  },
+  {
    "id": "equation_to_comparison(eq)",
    "title": "equation_to_comparison(eq)",
    "newUnit": "equation_to_comparison(eq)",
@@ -1039,58 +839,13 @@
    "problems": 2
   },
   {
-   "id": "times_smaller(b, k)",
-   "title": "times_smaller(b, k)",
-   "newUnit": "times_smaller(b, k)",
+   "id": "equiv_with_denominator(d, x)~ec7a77",
+   "title": "equiv_with_denominator(d, x)~ec7a77",
+   "newUnit": "equiv_with_denominator(d, x)~ec7a77",
    "composite": false,
    "prereqs": [],
    "components": [
-    "times_smaller(b, k)"
-   ],
-   "takes": [
-    "b",
-    "k"
-   ],
-   "produces": "times_smaller",
-   "own_rules": [
-    "mcmp.find_smaller"
-   ],
-   "problems": 15,
-   "case_uses": [
-    "choose:amount_difference(x, y)~6cebb9",
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "equiv_other(x)",
-   "title": "equiv_other(x)",
-   "newUnit": "equiv_other(x)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "equiv_other(x)"
-   ],
-   "takes": [
-    "x"
-   ],
-   "produces": "equiv_other",
-   "own_rules": [
-    "frac.pick_scale"
-   ],
-   "problems": 7,
-   "case_uses": [
-    "k_times_x(k, x)~5f116d",
-    "product(a, b)#1"
-   ]
-  },
-  {
-   "id": "equiv_with_denominator(d, x)",
-   "title": "equiv_with_denominator(d, x)",
-   "newUnit": "equiv_with_denominator(d, x)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "equiv_with_denominator(d, x)"
+    "equiv_with_denominator(d, x)~ec7a77"
    ],
    "takes": [
     "d",
@@ -1098,97 +853,102 @@
    ],
    "produces": "equiv_with_denominator",
    "own_rules": [
-    "frac.none_with_denominator",
-    "frac.of_parts"
+    "frac.none_with_denominator"
    ],
    "problems": 13,
    "case_uses": [
-    "divides_test(k, n)",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)",
+    "choose:divides_test(k, n)",
+    "frac_as_sum(k, x)",
+    "product(a, b)#1"
    ]
   },
   {
-   "id": "expr_value(expr)",
-   "title": "expr_value(expr)",
-   "newUnit": "expr_value(expr)",
+   "id": "sum(a, b)",
+   "title": "sum(a, b)",
+   "newUnit": "sum(a, b)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "expr_value(expr)"
+    "sum(a, b)"
    ],
    "takes": [
-    "expr"
+    "a",
+    "b"
    ],
-   "produces": "expr_value",
+   "produces": "sum",
    "own_rules": [
-    "div.decide_divide",
-    "div.qdigit",
-    "frac.decide_same",
-    "pv.place_product",
-    "pv.tenths_as_hundredths",
-    "pv.term"
+    "add.carry",
+    "add.decide_carry",
+    "add.digit_on",
+    "add.fact",
+    "pv.compose",
+    "pv.split"
    ],
-   "problems": 16,
+   "problems": 481
+  },
+  {
+   "id": "expr_equal_test(left, right)~830812",
+   "title": "expr_equal_test(left, right)~830812",
+   "newUnit": "expr_equal_test(left, right)~830812",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "expr_equal_test(left, right)~830812"
+   ],
+   "takes": [
+    "left",
+    "right"
+   ],
+   "produces": "expr_equal_test",
+   "own_rules": [
+    "test.rel_equal"
+   ],
+   "problems": 47,
+   "same_method_as": [
+    "expr_equal_test(left, right)~1c0d18",
+    "expr_equal_test(left, right)~347cd3",
+    "expr_equal_test(left, right)~5b4e01",
+    "expr_equal_test(left, right)~a5f9f7",
+    "expr_equal_test(left, right)~ddc5bb"
+   ],
    "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
+    "amount_difference(x, y)#1",
+    "amount_sum(xs)#1",
+    "choose:frac_xy_relation(x, y)",
+    "count_unit_in(u, x)",
     "difference(a, b)",
-    "digit_value(g, n)",
-    "k_times_x(k, x)~5f116d",
+    "frac_as_sum(k, x)",
+    "from_expanded(terms)",
+    "product(a, b)#1",
+    "relation_ab(a, b)",
     "sum(a, b)"
    ]
   },
   {
-   "id": "factor_of(n)",
-   "title": "factor_of(n)",
-   "newUnit": "factor_of(n)",
+   "id": "factor_pairs_n(n)",
+   "title": "factor_pairs_n(n)",
+   "newUnit": "factor_pairs_n(n)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "factor_of(n)"
+    "factor_pairs_n(n)"
    ],
    "takes": [
     "n"
    ],
-   "produces": "factor_of",
+   "produces": "factor_pairs_n",
    "own_rules": [
     "fac.decide_go_on",
     "fac.decide_stop",
-    "fac.is_prime",
     "fac.one",
     "pv.place_ratio",
     "pv.units_in"
    ],
-   "problems": 46,
+   "problems": 61,
    "case_uses": [
-    "divides_test(k, n)",
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "fit_count(A, s)~46a05c",
-   "title": "fit_count(A, s)~46a05c",
-   "newUnit": "fit_count(A, s)~46a05c",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "fit_count(A, s)~46a05c"
-   ],
-   "takes": [
-    "A",
-    "s"
-   ],
-   "produces": "fit_count",
-   "own_rules": [
-    "div.one",
-    "pv.count_units",
-    "pv.units_in"
-   ],
-   "problems": 6,
-   "case_uses": [
-    "in_unit(q, to, unit)~c7a2d3",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "choose:divides_test(k, n)",
+    "quotient_remainder(a, b)"
    ]
   },
   {
@@ -1208,10 +968,7 @@
    "own_rules": [
     "draw.groups"
    ],
-   "problems": 7,
-   "same_method_as": [
-    "groups_model_of(expr)"
-   ]
+   "problems": 6
   },
   {
    "id": "has_parallel(shape)",
@@ -1258,13 +1015,51 @@
    ]
   },
   {
-   "id": "is_angle(figure)~2b86fe",
-   "title": "is_angle(figure)~2b86fe",
-   "newUnit": "is_angle(figure)~2b86fe",
+   "id": "in_unit(q, to, unit)~c7a2d3",
+   "title": "in_unit(q, to, unit)~c7a2d3",
+   "newUnit": "in_unit(q, to, unit)~c7a2d3",
    "composite": false,
    "prereqs": [],
    "components": [
-    "is_angle(figure)~2b86fe"
+    "in_unit(q, to, unit)~c7a2d3"
+   ],
+   "takes": [
+    "q",
+    "to",
+    "unit"
+   ],
+   "produces": "in_unit",
+   "own_rules": [
+    "dec.read",
+    "mix.decide_keep",
+    "pv.wholes_and_rest",
+    "unit.factor",
+    "unit.smaller"
+   ],
+   "problems": 66,
+   "same_method_as": [
+    "in_unit(q, to)~5f3dbe",
+    "in_unit(q, to)~fea7e9",
+    "in_unit(q, to, unit)~b7c7e4",
+    "in_unit(q, to, unit)~d56666",
+    "in_unit(q, to, unit)~f0cb00"
+   ],
+   "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "frac_as_sum(k, x)",
+    "product(a, b)#1",
+    "quotient_remainder(a, b)",
+    "sum(a, b)"
+   ]
+  },
+  {
+   "id": "is_angle(figure)",
+   "title": "is_angle(figure)",
+   "newUnit": "is_angle(figure)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "is_angle(figure)"
    ],
    "takes": [
     "figure"
@@ -1273,88 +1068,45 @@
    "own_rules": [
     "geo.is_angle"
    ],
-   "problems": 6,
-   "same_method_as": [
-    "is_angle(figure)~93a1ce",
-    "is_angle(figure)~98dfe4",
-    "is_angle(figure)~acc74a",
-    "is_angle(figure)~c64b7d",
-    "is_angle(figure)~ff0198"
-   ]
+   "problems": 1
   },
   {
-   "id": "k_times_x(k, x)~195d77",
-   "title": "k_times_x(k, x)~195d77",
-   "newUnit": "k_times_x(k, x)~195d77",
+   "id": "line_mark(line, x)~48ce7e",
+   "title": "line_mark(line, x)~48ce7e",
+   "newUnit": "line_mark(line, x)~48ce7e",
    "composite": false,
    "prereqs": [],
    "components": [
-    "k_times_x(k, x)~195d77"
+    "line_mark(line, x)~48ce7e"
    ],
    "takes": [
-    "k",
+    "line",
     "x"
    ],
-   "produces": "k_times_x",
+   "produces": "line_mark",
    "own_rules": [
-    "mul.one"
+    "cnt.next",
+    "dec.read",
+    "line.gaps",
+    "pv.tenths_as_hundredths"
    ],
-   "problems": 4
-  },
-  {
-   "id": "product(a, b)#2",
-   "title": "product(a, b)#2: the first method",
-   "newUnit": "product(a, b)#2",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "product(a, b)#2"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "product",
-   "own_rules": [
-    "pv.place_product",
-    "pv.term"
-   ],
-   "problems": 329,
-   "same_method_as": [
-    "k_times_x(k, x)~47758e"
-   ],
-   "case_uses": [
-    "digit_value(g, n)",
-    "from_expanded(terms)",
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "line_value(line)~aeb231",
-   "title": "line_value(line)~aeb231",
-   "newUnit": "line_value(line)~aeb231",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "line_value(line)~aeb231"
-   ],
-   "takes": [
-    "line"
-   ],
-   "produces": "line_value",
-   "own_rules": [
-    "line.gaps"
-   ],
-   "problems": 40,
+   "problems": 51,
    "same_method_as": [
     "line_mark(line, x)~32f7da",
-    "line_value(line)~b55f2f"
+    "line_mark(line, x)~39fac9",
+    "line_mark(line, x)~4cb39d",
+    "line_mark(line, x)~7dd94c",
+    "line_mark(line, x)~822684",
+    "line_mark(line, x)~a03e77",
+    "line_mark(line, x)~abadc1"
    ],
    "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
-    "k_times_x(k, x)~5f116d",
+    "amount_difference(x, y)#1",
+    "angle_missing_part(known, n, whole)",
+    "difference(a, b)",
+    "frac_as_sum(k, x)",
     "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "quotient_remainder(a, b)"
    ]
   },
   {
@@ -1400,13 +1152,41 @@
    "problems": 11
   },
   {
-   "id": "lines_relation(figure, lines)~e4ae99",
-   "title": "lines_relation(figure, lines)~e4ae99",
-   "newUnit": "lines_relation(figure, lines)~e4ae99",
+   "id": "line_value(line)~aeb231",
+   "title": "line_value(line)~aeb231",
+   "newUnit": "line_value(line)~aeb231",
    "composite": false,
    "prereqs": [],
    "components": [
-    "lines_relation(figure, lines)~e4ae99"
+    "line_value(line)~aeb231"
+   ],
+   "takes": [
+    "line"
+   ],
+   "produces": "line_value",
+   "own_rules": [
+    "line.gaps",
+    "mix.decide_keep"
+   ],
+   "problems": 25,
+   "same_method_as": [
+    "line_value(line)~b55f2f"
+   ],
+   "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "frac_as_sum(k, x)",
+    "product(a, b)#1",
+    "quotient_remainder(a, b)"
+   ]
+  },
+  {
+   "id": "lines_relation(figure, lines)",
+   "title": "lines_relation(figure, lines)",
+   "newUnit": "lines_relation(figure, lines)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "lines_relation(figure, lines)"
    ],
    "takes": [
     "figure",
@@ -1416,10 +1196,33 @@
    "own_rules": [
     "geo.relation"
    ],
-   "problems": 7,
-   "same_method_as": [
-    "lines_relation(figure, lines)~6fa36c",
-    "side_pair_describe(shape)"
+   "problems": 4
+  },
+  {
+   "id": "measure_relation(a, b)~0b1167",
+   "title": "measure_relation(a, b)~0b1167",
+   "newUnit": "measure_relation(a, b)~0b1167",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "measure_relation(a, b)~0b1167"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "measure_relation",
+   "own_rules": [
+    "mix.decide_keep",
+    "unit.factor",
+    "unit.smaller"
+   ],
+   "problems": 15,
+   "case_uses": [
+    "choose:frac_xy_relation(x, y)",
+    "product(a, b)#1",
+    "quotient_remainder(a, b)",
+    "relation_ab(a, b)"
    ]
   },
   {
@@ -1439,50 +1242,6 @@
    "produces": "measure_with_ruler",
    "own_rules": [
     "ruler.read"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "missing_addend_amount(a, s)~53c4b3#1",
-   "title": "missing_addend_amount(a, s)~53c4b3#1: the first method",
-   "newUnit": "missing_addend_amount(a, s)~53c4b3#1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "missing_addend_amount(a, s)~53c4b3#1"
-   ],
-   "takes": [
-    "a",
-    "s"
-   ],
-   "produces": "missing_addend_amount",
-   "own_rules": [
-    "frac.whole_as",
-    "mix.decide_no_trade"
-   ],
-   "problems": 2,
-   "case_uses": [
-    "choose:amount_difference(x, y)~6cebb9",
-    "k_times_x(k, x)~5f116d"
-   ]
-  },
-  {
-   "id": "missing_addend_amount(b, s)~e724b2",
-   "title": "missing_addend_amount(b, s)~e724b2",
-   "newUnit": "missing_addend_amount(b, s)~e724b2",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "missing_addend_amount(b, s)~e724b2"
-   ],
-   "takes": [
-    "b",
-    "s"
-   ],
-   "produces": "missing_addend_amount",
-   "own_rules": [
-    "mix.decide_keep",
-    "mix.decide_no_trade"
    ],
    "problems": 1
   },
@@ -1511,6 +1270,30 @@
    "problems": 13
   },
   {
+   "id": "model_of(d, n)",
+   "title": "model_of(d, n)",
+   "newUnit": "model_of(d, n)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "model_of(d, n)"
+   ],
+   "takes": [
+    "d",
+    "n"
+   ],
+   "produces": "model_of",
+   "own_rules": [
+    "draw.frac_model",
+    "mix.decide_keep",
+    "pv.wholes_and_rest"
+   ],
+   "problems": 19,
+   "case_uses": [
+    "quotient_remainder(a, b)"
+   ]
+  },
+  {
    "id": "model_value(model)#1",
    "title": "model_value(model)#1: the first method",
    "newUnit": "model_value(model)#1",
@@ -1530,29 +1313,7 @@
    ],
    "problems": 36,
    "case_uses": [
-    "k_times_x(k, x)~5f116d"
-   ]
-  },
-  {
-   "id": "model_of(d, n)",
-   "title": "model_of(d, n)",
-   "newUnit": "model_of(d, n)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "model_of(d, n)"
-   ],
-   "takes": [
-    "d",
-    "n"
-   ],
-   "produces": "model_of",
-   "own_rules": [
-    "draw.frac_model"
-   ],
-   "problems": 19,
-   "case_uses": [
-    "amount_difference(x, y)~27bc7b#1"
+    "frac_as_sum(k, x)"
    ]
   },
   {
@@ -1576,81 +1337,128 @@
    "problems": 12
   },
   {
-   "id": "packages_needed(k, n)",
-   "title": "packages_needed(k, n)",
-   "newUnit": "packages_needed(k, n)",
+   "id": "pattern_has_parity(parity, start, step)",
+   "title": "pattern_has_parity(parity, start, step)",
+   "newUnit": "pattern_has_parity(parity, start, step)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "packages_needed(k, n)"
+    "pattern_has_parity(parity, start, step)"
    ],
    "takes": [
-    "k",
-    "n"
+    "parity",
+    "start",
+    "step"
    ],
-   "produces": "packages_needed",
+   "produces": "pattern_has_parity",
    "own_rules": [
-    "rem.groups_to_hold"
+    "pat.has_parity",
+    "test.even"
    ],
-   "problems": 10,
+   "problems": 2
+  },
+  {
+   "id": "perimeter_from_attributes(shape)~067feb",
+   "title": "perimeter_from_attributes(shape)~067feb",
+   "newUnit": "perimeter_from_attributes(shape)~067feb",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "perimeter_from_attributes(shape)~067feb"
+   ],
+   "takes": [
+    "shape"
+   ],
+   "produces": "perimeter_from_attributes",
+   "own_rules": [
+    "ang.is_right",
+    "cnt.listed",
+    "geo.is_rectangle",
+    "geo.opposite_equal"
+   ],
+   "problems": 5,
+   "same_method_as": [
+    "perimeter_from_attributes(shape)~67e7de",
+    "perimeter_from_attributes(shape, unit)"
+   ],
    "case_uses": [
-    "quotient_ab(a, b)#2"
+    "amount_sum(xs)#1",
+    "count_corners(shape)",
+    "perimeter_from_attributes(shape)~4d446c"
    ]
   },
   {
-   "id": "pattern_term_parity(n, terms)",
-   "title": "pattern_term_parity(n, terms)",
-   "newUnit": "pattern_term_parity(n, terms)",
+   "id": "perimeter_from_attributes(shape)~4d446c",
+   "title": "perimeter_from_attributes(shape)~4d446c",
+   "newUnit": "perimeter_from_attributes(shape)~4d446c",
    "composite": false,
    "prereqs": [],
    "components": [
-    "pattern_term_parity(n, terms)"
+    "perimeter_from_attributes(shape)~4d446c"
+   ],
+   "takes": [
+    "shape"
+   ],
+   "produces": "perimeter_from_attributes",
+   "own_rules": [
+    "geo.length_unknown"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "place_value_ratio(n, places)",
+   "title": "place_value_ratio(n, places)",
+   "newUnit": "place_value_ratio(n, places)",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "place_value_ratio(n, places)"
    ],
    "takes": [
     "n",
-    "terms"
+    "places"
    ],
-   "produces": "pattern_term_parity",
+   "produces": "place_value_ratio",
    "own_rules": [
-    "test.even"
+    "pv.place_ratio",
+    "pv.split",
+    "pv.term"
    ],
-   "problems": 1,
-   "case_uses": [
-    "product(a, b)#1"
-   ]
+   "problems": 1
   },
   {
-   "id": "side_from_perimeter_attributes(P, shape)~7b75be",
-   "title": "side_from_perimeter_attributes(P, shape)~7b75be",
-   "newUnit": "side_from_perimeter_attributes(P, shape)~7b75be",
+   "id": "product(a, b)#2",
+   "title": "product(a, b)#2: the first method",
+   "newUnit": "product(a, b)#2",
    "composite": false,
    "prereqs": [],
    "components": [
-    "side_from_perimeter_attributes(P, shape)~7b75be"
+    "product(a, b)#2"
    ],
    "takes": [
-    "P",
-    "shape"
+    "a",
+    "b"
    ],
-   "produces": "side_from_perimeter_attributes",
+   "produces": "product",
    "own_rules": [
-    "geo.mirror_sides"
+    "pv.place_product",
+    "pv.split",
+    "pv.term"
    ],
-   "problems": 1,
+   "problems": 342,
    "case_uses": [
-    "difference(a, b)",
-    "quotient_ab(a, b)#2",
+    "from_expanded(terms)",
     "sum(a, b)"
    ]
   },
   {
-   "id": "protractor_read(rays)~a135ae",
-   "title": "protractor_read(rays)~a135ae",
-   "newUnit": "protractor_read(rays)~a135ae",
+   "id": "protractor_read(rays)",
+   "title": "protractor_read(rays)",
+   "newUnit": "protractor_read(rays)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "protractor_read(rays)~a135ae"
+    "protractor_read(rays)"
    ],
    "takes": [
     "rays"
@@ -1659,90 +1467,7 @@
    "own_rules": [
     "ang.read_scale"
    ],
-   "problems": 14,
-   "same_method_as": [
-    "protractor_read(rays)~b15f43"
-   ],
-   "case_uses": [
-    "difference(a, b)"
-   ]
-  },
-  {
-   "id": "quotient_ab(a, b)#1",
-   "title": "quotient_ab(a, b)#1: the first method",
-   "newUnit": "quotient_ab(a, b)#1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "quotient_ab(a, b)#1"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "quotient_ab",
-   "own_rules": [
-    "div.decide_divide",
-    "div.qdigit",
-    "div.qdigit_2",
-    "pv.compose",
-    "pv.count_units"
-   ],
-   "problems": 357,
-   "case_uses": [
-    "difference(a, b)",
-    "digit_value(g, n)",
-    "product(a, b)#1"
-   ]
-  },
-  {
-   "id": "quotient_remainder(a, b)",
-   "title": "quotient_remainder(a, b)",
-   "newUnit": "quotient_remainder(a, b)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "quotient_remainder(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "quotient_remainder",
-   "own_rules": [
-    "div.decide_divide",
-    "div.qdigit",
-    "div.qdigit_2",
-    "pv.compose"
-   ],
-   "problems": 15,
-   "case_uses": [
-    "difference(a, b)",
-    "digit_value(g, n)",
-    "product(a, b)#1"
-   ]
-  },
-  {
-   "id": "rect_area_lw(l, w)",
-   "title": "rect_area_lw(l, w)",
-   "newUnit": "rect_area_lw(l, w)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "rect_area_lw(l, w)"
-   ],
-   "takes": [
-    "l",
-    "w"
-   ],
-   "produces": "rect_area_lw",
-   "own_rules": [
-    "geo.area_factors"
-   ],
-   "problems": 6,
-   "case_uses": [
-    "product(a, b)#1"
-   ]
+   "problems": 1
   },
   {
    "id": "rect_from_product(a, b)",
@@ -1782,7 +1507,8 @@
    ],
    "problems": 6,
    "same_method_as": [
-    "rect_perimeter(l, w)#2"
+    "rect_perimeter(l, w)#2",
+    "rect_perimeter(l, w)#3"
    ],
    "case_uses": [
     "sum(a, b)"
@@ -1832,6 +1558,33 @@
    ]
   },
   {
+   "id": "round_among(ns, t, u)#1",
+   "title": "round_among(ns, t, u)#1: the first method",
+   "newUnit": "round_among(ns, t, u)#1",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "round_among(ns, t, u)#1"
+   ],
+   "takes": [
+    "ns",
+    "t",
+    "u"
+   ],
+   "produces": "round_among",
+   "own_rules": [
+    "cnt.next",
+    "pv.compose",
+    "pv.place_of_unit",
+    "pv.split",
+    "rnd.decide_down"
+   ],
+   "problems": 6,
+   "same_method_as": [
+    "round_among(t, u, xs)#1"
+   ]
+  },
+  {
    "id": "rounded_u(n, u)#1",
    "title": "rounded_u(n, u)#1: the first method",
    "newUnit": "rounded_u(n, u)#1",
@@ -1850,13 +1603,11 @@
     "pv.compose",
     "pv.next_digit",
     "pv.place_of_unit",
+    "pv.split",
     "pv.tens_count",
     "rnd.decide_down"
    ],
-   "problems": 130,
-   "case_uses": [
-    "digit_value(g, n)"
-   ]
+   "problems": 123
   },
   {
    "id": "shape_angle_classify(shape)",
@@ -1894,8 +1645,7 @@
    "own_rules": [
     "ang.is_acute",
     "ang.is_obtuse",
-    "cnt.listed",
-    "test.meets"
+    "cnt.listed"
    ],
    "problems": 2,
    "same_method_as": [
@@ -1903,13 +1653,13 @@
    ]
   },
   {
-   "id": "shape_possible(condition, shape)~c668b6",
-   "title": "shape_possible(condition, shape)~c668b6",
-   "newUnit": "shape_possible(condition, shape)~c668b6",
+   "id": "shape_possible(condition, shape)",
+   "title": "shape_possible(condition, shape)",
+   "newUnit": "shape_possible(condition, shape)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "shape_possible(condition, shape)~c668b6"
+    "shape_possible(condition, shape)"
    ],
    "takes": [
     "condition",
@@ -1919,10 +1669,7 @@
    "own_rules": [
     "geo.can_have"
    ],
-   "problems": 3,
-   "same_method_as": [
-    "shape_possible(condition, shape)~c1f02c"
-   ]
+   "problems": 2
   },
   {
    "id": "shapes_with_attributes(of, shapes)~292f3c",
@@ -1940,37 +1687,27 @@
    "produces": "shapes_with_attributes",
    "own_rules": [
     "ang.is_acute",
-    "cnt.listed",
-    "test.meets"
+    "cnt.listed"
    ],
    "problems": 1
   },
   {
-   "id": "symmetry_lines(figure)~7cdf84",
-   "title": "symmetry_lines(figure)~7cdf84",
-   "newUnit": "symmetry_lines(figure)~7cdf84",
+   "id": "symmetry_lines(figure)~acc74a",
+   "title": "symmetry_lines(figure)~acc74a",
+   "newUnit": "symmetry_lines(figure)~acc74a",
    "composite": false,
    "prereqs": [],
    "components": [
-    "symmetry_lines(figure)~7cdf84"
+    "symmetry_lines(figure)~acc74a"
    ],
    "takes": [
     "figure"
    ],
    "produces": "symmetry_lines",
    "own_rules": [
-    "geo.symmetry_lines",
-    "sel.none"
+    "geo.symmetry_lines"
    ],
-   "problems": 15,
-   "same_method_as": [
-    "symmetry_lines(figure)~089d76",
-    "symmetry_lines(figure)~5b7341",
-    "symmetry_lines(figure)~6a63da",
-    "symmetry_lines(figure)~acc74a",
-    "symmetry_lines(figure)~d6a76e",
-    "symmetry_lines(figure)~f3aca5"
-   ]
+   "problems": 4
   },
   {
    "id": "shapes_with_attributes(of, shapes)~6c2669",
@@ -1990,8 +1727,7 @@
     "ang.is_obtuse",
     "cnt.listed",
     "geo.parallel_pairs",
-    "geo.perpendicular_pairs",
-    "test.meets"
+    "geo.perpendicular_pairs"
    ],
    "problems": 6,
    "same_method_as": [
@@ -1999,32 +1735,7 @@
     "shapes_with_attributes(of, shapes)~cd95aa"
    ],
    "case_uses": [
-    "symmetry_lines(figure)~7cdf84"
-   ]
-  },
-  {
-   "id": "share_equally(k, t)",
-   "title": "share_equally(k, t)",
-   "newUnit": "share_equally(k, t)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "share_equally(k, t)"
-   ],
-   "takes": [
-    "k",
-    "t"
-   ],
-   "produces": "share_equally",
-   "own_rules": [
-    "div.decide_divide",
-    "div.qdigit",
-    "pv.compose"
-   ],
-   "problems": 4,
-   "case_uses": [
-    "difference(a, b)",
-    "digit_value(g, n)"
+    "symmetry_lines(figure)~acc74a"
    ]
   },
   {
@@ -2060,12 +1771,13 @@
    ],
    "produces": "square_side_from_perimeter",
    "own_rules": [
-    "geo.side_count"
+    "geo.side_count",
+    "mix.write"
    ],
    "problems": 4,
    "case_uses": [
-    "choose:amount_difference(x, y)~6cebb9",
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)",
+    "quotient_remainder(a, b)"
    ]
   },
   {
@@ -2126,73 +1838,28 @@
    "problems": 1
   },
   {
-   "id": "times_k(a, b)~f87c1d",
-   "title": "times_k(a, b)~f87c1d",
-   "newUnit": "times_k(a, b)~f87c1d",
+   "id": "times_smaller(b, k)~8e01d2",
+   "title": "times_smaller(b, k)~8e01d2",
+   "newUnit": "times_smaller(b, k)~8e01d2",
    "composite": false,
    "prereqs": [],
    "components": [
-    "times_k(a, b)~f87c1d"
+    "times_smaller(b, k)~8e01d2"
    ],
    "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "times_k",
-   "own_rules": [
-    "mcmp.find_times"
-   ],
-   "problems": 8,
-   "same_method_as": [
-    "times_k(a, b)~0b1167"
-   ],
-   "case_uses": [
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "times_larger(a, k)~9867d2",
-   "title": "times_larger(a, k)~9867d2",
-   "newUnit": "times_larger(a, k)~9867d2",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "times_larger(a, k)~9867d2"
-   ],
-   "takes": [
-    "a",
+    "b",
     "k"
    ],
-   "produces": "times_larger",
+   "produces": "times_smaller",
    "own_rules": [
-    "mcmp.find_larger"
+    "mcmp.find_smaller",
+    "mix.write"
    ],
-   "problems": 30,
-   "same_method_as": [
-    "times_larger(a, k)~dd6683"
-   ],
+   "problems": 15,
    "case_uses": [
-    "product(a, b)#1"
+    "angle_missing_part(known, n, whole)",
+    "quotient_remainder(a, b)"
    ]
-  },
-  {
-   "id": "times_missing_whole(p, x)",
-   "title": "times_missing_whole(p, x)",
-   "newUnit": "times_missing_whole(p, x)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "times_missing_whole(p, x)"
-   ],
-   "takes": [
-    "p",
-    "x"
-   ],
-   "produces": "times_missing_whole",
-   "own_rules": [
-    "div.one"
-   ],
-   "problems": 5
   },
   {
    "id": "to_mixed_x(x)",
@@ -2213,55 +1880,31 @@
    ],
    "problems": 3,
    "case_uses": [
-    "k_times_x(k, x)~5f116d",
-    "quotient_ab(a, b)#2"
+    "frac_as_sum(k, x)",
+    "quotient_remainder(a, b)"
    ]
   },
   {
-   "id": "units_in(n, u)",
-   "title": "units_in(n, u)",
-   "newUnit": "units_in(n, u)",
+   "id": "unit_ratio(a, b)",
+   "title": "unit_ratio(a, b)",
+   "newUnit": "unit_ratio(a, b)",
    "composite": false,
    "prereqs": [],
    "components": [
-    "units_in(n, u)"
+    "unit_ratio(a, b)"
    ],
    "takes": [
-    "n",
-    "u"
+    "a",
+    "b"
    ],
-   "produces": "units_in",
+   "produces": "unit_ratio",
    "own_rules": [
-    "div.self",
-    "pv.count_units",
-    "pv.units_in",
-    "pv.wholes_and_rest"
+    "unit.factor",
+    "unit.smaller"
    ],
-   "problems": 21
-  },
-  {
-   "id": "units_value(k, u)",
-   "title": "units_value(k, u)",
-   "newUnit": "units_value(k, u)",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "units_value(k, u)"
-   ],
-   "takes": [
-    "k",
-    "u"
-   ],
-   "produces": "units_value",
-   "own_rules": [
-    "pv.place_product",
-    "pv.term",
-    "pv.times_pow10"
-   ],
-   "problems": 9,
+   "problems": 3,
    "case_uses": [
-    "digit_value(g, n)",
-    "from_expanded(terms)"
+    "product(a, b)#1"
    ]
   },
   {
@@ -2283,15 +1926,324 @@
    "problems": 6
   },
   {
-   "id": "amount_left_many(x, ys)~1d142b",
-   "title": "amount_left_many(x, ys)~1d142b",
-   "newUnit": "amount_left_many(x, ys)~1d142b",
+   "id": "data_range(plot)",
+   "title": "data_range(plot)",
+   "newUnit": "data_range(plot)",
+   "composite": false,
+   "prereqs": [
+    "amount_difference(x, y)#1"
+   ],
+   "components": [
+    "data_range(plot)"
+   ],
+   "takes": [
+    "plot"
+   ],
+   "produces": "data_range",
+   "own_rules": [
+    "plot.ends"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "amount_left_many(unit, x, ys)",
+   "title": "amount_left_many(unit, x, ys)",
+   "newUnit": "amount_left_many(unit, x, ys)",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "amount_left_many(unit, x, ys)"
+   ],
+   "takes": [
+    "unit",
+    "x",
+    "ys"
+   ],
+   "produces": "amount_left_many",
+   "own_rules": [
+    "mix.decide_keep",
+    "unit.factor"
+   ],
+   "problems": 2,
+   "case_uses": [
+    "amount_left_many(x, ys)",
+    "difference(a, b)",
+    "quotient_remainder(a, b)",
+    "sum(a, b)"
+   ]
+  },
+  {
+   "id": "answer_check(claim, expr)",
+   "title": "answer_check(claim, expr)",
+   "newUnit": "answer_check(claim, expr)",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "answer_check(claim, expr)"
+   ],
+   "takes": [
+    "claim",
+    "expr"
+   ],
+   "produces": "answer_check",
+   "own_rules": [
+    "pv.split",
+    "pv.term",
+    "test.at_least",
+    "test.equal"
+   ],
+   "problems": 3,
+   "case_uses": [
+    "relation_ab(a, b)"
+   ]
+  },
+  {
+   "id": "digit_ratio_among(g, m, r, xs)",
+   "title": "digit_ratio_among(g, m, r, xs)",
+   "newUnit": "digit_ratio_among(g, m, r, xs)",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "digit_ratio_among(g, m, r, xs)"
+   ],
+   "takes": [
+    "g",
+    "m",
+    "r",
+    "xs"
+   ],
+   "produces": "digit_ratio_among",
+   "own_rules": [
+    "pv.split",
+    "pv.term"
+   ],
+   "problems": 3,
+   "same_method_as": [
+    "digit_ratio_pair(g, ns, r)"
+   ]
+  },
+  {
+   "id": "equiv_k_others(k, x)",
+   "title": "equiv_k_others(k, x)",
+   "newUnit": "equiv_k_others(k, x)",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "equiv_k_others(k, x)"
+   ],
+   "takes": [
+    "k",
+    "x"
+   ],
+   "produces": "equiv_k_others",
+   "own_rules": [
+    "frac.pick_scale"
+   ],
+   "problems": 22,
+   "same_method_as": [
+    "equiv_other(x)"
+   ],
+   "case_uses": [
+    "frac_as_sum(k, x)"
+   ]
+  },
+  {
+   "id": "frac_xy_relation(x, y)#6",
+   "title": "frac_xy_relation(x, y)#6: by compare the sizes of the parts",
+   "newUnit": "frac_xy_relation(x, y)#6",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "frac_xy_relation(x, y)#6"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ],
+   "produces": "frac_xy_relation",
+   "own_rules": [
+    "frac.decide_num_same",
+    "frac.via_numerators"
+   ],
+   "problems": 85,
+   "case_uses": [
+    "angle_missing_part(known, n, whole)"
+   ]
+  },
+  {
+   "id": "groups_model_value(model)",
+   "title": "groups_model_value(model)",
+   "newUnit": "groups_model_value(model)",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "groups_model_value(model)"
+   ],
+   "takes": [
+    "model"
+   ],
+   "produces": "groups_model_value",
+   "own_rules": [
+    "cnt.groups"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "line_between(between, line, nearer)~d4eb23",
+   "title": "line_between(between, line, nearer)~d4eb23",
+   "newUnit": "line_between(between, line, nearer)~d4eb23",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "line_between(between, line, nearer)~d4eb23"
+   ],
+   "takes": [
+    "between",
+    "line",
+    "nearer"
+   ],
+   "produces": "line_between",
+   "own_rules": [
+    "dec.read",
+    "line.gaps"
+   ],
+   "problems": 3,
+   "same_method_as": [
+    "line_between(between, line, nearer)~3eb97d"
+   ],
+   "case_uses": [
+    "amount_difference(x, y)#1",
+    "amount_sum(xs)#1",
+    "angle_missing_part(known, n, whole)",
+    "frac_as_sum(k, x)",
+    "from_expanded(terms)",
+    "to_decimal(x)"
+   ]
+  },
+  {
+   "id": "line_labels(line)",
+   "title": "line_labels(line)",
+   "newUnit": "line_labels(line)",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "line_labels(line)"
+   ],
+   "takes": [
+    "line"
+   ],
+   "produces": "line_labels",
+   "own_rules": [
+    "line.gaps"
+   ],
+   "problems": 5,
+   "case_uses": [
+    "frac_as_sum(k, x)"
+   ]
+  },
+  {
+   "id": "rect_area_lw(l, w)~2adc26",
+   "title": "rect_area_lw(l, w)~2adc26",
+   "newUnit": "rect_area_lw(l, w)~2adc26",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "rect_area_lw(l, w)~2adc26"
+   ],
+   "takes": [
+    "l",
+    "w"
+   ],
+   "produces": "rect_area_lw",
+   "own_rules": [
+    "geo.area_factors"
+   ],
+   "problems": 7,
+   "same_method_as": [
+    "rect_area_lw(l, w)~e5cf9f"
+   ]
+  },
+  {
+   "id": "times_as_many_test(a, b, k)",
+   "title": "times_as_many_test(a, b, k)",
+   "newUnit": "times_as_many_test(a, b, k)",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "times_as_many_test(a, b, k)"
+   ],
+   "takes": [
+    "a",
+    "b",
+    "k"
+   ],
+   "produces": "times_as_many_test",
+   "own_rules": [
+    "test.equal"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "times_larger(a, k)~9867d2",
+   "title": "times_larger(a, k)~9867d2",
+   "newUnit": "times_larger(a, k)~9867d2",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1"
+   ],
+   "components": [
+    "times_larger(a, k)~9867d2"
+   ],
+   "takes": [
+    "a",
+    "k"
+   ],
+   "produces": "times_larger",
+   "own_rules": [
+    "dec.read",
+    "mcmp.find_larger",
+    "unit.factor"
+   ],
+   "problems": 32,
+   "same_method_as": [
+    "times_larger(a, k)~843313",
+    "times_larger(a, k)~dd6683",
+    "times_larger(a, k, unit)"
+   ],
+   "case_uses": [
+    "frac_as_sum(k, x)"
+   ]
+  },
+  {
+   "id": "amount_left_many(x, ys)",
+   "title": "amount_left_many(x, ys)",
+   "newUnit": "amount_left_many(x, ys)",
    "composite": false,
    "prereqs": [
     "difference(a, b)"
    ],
    "components": [
-    "amount_left_many(x, ys)~1d142b"
+    "amount_left_many(x, ys)"
    ],
    "takes": [
     "x",
@@ -2301,55 +2253,52 @@
    "own_rules": [
     "pv.compose"
    ],
-   "problems": 9
-  },
-  {
-   "id": "closer_to(a, b, n)",
-   "title": "closer_to(a, b, n)",
-   "newUnit": "closer_to(a, b, n)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)"
-   ],
-   "components": [
-    "closer_to(a, b, n)"
-   ],
-   "takes": [
-    "a",
-    "b",
-    "n"
-   ],
-   "produces": "closer_to",
-   "own_rules": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place"
-   ],
-   "problems": 10,
+   "problems": 9,
    "case_uses": [
-    "digit_value(g, n)"
+    "sum(a, b)"
    ]
   },
   {
-   "id": "count_affordable(money, price)",
-   "title": "count_affordable(money, price)",
-   "newUnit": "count_affordable(money, price)",
+   "id": "measure_difference(a, b)",
+   "title": "measure_difference(a, b)",
+   "newUnit": "measure_difference(a, b)",
+   "composite": false,
+   "prereqs": [
+    "difference(a, b)",
+    "product(a, b)#1"
+   ],
+   "components": [
+    "measure_difference(a, b)"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "measure_difference",
+   "own_rules": [
+    "unit.factor"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "pattern_next_from_terms(terms)",
+   "title": "pattern_next_from_terms(terms)",
+   "newUnit": "pattern_next_from_terms(terms)",
    "composite": false,
    "prereqs": [
     "difference(a, b)"
    ],
    "components": [
-    "count_affordable(money, price)"
+    "pattern_next_from_terms(terms)"
    ],
    "takes": [
-    "money",
-    "price"
+    "terms"
    ],
-   "produces": "count_affordable",
+   "produces": "pattern_next_from_terms",
    "own_rules": [
-    "div.decide_divide",
-    "div.qdigit"
+    "test.equal"
    ],
-   "problems": 2
+   "problems": 1
   },
   {
    "id": "time_before(d, t)",
@@ -2377,503 +2326,24 @@
    ]
   },
   {
-   "id": "amount_a_minus_b(a, b)",
-   "title": "amount_a_minus_b(a, b)",
-   "newUnit": "amount_a_minus_b(a, b)",
+   "id": "frac_sum_model(xs)",
+   "title": "frac_sum_model(xs)",
+   "newUnit": "frac_sum_model(xs)",
    "composite": false,
    "prereqs": [
-    "difference(a, b)",
-    "sum(a, b)"
+    "amount_sum(xs)#1"
    ],
    "components": [
-    "amount_a_minus_b(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "amount_a_minus_b",
-   "own_rules": [
-    "pv.place_product"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "kth_multiple(b, k)",
-   "title": "kth_multiple(b, k)",
-   "newUnit": "kth_multiple(b, k)",
-   "composite": false,
-   "prereqs": [
-    "sum(a, b)"
-   ],
-   "components": [
-    "kth_multiple(b, k)"
-   ],
-   "takes": [
-    "b",
-    "k"
-   ],
-   "produces": "kth_multiple",
-   "own_rules": [
-    "pv.place_product"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "perimeter_of_kind(shape, side)",
-   "title": "perimeter_of_kind(shape, side)",
-   "newUnit": "perimeter_of_kind(shape, side)",
-   "composite": false,
-   "prereqs": [
-    "sum(a, b)"
-   ],
-   "components": [
-    "perimeter_of_kind(shape, side)"
-   ],
-   "takes": [
-    "shape",
-    "side"
-   ],
-   "produces": "perimeter_of_kind",
-   "own_rules": [
-    "geo.equal_sides_of"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "amount_left_many(x, ys)~725c7e#2",
-   "title": "amount_left_many(x, ys)~725c7e#2: by turn each into parts",
-   "newUnit": "amount_left_many(x, ys)~725c7e#2",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1"
-   ],
-   "components": [
-    "amount_left_many(x, ys)~725c7e#2"
-   ],
-   "takes": [
-    "x",
-    "ys"
-   ],
-   "produces": "amount_left_many",
-   "own_rules": [
-    "frac.decide_same",
-    "frac.whole_as"
-   ],
-   "problems": 4,
-   "case_uses": [
-    "k_times_x(k, x)~5f116d",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "choose:amount_difference(x, y)~10e852",
-   "title": "choose how to solve amount_difference(x, y)~10e852",
-   "newUnit": "choose:amount_difference(x, y)~10e852",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~27bc7b#2"
-   ],
-   "components": [
-    "choose:amount_difference(x, y)~10e852"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_difference"
-  },
-  {
-   "id": "choose:amount_difference(x, y)~3c9abd",
-   "title": "choose how to solve amount_difference(x, y)~3c9abd",
-   "newUnit": "choose:amount_difference(x, y)~3c9abd",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~27bc7b#2"
-   ],
-   "components": [
-    "choose:amount_difference(x, y)~3c9abd"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_difference"
-  },
-  {
-   "id": "choose:amount_difference(x, y)~6cebb9",
-   "title": "choose how to solve amount_difference(x, y)~6cebb9",
-   "newUnit": "choose:amount_difference(x, y)~6cebb9",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~27bc7b#2"
-   ],
-   "components": [
-    "choose:amount_difference(x, y)~6cebb9"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_difference"
-  },
-  {
-   "id": "choose:amount_difference(x, y)~ab24c3",
-   "title": "choose how to solve amount_difference(x, y)~ab24c3",
-   "newUnit": "choose:amount_difference(x, y)~ab24c3",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~27bc7b#2"
-   ],
-   "components": [
-    "choose:amount_difference(x, y)~ab24c3"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_difference"
-  },
-  {
-   "id": "amount_left(x, y)~6cebb9#2",
-   "title": "amount_left(x, y)~6cebb9#2: by turn each into parts",
-   "newUnit": "amount_left(x, y)~6cebb9#2",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "amount_left(x, y)~6cebb9#2"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_left",
-   "own_rules": [
-    "mix.write"
-   ],
-   "problems": 5,
-   "case_uses": [
-    "difference(a, b)"
-   ]
-  },
-  {
-   "id": "amount_left(x, y)~8f8a33#2",
-   "title": "amount_left(x, y)~8f8a33#2: by turn each into parts",
-   "newUnit": "amount_left(x, y)~8f8a33#2",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "amount_left(x, y)~8f8a33#2"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "amount_left",
-   "own_rules": [
-    "mix.decide_keep",
-    "mix.write"
-   ],
-   "problems": 3,
-   "case_uses": [
-    "difference(a, b)",
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "choose:amount_a_minus_b(a, b)",
-   "title": "choose how to solve amount_a_minus_b(a, b)",
-   "newUnit": "choose:amount_a_minus_b(a, b)",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "difference(a, b)",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "choose:amount_a_minus_b(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "amount_a_minus_b"
-  },
-  {
-   "id": "equiv_scale(k, x)",
-   "title": "equiv_scale(k, x)",
-   "newUnit": "equiv_scale(k, x)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "equiv_scale(k, x)"
-   ],
-   "takes": [
-    "k",
-    "x"
-   ],
-   "produces": "equiv_scale",
-   "own_rules": [
-    "frac.of_parts"
-   ],
-   "problems": 13,
-   "same_method_as": [
-    "groups_of_groups_total(a, b, x)",
-    "whole_whole_frac(a, b, x)"
-   ]
-  },
-  {
-   "id": "estimate_product_vs(a, b, m)",
-   "title": "estimate_product_vs(a, b, m)",
-   "newUnit": "estimate_product_vs(a, b, m)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "estimate_product_vs(a, b, m)"
-   ],
-   "takes": [
-    "a",
-    "b",
-    "m"
-   ],
-   "produces": "estimate_product_vs",
-   "own_rules": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place"
-   ],
-   "problems": 2,
-   "same_method_as": [
-    "expr_relation_lr(left, right)"
-   ]
-  },
-  {
-   "id": "frac_xy_relation(x, y)#6",
-   "title": "frac_xy_relation(x, y)#6: by compare the sizes of the parts",
-   "newUnit": "frac_xy_relation(x, y)#6",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "frac_xy_relation(x, y)#6"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "frac_xy_relation",
-   "own_rules": [
-    "frac.decide_num_same",
-    "frac.via_numerators"
-   ],
-   "problems": 71,
-   "same_method_as": [
-    "expr_relation_ab(a, b)~0b1167#2",
-    "expr_relation_ab(a, b)~1f6d82#2"
-   ]
-  },
-  {
-   "id": "groups_model_value(model)",
-   "title": "groups_model_value(model)",
-   "newUnit": "groups_model_value(model)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "groups_model_value(model)"
-   ],
-   "takes": [
-    "model"
-   ],
-   "produces": "groups_model_value",
-   "own_rules": [
-    "cnt.groups"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "in_unit(q, to)~fea7e9",
-   "title": "in_unit(q, to)~fea7e9",
-   "newUnit": "in_unit(q, to)~fea7e9",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "in_unit(q, to)~fea7e9"
-   ],
-   "takes": [
-    "q",
-    "to"
-   ],
-   "produces": "in_unit",
-   "own_rules": [
-    "unit.factor"
-   ],
-   "problems": 5,
-   "same_method_as": [
-    "in_unit(q, to)~5f3dbe"
-   ],
-   "case_uses": [
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "line_labels(line)",
-   "title": "line_labels(line)",
-   "newUnit": "line_labels(line)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "line_labels(line)"
-   ],
-   "takes": [
-    "line"
-   ],
-   "produces": "line_labels",
-   "own_rules": [
-    "line.gaps"
-   ],
-   "problems": 5,
-   "case_uses": [
-    "k_times_x(k, x)~5f116d"
-   ]
-  },
-  {
-   "id": "measure_difference(a, b)",
-   "title": "measure_difference(a, b)",
-   "newUnit": "measure_difference(a, b)",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "measure_difference(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "measure_difference",
-   "own_rules": [
-    "unit.factor"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "missing_addend_amount(a, s)~53c4b3#2",
-   "title": "missing_addend_amount(a, s)~53c4b3#2: by turn each into parts",
-   "newUnit": "missing_addend_amount(a, s)~53c4b3#2",
-   "composite": false,
-   "prereqs": [
-    "difference(a, b)",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "missing_addend_amount(a, s)~53c4b3#2"
-   ],
-   "takes": [
-    "a",
-    "s"
-   ],
-   "produces": "missing_addend_amount",
-   "own_rules": [
-    "frac.whole_as",
-    "mix.decide_keep"
-   ],
-   "problems": 2,
-   "case_uses": [
-    "choose:amount_difference(x, y)~6cebb9",
-    "k_times_x(k, x)~5f116d",
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "multiple_of(above, k)",
-   "title": "multiple_of(above, k)",
-   "newUnit": "multiple_of(above, k)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "multiple_of(above, k)"
-   ],
-   "takes": [
-    "above",
-    "k"
-   ],
-   "produces": "multiple_of",
-   "own_rules": [
-    "div.decide_divide"
-   ],
-   "problems": 12
-  },
-  {
-   "id": "per_each_total(each, n)",
-   "title": "per_each_total(each, n)",
-   "newUnit": "per_each_total(each, n)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1"
-   ],
-   "components": [
-    "per_each_total(each, n)"
-   ],
-   "takes": [
-    "each",
-    "n"
-   ],
-   "produces": "per_each_total",
-   "own_rules": [
-    "frac.decide_same"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "amount_sum(xs)~3c5586",
-   "title": "amount_sum(xs)~3c5586",
-   "newUnit": "amount_sum(xs)~3c5586",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550",
-    "product(a, b)#1",
-    "sum(a, b)"
-   ],
-   "components": [
-    "amount_sum(xs)~3c5586"
+    "frac_sum_model(xs)"
    ],
    "takes": [
     "xs"
    ],
-   "produces": "amount_sum",
+   "produces": "frac_sum_model",
    "own_rules": [
-    "frac.whole_as"
+    "draw.frac_model"
    ],
-   "problems": 5,
-   "case_uses": [
-    "choose:amount_difference(x, y)~6cebb9",
-    "k_times_x(k, x)~5f116d"
-   ]
+   "problems": 1
   },
   {
    "id": "models_total(models)",
@@ -2881,7 +2351,7 @@
    "newUnit": "models_total(models)",
    "composite": false,
    "prereqs": [
-    "amount_sum(xs)~eab550"
+    "amount_sum(xs)#1"
    ],
    "components": [
     "models_total(models)"
@@ -2896,203 +2366,157 @@
    ],
    "problems": 3,
    "case_uses": [
-    "k_times_x(k, x)~5f116d"
+    "frac_as_sum(k, x)"
    ]
   },
   {
-   "id": "perimeter_from_attributes(shape)~067feb#2",
-   "title": "perimeter_from_attributes(shape)~067feb#2: by turn each into parts",
-   "newUnit": "perimeter_from_attributes(shape)~067feb#2",
+   "id": "perimeter_from_attributes(shape)~636749",
+   "title": "perimeter_from_attributes(shape)~636749",
+   "newUnit": "perimeter_from_attributes(shape)~636749",
    "composite": false,
    "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550",
-    "product(a, b)#1",
-    "sum(a, b)"
+    "amount_sum(xs)#1"
    ],
    "components": [
-    "perimeter_from_attributes(shape)~067feb#2"
+    "perimeter_from_attributes(shape)~636749"
    ],
    "takes": [
     "shape"
    ],
    "produces": "perimeter_from_attributes",
    "own_rules": [
-    "ang.is_right",
-    "cnt.listed",
-    "geo.is_rectangle",
-    "geo.opposite_equal"
+    "geo.mirror_sides",
+    "geo.stated_symmetry"
    ],
-   "problems": 2,
+   "problems": 4,
    "same_method_as": [
-    "perimeter_from_attributes(shape, unit)#2"
-   ],
-   "case_uses": [
-    "choose:amount_difference(x, y)~6cebb9",
-    "count_corners(shape)~a0271b"
+    "perimeter_from_attributes(shape)~9c7706",
+    "perimeter_from_attributes(shape)~e37e12",
+    "perimeter_from_attributes(shape)~fc955a"
    ]
   },
   {
-   "id": "angles_of_kind(angles, figure, kind)~704db1",
-   "title": "angles_of_kind(angles, figure, kind)~704db1",
-   "newUnit": "angles_of_kind(angles, figure, kind)~704db1",
+   "id": "take_away_model(parts, whole)",
+   "title": "take_away_model(parts, whole)",
+   "newUnit": "take_away_model(parts, whole)",
    "composite": false,
    "prereqs": [
-    "angle_kind_drawn(angle)~92373a"
+    "amount_difference(x, y)#1",
+    "amount_sum(xs)#1"
    ],
    "components": [
-    "angles_of_kind(angles, figure, kind)~704db1"
+    "take_away_model(parts, whole)"
    ],
    "takes": [
-    "angles",
-    "figure",
-    "kind"
+    "parts",
+    "whole"
    ],
-   "produces": "angles_of_kind",
+   "produces": "take_away_model",
    "own_rules": [
-    "test.same"
-   ],
-   "problems": 2,
-   "same_method_as": [
-    "angles_of_kind(angles, figure, kind)~9dd920"
-   ]
-  },
-  {
-   "id": "count_corner_kind(kind, shape)",
-   "title": "count_corner_kind(kind, shape)",
-   "newUnit": "count_corner_kind(kind, shape)",
-   "composite": false,
-   "prereqs": [
-    "angle_kind_drawn(angle)~92373a"
-   ],
-   "components": [
-    "count_corner_kind(kind, shape)"
-   ],
-   "takes": [
-    "kind",
-    "shape"
-   ],
-   "produces": "count_corner_kind",
-   "own_rules": [
-    "cnt.listed",
-    "test.same"
-   ],
-   "problems": 3
-  },
-  {
-   "id": "angles_fill_turn(d)",
-   "title": "angles_fill_turn(d)",
-   "newUnit": "angles_fill_turn(d)",
-   "composite": false,
-   "prereqs": [
-    "quotient_ab(a, b)#2"
-   ],
-   "components": [
-    "angles_fill_turn(d)"
-   ],
-   "takes": [
-    "d"
-   ],
-   "produces": "angles_fill_turn",
-   "own_rules": [
-    "ang.full_turn"
-   ],
-   "problems": 6,
-   "same_method_as": [
-    "turn_degrees_f(f)"
-   ]
-  },
-  {
-   "id": "collections_total(xs)",
-   "title": "collections_total(xs)",
-   "newUnit": "collections_total(xs)",
-   "composite": false,
-   "prereqs": [
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ],
-   "components": [
-    "collections_total(xs)"
-   ],
-   "takes": [
-    "xs"
-   ],
-   "produces": "collections_total",
-   "own_rules": [
-    "frac.decide_same"
+    "draw.frac_model"
    ],
    "problems": 1
   },
   {
-   "id": "count_combinations(units, x)",
-   "title": "count_combinations(units, x)",
-   "newUnit": "count_combinations(units, x)",
+   "id": "digit_ratio_g(a, b, g)",
+   "title": "digit_ratio_g(a, b, g)",
+   "newUnit": "digit_ratio_g(a, b, g)",
    "composite": false,
    "prereqs": [
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)"
    ],
    "components": [
-    "count_combinations(units, x)"
+    "digit_ratio_g(a, b, g)"
    ],
    "takes": [
-    "units",
-    "x"
+    "a",
+    "b",
+    "g"
    ],
-   "produces": "count_combinations",
+   "produces": "digit_ratio_g",
    "own_rules": [
-    "pv.tenths_as_hundredths"
+    "pv.split",
+    "pv.term"
    ],
-   "problems": 2,
+   "problems": 8
+  },
+  {
+   "id": "fit_count(A, s)",
+   "title": "fit_count(A, s)",
+   "newUnit": "fit_count(A, s)",
+   "composite": false,
+   "prereqs": [
+    "angle_missing_part(known, n, whole)"
+   ],
+   "components": [
+    "fit_count(A, s)"
+   ],
+   "takes": [
+    "A",
+    "s"
+   ],
+   "produces": "fit_count",
+   "own_rules": [
+    "unit.factor"
+   ],
+   "problems": 6,
    "case_uses": [
-    "difference(a, b)",
-    "product(a, b)#1",
-    "sum(a, b)"
+    "product(a, b)#1"
    ]
   },
   {
-   "id": "equiv_with_numerator(n, x)",
-   "title": "equiv_with_numerator(n, x)",
-   "newUnit": "equiv_with_numerator(n, x)",
+   "id": "line_names(line)~b55f2f",
+   "title": "line_names(line)~b55f2f",
+   "newUnit": "line_names(line)~b55f2f",
    "composite": false,
    "prereqs": [
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
    ],
    "components": [
-    "equiv_with_numerator(n, x)"
+    "line_names(line)~b55f2f"
    ],
    "takes": [
-    "n",
-    "x"
+    "line"
    ],
-   "produces": "equiv_with_numerator",
+   "produces": "line_names",
    "own_rules": [
-    "frac.of_parts"
+    "frac.pick_scale",
+    "line.gaps"
    ],
-   "problems": 2
+   "problems": 5,
+   "case_uses": [
+    "frac_as_sum(k, x)"
+   ]
   },
   {
-   "id": "frac_xy_relation(x, y)#7",
-   "title": "frac_xy_relation(x, y)#7: by compare the sizes of the parts",
-   "newUnit": "frac_xy_relation(x, y)#7",
+   "id": "measure_ratio(a, b)~0b1167",
+   "title": "measure_ratio(a, b)~0b1167",
+   "newUnit": "measure_ratio(a, b)~0b1167",
    "composite": false,
    "prereqs": [
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
    ],
    "components": [
-    "frac_xy_relation(x, y)#7"
+    "measure_ratio(a, b)~0b1167"
    ],
    "takes": [
-    "x",
-    "y"
+    "a",
+    "b"
    ],
-   "produces": "frac_xy_relation",
+   "produces": "measure_ratio",
    "own_rules": [
-    "frac.decide_num_same",
-    "frac.via_numerators"
+    "dec.read",
+    "mix.decide_keep",
+    "pv.wholes_and_rest",
+    "unit.factor",
+    "unit.smaller"
    ],
-   "problems": 26
+   "problems": 7,
+   "case_uses": [
+    "frac_as_sum(k, x)"
+   ]
   },
   {
    "id": "minute_turn(amount, unit)~b61d1e",
@@ -3100,8 +2524,8 @@
    "newUnit": "minute_turn(amount, unit)~b61d1e",
    "composite": false,
    "prereqs": [
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
    ],
    "components": [
     "minute_turn(amount, unit)~b61d1e"
@@ -3130,7 +2554,7 @@
    "newUnit": "minutes_for_turn_d(d)",
    "composite": false,
    "prereqs": [
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)"
    ],
    "components": [
     "minutes_for_turn_d(d)"
@@ -3151,7 +2575,7 @@
    "newUnit": "minutes_for_turn_time(d, start)",
    "composite": false,
    "prereqs": [
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)"
    ],
    "components": [
     "minutes_for_turn_time(d, start)"
@@ -3170,264 +2594,169 @@
    "problems": 1
   },
   {
-   "id": "repeat_nth(n, unit)",
-   "title": "repeat_nth(n, unit)",
-   "newUnit": "repeat_nth(n, unit)",
+   "id": "pattern_rule_from_terms(terms)",
+   "title": "pattern_rule_from_terms(terms)",
+   "newUnit": "pattern_rule_from_terms(terms)",
    "composite": false,
    "prereqs": [
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)",
+    "difference(a, b)"
    ],
    "components": [
-    "repeat_nth(n, unit)"
+    "pattern_rule_from_terms(terms)"
    ],
    "takes": [
-    "n",
-    "unit"
+    "terms"
    ],
-   "produces": "repeat_nth",
+   "produces": "pattern_rule_from_terms",
    "own_rules": [
-    "cnt.items",
-    "seq.item_at"
+    "test.equal"
    ],
-   "problems": 11,
+   "problems": 1
+  },
+  {
+   "id": "side_from_perimeter_attributes(P, shape)~4511f5",
+   "title": "side_from_perimeter_attributes(P, shape)~4511f5",
+   "newUnit": "side_from_perimeter_attributes(P, shape)~4511f5",
+   "composite": false,
+   "prereqs": [
+    "angle_missing_part(known, n, whole)"
+   ],
+   "components": [
+    "side_from_perimeter_attributes(P, shape)~4511f5"
+   ],
+   "takes": [
+    "P",
+    "shape"
+   ],
+   "produces": "side_from_perimeter_attributes",
+   "own_rules": [
+    "geo.mirror_sides",
+    "geo.stated_symmetry"
+   ],
+   "problems": 3,
    "same_method_as": [
-    "repeat_extend(count, unit)"
+    "side_from_perimeter_attributes(P, shape)~dbdf16",
+    "side_from_perimeter_attributes(P, shape)~df2620"
+   ],
+   "case_uses": [
+    "amount_sum(xs)#1",
+    "difference(a, b)"
    ]
   },
   {
-   "id": "times_missing_frac(k, p)",
-   "title": "times_missing_frac(k, p)",
-   "newUnit": "times_missing_frac(k, p)",
+   "id": "square_side_from_perimeter(p)",
+   "title": "square_side_from_perimeter(p)",
+   "newUnit": "square_side_from_perimeter(p)",
    "composite": false,
    "prereqs": [
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)"
    ],
    "components": [
-    "times_missing_frac(k, p)"
+    "square_side_from_perimeter(p)"
    ],
    "takes": [
-    "k",
     "p"
    ],
-   "produces": "times_missing_frac",
+   "produces": "square_side_from_perimeter",
    "own_rules": [
-    "frac.of_parts"
+    "geo.side_count"
    ],
-   "problems": 8
+   "problems": 1
   },
   {
-   "id": "blocks_for(cube, n)",
-   "title": "blocks_for(cube, n)",
-   "newUnit": "blocks_for(cube, n)",
+   "id": "times_k(a, b)~f87c1d",
+   "title": "times_k(a, b)~f87c1d",
+   "newUnit": "times_k(a, b)~f87c1d",
    "composite": false,
    "prereqs": [
-    "digit_value(g, n)"
+    "angle_missing_part(known, n, whole)"
    ],
    "components": [
-    "blocks_for(cube, n)"
-   ],
-   "takes": [
-    "cube",
-    "n"
-   ],
-   "produces": "blocks_for",
-   "own_rules": [
-    "pv.wholes_and_rest"
-   ],
-   "problems": 6,
-   "case_uses": [
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "relation_ab(a, b)",
-   "title": "relation_ab(a, b)",
-   "newUnit": "relation_ab(a, b)",
-   "composite": false,
-   "prereqs": [
-    "digit_value(g, n)"
-   ],
-   "components": [
-    "relation_ab(a, b)"
+    "times_k(a, b)~f87c1d"
    ],
    "takes": [
     "a",
     "b"
    ],
-   "produces": "relation_ab",
+   "produces": "times_k",
    "own_rules": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place"
+    "mcmp.find_times"
    ],
    "problems": 14,
    "same_method_as": [
-    "clued_number_compare(digits, hi, lo, m)"
+    "times_k(a, b)~0b1167",
+    "times_k_ab(a, b)"
    ]
   },
   {
-   "id": "digit_ratio_g(a, b, g)",
-   "title": "digit_ratio_g(a, b, g)",
-   "newUnit": "digit_ratio_g(a, b, g)",
+   "id": "times_smaller(b, k)~6e4c7e",
+   "title": "times_smaller(b, k)~6e4c7e",
+   "newUnit": "times_smaller(b, k)~6e4c7e",
    "composite": false,
    "prereqs": [
-    "digit_value(g, n)",
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
    ],
    "components": [
-    "digit_ratio_g(a, b, g)"
+    "times_smaller(b, k)~6e4c7e"
    ],
    "takes": [
-    "a",
     "b",
-    "g"
+    "k"
    ],
-   "produces": "digit_ratio_g",
+   "produces": "times_smaller",
    "own_rules": [
-    "pv.term"
+    "mcmp.find_smaller",
+    "unit.factor"
    ],
-   "problems": 8
+   "problems": 2,
+   "same_method_as": [
+    "times_smaller(b, k, unit)"
+   ]
   },
   {
-   "id": "expanded(n)",
-   "title": "expanded(n)",
-   "newUnit": "expanded(n)",
+   "id": "times_smaller_array(columns, k, rows)",
+   "title": "times_smaller_array(columns, k, rows)",
+   "newUnit": "times_smaller_array(columns, k, rows)",
    "composite": false,
    "prereqs": [
-    "digit_value(g, n)"
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
    ],
    "components": [
-    "expanded(n)"
+    "times_smaller_array(columns, k, rows)"
    ],
    "takes": [
-    "n"
+    "columns",
+    "k",
+    "rows"
    ],
-   "produces": "expanded",
+   "produces": "times_smaller_array",
    "own_rules": [
-    "pv.term"
-   ],
-   "problems": 14
-  },
-  {
-   "id": "less_by(d, n)",
-   "title": "less_by(d, n)",
-   "newUnit": "less_by(d, n)",
-   "composite": false,
-   "prereqs": [
-    "digit_value(g, n)"
-   ],
-   "components": [
-    "less_by(d, n)"
-   ],
-   "takes": [
-    "d",
-    "n"
-   ],
-   "produces": "less_by",
-   "own_rules": [
-    "cnt.prev",
-    "pv.add_ten",
-    "pv.compose",
-    "sub.decide_lend_here"
-   ],
-   "problems": 4
-  },
-  {
-   "id": "place_value_ratio(n, places)",
-   "title": "place_value_ratio(n, places)",
-   "newUnit": "place_value_ratio(n, places)",
-   "composite": false,
-   "prereqs": [
-    "digit_value(g, n)"
-   ],
-   "components": [
-    "place_value_ratio(n, places)"
-   ],
-   "takes": [
-    "n",
-    "places"
-   ],
-   "produces": "place_value_ratio",
-   "own_rules": [
-    "pv.place_ratio",
-    "pv.term"
+    "mcmp.find_smaller"
    ],
    "problems": 1
   },
   {
-   "id": "answer_check(claim, expr)",
-   "title": "answer_check(claim, expr)",
-   "newUnit": "answer_check(claim, expr)",
+   "id": "turn_degrees_f(f)",
+   "title": "turn_degrees_f(f)",
+   "newUnit": "turn_degrees_f(f)",
    "composite": false,
    "prereqs": [
-    "digit_value(g, n)",
-    "product(a, b)#1",
-    "times_as_many_test(a, b, k)"
+    "angle_missing_part(known, n, whole)"
    ],
    "components": [
-    "answer_check(claim, expr)"
+    "turn_degrees_f(f)"
    ],
    "takes": [
-    "claim",
-    "expr"
+    "f"
    ],
-   "produces": "answer_check",
+   "produces": "turn_degrees_f",
    "own_rules": [
-    "pv.term",
-    "test.at_least"
+    "ang.full_turn"
    ],
-   "problems": 3,
-   "case_uses": [
-    "measure_relation(a, b)#1"
-   ]
-  },
-  {
-   "id": "digit_ratio_among(g, m, r, xs)",
-   "title": "digit_ratio_among(g, m, r, xs)",
-   "newUnit": "digit_ratio_among(g, m, r, xs)",
-   "composite": false,
-   "prereqs": [
-    "digit_value(g, n)",
-    "product(a, b)#1",
-    "times_as_many_test(a, b, k)"
-   ],
-   "components": [
-    "digit_ratio_among(g, m, r, xs)"
-   ],
-   "takes": [
-    "g",
-    "m",
-    "r",
-    "xs"
-   ],
-   "produces": "digit_ratio_among",
-   "own_rules": [
-    "pv.term"
-   ],
-   "problems": 3,
-   "same_method_as": [
-    "digit_ratio_pair(g, ns, r)"
-   ]
-  },
-  {
-   "id": "equation_shows_times(eq, k)",
-   "title": "equation_shows_times(eq, k)",
-   "newUnit": "equation_shows_times(eq, k)",
-   "composite": false,
-   "prereqs": [
-    "times_as_many_test(a, b, k)"
-   ],
-   "components": [
-    "equation_shows_times(eq, k)"
-   ],
-   "takes": [
-    "eq",
-    "k"
-   ],
-   "produces": "equation_shows_times",
-   "own_rules": [
-    "eq.as_product"
-   ],
-   "problems": 6
+   "problems": 2
   },
   {
    "id": "blocks_value(blocks, cube)",
@@ -3460,7 +2789,6 @@
    "composite": false,
    "prereqs": [
     "difference(a, b)",
-    "digit_value(g, n)",
     "from_expanded(terms)"
    ],
    "components": [
@@ -3480,7 +2808,8 @@
     "card.put",
     "cnt.prev",
     "pv.compose",
-    "pv.half_unit"
+    "pv.half_unit",
+    "pv.split"
    ],
    "problems": 3
   },
@@ -3491,8 +2820,7 @@
    "composite": false,
    "prereqs": [
     "from_expanded(terms)",
-    "product(a, b)#1",
-    "times_as_many_test(a, b, k)"
+    "product(a, b)#1"
    ],
    "components": [
     "forms_match_among(pairs)"
@@ -3554,13 +2882,29 @@
    "problems": 3
   },
   {
+   "id": "choose:model_of_dec(x)",
+   "title": "choose how to solve model_of_dec(x)",
+   "newUnit": "choose:model_of_dec(x)",
+   "composite": false,
+   "prereqs": [
+    "model_of_dec(x)#1",
+    "model_of_dec(x)#2"
+   ],
+   "components": [
+    "choose:model_of_dec(x)"
+   ],
+   "takes": [
+    "x"
+   ],
+   "produces": "model_of_dec"
+  },
+  {
    "id": "clock_angle(t)",
    "title": "clock_angle(t)",
    "newUnit": "clock_angle(t)",
    "composite": false,
    "prereqs": [
-    "crossing_angles(d)",
-    "measure_relation(a, b)#1"
+    "relation_ab(a, b)"
    ],
    "components": [
     "clock_angle(t)"
@@ -3571,29 +2915,29 @@
    "produces": "clock_angle",
    "own_rules": [
     "ang.full_turn",
+    "ang.straight_is",
     "clock.hours_in_turn",
     "clock.read"
    ],
    "problems": 7,
    "case_uses": [
+    "angle_missing_part(known, n, whole)",
     "difference(a, b)",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "product(a, b)#1"
    ]
   },
   {
-   "id": "clock_angle_compare(t1, t2)#1",
-   "title": "clock_angle_compare(t1, t2)#1: the first method",
-   "newUnit": "clock_angle_compare(t1, t2)#1",
+   "id": "clock_angle_compare(t1, t2)",
+   "title": "clock_angle_compare(t1, t2)",
+   "newUnit": "clock_angle_compare(t1, t2)",
    "composite": false,
    "prereqs": [
-    "crossing_angles(d)",
-    "measure_relation(a, b)#1",
+    "angle_missing_part(known, n, whole)",
     "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "relation_ab(a, b)"
    ],
    "components": [
-    "clock_angle_compare(t1, t2)#1"
+    "clock_angle_compare(t1, t2)"
    ],
    "takes": [
     "t1",
@@ -3602,90 +2946,188 @@
    "produces": "clock_angle_compare",
    "own_rules": [
     "ang.full_turn",
+    "ang.straight_is",
     "clock.hours_in_turn",
     "clock.minutes_in_turn",
     "clock.read"
    ],
    "problems": 4,
    "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
-    "choose:amount_difference(x, y)~6cebb9",
+    "amount_difference(x, y)#1",
+    "amount_sum(xs)#1",
     "choose:frac_xy_relation(x, y)",
     "difference(a, b)",
     "sum(a, b)"
    ]
   },
   {
-   "id": "clock_angle_compare(t1, t2)#2",
-   "title": "clock_angle_compare(t1, t2)#2: by turn each into parts",
-   "newUnit": "clock_angle_compare(t1, t2)#2",
+   "id": "clue_puzzle(among, names, relations, unit)~34a73d",
+   "title": "clue_puzzle(among, names, relations, unit)~34a73d",
+   "newUnit": "clue_puzzle(among, names, relations, unit)~34a73d",
    "composite": false,
    "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "crossing_angles(d)",
-    "difference(a, b)",
-    "measure_relation(a, b)#1",
+    "angle_missing_part(known, n, whole)",
     "product(a, b)#1",
-    "quotient_ab(a, b)#2",
-    "sum(a, b)"
+    "relation_ab(a, b)"
    ],
    "components": [
-    "clock_angle_compare(t1, t2)#2"
+    "clue_puzzle(among, names, relations, unit)~34a73d"
    ],
    "takes": [
-    "t1",
-    "t2"
+    "among",
+    "names",
+    "relations",
+    "unit"
    ],
-   "produces": "clock_angle_compare",
+   "produces": "clue_puzzle",
    "own_rules": [
-    "ang.full_turn",
-    "clock.hours_in_turn",
-    "clock.minutes_in_turn",
-    "clock.read"
+    "sel.choose",
+    "unit.factor"
    ],
-   "problems": 3,
-   "case_uses": [
-    "choose:amount_difference(x, y)~6cebb9",
-    "choose:frac_xy_relation(x, y)"
+   "problems": 2,
+   "same_method_as": [
+    "clue_puzzle(among, names, relations, unit)~6203fe"
    ]
   },
   {
-   "id": "comparison_sets_true(sets)",
-   "title": "comparison_sets_true(sets)",
-   "newUnit": "comparison_sets_true(sets)",
+   "id": "data_range(data)~b6e862",
+   "title": "data_range(data)~b6e862",
+   "newUnit": "data_range(data)~b6e862",
    "composite": false,
    "prereqs": [
-    "amount_sum(xs)~eab550",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "difference(a, b)",
+    "relation_ab(a, b)"
    ],
    "components": [
-    "comparison_sets_true(sets)"
+    "data_range(data)~b6e862"
    ],
    "takes": [
-    "sets"
+    "data"
    ],
-   "produces": "comparison_sets_true",
+   "produces": "data_range",
    "own_rules": [
-    "dec.read",
-    "frac.cmp_like",
-    "pv.tenths_as_hundredths",
-    "test.same"
+    "sel.extreme"
    ],
    "problems": 1
   },
   {
-   "id": "dec_xy_relation(x, y)",
-   "title": "dec_xy_relation(x, y)",
-   "newUnit": "dec_xy_relation(x, y)",
+   "id": "dec_extreme(which, xs)#1",
+   "title": "dec_extreme(which, xs)#1: the first method",
+   "newUnit": "dec_extreme(which, xs)#1",
    "composite": false,
    "prereqs": [
-    "amount_sum(xs)~eab550",
-    "measure_relation(a, b)#1"
+    "relation_ab(a, b)"
    ],
    "components": [
-    "dec_xy_relation(x, y)"
+    "dec_extreme(which, xs)#1"
+   ],
+   "takes": [
+    "which",
+    "xs"
+   ],
+   "produces": "dec_extreme",
+   "own_rules": [
+    "dec.read"
+   ],
+   "problems": 5,
+   "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
+   ]
+  },
+  {
+   "id": "dec_extreme(which, xs)#2",
+   "title": "dec_extreme(which, xs)#2: by each tenth is ten hundredths",
+   "newUnit": "dec_extreme(which, xs)#2",
+   "composite": false,
+   "prereqs": [
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "dec_extreme(which, xs)#2"
+   ],
+   "takes": [
+    "which",
+    "xs"
+   ],
+   "produces": "dec_extreme",
+   "own_rules": [
+    "dec.read",
+    "pv.tenths_as_hundredths"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "dec_ordered(order, xs)#1",
+   "title": "dec_ordered(order, xs)#1: the first method",
+   "newUnit": "dec_ordered(order, xs)#1",
+   "composite": false,
+   "prereqs": [
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "dec_ordered(order, xs)#1"
+   ],
+   "takes": [
+    "order",
+    "xs"
+   ],
+   "produces": "dec_ordered",
+   "own_rules": [
+    "dec.read",
+    "ins.decide_here",
+    "ord.place"
+   ],
+   "problems": 9,
+   "same_method_as": [
+    "nth_in_order(k, xs)~0b3b5d",
+    "nth_in_order(k, xs)~337c3d#1"
+   ],
+   "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
+   ]
+  },
+  {
+   "id": "dec_ordered(order, xs)#2",
+   "title": "dec_ordered(order, xs)#2: by each tenth is ten hundredths",
+   "newUnit": "dec_ordered(order, xs)#2",
+   "composite": false,
+   "prereqs": [
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "dec_ordered(order, xs)#2"
+   ],
+   "takes": [
+    "order",
+    "xs"
+   ],
+   "produces": "dec_ordered",
+   "own_rules": [
+    "dec.read",
+    "ins.decide_here",
+    "ord.place",
+    "pv.tenths_as_hundredths"
+   ],
+   "problems": 4,
+   "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
+   ]
+  },
+  {
+   "id": "dec_xy_relation(x, y)#1",
+   "title": "dec_xy_relation(x, y)#1: the first method",
+   "newUnit": "dec_xy_relation(x, y)#1",
+   "composite": false,
+   "prereqs": [
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "dec_xy_relation(x, y)#1"
    ],
    "takes": [
     "x",
@@ -3695,70 +3137,133 @@
    "own_rules": [
     "dec.read",
     "frac.cmp_like",
-    "pv.tenths_as_hundredths"
+    "frac.decide_same"
    ],
-   "problems": 17,
+   "problems": 35,
    "case_uses": [
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
    ]
   },
   {
-   "id": "expr_relation_ab(a, b)~0b1167#1",
-   "title": "expr_relation_ab(a, b)~0b1167#1: the first method",
-   "newUnit": "expr_relation_ab(a, b)~0b1167#1",
+   "id": "dec_xy_relation(x, y)#2",
+   "title": "dec_xy_relation(x, y)#2: by each tenth is ten hundredths",
+   "newUnit": "dec_xy_relation(x, y)#2",
    "composite": false,
    "prereqs": [
-    "measure_relation(a, b)#1",
-    "product(a, b)#1"
+    "relation_ab(a, b)"
    ],
    "components": [
-    "expr_relation_ab(a, b)~0b1167#1"
+    "dec_xy_relation(x, y)#2"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ],
+   "produces": "dec_xy_relation",
+   "own_rules": [
+    "dec.read",
+    "frac.cmp_like",
+    "frac.decide_same",
+    "pv.tenths_as_hundredths"
+   ],
+   "problems": 17
+  },
+  {
+   "id": "digit_value_compare(a, b, g)",
+   "title": "digit_value_compare(a, b, g)",
+   "newUnit": "digit_value_compare(a, b, g)",
+   "composite": false,
+   "prereqs": [
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "digit_value_compare(a, b, g)"
    ],
    "takes": [
     "a",
-    "b"
+    "b",
+    "g"
    ],
-   "produces": "expr_relation_ab",
+   "produces": "digit_value_compare",
    "own_rules": [
-    "frac.cmp_like",
-    "frac.decide_scale_first",
-    "frac.via_benchmark"
+    "sel.extreme"
    ],
-   "problems": 5,
+   "problems": 3,
    "same_method_as": [
-    "expr_relation_ab(a, b)~1f6d82#1"
-   ],
-   "case_uses": [
-    "amount_sum(xs)~eab550",
-    "k_times_x(k, x)~5f116d",
-    "quotient_ab(a, b)#2"
+    "digit_value_compare(g, ns)"
    ]
   },
   {
-   "id": "frac_ascending_xs(xs)#1",
-   "title": "frac_ascending_xs(xs)#1: the first method",
-   "newUnit": "frac_ascending_xs(xs)#1",
+   "id": "equations_for_groups_among(equations, k, x)",
+   "title": "equations_for_groups_among(equations, k, x)",
+   "newUnit": "equations_for_groups_among(equations, k, x)",
    "composite": false,
    "prereqs": [
-    "measure_relation(a, b)#1"
+    "product(a, b)#1",
+    "relation_ab(a, b)"
    ],
    "components": [
-    "frac_ascending_xs(xs)#1"
+    "equations_for_groups_among(equations, k, x)"
    ],
    "takes": [
-    "xs"
+    "equations",
+    "k",
+    "x"
    ],
-   "produces": "frac_ascending_xs",
+   "produces": "equations_for_groups_among",
    "own_rules": [
-    "ins.decide_here",
-    "ord.place"
+    "eq.put_value"
    ],
-   "problems": 15,
+   "problems": 1
+  },
+  {
+   "id": "equations_for_relation_among(eqs, relation)",
+   "title": "equations_for_relation_among(eqs, relation)",
+   "newUnit": "equations_for_relation_among(eqs, relation)",
+   "composite": false,
+   "prereqs": [
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "equations_for_relation_among(eqs, relation)"
+   ],
+   "takes": [
+    "eqs",
+    "relation"
+   ],
+   "produces": "equations_for_relation_among",
+   "own_rules": [
+    "eq.put_value"
+   ],
+   "problems": 3,
    "same_method_as": [
-    "nth_in_order(k, xs)~0b3b5d",
-    "whole_order(ns, order)"
+    "equations_for_steps_among(sets, situation)"
    ]
+  },
+  {
+   "id": "frac_xy_relation(x, y)#1",
+   "title": "frac_xy_relation(x, y)#1: the first method",
+   "newUnit": "frac_xy_relation(x, y)#1",
+   "composite": false,
+   "prereqs": [
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "frac_xy_relation(x, y)#1"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ],
+   "produces": "frac_xy_relation",
+   "own_rules": [
+    "frac.cmp_like",
+    "frac.decide_same"
+   ],
+   "problems": 116
   },
   {
    "id": "frac_xy_relation(x, y)#2",
@@ -3766,8 +3271,8 @@
    "newUnit": "frac_xy_relation(x, y)#2",
    "composite": false,
    "prereqs": [
-    "measure_relation(a, b)#1",
-    "product(a, b)#1"
+    "product(a, b)#1",
+    "relation_ab(a, b)"
    ],
    "components": [
     "frac_xy_relation(x, y)#2"
@@ -3778,22 +3283,22 @@
    ],
    "produces": "frac_xy_relation",
    "own_rules": [
-    "frac.cmp_like"
+    "frac.cmp_like",
+    "frac.decide_same",
+    "frac.decide_scale_first"
    ],
-   "problems": 56,
+   "problems": 143,
    "case_uses": [
-    "amount_sum(xs)~eab550"
+    "angle_missing_part(known, n, whole)"
    ]
   },
   {
    "id": "frac_xy_relation(x, y)#3",
-   "title": "frac_xy_relation(x, y)#3: the first method",
+   "title": "frac_xy_relation(x, y)#3: by compare each with one half",
    "newUnit": "frac_xy_relation(x, y)#3",
    "composite": false,
    "prereqs": [
-    "measure_relation(a, b)#1",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "relation_ab(a, b)"
    ],
    "components": [
     "frac_xy_relation(x, y)#3"
@@ -3804,21 +3309,18 @@
    ],
    "produces": "frac_xy_relation",
    "own_rules": [
-    "frac.cmp_like",
-    "frac.decide_scale_first"
+    "frac.via_benchmark",
+    "mul.double"
    ],
-   "problems": 104,
-   "case_uses": [
-    "amount_sum(xs)~eab550"
-   ]
+   "problems": 73
   },
   {
    "id": "frac_xy_relation(x, y)#4",
-   "title": "frac_xy_relation(x, y)#4: by compare each with one half",
+   "title": "frac_xy_relation(x, y)#4: by compare each with one whole",
    "newUnit": "frac_xy_relation(x, y)#4",
    "composite": false,
    "prereqs": [
-    "measure_relation(a, b)#1"
+    "relation_ab(a, b)"
    ],
    "components": [
     "frac_xy_relation(x, y)#4"
@@ -3829,12 +3331,36 @@
    ],
    "produces": "frac_xy_relation",
    "own_rules": [
-    "frac.via_benchmark",
-    "mul.double"
+    "frac.via_benchmark"
    ],
-   "problems": 141,
+   "problems": 66
+  },
+  {
+   "id": "line_jump(jump, line)~1276ce",
+   "title": "line_jump(jump, line)~1276ce",
+   "newUnit": "line_jump(jump, line)~1276ce",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "line_jump(jump, line)~1276ce"
+   ],
+   "takes": [
+    "jump",
+    "line"
+   ],
+   "produces": "line_jump",
+   "own_rules": [
+    "line.gaps"
+   ],
+   "problems": 5,
    "same_method_as": [
-    "x_vs_b(b, x)~f5cc91#2"
+    "line_jump(jump, line)~2bf424"
+   ],
+   "case_uses": [
+    "frac_as_sum(k, x)"
    ]
   },
   {
@@ -3843,8 +3369,7 @@
    "newUnit": "make_numbers_between(digits, hi, k, lo)~012f1b",
    "composite": false,
    "prereqs": [
-    "digit_value(g, n)",
-    "measure_relation(a, b)#1"
+    "relation_ab(a, b)"
    ],
    "components": [
     "make_numbers_between(digits, hi, k, lo)~012f1b"
@@ -3859,11 +3384,231 @@
    "own_rules": [
     "cnt.next",
     "pv.compose",
+    "pv.split",
     "sel.choose"
    ],
    "problems": 3,
    "same_method_as": [
     "make_numbers_between(digits, hi, k, lo)~e93379"
+   ]
+  },
+  {
+   "id": "measure_ordered(order, xs)",
+   "title": "measure_ordered(order, xs)",
+   "newUnit": "measure_ordered(order, xs)",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "measure_ordered(order, xs)"
+   ],
+   "takes": [
+    "order",
+    "xs"
+   ],
+   "produces": "measure_ordered",
+   "own_rules": [
+    "ins.decide_here",
+    "ord.place",
+    "unit.factor",
+    "unit.smaller"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "measure_relation(a, b)~1dbddb",
+   "title": "measure_relation(a, b)~1dbddb",
+   "newUnit": "measure_relation(a, b)~1dbddb",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "measure_relation(a, b)~1dbddb"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "measure_relation",
+   "own_rules": [
+    "mix.decide_keep",
+    "unit.factor"
+   ],
+   "problems": 2,
+   "case_uses": [
+    "quotient_remainder(a, b)",
+    "sum(a, b)"
+   ]
+  },
+  {
+   "id": "nearest_among(x, xs)~9c7029#1",
+   "title": "nearest_among(x, xs)~9c7029#1: the first method",
+   "newUnit": "nearest_among(x, xs)~9c7029#1",
+   "composite": false,
+   "prereqs": [
+    "difference(a, b)",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "nearest_among(x, xs)~9c7029#1"
+   ],
+   "takes": [
+    "x",
+    "xs"
+   ],
+   "produces": "nearest_among",
+   "own_rules": [
+    "dec.read",
+    "sel.extreme"
+   ],
+   "problems": 2,
+   "same_method_as": [
+    "nearest_among(x, xs)~fcc06f"
+   ],
+   "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
+   ]
+  },
+  {
+   "id": "nearest_among(x, xs)~9c7029#2",
+   "title": "nearest_among(x, xs)~9c7029#2: by each tenth is ten hundredths",
+   "newUnit": "nearest_among(x, xs)~9c7029#2",
+   "composite": false,
+   "prereqs": [
+    "angle_missing_part(known, n, whole)",
+    "difference(a, b)",
+    "product(a, b)#1",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "nearest_among(x, xs)~9c7029#2"
+   ],
+   "takes": [
+    "x",
+    "xs"
+   ],
+   "produces": "nearest_among",
+   "own_rules": [
+    "dec.read",
+    "pv.tenths_as_hundredths",
+    "sel.extreme"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "nth_in_order(k, xs)~337c3d#2",
+   "title": "nth_in_order(k, xs)~337c3d#2: by each tenth is ten hundredths",
+   "newUnit": "nth_in_order(k, xs)~337c3d#2",
+   "composite": false,
+   "prereqs": [
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "nth_in_order(k, xs)~337c3d#2"
+   ],
+   "takes": [
+    "k",
+    "xs"
+   ],
+   "produces": "nth_in_order",
+   "own_rules": [
+    "dec.read",
+    "ins.decide_here",
+    "ord.place",
+    "pv.tenths_as_hundredths"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "perimeters_compare(r1, r2)#1",
+   "title": "perimeters_compare(r1, r2)#1: the first method",
+   "newUnit": "perimeters_compare(r1, r2)#1",
+   "composite": false,
+   "prereqs": [
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "perimeters_compare(r1, r2)#1"
+   ],
+   "takes": [
+    "r1",
+    "r2"
+   ],
+   "produces": "perimeters_compare",
+   "own_rules": [
+    "geo.rect_sides_from"
+   ],
+   "problems": 3,
+   "same_method_as": [
+    "perimeters_compare(r1, r2)#3"
+   ],
+   "case_uses": [
+    "sum(a, b)"
+   ]
+  },
+  {
+   "id": "rect_same_perimeter_less_area(r1, r2)",
+   "title": "rect_same_perimeter_less_area(r1, r2)",
+   "newUnit": "rect_same_perimeter_less_area(r1, r2)",
+   "composite": false,
+   "prereqs": [
+    "difference(a, b)",
+    "product(a, b)#1",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "rect_same_perimeter_less_area(r1, r2)"
+   ],
+   "takes": [
+    "r1",
+    "r2"
+   ],
+   "produces": "rect_same_perimeter_less_area",
+   "own_rules": [
+    "geo.area_factors"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "round_among(ns, t, u)#2",
+   "title": "round_among(ns, t, u)#2: by find the halfway number",
+   "newUnit": "round_among(ns, t, u)#2",
+   "composite": false,
+   "prereqs": [
+    "from_expanded(terms)",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "round_among(ns, t, u)#2"
+   ],
+   "takes": [
+    "ns",
+    "t",
+    "u"
+   ],
+   "produces": "round_among",
+   "own_rules": [
+    "cnt.next",
+    "pv.compose",
+    "pv.half_unit",
+    "pv.place_of_unit",
+    "pv.split",
+    "rnd.decide_down",
+    "rnd.decide_down_half"
+   ],
+   "problems": 6,
+   "same_method_as": [
+    "round_among(t, u, xs)#2"
+   ],
+   "case_uses": [
+    "sum(a, b)"
    ]
   },
   {
@@ -3874,7 +3619,7 @@
    "prereqs": [
     "difference(a, b)",
     "from_expanded(terms)",
-    "measure_relation(a, b)#1"
+    "relation_ab(a, b)"
    ],
    "components": [
     "round_range_preimage(a, b, d, u)"
@@ -3895,12 +3640,64 @@
    "problems": 2
   },
   {
+   "id": "round_riddle(values)",
+   "title": "round_riddle(values)",
+   "newUnit": "round_riddle(values)",
+   "composite": false,
+   "prereqs": [
+    "difference(a, b)",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "round_riddle(values)"
+   ],
+   "takes": [
+    "values"
+   ],
+   "produces": "round_riddle",
+   "own_rules": [
+    "cnt.prev",
+    "pv.half_unit",
+    "pv.split",
+    "pv.unit_of_place",
+    "sel.extreme"
+   ],
+   "problems": 3,
+   "case_uses": [
+    "from_expanded(terms)"
+   ]
+  },
+  {
+   "id": "round_to_both(targets)",
+   "title": "round_to_both(targets)",
+   "newUnit": "round_to_both(targets)",
+   "composite": false,
+   "prereqs": [
+    "difference(a, b)",
+    "from_expanded(terms)",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "round_to_both(targets)"
+   ],
+   "takes": [
+    "targets"
+   ],
+   "produces": "round_to_both",
+   "own_rules": [
+    "cnt.prev",
+    "pv.half_unit",
+    "sel.extreme"
+   ],
+   "problems": 1
+  },
+  {
    "id": "rounded_u(n, u)#2",
    "title": "rounded_u(n, u)#2: by find the halfway number",
    "newUnit": "rounded_u(n, u)#2",
    "composite": false,
    "prereqs": [
-    "measure_relation(a, b)#1"
+    "relation_ab(a, b)"
    ],
    "components": [
     "rounded_u(n, u)#2"
@@ -3914,180 +3711,84 @@
     "pv.compose",
     "pv.half_unit",
     "pv.place_of_unit",
+    "pv.split",
     "rnd.below_unit",
     "rnd.decide_down_half"
    ],
-   "problems": 130,
+   "problems": 123,
    "case_uses": [
-    "digit_value(g, n)",
     "from_expanded(terms)",
     "sum(a, b)"
    ]
   },
   {
-   "id": "x_vs_b(b, x)~f5cc91#1",
-   "title": "x_vs_b(b, x)~f5cc91#1: the first method",
-   "newUnit": "x_vs_b(b, x)~f5cc91#1",
+   "id": "whole_order(ns, order)",
+   "title": "whole_order(ns, order)",
+   "newUnit": "whole_order(ns, order)",
    "composite": false,
    "prereqs": [
-    "amount_sum(xs)~eab550",
-    "measure_relation(a, b)#1",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "whole_order(ns, order)"
+   ],
+   "takes": [
+    "ns",
+    "order"
+   ],
+   "produces": "whole_order",
+   "own_rules": [
+    "ins.decide_here",
+    "ord.place"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "words_compare(n, words)",
+   "title": "words_compare(n, words)",
+   "newUnit": "words_compare(n, words)",
+   "composite": false,
+   "prereqs": [
+    "from_expanded(terms)",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "words_compare(n, words)"
+   ],
+   "takes": [
+    "n",
+    "words"
+   ],
+   "produces": "words_compare",
+   "own_rules": [
+    "name.periods",
+    "name.read",
+    "name.thousand",
+    "sel.extreme"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "common_denominator_pair(x, y)",
+   "title": "common_denominator_pair(x, y)",
+   "newUnit": "common_denominator_pair(x, y)",
+   "composite": false,
+   "prereqs": [
+    "frac_as_sum(k, x)",
     "product(a, b)#1"
    ],
    "components": [
-    "x_vs_b(b, x)~f5cc91#1"
+    "common_denominator_pair(x, y)"
    ],
    "takes": [
-    "b",
-    "x"
+    "x",
+    "y"
    ],
-   "produces": "x_vs_b",
+   "produces": "common_denominator_pair",
    "own_rules": [
-    "frac.cmp_like",
-    "frac.decide_scale_first"
+    "frac.decide_same"
    ],
-   "problems": 4,
-   "case_uses": [
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "clue_puzzle(among, names, relations, unit)~34a73d",
-   "title": "clue_puzzle(among, names, relations, unit)~34a73d",
-   "newUnit": "clue_puzzle(among, names, relations, unit)~34a73d",
-   "composite": false,
-   "prereqs": [
-    "in_unit(q, to, unit)~c7a2d3",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ],
-   "components": [
-    "clue_puzzle(among, names, relations, unit)~34a73d"
-   ],
-   "takes": [
-    "among",
-    "names",
-    "relations",
-    "unit"
-   ],
-   "produces": "clue_puzzle",
-   "own_rules": [
-    "sel.choose"
-   ],
-   "problems": 2,
-   "same_method_as": [
-    "clue_puzzle(among, names, relations, unit)~6203fe"
-   ]
-  },
-  {
-   "id": "in_unit(q, to, unit)~b7c7e4",
-   "title": "in_unit(q, to, unit)~b7c7e4",
-   "newUnit": "in_unit(q, to, unit)~b7c7e4",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "in_unit(q, to, unit)~c7a2d3",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "in_unit(q, to, unit)~b7c7e4"
-   ],
-   "takes": [
-    "q",
-    "to",
-    "unit"
-   ],
-   "produces": "in_unit",
-   "own_rules": [
-    "unit.smaller"
-   ],
-   "problems": 8
-  },
-  {
-   "id": "measure_ratio(a, b)",
-   "title": "measure_ratio(a, b)",
-   "newUnit": "measure_ratio(a, b)",
-   "composite": false,
-   "prereqs": [
-    "in_unit(q, to, unit)~c7a2d3",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ],
-   "components": [
-    "measure_ratio(a, b)"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "measure_ratio",
-   "own_rules": [
-    "dec.read",
-    "unit.smaller"
-   ],
-   "problems": 7,
-   "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
-    "k_times_x(k, x)~5f116d"
-   ]
-  },
-  {
-   "id": "measure_relation(a, b)#2",
-   "title": "measure_relation(a, b)#2: the first method",
-   "newUnit": "measure_relation(a, b)#2",
-   "composite": false,
-   "prereqs": [
-    "in_unit(q, to, unit)~c7a2d3",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "measure_relation(a, b)#2"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "measure_relation",
-   "own_rules": [
-    "cmp.decide_more_places",
-    "cmp.decide_next_place",
-    "unit.smaller"
-   ],
-   "problems": 13,
-   "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
-    "choose:frac_xy_relation(x, y)",
-    "digit_value(g, n)"
-   ]
-  },
-  {
-   "id": "measure_total(unit, xs)",
-   "title": "measure_total(unit, xs)",
-   "newUnit": "measure_total(unit, xs)",
-   "composite": false,
-   "prereqs": [
-    "in_unit(q, to, unit)~c7a2d3",
-    "product(a, b)#1",
-    "sum(a, b)"
-   ],
-   "components": [
-    "measure_total(unit, xs)"
-   ],
-   "takes": [
-    "unit",
-    "xs"
-   ],
-   "produces": "measure_total",
-   "own_rules": [
-    "dec.read",
-    "unit.smaller"
-   ],
-   "problems": 3,
-   "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
-    "k_times_x(k, x)~5f116d"
-   ]
+   "problems": 4
   },
   {
    "id": "decimal_to_fraction(x)",
@@ -4095,7 +3796,7 @@
    "newUnit": "decimal_to_fraction(x)",
    "composite": false,
    "prereqs": [
-    "k_times_x(k, x)~5f116d"
+    "frac_as_sum(k, x)"
    ],
    "components": [
     "decimal_to_fraction(x)"
@@ -4110,88 +3811,98 @@
    "problems": 3
   },
   {
-   "id": "missing_addend_amount(a, s)~201cc9",
-   "title": "missing_addend_amount(a, s)~201cc9",
-   "newUnit": "missing_addend_amount(a, s)~201cc9",
+   "id": "equiv_with_denominator(d, x)~dca6cb",
+   "title": "equiv_with_denominator(d, x)~dca6cb",
+   "newUnit": "equiv_with_denominator(d, x)~dca6cb",
    "composite": false,
    "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "k_times_x(k, x)~5f116d"
+    "angle_missing_part(known, n, whole)",
+    "frac_as_sum(k, x)",
+    "product(a, b)#1"
    ],
    "components": [
-    "missing_addend_amount(a, s)~201cc9"
+    "equiv_with_denominator(d, x)~dca6cb"
    ],
    "takes": [
-    "a",
-    "s"
+    "d",
+    "x"
    ],
-   "produces": "missing_addend_amount",
+   "produces": "equiv_with_denominator",
    "own_rules": [
-    "frac.whole_as"
+    "mix.write"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "frac_between(x, y)",
+   "title": "frac_between(x, y)",
+   "newUnit": "frac_between(x, y)",
+   "composite": false,
+   "prereqs": [
+    "frac_as_sum(k, x)",
+    "relation_ab(a, b)"
+   ],
+   "components": [
+    "frac_between(x, y)"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ],
+   "produces": "frac_between",
+   "own_rules": [
+    "frac.decide_same"
    ],
    "problems": 3,
-   "same_method_as": [
-    "missing_addend_amount(a, s)~5174d2#2",
-    "missing_addend_amount(a, s)~5cdf45#2"
-   ],
    "case_uses": [
-    "amount_sum(xs)~eab550",
-    "choose:amount_difference(x, y)~6cebb9",
-    "difference(a, b)"
+    "product(a, b)#1"
    ]
   },
   {
-   "id": "missing_addend_amount(a, s)~5174d2#1",
-   "title": "missing_addend_amount(a, s)~5174d2#1: the first method",
-   "newUnit": "missing_addend_amount(a, s)~5174d2#1",
+   "id": "line_names(line)~aeb231",
+   "title": "line_names(line)~aeb231",
+   "newUnit": "line_names(line)~aeb231",
    "composite": false,
    "prereqs": [
-    "k_times_x(k, x)~5f116d"
+    "frac_as_sum(k, x)",
+    "product(a, b)#1"
    ],
    "components": [
-    "missing_addend_amount(a, s)~5174d2#1"
+    "line_names(line)~aeb231"
    ],
    "takes": [
-    "a",
-    "s"
+    "line"
    ],
-   "produces": "missing_addend_amount",
+   "produces": "line_names",
    "own_rules": [
-    "frac.whole_as"
+    "frac.pick_scale",
+    "line.gaps"
    ],
-   "problems": 2,
-   "same_method_as": [
-    "missing_addend_amount(a, s)~5cdf45#1"
-   ],
-   "case_uses": [
-    "amount_sum(xs)~eab550"
-   ]
+   "problems": 4
   },
   {
-   "id": "missing_addend_amount(a, s)~6b0bd9",
-   "title": "missing_addend_amount(a, s)~6b0bd9",
-   "newUnit": "missing_addend_amount(a, s)~6b0bd9",
+   "id": "model_names(model)",
+   "title": "model_names(model)",
+   "newUnit": "model_names(model)",
    "composite": false,
    "prereqs": [
-    "amount_sum(xs)~eab550",
-    "difference(a, b)",
-    "k_times_x(k, x)~5f116d"
+    "frac_as_sum(k, x)",
+    "product(a, b)#1"
    ],
    "components": [
-    "missing_addend_amount(a, s)~6b0bd9"
+    "model_names(model)"
    ],
    "takes": [
-    "a",
-    "s"
+    "model"
    ],
-   "produces": "missing_addend_amount",
+   "produces": "model_names",
    "own_rules": [
-    "pv.tenths_as_hundredths"
+    "cnt.parts",
+    "cnt.shaded",
+    "dec.read_model",
+    "frac.pick_scale"
    ],
-   "problems": 9,
-   "same_method_as": [
-    "missing_addend_amount(b, s)~db0c08"
-   ]
+   "problems": 4
   },
   {
    "id": "models_as_hundredths_sum(hundredths, tenths)",
@@ -4199,7 +3910,7 @@
    "newUnit": "models_as_hundredths_sum(hundredths, tenths)",
    "composite": false,
    "prereqs": [
-    "k_times_x(k, x)~5f116d"
+    "frac_as_sum(k, x)"
    ],
    "components": [
     "models_as_hundredths_sum(hundredths, tenths)"
@@ -4215,40 +3926,12 @@
    "problems": 1
   },
   {
-   "id": "subset_sum_between(hi, lo, xs)",
-   "title": "subset_sum_between(hi, lo, xs)",
-   "newUnit": "subset_sum_between(hi, lo, xs)",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "from_expanded(terms)",
-    "in_unit(q, to, unit)~c7a2d3",
-    "k_times_x(k, x)~5f116d",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1",
-    "sum(a, b)"
-   ],
-   "components": [
-    "subset_sum_between(hi, lo, xs)"
-   ],
-   "takes": [
-    "hi",
-    "lo",
-    "xs"
-   ],
-   "produces": "subset_sum_between",
-   "own_rules": [
-    "dec.read"
-   ],
-   "problems": 2
-  },
-  {
    "id": "turn_fraction(d)",
    "title": "turn_fraction(d)",
    "newUnit": "turn_fraction(d)",
    "composite": false,
    "prereqs": [
-    "k_times_x(k, x)~5f116d"
+    "frac_as_sum(k, x)"
    ],
    "components": [
     "turn_fraction(d)"
@@ -4263,12 +3946,265 @@
    "problems": 7
   },
   {
+   "id": "containers_needed(a, b, k)",
+   "title": "containers_needed(a, b, k)",
+   "newUnit": "containers_needed(a, b, k)",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1",
+    "quotient_remainder(a, b)"
+   ],
+   "components": [
+    "containers_needed(a, b, k)"
+   ],
+   "takes": [
+    "a",
+    "b",
+    "k"
+   ],
+   "produces": "containers_needed",
+   "own_rules": [
+    "rem.groups_to_hold"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "count_combinations(units, x)",
+   "title": "count_combinations(units, x)",
+   "newUnit": "count_combinations(units, x)",
+   "composite": false,
+   "prereqs": [
+    "quotient_remainder(a, b)"
+   ],
+   "components": [
+    "count_combinations(units, x)"
+   ],
+   "takes": [
+    "units",
+    "x"
+   ],
+   "produces": "count_combinations",
+   "own_rules": [
+    "pv.tenths_as_hundredths"
+   ],
+   "problems": 2,
+   "case_uses": [
+    "difference(a, b)",
+    "product(a, b)#1",
+    "sum(a, b)"
+   ]
+  },
+  {
+   "id": "divides_test(k, n)#2",
+   "title": "divides_test(k, n)#2: by divide",
+   "newUnit": "divides_test(k, n)#2",
+   "composite": false,
+   "prereqs": [
+    "quotient_remainder(a, b)"
+   ],
+   "components": [
+    "divides_test(k, n)#2"
+   ],
+   "takes": [
+    "k",
+    "n"
+   ],
+   "produces": "divides_test",
+   "own_rules": [
+    "test.zero"
+   ],
+   "problems": 54
+  },
+  {
+   "id": "packages_for_rounded(need, size, u)",
+   "title": "packages_for_rounded(need, size, u)",
+   "newUnit": "packages_for_rounded(need, size, u)",
+   "composite": false,
+   "prereqs": [
+    "difference(a, b)",
+    "quotient_remainder(a, b)"
+   ],
+   "components": [
+    "packages_for_rounded(need, size, u)"
+   ],
+   "takes": [
+    "need",
+    "size",
+    "u"
+   ],
+   "produces": "packages_for_rounded",
+   "own_rules": [
+    "rem.groups_to_hold"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "packages_needed(k, n)~b16783",
+   "title": "packages_needed(k, n)~b16783",
+   "newUnit": "packages_needed(k, n)~b16783",
+   "composite": false,
+   "prereqs": [
+    "quotient_remainder(a, b)"
+   ],
+   "components": [
+    "packages_needed(k, n)~b16783"
+   ],
+   "takes": [
+    "k",
+    "n"
+   ],
+   "produces": "packages_needed",
+   "own_rules": [
+    "rem.groups_to_hold"
+   ],
+   "problems": 11,
+   "same_method_as": [
+    "packages_needed(k, n)~98320d"
+   ],
+   "case_uses": [
+    "product(a, b)#1"
+   ]
+  },
+  {
+   "id": "packages_spare(k, n)",
+   "title": "packages_spare(k, n)",
+   "newUnit": "packages_spare(k, n)",
+   "composite": false,
+   "prereqs": [
+    "difference(a, b)",
+    "product(a, b)#1",
+    "quotient_remainder(a, b)"
+   ],
+   "components": [
+    "packages_spare(k, n)"
+   ],
+   "takes": [
+    "k",
+    "n"
+   ],
+   "produces": "packages_spare",
+   "own_rules": [
+    "rem.groups_to_hold"
+   ],
+   "problems": 3
+  },
+  {
+   "id": "rect_side_from_perimeter(P, l)",
+   "title": "rect_side_from_perimeter(P, l)",
+   "newUnit": "rect_side_from_perimeter(P, l)",
+   "composite": false,
+   "prereqs": [
+    "difference(a, b)",
+    "quotient_remainder(a, b)"
+   ],
+   "components": [
+    "rect_side_from_perimeter(P, l)"
+   ],
+   "takes": [
+    "P",
+    "l"
+   ],
+   "produces": "rect_side_from_perimeter",
+   "own_rules": [
+    "mix.write"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "repeat_extend(count, unit)",
+   "title": "repeat_extend(count, unit)",
+   "newUnit": "repeat_extend(count, unit)",
+   "composite": false,
+   "prereqs": [
+    "quotient_remainder(a, b)"
+   ],
+   "components": [
+    "repeat_extend(count, unit)"
+   ],
+   "takes": [
+    "count",
+    "unit"
+   ],
+   "produces": "repeat_extend",
+   "own_rules": [
+    "cnt.items"
+   ],
+   "problems": 5
+  },
+  {
+   "id": "repeat_nth(n, unit)",
+   "title": "repeat_nth(n, unit)",
+   "newUnit": "repeat_nth(n, unit)",
+   "composite": false,
+   "prereqs": [
+    "quotient_remainder(a, b)"
+   ],
+   "components": [
+    "repeat_nth(n, unit)"
+   ],
+   "takes": [
+    "n",
+    "unit"
+   ],
+   "produces": "repeat_nth",
+   "own_rules": [
+    "cnt.items",
+    "seq.item_at"
+   ],
+   "problems": 6
+  },
+  {
+   "id": "times_k(a, about, b)",
+   "title": "times_k(a, about, b)",
+   "newUnit": "times_k(a, about, b)",
+   "composite": false,
+   "prereqs": [
+    "quotient_remainder(a, b)"
+   ],
+   "components": [
+    "times_k(a, about, b)"
+   ],
+   "takes": [
+    "a",
+    "about",
+    "b"
+   ],
+   "produces": "times_k",
+   "own_rules": [
+    "mcmp.find_times",
+    "rnd.nearest_quotient"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "count_corner_kind(kind, shape)",
+   "title": "count_corner_kind(kind, shape)",
+   "newUnit": "count_corner_kind(kind, shape)",
+   "composite": false,
+   "prereqs": [
+    "polygon_angle_classify(shape)"
+   ],
+   "components": [
+    "count_corner_kind(kind, shape)"
+   ],
+   "takes": [
+    "kind",
+    "shape"
+   ],
+   "produces": "count_corner_kind",
+   "own_rules": [
+    "cnt.listed",
+    "test.same"
+   ],
+   "problems": 3
+  },
+  {
    "id": "shape_is(of, shape)~9cf0b0",
    "title": "shape_is(of, shape)~9cf0b0",
    "newUnit": "shape_is(of, shape)~9cf0b0",
    "composite": false,
    "prereqs": [
-    "count_corners(shape)~a0271b"
+    "count_corners(shape)"
    ],
    "components": [
     "shape_is(of, shape)~9cf0b0"
@@ -4295,7 +4231,7 @@
    "newUnit": "shape_is(of, shape)~ca5c44",
    "composite": false,
    "prereqs": [
-    "count_corners(shape)~a0271b"
+    "count_corners(shape)"
    ],
    "components": [
     "shape_is(of, shape)~ca5c44"
@@ -4319,7 +4255,7 @@
    "newUnit": "shapes_of_kind(of, shapes)~5a034e",
    "composite": false,
    "prereqs": [
-    "count_corners(shape)~a0271b"
+    "count_corners(shape)"
    ],
    "components": [
     "shapes_of_kind(of, shapes)~5a034e"
@@ -4333,9 +4269,6 @@
     "ang.is_right",
     "cnt.listed",
     "geo.equal_sides",
-    "geo.is_rectangle",
-    "geo.is_rhombus",
-    "geo.is_right_triangle",
     "geo.parallel_pairs"
    ],
    "problems": 11,
@@ -4351,7 +4284,7 @@
    "newUnit": "shapes_with_attributes(of, shapes)~53e3d2",
    "composite": false,
    "prereqs": [
-    "count_corners(shape)~a0271b"
+    "count_corners(shape)"
    ],
    "components": [
     "shapes_with_attributes(of, shapes)~53e3d2"
@@ -4364,8 +4297,7 @@
    "own_rules": [
     "ang.is_right",
     "cnt.listed",
-    "geo.parallel_pairs",
-    "test.meets"
+    "geo.parallel_pairs"
    ],
    "problems": 1
   },
@@ -4375,7 +4307,7 @@
    "newUnit": "shapes_with_attributes(of, shapes)~a63804",
    "composite": false,
    "prereqs": [
-    "count_corners(shape)~a0271b"
+    "count_corners(shape)"
    ],
    "components": [
     "shapes_with_attributes(of, shapes)~a63804"
@@ -4386,246 +4318,296 @@
    ],
    "produces": "shapes_with_attributes",
    "own_rules": [
-    "geo.perpendicular_pairs",
-    "test.meets"
+    "geo.perpendicular_pairs"
    ],
    "problems": 1
   },
   {
-   "id": "dec_extreme(which, xs)",
-   "title": "dec_extreme(which, xs)",
-   "newUnit": "dec_extreme(which, xs)",
+   "id": "estimate_quotient(a, b)#2",
+   "title": "estimate_quotient(a, b)#2: by find the halfway number",
+   "newUnit": "estimate_quotient(a, b)#2",
    "composite": false,
    "prereqs": [
-    "frac_greatest(xs)",
-    "measure_relation(a, b)#1"
+    "from_expanded(terms)",
+    "quotient_remainder(a, b)",
+    "relation_ab(a, b)",
+    "sum(a, b)"
    ],
    "components": [
-    "dec_extreme(which, xs)"
+    "estimate_quotient(a, b)#2"
    ],
    "takes": [
-    "which",
-    "xs"
+    "a",
+    "b"
    ],
-   "produces": "dec_extreme",
+   "produces": "estimate_quotient",
    "own_rules": [
-    "dec.read",
-    "pv.tenths_as_hundredths"
+    "cnt.next",
+    "pv.compose",
+    "pv.count_units",
+    "pv.half_unit",
+    "pv.place_of_unit",
+    "pv.split",
+    "rnd.decide_down",
+    "rnd.decide_down_half"
    ],
-   "problems": 5,
-   "case_uses": [
+   "problems": 1
+  },
+  {
+   "id": "measure_ratio(a, b)~f2686c",
+   "title": "measure_ratio(a, b)~f2686c",
+   "newUnit": "measure_ratio(a, b)~f2686c",
+   "composite": false,
+   "prereqs": [
+    "angle_missing_part(known, n, whole)",
     "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "sum(a, b)"
+   ],
+   "components": [
+    "measure_ratio(a, b)~f2686c"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ],
+   "produces": "measure_ratio",
+   "own_rules": [
+    "unit.factor"
+   ],
+   "problems": 3,
+   "same_method_as": [
+    "polygon_perimeter_units(sides, unit)",
+    "rectilinear_area(sides, unit)"
    ]
   },
   {
-   "id": "round_riddle(values)",
-   "title": "round_riddle(values)",
-   "newUnit": "round_riddle(values)",
+   "id": "measure_relation(a, b)~222905",
+   "title": "measure_relation(a, b)~222905",
+   "newUnit": "measure_relation(a, b)~222905",
    "composite": false,
    "prereqs": [
-    "difference(a, b)",
-    "frac_greatest(xs)",
-    "measure_relation(a, b)#1"
+    "product(a, b)#1",
+    "relation_ab(a, b)",
+    "sum(a, b)"
    ],
    "components": [
-    "round_riddle(values)"
+    "measure_relation(a, b)~222905"
    ],
    "takes": [
-    "values"
+    "a",
+    "b"
    ],
-   "produces": "round_riddle",
+   "produces": "measure_relation",
    "own_rules": [
-    "cnt.prev",
-    "pv.half_unit",
-    "pv.unit_of_place"
+    "unit.factor"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "measure_total(unit, xs)",
+   "title": "measure_total(unit, xs)",
+   "newUnit": "measure_total(unit, xs)",
+   "composite": false,
+   "prereqs": [
+    "product(a, b)#1",
+    "sum(a, b)"
+   ],
+   "components": [
+    "measure_total(unit, xs)"
+   ],
+   "takes": [
+    "unit",
+    "xs"
+   ],
+   "produces": "measure_total",
+   "own_rules": [
+    "dec.read",
+    "mix.decide_keep",
+    "pv.wholes_and_rest",
+    "unit.factor",
+    "unit.smaller"
    ],
    "problems": 3,
    "case_uses": [
-    "digit_value(g, n)",
-    "from_expanded(terms)"
+    "frac_as_sum(k, x)",
+    "quotient_remainder(a, b)"
    ]
   },
   {
-   "id": "round_to_both(targets)",
-   "title": "round_to_both(targets)",
-   "newUnit": "round_to_both(targets)",
+   "id": "perimeters_compare(r1, r2)#2",
+   "title": "perimeters_compare(r1, r2)#2: by double a length plus a width",
+   "newUnit": "perimeters_compare(r1, r2)#2",
    "composite": false,
    "prereqs": [
-    "difference(a, b)",
-    "frac_greatest(xs)",
-    "from_expanded(terms)",
-    "measure_relation(a, b)#1"
+    "relation_ab(a, b)",
+    "sum(a, b)"
    ],
    "components": [
-    "round_to_both(targets)"
+    "perimeters_compare(r1, r2)#2"
    ],
    "takes": [
-    "targets"
+    "r1",
+    "r2"
    ],
-   "produces": "round_to_both",
+   "produces": "perimeters_compare",
    "own_rules": [
-    "cnt.prev",
-    "pv.half_unit"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "words_compare(n, words)",
-   "title": "words_compare(n, words)",
-   "newUnit": "words_compare(n, words)",
-   "composite": false,
-   "prereqs": [
-    "frac_greatest(xs)",
-    "from_expanded(terms)",
-    "measure_relation(a, b)#1"
-   ],
-   "components": [
-    "words_compare(n, words)"
-   ],
-   "takes": [
-    "n",
-    "words"
-   ],
-   "produces": "words_compare",
-   "own_rules": [
-    "name.periods",
-    "name.read",
-    "name.thousand"
+    "geo.rect_sides_from"
    ],
    "problems": 3
   },
   {
-   "id": "factor_pairs_n(n)",
-   "title": "factor_pairs_n(n)",
-   "newUnit": "factor_pairs_n(n)",
+   "id": "rect_from_area_and_difference(A, d)#1",
+   "title": "rect_from_area_and_difference(A, d)#1: the first method",
+   "newUnit": "rect_from_area_and_difference(A, d)#1",
    "composite": false,
    "prereqs": [
-    "divides_test(k, n)"
+    "product(a, b)#1",
+    "relation_ab(a, b)",
+    "sum(a, b)"
    ],
    "components": [
-    "factor_pairs_n(n)"
+    "rect_from_area_and_difference(A, d)#1"
    ],
    "takes": [
-    "n"
+    "A",
+    "d"
    ],
-   "produces": "factor_pairs_n",
+   "produces": "rect_from_area_and_difference",
    "own_rules": [
-    "fac.decide_go_on",
-    "fac.decide_stop",
-    "fac.one"
+    "geo.area_factors",
+    "geo.rect_sides_from"
    ],
-   "problems": 9,
+   "problems": 1,
    "same_method_as": [
-    "factors(n)"
-   ],
-   "case_uses": [
-    "quotient_ab(a, b)#2"
+    "rect_from_area_and_difference(A, d)#2",
+    "rect_from_area_and_difference(A, d)#3"
    ]
   },
   {
-   "id": "frac_as_whole_times(ways, x)",
-   "title": "frac_as_whole_times(ways, x)",
-   "newUnit": "frac_as_whole_times(ways, x)",
+   "id": "rects_same_area_other_perimeter(r, rects)#1",
+   "title": "rects_same_area_other_perimeter(r, rects)#1: the first method",
+   "newUnit": "rects_same_area_other_perimeter(r, rects)#1",
    "composite": false,
    "prereqs": [
-    "divides_test(k, n)",
-    "quotient_ab(a, b)#2"
+    "product(a, b)#1",
+    "sum(a, b)"
    ],
    "components": [
-    "frac_as_whole_times(ways, x)"
+    "rects_same_area_other_perimeter(r, rects)#1"
    ],
    "takes": [
-    "ways",
-    "x"
+    "r",
+    "rects"
    ],
-   "produces": "frac_as_whole_times",
+   "produces": "rects_same_area_other_perimeter",
    "own_rules": [
-    "fac.decide_go_on",
-    "fac.decide_stop",
-    "fac.one"
+    "geo.area_factors",
+    "geo.rect_sides_from"
    ],
-   "problems": 6,
-   "case_uses": [
-    "k_times_x(k, x)~5f116d"
+   "problems": 1,
+   "same_method_as": [
+    "rects_same_area_other_perimeter(r, rects)#2",
+    "rects_same_area_other_perimeter(r, rects)#3"
    ]
   },
   {
-   "id": "pattern_contains(start, step, v)",
-   "title": "pattern_contains(start, step, v)",
-   "newUnit": "pattern_contains(start, step, v)",
+   "id": "side_from_perimeter_attributes(P, shape)~6d4ca5",
+   "title": "side_from_perimeter_attributes(P, shape)~6d4ca5",
+   "newUnit": "side_from_perimeter_attributes(P, shape)~6d4ca5",
    "composite": false,
    "prereqs": [
     "difference(a, b)",
-    "divides_test(k, n)",
-    "measure_relation(a, b)#1"
+    "sum(a, b)"
    ],
    "components": [
-    "pattern_contains(start, step, v)"
+    "side_from_perimeter_attributes(P, shape)~6d4ca5"
    ],
    "takes": [
-    "start",
-    "step",
-    "v"
+    "P",
+    "shape"
    ],
-   "produces": "pattern_contains",
+   "produces": "side_from_perimeter_attributes",
    "own_rules": [
-    "cnt.next"
+    "geo.mirror_sides",
+    "geo.stated_symmetry"
    ],
-   "problems": 8,
-   "case_uses": [
-    "quotient_ab(a, b)#2"
-   ]
+   "problems": 1
   },
   {
-   "id": "which_divide(n, sizes)",
-   "title": "which_divide(n, sizes)",
-   "newUnit": "which_divide(n, sizes)",
+   "id": "side_from_perimeter_attributes(P, shape)~7b75be",
+   "title": "side_from_perimeter_attributes(P, shape)~7b75be",
+   "newUnit": "side_from_perimeter_attributes(P, shape)~7b75be",
    "composite": false,
    "prereqs": [
-    "divides_test(k, n)"
+    "angle_missing_part(known, n, whole)",
+    "difference(a, b)",
+    "sum(a, b)"
    ],
    "components": [
-    "which_divide(n, sizes)"
+    "side_from_perimeter_attributes(P, shape)~7b75be"
    ],
    "takes": [
-    "n",
-    "sizes"
+    "P",
+    "shape"
    ],
-   "produces": "which_divide",
+   "produces": "side_from_perimeter_attributes",
    "own_rules": [
-    "sel.none"
+    "geo.mirror_sides"
    ],
-   "problems": 7,
-   "case_uses": [
-    "quotient_ab(a, b)#2"
-   ]
+   "problems": 1
   },
   {
-   "id": "model_names(model)",
-   "title": "model_names(model)",
-   "newUnit": "model_names(model)",
+   "id": "subset_sum_between(hi, lo, xs)",
+   "title": "subset_sum_between(hi, lo, xs)",
+   "newUnit": "subset_sum_between(hi, lo, xs)",
    "composite": false,
    "prereqs": [
-    "equiv_other(x)",
-    "k_times_x(k, x)~5f116d",
-    "product(a, b)#1"
+    "frac_as_sum(k, x)",
+    "from_expanded(terms)",
+    "product(a, b)#1",
+    "relation_ab(a, b)",
+    "sum(a, b)"
    ],
    "components": [
-    "model_names(model)"
+    "subset_sum_between(hi, lo, xs)"
    ],
    "takes": [
-    "model"
+    "hi",
+    "lo",
+    "xs"
    ],
-   "produces": "model_names",
+   "produces": "subset_sum_between",
    "own_rules": [
-    "cnt.parts",
-    "cnt.shaded"
+    "dec.read",
+    "mix.decide_keep",
+    "pv.wholes_and_rest",
+    "unit.factor"
    ],
-   "problems": 4,
-   "case_uses": [
-    "model_value(model)#1"
-   ]
+   "problems": 2
+  },
+  {
+   "id": "timeline_from_clues(clues, known)",
+   "title": "timeline_from_clues(clues, known)",
+   "newUnit": "timeline_from_clues(clues, known)",
+   "composite": false,
+   "prereqs": [
+    "difference(a, b)",
+    "relation_ab(a, b)",
+    "sum(a, b)"
+   ],
+   "components": [
+    "timeline_from_clues(clues, known)"
+   ],
+   "takes": [
+    "clues",
+    "known"
+   ],
+   "produces": "timeline_from_clues",
+   "own_rules": [
+    "sel.extreme",
+    "test.equal"
+   ],
+   "problems": 1
   },
   {
    "id": "factor_pair_count(n)",
@@ -4633,7 +4615,7 @@
    "newUnit": "factor_pair_count(n)",
    "composite": false,
    "prereqs": [
-    "factor_of(n)"
+    "factor_pairs_n(n)"
    ],
    "components": [
     "factor_pair_count(n)"
@@ -4651,13 +4633,36 @@
    ]
   },
   {
+   "id": "prime_or_composite(n)",
+   "title": "prime_or_composite(n)",
+   "newUnit": "prime_or_composite(n)",
+   "composite": false,
+   "prereqs": [
+    "factor_pairs_n(n)"
+   ],
+   "components": [
+    "prime_or_composite(n)"
+   ],
+   "takes": [
+    "n"
+   ],
+   "produces": "prime_or_composite",
+   "own_rules": [
+    "fac.is_prime"
+   ],
+   "problems": 24,
+   "same_method_as": [
+    "factor_of(n)"
+   ]
+  },
+  {
    "id": "most_factors_upto(n)",
    "title": "most_factors_upto(n)",
    "newUnit": "most_factors_upto(n)",
    "composite": false,
    "prereqs": [
-    "factor_of(n)",
-    "measure_relation(a, b)#1"
+    "factor_pairs_n(n)",
+    "relation_ab(a, b)"
    ],
    "components": [
     "most_factors_upto(n)"
@@ -4677,8 +4682,7 @@
    "newUnit": "numbers_with_factor_count(c, n)",
    "composite": false,
    "prereqs": [
-    "factor_of(n)",
-    "times_as_many_test(a, b, k)"
+    "factor_pairs_n(n)"
    ],
    "components": [
     "numbers_with_factor_count(c, n)"
@@ -4689,128 +4693,10 @@
    ],
    "produces": "numbers_with_factor_count",
    "own_rules": [
-    "cnt.listed"
+    "cnt.listed",
+    "test.equal"
    ],
    "problems": 2
-  },
-  {
-   "id": "prime_or_composite(n)",
-   "title": "prime_or_composite(n)",
-   "newUnit": "prime_or_composite(n)",
-   "composite": false,
-   "prereqs": [
-    "factor_of(n)"
-   ],
-   "components": [
-    "prime_or_composite(n)"
-   ],
-   "takes": [
-    "n"
-   ],
-   "produces": "prime_or_composite",
-   "own_rules": [
-    "fac.is_prime"
-   ],
-   "problems": 18,
-   "same_method_as": [
-    "primes_among(xs)"
-   ]
-  },
-  {
-   "id": "line_between(between, line, nearer)~d4eb23",
-   "title": "line_between(between, line, nearer)~d4eb23",
-   "newUnit": "line_between(between, line, nearer)~d4eb23",
-   "composite": false,
-   "prereqs": [
-    "line_value(line)~aeb231",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "line_between(between, line, nearer)~d4eb23"
-   ],
-   "takes": [
-    "between",
-    "line",
-    "nearer"
-   ],
-   "produces": "line_between",
-   "own_rules": [
-    "dec.read",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 3,
-   "same_method_as": [
-    "line_between(between, line, nearer)~3eb97d"
-   ],
-   "case_uses": [
-    "amount_sum(xs)~eab550",
-    "difference(a, b)",
-    "from_expanded(terms)",
-    "k_times_x(k, x)~5f116d",
-    "quotient_ab(a, b)#2",
-    "to_decimal(x)"
-   ]
-  },
-  {
-   "id": "line_mark(line, x)~39fac9",
-   "title": "line_mark(line, x)~39fac9",
-   "newUnit": "line_mark(line, x)~39fac9",
-   "composite": false,
-   "prereqs": [
-    "line_value(line)~aeb231",
-    "quotient_ab(a, b)#2"
-   ],
-   "components": [
-    "line_mark(line, x)~39fac9"
-   ],
-   "takes": [
-    "line",
-    "x"
-   ],
-   "produces": "line_mark",
-   "own_rules": [
-    "cnt.next"
-   ],
-   "problems": 14,
-   "case_uses": [
-    "difference(a, b)"
-   ]
-  },
-  {
-   "id": "line_mark(line, x)~48ce7e",
-   "title": "line_mark(line, x)~48ce7e",
-   "newUnit": "line_mark(line, x)~48ce7e",
-   "composite": false,
-   "prereqs": [
-    "k_times_x(k, x)~5f116d",
-    "line_value(line)~aeb231",
-    "quotient_ab(a, b)#2"
-   ],
-   "components": [
-    "line_mark(line, x)~48ce7e"
-   ],
-   "takes": [
-    "line",
-    "x"
-   ],
-   "produces": "line_mark",
-   "own_rules": [
-    "dec.read",
-    "frac.whole_as",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 21,
-   "same_method_as": [
-    "line_mark(line, x)~4cb39d",
-    "line_mark(line, x)~822684",
-    "line_mark(line, x)~a03e77",
-    "line_mark(line, x)~abadc1#1"
-   ],
-   "case_uses": [
-    "amount_sum(xs)~eab550",
-    "difference(a, b)",
-    "product(a, b)#1"
-   ]
   },
   {
    "id": "line_value(line)~6fd127",
@@ -4818,10 +4704,9 @@
    "newUnit": "line_value(line)~6fd127",
    "composite": false,
    "prereqs": [
-    "k_times_x(k, x)~5f116d",
-    "line_value(line)~aeb231",
+    "angle_missing_part(known, n, whole)",
+    "frac_as_sum(k, x)",
     "product(a, b)#1",
-    "quotient_ab(a, b)#2",
     "to_decimal(x)"
    ],
    "components": [
@@ -4832,7 +4717,31 @@
    ],
    "produces": "line_value",
    "own_rules": [
-    "dec.read"
+    "dec.read",
+    "line.gaps"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "model_decimal_among(model, xs)",
+   "title": "model_decimal_among(model, xs)",
+   "newUnit": "model_decimal_among(model, xs)",
+   "composite": false,
+   "prereqs": [
+    "to_decimal(x)"
+   ],
+   "components": [
+    "model_decimal_among(model, xs)"
+   ],
+   "takes": [
+    "model",
+    "xs"
+   ],
+   "produces": "model_decimal_among",
+   "own_rules": [
+    "dec.pad",
+    "dec.read_model",
+    "test.same"
    ],
    "problems": 1
   },
@@ -4854,161 +4763,9 @@
    "own_rules": [
     "dec.read_model"
    ],
-   "problems": 14
-  },
-  {
-   "id": "model_decimal_among(model, xs)",
-   "title": "model_decimal_among(model, xs)",
-   "newUnit": "model_decimal_among(model, xs)",
-   "composite": false,
-   "prereqs": [
-    "model_value(model)#1",
-    "to_decimal(x)"
-   ],
-   "components": [
-    "model_decimal_among(model, xs)"
-   ],
-   "takes": [
-    "model",
-    "xs"
-   ],
-   "produces": "model_decimal_among",
-   "own_rules": [
-    "dec.pad",
-    "test.same"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "model_of_dec(x)#1",
-   "title": "model_of_dec(x)#1: the first method",
-   "newUnit": "model_of_dec(x)#1",
-   "composite": false,
-   "prereqs": [
-    "model_of(d, n)"
-   ],
-   "components": [
-    "model_of_dec(x)#1"
-   ],
-   "takes": [
-    "x"
-   ],
-   "produces": "model_of_dec",
-   "own_rules": [
-    "dec.read"
-   ],
-   "problems": 3,
-   "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "model_of_dec(x)#2",
-   "title": "model_of_dec(x)#2: by each tenth is ten hundredths",
-   "newUnit": "model_of_dec(x)#2",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "model_of(d, n)"
-   ],
-   "components": [
-    "model_of_dec(x)#2"
-   ],
-   "takes": [
-    "x"
-   ],
-   "produces": "model_of_dec",
-   "own_rules": [
-    "dec.read",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "pattern_has_parity(parity, start, step)",
-   "title": "pattern_has_parity(parity, start, step)",
-   "newUnit": "pattern_has_parity(parity, start, step)",
-   "composite": false,
-   "prereqs": [
-    "pattern_term_parity(n, terms)"
-   ],
-   "components": [
-    "pattern_has_parity(parity, start, step)"
-   ],
-   "takes": [
-    "parity",
-    "start",
-    "step"
-   ],
-   "produces": "pattern_has_parity",
-   "own_rules": [
-    "pat.has_parity"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "side_from_perimeter_attributes(P, shape)~4511f5#1",
-   "title": "side_from_perimeter_attributes(P, shape)~4511f5#1: the first method",
-   "newUnit": "side_from_perimeter_attributes(P, shape)~4511f5#1",
-   "composite": false,
-   "prereqs": [
-    "side_from_perimeter_attributes(P, shape)~7b75be"
-   ],
-   "components": [
-    "side_from_perimeter_attributes(P, shape)~4511f5#1"
-   ],
-   "takes": [
-    "P",
-    "shape"
-   ],
-   "produces": "side_from_perimeter_attributes",
-   "own_rules": [
-    "geo.stated_symmetry"
-   ],
-   "problems": 4,
+   "problems": 15,
    "same_method_as": [
-    "side_from_perimeter_attributes(P, shape)~6d4ca5",
-    "side_from_perimeter_attributes(P, shape)~dbdf16",
-    "side_from_perimeter_attributes(P, shape)~df2620#1"
-   ],
-   "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550",
-    "difference(a, b)",
-    "quotient_ab(a, b)#2",
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "side_from_perimeter_attributes(P, shape)~4511f5#2",
-   "title": "side_from_perimeter_attributes(P, shape)~4511f5#2: by turn each into parts",
-   "newUnit": "side_from_perimeter_attributes(P, shape)~4511f5#2",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550",
-    "difference(a, b)",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2",
-    "side_from_perimeter_attributes(P, shape)~7b75be",
-    "sum(a, b)"
-   ],
-   "components": [
-    "side_from_perimeter_attributes(P, shape)~4511f5#2"
-   ],
-   "takes": [
-    "P",
-    "shape"
-   ],
-   "produces": "side_from_perimeter_attributes",
-   "own_rules": [
-    "geo.stated_symmetry"
-   ],
-   "problems": 2,
-   "same_method_as": [
-    "side_from_perimeter_attributes(P, shape)~df2620#2"
+    "model_decimal_less(model)"
    ]
   },
   {
@@ -5017,7 +4774,7 @@
    "newUnit": "shapes_with_attributes(of, shapes)~5e675f",
    "composite": false,
    "prereqs": [
-    "symmetry_lines(figure)~7cdf84"
+    "symmetry_lines(figure)~acc74a"
    ],
    "components": [
     "shapes_with_attributes(of, shapes)~5e675f"
@@ -5028,8 +4785,7 @@
    ],
    "produces": "shapes_with_attributes",
    "own_rules": [
-    "cnt.listed",
-    "test.meets"
+    "cnt.listed"
    ],
    "problems": 4,
    "same_method_as": [
@@ -5039,15 +4795,15 @@
    ]
   },
   {
-   "id": "symmetry_lines(figure)~4b541b",
-   "title": "symmetry_lines(figure)~4b541b",
-   "newUnit": "symmetry_lines(figure)~4b541b",
+   "id": "symmetry_lines(figure)~7cdf84",
+   "title": "symmetry_lines(figure)~7cdf84",
+   "newUnit": "symmetry_lines(figure)~7cdf84",
    "composite": false,
    "prereqs": [
-    "symmetry_lines(figure)~7cdf84"
+    "symmetry_lines(figure)~acc74a"
    ],
    "components": [
-    "symmetry_lines(figure)~4b541b"
+    "symmetry_lines(figure)~7cdf84"
    ],
    "takes": [
     "figure"
@@ -5056,533 +4812,30 @@
    "own_rules": [
     "sel.none"
    ],
-   "problems": 2,
+   "problems": 8,
    "same_method_as": [
+    "symmetry_lines(figure)~4b541b",
+    "symmetry_lines(figure)~d6a76e",
     "symmetry_lines(figure)~ffaf3f"
    ]
   },
   {
-   "id": "times_k(a, about, b)",
-   "title": "times_k(a, about, b)",
-   "newUnit": "times_k(a, about, b)",
+   "id": "choose:dec_extreme(which, xs)",
+   "title": "choose how to solve dec_extreme(which, xs)",
+   "newUnit": "choose:dec_extreme(which, xs)",
    "composite": false,
    "prereqs": [
-    "quotient_ab(a, b)#2",
-    "times_k(a, b)~f87c1d"
+    "dec_extreme(which, xs)#1",
+    "dec_extreme(which, xs)#2"
    ],
    "components": [
-    "times_k(a, about, b)"
+    "choose:dec_extreme(which, xs)"
    ],
    "takes": [
-    "a",
-    "about",
-    "b"
-   ],
-   "produces": "times_k",
-   "own_rules": [
-    "rnd.nearest_quotient"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "amount_sum(xs)~e84afa#1",
-   "title": "amount_sum(xs)~e84afa#1: the first method",
-   "newUnit": "amount_sum(xs)~e84afa#1",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "choose:amount_difference(x, y)~6cebb9"
-   ],
-   "components": [
-    "amount_sum(xs)~e84afa#1"
-   ],
-   "takes": [
+    "which",
     "xs"
    ],
-   "produces": "amount_sum",
-   "own_rules": [
-    "frac.whole_as",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 10,
-   "case_uses": [
-    "k_times_x(k, x)~5f116d",
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "amount_sum(xs)~e84afa#2",
-   "title": "amount_sum(xs)~e84afa#2: by turn each into parts",
-   "newUnit": "amount_sum(xs)~e84afa#2",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "choose:amount_difference(x, y)~6cebb9",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "amount_sum(xs)~e84afa#2"
-   ],
-   "takes": [
-    "xs"
-   ],
-   "produces": "amount_sum",
-   "own_rules": [
-    "frac.whole_as",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 6,
-   "case_uses": [
-    "k_times_x(k, x)~5f116d",
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "data_range(plot)#1",
-   "title": "data_range(plot)#1: the first method",
-   "newUnit": "data_range(plot)#1",
-   "composite": false,
-   "prereqs": [
-    "choose:amount_difference(x, y)~6cebb9"
-   ],
-   "components": [
-    "data_range(plot)#1"
-   ],
-   "takes": [
-    "plot"
-   ],
-   "produces": "data_range",
-   "own_rules": [
-    "plot.ends"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "data_range(plot)#2",
-   "title": "data_range(plot)#2: by turn each into parts",
-   "newUnit": "data_range(plot)#2",
-   "composite": false,
-   "prereqs": [
-    "choose:amount_difference(x, y)~6cebb9",
-    "difference(a, b)",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "data_range(plot)#2"
-   ],
-   "takes": [
-    "plot"
-   ],
-   "produces": "data_range",
-   "own_rules": [
-    "plot.ends"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "expr_equal_test(left, right)~830812#2",
-   "title": "expr_equal_test(left, right)~830812#2: by turn each into parts",
-   "newUnit": "expr_equal_test(left, right)~830812#2",
-   "composite": false,
-   "prereqs": [
-    "choose:amount_difference(x, y)~6cebb9",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "expr_equal_test(left, right)~830812#2"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test",
-   "own_rules": [
-    "frac.whole_as",
-    "test.rel_equal"
-   ],
-   "problems": 2,
-   "case_uses": [
-    "amount_sum(xs)~eab550",
-    "difference(a, b)",
-    "k_times_x(k, x)~5f116d"
-   ]
-  },
-  {
-   "id": "expr_equal_test(left, right)~830812#3",
-   "title": "expr_equal_test(left, right)~830812#3: by turn each into parts (2)",
-   "newUnit": "expr_equal_test(left, right)~830812#3",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "choose:amount_difference(x, y)~6cebb9",
-    "k_times_x(k, x)~5f116d",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1",
-    "sum(a, b)"
-   ],
-   "components": [
-    "expr_equal_test(left, right)~830812#3"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test",
-   "own_rules": [
-    "frac.whole_as",
-    "test.rel_equal"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "expr_equal_test(left, right)~830812#4",
-   "title": "expr_equal_test(left, right)~830812#4: by turn each into parts (3)",
-   "newUnit": "expr_equal_test(left, right)~830812#4",
-   "composite": false,
-   "prereqs": [
-    "choose:amount_difference(x, y)~6cebb9",
-    "difference(a, b)",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "expr_equal_test(left, right)~830812#4"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test",
-   "own_rules": [
-    "test.rel_equal"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "perimeter_from_attributes(shape)~67e7de",
-   "title": "perimeter_from_attributes(shape)~67e7de",
-   "newUnit": "perimeter_from_attributes(shape)~67e7de",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "choose:amount_difference(x, y)~6cebb9",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ],
-   "components": [
-    "perimeter_from_attributes(shape)~67e7de"
-   ],
-   "takes": [
-    "shape"
-   ],
-   "produces": "perimeter_from_attributes",
-   "own_rules": [
-    "geo.opposite_equal"
-   ],
-   "problems": 1,
-   "case_uses": [
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "perimeter_from_attributes(shape)~fc955a",
-   "title": "perimeter_from_attributes(shape)~fc955a",
-   "newUnit": "perimeter_from_attributes(shape)~fc955a",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "choose:amount_difference(x, y)~6cebb9",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2",
-    "side_from_perimeter_attributes(P, shape)~7b75be"
-   ],
-   "components": [
-    "perimeter_from_attributes(shape)~fc955a"
-   ],
-   "takes": [
-    "shape"
-   ],
-   "produces": "perimeter_from_attributes",
-   "own_rules": [
-    "geo.stated_symmetry"
-   ],
-   "problems": 1,
-   "case_uses": [
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "perimeter_from_attributes(shape, unit)#1",
-   "title": "perimeter_from_attributes(shape, unit)#1: the first method",
-   "newUnit": "perimeter_from_attributes(shape, unit)#1",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "choose:amount_difference(x, y)~6cebb9",
-    "count_corners(shape)~a0271b"
-   ],
-   "components": [
-    "perimeter_from_attributes(shape, unit)#1"
-   ],
-   "takes": [
-    "shape",
-    "unit"
-   ],
-   "produces": "perimeter_from_attributes",
-   "own_rules": [
-    "ang.is_right",
-    "cnt.listed",
-    "geo.is_rectangle",
-    "geo.opposite_equal"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "choose:perimeter_from_attributes(shape)~067feb",
-   "title": "choose how to solve perimeter_from_attributes(shape)~067feb",
-   "newUnit": "choose:perimeter_from_attributes(shape)~067feb",
-   "composite": false,
-   "prereqs": [
-    "perimeter_from_attributes(shape)~067feb#1",
-    "perimeter_from_attributes(shape)~067feb#2"
-   ],
-   "components": [
-    "choose:perimeter_from_attributes(shape)~067feb"
-   ],
-   "takes": [
-    "shape"
-   ],
-   "produces": "perimeter_from_attributes"
-  },
-  {
-   "id": "choose:clock_angle_compare(t1, t2)",
-   "title": "choose how to solve clock_angle_compare(t1, t2)",
-   "newUnit": "choose:clock_angle_compare(t1, t2)",
-   "composite": false,
-   "prereqs": [
-    "clock_angle_compare(t1, t2)#1",
-    "clock_angle_compare(t1, t2)#2"
-   ],
-   "components": [
-    "choose:clock_angle_compare(t1, t2)"
-   ],
-   "takes": [
-    "t1",
-    "t2"
-   ],
-   "produces": "clock_angle_compare"
-  },
-  {
-   "id": "choose:expr_relation_ab(a, b)~0b1167",
-   "title": "choose how to solve expr_relation_ab(a, b)~0b1167",
-   "newUnit": "choose:expr_relation_ab(a, b)~0b1167",
-   "composite": false,
-   "prereqs": [
-    "expr_relation_ab(a, b)~0b1167#1",
-    "frac_xy_relation(x, y)#6"
-   ],
-   "components": [
-    "choose:expr_relation_ab(a, b)~0b1167"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "expr_relation_ab"
-  },
-  {
-   "id": "choose:expr_relation_ab(a, b)~1f6d82",
-   "title": "choose how to solve expr_relation_ab(a, b)~1f6d82",
-   "newUnit": "choose:expr_relation_ab(a, b)~1f6d82",
-   "composite": false,
-   "prereqs": [
-    "expr_relation_ab(a, b)~0b1167#1",
-    "frac_xy_relation(x, y)#6"
-   ],
-   "components": [
-    "choose:expr_relation_ab(a, b)~1f6d82"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ],
-   "produces": "expr_relation_ab"
-  },
-  {
-   "id": "dec_ordered(order, xs)#1",
-   "title": "dec_ordered(order, xs)#1: the first method",
-   "newUnit": "dec_ordered(order, xs)#1",
-   "composite": false,
-   "prereqs": [
-    "frac_ascending_xs(xs)#1",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ],
-   "components": [
-    "dec_ordered(order, xs)#1"
-   ],
-   "takes": [
-    "order",
-    "xs"
-   ],
-   "produces": "dec_ordered",
-   "own_rules": [
-    "dec.read",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 6,
-   "same_method_as": [
-    "nth_in_order(k, xs)~337c3d"
-   ]
-  },
-  {
-   "id": "dec_ordered(order, xs)#2",
-   "title": "dec_ordered(order, xs)#2: by each tenth is ten hundredths",
-   "newUnit": "dec_ordered(order, xs)#2",
-   "composite": false,
-   "prereqs": [
-    "frac_ascending_xs(xs)#1"
-   ],
-   "components": [
-    "dec_ordered(order, xs)#2"
-   ],
-   "takes": [
-    "order",
-    "xs"
-   ],
-   "produces": "dec_ordered",
-   "own_rules": [
-    "dec.read",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 3
-  },
-  {
-   "id": "measure_ordered(order, xs)",
-   "title": "measure_ordered(order, xs)",
-   "newUnit": "measure_ordered(order, xs)",
-   "composite": false,
-   "prereqs": [
-    "frac_ascending_xs(xs)#1",
-    "in_unit(q, to, unit)~c7a2d3",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "measure_ordered(order, xs)"
-   ],
-   "takes": [
-    "order",
-    "xs"
-   ],
-   "produces": "measure_ordered",
-   "own_rules": [
-    "unit.smaller"
-   ],
-   "problems": 3
-  },
-  {
-   "id": "mixed_order(order, xs)~bd713e",
-   "title": "mixed_order(order, xs)~bd713e",
-   "newUnit": "mixed_order(order, xs)~bd713e",
-   "composite": false,
-   "prereqs": [
-    "frac_ascending_xs(xs)#1",
-    "k_times_x(k, x)~5f116d"
-   ],
-   "components": [
-    "mixed_order(order, xs)~bd713e"
-   ],
-   "takes": [
-    "order",
-    "xs"
-   ],
-   "produces": "mixed_order",
-   "own_rules": [
-    "dec.read"
-   ],
-   "problems": 3,
-   "same_method_as": [
-    "mixed_order(order, xs)~b0d7b4"
-   ]
-  },
-  {
-   "id": "choose:frac_xy_relation(x, y)",
-   "title": "choose how to solve frac_xy_relation(x, y)",
-   "newUnit": "choose:frac_xy_relation(x, y)",
-   "composite": false,
-   "prereqs": [
-    "frac_xy_relation(x, y)#1",
-    "frac_xy_relation(x, y)#2",
-    "frac_xy_relation(x, y)#3",
-    "frac_xy_relation(x, y)#4",
-    "frac_xy_relation(x, y)#5",
-    "frac_xy_relation(x, y)#6",
-    "frac_xy_relation(x, y)#7",
-    "frac_xy_relation(x, y)#8"
-   ],
-   "components": [
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "frac_xy_relation"
-  },
-  {
-   "id": "choose:model_of_dec(x)",
-   "title": "choose how to solve model_of_dec(x)",
-   "newUnit": "choose:model_of_dec(x)",
-   "composite": false,
-   "prereqs": [
-    "model_of_dec(x)#1",
-    "model_of_dec(x)#2"
-   ],
-   "components": [
-    "choose:model_of_dec(x)"
-   ],
-   "takes": [
-    "x"
-   ],
-   "produces": "model_of_dec"
-  },
-  {
-   "id": "choose:amount_sum(xs)~e84afa",
-   "title": "choose how to solve amount_sum(xs)~e84afa",
-   "newUnit": "choose:amount_sum(xs)~e84afa",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~e84afa#1",
-    "amount_sum(xs)~e84afa#2"
-   ],
-   "components": [
-    "choose:amount_sum(xs)~e84afa"
-   ],
-   "takes": [
-    "xs"
-   ],
-   "produces": "amount_sum"
-  },
-  {
-   "id": "choose:expr_equal_test(left, right)~830812",
-   "title": "choose how to solve expr_equal_test(left, right)~830812",
-   "newUnit": "choose:expr_equal_test(left, right)~830812",
-   "composite": false,
-   "prereqs": [
-    "expr_equal_test(left, right)~830812#1",
-    "expr_equal_test(left, right)~830812#2",
-    "expr_equal_test(left, right)~830812#3",
-    "expr_equal_test(left, right)~830812#4"
-   ],
-   "components": [
-    "choose:expr_equal_test(left, right)~830812"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test"
+   "produces": "dec_extreme"
   },
   {
    "id": "choose:dec_ordered(order, xs)",
@@ -5603,51 +4856,109 @@
    "produces": "dec_ordered"
   },
   {
-   "id": "collections_compare(a, b)",
-   "title": "collections_compare(a, b)",
-   "newUnit": "collections_compare(a, b)",
+   "id": "choose:dec_xy_relation(x, y)",
+   "title": "choose how to solve dec_xy_relation(x, y)",
+   "newUnit": "choose:dec_xy_relation(x, y)",
    "composite": false,
    "prereqs": [
-    "amount_sum(xs)~eab550",
-    "choose:frac_xy_relation(x, y)",
-    "k_times_x(k, x)~5f116d",
-    "sum(a, b)"
+    "dec_xy_relation(x, y)#1",
+    "dec_xy_relation(x, y)#2"
    ],
    "components": [
-    "collections_compare(a, b)"
+    "choose:dec_xy_relation(x, y)"
    ],
    "takes": [
-    "a",
-    "b"
+    "x",
+    "y"
    ],
-   "produces": "collections_compare",
-   "own_rules": [
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 3
+   "produces": "dec_xy_relation"
   },
   {
-   "id": "collections_total_vs(limit, xs)",
-   "title": "collections_total_vs(limit, xs)",
-   "newUnit": "collections_total_vs(limit, xs)",
+   "id": "choose:frac_xy_relation(x, y)",
+   "title": "choose how to solve frac_xy_relation(x, y)",
+   "newUnit": "choose:frac_xy_relation(x, y)",
    "composite": false,
    "prereqs": [
-    "amount_sum(xs)~eab550",
-    "choose:frac_xy_relation(x, y)",
-    "k_times_x(k, x)~5f116d",
-    "sum(a, b)"
+    "frac_xy_relation(x, y)#1",
+    "frac_xy_relation(x, y)#2",
+    "frac_xy_relation(x, y)#3",
+    "frac_xy_relation(x, y)#4",
+    "frac_xy_relation(x, y)#5",
+    "frac_xy_relation(x, y)#6",
+    "frac_xy_relation(x, y)#7"
    ],
    "components": [
-    "collections_total_vs(limit, xs)"
+    "choose:frac_xy_relation(x, y)"
    ],
    "takes": [
-    "limit",
-    "xs"
+    "x",
+    "y"
    ],
-   "produces": "collections_total_vs",
+   "produces": "frac_xy_relation"
+  },
+  {
+   "id": "choose:divides_test(k, n)",
+   "title": "choose how to solve divides_test(k, n)",
+   "newUnit": "choose:divides_test(k, n)",
+   "composite": false,
+   "prereqs": [
+    "divides_test(k, n)#1",
+    "divides_test(k, n)#2"
+   ],
+   "components": [
+    "choose:divides_test(k, n)"
+   ],
+   "takes": [
+    "k",
+    "n"
+   ],
+   "produces": "divides_test"
+  },
+  {
+   "id": "dec_equal_test(x, y)~30c756",
+   "title": "dec_equal_test(x, y)~30c756",
+   "newUnit": "dec_equal_test(x, y)~30c756",
+   "composite": false,
+   "prereqs": [
+    "choose:dec_xy_relation(x, y)"
+   ],
+   "components": [
+    "dec_equal_test(x, y)~30c756"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ],
+   "produces": "dec_equal_test",
    "own_rules": [
-    "frac.whole_as",
-    "pv.tenths_as_hundredths"
+    "test.rel_equal"
+   ],
+   "problems": 17,
+   "same_method_as": [
+    "dec_equal_test(x, y)~292658",
+    "dec_equal_test(x, y)~4bb1b2",
+    "dec_equal_test(x, y)~bff4ae"
+   ]
+  },
+  {
+   "id": "data_count_at(data, v)",
+   "title": "data_count_at(data, v)",
+   "newUnit": "data_count_at(data, v)",
+   "composite": false,
+   "prereqs": [
+    "choose:frac_xy_relation(x, y)"
+   ],
+   "components": [
+    "data_count_at(data, v)"
+   ],
+   "takes": [
+    "data",
+    "v"
+   ],
+   "produces": "data_count_at",
+   "own_rules": [
+    "cnt.listed",
+    "test.rel_equal"
    ],
    "problems": 1
   },
@@ -5675,8 +4986,58 @@
     "data_min_max(data, which)~b2b7dd"
    ],
    "case_uses": [
-    "measure_relation(a, b)#1"
+    "relation_ab(a, b)"
    ]
+  },
+  {
+   "id": "data_range(data)~3fc14c",
+   "title": "data_range(data)~3fc14c",
+   "newUnit": "data_range(data)~3fc14c",
+   "composite": false,
+   "prereqs": [
+    "amount_difference(x, y)#1",
+    "choose:frac_xy_relation(x, y)"
+   ],
+   "components": [
+    "data_range(data)~3fc14c"
+   ],
+   "takes": [
+    "data"
+   ],
+   "produces": "data_range",
+   "own_rules": [
+    "sel.extreme"
+   ],
+   "problems": 5,
+   "same_method_as": [
+    "data_range(data)~2c0004",
+    "data_trim_range(data, k, r)"
+   ],
+   "case_uses": [
+    "relation_ab(a, b)"
+   ]
+  },
+  {
+   "id": "dec_equal_among(x, xs)~20b0dc",
+   "title": "dec_equal_among(x, xs)~20b0dc",
+   "newUnit": "dec_equal_among(x, xs)~20b0dc",
+   "composite": false,
+   "prereqs": [
+    "choose:frac_xy_relation(x, y)",
+    "frac_as_sum(k, x)"
+   ],
+   "components": [
+    "dec_equal_among(x, xs)~20b0dc"
+   ],
+   "takes": [
+    "x",
+    "xs"
+   ],
+   "produces": "dec_equal_among",
+   "own_rules": [
+    "dec.read"
+   ],
+   "problems": 2
   },
   {
    "id": "equal_test_xy(x, y)~292658",
@@ -5697,98 +5058,101 @@
    "own_rules": [
     "test.rel_equal"
    ],
-   "problems": 20
-  },
-  {
-   "id": "expr_equal_test(left, right)~1c0d18",
-   "title": "expr_equal_test(left, right)~1c0d18",
-   "newUnit": "expr_equal_test(left, right)~1c0d18",
-   "composite": false,
-   "prereqs": [
-    "choose:frac_xy_relation(x, y)"
+   "problems": 21,
+   "same_method_as": [
+    "equal_test_xy(x, y)~ab24c3"
    ],
-   "components": [
-    "expr_equal_test(left, right)~1c0d18"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test",
-   "own_rules": [
-    "test.rel_equal"
-   ],
-   "problems": 2,
    "case_uses": [
-    "k_times_x(k, x)~5f116d"
+    "count_unit_in(u, x)",
+    "product(a, b)#1"
    ]
   },
   {
-   "id": "frac_ascending_xs(xs)#2",
-   "title": "frac_ascending_xs(xs)#2: the first method",
-   "newUnit": "frac_ascending_xs(xs)#2",
+   "id": "frac_ascending_xs(xs)",
+   "title": "frac_ascending_xs(xs)",
+   "newUnit": "frac_ascending_xs(xs)",
    "composite": false,
    "prereqs": [
     "choose:frac_xy_relation(x, y)"
    ],
    "components": [
-    "frac_ascending_xs(xs)#2"
+    "frac_ascending_xs(xs)"
    ],
    "takes": [
     "xs"
    ],
    "produces": "frac_ascending_xs",
    "own_rules": [
-    "frac.whole_as",
     "ins.decide_here",
     "ord.place"
    ],
-   "problems": 8,
-   "case_uses": [
-    "product(a, b)#1"
-   ]
+   "problems": 5
   },
   {
-   "id": "frac_in_range(below, xs)",
-   "title": "frac_in_range(below, xs)",
-   "newUnit": "frac_in_range(below, xs)",
+   "id": "frac_greatest(xs)",
+   "title": "frac_greatest(xs)",
+   "newUnit": "frac_greatest(xs)",
    "composite": false,
    "prereqs": [
     "choose:frac_xy_relation(x, y)"
    ],
    "components": [
-    "frac_in_range(below, xs)"
+    "frac_greatest(xs)"
    ],
    "takes": [
-    "below",
     "xs"
    ],
-   "produces": "frac_in_range",
+   "produces": "frac_greatest",
    "own_rules": [
-    "frac.whole_as",
-    "test.rel_matches"
+    "sel.extreme"
    ],
-   "problems": 12,
+   "problems": 20,
    "same_method_as": [
-    "frac_in_range(above, xs)",
-    "frac_in_range(at_least, xs)",
-    "frac_in_range(between, xs)",
-    "frac_meeting_clues(clues, xs)~ac0e9b",
-    "frac_meeting_clues(clues, xs)~c68bd7"
+    "make_with_units(units, x)~0b5e49",
+    "make_with_units(units, x)~8a2616",
+    "make_with_units(units, x)~dd67ae"
+   ],
+   "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)#1"
    ]
   },
   {
-   "id": "line_distance(b, line)",
-   "title": "line_distance(b, line)",
-   "newUnit": "line_distance(b, line)",
+   "id": "fracs_equal_to_model(model, xs)",
+   "title": "fracs_equal_to_model(model, xs)",
+   "newUnit": "fracs_equal_to_model(model, xs)",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)",
-    "k_times_x(k, x)~5f116d",
-    "line_value(line)~aeb231"
+    "choose:frac_xy_relation(x, y)"
    ],
    "components": [
-    "line_distance(b, line)"
+    "fracs_equal_to_model(model, xs)"
+   ],
+   "takes": [
+    "model",
+    "xs"
+   ],
+   "produces": "fracs_equal_to_model",
+   "own_rules": [
+    "cnt.parts",
+    "cnt.shaded"
+   ],
+   "problems": 2,
+   "same_method_as": [
+    "model_comparisons_correct(pairs, x, y)"
+   ]
+  },
+  {
+   "id": "line_distance(b, line)~37e4ae",
+   "title": "line_distance(b, line)~37e4ae",
+   "newUnit": "line_distance(b, line)~37e4ae",
+   "composite": false,
+   "prereqs": [
+    "amount_difference(x, y)#1",
+    "choose:frac_xy_relation(x, y)"
+   ],
+   "components": [
+    "line_distance(b, line)~37e4ae"
    ],
    "takes": [
     "b",
@@ -5796,42 +5160,21 @@
    ],
    "produces": "line_distance",
    "own_rules": [
-    "frac.whole_as"
+    "line.gaps",
+    "mix.decide_keep"
    ],
-   "problems": 4,
+   "problems": 8,
    "same_method_as": [
-    "line_vs_b(b, line)~38dfc3"
+    "line_distance(b, line)~38dfc3",
+    "line_distance(b, line)~7ed915",
+    "line_distance(b, line)~f17ade"
    ],
    "case_uses": [
-    "amount_difference(x, y)~27bc7b#1"
-   ]
-  },
-  {
-   "id": "line_vs_b(b, between, line, nearer)",
-   "title": "line_vs_b(b, between, line, nearer)",
-   "newUnit": "line_vs_b(b, between, line, nearer)",
-   "composite": false,
-   "prereqs": [
-    "choose:frac_xy_relation(x, y)",
-    "k_times_x(k, x)~5f116d",
-    "line_value(line)~aeb231"
-   ],
-   "components": [
-    "line_vs_b(b, between, line, nearer)"
-   ],
-   "takes": [
-    "b",
-    "between",
-    "line",
-    "nearer"
-   ],
-   "produces": "line_vs_b",
-   "own_rules": [
-    "dec.read"
-   ],
-   "problems": 2,
-   "same_method_as": [
-    "line_vs_b(b, line)~8e7959"
+    "angle_missing_part(known, n, whole)",
+    "count_unit_in(u, x)",
+    "frac_as_sum(k, x)",
+    "product(a, b)#1",
+    "quotient_remainder(a, b)"
    ]
   },
   {
@@ -5851,418 +5194,81 @@
    ],
    "produces": "line_vs_b",
    "own_rules": [
-    "line.gaps"
+    "dec.read",
+    "line.gaps",
+    "mix.decide_keep"
    ],
-   "problems": 4,
+   "problems": 10,
    "same_method_as": [
+    "line_vs_b(b, between, line, nearer)",
+    "line_vs_b(b, line)~38dfc3",
+    "line_vs_b(b, line)~7ed915",
+    "line_vs_b(b, line)~8e7959",
     "line_vs_b(b, line)~f17ade"
    ],
    "case_uses": [
+    "angle_missing_part(known, n, whole)",
+    "count_unit_in(u, x)",
+    "frac_as_sum(k, x)",
     "product(a, b)#1",
-    "quotient_ab(a, b)#2"
+    "quotient_remainder(a, b)"
    ]
   },
   {
-   "id": "make_with_units(units, x)~0b5e49",
-   "title": "make_with_units(units, x)~0b5e49",
-   "newUnit": "make_with_units(units, x)~0b5e49",
+   "id": "measure_ordered(order, unit, xs)",
+   "title": "measure_ordered(order, unit, xs)",
+   "newUnit": "measure_ordered(order, unit, xs)",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "make_with_units(units, x)~0b5e49"
-   ],
-   "takes": [
-    "units",
-    "x"
-   ],
-   "produces": "make_with_units",
-   "own_rules": [
-    "sel.extreme"
-   ],
-   "problems": 9,
-   "same_method_as": [
-    "make_with_units(units, x)~8a2616",
-    "make_with_units(units, x)~dd67ae"
-   ],
-   "case_uses": [
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "pair_meeting(condition, xs)~4b6186",
-   "title": "pair_meeting(condition, xs)~4b6186",
-   "newUnit": "pair_meeting(condition, xs)~4b6186",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
     "choose:frac_xy_relation(x, y)",
-    "difference(a, b)",
-    "k_times_x(k, x)~5f116d"
-   ],
-   "components": [
-    "pair_meeting(condition, xs)~4b6186"
-   ],
-   "takes": [
-    "condition",
-    "xs"
-   ],
-   "produces": "pair_meeting",
-   "own_rules": [
-    "test.same"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "pair_meeting(condition, xs)~94e0df",
-   "title": "pair_meeting(condition, xs)~94e0df",
-   "newUnit": "pair_meeting(condition, xs)~94e0df",
-   "composite": false,
-   "prereqs": [
-    "amount_sum(xs)~eab550",
-    "choose:frac_xy_relation(x, y)",
-    "k_times_x(k, x)~5f116d",
     "sum(a, b)"
    ],
    "components": [
-    "pair_meeting(condition, xs)~94e0df"
+    "measure_ordered(order, unit, xs)"
    ],
    "takes": [
-    "condition",
+    "order",
+    "unit",
     "xs"
    ],
-   "produces": "pair_meeting",
+   "produces": "measure_ordered",
    "own_rules": [
-    "frac.whole_as",
-    "test.same"
+    "ins.decide_here",
+    "ord.place",
+    "unit.factor"
    ],
    "problems": 1
   },
   {
-   "id": "sum_vs(limit, xs)~7e7572",
-   "title": "sum_vs(limit, xs)~7e7572",
-   "newUnit": "sum_vs(limit, xs)~7e7572",
+   "id": "mixed_order(order, xs)~bd713e",
+   "title": "mixed_order(order, xs)~bd713e",
+   "newUnit": "mixed_order(order, xs)~bd713e",
    "composite": false,
    "prereqs": [
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_xy_relation(x, y)",
+    "frac_as_sum(k, x)"
    ],
    "components": [
-    "sum_vs(limit, xs)~7e7572"
+    "mixed_order(order, xs)~bd713e"
    ],
    "takes": [
-    "limit",
+    "order",
     "xs"
    ],
-   "produces": "sum_vs",
-   "own_rules": [
-    "frac.decide_same",
-    "frac.whole_as",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 4,
-   "case_uses": [
-    "k_times_x(k, x)~5f116d",
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2",
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "x_vs_b(b, x)~6e740e",
-   "title": "x_vs_b(b, x)~6e740e",
-   "newUnit": "x_vs_b(b, x)~6e740e",
-   "composite": false,
-   "prereqs": [
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "x_vs_b(b, x)~6e740e"
-   ],
-   "takes": [
-    "b",
-    "x"
-   ],
-   "produces": "x_vs_b",
-   "own_rules": [
-    "frac.whole_as"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "choose:expr_among_equal(exprs, x)~0bc9bb",
-   "title": "choose how to solve expr_among_equal(exprs, x)~0bc9bb",
-   "newUnit": "choose:expr_among_equal(exprs, x)~0bc9bb",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "choose:expr_among_equal(exprs, x)~0bc9bb"
-   ],
-   "takes": [
-    "exprs",
-    "x"
-   ],
-   "produces": "expr_among_equal"
-  },
-  {
-   "id": "data_count_at(data, v)",
-   "title": "data_count_at(data, v)",
-   "newUnit": "data_count_at(data, v)",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "data_count_at(data, v)"
-   ],
-   "takes": [
-    "data",
-    "v"
-   ],
-   "produces": "data_count_at",
-   "own_rules": [
-    "cnt.listed"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "dec_equal_among(x, xs)~20b0dc",
-   "title": "dec_equal_among(x, xs)~20b0dc",
-   "newUnit": "dec_equal_among(x, xs)~20b0dc",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "dec_equal_among(x, xs)~20b0dc"
-   ],
-   "takes": [
-    "x",
-    "xs"
-   ],
-   "produces": "dec_equal_among",
-   "own_rules": [
-    "dec.read"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "dec_equal_test(x, y)~30c756#1",
-   "title": "dec_equal_test(x, y)~30c756#1: the first method",
-   "newUnit": "dec_equal_test(x, y)~30c756#1",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "quotient_ab(a, b)#2"
-   ],
-   "components": [
-    "dec_equal_test(x, y)~30c756#1"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "dec_equal_test",
+   "produces": "mixed_order",
    "own_rules": [
     "dec.read",
-    "frac.cmp_like"
+    "ins.decide_here",
+    "ord.place"
    ],
-   "problems": 9,
+   "problems": 3,
    "same_method_as": [
-    "dec_equal_test(x, y)~292658#1"
-   ]
-  },
-  {
-   "id": "dec_equal_test(x, y)~30c756#2",
-   "title": "dec_equal_test(x, y)~30c756#2: by each tenth is ten hundredths",
-   "newUnit": "dec_equal_test(x, y)~30c756#2",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812"
-   ],
-   "components": [
-    "dec_equal_test(x, y)~30c756#2"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ],
-   "produces": "dec_equal_test",
-   "own_rules": [
-    "dec.read",
-    "frac.cmp_like",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 17,
-   "same_method_as": [
-    "dec_equal_test(x, y)~292658#2",
-    "dec_equal_test(x, y)~4bb1b2",
-    "dec_equal_test(x, y)~bff4ae"
+    "mixed_order(order, xs)~b0d7b4"
    ],
    "case_uses": [
-    "product(a, b)#1",
-    "quotient_ab(a, b)#2"
-   ]
-  },
-  {
-   "id": "equations_for_groups_among(equations, k, x)",
-   "title": "equations_for_groups_among(equations, k, x)",
-   "newUnit": "equations_for_groups_among(equations, k, x)",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812"
-   ],
-   "components": [
-    "equations_for_groups_among(equations, k, x)"
-   ],
-   "takes": [
-    "equations",
-    "k",
-    "x"
-   ],
-   "produces": "equations_for_groups_among",
-   "own_rules": [
-    "eq.put_value"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "equations_for_relation_among(eqs, relation)",
-   "title": "equations_for_relation_among(eqs, relation)",
-   "newUnit": "equations_for_relation_among(eqs, relation)",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "quotient_ab(a, b)#2",
-    "times_smaller(b, k)"
-   ],
-   "components": [
-    "equations_for_relation_among(eqs, relation)"
-   ],
-   "takes": [
-    "eqs",
-    "relation"
-   ],
-   "produces": "equations_for_relation_among",
-   "own_rules": [
-    "eq.put_value"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "equations_for_steps_among(sets, situation)",
-   "title": "equations_for_steps_among(sets, situation)",
-   "newUnit": "equations_for_steps_among(sets, situation)",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "quotient_ab(a, b)#2"
-   ],
-   "components": [
-    "equations_for_steps_among(sets, situation)"
-   ],
-   "takes": [
-    "sets",
-    "situation"
-   ],
-   "produces": "equations_for_steps_among",
-   "own_rules": [
-    "eq.put_value"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "expr_equal_test(left, right)~5b4e01#2",
-   "title": "expr_equal_test(left, right)~5b4e01#2: by turn each into parts",
-   "newUnit": "expr_equal_test(left, right)~5b4e01#2",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "expr_equal_test(left, right)~5b4e01#2"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test",
-   "own_rules": [
-    "frac.whole_as"
-   ],
-   "problems": 2,
-   "same_method_as": [
-    "expr_equal_test(left, right)~ddc5bb#2"
-   ],
-   "case_uses": [
+    "count_unit_in(u, x)",
     "product(a, b)#1"
    ]
-  },
-  {
-   "id": "expr_equal_test(left, right)~ddc5bb#1",
-   "title": "expr_equal_test(left, right)~ddc5bb#1: the first method",
-   "newUnit": "expr_equal_test(left, right)~ddc5bb#1",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812"
-   ],
-   "components": [
-    "expr_equal_test(left, right)~ddc5bb#1"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test",
-   "own_rules": [
-    "frac.whole_as"
-   ],
-   "problems": 11,
-   "same_method_as": [
-    "expr_equal_test(left, right)~5b4e01#1"
-   ],
-   "case_uses": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_sum(xs)~eab550",
-    "choose:amount_difference(x, y)~6cebb9",
-    "choose:frac_xy_relation(x, y)",
-    "difference(a, b)",
-    "from_expanded(terms)",
-    "k_times_x(k, x)~5f116d",
-    "measure_relation(a, b)#1",
-    "product(a, b)#1",
-    "sum(a, b)"
-   ]
-  },
-  {
-   "id": "fracs_equal_to_model(model, xs)",
-   "title": "fracs_equal_to_model(model, xs)",
-   "newUnit": "fracs_equal_to_model(model, xs)",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
-    "fracs_equal_to_model(model, xs)"
-   ],
-   "takes": [
-    "model",
-    "xs"
-   ],
-   "produces": "fracs_equal_to_model",
-   "own_rules": [
-    "cnt.parts",
-    "cnt.shaded"
-   ],
-   "problems": 1
   },
   {
    "id": "models_equal_to(models, x)~31f6cb",
@@ -6270,8 +5276,8 @@
    "newUnit": "models_equal_to(models, x)~31f6cb",
    "composite": false,
    "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
+    "choose:frac_xy_relation(x, y)",
+    "frac_as_sum(k, x)"
    ],
    "components": [
     "models_equal_to(models, x)~31f6cb"
@@ -6283,15 +5289,14 @@
    "produces": "models_equal_to",
    "own_rules": [
     "cnt.parts",
-    "cnt.shaded"
+    "cnt.shaded",
+    "dec.read_model",
+    "test.rel_equal"
    ],
    "problems": 3,
    "same_method_as": [
     "models_equal_to(models, x)~37a3f2",
     "models_equal_to(models, x)~b109f1"
-   ],
-   "case_uses": [
-    "model_value(model)#1"
    ]
   },
   {
@@ -6300,8 +5305,10 @@
    "newUnit": "signs_to_make(target, xs)",
    "composite": false,
    "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
+    "amount_difference(x, y)#1",
+    "amount_sum(xs)#1",
+    "choose:frac_xy_relation(x, y)",
+    "count_unit_in(u, x)"
    ],
    "components": [
     "signs_to_make(target, xs)"
@@ -6313,14 +5320,10 @@
    "produces": "signs_to_make",
    "own_rules": [
     "eq.with_signs",
-    "frac.whole_as",
-    "pv.tenths_as_hundredths",
-    "sel.signs"
+    "sel.signs",
+    "test.rel_equal"
    ],
-   "problems": 2,
-   "case_uses": [
-    "sum(a, b)"
-   ]
+   "problems": 2
   },
   {
    "id": "subset_sum(k, sizes, t)~29a30e",
@@ -6328,7 +5331,7 @@
    "newUnit": "subset_sum(k, sizes, t)~29a30e",
    "composite": false,
    "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
+    "amount_sum(xs)#1",
     "choose:frac_xy_relation(x, y)"
    ],
    "components": [
@@ -6341,97 +5344,78 @@
    ],
    "produces": "subset_sum",
    "own_rules": [
-    "sel.choose"
+    "sel.choose",
+    "test.rel_equal"
    ],
-   "problems": 1
-  },
-  {
-   "id": "subset_sum(k, sizes, t)~b7e729",
-   "title": "subset_sum(k, sizes, t)~b7e729",
-   "newUnit": "subset_sum(k, sizes, t)~b7e729",
-   "composite": false,
-   "prereqs": [
-    "choose:expr_equal_test(left, right)~830812",
-    "choose:frac_xy_relation(x, y)"
-   ],
-   "components": [
+   "problems": 2,
+   "same_method_as": [
     "subset_sum(k, sizes, t)~b7e729"
    ],
-   "takes": [
-    "k",
-    "sizes",
-    "t"
+   "case_uses": [
+    "count_unit_in(u, x)",
+    "product(a, b)#1"
+   ]
+  },
+  {
+   "id": "pattern_contains(start, step, v)",
+   "title": "pattern_contains(start, step, v)",
+   "newUnit": "pattern_contains(start, step, v)",
+   "composite": false,
+   "prereqs": [
+    "choose:divides_test(k, n)",
+    "difference(a, b)",
+    "relation_ab(a, b)"
    ],
-   "produces": "subset_sum",
+   "components": [
+    "pattern_contains(start, step, v)"
+   ],
+   "takes": [
+    "start",
+    "step",
+    "v"
+   ],
+   "produces": "pattern_contains",
    "own_rules": [
-    "frac.whole_as",
-    "sel.choose"
+    "cnt.next"
    ],
-   "problems": 1
+   "problems": 8,
+   "case_uses": [
+    "angle_missing_part(known, n, whole)"
+   ]
   },
   {
-   "id": "choose:dec_equal_test(x, y)~30c756",
-   "title": "choose how to solve dec_equal_test(x, y)~30c756",
-   "newUnit": "choose:dec_equal_test(x, y)~30c756",
+   "id": "which_divide(n, sizes)",
+   "title": "which_divide(n, sizes)",
+   "newUnit": "which_divide(n, sizes)",
    "composite": false,
    "prereqs": [
-    "dec_equal_test(x, y)~30c756#1",
-    "dec_equal_test(x, y)~30c756#2"
+    "choose:divides_test(k, n)"
    ],
    "components": [
-    "choose:dec_equal_test(x, y)~30c756"
+    "which_divide(n, sizes)"
    ],
    "takes": [
-    "x",
-    "y"
+    "n",
+    "sizes"
    ],
-   "produces": "dec_equal_test"
-  },
-  {
-   "id": "choose:expr_equal_test(left, right)~5b4e01",
-   "title": "choose how to solve expr_equal_test(left, right)~5b4e01",
-   "newUnit": "choose:expr_equal_test(left, right)~5b4e01",
-   "composite": false,
-   "prereqs": [
-    "expr_equal_test(left, right)~5b4e01#2",
-    "expr_equal_test(left, right)~ddc5bb#1"
+   "produces": "which_divide",
+   "own_rules": [
+    "sel.none"
    ],
-   "components": [
-    "choose:expr_equal_test(left, right)~5b4e01"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test"
-  },
-  {
-   "id": "choose:expr_equal_test(left, right)~ddc5bb",
-   "title": "choose how to solve expr_equal_test(left, right)~ddc5bb",
-   "newUnit": "choose:expr_equal_test(left, right)~ddc5bb",
-   "composite": false,
-   "prereqs": [
-    "expr_equal_test(left, right)~5b4e01#2",
-    "expr_equal_test(left, right)~ddc5bb#1"
-   ],
-   "components": [
-    "choose:expr_equal_test(left, right)~ddc5bb"
-   ],
-   "takes": [
-    "left",
-    "right"
-   ],
-   "produces": "expr_equal_test"
+   "problems": 7,
+   "case_uses": [
+    "angle_missing_part(known, n, whole)"
+   ]
   }
  ],
  "notes": [
-  "266 skills from 2298 collected problems of 537 forms; 396 edges where a skill's solutions use another, 350 after transitive reduction (P steps 3-4)",
-  "133 skills joined into others solved by the same method",
-  "41 one-problem skills left out as quirks; 8 one-problem skills await the material's verdict",
-  "186 form-and-method pairs are practice of the skills they use, not skills",
-  "steps left out as one problem's quirk: ['ans.cannot', 'card.largest_left', 'card.smallest_left', 'clock.hour_hand', 'cmp.pick_case', 'geo.adjacent', 'geo.congruent_sides', 'geo.cut', 'geo.has_part', 'geo.is_parallelogram', 'geo.is_quadrilateral', 'geo.is_square', 'geo.lengths_match', 'geo.name_shape', 'geo.outline', 'geo.same_whole', 'geo.triangle_kind', 'pat.rule_add', 'pat.rule_div', 'pat.rule_sub', 'rel.flip', 'test.greater', 'test.less']",
-  "calls that are a form's whole solution: ['add_many', 'column_add_many', 'column_sub', 'compare', 'divide', 'divides', 'expanded', 'factor_pairs', 'frac_compare', 'insert_all', 'make_wholes', 'missing_part_of', 'multiply', 'quotient', 'round_digit', 'round_half', 'sub_any']",
-  "rules that are a form's whole solution: ['ang.kind', 'ang.kind_seen', 'ang.read_protractor', 'ang.read_scale', 'ang.sides_of_ray', 'ang.straight_is', 'cnt.corners', 'cnt.groups', 'data.unit', 'dec.read_model', 'dec.write', 'draw.angle', 'draw.complete_symmetry', 'draw.frac_model', 'draw.groups', 'draw.perpendicular', 'draw.rect', 'draw.reflect', 'draw.shape_of_kind', 'draw.shape_with', 'eq.related_product', 'eq.write_product', 'frac.as_unit_times', 'frac.decide_same', 'frac.of_parts', 'frac.pick_scale', 'frac.same_amount_of', 'geo.angle_of_kind', 'geo.are_parallel', 'geo.area_factors', 'geo.can_have', 'geo.equal_sides_of', 'geo.folds_on', 'geo.is_angle', 'geo.length_unknown', 'geo.mirror_sides', 'geo.rect_sides_from', 'geo.relation', 'geo.side_count', 'geo.symmetry_lines', 'geo.symmetry_of_kind', 'line.gaps', 'mcmp.find_larger', 'mcmp.find_smaller', 'mcmp.find_times', 'mcmp.from_equation', 'mix.decide_no_trade', 'mix.write', 'pv.combine', 'pv.hundredths_as_tenths', 'pv.split', 'rem.groups_to_hold', 'ruler.read', 'scale.read', 'sel.extreme', 'test.equal', 'test.even', 'test.rel_equal', 'unit.factor']"
+  "225 skills from 2298 collected problems of 537 forms; 244 edges where a skill's solutions use another, 239 after transitive reduction (P steps 3-4)",
+  "110 skills joined into others solved by the same method",
+  "23 one-problem skills left out as quirks; 25 one-problem skills await the material's verdict",
+  "215 form-and-method pairs are practice of the skills they use, not skills",
+  "steps left out as one problem's quirk: ['ans.cannot', 'card.largest_left', 'card.smallest_left', 'clock.hour_hand', 'cmp.pick_case', 'geo.adjacent', 'geo.congruent_sides', 'geo.cut', 'geo.equal_sides_of', 'geo.has_part', 'geo.is_parallelogram', 'geo.is_quadrilateral', 'geo.is_square', 'geo.lengths_match', 'geo.name_shape', 'geo.outline', 'geo.same_whole', 'geo.triangle_kind', 'pat.rule_add', 'pat.rule_div', 'pat.rule_sub', 'pv.hundredths_as_tenths', 'rel.flip', 'test.greater', 'test.less']",
+  "calls that are a form's whole solution: ['add_fractions', 'add_many', 'column_add_many', 'column_sub', 'compare', 'dec_rel', 'divide', 'divides', 'expanded', 'factor_pairs', 'frac_compare', 'missing_part_of', 'multiply', 'quotient', 'sub_any', 'sub_fractions', 'times_fraction', 'to_improper']",
+  "rules that are a form's whole solution: ['ang.kind', 'ang.kind_seen', 'ang.read_protractor', 'ang.read_scale', 'ang.sides_of_ray', 'cnt.corners', 'data.unit', 'dec.write', 'draw.angle', 'draw.complete_symmetry', 'draw.groups', 'draw.perpendicular', 'draw.rect', 'draw.reflect', 'draw.shape_of_kind', 'draw.shape_with', 'eq.related_product', 'eq.write_product', 'frac.as_unit_times', 'frac.of_parts', 'frac.same_amount_of', 'frac.whole_as', 'geo.angle_of_kind', 'geo.are_parallel', 'geo.can_have', 'geo.folds_on', 'geo.is_angle', 'geo.length_unknown', 'geo.relation', 'geo.symmetry_lines', 'geo.symmetry_of_kind', 'mcmp.from_equation', 'pv.combine', 'ruler.read', 'scale.read']"
  ],
  "assumed": [
   "one_digit_product",

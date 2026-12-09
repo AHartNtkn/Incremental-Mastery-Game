@@ -70,10 +70,12 @@
      "result": 6,
      "reason": "6 × 1 is 6",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -101,8 +103,12 @@
      "reason": "6 parts of size 1/5 is 6/5",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -145,8 +151,8 @@
       }
      ],
      "in": [
-      1,
-      2
+      2,
+      3
      ]
     },
     {
@@ -162,8 +168,8 @@
       "step:s6"
      ],
      "in": [
-      1,
-      3
+      2,
+      4
      ],
      "aux": [
       {
@@ -198,15 +204,37 @@
       }
      ],
      "in": [
-      1
+      2
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s2"
+     ],
+     "values": [
+      6,
+      [
+       1,
+       5
+      ]
+     ],
+     "out": [
+      [
+       6,
+       5
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:line#2",
       "step:s2#0"
@@ -221,7 +249,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -241,9 +269,9 @@
      ]
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "common_scale",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s4#0",
       "step:s4#1",
@@ -263,9 +291,9 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "compare",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s4#0",
       "step:s5#0"
@@ -327,10 +355,12 @@
      "result": 6,
      "reason": "6 × 1 is 6",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -358,8 +388,12 @@
      "reason": "6 parts of size 1/5 is 6/5",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -389,9 +423,9 @@
      "result": ">",
      "reason": "the first fraction against one whole: 6 parts against the 5 parts of the whole, so it is more than 1",
      "in": [
-      1,
       2,
-      3
+      3,
+      4
      ],
      "base": "compare_within_1000"
     },
@@ -405,9 +439,9 @@
      "result": "=",
      "reason": "the second fraction against one whole: 5 parts against the 5 parts of the whole, so it is exactly 1",
      "in": [
-      1,
-      4,
-      5
+      2,
+      5,
+      6
      ],
      "base": "compare_within_1000"
     },
@@ -427,15 +461,37 @@
       }
      ],
      "in": [
-      1
+      2
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s2"
+     ],
+     "values": [
+      6,
+      [
+       1,
+       5
+      ]
+     ],
+     "out": [
+      [
+       6,
+       5
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:line#2",
       "step:s2#0"
@@ -450,7 +506,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -465,21 +521,8 @@
       5,
       5
      ],
-     "out": [
-      ">"
-     ]
-    },
-    {
-     "id": 2,
-     "name": "against_one",
-     "parent": 1,
-     "params": [
-      "step:s4#0",
-      "step:s4#1"
-     ],
-     "values": [
-      6,
-      5
+     "method": [
+      "compare each with one whole"
      ],
      "out": [
       ">"
@@ -487,7 +530,7 @@
     },
     {
      "id": 3,
-     "name": "compare",
+     "name": "against_one",
      "parent": 2,
      "params": [
       "step:s4#0",
@@ -503,8 +546,24 @@
     },
     {
      "id": 4,
+     "name": "compare",
+     "parent": 3,
+     "params": [
+      "step:s4#0",
+      "step:s4#1"
+     ],
+     "values": [
+      6,
+      5
+     ],
+     "out": [
+      ">"
+     ]
+    },
+    {
+     "id": 5,
      "name": "against_one",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s5#0",
       "step:s4#1"
@@ -518,9 +577,9 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "compare",
-     "parent": 4,
+     "parent": 5,
      "params": [
       "step:s5#0",
       "step:s4#1"

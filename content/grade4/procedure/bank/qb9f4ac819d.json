@@ -34,8 +34,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "sub_fractions:[x.n, y.n],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -54,6 +58,7 @@
      ],
      "aux": [
       {
+       "key": "sub_fractions:x.n,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -71,7 +76,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -94,7 +100,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -115,7 +122,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -142,7 +150,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -161,7 +170,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "aux": [
       {
@@ -193,32 +203,44 @@
      "reason": "8 parts of size 1/100 is 8/100",
      "aux": [
       {
+       "key": "sub_fractions:d,sub_any(t, x.n, y.n, 'the parts', 'the parts taken away')",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "sub_any",
+     "name": "sub_fractions",
      "parent": null,
      "params": [
-      "given:s#0",
-      "given:a#0"
+      "given:s",
+      "given:a"
      ],
      "values": [
-      28,
-      20
+      [
+       28,
+       100
+      ],
+      [
+       20,
+       100
+      ]
      ],
      "out": [
-      8
-     ],
-     "base": "add_sub_within_1000"
+      [
+       8,
+       100
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "column_sub",
+     "name": "sub_any",
      "parent": 0,
      "params": [
       "given:s#0",
@@ -235,8 +257,25 @@
     },
     {
      "id": 2,
-     "name": "sub_digits",
+     "name": "column_sub",
      "parent": 1,
+     "params": [
+      "given:s#0",
+      "given:a#0"
+     ],
+     "values": [
+      28,
+      20
+     ],
+     "out": [
+      8
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 2,
      "params": [
       "step:s2#1",
       "step:s3#1"

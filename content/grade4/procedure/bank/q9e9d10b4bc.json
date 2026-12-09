@@ -45,8 +45,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -63,7 +67,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -81,8 +86,12 @@
      "reason": "3 parts of size 1/10 is 3/10",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -103,8 +112,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      3
      ]
     },
     {
@@ -120,8 +133,9 @@
       "step:s4"
      ],
      "in": [
-      2,
-      3
+      3,
+      4,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -139,8 +153,12 @@
      "reason": "6 parts of size 1/10 is 6/10",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      3
      ]
     },
     {
@@ -183,8 +201,8 @@
       }
      ],
      "in": [
-      4,
-      5
+      6,
+      7
      ]
     },
     {
@@ -201,9 +219,9 @@
       "step:s8"
      ],
      "in": [
-      4,
       6,
-      7
+      8,
+      9
      ],
      "aux": [
       {
@@ -230,9 +248,9 @@
      "result": 1,
      "reason": "count the places of one number: 1",
      "in": [
-      4,
       6,
-      7
+      8,
+      9
      ],
      "base": "place_value_within_1000"
     },
@@ -248,9 +266,9 @@
      ],
      "reason": "write the other number, 10, in the place-value chart, one digit per place",
      "in": [
-      4,
       6,
-      7
+      8,
+      9
      ],
      "base": "place_value_within_1000"
     },
@@ -263,9 +281,9 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "in": [
-      4,
       6,
-      7
+      8,
+      9
      ],
      "base": "place_value_within_1000"
     },
@@ -285,9 +303,9 @@
       }
      ],
      "in": [
-      4,
       6,
-      7
+      8,
+      9
      ],
      "base": "compare_within_1000"
     },
@@ -306,9 +324,9 @@
      ],
      "feature": "one number has more places",
      "in": [
-      4,
       6,
-      7
+      8,
+      9
      ]
     },
     {
@@ -331,7 +349,7 @@
       }
      ],
      "in": [
-      4
+      6
      ]
     },
     {
@@ -347,24 +365,32 @@
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:left#1#1#0",
-      "given:left#1#2#0"
+      "given:left#1#1",
+      "given:left#1#2"
      ],
      "values": [
-      1,
-      2
+      [
+       1,
+       10
+      ],
+      [
+       2,
+       10
+      ]
      ],
      "out": [
-      3
-     ],
-     "base": "add_sub_within_1000"
+      [
+       3,
+       10
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "given:left#1#1#0",
@@ -381,25 +407,50 @@
     },
     {
      "id": 2,
-     "name": "add_many",
-     "parent": null,
+     "name": "add_any",
+     "parent": 1,
      "params": [
-      "step:s3#0",
-      "given:left#2#0"
+      "given:left#1#1#0",
+      "given:left#1#2#0"
      ],
      "values": [
-      3,
-      3
+      1,
+      2
      ],
      "out": [
-      6
+      3
      ],
      "base": "add_sub_within_1000"
     },
     {
      "id": 3,
-     "name": "add_any",
-     "parent": 2,
+     "name": "add_fractions",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:left#2"
+     ],
+     "values": [
+      [
+       3,
+       10
+      ],
+      [
+       3,
+       10
+      ]
+     ],
+     "out": [
+      [
+       6,
+       10
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": 3,
      "params": [
       "step:s3#0",
       "given:left#2#0"
@@ -414,7 +465,24 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 4,
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "step:s3#0",
+      "given:left#2#0"
+     ],
+     "values": [
+      3,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -434,9 +502,9 @@
      ]
     },
     {
-     "id": 5,
+     "id": 7,
      "name": "common_scale",
-     "parent": 4,
+     "parent": 6,
      "params": [
       "step:s6#0",
       "step:s6#1",
@@ -456,9 +524,9 @@
      ]
     },
     {
-     "id": 6,
+     "id": 8,
      "name": "compare",
-     "parent": 4,
+     "parent": 6,
      "params": [
       "step:s6#0",
       "step:s7#0"
@@ -472,9 +540,9 @@
      ]
     },
     {
-     "id": 7,
+     "id": 9,
      "name": "compare_big",
-     "parent": 6,
+     "parent": 8,
      "params": [
       "step:s6#0",
       "step:s7#0"
@@ -511,8 +579,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -529,7 +601,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -547,8 +620,12 @@
      "reason": "3 parts of size 1/10 is 3/10",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -569,8 +646,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      3
      ]
     },
     {
@@ -586,8 +667,9 @@
       "step:s4"
      ],
      "in": [
-      2,
-      3
+      3,
+      4,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -605,8 +687,12 @@
      "reason": "6 parts of size 1/10 is 6/10",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      3
      ]
     },
     {
@@ -637,10 +723,10 @@
      ],
      "reason": "write one number, 6, in the place-value chart, one digit per place",
      "in": [
-      4,
-      5,
       6,
-      7
+      7,
+      8,
+      9
      ],
      "base": "place_value_within_1000"
     },
@@ -653,10 +739,10 @@
      "result": 1,
      "reason": "count the places of one number: 1",
      "in": [
-      4,
-      5,
       6,
-      7
+      7,
+      8,
+      9
      ],
      "base": "place_value_within_1000"
     },
@@ -672,10 +758,10 @@
      ],
      "reason": "write the other number, 10, in the place-value chart, one digit per place",
      "in": [
-      4,
-      5,
       6,
-      7
+      7,
+      8,
+      9
      ],
      "base": "place_value_within_1000"
     },
@@ -688,10 +774,10 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "in": [
-      4,
-      5,
       6,
-      7
+      7,
+      8,
+      9
      ],
      "base": "place_value_within_1000"
     },
@@ -711,10 +797,10 @@
       }
      ],
      "in": [
-      4,
-      5,
       6,
-      7
+      7,
+      8,
+      9
      ],
      "base": "compare_within_1000"
     },
@@ -733,10 +819,10 @@
      ],
      "feature": "one number has more places",
      "in": [
-      4,
-      5,
       6,
-      7
+      7,
+      8,
+      9
      ]
     },
     {
@@ -754,10 +840,10 @@
       "step:s13"
      ],
      "in": [
-      4,
-      8,
-      9,
-      10
+      6,
+      10,
+      11,
+      12
      ],
      "base": "place_value_within_1000"
     },
@@ -770,10 +856,10 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "in": [
-      4,
-      8,
-      9,
-      10
+      6,
+      10,
+      11,
+      12
      ],
      "base": "place_value_within_1000"
     },
@@ -793,10 +879,10 @@
       }
      ],
      "in": [
-      4,
-      8,
-      9,
-      10
+      6,
+      10,
+      11,
+      12
      ],
      "base": "compare_within_1000"
     },
@@ -815,10 +901,10 @@
      ],
      "feature": "one number has more places",
      "in": [
-      4,
-      8,
-      9,
-      10
+      6,
+      10,
+      11,
+      12
      ]
     },
     {
@@ -840,10 +926,10 @@
       }
      ],
      "in": [
-      4,
-      8,
-      9,
-      10
+      6,
+      10,
+      11,
+      12
      ],
      "base": "compare_within_1000"
     },
@@ -862,10 +948,10 @@
      ],
      "feature": "the digits compared so far are equal",
      "in": [
-      4,
-      8,
-      9,
-      10
+      6,
+      10,
+      11,
+      12
      ]
     },
     {
@@ -887,10 +973,10 @@
       }
      ],
      "in": [
-      4,
-      8,
-      9,
-      10
+      6,
+      10,
+      11,
+      12
      ],
      "base": "compare_within_1000"
     },
@@ -910,7 +996,7 @@
       }
      ],
      "in": [
-      4
+      6
      ]
     },
     {
@@ -926,24 +1012,32 @@
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:left#1#1#0",
-      "given:left#1#2#0"
+      "given:left#1#1",
+      "given:left#1#2"
      ],
      "values": [
-      1,
-      2
+      [
+       1,
+       10
+      ],
+      [
+       2,
+       10
+      ]
      ],
      "out": [
-      3
-     ],
-     "base": "add_sub_within_1000"
+      [
+       3,
+       10
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "given:left#1#1#0",
@@ -960,25 +1054,50 @@
     },
     {
      "id": 2,
-     "name": "add_many",
-     "parent": null,
+     "name": "add_any",
+     "parent": 1,
      "params": [
-      "step:s3#0",
-      "given:left#2#0"
+      "given:left#1#1#0",
+      "given:left#1#2#0"
      ],
      "values": [
-      3,
-      3
+      1,
+      2
      ],
      "out": [
-      6
+      3
      ],
      "base": "add_sub_within_1000"
     },
     {
      "id": 3,
-     "name": "add_any",
-     "parent": 2,
+     "name": "add_fractions",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:left#2"
+     ],
+     "values": [
+      [
+       3,
+       10
+      ],
+      [
+       3,
+       10
+      ]
+     ],
+     "out": [
+      [
+       6,
+       10
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": 3,
      "params": [
       "step:s3#0",
       "given:left#2#0"
@@ -993,7 +1112,24 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 4,
+     "id": 5,
+     "name": "add_any",
+     "parent": 4,
+     "params": [
+      "step:s3#0",
+      "given:left#2#0"
+     ],
+     "values": [
+      3,
+      3
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -1008,37 +1144,8 @@
       10,
       10
      ],
-     "out": [
-      "<"
-     ]
-    },
-    {
-     "id": 5,
-     "name": "against_one",
-     "parent": 4,
-     "params": [
-      "step:s6#0",
-      "step:s6#1"
-     ],
-     "values": [
-      6,
-      10
-     ],
-     "out": [
-      "<"
-     ]
-    },
-    {
-     "id": 6,
-     "name": "compare",
-     "parent": 5,
-     "params": [
-      "step:s6#0",
-      "step:s6#1"
-     ],
-     "values": [
-      6,
-      10
+     "method": [
+      "compare each with one whole"
      ],
      "out": [
       "<"
@@ -1046,7 +1153,7 @@
     },
     {
      "id": 7,
-     "name": "compare_big",
+     "name": "against_one",
      "parent": 6,
      "params": [
       "step:s6#0",
@@ -1062,24 +1169,40 @@
     },
     {
      "id": 8,
-     "name": "against_one",
-     "parent": 4,
+     "name": "compare",
+     "parent": 7,
      "params": [
-      "step:s7#0",
+      "step:s6#0",
       "step:s6#1"
      ],
      "values": [
-      10,
+      6,
       10
      ],
      "out": [
-      "="
+      "<"
      ]
     },
     {
      "id": 9,
-     "name": "compare",
+     "name": "compare_big",
      "parent": 8,
+     "params": [
+      "step:s6#0",
+      "step:s6#1"
+     ],
+     "values": [
+      6,
+      10
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 10,
+     "name": "against_one",
+     "parent": 6,
      "params": [
       "step:s7#0",
       "step:s6#1"
@@ -1093,9 +1216,25 @@
      ]
     },
     {
-     "id": 10,
+     "id": 11,
+     "name": "compare",
+     "parent": 10,
+     "params": [
+      "step:s7#0",
+      "step:s6#1"
+     ],
+     "values": [
+      10,
+      10
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 12,
      "name": "compare_big",
-     "parent": 9,
+     "parent": 11,
      "params": [
       "step:s7#0",
       "step:s6#1"

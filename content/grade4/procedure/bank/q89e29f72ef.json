@@ -44,8 +44,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -64,7 +68,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -80,7 +85,8 @@
      "reason": "write one of the parts, 7, in the place-value chart, one digit per place",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -97,7 +103,8 @@
      "reason": "write one of the parts, 21, in the place-value chart, one digit per place",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -114,7 +121,8 @@
      "reason": "write one of the parts, 18, in the place-value chart, one digit per place",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -135,7 +143,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -156,7 +165,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -177,7 +187,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -194,7 +205,8 @@
      "reason": "21 is 10 or more: keep the 1 in the ones and carry 2 to the tens",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -215,7 +227,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -236,7 +249,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -257,7 +271,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -277,7 +292,8 @@
      "feature": "the sum in this column is 10 or more",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -301,7 +317,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -319,16 +336,55 @@
      "reason": "61 parts of size 1/12 is 61/12",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "given:xs#0",
+      "given:xs#1",
+      "given:xs#2",
+      "given:xs#3"
+     ],
+     "values": [
+      [
+       15,
+       12
+      ],
+      [
+       7,
+       12
+      ],
+      [
+       21,
+       12
+      ],
+      [
+       18,
+       12
+      ]
+     ],
+     "out": [
+      [
+       61,
+       12
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": 0,
      "params": [
       "given:xs#0#0",
       "given:xs#1#0",
@@ -347,9 +403,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "column_add_many",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "given:xs#0#0",
       "given:xs#1#0",

@@ -37,8 +37,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -55,7 +59,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -75,7 +80,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      3
+      0,
+      4
      ]
     },
     {
@@ -91,8 +97,9 @@
       "step:s3"
      ],
      "in": [
-      3,
-      4
+      0,
+      4,
+      5
      ]
     },
     {
@@ -105,9 +112,10 @@
      "result": 5,
      "reason": "1 × 5 is 5: that is what is used",
      "in": [
-      3,
+      0,
       4,
-      5
+      5,
+      6
      ],
      "aux": [
       {
@@ -135,9 +143,10 @@
      "result": 1,
      "reason": "take what is used from what there is: 6 − 5",
      "in": [
-      3,
+      0,
       4,
-      6
+      5,
+      7
      ],
      "aux": [
       {
@@ -165,10 +174,12 @@
      "result": 2,
      "reason": "add the wholes and the wholes the parts make: 1 + 1",
      "in": [
-      7
+      0,
+      8
      ],
      "aux": [
       {
+       "key": "add_fractions:q,w",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -196,8 +207,12 @@
      "reason": "1 part of size 1/5 is 1/5",
      "aux": [
       {
+       "key": "add_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -215,32 +230,46 @@
      "reason": "2 and 1/5: 2 1/5",
      "aux": [
       {
+       "key": "add_fractions:d,n,w",
        "op": "mix.write"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:xs#0#1",
-      "given:xs#1#0"
+      "given:xs#0",
+      "given:xs#1"
      ],
      "values": [
-      2,
-      4
+      [
+       1,
+       2,
+       5
+      ],
+      [
+       4,
+       5
+      ]
      ],
      "out": [
-      6
-     ],
-     "base": "add_sub_within_1000"
+      [
+       2,
+       1,
+       5
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "given:xs#0#1",
@@ -257,8 +286,25 @@
     },
     {
      "id": 2,
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "given:xs#0#1",
+      "given:xs#1#0"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
      "name": "add_many",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:xs#0#0"
      ],
@@ -271,26 +317,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 3,
-     "name": "make_wholes",
-     "parent": null,
-     "params": [
-      "step:s3",
-      "given:xs#0#2"
-     ],
-     "values": [
-      6,
-      5
-     ],
-     "out": [
-      1,
-      1
-     ]
-    },
-    {
      "id": 4,
-     "name": "divide",
-     "parent": 3,
+     "name": "make_wholes",
+     "parent": 0,
      "params": [
       "step:s3",
       "given:xs#0#2"
@@ -306,8 +335,25 @@
     },
     {
      "id": 5,
-     "name": "fact_or_one",
+     "name": "divide",
      "parent": 4,
+     "params": [
+      "step:s3",
+      "given:xs#0#2"
+     ],
+     "values": [
+      6,
+      5
+     ],
+     "out": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": 6,
+     "name": "fact_or_one",
+     "parent": 5,
      "params": [
       "step:s5",
       "given:xs#0#2"
@@ -322,9 +368,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "sub_any",
-     "parent": 4,
+     "parent": 5,
      "params": [
       "step:s3",
       "step:s6"
@@ -339,9 +385,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "add_any",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:xs#0#0",
       "step:s5"
@@ -379,8 +425,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -404,7 +454,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ]
     },
     {
@@ -418,7 +469,8 @@
      "reason": "add the parts in the wholes and the extra parts: 5 + 2",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "aux": [
       {
@@ -446,8 +498,9 @@
      "result": 11,
      "reason": "add the first of the parts and the second of the parts: 7 + 4",
      "in": [
-      2,
-      3
+      0,
+      3,
+      4
      ],
      "base": "add_sub_within_1000"
     },
@@ -467,7 +520,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      4
+      0,
+      5
      ]
     },
     {
@@ -483,8 +537,9 @@
       "step:s5"
      ],
      "in": [
-      4,
-      5
+      0,
+      5,
+      6
      ]
     },
     {
@@ -497,9 +552,10 @@
      "result": 10,
      "reason": "2 groups of 5 use up 10",
      "in": [
-      4,
+      0,
       5,
-      6
+      6,
+      7
      ],
      "aux": [
       {
@@ -547,10 +603,11 @@
       }
      ],
      "in": [
-      4,
+      0,
       5,
-      7,
-      8
+      6,
+      8,
+      9
      ],
      "base": "add_sub_within_1000"
     },
@@ -572,10 +629,11 @@
       }
      ],
      "in": [
-      4,
+      0,
       5,
-      7,
-      8
+      6,
+      8,
+      9
      ],
      "base": "add_sub_within_1000"
     },
@@ -595,10 +653,11 @@
       }
      ],
      "in": [
-      4,
+      0,
       5,
-      7,
-      8
+      6,
+      8,
+      9
      ],
      "base": "add_sub_within_1000"
     },
@@ -624,10 +683,11 @@
       }
      ],
      "in": [
-      4,
+      0,
       5,
-      7,
-      8
+      6,
+      8,
+      9
      ],
      "base": "add_sub_within_1000"
     },
@@ -644,11 +704,12 @@
       "step:s11"
      ],
      "in": [
-      4,
+      0,
       5,
-      7,
+      6,
       8,
-      9
+      9,
+      10
      ],
      "aux": [
       {
@@ -680,8 +741,12 @@
      "reason": "1 part of size 1/5 is 1/5",
      "aux": [
       {
+       "key": "add_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -699,16 +764,50 @@
      "reason": "2 and 1/5: 2 1/5",
      "aux": [
       {
+       "key": "add_fractions:d,n,w",
        "op": "mix.write"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "to_improper",
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "given:xs#0",
+      "given:xs#1"
+     ],
+     "values": [
+      [
+       1,
+       2,
+       5
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "method": [
+      "turn each into parts"
+     ],
+     "out": [
+      [
+       2,
+       1,
+       5
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "to_improper",
+     "parent": 0,
      "params": [
       "given:xs#0#0",
       "given:xs#0#1",
@@ -724,9 +823,9 @@
      ]
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "add_any",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "step:s3#0",
       "given:xs#0#1"
@@ -741,26 +840,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 2,
-     "name": "add_many",
-     "parent": null,
-     "params": [
-      "step:s4",
-      "given:xs#1#0"
-     ],
-     "values": [
-      7,
-      4
-     ],
-     "out": [
-      11
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 3,
-     "name": "add_any",
-     "parent": 2,
+     "name": "add_many",
+     "parent": 0,
      "params": [
       "step:s4",
       "given:xs#1#0"
@@ -776,25 +858,25 @@
     },
     {
      "id": 4,
-     "name": "make_wholes",
-     "parent": null,
+     "name": "add_any",
+     "parent": 3,
      "params": [
-      "step:s5",
-      "given:xs#0#2"
+      "step:s4",
+      "given:xs#1#0"
      ],
      "values": [
-      11,
-      5
+      7,
+      4
      ],
      "out": [
-      2,
-      1
-     ]
+      11
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 5,
-     "name": "divide",
-     "parent": 4,
+     "name": "make_wholes",
+     "parent": 0,
      "params": [
       "step:s5",
       "given:xs#0#2"
@@ -810,8 +892,25 @@
     },
     {
      "id": 6,
-     "name": "fact_or_one",
+     "name": "divide",
      "parent": 5,
+     "params": [
+      "step:s5",
+      "given:xs#0#2"
+     ],
+     "values": [
+      11,
+      5
+     ],
+     "out": [
+      2,
+      1
+     ]
+    },
+    {
+     "id": 7,
+     "name": "fact_or_one",
+     "parent": 6,
      "params": [
       "step:s7",
       "given:xs#0#2"
@@ -826,26 +925,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 7,
-     "name": "sub_any",
-     "parent": 5,
-     "params": [
-      "step:s5",
-      "step:s8"
-     ],
-     "values": [
-      11,
-      10
-     ],
-     "out": [
-      1
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 8,
-     "name": "column_sub",
-     "parent": 7,
+     "name": "sub_any",
+     "parent": 6,
      "params": [
       "step:s5",
       "step:s8"
@@ -861,8 +943,25 @@
     },
     {
      "id": 9,
-     "name": "sub_digits",
+     "name": "column_sub",
      "parent": 8,
+     "params": [
+      "step:s5",
+      "step:s8"
+     ],
+     "values": [
+      11,
+      10
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "sub_digits",
+     "parent": 9,
      "params": [
       "step:s9#1",
       "step:s10#1"

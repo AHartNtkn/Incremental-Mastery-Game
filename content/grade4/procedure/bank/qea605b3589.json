@@ -65,10 +65,12 @@
      "result": 8,
      "reason": "8 × 1 is 8",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -96,8 +98,12 @@
      "reason": "8 parts of size 1/12 is 8/12",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -125,7 +131,7 @@
      "result": 16,
      "reason": "multiply the numerator by the scale: 8 × 2",
      "in": [
-      1
+      2
      ],
      "aux": [
       {
@@ -154,8 +160,8 @@
      ],
      "reason": "write the denominator, 12, in the place-value chart, one digit per place",
      "in": [
-      2,
-      3
+      3,
+      4
      ],
      "aux": [
       {
@@ -182,9 +188,9 @@
      "result": 2,
      "reason": "1 × 2 is 2",
      "in": [
-      2,
       3,
-      4
+      4,
+      5
      ],
      "aux": [
       {
@@ -212,8 +218,8 @@
      "result": 20,
      "reason": "1 ten × 2 = 2 tens, which is 20",
      "in": [
-      2,
-      3
+      3,
+      4
      ],
      "base": "properties_within_100"
     },
@@ -227,9 +233,9 @@
      "result": 4,
      "reason": "the ones digit of the denominator times the ones digit of the scale: 2 × 2 = 4",
      "in": [
-      2,
       3,
-      5
+      4,
+      6
      ],
      "aux": [
       {
@@ -257,10 +263,10 @@
      "result": 24,
      "reason": "add the first of the partial products and the second of the partial products: 20 + 4",
      "in": [
-      2,
       3,
-      6,
-      7
+      4,
+      7,
+      8
      ],
      "base": "properties_within_100"
     },
@@ -310,8 +316,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s2"
+     ],
+     "values": [
+      8,
+      [
+       1,
+       12
+      ]
+     ],
+     "out": [
+      [
+       8,
+       12
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:line#2",
       "step:s2#0"
@@ -326,7 +354,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "multiply",
      "parent": null,
      "params": [
@@ -343,7 +371,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "multiply",
      "parent": null,
      "params": [
@@ -360,9 +388,9 @@
      "base": "properties_within_100"
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "partial_products",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s4#1",
       "step:s5"
@@ -377,9 +405,9 @@
      "base": "properties_within_100"
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "fact_or_one",
-     "parent": 3,
+     "parent": 4,
      "params": [
       "step:s7#1",
       "step:s5"
@@ -394,9 +422,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "fact_or_one",
-     "parent": 3,
+     "parent": 4,
      "params": [
       "step:s7#0",
       "step:s5"
@@ -411,9 +439,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "add_many",
-     "parent": 3,
+     "parent": 4,
      "params": [
       "step:s9",
       "step:s10"
@@ -428,9 +456,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "add_any",
-     "parent": 6,
+     "parent": 7,
      "params": [
       "step:s9",
       "step:s10"

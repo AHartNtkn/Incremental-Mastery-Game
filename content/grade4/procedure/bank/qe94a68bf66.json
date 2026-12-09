@@ -199,10 +199,12 @@
      "result": 6,
      "reason": "6 × 1 is 6",
      "in": [
-      2
+      2,
+      3
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -230,8 +232,12 @@
      "reason": "6 parts of size 1/6 is 6/6",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      2
      ],
      "base": "fraction_from_parts"
     },
@@ -292,8 +298,30 @@
     },
     {
      "id": 2,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "step:s9",
+      "step:s2"
+     ],
+     "values": [
+      6,
+      [
+       1,
+       6
+      ]
+     ],
+     "out": [
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 3,
+     "name": "multiply",
+     "parent": 2,
      "params": [
       "step:s9",
       "step:s2#0"

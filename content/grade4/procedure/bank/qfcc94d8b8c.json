@@ -45,8 +45,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -62,7 +66,8 @@
       "step:s1"
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "add_sub_within_1000"
     },
@@ -82,7 +87,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "add_sub_within_1000"
     },
@@ -102,7 +108,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "add_sub_within_1000"
     },
@@ -120,16 +127,55 @@
      "reason": "10 parts of size 1/5 is 10/5",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "given:sides#0",
+      "given:sides#1",
+      "given:sides#2",
+      "given:sides#3"
+     ],
+     "values": [
+      [
+       1,
+       5
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       1,
+       5
+      ],
+      [
+       4,
+       5
+      ]
+     ],
+     "out": [
+      [
+       10,
+       5
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": 0,
      "params": [
       "given:sides#0#0",
       "given:sides#1#0",

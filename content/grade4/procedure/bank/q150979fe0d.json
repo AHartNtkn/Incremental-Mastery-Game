@@ -51,10 +51,12 @@
      "result": 16,
      "reason": "16 × 1 is 16",
      "in": [
-      1
+      1,
+      2
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -82,8 +84,12 @@
      "reason": "16 parts of size 1/9 is 16/9",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      1
      ]
     }
    ],
@@ -107,8 +113,30 @@
     },
     {
      "id": 1,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "step:s1",
+      "given:x"
+     ],
+     "values": [
+      16,
+      [
+       1,
+       9
+      ]
+     ],
+     "out": [
+      [
+       16,
+       9
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
      "params": [
       "step:s1",
       "given:x#0"

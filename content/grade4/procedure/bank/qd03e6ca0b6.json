@@ -61,10 +61,12 @@
      "result": 18,
      "reason": "18 × 1 is 18",
      "in": [
-      1
+      1,
+      2
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -92,8 +94,12 @@
      "reason": "18 parts of size 1/4 is 18/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      1
      ],
      "base": "fraction_from_parts"
     },
@@ -120,8 +126,8 @@
       }
      ],
      "in": [
-      2,
-      3
+      3,
+      4
      ],
      "base": "compare_same_part"
     },
@@ -140,9 +146,9 @@
       "step:s4"
      ],
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "aux": [
       {
@@ -169,9 +175,9 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "compare_same_part"
     },
@@ -187,9 +193,9 @@
      ],
      "reason": "write the other number, 18, in the place-value chart, one digit per place",
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "compare_same_part"
     },
@@ -202,9 +208,9 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "compare_same_part"
     },
@@ -224,9 +230,9 @@
       }
      ],
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "compare_same_part"
     },
@@ -245,9 +251,9 @@
      ],
      "feature": "one number has more places",
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "compare_same_part"
     },
@@ -270,9 +276,9 @@
       }
      ],
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "compare_same_part"
     },
@@ -291,9 +297,9 @@
      ],
      "feature": "the digits compared so far are equal",
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "compare_same_part"
     },
@@ -317,7 +323,7 @@
       }
      ],
      "in": [
-      2
+      3
      ],
      "base": "compare_same_part"
     },
@@ -351,8 +357,30 @@
     },
     {
      "id": 1,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "step:s1",
+      "given:right#2"
+     ],
+     "values": [
+      18,
+      [
+       1,
+       4
+      ]
+     ],
+     "out": [
+      [
+       18,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
      "params": [
       "step:s1",
       "given:right#2#0"
@@ -367,7 +395,7 @@
      "base": "properties_within_100"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -388,9 +416,9 @@
      "base": "compare_same_part"
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "common_scale",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "given:left#0",
       "given:left#1",
@@ -410,9 +438,9 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "compare",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "given:left#0",
       "step:s3#0"
@@ -426,9 +454,9 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "compare_big",
-     "parent": 4,
+     "parent": 5,
      "params": [
       "given:left#0",
       "step:s3#0"

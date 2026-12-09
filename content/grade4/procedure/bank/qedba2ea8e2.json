@@ -11205,8 +11205,12 @@
      "feature": "the first number's parts are fewer than the second's",
      "aux": [
       {
+       "key": "sub_fractions:n1,y.n",
        "op": "mix.decide_no_trade"
       }
+     ],
+     "in": [
+      303
      ]
     },
     {
@@ -11222,8 +11226,12 @@
      ],
      "aux": [
       {
+       "key": "sub_fractions:w1",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      303
      ],
      "base": "add_sub_within_1000"
     },
@@ -11240,8 +11248,12 @@
      "reason": "a whole is 8/8",
      "aux": [
       {
+       "key": "sub_fractions:d",
        "op": "frac.whole_as"
       }
+     ],
+     "in": [
+      303
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -11255,10 +11267,12 @@
      "result": 12,
      "reason": "add one whole's parts and the parts: 8 + 4",
      "in": [
-      303
+      303,
+      304
      ],
      "aux": [
       {
+       "key": "sub_fractions:n1,one",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -11282,10 +11296,12 @@
      "result": 6,
      "reason": "take the parts taken away from the parts: 12 − 6",
      "in": [
-      304
+      303,
+      305
      ],
      "aux": [
       {
+       "key": "sub_fractions:n1,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -11309,10 +11325,12 @@
      "result": 4,
      "reason": "take the wholes taken away from the wholes: 5 − 1",
      "in": [
-      305
+      303,
+      306
      ],
      "aux": [
       {
+       "key": "sub_fractions:w1,y.w",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -11340,8 +11358,12 @@
      "reason": "6 parts of size 1/8 are 6/8",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      303
      ],
      "base": "fraction_from_parts"
     },
@@ -11360,8 +11382,12 @@
      "reason": "4 and 6/8: 4 6/8",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "mix.write"
       }
+     ],
+     "in": [
+      303
      ]
     }
    ],
@@ -16871,8 +16897,36 @@
     },
     {
      "id": 303,
-     "name": "add_any",
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "step:s462",
+      "step:s226"
+     ],
+     "values": [
+      [
+       6,
+       4,
+       8
+      ],
+      [
+       1,
+       6,
+       8
+      ]
+     ],
+     "out": [
+      [
+       4,
+       6,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 304,
+     "name": "add_any",
+     "parent": 303,
      "params": [
       "step:s462#1",
       "step:s466#0"
@@ -16887,9 +16941,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 304,
+     "id": 305,
      "name": "sub_any",
-     "parent": null,
+     "parent": 303,
      "params": [
       "step:s467",
       "step:s226#1"
@@ -16904,9 +16958,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 305,
+     "id": 306,
      "name": "sub_any",
-     "parent": null,
+     "parent": 303,
      "params": [
       "step:s465",
       "step:s226#0"
@@ -28037,7 +28091,8 @@
       }
      ],
      "in": [
-      303
+      303,
+      304
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -28052,7 +28107,8 @@
      "reason": "multiply the wholes by the parts in one whole: 6 × 8",
      "in": [
       303,
-      304
+      304,
+      305
      ],
      "aux": [
       {
@@ -28081,7 +28137,8 @@
      "reason": "add the parts in the wholes and the extra parts: 48 + 4",
      "in": [
       303,
-      305
+      304,
+      306
      ],
      "aux": [
       {
@@ -28109,8 +28166,9 @@
      "result": 14,
      "reason": "add the parts in the wholes and the extra parts: 8 + 6",
      "in": [
-      306,
-      307
+      303,
+      307,
+      308
      ],
      "aux": [
       {
@@ -28141,6 +28199,7 @@
      "reason": "write the first number's parts, 52, in the place-value chart, one digit per place",
      "aux": [
       {
+       "key": "sub_fractions:as_parts(t, x, d),as_parts(t, y, d)",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -28157,8 +28216,9 @@
       }
      ],
      "in": [
-      308,
-      309
+      303,
+      309,
+      310
      ],
      "base": "add_sub_within_1000"
     },
@@ -28180,8 +28240,9 @@
       }
      ],
      "in": [
-      308,
-      309
+      303,
+      309,
+      310
      ],
      "base": "add_sub_within_1000"
     },
@@ -28207,8 +28268,9 @@
       }
      ],
      "in": [
-      308,
-      309
+      303,
+      309,
+      310
      ],
      "base": "add_sub_within_1000"
     },
@@ -28236,8 +28298,9 @@
       }
      ],
      "in": [
-      308,
-      309
+      303,
+      309,
+      310
      ],
      "base": "add_sub_within_1000"
     },
@@ -28259,8 +28322,9 @@
       }
      ],
      "in": [
-      308,
-      309
+      303,
+      309,
+      310
      ],
      "base": "add_sub_within_1000"
     },
@@ -28279,8 +28343,9 @@
       }
      ],
      "in": [
-      308,
-      309
+      303,
+      309,
+      310
      ],
      "base": "add_sub_within_1000"
     },
@@ -28294,9 +28359,10 @@
      "result": 8,
      "reason": "subtract the ones digits: 12 − 4",
      "in": [
-      308,
+      303,
       309,
-      310
+      310,
+      311
      ],
      "aux": [
       {
@@ -28336,8 +28402,9 @@
       }
      ],
      "in": [
-      308,
-      309
+      303,
+      309,
+      310
      ],
      "base": "add_sub_within_1000"
     },
@@ -28354,9 +28421,10 @@
       "step:s474"
      ],
      "in": [
-      308,
+      303,
       309,
-      311
+      310,
+      312
      ],
      "aux": [
       {
@@ -28390,8 +28458,9 @@
       }
      ],
      "in": [
-      308,
-      309
+      303,
+      309,
+      310
      ],
      "base": "add_sub_within_1000"
     },
@@ -28411,7 +28480,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      312
+      303,
+      313
      ]
     },
     {
@@ -28427,8 +28497,9 @@
       "step:s477"
      ],
      "in": [
-      312,
-      313
+      303,
+      313,
+      314
      ]
     },
     {
@@ -28441,9 +28512,10 @@
      "result": 32,
      "reason": "4 groups of 8 use up 32",
      "in": [
-      312,
+      303,
       313,
-      314
+      314,
+      315
      ],
      "aux": [
       {
@@ -28473,10 +28545,11 @@
      ],
      "reason": "write what is used, 32, in the place-value chart, one digit per place",
      "in": [
-      312,
+      303,
       313,
-      315,
-      316
+      314,
+      316,
+      317
      ],
      "aux": [
       {
@@ -28516,10 +28589,11 @@
       }
      ],
      "in": [
-      312,
+      303,
       313,
-      315,
-      316
+      314,
+      316,
+      317
      ],
      "base": "add_sub_within_1000"
     },
@@ -28536,11 +28610,12 @@
       "step:s481"
      ],
      "in": [
-      312,
+      303,
       313,
-      315,
+      314,
       316,
-      317
+      317,
+      318
      ],
      "aux": [
       {
@@ -28580,10 +28655,11 @@
       }
      ],
      "in": [
-      312,
+      303,
       313,
-      315,
-      316
+      314,
+      316,
+      317
      ],
      "base": "add_sub_within_1000"
     },
@@ -28600,11 +28676,12 @@
       "step:s483"
      ],
      "in": [
-      312,
+      303,
       313,
-      315,
+      314,
       316,
-      318
+      317,
+      319
      ],
      "aux": [
       {
@@ -28636,8 +28713,12 @@
      "reason": "6 parts of size 1/8 are 6/8",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      303
      ],
      "base": "fraction_from_parts"
     },
@@ -28656,8 +28737,12 @@
      "reason": "4 and 6/8: 4 6/8",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "mix.write"
       }
+     ],
+     "in": [
+      303
      ]
     }
    ],
@@ -34167,8 +34252,39 @@
     },
     {
      "id": 303,
-     "name": "to_improper",
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "step:s462",
+      "step:s226"
+     ],
+     "values": [
+      [
+       6,
+       4,
+       8
+      ],
+      [
+       1,
+       6,
+       8
+      ]
+     ],
+     "method": [
+      "turn each into parts"
+     ],
+     "out": [
+      [
+       4,
+       6,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 304,
+     "name": "to_improper",
+     "parent": 303,
      "params": [
       "step:s462#0",
       "step:s462#1",
@@ -34185,9 +34301,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 304,
+     "id": 305,
      "name": "multiply",
-     "parent": 303,
+     "parent": 304,
      "params": [
       "step:s462#0",
       "step:s464#0"
@@ -34202,9 +34318,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 305,
+     "id": 306,
      "name": "add_any",
-     "parent": 303,
+     "parent": 304,
      "params": [
       "step:s465",
       "step:s462#1"
@@ -34219,9 +34335,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 306,
+     "id": 307,
      "name": "to_improper",
-     "parent": null,
+     "parent": 303,
      "params": [
       "step:s226#0",
       "step:s226#1",
@@ -34238,9 +34354,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 307,
+     "id": 308,
      "name": "add_any",
-     "parent": 306,
+     "parent": 307,
      "params": [
       "step:s464#0",
       "step:s226#1"
@@ -34255,26 +34371,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 308,
-     "name": "sub_any",
-     "parent": null,
-     "params": [
-      "step:s466",
-      "step:s467"
-     ],
-     "values": [
-      52,
-      14
-     ],
-     "out": [
-      38
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 309,
-     "name": "column_sub",
-     "parent": 308,
+     "name": "sub_any",
+     "parent": 303,
      "params": [
       "step:s466",
       "step:s467"
@@ -34290,8 +34389,25 @@
     },
     {
      "id": 310,
-     "name": "sub_digits",
+     "name": "column_sub",
      "parent": 309,
+     "params": [
+      "step:s466",
+      "step:s467"
+     ],
+     "values": [
+      52,
+      14
+     ],
+     "out": [
+      38
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 311,
+     "name": "sub_digits",
+     "parent": 310,
      "params": [
       "step:s473",
       "step:s469#0"
@@ -34306,9 +34422,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 311,
+     "id": 312,
      "name": "sub_digits",
-     "parent": 309,
+     "parent": 310,
      "params": [
       "step:s472",
       "step:s469#1"
@@ -34323,26 +34439,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 312,
-     "name": "make_wholes",
-     "parent": null,
-     "params": [
-      "step:s477",
-      "step:s462#2"
-     ],
-     "values": [
-      38,
-      8
-     ],
-     "out": [
-      4,
-      6
-     ]
-    },
-    {
      "id": 313,
-     "name": "divide",
-     "parent": 312,
+     "name": "make_wholes",
+     "parent": 303,
      "params": [
       "step:s477",
       "step:s462#2"
@@ -34358,8 +34457,25 @@
     },
     {
      "id": 314,
-     "name": "fact_or_one",
+     "name": "divide",
      "parent": 313,
+     "params": [
+      "step:s477",
+      "step:s462#2"
+     ],
+     "values": [
+      38,
+      8
+     ],
+     "out": [
+      4,
+      6
+     ]
+    },
+    {
+     "id": 315,
+     "name": "fact_or_one",
+     "parent": 314,
      "params": [
       "step:s479",
       "step:s462#2"
@@ -34374,26 +34490,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 315,
-     "name": "sub_any",
-     "parent": 313,
-     "params": [
-      "step:s477",
-      "step:s480"
-     ],
-     "values": [
-      38,
-      32
-     ],
-     "out": [
-      6
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 316,
-     "name": "column_sub",
-     "parent": 315,
+     "name": "sub_any",
+     "parent": 314,
      "params": [
       "step:s477",
       "step:s480"
@@ -34409,8 +34508,25 @@
     },
     {
      "id": 317,
-     "name": "sub_digits",
+     "name": "column_sub",
      "parent": 316,
+     "params": [
+      "step:s477",
+      "step:s480"
+     ],
+     "values": [
+      38,
+      32
+     ],
+     "out": [
+      6
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 318,
+     "name": "sub_digits",
+     "parent": 317,
      "params": [
       "step:s474",
       "step:s481#0"
@@ -34425,9 +34541,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 318,
+     "id": 319,
      "name": "sub_digits",
-     "parent": 316,
+     "parent": 317,
      "params": [
       "step:s476",
       "step:s481#1"

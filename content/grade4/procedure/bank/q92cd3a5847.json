@@ -96,10 +96,12 @@
      "result": 4,
      "reason": "4 × 1 is 4",
      "in": [
-      1
+      1,
+      2
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -127,8 +129,12 @@
      "reason": "4 parts of size 1/4 is 4/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      1
      ],
      "base": "fraction_from_parts"
     },
@@ -148,7 +154,7 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      2
+      3
      ]
     },
     {
@@ -164,8 +170,8 @@
       "step:s6"
      ],
      "in": [
-      2,
-      3
+      3,
+      4
      ],
      "base": "fact_quotient"
     },
@@ -179,9 +185,9 @@
      "result": 4,
      "reason": "1 × 4 is 4: that is what is used",
      "in": [
-      2,
       3,
-      4
+      4,
+      5
      ],
      "aux": [
       {
@@ -209,9 +215,9 @@
      "result": 0,
      "reason": "take what is used from what there is: 4 − 4: nothing is left",
      "in": [
-      2,
       3,
-      5
+      4,
+      6
      ],
      "aux": [
       {
@@ -264,8 +270,30 @@
     },
     {
      "id": 1,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s3"
+     ],
+     "values": [
+      4,
+      [
+       1,
+       4
+      ]
+     ],
+     "out": [
+      [
+       4,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
      "params": [
       "given:line#2",
       "step:s3#0"
@@ -280,7 +308,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "make_wholes",
      "parent": null,
      "params": [
@@ -297,9 +325,9 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "divide",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s5#0",
       "step:s5#1"
@@ -315,9 +343,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "fact_or_one",
-     "parent": 3,
+     "parent": 4,
      "params": [
       "step:s7",
       "step:s5#1"
@@ -332,9 +360,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "sub_any",
-     "parent": 3,
+     "parent": 4,
      "params": [
       "step:s5#0",
       "step:s8"

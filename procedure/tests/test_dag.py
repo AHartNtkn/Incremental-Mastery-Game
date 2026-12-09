@@ -17,10 +17,13 @@ def fam(fid, checker, givens, story=False):
             "requested": f"the {checker}"}
 
 
-def trace(*steps, calls=()):
-    """steps: (rule, [call ids]); calls: (id, name, parent)."""
+def trace(*steps, calls=(), taken=()):
+    """steps: (rule, [call ids]); calls: (id, name, parent[, the methods the call took]); taken: the methods taken
+    outside every call. A method left unsaid is the usual one."""
     return {"steps": [{"rule": r, **({"in": list(c)} if c else {})} for r, c in steps],
-            "calls": [{"id": i, "name": n, "parent": p, "params": []} for i, n, p in calls]}
+            "calls": [{"id": c[0], "name": c[1], "parent": c[2], "params": [], **({"method": list(c[3])} if len(c) > 3 else {})}
+                      for c in calls],
+            **({"taken": list(taken)} if taken else {})}
 
 
 def item(i, family, *traces, **kw):
@@ -60,7 +63,10 @@ class Forms(unittest.TestCase):
         big = trace(("add", []), ("ans", []))
         n = nodes([SUM, TOTAL], item("p", "sum", small), item("p2", "sum", small),
                   item("q", "total", big), item("q2", "total", big))
-        self.assertEqual(sorted(n), ["total(a, b, c)"])     # sum is practice of the base; total's add is its own
+        # one rule is both forms' whole solution, so one skill; only the problems where it is not base are its
+        self.assertEqual(len(n), 1)
+        self.assertEqual(list(n.values())[0]["problems"], 2)
+        self.assertEqual(list(n.values())[0]["own_rules"], ["add"])
 
     def test_no_family_wording_reaches_the_graph(self):
         # family ids and wording describe collected problems and stay on the skill side (procedure/tasks.md)
@@ -93,6 +99,49 @@ class Uses(unittest.TestCase):
         self.assertEqual(n["total(a, b, c)"]["prereqs"], ["twice(a)"])
         self.assertEqual(n["total(a, b, c)"]["own_rules"], ["z"])
         self.assertEqual(n["twice(a)"]["own_rules"], ["x", "y"])
+
+    def test_a_form_is_a_call_only_where_every_problem_of_it_is(self):
+        # est multiplies then compares; in one of its problems the product is all base, so that solution is the
+        # compare call alone. A form is the same whatever its values: est is not the compare skill, it is practice
+        # of multiplying and comparing
+        c = [("c1", "mul", None), ("c0", "c", None)]
+        n = nodes([fam("cmp", "cmp", ["a", "b"]), fam("prod", "prod", ["a", "b"]), fam("est", "est", ["a", "b", "m"])],
+                  item("p", "cmp", trace(("x", ["c0"]), calls=[("c0", "c", None)])),
+                  item("p2", "cmp", trace(("x", ["c0"]), calls=[("c0", "c", None)])),
+                  item("m", "prod", trace(("m", ["c1"]), calls=[("c1", "mul", None)])),
+                  item("m2", "prod", trace(("m", ["c1"]), calls=[("c1", "mul", None)])),
+                  item("e", "est", trace(("m", ["c1"]), ("x", ["c0"]), calls=c)),
+                  item("e2", "est", trace(("fact", ["c1"]), ("x", ["c0"]), calls=c)))
+        self.assertEqual(sorted(n), ["cmp(a, b)", "prod(a, b)"])
+        self.assertEqual(n["cmp(a, b)"]["own_rules"], ["x"])
+
+    def test_forms_whose_whole_solution_is_one_call_are_one_skill(self):
+        # cmp and rel ask different questions; each is answered by one call of the same method, which rel's
+        # problems need less of: one skill, whose problems are both forms'
+        c = [("c0", "c", None)]
+        n = nodes([fam("cmp", "cmp", ["a", "b"]), fam("rel", "rel", ["a", "b", "c"])],
+                  item("p", "cmp", trace(("x", ["c0"]), ("y", ["c0"]), calls=c)),
+                  item("p2", "cmp", trace(("x", ["c0"]), ("y", ["c0"]), calls=c)),
+                  item("r", "rel", trace(("x", ["c0"]), calls=c)), item("r2", "rel", trace(("x", ["c0"]), calls=c)))
+        self.assertEqual(len(n), 1)
+        self.assertEqual(list(n.values())[0]["problems"], 4)
+
+    def test_picking_one_out_of_many_is_a_skill_only_with_more(self):
+        # among states which given meets a test; its tests only decide which given the answer states, so it needs
+        # nothing beyond what it uses (here the base). next tests too, but states a value it made: a skill
+        def among(i):
+            return item(i, "among", {"steps": [
+                {"id": "s1", "rule": "eq", "inputs": ["given:xs#0", "given:t"], "result": False},
+                {"id": "s2", "rule": "eq", "inputs": ["given:xs#1", "given:t"], "result": True},
+                {"id": "s3", "rule": "ans", "inputs": ["given:xs#1"], "result": 5}], "calls": []}, givens={"xs": [3, 5], "t": 5})
+
+        def nxt(i):
+            return item(i, "next", {"steps": [
+                {"id": "s1", "rule": "eq", "inputs": ["given:xs#0", "given:xs#1"], "result": True},
+                {"id": "s2", "rule": "step", "inputs": ["given:xs#1"], "result": 7},
+                {"id": "s3", "rule": "ans", "inputs": ["step:s2"], "result": 7}], "calls": []}, givens={"xs": [3, 5]})
+        n = nodes([fam("among", "among", ["xs", "t"]), fam("next", "next", ["xs"])], among("a"), among("a2"), nxt("b"), nxt("b2"))
+        self.assertEqual(sorted(n), ["next(xs)"])
 
     def test_what_a_problem_gives_makes_cases_not_skills(self):
         # P "Find skills by solving problems": problems that differ only in what they give and are solved by the same
@@ -148,8 +197,8 @@ class Uses(unittest.TestCase):
         n = nodes([SUM, TWICE, TOTAL],
                   item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
                   item("t", "twice", trace(("dbl", []))), item("t2", "twice", trace(("dbl", []))),
-                  item("q", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []))),
-                  item("q2", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []))))
+                  item("q", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []), taken=["doubling"])),
+                  item("q2", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []), taken=["doubling"])))
         self.assertEqual(sorted(k for k in n if k.startswith("total(")), ["total(a, b, c)#1", "total(a, b, c)#2"])
         self.assertEqual(sorted(tuple(n[k]["prereqs"]) for k in ("total(a, b, c)#1", "total(a, b, c)#2")), [("sum(a, b)",), ("twice(a)",)])
 
@@ -246,7 +295,7 @@ class Edges(unittest.TestCase):
         n = nodes([SUM, TWICE, TOTAL],
                   item("p", "sum", trace(("add", []))), item("p2", "sum", trace(("add", []))),
                   item("t", "twice", trace(("dbl", []))), item("t2", "twice", trace(("dbl", []))),
-                  item("q", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []))),
+                  item("q", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []), taken=["doubling"])),
                   item("r", "total", trace(("add", []), ("z", []))))
         self.assertIn("choose:total(a, b, c)", n)
         self.assertEqual(sorted(n["choose:total(a, b, c)"]["prereqs"]), sorted(k for k in n if k.startswith("total(")))
@@ -266,13 +315,13 @@ class Edges(unittest.TestCase):
         CMP, LST, X, Y = fam("cmp", "cmp", ["a", "b"]), fam("lst", "lst", ["xs"]), fam("fx", "fx", ["a"]), fam("fy", "fy", ["a"])
         wx = [("x", ["c0"]), ("w", ["c0"])]
         wy = [("y", ["c0"]), ("w", ["c0"])]
-        c = [("c0", "c", None)]
+        c, cy = [("c0", "c", None)], [("c0", "c", None, ["way y"])]
         n = nodes([CMP, LST, X, Y],
                   item("ex", "fx", trace(("x", []))), item("ex2", "fx", trace(("x", []))),
                   item("ey", "fy", trace(("y", []))), item("ey2", "fy", trace(("y", []))),
-                  item("p", "cmp", trace(*wx, calls=c), trace(*wy, calls=c)), item("p2", "cmp", trace(*wx, calls=c)),
-                  item("q", "lst", trace(*wx, ("z", []), calls=c), trace(*wy, ("z", []), calls=c)),
-                  item("q2", "lst", trace(*wx, ("z", []), calls=c), trace(*wy, ("z", []), calls=c)))
+                  item("p", "cmp", trace(*wx, calls=c), trace(*wy, calls=cy)), item("p2", "cmp", trace(*wx, calls=c)),
+                  item("q", "lst", trace(*wx, ("z", []), calls=c), trace(*wy, ("z", []), calls=cy)),
+                  item("q2", "lst", trace(*wx, ("z", []), calls=c), trace(*wy, ("z", []), calls=cy)))
         self.assertEqual(sorted(k for k in n if k.startswith("lst")), ["lst(xs)"])
         self.assertEqual(n["lst(xs)"]["prereqs"], ["choose:cmp(a, b)"])
         self.assertEqual(sorted(n["choose:cmp(a, b)"]["prereqs"]), ["cmp(a, b)#1", "cmp(a, b)#2"])

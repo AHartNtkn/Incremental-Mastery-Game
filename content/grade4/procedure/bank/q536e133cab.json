@@ -43,8 +43,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -61,7 +65,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -77,9 +82,10 @@
      ],
      "reason": "write the first of the wholes, 12, in the place-value chart, one digit per place",
      "in": [
-      2,
+      0,
       3,
-      4
+      4,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -95,9 +101,10 @@
      ],
      "reason": "write the second of the wholes, 12, in the place-value chart, one digit per place",
      "in": [
-      2,
+      0,
       3,
-      4
+      4,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -117,9 +124,10 @@
       }
      ],
      "in": [
-      2,
+      0,
       3,
-      4
+      4,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -138,9 +146,10 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "in": [
-      2,
+      0,
       3,
-      4
+      4,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -163,9 +172,10 @@
       }
      ],
      "in": [
-      2,
+      0,
       3,
-      4
+      4,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -184,9 +194,10 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "in": [
-      2,
+      0,
       3,
-      4
+      4,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -209,9 +220,10 @@
       }
      ],
      "in": [
-      2,
+      0,
       3,
-      4
+      4,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -231,7 +243,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      5
+      0,
+      6
      ]
     },
     {
@@ -247,8 +260,9 @@
       "step:s10"
      ],
      "in": [
-      5,
-      6
+      0,
+      6,
+      7
      ],
      "base": "fact_quotient"
     },
@@ -262,9 +276,10 @@
      "result": 2,
      "reason": "1 × 2 is 2: that is what is used",
      "in": [
-      5,
+      0,
       6,
-      7
+      7,
+      8
      ],
      "aux": [
       {
@@ -292,9 +307,10 @@
      "result": 0,
      "reason": "take what is used from what there is: 2 − 2: nothing is left",
      "in": [
-      5,
+      0,
       6,
-      8
+      7,
+      9
      ],
      "aux": [
       {
@@ -322,10 +338,12 @@
      "result": 25,
      "reason": "add the wholes and the wholes the parts make: 24 + 1",
      "in": [
-      9
+      0,
+      10
      ],
      "aux": [
       {
+       "key": "add_fractions:q,w",
        "op": "add.fact",
        "call": {
         "inputs": [
@@ -351,9 +369,9 @@
      ],
      "reason": "write the second of the numbers, 75, in the place-value chart, one digit per place",
      "in": [
-      10,
       11,
-      12
+      12,
+      13
      ],
      "base": "add_sub_within_1000"
     },
@@ -369,9 +387,9 @@
      ],
      "reason": "write the first of the numbers, 25, in the place-value chart, one digit per place",
      "in": [
-      10,
       11,
-      12
+      12,
+      13
      ],
      "base": "add_sub_within_1000"
     },
@@ -391,9 +409,9 @@
       }
      ],
      "in": [
-      10,
       11,
-      12
+      12,
+      13
      ],
      "base": "add_sub_within_1000"
     },
@@ -409,9 +427,9 @@
      ],
      "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
      "in": [
-      10,
       11,
-      12
+      12,
+      13
      ],
      "base": "add_sub_within_1000"
     },
@@ -431,9 +449,9 @@
       }
      ],
      "in": [
-      10,
       11,
-      12
+      12,
+      13
      ],
      "base": "add_sub_within_1000"
     },
@@ -453,9 +471,9 @@
       }
      ],
      "in": [
-      10,
       11,
-      12
+      12,
+      13
      ],
      "base": "add_sub_within_1000"
     },
@@ -471,9 +489,9 @@
      ],
      "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds",
      "in": [
-      10,
       11,
-      12
+      12,
+      13
      ],
      "base": "add_sub_within_1000"
     },
@@ -492,9 +510,9 @@
       }
      ],
      "in": [
-      10,
       11,
-      12
+      12,
+      13
      ],
      "base": "add_sub_within_1000"
     },
@@ -515,9 +533,9 @@
       }
      ],
      "in": [
-      10,
       11,
-      12
+      12,
+      13
      ],
      "base": "add_sub_within_1000"
     }
@@ -525,24 +543,31 @@
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:expr#1#1#1",
-      "given:expr#1#2#1"
+      "given:expr#1#1",
+      "given:expr#1#2"
      ],
      "values": [
-      1,
-      1
+      [
+       12,
+       1,
+       2
+      ],
+      [
+       12,
+       1,
+       2
+      ]
      ],
      "out": [
-      2
-     ],
-     "base": "add_sub_within_1000"
+      25
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "given:expr#1#1#1",
@@ -559,25 +584,25 @@
     },
     {
      "id": 2,
-     "name": "add_many",
-     "parent": null,
+     "name": "add_any",
+     "parent": 1,
      "params": [
-      "given:expr#1#1#0",
-      "given:expr#1#2#0"
+      "given:expr#1#1#1",
+      "given:expr#1#2#1"
      ],
      "values": [
-      12,
-      12
+      1,
+      1
      ],
      "out": [
-      24
+      2
      ],
      "base": "add_sub_within_1000"
     },
     {
      "id": 3,
-     "name": "add_any",
-     "parent": 2,
+     "name": "add_many",
+     "parent": 0,
      "params": [
       "given:expr#1#1#0",
       "given:expr#1#2#0"
@@ -593,7 +618,7 @@
     },
     {
      "id": 4,
-     "name": "column_add_many",
+     "name": "add_any",
      "parent": 3,
      "params": [
       "given:expr#1#1#0",
@@ -610,8 +635,25 @@
     },
     {
      "id": 5,
+     "name": "column_add_many",
+     "parent": 4,
+     "params": [
+      "given:expr#1#1#0",
+      "given:expr#1#2#0"
+     ],
+     "values": [
+      12,
+      12
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
      "name": "make_wholes",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s3",
       "given:expr#1#1#2"
@@ -626,9 +668,9 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "divide",
-     "parent": 5,
+     "parent": 6,
      "params": [
       "step:s3",
       "given:expr#1#1#2"
@@ -644,9 +686,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "fact_or_one",
-     "parent": 6,
+     "parent": 7,
      "params": [
       "step:s12",
       "given:expr#1#1#2"
@@ -661,9 +703,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "sub_any",
-     "parent": 6,
+     "parent": 7,
      "params": [
       "step:s3",
       "step:s13"
@@ -678,9 +720,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "add_any",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s10",
       "step:s12"
@@ -695,7 +737,7 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 10,
+     "id": 11,
      "name": "add_many",
      "parent": null,
      "params": [
@@ -712,9 +754,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 11,
+     "id": 12,
      "name": "add_any",
-     "parent": 10,
+     "parent": 11,
      "params": [
       "step:s15",
       "given:expr#2"
@@ -729,9 +771,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "column_add_many",
-     "parent": 11,
+     "parent": 12,
      "params": [
       "given:expr#2",
       "step:s15"
@@ -769,8 +811,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -794,7 +840,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -812,7 +859,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "aux": [
       {
@@ -843,7 +891,8 @@
       0,
       1,
       2,
-      3
+      3,
+      4
      ],
      "aux": [
       {
@@ -873,7 +922,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -890,7 +940,8 @@
       0,
       1,
       2,
-      4
+      3,
+      5
      ],
      "aux": [
       {
@@ -921,8 +972,9 @@
       0,
       1,
       2,
-      5,
-      6
+      3,
+      6,
+      7
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -937,7 +989,8 @@
      "reason": "add the parts in the wholes and the extra parts: 24 + 1",
      "in": [
       0,
-      7
+      1,
+      8
      ],
      "aux": [
       {
@@ -967,9 +1020,10 @@
      ],
      "reason": "write the wholes, 12, in the place-value chart, one digit per place",
      "in": [
-      8,
+      0,
       9,
-      10
+      10,
+      11
      ],
      "aux": [
       {
@@ -997,10 +1051,11 @@
      "result": 2,
      "reason": "1 × 2 is 2",
      "in": [
-      8,
+      0,
       9,
       10,
-      11
+      11,
+      12
      ],
      "aux": [
       {
@@ -1028,9 +1083,10 @@
      "result": 20,
      "reason": "1 ten × 2 = 2 tens, which is 20",
      "in": [
-      8,
+      0,
       9,
-      10
+      10,
+      11
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -1044,10 +1100,11 @@
      "result": 4,
      "reason": "the ones digit of the wholes times the ones digit of the parts in one whole: 2 × 2 = 4",
      "in": [
-      8,
+      0,
       9,
       10,
-      12
+      11,
+      13
      ],
      "aux": [
       {
@@ -1075,11 +1132,12 @@
      "result": 24,
      "reason": "add the first of the partial products and the second of the partial products: 20 + 4",
      "in": [
-      8,
+      0,
       9,
       10,
-      13,
-      14
+      11,
+      14,
+      15
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -1093,8 +1151,9 @@
      "result": 25,
      "reason": "add the parts in the wholes and the extra parts: 24 + 1",
      "in": [
-      8,
-      15
+      0,
+      9,
+      16
      ],
      "aux": [
       {
@@ -1124,9 +1183,10 @@
      ],
      "reason": "write the first of the parts, 25, in the place-value chart, one digit per place",
      "in": [
-      16,
+      0,
       17,
-      18
+      18,
+      19
      ],
      "base": "add_sub_within_1000"
     },
@@ -1142,9 +1202,10 @@
      ],
      "reason": "write the second of the parts, 25, in the place-value chart, one digit per place",
      "in": [
-      16,
+      0,
       17,
-      18
+      18,
+      19
      ],
      "base": "add_sub_within_1000"
     },
@@ -1164,9 +1225,10 @@
       }
      ],
      "in": [
-      16,
+      0,
       17,
-      18
+      18,
+      19
      ],
      "base": "add_sub_within_1000"
     },
@@ -1182,9 +1244,10 @@
      ],
      "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
      "in": [
-      16,
+      0,
       17,
-      18
+      18,
+      19
      ],
      "base": "add_sub_within_1000"
     },
@@ -1204,9 +1267,10 @@
       }
      ],
      "in": [
-      16,
+      0,
       17,
-      18
+      18,
+      19
      ],
      "base": "add_sub_within_1000"
     },
@@ -1226,9 +1290,10 @@
       }
      ],
      "in": [
-      16,
+      0,
       17,
-      18
+      18,
+      19
      ],
      "base": "add_sub_within_1000"
     },
@@ -1247,9 +1312,10 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "in": [
-      16,
+      0,
       17,
-      18
+      18,
+      19
      ],
      "base": "add_sub_within_1000"
     },
@@ -1272,9 +1338,10 @@
       }
      ],
      "in": [
-      16,
+      0,
       17,
-      18
+      18,
+      19
      ],
      "base": "add_sub_within_1000"
     },
@@ -1294,7 +1361,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      19
+      0,
+      20
      ]
     },
     {
@@ -1322,8 +1390,9 @@
       }
      ],
      "in": [
-      19,
-      20
+      0,
+      20,
+      21
      ]
     },
     {
@@ -1345,8 +1414,9 @@
       }
      ],
      "in": [
-      19,
-      20
+      0,
+      20,
+      21
      ]
     },
     {
@@ -1359,9 +1429,10 @@
      "result": 4,
      "reason": "2 × 2 = 4 tens used",
      "in": [
-      19,
+      0,
       20,
-      21
+      21,
+      22
      ],
      "aux": [
       {
@@ -1389,9 +1460,10 @@
      "result": 1,
      "reason": "take the tens used from the tens there are: 5 − 4",
      "in": [
-      19,
+      0,
       20,
-      22
+      21,
+      23
      ],
      "aux": [
       {
@@ -1425,8 +1497,9 @@
       }
      ],
      "in": [
-      19,
-      20
+      0,
+      20,
+      21
      ],
      "base": "place_value_within_1000"
     },
@@ -1452,8 +1525,9 @@
       }
      ],
      "in": [
-      19,
-      20
+      0,
+      20,
+      21
      ]
     },
     {
@@ -1475,8 +1549,9 @@
       }
      ],
      "in": [
-      19,
-      20
+      0,
+      20,
+      21
      ],
      "base": "fact_quotient"
     },
@@ -1490,9 +1565,10 @@
      "result": 10,
      "reason": "5 × 2 = 10 ones used",
      "in": [
-      19,
+      0,
       20,
-      23
+      21,
+      24
      ],
      "aux": [
       {
@@ -1520,9 +1596,10 @@
      "result": 0,
      "reason": "take the ones used from the ones there are: 10 − 10: nothing is left",
      "in": [
-      19,
+      0,
       20,
-      24
+      21,
+      25
      ],
      "aux": [
       {
@@ -1556,8 +1633,9 @@
       }
      ],
      "in": [
-      19,
-      20
+      0,
+      20,
+      21
      ],
      "base": "place_value_within_1000"
     },
@@ -1573,9 +1651,9 @@
      ],
      "reason": "write the second of the numbers, 75, in the place-value chart, one digit per place",
      "in": [
-      25,
       26,
-      27
+      27,
+      28
      ],
      "base": "add_sub_within_1000"
     },
@@ -1595,9 +1673,9 @@
       }
      ],
      "in": [
-      25,
       26,
-      27
+      27,
+      28
      ],
      "base": "add_sub_within_1000"
     },
@@ -1613,9 +1691,9 @@
      ],
      "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
      "in": [
-      25,
       26,
-      27
+      27,
+      28
      ],
      "base": "add_sub_within_1000"
     },
@@ -1635,9 +1713,9 @@
       }
      ],
      "in": [
-      25,
       26,
-      27
+      27,
+      28
      ],
      "base": "add_sub_within_1000"
     },
@@ -1657,9 +1735,9 @@
       }
      ],
      "in": [
-      25,
       26,
-      27
+      27,
+      28
      ],
      "base": "add_sub_within_1000"
     },
@@ -1675,9 +1753,9 @@
      ],
      "reason": "10 is 10 or more: keep the 0 in the tens and carry 1 to the hundreds",
      "in": [
-      25,
       26,
-      27
+      27,
+      28
      ],
      "base": "add_sub_within_1000"
     },
@@ -1696,9 +1774,9 @@
       }
      ],
      "in": [
-      25,
       26,
-      27
+      27,
+      28
      ],
      "base": "add_sub_within_1000"
     },
@@ -1719,9 +1797,9 @@
       }
      ],
      "in": [
-      25,
       26,
-      27
+      27,
+      28
      ],
      "base": "add_sub_within_1000"
     }
@@ -1729,8 +1807,35 @@
    "calls": [
     {
      "id": 0,
-     "name": "to_improper",
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "given:expr#1#1",
+      "given:expr#1#2"
+     ],
+     "values": [
+      [
+       12,
+       1,
+       2
+      ],
+      [
+       12,
+       1,
+       2
+      ]
+     ],
+     "method": [
+      "turn each into parts"
+     ],
+     "out": [
+      25
+     ]
+    },
+    {
+     "id": 1,
+     "name": "to_improper",
+     "parent": 0,
      "params": [
       "given:expr#1#1#0",
       "given:expr#1#1#1",
@@ -1747,25 +1852,8 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 1,
-     "name": "multiply",
-     "parent": 0,
-     "params": [
-      "given:expr#1#1#0",
-      "step:s3#0"
-     ],
-     "values": [
-      12,
-      2
-     ],
-     "out": [
-      24
-     ],
-     "base": "properties_within_100"
-    },
-    {
      "id": 2,
-     "name": "partial_products",
+     "name": "multiply",
      "parent": 1,
      "params": [
       "given:expr#1#1#0",
@@ -1782,8 +1870,25 @@
     },
     {
      "id": 3,
-     "name": "fact_or_one",
+     "name": "partial_products",
      "parent": 2,
+     "params": [
+      "given:expr#1#1#0",
+      "step:s3#0"
+     ],
+     "values": [
+      12,
+      2
+     ],
+     "out": [
+      24
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 4,
+     "name": "fact_or_one",
+     "parent": 3,
      "params": [
       "step:s4#1",
       "step:s3#0"
@@ -1798,9 +1903,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "fact_or_one",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s4#0",
       "step:s3#0"
@@ -1815,26 +1920,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 5,
-     "name": "add_many",
-     "parent": 2,
-     "params": [
-      "step:s6",
-      "step:s7"
-     ],
-     "values": [
-      20,
-      4
-     ],
-     "out": [
-      24
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 6,
-     "name": "add_any",
-     "parent": 5,
+     "name": "add_many",
+     "parent": 3,
      "params": [
       "step:s6",
       "step:s7"
@@ -1851,7 +1939,24 @@
     {
      "id": 7,
      "name": "add_any",
-     "parent": 0,
+     "parent": 6,
+     "params": [
+      "step:s6",
+      "step:s7"
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 8,
+     "name": "add_any",
+     "parent": 1,
      "params": [
       "step:s8",
       "given:expr#1#1#1"
@@ -1866,9 +1971,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "to_improper",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:expr#1#2#0",
       "given:expr#1#2#1",
@@ -1885,25 +1990,8 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 9,
-     "name": "multiply",
-     "parent": 8,
-     "params": [
-      "given:expr#1#2#0",
-      "step:s3#0"
-     ],
-     "values": [
-      12,
-      2
-     ],
-     "out": [
-      24
-     ],
-     "base": "properties_within_100"
-    },
-    {
      "id": 10,
-     "name": "partial_products",
+     "name": "multiply",
      "parent": 9,
      "params": [
       "given:expr#1#2#0",
@@ -1920,8 +2008,25 @@
     },
     {
      "id": 11,
-     "name": "fact_or_one",
+     "name": "partial_products",
      "parent": 10,
+     "params": [
+      "given:expr#1#2#0",
+      "step:s3#0"
+     ],
+     "values": [
+      12,
+      2
+     ],
+     "out": [
+      24
+     ],
+     "base": "properties_within_100"
+    },
+    {
+     "id": 12,
+     "name": "fact_or_one",
+     "parent": 11,
      "params": [
       "step:s10#1",
       "step:s3#0"
@@ -1936,9 +2041,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 12,
+     "id": 13,
      "name": "fact_or_one",
-     "parent": 10,
+     "parent": 11,
      "params": [
       "step:s10#0",
       "step:s3#0"
@@ -1953,26 +2058,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 13,
-     "name": "add_many",
-     "parent": 10,
-     "params": [
-      "step:s12",
-      "step:s13"
-     ],
-     "values": [
-      20,
-      4
-     ],
-     "out": [
-      24
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 14,
-     "name": "add_any",
-     "parent": 13,
+     "name": "add_many",
+     "parent": 11,
      "params": [
       "step:s12",
       "step:s13"
@@ -1989,7 +2077,24 @@
     {
      "id": 15,
      "name": "add_any",
-     "parent": 8,
+     "parent": 14,
+     "params": [
+      "step:s12",
+      "step:s13"
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 16,
+     "name": "add_any",
+     "parent": 9,
      "params": [
       "step:s14",
       "given:expr#1#2#1"
@@ -2004,26 +2109,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 16,
-     "name": "add_many",
-     "parent": null,
-     "params": [
-      "step:s9",
-      "step:s15"
-     ],
-     "values": [
-      25,
-      25
-     ],
-     "out": [
-      50
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 17,
-     "name": "add_any",
-     "parent": 16,
+     "name": "add_many",
+     "parent": 0,
      "params": [
       "step:s9",
       "step:s15"
@@ -2039,7 +2127,7 @@
     },
     {
      "id": 18,
-     "name": "column_add_many",
+     "name": "add_any",
      "parent": 17,
      "params": [
       "step:s9",
@@ -2056,25 +2144,25 @@
     },
     {
      "id": 19,
-     "name": "make_wholes",
-     "parent": null,
+     "name": "column_add_many",
+     "parent": 18,
      "params": [
-      "step:s23",
-      "given:expr#1#1#2"
+      "step:s9",
+      "step:s15"
      ],
      "values": [
-      50,
-      2
+      25,
+      25
      ],
      "out": [
-      25,
-      0
-     ]
+      50
+     ],
+     "base": "add_sub_within_1000"
     },
     {
      "id": 20,
-     "name": "divide",
-     "parent": 19,
+     "name": "make_wholes",
+     "parent": 0,
      "params": [
       "step:s23",
       "given:expr#1#1#2"
@@ -2090,8 +2178,25 @@
     },
     {
      "id": 21,
-     "name": "fact_or_one",
+     "name": "divide",
      "parent": 20,
+     "params": [
+      "step:s23",
+      "given:expr#1#1#2"
+     ],
+     "values": [
+      50,
+      2
+     ],
+     "out": [
+      25,
+      0
+     ]
+    },
+    {
+     "id": 22,
+     "name": "fact_or_one",
+     "parent": 21,
      "params": [
       "step:s26",
       "given:expr#1#1#2"
@@ -2106,9 +2211,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 22,
+     "id": 23,
      "name": "sub_any",
-     "parent": 20,
+     "parent": 21,
      "params": [
       "step:s21",
       "step:s27"
@@ -2123,9 +2228,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 23,
+     "id": 24,
      "name": "fact_or_one",
-     "parent": 20,
+     "parent": 21,
      "params": [
       "step:s31",
       "given:expr#1#1#2"
@@ -2140,9 +2245,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 24,
+     "id": 25,
      "name": "sub_any",
-     "parent": 20,
+     "parent": 21,
      "params": [
       "step:s29",
       "step:s32"
@@ -2157,7 +2262,7 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 25,
+     "id": 26,
      "name": "add_many",
      "parent": null,
      "params": [
@@ -2174,9 +2279,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 26,
+     "id": 27,
      "name": "add_any",
-     "parent": 25,
+     "parent": 26,
      "params": [
       "step:s34",
       "given:expr#2"
@@ -2191,9 +2296,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 27,
+     "id": 28,
      "name": "column_add_many",
-     "parent": 26,
+     "parent": 27,
      "params": [
       "given:expr#2",
       "step:s34"

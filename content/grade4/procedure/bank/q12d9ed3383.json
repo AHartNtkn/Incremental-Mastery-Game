@@ -36,8 +36,12 @@
      "reason": "13 tenths is 130 hundredths",
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "pv.tenths_as_hundredths"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -50,8 +54,12 @@
      "reason": "1 tenth is 10 hundredths",
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "pv.tenths_as_hundredths"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -72,8 +80,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -91,7 +103,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -109,7 +122,8 @@
      "reason": "write one of the parts, 130, in the place-value chart, one digit per place",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -126,7 +140,8 @@
      "reason": "write one of the parts, 10, in the place-value chart, one digit per place",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -142,7 +157,8 @@
      "reason": "write one of the parts, 8, in the place-value chart, one digit per place",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -163,7 +179,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -180,7 +197,8 @@
      "reason": "10 is 10 or more: keep the 0 in the ones and carry 1 to the tens",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -201,7 +219,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -222,7 +241,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -242,7 +262,8 @@
      "feature": "the sum in this column is 10 or more",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -265,7 +286,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -287,7 +309,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -305,16 +328,55 @@
      "reason": "150 parts of size 1/100 is 150/100",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "given:xs#0",
+      "given:xs#1",
+      "given:xs#2",
+      "given:xs#3"
+     ],
+     "values": [
+      [
+       2,
+       100
+      ],
+      [
+       13,
+       10
+      ],
+      [
+       1,
+       10
+      ],
+      [
+       8,
+       100
+      ]
+     ],
+     "out": [
+      [
+       150,
+       100
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "add_many",
+     "parent": 0,
      "params": [
       "given:xs#0#0",
       "step:s1",
@@ -333,9 +395,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "column_add_many",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "given:xs#0#0",
       "step:s1",

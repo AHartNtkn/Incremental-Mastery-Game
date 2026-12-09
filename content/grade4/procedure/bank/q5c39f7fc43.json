@@ -24,8 +24,12 @@
      "reason": "one whole fewer: 4 − 1",
      "aux": [
       {
+       "key": "sub_fractions:w1",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "add_sub_within_1000"
     },
@@ -42,8 +46,12 @@
      "reason": "a whole is 3/3",
      "aux": [
       {
+       "key": "sub_fractions:d",
        "op": "frac.whole_as"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -57,10 +65,12 @@
      "result": 1,
      "reason": "take the parts taken away from the parts: 3 − 2",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "sub_fractions:n1,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -84,10 +94,12 @@
      "result": 1,
      "reason": "take the wholes taken away from the wholes: 3 − 2",
      "in": [
-      1
+      0,
+      2
      ],
      "aux": [
       {
+       "key": "sub_fractions:w1,y.w",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -115,8 +127,12 @@
      "reason": "1 part of size 1/3 is 1/3",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -135,16 +151,44 @@
      "reason": "1 and 1/3: 1 1/3",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "mix.write"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "sub_any",
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:x",
+      "given:y"
+     ],
+     "values": [
+      4,
+      [
+       2,
+       2,
+       3
+      ]
+     ],
+     "out": [
+      [
+       1,
+       1,
+       3
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": 0,
      "params": [
       "step:s3#0",
       "given:y#1"
@@ -159,9 +203,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "sub_any",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s2",
       "given:y#0"
@@ -194,8 +238,12 @@
      "reason": "a whole is 3/3",
      "aux": [
       {
+       "key": "sub_fractions:d",
        "op": "frac.whole_as"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -209,10 +257,12 @@
      "result": 12,
      "reason": "multiply the wholes by the parts in one whole: 4 × 3",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "sub_fractions:d",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -236,8 +286,9 @@
      "result": 6,
      "reason": "multiply the wholes by the parts in one whole: 2 × 3",
      "in": [
-      1,
-      2
+      0,
+      2,
+      3
      ],
      "aux": [
       {
@@ -265,8 +316,9 @@
      "result": 8,
      "reason": "add the parts in the wholes and the extra parts: 6 + 2",
      "in": [
-      1,
-      3
+      0,
+      2,
+      4
      ],
      "aux": [
       {
@@ -294,10 +346,12 @@
      "result": 4,
      "reason": "take the parts taken away from the first number's parts: 12 − 8",
      "in": [
-      4
+      0,
+      5
      ],
      "aux": [
       {
+       "key": "sub_fractions:as_parts(t, x, d),as_parts(t, y, d)",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -327,7 +381,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      5
+      0,
+      6
      ]
     },
     {
@@ -343,8 +398,9 @@
       "step:s6"
      ],
      "in": [
-      5,
-      6
+      0,
+      6,
+      7
      ]
     },
     {
@@ -357,9 +413,10 @@
      "result": 3,
      "reason": "1 × 3 is 3: that is what is used",
      "in": [
-      5,
+      0,
       6,
-      7
+      7,
+      8
      ],
      "aux": [
       {
@@ -387,9 +444,10 @@
      "result": 1,
      "reason": "take what is used from what there is: 4 − 3",
      "in": [
-      5,
+      0,
       6,
-      8
+      7,
+      9
      ],
      "aux": [
       {
@@ -421,8 +479,12 @@
      "reason": "1 part of size 1/3 is 1/3",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -441,16 +503,47 @@
      "reason": "1 and 1/3: 1 1/3",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "mix.write"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:x",
+      "given:y"
+     ],
+     "values": [
+      4,
+      [
+       2,
+       2,
+       3
+      ]
+     ],
+     "method": [
+      "turn each into parts"
+     ],
+     "out": [
+      [
+       1,
+       1,
+       3
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:x",
       "step:s2#0"
@@ -465,9 +558,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "to_improper",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:y#0",
       "given:y#1",
@@ -484,9 +577,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "multiply",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "given:y#0",
       "step:s2#0"
@@ -501,9 +594,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "add_any",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s4",
       "given:y#1"
@@ -518,9 +611,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "sub_any",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s3",
       "step:s5"
@@ -535,26 +628,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 5,
-     "name": "make_wholes",
-     "parent": null,
-     "params": [
-      "step:s6",
-      "given:y#2"
-     ],
-     "values": [
-      4,
-      3
-     ],
-     "out": [
-      1,
-      1
-     ]
-    },
-    {
      "id": 6,
-     "name": "divide",
-     "parent": 5,
+     "name": "make_wholes",
+     "parent": 0,
      "params": [
       "step:s6",
       "given:y#2"
@@ -570,8 +646,25 @@
     },
     {
      "id": 7,
-     "name": "fact_or_one",
+     "name": "divide",
      "parent": 6,
+     "params": [
+      "step:s6",
+      "given:y#2"
+     ],
+     "values": [
+      4,
+      3
+     ],
+     "out": [
+      1,
+      1
+     ]
+    },
+    {
+     "id": 8,
+     "name": "fact_or_one",
+     "parent": 7,
      "params": [
       "step:s8",
       "given:y#2"
@@ -586,9 +679,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "sub_any",
-     "parent": 6,
+     "parent": 7,
      "params": [
       "step:s6",
       "step:s9"

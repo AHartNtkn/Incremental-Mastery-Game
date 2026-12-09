@@ -26,8 +26,12 @@
      "reason": "9 tenths is 90 hundredths",
      "aux": [
       {
+       "key": "sub_fractions:",
        "op": "pv.tenths_as_hundredths"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -48,8 +52,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "sub_fractions:[x.n, y.n],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -69,6 +77,7 @@
      ],
      "aux": [
       {
+       "key": "sub_fractions:x.n,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -86,7 +95,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -109,7 +119,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -130,7 +141,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -157,7 +169,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -186,7 +199,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -209,7 +223,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -229,7 +244,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -245,7 +261,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "aux": [
       {
@@ -280,7 +297,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -298,32 +316,44 @@
      "reason": "80 parts of size 1/100 is 80/100",
      "aux": [
       {
+       "key": "sub_fractions:d,sub_any(t, x.n, y.n, 'the parts', 'the parts taken away')",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "sub_any",
+     "name": "sub_fractions",
      "parent": null,
      "params": [
-      "given:s#0",
-      "step:s1"
+      "given:s",
+      "given:a"
      ],
      "values": [
-      170,
-      90
+      [
+       170,
+       100
+      ],
+      [
+       9,
+       10
+      ]
      ],
      "out": [
-      80
-     ],
-     "base": "add_sub_within_1000"
+      [
+       80,
+       100
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "column_sub",
+     "name": "sub_any",
      "parent": 0,
      "params": [
       "given:s#0",
@@ -340,8 +370,25 @@
     },
     {
      "id": 2,
-     "name": "sub_digits",
+     "name": "column_sub",
      "parent": 1,
+     "params": [
+      "given:s#0",
+      "step:s1"
+     ],
+     "values": [
+      170,
+      90
+     ],
+     "out": [
+      80
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_digits",
+     "parent": 2,
      "params": [
       "step:s9",
       "step:s4#1"

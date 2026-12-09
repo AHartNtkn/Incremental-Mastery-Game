@@ -33,10 +33,12 @@
      "result": 3,
      "reason": "6 ÷ 2: 2 × 3 = 6",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -60,10 +62,12 @@
      "result": 3,
      "reason": "1 × 3 is 3",
      "in": [
-      1
+      0,
+      2
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -87,10 +91,12 @@
      "result": 2,
      "reason": "6 ÷ 3: 3 × 2 = 6",
      "in": [
-      2
+      0,
+      3
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -114,10 +120,12 @@
      "result": 2,
      "reason": "1 × 2 is 2",
      "in": [
-      3
+      0,
+      4
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -149,8 +157,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -166,7 +178,8 @@
       "step:s5"
      ],
      "in": [
-      4
+      0,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -186,7 +199,8 @@
       }
      ],
      "in": [
-      4
+      0,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -204,8 +218,12 @@
      "reason": "6 parts of size 1/6 is 6/6",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -250,8 +268,8 @@
       }
      ],
      "in": [
-      5,
-      6
+      6,
+      7
      ],
      "base": "compare_same_part"
     },
@@ -268,8 +286,8 @@
       "step:s10"
      ],
      "in": [
-      5,
-      7
+      6,
+      8
      ],
      "aux": [
       {
@@ -304,7 +322,7 @@
       }
      ],
      "in": [
-      5
+      6
      ],
      "base": "compare_same_part"
     }
@@ -312,8 +330,38 @@
    "calls": [
     {
      "id": 0,
-     "name": "quotient",
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "given:xs#0",
+      "given:xs#1",
+      "given:xs#2"
+     ],
+     "values": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "out": [
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": 0,
      "params": [
       "given:xs#2#1",
       "given:xs#0#1"
@@ -328,9 +376,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "multiply",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:xs#0#0",
       "step:s1"
@@ -345,9 +393,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "quotient",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:xs#2#1",
       "given:xs#1#1"
@@ -362,9 +410,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "multiply",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:xs#1#0",
       "step:s3"
@@ -379,9 +427,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "add_many",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s2",
       "step:s4",
@@ -398,7 +446,7 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -419,9 +467,9 @@
      "base": "compare_same_part"
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "common_scale",
-     "parent": 5,
+     "parent": 6,
      "params": [
       "step:s8#0",
       "step:s8#1",
@@ -441,9 +489,9 @@
      ]
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "compare",
-     "parent": 5,
+     "parent": 6,
      "params": [
       "step:s8#0",
       "step:s9#0"
@@ -472,10 +520,12 @@
      "result": 3,
      "reason": "6 ÷ 2: 2 × 3 = 6",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -499,10 +549,12 @@
      "result": 3,
      "reason": "1 × 3 is 3",
      "in": [
-      1
+      0,
+      2
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -526,10 +578,12 @@
      "result": 2,
      "reason": "6 ÷ 3: 3 × 2 = 6",
      "in": [
-      2
+      0,
+      3
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -553,10 +607,12 @@
      "result": 2,
      "reason": "1 × 2 is 2",
      "in": [
-      3
+      0,
+      4
      ],
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -588,8 +644,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -605,7 +665,8 @@
       "step:s5"
      ],
      "in": [
-      4
+      0,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -625,7 +686,8 @@
       }
      ],
      "in": [
-      4
+      0,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -643,8 +705,12 @@
      "reason": "6 parts of size 1/6 is 6/6",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -676,9 +742,9 @@
      "result": "=",
      "reason": "the first fraction against one whole: 6 parts against the 6 parts of the whole, so it is exactly 1",
      "in": [
-      5,
       6,
-      7
+      7,
+      8
      ],
      "base": "compare_same_part"
     },
@@ -692,9 +758,9 @@
      "result": "=",
      "reason": "the second fraction against one whole: 6 parts against the 6 parts of the whole, so it is exactly 1",
      "in": [
-      5,
-      8,
-      9
+      6,
+      9,
+      10
      ],
      "base": "compare_same_part"
     },
@@ -714,7 +780,7 @@
       }
      ],
      "in": [
-      5
+      6
      ],
      "base": "compare_same_part"
     }
@@ -722,8 +788,38 @@
    "calls": [
     {
      "id": 0,
-     "name": "quotient",
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "given:xs#0",
+      "given:xs#1",
+      "given:xs#2"
+     ],
+     "values": [
+      [
+       1,
+       2
+      ],
+      [
+       1,
+       3
+      ],
+      [
+       1,
+       6
+      ]
+     ],
+     "out": [
+      [
+       6,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "quotient",
+     "parent": 0,
      "params": [
       "given:xs#2#1",
       "given:xs#0#1"
@@ -738,9 +834,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "multiply",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:xs#0#0",
       "step:s1"
@@ -755,9 +851,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "quotient",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:xs#2#1",
       "given:xs#1#1"
@@ -772,9 +868,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "multiply",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:xs#1#0",
       "step:s3"
@@ -789,9 +885,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "add_many",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s2",
       "step:s4",
@@ -808,7 +904,7 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -823,30 +919,17 @@
       6,
       6
      ],
+     "method": [
+      "compare each with one whole"
+     ],
      "out": [
       "="
      ],
      "base": "compare_same_part"
     },
     {
-     "id": 6,
-     "name": "against_one",
-     "parent": 5,
-     "params": [
-      "step:s8#0",
-      "step:s8#1"
-     ],
-     "values": [
-      6,
-      6
-     ],
-     "out": [
-      "="
-     ]
-    },
-    {
      "id": 7,
-     "name": "compare",
+     "name": "against_one",
      "parent": 6,
      "params": [
       "step:s8#0",
@@ -862,8 +945,24 @@
     },
     {
      "id": 8,
+     "name": "compare",
+     "parent": 7,
+     "params": [
+      "step:s8#0",
+      "step:s8#1"
+     ],
+     "values": [
+      6,
+      6
+     ],
+     "out": [
+      "="
+     ]
+    },
+    {
+     "id": 9,
      "name": "against_one",
-     "parent": 5,
+     "parent": 6,
      "params": [
       "step:s9#0",
       "step:s8#1"
@@ -877,9 +976,9 @@
      ]
     },
     {
-     "id": 9,
+     "id": 10,
      "name": "compare",
-     "parent": 8,
+     "parent": 9,
      "params": [
       "step:s9#0",
       "step:s8#1"

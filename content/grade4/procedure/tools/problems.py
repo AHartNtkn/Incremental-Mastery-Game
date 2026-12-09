@@ -121,7 +121,7 @@ def _compute():
         if not D.outside(q):
             continue
         fam = fams[q["family"]]
-        for r, tr in zip(C.sort(fam, q["traces"]), q["traces"]):
+        for r, tr in zip(C.sort(fam, q["traces"], q.get("givens")), q["traces"]):
             # every occurrence of a skill is one of its cases: a problem of it, or a step of a larger problem that
             # uses it as a whole (its solution beneath that step starts from the step's inputs)
             for o in ([r] if r["skill"] else []) + r["inside"]:
@@ -234,7 +234,7 @@ def solve(nid, givens):
         except ValueError as e:
             why.append(str(e))
             continue
-        tried.append((fam, q, C.sort(fam, q["traces"])))
+        tried.append((fam, q, C.sort(fam, q["traces"], q.get("givens"))))
     if not tried:
         raise Refused("; ".join(dict.fromkeys(why)))
     choice = C.choice_form.get(nid)

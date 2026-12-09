@@ -69,7 +69,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -84,7 +85,8 @@
      "reason": "multiply the wholes by the parts in one whole: 9 × 8",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "aux": [
       {
@@ -113,7 +115,8 @@
      "reason": "add the parts in the wholes and the extra parts: 72 + 3",
      "in": [
       0,
-      2
+      1,
+      3
      ],
      "aux": [
       {
@@ -143,11 +146,13 @@
      ],
      "reason": "write the parts in each, 75, in the place-value chart, one digit per place",
      "in": [
-      3,
-      4
+      0,
+      4,
+      5
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -171,9 +176,10 @@
      "result": 21,
      "reason": "the tens digit of the parts in each times the ones digit of the number of groups: 7 × 3 = 21",
      "in": [
-      3,
+      0,
       4,
-      5
+      5,
+      6
      ],
      "aux": [
       {
@@ -201,8 +207,9 @@
      "result": 210,
      "reason": "7 tens × 3 = 21 tens, which is 210",
      "in": [
-      3,
-      4
+      0,
+      4,
+      5
      ],
      "base": "place_value_within_1000"
     },
@@ -216,9 +223,10 @@
      "result": 15,
      "reason": "the ones digit of the parts in each times the ones digit of the number of groups: 5 × 3 = 15",
      "in": [
-      3,
+      0,
       4,
-      6
+      5,
+      7
      ],
      "aux": [
       {
@@ -249,11 +257,12 @@
      ],
      "reason": "write the first of the partial products, 210, in the place-value chart, one digit per place",
      "in": [
-      3,
+      0,
       4,
-      7,
+      5,
       8,
-      9
+      9,
+      10
      ],
      "base": "add_sub_within_1000"
     },
@@ -269,11 +278,12 @@
      ],
      "reason": "write the second of the partial products, 15, in the place-value chart, one digit per place",
      "in": [
-      3,
+      0,
       4,
-      7,
+      5,
       8,
-      9
+      9,
+      10
      ],
      "base": "add_sub_within_1000"
     },
@@ -293,11 +303,12 @@
       }
      ],
      "in": [
-      3,
+      0,
       4,
-      7,
+      5,
       8,
-      9
+      9,
+      10
      ],
      "base": "add_sub_within_1000"
     },
@@ -317,11 +328,12 @@
       }
      ],
      "in": [
-      3,
+      0,
       4,
-      7,
+      5,
       8,
-      9
+      9,
+      10
      ],
      "base": "add_sub_within_1000"
     },
@@ -340,11 +352,12 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "in": [
-      3,
+      0,
       4,
-      7,
+      5,
       8,
-      9
+      9,
+      10
      ],
      "base": "add_sub_within_1000"
     },
@@ -366,11 +379,12 @@
       }
      ],
      "in": [
-      3,
+      0,
       4,
-      7,
+      5,
       8,
-      9
+      9,
+      10
      ],
      "base": "add_sub_within_1000"
     },
@@ -391,11 +405,12 @@
       }
      ],
      "in": [
-      3,
+      0,
       4,
-      7,
+      5,
       8,
-      9
+      9,
+      10
      ],
      "base": "add_sub_within_1000"
     },
@@ -413,8 +428,12 @@
      "reason": "225 parts of size 1/8 is 225/8",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     }
@@ -422,8 +441,31 @@
    "calls": [
     {
      "id": 0,
-     "name": "to_improper",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:plot#3#1",
+      "given:plot#3#0"
+     ],
+     "values": [
+      3,
+      [
+       9,
+       3,
+       8
+      ]
+     ],
+     "out": [
+      [
+       225,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "to_improper",
+     "parent": 0,
      "params": [
       "given:plot#3#0#0",
       "given:plot#3#0#1",
@@ -440,9 +482,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "multiply",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "given:plot#3#0#0",
       "step:s1#0"
@@ -457,9 +499,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "add_any",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "step:s2",
       "given:plot#3#0#1"
@@ -474,9 +516,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "multiply",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:plot#3#1",
       "step:s3"
@@ -490,9 +532,9 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "partial_products",
-     "parent": 3,
+     "parent": 4,
      "params": [
       "step:s3",
       "given:plot#3#1"
@@ -506,9 +548,9 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "fact_or_one",
-     "parent": 4,
+     "parent": 5,
      "params": [
       "step:s4#1",
       "given:plot#3#1"
@@ -523,9 +565,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "fact_or_one",
-     "parent": 4,
+     "parent": 5,
      "params": [
       "step:s4#0",
       "given:plot#3#1"
@@ -540,26 +582,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 7,
-     "name": "add_many",
-     "parent": 4,
-     "params": [
-      "step:s6",
-      "step:s7"
-     ],
-     "values": [
-      210,
-      15
-     ],
-     "out": [
-      225
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 8,
-     "name": "add_any",
-     "parent": 7,
+     "name": "add_many",
+     "parent": 5,
      "params": [
       "step:s6",
       "step:s7"
@@ -575,8 +600,25 @@
     },
     {
      "id": 9,
-     "name": "column_add_many",
+     "name": "add_any",
      "parent": 8,
+     "params": [
+      "step:s6",
+      "step:s7"
+     ],
+     "values": [
+      210,
+      15
+     ],
+     "out": [
+      225
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 10,
+     "name": "column_add_many",
+     "parent": 9,
      "params": [
       "step:s6",
       "step:s7"

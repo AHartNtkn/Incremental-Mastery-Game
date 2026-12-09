@@ -41,7 +41,10 @@
       "place:3"
      ],
      "result": "0.380",
-     "reason": "0.38 with 3 places"
+     "reason": "0.38 with 3 places",
+     "in": [
+      0
+     ]
     },
     {
      "id": "s3",
@@ -54,8 +57,12 @@
      "reason": "0.380 and 0.038: the same digits in the same places?",
      "aux": [
       {
+       "key": "dec_same:pa,pb",
        "op": "test.same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -67,10 +74,8 @@
      ],
      "result": true,
      "reason": "0.38 and 0.38: the same digits in the same places?",
-     "aux": [
-      {
-       "op": "test.same"
-      }
+     "in": [
+      1
      ]
     },
     {
@@ -84,8 +89,12 @@
      "reason": "38.0 with 2 places",
      "aux": [
       {
+       "key": "dec_same:K,b",
        "op": "dec.pad"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -99,8 +108,12 @@
      "reason": "0.38 and 38.00: the same digits in the same places?",
      "aux": [
       {
+       "key": "dec_same:pa,pb",
        "op": "test.same"
       }
+     ],
+     "in": [
+      2
      ]
     },
     {
@@ -114,8 +127,12 @@
      "reason": "380 with 2 places",
      "aux": [
       {
+       "key": "dec_same:K,b",
        "op": "dec.pad"
       }
+     ],
+     "in": [
+      3
      ]
     },
     {
@@ -129,8 +146,12 @@
      "reason": "0.38 and 380.00: the same digits in the same places?",
      "aux": [
       {
+       "key": "dec_same:pa,pb",
        "op": "test.same"
       }
+     ],
+     "in": [
+      3
      ]
     },
     {
@@ -148,7 +169,72 @@
      ]
     }
    ],
-   "calls": []
+   "calls": [
+    {
+     "id": 0,
+     "name": "dec_same",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:xs#0"
+     ],
+     "values": [
+      "0.38",
+      "0.038"
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 1,
+     "name": "dec_same",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:xs#1"
+     ],
+     "values": [
+      "0.38",
+      "0.38"
+     ],
+     "out": [
+      true
+     ]
+    },
+    {
+     "id": 2,
+     "name": "dec_same",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:xs#2"
+     ],
+     "values": [
+      "0.38",
+      "38.0"
+     ],
+     "out": [
+      false
+     ]
+    },
+    {
+     "id": 3,
+     "name": "dec_same",
+     "parent": null,
+     "params": [
+      "step:s1",
+      "given:xs#3"
+     ],
+     "values": [
+      "0.38",
+      "380"
+     ],
+     "out": [
+      false
+     ]
+    }
+   ]
   }
  ]
 }

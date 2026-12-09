@@ -52,8 +52,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -70,7 +74,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -88,8 +93,12 @@
      "reason": "11 parts of size 1/12 is 11/12",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -110,8 +119,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      3
      ]
     },
     {
@@ -127,8 +140,9 @@
       "step:s4"
      ],
      "in": [
-      2,
-      3
+      3,
+      4,
+      5
      ],
      "base": "add_sub_within_1000"
     },
@@ -146,8 +160,12 @@
      "reason": "20 parts of size 1/12 is 20/12",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      3
      ]
     },
     {
@@ -168,8 +186,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -185,8 +207,9 @@
       "step:s7"
      ],
      "in": [
-      4,
-      5
+      6,
+      7,
+      8
      ],
      "base": "add_sub_within_1000"
     },
@@ -204,8 +227,12 @@
      "reason": "24 parts of size 1/12 is 24/12",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      6
      ]
     },
     {
@@ -237,8 +264,8 @@
      ],
      "reason": "write the parts in one whole, 12, in the place-value chart, one digit per place",
      "in": [
-      6,
-      7
+      9,
+      10
      ],
      "aux": [
       {
@@ -265,9 +292,9 @@
      "result": 2,
      "reason": "1 × 2 is 2",
      "in": [
-      6,
-      7,
-      8
+      9,
+      10,
+      11
      ],
      "aux": [
       {
@@ -295,8 +322,8 @@
      "result": 20,
      "reason": "1 ten × 2 = 2 tens, which is 20",
      "in": [
-      6,
-      7
+      9,
+      10
      ],
      "base": "properties_within_100"
     },
@@ -310,9 +337,9 @@
      "result": 4,
      "reason": "the ones digit of the parts in one whole times the ones digit of the wholes: 2 × 2 = 4",
      "in": [
-      6,
-      7,
-      9
+      9,
+      10,
+      12
      ],
      "aux": [
       {
@@ -340,10 +367,10 @@
      "result": 24,
      "reason": "add the first of the partial products and the second of the partial products: 20 + 4",
      "in": [
-      6,
-      7,
+      9,
       10,
-      11
+      13,
+      14
      ],
      "base": "properties_within_100"
     },
@@ -370,8 +397,8 @@
       }
      ],
      "in": [
-      12,
-      13
+      15,
+      16
      ]
     },
     {
@@ -389,9 +416,9 @@
       "step:s16"
      ],
      "in": [
-      12,
-      14,
-      15
+      15,
+      17,
+      18
      ],
      "aux": [
       {
@@ -418,9 +445,9 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "in": [
-      12,
-      14,
-      15
+      15,
+      17,
+      18
      ],
      "base": "place_value_within_1000"
     },
@@ -436,9 +463,9 @@
      ],
      "reason": "write the other number, 24, in the place-value chart, one digit per place",
      "in": [
-      12,
-      14,
-      15
+      15,
+      17,
+      18
      ],
      "base": "place_value_within_1000"
     },
@@ -451,9 +478,9 @@
      "result": 2,
      "reason": "count the places of the other number: 2",
      "in": [
-      12,
-      14,
-      15
+      15,
+      17,
+      18
      ],
      "base": "place_value_within_1000"
     },
@@ -473,9 +500,9 @@
       }
      ],
      "in": [
-      12,
-      14,
-      15
+      15,
+      17,
+      18
      ],
      "base": "compare_within_1000"
     },
@@ -494,9 +521,9 @@
      ],
      "feature": "one number has more places",
      "in": [
-      12,
-      14,
-      15
+      15,
+      17,
+      18
      ]
     },
     {
@@ -518,9 +545,9 @@
       }
      ],
      "in": [
-      12,
-      14,
-      15
+      15,
+      17,
+      18
      ],
      "base": "compare_within_1000"
     },
@@ -539,9 +566,9 @@
      ],
      "feature": "the digits compared so far are equal",
      "in": [
-      12,
-      14,
-      15
+      15,
+      17,
+      18
      ]
     },
     {
@@ -563,9 +590,9 @@
       }
      ],
      "in": [
-      12,
-      14,
-      15
+      15,
+      17,
+      18
      ],
      "base": "compare_within_1000"
     },
@@ -586,7 +613,7 @@
       }
      ],
      "in": [
-      12
+      15
      ]
     },
     {
@@ -602,24 +629,32 @@
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:left#1#1#1#0",
-      "given:left#1#1#2#0"
+      "given:left#1#1#1",
+      "given:left#1#1#2"
      ],
      "values": [
-      8,
-      3
+      [
+       8,
+       12
+      ],
+      [
+       3,
+       12
+      ]
      ],
      "out": [
-      11
-     ],
-     "base": "add_sub_within_1000"
+      [
+       11,
+       12
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "given:left#1#1#1#0",
@@ -636,25 +671,50 @@
     },
     {
      "id": 2,
-     "name": "add_many",
-     "parent": null,
+     "name": "add_any",
+     "parent": 1,
      "params": [
-      "step:s3#0",
-      "given:left#1#2#0"
+      "given:left#1#1#1#0",
+      "given:left#1#1#2#0"
      ],
      "values": [
-      11,
-      9
+      8,
+      3
      ],
      "out": [
-      20
+      11
      ],
      "base": "add_sub_within_1000"
     },
     {
      "id": 3,
-     "name": "add_any",
-     "parent": 2,
+     "name": "add_fractions",
+     "parent": null,
+     "params": [
+      "step:s3",
+      "given:left#1#2"
+     ],
+     "values": [
+      [
+       11,
+       12
+      ],
+      [
+       9,
+       12
+      ]
+     ],
+     "out": [
+      [
+       20,
+       12
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "name": "add_many",
+     "parent": 3,
      "params": [
       "step:s3#0",
       "given:left#1#2#0"
@@ -665,23 +725,6 @@
      ],
      "out": [
       20
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": 4,
-     "name": "add_many",
-     "parent": null,
-     "params": [
-      "step:s6#0",
-      "given:left#2#0"
-     ],
-     "values": [
-      20,
-      4
-     ],
-     "out": [
-      24
      ],
      "base": "add_sub_within_1000"
     },
@@ -690,6 +733,48 @@
      "name": "add_any",
      "parent": 4,
      "params": [
+      "step:s3#0",
+      "given:left#1#2#0"
+     ],
+     "values": [
+      11,
+      9
+     ],
+     "out": [
+      20
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 6,
+     "name": "add_fractions",
+     "parent": null,
+     "params": [
+      "step:s6",
+      "given:left#2"
+     ],
+     "values": [
+      [
+       20,
+       12
+      ],
+      [
+       4,
+       12
+      ]
+     ],
+     "out": [
+      [
+       24,
+       12
+      ]
+     ]
+    },
+    {
+     "id": 7,
+     "name": "add_many",
+     "parent": 6,
+     "params": [
       "step:s6#0",
       "given:left#2#0"
      ],
@@ -703,7 +788,24 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 6,
+     "id": 8,
+     "name": "add_any",
+     "parent": 7,
+     "params": [
+      "step:s6#0",
+      "given:left#2#0"
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 9,
      "name": "multiply",
      "parent": null,
      "params": [
@@ -720,9 +822,9 @@
      "base": "properties_within_100"
     },
     {
-     "id": 7,
+     "id": 10,
      "name": "partial_products",
-     "parent": 6,
+     "parent": 9,
      "params": [
       "step:s10#0",
       "given:right"
@@ -737,9 +839,9 @@
      "base": "properties_within_100"
     },
     {
-     "id": 8,
+     "id": 11,
      "name": "fact_or_one",
-     "parent": 7,
+     "parent": 10,
      "params": [
       "step:s11#1",
       "given:right"
@@ -754,9 +856,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 9,
+     "id": 12,
      "name": "fact_or_one",
-     "parent": 7,
+     "parent": 10,
      "params": [
       "step:s11#0",
       "given:right"
@@ -771,25 +873,8 @@
      "base": "one_digit_product"
     },
     {
-     "id": 10,
+     "id": 13,
      "name": "add_many",
-     "parent": 7,
-     "params": [
-      "step:s13",
-      "step:s14"
-     ],
-     "values": [
-      20,
-      4
-     ],
-     "out": [
-      24
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
-     "id": 11,
-     "name": "add_any",
      "parent": 10,
      "params": [
       "step:s13",
@@ -805,7 +890,24 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 12,
+     "id": 14,
+     "name": "add_any",
+     "parent": 13,
+     "params": [
+      "step:s13",
+      "step:s14"
+     ],
+     "values": [
+      20,
+      4
+     ],
+     "out": [
+      24
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 15,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -825,9 +927,9 @@
      ]
     },
     {
-     "id": 13,
+     "id": 16,
      "name": "common_scale",
-     "parent": 12,
+     "parent": 15,
      "params": [
       "step:s9#0",
       "step:s9#1",
@@ -847,9 +949,9 @@
      ]
     },
     {
-     "id": 14,
+     "id": 17,
      "name": "compare",
-     "parent": 12,
+     "parent": 15,
      "params": [
       "step:s9#0",
       "step:s15"
@@ -863,9 +965,9 @@
      ]
     },
     {
-     "id": 15,
+     "id": 18,
      "name": "compare_big",
-     "parent": 14,
+     "parent": 17,
      "params": [
       "step:s9#0",
       "step:s15"

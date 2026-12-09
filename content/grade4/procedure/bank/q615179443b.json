@@ -65,10 +65,12 @@
      "result": 9,
      "reason": "9 × 1 is 9",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -96,16 +98,42 @@
      "reason": "9 parts of size 1/10 is 9/10",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s2"
+     ],
+     "values": [
+      9,
+      [
+       1,
+       10
+      ]
+     ],
+     "out": [
+      [
+       9,
+       10
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:line#2",
       "step:s2#0"

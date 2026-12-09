@@ -30,10 +30,12 @@
      "result": 15,
      "reason": "15 × 1 is 15",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -61,8 +63,12 @@
      "reason": "15 parts of size 1/6 is 15/6",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -76,7 +82,7 @@
      "result": 5,
      "reason": "15 ÷ 3: 3 × 5 = 15",
      "in": [
-      1
+      2
      ],
      "aux": [
       {
@@ -97,8 +103,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:p#1",
+      "given:p#2"
+     ],
+     "values": [
+      15,
+      [
+       1,
+       6
+      ]
+     ],
+     "out": [
+      [
+       15,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:p#1",
       "given:p#2#0"
@@ -113,7 +141,7 @@
      "base": "properties_within_100"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "quotient",
      "parent": null,
      "params": [

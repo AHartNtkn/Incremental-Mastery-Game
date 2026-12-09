@@ -35,8 +35,12 @@
      "feature": "the first number's parts are fewer than the second's",
      "aux": [
       {
+       "key": "sub_fractions:n1,y.n",
        "op": "mix.decide_no_trade"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -52,10 +56,12 @@
       "step:s1"
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "sub_fractions:n1,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -79,10 +85,12 @@
      "result": 0,
      "reason": "take the wholes taken away from the wholes: 1 − 1: nothing is left",
      "in": [
-      1
+      0,
+      2
      ],
      "aux": [
       {
+       "key": "sub_fractions:w1,y.w",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -110,8 +118,12 @@
      "reason": "1 part of size 1/8 is 1/8",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     }
@@ -119,8 +131,35 @@
    "calls": [
     {
      "id": 0,
-     "name": "sub_any",
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:x",
+      "given:y"
+     ],
+     "values": [
+      [
+       1,
+       5,
+       8
+      ],
+      [
+       1,
+       4,
+       8
+      ]
+     ],
+     "out": [
+      [
+       1,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": 0,
      "params": [
       "given:x#1",
       "given:y#1"
@@ -135,9 +174,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "sub_any",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:x#0",
       "given:y#0"
@@ -175,7 +214,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -190,7 +230,8 @@
      "reason": "add the parts in the wholes and the extra parts: 8 + 5",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "aux": [
       {
@@ -218,8 +259,9 @@
      "result": 12,
      "reason": "add the parts in the wholes and the extra parts: 8 + 4",
      "in": [
-      2,
-      3
+      0,
+      3,
+      4
      ],
      "aux": [
       {
@@ -250,6 +292,7 @@
      "reason": "write the first number's parts, 13, in the place-value chart, one digit per place",
      "aux": [
       {
+       "key": "sub_fractions:as_parts(t, x, d),as_parts(t, y, d)",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -266,8 +309,9 @@
       }
      ],
      "in": [
-      4,
-      5
+      0,
+      5,
+      6
      ],
      "base": "add_sub_within_1000"
     },
@@ -289,8 +333,9 @@
       }
      ],
      "in": [
-      4,
-      5
+      0,
+      5,
+      6
      ],
      "base": "add_sub_within_1000"
     },
@@ -316,8 +361,9 @@
       }
      ],
      "in": [
-      4,
-      5
+      0,
+      5,
+      6
      ],
      "base": "add_sub_within_1000"
     },
@@ -334,9 +380,10 @@
       "step:s6"
      ],
      "in": [
-      4,
+      0,
       5,
-      6
+      6,
+      7
      ],
      "aux": [
       {
@@ -376,8 +423,9 @@
       }
      ],
      "in": [
-      4,
-      5
+      0,
+      5,
+      6
      ],
      "base": "add_sub_within_1000"
     },
@@ -394,9 +442,10 @@
       "step:s8"
      ],
      "in": [
-      4,
+      0,
       5,
-      7
+      6,
+      8
      ],
      "aux": [
       {
@@ -430,7 +479,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      8
+      0,
+      9
      ]
     },
     {
@@ -450,8 +500,12 @@
      ],
      "aux": [
       {
+       "key": "sub_fractions:d,n",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     }
@@ -459,8 +513,38 @@
    "calls": [
     {
      "id": 0,
-     "name": "to_improper",
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:x",
+      "given:y"
+     ],
+     "values": [
+      [
+       1,
+       5,
+       8
+      ],
+      [
+       1,
+       4,
+       8
+      ]
+     ],
+     "method": [
+      "turn each into parts"
+     ],
+     "out": [
+      [
+       1,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "to_improper",
+     "parent": 0,
      "params": [
       "given:x#0",
       "given:x#1",
@@ -477,9 +561,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "add_any",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "step:s2#0",
       "given:x#1"
@@ -494,9 +578,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "to_improper",
-     "parent": null,
+     "parent": 0,
      "params": [
       "given:y#0",
       "given:y#1",
@@ -513,9 +597,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "add_any",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s2#0",
       "given:y#1"
@@ -530,26 +614,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 4,
-     "name": "sub_any",
-     "parent": null,
-     "params": [
-      "step:s3",
-      "step:s4"
-     ],
-     "values": [
-      13,
-      12
-     ],
-     "out": [
-      1
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 5,
-     "name": "column_sub",
-     "parent": 4,
+     "name": "sub_any",
+     "parent": 0,
      "params": [
       "step:s3",
       "step:s4"
@@ -565,8 +632,25 @@
     },
     {
      "id": 6,
-     "name": "sub_digits",
+     "name": "column_sub",
      "parent": 5,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      13,
+      12
+     ],
+     "out": [
+      1
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "sub_digits",
+     "parent": 6,
      "params": [
       "step:s5#0",
       "step:s6#0"
@@ -581,9 +665,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 7,
+     "id": 8,
      "name": "sub_digits",
-     "parent": 5,
+     "parent": 6,
      "params": [
       "step:s5#1",
       "step:s6#1"
@@ -598,9 +682,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 8,
+     "id": 9,
      "name": "make_wholes",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s8",
       "given:x#2"

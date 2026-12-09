@@ -36,8 +36,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -57,7 +61,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -75,7 +80,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -97,7 +103,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -119,7 +126,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -140,7 +148,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -165,7 +174,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -183,32 +193,44 @@
      "reason": "60 parts of size 1/100 is 60/100",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:xs#0#0",
-      "given:xs#1#0"
+      "given:xs#0",
+      "given:xs#1"
      ],
      "values": [
-      50,
-      10
+      [
+       50,
+       100
+      ],
+      [
+       10,
+       100
+      ]
      ],
      "out": [
-      60
-     ],
-     "base": "add_sub_within_1000"
+      [
+       60,
+       100
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "given:xs#0#0",
@@ -225,8 +247,25 @@
     },
     {
      "id": 2,
-     "name": "column_add_many",
+     "name": "add_any",
      "parent": 1,
+     "params": [
+      "given:xs#0#0",
+      "given:xs#1#0"
+     ],
+     "values": [
+      50,
+      10
+     ],
+     "out": [
+      60
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
      "params": [
       "given:xs#0#0",
       "given:xs#1#0"

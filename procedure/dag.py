@@ -17,13 +17,20 @@ What P says, and how this file applies it:
   presentation"), are one form. Only collected outside problems make forms: a problem we wrote (`extends`) or
   a written anchor never makes a step a skill.
 - Which steps use a skill of their own. A step uses the skill of a form when that form's problems are solved by
-  exactly that: one call of a method or operation on the problem's givens (the call's steps are that form's
-  solution written beneath the step, P step 2), or one step of one rule. Every other step belongs to the skill
-  whose solution directly contains it: a choice (no later step works on its result) and a step whose result no
-  outside problem asks for alike. A base rule is no skill.
-- When problems share one skill. A skill is a form together with a method. A problem's first solution is the
-  first method; each other solution of it is another method, unless it differs from the first only inside a
-  step that uses another skill (then it is that skill's other method). Problems of one form solved by the same
+  exactly that: one call of a method or operation on the problem's givens that makes what the answer states
+  (the call's steps are that form's solution written beneath the step, P step 2), or one step of one rule. A
+  form is the same whatever its values, so this holds for a form only where every one of its problems is solved
+  that way: a problem whose other steps happen to be base does not make its form the call. Forms answered by one
+  such call are one skill, whatever they ask. Every other step belongs to the skill whose solution directly
+  contains it: a choice (no later step works on its result) and a step whose result no outside problem asks for
+  alike. A base rule is no skill.
+- Picking one out of many (P "Find skills by solving problems"). Where a solution's answer states only givens, or
+  values it chose from among them, the steps that only decide what it states are the picking itself, and a
+  skill of their own only with something beyond the skills they use: they count as no step of their own.
+- When problems share one skill. A skill is a form together with a method. A solution's method is the one the
+  solution writer recorded where it took it: on the call that took it, or on the trace outside every call; a
+  method left unsaid is the usual one. A choice made inside a step that uses another skill is that skill's
+  method. Problems of one form solved by the same
   method are one skill, whatever steps what they give calls for: those are cases of the skill. A form and
   method whose solutions have no step of their own (every step uses another skill or is base) need nothing
   beyond those skills, so they are practice of them, not a skill (P "When a combination is its own skill").
@@ -48,7 +55,7 @@ What P says, and how this file applies it:
 
 Every refusal is collected and reported together; nothing is written on a refusal.
 """
-import collections, graphlib, hashlib, json, pathlib, sys
+import collections, graphlib, hashlib, json, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -98,6 +105,7 @@ class Tree:
     def __init__(self, trace):
         self.steps = trace["steps"]
         self.calls = {c["id"]: c for c in trace.get("calls") or []}
+        self.taken = trace.get("taken") or []
 
     def top_call(self, s):
         return (s.get("in") or [None])[0]
@@ -111,28 +119,95 @@ class Tree:
 
 
 def mapping(fams, items, P):
-    """Which calls and which rules are a form's whole solution: {call name: form}, {rule: form}."""
+    """Which calls and which rules are a form's whole solution: {call name: forms}, {rule: forms}.
+
+    What the problem asks for is what its answer states: the steps the answer reads (the last step where nothing
+    states it). A call is a form's whole solution where every step of the solution sits in that call and the call
+    makes the answer; a rule is, where it is the solution's one step and makes the answer. A part of the solution
+    that makes something the answer is then worked on is not the whole. Which steps a problem's values leave to
+    the base is a matter of values, and a form is the same form whatever its values (P), so the judgment reads
+    every step but the always-base ones, and holds for a form only where each of its problems is solved that way
+    (by one of its traces): one problem whose other steps all happen to be base does not make the form that call."""
     base = set(P.BASE)
-    by_call, by_rule = collections.defaultdict(set), collections.defaultdict(set)
+    votes = collections.defaultdict(list)          # form -> per problem: the calls and rules it is the whole of
     for q in items.values():
-        if not outside(q) or q["family"] not in fams:
+        if not outside(q) or q["family"] not in fams or not q.get("traces"):
             continue
         form = form_of(fams[q["family"]])
+        calls, rules = set(), set()
         for tr in q["traces"]:
-            own = [s for s in tr["steps"] if s["rule"] not in base and not s.get("base")]
-            if not own:
+            steps = [s for s in tr["steps"] if s["rule"] not in base]
+            if not steps:
                 continue
-            # a solution whose own steps all sit in one call is that call, however many steps it has (the problem
-            # asks for what the call does); a rule is a form's whole solution only where its one own step is made
-            # outside every call
-            tops = {(s.get("in") or [None])[0] for s in own}
+            last = tr["steps"][-1]
+            answer = ({r.split("#")[0][5:] for r in last.get("inputs") or [] if r.startswith("step:")}
+                      if last["rule"] in base and last.get("inputs") else {last.get("id")})
+            made = lambda s: s.get("id") is None or s["id"] in answer
+            tops = {(s.get("in") or [None])[0] for s in steps}
             if len(tops) == 1 and None not in tops:
                 top = tops.pop()
                 c = next(c for c in tr.get("calls") or [] if c["id"] == top)
-                by_call[c["name"]].add(form)
-            elif len(own) == 1:
-                by_rule[own[0]["rule"]].add(form)
+                if any(made(s) for s in steps):
+                    calls.add(c["name"])
+            elif len(steps) == 1 and made(steps[0]):
+                rules.add(steps[0]["rule"])
+        votes[form].append((calls, rules))
+    by_call, by_rule = collections.defaultdict(set), collections.defaultdict(set)
+    for form, vs in votes.items():
+        for name in set.intersection(*(v[0] for v in vs)):
+            by_call[name].add(form)
+        for rule in set.intersection(*(v[1] for v in vs)):
+            by_rule[rule].add(form)
     return by_call, by_rule
+
+
+def picks(tr, givens, base):
+    """The steps of a solution that only pick out, among what the problem gives, what its answer states (P:
+    picking one out of many is a skill of its own only when it needs something beyond the skills it uses). A
+    solution picks when its answer states only givens, or values chosen from among them: a step at the solution's
+    own level whose result is one of the given values and which only the answer reads. Its picking steps are
+    those chosen values and its own-level steps whose result no later step reads, which only decide what the
+    answer states. Marks them `pick`; a solution whose answer states something it made picks nothing."""
+    steps = tr["steps"]
+    last = steps[-1]
+    if last["rule"] not in base or not last.get("inputs"):
+        return
+    vals = set()
+
+    def walk(v):
+        vals.add(json.dumps(v, sort_keys=True))
+        if isinstance(v, dict):
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    walk(givens or {})
+    read = collections.Counter(r.split("#")[0][5:] for x in steps[:-1] for r in x.get("inputs") or []
+                               if r.startswith("step:"))
+    byid = {x.get("id"): x for x in steps}
+    chosen = []
+    for r in last["inputs"]:
+        if r.startswith("given:"):
+            continue
+        x = byid.get(r.split("#")[0][5:]) if r.startswith("step:") else None
+        if (x is None or x.get("in") or read[x.get("id")] or x["rule"] in base
+                or json.dumps(x.get("result"), sort_keys=True) not in vals
+                or not any(i.startswith("given:") for i in x.get("inputs") or [])):
+            return
+        chosen.append(x)
+    for x in chosen + [x for x in steps[:-1] if not x.get("in") and not read[x.get("id")] and x["rule"] not in base]:
+        x["pick"] = True
+
+
+def bare(F):
+    """A skill key's form without the method it records (skill_of)."""
+    return F[:4] if isinstance(F, tuple) and len(F) > 4 and isinstance(F[4], tuple) and F[4][:1] == ("by",) else F
+
+
+def method_of(F):
+    """The method a skill key's form records: "first" (the usual method) where it records none."""
+    return F[4][1] if bare(F) is not F else "first"
 
 
 def pick(forms, size):
@@ -148,17 +223,23 @@ def skill_of(form, steps, tree, c, by_call, by_rule, base, reg, where, size, qui
     between its ways where that is a skill, otherwise its most used way (P "The graph")."""
     canon = canon or {}
     used, own, kids = set(), [], {}
+    inline = {c}
     for s in steps:
         chain = tree.inner(s, c)
+        # a call that is the whole solution of some forms is one skill, whichever of them asks for it (P: problems
+        # that ask different questions or write what they give differently are one skill when one method answers
+        # them all); its steps are the skill of the form it stands for, and are this form's own only where this
+        # form is that one
         d = next((x for x in chain if tree.calls[x]["name"] in by_call
-                  and form not in by_call[tree.calls[x]["name"]]), None) if chain else None
+                  and pick(by_call[tree.calls[x]["name"]], size) != form), None) if chain else None
         if d is not None:
             kids.setdefault(d, []).append(s)
             continue
-        if s["rule"] in base or s.get("base") or s["rule"] in quirk:
+        inline.update(chain or ())
+        if s["rule"] in base or s.get("base") or s.get("pick") or s["rule"] in quirk:
             continue
         g = by_rule.get(s["rule"])
-        if g and form not in g:
+        if g and pick(g, size) != form:
             gf = pick(g, size)
             k = (gf, frozenset())
             reg[k]["own"] += 1
@@ -170,16 +251,16 @@ def skill_of(form, steps, tree, c, by_call, by_rule, base, reg, where, size, qui
         gf = pick(by_call[tree.calls[d]["name"]], size)
         ck = skill_of(gf, ss, tree, d, by_call, by_rule, base, reg, where, size, quirk, canon)
         used.add(canon.get(gf, ck))
-    k = (form, frozenset(used))
+    # the method this region takes: what the solution writer recorded on its own calls (on the trace, outside
+    # every call), its usual method where nothing is recorded
+    taken = sorted({m for x in inline for m in (tree.taken if x is None else tree.calls[x].get("method") or [])})
+    k = (form + ((("by", " and ".join(taken)),) if taken else ()), frozenset(used))
     reg[k]["own"] += len(own)
     reg[k]["rules"].update(s["rule"] for s in own)
     reg[k]["where"].add(where)
     if getattr(skill_of, "log", None) is not None:
         # every level's own steps, for a reader that needs each occurrence of a skill (Classifier.sort)
         skill_of.log.append((k, frozenset(s["rule"] for s in own)))
-    if c is None:
-        # what a solution does at its own level: its own steps' rules and the forms its other steps use as a whole
-        skill_of.last_own = (frozenset(s["rule"] for s in own), frozenset(u[1] if u[0] == "choose" else u[0] for u in used))
     return k
 
 
@@ -198,6 +279,9 @@ def build(fams, items, P, subject="?"):
     if errs:
         raise DagError(errs)
     by_call, by_rule = mapping(fams, items, P)
+    for q in items.values():
+        for tr in q.get("traces") or []:
+            picks(tr, q.get("givens"), base)
     size = collections.Counter(form_of(fams[q["family"]]) for q in items.values() if outside(q))
     # a step only one collected problem needs is that problem's quirk, unless the material asks for its result
     # in its own right (P "A skill isn't one problem's quirk"): its rule is a form's whole solution
@@ -253,8 +337,8 @@ def build(fams, items, P, subject="?"):
         resolve = resolver(practice)
         chosen = choice_forms(ways, resolve)
         nxt = {}
-        for form in {k[0] for k in reg if k[0] not in (None,)}:
-            keys = [k for k in reg if k[0] == form and k not in practice]
+        for form in {bare(k[0]) for k in reg if k[0] not in (None,)}:
+            keys = [k for k in reg if bare(k[0]) == form and k not in practice]
             if form in chosen:
                 nxt[form] = ("choose", form)
             elif len(keys) > 1:
@@ -266,31 +350,9 @@ def build(fams, items, P, subject="?"):
         raise DagError(["the ways of solving some forms do not settle: a call's skill depends on its caller's"])
 
     # methods (P "Find skills by solving problems"): problems that differ only in what they give and are solved by
-    # the same method are one skill, whatever steps what they give calls for. A problem's solutions are the first
-    # method and one for each other method its choices allow. Another solution of the same problem that has the
-    # same own steps and uses the same forms as a whole, differing only inside a step that uses another skill, is
-    # that skill's other method, not this one's.
-    lab = collections.defaultdict(collections.Counter)
-    for i, q in sorted(items.items()):
-        if not outside(q):
-            continue
-        form = form_of(fams[q["family"]])
-        scratch = collections.defaultdict(lambda: {"own": 0, "rules": set(), "where": set()})
-        first = None
-        for n, tr in enumerate(q["traces"]):
-            k = skill_of(form, tr["steps"], Tree(tr), None, by_call, by_rule, base, scratch, i, size, quirk, canon)
-            own = skill_of.last_own
-            if first is None:
-                first, m = (k, own), "first"
-            elif k == first[0] or own == first[1]:
-                m = "first"
-            else:
-                m = tr.get("method", f"way {n + 1}")
-                m = m.split(" by ", 1)[1] if " by " in m else m
-            lab[k][m] += 1
-
-    def method(k):
-        return sorted(lab[k].items(), key=lambda x: (-x[1], x[0] != "first", x[0]))[0][0] if lab[k] else "first"
+    # the same method are one skill, whatever steps what they give calls for. Each solution's method is the one
+    # the solution writer recorded where it took it (skill_of), so a choice made inside a step that uses another
+    # skill is that skill's method, not this one's.
     # a case is a skill of its own only where the sources teach its extra step separately and set exercises just
     # for it: the material's verdict per case, declared in productions.py (CASES), from a reader of the sources who
     # reports only verdicts. Every other case stays inside its skill.
@@ -299,6 +361,7 @@ def build(fams, items, P, subject="?"):
         ffam[form_of(f)].append(fid)
 
     def fname(F):
+        F = bare(F)
         return ffam[F][0] if ffam.get(F) else str(F[0])
 
     def uforms(k):
@@ -307,7 +370,7 @@ def build(fams, items, P, subject="?"):
     merge = {}
     for k in reg:
         sep = sorted(fname(X) for X in uforms(k) if cases_decl.get(f"{fname(k[0])} | {fname(X)}") == "separate")
-        merge[k] = (k[0], method(k)) + ((tuple(sep),) if sep else ())
+        merge[k] = (bare(k[0]), method_of(k[0])) + ((tuple(sep),) if sep else ())
     sreg = collections.defaultdict(lambda: {"own": 0, "rules": set(), "where": set()})
     members = collections.defaultdict(list)
     for k, r in reg.items():
@@ -621,7 +684,7 @@ def build(fams, items, P, subject="?"):
     node_forms = {v: list(x["families"]) for v, x in forms_out.items()}
     build.classifier = Classifier(
         base=base, by_call=dict(by_call), by_rule=dict(by_rule), size=dict(size), quirk=quirk, canon=canon,
-        merge=merge, method_label={k: method(k) for k in reg_keys}, cases_decl=dict(cases_decl), ffam=dict(ffam),
+        merge=merge, cases_decl=dict(cases_decl), ffam=dict(ffam),
         practice=practice, used=used, own={M: r["own"] for M, r in sreg.items()}, choice2=set(choice2), most=most,
         ids=ids, rep=rep, rep2=rep2, dropped=dropped, pred_whole=pred_whole, nodes={n["id"] for n in nodes},
         node_families=node_forms, choice_form={cid: inv[cid][1] for cid in choices})
@@ -640,15 +703,16 @@ class Classifier:
         self.__dict__.update(kw)
 
     def fname(self, F):
+        F = bare(F)
         return self.ffam[F][0] if self.ffam.get(F) else str(F[0])
 
-    def merged(self, k, label="first"):
+    def merged(self, k):
         """The skill key (form, method[, separate cases]) a solution key belongs to (build's `merge`)."""
         if k in self.merge:
             return self.merge[k]
         sep = sorted(self.fname(X) for X in {u[1] if u[0] == "choose" else u[0] for u in k[1]}
                      if self.cases_decl.get(f"{self.fname(k[0])} | {self.fname(X)}") == "separate")
-        return (k[0], label) + ((tuple(sep),) if sep else ())
+        return (bare(k[0]), method_of(k[0])) + ((tuple(sep),) if sep else ())
 
     def mapu(self, u):
         F = u[1] if u[0] == "choose" else u[0]
@@ -698,14 +762,15 @@ class Classifier:
                     uses.add(y)
         return self.spliced(uses), unknown
 
-    def sort(self, family, traces):
+    def sort(self, family, traces, givens=None):
         """[{"skill": node or None, "uses": [nodes], "own": [its own steps' rules], "practice": bool, "unknown":
         [what no skill covers], "inside": [{"skill", "own", "uses"} for every skill a step of it uses as a whole,
         at any depth]}] for each worked solution of a problem of `family` (a family as families.json states one:
         checker, givens, notation), in the order given."""
         form = form_of(family)
-        out, first = [], None
-        for n, tr in enumerate(traces):
+        out = []
+        for tr in traces:
+            picks(tr, givens, self.base)
             scratch = collections.defaultdict(lambda: {"own": 0, "rules": set(), "where": set()})
             skill_of.log = []
             try:
@@ -714,17 +779,9 @@ class Classifier:
                 log = skill_of.log
             finally:
                 skill_of.log = None
-            own = skill_of.last_own
-            if first is None:
-                first, label = (k, own), "first"
-            elif k == first[0] or own == first[1]:
-                label = "first"
-            else:
-                label = tr.get("method", f"way {n + 1}")
-                label = label.split(" by ", 1)[1] if " by " in label else label
             uses, unknown = self.uses_of(k)
             # a form and method is a skill or practice as a whole (build: its solutions' own steps summed)
-            M = self.merged(k, label)
+            M = self.merged(k)
             skill = None if M in self.practice else self.node(M)
             if skill is None and M not in self.practice and M not in self.ids and scratch[k]["own"]:
                 unknown.append("its own steps are a way of solving its form that no collected problem uses")

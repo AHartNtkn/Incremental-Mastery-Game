@@ -96,10 +96,12 @@
      "result": 3,
      "reason": "3 × 1 is 3",
      "in": [
-      1
+      1,
+      2
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -127,8 +129,12 @@
      "reason": "3 parts of size 1/4 is 3/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      1
      ],
      "base": "fraction_from_parts"
     },
@@ -157,7 +163,7 @@
      "result": 6,
      "reason": "multiply the numerator by the scale: 3 × 2",
      "in": [
-      2
+      3
      ],
      "aux": [
       {
@@ -184,7 +190,7 @@
      "result": 8,
      "reason": "multiply the denominator by the scale: 4 × 2",
      "in": [
-      3
+      4
      ],
      "aux": [
       {
@@ -265,8 +271,30 @@
     },
     {
      "id": 1,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s3"
+     ],
+     "values": [
+      3,
+      [
+       1,
+       4
+      ]
+     ],
+     "out": [
+      [
+       3,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
      "params": [
       "given:line#2",
       "step:s3#0"
@@ -281,7 +309,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "multiply",
      "parent": null,
      "params": [
@@ -298,7 +326,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "multiply",
      "parent": null,
      "params": [

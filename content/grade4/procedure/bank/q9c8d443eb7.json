@@ -40,10 +40,12 @@
      "reason": "write the parts in each, 14, in the place-value chart, one digit per place",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -69,7 +71,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "aux": [
       {
@@ -98,7 +101,8 @@
      "reason": "1 ten × 2 = 2 tens, which is 20",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "properties_within_100"
     },
@@ -114,7 +118,8 @@
      "in": [
       0,
       1,
-      3
+      2,
+      4
      ],
      "aux": [
       {
@@ -144,8 +149,9 @@
      "in": [
       0,
       1,
-      4,
-      5
+      2,
+      5,
+      6
      ],
      "base": "properties_within_100"
     },
@@ -163,8 +169,12 @@
      "reason": "28 parts of size 1/10 is 28/10",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -177,10 +187,12 @@
      "result": 12,
      "reason": "multiply the number of groups by the parts in each: 2 × 6",
      "in": [
-      6
+      7,
+      8
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -208,8 +220,12 @@
      "reason": "12 parts of size 1/100 is 12/100",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      7
      ]
     },
     {
@@ -222,8 +238,12 @@
      "reason": "28 tenths is 280 hundredths",
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "pv.tenths_as_hundredths"
       }
+     ],
+     "in": [
+      9
      ]
     },
     {
@@ -244,8 +264,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      9
      ]
     },
     {
@@ -264,9 +288,10 @@
       "step:s10"
      ],
      "in": [
-      7,
-      8,
-      9
+      9,
+      10,
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -282,9 +307,10 @@
      ],
      "reason": "write the second of the parts, 12, in the place-value chart, one digit per place",
      "in": [
-      7,
-      8,
-      9
+      9,
+      10,
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -304,9 +330,10 @@
       }
      ],
      "in": [
-      7,
-      8,
-      9
+      9,
+      10,
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -326,9 +353,10 @@
       }
      ],
      "in": [
-      7,
-      8,
-      9
+      9,
+      10,
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -347,9 +375,10 @@
      ],
      "feature": "the sum in this column is 10 or more",
      "in": [
-      7,
-      8,
-      9
+      9,
+      10,
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -371,9 +400,10 @@
       }
      ],
      "in": [
-      7,
-      8,
-      9
+      9,
+      10,
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -394,9 +424,10 @@
       }
      ],
      "in": [
-      7,
-      8,
-      9
+      9,
+      10,
+      11,
+      12
      ],
      "base": "add_sub_within_1000"
     },
@@ -414,16 +445,42 @@
      "reason": "292 parts of size 1/100 is 292/100",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      9
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:expr#1#1",
+      "given:expr#1#2"
+     ],
+     "values": [
+      2,
+      [
+       14,
+       10
+      ]
+     ],
+     "out": [
+      [
+       28,
+       10
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:expr#1#1",
       "given:expr#1#2#0"
@@ -438,9 +495,9 @@
      "base": "properties_within_100"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "partial_products",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "given:expr#1#2#0",
       "given:expr#1#1"
@@ -455,9 +512,9 @@
      "base": "properties_within_100"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "fact_or_one",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s1#1",
       "given:expr#1#1"
@@ -472,9 +529,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "fact_or_one",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s1#0",
       "given:expr#1#1"
@@ -489,26 +546,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 4,
-     "name": "add_many",
-     "parent": 1,
-     "params": [
-      "step:s3",
-      "step:s4"
-     ],
-     "values": [
-      20,
-      8
-     ],
-     "out": [
-      28
-     ],
-     "base": "add_sub_within_1000"
-    },
-    {
      "id": 5,
-     "name": "add_any",
-     "parent": 4,
+     "name": "add_many",
+     "parent": 2,
      "params": [
       "step:s3",
       "step:s4"
@@ -524,8 +564,47 @@
     },
     {
      "id": 6,
-     "name": "multiply",
+     "name": "add_any",
+     "parent": 5,
+     "params": [
+      "step:s3",
+      "step:s4"
+     ],
+     "values": [
+      20,
+      8
+     ],
+     "out": [
+      28
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 7,
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:expr#2#1",
+      "given:expr#2#2"
+     ],
+     "values": [
+      2,
+      [
+       6,
+       100
+      ]
+     ],
+     "out": [
+      [
+       12,
+       100
+      ]
+     ]
+    },
+    {
+     "id": 8,
+     "name": "multiply",
+     "parent": 7,
      "params": [
       "given:expr#2#1",
       "given:expr#2#2#0"
@@ -540,26 +619,34 @@
      "base": "one_digit_product"
     },
     {
-     "id": 7,
-     "name": "add_many",
+     "id": 9,
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "step:s9",
-      "step:s8#0"
+      "step:s6",
+      "step:s8"
      ],
      "values": [
-      280,
-      12
+      [
+       28,
+       10
+      ],
+      [
+       12,
+       100
+      ]
      ],
      "out": [
-      292
-     ],
-     "base": "add_sub_within_1000"
+      [
+       292,
+       100
+      ]
+     ]
     },
     {
-     "id": 8,
-     "name": "add_any",
-     "parent": 7,
+     "id": 10,
+     "name": "add_many",
+     "parent": 9,
      "params": [
       "step:s9",
       "step:s8#0"
@@ -574,9 +661,26 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 9,
+     "id": 11,
+     "name": "add_any",
+     "parent": 10,
+     "params": [
+      "step:s9",
+      "step:s8#0"
+     ],
+     "values": [
+      280,
+      12
+     ],
+     "out": [
+      292
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 12,
      "name": "column_add_many",
-     "parent": 8,
+     "parent": 11,
      "params": [
       "step:s9",
       "step:s8#0"

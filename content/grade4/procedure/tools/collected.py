@@ -15,7 +15,7 @@ from fractions import Fraction
 
 import catalog
 from catalog import items, frac_rel  # noqa: F401
-from teacher import (Ref, Trace, ans, column_add, column_sub, multiply, divide, quotient, round_to, expanded, combine,
+from teacher import (Ref, Trace, taught, ans, column_add, column_sub, multiply, divide, quotient, round_to, expanded, combine,
                      factor_pairs, frac_compare, add_many, add_any, sub_any, of_parts, whole_as, to_improper, make_wholes,
                      mix_method, MIX_METHODS, divides, compare, insert_all, read_dec, cmp_like, mixed_answer, unit_counts, parts_name, P)
 
@@ -246,10 +246,17 @@ def as_parts(t, z, d):
 def add_amounts(t, refs):
     """The sum of whole numbers, fractions and mixed numbers, the parts first made one size. With a whole or mixed
     number among fractions, either method: wholes and parts separately, or each turned into parts first."""
+    if all(isinstance(r.value, int) for r in refs):
+        return add_many(t, list(refs), "the numbers")
+    return add_fractions(t, refs)
+
+
+@taught
+def add_fractions(t, refs):
+    """The sum of amounts at least one of which has parts: one taught method, whatever the parts' sizes and
+    whether wholes come with them, so its steps are its own and not those of the problem that uses it."""
     xs = same_size(t, [Amt.of(r) for r in refs])
     d = next((x.d for x in xs if x.d is not None), None)
-    if d is None:
-        return add_many(t, [x.w for x in xs], "the numbers")
     if len([x for x in xs if x.n is not None]) > 1:
         unit_counts(t, [x.n for x in xs if x.n is not None], d)
     if not any(x.w is not None for x in xs):
@@ -270,10 +277,16 @@ def sub_amounts(t, a, b):
     """a − b for whole numbers, fractions and mixed numbers, the parts first made one size. With a whole or mixed
     number, either method: wholes and parts separately (trading a whole for parts when there are too few), or each
     turned into parts first."""
+    if isinstance(a.value, int) and isinstance(b.value, int):
+        return sub_any(t, a, b, "the first number", "the number taken away")
+    return sub_fractions(t, a, b)
+
+
+@taught
+def sub_fractions(t, a, b):
+    """a − b where at least one has parts: one taught method (see add_fractions)."""
     x, y = same_size(t, [Amt.of(a), Amt.of(b)])
     d = x.d or y.d
-    if d is None:
-        return sub_any(t, x.w, y.w, "the first number", "the number taken away")
     if x.w is None and y.w is None:
         unit_counts(t, [x.n, y.n], d)
         return of_parts(t, sub_any(t, x.n, y.n, "the parts", "the parts taken away"), d)
@@ -313,6 +326,12 @@ def times_amount(t, k, x):
     (turned into parts first)."""
     if isinstance(x.value, int):
         return multiply(t, k, x, "the number of groups", "the amount in each")
+    return times_fraction(t, k, x)
+
+
+@taught
+def times_fraction(t, k, x):
+    """k × x for a fraction or mixed number: k × its parts, which keep their size (see add_fractions)."""
     a = Amt.of(x)
     p = multiply(t, k, as_parts(t, a, a.d), "the number of groups", "the parts in each")
     return of_parts(t, p, a.d, f"{p.value} parts of size 1/{a.d.value} is {p.value}/{a.d.value}")
@@ -720,7 +739,9 @@ def dec_pair(t, a, b):
     return an, catalog.tenths_as_hundredths(t, bn, bd, ad), ad
 
 
+@taught
 def dec_rel(t, a, b):
+    """How two decimals (or fractions in tenths or hundredths) compare: one taught method."""
     an, bn, D = dec_pair(t, a, b)
     return cmp_like(t, an, D, bn, D, f"same-size parts, so compare how many: {an.value} and {bn.value}")
 

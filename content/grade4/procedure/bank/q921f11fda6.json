@@ -69,10 +69,12 @@
      "result": 9,
      "reason": "9 × 1 is 9",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -100,8 +102,12 @@
      "reason": "9 parts of size 1/10 is 9/10",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -114,7 +120,7 @@
      "result": 100,
      "reason": "10 × 10: each digit moves 1 place up",
      "in": [
-      1
+      2
      ],
      "aux": [
       {
@@ -141,7 +147,7 @@
      "result": 2,
      "reason": "1 × 2 is 2",
      "in": [
-      2
+      3
      ],
      "aux": [
       {
@@ -186,8 +192,12 @@
      "reason": "9 tenths is 90 hundredths",
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "pv.tenths_as_hundredths"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -208,8 +218,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      4
      ]
     },
     {
@@ -225,8 +239,9 @@
       "step:s9"
      ],
      "in": [
-      3,
-      4
+      4,
+      5,
+      6
      ],
      "base": "add_sub_within_1000"
     },
@@ -244,16 +259,42 @@
      "reason": "92 parts of size 1/100 is 92/100",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      4
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:nearer",
+      "step:s2"
+     ],
+     "values": [
+      9,
+      [
+       1,
+       10
+      ]
+     ],
+     "out": [
+      [
+       9,
+       10
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:nearer",
       "step:s2#0"
@@ -268,7 +309,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "multiply",
      "parent": null,
      "params": [
@@ -285,7 +326,7 @@
      "base": "properties_within_100"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "multiply",
      "parent": null,
      "params": [
@@ -302,9 +343,34 @@
      "base": "one_digit_product"
     },
     {
-     "id": 3,
-     "name": "add_many",
+     "id": 4,
+     "name": "add_fractions",
      "parent": null,
+     "params": [
+      "step:s4",
+      "step:s7"
+     ],
+     "values": [
+      [
+       9,
+       10
+      ],
+      [
+       2,
+       100
+      ]
+     ],
+     "out": [
+      [
+       92,
+       100
+      ]
+     ]
+    },
+    {
+     "id": 5,
+     "name": "add_many",
+     "parent": 4,
      "params": [
       "step:s8",
       "step:s7#0"
@@ -319,9 +385,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 4,
+     "id": 6,
      "name": "add_any",
-     "parent": 3,
+     "parent": 5,
      "params": [
       "step:s8",
       "step:s7#0"

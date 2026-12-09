@@ -38,8 +38,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -56,7 +60,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -74,8 +79,12 @@
      "reason": "9 parts of size 1/12 is 9/12",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -88,8 +97,12 @@
      "reason": "one whole fewer: 1 − 1",
      "aux": [
       {
+       "key": "sub_fractions:w1",
        "op": "cnt.prev"
       }
+     ],
+     "in": [
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -106,8 +119,12 @@
      "reason": "a whole is 12/12",
      "aux": [
       {
+       "key": "sub_fractions:d",
        "op": "frac.whole_as"
       }
+     ],
+     "in": [
+      3
      ]
     },
     {
@@ -120,10 +137,12 @@
      "result": 3,
      "reason": "take the parts taken away from the parts: 12 − 9",
      "in": [
-      2
+      3,
+      4
      ],
      "aux": [
       {
+       "key": "sub_fractions:n1,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -151,32 +170,44 @@
      "reason": "3 parts of size 1/12 are 3/12",
      "aux": [
       {
+       "key": "sub_fractions:d,n,w",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      3
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:a#1#0",
-      "given:a#2#0"
+      "given:a#1",
+      "given:a#2"
      ],
      "values": [
-      2,
-      7
+      [
+       2,
+       12
+      ],
+      [
+       7,
+       12
+      ]
      ],
      "out": [
-      9
-     ],
-     "base": "add_sub_within_1000"
+      [
+       9,
+       12
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "given:a#1#0",
@@ -193,8 +224,47 @@
     },
     {
      "id": 2,
-     "name": "sub_any",
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "given:a#1#0",
+      "given:a#2#0"
+     ],
+     "values": [
+      2,
+      7
+     ],
+     "out": [
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:s",
+      "step:s3"
+     ],
+     "values": [
+      1,
+      [
+       9,
+       12
+      ]
+     ],
+     "out": [
+      [
+       3,
+       12
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 3,
      "params": [
       "step:s6#0",
       "step:s3#0"
@@ -232,8 +302,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -250,7 +324,8 @@
      ],
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "add_sub_within_1000"
     },
@@ -268,8 +343,12 @@
      "reason": "9 parts of size 1/12 is 9/12",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -285,8 +364,12 @@
      "reason": "a whole is 12/12",
      "aux": [
       {
+       "key": "sub_fractions:d",
        "op": "frac.whole_as"
       }
+     ],
+     "in": [
+      3
      ]
     },
     {
@@ -299,10 +382,12 @@
      "result": 3,
      "reason": "take the parts taken away from the first number's parts: 12 − 9",
      "in": [
-      2
+      3,
+      4
      ],
      "aux": [
       {
+       "key": "sub_fractions:as_parts(t, x, d),as_parts(t, y, d)",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -332,7 +417,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      3
+      3,
+      5
      ]
     },
     {
@@ -352,32 +438,44 @@
      ],
      "aux": [
       {
+       "key": "sub_fractions:d,n",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      3
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "given:a#1#0",
-      "given:a#2#0"
+      "given:a#1",
+      "given:a#2"
      ],
      "values": [
-      2,
-      7
+      [
+       2,
+       12
+      ],
+      [
+       7,
+       12
+      ]
      ],
      "out": [
-      9
-     ],
-     "base": "add_sub_within_1000"
+      [
+       9,
+       12
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "given:a#1#0",
@@ -394,8 +492,50 @@
     },
     {
      "id": 2,
-     "name": "sub_any",
+     "name": "add_any",
+     "parent": 1,
+     "params": [
+      "given:a#1#0",
+      "given:a#2#0"
+     ],
+     "values": [
+      2,
+      7
+     ],
+     "out": [
+      9
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:s",
+      "step:s3"
+     ],
+     "values": [
+      1,
+      [
+       9,
+       12
+      ]
+     ],
+     "method": [
+      "turn each into parts"
+     ],
+     "out": [
+      [
+       3,
+       12
+      ]
+     ]
+    },
+    {
+     "id": 4,
+     "name": "sub_any",
+     "parent": 3,
      "params": [
       "step:s5#0",
       "step:s3#0"
@@ -410,9 +550,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 3,
+     "id": 5,
      "name": "make_wholes",
-     "parent": null,
+     "parent": 3,
      "params": [
       "step:s6",
       "step:s3#1"

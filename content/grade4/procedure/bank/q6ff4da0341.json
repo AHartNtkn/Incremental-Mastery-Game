@@ -28,8 +28,12 @@
      "reason": "4 tenths is 40 hundredths",
      "aux": [
       {
+       "key": "add_fractions:",
        "op": "pv.tenths_as_hundredths"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -50,8 +54,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "add_fractions:[x.n for x in xs if x.n is not None],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -71,7 +79,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -89,7 +98,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -111,7 +121,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -133,7 +144,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -154,7 +166,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -179,7 +192,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "base": "add_sub_within_1000"
     },
@@ -197,32 +211,44 @@
      "reason": "70 parts of size 1/100 is 70/100",
      "aux": [
       {
+       "key": "add_fractions:add_many(t, [x.n for x in xs], 'the parts'),d",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "add_many",
+     "name": "add_fractions",
      "parent": null,
      "params": [
-      "step:s1",
-      "given:xs#1#0"
+      "given:xs#0",
+      "given:xs#1"
      ],
      "values": [
-      40,
-      30
+      [
+       4,
+       10
+      ],
+      [
+       30,
+       100
+      ]
      ],
      "out": [
-      70
-     ],
-     "base": "add_sub_within_1000"
+      [
+       70,
+       100
+      ]
+     ]
     },
     {
      "id": 1,
-     "name": "add_any",
+     "name": "add_many",
      "parent": 0,
      "params": [
       "step:s1",
@@ -239,8 +265,25 @@
     },
     {
      "id": 2,
-     "name": "column_add_many",
+     "name": "add_any",
      "parent": 1,
+     "params": [
+      "step:s1",
+      "given:xs#1#0"
+     ],
+     "values": [
+      40,
+      30
+     ],
+     "out": [
+      70
+     ],
+     "base": "add_sub_within_1000"
+    },
+    {
+     "id": 3,
+     "name": "column_add_many",
+     "parent": 2,
      "params": [
       "step:s1",
       "given:xs#1#0"

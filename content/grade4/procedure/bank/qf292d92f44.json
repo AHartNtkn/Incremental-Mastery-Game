@@ -27,10 +27,12 @@
      "result": 60,
      "reason": "60 × 1 is 60",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -58,8 +60,12 @@
      "reason": "60 parts of size 1/12 is 60/12",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     },
     {
@@ -89,7 +95,7 @@
      "result": 120,
      "reason": "12 × 10: each digit moves 1 place up",
      "in": [
-      1
+      2
      ],
      "aux": [
       {
@@ -128,8 +134,8 @@
       }
      ],
      "in": [
-      2,
-      3
+      3,
+      4
      ]
     },
     {
@@ -147,9 +153,9 @@
       "step:s5"
      ],
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "aux": [
       {
@@ -176,9 +182,9 @@
      "result": 2,
      "reason": "count the places of one number: 2",
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "place_value_within_1000"
     },
@@ -195,9 +201,9 @@
      ],
      "reason": "write the other number, 120, in the place-value chart, one digit per place",
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "place_value_within_1000"
     },
@@ -210,9 +216,9 @@
      "result": 3,
      "reason": "count the places of the other number: 3",
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "place_value_within_1000"
     },
@@ -232,9 +238,9 @@
       }
      ],
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ],
      "base": "compare_within_1000"
     },
@@ -253,9 +259,9 @@
      ],
      "feature": "one number has more places",
      "in": [
-      2,
-      4,
-      5
+      3,
+      5,
+      6
      ]
     },
     {
@@ -278,7 +284,7 @@
       }
      ],
      "in": [
-      2
+      3
      ]
     },
     {
@@ -294,8 +300,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:left#1",
+      "given:left#2"
+     ],
+     "values": [
+      60,
+      [
+       1,
+       12
+      ]
+     ],
+     "out": [
+      [
+       60,
+       12
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:left#1",
       "given:left#2#0"
@@ -310,7 +338,7 @@
      "base": "properties_within_100"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "multiply",
      "parent": null,
      "params": [
@@ -326,7 +354,7 @@
      ]
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -346,9 +374,9 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "common_scale",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s2#0",
       "step:s2#1",
@@ -368,9 +396,9 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "compare",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s2#0",
       "step:s4"
@@ -384,9 +412,9 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "compare_big",
-     "parent": 4,
+     "parent": 5,
      "params": [
       "step:s2#0",
       "step:s4"

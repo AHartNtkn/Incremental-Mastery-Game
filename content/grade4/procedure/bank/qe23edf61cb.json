@@ -27,10 +27,12 @@
      "result": 2,
      "reason": "2 × 1 is 2",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -58,8 +60,12 @@
      "reason": "2 parts of size 1/4 is 2/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -104,8 +110,8 @@
       }
      ],
      "in": [
-      1,
-      2
+      2,
+      3
      ],
      "base": "compare_same_part"
     },
@@ -122,8 +128,8 @@
       "step:s4"
      ],
      "in": [
-      1,
-      3
+      2,
+      4
      ],
      "aux": [
       {
@@ -158,7 +164,7 @@
       }
      ],
      "in": [
-      1
+      2
      ],
      "base": "compare_same_part"
     }
@@ -166,8 +172,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:x#2",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      [
+       1,
+       4
+      ]
+     ],
+     "out": [
+      [
+       2,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:x#2",
       "given:x#1#0"
@@ -182,7 +210,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -203,9 +231,9 @@
      "base": "compare_same_part"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "common_scale",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s2#0",
       "step:s2#1",
@@ -225,9 +253,9 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "compare",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s2#0",
       "step:s3#0"
@@ -256,10 +284,12 @@
      "result": 2,
      "reason": "2 × 1 is 2",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -287,8 +317,12 @@
      "reason": "2 parts of size 1/4 is 2/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -325,8 +359,8 @@
       }
      ],
      "in": [
-      1,
-      2
+      2,
+      3
      ],
      "base": "compare_same_part"
     },
@@ -340,9 +374,9 @@
      "result": "=",
      "reason": "4 against the 4 parts of the whole: the first fraction is exactly one half",
      "in": [
-      1,
       2,
-      3
+      3,
+      4
      ],
      "aux": [
       {
@@ -375,8 +409,8 @@
       }
      ],
      "in": [
-      1,
-      4
+      2,
+      5
      ],
      "base": "compare_same_part"
     },
@@ -390,9 +424,9 @@
      "result": ">",
      "reason": "8 against the 4 parts of the whole: the second fraction is more than one half",
      "in": [
-      1,
-      4,
-      5
+      2,
+      5,
+      6
      ],
      "aux": [
       {
@@ -426,7 +460,7 @@
       }
      ],
      "in": [
-      1
+      2
      ],
      "base": "compare_same_part"
     }
@@ -434,8 +468,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:x#2",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      [
+       1,
+       4
+      ]
+     ],
+     "out": [
+      [
+       2,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:x#2",
       "given:x#1#0"
@@ -450,7 +506,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -465,15 +521,18 @@
       4,
       4
      ],
+     "method": [
+      "compare each with one half"
+     ],
      "out": [
       "<"
      ],
      "base": "compare_same_part"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "against_half",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s2#0",
       "step:s2#1"
@@ -487,9 +546,9 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "compare",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s5",
       "step:s2#1"
@@ -503,9 +562,9 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "against_half",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s3#0",
       "step:s2#1"
@@ -519,9 +578,9 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "compare",
-     "parent": 4,
+     "parent": 5,
      "params": [
       "step:s7",
       "step:s2#1"
@@ -550,10 +609,12 @@
      "result": 2,
      "reason": "2 × 1 is 2",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -581,8 +642,12 @@
      "reason": "2 parts of size 1/4 is 2/4",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -614,9 +679,9 @@
      "result": "<",
      "reason": "the first fraction against one whole: 2 parts against the 4 parts of the whole, so it is less than 1",
      "in": [
-      1,
       2,
-      3
+      3,
+      4
      ],
      "base": "compare_same_part"
     },
@@ -630,9 +695,9 @@
      "result": "=",
      "reason": "the second fraction against one whole: 4 parts against the 4 parts of the whole, so it is exactly 1",
      "in": [
-      1,
-      4,
-      5
+      2,
+      5,
+      6
      ],
      "base": "compare_same_part"
     },
@@ -652,7 +717,7 @@
       }
      ],
      "in": [
-      1
+      2
      ],
      "base": "compare_same_part"
     }
@@ -660,8 +725,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:x#2",
+      "given:x#1"
+     ],
+     "values": [
+      2,
+      [
+       1,
+       4
+      ]
+     ],
+     "out": [
+      [
+       2,
+       4
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:x#2",
       "given:x#1#0"
@@ -676,7 +763,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -691,30 +778,17 @@
       4,
       4
      ],
+     "method": [
+      "compare each with one whole"
+     ],
      "out": [
       "<"
      ],
      "base": "compare_same_part"
     },
     {
-     "id": 2,
-     "name": "against_one",
-     "parent": 1,
-     "params": [
-      "step:s2#0",
-      "step:s2#1"
-     ],
-     "values": [
-      2,
-      4
-     ],
-     "out": [
-      "<"
-     ]
-    },
-    {
      "id": 3,
-     "name": "compare",
+     "name": "against_one",
      "parent": 2,
      "params": [
       "step:s2#0",
@@ -730,8 +804,24 @@
     },
     {
      "id": 4,
+     "name": "compare",
+     "parent": 3,
+     "params": [
+      "step:s2#0",
+      "step:s2#1"
+     ],
+     "values": [
+      2,
+      4
+     ],
+     "out": [
+      "<"
+     ]
+    },
+    {
+     "id": 5,
      "name": "against_one",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s3#0",
       "step:s2#1"
@@ -745,9 +835,9 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "compare",
-     "parent": 4,
+     "parent": 5,
      "params": [
       "step:s3#0",
       "step:s2#1"

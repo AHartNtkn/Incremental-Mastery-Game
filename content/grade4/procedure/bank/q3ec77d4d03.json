@@ -23,10 +23,12 @@
      "result": 8,
      "reason": "multiply the number of groups by the parts in each: 2 × 4",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -54,8 +56,12 @@
      "reason": "8 parts of size 1/6 is 8/6",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     }
@@ -63,8 +69,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:k",
+      "given:x"
+     ],
+     "values": [
+      2,
+      [
+       4,
+       6
+      ]
+     ],
+     "out": [
+      [
+       8,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:k",
       "given:x#0"

@@ -24,10 +24,12 @@
      "result": 0,
      "reason": "take the wholes taken away from the wholes: 1 − 1: nothing is left",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "sub_fractions:x.w,y.w",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -55,8 +57,12 @@
      "reason": "5 parts of size 1/8 are 5/8",
      "aux": [
       {
+       "key": "sub_fractions:d,w,x.n",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     }
@@ -64,8 +70,31 @@
    "calls": [
     {
      "id": 0,
-     "name": "sub_any",
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:x",
+      "given:y"
+     ],
+     "values": [
+      [
+       1,
+       5,
+       8
+      ],
+      1
+     ],
+     "out": [
+      [
+       5,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "sub_any",
+     "parent": 0,
      "params": [
       "given:x#0",
       "given:y"
@@ -103,7 +132,8 @@
       }
      ],
      "in": [
-      0
+      0,
+      1
      ],
      "base": "whole_numbers_as_fractions"
     },
@@ -118,7 +148,8 @@
      "reason": "add the parts in the wholes and the extra parts: 8 + 5",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "aux": [
       {
@@ -146,10 +177,12 @@
      "result": 5,
      "reason": "take the parts taken away from the first number's parts: 13 − 8",
      "in": [
-      2
+      0,
+      3
      ],
      "aux": [
       {
+       "key": "sub_fractions:as_parts(t, x, d),as_parts(t, y, d)",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -179,7 +212,8 @@
      ],
      "feature": "the parts make at least one whole",
      "in": [
-      3
+      0,
+      4
      ]
     },
     {
@@ -199,8 +233,12 @@
      ],
      "aux": [
       {
+       "key": "sub_fractions:d,n",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     }
@@ -208,8 +246,34 @@
    "calls": [
     {
      "id": 0,
-     "name": "to_improper",
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:x",
+      "given:y"
+     ],
+     "values": [
+      [
+       1,
+       5,
+       8
+      ],
+      1
+     ],
+     "method": [
+      "turn each into parts"
+     ],
+     "out": [
+      [
+       5,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "to_improper",
+     "parent": 0,
      "params": [
       "given:x#0",
       "given:x#1",
@@ -226,9 +290,9 @@
      "base": "whole_numbers_as_fractions"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "add_any",
-     "parent": 0,
+     "parent": 1,
      "params": [
       "step:s2#0",
       "given:x#1"
@@ -243,9 +307,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "sub_any",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s3",
       "step:s2#0"
@@ -260,9 +324,9 @@
      "base": "add_sub_within_1000"
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "make_wholes",
-     "parent": null,
+     "parent": 0,
      "params": [
       "step:s4",
       "given:x#2"

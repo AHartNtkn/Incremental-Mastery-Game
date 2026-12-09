@@ -26,10 +26,12 @@
      "reason": "write the number of groups, 60, in the place-value chart, one digit per place",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -55,7 +57,8 @@
      "in": [
       0,
       1,
-      2
+      2,
+      3
      ],
      "aux": [
       {
@@ -84,7 +87,8 @@
      "reason": "6 tens × 2 = 12 tens, which is 120",
      "in": [
       0,
-      1
+      1,
+      2
      ],
      "base": "place_value_within_1000"
     },
@@ -102,8 +106,12 @@
      "reason": "120 parts of size 1/3 is 120/3",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     }
@@ -111,23 +119,29 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
      "params": [
       "given:k",
-      "given:x#0"
+      "given:x"
      ],
      "values": [
       60,
-      2
+      [
+       2,
+       3
+      ]
      ],
      "out": [
-      120
+      [
+       120,
+       3
+      ]
      ]
     },
     {
      "id": 1,
-     "name": "partial_products",
+     "name": "multiply",
      "parent": 0,
      "params": [
       "given:k",
@@ -143,8 +157,24 @@
     },
     {
      "id": 2,
-     "name": "fact_or_one",
+     "name": "partial_products",
      "parent": 1,
+     "params": [
+      "given:k",
+      "given:x#0"
+     ],
+     "values": [
+      60,
+      2
+     ],
+     "out": [
+      120
+     ]
+    },
+    {
+     "id": 3,
+     "name": "fact_or_one",
+     "parent": 2,
      "params": [
       "step:s1#1",
       "given:x#0"

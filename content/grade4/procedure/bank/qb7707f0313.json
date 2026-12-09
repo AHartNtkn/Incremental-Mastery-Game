@@ -23,10 +23,12 @@
      "result": 7,
      "reason": "7 × 1 is 7",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -54,16 +56,42 @@
      "reason": "7 parts of size 1/5 is 7/5",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:k",
+      "given:x"
+     ],
+     "values": [
+      7,
+      [
+       1,
+       5
+      ]
+     ],
+     "out": [
+      [
+       7,
+       5
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:k",
       "given:x#0"

@@ -100,10 +100,12 @@
      "result": 3,
      "reason": "3 × 1 is 3",
      "in": [
-      1
+      1,
+      2
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -131,8 +133,12 @@
      "reason": "3 parts of size 1/8 is 3/8",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      1
      ],
      "base": "fraction_from_parts"
     },
@@ -159,8 +165,8 @@
       }
      ],
      "in": [
-      2,
-      3
+      3,
+      4
      ]
     },
     {
@@ -188,8 +194,8 @@
       }
      ],
      "in": [
-      2,
-      3
+      3,
+      4
      ]
     },
     {
@@ -205,9 +211,9 @@
       "step:s7"
      ],
      "in": [
-      2,
       3,
-      4
+      4,
+      5
      ],
      "aux": [
       {
@@ -235,9 +241,9 @@
      "result": 4,
      "reason": "1 × 4 is 4",
      "in": [
-      2,
       3,
-      5
+      4,
+      6
      ],
      "aux": [
       {
@@ -265,8 +271,8 @@
      "result": "<",
      "reason": "both in eighths: compare how many, 3 and 4",
      "in": [
-      2,
-      6
+      3,
+      7
      ],
      "aux": [
       {
@@ -301,7 +307,7 @@
       }
      ],
      "in": [
-      2
+      3
      ]
     }
    ],
@@ -325,8 +331,30 @@
     },
     {
      "id": 1,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s3"
+     ],
+     "values": [
+      3,
+      [
+       1,
+       8
+      ]
+     ],
+     "out": [
+      [
+       3,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
      "params": [
       "given:line#2",
       "step:s3#0"
@@ -341,7 +369,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -361,9 +389,9 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "common_scale",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s5#0",
       "step:s5#1",
@@ -383,9 +411,9 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "quotient",
-     "parent": 3,
+     "parent": 4,
      "params": [
       "step:s5#1",
       "given:b#1"
@@ -400,9 +428,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "multiply",
-     "parent": 3,
+     "parent": 4,
      "params": [
       "given:b#0",
       "step:s9"
@@ -417,9 +445,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "compare",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s5#0",
       "step:s10"
@@ -509,10 +537,12 @@
      "result": 3,
      "reason": "3 × 1 is 3",
      "in": [
-      1
+      1,
+      2
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -540,8 +570,12 @@
      "reason": "3 parts of size 1/8 is 3/8",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      1
      ],
      "base": "fraction_from_parts"
     },
@@ -560,8 +594,8 @@
       }
      ],
      "in": [
-      2,
-      3
+      3,
+      4
      ]
     },
     {
@@ -574,9 +608,9 @@
      "result": "<",
      "reason": "6 against the 8 parts of the whole: the first fraction is less than one half",
      "in": [
-      2,
       3,
-      4
+      4,
+      5
      ],
      "aux": [
       {
@@ -609,8 +643,8 @@
       }
      ],
      "in": [
-      2,
-      5
+      3,
+      6
      ]
     },
     {
@@ -623,9 +657,9 @@
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
      "in": [
-      2,
-      5,
-      6
+      3,
+      6,
+      7
      ],
      "aux": [
       {
@@ -659,7 +693,7 @@
       }
      ],
      "in": [
-      2
+      3
      ]
     }
    ],
@@ -683,8 +717,30 @@
     },
     {
      "id": 1,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s3"
+     ],
+     "values": [
+      3,
+      [
+       1,
+       8
+      ]
+     ],
+     "out": [
+      [
+       3,
+       8
+      ]
+     ]
+    },
+    {
+     "id": 2,
+     "name": "multiply",
+     "parent": 1,
      "params": [
       "given:line#2",
       "step:s3#0"
@@ -699,7 +755,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -714,14 +770,17 @@
       1,
       2
      ],
+     "method": [
+      "compare each with one half"
+     ],
      "out": [
       "<"
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "against_half",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s5#0",
       "step:s5#1"
@@ -735,9 +794,9 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "compare",
-     "parent": 3,
+     "parent": 4,
      "params": [
       "step:s7",
       "step:s5#1"
@@ -751,9 +810,9 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "against_half",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "given:b#0",
       "given:b#1"
@@ -767,9 +826,9 @@
      ]
     },
     {
-     "id": 6,
+     "id": 7,
      "name": "compare",
-     "parent": 5,
+     "parent": 6,
      "params": [
       "step:s9",
       "given:b#1"

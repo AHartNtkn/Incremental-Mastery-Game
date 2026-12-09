@@ -315,7 +315,8 @@ def finish(written, known=None):
                 continue        # the same worked solution reached by choices that were not written (note 140)
             if any(tr["method"] == method for tr in traces):
                 method = f"{method} ({sum(tr['method'].startswith(method) for tr in traces) + 1})"
-            tr = {"method": method, "answer": t.answer[0], "steps": t.steps, "calls": t.nest}
+            tr = {"method": method, "answer": t.answer[0], "steps": t.steps, "calls": t.nest,
+                  **({"taken": t.top_method} if t.top_method else {})}
             base_map.mark(tr, q["givens"])
             traces.append(tr)
         q["traces"] = traces

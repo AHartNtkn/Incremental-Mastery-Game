@@ -23,10 +23,12 @@
      "result": 120,
      "reason": "120 × 1 is 120",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -53,16 +55,42 @@
      "reason": "120 parts of size 1/12 is 120/12",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ]
     }
    ],
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:k",
+      "given:x"
+     ],
+     "values": [
+      120,
+      [
+       1,
+       12
+      ]
+     ],
+     "out": [
+      [
+       120,
+       12
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:k",
       "given:x#0"

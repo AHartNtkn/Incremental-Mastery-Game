@@ -70,10 +70,12 @@
      "result": 2,
      "reason": "2 × 1 is 2",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -101,8 +103,12 @@
      "reason": "2 parts of size 1/6 is 2/6",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -129,8 +135,8 @@
       }
      ],
      "in": [
-      1,
-      2
+      2,
+      3
      ]
     },
     {
@@ -158,8 +164,8 @@
       }
      ],
      "in": [
-      1,
-      2
+      2,
+      3
      ]
     },
     {
@@ -175,9 +181,9 @@
       "step:s6"
      ],
      "in": [
-      1,
       2,
-      3
+      3,
+      4
      ],
      "aux": [
       {
@@ -205,9 +211,9 @@
      "result": 3,
      "reason": "1 × 3 is 3",
      "in": [
-      1,
       2,
-      4
+      3,
+      5
      ],
      "aux": [
       {
@@ -235,8 +241,8 @@
      "result": "<",
      "reason": "both in sixths: compare how many, 2 and 3",
      "in": [
-      1,
-      5
+      2,
+      6
      ],
      "aux": [
       {
@@ -271,7 +277,7 @@
       }
      ],
      "in": [
-      1
+      2
      ]
     },
     {
@@ -284,10 +290,12 @@
      "result": 3,
      "reason": "6 ÷ 2: 2 × 3 = 6",
      "in": [
-      6
+      7,
+      8
      ],
      "aux": [
       {
+       "key": "sub_fractions:",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -311,10 +319,12 @@
      "result": 3,
      "reason": "1 × 3 is 3",
      "in": [
-      7
+      7,
+      9
      ],
      "aux": [
       {
+       "key": "sub_fractions:",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -346,8 +356,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "sub_fractions:[x.n, y.n],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      7
      ]
     },
     {
@@ -363,10 +377,12 @@
       "step:s13"
      ],
      "in": [
-      8
+      7,
+      10
      ],
      "aux": [
       {
+       "key": "sub_fractions:x.n,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -394,8 +410,12 @@
      "reason": "1 part of size 1/6 is 1/6",
      "aux": [
       {
+       "key": "sub_fractions:d,sub_any(t, x.n, y.n, 'the parts', 'the parts taken away')",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      7
      ],
      "base": "fraction_from_parts"
     }
@@ -403,8 +423,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s2"
+     ],
+     "values": [
+      2,
+      [
+       1,
+       6
+      ]
+     ],
+     "out": [
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:line#2",
       "step:s2#0"
@@ -419,7 +461,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -439,9 +481,9 @@
      ]
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "common_scale",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s4#0",
       "step:s4#1",
@@ -461,9 +503,9 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "quotient",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s4#1",
       "given:b#1"
@@ -478,9 +520,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "multiply",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "given:b#0",
       "step:s8"
@@ -495,9 +537,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "compare",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s4#0",
       "step:s9"
@@ -511,9 +553,34 @@
      ]
     },
     {
-     "id": 6,
-     "name": "quotient",
+     "id": 7,
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:b",
+      "step:s4"
+     ],
+     "values": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "out": [
+      [
+       1,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 8,
+     "name": "quotient",
+     "parent": 7,
      "params": [
       "step:s4#1",
       "given:b#1"
@@ -528,9 +595,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 7,
+     "id": 9,
      "name": "multiply",
-     "parent": null,
+     "parent": 7,
      "params": [
       "given:b#0",
       "step:s12"
@@ -545,9 +612,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 8,
+     "id": 10,
      "name": "sub_any",
-     "parent": null,
+     "parent": 7,
      "params": [
       "step:s13",
       "step:s4#0"
@@ -611,10 +678,12 @@
      "result": 2,
      "reason": "2 × 1 is 2",
      "in": [
-      0
+      0,
+      1
      ],
      "aux": [
       {
+       "key": "times_fraction:as_parts(t, a, a.d),k",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -642,8 +711,12 @@
      "reason": "2 parts of size 1/6 is 2/6",
      "aux": [
       {
+       "key": "times_fraction:a.d,p",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      0
      ],
      "base": "fraction_from_parts"
     },
@@ -662,8 +735,8 @@
       }
      ],
      "in": [
-      1,
-      2
+      2,
+      3
      ]
     },
     {
@@ -676,9 +749,9 @@
      "result": "<",
      "reason": "4 against the 6 parts of the whole: the first fraction is less than one half",
      "in": [
-      1,
       2,
-      3
+      3,
+      4
      ],
      "aux": [
       {
@@ -711,8 +784,8 @@
       }
      ],
      "in": [
-      1,
-      4
+      2,
+      5
      ]
     },
     {
@@ -725,9 +798,9 @@
      "result": "=",
      "reason": "2 against the 2 parts of the whole: the second fraction is exactly one half",
      "in": [
-      1,
-      4,
-      5
+      2,
+      5,
+      6
      ],
      "aux": [
       {
@@ -761,7 +834,7 @@
       }
      ],
      "in": [
-      1
+      2
      ]
     },
     {
@@ -774,10 +847,12 @@
      "result": 3,
      "reason": "6 ÷ 2: 2 × 3 = 6",
      "in": [
-      6
+      7,
+      8
      ],
      "aux": [
       {
+       "key": "sub_fractions:",
        "op": "div.fact",
        "call": {
         "inputs": [
@@ -801,10 +876,12 @@
      "result": 3,
      "reason": "1 × 3 is 3",
      "in": [
-      7
+      7,
+      9
      ],
      "aux": [
       {
+       "key": "sub_fractions:",
        "op": "mul.fact",
        "call": {
         "inputs": [
@@ -836,8 +913,12 @@
      "feature": "whether the denominators are equal, one is a multiple of the other, or neither",
      "aux": [
       {
+       "key": "sub_fractions:[x.n, y.n],d",
        "op": "frac.decide_same"
       }
+     ],
+     "in": [
+      7
      ]
     },
     {
@@ -853,10 +934,12 @@
       "step:s12"
      ],
      "in": [
-      8
+      7,
+      10
      ],
      "aux": [
       {
+       "key": "sub_fractions:x.n,y.n",
        "op": "sub.fact",
        "call": {
         "inputs": [
@@ -884,8 +967,12 @@
      "reason": "1 part of size 1/6 is 1/6",
      "aux": [
       {
+       "key": "sub_fractions:d,sub_any(t, x.n, y.n, 'the parts', 'the parts taken away')",
        "op": "frac.of_parts"
       }
+     ],
+     "in": [
+      7
      ],
      "base": "fraction_from_parts"
     }
@@ -893,8 +980,30 @@
    "calls": [
     {
      "id": 0,
-     "name": "multiply",
+     "name": "times_fraction",
      "parent": null,
+     "params": [
+      "given:line#2",
+      "step:s2"
+     ],
+     "values": [
+      2,
+      [
+       1,
+       6
+      ]
+     ],
+     "out": [
+      [
+       2,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 1,
+     "name": "multiply",
+     "parent": 0,
      "params": [
       "given:line#2",
       "step:s2#0"
@@ -909,7 +1018,7 @@
      "base": "one_digit_product"
     },
     {
-     "id": 1,
+     "id": 2,
      "name": "frac_compare",
      "parent": null,
      "params": [
@@ -924,14 +1033,17 @@
       1,
       2
      ],
+     "method": [
+      "compare each with one half"
+     ],
      "out": [
       "<"
      ]
     },
     {
-     "id": 2,
+     "id": 3,
      "name": "against_half",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "step:s4#0",
       "step:s4#1"
@@ -945,9 +1057,9 @@
      ]
     },
     {
-     "id": 3,
+     "id": 4,
      "name": "compare",
-     "parent": 2,
+     "parent": 3,
      "params": [
       "step:s6",
       "step:s4#1"
@@ -961,9 +1073,9 @@
      ]
     },
     {
-     "id": 4,
+     "id": 5,
      "name": "against_half",
-     "parent": 1,
+     "parent": 2,
      "params": [
       "given:b#0",
       "given:b#1"
@@ -977,9 +1089,9 @@
      ]
     },
     {
-     "id": 5,
+     "id": 6,
      "name": "compare",
-     "parent": 4,
+     "parent": 5,
      "params": [
       "step:s8",
       "given:b#1"
@@ -993,9 +1105,34 @@
      ]
     },
     {
-     "id": 6,
-     "name": "quotient",
+     "id": 7,
+     "name": "sub_fractions",
      "parent": null,
+     "params": [
+      "given:b",
+      "step:s4"
+     ],
+     "values": [
+      [
+       1,
+       2
+      ],
+      [
+       2,
+       6
+      ]
+     ],
+     "out": [
+      [
+       1,
+       6
+      ]
+     ]
+    },
+    {
+     "id": 8,
+     "name": "quotient",
+     "parent": 7,
      "params": [
       "step:s4#1",
       "given:b#1"
@@ -1010,9 +1147,9 @@
      "base": "fact_quotient"
     },
     {
-     "id": 7,
+     "id": 9,
      "name": "multiply",
-     "parent": null,
+     "parent": 7,
      "params": [
       "given:b#0",
       "step:s11"
@@ -1027,9 +1164,9 @@
      "base": "one_digit_product"
     },
     {
-     "id": 8,
+     "id": 10,
      "name": "sub_any",
-     "parent": null,
+     "parent": 7,
      "params": [
       "step:s12",
       "step:s4#0"
