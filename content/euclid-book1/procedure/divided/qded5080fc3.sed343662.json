@@ -1,0 +1,42 @@
+{
+  "problem": "qded5080fc3",
+  "solution": "sed343662",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the quadrilateral; AC joined; in triangle ABC, AB and BC together greater than AC",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "adding CD to each: AB, BC and CD together greater than AC and CD together"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "in triangle ACD, AC and CD together greater than AD",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AB, BC and CD together greater than AD"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

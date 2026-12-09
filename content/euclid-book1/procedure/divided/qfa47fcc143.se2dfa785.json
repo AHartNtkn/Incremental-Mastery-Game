@@ -1,0 +1,32 @@
+{
+  "problem": "qfa47fcc143",
+  "solution": "se2dfa785",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the given point may be joined to either end of the given line: two different joining lines"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "on each joining line the equilateral triangle may be described on either side of it: two triangles for each line"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "two joining lines, each with two triangles: four different triangles, so four different constructions"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

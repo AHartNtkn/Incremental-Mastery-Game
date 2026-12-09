@@ -1,0 +1,121 @@
+{
+  "problem": "q94cd54a39f",
+  "solution": "s2036c139",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line; a straight line drawn from A at right angles to AB",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "AD cut off from it equal to a side of the given square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the semicircle on AB as diameter, with centre C and radius CA"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "DE drawn through D parallel to AB, cutting the semicircle at E (AD being less than the radius CA)",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "EF drawn from E perpendicular to AB, meeting it at F",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "AB bisected at C and divided unequally at F: the rectangle AF, FB together with the square on CF equals the square on CB",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "CE joined; CE equals CB, radii of the semicircle"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "triangle CFE right-angled at F: the square on CE equals the squares on CF and FE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "the rectangle AF, FB together with the square on CF equals the squares on CF and FE; so the rectangle AF, FB equals the square on EF"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "AD and FE both at right angles to AB, so the interior angles DAF and AFE together equal two right angles: AD parallel to FE",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s5",
+        "s2"
+      ],
+      "produces": "ADEF a parallelogram: EF equals AD",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s12",
+        "s2"
+      ],
+      "produces": "the rectangle AF, FB equals the square on AD, the given square: F divides AB as required"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

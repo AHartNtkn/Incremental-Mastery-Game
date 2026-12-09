@@ -1,0 +1,81 @@
+{
+  "problem": "q4d14a42310",
+  "solution": "sdef553cf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in parallelogram ABCD, AB = CD (only this part used)",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle OAB = angle OCD, alternate angles made by AC with the parallels AB, CD",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle OBA = angle ODC, alternate angles made by BD with the parallels AB, CD",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangles AOB, COD: AO = CO and BO = DO (the diagonals bisect each other at O)",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "triangle AOB equal in area to triangle COD (AB = CD, AO = CO, angle OAB = angle OCD)",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "triangle AOD equal in area to triangle COD: equal bases AO, CO in AC, common vertex D",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "triangle COB equal in area to triangle AOB: equal bases CO, AO in AC, common vertex B",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles AOB, BOC, COD, DOA all equal in area"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s8"
+  ]
+}

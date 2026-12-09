@@ -1,0 +1,42 @@
+{
+  "problem": "q88018fed54",
+  "solution": "sda9012cc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC joined in the quadrilateral ABCD, AB equal to CD and AD equal to BC"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BD joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "in triangles ADC and CBA: AD equal to CB, DC equal to BA, AC common; so angle ADC equal to angle CBA",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "in triangles BAD and DCB: BA equal to DC, AD equal to CB, BD common; so angle BAD equal to angle DCB",
+      "answers": "q1b02661305"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}

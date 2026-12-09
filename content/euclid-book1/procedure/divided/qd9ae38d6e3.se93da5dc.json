@@ -1,0 +1,79 @@
+{
+  "problem": "qd9ae38d6e3",
+  "solution": "se93da5dc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle ABE, right-angled at A: square on BE = square on AB + square on AE, so 4 square on BE = 4 (square on AB + square on AE)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle ADC, right-angled at A: square on DC = square on AD + square on AC, so 4 square on DC = 4 (square on AD + square on AC)",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "4 (square on BE + square on DC) = 4 (square on AB + square on AC) + 4 (square on AD + square on AE)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "square on AB + square on AC = square on BC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "DE joined; in triangle ADE, right-angled at A: square on AD + square on AE = square on DE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s5"
+      ],
+      "produces": "DE joining the middle points of AB and AC is half of BC: BC = 2 DE",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "square on BC = 4 square on DE",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "produces": "4 (square on BE + square on DC) = 4 square on BC + 4 square on DE = 4 square on BC + square on BC = 5 square on BC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

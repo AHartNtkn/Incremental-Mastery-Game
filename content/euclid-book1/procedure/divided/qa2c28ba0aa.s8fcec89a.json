@@ -1,0 +1,102 @@
+{
+  "problem": "qa2c28ba0aa",
+  "solution": "s8fcec89a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "E, the point where the bisectors of the exterior angles at β and γ meet"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "ER drawn from E perpendicular to βγ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "ES drawn from E perpendicular to αγ produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "ET drawn from E perpendicular to αβ produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "in triangles EβR, EβT: angle EβR equal to angle EβT, the angles at R and T right, Eβ common, so ER equal to ET",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangles EγR, EγS: angle EγR equal to angle EγS, the angles at R and S right, Eγ common, so ER equal to ES",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "ET, ER, ES equal: E equidistant from βγ and from αβ, αγ produced"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "αE joined"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "in the right-angled triangles EαT, EαS: ET equal to ES, Eα common, so angle EαT equal to angle EαS",
+      "answers": "q9b5c254425"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s9"
+      ],
+      "produces": "αE bisects the interior angle at α: the bisector of the interior angle at α passes through E, so the three bisectors are concurrent at E"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s10"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "problem": "q76023b6360",
+  "solution": "s3d5cf7c2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the rectangle AB, AC equal to the rectangle AC, CB together with the square on AC: the square on AC equal to the rectangle AB, AC less the rectangle AC, CB",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the rectangles AB, AC and AB, CB together equal to the square on AB: the rectangle AB, AC equal to the square on AB less the rectangle AB, CB",
+      "answers": "q3c11c95768"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the rectangle AB, CB equal to the rectangle AC, CB together with the square on CB: the rectangle AC, CB equal to the rectangle AB, CB less the square on CB",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the square on AC equal to the squares on AB, BC together less twice the rectangle AB, BC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the squares on AB, BC together equal to twice the rectangle AB, BC together with the square on AC"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

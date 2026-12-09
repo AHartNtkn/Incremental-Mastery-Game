@@ -1,0 +1,45 @@
+{
+  "problem": "q94e0599ae3",
+  "solution": "se462c74e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether angle CBA equals angle ABD",
+      "decides": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle CBA equal to angle ABD: each a right angle, so together two right angles"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angle CBA not equal to angle ABD: BE drawn from B at right angles to CD, so CBE and EBD are right angles",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle DBA with the part EBA of angle ABC makes up the right angle DBE, and the rest EBC of angle ABC is the other right angle: angles DBA and ABC together equal two right angles"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s4"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "problem": "qcfdcd12abc",
+  "solution": "s821eaf33",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "at D on DE, angle EDG equal to angle BAC, on the side of DE on which F lies, so that DF falls within angle EDG",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "DG cut off equal to AC, so DG equal to DF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "EG joined; in triangles ABC and DEG (AB equal to DE, AC equal to DG, angle BAC equal to angle EDG): EG equal to BC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DH bisecting angle GDF, falling within angle EDG and meeting EG at H",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "HF joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "in triangles GDH and FDH (DG equal to DF, DH common, angle GDH equal to angle FDH): GH equal to FH",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "EH added to each: EG equal to FH and HE together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle FHE: FH and HE together greater than EF",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "s3"
+      ],
+      "produces": "EG greater than EF, so BC greater than EF"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

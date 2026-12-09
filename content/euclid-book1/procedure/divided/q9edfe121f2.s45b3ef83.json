@@ -1,0 +1,52 @@
+{
+  "problem": "q9edfe121f2",
+  "solution": "s45b3ef83",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "XY joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "quadrilateral ACYX in the first circle: angles CAX and CYX together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "DY produced to C: the exterior angle CYX of the quadrilateral XYDB in the second circle equal to the interior opposite angle XBD",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angles CAX and XBD together equal two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AB meeting AC and BD makes the interior angles CAB and ABD on the same side together equal two right angles: AC parallel to BD",
+      "answers": "q8cc74a4ff7"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

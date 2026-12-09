@@ -1,0 +1,13 @@
+{
+  "problem": "q9df41c3efe",
+  "solution": "s20e076d3",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "G, the centre of the semicircle AEB, the middle point of its diameter AB", "answers": "q56f9d57619"},
+    {"id": "s2", "works_on": ["given:g1", "s1"], "produces": "the angles at G subtended by the chords BC, CD, DE, EF, FA together make up the angles on one side of the straight line AB at G, so together equal two right angles", "answers": "q94e0599ae3"},
+    {"id": "s3", "works_on": ["given:g1", "s1"], "produces": "in a circle greater than AEB, each of the given chords BC, CD, DE, EF, FA subtends at the centre an angle less than it subtends at G (applied to each chord)", "answers": "q4f5e347b10"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "in a greater circle the angles at the centre on the given chords together are less than two right angles, so the free ends A and B of the given sides are not the ends of a diameter: no such polygon in a greater semicircle"},
+    {"id": "s5", "works_on": ["given:g1", "s1"], "produces": "in a circle less than AEB, each of the given chords subtends at the centre an angle greater than it subtends at G (applied to each chord)", "answers": "q4f5e347b10"},
+    {"id": "s6", "works_on": ["s2", "s5"], "produces": "in a less circle the angles at the centre on the given chords together exceed two right angles, so A and B are not the ends of a diameter: no such polygon in a less semicircle; so the polygon can be inscribed in only the one semicircle AEB"}
+  ],
+  "answer": ["s4", "s6"]
+}

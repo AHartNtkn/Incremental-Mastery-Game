@@ -1,0 +1,15 @@
+{
+  "problem": "q8619c149d5",
+  "solution": "s14dcf24e",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"],
+     "produces": "hexagon ABCDEF with its sides produced meeting at G, H, I, K, L, M; the three lines of alternate sides meet at G, I, L and form triangle GIL; the other three lines meet at H, K, M and form triangle HKM"},
+    {"id": "s2", "works_on": ["s1"],
+     "produces": "angles of triangle GIL at G, I, L together equal two right angles", "answers": "qeee1e1bdd8"},
+    {"id": "s3", "works_on": ["s1"],
+     "produces": "angles of triangle HKM at H, K, M together equal two right angles", "answers": "qeee1e1bdd8"},
+    {"id": "s4", "works_on": ["s2", "s3"],
+     "produces": "the six angles at G, H, I, K, L, M together equal four right angles"}
+  ],
+  "answer": ["s4"]
+}

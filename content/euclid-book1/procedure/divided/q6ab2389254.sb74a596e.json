@@ -1,0 +1,81 @@
+{
+  "problem": "q6ab2389254",
+  "solution": "sb74a596e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD the perpendicular from A to the diameter",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the middle point of the diameter, the centre",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "one side of the given rectangle bisected: a rectangle equal to half the given rectangle",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "DO divided internally at B so that the rectangle OB, BD equals half the given rectangle: twice the rectangle OB, BD equal to the given rectangle",
+      "answers": "q00042cc848"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "AB joined; BC at right angles to the diameter at B, meeting the arc at C",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangle ABO with obtuse angle ABO, AD perpendicular on OB produced: square on OA equal to squares on AB, BO together with twice the rectangle OB, BD",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "triangle OBC right-angled at B: square on OC equal to squares on OB, BC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "OA equal to OC (radii): square on BC equal to square on AB together with twice the rectangle OB, BD; the difference of the squares on AB and BC equal to the given rectangle"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s8"
+  ]
+}

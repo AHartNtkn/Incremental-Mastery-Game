@@ -1,0 +1,74 @@
+{
+  "problem": "q88158e44bf",
+  "solution": "s26a6419c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AF cut off from AB, from A, equal to BD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AC equal to CB and AF equal to BD: the remainders FC and CD equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AD made of AF and FD with AF equal to DB: FD the difference of AD and DB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "FD made of FC and CD, which are equal: CD half of FD, half the difference of AD and DB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BA produced beyond A, and AG cut off on it equal to BE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "AC equal to CB and AG equal to BE: the sums GC and CE equal"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "GE made of GA and AE with GA equal to EB: GE the sum of AE and EB"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "GE made of GC and CE, which are equal: CE half of GE, half the sum of AE and EB"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s8"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "problem": "q3f06b0e071",
+  "solution": "s96b477c5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB bisected at C",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "any other point D in AB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB bisected at C and divided unequally at D: the rectangle AD, DB together with the square on CD equal to the square on CB",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "square on CB equal to the rectangle AC, CB, AC being equal to CB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "rectangle AD, DB less than rectangle AC, CB: the parts AC, CB contain the greatest rectangle"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s5"
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "problem": "q89cce1565b",
+  "solution": "se4244ad0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "D, where the given line HD meets the base BC, produced if necessary"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "CE drawn from C perpendicular to HD, E in HD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CE produced to F with EF equal to CE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "BF joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "at D, with DH, an angle equal to angle HDC on the other side of DH: an angle equal to twice angle HDC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s5"
+      ],
+      "produces": "from the angle of s5, an angle equal to the given difference of the base angles taken away: an angle equal to twice angle HDC less the given difference",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "a side of the angle of s6 produced: the adjacent angle, equal to two right angles less the angle of s6",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7",
+        "given:g3"
+      ],
+      "produces": "on BF a segment of a circle containing an angle equal to the angle of s7, its arc cutting HD at A",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s8"
+      ],
+      "produces": "AB, AC joined: the triangle BAC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s3",
+        "s8"
+      ],
+      "produces": "in triangles AEC, AEF: CE equal to EF, AE common, the angles at E right, so angle CAE equal to angle FAE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "BA produced to G; angle GAF equal to two right angles less angle BAF, that is equal to twice angle HDC less the given difference",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "angle GAD equal to the vertically opposite angle HAB",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "in triangle ABD, exterior angle HAB equal to angles ABC, ADC together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "in triangle ACD, exterior angle ACB equal to angles ADC, CAD together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "angle GAF equal to angle GAD less angle FAE, that is angle HAB less angle CAD; so angles ABC, ADC together less angle CAD equal twice angle ADC less the given difference, and angle ACB less angle ABC equal to the given difference: BAC the required triangle"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s15"
+  ]
+}

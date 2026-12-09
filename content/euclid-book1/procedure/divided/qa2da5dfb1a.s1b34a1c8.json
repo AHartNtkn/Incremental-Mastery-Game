@@ -1,0 +1,93 @@
+{
+  "problem": "qa2da5dfb1a",
+  "solution": "s1b34a1c8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AD joined; in triangle AED the exterior angle ADC equals angles EAD and AED together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle AEC, which is AED, equals angle ADC less angle DAB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CP placed in the circle from C equal to BD, P in the arc AC",
+      "answers": "qa79fc3386f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "the equal chords CP and BD cut off equal arcs CP and BD",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2"
+      ],
+      "produces": "DP joined; angles CDP and DAB at the circumference stand on the equal arcs CP and BD: angle CDP equals angle DAB",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "angle AEC equals angle ADC less angle CDP, that is angle ADP, an angle at the circumference standing on the arc AP, the difference of the arcs AC and BD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s6"
+      ],
+      "produces": "AO and PO joined: angle AOP at the centre is double angle ADP at the circumference on the same arc AP",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "OQ bisecting angle AOP, Q in the arc AP: angle AOQ equals angle ADP",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "the equal angles AOQ and QOP at the centre stand on equal arcs AQ and QP: angle AOQ, equal to angle AEC, stands on half the difference of the arcs AC and BD",
+      "answers": "qedb6b71d3f"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

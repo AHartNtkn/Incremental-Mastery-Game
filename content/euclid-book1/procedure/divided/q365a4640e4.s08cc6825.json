@@ -1,0 +1,103 @@
+{
+  "problem": "q365a4640e4",
+  "solution": "s08cc6825",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "whether the given angles stand at the centres or at the circumferences",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "centre C of the first circle (circumference case)",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "centre O of the second circle (circumference case)",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3",
+        "given:g2"
+      ],
+      "produces": "CP, CQ, OX, OY joined: angles PCQ and XOY at the centres standing on the equal arcs PAQ and XBY"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g2",
+        "s4"
+      ],
+      "produces": "circle C laid on circle O with C on O and CP along OX, so P falls on X (equal radii) and arc PA along arc XB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g2"
+      ],
+      "produces": "Q falls on Y, since arc PAQ = arc XBY"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "CQ coincides with OY, so angle PCQ = angle XOY"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the given angle at the circumference on arc PAQ = half angle PCQ",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the given angle at the circumference on arc XBY = half angle XOY",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "the two angles at the circumferences are equal, being halves of equal angles"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s10"
+  ]
+}

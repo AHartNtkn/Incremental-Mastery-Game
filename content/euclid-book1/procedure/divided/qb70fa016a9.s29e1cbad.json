@@ -1,0 +1,93 @@
+{
+  "problem": "qb70fa016a9",
+  "solution": "s29e1cbad",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AC drawn from A perpendicular to the given line, C on it",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AC produced to D with CD equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "DB joined, meeting the given line at E (D and B on opposite sides of it)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle DCE a right angle, adjacent to the right angle ACE on the straight line AD",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles ACE and DCE with AC equal to DC, CE common, right angles ACE and DCE: AE equal to DE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "F any other point in the given line"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "produces": "triangles ACF and DCF with AC equal to DC, CF common, right angles ACF and DCF: AF equal to DF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "triangle DFB: DF and FB together greater than DB",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s5",
+        "s7",
+        "s8"
+      ],
+      "produces": "AF and FB together greater than DB, that is than DE and EB together, that is than AE and EB together: E is the point required"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s9"
+  ]
+}

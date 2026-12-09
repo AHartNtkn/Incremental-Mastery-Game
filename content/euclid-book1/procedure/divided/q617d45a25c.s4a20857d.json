@@ -1,0 +1,42 @@
+{
+  "problem": "q617d45a25c",
+  "solution": "s4a20857d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the meeting point of A and B, F that of C and D; B and C produced, if need be, to meet at G"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "B meeting the parallels A and C: angle AEB equal to angle EGF",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "C meeting the parallels B and D: angle EGF equal to angle GFD",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle AEB equal to angle GFD: the inclination of A to B equal to that of C to D"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "problem": "q0b6e44318d",
+  "solution": "s4f00e2aa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the given circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "OB joined and produced without limit both ways: the straight line OB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a circle touching the circle ABC at B touches it internally or externally",
+      "decides": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "produces": "a circle touching ABC internally at B: the line joining its centre to O, produced, passes through B; its centre is in the line OB",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "produces": "a circle touching ABC externally at B: the line joining its centre to O passes through B; its centre is in the line OB",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "P any point of the line OB other than B; the circle with centre P and radius PB meets the circle ABC at B, a point on their line of centres OP: it touches ABC at B; so every such point is a centre of a circle touching at B",
+      "answers": "q731ac8770c"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s4",
+    "s5",
+    "s6"
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "problem": "q76023b6360",
+  "solution": "s2029b69a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square ADEB on AB",
+      "answers": "q822986e9b0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BD joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "through C, CGF parallel to AD, cutting BD at G and DE at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "through G, HGK parallel to AB, meeting AD at H and BE at K",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the complements AG and GE of the parallelograms about the diameter BD: equal",
+      "answers": "qe5555b19b1"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "CK added to each: AK equal to CE, so AK and CE together twice AK"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "CGKB and HDFG, parallelograms about the diameter of the square ADEB: squares",
+      "answers": "qc71459dffa"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "BK equal to BC: AK the rectangle AB, BC; so AK and CE together twice the rectangle AB, BC"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4",
+        "s7"
+      ],
+      "produces": "HG equal to AC, opposite sides of the parallelogram AHGC: HF the square on AC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "AK, CE, HF together are the square AE with CK, that is the squares on AB and BC: these equal twice the rectangle AB, BC with the square on AC"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

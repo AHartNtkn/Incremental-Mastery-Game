@@ -1,0 +1,123 @@
+{
+  "problem": "qe6fd96036a",
+  "solution": "sc54f6867",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the centre of circle ABDC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "AB and CD the straight lines in the circle; EF perpendicular from E to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "EG perpendicular from E to CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "EA and EC joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "EF through the centre cuts AB at right angles: AF equal to FB, AB double of AF",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "EG through the centre cuts CD at right angles: CG equal to GD, CD double of CG",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "angle AFE right: squares on AF, FE together equal to the square on AE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "angle CGE right: squares on CG, GE together equal to the square on CE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "AE equal to CE, radii: squares on AF, FE together equal to squares on CG, GE"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s6",
+        "given:g2"
+      ],
+      "produces": "AB equal to CD: AF equal to CG"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "square on FE equal to square on GE: EF equal to EG, so AB and CD equally distant from the centre"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "given:g2"
+      ],
+      "produces": "EF equal to EG (AB, CD equally distant from the centre): square on FA equal to square on GC, so AF equal to CG"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s5",
+        "s6",
+        "s12"
+      ],
+      "produces": "AB, double of AF, equal to CD, double of CG"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s13"
+  ]
+}

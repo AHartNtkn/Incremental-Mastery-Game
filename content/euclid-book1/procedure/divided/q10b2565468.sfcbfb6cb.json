@@ -1,0 +1,180 @@
+{
+  "problem": "q10b2565468",
+  "solution": "sfcbfb6cb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the common centre; OX, OY, OZ joined; OX, OY, OZ equal, radii of the circumscribed circle"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OX bisects angle YXZ, O being the centre of the inscribed circle",
+      "answers": "q65ce30e93c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OY bisects angle XYZ, O being the centre of the inscribed circle",
+      "answers": "q65ce30e93c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OZ bisects angle XZY, O being the centre of the inscribed circle",
+      "answers": "q65ce30e93c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle OXY with OX equal to OY: angle OXY equal to angle OYX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "angle YXZ twice angle OXY, angle XYZ twice angle OYX: angle YXZ equal to angle XYZ"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle OXZ with OX equal to OZ: angle OXZ equal to angle OZX",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s4",
+        "s7"
+      ],
+      "produces": "angle YXZ twice angle OXZ, angle XZY twice angle OZX: angle XZY equal to angle YXZ"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "triangle XYZ with angle YXZ equal to angle XYZ: YZ equal to XZ",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "triangle XYZ with angle XZY equal to angle YXZ: XY equal to YZ",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "XY, YZ, ZX all equal: triangle XYZ equilateral"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "ZO produced to meet XY at Q"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s4",
+        "s11",
+        "s12"
+      ],
+      "produces": "triangles ZQX and ZQY with ZX equal to ZY, ZQ common, angle XZQ equal to angle YZQ: XQ equal to QY, angle ZQX equal to angle ZQY",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "angles ZQX and ZQY right angles, being equal adjacent angles: OQ perpendicular to XY"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the radius of the inscribed circle to its point of contact with XY is perpendicular to XY",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15"
+      ],
+      "produces": "only one perpendicular from O to XY, so the point of contact is Q and OQ is a radius of the inscribed circle",
+      "answers": "q8ba15e2857"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "YO produced to meet XZ at R"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s3",
+        "s11",
+        "s17"
+      ],
+      "produces": "triangles YRX and YRZ with YX equal to YZ, YR common, angle XYR equal to angle ZYR: XR equal to RZ",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s12",
+        "s13",
+        "s17",
+        "s18"
+      ],
+      "produces": "ZQ and YR join corners to the middle points of the opposite sides and meet at O: OZ twice OQ",
+      "answers": "q92b3512ec0"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s1",
+        "s16",
+        "s19"
+      ],
+      "produces": "diameter of the circumscribed circle (twice OZ) equal to four times OQ, twice the diameter of the inscribed circle (twice OQ)"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s20"
+  ]
+}

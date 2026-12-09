@@ -1,0 +1,18 @@
+{
+  "problem": "qedb6b71d3f",
+  "solution": "s7caeca2d",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "whether the equal angles given are at the centres (BGC, EHF) or at the circumferences (BAC, EDF) of the equal circles ABC, DEF", "decides": ["s2", "s3", "s4", "s5", "s6"]},
+    {"id": "s2", "works_on": ["s1", "given:g1"], "produces": "G, the centre of circle ABC", "answers": "qcd673df8c5"},
+    {"id": "s3", "works_on": ["s1", "given:g1"], "produces": "H, the centre of circle DEF", "answers": "qcd673df8c5"},
+    {"id": "s4", "works_on": ["s2", "given:g2"], "produces": "angle BGC at the centre double angle BAC at the circumference on arc BKC", "answers": "q76098dfd25"},
+    {"id": "s5", "works_on": ["s3", "given:g2"], "produces": "angle EHF at the centre double angle EDF at the circumference on arc ELF", "answers": "q76098dfd25"},
+    {"id": "s6", "works_on": ["s4", "s5", "given:g2"], "produces": "angle BGC = angle EHF, doubles of equal angles"},
+    {"id": "s7", "works_on": ["given:g1", "given:g2", "s6"], "produces": "circle ABC applied to circle DEF with centre G on centre H; the circumferences coincide, the circles being equal"},
+    {"id": "s8", "works_on": ["s7"], "produces": "circle ABC turned about its centre until B falls on E, so GB lies along HE"},
+    {"id": "s9", "works_on": ["s8", "given:g2", "s6"], "produces": "GC lies along HF, since angle BGC = angle EHF"},
+    {"id": "s10", "works_on": ["s9", "given:g1"], "produces": "C falls on F, since GC = HF, radii of equal circles"},
+    {"id": "s11", "works_on": ["s7", "s8", "s10"], "produces": "arc BKC coincides with arc ELF, so arc BKC = arc ELF"}
+  ],
+  "answer": ["s11"]
+}

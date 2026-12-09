@@ -1,0 +1,67 @@
+{
+  "problem": "q73fee61d1b",
+  "solution": "s6c0bc80f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD, the line bisecting angle BAC and base BC at D, produced to E with DE equal to AD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CE joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle ADB equal to the vertically opposite angle EDC",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangles ADB, EDC: AB equal to CE, angle BAD equal to angle CED",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "angle CAD equal to angle CED (each equal to angle BAD)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle ACE: AC equal to CE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "AC equal to AB: triangle ABC isosceles"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

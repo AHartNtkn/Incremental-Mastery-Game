@@ -1,0 +1,11 @@
+{
+  "problem": "q2820ea2027",
+  "solution": "s5717fc37",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "answers": "qe1d9187530", "produces": "angle ABC equal to angle ACB"},
+    {"id": "s2", "works_on": ["s1", "given:g2"], "produces": "angle OBC (half of angle ABC) equal to angle OCB (half of angle ACB)"},
+    {"id": "s3", "works_on": ["s2", "given:g2"], "answers": "q2077d69be2", "produces": "in triangle OBC: OB equal to OC"},
+    {"id": "s4", "works_on": ["given:g1", "given:g2", "s3"], "answers": "q1b02661305", "produces": "triangles AOB and AOC with AB equal to AC, AO common and OB equal to OC: angle BAO equal to angle CAO, so OA bisects angle BAC"}
+  ],
+  "answer": ["s4"]
+}

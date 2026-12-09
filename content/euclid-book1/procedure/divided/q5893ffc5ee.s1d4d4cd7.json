@@ -1,0 +1,54 @@
+{
+  "problem": "q5893ffc5ee",
+  "solution": "s1d4d4cd7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "Z, Q, P, S on the circle QPS and Z on XS: ZQPS an inscribed quadrilateral with ZS produced to X; QZ, PS joined: angle ZQP equal to the exterior angle XSP",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "Y, Q, P, R on the circle QPR and Y on XR: YQPR an inscribed quadrilateral with YR produced to X; QY, PR joined: angle YQP equal to the exterior angle XRP",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "X, R, P, S on the circle RPS: XRPS an inscribed quadrilateral: angles XRP, XSP together equal to two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angles ZQP, YQP together equal to two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "QZ and QY on opposite sides of QP making adjacent angles together two right angles: Y, Q, Z in one straight line",
+      "answers": "qc24d8b26f6"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

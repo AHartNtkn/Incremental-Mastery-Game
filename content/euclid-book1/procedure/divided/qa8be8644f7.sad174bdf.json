@@ -1,0 +1,55 @@
+{
+  "problem": "qa8be8644f7",
+  "solution": "sad174bdf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQ through P parallel to AD, meeting DC at Q",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "PQ and BC each parallel to AD: PQ parallel to BC",
+      "answers": "q5b1bd4e867"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "APQD a parallelogram (AP parallel to DQ, PQ parallel to AD) with diameter PD: triangle APD equal to triangle PDQ",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "PBCQ a parallelogram (PB parallel to QC, PQ parallel to BC) with diameter PC: triangle BPC equal to triangle PCQ",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles APD and BPC together equal to triangles PDQ and PCQ together, that is triangle PDC"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

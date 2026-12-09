@@ -1,0 +1,60 @@
+{
+  "problem": "q0216deb730",
+  "solution": "s222d5f57",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "supposing the two straight lines AC and BD bisect each other at E: the straight line through E at right angles to AC",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the centre lies in that line, which bisects the chord AC at right angles",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "the straight line through E at right angles to BD",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "the centre lies in that line, which bisects the chord BD at right angles",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the two perpendiculars have only E in common, so the centre is E: AC and BD both pass through the centre"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g2"
+      ],
+      "produces": "the given lines do not both pass through the centre, so the supposition fails: they do not bisect each other"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "problem": "q2f9b20692b",
+  "solution": "s59dd7484",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BE joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CD joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "triangle BDE equal to triangle ADE, on the equal bases BD, DA with the same vertex E",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "triangle CDE equal to triangle ADE, on the equal bases CE, EA with the same vertex D",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangle BDE equal to triangle CDE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "BDE and CDE equal triangles on the same base DE on the same side of it: DE parallel to BC",
+      "answers": "q4b2497d82f"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

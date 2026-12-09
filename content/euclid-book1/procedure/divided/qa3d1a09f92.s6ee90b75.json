@@ -1,0 +1,41 @@
+{
+  "problem": "qa3d1a09f92",
+  "solution": "s6ee90b75",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AF = AB, F lying on the circle with centre A and radius AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BF = BA, F lying on the circle with centre B and radius BA"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AF = BF, each being equal to AB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AB = AF = BF, so ABF is an equilateral triangle"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

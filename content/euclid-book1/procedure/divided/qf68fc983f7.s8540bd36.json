@@ -1,0 +1,40 @@
+{
+  "problem": "qf68fc983f7",
+  "solution": "s8540bd36",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "at each corner of the figure, the exterior angle and the interior angle adjacent to it together equal two right angles (applied at each corner)",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "all the exterior angles with all the interior angles equal twice as many right angles as the figure has sides"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "all the interior angles together with four right angles equal twice as many right angles as the figure has sides",
+      "answers": "qc5c213df08"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "taking the interior angles from both: all the exterior angles together equal four right angles"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

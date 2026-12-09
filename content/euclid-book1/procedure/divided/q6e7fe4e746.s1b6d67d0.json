@@ -1,0 +1,113 @@
+{
+  "problem": "q6e7fe4e746",
+  "solution": "s1b6d67d0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AO drawn from A perpendicular to XY, O in XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AO produced beyond O, and OA' cut off on it equal to OA",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "A'B joined, cutting XY at Q"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "any other point R in XY; AR, A'R, BR joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in triangles AOQ, A'OQ: AO = A'O, OQ common, angle AOQ = angle A'OQ (right), so AQ = A'Q and angle AQO = angle A'QO",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "in triangles AOR, A'OR: AO = A'O, OR common, angle AOR = angle A'OR (right), so AR = A'R",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angle A'QO = angle BQY, vertical angles at Q",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "angle AQX = angle A'QO = angle BQY: AQ and QB make equal angles with XY"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "AQ + QB = A'Q + QB = A'B"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "AR + RB = A'R + RB"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "R not on A'B, so in triangle A'RB, A'R + RB > A'B",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "AR + RB > AQ + QB for every other point R: Q is the point for which AQ, QB together are least"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s12"
+  ]
+}

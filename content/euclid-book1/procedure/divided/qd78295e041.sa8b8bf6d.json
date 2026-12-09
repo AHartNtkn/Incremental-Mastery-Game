@@ -1,0 +1,12 @@
+{
+  "problem": "qd78295e041",
+  "solution": "sa8b8bf6d",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "the angles of the equilateral triangle ABC all equal: angle BAF (angle A) equal to angle CBD (angle B) equal to angle ACE (angle C)", "answers": "q40c7b93713"},
+    {"id": "s2", "works_on": ["given:g1", "given:g2"], "produces": "D, E, F the middle points of AB, BC, CA: AF equal to BD, halves of the equal sides CA and AB"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "triangles BAF and CBD with BA equal to CB, AF equal to BD and angle BAF equal to angle CBD: BF equal to CD", "answers": "q937ccc267d"},
+    {"id": "s4", "works_on": ["given:g1", "given:g2"], "produces": "AF equal to CE, halves of the equal sides CA and BC"},
+    {"id": "s5", "works_on": ["s1", "s4"], "produces": "triangles BAF and ACE with BA equal to AC, AF equal to CE and angle BAF equal to angle ACE: BF equal to AE; so the three lines BF, CD, AE are equal", "answers": "q937ccc267d"}
+  ],
+  "answer": ["s3", "s5"]
+}

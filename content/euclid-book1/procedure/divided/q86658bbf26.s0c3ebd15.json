@@ -1,0 +1,128 @@
+{
+  "problem": "q86658bbf26",
+  "solution": "s0c3ebd15",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A any point in the given line AB; a straight line from A at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "AC cut off on the perpendicular equal to the first given radius",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "AD cut off on AC equal to the second given radius",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "CA produced through A to E with AE equal to AD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "DO through D parallel to AB",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "circle with centre C and radius CE, cutting DO at O"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "OB the perpendicular from O to AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "angles DAB and ABO both right, together two right angles: AD parallel to BO",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "ADOB a parallelogram: OB equal to AD, the second radius",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "circle with centre C and radius CA (the first radius); CA at right angles to AB at A: it touches AB at A",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "circle with centre O and radius OB (the second radius); OB at right angles to AB at B: it touches AB at B, on the same side as the first",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s4",
+        "s9"
+      ],
+      "produces": "CO equal to CE, which is CA together with AE, that is CA together with AD, that is CA together with OB: the distance of the centres equal to the sum of the radii"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "the circles with centres C and O touch each other externally",
+      "answers": "q4096c37af2"
+    }
+  ],
+  "answer": [
+    "s10",
+    "s11",
+    "s13"
+  ]
+}

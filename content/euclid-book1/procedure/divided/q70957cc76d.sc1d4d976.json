@@ -1,0 +1,89 @@
+{
+  "problem": "q70957cc76d",
+  "solution": "sc1d4d976",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC placed on triangle DEF with A on D and AB on DE, C on the same side as F: B falls on E, since AB equals DE"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g4"
+      ],
+      "produces": "angle BAC equal to angle EDF: AC falls on DF"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "if C does not fall on F, let it fall at G in DF: triangle DEG is triangle ABC, so EG equal to BC, equal to EF, and angle EGD equal to angle BCA"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangle EGF with EG equal to EF: angle EGF equal to angle EFG",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g5"
+      ],
+      "produces": "the angles at C and F both obtuse, or one of them right (the triangles named so that the right one is at F), or both acute",
+      "decides": [
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle EFD, at F, obtuse or right: angles EFG, EGF of triangle EGF together not less than two right angles, which is impossible",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle at F acute: angle EGF, equal to angle EFG, acute; EG standing on DF at G: angle EGD obtuse",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7",
+        "given:g5"
+      ],
+      "produces": "angle EGD equal to angle BCA, which is acute: impossible"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s6",
+        "s8"
+      ],
+      "produces": "C falls on F: BC coincides with EF and AC with DF; triangles ABC, DEF equal in every respect"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

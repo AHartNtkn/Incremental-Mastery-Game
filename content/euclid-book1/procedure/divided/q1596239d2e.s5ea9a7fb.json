@@ -1,0 +1,80 @@
+{
+  "problem": "q1596239d2e",
+  "solution": "s5ea9a7fb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB and CD meeting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OE cut off along the line AB equal to AB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OF cut off along the line CD equal to CD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles APB and OPE, on equal bases AB and OE in one straight line with the common vertex P, equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles CPD and OPF, on equal bases CD and OF in one straight line with the common vertex P, equal",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s4",
+        "s5"
+      ],
+      "produces": "triangles OEP and OFP together given: the quadrilateral OEPF given"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3",
+        "s6"
+      ],
+      "produces": "triangle OEF fixed, O, E, F being fixed: triangle EFP, the quadrilateral less OEF, given in area, on the fixed base EF"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "the vertex P of triangles on the base EF with that area lies on a fixed straight line parallel to EF, and every point of it gives that area: the locus of P is that straight line",
+      "answers": "q482c2ee998"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

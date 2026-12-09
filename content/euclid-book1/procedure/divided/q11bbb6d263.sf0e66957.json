@@ -1,0 +1,59 @@
+{
+  "problem": "q11bbb6d263",
+  "solution": "sf0e66957",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "quadrilateral ABCD with angles BAD, BCD together equal to two right angles: a circle described about triangle BAD, through B, A, D",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "supposing the circle does not pass through C: it cuts BC or BC produced at a point C' other than C; C'D joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ABC'D a quadrilateral inscribed in the circle: angles BAD, BC'D together equal to two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angle BC'D equal to angle BCD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "in triangle CC'D one of the angles BC'D, BCD is exterior and the other the interior opposite angle, so the exterior is greater: they are not equal, contradicting s4",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "the circle through B, A, D passes through C: a circle described about ABCD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "problem": "q43124657e6",
+  "solution": "s7594aada",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g4"
+      ],
+      "produces": "OS, SC and SY joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g4",
+        "s1"
+      ],
+      "produces": "quadrilateral OSYZ in the circle about OYZ: angles OSY and OZY together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PZ produced to O: the exterior angle OZY of the inscribed quadrilateral XYZP equal to the interior opposite angle YXP",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g3",
+        "given:g4",
+        "s1"
+      ],
+      "produces": "CX produced to P: the exterior angle YXP of the quadrilateral CSYX in the circle about CYX equal to the interior opposite angle YSC",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angles OSY and YSC together equal two right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "OS and SC in one straight line, at S on opposite sides of SY: O, S, C in one straight line",
+      "answers": "qc24d8b26f6"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "problem": "q5a66ad8b05",
+  "solution": "s2a5e97b1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "quadrilateral PFBD with right angles at F and D, together two right angles: a circle passes through P, F, B, D",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles BPD and BFD in the same segment on BD: angle BPD equal to angle BFD",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "DFE one straight line cutting AB at F: angle BFD equal to the vertical angle AFE",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "quadrilateral PFAE with right angles at F and E, together two right angles: a circle passes through P, F, A, E",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angles AFE and APE in the same segment on AE: angle AFE equal to angle APE",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "angle BPD equal to angle APE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "triangle PBD with a right angle at D: angle PBD together with angle BPD equal to a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "triangle PAE with a right angle at E: angle PAE together with angle APE equal to a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "angle PBD equal to angle PAE"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PA standing on CE: angles PAE and PAC together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angles PBC and PAC, opposite angles of the quadrilateral PBCA, together equal to two right angles"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "a circle passes through P, B, C, A: P lies on the circle about ABC",
+      "answers": "q11bbb6d263"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

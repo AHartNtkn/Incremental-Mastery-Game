@@ -1,0 +1,101 @@
+{
+  "problem": "qb34161f6a1",
+  "solution": "sedcebe3c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "YZ, of any length, at right angles to XY at its end Y, XY being the side of the square equal to the given difference of squares",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "XZ joined: a triangle XYZ right-angled at Y"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the square on XY equals the square on XZ less the square on ZY",
+      "answers": "qd2c26df981"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "a straight line from P, an end of the given line PQ, equal to XZ",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the circle with centre P and radius equal to XZ"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "a straight line from Q equal to YZ",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "the circle with centre Q and radius equal to YZ, cutting the first circle at O: OP equals XZ, OQ equals YZ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g1"
+      ],
+      "produces": "OD from O perpendicular to PQ, or to PQ produced, meeting it at D: PD and QD together equal PQ when D falls between P and Q, and differ by PQ when D falls on PQ produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the squares on PD and DO together equal the square on OP",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the squares on QD and DO together equal the square on OQ",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10",
+        "s7",
+        "s3",
+        "s8"
+      ],
+      "produces": "the square on PD less the square on QD equals the square on OP less the square on OQ, that is the square on XZ less the square on ZY, that is the square on XY: PD and QD are the lines, their sum or difference being PQ"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

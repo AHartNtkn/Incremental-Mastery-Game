@@ -1,0 +1,78 @@
+{
+  "problem": "qce44ee1252",
+  "solution": "s82f80be9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "by the polar's definition: N on CP, on the same side of C as P, with the rectangle CP, CN equal to the square on the radius, and the polar of P the straight line through N at right angles to CP; O on it, so angle PNO is a right angle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "the straight line CO joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "PQ drawn from P perpendicular to CO, Q on CO; angle PQO a right angle",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the quadrilateral PNOQ, its opposite angles at N and Q right angles, so together equal to two right angles, is inscribed in a circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2",
+        "s4"
+      ],
+      "produces": "from C outside that circle, CNP and CQO cutting it: rectangle CQ, CO equal to rectangle CN, CP",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s2"
+      ],
+      "produces": "rectangle CQ, CO equal to the square on the radius"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s4"
+      ],
+      "produces": "Q on CO with rectangle CQ, CO equal to the square on the radius and PQ at right angles to CO through Q, so PQ is the polar of O and P lies on it"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

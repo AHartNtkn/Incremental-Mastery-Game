@@ -1,0 +1,51 @@
+{
+  "problem": "q797b05eeba",
+  "solution": "s1515b894",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle, P the given point in BC; D the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AP joined; DE drawn through D parallel to PA, meeting AC at E; PE joined",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangles AEP and ADP on the same base AP between the parallels AP and DE: triangle AEP equal to triangle ADP",
+      "answers": "qf75018d619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD joining A to the middle point of BC: triangle ADB is half of triangle ABC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the figure ABPE, equal to triangles AEP and ABP together, equals triangles ADP and ABP together, that is triangle ADB, half of ABC: PE bisects the triangle"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

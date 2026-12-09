@@ -1,0 +1,74 @@
+{
+  "problem": "qcbf9e25539",
+  "solution": "sc8815a8f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB joined and produced to meet XY at C"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "a straight line whose square equals the rectangle CA, CB",
+      "answers": "qf977bab175"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "P and P' in XY on either side of C with CP and CP' each equal to that line: square on CP equal to rectangle CA, CB, and likewise CP'",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "circle through A, B, P described about triangle ABP",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "from C outside it, CBA cuts the circle ABP and CP meets it with the square on CP equal to the rectangle CA, CB: XY touches circle ABP at P",
+      "answers": "q15348e8870"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "circle through A, B, P' described about triangle ABP'",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "produces": "likewise, the square on CP' equal to the rectangle CA, CB: XY touches circle ABP' at P'",
+      "answers": "q15348e8870"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s7"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "problem": "q1c7fe53729",
+  "solution": "s0d6cc248",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DBC the given triangle on base BC; E the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "EA drawn from E at right angles to BC",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "a straight line through D parallel to BC, meeting EA at A",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "AB and AC joined; triangles AEB and AEC have BE equal to EC, AE common and the right angles at E equal, so AB equals AC: triangle ABC is isosceles",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "triangles ABC and DBC on the same base BC between the same parallels AD and BC: triangle ABC equals triangle DBC",
+      "answers": "qf75018d619"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

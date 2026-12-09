@@ -1,0 +1,110 @@
+{
+  "problem": "q201a624848",
+  "solution": "s6c49c856",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with the equal lines named AB and CD, divided at E and F, the rectangle AE, EB equal to the rectangle CF, FD: whether E and F bisect them or not",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "E and F bisecting AB and CD: AE, EB, CF, FD, halves of equal lines, are all equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "G, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "H, the middle point of CD",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "GB and HD, halves of the equal lines AB and CD, are equal, so the squares on GB and HD are equal",
+      "answers": "q5cb8ccb6ab"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "AB bisected at G and divided unequally at E: the rectangle AE, EB with the square on GE equals the square on GB",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "CD bisected at H and divided unequally at F: the rectangle CF, FD with the square on HF equals the square on HD",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7",
+        "given:g1"
+      ],
+      "produces": "taking the equal rectangles AE, EB and CF, FD from the equal squares on GB and HD: the squares on GE and HF are equal"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "GE equals HF",
+      "answers": "q19cb1e0a87"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "AE and CF, the sums of the equal halves and GE, HF, are equal, and EB and FD, their differences, are equal"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s10"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "problem": "q28ec6f7963",
+  "solution": "s767f8e62",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "MNXY the parallelogram on the base NX; the circle with centre N and radius NX meeting MY, produced if need be, at A; NA joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "XB drawn through X parallel to NA, meeting MY produced at B",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "ANXB a parallelogram, AB lying on MY parallel to NX and XB parallel to NA: AB equal to NX and XB equal to NA",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "NA equal to NX, radii of one circle: all four sides of ANXB equal, a rhombus on the base NX"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "parallelograms ANXB and MNXY on the same base NX between the same parallels NX and MB: equal",
+      "answers": "qa4b229490f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the perpendicular from N on MY is the least line from N to MY: the circle meets MY only when NX is not less than that perpendicular, the altitude, so the construction fails when the base is less than the altitude",
+      "answers": "q00142de41c"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5",
+    "s6"
+  ]
+}

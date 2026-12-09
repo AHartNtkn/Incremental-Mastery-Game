@@ -1,0 +1,74 @@
+{
+  "problem": "qc9d877627a",
+  "solution": "sd91664cd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F, the centre of the circle ABC (the outer), the circles touching internally at A",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "G, the centre of the circle ADE (the inner)",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "supposing FG produced does not pass through A, but meets the inner circle at D and the outer at H; AF and AG joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangle AGF, AG and GF together greater than AF",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "AF equal to HF, radii of the outer circle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "AG and GF together greater than HF; taking away the common GF, AG greater than HG"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "AG equal to DG, radii of the inner circle"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7",
+        "s3"
+      ],
+      "produces": "DG greater than HG, the part greater than the whole, which is impossible: FG produced passes through the point of contact A"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

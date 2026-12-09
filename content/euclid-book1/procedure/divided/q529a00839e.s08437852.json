@@ -1,0 +1,11 @@
+{
+  "problem": "q529a00839e",
+  "solution": "s08437852",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "X any point where the two loci intersect; X' its inverse, on the diameter through X with the rectangle CX, CX' equal to the square on the radius"},
+    {"id": "s2", "works_on": ["given:g1", "given:g2", "s1"], "produces": "X on the first locus, so X' on the inverse of the first locus"},
+    {"id": "s3", "works_on": ["given:g1", "given:g2", "s1"], "produces": "X on the second locus, so X' on the inverse of the second locus"},
+    {"id": "s4", "works_on": ["s1", "s2", "s3"], "produces": "X' a point where the inverse loci intersect; the rectangle CX', CX equal to the square on the radius, so X is the inverse of X'"}
+  ],
+  "answer": ["s4"]
+}

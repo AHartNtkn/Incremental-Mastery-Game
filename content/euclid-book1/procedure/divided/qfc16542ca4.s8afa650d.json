@@ -1,0 +1,54 @@
+{
+  "problem": "qfc16542ca4",
+  "solution": "s8afa650d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XZ the straight line touching the circle XPQ at X",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle ZXP = angle XQP, the angle in the alternate segment of circle XPQ",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQOT a quadrilateral in the circle PQT with OQ produced to X, so exterior angle XQP = interior opposite angle PTO",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ZXP = angle PTO; X, P, T in one straight line, so angle ZXT = angle XTO, alternate angles made by XT with ZX and TO"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "ZX parallel to TO: TO parallel to the tangent at X",
+      "answers": "q3f29d19275"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

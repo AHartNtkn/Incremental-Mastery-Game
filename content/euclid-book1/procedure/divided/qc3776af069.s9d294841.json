@@ -1,0 +1,58 @@
+{
+  "problem": "qc3776af069",
+  "solution": "s9d294841",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC and DBC the triangles on base BC, angle BAC equal to angle BDC; the circle about ABC described",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "supposing the circle not to pass through D: it cuts BD or BD produced at E; CE joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles BAC and BEC in the same segment: angle BEC equal to angle BAC",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angle BEC equal to angle BDC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle CED, BEC and BDC one an exterior angle and the other an interior opposite angle: they are unequal",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the supposition is impossible: the circle about ABC passes through D, so goes about DBC"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

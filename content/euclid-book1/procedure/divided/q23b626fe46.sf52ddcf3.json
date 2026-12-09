@@ -1,0 +1,82 @@
+{
+  "problem": "q23b626fe46",
+  "solution": "sf52ddcf3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "S, the centre of the first circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "R, the centre of the second circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XY the common chord; the given line cutting the first circle at D, C and the second at P, Q, in the order D, P, Q, C; SR joined, cutting DC at O"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "SR is at right angles to XY",
+      "answers": "q2d8598c31f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g2",
+        "s3"
+      ],
+      "produces": "SR is at right angles to DC, DC being parallel to XY",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1",
+        "s3"
+      ],
+      "produces": "OD = OC, SO through the centre S cutting the chord DC at right angles",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s2",
+        "s3"
+      ],
+      "produces": "OP = OQ, RO through the centre R cutting the chord PQ at right angles",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "DP = OD - OP = OC - OQ = QC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

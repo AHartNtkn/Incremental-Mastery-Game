@@ -1,0 +1,64 @@
+{
+  "problem": "q6f8c3b3ad0",
+  "solution": "sa49b5cbd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AE standing on CD: angles CEA and AED together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DE standing on AB: angles AED and DEB together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles CEA, AED together equal to angles AED, DEB together"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the common angle AED taken away: angle CEA equal to angle DEB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CE standing on AB: angles AEC and CEB together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "angles CEA, AED together equal to angles AEC, CEB together"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "the common angle CEA taken away: angle AED equal to angle CEB"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s7"
+  ]
+}

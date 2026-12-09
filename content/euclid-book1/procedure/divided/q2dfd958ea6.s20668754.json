@@ -1,0 +1,169 @@
+{
+  "problem": "q2dfd958ea6",
+  "solution": "s20668754",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AF joined, meeting DE at G"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle ABC equal to angle ACB",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AD, AE, DB, EC all equal, being halves of the equal sides AB, AC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles DBC, ECB with DB equal to EC, BC common, angle DBC equal to angle ECB: DC equal to EB; angle DCB equal to angle EBC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3",
+        "s4"
+      ],
+      "produces": "triangle FBC with angle FBC equal to angle FCB: FB equal to FC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "DF equal to EF, the remainders of DC, EB after the equal FC, FB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "produces": "triangles ADF, AEF with AD equal to AE, DF equal to EF, AF common: angle DAF equal to angle EAF",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "triangles ADF, AEF with AD equal to AE, AF common, angle DAF equal to angle EAF: triangle AFD equal to triangle AFE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s3",
+        "s7"
+      ],
+      "produces": "triangles ADG, AEG with AD equal to AE, AG common, angle DAG equal to angle EAG: DG equal to GE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "triangles DFG, EFG on equal bases DG, GE in one straight line with common vertex F: triangle DFG equal to triangle EFG",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "taking the equal triangles DFG, EFG from the equal triangles AFD, AFE: triangle AGD equal to triangle AGE"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangles AED, BED on equal bases AD, DB in one straight line with common vertex E: triangle AED equal to triangle BED",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "triangle AED made of AGD and AGE: triangle AED equal to twice triangle AGD"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "triangle BED made of BFD and DFE, and DFE made of DFG and EFG: triangle BED equal to triangle BFD with twice triangle DFG"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "twice triangle AGD equal to triangle BFD with twice triangle DFG"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangles AFD, BFD on equal bases AD, DB in one straight line with common vertex F: triangle AFD equal to triangle BFD",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s1",
+        "s16"
+      ],
+      "produces": "triangle AFD made of AGD and DGF: triangle AGD with triangle DGF equal to triangle BFD"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s15",
+        "s17"
+      ],
+      "produces": "twice triangle AGD equal to triangle AGD with three times triangle DGF; so triangle AGD equal to three times triangle DGF"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s10",
+        "s13",
+        "s18"
+      ],
+      "produces": "triangle AED twice AGD, so six times DGF; triangle DEF made of DGF and EGF, so twice DGF: triangle AED equal to three times triangle DEF"
+    }
+  ],
+  "answer": [
+    "s19"
+  ]
+}

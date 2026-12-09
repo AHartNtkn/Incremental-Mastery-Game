@@ -1,0 +1,125 @@
+{
+  "problem": "qd662dc27c8",
+  "solution": "s9be6dde5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "K the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "KO joined and bisected at Q",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "circle with centre Q and radius QK (= QO), cutting the given circle at A and B; OA and OB joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "QA and KA joined; QO = QA (radii), so angle QOA = angle QAO",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "QK = QA (radii), so angle QKA = angle QAK",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angles QOA, QKA together = the whole angle KAO"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "in triangle KAO, angle KAO equals the other two angles together, so angle KAO is a right angle",
+      "answers": "q4b0302e833"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s3",
+        "s7"
+      ],
+      "produces": "OA at right angles to the radius KA at A, so OA touches the circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "QB and KB joined; QO = QB (radii), so angle QOB = angle QBO",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s3",
+        "s9"
+      ],
+      "produces": "QK = QB (radii), so angle QKB = angle QBK",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "angles QOB, QKB together = the whole angle KBO"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "in triangle KBO, angle KBO equals the other two angles together, so angle KBO is a right angle",
+      "answers": "q4b0302e833"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s3",
+        "s12"
+      ],
+      "produces": "OB at right angles to the radius KB at B, so OB touches the circle",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s13"
+  ]
+}

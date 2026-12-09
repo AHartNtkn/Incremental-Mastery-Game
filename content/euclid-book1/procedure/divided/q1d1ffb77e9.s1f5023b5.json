@@ -1,0 +1,43 @@
+{
+  "problem": "q1d1ffb77e9",
+  "solution": "s1f5023b5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC with base AB, D the middle point of AB, CD the line to the vertex; CE drawn from C perpendicular to AB, E falling in DB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle ADC, obtuse at D, with CE perpendicular to AD produced: the square on AC equals the squares on AD and DC together with twice the rectangle AD, DE",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle BDC, acute at D, with CE perpendicular to DB: the square on BC equals the squares on BD and DC less twice the rectangle BD, DE",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3",
+        "given:g2"
+      ],
+      "produces": "adding, since AD equals DB the rectangles AD, DE and BD, DE cancel: the squares on AC and BC together equal twice the square on AD with twice the square on DC"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

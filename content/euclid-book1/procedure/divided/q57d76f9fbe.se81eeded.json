@@ -1,0 +1,164 @@
+{
+  "problem": "q57d76f9fbe",
+  "solution": "se81eeded",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BE drawn from B at right angles to AB",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "BE cut off equal to CD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "AE joined; triangle ABE with a right angle at B"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "which holds: CD less than AB (F within AB) or CD greater than AB (F in AB produced)",
+      "decides": [
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2",
+        "s3"
+      ],
+      "produces": "BE less than AB, so in triangle ABE angle AEB greater than angle EAB",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "at E, with EA, angle AEF made equal to angle EAB, on the side of EA towards B; being less than angle AEB, EF falls within angle AEB and meets AB at F between A and B",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "in triangle AFE, angle FAE equal to angle FEA, so AF equal to FE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "in triangle FBE, right-angled at B, the square on FE equal to the squares on FB and BE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "s2"
+      ],
+      "produces": "the square on AF equal to the squares on FB and BE, so the square on AF less the square on FB equals the square on BE, that is the square on CD: F divides AB as asked"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s2",
+        "s3"
+      ],
+      "produces": "BE greater than AB, so in triangle ABE angle EAB greater than angle AEB",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s3"
+      ],
+      "produces": "at E, with EA, angle AEF made equal to angle EAB, on the side of EA towards B; being greater than angle AEB, EF falls beyond EB",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangle ABE, angles EAB and ABE together less than two right angles, so angle EAB less than a right angle",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "angles EAB and AEF, together twice angle EAB, less than two right angles, so EF and AB produced through B meet at F on that side",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "in triangle AFE, angle FAE equal to angle FEA, so AF equal to FE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s1"
+      ],
+      "produces": "in triangle FBE, right-angled at B, the square on FE equal to the squares on FB and BE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s14",
+        "s15",
+        "s2"
+      ],
+      "produces": "the square on AF less the square on FB equals the square on BE, that is the square on CD: F divides AB produced as asked"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s16"
+  ]
+}

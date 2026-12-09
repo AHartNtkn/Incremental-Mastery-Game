@@ -1,0 +1,67 @@
+{
+  "problem": "q99ee58d639",
+  "solution": "sd0f8a3a1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB joined; E its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "EF drawn through E at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "EF meets CD at F, or EF is parallel to CD",
+      "decides": [
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1",
+        "s2"
+      ],
+      "produces": "EF meeting CD at F; AF and BF joined; triangles AEF and BEF have AE equal to BE, EF common and the right angles at E equal: AF equals BF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the circle with centre F and radius FA passes through B: the required circle, its centre F on CD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s2",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "EF parallel to CD: the centre of any circle through A and B is in EF, the straight line bisecting the chord AB at right angles, and EF does not meet CD; so no such circle has its centre on CD: the construction is impossible",
+      "answers": "qf424e73960"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "problem": "q9af573be6e",
+  "solution": "sa2aea499",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "CO joined, O the given point"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "at O a straight line at right angles to CO, the chord POQ",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XOY any other chord through O"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "CN drawn from C perpendicular to XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "in triangle CNO, right-angled at N, the angles CNO and CON together less than two right angles: angle CON acute, less than angle CNO",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "CO greater than CN",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "produces": "CN and CO the distances of XY and PQ from the centre; XY nearer the centre: XY greater than PQ, so PQ, at right angles to CO, is the shortest chord through O",
+      "answers": "qc92c6954c4"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

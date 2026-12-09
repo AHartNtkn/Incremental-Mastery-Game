@@ -1,0 +1,68 @@
+{
+  "problem": "qebce66f8e0",
+  "solution": "sbe755421",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "PA, PB, PC three of the equal straight lines from P to the circumference; PM bisecting the angle APB",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle APB with PA equal to PB: PM bisects AB and is perpendicular to it",
+      "answers": "q8073b8dd96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "PM in the circle bisects the chord AB at right angles: the centre is in PM",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "PN bisecting the angle BPC",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "triangle BPC with PB equal to PC: PN bisects BC and is perpendicular to it",
+      "answers": "q8073b8dd96"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "PN in the circle bisects the chord BC at right angles: the centre is in PN",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "PM and PN are two straight lines (different, since A and C differ) both through P and through the centre: they meet in one point only, so P is the centre"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

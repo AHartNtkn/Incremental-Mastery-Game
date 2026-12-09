@@ -1,0 +1,182 @@
+{
+  "problem": "qcc3176cdd6",
+  "solution": "sf15e4d00",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "DEF the given triangle; EF produced both ways to G and H"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "K the centre of the given circle ABC",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "KB any radius; at K, with KB, the angle BKA made equal to angle DEG, A on the circle",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "at K, with KB, on the other side, the angle BKC made equal to angle DFH, C on the circle",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "LAM drawn touching the circle at A",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "MBN drawn touching the circle at B",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "NCL drawn touching the circle at C; LM, MN, NL meet at L, M, N: the triangle LMN described about the circle",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "KA joined from the centre to the point of contact: angle KAM a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s2"
+      ],
+      "produces": "KB joined from the centre to the point of contact: angles KBM and KBN right angles",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s2"
+      ],
+      "produces": "KC joined from the centre to the point of contact: angle KCN a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s6",
+        "s3"
+      ],
+      "produces": "the four angles of the quadrilateral AMBK together equal four right angles",
+      "answers": "qc5c213df08"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s8",
+        "s9"
+      ],
+      "produces": "KAM and KBM being right angles, angles AKB and AMB together equal two right angles"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles DEG and DEF together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13",
+        "s3"
+      ],
+      "produces": "angles AKB and AMB together equal angles DEG and DEF, and AKB equals DEG: angle AMB equals angle DEF"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s6",
+        "s7",
+        "s4"
+      ],
+      "produces": "the four angles of the quadrilateral CNBK together equal four right angles",
+      "answers": "qc5c213df08"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "s9",
+        "s10"
+      ],
+      "produces": "KCN and KBN being right angles, angles BKC and BNC together equal two right angles"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles DFH and DFE together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s16",
+        "s17",
+        "s4"
+      ],
+      "produces": "angles BKC and BNC together equal angles DFH and DFE, and BKC equals DFH: angle LNM equals angle DFE"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s14",
+        "s18",
+        "s7",
+        "given:g2"
+      ],
+      "produces": "triangles LMN and DEF have two angles of the one equal to two of the other: angle MLN equals angle EDF; LMN is equiangular to DEF",
+      "answers": "q5520a52b9f"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s14",
+    "s18",
+    "s19"
+  ]
+}

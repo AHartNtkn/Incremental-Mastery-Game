@@ -1,0 +1,137 @@
+{
+  "problem": "q637e3cb7fb",
+  "solution": "s303f2240",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "through \u03b1 a straight line parallel to \u03b2\u03b3",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "through \u03b2 a straight line parallel to \u03b1\u03b3",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "through \u03b3 a straight line parallel to \u03b1\u03b2",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the three lines meeting to form triangle PQR, P opposite \u03b1 (on the lines through \u03b2 and \u03b3), Q opposite \u03b2 (on the lines through \u03b1 and \u03b3), R opposite \u03b3 (on the lines through \u03b1 and \u03b2); \u03b1\u03b2\u03b3Q, \u03b1\u03b3\u03b2R, \u03b1\u03b2P\u03b3 parallelograms"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in parallelogram \u03b1\u03b2\u03b3Q: \u03b1Q = \u03b2\u03b3 and \u03b3Q = \u03b1\u03b2",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in parallelogram \u03b1\u03b3\u03b2R: \u03b1R = \u03b2\u03b3 and \u03b2R = \u03b1\u03b3",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in parallelogram \u03b1\u03b2P\u03b3: \u03b2P = \u03b1\u03b3 and \u03b3P = \u03b1\u03b2",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "\u03b1Q = \u03b1R, so \u03b1 is the middle point of QR"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "\u03b2R = \u03b2P, so \u03b2 is the middle point of PR"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "\u03b3Q = \u03b3P, so \u03b3 is the middle point of PQ"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "the straight lines at right angles to QR, PR, PQ at \u03b1, \u03b2, \u03b3 meeting in one point O",
+      "answers": "q4acb0372e5"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s11"
+      ],
+      "produces": "\u03b1O at right angles to QR, and QR parallel to \u03b2\u03b3, so \u03b1O produced meets \u03b2\u03b3 at right angles: the altitude from \u03b1 passes through O",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s2",
+        "s11"
+      ],
+      "produces": "\u03b2O at right angles to PR, and PR parallel to \u03b1\u03b3, so \u03b2O produced meets \u03b1\u03b3 at right angles: the altitude from \u03b2 passes through O",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s3",
+        "s11"
+      ],
+      "produces": "\u03b3O at right angles to PQ, and PQ parallel to \u03b1\u03b2, so \u03b3O produced meets \u03b1\u03b2 at right angles: the altitude from \u03b3 passes through O",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "the three altitudes of triangle \u03b1\u03b2\u03b3 meet in O"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

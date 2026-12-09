@@ -1,0 +1,51 @@
+{
+  "problem": "qd2a54e69f1",
+  "solution": "s168c95a6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABCD the square, the line through A cutting CD and meeting BC produced at F; AC the diagonal joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle ACF, exterior angle of triangle ABC at C, greater than the interior opposite angle ABC",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "angle ABC a right angle, so angle ACF is obtuse"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "in triangle ACF, angles ACF and AFC together less than two right angles, so angle AFC is acute and angle ACF greater than angle AFC",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AF greater than AC, the diagonal (AF opposite the greater angle ACF)",
+      "answers": "qcfda1274fa"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

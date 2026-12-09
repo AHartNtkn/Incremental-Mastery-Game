@@ -1,0 +1,115 @@
+{
+  "problem": "qf45399325c",
+  "solution": "s7c248d24",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the straight line CO joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g4"
+      ],
+      "produces": "PN drawn from P perpendicular to CO, N on CO",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "PQ equal to PR, the two tangents from P",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "CQ equal to CR, radii of the circle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "C and P each equally distant from Q and R, so both on the straight line bisecting QR at right angles: CP cuts QR at H, bisecting it at right angles",
+      "answers": "q1b4697f341"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "triangles OHP and ONP on the base OP, on the same side of it, with the right angles OHP and ONP equal: O, H, N, P on one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s1",
+        "s5",
+        "s2"
+      ],
+      "produces": "from C, CHP and CNO cutting that circle: rectangle CN, CO equal to rectangle CH, CP",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "CQ at right angles to the tangent QP, so triangle CQP right-angled at Q",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s5"
+      ],
+      "produces": "in triangle CQP with QH perpendicular to the hypotenuse CP, the square on CQ equal to the rectangle CP, CH",
+      "answers": "q69f81a4a7e"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "rectangle CN, CO equal to the square on CQ"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CO fixed and CQ the radius, so CN is fixed and N is a fixed point of CO"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s2"
+      ],
+      "produces": "P lies on the straight line through the fixed point N at right angles to CO, a fixed straight line"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

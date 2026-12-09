@@ -1,0 +1,24 @@
+{
+  "problem": "q6c7278a605",
+  "solution": "sb365b24e",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g3", "given:g4"], "produces": "EDF, bisecting the chord BC at right angles, passes through the centre: EF is a diameter", "answers": "qf424e73960"},
+    {"id": "s2", "works_on": ["s1"], "produces": "EB, BF joined; angle EBF, in a semicircle, is a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s3", "works_on": ["s2", "given:g4"], "produces": "in triangles EBF, EDB, right-angled at B and D with angle E common, angle EFB = angle EBD", "answers": "q5520a52b9f"},
+    {"id": "s4", "works_on": ["given:g2", "s2"], "produces": "angle EBA, between the tangent BA and the chord BE, = angle EFB in the alternate segment", "answers": "q60f58d30f9"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "angle EBA = angle EBD: EB bisects angle ABC"},
+    {"id": "s6", "works_on": ["s1"], "produces": "EC, CF joined; angle ECF, in a semicircle, is a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s7", "works_on": ["s6", "given:g4"], "produces": "in triangles ECF, EDC, right-angled at C and D with angle E common, angle EFC = angle ECD", "answers": "q5520a52b9f"},
+    {"id": "s8", "works_on": ["given:g2", "s6"], "produces": "angle ECA, between the tangent CA and the chord CE, = angle EFC in the alternate segment", "answers": "q60f58d30f9"},
+    {"id": "s9", "works_on": ["s7", "s8"], "produces": "angle ECA = angle ECD: EC bisects angle ACB"},
+    {"id": "s10", "works_on": ["s5", "s9"], "produces": "E, the meeting point of the bisectors of angles ABC and ACB, is the centre of the circle inscribed in triangle ABC, touching its three sides", "answers": "qe8cf0eef32"},
+    {"id": "s11", "works_on": ["given:g2", "s2"], "produces": "AB produced to G; angle FBG, between the tangent BG and the chord BF, = angle FEB in the alternate segment", "answers": "q60f58d30f9"},
+    {"id": "s12", "works_on": ["s2", "given:g4"], "produces": "in triangles EBF, BDF, right-angled at B and D with angle F common, angle FBD = angle FEB", "answers": "q5520a52b9f"},
+    {"id": "s13", "works_on": ["s11", "s12"], "produces": "angle FBG = angle FBD: FB bisects the exterior angle GBC"},
+    {"id": "s14", "works_on": ["given:g2", "s6"], "produces": "AC produced to H; angle FCH, between the tangent CH and the chord CF, = angle FEC in the alternate segment", "answers": "q60f58d30f9"},
+    {"id": "s15", "works_on": ["s6", "given:g4"], "produces": "in triangles ECF, CDF, right-angled at C and D with angle F common, angle FCD = angle FEC", "answers": "q5520a52b9f"},
+    {"id": "s16", "works_on": ["s14", "s15"], "produces": "angle FCH = angle FCD: FC bisects the exterior angle HCB"},
+    {"id": "s17", "works_on": ["s13", "s16"], "produces": "F, the meeting point of the bisectors of the exterior angles at B and C, is the centre of the circle touching BC and AB, AC produced", "answers": "q83cb3c194c"}
+  ],
+  "answer": ["s10", "s17"]
+}

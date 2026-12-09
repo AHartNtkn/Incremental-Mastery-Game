@@ -1,0 +1,52 @@
+{
+  "problem": "q41a25ef286",
+  "solution": "saaef1b82",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "X, Z the given points: a circle through X, Z touching the given circle at Y",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "S any other point on the given circle; XS, ZS joined, XS meeting the constructed circle at O; OZ joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle OSZ with SO produced to X: angle XOZ greater than angle OSZ, that is angle XSZ",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles XOZ, XYZ in the same segment of the constructed circle: angle XOZ equal to angle XYZ",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle XYZ greater than angle XSZ: Y the point at which XZ subtends the greatest angle"
+    }
+  ],
+  "answer": [
+    "s1",
+    "s5"
+  ]
+}

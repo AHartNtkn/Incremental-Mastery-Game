@@ -1,0 +1,42 @@
+{
+  "problem": "q33d2c8b2c3",
+  "solution": "s74729be8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the first parallelogram, on base AB, cut by its diameter: triangle ABC half of it",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the second parallelogram, on base DE, cut by its diameter: triangle DEF half of it",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "halves of equal things are equal: triangles ABC and DEF equal, on the bases AB and DE and between the same parallels"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "equal triangles between the same parallels: AB equal to DE",
+      "answers": "q116f0cfbaf"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

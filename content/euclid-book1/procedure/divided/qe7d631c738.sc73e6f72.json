@@ -1,0 +1,216 @@
+{
+  "problem": "qe7d631c738",
+  "solution": "sc73e6f72",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "I the centre of the inscribed circle of ABC; the perpendiculars from I on BC, CA, AB each equal to the in-radius r",
+      "answers": "qe8cf0eef32"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "I within the triangle: ABC equal to the triangles BIC, CIA, AIB together"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle BIC, the perpendicular from I on BC equal to r: BIC half the rectangle r, BC",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle CIA, the perpendicular from I on CA equal to r: CIA half the rectangle r, CA",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle AIB, the perpendicular from I on AB equal to r: AIB half the rectangle r, AB",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "ABC equal to half the rectangle under r and BC, CA, AB together, that is the rectangle under r and s, s half the perimeter"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "E1 the centre of the escribed circle touching BC and AB, AC produced; the perpendiculars from E1 on BC and on AB, AC produced each equal to its radius r1",
+      "answers": "q83cb3c194c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s7"
+      ],
+      "produces": "ABC equal to the triangles AE1B and AE1C together less the triangle BE1C"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "triangle AE1B, the perpendicular from E1 on AB (produced) equal to r1: AE1B half the rectangle r1, AB",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "triangle AE1C, the perpendicular from E1 on AC (produced) equal to r1: AE1C half the rectangle r1, AC",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "triangle BE1C, the perpendicular from E1 on BC equal to r1: BE1C half the rectangle r1, BC",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "ABC equal to half the rectangle under r1 and the excess of AB, AC together over BC, that is the rectangle under r1 and s less BC"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "E2 the centre of the escribed circle touching CA and BC, BA produced; the perpendiculars from E2 on CA and on BC, BA produced each equal to its radius r2",
+      "answers": "q83cb3c194c"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1",
+        "s13"
+      ],
+      "produces": "ABC equal to the triangles BE2C and BE2A together less the triangle CE2A"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "triangle BE2C, the perpendicular from E2 on BC (produced) equal to r2: BE2C half the rectangle r2, BC",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "triangle BE2A, the perpendicular from E2 on BA (produced) equal to r2: BE2A half the rectangle r2, BA",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "triangle CE2A, the perpendicular from E2 on CA equal to r2: CE2A half the rectangle r2, CA",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "produces": "ABC equal to half the rectangle under r2 and the excess of BC, BA together over CA, that is the rectangle under r2 and s less CA"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "E3 the centre of the escribed circle touching AB and CA, CB produced; the perpendiculars from E3 on AB and on CA, CB produced each equal to its radius r3",
+      "answers": "q83cb3c194c"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "given:g1",
+        "s19"
+      ],
+      "produces": "ABC equal to the triangles CE3A and CE3B together less the triangle AE3B"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19"
+      ],
+      "produces": "triangle CE3A, the perpendicular from E3 on CA (produced) equal to r3: CE3A half the rectangle r3, CA",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s19"
+      ],
+      "produces": "triangle CE3B, the perpendicular from E3 on CB (produced) equal to r3: CE3B half the rectangle r3, CB",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s19"
+      ],
+      "produces": "triangle AE3B, the perpendicular from E3 on AB equal to r3: AE3B half the rectangle r3, AB",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "produces": "ABC equal to half the rectangle under r3 and the excess of CA, CB together over AB, that is the rectangle under r3 and s less AB"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s12",
+    "s18",
+    "s24"
+  ]
+}

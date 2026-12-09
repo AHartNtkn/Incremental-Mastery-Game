@@ -1,0 +1,107 @@
+{
+  "problem": "qc532075118",
+  "solution": "sb12f5b25",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E the centre of the circle ABCD, AD the diameter through F",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "BE, CE, GE joined, FB, FC, FG being lines from F to the circumference, B nearer A than C and C nearer than G"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle BEF: BE and EF together greater than BF",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "BE equal to AE, so AE and EF together, that is AF, greater than BF: FA the greatest"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles BEF and CEF: BE equal to CE, EF common, angle BEF greater than angle CEF; so FB greater than FC",
+      "answers": "qcfdcd12abc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles CEF and GEF: CE equal to GE, EF common, angle CEF greater than angle GEF; so FC greater than FG",
+      "answers": "qcfdcd12abc"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in triangle GEF: GF and FE together greater than EG",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "EG equal to ED, so GF and FE together greater than ED; FE taken away from both, GF greater than FD: FD the least"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "at E in the straight line FE, angle FEH made equal to angle FEG on the other side of FD; FH joined",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "triangles GEF and HEF: EG equal to EH, EF common, angle GEF equal to angle HEF; so FG equal to FH",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "supposing another line FK equal to FG: FK equal to FH, a line nearer to FA equal to one more remote, against what was shown; so FG and FH are the only two equal lines, one on each side of FD"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5",
+    "s6",
+    "s8",
+    "s10",
+    "s11"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "problem": "qcba8fd0e18",
+  "solution": "s105b0d5a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the polar of P, the locus of the meeting points of the tangents at the ends of chords through P: the straight line at right angles to OP through B, the point of OP with the rectangle OP, OB equal to the square on the radius; Q in it, so QB at right angles to OP",
+      "answers": "qf6892be87d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "OQ joined; PR perpendicular from P to OQ, R in OQ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle OPQ with PR perpendicular to OQ and QB perpendicular to OP: the rectangle OQ, OR equal to the rectangle OP, OB",
+      "answers": "q4007637422"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "the rectangle OQ, OR equal to the square on the radius: R the point of OQ for Q as B is for P"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "PR at right angles to OQ through R: PR is the polar of Q, the locus of the meeting points of the tangents at the ends of chords through Q; so the polar of Q passes through P",
+      "answers": "qf6892be87d"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

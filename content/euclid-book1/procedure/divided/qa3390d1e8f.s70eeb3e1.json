@@ -1,0 +1,35 @@
+{
+  "problem": "qa3390d1e8f",
+  "solution": "s70eeb3e1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the given length bisected: its half",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "an isosceles triangle on the given line as base with each of its equal sides equal to that half",
+      "answers": "q0cb97a488e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the two equal sides, each half the given length, together equal the given length"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3"
+  ]
+}

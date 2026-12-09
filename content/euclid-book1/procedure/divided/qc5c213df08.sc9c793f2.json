@@ -1,0 +1,41 @@
+{
+  "problem": "qc5c213df08",
+  "solution": "sc9c793f2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F, any point within the figure ABCDE, joined to each corner: the figure divided into as many triangles as it has sides"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the three angles of each triangle together = two right angles, applied to each triangle; so all the angles of all the triangles = twice as many right angles as the figure has sides",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the angles at F together = four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "all the angles of the triangles = the interior angles of the figure + the angles at F; so the interior angles + four right angles = twice as many right angles as the figure has sides"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

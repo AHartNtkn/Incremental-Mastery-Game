@@ -1,0 +1,39 @@
+{
+  "problem": "qc5c213df08",
+  "solution": "s0bbbe765",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "straight lines drawn from one angular point to each angular point not next to it: the figure of n sides divided into n - 2 triangles"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the three angles of each of the n - 2 triangles together equal to two right angles (applied to each triangle)",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the angles of the triangles together make up the interior angles of the figure: the interior angles together equal to 2n - 4 right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the interior angles together with four right angles equal to 2n right angles, twice as many right angles as the figure has sides"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "problem": "qc7e9b62efe",
+  "solution": "s4576cf14",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "CP drawn through C parallel to BD, meeting DE at P",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "BD parallel to CP, BC meeting them: alternate angles MBD and MCP equal",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "DP and BC cutting at M: angle DMB equal to angle PMC",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles DMB and PMC with angle MBD equal to angle MCP, angle DMB equal to angle PMC and BM equal to MC: CP equal to BD",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "AD equal to AE: angle AED equal to angle ADE",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CP parallel to AD, DE meeting them: angle CPE equal to angle ADE",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "in triangle CEP, angle CEP (the angle AED) equal to angle CPE: CE equal to CP",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "CE equal to BD"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

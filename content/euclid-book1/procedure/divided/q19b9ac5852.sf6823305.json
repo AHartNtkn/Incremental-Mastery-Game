@@ -1,0 +1,72 @@
+{
+  "problem": "q19b9ac5852",
+  "solution": "sf6823305",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [],
+      "produces": "a straight line PS"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "PY drawn from P at right angles to PS: angle SPY = 90 degrees",
+      "answers": "q1f798e39c9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PX bisecting angle SPY: angle YPX = angle XPS = 45 degrees",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "PR bisecting angle SPX: angle XPR = 22.5 degrees",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "YP produced beyond P, and PQ cut off on it equal to PR",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "QR joined: triangle PQR with PQ = PR, vertex P"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle YPR = angle YPX + angle XPR = 45 + 22.5 = 67.5 degrees"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "Q lies on YP produced, so angle YPR is the exterior vertical angle of the isosceles triangle PQR, and it is 67.5 degrees"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

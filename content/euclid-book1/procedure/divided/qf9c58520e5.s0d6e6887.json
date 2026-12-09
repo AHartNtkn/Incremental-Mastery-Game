@@ -1,0 +1,141 @@
+{
+  "problem": "qf9c58520e5",
+  "solution": "s0d6e6887",
+  "steps": [
+    {
+      "id": "c1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles ODB and OFB right, opposite angles of the quadrilateral BDOF together two right angles: a circle passes through B, D, O, F",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "c2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles OFA and OEA right, opposite angles of the quadrilateral AFOE together two right angles: a circle passes through A, F, O, E",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "c3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles OEC and ODC right, opposite angles of the quadrilateral CEOD together two right angles: a circle passes through C, E, O, D",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "p1",
+      "works_on": [
+        "c1"
+      ],
+      "produces": "from A, AOD and AFB cutting the circle BDOF: the rectangle AO, AD equals the rectangle AF, AB",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "p2",
+      "works_on": [
+        "c2"
+      ],
+      "produces": "from B, BOE and BFA cutting the circle AFOE: the rectangle BO, BE equals the rectangle BF, BA",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "q1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB divided at F: the rectangles AB, AF and AB, BF together equal the square on AB",
+      "answers": "q3c11c95768"
+    },
+    {
+      "id": "o1",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "p1",
+        "p2",
+        "q1"
+      ],
+      "produces": "the squares on the radii of the circles with centres A and B together equal the square on AB: those circles cut orthogonally"
+    },
+    {
+      "id": "p3",
+      "works_on": [
+        "c3"
+      ],
+      "produces": "from B, BOE and BDC cutting the circle CEOD: the rectangle BO, BE equals the rectangle BD, BC",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "p4",
+      "works_on": [
+        "c1"
+      ],
+      "produces": "from C, COF and CDB cutting the circle BDOF: the rectangle CO, CF equals the rectangle CD, CB",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "q2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC divided at D: the rectangles BC, BD and BC, CD together equal the square on BC",
+      "answers": "q3c11c95768"
+    },
+    {
+      "id": "o2",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "given:g4",
+        "p3",
+        "p4",
+        "q2"
+      ],
+      "produces": "the squares on the radii of the circles with centres B and C together equal the square on BC: those circles cut orthogonally"
+    },
+    {
+      "id": "p5",
+      "works_on": [
+        "c2"
+      ],
+      "produces": "from C, COF and CEA cutting the circle AFOE: the rectangle CO, CF equals the rectangle CE, CA",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "p6",
+      "works_on": [
+        "c3"
+      ],
+      "produces": "from A, AOD and AEC cutting the circle CEOD: the rectangle AO, AD equals the rectangle AE, AC",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "q3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CA divided at E: the rectangles CA, CE and CA, AE together equal the square on CA",
+      "answers": "q3c11c95768"
+    },
+    {
+      "id": "o3",
+      "works_on": [
+        "given:g4",
+        "given:g2",
+        "p5",
+        "p6",
+        "q3"
+      ],
+      "produces": "the squares on the radii of the circles with centres C and A together equal the square on CA: those circles cut orthogonally"
+    }
+  ],
+  "answer": [
+    "o1",
+    "o2",
+    "o3"
+  ]
+}

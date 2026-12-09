@@ -1,0 +1,141 @@
+{
+  "problem": "qb3f0c1da69",
+  "solution": "s6e3f821c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "CA and CB the tangents touching at A and B, AB the chord of contact; PD drawn from P perpendicular to CB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "PE drawn from P perpendicular to CA",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "PF drawn from P perpendicular to AB; DF and EF joined",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angles PDB and PFB right, opposite angles of the quadrilateral PDBF together two right angles: a circle passes through P, D, B, F",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angles PEA and PFA right, opposite angles of the quadrilateral PEAF together two right angles: a circle passes through P, E, A, F",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "CB touching the circle at B, BP drawn from the point of contact: angle DBP equal to angle BAP in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in the circle PDBF, angles DBP and DFP in the same segment: equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in the circle PEAF, angles FAP and FEP in the same segment: equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "angle DFP equal to angle FEP"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "CA touching the circle at A, AP drawn from the point of contact: angle EAP equal to angle ABP in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in the circle PDBF, angles FBP and FDP in the same segment: equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in the circle PEAF, angles EAP and EFP in the same segment: equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "produces": "angle PDF equal to angle EFP"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s9",
+        "s13"
+      ],
+      "produces": "triangles PDF and FEP with two angles of the one equal to two of the other: angle DPF equal to angle FPE, the triangles equiangular",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "the rectangles contained by the non-corresponding sides about the equal angles DPF and FPE are equal: the rectangle PD, PE equals the square on PF",
+      "answers": "q0945afda66"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

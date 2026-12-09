@@ -1,0 +1,35 @@
+{
+  "problem": "q91d83a82d0",
+  "solution": "sa4ab59aa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "ABC the angle, BD its bisector, O the point in BD, OX parallel to AB meeting BC at X: AB and OX parallel, BO cutting them: angle BOX equal to the alternate angle ABO",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle ABO equal to angle OBX (BD bisects ABC): angle BOX equal to angle OBX"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle BOX with angles OBX and BOX equal: BX equal to OX, the triangle isosceles",
+      "answers": "q2077d69be2"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

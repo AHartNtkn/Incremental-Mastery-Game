@@ -1,0 +1,26 @@
+{
+  "problem": "qa1cda06573",
+  "solution": "sbf9e1929",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "AB the given line; AC any other straight line through A"},
+    {"id": "s2", "works_on": ["s1"], "produces": "D any point in AC; DE cut off from DC equal to AD", "answers": "q3bb437485e"},
+    {"id": "s3", "works_on": ["s2"], "produces": "EF cut off from EC equal to AD, so AF holds the given number (three) of equal parts", "answers": "q3bb437485e"},
+    {"id": "s4", "works_on": ["s3", "given:g1"], "produces": "BF joined"},
+    {"id": "s5", "works_on": ["s2", "s4"], "produces": "EG through E parallel to BF, meeting AB at G", "answers": "qb54cd93a38"},
+    {"id": "s6", "works_on": ["s2", "s4"], "produces": "DH through D parallel to BF, meeting AB at H", "answers": "qb54cd93a38"},
+    {"id": "s7", "works_on": ["s2", "s4"], "produces": "EK through E parallel to AB, meeting BF at K", "answers": "qb54cd93a38"},
+    {"id": "s8", "works_on": ["s5", "s7"], "produces": "GBKE a parallelogram, so GB = EK", "answers": "q0b302a528b"},
+    {"id": "s9", "works_on": ["s7", "s1"], "produces": "angle KEF = angle HAD, EK being parallel to AB and AC cutting them", "answers": "q0f802d47b2"},
+    {"id": "s10", "works_on": ["s6", "s3"], "produces": "angle HDA = angle KFE, HD being parallel to BF and AC cutting them", "answers": "q0f802d47b2"},
+    {"id": "s11", "works_on": ["s9", "s10", "s3"], "produces": "in triangles HAD, KEF, with angle HAD = angle KEF, angle HDA = angle KFE and AD = EF between them, AH = EK", "answers": "qd2ddb239e0"},
+    {"id": "s12", "works_on": ["s8", "s11"], "produces": "AH = GB"},
+    {"id": "s13", "works_on": ["s5", "s6"], "produces": "EG parallel to DH, both being parallel to BF", "answers": "q5b1bd4e867"},
+    {"id": "s14", "works_on": ["s6", "s5"], "produces": "DL through D parallel to AB, meeting EG at L", "answers": "qb54cd93a38"},
+    {"id": "s15", "works_on": ["s13", "s14"], "produces": "HGLD a parallelogram, so HG = DL", "answers": "q0b302a528b"},
+    {"id": "s16", "works_on": ["s14", "s1"], "produces": "angle LDE = angle HAD, DL being parallel to AB and AC cutting them", "answers": "q0f802d47b2"},
+    {"id": "s17", "works_on": ["s13", "s2"], "produces": "angle LED = angle HDA, EG being parallel to DH and AC cutting them", "answers": "q0f802d47b2"},
+    {"id": "s18", "works_on": ["s16", "s17", "s2"], "produces": "in triangles LDE, HAD, with angle LDE = angle HAD, angle LED = angle HDA and DE = AD between them, DL = AH", "answers": "qd2ddb239e0"},
+    {"id": "s19", "works_on": ["s15", "s18", "s12"], "produces": "HG = DL = AH = GB: AB divided into three equal parts at H and G"}
+  ],
+  "answer": ["s19"]
+}

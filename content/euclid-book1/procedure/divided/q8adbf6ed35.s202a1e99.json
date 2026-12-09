@@ -1,0 +1,61 @@
+{
+  "problem": "q8adbf6ed35",
+  "solution": "s202a1e99",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PE touching the circle PAD at P",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "the circles touching at P: PE touches the circle PBC at P also"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "PE touching the circle PBC and PB a chord from P: angle EPB equal to angle PCB in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "PE touching the circle PAD and PA a chord from P: angle EPA equal to angle PDA in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "triangle PCD with DC produced to B: the exterior angle PCB equal to angles CPD and PDC together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle APB, the excess of EPB over EPA, equal to the excess of PCB over PDA, that is to angle CPD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

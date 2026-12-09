@@ -1,0 +1,104 @@
+{
+  "problem": "q1d1ffb77e9",
+  "solution": "s1d55349e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CE drawn from C perpendicular to AB, or AB produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "whether CE coincides with CD",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "right-angled triangle ADC: square on AC equal to squares on CD and DA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "right-angled triangle BDC: square on CB equal to squares on CD and DB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s3",
+        "s4"
+      ],
+      "produces": "squares on AC and CB together equal twice the squares on CD and DB, DA being equal to DB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "angles ADC and BDC together equal two right angles and are not right, so one of them is obtuse; the letters chosen so that it is ADC",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "obtuse-angled triangle ADC with CE perpendicular to AD produced: square on AC equal to squares on AD and DC with twice the rectangle AD, DE",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "triangle BDC with the acute angle BDC: square on BC with twice the rectangle BD, DE equal to squares on BD and DC",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "adding: squares on AC and CB with twice the rectangle BD, DE equal to twice the square on CD with the squares on AD and DB and twice the rectangle AD, DE"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s9"
+      ],
+      "produces": "rectangle BD, DE equal to rectangle AD, DE (AD equal to BD): squares on AC and CB equal to twice the squares on CD and DB"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s10"
+  ]
+}

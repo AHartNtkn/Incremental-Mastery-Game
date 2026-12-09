@@ -1,0 +1,155 @@
+{
+  "problem": "q97aecc7616",
+  "solution": "scd874d37",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P, the centre of the greater circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Q, the centre of the less circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "from a radius of the greater circle a part cut off equal to a radius of the less: the remainder equals the difference of the radii",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the circle IGH with centre P and radius equal to the difference of the radii"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "QH drawn from Q touching the circle IGH at H",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s5"
+      ],
+      "produces": "PH joined and produced to meet the greater circle at E"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s6"
+      ],
+      "produces": "QF through Q parallel to PE, F on the less circle on the same side of PQ as E",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "EF joined"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "HE = PE - PH = radius of the greater less the difference of the radii = radius of the less = QF"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "HE and QF equal and parallel, so EF and HQ equal and parallel: HEFQ a parallelogram",
+      "answers": "q8bb397a0df"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "angle PHQ a right angle, PH being drawn from the centre to the point of contact of QH",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s10",
+        "s11"
+      ],
+      "produces": "angle PEF = angle PHQ, PE cutting the parallels EF and HQ, so angle PEF is a right angle",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s6",
+        "s12"
+      ],
+      "produces": "EF touches the greater circle at E",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s6",
+        "s11"
+      ],
+      "produces": "angle EHQ a right angle, being with the right angle PHQ on the straight line PHE together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s10",
+        "s14"
+      ],
+      "produces": "angle EFQ = angle EHQ, opposite angles of the parallelogram HEFQ, so angle EFQ is a right angle",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s7",
+        "s15"
+      ],
+      "produces": "EF touches the less circle at F",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s13",
+    "s16"
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "problem": "q647e389eb9",
+  "solution": "s30256155",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "P any point of the arc of the given segment; PA, PB joined: angle APB, the angle in the given segment"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle APB bisected: an angle equal to half the angle in the given segment",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "on AB, on the side of the given segment, a segment of a circle containing an angle equal to half the angle in the given segment",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3"
+      ],
+      "produces": "the circle with centre A and radius equal to the given line, cutting the arc of the described segment at D"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "AD joined, cutting the arc of the given segment at C"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "CB, DB joined; angles ACB, APB in the same segment: angle ACB equal to the angle in the given segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "triangle CDB with DC produced to A: angle ACB equal to angles CDB, CBD together; angle CDB, that is ADB, in the described segment, half of angle ACB: angle CBD equal to angle CDB",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "triangle CDB with angle CBD equal to angle CDB: CB equal to CD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "AC with CB equal to AC with CD, that is AD: AC, CB together equal to the given line"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle ACB: AC, CB together greater than AB, so the given line must exceed AB",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the arc of the given segment bisected at E",
+      "answers": "q50034a5106"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "arcs AE, EB equal: AE equal to EB",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3",
+        "s11"
+      ],
+      "produces": "AE produced to meet the arc of the described segment at F; EB, FB joined"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1",
+        "s11",
+        "s13"
+      ],
+      "produces": "angles AEB, APB in the same segment: angle AEB equal to the angle in the given segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s3",
+        "s13",
+        "s14"
+      ],
+      "produces": "triangle EFB with FE produced to A: angle AEB equal to angles EFB, EBF together; angle EFB, that is AFB, in the described segment, half of angle AEB: angle EBF equal to angle EFB",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15"
+      ],
+      "produces": "triangle EFB with angle EBF equal to angle EFB: EB equal to EF",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s12",
+        "s16"
+      ],
+      "produces": "EA, EB, EF all equal, A, B, F on the circle of which the described segment is a part: E the centre of that circle",
+      "answers": "qebce66f8e0"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s13",
+        "s17"
+      ],
+      "produces": "AF, through the centre E, a diameter of that circle: AF, equal to twice AE, the greatest straight line from A to its circumference",
+      "answers": "qc92c6954c4"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s4",
+        "s18"
+      ],
+      "produces": "AD, equal to the given line, not greater than AF: the given line must not exceed twice AE"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s9",
+    "s10",
+    "s19"
+  ]
+}

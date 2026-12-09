@@ -1,0 +1,20 @@
+{
+  "problem": "q7c06ae0afc",
+  "solution": "s04a3f593",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g2"], "produces": "half the given acute angle", "answers": "q1b4feb2b96"},
+    {"id": "s2", "works_on": ["given:g2"], "produces": "a straight line at right angles to one arm of the given angle at its vertex: the angle it makes with the other arm, the complement of the given angle", "answers": "qf1d9fb3b5f"},
+    {"id": "s3", "works_on": ["s2"], "produces": "half the complement", "answers": "q1b4feb2b96"},
+    {"id": "s4", "works_on": ["given:g1", "s1"], "produces": "AB the given perimeter; at A the angle BAC equal to half the given angle", "answers": "qde226eb266"},
+    {"id": "s5", "works_on": ["given:g1", "s3", "s4"], "produces": "at B the angle ABC equal to half the complement; AC and BC meeting at C", "answers": "qde226eb266"},
+    {"id": "s6", "works_on": ["s5"], "produces": "CD from C to AB with the angle ACD equal to the angle CAD", "answers": "qde226eb266"},
+    {"id": "s7", "works_on": ["s5"], "produces": "CE from C to AB with the angle BCE equal to the angle CBE", "answers": "qde226eb266"},
+    {"id": "s8", "works_on": ["s4", "s6"], "produces": "triangle ACD with AD produced: the exterior angle CDE equals the angles DAC and ACD together, twice half the given angle, so the given angle", "answers": "qeee1e1bdd8"},
+    {"id": "s9", "works_on": ["s5", "s7"], "produces": "triangle BCE with BE produced: the exterior angle CED equals the angles CBE and BCE together, twice half the complement, so the complement", "answers": "qeee1e1bdd8"},
+    {"id": "s10", "works_on": ["s8", "s9"], "produces": "the angles of CDE together two right angles, CDE and CED together one right angle: the angle DCE a right angle", "answers": "qeee1e1bdd8"},
+    {"id": "s11", "works_on": ["s6"], "produces": "triangle ACD with angle ACD equal to angle CAD: CD equal to AD", "answers": "q2077d69be2"},
+    {"id": "s12", "works_on": ["s7"], "produces": "triangle BCE with angle BCE equal to angle CBE: CE equal to EB", "answers": "q2077d69be2"},
+    {"id": "s13", "works_on": ["s11", "s12"], "produces": "CD, DE, EC together equal AD, DE, EB together, that is AB, the given perimeter: CDE is the required triangle"}
+  ],
+  "answer": ["s8", "s10", "s13"]
+}

@@ -1,0 +1,62 @@
+{
+  "problem": "qa045ff321f",
+  "solution": "sb10534e2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PF drawn from P perpendicular to AB, F in AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "PF produced beyond F to E, FE equal to PF",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "EQ joined, cutting AB at G, E and Q being on opposite sides of AB; PG joined: PG and QG, from P and Q, meeting in AB at G"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "in the triangles PFG and EFG, PF equal to FE, FG common, and the angles PFG and EFG both right: angle PGF equal to angle EGF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "EQ and AB cutting at G: angle EGF equal to the vertically opposite angle QGB",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle PGF equal to angle QGB: PG and QG make equal angles with AB"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

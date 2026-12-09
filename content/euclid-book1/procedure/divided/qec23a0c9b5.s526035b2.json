@@ -1,0 +1,50 @@
+{
+  "problem": "qec23a0c9b5",
+  "solution": "s526035b2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD divided at B: the squares on AD and DB together equal twice the rectangle AD, DB with the square on AB",
+      "answers": "q76023b6360"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB bisected at C: the square on AB equals four times the square on AC",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "with CB equal to AC: the squares on AD and DB equal twice the rectangle AD, DB with twice the square on CB and twice the square on AC, that is twice the rectangle AD, DB and the square on CB together, with twice the square on AC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB bisected at C and produced to D: the rectangle AD, DB with the square on CB equals the square on CD",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the squares on AD and DB together equal twice the square on CD with twice the square on AC: double the squares on AC and CD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

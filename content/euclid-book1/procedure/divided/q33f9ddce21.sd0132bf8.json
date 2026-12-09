@@ -1,0 +1,39 @@
+{
+  "problem": "q33f9ddce21",
+  "solution": "sd0132bf8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "abc, a'b'c', a''b''c'' the three triangles, their corresponding sides meeting at the collinear points A, B, C, with ab, a'b', a''b'' through C: in the triangles aa'a'' and bb'b'' the lines ab, a'b', a''b'' joining corresponding vertices are concurrent at C"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the points where the corresponding sides aa' and bb', a'a'' and b'b'', aa'' and bb'' of the triangles aa'a'' and bb'b'' meet are collinear",
+      "answers": "q3c20d85c04"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "aa' and bb' meet at the point of concurrence for abc and a'b'c'; a'a'' and b'b'' at that for a'b'c' and a''b''c''; aa'' and bb'' at that for abc and a''b''c''"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the three points of concurrence are collinear"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

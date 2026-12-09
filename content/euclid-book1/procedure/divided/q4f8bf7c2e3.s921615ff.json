@@ -1,0 +1,20 @@
+{
+  "problem": "q4f8bf7c2e3",
+  "solution": "s921615ff",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "answers": "q56f9d57619", "produces": "E, the middle point of the base AB of the isosceles triangle ABC (AC equal to BC)"},
+    {"id": "s2", "works_on": ["given:g1", "s1"], "produces": "the straight line CE joining the vertex C to E"},
+    {"id": "s3", "works_on": ["given:g1", "s1", "s2"], "answers": "q97e33f9efa", "produces": "CE perpendicular to AB: angles CEA and CEB right"},
+    {"id": "s4", "works_on": ["s2", "s3"], "answers": "q15a305bc26", "produces": "in triangle AEC right-angled at E: the square on AC equal to the squares on AE and CE"},
+    {"id": "s5", "works_on": ["given:g1", "given:g2", "s1"], "decides": ["s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13"], "produces": "which case holds: D in AB, or D in AB produced"},
+    {"id": "s6", "works_on": ["s5", "s1", "given:g2"], "answers": "qa4fdaff14f", "produces": "D in AB: the rectangle AD, DB together with the square on DE equal to the square on AE"},
+    {"id": "s7", "works_on": ["s6"], "produces": "the rectangle AD, DB equal to the square on AE less the square on DE"},
+    {"id": "s8", "works_on": ["s2", "s3", "given:g2"], "answers": "q15a305bc26", "produces": "in triangle DEC right-angled at E: the square on CD equal to the squares on DE and CE"},
+    {"id": "s9", "works_on": ["s7", "s4", "s8"], "produces": "the rectangle AD, DB equal to the square on AC less the square on CD (the square on CE taken from both)"},
+    {"id": "s10", "works_on": ["s5", "s1", "given:g2"], "answers": "q49d9d2f47e", "produces": "D in AB produced: the rectangle AD, DB together with the square on AE equal to the square on DE"},
+    {"id": "s11", "works_on": ["s10"], "produces": "the rectangle AD, DB equal to the square on DE less the square on AE"},
+    {"id": "s12", "works_on": ["s2", "s3", "given:g2"], "answers": "q15a305bc26", "produces": "in triangle DEC right-angled at E: the square on CD equal to the squares on DE and CE"},
+    {"id": "s13", "works_on": ["s11", "s4", "s12"], "produces": "the rectangle AD, DB equal to the square on CD less the square on AC (the square on CE taken from both)"}
+  ],
+  "answer": ["s9", "s13"]
+}

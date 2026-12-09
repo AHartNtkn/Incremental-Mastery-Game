@@ -1,0 +1,64 @@
+{
+  "problem": "q60c8ec66e7",
+  "solution": "sb7e6de34",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "EA, EB, EC, ED meeting at E with angle CEA equal to angle BED and angle CEB equal to angle AED: angles CEA and CEB together equal to angles BED and AED together"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the four angles CEA, CEB, BED, AED about E together equal four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angles CEA and CEB together equal two right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "AE and EB in one straight line",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles CEA and AED together equal to angles BED and CEB together"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "angles CEA and AED together equal two right angles"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "CE and ED in one straight line",
+      "answers": "qc24d8b26f6"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s7"
+  ]
+}

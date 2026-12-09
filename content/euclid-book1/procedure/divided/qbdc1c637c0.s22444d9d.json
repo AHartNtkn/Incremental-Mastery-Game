@@ -1,0 +1,91 @@
+{
+  "problem": "qbdc1c637c0",
+  "solution": "s22444d9d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "PQ the diameter through A and B, with O the middle point of AB (OA = OB)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "DE^2 = DA^2 + AE^2 + 2 rect DA, AE (DE divided at A)",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "DE^2 + DB^2 + EB^2 = (DA^2 + DB^2) + (EA^2 + EB^2) + 2 rect DA, AE (DB^2 + EB^2 added to both sides)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "in triangle DAB with DO to the middle point O of AB: DA^2 + DB^2 = 2 DO^2 + 2 AO^2",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "in triangle EAB with EO to the middle point O of AB: EA^2 + EB^2 = 2 EO^2 + 2 AO^2",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s2"
+      ],
+      "produces": "chords DE and PQ cutting at A: rect DA, AE = rect PA, AQ",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "DO = EO = the radius, and AO, PA, AQ are fixed, so 2DO^2 + 2AO^2, 2EO^2 + 2AO^2 and rect PA, AQ are the same for every chord DAE"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "DE^2 + DB^2 + EB^2 = 2DO^2 + 2EO^2 + 4AO^2 + 2 rect PA, AQ, constant"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

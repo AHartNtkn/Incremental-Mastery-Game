@@ -1,0 +1,227 @@
+{
+  "problem": "q6d3383e337",
+  "solution": "s9f11497b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the diagonal BD"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "G, the centre of the circle inscribed in triangle BDC",
+      "answers": "qe8cf0eef32"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "through G, the straight line EGN parallel to BC (and so to AD), meeting AB at E and DC at N",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "through G, the straight line FGM parallel to AB (and so to DC), meeting AD at F and BC at M",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "H where BD cuts EG, K where BD cuts FG"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "GL drawn from G perpendicular to BD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "GM at right angles to BC, FM being parallel to AB",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "GN at right angles to DC, EN being parallel to AD",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "GL, GM, GN the perpendiculars from the centre of the inscribed circle on BD, BC, DC, each a radius of it: GL = GM = GN"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s4"
+      ],
+      "produces": "EB = GM, opposite sides of the parallelogram EBMG",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s4"
+      ],
+      "produces": "FD = GN, opposite sides of the parallelogram FGND",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "EB = GL = FD"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angle HEB a right angle, EG being parallel to AD",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "angle KFD a right angle, FG being parallel to AB",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "angle LHG = angle EHB, vertical angles at H",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle LKG = angle FKD, vertical angles at K",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s6",
+        "s12",
+        "s13",
+        "s15"
+      ],
+      "produces": "in triangles GLH, BEH: angle GLH = angle BEH (right), angle LHG = angle EHB, LG = EB, so LH = EH",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s6",
+        "s12",
+        "s13",
+        "s17"
+      ],
+      "produces": "triangle GLH equal in area to triangle BEH (LG = EB, LH = EH, the right angles between them equal)",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s6",
+        "s12",
+        "s14",
+        "s16"
+      ],
+      "produces": "in triangles GLK, DFK: angle GLK = angle DFK (right), angle LKG = angle FKD, LG = FD, so LK = FK",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s6",
+        "s12",
+        "s14",
+        "s19"
+      ],
+      "produces": "triangle GLK equal in area to triangle DFK (LG = FD, LK = FK, the right angles between them equal)",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s18",
+        "s20"
+      ],
+      "produces": "triangle HGK = triangle GLH + triangle GLK = triangle EHB + triangle FKD"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangle ABD is half of the rectangle ABCD, the diagonal BD bisecting it",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s5",
+        "s21",
+        "s22"
+      ],
+      "produces": "rectangle AEGF = triangle ABD - triangle EHB - triangle FKD + triangle HGK = triangle ABD = half of ABCD"
+    }
+  ],
+  "answer": [
+    "s12",
+    "s23"
+  ]
+}

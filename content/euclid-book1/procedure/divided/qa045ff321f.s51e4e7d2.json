@@ -1,0 +1,69 @@
+{
+  "problem": "qa045ff321f",
+  "solution": "s51e4e7d2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PD from P perpendicular to AB, meeting it at D",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "PD produced through D to C, DC cut off equal to PD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2",
+        "given:g1"
+      ],
+      "produces": "CQ joined, meeting AB at R"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "PR joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the triangles PDR and CDR: PD equals CD, DR common, the right angles at D equal: the angle PRD equals the angle CRD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "CR and AB cutting at R: the angle CRD equals the vertically opposite angle that RQ makes with AB on the other side of R from D",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "PR and QR, from P and Q meeting AB at R, make equal angles with AB"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

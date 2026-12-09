@@ -1,0 +1,86 @@
+{
+  "problem": "qf5299448aa",
+  "solution": "sa172f9bf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O, the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle QPR inscribed in the circle equiangular to the given triangle: angle Q = angle R = 7 angle P",
+      "answers": "q788cf4b87d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle P + angle Q + angle R = two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "15 angle P = two right angles: angle P = one fifteenth of two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "QO and RO joined: angle QOR = 2 angle P = one fifteenth of four right angles",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "fifteen angles at O each equal to QOR fill the four right angles about O and stand on equal arcs, so arc QR = one fifteenth of the circumference",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "starting from R, straight lines each equal to QR fitted in the circle one after another round the circumference",
+      "answers": "q945ea9505e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "each fitted line cuts off an arc equal to arc QR, so QR and fourteen fitted lines close up at Q: an equilateral fifteen-sided figure inscribed in the circle",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "the inscribed equilateral fifteen-sided figure is also equiangular: a regular quindecagon",
+      "answers": "q05c83d1f92"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

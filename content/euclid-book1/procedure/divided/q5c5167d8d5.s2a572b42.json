@@ -1,0 +1,158 @@
+{
+  "problem": "q5c5167d8d5",
+  "solution": "s2a572b42",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the three circles (centres A, B, C) all cut one another",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the radical axes are the common chords: DE of circles (A) and (C), HK of (B) and (C), FG of (A) and (B)",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DE and HK meet at O within the circles; FO joined and produced, meeting (A) at L and (B) at M"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "chords DE and HK of circle (C) cutting at O: rectangle DO, OE equal to rectangle HO, OK",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "chords DE and FL of circle (A) cutting at O: rectangle DO, OE equal to rectangle FO, OL",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "chords HK and FM of circle (B) cutting at O: rectangle HO, OK equal to rectangle FO, OM",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "rectangle FO, OL equal to rectangle FO, OM, so OL equal to OM: L and M are one point common to (A) and (B), which is G: FG passes through O, and the three radical axes meet at O"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the radical axes of (A) and (B) and of (A) and (C) meet at O"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s8"
+      ],
+      "produces": "OF drawn from O touching circle (A) at F",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s8"
+      ],
+      "produces": "OG drawn from O touching circle (B) at G",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s8"
+      ],
+      "produces": "OH drawn from O touching circle (C) at H",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "O on the radical axis of (A) and (B): tangents OF and OG equal",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s8",
+        "s9",
+        "s11"
+      ],
+      "produces": "O on the radical axis of (A) and (C): tangents OF and OH equal",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "OG equal to OH"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "the tangents from O to (B) and (C) are equal, so O is on the radical axis of (B) and (C): the three radical axes meet at O",
+      "answers": "q212b3bfc43"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s15"
+  ]
+}

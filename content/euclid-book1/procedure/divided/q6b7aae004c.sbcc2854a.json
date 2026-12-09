@@ -1,0 +1,92 @@
+{
+  "problem": "q6b7aae004c",
+  "solution": "sbcc2854a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "XO joined, X the fixed point and O the given centre, and its middle point found: the centre of the semicircle on XO",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the semicircle on XO as diameter"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "a straight line from X equal to the side of the given square",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "the circle with centre X and that radius, cutting the semicircle at P"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "XP and OP joined: XP equals the side of the given square"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "the angle XPO, in the semicircle, is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "given:g2"
+      ],
+      "produces": "the circle with centre O and radius OP, cutting the given straight line at Y and Z"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "XP, at right angles to the radius OP at its end, touches the circle YPZ at P",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the rectangle XY, XZ equals the square on XP",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s5"
+      ],
+      "produces": "the rectangle XY, XZ equals the given square: the circle with centre O cuts the line at Y and Z as required"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

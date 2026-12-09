@@ -1,0 +1,88 @@
+{
+  "problem": "qcca592a9c7",
+  "solution": "s18aee622",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "L, M, N the given circles, P the first circle; BC, CA, AB the radical axes of P with L, M, N; C, where the radical axes of P with L and with M meet, is the radical centre of P, L, M: C lies on the radical axis of L and M",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "Q the second circle; B'C', C'A', A'B' its radical axes with L, M, N; C' is the radical centre of Q, L, M: C' lies on the radical axis of L and M; so CC' is the radical axis of L and M",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "B, where the radical axes of P with L and with N meet, is the radical centre of P, L, N: B lies on the radical axis of L and N",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "B' is the radical centre of Q, L, N: B' lies on the radical axis of L and N; so BB' is the radical axis of L and N",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A, where the radical axes of P with M and with N meet, is the radical centre of P, M, N: A lies on the radical axis of M and N",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "A' is the radical centre of Q, M, N: A' lies on the radical axis of M and N; so AA' is the radical axis of M and N",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s6",
+        "given:g1"
+      ],
+      "produces": "the radical axes of L and M, of L and N, and of M and N meet in the radical centre of L, M, N: AA', BB', CC' meet in that point",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "triangles ABC and A'B'C' with the joins of corresponding vertices concurrent: the intersections of corresponding sides lie on one straight line",
+      "answers": "q3c20d85c04"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8"
+  ]
+}

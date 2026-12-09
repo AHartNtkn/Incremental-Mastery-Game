@@ -1,0 +1,67 @@
+{
+  "problem": "qef379bfeb9",
+  "solution": "s5536f5d3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle about ABCD",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OA and OC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the angle AOC at the centre standing on the arc ABC (taken as the less arc) double of the angle CDA at the circumference on that arc",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the angle COA at the centre standing on the arc ADC (re-entrant where that arc is the greater) double of the angle ABC at the circumference on that arc",
+      "answers": "q514ccee39a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the sum of the angles AOC and COA double of the sum of the angles CDA and ABC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the angles AOC and COA, made at O by OA and OC, together equal four right angles",
+      "answers": "q669d606287"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the angles CDA and ABC together equal two right angles"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "problem": "q94e0599ae3",
+  "solution": "sf50e8efe",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle CBA equal to angle ABD, or not equal",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angles CBA and ABD adjacent and equal: each is a right angle, so they are two right angles"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "BE drawn from B at right angles to CD, on the side of AB; angles CBE and EBD are two right angles",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "angles CBA and ABD together equal the three angles CBE, EBA and ABD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angles CBE and EBD together equal the same three angles CBE, EBA and ABD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "s3"
+      ],
+      "produces": "angles CBA and ABD together equal angles CBE and EBD, that is two right angles"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s6"
+  ]
+}

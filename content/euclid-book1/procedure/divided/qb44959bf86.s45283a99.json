@@ -1,0 +1,44 @@
+{
+  "problem": "qb44959bf86",
+  "solution": "s45283a99",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the straight line AE at right angles to the diameter BA at its end A falls outside the circle except at A, and no straight line from A falls between AE and the circumference without cutting the circle",
+      "answers": "q5404072663"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AE meets the circle at A and does not cut it: AE touches the circle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "if AE met the circle at a second point, the straight line joining A to it would fall within the circle, but AE falls outside: AE touches the circle at A only",
+      "answers": "q0b5f9bc2f0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "any other straight line through A falls between AE and the circumference on one side of AE, so cuts the circle: AE is the only straight line touching the circle at A"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3",
+    "s4"
+  ]
+}

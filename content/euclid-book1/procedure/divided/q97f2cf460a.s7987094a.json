@@ -1,0 +1,69 @@
+{
+  "problem": "q97f2cf460a",
+  "solution": "s7987094a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with the triangle named ABC and the line CD through C meeting AB produced at D: E, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "CE joined: in the isosceles triangle ABC, CE from the vertex to the middle point of the base is perpendicular to AB",
+      "answers": "q97e33f9efa"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "AB bisected at E and produced to D: the rectangle AD, DB with the square on EB equals the square on ED",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in the triangle CEB, right-angled at E: the squares on EB and CE together equal the square on BC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "in the triangle CED, right-angled at E: the squares on ED and CE together equal the square on CD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "adding the square on CE to both: the rectangle AD, DB with the square on BC equals the square on CD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g2"
+      ],
+      "produces": "the rectangle AD, DB being equal to the square on CB: twice the square on BC equals the square on CD"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

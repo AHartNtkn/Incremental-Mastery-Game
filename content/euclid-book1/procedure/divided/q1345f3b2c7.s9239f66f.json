@@ -1,0 +1,13 @@
+{
+  "problem": "q1345f3b2c7",
+  "solution": "s9239f66f",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "the first parallelogram on the base BC, with A a vertex opposite the base: its diagonal cuts off the triangle ABC, half the parallelogram", "answers": "q0b302a528b"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "the second parallelogram on the base BC, with D a vertex opposite the base: its diagonal cuts off the triangle DBC, half the parallelogram", "answers": "q0b302a528b"},
+    {"id": "s3", "works_on": ["given:g1", "s1", "s2"], "produces": "triangle ABC equal to triangle DBC, halves of equal parallelograms"},
+    {"id": "s4", "works_on": ["s3"], "produces": "equal triangles ABC and DBC on the same base BC on the same side of it: AD parallel to BC", "answers": "q4b2497d82f"},
+    {"id": "s5", "works_on": ["s1", "s4"], "produces": "the side of the first parallelogram through A, parallel to BC, and AD, parallel to BC, both pass through A, so they lie in one straight line", "answers": "qef2d0b2278"},
+    {"id": "s6", "works_on": ["s2", "s4"], "produces": "the side of the second parallelogram through D, parallel to BC, and AD, parallel to BC, both pass through D, so they lie in one straight line; so both parallelograms lie between the parallels AD and BC", "answers": "qef2d0b2278"}
+  ],
+  "answer": ["s5", "s6"]
+}

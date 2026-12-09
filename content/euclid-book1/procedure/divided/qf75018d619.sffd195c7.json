@@ -1,0 +1,62 @@
+{
+  "problem": "qf75018d619",
+  "solution": "sffd195c7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BE drawn through B parallel to CA, meeting DA produced at E: EBCA a parallelogram",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CF drawn through C parallel to BD, meeting AD produced at F: DBCF a parallelogram",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "the parallelograms EBCA and DBCF equal, on the same base BC and between the same parallels BC and EF",
+      "answers": "qa4b229490f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the diameter AB bisects the parallelogram EBCA: the triangle ABC half of EBCA",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the diameter DC bisects the parallelogram DBCF: the triangle DBC half of DBCF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the triangles ABC and DBC, halves of equal things, equal"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

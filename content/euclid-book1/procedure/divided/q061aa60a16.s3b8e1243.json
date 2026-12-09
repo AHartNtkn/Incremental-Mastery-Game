@@ -1,0 +1,51 @@
+{
+  "problem": "q061aa60a16",
+  "solution": "s3b8e1243",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "arc AB bisected at E: arc AE equal to arc EB",
+      "answers": "q50034a5106"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "EC joined and produced to meet the circumference again at D"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "AD and DB joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angles ADE and BDE, at the circumference on the equal arcs AE and EB: angle ADE equal to angle BDE",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "C in DE: DC bisects angle ADB, so D is the point required"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

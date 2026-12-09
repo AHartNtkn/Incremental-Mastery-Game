@@ -1,0 +1,67 @@
+{
+  "problem": "q9f524c3667",
+  "solution": "s04e05bc7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "in triangle AEB, right-angled at E: square on AB = square on AE + square on EB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "in triangle AEC, right-angled at E: square on AC = square on AE + square on EC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "square on AB - square on AC = square on EB - square on EC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "square on EB - square on EC = the rectangle (EB + EC), (EB - EC)",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "EB + EC = BC; EB = BD + DE = DC + DE = EC + 2 DE, so EB - EC = 2 DE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "square on EB - square on EC = the rectangle BC, 2 DE = twice the rectangle BC, DE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "square on AB - square on AC = twice the rectangle BC, DE"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

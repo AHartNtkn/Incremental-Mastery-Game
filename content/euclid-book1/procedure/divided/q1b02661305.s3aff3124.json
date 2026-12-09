@@ -1,0 +1,12 @@
+{
+  "problem": "q1b02661305",
+  "solution": "s3aff3124",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2", "given:g3", "given:g4"], "produces": "triangle ABC applied to DEF with BC on EF and its vertex at G on the side of EF away from D: EG equal to AB equal to ED, FG equal to AC equal to FD, angle EGF equal to angle BAC"},
+    {"id": "s2", "works_on": ["s1"], "produces": "the straight line DG"},
+    {"id": "s3", "works_on": ["s1", "s2"], "answers": "qe1d9187530", "produces": "triangle EDG with ED equal to EG: angle EDG equal to angle EGD"},
+    {"id": "s4", "works_on": ["s1", "s2"], "answers": "qe1d9187530", "produces": "triangle FDG with FD equal to FG: angle FDG equal to angle FGD"},
+    {"id": "s5", "works_on": ["s3", "s4", "s1"], "produces": "the whole angle EDF equal to the whole angle EGF, that is to angle BAC"}
+  ],
+  "answer": ["s5"]
+}

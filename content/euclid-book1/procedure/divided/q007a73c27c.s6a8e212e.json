@@ -1,0 +1,13 @@
+{
+  "problem": "q007a73c27c",
+  "solution": "s6a8e212e",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "ABCD the parallelogram: CE through C parallel to the diagonal BD, AD produced to meet it at E", "answers": "qb54cd93a38"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "opposite sides of ABCD equal: AD equal to BC, AB equal to DC", "answers": "q0b302a528b"},
+    {"id": "s3", "works_on": ["given:g1", "s1"], "produces": "BCED a parallelogram (DE along AD parallel to BC, CE parallel to BD): DE equal to BC, CE equal to BD", "answers": "q0b302a528b"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "AD equal to DE: CD joins C to the middle point D of AE"},
+    {"id": "s5", "works_on": ["s1", "s4"], "produces": "triangle ACE with CD to the middle point of the base AE: the squares on AC and CE together equal twice the square on AD with twice the square on DC", "answers": "q1d1ffb77e9"},
+    {"id": "s6", "works_on": ["s2", "s3", "s5"], "produces": "CE equal to BD, AD equal to BC, DC equal to AB: the squares on AC and BD together equal the squares on AD, BC, AB and CD"}
+  ],
+  "answer": ["s6"]
+}

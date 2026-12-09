@@ -1,0 +1,61 @@
+{
+  "problem": "q885ac3f7dd",
+  "solution": "s4cb5d685",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "A the given point in line AB, C the other point; AC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AO drawn from A at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "at C, with CA, angle ACO equal to angle CAO, CO meeting AO at O",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangle OAC, angle OCA equal to angle OAC: OA equal to OC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "circle with centre O and radius OA described: it passes through C"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "AB at right angles to the radius OA at its end A: AB touches the circle at A",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "problem": "qc7052b119a",
+  "solution": "saaf28cf3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AD produced both ways to G and H"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BG through B parallel to CA, meeting AD produced at G",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "FH through F parallel to ED, meeting AD produced at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "GBCA a parallelogram: GA parallel to BC, BG parallel to CA"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "DEFH a parallelogram: DH parallel to EF, FH parallel to ED"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s4",
+        "s5"
+      ],
+      "produces": "parallelograms GBCA and DEFH on equal bases BC and EF between the same parallels BF and GH: GBCA equal to DEFH",
+      "answers": "q76f671d2ab"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the diameter AB bisects GBCA: triangle ABC half of GBCA",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the diameter DF bisects DEFH: triangle DEF half of DEFH",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "halves of equal things are equal: triangle ABC equal to triangle DEF"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

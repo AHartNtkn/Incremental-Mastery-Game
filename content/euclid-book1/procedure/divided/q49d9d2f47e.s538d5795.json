@@ -1,0 +1,23 @@
+{
+  "problem": "q49d9d2f47e",
+  "solution": "s538d5795",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "answers": "q822986e9b0", "produces": "the square CEFD on CD"},
+    {"id": "s2", "works_on": ["s1"], "produces": "the diagonal DE of the square CEFD"},
+    {"id": "s3", "works_on": ["given:g1", "s1", "s2"], "answers": "qb54cd93a38", "produces": "BHG through B parallel to CE or DF, cutting DE at H and EF at G"},
+    {"id": "s4", "works_on": ["s3", "s1"], "answers": "qb54cd93a38", "produces": "KLM through H parallel to AD or EF, cutting CE at L and DF at M"},
+    {"id": "s5", "works_on": ["given:g1", "s4"], "answers": "qb54cd93a38", "produces": "AK through A parallel to CL or DM, meeting KLM produced at K"},
+    {"id": "s6", "works_on": ["given:g1", "s4", "s5"], "answers": "q76f671d2ab", "produces": "rectangle AL equal to rectangle CH (equal bases AC and CB, between the parallels AD and KM)"},
+    {"id": "s7", "works_on": ["s1", "s2", "s3", "s4"], "answers": "qe5555b19b1", "produces": "complement CH equal to complement HF in the square CEFD about its diagonal DE"},
+    {"id": "s8", "works_on": ["s6", "s7"], "produces": "rectangle AL equal to HF"},
+    {"id": "s9", "works_on": ["s8", "s4"], "produces": "CM added to each: the whole AM equal to the gnomon CMG"},
+    {"id": "s10", "works_on": ["s1", "s2", "s3", "s4"], "answers": "qc71459dffa", "produces": "BM, about the diagonal DE of the square CEFD, a square: DM equal to DB"},
+    {"id": "s11", "works_on": ["s10", "s5"], "produces": "AM equal to the rectangle AD, DB"},
+    {"id": "s12", "works_on": ["s9", "s11"], "produces": "the rectangle AD, DB equal to the gnomon CMG"},
+    {"id": "s13", "works_on": ["s1", "s2", "s3", "s4"], "answers": "qc71459dffa", "produces": "LG, about the diagonal DE of the square CEFD, a square on LH"},
+    {"id": "s14", "works_on": ["s3", "s4"], "answers": "q0b302a528b", "produces": "LH equal to CB in the parallelogram CBHL, so LG equal to the square on CB"},
+    {"id": "s15", "works_on": ["s12", "s13", "s14"], "produces": "LG added to each: the rectangle AD, DB together with the square on CB equal to the gnomon CMG together with LG"},
+    {"id": "s16", "works_on": ["s15", "s1"], "produces": "the gnomon CMG and LG make up the square CEFD: the rectangle AD, DB together with the square on CB equal to the square on CD"}
+  ],
+  "answer": ["s16"]
+}

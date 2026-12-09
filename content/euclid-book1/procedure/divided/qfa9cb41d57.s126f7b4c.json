@@ -1,0 +1,35 @@
+{
+  "problem": "qfa9cb41d57",
+  "solution": "s126f7b4c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABD right-angled at D: the square on AB equal to the squares on AD and BD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle CBD right-angled at D: the square on CB equal to the squares on CD and BD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "taking the second from the first, the square on BD cancels: the difference of the squares on AB and CB equals the difference of the squares on AD and CD"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

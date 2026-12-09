@@ -1,0 +1,123 @@
+{
+  "problem": "q35ec17d22e",
+  "solution": "s0ea78adc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, B, C the points where the three given lines meet two by two, so the lines are BC, CA, AB"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "A', the pole of BC with respect to the given circle",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "B', the pole of CA with respect to the given circle",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "C', the pole of AB with respect to the given circle",
+      "answers": "qb17adfca5d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "PQR inscribed in the given circle with QR through A', PR through B', PQ through C'",
+      "answers": "q542cffda79"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g2",
+        "s5"
+      ],
+      "produces": "the tangent to the circle at P",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s5"
+      ],
+      "produces": "the tangent to the circle at Q",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s5"
+      ],
+      "produces": "the tangent to the circle at R",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "PQ a chord through C', AB the polar of C': the tangents at P and Q meet at N on AB",
+      "answers": "qcd01428d48"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6",
+        "s8"
+      ],
+      "produces": "PR a chord through B', CA the polar of B': the tangents at P and R meet at M on CA",
+      "answers": "qcd01428d48"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s5",
+        "s7",
+        "s8"
+      ],
+      "produces": "QR a chord through A', BC the polar of A': the tangents at Q and R meet at L on BC",
+      "answers": "qcd01428d48"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "LMN a triangle with L on BC, M on CA, N on AB, and its sides LM, MN, NL touching the given circle at R, P, Q"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

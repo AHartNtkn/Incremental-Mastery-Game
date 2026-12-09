@@ -1,0 +1,122 @@
+{
+  "problem": "q04cb86e5e5",
+  "solution": "s65042b46",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the isosceles triangle with BA equal to BC, BE the line from the vertex B to the base AC; BE either perpendicular to AC or not",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE perpendicular to AC: AE equal to EC",
+      "answers": "q5c4a09d89a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "rectangle AE, EC equal to the square on AE"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angle AEB right: squares on AE, EB together equal to the square on AB",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "rectangle AE, EC together with the square on EB equal to the square on AB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE not perpendicular to AC: BD perpendicular from B to AC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g1"
+      ],
+      "produces": "AD equal to DC: AC bisected at D and divided unequally at E",
+      "answers": "q5c4a09d89a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s1"
+      ],
+      "produces": "rectangle CE, EA together with the square on DE equal to the square on DA",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s6"
+      ],
+      "produces": "square on BD added to each: rectangle CE, EA with squares on DE, BD equal to squares on BD, DA"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "angle BDE right: squares on DE, BD together equal to the square on BE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angle BDA right: squares on BD, DA together equal to the square on BA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "rectangle CE, EA together with the square on BE equal to the square on BA"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s12"
+  ]
+}

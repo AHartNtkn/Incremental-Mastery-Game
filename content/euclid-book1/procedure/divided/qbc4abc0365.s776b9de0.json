@@ -1,0 +1,87 @@
+{
+  "problem": "qbc4abc0365",
+  "solution": "s776b9de0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD drawn from the corner A perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PA, PB, PC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "triangle BPC = half the rectangle BC, PF",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "triangle APC = half the rectangle AC, PG",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "triangle APB = half the rectangle AB, PE",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "triangles BPC, APC, APB together = triangle ABC, P being within it"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "given:g1"
+      ],
+      "produces": "triangle ABC = half the rectangle BC, (PF + PG + PE), since AB = BC = CA"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ABC = half the rectangle BC, AD",
+      "answers": "qc53d45360e"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "AD = PE + PF + PG, the same for every point P within the triangle"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

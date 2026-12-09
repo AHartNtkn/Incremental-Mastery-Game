@@ -1,0 +1,14 @@
+{
+  "problem": "q6dc665141c",
+  "solution": "s57cfdf5d",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "answers": "qcd673df8c5", "produces": "S, the centre of the circle"},
+    {"id": "s2", "works_on": ["s1", "given:g2"], "answers": "qac5d1a7d69", "produces": "SN, the perpendicular from S to the chord XY"},
+    {"id": "s3", "works_on": ["s1", "given:g2"], "answers": "qac5d1a7d69", "produces": "SM, the perpendicular from S to the chord PQ"},
+    {"id": "s4", "works_on": ["given:g2", "s2", "s3"], "answers": "qe6fd96036a", "produces": "the equal chords XY and PQ equally distant from the centre: SN equal to SM"},
+    {"id": "s5", "works_on": ["s1", "s3", "s4"], "produces": "the circle with centre S and radius SM, passing through N"},
+    {"id": "s6", "works_on": ["s5", "s2"], "answers": "qb44959bf86", "produces": "XY, at right angles to the radius SN at its end N, touches that circle"},
+    {"id": "s7", "works_on": ["s5", "s3"], "answers": "qb44959bf86", "produces": "PQ, at right angles to the radius SM at its end M, touches that circle; so every chord equal to XY is touched by it"}
+  ],
+  "answer": ["s6", "s7"]
+}

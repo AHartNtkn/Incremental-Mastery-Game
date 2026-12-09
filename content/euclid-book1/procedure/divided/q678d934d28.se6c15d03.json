@@ -1,0 +1,73 @@
+{
+  "problem": "q678d934d28",
+  "solution": "se6c15d03",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the straight line AB joining A to B"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the equilateral triangle DAB on AB: DA equal to DB",
+      "answers": "q05933ec3e6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DA produced beyond A to E"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DB produced beyond B to F"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "the circle CGH with centre B and radius BC, meeting DF at G: BG equal to BC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s5"
+      ],
+      "produces": "the circle GKL with centre D and radius DG, meeting DE at L: DL equal to DG"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s5",
+        "s6"
+      ],
+      "produces": "from DL and DG, which are equal, the equal parts DA and DB taken: the remainder AL equal to the remainder BG"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "AL and BC each equal to BG: AL equal to BC, drawn from A"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

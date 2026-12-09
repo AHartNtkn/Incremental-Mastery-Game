@@ -1,0 +1,69 @@
+{
+  "problem": "qeee1e1bdd8",
+  "solution": "sa9e9cfd6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CE through C parallel to AB",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AC falling on the parallels AB, CE: alternate angles BAC = ACE",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "BD falling on the parallels AB, CE: exterior angle ECD = interior opposite angle ABC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle ACD (= ACE + ECD) = angles CAB, ABC together"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angles ACD, ACB together = angles CBA, BAC, ACB together (angle ACB added to both)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angles ACD, ACB together = two right angles (AC standing on BD)",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angles CBA, BAC, ACB together = two right angles"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s7"
+  ]
+}

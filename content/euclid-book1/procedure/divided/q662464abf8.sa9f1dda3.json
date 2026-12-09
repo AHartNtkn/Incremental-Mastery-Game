@@ -1,0 +1,133 @@
+{
+  "problem": "q662464abf8",
+  "solution": "sa9f1dda3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P the centre of the circle about XYZ",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "quadrilateral OAZB with right angles OAZ and ZBO, together two right angles: a circle passes through O, A, Z, B, the circle about OAB passes through Z",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "the right angle OAZ in that circle, its arms meeting it at O and Z: OZ a diameter of the circle about OAB",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "Q the middle point of OZ, the centre of the circle about OAB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s4"
+      ],
+      "produces": "PQ joined: PQ through the centre P bisects the chord OZ, so cuts it at right angles; angle ZQP a right angle",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "Z and P fixed, angle ZQP right: Q lies on the circle on PZ as diameter",
+      "answers": "q98b4904663"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "R any point of the circle on PZ as diameter; ZR produced meeting the circle about XYZ at O'"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "angle PRZ in a semicircle: a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s7",
+        "s8"
+      ],
+      "produces": "PR through the centre P at right angles to the chord ZO': it bisects it, R the middle point of ZO'",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s7"
+      ],
+      "produces": "O'A' from O' perpendicular to YZ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "s7"
+      ],
+      "produces": "O'B' from O' perpendicular to ZX",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "quadrilateral O'A'ZB' with right angles at A' and B': a circle passes through O', A', Z, B'",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s10",
+        "s12"
+      ],
+      "produces": "the right angle O'A'Z in that circle: O'Z a diameter of the circle about O'A'B'; its middle point R the centre",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s6",
+        "s9",
+        "s13"
+      ],
+      "produces": "the locus of the centre of the circle about OAB is the circle on PZ as diameter, P the centre of the circle about XYZ"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

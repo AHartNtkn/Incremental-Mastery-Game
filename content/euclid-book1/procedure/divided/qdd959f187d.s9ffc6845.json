@@ -1,0 +1,57 @@
+{
+  "problem": "qdd959f187d",
+  "solution": "s9ffc6845",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD divided at C: the square on AD equal to the squares on AC, CD together with twice the rectangle AC, CD",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the squares on AD, DB equal to the squares on AC, CD with twice the rectangle AC, CD and the square on DB"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "AC equal to BC, so the squares on AD, DB equal to the squares on BC, CD with twice the rectangle BC, CD and the square on DB"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC divided at D: the squares on BC, CD equal to twice the rectangle BC, CD together with the square on DB",
+      "answers": "q76023b6360"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the squares on AD, DB equal to twice the squares on BC, CD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "BC equal to AC, so the squares on AD, DB double of the squares on AC, CD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "problem": "q381eb75115",
+  "solution": "s43b01768",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the squares on B, C together equal twice the square on a with twice the square on half of A",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square on A four times the square on half of A",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "twice the squares on B, C together equal four times the square on a with the square on A"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the squares on A, B together equal twice the square on c with twice the square on half of C",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square on C four times the square on half of C",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "twice the squares on A, B together equal four times the square on c with the square on C"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the squares on A, C together equal twice the square on b with twice the square on half of B",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the square on B four times the square on half of B",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "twice the squares on A, C together equal four times the square on b with the square on B"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s6",
+        "s9"
+      ],
+      "produces": "four times the squares on A, B, C together equal four times the squares on a, b, c together with the squares on A, B, C"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "three times the squares on A, B, C together equal four times the squares on a, b, c together"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

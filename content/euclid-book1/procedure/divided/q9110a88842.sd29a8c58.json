@@ -1,0 +1,19 @@
+{
+  "problem": "q9110a88842",
+  "solution": "sd29a8c58",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "the straight line DP, cutting the fixed circle again at Q"},
+    {"id": "s2", "works_on": ["given:g2", "s1"], "answers": "q36dd9e88a9", "produces": "QH, the tangent to the fixed circle at Q"},
+    {"id": "s3", "works_on": ["given:g1", "given:g2", "s1"], "answers": "qdc490f5a51", "produces": "the square on the tangent from D equal to the rectangle DP, DQ"},
+    {"id": "s4", "works_on": ["given:g4", "s3"], "produces": "the rectangle DL, DE equal to the rectangle DP, DQ"},
+    {"id": "s5", "works_on": ["s4", "given:g3"], "answers": "qe42f83d51f", "produces": "E, L, P, Q on one circle"},
+    {"id": "s6", "works_on": ["s5", "given:g4"], "answers": "q7e717caa6a", "produces": "in the quadrilateral ELPQ inscribed in a circle, the exterior angle DEQ equal to the interior opposite angle LPQ"},
+    {"id": "s7", "works_on": ["given:g2", "s1", "s2"], "answers": "q96bec8314c", "produces": "the tangents LP and QH at the ends of the chord PQ make equal angles with it: angle LPQ equal to angle HQP"},
+    {"id": "s8", "works_on": ["s6", "s7"], "produces": "angle DEQ equal to angle HQD (the angle between QH and QD)"},
+    {"id": "s9", "works_on": ["given:g1", "given:g4", "s1"], "answers": "qbeb466fa00", "produces": "the circle through D, E and Q"},
+    {"id": "s10", "works_on": ["s8", "s9", "s2"], "answers": "q3e52425848", "produces": "QH, making with the chord QD an angle equal to the angle DEQ in the alternate segment, touches the circle DEQ at Q"},
+    {"id": "s11", "works_on": ["s10", "s9"], "produces": "the circle DEQ is the one circle through D touching QH at Q, fixed since D, Q and QH are fixed: E lies on a fixed circle through D"},
+    {"id": "s12", "works_on": ["s11", "s2"], "produces": "the fixed circle DEQ and the first circle both touch QH at Q, so they touch each other at Q"}
+  ],
+  "answer": ["s11", "s12"]
+}

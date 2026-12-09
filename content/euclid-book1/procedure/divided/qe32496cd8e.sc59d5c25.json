@@ -1,0 +1,70 @@
+{
+  "problem": "qe32496cd8e",
+  "solution": "sc59d5c25",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AO drawn from A perpendicular to CD, O on CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AO produced beyond O to A', OA' equal to OA",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "BA' joined, cutting CD at P (A' and B on opposite sides of CD)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle A'OP a right angle, adjacent to the right angle AOP on the straight line AA'",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles AOP and A'OP with AO equal to A'O, OP common, angle AOP equal to angle A'OP: angle APC equal to angle A'PC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle A'PC equal to the vertically opposite angle BPD, A'B and CD cutting at P",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle APC equal to angle BPD: AP and BP make equal angles with CD, so P is the point required"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

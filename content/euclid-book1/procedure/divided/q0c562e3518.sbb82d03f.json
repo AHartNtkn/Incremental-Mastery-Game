@@ -1,0 +1,55 @@
+{
+  "problem": "q0c562e3518",
+  "solution": "sbb82d03f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3",
+        "given:g2",
+        "given:g1"
+      ],
+      "produces": "O is on the circle about triangle PCD; angles POD and PCD stand on PD in the same segment, so angle POD equals angle PCD, which is angle BCQ",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "given:g2",
+        "given:g1"
+      ],
+      "produces": "O is on the circle about triangle QAD; in the inscribed quadrilateral with side QA produced to B, the exterior angle BAD equals the interior opposite angle QOD",
+      "answers": "q7e717caa6a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABCD inscribed in a circle: angles BCD and BAD together equal two right angles; angle BCQ is angle BCD",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angles POD and QOD together equal angles BCQ and BAD together, that is two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "OP and OQ on opposite sides of OD making angles POD and QOD together equal to two right angles: P, O, Q in one straight line; O lies on PQ",
+      "answers": "qc24d8b26f6"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

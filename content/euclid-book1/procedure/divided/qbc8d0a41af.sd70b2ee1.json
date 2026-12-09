@@ -1,0 +1,41 @@
+{
+  "problem": "qbc8d0a41af",
+  "solution": "sd70b2ee1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the parallelogram and EFG the triangle, on equal bases BC and FG between the same parallels AE and BG; AC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "triangles ABC and EFG on equal bases BC, FG between the same parallels: triangle ABC equal to triangle EFG",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "diameter AC bisects parallelogram ABCD: ABCD double of triangle ABC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "ABCD double of triangle EFG"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

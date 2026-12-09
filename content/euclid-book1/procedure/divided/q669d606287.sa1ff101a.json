@@ -1,0 +1,58 @@
+{
+  "problem": "q669d606287",
+  "solution": "sa1ff101a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the lines AC, BC, DC, EC, FC meeting at C; AC produced beyond C to G"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC produced beyond C to H"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AG and BH cutting at C: the angles ACB, BCG, GCH, HCA together equal to four right angles",
+      "answers": "q7d06e13120"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CD lies within the angle BCG: the angles ACB, BCD, DCG together equal to the angles ACB, BCG"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "CF, CE and CH lie within the angle ACG on the other side of AG: the angles ACF, FCE, ECG together equal to the angles ACH, HCG"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "all the angles the lines make at C together equal to four right angles"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

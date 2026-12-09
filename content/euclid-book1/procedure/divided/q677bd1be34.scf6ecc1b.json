@@ -1,0 +1,78 @@
+{
+  "problem": "q677bd1be34",
+  "solution": "scf6ecc1b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC the given base; D its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC any triangle on BC with the given difference of the squares on its sides; AE drawn from A perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the difference of the squares on AB and AC equals twice the rectangle BC, DE",
+      "answers": "q9f524c3667"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "a rectangle on BC equal to the given difference: its other side, a known length",
+      "answers": "q5f15af6609"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "that length bisected: the known length of DE",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5"
+      ],
+      "produces": "DE of known length from the fixed point D: E a fixed point of BC, and the perpendicular EA to BC a fixed line"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "any point A' of the perpendicular at E: the difference of the squares on A'B and A'C equals twice the rectangle BC, DE, the given difference",
+      "answers": "q9f524c3667"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the locus of the vertex is the perpendicular to BC at E, produced both ways"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

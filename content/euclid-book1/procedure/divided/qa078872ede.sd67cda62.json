@@ -1,0 +1,94 @@
+{
+  "problem": "qa078872ede",
+  "solution": "sd67cda62",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "angle AEC, exterior to triangle AED, equal to angles ADE and DAE together, that is to angle ADC standing on the arc AC and angle DAB standing on the arc BD",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "at D, on the side of DC away from A, angle CDG equal to angle DAB, DG meeting the circle at G",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the equal angles CDG and DAB at the circumference stand on equal arcs: arc CG equal to arc BD",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle AEC equal to angles ADC and CDG together, the angle ADG at the circumference, which stands on the arc AG, the sum of the arcs AC and BD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O, the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle AOG at the centre double of angle ADG, both standing on the arc AG",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "H, the point bisecting the arc AG",
+      "answers": "q50034a5106"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s6"
+      ],
+      "produces": "angles AOH and HOG at the centre equal, standing on the equal arcs AH and HG",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s7",
+        "s9"
+      ],
+      "produces": "angle AOH, half of AOG, equal to angle ADG, that is to angle AEC: AEC equals the angle at the centre standing on AH, half the sum of the arcs AC and BD"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

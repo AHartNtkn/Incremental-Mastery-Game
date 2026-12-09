@@ -1,0 +1,113 @@
+{
+  "problem": "q0ec7b6dbcf",
+  "solution": "s7806e7bc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC produced to D"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle ACD > angle ABC (exterior angle of triangle ABC)",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angles ACD, ACB together > angles ABC, ACB together (angle ACB added to each)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angles ACD, ACB together = two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angles ABC, ACB together < two right angles"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle ACD > angle BAC (exterior angle of triangle ABC)",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "angles ACD, ACB together > angles BAC, ACB together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s4"
+      ],
+      "produces": "angles BAC, ACB together < two right angles"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CB produced beyond B to E"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s9"
+      ],
+      "produces": "angle ABE > angle CAB (exterior angle of triangle ABC)",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "angles ABE, ABC together > angles CAB, ABC together"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "angles ABE, ABC together = two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "angles CAB, ABC together < two right angles"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s8",
+    "s13"
+  ]
+}

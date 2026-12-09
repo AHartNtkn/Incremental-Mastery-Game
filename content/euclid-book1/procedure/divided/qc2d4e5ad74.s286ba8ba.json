@@ -1,0 +1,131 @@
+{
+  "problem": "qc2d4e5ad74",
+  "solution": "s286ba8ba",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "S the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "SC joined; angle SCP a right angle (PC touches the circle at C)",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "SA and AP each equal to the radius, so A is the middle point of SP"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "in the right-angled triangle SCP, CA from the right angle to the middle point A of the hypotenuse SP: CA = AS",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "SC = SA (radii) and CA = AS, so triangle SCA is equilateral"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angles CAS, ACS, ASC of triangle SCA are equal",
+      "answers": "q40c7b93713"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "angle BCA a right angle (angle in the semicircle on BA)",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle BAD a right angle (AD touches the circle at A, at the end of the diameter)",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g4",
+        "s7",
+        "s8"
+      ],
+      "produces": "in triangles BAD and BCA, angle BAD = angle BCA and angle B common, so angle BDA = angle BAC, that is angle CDE = angle CAS",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g4",
+        "s7"
+      ],
+      "produces": "angle ACD a right angle (BCD a straight line and angle BCA right)",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2",
+        "s10"
+      ],
+      "produces": "angle ACD = angle SCP (both right); taking away the common angle ACP, angle DCE = angle ACS"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "in triangles DEC and ASC, angle CDE = angle CAS and angle DCE = angle ACS, so angle DEC = angle ASC",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s6",
+        "s9",
+        "s11",
+        "s12"
+      ],
+      "produces": "angles CDE, DCE, DEC equal to the equal angles CAS, ACS, ASC, so triangle DEC is equiangular"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "DE = EC = CD, triangle DEC equilateral",
+      "answers": "q8e47e97ff7"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

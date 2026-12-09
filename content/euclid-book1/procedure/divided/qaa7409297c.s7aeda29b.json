@@ -1,0 +1,156 @@
+{
+  "problem": "qaa7409297c",
+  "solution": "s7aeda29b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "x the centre of X",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "y the centre of Y",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "X cuts W at right angles at a point P, so the radius xP touches W at P: the tangent from x to W equal to the radius of X"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "X cuts V at right angles at a point Q, so the radius xQ touches V at Q: the tangent from x to V equal to the radius of X"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the tangents from x to W and to V equal: x on the radical axis of W and V"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "Y cuts W at right angles at a point R, so the radius yR touches W at R: the tangent from y to W equal to the radius of Y"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "Y cuts V at right angles at a point S, so the radius yS touches V at S: the tangent from y to V equal to the radius of Y"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "the tangents from y to W and to V equal: y on the radical axis of W and V"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "the radical axis of W and V is a straight line, and it passes through x and y: it is the line xy joining the centres of X and Y",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "w the centre of W",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "v the centre of V",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s10"
+      ],
+      "produces": "W cuts X at right angles at P, so the radius wP touches X at P: the tangent from w to X equal to the radius of W"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s10"
+      ],
+      "produces": "W cuts Y at right angles at R, so the radius wR touches Y at R: the tangent from w to Y equal to the radius of W"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "the tangents from w to X and to Y equal: w on the radical axis of X and Y"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:g1",
+        "s11"
+      ],
+      "produces": "V cuts X at right angles at Q, so the radius vQ touches X at Q: the tangent from v to X equal to the radius of V"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:g1",
+        "s11"
+      ],
+      "produces": "V cuts Y at right angles at S, so the radius vS touches Y at S: the tangent from v to Y equal to the radius of V"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s16"
+      ],
+      "produces": "the tangents from v to X and to Y equal: v on the radical axis of X and Y"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s14",
+        "s17"
+      ],
+      "produces": "the radical axis of X and Y is a straight line, and it passes through w and v: it is the line wv joining the centres of W and V",
+      "answers": "q212b3bfc43"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s18"
+  ]
+}

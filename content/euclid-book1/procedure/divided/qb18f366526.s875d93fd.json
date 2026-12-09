@@ -1,0 +1,18 @@
+{
+  "problem": "qb18f366526",
+  "solution": "s875d93fd",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "O, the centre, the middle point of the diameter AD", "answers": "q56f9d57619"},
+    {"id": "s2", "works_on": ["given:g1", "given:g2"], "produces": "AG through A parallel to BC (that is, to CE), meeting the circle again at G", "answers": "qb54cd93a38"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "OG joined; OA = OG, so angle OAG = angle OGA", "answers": "qe1d9187530"},
+    {"id": "s4", "works_on": ["s1", "s2", "s3"], "produces": "angle GOD, exterior to triangle OAG, equals angles OAG and OGA together, so angle GOD = twice angle OAG", "answers": "qeee1e1bdd8"},
+    {"id": "s5", "works_on": ["s1", "given:g2"], "produces": "OC joined; CE = radius = OC, so angle COE = angle CEO", "answers": "qe1d9187530"},
+    {"id": "s6", "works_on": ["s2"], "produces": "angle OAG = angle CEO, alternate angles, AG being parallel to CE and AE cutting them", "answers": "q0f802d47b2"},
+    {"id": "s7", "works_on": ["s4", "s5", "s6"], "produces": "angle GOD = twice angle COD (angle COD being angle COE)"},
+    {"id": "s8", "works_on": ["s7"], "produces": "adding angle COD: angle GOC = three times angle COD"},
+    {"id": "s9", "works_on": ["s8"], "produces": "arc CG, on which angle GOC at the centre stands, = three times arc CD, on which angle COD stands"},
+    {"id": "s10", "works_on": ["s2"], "produces": "arc AB = arc CG, the arcs between the parallel chords BC and AG", "answers": "q027072d6a0"},
+    {"id": "s11", "works_on": ["s9", "s10"], "produces": "arc AB = three times arc CD"}
+  ],
+  "answer": ["s11"]
+}

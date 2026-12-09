@@ -1,0 +1,105 @@
+{
+  "problem": "qe04057e3b4",
+  "solution": "sedb1eec8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the given figure is a parallelogram ABCD on the base BC, AD parallel to BC, or a triangle ABC on the base BC",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the parallelogram ABCD: BE drawn from B at right angles to BC",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CF drawn from C at right angles to BC",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angles EBC and FCB together equal to two right angles: BE parallel to CF",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "BE and CF produced meet the opposite side AD, produced if need be, at E and F: EBCF a parallelogram with right angles at B and C, a rectangle on the base BC between the parallels BC and AD, its altitude BE that of ABCD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "the parallelogram ABCD equal to the rectangle EBCF, on the same base BC and between the same parallels BC and EF",
+      "answers": "qa4b229490f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the triangle ABC: AG drawn through A parallel to BC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "BE drawn from B at right angles to BC, meeting AG at E",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "EC joined: the triangle EBC, right-angled at B, on the base BC, its altitude BE that of ABC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "the triangle ABC equal to the right-angled triangle EBC, on the same base BC and between the same parallels BC and AG",
+      "answers": "qf75018d619"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s10"
+  ]
+}

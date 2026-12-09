@@ -1,0 +1,81 @@
+{
+  "problem": "qd869dffec7",
+  "solution": "s09a2a91c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, AN its altitude on base BC; through B, BP parallel to AN",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "through C, CQ parallel to AN",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "through A, PAQ parallel to BC, meeting BP at P and CQ at Q; PBCQ a parallelogram",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "BC meeting the parallels BP and AN: angle PBC equal to angle ANC, a right angle",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "in parallelogram PBNA: PB equal to AN",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "PBCQ a right-angled parallelogram with sides PB equal to AN and BC: the rectangle under AN, BC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "parallelogram PBCQ and triangle ABC on the same base BC between the same parallels BC and PQ: PBCQ double of triangle ABC",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "triangle ABC equal to half the rectangle under AN, BC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

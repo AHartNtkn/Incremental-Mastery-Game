@@ -1,0 +1,32 @@
+{
+  "problem": "qc68ed49ae8",
+  "solution": "sb5e76079",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "one circle placed on the other with its centre on the other's centre"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "every point of the first circumference, at a radius from the common centre, lies at a radius of the second from its centre, so on the second circumference: the two circumferences coincide and are equal"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the two circles, bounded by coinciding circumferences, coincide and are equal in area"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3"
+  ]
+}

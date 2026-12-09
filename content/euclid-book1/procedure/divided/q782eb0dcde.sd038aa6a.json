@@ -1,0 +1,90 @@
+{
+  "problem": "q782eb0dcde",
+  "solution": "sd038aa6a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "ABC the inscribed equilateral triangle, P the point of the circumference on the arc AC not containing B, so that B is the remote corner; PD cut off from PB equal to PA; AD joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "angles APB and ACB in the same segment on AB: angle APD equals angle ACB",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in triangle APD, PA equals PD: angle PAD equals angle PDA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the three equal angles of triangle ABC together equal two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the angles APD, PAD, PDA together equal two right angles; with angle APD equal to angle ACB and angle PAD equal to angle PDA, each of PAD and PDA equals angle ACB",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "in triangle APD, angle APD equals angle PDA: AD equals AP",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "angle DAP equals angle ACB, which equals angle BAC; taking away the common angle DAC, angle BAD equals angle CAP"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s6",
+        "given:g1"
+      ],
+      "produces": "triangles BAD and CAP have BA equal to CA, AD equal to AP and angle BAD equal to angle CAP: BD equals CP",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s1"
+      ],
+      "produces": "PB is PD and DB together, that is PA and PC together"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "problem": "qe4cb865a7f",
+  "solution": "sf1141e27",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "answers": "q3bb437485e", "produces": "the greater line as AC, produced through C to B with CB equal to AC: AB bisected at C"},
+    {"id": "s2", "works_on": ["given:g1", "s1"], "answers": "q3bb437485e", "produces": "D in CB with CD equal to the less line: AB divided unequally at D"},
+    {"id": "s3", "works_on": ["s1", "s2"], "answers": "qa4fdaff14f", "produces": "the rectangle AD, DB together with the square on CD equal to the square on CB"},
+    {"id": "s4", "works_on": ["s3", "s1"], "produces": "the square on AC less the square on CD equal to the rectangle AD, DB (CB equal to AC)"},
+    {"id": "s5", "works_on": ["s2"], "produces": "AD equal to the sum of AC and CD"},
+    {"id": "s6", "works_on": ["s1", "s2"], "produces": "DB equal to CB less CD, that is to the difference of AC and CD"},
+    {"id": "s7", "works_on": ["s4", "s5", "s6"], "produces": "the rectangle contained by the sum and the difference of AC and CD equal to the difference of the squares on AC and CD"}
+  ],
+  "answer": ["s7"]
+}

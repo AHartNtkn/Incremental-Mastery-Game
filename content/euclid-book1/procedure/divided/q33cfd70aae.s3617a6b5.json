@@ -1,0 +1,115 @@
+{
+  "problem": "q33cfd70aae",
+  "solution": "s3617a6b5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line, bisected at C",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the semicircle ADB on AB with centre C and radius CA"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "at B a straight line at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "BE cut off on it equal to M, the side of the given square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s4"
+      ],
+      "produces": "through E, ED parallel to AB, cutting the semicircle at D",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "through D, DF parallel to EB, meeting AB at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "DEBF a parallelogram: DF equal to EB, that is to M",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "AB perpendicular to EB, so to its parallel DF: angle CFD right",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "CD joined, equal to CB as radii of the semicircle"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "triangle CFD right-angled at F: the square on CD equal to the squares on CF and FD",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "AB bisected at C and divided unequally at F: the rectangle AF, FB together with the square on CF equal to the square on CB",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "the square on CB equals the square on CD, so the rectangle AF, FB equals the square on FD, that is the square on M: AB divided at F as required"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

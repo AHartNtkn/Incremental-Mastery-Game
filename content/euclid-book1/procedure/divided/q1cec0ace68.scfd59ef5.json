@@ -1,0 +1,25 @@
+{
+  "problem": "q1cec0ace68",
+  "solution": "scfd59ef5",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g3"], "produces": "the centre of the given circle", "answers": "qcd673df8c5"},
+    {"id": "s2", "works_on": ["given:g2", "given:g3", "s1"], "produces": "the perpendicular from the centre to the given line A'P', meeting it at A': the diameter OA of the given circle at right angles to A'P'", "answers": "qac5d1a7d69"},
+    {"id": "s3", "works_on": ["given:g1", "s2"], "produces": "B the given point: the circle through A, A' and B, meeting OB produced at C", "answers": "q0266e13bd4"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "OAA' and OBC from O cutting that circle: the rectangle OB, OC equals the rectangle OA, OA'", "answers": "q9c30ac0e4f"},
+    {"id": "s5", "works_on": ["given:g2", "s3"], "produces": "a circle through B and C touching A'P' at P'", "answers": "q73048d268a"},
+    {"id": "s6", "works_on": ["given:g3", "s2", "s5"], "produces": "OP' cutting the given circle at P; AP joined; angle OPA, in a semicircle, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s7", "works_on": ["s6"], "produces": "angles OPA and APP' on the straight line OPP' together two right angles, so angle APP' a right angle", "answers": "q94e0599ae3"},
+    {"id": "s8", "works_on": ["s2", "s7"], "produces": "the quadrilateral AA'P'P with the opposite angles at A' and P both right: A, A', P', P lie on a circle", "answers": "q11bbb6d263"},
+    {"id": "s9", "works_on": ["s8"], "produces": "OPP' and OAA' from O cutting that circle: the rectangle OP, OP' equals the rectangle OA, OA', so equals the rectangle OB, OC", "answers": "q9c30ac0e4f"},
+    {"id": "s10", "works_on": ["s4", "s9"], "produces": "OBC and OPP' with the rectangle OB, OC equal to the rectangle OP, OP': B, C, P', P lie on a circle, so the circle of s5 passes through P", "answers": "qe42f83d51f"},
+    {"id": "s11", "works_on": ["given:g3", "s6"], "produces": "TPS, the straight line touching the given circle at P", "answers": "q36dd9e88a9"},
+    {"id": "s12", "works_on": ["s6", "s11"], "produces": "TPS and OPP' cutting at P: angle SPP' equal to the vertical angle TPO", "answers": "q6f8c3b3ad0"},
+    {"id": "s13", "works_on": ["s6", "s11"], "produces": "TPS touching the given circle at P, PO cutting it: angle TPO equal to angle OAP in the alternate segment", "answers": "q60f58d30f9"},
+    {"id": "s14", "works_on": ["s2", "s8"], "produces": "the quadrilateral AA'P'P in a circle with A'A produced to O: the exterior angle OAP equal to the interior opposite angle A'P'P", "answers": "q7e717caa6a"},
+    {"id": "s15", "works_on": ["s12", "s13", "s14"], "produces": "angle SPP' equal to angle A'P'P"},
+    {"id": "s16", "works_on": ["s5", "s10"], "produces": "A'P' touching the circle BCP'P at P', P'P cutting it: angle A'P'P equal to the angle in the alternate segment", "answers": "q60f58d30f9"},
+    {"id": "s17", "works_on": ["s10", "s15", "s16"], "produces": "TPS through the end P of the chord PP' of the circle BCP'P, making with it the angle in the alternate segment: TPS touches the circle BCP'P at P", "answers": "q3e52425848"},
+    {"id": "s18", "works_on": ["s11", "s17"], "produces": "the circle BCP'P and the given circle have the common tangent TPS at P, so they touch at P: the circle through B touching A'P' at P' touches the given circle"}
+  ],
+  "answer": ["s5", "s18"]
+}

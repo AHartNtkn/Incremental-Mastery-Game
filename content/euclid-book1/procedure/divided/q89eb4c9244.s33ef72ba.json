@@ -1,0 +1,31 @@
+{
+  "problem": "q89eb4c9244",
+  "solution": "s33ef72ba",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the two touching curves have two consecutive points in common"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the inverses of those two consecutive points are two consecutive points common to the inverses"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the inverses, having two consecutive points in common, touch each other"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

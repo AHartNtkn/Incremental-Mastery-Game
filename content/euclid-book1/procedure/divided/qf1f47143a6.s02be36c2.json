@@ -1,0 +1,73 @@
+{
+  "problem": "qf1f47143a6",
+  "solution": "s02be36c2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the triangles ABC, DEF with AB equal to DE, AC equal to DF, angle B equal to angle E; ABC applied to DEF with A on D and AB along DE: B falls on E, since AB equals DE, and BC along EF, since angle B equals angle E"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "C falls on F, or on another point G of EF",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "C on F: BC equal to EF, and with AB equal to DE and angle B equal to angle E, the triangle ABC equal to DEF in every respect: angle C equal to angle F",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "C at G: DG, the side AC, equal to DF; angle DGF the angle ACB"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in the triangle DFG, DG equal to DF: angle DFG equal to angle DGF",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "DF standing on the straight line EG: angles DFG and DFE together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "angle DGF, that is ACB, and angle DFE together equal to two right angles: angles C and F supplementary"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s7"
+  ]
+}

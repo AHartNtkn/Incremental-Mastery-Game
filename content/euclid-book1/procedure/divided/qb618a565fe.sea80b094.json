@@ -1,0 +1,84 @@
+{
+  "problem": "qb618a565fe",
+  "solution": "sea80b094",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC the given base, M the side of the given square; D the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A a point of the locus, so AB\u00b2, AC\u00b2 differing by M\u00b2 (AB the greater); AE perpendicular from A on BC or BC produced",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "square on AB less square on AC equal to twice the rectangle BC, DE",
+      "answers": "q9f524c3667"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g1"
+      ],
+      "produces": "twice the rectangle BC, DE equal to M\u00b2; BC and M given, so DE is of fixed length: E a fixed point of BC or BC produced"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "every point A of the locus lies on the perpendicular to BC at the fixed point E"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "EF drawn at right angles to BC at E",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "P any point of EF, its perpendicular on BC falling at E: square on PB less square on PC equal to twice the rectangle BC, DE",
+      "answers": "q9f524c3667"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "square on PB less square on PC equal to M\u00b2: every point P of EF is on the locus"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s6",
+        "s8"
+      ],
+      "produces": "the locus of the vertex is the straight line EF, at right angles to BC at E"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

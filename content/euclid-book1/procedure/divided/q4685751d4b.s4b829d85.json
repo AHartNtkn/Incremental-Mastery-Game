@@ -1,0 +1,25 @@
+{
+  "problem": "q4685751d4b",
+  "solution": "s4b829d85",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "answers": "qc1bf516bfa", "produces": "triangle ABC: D and E dividing BC into three equal parts BD, DE, EC"},
+    {"id": "s2", "works_on": ["given:g2", "s1"], "produces": "the straight line PD"},
+    {"id": "s3", "works_on": ["given:g2", "s1"], "produces": "the straight line PE"},
+    {"id": "s4", "works_on": ["given:g1", "s2"], "answers": "qb54cd93a38", "produces": "AF through A parallel to PD, meeting BC at F"},
+    {"id": "s5", "works_on": ["given:g1", "s3"], "answers": "qb54cd93a38", "produces": "AG through A parallel to PE, meeting BC at G"},
+    {"id": "s6", "works_on": ["given:g2", "given:g1"], "produces": "the straight line PA"},
+    {"id": "s7", "works_on": ["given:g2", "s4"], "produces": "the straight line PF"},
+    {"id": "s8", "works_on": ["given:g2", "s5"], "produces": "the straight line PG"},
+    {"id": "s9", "works_on": ["given:g1", "s1"], "produces": "the straight line AD"},
+    {"id": "s10", "works_on": ["given:g1", "s1"], "produces": "the straight line AE"},
+    {"id": "s11", "works_on": ["s4", "s6", "s7", "s9"], "answers": "qf75018d619", "produces": "triangle APF equal to triangle ADF (same base AF, between the parallels AF and PD)"},
+    {"id": "s12", "works_on": ["s11"], "produces": "triangle ABF added to each: the figure ABFP equal to triangle ABD"},
+    {"id": "s13", "works_on": ["s5", "s6", "s8", "s10"], "answers": "qf75018d619", "produces": "triangle APG equal to triangle AEG (same base AG, between the parallels AG and PE)"},
+    {"id": "s14", "works_on": ["s13"], "produces": "triangle ACG added to each: the figure APGC equal to triangle AEC"},
+    {"id": "s15", "works_on": ["s12", "s14", "given:g1"], "produces": "taken from triangle ABC: the remaining triangle FPG equal to triangle ADE"},
+    {"id": "s16", "works_on": ["s1", "s9", "s10"], "answers": "qc7052b119a", "produces": "triangle ABD equal to triangle ADE (equal bases BD and DE, vertex A)"},
+    {"id": "s17", "works_on": ["s1", "s10"], "answers": "qc7052b119a", "produces": "triangle ADE equal to triangle AEC (equal bases DE and EC, vertex A)"},
+    {"id": "s18", "works_on": ["s12", "s14", "s15", "s16", "s17", "s6", "s7", "s8"], "produces": "the figures ABFP, FPG and APGC equal, each a third of triangle ABC: PA, PF, PG trisect it"}
+  ],
+  "answer": ["s6", "s7", "s8", "s18"]
+}

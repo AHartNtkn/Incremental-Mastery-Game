@@ -1,0 +1,99 @@
+{
+  "problem": "q88d62aff4d",
+  "solution": "sd15c5f5d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AG drawn from A, an end of the base AB, equal to the given difference of the sides",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the circle GFH with centre A and radius AG"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "BD drawn from B perpendicular to the given line CD, D in CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "BD produced beyond D to E, DE equal to BD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "a circle through B and E touching the circle GFH externally at F",
+      "answers": "qd8fa827755"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5",
+        "given:g3"
+      ],
+      "produces": "AF joined and produced to meet CD at C; CB joined: the triangle ACB on the base AB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5",
+        "given:g3"
+      ],
+      "produces": "CD bisects the chord BE of the circle BEF at right angles at D, so the centre of the circle BEF is in CD",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "the circles GFH and BEF touch externally at F, so the straight line joining their centres passes through F: the centre of the circle BEF is in AF produced",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "C, where AF produced meets CD, is the centre of the circle BEF; CF equal to CB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s6",
+        "s9"
+      ],
+      "produces": "CA equal to CF and FA together, that is to CB and AG together: CA exceeds CB by the given difference, and the vertex C is in the given line CD"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s10"
+  ]
+}

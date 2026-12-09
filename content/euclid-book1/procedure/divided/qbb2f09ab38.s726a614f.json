@@ -1,0 +1,37 @@
+{
+  "problem": "qbb2f09ab38",
+  "solution": "s726a614f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle on base AB, EF the line; CD through C parallel to AB, meeting EF at D",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "DA and DB joined: triangle ABD on the base AB with its vertex D in EF"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles ABC and ABD on the same base AB between the same parallels AB, CD: triangle ABC = triangle ABD",
+      "answers": "qf75018d619"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3"
+  ]
+}

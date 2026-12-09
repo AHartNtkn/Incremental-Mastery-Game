@@ -1,0 +1,81 @@
+{
+  "problem": "q0cb97a488e",
+  "solution": "sc1385ab7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB the given line; AF from A equal to the given length",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "circle with centre A and radius AF"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BG from B equal to the given length",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "circle with centre B and radius BG"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "whether the given length is greater than half of AB",
+      "decides": [
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "(length greater than half AB) the circles cut at C; CA and CB joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "produces": "CA = AF and CB = BG, each equal to the given length: triangle ACB, isosceles, on AB as base"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "(length not greater than half AB) no point C with CA and CB each equal to the length, since CA + CB would not be greater than AB, while any two sides of a triangle are greater than the third: the circles do not meet and no triangle can be made",
+      "answers": "qdeec22d2cc"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8"
+  ]
+}

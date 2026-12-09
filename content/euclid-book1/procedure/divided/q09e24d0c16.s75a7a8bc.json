@@ -1,0 +1,134 @@
+{
+  "problem": "q09e24d0c16",
+  "solution": "s75a7a8bc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AO joined and produced, meeting the circle again at X and DE at P"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the straight lines BD and CE meet at A with the rectangle AC, AE equal to the rectangle AB, AD: B, D, C, E lie on a circle",
+      "answers": "qe42f83d51f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "A, B, D in one straight line: angles ABC and CBD together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "BCED a quadrilateral in a circle: its opposite angles CBD and CED (that is CEP) together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ABC equal to angle CEP (that is AEP)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CX joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s6"
+      ],
+      "produces": "angles ABC and AXC in the same segment on AC: equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "angle AXC equal to angle CEP"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "A, X, P in one straight line: angles AXC and CXP together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "angles CEP and CXP together equal two right angles"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "quadrilateral CEPX with two opposite angles together two right angles: a circle can be described about C, E, P, X",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "its other opposite angles XCE and XPE together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s6"
+      ],
+      "produces": "AX a diameter: angle ACX in a semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "given:g2"
+      ],
+      "produces": "A, C, E in one straight line: angles ACX and XCE together equal two right angles, so XCE a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s14"
+      ],
+      "produces": "angle XPE a right angle: AO perpendicular to DE"
+    }
+  ],
+  "answer": [
+    "s15"
+  ]
+}

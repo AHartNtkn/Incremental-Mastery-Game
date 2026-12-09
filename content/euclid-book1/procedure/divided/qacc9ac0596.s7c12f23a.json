@@ -1,0 +1,23 @@
+{
+  "problem": "qacc9ac0596",
+  "solution": "s7c12f23a",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "ABCD the quadrilateral; P the second point where the circles on BC and CD meet, Q the second point where the circles on DA and AB meet; BP, PD, BQ, QD joined"},
+    {"id": "s2", "works_on": ["s1"], "produces": "angle BPC, in the semicircle on BC, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s3", "works_on": ["s1"], "produces": "angle CPD, in the semicircle on CD, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "BP and PD in one straight line: P is on BD", "answers": "qc24d8b26f6"},
+    {"id": "s5", "works_on": ["s1"], "produces": "angle AQB, in the semicircle on AB, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s6", "works_on": ["s1"], "produces": "angle AQD, in the semicircle on DA, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s7", "works_on": ["s5", "s6"], "produces": "BQ and QD in one straight line: Q is on BD", "answers": "qc24d8b26f6"},
+    {"id": "s8", "works_on": ["s2", "s4", "s5", "s6", "s7"], "produces": "PQ along BD makes the alternate angles AQP and QPC both right, so equal; so AQ, the common chord of the circles on DA and AB, is parallel to CP, the common chord of the circles on BC and CD", "answers": "q3f29d19275"},
+    {"id": "s9", "works_on": ["given:g1", "given:g2"], "produces": "R the second point where the circles on AB and BC meet, S the second point where the circles on CD and DA meet; AR, RC, AS, SC joined"},
+    {"id": "s10", "works_on": ["s9"], "produces": "angle ARB, in the semicircle on AB, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s11", "works_on": ["s9"], "produces": "angle BRC, in the semicircle on BC, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s12", "works_on": ["s10", "s11"], "produces": "AR and RC in one straight line: R is on AC", "answers": "qc24d8b26f6"},
+    {"id": "s13", "works_on": ["s9"], "produces": "angle CSD, in the semicircle on CD, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s14", "works_on": ["s9"], "produces": "angle DSA, in the semicircle on DA, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s15", "works_on": ["s13", "s14"], "produces": "CS and SA in one straight line: S is on AC", "answers": "qc24d8b26f6"},
+    {"id": "s16", "works_on": ["s10", "s12", "s13", "s15"], "produces": "RS along AC makes the alternate angles BRS and RSD both right, so equal; so BR, the common chord of the circles on AB and BC, is parallel to DS, the common chord of the circles on CD and DA", "answers": "q3f29d19275"}
+  ],
+  "answer": ["s8", "s16"]
+}

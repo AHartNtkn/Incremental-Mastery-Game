@@ -1,0 +1,90 @@
+{
+  "problem": "q6c83e41c44",
+  "solution": "sbc33cd64",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD... the regular polygon; AO bisecting the angle at A",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BO bisecting the angle at B",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "angles OAB, OBA together equal to half of two angles of the polygon, each less than two right angles, so less than two right angles: the bisectors meet at a point O",
+      "answers": "q6b65b69dda"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "angle OAB = angle OBA (halves of equal angles), so OA = OB",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "OC joined; triangles OBA, OBC: BA = BC, BO common, angle OBA = angle OBC, so OC = OA and angle OCB = angle OAB, half the angle at C: OC bisects the angle at C; applied in turn at each corner, so OA, OB, OC, OD, ... are all equal and bisect the polygon's angles",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the circle with centre O and radius OA passes through every corner: described about the polygon"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "perpendiculars from O to each side of the polygon",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s6",
+        "s7"
+      ],
+      "produces": "the sides are equal chords of the circle about the polygon, so the perpendiculars from its centre O to them are all equal; applied to each side",
+      "answers": "qe6fd96036a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "the circle with centre O and radius one of these perpendiculars passes through the feet of all of them, each side being at right angles to a radius at its end, so it touches each side: inscribed in the polygon, with the same centre O; applied to each side",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s9"
+  ]
+}

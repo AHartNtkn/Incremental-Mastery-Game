@@ -1,0 +1,68 @@
+{
+  "problem": "q5fcc14eb09",
+  "solution": "sa67dadd9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB equal to CD, AD equal to BC, angle ABC equal to angle CDA (opposite sides and angles of parallelogram ABCD)",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "BY equal to DX, halves of the equal sides BC and AD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles ABY and CDX with AB equal to CD, BY equal to DX, angle ABY equal to angle CDX: angle AYB equal to angle CXD",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle CXD equal to the alternate angle XCY, AD being parallel to BC and XC cutting them",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle AYB equal to angle XCY, both equal to angle CXD"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "AY parallel to XC, the exterior angle AYB equalling the interior opposite angle XCY on the same side of BC",
+      "answers": "qafae95e0b1"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s6"
+      ],
+      "produces": "AX parallel to YC (parts of AD and BC), AY parallel to XC: AYCX a parallelogram"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

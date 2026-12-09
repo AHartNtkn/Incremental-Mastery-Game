@@ -1,0 +1,189 @@
+{
+  "problem": "q76098dfd25",
+  "solution": "s33009f80",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "with the angle at the centre named ACD, C the centre, and the angle at the circumference ABD on the same arc AD: whether C lies on a side of the angle ABD, within it, or without it",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "C on BA: CD equals CB, radii, so in the triangle DCB the angles CBD and CDB are equal",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BC produced through C to A: the exterior angle ACD of the triangle DCB equals the angles CBD and CDB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the angle ACD is twice CBD, that is twice ABD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "C within the angle ABD: the diameter BCE drawn through B and C"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "CA equals CB, radii, so in the triangle ACB the angles CAB and CBA are equal",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "CD equals CB, radii, so in the triangle DCB the angles CBD and CDB are equal",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "BC produced to E: the exterior angle ECA of the triangle ACB equals the angles CBA and CAB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the exterior angle ECD of the triangle DCB equals the angles CBD and CDB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "the angle ACD, made of ECA and ECD, equals CAB, CBA, CBD, CDB together, which is twice CBA and CBD together, that is twice ABD"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "C without the angle ABD: the diameter BCE drawn through B and C"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "given:g1"
+      ],
+      "produces": "CD equals CB, radii, so in the triangle DCB the angles CBD and CDB are equal",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "the exterior angle ECD of the triangle DCB equals the angles CBD and CDB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "the angle ECD is twice the angle EBD"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "given:g1"
+      ],
+      "produces": "CA equals CB, radii, so in the triangle ACB the angles CAB and CBA are equal",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "the exterior angle ECA of the triangle ACB equals the angles CBA and CAB together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s16"
+      ],
+      "produces": "the angle ECA is twice the angle EBA"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s11",
+        "s14"
+      ],
+      "produces": "the angle ECD equals ECA and ACD together, and EBD equals EBA and ABD together: ECA and ACD together equal twice EBA with twice ABD"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s18",
+        "s17"
+      ],
+      "produces": "taking away ECA, equal to twice EBA: the angle ACD equals twice ABD"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s10",
+    "s19"
+  ]
+}

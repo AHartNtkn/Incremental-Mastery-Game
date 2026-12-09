@@ -1,0 +1,80 @@
+{
+  "problem": "q8e0b82d52c",
+  "solution": "s0c38ac89",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "αβγ the triangle; βI and γI the bisectors of the angles at β and γ, meeting at I"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "IU drawn from I perpendicular to βγ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "IV drawn from I perpendicular to γα",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "IW drawn from I perpendicular to αβ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "triangles βUI and βWI with the right angles at U and W equal, angle IβU equal to angle IβW and βI common: IU equal to IW",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles γUI and γVI with the right angles at U and V equal, angle IγU equal to angle IγV and γI common: IU equal to IV",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "IU, IV and IW all equal: I is equally distant from the three sides"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s4",
+        "s7"
+      ],
+      "produces": "Iα joined; right-angled triangles αIV and αIW with IV equal to IW and the hypotenuse Iα common: angle IαV equal to angle IαW, so Iα bisects the angle at α and the three bisectors meet at I",
+      "answers": "q9b5c254425"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8"
+  ]
+}

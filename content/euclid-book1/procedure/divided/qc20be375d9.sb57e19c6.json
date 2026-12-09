@@ -1,0 +1,13 @@
+{
+  "problem": "qc20be375d9",
+  "solution": "sb57e19c6",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "Z, the centre of the given circle", "answers": "qcd673df8c5"},
+    {"id": "s2", "works_on": ["given:g2"], "produces": "M, the middle point of any one of the equal chords XY", "answers": "q56f9d57619"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "ZM joined, at right angles to XY", "answers": "qab29da0347"},
+    {"id": "s4", "works_on": ["given:g2", "s3"], "produces": "ZM, the distance of XY from Z, is the same length for every position of the equal chord XY", "answers": "qe6fd96036a"},
+    {"id": "s5", "works_on": ["s1", "s2", "s4"], "produces": "M lies on the fixed circle with centre Z and radius ZM, concentric with the given circle"},
+    {"id": "s6", "works_on": ["s3", "s5"], "produces": "XY, at right angles to the radius ZM at its end M, touches that concentric circle at M; so every chord equal to XY touches it", "answers": "qb44959bf86"}
+  ],
+  "answer": ["s6"]
+}

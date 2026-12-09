@@ -1,0 +1,62 @@
+{
+  "problem": "q9363c4f0fd",
+  "solution": "s79374d0b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C, the common centre of the concentric circles",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "A, the point of contact of a tangent from O to any of the circles; CA joined; angle OAC a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the right-angled triangle OAC the middle point of OC is equidistant from O, A, C: A lies on the circle on OC as diameter",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "any point A' of the circle on OC as diameter: angle OA'C a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "OA' touches the circle with centre C and radius CA', one of the concentric circles, at A'",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "the locus of the points of contact is the circle on OC as diameter"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

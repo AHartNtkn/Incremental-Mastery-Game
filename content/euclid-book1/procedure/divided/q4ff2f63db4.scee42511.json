@@ -1,0 +1,179 @@
+{
+  "problem": "q4ff2f63db4",
+  "solution": "scee42511",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangle ABC with AB the greater of the unequal sides AB, AC: angle ACB greater than angle ABC",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AD perpendicular to BC: in triangle ABD the angles BAD and ABD together equal a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "in triangle ACD the angles CAD and ACD together equal a right angle",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angle BAD greater than angle CAD"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "angle BAD greater than half angle BAC, that is than angle BAE: AE lies between AD and AB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AH cut off from AB equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g2"
+      ],
+      "produces": "HE joined"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7",
+        "given:g2"
+      ],
+      "produces": "triangles HAE and CAE: AH equal to AC, AE common, angle HAE equal to angle CAE; so HE equal to EC and angle AHE equal to angle ACE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "angle ACE (that is ACD) less than a right angle, so its equal angle AHE acute"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "angles AHE and BHE together equal two right angles: angle BHE obtuse",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "in triangle BHE the angles BHE and HEB together less than two right angles: angle HEB acute, less than angle BHE",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s8"
+      ],
+      "produces": "BE greater than HE, that is than EC",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g2",
+        "s12"
+      ],
+      "produces": "F, the middle point of BC, lies between E and B: AF lies between AE and AB"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s5",
+        "s13"
+      ],
+      "produces": "AE lies between AD and AF in position; D, E, F in that order on BC"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:g2",
+        "s14"
+      ],
+      "produces": "in triangle ADE, right-angled at D, the angles ADE and AED together less than two right angles: angle AED acute, less than angle ADE",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15"
+      ],
+      "produces": "AE greater than AD",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14",
+        "given:g2"
+      ],
+      "produces": "DE produced to F: the exterior angle AEF of triangle ADE greater than the interior opposite angle ADE, a right angle: angle AEF obtuse",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17"
+      ],
+      "produces": "in triangle AEF the angles AEF and AFE together less than two right angles: angle AFE acute, less than angle AEF",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s18"
+      ],
+      "produces": "AF greater than AE",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s16",
+        "s19"
+      ],
+      "produces": "AE greater than AD and less than AF: AE between AD and AF in length"
+    }
+  ],
+  "answer": [
+    "s14",
+    "s20"
+  ]
+}

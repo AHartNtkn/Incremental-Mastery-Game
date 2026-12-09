@@ -1,0 +1,52 @@
+{
+  "problem": "q44c0822b1d",
+  "solution": "sa3fd0404",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the n triangles PAB, QBC, RCD, ..., one on each side of polygon ABCD..., with vertices P, Q, R, ... the meeting points of the produced sides; in each, its three angles together equal to two right angles (applied to each of the n triangles)",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "all the angles of the n triangles together equal to 2n right angles"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angles PAB, QBC, RCD, ... are the exterior angles of the polygon made by producing its sides one way in order; together equal to four right angles",
+      "answers": "qf68fc983f7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angles PBA, QCB, RDC, ... are the exterior angles made by producing its sides the other way in order; together equal to four right angles",
+      "answers": "qf68fc983f7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "by subtraction: angles P, Q, R, ... together equal to 2n-8 right angles"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

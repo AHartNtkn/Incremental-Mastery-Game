@@ -1,0 +1,44 @@
+{
+  "problem": "q5fccd38c90",
+  "solution": "s59bfa7f7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CB joined, meeting the circumference ADB again at E; AE and AC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle ABC in circle ACB equal to angle ABE in the equal circle ADB (the same angle): arc AC equal to arc AE",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "equal arcs AC and AE in equal circles: AC equal to AE",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s3"
+      ],
+      "produces": "E is on the circle with centre A and radius AC and on the circumference ADB, so E coincides with D: C, D, B in one straight line"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

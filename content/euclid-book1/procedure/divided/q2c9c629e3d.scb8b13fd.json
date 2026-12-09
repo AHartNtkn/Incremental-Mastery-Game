@@ -1,0 +1,50 @@
+{
+  "problem": "q2c9c629e3d",
+  "solution": "scb8b13fd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "PQR the triangle; its inscribed circle touching QR at X, PQ at Y, PR at Z; PY equal to PZ, the two tangents from P",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "QY equal to QX, the two tangents from Q",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "RZ equal to RX, the two tangents from R",
+      "answers": "q22178a3d49"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the difference of PQ and PR, that is of PY with QY and PZ with RZ, equal to the difference of QY and RZ"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2",
+        "s3"
+      ],
+      "produces": "the difference of PQ and PR equal to the difference of QX and RX"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

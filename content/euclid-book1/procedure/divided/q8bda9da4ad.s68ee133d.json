@@ -1,0 +1,15 @@
+{
+  "problem": "q8bda9da4ad",
+  "solution": "s68ee133d",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "AB the given base: the locus of the vertex of the triangles on AB with the given area, the straight line CE parallel to AB", "answers": "q482c2ee998"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "D the middle point of AB", "answers": "q56f9d57619"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "DC at right angles to AB at D, meeting CE at C; AC, CB joined; E any other point of CE, AE, EB joined", "answers": "qf1d9fb3b5f"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "triangles ADC and BDC with AD equal to DB, DC common and the right angles at D equal: AC equal to CB (ACB isosceles), angle ACD equal to angle BCD", "answers": "q937ccc267d"},
+    {"id": "s5", "works_on": ["s1", "s3"], "produces": "CE parallel to AB, DC cutting them: angle DCE equal to the alternate angle CDB, a right angle", "answers": "q0f802d47b2"},
+    {"id": "s6", "works_on": ["s4", "s5"], "produces": "AC and CB make equal angles with CE, the complements of the equal angles ACD and BCD"},
+    {"id": "s7", "works_on": ["s3", "s6"], "produces": "A, B on the same side of CE, C the point at which AC, CB make equal angles with it: AC and CB together less than AE and EB", "answers": "q6e7fe4e746"},
+    {"id": "s8", "works_on": ["s4", "s7"], "produces": "adding AB: the perimeter of the isosceles triangle ACB less than that of any other triangle AEB on AB with the given area"}
+  ],
+  "answer": ["s8"]
+}

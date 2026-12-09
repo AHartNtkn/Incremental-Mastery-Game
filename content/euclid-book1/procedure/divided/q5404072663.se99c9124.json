@@ -1,0 +1,110 @@
+{
+  "problem": "q5404072663",
+  "solution": "se99c9124",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "D, the centre, found as the middle point of the diameter whose end is A: DA a radius and AE at right angles to DA at A",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "F any point in AE other than A, and DF joined: a triangle DAF with a right angle at A"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "in the triangle DAF the angles DAF and DFA together are less than two right angles",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "the angle DFA is less than a right angle, so less than the angle DAF"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "DF, opposite the greater angle DAF, is greater than DA",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "F, further from the centre D than the radius DA, is without the circle; F being any point of AE but A, the straight line AE falls without the circle"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "any straight line AF drawn from A between AE and the radius AD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s1"
+      ],
+      "produces": "DG from D perpendicular to AF, meeting it at G",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8",
+        "given:g2"
+      ],
+      "produces": "the angle DAG, a part of the right angle DAE, is less than a right angle, so less than the right angle DGA"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s8"
+      ],
+      "produces": "DA, opposite the greater angle DGA, is greater than DG",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "G, nearer the centre D than the radius, is within the circle"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s7"
+      ],
+      "produces": "AF, through A in the circumference and G within the circle, cuts the circle; AF being any straight line from A between AE and AD, none can be drawn there without cutting the circle"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s12"
+  ]
+}

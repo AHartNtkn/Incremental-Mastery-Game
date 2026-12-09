@@ -1,0 +1,42 @@
+{
+  "problem": "q01712a831b",
+  "solution": "s2d2847d0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangle BAC on base BC and parallelogram DF on base DC, D in BC with BC double of DC (BD = DC); AD joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangles BAD and DAC on the equal bases BD, DC between the same parallels: triangle BAD = triangle DAC, so triangle BAC is double of triangle DAC",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "parallelogram DF and triangle DAC on the same base DC between the same parallels: DF is double of triangle DAC",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle BAC = parallelogram DF"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

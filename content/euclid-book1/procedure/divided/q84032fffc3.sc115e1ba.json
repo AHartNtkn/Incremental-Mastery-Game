@@ -1,0 +1,39 @@
+{
+  "problem": "q84032fffc3",
+  "solution": "sc115e1ba",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the two given sides contain the right angle, or one of them is opposite the right angle",
+      "decides": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the given sides about the right angle: the square on the third side equals the sum of their squares",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "one given side opposite the right angle: its square equals the squares on the other given side and the third side, so the square on the third side equals the difference of the squares on the given sides",
+      "answers": "q15a305bc26"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3"
+  ]
+}

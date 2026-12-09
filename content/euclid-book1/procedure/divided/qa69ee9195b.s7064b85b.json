@@ -1,0 +1,80 @@
+{
+  "problem": "qa69ee9195b",
+  "solution": "s7064b85b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the triangle with the right angle BAC; D the middle point of the hypotenuse BC; AD joined",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AD equal to BD and to DC",
+      "answers": "qf4c3d45e93"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "AE the perpendicular on BC; BC bisected at D and divided unequally at E: the rectangle BE, EC together with the square on DE equals the square on BD",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle AED right: the square on AD equals the squares on AE and DE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the square on AE equals the rectangle BE, EC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "angle AEB right: the square on AB equals the squares on AE and BE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "CB divided at E: the rectangle CB, BE equals the rectangle BE, EC together with the square on BE",
+      "answers": "qae21c05108"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the square on AB equals the rectangle BE, EC with the square on BE, that is the rectangle CB, BE"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s8"
+  ]
+}

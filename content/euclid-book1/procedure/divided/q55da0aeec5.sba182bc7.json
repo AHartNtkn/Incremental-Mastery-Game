@@ -1,0 +1,53 @@
+{
+  "problem": "q55da0aeec5",
+  "solution": "sba182bc7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the middle point of the base BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "for any vertex A on the base BC: the squares on AB and AC together equal twice the squares on BD and DA",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "the square on DA equal to half the given sum less the square on BD: DA the same length for every such vertex"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "every such vertex lies on the circle with centre D and radius that length"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "conversely, for any point A of that circle the squares on AB and AC together equal twice the squares on BD and DA, so the given sum: the locus is that circle",
+      "answers": "q1d1ffb77e9"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s5"
+  ]
+}

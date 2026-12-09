@@ -1,0 +1,93 @@
+{
+  "problem": "q0e7aa31bea",
+  "solution": "se3d607b6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "with the sectors named OAB and PDE, O and P the centres: the chords AB and DE drawn, dividing each sector into a triangle and a segment"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the triangles OAB and PDE: OA equals PD, OB equals PE, the angle AOB equals DPE: the triangles are equal, and AB equals DE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "an angle ACB at a point C of the circumference on the other side of AB from the sector's arc is half the angle AOB",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "an angle DFE at a point F of the circumference on the other side of DE from the sector's arc is half the angle DPE",
+      "answers": "q76098dfd25"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:g1"
+      ],
+      "produces": "the angles ACB and DFE, halves of equal angles, are equal"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "an angle AGB in the sector's segment on AB, with ACB in the quadrilateral ACBG in the circle: AGB and ACB together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "an angle DHE in the sector's segment on DE, with DFE in the quadrilateral DFEH in the circle: DHE and DFE together equal two right angles",
+      "answers": "qef379bfeb9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the angles AGB and DHE are equal: the segments on AB and DE, containing equal angles, are similar"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s2"
+      ],
+      "produces": "the similar segments on the equal straight lines AB and DE are equal",
+      "answers": "q17c32d0d7a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2",
+        "s9"
+      ],
+      "produces": "the sectors, each the sum of an equal triangle and an equal segment, are equal"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

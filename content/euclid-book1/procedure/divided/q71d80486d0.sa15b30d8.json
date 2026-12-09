@@ -1,0 +1,84 @@
+{
+  "problem": "q71d80486d0",
+  "solution": "sa15b30d8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the first given line; at B a straight line at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "BC cut off on it equal to the second given line",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AC joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "at C a straight line at right angles to AC, and likewise at the end of each line joined to A in turn (D, E, ...), at right angles to that line",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "on each of these perpendiculars a part cut off equal to the next given line: CD equal to the third, DE to the fourth, and so on to the last",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "AD, AE, ... joined, each in turn, AE the last"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangle ABC right-angled at B: the square on AC equal to the squares on AB and BC",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "in each of the triangles ACD, ADE, ..., right-angled at C, D, ...: the square on AD equal to the squares on AC and CD, the square on AE equal to the squares on AD and DE, and so on",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "adding in turn: the square on AE equal to the squares on AB, BC, CD, DE, ..., that is to the sum of the squares on the given lines"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

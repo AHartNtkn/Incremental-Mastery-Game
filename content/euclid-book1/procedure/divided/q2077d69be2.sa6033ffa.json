@@ -1,0 +1,34 @@
+{
+  "problem": "q2077d69be2",
+  "solution": "sa6033ffa",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "supposing AB greater than AC: angle ACB greater than angle ABC",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "supposing AC greater than AB: angle ABC greater than angle ACB",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g2"
+      ],
+      "produces": "each supposition contradicts angle ABC equal to angle ACB: neither side greater, AB equal to AC"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

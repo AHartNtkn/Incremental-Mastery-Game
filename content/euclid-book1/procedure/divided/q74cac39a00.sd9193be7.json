@@ -1,0 +1,76 @@
+{
+  "problem": "q74cac39a00",
+  "solution": "sd9193be7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "H, the middle point of BC of the triangle ABC; AH joined, the median from A",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "K, the middle point of CA; BK joined, the median from B",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "L, the middle point of AB; CL joined, the median from C",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "AB and BC together greater than twice BK",
+      "answers": "q244655e9c8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "BC and CA together greater than twice CL",
+      "answers": "q244655e9c8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "CA and AB together greater than twice AH",
+      "answers": "q244655e9c8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "adding: twice AB, BC, CA together greater than twice AH, BK, CL together"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "halving: AB, BC, CA together, the perimeter, greater than AH, BK, CL together, the sum of the medians"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

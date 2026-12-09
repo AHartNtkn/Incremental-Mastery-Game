@@ -1,0 +1,62 @@
+{
+  "problem": "q38f9d474e2",
+  "solution": "sc8af61fb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g1"
+      ],
+      "produces": "BE, the perpendicular from B on CA, meeting it at E and passing through O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "AD and BE cutting at O: the angles BOD and AOE are equal",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1",
+        "given:g3"
+      ],
+      "produces": "the triangles BOD and AOE, with BOD equal to AOE and the right angles BDO and AEO equal: the third angles DBO and OAE are equal",
+      "answers": "q5520a52b9f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g3",
+        "given:g1"
+      ],
+      "produces": "BH joined: the angles CAH and CBH, in the same segment on CH of the circle about ABC, are equal, that is OAE equals HBD",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the angles DBO and DBH are equal"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g3"
+      ],
+      "produces": "the triangles BDO and BDH: the angles DBO and DBH equal, the right angles BDO and BDH equal, BD common: DO equals DH",
+      "answers": "qd2ddb239e0"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

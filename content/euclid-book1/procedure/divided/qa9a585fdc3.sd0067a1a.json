@@ -1,0 +1,87 @@
+{
+  "problem": "qa9a585fdc3",
+  "solution": "sd0067a1a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AQ and PQ joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "the equal angles PBQ and ABQ at the circumference stand on equal arcs: arc PQ equal to arc AQ",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the equal arcs PQ and AQ subtended by equal chords: PQ equal to AQ",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB, the diameter, greater than the chord BP",
+      "answers": "qc92c6954c4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles AQB and PQB: AQ equal to PQ, QB common, AB greater than PB; so angle AQB greater than angle PQB",
+      "answers": "q0cec9e3766"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "at Q, with QB, angle BQC equal to angle PQB, QC falling within angle AQB and meeting AB at C",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g3",
+        "s6"
+      ],
+      "produces": "triangles PBQ and CBQ: angle PBQ equal to angle CBQ, BQ common, angle PQB equal to angle CQB; so BP equal to BC and QP equal to QC",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g3",
+        "s7"
+      ],
+      "produces": "with BP, BQ equal to BC, BQ and the angles between them equal: triangle PBQ equal to triangle CBQ",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "triangle AQB greater than its part CQB, which equals triangle PBQ: triangle ABQ greater than triangle PBQ"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

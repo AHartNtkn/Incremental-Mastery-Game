@@ -1,0 +1,16 @@
+{
+  "problem": "q69f81a4a7e",
+  "solution": "sc86bb12a",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "answers": "qe13817d28a", "produces": "triangle ABC right-angled at A, AD perpendicular to BC: the rectangle BD, DC equal to the square on AD"},
+    {"id": "s2", "works_on": ["given:g1", "given:g2"], "answers": "qae21c05108", "produces": "the rectangle CB, BD equal to the rectangle BD, DC together with the square on BD"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "the rectangle CB, BD equal to the squares on BD and AD together"},
+    {"id": "s4", "works_on": ["given:g2"], "answers": "q15a305bc26", "produces": "in triangle ADB right-angled at D: the square on AB equal to the squares on BD and AD"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "the square on AB equal to the rectangle CB, BD"},
+    {"id": "s6", "works_on": ["given:g1", "given:g2"], "answers": "qae21c05108", "produces": "the rectangle BC, CD equal to the rectangle BD, DC together with the square on CD"},
+    {"id": "s7", "works_on": ["s1", "s6"], "produces": "the rectangle BC, CD equal to the squares on CD and AD together"},
+    {"id": "s8", "works_on": ["given:g2"], "answers": "q15a305bc26", "produces": "in triangle ADC right-angled at D: the square on AC equal to the squares on CD and AD"},
+    {"id": "s9", "works_on": ["s7", "s8"], "produces": "the square on AC equal to the rectangle BC, CD"}
+  ],
+  "answer": ["s5", "s9"]
+}

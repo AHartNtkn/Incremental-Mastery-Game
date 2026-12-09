@@ -1,0 +1,63 @@
+{
+  "problem": "q4d08193d2e",
+  "solution": "s99889652",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the line; C its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "whether the point of division lies within AB (D, internal) or in AB produced (E, external)",
+      "decides": [
+        "i1",
+        "i2",
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "id": "i1",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AF cut off from AB at A equal to BD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "i2",
+      "works_on": [
+        "s1",
+        "i1"
+      ],
+      "produces": "AC equal to CB and AF equal to BD: FC equal to CD, and FD, AD less AF, is the difference of AD and DB; so CD is half the difference of the segments"
+    },
+    {
+      "id": "e1",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "BA produced through A and AG cut off from it equal to BE",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "e2",
+      "works_on": [
+        "s1",
+        "e1"
+      ],
+      "produces": "AC equal to CB and AG equal to BE: GC equal to CE, and GE, GA with AE, is the sum of AE and EB; so CE is half the sum of the segments"
+    }
+  ],
+  "answer": [
+    "i2",
+    "e2"
+  ]
+}

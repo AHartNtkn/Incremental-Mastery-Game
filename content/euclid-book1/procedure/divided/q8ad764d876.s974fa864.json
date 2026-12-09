@@ -1,0 +1,69 @@
+{
+  "problem": "q8ad764d876",
+  "solution": "s974fa864",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, B the centres, M on the circle with centre A; AX, BX joined: the circles cutting orthogonally at X, AX and BX are at right angles, AX touches the circle with centre B and BX touches the circle with centre A"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g3"
+      ],
+      "produces": "AX touching the circle B at X, XN a chord of it: angle AXN equal to angle XPN in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "BX touching the circle A at X, XM a chord of it: angle BXM (that is BXN) equal to angle XYM in the alternate segment",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "angles XYP and XNP in the same segment XNYP of the circle B: angle XYM (that is XYP) equal to angle XNP",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angles XPN and XNP together equal to angles AXN and BXN together, that is angle AXB, a right angle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle XNP: the remaining angle PXN a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "a right angle PXN at the circumference standing on NP: NP a diameter",
+      "answers": "qa6bdc6f973"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

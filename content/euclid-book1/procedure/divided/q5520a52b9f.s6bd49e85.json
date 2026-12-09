@@ -1,0 +1,48 @@
+{
+  "problem": "q5520a52b9f",
+  "solution": "s6bd49e85",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the three angles of the first triangle together = two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the three angles of the second triangle together = two right angles",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the three angles of the one triangle together = the three angles of the other (any two right angles being equal)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the sum of the two angles of the one = the sum of the two equal angles of the other"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the third angles are equal (equals taken from equals)"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

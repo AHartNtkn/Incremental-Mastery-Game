@@ -1,0 +1,94 @@
+{
+  "problem": "qdc490f5a51",
+  "solution": "sce243496",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABC the circle; F its centre",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "E the point outside, ECA the cutting line, EB the touching line; FG drawn from F perpendicular to AC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "FB joined to the point of contact: angle FBE right",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "FG through the centre at right angles to the chord AC: AC bisected at G",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3",
+        "s4"
+      ],
+      "produces": "AC bisected at G and produced to E: the rectangle AE, EC together with the square on GC equals the square on GE",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "FE joined; angle FGE right: the square on GE equals the square on FE less the square on FG",
+      "answers": "qd2c26df981"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "FC joined; angle FGC right: the square on GC equals the square on FC less the square on FG",
+      "answers": "qd2c26df981"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the rectangle AE, EC equals the square on FE less the square on FC, that is less the square on FB, FC and FB being radii"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle FBE right: the square on FE less the square on FB equals the square on EB",
+      "answers": "qd2c26df981"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "the rectangle AE, EC equals the square on EB"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

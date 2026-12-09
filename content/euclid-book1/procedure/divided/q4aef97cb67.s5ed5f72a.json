@@ -1,0 +1,43 @@
+{
+  "problem": "q4aef97cb67",
+  "solution": "s5ed5f72a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CD the tangent to the arc at P bisected at P, C on OC and D on OD; EF any other tangent; GH drawn through P parallel to EF, G and H on OC and OD",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "of the straight lines through P ending in OC and OD, CD, bisected at P, cuts off the least triangle: triangle OCD less than triangle OGH",
+      "answers": "q516a8369fe"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "P lies on the side of EF towards O, the arc being concave towards O; so GH lies between O and EF and triangle OGH is less than triangle OEF"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle OCD less than triangle OEF, for every other tangent EF: CD cuts off the least triangle"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

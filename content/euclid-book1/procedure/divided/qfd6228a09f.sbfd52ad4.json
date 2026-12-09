@@ -1,0 +1,14 @@
+{
+  "problem": "qfd6228a09f",
+  "solution": "sbfd52ad4",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "O the middle point of AB, AB a side of the greater square", "answers": "q56f9d57619"},
+    {"id": "s2", "works_on": ["given:g1", "s1"], "produces": "the semicircle on AB, centre O"},
+    {"id": "s3", "works_on": ["given:g1"], "produces": "a straight line AF from A equal to C, a side of the less square", "answers": "q678d934d28"},
+    {"id": "s4", "works_on": ["s3", "s2"], "produces": "the circle with centre A and radius AF (equal to C), cutting the semicircle at D; DA, DB joined, AD equal to C"},
+    {"id": "s5", "works_on": ["s2", "s4"], "produces": "angle ADB, in the semicircle, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s6", "works_on": ["s5"], "produces": "the square on AB equals the squares on AD and DB; so the square on DB equals the difference of the squares on AB and AD, that is of the two given squares", "answers": "q15a305bc26"},
+    {"id": "s7", "works_on": ["s4", "s6"], "produces": "the square on DB, the square equal to the difference", "answers": "q822986e9b0"}
+  ],
+  "answer": ["s7"]
+}

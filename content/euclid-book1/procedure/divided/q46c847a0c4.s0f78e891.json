@@ -1,0 +1,82 @@
+{
+  "problem": "q46c847a0c4",
+  "solution": "s0f78e891",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle PBC: PB and PC together greater than BC",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle PCA: PC and PA together greater than CA",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle PAB: PA and PB together greater than AB",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "adding: twice PA, PB, PC together greater than BC, CA, AB together, so PA, PB, PC together greater than half the perimeter"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P within triangle ABC, PB and PC joined: CA and AB together greater than PB and PC together",
+      "answers": "qfbdb2133b0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P within triangle ABC, PC and PA joined: AB and BC together greater than PC and PA together",
+      "answers": "qfbdb2133b0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P within triangle ABC, PA and PB joined: BC and CA together greater than PA and PB together",
+      "answers": "qfbdb2133b0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "adding: twice BC, CA, AB together greater than twice PA, PB, PC together, so PA, PB, PC together less than the perimeter"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s8"
+  ]
+}

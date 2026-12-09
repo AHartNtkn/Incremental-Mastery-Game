@@ -1,0 +1,127 @@
+{
+  "problem": "qf2fbd04280",
+  "solution": "sdf45bfb3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AD cut off from AB equal to AC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "CD joined, cutting AP at E (the text's E: the point where CD crosses the bisector)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "triangles DAE and CAE: AD equal to AC, AE common, angle DAE equal to angle CAE; so DE equal to CE and angles AED, AEC equal, each a right angle",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the circle about the triangle BPC, meeting PA produced at F",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "BF, DF, CF joined"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angles PBC and PFC, in the same segment, equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angles PCB and PFB, in the same segment, equal",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "triangles DEF and CEF: DE equal to CE, EF common, right angles at E; so angle DFE equal to angle CFE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "angle BFD equal to angle PFC less angle PFB, so to the difference of angles PBC and PCB"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s9"
+      ],
+      "produces": "the difference greatest when angle BFD is greatest, F on the line AP and B, D on AB: the circle through B, D, F touches PF at F",
+      "answers": "q0a9e0acc7b"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "angle DFE, between the chord DF and the tangent FP, equal to angle DBF in the alternate segment of circle FDB",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "in triangle ABF, the exterior angle BAP equal to angles AFB and ABF together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g2",
+        "s6",
+        "s7",
+        "s8",
+        "s11",
+        "s12"
+      ],
+      "produces": "angle BAP, half angle BAC, equal to AFB together with AFD, so to AFB together with AFC; that is, to PCB together with PBC"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}

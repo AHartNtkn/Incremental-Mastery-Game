@@ -1,0 +1,93 @@
+{
+  "problem": "q381eb75115",
+  "solution": "s7a50486b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AD to the middle point D of BC: the squares on AB, AC together equal twice the square on BD with twice the square on AD",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the square on BC is four times the square on its half BD",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "twice the squares on AB, AC equal the square on BC with four times the square on AD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BE to the middle point E of CA: the squares on BC, BA together equal twice the square on CE with twice the square on BE",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the square on CA is four times the square on its half CE",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "twice the squares on BC, BA equal the square on CA with four times the square on BE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "CF to the middle point F of AB: the squares on CA, CB together equal twice the square on AF with twice the square on CF",
+      "answers": "q1d1ffb77e9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the square on AB is four times the square on its half AF",
+      "answers": "q0d751605d2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "twice the squares on CA, CB equal the square on AB with four times the square on CF"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s6",
+        "s9"
+      ],
+      "produces": "adding, and taking the squares on the three sides from both: three times the squares on AB, BC, CA together equal four times the squares on AD, BE, CF together"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

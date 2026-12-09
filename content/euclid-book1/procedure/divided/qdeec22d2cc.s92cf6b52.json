@@ -1,0 +1,76 @@
+{
+  "problem": "qdeec22d2cc",
+  "solution": "s92cf6b52",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AE bisecting angle BAC, meeting BC at E; angle BAE equal to angle EAC",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "in triangle AEC with CE produced through E to B, exterior angle AEB greater than interior opposite angle EAC",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "in triangle AEB with BE produced through E to C, exterior angle AEC greater than interior opposite angle EAB",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle AEB greater than angle BAE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle AEC greater than angle CAE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in triangle ABE, AB greater than BE, being opposite the greater angle AEB",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "in triangle ACE, AC greater than CE, being opposite the greater angle AEC",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s6",
+        "s7"
+      ],
+      "produces": "BA, AC together greater than BE, EC together, that is greater than BC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

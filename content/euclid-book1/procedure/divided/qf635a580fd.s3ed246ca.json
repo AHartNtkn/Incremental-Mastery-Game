@@ -1,0 +1,45 @@
+{
+  "problem": "qf635a580fd",
+  "solution": "s3ed246ca",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "D the point on CB produced beyond B: angles ABC and ABD together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "E the point on BC produced beyond C: angles ACB and ACE together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g3"
+      ],
+      "produces": "angle ABC equal to angle ACB, the remainders when the equal exterior angles ABD and ACE are taken from equal sums of two right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "AB equal to AC: triangle ABC is isosceles",
+      "answers": "q2077d69be2"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

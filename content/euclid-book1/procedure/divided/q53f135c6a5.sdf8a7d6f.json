@@ -1,0 +1,16 @@
+{
+  "problem": "q53f135c6a5",
+  "solution": "sdf8a7d6f",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g2"], "produces": "DC, a straight line whose square equals the given difference of squares", "answers": "q8589d426fd"},
+    {"id": "s2", "works_on": ["s1", "given:g1"], "produces": "rectangle CE on DC, with DE its other side, equal to the given rectangle", "answers": "q5f15af6609"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "CD produced to A so that rectangle CA, AD equals the square on DE", "answers": "q34449e790b"},
+    {"id": "s4", "works_on": ["s1"], "produces": "DB at right angles to CD at D", "answers": "qf1d9fb3b5f"},
+    {"id": "s5", "works_on": ["s3", "s4", "s2"], "produces": "B on DB with AB = DE; BC joined; so the square on AB equals rectangle CA, AD"},
+    {"id": "s6", "works_on": ["s4", "s5"], "produces": "in triangle ABC with perpendicular BD on AC falling within it, the square on AB equal to rectangle CA, AD, so angle ABC is a right angle", "answers": "qbf2d0105f4"},
+    {"id": "s7", "works_on": ["s4", "s6"], "produces": "rectangle AB, DC equals rectangle BD, BC", "answers": "q166375401e"},
+    {"id": "s8", "works_on": ["s7", "s5", "s2"], "produces": "rectangle BD, BC equals rectangle DE, DC, that is rectangle CE, the given rectangle"},
+    {"id": "s9", "works_on": ["s4", "s5", "s1"], "produces": "in triangle BDC right-angled at D, the square on BC equals the squares on BD and DC, so the difference of the squares on BC and BD equals the square on DC, the given difference", "answers": "q15a305bc26"}
+  ],
+  "answer": ["s8", "s9"]
+}

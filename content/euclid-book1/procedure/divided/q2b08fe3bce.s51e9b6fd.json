@@ -1,0 +1,163 @@
+{
+  "problem": "q2b08fe3bce",
+  "solution": "s51e9b6fd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the inscribed quadrilateral: AB and CD meeting at T, BC and AD meeting at R, AC and BD meeting at L"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "EFGH the circumscribed quadrilateral, with EF the tangent at B, FG at C, GH at D, HE at A; EF and HG meeting at S, FG and HE produced meeting at V"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "lines RAD and RBC through R: TL (T the meet of AB and DC, L of AC and DB) the polar of R",
+      "answers": "q69f6b72e38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "lines TAB and TDC through T: RL (R the meet of AD and BC, L of AC and BD) the polar of T",
+      "answers": "q69f6b72e38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g3",
+        "s1",
+        "s2"
+      ],
+      "produces": "chord BC through R: F, the meet of the tangents at B and C, on the polar of R",
+      "answers": "qcd01428d48"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g3",
+        "s1",
+        "s2"
+      ],
+      "produces": "chord AD through R: H, the meet of the tangents at A and D, on the polar of R",
+      "answers": "qcd01428d48"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g3",
+        "s1",
+        "s2"
+      ],
+      "produces": "chord AB through T: E, the meet of the tangents at A and B, on the polar of T",
+      "answers": "qcd01428d48"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g3",
+        "s1",
+        "s2"
+      ],
+      "produces": "chord CD through T: G, the meet of the tangents at C and D, on the polar of T",
+      "answers": "qcd01428d48"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "T, F, L, H on one straight line, the polar of R: FH passes through L, and R is the pole of FH"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s7",
+        "s8"
+      ],
+      "produces": "R, G, L, E on one straight line, the polar of T: EG passes through L, and T is the pole of EG"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s9",
+        "s10"
+      ],
+      "produces": "the diagonals AC, BD, FH, EG of the two quadrilaterals all pass through L"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "S the meet of the tangents at B and D: BD the polar of S",
+      "answers": "q32fdac9317"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "V the meet of the tangents at A and C: AC the polar of V",
+      "answers": "q32fdac9317"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g3",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "produces": "FH, BD, EG, AC through L: their poles R, S, T, V lie on the polar of L, so the third diagonals RT and SV lie in one straight line",
+      "answers": "q6a3ef618d7"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:g3",
+        "s9",
+        "s10"
+      ],
+      "produces": "FH and EG, the polars of R and T, meet at L: L the pole of RT, so SV (on RT) the polar of the meet of FH and EG",
+      "answers": "q7c13e5a4b6"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s9",
+        "s10",
+        "s14",
+        "s15"
+      ],
+      "produces": "R on EG and on SV, so R is the meet of EG and SV and FH is its polar; T on FH and on SV, so T is the meet of FH and SV and EG is its polar: each diagonal of EFGH the polar of the meet of the other two"
+    }
+  ],
+  "answer": [
+    "s11",
+    "s14",
+    "s16"
+  ]
+}

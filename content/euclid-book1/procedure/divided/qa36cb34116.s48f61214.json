@@ -1,0 +1,70 @@
+{
+  "problem": "qa36cb34116",
+  "solution": "s48f61214",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the nine-point circle of ABC passes through the middle points of AB, BC, CA and of AO, BO, CO",
+      "answers": "q016b289759"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the nine-point circle of triangle AOB passes through U, L, V, the middle points of AO, AB, BO",
+      "answers": "q016b289759"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the two circles have the three points U, L, V in common, and two circles cut in at most two points: the nine-point circle of AOB is that of ABC",
+      "answers": "q905a8a30b3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the nine-point circle of triangle BOC passes through the middle points of BO, BC, CO",
+      "answers": "q016b289759"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "the two circles have those three points in common: the nine-point circle of BOC is that of ABC",
+      "answers": "q905a8a30b3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the nine-point circle of triangle COA passes through the middle points of CO, CA, AO",
+      "answers": "q016b289759"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "the two circles have those three points in common: the nine-point circle of COA is that of ABC",
+      "answers": "q905a8a30b3"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5",
+    "s7"
+  ]
+}

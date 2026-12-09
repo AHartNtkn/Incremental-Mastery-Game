@@ -1,0 +1,52 @@
+{
+  "problem": "q4f8bf7c2e3",
+  "solution": "s6f3a1276",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the isosceles triangle, E the point in BC or BC produced, AE joined; AD from A perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AD bisects BC: BD equal to DC",
+      "answers": "q5c4a09d89a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ACE with AD perpendicular to CE or CE produced: the difference of the squares on AC and AE equal to the difference of the squares on CD and DE",
+      "answers": "q907d1f785a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the difference of the squares on CD and DE equal to the rectangle under the sum and the difference of CD and DE",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "BD equal to CD: the sum of CD and DE is BE and their difference is EC; the difference of the squares on AE and on the side AC equal to the rectangle BE, EC under the segments of the base"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

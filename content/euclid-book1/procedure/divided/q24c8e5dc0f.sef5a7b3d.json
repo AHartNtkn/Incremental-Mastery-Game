@@ -1,0 +1,78 @@
+{
+  "problem": "q24c8e5dc0f",
+  "solution": "sef5a7b3d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BE bisecting the angle ABC of triangle ABC, meeting AC at E",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "ED through E parallel to BC, meeting AB at D",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "EF through E parallel to AB, meeting BC at F",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "DBFE a parallelogram: DE equal to BF, DB equal to EF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "angle DEB equal to the alternate angle EBF, DE being parallel to BC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "angle DEB equal to angle DBE"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "DB equal to DE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "DB, BF, FE, ED all equal: DBFE is a rhombus inscribed in the triangle with its angle at B the angle ABC"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

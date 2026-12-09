@@ -1,0 +1,32 @@
+{
+  "problem": "q599e95911e",
+  "solution": "sac7c3e27",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangle ABC with angle ACB equal to angles CAB and ABC together; BC produced to D: the exterior angle ACD equals angles CAB and ABC together",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angles ACB and ACD each equal angles CAB and ABC together, so angle ACB equals angle ACD"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "ACB and ACD are adjacent angles made by AC standing on BD and are equal, so each is a right angle"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

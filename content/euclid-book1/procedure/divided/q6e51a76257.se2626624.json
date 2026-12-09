@@ -1,0 +1,42 @@
+{
+  "problem": "q6e51a76257",
+  "solution": "se2626624",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "the side of the described square equals the diameter of the circle, so the described square equals the square on the diameter"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the inscribed square's right angle at a corner on the circumference: the diagonal on which it stands is a diameter",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "the square on that diagonal equals the squares on the two sides of the inscribed square about the right angle, so is double the inscribed square",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the described square is double the inscribed square"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

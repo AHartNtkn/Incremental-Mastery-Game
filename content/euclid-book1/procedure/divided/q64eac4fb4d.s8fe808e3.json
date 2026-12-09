@@ -1,0 +1,40 @@
+{
+  "problem": "q64eac4fb4d",
+  "solution": "s8fe808e3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the given line, bisected at C",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "D any other point of AB: squares on AD, DB together equal to twice the squares on AC, CD",
+      "answers": "qdd959f187d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AC equal to CB: squares on AD, DB equal to squares on AC, CB together with twice the square on CD"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "squares on AC, CB less than squares on AD, DB, for every point D other than C: the division at C, the middle point, makes the sum of the squares least"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

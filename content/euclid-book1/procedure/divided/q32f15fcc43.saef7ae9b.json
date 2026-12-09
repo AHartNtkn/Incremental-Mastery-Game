@@ -1,0 +1,127 @@
+{
+  "problem": "q32f15fcc43",
+  "solution": "saef7ae9b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC, D the middle point of BC, so BD equal to DC: AD equal to, greater than or less than BD",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD equal to DB: triangle ADB isosceles, angle BAD equal to angle B",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD equal to DC: triangle ADC isosceles, angle CAD equal to angle C",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle A equal to angles B and C together"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "one angle of triangle ABC equal to the other two together: angle A right",
+      "answers": "q4b0302e833"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD greater than BD: in triangle ABD angle B greater than angle BAD",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD greater than DC: in triangle ADC angle C greater than angle CAD",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "angle A less than angles B and C together"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "one angle of triangle ABC less than the other two together: angle A acute"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD less than BD: in triangle ABD angle BAD greater than angle B",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AD less than DC: in triangle ADC angle CAD greater than angle C",
+      "answers": "qd4a57e175e"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11"
+      ],
+      "produces": "angle A greater than angles B and C together"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "one angle of triangle ABC greater than the other two together: angle A obtuse"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s9",
+    "s13"
+  ]
+}

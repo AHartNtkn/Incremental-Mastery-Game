@@ -1,0 +1,148 @@
+{
+  "problem": "q3c73aadad7",
+  "solution": "sb85ce638",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "YW drawn at right angles to XY at Y",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "YZ bisecting angle XYW: angle XYZ half a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "the circle with centre X and radius equal to P, cutting YZ at Q; XQ equal to P"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s3"
+      ],
+      "produces": "QO drawn from Q perpendicular to XY, O in XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "in triangle QOY, angle QOY right and angle OYQ half a right angle, so angle OQY half a right angle, equal to angle OYQ",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "OY equal to OQ",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "square on XQ equal to the squares on XO, OQ",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "produces": "squares on XO, OY together equal to the square on XQ, that is the square on P: XY divided at O as required"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "for every point Q of YZ, with O the foot of its perpendicular on XY, the squares on XO, OY together equal the square on XQ, so they are least when XQ is least"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "Q' the foot of the perpendicular from X on YZ",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "XQ' the least straight line from X to YZ",
+      "answers": "qed56de9a8d"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s10"
+      ],
+      "produces": "Q'O' drawn from Q' perpendicular to XY, O' in XY",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s9",
+        "s11",
+        "s12"
+      ],
+      "produces": "the squares on XO', O'Y together the least of all such divisions of XY"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s2",
+        "s10"
+      ],
+      "produces": "in triangle XQ'Y, angle at Q' right and angle Q'YX half a right angle, so angle Q'XY half a right angle, equal to angle Q'YX",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "Q'X equal to Q'Y",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "produces": "in triangles Q'O'X, Q'O'Y: angles at X and Y equal, angles at O' right, Q'O' common, so O'X equal to O'Y: O' the middle point of XY, the division for which the squares are least",
+      "answers": "qf10449320c"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s16"
+  ]
+}

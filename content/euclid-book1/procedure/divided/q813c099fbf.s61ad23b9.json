@@ -1,0 +1,200 @@
+{
+  "problem": "q813c099fbf",
+  "solution": "s61ad23b9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle PQRSXT",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "OP, OR, OX joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "each side of the hexagon equal to the radius: PQ, QR, RS, SX, XT, TP each equal to OP, OR, OX",
+      "answers": "q5a3aa2a16a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles PQR and POR: PQ equal to PO, QR equal to OR, PR common; so angle PQR equal to angle POR",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "with PQ, QR equal to PO, OR and the angles between them equal: triangle PQR equal to triangle POR",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles RSX and ROX: RS equal to RO, SX equal to OX, RX common; so angle RSX equal to angle ROX",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "triangle RSX equal to triangle ROX",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles XTP and XOP: XT equal to XO, TP equal to OP, XP common; so angle XTP equal to angle XOP",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8"
+      ],
+      "produces": "triangle XTP equal to triangle XOP",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s7",
+        "s9"
+      ],
+      "produces": "the hexagon is triangle PRX with PQR, RSX, XTP, that is PRX with POR, ROX, XOP, which together make PRX: the hexagon twice triangle PRX, the triangle half the hexagon"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "PO produced meeting RX at Z"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "triangles POR and POX: PR equal to PX, OR equal to OX, PO common; so angle RPO equal to angle XPO",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "triangles RPZ and XPZ: PR equal to PX, PZ common, angle RPZ equal to angle XPZ; so RZ equal to ZX and angle PZR equal to angle PZX",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "the equal angles PZR and PZX together equal two right angles: each right, PZ perpendicular to RX, and PZ a median of PRX",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "triangles ROP and ROX: RP equal to RX, OP equal to OX, RO common; so angle PRO equal to angle XRO",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15"
+      ],
+      "produces": "RO produced meeting PX at W; triangles PRW and XRW: RP equal to RX, RW common, angle PRW equal to angle XRW; so PW equal to WX: RW a median of PRX, through O",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s14",
+        "s16"
+      ],
+      "produces": "the medians of PRX meet at O, which is two thirds of PZ from P: PO twice OZ",
+      "answers": "qa24fe72f53"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s11",
+        "s14"
+      ],
+      "produces": "in triangle ROZ, right-angled at Z, the angles ROZ and RZO together less than two right angles: angle ROZ acute",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s11",
+        "s18"
+      ],
+      "produces": "angles POR and ROZ together equal two right angles: angle POR obtuse",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s14",
+        "s19"
+      ],
+      "produces": "triangle POR obtuse at O, RZ perpendicular to PO produced: the square on PR equal to the squares on PO and OR together with twice the rectangle PO, OZ",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s17",
+        "s20"
+      ],
+      "produces": "OR equal to PO and twice OZ equal to PO, so twice the rectangle PO, OZ equals the square on PO: the square on PR three times the square on PO"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s3",
+        "s21"
+      ],
+      "produces": "PO equal to PQ: the square on PR, the side of the triangle, three times the square on PQ, the side of the hexagon"
+    }
+  ],
+  "answer": [
+    "s10",
+    "s22"
+  ]
+}

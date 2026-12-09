@@ -1,0 +1,105 @@
+{
+  "problem": "q31457912e1",
+  "solution": "sab7d06d6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AG drawn from A perpendicular to CD, G on CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "AG produced beyond G to E, with GE equal to AG",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2",
+        "given:g1"
+      ],
+      "produces": "BE joined, meeting CD at F"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "AF joined; in triangles AGF and EGF: AG equal to EG, GF common, the right angles AGF and EGF equal; so AF equal to EF and angle AFG equal to angle EFG",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "angle EFG equal to the vertically opposite angle BFD",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "angle AFG equal to angle BFD: AF and FB are equally inclined to CD"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:g1"
+      ],
+      "produces": "any other point H in CD; AH, HB, EH joined; in triangles AGH and EGH: AG equal to EG, GH common, the right angles at G equal; so AH equal to EH",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "AF and FB together equal to EF and FB together, that is to EB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "AH and HB together equal to EH and HB together"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s3"
+      ],
+      "produces": "in triangle EHB, EB less than EH and HB together",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "AF and FB together less than AH and HB together: the sum is least at F"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s11"
+  ]
+}

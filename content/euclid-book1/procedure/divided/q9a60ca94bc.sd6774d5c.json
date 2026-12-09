@@ -1,0 +1,12 @@
+{
+  "problem": "q9a60ca94bc",
+  "solution": "sd6774d5c",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "C, the centre of the first circle", "answers": "qcd673df8c5"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "O, the centre of the second circle", "answers": "qcd673df8c5"},
+    {"id": "s3", "works_on": ["given:g1", "s1", "s2"], "produces": "A and B, the points where the circles cut; CO meeting the common chord AB at N; CA, CB, OA, OB joined, with CA = CB and OA = OB as radii"},
+    {"id": "s4", "works_on": ["s3"], "produces": "in triangles CAO, CBO, with CA = CB, OA = OB and CO common, angle ACO = angle BCO", "answers": "q1b02661305"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "in triangles CAN, CBN, with CA = CB, CN common and angle ACN = angle BCN, AN = BN", "answers": "q937ccc267d"}
+  ],
+  "answer": ["s5"]
+}

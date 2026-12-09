@@ -1,0 +1,113 @@
+{
+  "problem": "q258210a40f",
+  "solution": "sad66ca1c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB drawn from the given point A perpendicular to the given line BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AC any straight line from A to BC; E its point of section, the rectangle CA, AE equal to the given square"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ED drawn from E at right angles to AC, meeting AB at D",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the quadrilateral CBDE has the opposite angles at B and E right, together two right angles: a circle can be described about it",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "from A, outside that circle, AC cuts it at C and E and AB at B and D: the rectangle CA, AE equal to the rectangle BA, AD",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g3",
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "the rectangle BA, AD equal to the given square, and BA is fixed: AD the same for every line AC, D a fixed point of AB"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "AD, a fixed base, subtends the right angle AED at E: E on the circle on AD as diameter",
+      "answers": "q98b4904663"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "conversely, any point E' of the circle on AD as diameter; AE' produced meeting BC at C': angle AE'D, in the semicircle, a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "the quadrilateral C'BDE' has the opposite angles at B and E' right: a circle can be described about it",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "from A, outside that circle: the rectangle C'A, AE' equal to the rectangle BA, AD",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s6",
+        "s10"
+      ],
+      "produces": "the rectangle C'A, AE' equal to the given square: E' is the point of section of AC'"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s11"
+      ],
+      "produces": "the locus of the point of section is the circle on AD as diameter"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

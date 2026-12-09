@@ -1,0 +1,70 @@
+{
+  "problem": "qaeb233f9b6",
+  "solution": "s625dbe17",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AQBP a rhombus, its four sides equal: its diagonals AB and QP bisect each other at right angles at N",
+      "answers": "qa970ede353"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "OA equal to OB: O on the locus of points equidistant from A and B, the straight line bisecting AB at right angles, which is QP: P, O, Q in one straight line",
+      "answers": "q1fea756f23"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OQ the difference and OP the sum of ON and NQ, NP being equal to NQ: the rectangle OQ, OP equal to the square on ON less the square on NQ",
+      "answers": "qe4cb865a7f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle ONA right-angled at N: the square on OA equal to the squares on ON, NA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle QNA right-angled at N: the square on QA equal to the squares on QN, NA",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "the rectangle OQ, OP equal to the square on OA less the square on QA, the same in every position: P the inverse of Q with respect to O for that square"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "CQ equal to CO, C fixed: Q moves on the circle with centre C through O, so its inverse P moves on a straight line",
+      "answers": "q42329b830c"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

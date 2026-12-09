@@ -1,0 +1,15 @@
+{
+  "problem": "qe9583868b2",
+  "solution": "sba09ee65",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "the figure ABCDE with AC joined"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "the figure ABCDE with AD joined"},
+    {"id": "s3", "works_on": ["s1"], "produces": "BF through B parallel to AC, meeting DC produced at F", "answers": "qb54cd93a38"},
+    {"id": "s4", "works_on": ["s2"], "produces": "EG through E parallel to AD, meeting CD produced at G", "answers": "qb54cd93a38"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "AF and AG joined; triangle AFG"},
+    {"id": "s6", "works_on": ["s1", "s3", "s5"], "produces": "triangle AFC equal to triangle ABC, on the same base AC between the parallels AC, BF", "answers": "qf75018d619"},
+    {"id": "s7", "works_on": ["s2", "s4", "s5"], "produces": "triangle AGD equal to triangle AED, on the same base AD between the parallels AD, EG", "answers": "qf75018d619"},
+    {"id": "s8", "works_on": ["s6", "s7", "s5"], "produces": "triangle AFG = AFC + ACD + AGD = ABC + ACD + AED = the figure ABCDE"}
+  ],
+  "answer": ["s8"]
+}

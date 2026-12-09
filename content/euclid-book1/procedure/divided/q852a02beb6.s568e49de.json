@@ -1,0 +1,53 @@
+{
+  "problem": "q852a02beb6",
+  "solution": "s568e49de",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P the given point, AB the given line: PR perpendicular from P to AB, R in AB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "PR produced to P' with RP' equal to PR: P' fixed by P and AB alone",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "C the centre on AB of any one of the circles; CP, CP' joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles CRP, CRP' with CR common, RP equal to RP', the angles at R right: CP equal to CP'",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the circle with centre C through P has radius CP equal to CP', so passes through P'; C being any of the centres, every circle of the system passes through P'"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s5"
+  ]
+}

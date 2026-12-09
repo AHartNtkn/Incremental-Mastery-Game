@@ -1,0 +1,62 @@
+{
+  "problem": "q710321ee07",
+  "solution": "s4f3ac649",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "XYZ the given isosceles triangle with XY equal to XZ: the circle with centre X and radius XY, which passes through Z"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XO drawn from X perpendicular to the base YZ, O its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "OX produced through X to meet the circle at P; PY and PZ joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "XO through the centre at right angles to the chord YZ: YO equal to ZO",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangles YOP and ZOP with YO equal to ZO, OP common and the right angles at O equal: YP equal to ZP, so PYZ is an isosceles triangle on the base YZ",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle YXZ at the centre and angle YPZ at the circumference on the arc YZ: angle YPZ is half angle YXZ",
+      "answers": "q76098dfd25"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

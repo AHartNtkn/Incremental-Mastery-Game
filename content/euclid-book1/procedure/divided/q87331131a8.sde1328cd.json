@@ -1,0 +1,87 @@
+{
+  "problem": "q87331131a8",
+  "solution": "sde1328cd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB bisected at D",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC bisected at E",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "at D a straight line at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "at E a straight line at right angles to BC",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the two perpendiculars produced to meet at F"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "FA, FB, FC joined"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s6"
+      ],
+      "produces": "triangles FDA and FDB: DA equal to DB, FD common, the right angles FDA and FDB equal; so FA equal to FB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s4",
+        "s6"
+      ],
+      "produces": "triangles FEB and FEC: EB equal to EC, FE common, the right angles FEB and FEC equal; so FB equal to FC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "FA, FB, FC equal: F equidistant from A, B, C"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

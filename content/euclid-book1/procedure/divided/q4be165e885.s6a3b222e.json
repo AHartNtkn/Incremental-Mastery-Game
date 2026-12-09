@@ -1,0 +1,114 @@
+{
+  "problem": "q4be165e885",
+  "solution": "s6a3b222e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OM drawn from O perpendicular to the fixed line, M its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "given:g4",
+        "s1"
+      ],
+      "produces": "QS drawn from Q at right angles to OP, meeting OM at S",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in the quadrilateral SQPM the opposite angles SQP and SMP are right: P, M, S, Q lie on one circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "from O, outside that circle: the rectangle OS, OM equals the rectangle OQ, OP",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g4",
+        "s1"
+      ],
+      "produces": "the rectangle OQ, OP is constant and OM is fixed, so OS is constant: S is a fixed point of OM"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "N, the middle point of OS",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "triangle OQS right-angled at Q: NQ equal to NO and NS, so Q lies on the fixed circle on OS as diameter",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "conversely, any point Q of that circle other than O; OQ meeting the fixed line at P"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "angle OQS a right angle, in the semicircle on OS",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "s8",
+        "s1"
+      ],
+      "produces": "in the quadrilateral SQPM the opposite angles at Q and M are right: P, M, S, Q lie on one circle",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s5"
+      ],
+      "produces": "the rectangle OQ, OP equals the rectangle OS, OM, the given constant: Q is a point of the locus",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s11"
+      ],
+      "produces": "the locus of Q is the circumference of the circle on OS as diameter"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

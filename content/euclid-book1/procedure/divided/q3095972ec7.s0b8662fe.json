@@ -1,0 +1,49 @@
+{
+  "problem": "q3095972ec7",
+  "solution": "s0b8662fe",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB produced through B to D with BD equal to BC, so AD is the line made of AB and BC",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the square on AD equal to the squares on AB, BD together with twice the rectangle AB, BD",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "the square on AD equal to the squares on AB, BC together with twice the rectangle AB, BC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the squares on AB, BC equal to twice the rectangle AB, BC together with the square on AC",
+      "answers": "q76023b6360"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "the square on AD equal to four times the rectangle AB, BC together with the square on AC"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

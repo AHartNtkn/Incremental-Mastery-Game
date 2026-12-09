@@ -1,0 +1,298 @@
+{
+  "problem": "q0199a1e042",
+  "solution": "se95914ff",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "P the middle point of the arc XZ, Q of the arc XY, O of the arc YZ; OX, OY, OZ, OP, OQ, PX, PY, PZ, PQ, QX, QY, QZ joined; X, Y, Z also name the angles of XYZ"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the equal arcs XP and PZ: angle XOP equal to angle POZ, each half of XOZ",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "angles XOZ and XYZ in the same segment: XOZ equal to Y; angle XOP half of Y",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the equal arcs XQ and QY: angle XOQ equal to angle QOY, each half of XOY",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "angles XOY and XZY in the same segment: XOY equal to Z; angle XOQ half of Z",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "angle POQ, which is XOP with XOQ, equal to half of Y and Z together"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the equal arcs YQ and QX: angle YPQ equal to angle QPX, each half of YPX",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "angles YPX and YZX in the same segment: YPX equal to Z; angle YPQ half of Z",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the equal arcs YO and OZ: angle YPO equal to angle OPZ, each half of YPZ",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9"
+      ],
+      "produces": "angles YPZ and YXZ in the same segment: YPZ equal to X; angle YPO half of X",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "angle QPO, which is QPY with YPO, equal to half of X and Z together"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the equal arcs ZP and PX: angle ZQP equal to angle PQX, each half of ZQX",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "angles ZQX and ZYX in the same segment: ZQX equal to Y; angle ZQP half of Y",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the equal arcs ZO and OY: angle ZQO equal to angle OQY, each half of ZQY",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14"
+      ],
+      "produces": "angles ZQY and ZXY in the same segment: ZQY equal to X; angle ZQO half of X",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s15"
+      ],
+      "produces": "angle PQO, which is PQZ with ZQO, equal to half of X and Y together"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "triangle XYZ: X, Y, Z together equal to two right angles",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "chords XO and PQ cutting at A: the angle XAP equal to the angles at the circumference standing on the arcs XP and QO together, that is on XP, XQ (equal to QY) and YO",
+      "answers": "qa078872ede"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s3",
+        "s5",
+        "s10",
+        "s17",
+        "s18"
+      ],
+      "produces": "those angles are XOP, XOQ and YPO, halves of Y, Z and X: angle XAP half of two right angles; XO at right angles to PQ at A"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "chords YP and OQ cutting at B: the angle YBO equal to the angles at the circumference standing on the arcs YO and PQ together, that is on YO, QX and XP",
+      "answers": "qa078872ede"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s3",
+        "s5",
+        "s10",
+        "s17",
+        "s20"
+      ],
+      "produces": "those angles are YPO, XOQ and XOP, halves of X, Z and Y: angle YBO a right angle; YP at right angles to OQ at B"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "chords ZQ and OP cutting at C: the angle ZCO equal to the angles at the circumference standing on the arcs ZO and PQ together, that is on ZO, QX and XP",
+      "answers": "qa078872ede"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s3",
+        "s5",
+        "s15",
+        "s17",
+        "s22"
+      ],
+      "produces": "those angles are ZQO, XOQ and XOP, halves of X, Z and Y: angle ZCO a right angle; ZQ at right angles to OP at C"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s19",
+        "s21",
+        "s23"
+      ],
+      "produces": "ABC the pedal triangle of POQ: at A on PQ, angles QAB and PAC each equal to angle POQ",
+      "answers": "qd09d1206f0"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s24"
+      ],
+      "produces": "BA standing on PQ: angles QAB and BAP together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s6",
+        "s17",
+        "s24",
+        "s25"
+      ],
+      "produces": "BAP is BAC with CAP: angle BAC equal to two right angles less QAB and PAC, that is less Y and Z: BAC equal to X"
+    },
+    {
+      "id": "s27",
+      "works_on": [
+        "s19",
+        "s21",
+        "s23"
+      ],
+      "produces": "at C on OP, angles OCB and PCA each equal to angle PQO",
+      "answers": "qd09d1206f0"
+    },
+    {
+      "id": "s28",
+      "works_on": [
+        "s27"
+      ],
+      "produces": "CB standing on OP: angles OCB and BCP together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s29",
+      "works_on": [
+        "s16",
+        "s17",
+        "s27",
+        "s28"
+      ],
+      "produces": "BCP is BCA with ACP: angle ACB equal to two right angles less OCB and PCA, that is less X and Y: ACB equal to Z"
+    },
+    {
+      "id": "s30",
+      "works_on": [
+        "s19",
+        "s21",
+        "s23"
+      ],
+      "produces": "at B on OQ, angles QBA and OBC each equal to angle QPO",
+      "answers": "qd09d1206f0"
+    },
+    {
+      "id": "s31",
+      "works_on": [
+        "s30"
+      ],
+      "produces": "BA standing on OQ: angles QBA and ABO together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s32",
+      "works_on": [
+        "s11",
+        "s17",
+        "s30",
+        "s31"
+      ],
+      "produces": "ABO is ABC with CBO: angle ABC equal to two right angles less QBA and OBC, that is less X and Z: ABC equal to Y"
+    },
+    {
+      "id": "s33",
+      "works_on": [
+        "s26",
+        "s29",
+        "s32"
+      ],
+      "produces": "the pedal triangle ABC of PQO equiangular to XYZ: angle A equal to X, B to Y, C to Z"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s11",
+    "s16",
+    "s33"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "problem": "q5c5167d8d5",
+  "solution": "sa01740a5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A, B, C the three circles; O the meeting point of the radical axis of A and B and the radical axis of A and C"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "from O, OP touching circle A at P",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "from O, OQ touching circle B at Q",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "from O, OR touching circle C at R",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "O on the radical axis of A and B, the locus of points with equal tangents to A and B: OP equal to OQ"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "O on the radical axis of A and C: OP equal to OR"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "OQ equal to OR"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g2"
+      ],
+      "produces": "O on the radical axis of B and C: the three radical axes meet at O"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

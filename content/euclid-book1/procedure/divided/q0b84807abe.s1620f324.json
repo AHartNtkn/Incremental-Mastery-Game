@@ -1,0 +1,23 @@
+{
+  "problem": "q0b84807abe",
+  "solution": "s1620f324",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "answers": "q3bb437485e", "produces": "D on AB produced beyond B with BD equal to BC, so AD equal to AB and BC together"},
+    {"id": "s2", "works_on": ["s1"], "answers": "q56f9d57619", "produces": "E, the middle point of AD"},
+    {"id": "s3", "works_on": ["given:g1"], "answers": "qb54cd93a38", "produces": "the straight line BF through B parallel to AC"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "the circle with centre A and radius AE, cutting BF at G; AG equal to AE"},
+    {"id": "s5", "works_on": ["s4"], "produces": "the straight line AG"},
+    {"id": "s6", "works_on": ["given:g1"], "answers": "q56f9d57619", "produces": "H, the middle point of AC: AH equal to HC"},
+    {"id": "s7", "works_on": ["s6"], "produces": "the straight line BH"},
+    {"id": "s8", "works_on": ["s6", "s5", "s3"], "answers": "qb54cd93a38", "produces": "the straight line HF through H parallel to AG, meeting BF at F"},
+    {"id": "s9", "works_on": ["s3", "s8"], "produces": "AGFH a parallelogram: AG parallel to HF, GF parallel to AH"},
+    {"id": "s10", "works_on": ["s9"], "answers": "q0b302a528b", "produces": "HF equal to AG and GF equal to AH"},
+    {"id": "s11", "works_on": ["s10", "s4", "s2", "s1"], "produces": "HF and AG together equal to twice AE, that is to AD, that is to AB and BC together"},
+    {"id": "s12", "works_on": ["s10", "s6"], "produces": "GF and AH together equal to HC and AH together, that is to AC"},
+    {"id": "s13", "works_on": ["s11", "s12"], "produces": "the perimeter of AGFH equal to the perimeter of triangle ABC"},
+    {"id": "s14", "works_on": ["s9", "s7", "s3"], "answers": "q4b3586b7dc", "produces": "parallelogram AGFH double of triangle ABH (same base AH, between the parallels AC and BF)"},
+    {"id": "s15", "works_on": ["s6", "s7", "s3"], "answers": "qc7052b119a", "produces": "triangle ABH equal to triangle HBC (equal bases AH and HC, between the parallels AC and BF), so triangle ABC double of triangle ABH"},
+    {"id": "s16", "works_on": ["s14", "s15"], "produces": "parallelogram AGFH equal in area to triangle ABC"}
+  ],
+  "answer": ["s9", "s13", "s16"]
+}

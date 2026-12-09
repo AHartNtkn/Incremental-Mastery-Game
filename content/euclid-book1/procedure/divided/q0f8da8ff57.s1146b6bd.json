@@ -1,0 +1,58 @@
+{
+  "problem": "q0f8da8ff57",
+  "solution": "s1146b6bd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "XY and XZ the two lines (XY the greater); XY produced beyond X and XZ cut off on it from X: Y and Z on opposite sides of X, YZ equal to XY and XZ together",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "YZ bisected at M",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "YM equal to half the sum of XY and XZ"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "XZ' cut off from XY, from X, equal to XZ: Y and Z' on the same side of X, YZ' equal to the difference of XY and XZ",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "YZ' bisected at N",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "YN equal to half the difference of XY and XZ"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

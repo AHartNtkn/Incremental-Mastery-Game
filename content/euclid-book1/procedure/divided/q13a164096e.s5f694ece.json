@@ -1,0 +1,19 @@
+{
+  "problem": "q13a164096e",
+  "solution": "s5f694ece",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g2"], "produces": "half of the first given base angle", "answers": "q1b4feb2b96"},
+    {"id": "s2", "works_on": ["given:g2"], "produces": "half of the second given base angle", "answers": "q1b4feb2b96"},
+    {"id": "s3", "works_on": ["given:g1", "s1"], "produces": "XY equal to the given perimeter; at X a straight line making angle YXA equal to half the first base angle", "answers": "qde226eb266"},
+    {"id": "s4", "works_on": ["given:g1", "s2"], "produces": "at Y a straight line making angle XYA equal to half the second base angle, on the same side of XY", "answers": "qde226eb266"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "the two lines meet at A, since angles YXA and XYA together are less than two right angles", "answers": "q6b65b69dda"},
+    {"id": "s6", "works_on": ["s5"], "produces": "at A, angle XAB equal to angle AXB, AB meeting XY at B", "answers": "qde226eb266"},
+    {"id": "s7", "works_on": ["s5"], "produces": "at A, angle YAC equal to angle AYC, AC meeting XY at C", "answers": "qde226eb266"},
+    {"id": "s8", "works_on": ["s6"], "produces": "BA = BX, the sides opposite the equal angles of triangle ABX", "answers": "q2077d69be2"},
+    {"id": "s9", "works_on": ["s7"], "produces": "CA = CY, the sides opposite the equal angles of triangle ACY", "answers": "q2077d69be2"},
+    {"id": "s10", "works_on": ["s8", "s9", "s3"], "produces": "AB + BC + CA = XB + BC + CY = XY, the given perimeter"},
+    {"id": "s11", "works_on": ["s6", "s3"], "produces": "angle ABC, exterior to triangle ABX, equals angles BXA and BAX together, twice angle AXY, so equals the first given base angle", "answers": "qeee1e1bdd8"},
+    {"id": "s12", "works_on": ["s7", "s4"], "produces": "angle ACB, exterior to triangle ACY, equals angles CYA and CAY together, twice angle AYX, so equals the second given base angle", "answers": "qeee1e1bdd8"}
+  ],
+  "answer": ["s10", "s11", "s12"]
+}

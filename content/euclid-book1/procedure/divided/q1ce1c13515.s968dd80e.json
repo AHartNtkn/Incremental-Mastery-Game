@@ -1,0 +1,243 @@
+{
+  "problem": "q1ce1c13515",
+  "solution": "s968dd80e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circle about ABC",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the circle about abc",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "L, where BC and bc (produced) meet"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the triangles BcC and BbC on the same base BC, with right angles at c and b: B, C, b, c lie on one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "from L, outside that circle, LBC and Lcb cut it: the rectangle Lc, Lb equals the rectangle LB, LC",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "a straight line from L touching the circle about abc",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6",
+        "s2"
+      ],
+      "produces": "the square on that tangent equals the rectangle Lc, Lb",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "a straight line from L touching the circle about ABC",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8",
+        "s1"
+      ],
+      "produces": "the square on that tangent equals the rectangle LB, LC",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s7",
+        "s9"
+      ],
+      "produces": "the tangents from L to the two circles are equal: L lies on the radical axis of the circles about ABC and abc"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "M, where CA and ca (produced) meet"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the triangles CaA and CcA on the same base CA, with right angles at a and c: C, A, c, a lie on one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "from M, outside that circle, MCA and Mac cut it: the rectangle Ma, Mc equals the rectangle MC, MA",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s2"
+      ],
+      "produces": "a straight line from M touching the circle about abc",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s14",
+        "s2"
+      ],
+      "produces": "the square on that tangent equals the rectangle Ma, Mc",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s11",
+        "s1"
+      ],
+      "produces": "a straight line from M touching the circle about ABC",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s11",
+        "s16",
+        "s1"
+      ],
+      "produces": "the square on that tangent equals the rectangle MC, MA",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s13",
+        "s15",
+        "s17"
+      ],
+      "produces": "the tangents from M to the two circles are equal: M lies on the radical axis of the circles about ABC and abc"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "N, where AB and ab (produced) meet"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "the triangles AbB and AaB on the same base AB, with right angles at b and a: A, B, a, b lie on one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s19",
+        "s20"
+      ],
+      "produces": "from N, outside that circle, NAB and Nba cut it: the rectangle Nb, Na equals the rectangle NA, NB",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s19",
+        "s2"
+      ],
+      "produces": "a straight line from N touching the circle about abc",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s19",
+        "s22",
+        "s2"
+      ],
+      "produces": "the square on that tangent equals the rectangle Nb, Na",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s19",
+        "s1"
+      ],
+      "produces": "a straight line from N touching the circle about ABC",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s25",
+      "works_on": [
+        "s19",
+        "s24",
+        "s1"
+      ],
+      "produces": "the square on that tangent equals the rectangle NA, NB",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s26",
+      "works_on": [
+        "s21",
+        "s23",
+        "s25"
+      ],
+      "produces": "the tangents from N to the two circles are equal: N lies on the radical axis of the circles about ABC and abc"
+    }
+  ],
+  "answer": [
+    "s10",
+    "s18",
+    "s26"
+  ]
+}

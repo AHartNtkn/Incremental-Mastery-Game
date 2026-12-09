@@ -1,0 +1,44 @@
+{
+  "problem": "q3f868aa486",
+  "solution": "sda963274",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "OB drawn from the centre O of the given circle perpendicular to the given line CB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3"
+      ],
+      "produces": "for each circle of the system, centre C on CB, cutting the given circle at A: OA and CA joined, and angle OAC is a right angle, the circles cutting orthogonally"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "for each circle of the system, OA touches it at A, being at right angles to its radius CA at the end A; so the tangent from O to every circle of the system equals OA, the radius of the given circle",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1",
+        "given:g2"
+      ],
+      "produces": "O is a point from which the tangents to any two circles of the system are equal, so it lies on their radical axis, which is at right angles to their line of centres CB; the radical axis of every pair is therefore the perpendicular OB",
+      "answers": "q212b3bfc43"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

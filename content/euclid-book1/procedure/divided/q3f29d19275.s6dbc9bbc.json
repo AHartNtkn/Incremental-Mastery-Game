@@ -1,0 +1,65 @@
+{
+  "problem": "q3f29d19275",
+  "solution": "s6dbc9bbc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "supposing AB, CD produced meet towards B, D at G: triangle GEF"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "exterior angle AEF of triangle GEF greater than the interior opposite angle EFG",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "angle AEF = angle EFG (given), contradicting s2: AB, CD do not meet towards B, D"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "supposing AB, CD produced meet towards A, C at H: triangle HEF"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "exterior angle EFD of triangle HEF greater than the interior opposite angle FEH (that is, AEF)",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g3",
+        "s5"
+      ],
+      "produces": "angle EFD = angle AEF (given), contradicting s5: AB, CD do not meet towards A, C"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "AB and CD, produced both ways, never meet: AB parallel to CD"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

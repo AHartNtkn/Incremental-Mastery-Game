@@ -1,0 +1,80 @@
+{
+  "problem": "q82e38856de",
+  "solution": "sc9412c5c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g3"
+      ],
+      "produces": "FF' drawn from the common pole F perpendicular to the common polar HK, F' its foot",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "for any circle of the system, with centre C: its polar HK of F is at right angles to the diameter through F and passes through the inverse of F, so C lies on FF', F' is the inverse of F, and the rectangle CF, CF' equals the square on the radius, F and F' on the same side of C"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "O, the middle point of FF', and the circle with centre O on FF' as diameter",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "C lies on FF' outside the segment FF', so outside the circle O; CA drawn from C touching the circle O at A",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "the rectangle CF, CF' equals the square on the tangent CA, so the radius of the circle C equals CA: the circle C passes through A",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "OA at right angles to the tangent CA",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "the radii CA and OA of the two circles at their common point A are at right angles: the circle C cuts the circle O at right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7",
+        "s3"
+      ],
+      "produces": "every circle of the system has its centre on FF' and cuts the circle O at right angles: they have one radical axis, the perpendicular from O on FF'",
+      "answers": "q3f868aa486"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

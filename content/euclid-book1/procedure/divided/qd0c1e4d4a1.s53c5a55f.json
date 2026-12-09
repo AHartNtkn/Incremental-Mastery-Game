@@ -1,0 +1,83 @@
+{
+  "problem": "qd0c1e4d4a1",
+  "solution": "s53c5a55f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "at each end of each side of the inscribed polygon, the angle between the side and the tangent equals the angle in the alternate segment cut off by that side (applied to each side at each of its ends)",
+      "answers": "q60f58d30f9"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the sides of the inscribed polygon are equal chords, so they cut off equal arcs (applied to each side)",
+      "answers": "q18e1ad4e2a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the angles in the segments alternate to the sides all stand on equal arcs, so they are all equal",
+      "answers": "q365a4640e4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "all the angles between a side of the inscribed polygon and a tangent at its ends are equal: each triangle formed by a side and the tangents at its two ends has its two angles at that side equal, and these angles are the same in every triangle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "each of these triangles has its two sides along the tangents equal (applied to each triangle)",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "the triangles all have equal bases (the sides of the inscribed polygon) and equal angles at them, so all their sides along the tangents are equal and all their third angles are equal (applied to each pair of triangles)",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "each side of the polygon formed by the tangents is made of two of these equal sides, so all its sides are equal"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "each angle of the polygon formed by the tangents is a third angle of one of these triangles, so all its angles are equal"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g2",
+        "s7",
+        "s8"
+      ],
+      "produces": "the tangents, one at each corner, form an equilateral and equiangular polygon with as many sides as the inscribed one, each side touching the circle: a regular polygon described about the circle"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

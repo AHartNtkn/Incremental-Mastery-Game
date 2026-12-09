@@ -1,0 +1,85 @@
+{
+  "problem": "qb8f4ec0282",
+  "solution": "s788b48d7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "BC the given sum; CH drawn from C at right angles to BC",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "the right angle BCH bisected by CD: angle BCD half a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BE cut off from BC equal to the given hypotenuse A",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the circle with centre B and radius BE cutting CD at F; BF joined: BF equal to BE, that is to A"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s4"
+      ],
+      "produces": "FG drawn from F perpendicular to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "in the triangle FGC, angle GCF half a right angle and angle FGC a right angle: angle GFC half a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "angle GFC equal to angle GCF"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "GF equal to GC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s5",
+        "s8"
+      ],
+      "produces": "the triangle FBG: angle FGB a right angle, the hypotenuse FB equal to A, and BG, GF together equal to BG, GC together, that is to BC"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "problem": "q7c6f10439f",
+  "solution": "s64a7e145",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB, the side of square ABCD along AE, produced to H with BH equal to AB: AH twice AB, bisected at B",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AH bisected at B and divided unequally at E: the rectangle AE, EH less than the square on AB",
+      "answers": "qb6db8b9400"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "square on AB equal to the rectangle AE, EF (equal areas), so the rectangle AE, EF greater than the rectangle AE, EH"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "EF greater than EH, the rectangles having the common side AE"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "AE and EF together greater than AE and EH together, that is than AH, twice AB"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s5"
+      ],
+      "produces": "perimeter of rectangle AEFG (twice AE and EF) greater than perimeter of square ABCD (four times AB)"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

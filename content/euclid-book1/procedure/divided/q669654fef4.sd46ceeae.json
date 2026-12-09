@@ -1,0 +1,41 @@
+{
+  "problem": "q669654fef4",
+  "solution": "sd46ceeae",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABC the triangle, D and E the middle points of AB and AC, DE the joining line; BE joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE from B to the middle point E of AC: triangle BAE = triangle BEC, so triangle BAE is half of triangle ABC",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "ED from E to the middle point D of AB in triangle EAB: triangle EAD = triangle EDB, so triangle EAD is half of triangle BAE",
+      "answers": "q496f9d933f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle ADE is one-fourth of triangle ABC"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

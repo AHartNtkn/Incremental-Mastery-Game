@@ -1,0 +1,43 @@
+{
+  "problem": "qa19d1f622a",
+  "solution": "se730cc79",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "leaving out the third side of the given triangle: the locus of the third vertex of a triangle whose other two vertices move on the sides LM and LN and whose sides pass through the three given points O, P, Q in a straight line; a straight line",
+      "answers": "q33f2782fb5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "C, where that locus meets the third side of the given triangle"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2",
+        "given:g1"
+      ],
+      "produces": "CO and CQ joined, meeting LM at A and LN at B"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "C being on the locus, the triangle ABC with CA through O and CB through Q has its side AB through P: ABC is inscribed in the given triangle with its sides through the three given points"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

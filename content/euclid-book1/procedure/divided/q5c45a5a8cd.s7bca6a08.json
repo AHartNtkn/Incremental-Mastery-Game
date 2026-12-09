@@ -1,0 +1,42 @@
+{
+  "problem": "q5c45a5a8cd",
+  "solution": "s7bca6a08",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC a side of the smaller square, produced beyond C, and from the produced part CD cut off equal to a side of the greater square",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "from CD, the greater, CB cut off equal to CA: AB bisected at C and produced to D",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "the rectangle AD, DB together with the square on CB equal to the square on CD",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "CB equal to CA, so the rectangle AD, DB equals the square on CD less the square on AC: the difference of the two given squares; the rectangle AD, DB the one required"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

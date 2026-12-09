@@ -1,0 +1,76 @@
+{
+  "problem": "q4f8bf7c2e3",
+  "solution": "sb80c4627",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AE drawn from the vertex A of the isosceles triangle ABC perpendicular to the base BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "AE bisects the base: E the middle point of BC, CE the half base",
+      "answers": "q5c4a09d89a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "whether the point D is in the base BC or in BC produced",
+      "decides": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "D in BC: in triangle ADC with AE perpendicular to DC or DC produced, the square on AC less the square on AD equals the square on CE less the square on DE",
+      "answers": "q907d1f785a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "BC bisected at E and divided unequally at D: the rectangle BD, DC with the square on DE equals the square on CE; so the rectangle BD, DC equals the square on AC less the square on AD",
+      "answers": "qa4fdaff14f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "D in BC produced: in triangle ADC with AE perpendicular to DC produced, the square on AD less the square on AC equals the square on DE less the square on CE",
+      "answers": "q907d1f785a"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s2"
+      ],
+      "produces": "BC bisected at E and produced to D: the rectangle BD, DC with the square on CE equals the square on DE; so the rectangle BD, DC equals the square on AD less the square on AC",
+      "answers": "q49d9d2f47e"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s7"
+  ]
+}

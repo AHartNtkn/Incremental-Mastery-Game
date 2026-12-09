@@ -1,0 +1,32 @@
+{
+  "problem": "q961be402e3",
+  "solution": "sa3dcd43c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "for a rectangle of the given area with unequal sides: the square on half the sum of its sides (a quarter of its perimeter) = the rectangle + the square on half the difference of its sides",
+      "answers": "qf9d1d4447c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the square of the given area has its side squared equal to the rectangle, so the square on a quarter of the rectangle's perimeter exceeds the square on the side of the square (a quarter of the square's perimeter)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "a quarter of the rectangle's perimeter > a quarter of the square's perimeter, the greater square standing on the greater side; so the rectangle's perimeter is the greater, and the square's is the least"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

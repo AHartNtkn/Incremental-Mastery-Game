@@ -1,0 +1,41 @@
+{
+  "problem": "q2077d69be2",
+  "solution": "s851825d6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "suppose AB not equal to AC: one is the greater; AB taken as the greater"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DB cut off from AB equal to AC; DC joined",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "triangles DBC and ACB with DB equal to AC, BC common and angle DBC equal to angle ACB: triangle DBC equal to triangle ACB",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "triangle DBC, a part of ACB, equal to the whole is absurd: AB is not unequal to AC, so AB equals AC"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

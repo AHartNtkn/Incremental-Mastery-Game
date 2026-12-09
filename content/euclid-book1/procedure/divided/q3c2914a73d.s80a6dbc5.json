@@ -1,0 +1,60 @@
+{
+  "problem": "q3c2914a73d",
+  "solution": "s80a6dbc5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "P the given point; CD the diameter through P, OP produced both ways"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AB the chord through P at right angles to CD",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "EF any other chord through P; OG drawn from O perpendicular to EF",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "OG the perpendicular from O to EF and OP another line from O to it: OG less than OP",
+      "answers": "q00142de41c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "OP the perpendicular from the centre on AB and OG that on EF, OG less than OP: EF, nearer the centre, is greater than AB, so AB is the least chord through P",
+      "answers": "qc92c6954c4"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s6"
+  ]
+}

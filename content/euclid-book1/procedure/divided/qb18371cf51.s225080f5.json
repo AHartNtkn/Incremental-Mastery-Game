@@ -1,0 +1,94 @@
+{
+  "problem": "qb18371cf51",
+  "solution": "s225080f5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AF drawn through A parallel to BC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "CF drawn through C parallel to BA, meeting AF at F: ABCF a parallelogram with diagonal AC",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s2"
+      ],
+      "produces": "BF and DF joined; BF meeting AC at G, BD meeting AC at E"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle AFC equal to triangle ABC",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3",
+        "s4"
+      ],
+      "produces": "if triangle ABC equals triangle ADC: triangles AFC and ADC equal, on the same base AC and on the same side of it, so DF parallel to AC",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the diagonals BF and AC of ABCF bisect each other: BG equal to GF",
+      "answers": "q03702d0ef3"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "in triangle BFD, GE through the middle point G of BF parallel to FD bisects BD: BE equal to ED",
+      "answers": "qab2ce0ef97"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "if BE equals ED: GE joins the middle points of BF and BD in triangle BFD, so AC parallel to DF",
+      "answers": "q2f9b20692b"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "triangles ADC and AFC on the same base AC between the same parallels AC and DF are equal; so triangle ADC equals triangle ABC: AC bisects the quadrilateral",
+      "answers": "qf75018d619"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s9"
+  ]
+}

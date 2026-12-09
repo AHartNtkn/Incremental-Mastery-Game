@@ -1,0 +1,129 @@
+{
+  "problem": "q1e5d3a1da1",
+  "solution": "s0abc1c21",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC; AD and BE the perpendiculars from A and B to BC and CA, meeting at O"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CO joined and produced to meet AB at F"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DE joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "in the quadrilateral OECD the opposite angles OEC and ODC are right, together two right angles: a circle passes through O, E, C, D",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3",
+        "s2"
+      ],
+      "produces": "angle DEC equal to angle DOC, in the same segment of that circle",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "angle DOC equal to the vertically opposite angle FOA",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "M the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s1"
+      ],
+      "produces": "triangle AEB right-angled at E: ME equal to MA and MB",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s1"
+      ],
+      "produces": "triangle ADB right-angled at D: MD equal to MA and MB",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "A, E, D, B lie on the circle with centre M and radius MA"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "s3"
+      ],
+      "produces": "angle DEB equal to angle DAB, in the same segment of that circle",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s6",
+        "s11",
+        "s1"
+      ],
+      "produces": "angles FOA and FAO (FAO being DAB) together equal to angles DEC and DEB together, that is to the right angle BEC"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s2"
+      ],
+      "produces": "in triangle AFO the remaining angle AFO is a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "s2",
+        "s1"
+      ],
+      "produces": "CF is perpendicular to AB: the three perpendiculars AD, BE, CF meet at O"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

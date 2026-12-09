@@ -1,0 +1,68 @@
+{
+  "problem": "q027072d6a0",
+  "solution": "s7c6ddb4c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB, AC, DB, DC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angle BAC equal to angle BDC, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angle CAD equal to angle CBD, in the same segment",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "angle CBD equal to the alternate angle BDA, AD being parallel to BC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angles BAC and CAD together equal to angles BDC and BDA together: angle BAD equal to angle CDA"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g1"
+      ],
+      "produces": "the equal angles BAD and CDA at the circumference stand on equal arcs: arc BCD equal to arc ABC",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "taking away the common arc BC: arc DC equal to arc AB"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

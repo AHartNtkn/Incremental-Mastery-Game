@@ -1,0 +1,93 @@
+{
+  "problem": "qcb358c39b8",
+  "solution": "s84710e04",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "given:g4"
+      ],
+      "produces": "AE and AC joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle AEB is a right angle, being in the semicircle on BA",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g4",
+        "given:g5"
+      ],
+      "produces": "angle AEC, adjacent to AEB on the straight line BEC, is a right angle, so angle AEC = angle ADC (both right)",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "BA = BC (radii of the quadrant), so in triangle BAC angle BCA = angle BAC",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g5"
+      ],
+      "produces": "BA perpendicular to AD, the tangent at A",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g5"
+      ],
+      "produces": "CD parallel to BA, both being perpendicular to AD",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s1"
+      ],
+      "produces": "angle BAC = angle ACD, alternate angles of the parallels BA, CD cut by AC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7",
+        "given:g4"
+      ],
+      "produces": "angle ECA (= BCA, E on CB) = angle ACD"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s3",
+        "s8",
+        "s1"
+      ],
+      "produces": "triangles AEC and ADC: angle AEC = angle ADC, angle ECA = angle ACD, AC common and opposite the equal right angles, so EC = CD",
+      "answers": "qf10449320c"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

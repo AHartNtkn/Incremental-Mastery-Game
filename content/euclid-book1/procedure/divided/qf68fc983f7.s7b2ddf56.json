@@ -1,0 +1,40 @@
+{
+  "problem": "qf68fc983f7",
+  "solution": "s7b2ddf56",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "at each angular point of ABCDE, the interior angle and the exterior angle made by the produced side together equal to two right angles (applied to each angular point)",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "all the interior angles together with all the exterior angles equal to twice as many right angles as the figure has sides"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "all the interior angles together with four right angles equal to twice as many right angles as the figure has sides",
+      "answers": "qc5c213df08"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "all the interior angles with all the exterior angles equal to all the interior angles with four right angles; taking away the interior angles, the exterior angles together equal to four right angles"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

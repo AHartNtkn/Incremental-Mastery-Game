@@ -1,0 +1,132 @@
+{
+  "problem": "q6c83e41c44",
+  "solution": "s3aff2230",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CO bisecting angle BCD (AB, BC, CD, DE consecutive sides of the polygon)",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "DO bisecting angle CDE, meeting CO at O",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "BO joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "in triangles BCO, DCO: BC = CD, CO common, angle BCO = angle DCO, so OB = OD and angle OBC = angle ODC",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "angle OCD = angle ODC, each half an angle of the polygon, so OC = OD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s4"
+      ],
+      "produces": "angle OBC = angle ODC = half an angle of the polygon, so BO bisects the angle ABC"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "the argument of s4 to s6 repeated at each corner in turn: every straight line from O to a corner of the polygon equals OC and bisects the polygon's angle there"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "a circle with centre O and radius OC passes through every corner: it is described about the polygon"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "OP drawn from O perpendicular to CB",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "OQ drawn from O perpendicular to CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s9",
+        "s10"
+      ],
+      "produces": "in triangles CPO, CQO: angle PCO = angle QCO, angle CPO = angle CQO (right angles), CO common, so OP = OQ",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s11"
+      ],
+      "produces": "the argument of s9 to s11 repeated at each corner in turn: every perpendicular from O on a side of the polygon equals OP"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12"
+      ],
+      "produces": "a circle with centre O and radius OP passes through the foot of every perpendicular"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "each side is at right angles to the radius from O at its foot, so touches the circle there: the circle with centre O is inscribed in the polygon, concentric with the circle described about it",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s14"
+  ]
+}

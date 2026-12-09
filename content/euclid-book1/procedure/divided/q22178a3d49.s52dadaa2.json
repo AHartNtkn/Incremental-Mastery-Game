@@ -1,0 +1,86 @@
+{
+  "problem": "q22178a3d49",
+  "solution": "s52dadaa2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "O the given point, OP and OQ the tangents touching the circle at P and Q; CP, CQ and CO joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CP perpendicular to OP: angle CPO a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CQ perpendicular to OQ: angle CQO a right angle",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "the squares on CP, PO together equal to the square on CO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "the squares on CQ, QO together equal to the square on CO",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "CP equal to CQ (radii), so the square on CP equal to the square on CQ",
+      "answers": "q5cb8ccb6ab"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the square on PO equal to the square on QO"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "PO equal to QO",
+      "answers": "q19cb1e0a87"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

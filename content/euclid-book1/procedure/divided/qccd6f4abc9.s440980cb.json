@@ -1,0 +1,17 @@
+{
+  "problem": "qccd6f4abc9",
+  "solution": "s440980cb",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"], "produces": "P the position at which the circle through A, P, B touches the fixed circle externally; P' any other point of the fixed circle, which, the circles touching externally, lies outside the circle APB"},
+    {"id": "s2", "works_on": ["s1"], "produces": "P'A, P'B joined; one of them, P'B, cutting the circle APB at X between P' and B; AX joined"},
+    {"id": "s3", "works_on": ["s1", "s2"], "produces": "angles APB and AXB in the same segment of the circle APB: equal", "answers": "q111a76fea5"},
+    {"id": "s4", "works_on": ["s2"], "produces": "triangle AXP' with P'X produced to B: the exterior angle AXB greater than the angle AP'B", "answers": "qd018251ef7"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "angle APB greater than angle AP'B for every other point P': APB greatest at external contact"},
+    {"id": "s6", "works_on": ["given:g1", "given:g2"], "produces": "P the position at which the circle through A, P, B touches the fixed circle internally; P' any other point of the fixed circle, which lies within the circle APB"},
+    {"id": "s7", "works_on": ["s6"], "produces": "P'A, P'B joined; BP' produced meeting the circle APB at X, P' between B and X; AX joined"},
+    {"id": "s8", "works_on": ["s6", "s7"], "produces": "angles APB and AXB in the same segment of the circle APB: equal", "answers": "q111a76fea5"},
+    {"id": "s9", "works_on": ["s7"], "produces": "triangle AP'X with XP' produced to B: the exterior angle AP'B greater than the angle AXB", "answers": "qd018251ef7"},
+    {"id": "s10", "works_on": ["s8", "s9"], "produces": "angle APB less than angle AP'B for every other point P': APB least at internal contact"}
+  ],
+  "answer": ["s5", "s10"]
+}

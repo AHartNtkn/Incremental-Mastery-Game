@@ -1,0 +1,193 @@
+{
+  "problem": "q236e60ff0b",
+  "solution": "se6dc31ea",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "L, the centre of the first given circle (the circle L)",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "M, the centre of the second given circle (the circle M)",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "N, the centre of the third given circle (the circle N)",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the radical axis of circles M and N, a straight line at right angles to MN",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "the radical axis of circles N and L, a straight line at right angles to NL",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the radical axis of circles L and M, a straight line at right angles to LM",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "the three radical axes meet in one point, the radical centre of L, M, N",
+      "answers": "q5c5167d8d5"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s4",
+        "s5",
+        "s6",
+        "given:g2"
+      ],
+      "produces": "triangle ABC with A on the radical axis of M and N, B on that of N and L, C on that of L and M, and BC through the first given point X, CA through the second Y, AB through the third Z"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "the perpendicular from L to BC, meeting BC at D"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": "the perpendicular from M to CA"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "P, the point where the two perpendiculars meet"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s9",
+        "s11"
+      ],
+      "produces": "a straight line h whose square equals the square on the radius of L together with the square on DP",
+      "answers": "q71d80486d0"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s9"
+      ],
+      "produces": "a straight line r whose square equals the square on h less the square on LD",
+      "answers": "q0376b71686"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s13"
+      ],
+      "produces": "the circle P with centre P and radius r"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14",
+        "s9",
+        "s13"
+      ],
+      "produces": "BC is at right angles to LP at D, and the square on LD less the square on DP equals the square on the radius of L less the square on r: BC is the radical axis of circles P and L, and it passes through X",
+      "answers": "q4203bdd770"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "s8",
+        "s6"
+      ],
+      "produces": "C lies on the radical axis of P and L and on that of L and M: the tangents from C to P, L and M are equal"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "s10",
+        "s11"
+      ],
+      "produces": "the radical axis of P and M is the straight line through C at right angles to PM, that is CA, which passes through Y",
+      "answers": "q212b3bfc43"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17",
+        "s8",
+        "s4"
+      ],
+      "produces": "A lies on the radical axis of P and M and on that of M and N: the tangents from A to P and N are equal"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s15",
+        "s8",
+        "s5"
+      ],
+      "produces": "B lies on the radical axis of P and L and on that of N and L: the tangents from B to P and N are equal"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s18",
+        "s19",
+        "s14",
+        "s3"
+      ],
+      "produces": "A and B both lie on the radical axis of P and N, a straight line: it is AB, which passes through Z",
+      "answers": "q212b3bfc43"
+    }
+  ],
+  "answer": [
+    "s14",
+    "s15",
+    "s17",
+    "s20"
+  ]
+}

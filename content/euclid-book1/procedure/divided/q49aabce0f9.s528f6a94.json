@@ -1,0 +1,85 @@
+{
+  "problem": "q49aabce0f9",
+  "solution": "s528f6a94",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "half of the given angle (the given angle bisected)",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AB the given side; on AB a segment of a circle containing an angle equal to half the given angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "AF from A equal to the given sum of the sides",
+      "answers": "q678d934d28"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "the circle with centre A and radius AF cutting the arc of the segment at C: AC equal to the given sum; BC joined"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "at B, angle CBD equal to angle BCD, D in AC",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "DB = DC (angles DCB, DBC equal)",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "AD + DB = AD + DC = AC = the given sum"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "angle ADB, exterior angle of triangle DBC, = angles DBC, DCB together = twice angle DCB",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s4",
+        "s8"
+      ],
+      "produces": "angle DCB = angle ACB, an angle in the segment, = half the given angle, so angle ADB = the given angle: ABD the required triangle"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s9"
+  ]
+}

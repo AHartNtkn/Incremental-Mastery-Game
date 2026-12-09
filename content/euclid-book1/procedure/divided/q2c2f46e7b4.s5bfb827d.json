@@ -1,0 +1,109 @@
+{
+  "problem": "q2c2f46e7b4",
+  "solution": "s5bfb827d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ACDB the inner figure and AEFB the outer on the same base AB; AC produced to meet EF at G"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CF joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CD produced to meet FB at K"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle AEG: AE and EG together greater than AG",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "triangle CGF: CG and GF together greater than CF",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "triangle CFK: CF and FK together greater than CK",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangle DKB: DK and KB together greater than DB",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "GF and FB added to both: AE, EF, FB together greater than AG, GF, FB together"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s5",
+        "s8"
+      ],
+      "produces": "AG being AC with CG, and AC and FB added: AG, GF, FB together greater than AC, CF, FB together"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s3",
+        "s6",
+        "s9"
+      ],
+      "produces": "FB being FK with KB, and AC and KB added: AC, CF, FB together greater than AC, CK, KB together"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s7",
+        "s10"
+      ],
+      "produces": "CK being CD with DK, and AC and CD added: AC, CK, KB together greater than AC, CD, DB together"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "AE, EF, FB together greater than AC, CD, DB together: the sides of the inner figure less than those of the outer"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

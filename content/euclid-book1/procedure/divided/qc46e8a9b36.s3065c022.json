@@ -1,0 +1,18 @@
+{
+  "problem": "qc46e8a9b36",
+  "solution": "s3065c022",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g2"], "produces": "the centre of the circle through C; CA the diameter through C", "answers": "qcd673df8c5"},
+    {"id": "s2", "works_on": ["given:g1", "s1"], "produces": "a the inverse of A: on CA, with the rectangle CA, Ca equal to the square on the radius R of inversion"},
+    {"id": "s3", "works_on": ["given:g1", "given:g2"], "produces": "P any point of the circle through C; p its inverse: on CP, with the rectangle CP, Cp equal to the square on R"},
+    {"id": "s4", "works_on": ["s2", "s3"], "produces": "the rectangle CP, Cp equal to the rectangle CA, Ca (each the square on R): P, p, a, A lie on a circle", "answers": "qe42f83d51f"},
+    {"id": "s5", "works_on": ["s1", "s3"], "produces": "angle CPA, in a semicircle, a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s6", "works_on": ["s4", "s5"], "produces": "the quadrilateral PpaA in a circle with its side pP produced to C: the angle Cap equal to the angle CPA, a right angle", "answers": "q7e717caa6a"},
+    {"id": "s7", "works_on": ["s2", "s6"], "produces": "every inverse p lies on the straight line through a at right angles to CA, a fixed line"},
+    {"id": "s8", "works_on": ["s1", "s2", "s7"], "produces": "p any point of the straight line at right angles to CA at a; Cp meeting the circle through C again at P; angle CPA in a semicircle a right angle", "answers": "qd82f6e9d8a"},
+    {"id": "s9", "works_on": ["s8"], "produces": "angles CPA and APp on the straight line CPp together two right angles, so angle APp a right angle", "answers": "q94e0599ae3"},
+    {"id": "s10", "works_on": ["s8", "s9"], "produces": "the quadrilateral APpa with the opposite angles APp and paA both right, together two right angles: A, P, p, a lie on a circle", "answers": "q11bbb6d263"},
+    {"id": "s11", "works_on": ["s2", "s10"], "produces": "CPp and CAa from C cutting that circle: the rectangle CP, Cp equals the rectangle CA, Ca, the square on R, so p is the inverse of P; every point of the line is an inverse, and the inverse of the circle is that straight line", "answers": "q9c30ac0e4f"}
+  ],
+  "answer": ["s7", "s11"]
+}

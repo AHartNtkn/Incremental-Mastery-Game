@@ -1,0 +1,115 @@
+{
+  "problem": "q83501fa2ec",
+  "solution": "s31cca9ba",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC, D the middle point of AB: triangle ADC equal to triangle DBC (equal bases AD, DB, same vertex C)",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangles ADC and DBC each half of triangle ABC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "E the middle point of BC: triangle AEC equal to triangle AEB (equal bases CE, EB, same vertex A)",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangles AEC and AEB each half of triangle ABC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "triangle ADC equal to triangle AEC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "equal triangles ADC and AEC on the same base AC on the same side: DE parallel to AC",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F the middle point of AC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "triangle ABF equal to triangle CBF (equal bases AF, FC, same vertex B)",
+      "answers": "qc7052b119a"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "triangles ABF and CBF each half of triangle ABC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s9"
+      ],
+      "produces": "triangle ABE equal to triangle ABF"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "equal triangles ABE and ABF on the same base AB on the same side: EF parallel to AB",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s6",
+        "s11",
+        "s7"
+      ],
+      "produces": "AFED a parallelogram (DE parallel to AF, EF parallel to AD): DE equal to AF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s7"
+      ],
+      "produces": "DE equal to half of AC"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s13"
+  ]
+}

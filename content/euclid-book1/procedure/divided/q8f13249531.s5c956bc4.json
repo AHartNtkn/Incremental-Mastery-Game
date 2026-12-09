@@ -1,0 +1,58 @@
+{
+  "problem": "q8f13249531",
+  "solution": "s5c956bc4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O, the middle point of the ladder AB, A on the wall DC and B on the floor EC, C the corner",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "triangle ACB right-angled at C: OC equal to OA and OB, so the circle with centre O and radius OA passes through C",
+      "answers": "q696f23aee7"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "OC equal to half the given length AB: O lies on the quadrant of the circle with centre C and radius half AB, within the right angle"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "conversely, any point O of that quadrant: the circle with centre O and radius OC meets the wall again at A and the floor again at B"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "the right angle ACB has its vertex on that circle and its arms meet it at A and B: AB is a diameter and O its middle point, so AB is twice OC, the given length",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "the locus of the middle point is the quadrant of the circle with centre C and radius half the length of the ladder"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "problem": "q9499f4a01e",
+  "solution": "s7342a4cf",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "ABE straight line BC produced through B to E: angles ABE, ABC together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BC produced through C to D: angles ACD, ACB together equal two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "adding: angles ABE, ACD together with angles ABC, ACB equal four right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angles ABC, ACB together less than two right angles",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angles ABE, ACD together greater than two right angles"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

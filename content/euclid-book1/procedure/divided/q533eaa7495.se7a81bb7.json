@@ -1,0 +1,189 @@
+{
+  "problem": "q533eaa7495",
+  "solution": "se7a81bb7",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "A, the centre of the first circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "B, the centre of the second circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "C, the centre of the third circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2"
+      ],
+      "produces": "AB joined and produced both ways to M and L, with the rectangle MB, BL equal to the square on the radius of circle (B) and the rectangle MA, AL equal to the square on the radius of circle (A)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "AC joined and produced both ways to N and P, with the rectangle NA, AP equal to the square on the radius of circle (A) and the rectangle NC, CP equal to the square on the radius of circle (C)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "the circle (O) through M, L and P, with centre O",
+      "answers": "q0266e13bd4"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "the rectangles MA, AL and NA, AP equal (each the square on the radius of circle (A)): circle (O) passes through N",
+      "answers": "qe42f83d51f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s6"
+      ],
+      "produces": "F, a point where circle (O) meets circle (B); FB produced meeting circle (B) at R and circle (O) at Q"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s6",
+        "s8"
+      ],
+      "produces": "FB and the chord ML of circle (O) cutting at B: rectangle FB, BQ equal to rectangle MB, BL",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s8",
+        "s9"
+      ],
+      "produces": "rectangle FB, BR is the square on the radius of circle (B), equal to rectangle MB, BL, so to rectangle FB, BQ; BR equal to BQ, so R and Q cannot differ: FB produced meets both circles at one point G"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "FG a diameter of circle (B) with both ends on circle (O): circle (O) bisects the circumference of circle (B)"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s6"
+      ],
+      "produces": "F', a point where circle (O) meets circle (A); F'A produced meeting circle (A) at R' and circle (O) at Q'"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s4",
+        "s6",
+        "s12"
+      ],
+      "produces": "F'A and the chord ML of circle (O) cutting at A: rectangle F'A, AQ' equal to rectangle MA, AL",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s4",
+        "s12",
+        "s13"
+      ],
+      "produces": "rectangle F'A, AR' is the square on the radius of circle (A), equal to rectangle MA, AL, so to rectangle F'A, AQ'; AR' equal to AQ', so R' and Q' cannot differ: F'A produced meets both circles at one point G'"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s14"
+      ],
+      "produces": "F'G' a diameter of circle (A) with both ends on circle (O): circle (O) bisects the circumference of circle (A)"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s6"
+      ],
+      "produces": "F'', a point where circle (O) meets circle (C); F''C produced meeting circle (C) at R'' and circle (O) at Q''"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7",
+        "s16"
+      ],
+      "produces": "F''C and the chord NP of circle (O) (N being on it) cutting at C: rectangle F''C, CQ'' equal to rectangle NC, CP",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s5",
+        "s16",
+        "s17"
+      ],
+      "produces": "rectangle F''C, CR'' is the square on the radius of circle (C), equal to rectangle NC, CP, so to rectangle F''C, CQ''; CR'' equal to CQ'', so R'' and Q'' cannot differ: F''C produced meets both circles at one point G''"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s16",
+        "s18"
+      ],
+      "produces": "F''G'' a diameter of circle (C) with both ends on circle (O): circle (O) bisects the circumference of circle (C)"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s11",
+        "s15",
+        "s19"
+      ],
+      "produces": "circle (O) bisects the circumferences of the three given circles"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s20"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "problem": "q1d1ffb77e9",
+  "solution": "s58a2ea2c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC, AD to the middle point D of BC: AE the perpendicular from A to BC",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ABD with obtuse angle ADB, AE perpendicular on BD produced: square on AB equal to squares on AD, DB together with twice the rectangle BD, DE",
+      "answers": "qcf1d5041d9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle ADC with acute angle ADC, AE perpendicular on DC: square on AC equal to squares on AD, DC less twice the rectangle CD, DE",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3",
+        "given:g2"
+      ],
+      "produces": "DC equal to DB: squares on AB, AC together equal to twice the square on AD together with twice the square on DB, the half base"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "problem": "q5404072663",
+  "solution": "s624f9da4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D the centre of the circle ABC; AB a diameter through D",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "supposing the line at right angles to AB at A falls within the circle as AG, G on the circumference: DG joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DA equal to DG, radii: angle DAG equal to angle DGA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s3"
+      ],
+      "produces": "angle DAG right, so angle DGA right: angles DAG, DGA of triangle DAG together two right angles"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "two angles of a triangle together less than two right angles: impossible, so the line does not fall within the circle",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "supposing the line meets the circumference again at a point H: DH joined; DA equal to DH, radii: angle DAH equal to angle DHA",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "angle DAH right, so angle DHA right: angles DAH, DHA of triangle DAH together two right angles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "impossible, so the line does not fall on the circumference",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "the line AE at right angles to AB at A falls without the circle"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "supposing AF drawn from A between AE and the circumference without cutting the circle: DG perpendicular from D to AF, G in AF, DG meeting the circumference at H",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "triangle DGA with angle DGA right: angle DAG less than a right angle",
+      "answers": "q0ec7b6dbcf"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "triangle DGA with angle DGA greater than angle DAG: DA greater than DG",
+      "answers": "qcfda1274fa"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s10",
+        "s12"
+      ],
+      "produces": "DH equal to DA, radii, so DH greater than DG; but G is without the circle, so DH is part of DG and less than it: impossible; no straight line from A falls between AE and the circumference without cutting the circle"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s13"
+  ]
+}

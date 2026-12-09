@@ -1,0 +1,42 @@
+{
+  "problem": "qebce66f8e0",
+  "solution": "s5632c6c2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O, the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "supposing the point P is not the centre O: the diameter of the circle through P and O"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "from P, which is in that diameter and not the centre, only two equal straight lines fall to the circumference",
+      "answers": "qc532075118"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "more than two equal straight lines fall from P, so the supposition fails: P is the centre O"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "problem": "qdf2b153439",
+  "solution": "s8dad4e5f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "Z the centre of the given circle; ZX a radius to any point X of it",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "ZX produced beyond X, and XY cut off on it equal to the given radius",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "XY' cut off from XZ, towards Z, equal to the given radius",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the circle with centre Y and radius YX meets the given circle at X, a point on their line of centres: it touches the given circle at X; ZY equal to ZX together with the given radius",
+      "answers": "q731ac8770c"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "the circle with centre Y' and radius Y'X meets the given circle at X, on their line of centres: it touches it at X; ZY' equal to the difference of ZX and the given radius",
+      "answers": "q731ac8770c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "any circle of the given radius touching the given circle externally: the line joining the centres passes through the point of contact, so its centre is at the distance ZX together with the given radius from Z",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "any circle of the given radius touching the given circle internally: the line joining the centres, produced, passes through the point of contact, so its centre is at the difference of ZX and the given radius from Z",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "the locus: the circles with centre Z and radii the sum and the difference of the given circle's radius and the given radius"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

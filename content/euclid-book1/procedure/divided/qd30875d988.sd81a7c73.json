@@ -1,0 +1,23 @@
+{
+  "problem": "qd30875d988",
+  "solution": "sd81a7c73",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "A, the centre of the first given circle L", "answers": "qcd673df8c5"},
+    {"id": "s2", "works_on": ["given:g1"], "produces": "B, the centre of the second given circle M", "answers": "qcd673df8c5"},
+    {"id": "s3", "works_on": ["given:g1"], "produces": "C, the centre of the third given circle N", "answers": "qcd673df8c5"},
+    {"id": "s4", "works_on": ["given:g1", "s1", "s2", "s3"], "produces": "the circles named so that L, centre A, is not greater than M or N"},
+    {"id": "s5", "works_on": ["s4"], "produces": "the radius of L cut off from a radius of M at its end on the circumference; the rest, from B, the difference of the radii of M and L; the circle with centre B and that radius", "answers": "q3bb437485e"},
+    {"id": "s6", "works_on": ["s4"], "produces": "the radius of L cut off from a radius of N at its end on the circumference; the rest, from C, the difference of the radii of N and L; the circle with centre C and that radius", "answers": "q3bb437485e"},
+    {"id": "s7", "works_on": ["s4", "s5", "s6"], "produces": "a circle with centre O through A touching the circles of s5 and s6 externally at G and H", "answers": "q8dee61f561"},
+    {"id": "s8", "works_on": ["s5", "s7"], "produces": "OB, joining the centres of two circles touching externally at G, passes through G; OB meets M at E", "answers": "qc1f944a1d8"},
+    {"id": "s9", "works_on": ["s6", "s7"], "produces": "OC, joining the centres of two circles touching externally at H, passes through H; OC meets N at F", "answers": "qc1f944a1d8"},
+    {"id": "s10", "works_on": ["s4", "s7"], "produces": "OA joined, meeting L at D beyond A: OD equal to OA and AD together"},
+    {"id": "s11", "works_on": ["s5", "s8", "s10"], "produces": "GE, the radius BE of M less BG, the difference of the radii of M and L, equals the radius of L, that is DA"},
+    {"id": "s12", "works_on": ["s6", "s9", "s10"], "produces": "HF, the radius CF of N less CH, the difference of the radii of N and L, equals the radius of L, that is DA"},
+    {"id": "s13", "works_on": ["s7", "s8", "s9", "s10", "s11", "s12"], "produces": "OA, OG, OH equal radii of the circle O; adding the equals DA, GE, HF: OD, OE, OF equal; the circle with centre O and radius OD passes through D, E and F"},
+    {"id": "s14", "works_on": ["s10", "s13"], "produces": "the circle O and L meet at D on their line of centres OA, so they touch at D", "answers": "q731ac8770c"},
+    {"id": "s15", "works_on": ["s8", "s13"], "produces": "the circle O and M meet at E on their line of centres OB, so they touch at E", "answers": "q731ac8770c"},
+    {"id": "s16", "works_on": ["s9", "s13"], "produces": "the circle O and N meet at F on their line of centres OC, so they touch at F", "answers": "q731ac8770c"}
+  ],
+  "answer": ["s14", "s15", "s16"]
+}

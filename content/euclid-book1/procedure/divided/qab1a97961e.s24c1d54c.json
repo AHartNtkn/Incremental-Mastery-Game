@@ -1,0 +1,137 @@
+{
+  "problem": "qab1a97961e",
+  "solution": "s24c1d54c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in the figure (square ABDC on AB, E the middle point of AC, CA produced to F with EF equal to EB, square AFGH on AF with H in AB, GH produced to K on CD): the square on AH equal to the rectangle AB, BH, that is the rectangle HBDK, BD being equal to AB",
+      "answers": "q558b68bef1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "FK and AD joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangle AFK and the square AFGH on the same base AF between the parallels AF and GK: triangle AFK half the square on AH",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "triangle ADK and the rectangle HBDK on the same base KD between the parallels HB and KD: triangle ADK half the rectangle HBDK",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "triangle AFK equal to triangle ADK"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "equal triangles AFK and ADK on the same base AK on the same side of it: FD parallel to AK",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AG and BK joined"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g1"
+      ],
+      "produces": "triangle AGK and the rectangle FGKC on the same base GK between the parallels GK and FC: triangle AGK half the rectangle FGKC",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "given:g1"
+      ],
+      "produces": "triangle ABK and the square ABDC on the same base AB between the parallels AB and CD: triangle ABK half the square ABDC",
+      "answers": "q4b3586b7dc"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "CA bisected at E and produced to F: the rectangle CF, FA with the square on AE equal to the square on EF",
+      "answers": "q49d9d2f47e"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "in triangle BAE, right-angled at A, the square on EB equal to the squares on AB, AE",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s10",
+        "s11",
+        "given:g1"
+      ],
+      "produces": "EF equal to EB, so the rectangle CF, FA equal to the square on AB; FG being equal to FA, the rectangle FGKC equal to the square ABDC"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s8",
+        "s9",
+        "s12"
+      ],
+      "produces": "triangle AGK equal to triangle ABK"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13"
+      ],
+      "produces": "equal triangles AGK and ABK on the same base AK on the same side of it: GB parallel to AK",
+      "answers": "q4b2497d82f"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s6",
+        "s14"
+      ],
+      "produces": "GB and FD each parallel to AK, so GB parallel to FD",
+      "answers": "q5b1bd4e867"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s14",
+    "s15"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "problem": "qe150fe1bbb",
+  "solution": "s0553c7fc",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BF the perpendicular from B to CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BF produced to G with FG equal to FB",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "A on the same side of CD as B, or on the opposite side",
+      "decides": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "A on the same side as B, so on the opposite side from G: AG joined, cutting CD at E"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "triangles BFE and GFE: BF equal to GF, FE common, right angles at F: angle BEF equal to angle GEF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "AG and CD cutting at E: angle GEF (GED) equal to the vertically opposite angle AEC",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "angle BED equal to angle AEC: AE and EB equally inclined to CD"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "A on the opposite side from B, so on the same side as G: GA produced meeting CD at K"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s2",
+        "s8"
+      ],
+      "produces": "triangles BFK and GFK: BF equal to GF, FK common, right angles at F: angle BKF equal to angle GKF",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9"
+      ],
+      "produces": "A on KG: angle AKF equal to angle BKF: AK and BK equally inclined to CD"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s10"
+  ]
+}

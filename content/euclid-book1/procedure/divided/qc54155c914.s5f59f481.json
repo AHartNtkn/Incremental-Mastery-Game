@@ -1,0 +1,102 @@
+{
+  "problem": "qc54155c914",
+  "solution": "s5f59f481",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BF produced to meet CA at D (AC taken as the greater side)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle CFD a right angle, being with the right angle CFB on the straight line BFD together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangles BCF, DCF: angle BCF = angle DCF, angle CFB = angle CFD, side CF common, so CD = CB and FD = FB",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "AD = AC - CD = AC - BC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s3",
+        "s4"
+      ],
+      "produces": "F, G the middle points of BD, BA in triangle BDA, so FG = half of AD = half of (AC - BC)",
+      "answers": "q83501fa2ec"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AE produced to meet CB produced at K"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g2",
+        "s6"
+      ],
+      "produces": "angle CEK a right angle, being with the right angle CEA on the straight line AEK together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g2",
+        "s6",
+        "s7"
+      ],
+      "produces": "in triangles ACE, KCE: angle ACE = angle KCE, angle CEA = angle CEK, side CE common, so CK = CA and EK = EA",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "BK = CK - CB = AC - BC"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s8",
+        "s9"
+      ],
+      "produces": "E, G the middle points of AK, AB in triangle ABK, so EG = half of BK = half of (AC - BC)",
+      "answers": "q83501fa2ec"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s10"
+  ]
+}

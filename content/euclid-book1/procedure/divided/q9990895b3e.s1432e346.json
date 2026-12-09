@@ -1,0 +1,53 @@
+{
+  "problem": "q9990895b3e",
+  "solution": "s1432e346",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AC and BD parallel, the angles ACB and DBC they make with BC being right angles and so together equal to two right angles (the parallels AD and BC, the perpendiculars AC and BD)",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "AB joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "angle BAC = angle ABD, alternate angles made by AB with the parallels AC and BD",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "angle BAD = angle ABC, alternate angles made by AB with the parallels AD and BC",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "in triangles ABC, BAD: angle BAC = angle ABD, angle ABC = angle BAD, AB common, so AC = BD",
+      "answers": "qd2ddb239e0"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

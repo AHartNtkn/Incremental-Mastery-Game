@@ -1,0 +1,53 @@
+{
+  "problem": "qe13817d28a",
+  "solution": "s42479748",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "BC^2 = BD^2 + DC^2 + 2 rect BD, DC (BC divided at D)",
+      "answers": "qd12b91782c"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "right angle BAC: BC^2 = BA^2 + CA^2",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "right angle ADB: BA^2 = BD^2 + DA^2",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "right angle ADC: CA^2 = DA^2 + DC^2",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "BD^2 + DC^2 + 2 rect BD, DC = BD^2 + DC^2 + 2 DA^2, so rect BD, DC = DA^2"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

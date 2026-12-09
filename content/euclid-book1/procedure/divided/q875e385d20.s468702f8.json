@@ -1,0 +1,92 @@
+{
+  "problem": "q875e385d20",
+  "solution": "s468702f8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "given lines OC, OD: ON the bisector of the angle COD in which the given point A lies",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "AN the perpendicular from A to ON",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "AN produced to B with NB equal to AN",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:g2"
+      ],
+      "produces": "a circle through A and B touching OC, at C; E its centre",
+      "answers": "q73048d268a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "EA equal to EB, and the points equidistant from A and B lie on the straight line through N at right angles to AB, that is ON: E lies on ON",
+      "answers": "q1b4697f341"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g2"
+      ],
+      "produces": "ED the perpendicular from E to OD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "OC touching the circle at C: EC perpendicular to OC",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": "triangles EOC and EOD: angle EOC equal to angle EOD, angles at C and D right, EO common: ED equal to EC",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "D on the circle, and OD at right angles to the radius ED at its end: the circle touches OD at D",
+      "answers": "qb44959bf86"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s9"
+  ]
+}

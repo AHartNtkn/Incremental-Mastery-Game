@@ -1,0 +1,63 @@
+{
+  "problem": "q2690d587ca",
+  "solution": "s87e7ad0a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "triangle ABC, D the middle point of BC, AD the given line; AD produced beyond D to E with DE = AD",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "EC joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle ADB = angle EDC",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "triangles ADB and EDC: AD = ED, DB = DC, angle ADB = angle EDC, so AB = CE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangle ACE: AC + CE > AE",
+      "answers": "qdeec22d2cc"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s4",
+        "s5"
+      ],
+      "produces": "AE = 2 AD and CE = AB, so AB + AC > 2 AD"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

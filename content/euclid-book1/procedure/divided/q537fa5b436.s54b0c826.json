@@ -1,0 +1,18 @@
+{
+  "problem": "q537fa5b436",
+  "solution": "s54b0c826",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g2", "given:g3"], "produces": "XO equal to XZ, since YO equals YX and XZ together"},
+    {"id": "s2", "works_on": ["given:g3", "given:g1"], "produces": "the straight line OZ"},
+    {"id": "s3", "works_on": ["s1", "s2"], "answers": "qe1d9187530", "produces": "in triangle XOZ: angle XOZ equal to angle XZO"},
+    {"id": "s4", "works_on": ["s2", "given:g3"], "answers": "qeee1e1bdd8", "produces": "the exterior angle YXZ of triangle XOZ equal to angles XOZ and XZO together"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "angle YOZ equal to half of angle YXZ, so constant"},
+    {"id": "s6", "works_on": ["s5", "given:g1"], "answers": "q37f8e21a09", "produces": "O on the arc of the fixed segment on YZ containing an angle equal to half the vertical angle"},
+    {"id": "s7", "works_on": ["s6"], "answers": "q111a76fea5", "produces": "any point O' of that arc: angle YO'Z equal to half the vertical angle"},
+    {"id": "s8", "works_on": ["s7"], "answers": "qde226eb266", "produces": "at Z, the angle O'ZX' equal to angle ZO'Y, ZX' meeting YO' at X'"},
+    {"id": "s9", "works_on": ["s8"], "answers": "q2077d69be2", "produces": "in triangle X'O'Z: X'O' equal to X'Z"},
+    {"id": "s10", "works_on": ["s8", "s7"], "answers": "qeee1e1bdd8", "produces": "the exterior angle YX'Z equal to angles X'O'Z and X'ZO' together, that is to twice angle YO'Z, that is to the vertical angle"},
+    {"id": "s11", "works_on": ["s9", "s10"], "produces": "YX'Z one of the triangles, with YO' equal to YX' and X'Z together: O' a point of the locus, so the locus of O is that arc"}
+  ],
+  "answer": ["s6", "s11"]
+}

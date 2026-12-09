@@ -1,0 +1,77 @@
+{
+  "problem": "qe7059de2e6",
+  "solution": "se5ae60d8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "an angle equal to half the given vertical angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "AB the given base; on AB a segment of a circle containing an angle equal to half the vertical angle",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s2"
+      ],
+      "produces": "the circle with centre A and radius equal to the given sum of the sides, cutting the segment at D"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "AD, DB joined: angle ADB, in the segment, equal to half the vertical angle"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "at B, with BD, angle DBC equal to angle ADB, BC meeting AD at C",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "triangle CBD with angle CBD equal to angle CDB: CB equal to CD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s6"
+      ],
+      "produces": "AC with CB equal to AC with CD, that is AD: AC, CB together equal to the given sum of the sides"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "AC produced to D: angle ACB equal to angles CDB, CBD together, that is twice angle ADB: angle ACB equal to the given vertical angle",
+      "answers": "qeee1e1bdd8"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s8"
+  ]
+}

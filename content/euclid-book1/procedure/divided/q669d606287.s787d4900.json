@@ -1,0 +1,51 @@
+{
+  "problem": "q669d606287",
+  "solution": "s787d4900",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AO produced to E, E falling within the angle COD (lines OA, OB, OC, OD meeting at O)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle AOB + angle BOE = two right angles, OB standing on the straight line AOE",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle EOD + angle DOA = two right angles, OD standing on the straight line AOE",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angle BOC + angle COE = angle BOE and angle COE + angle EOD = angle COD, so angles AOB + BOC + COD + DOA = (angle AOB + angle BOE) + (angle EOD + angle DOA)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angles AOB + BOC + COD + DOA = four right angles"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

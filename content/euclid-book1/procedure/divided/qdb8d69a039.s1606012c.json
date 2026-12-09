@@ -1,0 +1,169 @@
+{
+  "problem": "qdb8d69a039",
+  "solution": "s1606012c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "PG drawn at right angles to AB at P, meeting the circle PGD again at G",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "the centre of the circle PGD is in PG, so PG is a diameter of the circle PGD",
+      "answers": "q5be866a0a9"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "DG and DP joined and produced to meet the circle ABC at C and F"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s2"
+      ],
+      "produces": "angle GDP, in the semicircle on PG, is a right angle; so angle CDF is a right angle",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s4"
+      ],
+      "produces": "CF is a diameter of the circle ABC",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3"
+      ],
+      "produces": "CF parallel to PG",
+      "answers": "q3bcfa35d89"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s6"
+      ],
+      "produces": "CF at right angles to AB",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s5",
+        "s7"
+      ],
+      "produces": "CF bisects AB at right angles at its middle point E; so F is the point of the circle ABC at which the perpendicular EF of the problem meets it, and EF is part of CF",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "FH drawn through F parallel to AB, meeting GP produced at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9"
+      ],
+      "produces": "angle PHF a right angle",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "in the triangle GDF, right-angled at D, the middle point of GF is distant from D by half GF; so the circle on GF as diameter passes through D",
+      "answers": "q6e9cda4390"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "in the triangle GHF, right-angled at H, the middle point of GF is distant from H by half GF; so the circle on GF as diameter passes through H",
+      "answers": "q6e9cda4390"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3",
+        "s9",
+        "s11",
+        "s12"
+      ],
+      "produces": "chords GH and DF of the circle on GF cut at P: the rectangle HP, PG equals the rectangle FP, PD",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s3"
+      ],
+      "produces": "chords AB and DF of the circle ABC cut at P: the rectangle FP, PD equals the rectangle AP, PB",
+      "answers": "qf995e6b819"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "EF and PH, both at right angles to AB, are parallel",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s9",
+        "s15"
+      ],
+      "produces": "PEFH a parallelogram: HP equal to EF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s2",
+        "s13",
+        "s14",
+        "s16"
+      ],
+      "produces": "the rectangle EF, PG, PG the diameter of the circle PGD, equals the rectangle AP, PB"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "problem": "q4f8bf7c2e3",
+  "solution": "s84d857c9",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "answers": "qac5d1a7d69", "produces": "CE, the perpendicular from the vertex C of the isosceles triangle ABC (AC equal to BC) to the base AB"},
+    {"id": "s2", "works_on": ["given:g1", "s1"], "answers": "q5c4a09d89a", "produces": "AE equal to EB"},
+    {"id": "s3", "works_on": ["given:g2", "given:g1"], "decides": ["s4", "s5", "s6", "s7", "s8", "s9", "s10", "s11", "s12", "s13"], "produces": "which case holds: D in the base AB, or D in AB produced"},
+    {"id": "s4", "works_on": ["s3", "s1", "given:g2"], "answers": "qfa9cb41d57", "produces": "D in AB: in triangle ACD with perpendicular CE, the square on AC less the square on CD equal to the square on AE less the square on ED"},
+    {"id": "s5", "works_on": ["s4"], "answers": "qe4cb865a7f", "produces": "the square on AE less the square on ED equal to the rectangle contained by AE and ED together and AE less ED"},
+    {"id": "s6", "works_on": ["s3", "s1", "given:g2"], "produces": "AE and ED together equal to AD"},
+    {"id": "s7", "works_on": ["s3", "s2", "given:g2"], "produces": "AE less ED equal to BE less ED, that is to DB"},
+    {"id": "s8", "works_on": ["s5", "s6", "s7"], "produces": "the square on AC less the square on CD equal to the rectangle AD, DB"},
+    {"id": "s9", "works_on": ["s3", "s1", "given:g2"], "answers": "qfa9cb41d57", "produces": "D in AB produced: in triangle ACD with perpendicular CE, the square on CD less the square on AC equal to the square on ED less the square on AE"},
+    {"id": "s10", "works_on": ["s9"], "answers": "qe4cb865a7f", "produces": "the square on ED less the square on AE equal to the rectangle contained by ED and AE together and ED less AE"},
+    {"id": "s11", "works_on": ["s3", "s1", "given:g2"], "produces": "ED and AE together equal to AD"},
+    {"id": "s12", "works_on": ["s3", "s2", "given:g2"], "produces": "ED less AE equal to ED less EB, that is to DB"},
+    {"id": "s13", "works_on": ["s10", "s11", "s12"], "produces": "the square on CD less the square on AC equal to the rectangle AD, DB"}
+  ],
+  "answer": ["s8", "s13"]
+}

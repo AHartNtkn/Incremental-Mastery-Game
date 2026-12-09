@@ -1,0 +1,103 @@
+{
+  "problem": "q86076a5e24",
+  "solution": "s3d4985b0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "a straight line CD equal to the given sum of the hypotenuse and one side"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "CB at right angles to DC at C",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the right angle DCB bisected: an angle of half a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "that angle bisected: an angle of a quarter of a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "at D, with DC, angle CDB equal to a quarter of a right angle, DB meeting CB at B",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "at B, with BD, angle DBA equal to angle ADB, BA meeting DC at A",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "triangle ABD with DA produced to C: angle CAB equal to angles ADB, ABD together, twice angle ADB, half a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s7"
+      ],
+      "produces": "triangle ABC with angle C right and angle CAB half a right angle: angle CBA half a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "angle CAB equal to angle CBA: CA equal to CB; ABC a right-angled isosceles triangle",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "triangle ABD with angle ABD equal to angle ADB: DA equal to AB",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s10"
+      ],
+      "produces": "CA with AB equal to CA with AD, that is CD: the hypotenuse AB and side CA together equal to the given sum"
+    }
+  ],
+  "answer": [
+    "s9",
+    "s11"
+  ]
+}

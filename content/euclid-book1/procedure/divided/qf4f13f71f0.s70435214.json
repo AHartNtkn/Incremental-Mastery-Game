@@ -1,0 +1,56 @@
+{
+  "problem": "qf4f13f71f0",
+  "solution": "s70435214",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "supposed: the straight lines ABC and ABD, C and D apart, have the segment AB in common"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "BE drawn from B at right angles to AB",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ABC a straight line and BE at right angles to it: angle CBE equal to angle EBA"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "ABD a straight line and BE at right angles to it: angle DBE equal to angle EBA"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "angle DBE equal to angle CBE"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s1"
+      ],
+      "produces": "one of the angles DBE, CBE is a part of the other, so they cannot be equal: two straight lines cannot have a common segment"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

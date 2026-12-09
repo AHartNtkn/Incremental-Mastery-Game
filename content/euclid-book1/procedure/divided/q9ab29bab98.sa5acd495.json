@@ -1,0 +1,70 @@
+{
+  "problem": "q9ab29bab98",
+  "solution": "sa5acd495",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "D, the middle point of BC",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "E, the middle point of CA",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "F, the middle point of AB",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "the medians AD, BE, CF meet at G, with BG two thirds of BE and CG two thirds of CF",
+      "answers": "qa24fe72f53"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "in triangles ADB and ADC: BD equal to CD, AD common, AB greater than AC; so angle BDA greater than angle CDA",
+      "answers": "q0cec9e3766"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4",
+        "s1"
+      ],
+      "produces": "in triangles BGD and CGD: BD equal to CD, GD common, angle BDG greater than angle CDG; so BG greater than CG",
+      "answers": "qcfdcd12abc"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s4"
+      ],
+      "produces": "BE, three halves of BG, greater than CF, three halves of CG: the median CF to the longer side AB is the shorter"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

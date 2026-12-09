@@ -1,0 +1,54 @@
+{
+  "problem": "q59b1cf926c",
+  "solution": "s0ebe8a4e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the polygon with n sides: its interior angles together equal to 2n less four right angles",
+      "answers": "qc5c213df08"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "k its re-entrant angles, each greater than two right angles: together greater than 2k right angles"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "the re-entrant angles part of all the interior angles: 2n less four right angles greater than 2k right angles"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "halving: n less 2 greater than k"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "n and k whole numbers: k at most n less 3, the re-entrant angles at least three fewer than the sides"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "the n less k angles that are not re-entrant, at least three, each less than two right angles"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6"
+  ]
+}

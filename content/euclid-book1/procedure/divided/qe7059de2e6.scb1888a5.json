@@ -1,0 +1,71 @@
+{
+  "problem": "qe7059de2e6",
+  "solution": "scb1888a5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "angle C bisected",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "on AB a segment of a circle containing an angle equal to half of angle C",
+      "answers": "q940088e223"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s2"
+      ],
+      "produces": "circle with centre A and radius equal to D, cutting the segment at E; AE and EB joined"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "at B, angle EBF equal to angle AEB, BF meeting AE at F",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangle FEB with angle FBE equal to angle FEB: FB equal to FE",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "AF and FB together equal to AF and FE together, that is AE, equal to D"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle AFB, exterior to triangle FEB, equal to angles FEB and FBE together, each half of angle C (E on the segment): angle AFB equal to C",
+      "answers": "qeee1e1bdd8"
+    }
+  ],
+  "answer": [
+    "s4",
+    "s6",
+    "s7"
+  ]
+}

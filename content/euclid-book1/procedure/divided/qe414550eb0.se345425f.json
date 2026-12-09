@@ -1,0 +1,50 @@
+{
+  "problem": "qe414550eb0",
+  "solution": "se345425f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the two given sides placed as AB and AC at right angles to each other, the triangle ABC; any other triangle ABD with the same sides, AD equal to AC, angle BAD not a right angle"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "DE drawn from D perpendicular to AB, produced if need be",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "DE less than DA, the perpendicular being the shortest straight line from D to AB",
+      "answers": "q00142de41c"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "DE less than AC, since AD equals AC"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "the triangles ABC and ABD on the same base AB, the altitude AC of ABC greater than the altitude DE of ABD: ABC greater than ABD"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

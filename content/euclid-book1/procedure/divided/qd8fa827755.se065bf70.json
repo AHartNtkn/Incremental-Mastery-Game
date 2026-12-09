@@ -1,0 +1,254 @@
+{
+  "problem": "qd8fa827755",
+  "solution": "se065bf70",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2"
+      ],
+      "produces": "O the centre of the given circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AB the straight line joining the given points A and B; M its middle point",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "MN drawn from M at right angles to AB: the straight line bisecting AB at right angles",
+      "answers": "qf1d9fb3b5f"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "MN does not pass through O, or MN passes through O",
+      "decides": [
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ]
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "C any point on the circumference of the given circle; the circle through A, B, C",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:g2"
+      ],
+      "produces": "the circle ABC touches the given circle at C, and is then the required circle; or it cuts the given circle again at D",
+      "decides": [
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ]
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s2",
+        "s5"
+      ],
+      "produces": "D the other point where the circle ABC cuts the given circle; AB and CD produced meet at E, outside both circles"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s1",
+        "given:g2"
+      ],
+      "produces": "EF drawn from E touching the given circle at F",
+      "answers": "q36dd9e88a9"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s5"
+      ],
+      "produces": "from E outside the circle ABCD, EB cuts it at A and B and ED cuts it at C and D: the rectangle EA, EB equals the rectangle EC, ED",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "in the given circle, ED cuts it at C and D and EF touches it: the rectangle EC, ED equals the square on EF",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "given:g1"
+      ],
+      "produces": "the circle through A, B, F",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "the rectangle EA, EB equals the square on EF, and EF meets the circle ABF at F: EF touches the circle ABF at F",
+      "answers": "q15348e8870"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s8",
+        "s1"
+      ],
+      "produces": "the centre O of the given circle is in the straight line at right angles to EF at F",
+      "answers": "q5be866a0a9"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s11"
+      ],
+      "produces": "P the centre of the circle ABF; P is in the straight line at right angles to EF at F",
+      "answers": "q5be866a0a9"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s13",
+        "s14"
+      ],
+      "produces": "O, P and F in one straight line: F is a point of both circles on their line of centres"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15",
+        "s11",
+        "given:g2"
+      ],
+      "produces": "the circle through A, B, F touches the given circle at F",
+      "answers": "q731ac8770c"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s4",
+        "s1",
+        "s2"
+      ],
+      "produces": "a straight line parallel to AB touching the given circle at F"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17",
+        "s1"
+      ],
+      "produces": "OF at right angles to the touching line at F",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s18",
+        "s17",
+        "s2"
+      ],
+      "produces": "the touching line parallel to AB and OF at right angles to it: OF at right angles to AB",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s19",
+        "s3",
+        "s4"
+      ],
+      "produces": "OF and MN both from O at right angles to AB: they are one line; F is in MN",
+      "answers": "q8ba15e2857"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s20",
+        "given:g1"
+      ],
+      "produces": "the circle through A, B, F; P its centre",
+      "answers": "qbeb466fa00"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s21",
+        "s20"
+      ],
+      "produces": "the centre P of the circle ABF is in MN, which bisects its chord AB at right angles",
+      "answers": "qf424e73960"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s22",
+        "s20",
+        "s1",
+        "s21",
+        "given:g2"
+      ],
+      "produces": "O, P and F all in MN: F is a point of both circles on their line of centres, so the circle through A, B, F touches the given circle at F",
+      "answers": "q731ac8770c"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s16",
+    "s23"
+  ]
+}

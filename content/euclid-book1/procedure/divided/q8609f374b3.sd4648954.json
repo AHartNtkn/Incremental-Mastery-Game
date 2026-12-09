@@ -1,0 +1,114 @@
+{
+  "problem": "q8609f374b3",
+  "solution": "sd4648954",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the vertical angle A of the triangle ABC right, acute or obtuse",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "A right: AD drawn from A to BC with angle BAD equal to angle B",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "the three angles of ABC together equal two right angles, A right, so angles B and C together equal angle A",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "angle BAD equal to angle B, taken from the equals: angle CAD equal to angle C"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangle BDA with angle B equal to angle BAD: BD equal to AD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangle CDA with angle C equal to angle CAD: CD equal to AD",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "BD and CD each equal to AD: D the middle point of BC, and AD, the line to it, equal to half the base"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "A acute: D the middle point of BC, AD joined",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "AD equal to BD would make angle A right, AD less than BD would make it obtuse; so AD is greater than BD, half the base",
+      "answers": "q32f15fcc43"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "A obtuse: D the middle point of BC, AD joined",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "AD equal to BD would make angle A right, AD greater than BD would make it acute; so AD is less than BD, half the base",
+      "answers": "q32f15fcc43"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s9",
+    "s11"
+  ]
+}

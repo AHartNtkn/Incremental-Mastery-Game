@@ -1,0 +1,35 @@
+{
+  "problem": "q897f5c0244",
+  "solution": "s6d24d207",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "BD joined; in triangle ABD, acute at A, with DE perpendicular to AB: the square on BD equals the squares on BA and AD less twice the rectangle BA, AE",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "in triangle ABD, with BC perpendicular to AD produced to C: the square on BD equals the squares on BA and AD less twice the rectangle AD, AC",
+      "answers": "q4081989261"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "twice the rectangle BA, AE equals twice the rectangle AD, AC: the rectangle AB, AE equals the rectangle AC, AD"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
+}

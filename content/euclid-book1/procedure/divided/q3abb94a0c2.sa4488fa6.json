@@ -1,0 +1,93 @@
+{
+  "problem": "q3abb94a0c2",
+  "solution": "sa4488fa6",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "PE drawn from P perpendicular to AE, meeting CD at D and AB at F",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "O, the middle point of DF",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s2"
+      ],
+      "produces": "COB drawn through O parallel to AE, meeting CD at C and AB at B",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle BOF equal to the vertically opposite angle COD",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s3"
+      ],
+      "produces": "angle BFO equal to the alternate angle CDO, AB being parallel to CD",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5"
+      ],
+      "produces": "in triangles BOF, COD: OF equal to OD and the angles at O and at F, D equal, so CO equal to OB",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "angle COD equal to angle AEF, CB being parallel to AE and PE cutting them",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s7"
+      ],
+      "produces": "angle COD a right angle (angle AEF being right), so angle BOD, with it equal to two right angles, also a right angle",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "in triangles POB, POC: OB equal to OC, PO common, the angles at O right, so PB equal to PC",
+      "answers": "q937ccc267d"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s9"
+  ]
+}

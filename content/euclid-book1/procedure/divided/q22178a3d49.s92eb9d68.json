@@ -1,0 +1,69 @@
+{
+  "problem": "q22178a3d49",
+  "solution": "s92eb9d68",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "O the centre of the circle",
+      "answers": "qcd673df8c5"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "P the outside point, PA and PB the tangents touching at A and B; OA, OP, OB joined"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "OA perpendicular to PA",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g3"
+      ],
+      "produces": "OB perpendicular to PB",
+      "answers": "q61de11c396"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "in triangle OAP, right-angled at A: square on OP equal to squares on OA and AP",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "in triangle OBP, right-angled at B: square on OP equal to squares on OB and BP",
+      "answers": "q15a305bc26"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6",
+        "s2"
+      ],
+      "produces": "OA equal to OB, radii: square on AP equal to square on BP, so AP equal to BP"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

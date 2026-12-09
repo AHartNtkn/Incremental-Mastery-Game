@@ -1,0 +1,119 @@
+{
+  "problem": "qc0d6e0ef20",
+  "solution": "s870ed275",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "the circles touch either externally or internally at C",
+      "decides": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "externally: AB joined passes through C",
+      "answers": "qc1f944a1d8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "AP equal to AC, radii: angle APC equal to angle ACP",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "BQ equal to BC, radii: angle BQC equal to angle BCQ",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:g2"
+      ],
+      "produces": "AB and PQ cutting at C: angle ACP equal to the vertical angle BCQ",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle APQ equal to angle BQP, alternate angles: AP parallel to BQ",
+      "answers": "q3f29d19275"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "internally: AB produced passes through C",
+      "answers": "qc9d877627a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:g2"
+      ],
+      "produces": "AP equal to AC, radii: angle APC equal to angle ACP",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "given:g2"
+      ],
+      "produces": "BQ equal to BC, radii: angle BQC equal to angle BCQ",
+      "answers": "qe1d9187530"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "A and B on the same side of C in one straight line, P and Q on the same side of C: angle BCQ is angle ACP, so angle APC equal to angle BQC"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "angle APC equal to the corresponding angle BQC: AP parallel to BQ",
+      "answers": "qafae95e0b1"
+    }
+  ],
+  "answer": [
+    "s6",
+    "s11"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "problem": "qf3c881a19e",
+  "solution": "s0c551432",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "XB joined (A, I, X, E lie on the bisector of angle BAC)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "in triangle ABI with AI produced to X: angle XIB = angle IAB + angle ABI",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "angle XIB = half (BAC + ABC), since AI and BI bisect angles BAC and ABC"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle XBC = angle XAC, angles in the same segment on XC",
+      "answers": "q111a76fea5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "angle XBI = XBC + CBI = half BAC + half ABC"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "angle XIB = angle XBI"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "in triangle XIB: XI = XB",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "angle IBE is a right angle, BI and BE bisecting the adjacent interior and exterior angles at B",
+      "answers": "qf97c6e2f10"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "given:g1"
+      ],
+      "produces": "in triangle IBE: angle BEI = two right angles - right angle IBE - angle BIE, so angle BEX = right angle - angle XIB",
+      "answers": "qd9571792ea"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s8",
+        "s9",
+        "s6"
+      ],
+      "produces": "angle XBE = right angle IBE - angle XBI = right angle - angle XIB = angle XEB"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "in triangle XBE: XB = XE",
+      "answers": "q2077d69be2"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s11"
+  ]
+}

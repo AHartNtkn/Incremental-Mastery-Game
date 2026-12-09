@@ -1,0 +1,84 @@
+{
+  "problem": "q0945afda66",
+  "solution": "sac4b3b47",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AO produced beyond O to C with OC equal to O'C'",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "at O, with OC, angle COD equal to angle C'O'D' (equal to angle AOB), on the other side of AC from B",
+      "answers": "qde226eb266"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s2"
+      ],
+      "produces": "OD cut off equal to O'D'",
+      "answers": "q3bb437485e"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "CD joined; in triangles DCO, D'C'O': OC equal to O'C', OD equal to O'D', the angles at O equal, so angle OCD equal to angle O'C'D', that is to angle ABO",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "angles AOB, BOC together equal to two right angles",
+      "answers": "q94e0599ae3"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "angles BOC, COD together equal to two right angles: BO and OD in one straight line",
+      "answers": "qc24d8b26f6"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "angle ABD equal to angle ACD, on the same base AD on the same side of it: A, B, C, D on the circumference of one circle",
+      "answers": "q37f8e21a09"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "produces": "chords AC, BD of that circle cutting at O: rectangle AO, OC equal to rectangle BO, OD, that is rectangle AO, O'C' equal to rectangle BO, O'D': the rectangles under the non-corresponding sides about the equal angles equal",
+      "answers": "qf995e6b819"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

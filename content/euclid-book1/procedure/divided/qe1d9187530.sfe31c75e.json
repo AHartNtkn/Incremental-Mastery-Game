@@ -1,0 +1,21 @@
+{
+  "problem": "qe1d9187530",
+  "solution": "sfe31c75e",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1", "given:g2"],
+     "produces": "the figure turned over and laid on its former position, with a, b, c, d, e the reversed copies of A, B, C, D, E: a on A, line ae (through c) along AD"},
+    {"id": "s2", "works_on": ["s1"],
+     "produces": "line ad (through b) along AE, since angle ead is the same angle as DAE"},
+    {"id": "s3", "works_on": ["given:g1", "s1"],
+     "produces": "c falls on B, since ac = AC = AB and c lies along AD"},
+    {"id": "s4", "works_on": ["given:g1", "s2"],
+     "produces": "b falls on C, since ab = AB = AC and b lies along AE"},
+    {"id": "s5", "works_on": ["s3", "s4"],
+     "produces": "cb coincides with BC"},
+    {"id": "s6", "works_on": ["s3", "s5", "s1"],
+     "produces": "angle acb coincides with angle ABC, so angle ACB = angle ABC"},
+    {"id": "s7", "works_on": ["s1", "s3", "s5"],
+     "produces": "ce lies along BD and cb along BC, so angle ecb coincides with angle DBC, so angle ECB = angle DBC"}
+  ],
+  "answer": ["s6", "s7"]
+}

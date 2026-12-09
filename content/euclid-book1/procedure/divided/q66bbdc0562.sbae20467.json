@@ -1,0 +1,208 @@
+{
+  "problem": "q66bbdc0562",
+  "solution": "sbae20467",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "QS bisecting the right angle PQR of the quadrant (Q its centre, QP and QR its bounding radii, PR its arc), S on the arc PR; angles PQS and SQR each half a right angle",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "SX from S perpendicular to QP, X on QP",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "SY bisecting the angle QSX, Y on QP: angle YSX equal to angle YSQ",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2",
+        "s1"
+      ],
+      "produces": "YO through Y parallel to XS, meeting QS at O",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g1"
+      ],
+      "produces": "OA from O perpendicular to QR, A on QR",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "angle OYS equal to the alternate angle YSX, YO being parallel to XS",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "angle OYS equal to angle YSO, which is angle YSQ, O being in SQ"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "OY equal to OS",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s2"
+      ],
+      "produces": "angle OYQ a right angle, YO being parallel to XS, which is perpendicular to QP",
+      "answers": "q2cf572611c"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s9",
+        "s5"
+      ],
+      "produces": "in triangles OQY and OQA: angle OQY equal to angle OQA, right angles at Y and A, OQ common; so OY equal to OA",
+      "answers": "qf10449320c"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s10"
+      ],
+      "produces": "the circle with centre O and radius OS passes through Y and A"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11",
+        "s9"
+      ],
+      "produces": "the circle touches QP at Y, QP being at right angles to the radius OY at its end",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s5"
+      ],
+      "produces": "the circle touches QR at A, QR being at right angles to the radius OA at its end",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s11",
+        "s4",
+        "s1"
+      ],
+      "produces": "O lies in QS, so the distance QO of the centres is QS less OS, the difference of the radii: the circle touches the arc PR internally at S",
+      "answers": "q4096c37af2"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s1",
+        "given:g1"
+      ],
+      "produces": "SB from S perpendicular to QR, B on QR",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "in triangle QXS, angle XQS half a right angle and angle QXS right, so angle QSX half a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s1",
+        "s16"
+      ],
+      "produces": "angle SQX equal to angle QSX, so QX equal to XS",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s2",
+        "given:g1"
+      ],
+      "produces": "XS parallel to QR, both perpendicular to QP",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s15",
+        "given:g1"
+      ],
+      "produces": "SB parallel to QP, both perpendicular to QR",
+      "answers": "qe31ee85f79"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s18",
+        "s19"
+      ],
+      "produces": "QXSB a parallelogram: QX equal to SB, XS equal to QB",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s20",
+        "given:g1"
+      ],
+      "produces": "the parallelogram QXSB has the right angle XQB, so all its angles are right",
+      "answers": "q52e831fc0d"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s17",
+        "s20",
+        "s21"
+      ],
+      "produces": "QX, XS, SB, BQ all equal and all angles right: QXSB is a square inscribed in the quadrant, X on QP, B on QR, S on the arc"
+    }
+  ],
+  "answer": [
+    "s12",
+    "s13",
+    "s14",
+    "s22"
+  ]
+}

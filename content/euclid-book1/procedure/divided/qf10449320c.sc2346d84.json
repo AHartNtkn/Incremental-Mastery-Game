@@ -1,0 +1,97 @@
+{
+  "problem": "qf10449320c",
+  "solution": "sc2346d84",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g4"
+      ],
+      "produces": "triangle DEF applied to triangle ABC with D on A and DE along AB; since DE equals AB, E falls on B"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:g2"
+      ],
+      "produces": "since angle DEF equals angle ABC, EF falls along BC"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "F falls on C, or between B and C, or on BC produced beyond C",
+      "decides": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "F falls at H between B and C; AH joined; triangles ABH and DEF have AB equal to DE, BH equal to EF and angle ABH equal to angle DEF, so angle AHB equals angle DFE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:g3"
+      ],
+      "produces": "angle AHB equals angle DFE, which equals angle ACB; but AHB is the exterior angle of triangle AHC at H and ACB an interior opposite angle, so AHB is greater than ACB: impossible; F does not fall between B and C",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s1",
+        "given:g1"
+      ],
+      "produces": "F falls at H on BC produced beyond C; AH joined; triangles ABH and DEF have AB equal to DE, BH equal to EF and angle ABH equal to angle DEF, so angle AHB equals angle DFE",
+      "answers": "q937ccc267d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:g3"
+      ],
+      "produces": "angle ACB equals angle DFE, which equals angle AHB; but ACB is the exterior angle of triangle ACH at C and AHC an interior opposite angle, so ACB is greater than AHB: impossible; F does not fall on BC produced",
+      "answers": "qd018251ef7"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s2",
+        "s5",
+        "s7"
+      ],
+      "produces": "F coincides with C, so BC equals EF"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "given:g1",
+        "given:g2",
+        "given:g4"
+      ],
+      "produces": "triangles ABC and DEF have AB equal to DE, BC equal to EF and angle ABC equal to angle DEF, so AC equals DF and angle BAC equals angle EDF",
+      "answers": "q937ccc267d"
+    }
+  ],
+  "answer": [
+    "s8",
+    "s9"
+  ]
+}

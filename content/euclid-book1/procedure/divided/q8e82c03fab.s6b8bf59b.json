@@ -1,0 +1,64 @@
+{
+  "problem": "q8e82c03fab",
+  "solution": "s6b8bf59b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "AX the bisector of angle BAC and AN the perpendicular, X and N in BC; the angle XAN, their angle, called f"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "in triangle AXN, right-angled at N: f together with angle AXN equal to a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "in triangle ABX, the exterior angle AXN equal to angle B together with half angle BAC",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "in triangle AXN, the exterior angle AXB equal to f together with a right angle",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g2",
+        "s1"
+      ],
+      "produces": "in triangle AXC, the exterior angle AXB equal to half angle BAC together with angle C",
+      "answers": "qeee1e1bdd8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "adding the three equalities and taking away what is common to both sides: twice f together with B equal to C; so f equal to half the difference of C and B"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

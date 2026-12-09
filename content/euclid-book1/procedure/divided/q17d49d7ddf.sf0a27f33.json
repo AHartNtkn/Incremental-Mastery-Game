@@ -1,0 +1,85 @@
+{
+  "problem": "q17d49d7ddf",
+  "solution": "sf0a27f33",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "AC and AD joined, dividing the figure ABCDE into triangles ABC, ACD, ADE"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "triangle FGH with FG equal to AB, GH equal to BC, HF equal to CA",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "on FH, on the side away from G, triangle FKH with FK equal to AD, KH equal to DC",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s1"
+      ],
+      "produces": "on FK, on the side away from H, triangle FMK with FM equal to AE, MK equal to ED",
+      "answers": "q7fcbd00328"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the figure FGHKM has its sides FG, GH, HK, KM, MF equal to AB, BC, CD, DE, EA"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "triangles ABC and FGH have their sides equal, so angles BAC, ABC, BCA equal to GFH, FGH, GHF",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "triangles ACD and FHK have their sides equal, so angles CAD, ACD, CDA equal to HFK, FHK, HKF",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "triangles ADE and FKM have their sides equal, so angles DAE, ADE, DEA equal to KFM, FKM, KMF",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "the three angles at F together equal the three angles at A, the angle at G equals the angle at B, the two at H the two at C, the two at K the two at D, the angle at M the angle at E: FGHKM is equiangular to ABCDE, side for side"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s9"
+  ]
+}

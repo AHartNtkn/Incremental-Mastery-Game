@@ -1,0 +1,113 @@
+{
+  "problem": "q7499b2d342",
+  "solution": "s322ba49f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1"
+      ],
+      "produces": "ABCD the square; AC and BD joined, cutting at E"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangles BAC, DAC: BA = DA, AC common, BC = DC, so angle BAC = angle DAC: AC bisects angle BAD",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangles ABD, CBD: AB = CB, BD common, AD = CD, so angle ABD = angle CBD: BD bisects angle ABC",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangles BCA, DCA: CB = CD, CA common, BA = DA, so angle BCA = angle DCA: CA bisects angle BCD",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangles CDB, ADB: DC = DA, DB common, CB = AB, so angle CDB = angle ADB: DB bisects angle CDA",
+      "answers": "q1b02661305"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g1",
+        "s2",
+        "s3"
+      ],
+      "produces": "angle DAB = angle ABC, EAB half of DAB and EBA half of ABC, so angle EAB = angle EBA"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "EA = EB",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g1",
+        "s3",
+        "s4"
+      ],
+      "produces": "angle ABC = angle BCD, EBC half of ABC and ECB half of BCD, so angle EBC = angle ECB"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "EB = EC",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:g1",
+        "s4",
+        "s5"
+      ],
+      "produces": "angle BCD = angle CDA, ECD half of BCD and EDC half of CDA, so angle ECD = angle EDC"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "EC = ED",
+      "answers": "q2077d69be2"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s1",
+        "s7",
+        "s9",
+        "s11"
+      ],
+      "produces": "EA = EB = EC = ED; the circle with centre E and radius EA passes through A, B, C, D: described about the square"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

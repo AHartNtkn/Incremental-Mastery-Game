@@ -1,0 +1,15 @@
+{
+  "problem": "q4f8bf7c2e3",
+  "solution": "s868017c9",
+  "steps": [
+    {"id": "s1", "works_on": ["given:g1"], "produces": "AM, the perpendicular from the vertex A of the triangle ABC (AB equal to AC) to the base BC", "answers": "qac5d1a7d69"},
+    {"id": "s2", "works_on": ["given:g1", "s1"], "produces": "M the middle point of BC: BM equal to MC", "answers": "q5c4a09d89a"},
+    {"id": "s3", "works_on": ["s1"], "produces": "triangle AMB right-angled at M: the square on AB equals the squares on AM and BM", "answers": "q15a305bc26"},
+    {"id": "s4", "works_on": ["given:g2", "s1"], "produces": "triangle AMP right-angled at M: the square on AP equals the squares on AM and PM", "answers": "q15a305bc26"},
+    {"id": "s5", "works_on": ["s3", "s4"], "produces": "the difference of the squares on AB and AP equals the difference of the squares on BM and PM"},
+    {"id": "s6", "works_on": ["given:g2", "s2"], "produces": "P in the base BC (PM less than BM) or in the base produced (PM greater than BM)", "decides": ["s7", "s8"]},
+    {"id": "s7", "works_on": ["s6", "s2", "s5"], "produces": "P in BC: BC bisected at M and divided unequally at P, so the rectangle BP, PC with the square on PM equals the square on BM; so the square on AB less the square on AP equals the rectangle BP, PC", "answers": "qa4fdaff14f"},
+    {"id": "s8", "works_on": ["s6", "s2", "s5"], "produces": "P in BC produced: BC bisected at M and produced to P, so the rectangle BP, PC with the square on BM equals the square on PM; so the square on AP less the square on AB equals the rectangle BP, PC", "answers": "q49d9d2f47e"}
+  ],
+  "answer": ["s7", "s8"]
+}

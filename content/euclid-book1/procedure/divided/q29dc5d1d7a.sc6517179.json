@@ -1,0 +1,135 @@
+{
+  "problem": "q29dc5d1d7a",
+  "solution": "sc6517179",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2"
+      ],
+      "produces": "AB the diameter; O its middle point, the centre",
+      "answers": "q56f9d57619"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g3",
+        "given:g4",
+        "s1"
+      ],
+      "produces": "CD the chord, AE and BF the perpendiculars on it; GH drawn through O parallel to CD, meeting AE at G and BF at H",
+      "answers": "qb54cd93a38"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g3",
+        "s1"
+      ],
+      "produces": "OI drawn from O perpendicular to CD",
+      "answers": "qac5d1a7d69"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:g4",
+        "s3"
+      ],
+      "produces": "AE and OI both at right angles to EF: AE parallel to OI",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "GOIE a parallelogram: GO equal to EI",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:g4",
+        "s3"
+      ],
+      "produces": "BF and OI both at right angles to EF: BF parallel to OI",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "OHFI a parallelogram: OH equal to IF",
+      "answers": "q0b302a528b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:g4"
+      ],
+      "produces": "AE and BF both at right angles to CD: AE parallel to BF",
+      "answers": "q8cc74a4ff7"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": "AB meeting the parallels AE and BF: alternate angles OAG and OBH equal",
+      "answers": "q0f802d47b2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "AB and GH cutting at O: angle AOG equal to angle BOH",
+      "answers": "q6f8c3b3ad0"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s1",
+        "s9",
+        "s10"
+      ],
+      "produces": "triangles AOG and BOH with angle OAG equal to angle OBH, angle AOG equal to angle BOH and AO equal to OB: GO equal to OH",
+      "answers": "qd2ddb239e0"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s7",
+        "s11"
+      ],
+      "produces": "EI equal to IF"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "OI through the centre at right angles to the chord CD: CI equal to ID",
+      "answers": "qab29da0347"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "CE equal to DF"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

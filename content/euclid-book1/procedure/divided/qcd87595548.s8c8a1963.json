@@ -1,0 +1,224 @@
+{
+  "problem": "qcd87595548",
+  "solution": "s8c8a1963",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [],
+      "produces": "an isosceles triangle FGH with each of the angles at G, H double of the angle at F",
+      "answers": "qc74c90b36e"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "s1"
+      ],
+      "produces": "triangle ACD inscribed in the circle equiangular to FGH, angle CAD equal to the angle at F, angles ACD, ADC each equal to the angle at G or H, so each double of angle CAD",
+      "answers": "q788cf4b87d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "CE bisecting angle ACD, meeting the circle at E",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "DB bisecting angle ADC, meeting the circle at B",
+      "answers": "q1b4feb2b96"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "AB, BC, AE, ED joined: the pentagon ABCDE inscribed in the circle"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "the five angles ADB, BDC, CAD, DCE, ECA equal to one another (each half of angle ACD or ADC, or angle CAD itself)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "arc AB equal to arc BC, under the equal angles ADB, BDC",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "arc BC equal to arc CD, under the equal angles BDC, CAD",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "arc CD equal to arc DE, under the equal angles CAD, DCE",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "arc DE equal to arc EA, under the equal angles DCE, ECA",
+      "answers": "qedb6b71d3f"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "AB equal to BC, subtending equal arcs",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s8"
+      ],
+      "produces": "BC equal to CD, subtending equal arcs",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s5",
+        "s9"
+      ],
+      "produces": "CD equal to DE, subtending equal arcs",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "DE equal to EA, subtending equal arcs",
+      "answers": "q387db23692"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "produces": "AB, BC, CD, DE, EA equal: the pentagon ABCDE equilateral"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "arc AB equal to arc DE; arc BCD added to each: arc ABCD equal to arc BCDE"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s5",
+        "s16"
+      ],
+      "produces": "angle AED, standing on arc ABCD, equal to angle BAE, standing on arc BCDE",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "arc EA equal to arc BC; arc CDE added to each: arc AEDC equal to arc BCDE"
+    },
+    {
+      "id": "s19",
+      "works_on": [
+        "s5",
+        "s18"
+      ],
+      "produces": "angle ABC, standing on arc AEDC, equal to angle BAE, standing on arc BCDE",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s20",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "arc AED equal to arc BCD (each two of the equal arcs); arc AB added to each: arc BAED equal to arc ABCD"
+    },
+    {
+      "id": "s21",
+      "works_on": [
+        "s5",
+        "s20"
+      ],
+      "produces": "angle BCD, standing on arc BAED, equal to angle AED, standing on arc ABCD",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s22",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "arc BAE equal to arc CDE (each two of the equal arcs); arc BC added to each: arc CBAE equal to arc BCDE"
+    },
+    {
+      "id": "s23",
+      "works_on": [
+        "s5",
+        "s22"
+      ],
+      "produces": "angle CDE, standing on arc CBAE, equal to angle BAE, standing on arc BCDE",
+      "answers": "q56497d9e08"
+    },
+    {
+      "id": "s24",
+      "works_on": [
+        "s17",
+        "s19",
+        "s21",
+        "s23"
+      ],
+      "produces": "the five angles of ABCDE equal: the pentagon ABCDE equiangular"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s15",
+    "s24"
+  ]
+}

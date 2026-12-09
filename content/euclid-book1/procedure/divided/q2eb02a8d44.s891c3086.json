@@ -1,0 +1,101 @@
+{
+  "problem": "q2eb02a8d44",
+  "solution": "s891c3086",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "given:g3"
+      ],
+      "produces": "XY the fixed line; S the point where PQ and XY meet; ZQ and XQ joined"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:g1",
+        "given:g3",
+        "s1"
+      ],
+      "produces": "angle PZQ in the semicircle on PQ is right: angle OZQ is right",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:g2",
+        "s1",
+        "s2"
+      ],
+      "produces": "angles OZQ and OSQ both right, opposite angles of the quadrilateral OSQZ together two right angles: a circle passes through Z, O, Q, S",
+      "answers": "q11bbb6d263"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "from P, PO meeting that circle at O and Z and PS meeting it at S and Q: the rectangle PO, PZ equals the rectangle PS, PQ",
+      "answers": "q9c30ac0e4f"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s4"
+      ],
+      "produces": "PS and PQ fixed: the rectangle PO, PZ is the same for every line through P"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "angle XSQ right with S on the circle about XSQ: XQ is a diameter of that circle",
+      "answers": "qa6bdc6f973"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:g1",
+        "given:g2",
+        "s1"
+      ],
+      "produces": "angle PXQ in the semicircle on PQ is right: PX at right angles to QX",
+      "answers": "qd82f6e9d8a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "PX at right angles to the diameter XQ at its end X: PX touches the circle about XSQ",
+      "answers": "qb44959bf86"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s8"
+      ],
+      "produces": "from P, PSQ cutting the circle about XSQ and PX touching it: the rectangle PS, PQ equals the square on PX",
+      "answers": "qdc490f5a51"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s4",
+        "s9"
+      ],
+      "produces": "the rectangle PO, PZ equals the square on PX"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s10"
+  ]
+}
