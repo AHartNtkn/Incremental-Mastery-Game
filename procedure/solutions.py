@@ -35,8 +35,12 @@ labels.json   (P step 3; written by job 3)
       steps      {"<problem>.<solution>.<step>": skill id or "base"}: the skill each step uses, or the base
                  ("Where the graph starts"). A step that uses a skill in one of its cases may name the case as
                  "<skill>+<case step>"; it counts as that case's skill where the case is a skill of its own, and as
-                 the skill otherwise. A step with `answers` is labelled with the skill of the problem it
-                 answers.
+                 the skill otherwise. A step that uses a result several methods produce names the question
+                 (method_of), not one of its methods, since it can be done by any of them (P step 4), except inside a
+                 method of that same question, where it names the method it uses. A step with
+                 `answers` is labelled with the skill of the problem it answers.
+      method_of  {skill id: question}: the question each method answers. Skills sharing a question are its
+                 methods; P step 4 puts before a skill only the method with the fewest skills before it.
       method_case_steps  {skill id: [skill ids]}: for a skill, the steps that only some of its problems need
                  because of what they give: its cases ("Problems that differ only in what they give"). Every
                  other difference between two solutions of one skill is a different method, so a different skill.
@@ -144,13 +148,27 @@ def lookup_skill_of(labels, lab):
 def check_labels(labels, collected, divided):
     out = []
     skills = labels.get("skills") or {}
+    method_of = labels.get("method_of") or {}
+    by_q = {}
+    for sk, q in method_of.items():
+        by_q.setdefault(q, set()).add(sk)
+    multi = {q for q, ms in by_q.items() if len(ms) > 1}
+    for sk in method_of:
+        if sk not in skills:
+            out.append(f"method_of: {sk} is not a listed skill")
     for k in divided:
-        if labels.get("solutions", {}).get(k) not in skills:
+        own = labels.get("solutions", {}).get(k)
+        if own not in skills:
             out.append(f"{k}: no skill for its method (labels.json solutions)")
         for s in divided[k]["steps"]:
             lab = labels.get("steps", {}).get(f"{k}.{s['id']}")
-            if lab != "base" and lookup_skill_of(labels, lab) not in skills:
+            if lab == "base" or lab in multi:
+                continue
+            if lookup_skill_of(labels, lab) not in skills:
                 out.append(f"{k}.{s['id']}: unlabelled, or labelled with no listed skill")
+            elif method_of.get(lab) in multi and method_of.get(lab) != method_of.get(own):
+                out.append(f"{k}.{s['id']}: uses {lab}, one of the methods of {method_of[lab]}; "
+                           f"a step uses the question, by whichever method (P step 4)")
     for sk, cs in (labels.get("method_case_steps") or {}).items():
         for c in [sk, *cs]:
             if c not in skills:

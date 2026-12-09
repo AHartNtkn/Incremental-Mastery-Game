@@ -49,6 +49,14 @@ def skill_of(labels, lab):
     return lab
 
 
+def multi_method_questions(labels):
+    """{question: [its methods]} for every question that several skills answer (labels.json method_of)."""
+    out = {}
+    for sk, q in (labels.get("method_of") or {}).items():
+        out.setdefault(q, []).append(sk)
+    return {q: sorted(ms) for q, ms in out.items() if len(ms) > 1}
+
+
 def problems_using(labels):
     """{skill: the collected problems that need it}: those it solves, and those whose solutions use it as a step."""
     out = {}
@@ -64,6 +72,8 @@ def questions(collected, divided, labels):
     skills = labels["skills"]
     out = {}
     known = settled_asked(collected, labels)
+    multi = multi_method_questions(labels)
+    known |= {q for q, ms in multi.items() if set(ms) & known}
     used = {skill_of(labels, v) for v in (labels.get("steps") or {}).values() if v != "base"}
     for sk in sorted(used - known):
         out[qid("asked", sk)] = {"kind": "asked", "skill": sk, **skills[sk]}
@@ -71,7 +81,7 @@ def questions(collected, divided, labels):
         for c in cases:
             out[qid("case", sk, c)] = {"kind": "case", "skill": sk, **skills[sk], "extra_step": {"skill": c, **skills[c]}}
     for sk, ps in sorted(problems_using(labels).items()):
-        if len(ps) == 1:
+        if len(ps) == 1 and sk in skills:
             out[qid("own_right", sk)] = {"kind": "own_right", "skill": sk, **skills[sk]}
     return out
 

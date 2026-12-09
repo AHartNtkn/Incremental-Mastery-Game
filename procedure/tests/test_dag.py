@@ -78,7 +78,7 @@ class WhichStepsAreSkills(unittest.TestCase):
             s.problem(p, "mul", [("add", ["given:x"], {"decides": ["s1"]}), ("mul", ["given:x", "given:y"])])
         self.assertEqual(s.nodes()["mul"]["prereqs"], [])
 
-    def test_a_skill_sources_ask_for_but_never_solve_stays_and_asks_for_ours(self):
+    def test_a_skill_sources_ask_for_but_solve_only_as_a_step_stays_with_no_problems(self):
         s = Subject()
         for p in ("m1", "m2"):
             s.problem(p, "mul", [("half", ["given:x"]), ("mul", ["s0"])])
@@ -86,7 +86,6 @@ class WhichStepsAreSkills(unittest.TestCase):
         n = s.nodes()
         self.assertEqual(n["half"]["problems"], 0)
         self.assertEqual(n["mul"]["prereqs"], ["half"])
-        self.assertTrue(any("step 1 writes one of ours: half" in x for x in s.build()[0]["notes"]))
 
     def test_unanswered_lookup_refuses(self):
         s = Subject()
@@ -133,7 +132,7 @@ class Cases(unittest.TestCase):
         self.assertEqual(n["add+carry"]["problems"], 2)
         self.assertEqual(n["add+borrow"]["problems"], 1)
 
-    def test_a_skill_whose_solutions_all_need_a_taught_case_stays_and_asks_for_ours(self):
+    def test_a_skill_whose_solutions_all_need_a_taught_case_stays_with_no_problems(self):
         s = Subject()
         add_problem(s, "p1", carry=True); add_problem(s, "p2", carry=True)
         for p in ("c1", "c2"):
@@ -143,7 +142,6 @@ class Cases(unittest.TestCase):
         n = s.nodes()
         self.assertEqual(n["add"]["problems"], 0)
         self.assertEqual(n["add+carry"]["prereqs"], ["add", "carry"])
-        self.assertTrue(any("step 1 writes one of ours: add" in x for x in s.build()[0]["notes"]))
 
 
 class MethodsAndQuestions(unittest.TestCase):
@@ -221,6 +219,30 @@ class Edges(unittest.TestCase):
         s.problem("t1", "twice", [("mul", ["given:x"]), ("twice", ["s0"])], sol="b")
         s.problem("t2", "twice", [("twice", ["given:x"])])
         self.assertEqual(s.nodes()["twice"]["prereqs"], [])
+
+
+class SeveralMethods(unittest.TestCase):
+    def test_a_use_of_a_result_several_methods_produce_needs_the_method_with_fewest_before_it(self):
+        s = Subject()
+        add_problem(s, "p1"); add_problem(s, "p2")
+        for p in ("m1", "m2"):  # mul by its own method
+            s.problem(p, "mul", [("mul", ["given:x", "given:y"])])
+        for p in ("h1", "h2"):  # mul by repeated adding: same question, more before it
+            s.problem(p, "sum3", [("add", ["given:x", "given:y"]), ("sum3", ["s0"])])
+        s.labels["method_of"] = {"mul": "times", "sum3": "times"}
+        s.problem("t1", "twice", [("times", ["given:x"]), ("twice", ["s0"])])
+        s.problem("t2", "twice", [("times", ["given:x"]), ("twice", ["s0"])])
+        self.assertEqual(s.nodes()["twice"]["prereqs"], ["mul"])
+
+    def test_a_step_naming_one_of_several_methods_is_refused(self):
+        s = Subject()
+        add_problem(s, "p1")
+        s.problem("m1", "mul", [("mul", ["given:x", "given:y"])])
+        s.problem("h1", "sum3", [("sum3", ["given:x"])])
+        s.labels["method_of"] = {"mul": "times", "sum3": "times"}
+        s.problem("t1", "twice", [("sum3", ["given:x"]), ("twice", ["s0"])])
+        self.assertTrue(any("one of the methods of times" in f
+                            for f in solutions.check_labels(s.labels, s.collected, s.divided)))
 
 
 class Format(unittest.TestCase):
