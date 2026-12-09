@@ -21,9 +21,7 @@ the number facts included, is a skill.
 Givens that are pictures (shapes cut into parts, a scale, a number line, a
 figure of rays, a protractor reading) are displayed objects, not numbers:
 what a learner counts or reads off them is a step (`cnt.*`, `line.*`,
-`ang.*`). A story is displayed as its text, with its quantities; which operation a
-clause states, read as a relation with its known quantities in place
-(`rel.*`) and what to do with a remainder (`rem.*`) are steps. The method,
+`ang.*`). The method,
 where two are taught (`meth.*`), is written as a step and kept only where a
 learner can choose wrong (note 140; `tools/build.py` free_choices).
 
@@ -33,27 +31,12 @@ import itertools
 from fractions import Fraction as _F
 
 
-def _figure_name(f):
-    """The name of a figure drawn as {rays, endpoints, common_endpoint}: a point is one endpoint alone,
-    a line segment two endpoints, a line neither, a ray one ray from an endpoint, an angle two rays from one
-    shared endpoint; None for any other drawing."""
-    r, e = f.get("rays", 0), f.get("endpoints", 1 if f.get("rays") else 0)
-    if r == 2 and f.get("common_endpoint"):
-        return "angle"
-    if r == 1:
-        return "ray"
-    if r == 0:
-        return {0: "line", 1: "point", 2: "line segment"}.get(e)
-    return None
-
-
 # how many of the smaller unit make one of the larger, for each pair a grade 4 learner is told outright; any other
 # pair of units of one kind is reached through these, one pair at a time
 _UNIT_FACTOR = {("km", "m"): 1000, ("m", "cm"): 100, ("cm", "mm"): 10, ("kg", "g"): 1000, ("L", "mL"): 1000,
                 ("mi", "ft"): 5280, ("yd", "ft"): 3, ("ft", "in"): 12, ("lb", "oz"): 16,
                 ("gal", "qt"): 4, ("qt", "pt"): 2, ("pt", "c"): 2,
                 ("week", "day"): 7, ("day", "h"): 24, ("h", "min"): 60, ("min", "s"): 60, ("nickel", "penny"): 5}
-
 
 
 # ---- what a learner sees in a drawing: angles judged against a right angle (a square corner), within the
@@ -119,7 +102,6 @@ def _is_angle(f):
 def _clock(s):
     h, m = s.split(":")
     return int(h), int(m)
-
 
 
 def _pts(f):
@@ -267,7 +249,6 @@ def _kind_of_shape(poly, kind):
         if not p(vals[-1]):
             break
     return _is_kind([kind, *vals])
-
 
 
 def _attrs_ok(poly, want):
@@ -582,15 +563,6 @@ def _dec_read(s):
     w, _, f = str(s).partition(".")
     return [int((w or "0") + f), 10 ** len(f)]
 
-def _dec_units(s, u):
-    x = _F(str(s)) * u
-    return int(x) if x.denominator == 1 else None
-
-
-def _dec_digits(s):
-    w, _, f = str(s).partition(".")
-    f = f + "0" * (2 - len(f))
-    return [int(w or 0), int(f[0]), int(f[1])]
 
 def _div_eq(s):
     m = _re_ports.fullmatch(r"\s*(\w+)\s*÷\s*(\w+)\s*=\s*(\w+)\s*", str(s))
@@ -767,18 +739,6 @@ def _periods(w):
     return [list(w[:i]), list(w[i + 1:])]
 
 
-
-# ---- cards (rounding with number cards)
-def _fits(cards, prefix, lo, hi):
-    left = list(cards)
-    for d in prefix:
-        if d not in left:
-            return False
-        left.remove(d)
-    return any(lo <= int("".join(map(str, list(prefix) + list(p)))) <= hi for p in itertools.permutations(left))
-
-
-
 _REL_WORDS = {"gt": (">",), "above": (">",), "greater": (">",), "lt": ("<",), "below": ("<",), "less": ("<",),
               "at_least": (">", "="), "at_most": ("<", "="), "equal": ("=",)}
 
@@ -794,9 +754,6 @@ def _scale(v):
         return "already the same"
     return "scale one fraction" if (v[1] % v[0] == 0 or v[0] % v[1] == 0) else "use the product of the denominators"
 
-def _ranks(v):
-    order = sorted(set(v))
-    return [order.index(x) for x in v]
 
 _HALF = {"<": -1, "=": 0, ">": 1}
 
@@ -893,8 +850,6 @@ def _numerators_apply(an, ad, cn, cd):
         return PRODUCTIONS["div.fact"]["in_bounds"]([hi, lo]) or lo == 10
     return True
 
-# the sides fac.pick_side tries: any whole number from 2 to 9
-_SIDE = (2, 9)
 
 def _shape(x):
     """A drawn shape cut into equal parts, some shaded: displayed as a picture, so its counts are not on the
@@ -910,116 +865,6 @@ def _add_fact(a, b):
     return _int(a, b) and 0 <= a <= 9 and 0 <= b <= 9
 
 
-# ---- relations a source told as a story. A source's story is presentation (P "A source's story is presentation"),
-# so a problem stores the things it describes: a list of parts, each the relations one clause states ("asks"),
-# each with its situation and its quantities `q` (in the order the inverse operation takes them: whole first,
-# then the part or the divisor). A quantity the problem does not state, found by an earlier step, is an empty
-# place ({"found": True}, `_blank`) that the step reading the relation fills from what it takes in.
-# Each situation is its own recognition (§7.15 items 9 and 10; LOG item 45): what the clause describes
-# and which of its quantities is sought. Its pattern says which relation the known quantities fill:
-# a product of known factors, a sum of known parts, a factor of a known product, or a part of a known whole.
-PATTERN = {"equal_groups_total": "product", "area": "product", "join": "sum", "perimeter": "sum",
-           "take_away": "part", "missing_part": "part", "share_equally": "factor", "how_many_groups": "factor",
-           "area_side": "factor", "square_side": "factor", "square_area": "square",
-           # an equation with an unknown addend, read as a missing part (review 9 M-5); a square's perimeter, 4 × side
-           "equation_addend": "part", "square_perimeter": "product", "add_to_make": "part",
-           # "k times as many as a": a comparison of two quantities, not groups (one quantity is a multiple of the
-           # other), so its own recognition, though it finds its unknown by the same operation (LOG item 45)
-           "times_as_many": "product"}
-INVERSE = {"sum": "+", "part": "−", "product": "×", "factor": "÷", "square": "√"}
-
-def _missing_mul(k, total):
-    """`k × ? = total` is a recalled fact (the bounds of div.fact), other than × 1 or a number by itself, which
-    are their own keys with no second method (`div.one`, `div.self`; LOG items 42, 74, 75)."""
-    return _int(k, total) and 2 <= k <= 10 and k != total and 0 <= total <= 10 * k and total % k == 0
-
-def _missing_add(k, total):
-    """`k + ? = total` is a recalled fact, other than + 0 or a number from itself, which are their own keys
-    with no second method (as `_missing_mul`; LOG item 78)."""
-    return _int(k, total) and 1 <= k < total and _add_fact(k, total - k)
-
-def _part(x):
-    return isinstance(x, dict) and isinstance(x.get("asks"), list)
-
-def _matches(ask, sit, r, found=()):
-    """The relation as the recognition writes it: the operation that finds its unknown (INVERSE of its
-    pattern), then its known quantities: a product's factors and a sum's parts in any order; a factor's
-    product then the known factor; a part's whole then the known parts. The operation is what the reading
-    adds; the quantities alone would be the clause's numbers copied out."""
-    if ask["situation"] != sit or not isinstance(r, list) or not r:
-        return False
-    pat = PATTERN[sit]
-    if r[0] != INVERSE[pat]:
-        return False
-    return _qfit(ask["q"], r[1:], found, pat in ("product", "sum"))
-
-
-def _blank(x):
-    """A quantity a relation holds that the problem does not state: one found by an earlier step (another
-    relation's result, a rounded number, a fact such as a straight angle's 180). It is shown as an empty place,
-    never as its value, which would give the earlier step away (P "A source's story is presentation")."""
-    return isinstance(x, dict) and x.get("found") is True
-
-
-def _found(v):
-    """The quantities a step's inputs after the first bring in, a list's items included: what fills a relation's
-    empty places."""
-    out = []
-    for x in v[1:]:
-        if _part(x):
-            continue
-        out.extend(x if isinstance(x, list) else [x])
-    return out
-
-
-def _qfit(q, r, found, any_order):
-    """Does r put the relation's quantities in place: each stated one as stated, and each empty place filled by one
-    of the quantities found (any order for a sum's parts and a product's factors)?"""
-    if not isinstance(r, list) or len(r) != len(q):
-        return False
-    if not any_order:
-        return all((ri in found) if _blank(qi) else ri == qi for qi, ri in zip(q, r))
-    rest = list(r)
-    for qi in q:
-        if not _blank(qi):
-            if qi not in rest:
-                return False
-            rest.remove(qi)
-    return all(x in found for x in rest)
-
-
-def _fills(q, found):
-    """Each way to fill the relation's empty places with the quantities found, in order."""
-    k = sum(1 for x in q if _blank(x))
-    for pick in itertools.permutations(found, k):
-        it = iter(pick)
-        yield [next(it) if _blank(x) else x for x in q]
-
-def _relation(sit):
-    """Reading a clause as a relation with one quantity unknown, and putting its known quantities in their
-    places (note 43 Q1: which quantities go where is part of the step). Inputs: the clause, the earlier
-    clauses it reads with, and any earlier result it refers to (one of the quantities placed, or all)."""
-    def check(v, r):
-        return any(_matches(a, sit, r, _found(v)) for a in v[0]["asks"]) and all(_part(x) or x in r[1:] or x == r[1:] for x in v[1:])
-
-    def options(v):
-        # every result the check accepts: the operation, then the clause's known quantities in each order it takes
-        pat = PATTERN[sit]
-        out = [[INVERSE[pat], *o] for a in v[0]["asks"] if a["situation"] == sit for f in _fills(a["q"], _found(v))
-               for o in (itertools.permutations(f) if pat in ("product", "sum") else [f])]
-        return [r for r in out if check(v, r)]
-    return dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=check, options=options)
-
-# A relation read from quantities already found, not from a clause (a part of a full turn, a tick's worth,
-# units converted; review 13 S-2). Its premises are two numbers and what they count, not a clause, so it is
-# a step type of its own (P §7.3 "Ingredients": one schema, one type), and the clause-reading rel.* is not
-# held by a learner who holds it, nor the reverse. Three schemas, by where the unknown sits: so many of a
-# size (the total unknown), a whole cut into so many equal parts (the size unknown), a whole in parts of a
-# size (the count unknown). The result is the operation that finds the unknown, then the two quantities in
-# the order it takes them; which schema is read is the step.
-QTY_RELATION = {"rel.equal_groups_total": "qty.groups_total", "rel.square_perimeter": "qty.groups_total",
-                "rel.share_equally": "qty.share", "rel.how_many_groups": "qty.how_many",
-                "geo.rect_sides": "geo.rect_sides_from"}
 # Every in-scope problem of grade 4's domain is traced (note 156 §4, the domain screen), so the uses in the bank
 # are all the uses there are and procedure/dag.py reads edges off them.
 DOMAIN_TRACED = True
@@ -1040,10 +885,7 @@ def canonical(rule, v):
     the tens in a number, carried or not, are `pv.tens_count`; one taken from a place, lent or not, is
     `cnt.prev` (what lending adds is where the one goes, a separate step); one more, in a place or in a count,
     is `cnt.next`. Every other name is the move the
-    solution writer made, never re-typed by a bound. A relation read from two quantities rather than a
-    clause is QTY_RELATION's."""
-    if rule in QTY_RELATION and v and not _part(v[0]):
-        return QTY_RELATION[rule]
+    solution writer made, never re-typed by a bound."""
     rule = RENAMED.get(rule, rule)
     if rule == "add.fact" and _int(*v) and max(v) >= 10 and min(v) >= 1:
         rule = "add.digit_on"
@@ -1070,23 +912,6 @@ def canonical(rule, v):
     if rule in ("add.fact", "sub.fact") and _int(*v) and v[1] == 0 or rule == "add.fact" and _int(*v) and v[0] == 0:
         return "pv.all_zero" if v[0] == v[1] == 0 else "pv.bring_down"
     return rule
-
-PATTERN_OF_QTY = {"qty.groups_total": "product", "qty.share": "factor", "qty.how_many": "factor"}
-
-def _rect_sides(v, r):
-    """A rectangle's four sides from its length and width: two of each (opposite sides are equal). Read from
-    a clause, or from a length and width already found (review 12 M-3)."""
-    if not (isinstance(r, list) and len(r) == 4 and r[0] == r[2] and r[1] == r[3]):
-        return False
-    return any(PATTERN[a["situation"]] == "sum" and _qfit(a["q"], r, _found(v), True) for a in v[0]["asks"]) and all(_part(x) or x in r for x in v[1:])
-
-def _same_count(v):
-    a, b = v[0]["asks"], v[1]["asks"]
-    return (len(a) == len(b) == 1 and a[0]["situation"] == b[0]["situation"] == "equal_groups_total"
-            and a[0]["q"][0] == b[0]["q"][0] and any(x["situation"] == "join" for x in v[2]["asks"]))
-
-def _leftover_kind(part):
-    return next((a["leftover"] for a in part["asks"] if "leftover" in a), None) if _part(part) else None
 
 
 PRODUCTIONS = {
@@ -1206,42 +1031,19 @@ PRODUCTIONS = {
     # placed so far from least to greatest, then the comparisons with the row from its greatest down)
     "ord.place": dict(role="execute", arity=None, run=lambda v: _place_gap(v)[0],
                       in_bounds=lambda v: _place_gap(v) is not None),
-    # lining up: the number that comes next, read off the rankings (inputs: the number, then the rankings
-    # that put it there; LOG item 80)
-    # inputs: the number taken, the numbers not yet taken, then the rankings that order them; the number
-    # taken is less than every other one left (review 22 M-2)
-    "ord.next": dict(role="infer", arity=None, run=lambda v: v[0],
-                     in_bounds=lambda v: len(v) >= 3 and _int(v[0]) and any(_int(x) for x in v[1:])
-                     and all(v[0] < x for x in v[1:] if _int(x))),
-    "ord.by_places": dict(role="infer", arity=None, run=lambda v: _ranks(v), in_bounds=lambda v: len(v) >= 2 and all(_int(x) and 1 <= x <= 7 for x in v)),
-    "ord.by_digit": dict(role="infer", arity=None, run=lambda v: _ranks(v), in_bounds=lambda v: len(v) >= 2 and _digit(*v)),
-    "ord.decide_settled": _decision(lambda v: "settled" if len(set(v[0])) == len(v[0]) else "compare the next place", "settled", 1, lambda v: isinstance(v[0], list)),
-    "ord.decide_next_place": _decision(lambda v: "settled" if len(set(v[0])) == len(v[0]) else "compare the next place", "compare the next place", 1, lambda v: isinstance(v[0], list)),
     # comparing whole numbers: first by how many places (input: the relation of the place counts)
     "cmp.decide_more_places": _decision(lambda v: "line up the places" if v[0] == "=" else "more places wins", "more places wins", 1, lambda v: v[0] in ("<", ">", "=")),
     "cmp.decide_same_places": _decision(lambda v: "line up the places" if v[0] == "=" else "more places wins", "line up the places", 1, lambda v: v[0] in ("<", ">", "=")),
-    # comparing mixed numbers: first the wholes (input: their relation)
-    "mix.decide_wholes_differ": _decision(lambda v: "compare the fractions" if v[0] == "=" else "the wholes settle it", "the wholes settle it", 1, lambda v: v[0] in ("<", ">", "=")),
-    "mix.decide_wholes_equal": _decision(lambda v: "compare the fractions" if v[0] == "=" else "the wholes settle it", "compare the fractions", 1, lambda v: v[0] in ("<", ">", "=")),
-    # keeping the best so far (closest, …): the relation of the new candidate's measure to the best's
-    "cmp.decide_take": _decision(lambda v: "take the new one" if v[0] == "<" else "keep the one you have", "take the new one", 1, lambda v: v[0] in ("<", ">", "=")),
-    "cmp.decide_keep": _decision(lambda v: "take the new one" if v[0] == "<" else "keep the one you have", "keep the one you have", 1, lambda v: v[0] in ("<", ">", "=")),
     # inserting into an ordered list: the relation of the new item to the one compared
     "ins.decide_here": _decision(lambda v: "place it here" if v[0] == ">" else "go lower", "place it here", 1, lambda v: v[0] in ("<", ">")),
     "ins.decide_lower": _decision(lambda v: "place it here" if v[0] == ">" else "go lower", "go lower", 1, lambda v: v[0] in ("<", ">")),
-    # the distance between two numbers: which to take from which (input: the candidate's relation to the number)
-    "dist.decide_from_candidate": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take the number from it", 1, lambda v: v[0] in ("<", "=", ">")),
-    "dist.decide_from_number": _decision(lambda v: "take the number from it" if v[0] == ">" else "take it from the number", "take it from the number", 1, lambda v: v[0] in ("<", "=", ">")),   # a candidate equal to the number is not above it: 0 away (LOG item 83)
     # two fractions with the same denominator: compare the numerators (inputs: n1, d1, n2, d2)
     # two counts of same-size parts compared (inputs: how the counts compare, and the two denominators that make
     # the parts the same size): the fractions compare as their counts do. The counts are compared as whole
     # numbers first, a step of their own (`cmp.digits` or comparing by places)
     "frac.cmp_like": dict(role="infer", arity=3, run=lambda v: v[0], in_bounds=lambda v: v[0] in ("<", "=", ">") and _int(v[1], v[2]) and v[1] == v[2] >= 1),
-    "test.relation": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: all(x in ("<", ">", "=") for x in v)),
     "test.equal": dict(role="infer", arity=2, run=lambda v: v[0] == v[1], in_bounds=lambda v: _int(*v) or all(isinstance(x, list) for x in v)),
     "test.zero": dict(role="infer", arity=1, run=lambda v: v[0] == 0, in_bounds=lambda v: _int(v[0])),
-    "logic.and": dict(role="infer", arity=2, run=lambda v: bool(v[0] and v[1]), in_bounds=lambda v: all(isinstance(x, bool) for x in v)),
-    "logic.and_not": dict(role="infer", arity=2, run=lambda v: bool(v[0] and not v[1]), in_bounds=lambda v: all(isinstance(x, bool) for x in v)),
 
     # ---- facts (recalled in one step)
     # a digit added on to a sum past the facts, inside a column or a short list (25 + 7)
@@ -1306,12 +1108,6 @@ PRODUCTIONS = {
     "card.decide_fits_high": _decision(lambda v: "too big" if v[0] == ">" else "it fits", "it fits", 1, lambda v: v[0] in ("<", "=", ">")),
     "card.decide_too_big": _decision(lambda v: "too big" if v[0] == ">" else "it fits", "too big", 1, lambda v: v[0] in ("<", "=", ">")),
 
-    # ---- stories: what to do with a remainder, as the clause says
-    "rem.decide_round_up": _decision(lambda v: ("one more for what is left" if _leftover_kind(v[0]) == "must_fit" else "drop what is left") if v[1] > 0 else None,
-                                     "one more for what is left", 2, lambda v: _leftover_kind(v[0]) is not None and _int(v[1])),
-    "rem.decide_drop": _decision(lambda v: ("one more for what is left" if _leftover_kind(v[0]) == "must_fit" else "drop what is left") if v[1] > 0 else None,
-                                 "drop what is left", 2, lambda v: _leftover_kind(v[0]) is not None and _int(v[1])),
-    # the unknown of `k × ? = total` and `k + ? = total`, recalled (inputs: k, total)
 
     # ---- fractions
     "frac.decide_same": _decision(lambda v: _scale(v), "already the same", 2, lambda v: _int(*v) and min(v) >= 1),
@@ -1341,21 +1137,6 @@ PRODUCTIONS = {
                             check=lambda v, r: r == "wholes and parts separately"),
     "mix.meth_convert": dict(role="choose", arity=None, picks="turn each into parts", in_bounds=lambda v: _int(*v),
                              check=lambda v, r: r == "turn each into parts"),
-    # a number to try where any number in a range will do (inputs: the bounds); whether it is in the
-    # range is found by comparing it with them
-    "cnt.choose": dict(role="recognize", arity=None, in_bounds=lambda v: _int(*v), check=lambda v, r: _int(r) and r >= 1,
-                       accepted_runs=lambda v: [[1, None]]),
-    # where any number in a range is an answer (review 3 M3): one past the bound, by counting, or a number
-    # chosen and checked against the bounds. Either always works.
-    # keep a chosen number or try another (inputs: its comparison with the lower bound, if any, then with the upper)
-    "cnt.decide_keep": _decision(lambda v: "keep it" if v[-1] == "<" and (len(v) == 1 or v[0] == ">") else "try another", "keep it", None,
-                                 lambda v: 1 <= len(v) <= 2 and all(x in ("<", ">", "=") for x in v)),
-    "cnt.decide_try_again": _decision(lambda v: "keep it" if v[-1] == "<" and (len(v) == 1 or v[0] == ">") else "try another", "try another", None,
-                                      lambda v: 1 <= len(v) <= 2 and all(x in ("<", ">", "=") for x in v)),
-    "cnt.meth_next": dict(role="choose", arity=None, picks="count one past the bound", in_bounds=lambda v: _int(*v),
-                          check=lambda v, r: r == "count one past the bound"),
-    "cnt.meth_choose": dict(role="choose", arity=None, picks="choose a number and check it", in_bounds=lambda v: _int(*v),
-                            check=lambda v, r: r == "choose a number and check it"),
     "frac.meth_half": dict(role="choose", arity=4, picks="compare each with one half", in_bounds=lambda v: _int(*v),
                            check=lambda v, r: r == "compare each with one half" and _half_settles(*v)),
     "frac.meth_one": dict(role="choose", arity=4, picks="compare each with one whole", in_bounds=lambda v: _int(*v),
@@ -1372,9 +1153,6 @@ PRODUCTIONS = {
     # (one decision for either bound: the same feature, options and rule, the card equal to the bound's digit)
     "card.decide_binds": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "still binds", 1, lambda v: v[0] in ("<", "=", ">")),
     "card.decide_free": _decision(lambda v: "still binds" if v[0] == "=" else "no longer binds", "no longer binds", 1, lambda v: v[0] in ("<", "=", ">")),
-    # the greatest number in the range has more places than the cards fill: it limits no place (input: the
-    # count of cards against the bound's places; review 22 L-3)
-    "card.decide_places_free": _decision(lambda v: "no longer binds" if v[0] == "<" else "still binds", "no longer binds", 1, lambda v: v[0] in ("<", "=", ">")),
     "frac.meth_numerators": dict(role="choose", arity=4, picks="compare the sizes of the parts", in_bounds=lambda v: _int(*v),
                                  check=lambda v, r: r == "compare the sizes of the parts" and _numerators_apply(*v)),
     # the same number of parts (inputs: the two denominators): the fewer the parts in a whole, the larger each
@@ -1385,9 +1163,6 @@ PRODUCTIONS = {
     # ---- decimals
     "dec.read": dict(role="execute", arity=1, run=lambda v: _dec_read(v[0]),
                      in_bounds=lambda v: isinstance(v[0], str) and 1 <= len(str(v[0]).partition(".")[2]) <= 2 and _dec_read(v[0])[0] <= 99_999),
-    # a decimal counted in tenths or hundredths: 1 is 10 tenths, 0.1 is 10 hundredths (inputs: the decimal, 10 or 100)
-    "dec.in_units": dict(role="execute", arity=2, run=lambda v: _dec_units(v[0], v[1]),
-                         in_bounds=lambda v: isinstance(v[0], str) and v[1] in (10, 100) and _dec_read(v[0])[1] != v[1] and _dec_units(v[0], v[1]) is not None and _dec_units(v[0], v[1]) <= 999),
     "dec.write": dict(role="execute", arity=2, run=lambda v: _dec_w(v[0], v[1]),
                       in_bounds=lambda v: _int(*v) and v[1] in (10, 100) and 0 <= v[0] <= 999),
 
@@ -1516,11 +1291,6 @@ PRODUCTIONS = {
     "geo.folds_on": dict(role="recognize", arity=2, run=lambda v: _sym_about(v[0], *v[1]), in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[1], list) and len(v[1]) == 2),
     # how two drawn sides or lines sit: parallel, perpendicular or neither (inputs: the two, each two points)
     "geo.relation": dict(role="recognize", arity=2, run=lambda v: _rel_seen(v[0], v[1]), in_bounds=lambda v: all(isinstance(x, list) and len(x) == 2 for x in v)),
-    # whether a shape is of a named kind, from the attributes that define the kind, checked in order until one
-    # fails (inputs: the kind, then each attribute found)
-    "geo.is_kind": dict(role="infer", arity=None, run=lambda v: _is_kind(v), in_bounds=lambda v: v[0] in KIND_DEF and 1 <= len(v) - 1 <= len(KIND_DEF[v[0]])),
-    # an attribute count of a drawn figure, seen (inputs: the figure, the attribute)
-    "geo.attribute": dict(role="recognize", arity=2, run=lambda v: _shape_attr(v[0], v[1]), in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[1], str)),
     # whether a count meets a condition: a count, or [op, count] (inputs: the count, the condition)
     "test.meets": dict(role="infer", arity=2, run=lambda v: (v[0] != "many" or (isinstance(v[1], list) and v[1][0] in (">", ">="))) and (v[0] == "many" or (
         {">": v[0] > v[1][1], ">=": v[0] >= v[1][1], "<": v[0] < v[1][1], "<=": v[0] <= v[1][1], "=": v[0] == v[1][1]}[v[1][0]] if isinstance(v[1], list) else v[0] == v[1])),
@@ -1604,26 +1374,11 @@ PRODUCTIONS = {
     # the groups of a drawing of equal groups, counted
     "cnt.groups": dict(role="execute", arity=1, run=lambda v: v[0]["groups"], in_bounds=lambda v: isinstance(v[0], dict) and _int(v[0].get("groups"))),
     "cnt.items": dict(role="execute", arity=1, run=lambda v: len(v[0]), in_bounds=lambda v: isinstance(v[0], list) and 1 <= len(v[0]) <= 12),
-    "cnt.intervals": dict(role="execute", arity=1, run=lambda v: v[0]["intervals"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20),
-    "cnt.level": dict(role="execute", arity=1, run=lambda v: v[0]["level"], in_bounds=lambda v: isinstance(v[0], dict) and 1 <= v[0].get("intervals", 0) <= 20 and 0 <= v[0].get("level", -1) <= v[0]["intervals"]),
 
     # ---- measurement and geometry
     "unit.factor": dict(role="execute", arity=2, run=lambda v: _UNIT_FACTOR.get((v[0], v[1])),
                         in_bounds=lambda v: (v[0], v[1]) in _UNIT_FACTOR),
-    "unit.compare": dict(role="infer", arity=2, run=lambda v: _rel(*[{"mm": 1, "cm": 10, "m": 1000, "km": 1_000_000}[u] for u in v]),
-                         in_bounds=lambda v: all(u in ("mm", "cm", "m", "km") for u in v)),
     "ang.full_turn": dict(role="recognize", arity=1, run=lambda v: 360, in_bounds=lambda v: v[0] == "circle"),
-    # a protractor read on the scale that is 0 where the base ray points: the inner scale for a base ray pointing
-    # right, the outer for one pointing left (inputs: the reading where the other ray crosses, the base's side)
-    "ang.read_inner": dict(role="execute", arity=2, run=lambda v: v[0]["inner"],
-                           in_bounds=lambda v: isinstance(v[0], dict) and {"inner", "outer"} <= set(v[0]) and v[1] == "right"),
-    "ang.read_outer": dict(role="execute", arity=2, run=lambda v: v[0]["outer"],
-                           in_bounds=lambda v: isinstance(v[0], dict) and {"inner", "outer"} <= set(v[0]) and v[1] == "left"),
-    "ang.is_straight": dict(role="recognize", arity=1, run=lambda v: abs(v[0]["rays"][0] - v[0]["rays"][1]) == 180,
-                            in_bounds=lambda v: isinstance(v[0], dict) and isinstance(v[0].get("rays"), list) and len(v[0]["rays"]) == 2),
-    # the named figures, from what the figure is drawn with: point, line, line segment, ray, angle
-    "geo.name_figure": dict(role="recognize", arity=1, run=lambda v: _figure_name(v[0]),
-                           in_bounds=lambda v: isinstance(v[0], dict) and _figure_name(v[0]) is not None),
     # the sides of a shape: from its name, or from its four sides written out when they are all equal (a square
     # found as a rectangle, LOG item 78)
     "geo.side_count": dict(role="recognize", arity=1, run=lambda v: {"triangle": 3, "square": 4, "rectangle": 4}.get(v[0]),
@@ -1643,25 +1398,6 @@ PRODUCTIONS = {
     # prime when the factors written are only 1 and the number (input: the factors written, smallest first)
     "fac.is_prime": dict(role="infer", arity=None, run=lambda v: len(v) == 2 and v[0] == 1 and v[1] > 1,
                          in_bounds=lambda v: len(v) >= 2 and _int(*v) and v[0] == 1 and v == sorted(set(v))),
-    # the route to a different rectangle (inputs: the area and the sides shown)
-    "rect.meth_one": dict(role="choose", arity=3, picks="1 by the area", in_bounds=lambda v: _int(*v) and v[1] * v[2] == v[0], check=lambda v, r: r == "1 by the area"),
-    "rect.meth_recall": dict(role="choose", arity=3, picks="recall a times fact", in_bounds=lambda v: _int(*v) and v[1] * v[2] == v[0],
-                             check=lambda v, r: r == "recall a times fact" and any(v[0] % j == 0 and v[0] // j <= 10 and j not in (v[1], v[2]) for j in range(2, 11))),
-    "rect.meth_divide": dict(role="choose", arity=3, picks="choose a side and divide", in_bounds=lambda v: _int(*v) and v[1] * v[2] == v[0], check=lambda v, r: r == "choose a side and divide"),
-    # a square's side from its area, recalled (input: the area): the number that times itself makes it
-    "mul.square_fact": dict(role="execute", arity=1, run=lambda v: _isqrt(v[0]),
-                            in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100 and _isqrt(v[0]) ** 2 == v[0]),
-    # every pair its check accepts is right, and an item takes any of them (P §7.16 rule 13, decision 2026-12-01
-    # "Items are playgrounds"); a written worked solution recalls the pair with the least factor above 1, or 1
-    # and the number where it has no other (theory/128 §4)
-    "fac.recall_pair": dict(role="recognize", arity=1, in_bounds=lambda v: _int(v[0]) and 1 <= v[0] <= 100,
-                            pick=lambda v: next(([a, v[0] // a] for a in [*range(2, 11), 1] if v[0] % a == 0 and a <= v[0] // a <= 10), None),
-                            check=lambda v, r: isinstance(r, list) and len(r) == 2 and _int(*r) and 1 <= r[0] <= r[1] <= 10 and r[0] * r[1] == v[0],
-                            options=lambda v: [[a, v[0] // a] for a in range(1, 11) if v[0] % a == 0 and a <= v[0] // a <= 10]),
-    # a side chosen to try (input: the area): any whole number from 2 to 9
-    "fac.pick_side": dict(role="recognize", arity=1, in_bounds=lambda v: _int(*v),
-                          check=lambda v, r: _int(r) and _SIDE[0] <= r <= _SIDE[1], accepted_runs=lambda v: [list(_SIDE)],
-                          options=lambda v: list(range(_SIDE[0], _SIDE[1] + 1))),
     "fac.decide_pair": _decision(lambda v: "write the pair" if v[0] else "go on", "write the pair", 1, lambda v: isinstance(v[0], bool)),
     "fac.decide_go_on": _decision(lambda v: "write the pair" if v[0] else "go on", "go on", 1, lambda v: isinstance(v[0], bool)),
     # inputs: the number to try next and the partner of the last pair found; stop when it reaches that
@@ -1670,24 +1406,9 @@ PRODUCTIONS = {
     "fac.decide_stop": _decision(lambda v: "try it" if v[0] < v[1] and (v[0] < 10 or v[0] * v[0] <= v[2]) else "stop", "stop", 3, lambda v: _int(*v) and 2 <= v[0] and v[1] <= v[2] <= 100),
 
     # ---- equations
-    # an equation written from a relation, one key per form (review 9 M-5; §7.15 item 13):
-    # `total ÷ k = n`, `whole − k = n` (the letter alone on the right) …
-    # an equation for a missing factor or part, the letter for the unknown (inputs: total or whole, the known
-    # factor or part, the letter). Any correct form is the step: `total ÷ k = x` and `k × x = total` take the
-    # same inputs to an equation of the same relation, so they are one schema (P §7.3 "Ingredients"; LOG item 89)
-    "eq.write_quotient": dict(role="execute", arity=3, in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
-                              check=lambda v, r: r in prod_forms(v[0], v[1], v[2]), options=lambda v: prod_forms(v[0], v[1], v[2])),
-    "eq.write_difference": dict(role="execute", arity=3, in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
-                                check=lambda v, r: r in sum_forms(v[0], v[1], v[2]), options=lambda v: sum_forms(v[0], v[1], v[2])),
-    # … or a product with its value found: `a × b = p`
-    # … or a product with a letter for its value: `a × b = n` (inputs: a, b, the letter)
-    "eq.write_total": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(v[0], v[1]) and isinstance(v[2], str),
-                           accepts=lambda v, r: r in prod_forms(v[2], v[0], v[1])),
+    # a product with its value found: `a × b = p` (inputs: a, b, p)
     "eq.write_product": dict(role="execute", arity=3, run=lambda v: f"{v[0]} × {v[1]} = {v[2]}", in_bounds=lambda v: _int(*v) and v[0] * v[1] == v[2],
                              accepts=lambda v, r: r in prod_forms(v[2], v[0], v[1])),
-    # a sum of fractions with its value: `a/d + b/d = s/d` (inputs: a, b, s, d)
-    "eq.write_frac_sum": dict(role="execute", arity=4, run=lambda v: f"{v[0]}/{v[3]} + {v[1]}/{v[3]} = {v[2]}/{v[3]}", in_bounds=lambda v: _int(*v) and v[0] + v[1] == v[2] and v[3] >= 1,
-                             accepts=lambda v, r: r in sum_forms(f"{v[2]}/{v[3]}", f"{v[0]}/{v[3]}", f"{v[1]}/{v[3]}")),
     # d/d of a whole is 1 whole (inputs: the parts, the parts in a whole)
     # a count of parts of size 1/d named as a fraction: the parts keep their size (inputs: the count, d)
     # a count of parts of size 1/d written as a fraction, the count over d: a learner can write it upside
@@ -1698,15 +1419,6 @@ PRODUCTIONS = {
     "frac.decide_num_same": _decision(_num_scale, "already the same", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.decide_num_scale": _decision(_num_scale, "scale one fraction", 2, lambda v: _int(*v) and min(v) >= 1),
     "frac.decide_num_scale_both": _decision(_num_scale, "use the product of the numerators", 2, lambda v: _int(*v) and min(v) >= 1),
-    # which fraction is scaled when one numerator is a multiple of the other: the one with fewer parts
-    # (inputs: the two numerators; read off the values, so a decision, note 151 §5)
-    "frac.decide_num_scale_first": _decision(lambda v: "scale the first" if v[1] % v[0] == 0 else "scale the second", "scale the first", 2,
-                                             lambda v: _int(*v) and min(v) >= 1 and v[0] != v[1] and (v[1] % v[0] == 0 or v[0] % v[1] == 0)),
-    "frac.decide_num_scale_second": _decision(lambda v: "scale the first" if v[1] % v[0] == 0 else "scale the second", "scale the second", 2,
-                                              lambda v: _int(*v) and min(v) >= 1 and v[0] != v[1] and (v[1] % v[0] == 0 or v[0] % v[1] == 0)),
-    "frac.as_whole": dict(role="infer", arity=2, run=lambda v: 1, in_bounds=lambda v: _int(*v) and v[0] == v[1] >= 1),
-    # a straight angle measures 180° (input: the clause that names it)
-    "ang.straight": dict(role="recognize", arity=1, run=lambda v: 180, in_bounds=lambda v: _part(v[0]) and any(a.get("named") == "straight" for a in v[0]["asks"])),
     # a decimal model: a grid cut into 10 or 100 equal parts, some shaded, read as tenths or hundredths
     "dec.read_model": dict(role="execute", arity=1, run=lambda v: [v[0]["shaded"], v[0]["parts"]], in_bounds=lambda v: _shape(v[0]) and v[0]["parts"] in (10, 100) and 0 <= v[0]["shaded"] <= v[0]["parts"] * v[0].get("wholes", 1)),
     # a card put in its place, with the checks or decisions that let it go there (review 9 L-2)
@@ -1717,14 +1429,8 @@ PRODUCTIONS = {
     "card.put": dict(role="execute", arity=None, run=lambda v: [v[0], len(_card_left(v)) - 1],
                      in_bounds=lambda v: _digit(v[0]) and 2 <= len(_card_left(v)) <= 7 and v[0] in _card_left(v)
                      and len(v) == 1 + len(_card_left(v))),
-    # the unit a perimeter or an area is measured in, from the clause that gives the side lengths' unit; an area's
-    # unit is the square of the length unit, one piece ({"square": unit}), not the words "square inches"
-    "unit.perimeter": dict(role="recognize", arity=1, run=lambda v: v[0]["unit"], in_bounds=lambda v: _part(v[0]) and isinstance(v[0].get("unit"), str)),
-    "unit.area": dict(role="recognize", arity=1, run=lambda v: {"square": v[0]["unit"]}, in_bounds=lambda v: _part(v[0]) and isinstance(v[0].get("unit"), str)),
 }
 
-for _sit in PATTERN:
-    PRODUCTIONS[f"rel.{_sit}"] = _relation(_sit)
 # a rectangle's perimeter (input: its four sides): add the four, or add a length and a width and double
 # the sum (2 × (l + w)); either always works (LOG item 46)
 _PERIM = lambda v: isinstance(v[0], list) and len(v[0]) == 4 and v[0][0] == v[0][2] and v[0][1] == v[0][3]
@@ -1740,43 +1446,9 @@ PRODUCTIONS["meth.subtract_each"] = dict(role="choose", arity=None, picks="take 
                                          check=lambda v, r: r == "take each away in turn")
 PRODUCTIONS["meth.add_known_first"] = dict(role="choose", arity=None, picks="add the known parts first", in_bounds=_SEVERAL,
                                            check=lambda v, r: r == "add the known parts first")
-# equal groups of two kinds with the same count (n at p1 and n at p2; inputs: the three clauses): multiply
-# each and add, or add the prices and multiply once (the distributive property; LOG item 52)
-_TWO = lambda v: len(v) == 3 and all(_part(x) for x in v)
-PRODUCTIONS["meth.each_then_add"] = dict(role="choose", arity=3, picks="multiply each, then add", in_bounds=_TWO,
-                                         check=lambda v, r: r == "multiply each, then add")
-PRODUCTIONS["meth.combine_first"] = dict(role="choose", arity=3, picks="add the prices, then multiply once", in_bounds=_TWO,
-                                         check=lambda v, r: r == "add the prices, then multiply once" and _same_count(v))
-PRODUCTIONS["rel.same_count"] = dict(role="recognize", arity=3, in_bounds=_TWO,
-                                     check=lambda v, r: _same_count(v) and r == [v[0]["asks"][0]["q"][0], v[0]["asks"][0]["q"][1], v[1]["asks"][0]["q"][1]],
-                                     options=lambda v: [[v[0]["asks"][0]["q"][0], v[0]["asks"][0]["q"][1], v[1]["asks"][0]["q"][1]]] if _same_count(v) else [])
-# the same number of times several amounts (inputs: the count and the amounts): add the amounts and
-# multiply once, or multiply each and add (the distributive property; LOG item 54)
-PRODUCTIONS["meth.sum_first"] = dict(role="choose", arity=None, picks="add them, then multiply", in_bounds=lambda v: len(v) >= 3 and _part(v[0]) and _int(*v[1:]),
-                                     check=lambda v, r: r == "add them, then multiply")
-PRODUCTIONS["meth.times_each"] = dict(role="choose", arity=None, picks="multiply each, then add", in_bounds=lambda v: len(v) >= 3 and _part(v[0]) and _int(*v[1:]),
-                                      check=lambda v, r: r == "multiply each, then add")
-# the order of several numbers (inputs: the numbers): line them up by place, or insert them one by one
-PRODUCTIONS["ord.meth_line_up"] = dict(role="choose", arity=None, picks="line them up", in_bounds=lambda v: len(v) >= 2 and _int(*v),
-                                       check=lambda v, r: r == "line them up")
-PRODUCTIONS["ord.meth_insert"] = dict(role="choose", arity=None, picks="insert them one by one", in_bounds=lambda v: len(v) >= 2 and _int(*v),
-                                      check=lambda v, r: r == "insert them one by one")
-PRODUCTIONS["geo.rect_sides"] = dict(role="recognize", arity=None, in_bounds=lambda v: len(v) >= 1 and _part(v[0]), check=_rect_sides,
-                                     options=lambda v: [list(o) for a in v[0]["asks"] for f in _fills(a["q"], _found(v))
-                                                        for o in itertools.permutations(f) if _rect_sides(v, list(o))])
 # a rectangle's four sides from a length and a width already found (review 12 M-3): two of each
 PRODUCTIONS["geo.rect_sides_from"] = dict(role="recognize", arity=2, in_bounds=lambda v: all(_int(x) and x >= 1 or isinstance(x, list) for x in v),
                                           run=lambda v: [v[0], v[1], v[0], v[1]])
-for _q in PATTERN_OF_QTY:
-    PRODUCTIONS[_q] = dict(role="recognize", arity=2, in_bounds=lambda v: _int(*v) and min(v) >= 1,
-                           check=lambda v, r, _q=_q: r == [INVERSE[PATTERN_OF_QTY[_q]], *v],
-                           options=lambda v, _q=_q: [[INVERSE[PATTERN_OF_QTY[_q]], *v]])
-# equal rows of a number with none left over (input: the clause): the number of rows and the number in each
-# row are a factor pair of it, so the row sizes are its factors (review 12 M-2)
-PRODUCTIONS["rel.arrays"] = dict(role="recognize", arity=1, in_bounds=lambda v: _part(v[0]),
-                                 check=lambda v, r: any(a["situation"] == "arrays" and r == a["q"][0] for a in v[0]["asks"]),
-                                 options=lambda v: [a["q"][0] for a in v[0]["asks"] if a["situation"] == "arrays"],
-                                 accepted_runs=lambda v: [[a["q"][0], a["q"][0]] for a in v[0]["asks"] if a["situation"] == "arrays" and _int(a["q"][0])])
 # accepted_runs: a check type with whole-number responses states the whole numbers its check accepts, as runs
 # [lo, hi] (hi None: no end), so a field's accepted count over its whole language is exact (note 15 §7.18 rule 8;
 # tools/translate.py reproduces the runs against the check on the board and at every run's ends)
@@ -1784,10 +1456,6 @@ PRODUCTIONS["rel.arrays"] = dict(role="recognize", arity=1, in_bounds=lambda v: 
 # B is read from the `base` reasons (procedure/construct.py base_of)
 BASE = {k for k, p in PRODUCTIONS.items() if p.get("base")}
 READERS = set()
-
-
-def _isqrt(n):
-    return round(n ** 0.5)
 
 
 # ---- checkers. The sampled families' checkers are in checkers.py, beside this file: the step library names no
@@ -1855,12 +1523,6 @@ OPERATIONS = {
 }
 
 
-def sum_forms(w, a, x):
-    """Every way to write that a and x make w (any valid form passes, fourteenth review)."""
-    return {f"{w} − {a} = {x}", f"{w} − {x} = {a}", f"{a} + {x} = {w}", f"{x} + {a} = {w}",
-            f"{x} = {w} − {a}", f"{w} = {a} + {x}", f"{w} = {x} + {a}"}
-
-
 def prod_forms(p, a, x):
     """Every way to write that a times x is p."""
     return {f"{p} ÷ {a} = {x}", f"{p} ÷ {x} = {a}", f"{a} × {x} = {p}", f"{x} × {a} = {p}",
@@ -1914,30 +1576,22 @@ CHECKERS = _Checkers(CHECKERS)
 # the option picked is its result, not its key. These groups were registered one production per option
 # (picks) and are one test each; the first name stands for the group.
 ONE_DECISION = {
-    'card.decide_places_free': ['card.decide_places_free'],
-    'dist.decide_from_candidate': ['dist.decide_from_candidate', 'dist.decide_from_number'],
     'add.decide_carry': ['add.decide_carry', 'add.decide_no_carry'],
     'card.decide_fits_high': ['card.decide_fits_high', 'card.decide_too_big'],
     'card.decide_fits_low': ['card.decide_fits_low', 'card.decide_too_small'],
     'card.decide_binds': ['card.decide_binds', 'card.decide_free'],
-    'cmp.decide_keep': ['cmp.decide_keep', 'cmp.decide_take'],
     'cmp.decide_more_places': ['cmp.decide_more_places', 'cmp.decide_same_places'],
     'cmp.decide_next_place': ['cmp.decide_next_place', 'cmp.decide_settled'],
-    'cnt.decide_keep': ['cnt.decide_keep', 'cnt.decide_try_again'],
     'div.decide_divide': ['div.decide_divide', 'div.decide_zero'],
     'fac.decide_go_on': ['fac.decide_go_on', 'fac.decide_pair'],
     'fac.decide_stop': ['fac.decide_stop', 'fac.decide_try'],
     'frac.decide_num_same': ['frac.decide_num_same', 'frac.decide_num_scale', 'frac.decide_num_scale_both'],
     'frac.decide_same': ['frac.decide_same', 'frac.decide_scale_both', 'frac.decide_scale_one'],
     'frac.decide_scale_first': ['frac.decide_scale_first', 'frac.decide_scale_second'],
-    'frac.decide_num_scale_first': ['frac.decide_num_scale_first', 'frac.decide_num_scale_second'],
     'ins.decide_here': ['ins.decide_here', 'ins.decide_lower'],
     'mix.decide_keep': ['mix.decide_keep', 'mix.decide_make_whole'],
     'mix.decide_no_trade': ['mix.decide_no_trade', 'mix.decide_trade'],
-    'mix.decide_wholes_differ': ['mix.decide_wholes_differ', 'mix.decide_wholes_equal'],
-    'ord.decide_next_place': ['ord.decide_next_place', 'ord.decide_settled'],
     'pv.decide_no_term': ['pv.decide_no_term', 'pv.decide_term'],
-    'rem.decide_drop': ['rem.decide_drop', 'rem.decide_round_up'],
     'rnd.decide_down': ['rnd.decide_down', 'rnd.decide_up'],
     'rnd.decide_down_half': ['rnd.decide_down_half', 'rnd.decide_up_half'],
     'sub.decide_lend_here': ['sub.decide_lend_here', 'sub.decide_look_further'],
@@ -1955,16 +1609,14 @@ for _canon, _members in ONE_DECISION.items():
 # Declared finite input domains (note 77, "The declared input domain"; note 137): every input tuple the step
 # takes, where each input is a symbol from a finite set (a relation sign, a truth value, a side, a digit). The
 # tuples are the carrier's values that the production's bounds admit (construct.finite_units refuses any other).
-PRODUCTIONS["cnt.decide_keep"]["domain"] = [[a] for a in "<=>"] + [[a, b] for a in "<=>" for b in "<=>"]
 _CARRIERS = {"sign": ["<", "=", ">"], "truth": [True, False], "side": ["left", "right"], "digit": list(range(10))}
 for _rule, (_carrier, _arity) in {
-        "card.decide_places_free": ("sign", 1), "card.decide_fits_high": ("sign", 1), "card.decide_fits_low": ("sign", 1),
-        "card.decide_binds": ("sign", 1), "cmp.decide_keep": ("sign", 1),
-        "cmp.decide_more_places": ("sign", 1), "cmp.decide_next_place": ("sign", 1), "dist.decide_from_candidate": ("sign", 1),
-        "frac.via_gap": ("sign", 1), "ins.decide_here": ("sign", 1), "mix.decide_wholes_differ": ("sign", 1),
+        "card.decide_fits_high": ("sign", 1), "card.decide_fits_low": ("sign", 1),
+        "card.decide_binds": ("sign", 1),
+        "cmp.decide_more_places": ("sign", 1), "cmp.decide_next_place": ("sign", 1),
+        "frac.via_gap": ("sign", 1), "ins.decide_here": ("sign", 1),
         "rnd.decide_down_half": ("sign", 1),
-        "test.relation": ("sign", 2), "fac.decide_go_on": ("truth", 1),
-        "logic.and": ("truth", 2), "logic.and_not": ("truth", 2),
+        "fac.decide_go_on": ("truth", 1),
         "pv.decide_no_term": ("digit", 1), "sub.decide_lend_here": ("digit", 1), "test.ends_0_or_5": ("digit", 1)}.items():
     _p = PRODUCTIONS[_rule]
     PRODUCTIONS[_rule]["domain"] = [list(t) for t in itertools.product(_CARRIERS[_carrier], repeat=_arity)
@@ -1977,12 +1629,9 @@ for _rule in ("pv.zero_out", "test.even", "rnd.decide_down", "pv.add_ten"):
     PRODUCTIONS[_rule]["domain"] = [[d] for d in range(10) if PRODUCTIONS[_rule]["in_bounds"]([d])]
 #   a double recalled as a fact: a digit, as mul.fact's operands are (a larger number is not doubled from memory, LOG item 82)
 PRODUCTIONS["mul.double"]["domain"] = [[n] for n in range(10)]
-#   a square fact recalled: the squares of the times table, 1 × 1 to 10 × 10
-PRODUCTIONS["mul.square_fact"]["domain"] = [[n * n] for n in range(1, 11)]
 #   where each fraction falls against one half, a sign each
 PRODUCTIONS["frac.via_benchmark"]["domain"] = [[a, b] for a in "<=>" for b in "<=>" if PRODUCTIONS["frac.via_benchmark"]["in_bounds"]([a, b])]
-#   two metric length units; one unit's factor to the next smaller
-PRODUCTIONS["unit.compare"]["domain"] = [[a, b] for a in ("mm", "cm", "m", "km") for b in ("mm", "cm", "m", "km")]
+#   one unit's factor to the next smaller
 PRODUCTIONS["unit.factor"]["domain"] = [list(k) for k in _UNIT_FACTOR]
 #   a shape named by its sides
 PRODUCTIONS["geo.side_count"]["domain"] = [["triangle"], ["square"], ["rectangle"]]
@@ -2081,9 +1730,8 @@ SORTS = {
     'numbers': lambda x: isinstance(x, (list, tuple)) and all(isinstance(y, int) and not isinstance(y, bool) for y in x),
     'words': lambda x: isinstance(x, (list, tuple)) and len(x) > 0 and all(isinstance(y, str) for y in x),
     'table': lambda x: isinstance(x, (list, tuple)) and len(x) > 0 and not all(isinstance(y, (int, str)) and not isinstance(y, bool) for y in x),
-    'clause': lambda x: isinstance(x, dict) and 'asks' in x,
-    'figure': lambda x: isinstance(x, dict) and 'asks' not in x and set(x) != {'square'},
-    # a square unit of area, the square of a length unit (unit.area)
+    'figure': lambda x: isinstance(x, dict) and set(x) != {'square'},
+    # a square unit of area, the square of a length unit
     'area_unit': lambda x: isinstance(x, dict) and set(x) == {'square'} and isinstance(x['square'], str),
     # an amount: a whole number, a fraction [n, d] or a mixed number [w, n, d]
     'amount': lambda x: (isinstance(x, int) and not isinstance(x, bool)) or (isinstance(x, list) and len(x) in (2, 3)
@@ -2100,73 +1748,47 @@ PORTS = {
     'add.digit_on': [["number", "number"]],
     'add.fact': [["number", "number"]],
     'ang.full_turn': [["word"]],
-    'ang.is_straight': [["figure"]],
-    'ang.read_inner': [["figure", "word"]],
-    'ang.read_outer': [["figure", "word"]],
-    'ang.straight': [["clause"]],
     'ans.state': [["number", "area_unit"], ["decimal*"], ["number", "number", "word*"], ["number", "numbers", "word*"], ["number", "numbers*"], ["number", "word*"], ["number*"], ["numbers", "number", "word*"], ["numbers", "numbers", "word*"], ["numbers*"], ["word", "number*"], ["word*"]],
     'card.decide_fits_high': [["word"]],
     'card.decide_fits_low': [["word"]],
     'card.decide_binds': [["word"]],
     'card.decide_free': [["word"]],
-    'card.decide_places_free': [["word"]],
     'card.decide_too_big': [["word"]],
     'card.decide_too_small': [["word"]],
     'card.largest_left': [["number*"]],
     'card.put': [["number", "number*"]],
     'card.smallest_left': [["number*"]],
-    'cmp.decide_keep': [["word"]],
     'cmp.decide_more_places': [["word"]],
     'cmp.decide_next_place': [["word"]],
     'cmp.decide_same_places': [["word"]],
     'cmp.decide_settled': [["word"]],
-    'cmp.decide_take': [["word"]],
     'cmp.digits': [["number", "number"]],
-    'cnt.choose': [["number*"]],
-    'cnt.decide_keep': [["word*"]],
-    'cnt.decide_try_again': [["word{1,2}"]],
-    'cnt.intervals': [["figure"]],
     'cnt.items': [["numbers"], ["table"]],
-    'cnt.level': [["figure"]],
-    'cnt.meth_choose': [["number*"]],
-    'cnt.meth_next': [["number*"]],
     'cnt.next': [["number"]],
     'cnt.parts': [["figure"]],
     'cnt.prev': [["number"]],
     'cnt.shaded': [["figure"]],
     'copy': [["number"]],
-    'dec.in_units': [["decimal", "number"], ["number", "number"]],
     'dec.read': [["decimal"]],
     'dec.read_model': [["figure"]],
     'dec.write': [["number", "number"]],
-    'dist.decide_from_candidate': [["word"]],
-    'dist.decide_from_number': [["word"]],
     'div.decide_divide': [["number", "number"]],
     'div.decide_zero': [["number", "number"]],
     'div.fact': [["number", "number"]],
     'div.one': [["number", "number"]],
     'div.qdigit': [["number", "number"]],
     'div.self': [["number", "number"]],
-    'eq.write_difference': [["number", "number", "word"]],
-    'eq.write_frac_sum': [["number", "number", "number", "number"]],
     'eq.write_product': [["number", "number", "number"]],
-    'eq.write_quotient': [["number", "number", "word"]],
-    'eq.write_total': [["number", "number", "word"]],
     'fac.decide_go_on': [["truth"]],
     'fac.decide_pair': [["truth"]],
     'fac.decide_stop': [["number", "number", "number"]],
     'fac.decide_try': [["number", "number", "number"]],
     'fac.is_prime': [["number*"]],
     'fac.one': [["number"]],
-    'fac.pick_side': [["number"]],
-    'fac.recall_pair': [["number"]],
-    'frac.as_whole': [["number", "number"]],
     'frac.cmp_like': [["word", "number", "number"]],
     'frac.decide_num_same': [["number", "number"]],
     'frac.decide_num_scale': [["number", "number"]],
     'frac.decide_num_scale_both': [["number", "number"]],
-    'frac.decide_num_scale_first': [["number", "number"]],
-    'frac.decide_num_scale_second': [["number", "number"]],
     'frac.decide_same': [["number", "number"]],
     'frac.decide_scale_first': [["number", "number"]],
     'frac.decide_scale_second': [["number", "number"]],
@@ -2185,28 +1807,18 @@ PORTS = {
     'frac.via_numerators': [["number", "number", "number", "number"]],
     'frac.whole_as': [["number"]],
     'geo.is_square': [["number", "number"]],
-    'geo.name_figure': [["figure"]],
-    'geo.rect_sides': [["clause", "clause", "number*"], ["clause*"], ["number*"]],
     'geo.side_count': [["word"]],
     'ins.decide_here': [["word"]],
     'ins.decide_lower': [["word"]],
-    'logic.and': [["truth", "truth"]],
-    'logic.and_not': [["truth", "truth"]],
     'meth.add_known_first': [["number*"]],
     'meth.add_sides': [["numbers"]],
-    'meth.combine_first': [["clause", "clause", "clause"]],
     'meth.double_sum': [["numbers"]],
-    'meth.each_then_add': [["clause", "clause", "clause"]],
     'meth.subtract_each': [["number*"]],
-    'meth.sum_first': [["clause", "number*"]],
-    'meth.times_each': [["clause", "number*"]],
     'meth.twice_each': [["numbers"]],
     'mix.decide_keep': [["number", "number"]],
     'mix.decide_make_whole': [["number", "number"]],
     'mix.decide_no_trade': [["number", "number"]],
     'mix.decide_trade': [["number", "number"]],
-    'mix.decide_wholes_differ': [["word"]],
-    'mix.decide_wholes_equal': [["word"]],
     'mix.meth_convert': [["number*"]],
     'mix.meth_wholes': [["number*"]],
     'mul.double': [["number"]],
@@ -2214,16 +1826,8 @@ PORTS = {
     'mul.one': [["number", "number"]],
     'mul.zero': [["number", "number"]],
     'div.zero': [["number", "number"]],
-    'mul.square_fact': [["number"]],
     'name.periods': [["words"]],
     'name.read': [["words"]],
-    'ord.by_digit': [["number*"]],
-    'ord.by_places': [["number*"]],
-    'ord.decide_next_place': [["numbers"]],
-    'ord.decide_settled': [["numbers"]],
-    'ord.meth_insert': [["number*"]],
-    'ord.meth_line_up': [["number*"]],
-    'ord.next': [["number", "number", "number", "number", "numbers*"], ["number", "number", "number", "numbers*"], ["number", "number", "numbers*"]],
     'ord.place': [["number", "number", "number", "number", "word*"], ["number", "number", "number", "word*"], ["number", "number", "word*"], ["word*"], ["number", "number", "number", "number", "number", "word*"], ["numbers", "numbers", "word*"], ["numbers", "numbers", "numbers", "word*"]],
     'pv.add_ten': [["number"]],
     'pv.all_zero': [["number*"]],
@@ -2249,28 +1853,6 @@ PORTS = {
     'pv.unit_product': [["number", "number"]],
     'pv.units_in': [["number", "number"]],
     'pv.zero_out': [["number"]],
-    'rect.meth_divide': [["number", "number", "number"]],
-    'rect.meth_one': [["number", "number", "number"]],
-    'rect.meth_recall': [["number", "number", "number"]],
-    'rel.add_to_make': [["clause", "number*"]],
-    'rel.area': [["clause*"]],
-    'rel.area_side': [["clause*"]],
-    'rel.arrays': [["clause"]],
-    'rel.equal_groups_total': [["clause", "clause", "number*"], ["clause", "number*"], ["clause*"], ["number*"]],
-    'rel.times_as_many': [["clause", "clause", "number*"], ["clause", "number*"], ["clause*"], ["number*"]],
-    'rel.equation_addend': [["clause*"]],
-    'rel.how_many_groups': [["clause", "clause", "number*"], ["clause*"], ["number*"], ["clause", "clause", "clause", "number*"]],
-    'rel.join': [["clause", "clause", "clause", "number*"], ["clause", "number*"], ["clause*"], ["clause", "clause", "number*"]],
-    'rel.missing_part': [["clause", "number*"], ["clause*"]],
-    'rel.perimeter': [["clause", "clause", "numbers*"], ["clause", "numbers*"]],
-    'rel.same_count': [["clause", "clause", "clause"]],
-    'rel.share_equally': [["clause", "clause", "number*"], ["clause*"], ["number*"]],
-    'rel.square_area': [["clause*"]],
-    'rel.square_perimeter': [["clause", "clause", "number*"], ["number*"]],
-    'rel.square_side': [["clause", "number*"]],
-    'rel.take_away': [["clause", "number*"], ["clause*"], ["clause", "clause", "number*"]],
-    'rem.decide_drop': [["clause", "number"]],
-    'rem.decide_round_up': [["clause", "number"]],
     'rnd.decide_down': [["number"]],
     'rnd.decide_down_half': [["word"]],
     'rnd.decide_up': [["number"]],
@@ -2288,15 +1870,8 @@ PORTS = {
     'test.ends_0_or_5': [["number"]],
     'test.equal': [["number", "number"]],
     'test.even': [["number"]],
-    'test.relation': [["word", "word"]],
     'test.zero': [["number"]],
-    'unit.area': [["clause"]],
-    'unit.compare': [["word", "word"]],
     'unit.factor': [["word", "word"]],
-    'unit.perimeter': [["clause"]],
-    'qty.groups_total': [["number", "number"]],
-    'qty.share': [["number", "number"]],
-    'qty.how_many': [["number", "number"]],
     'geo.rect_sides_from': [["number", "number"]],
 }
 # the answer states any value, and a value carried to another place keeps its sort; a count of items counts any
@@ -2748,47 +2323,14 @@ CASES = {
 # problem; such a step is no skill and its lines count for nothing). The verdicts were made by a reader of the material
 # that reports only where, so the skill side never sees the sources (CLAUDE.md "Keep out of view").
 ONE_PROBLEM = {
-    "ang.is_straight": {"taught": "the items of family straight_test"},
-    "ang.straight": {"taught": "the items of family angle_equation_straight"},
-    "aux:cmp.decide_keep": {"taught": "the items of families dec_closest and closest_left"},
     "aux:cnt.prev": {"taught": "the items of family dec_less_model"},
-    "aux:compare_mixed:x[0],y[0]": {"taught": "the items of family between_test"},
-    "aux:dist.decide_from_candidate": {"taught": "the items of families dec_closest and closest_left"},
-    "aux:eq.write_total": {"taught": "the items of families equation_product, equation_div and equations_mul_div"},
     "aux:fac.one": {"taught": "the items of families factors, factors_story, prime_test and other_rectangle"},
-    "aux:fac.recall_pair": {"taught": "the items of families factors, factors_story and other_rectangle"},
     "aux:geo.rect_sides_from": {"taught": "the items of families rect_perimeter_units, area_perimeter and larger_perimeter"},
-    "aux:logic.and_not": {"quirk": "multiple_factor_test.0d044295 joins two tests (a multiple, a factor) in one claim and negates the second; no other problem negates a joined condition and the material teaches no such method"},
     "aux:mix.decide_keep": {"taught": "the items of families mixed_add, mixed_add_story, mixed_sub and mixed_sum_test"},
-    "aux:mixed_add:w": {"taught": "the items of families mixed_add, mixed_add_story and mixed_sum_test"},
-    "aux:mul.square_fact": {"taught": "the items of family larger_perimeter"},
-    "aux:rel.area": {"taught": "the items of families rect_area_units and area_perimeter"},
-    "aux:rel.area_side": {"taught": "the items of families side_from_area and larger_perimeter"},
-    "aux:rel.square_area": {"taught": "the items of family larger_perimeter"},
-    "aux:rel.square_perimeter": {"taught": "the items of families larger_perimeter and square_side"},
-    "aux:rel.times_as_many": {"taught": "the items of family compare_sum_group, and the material's multiplicative-comparison items"},
     "aux:test.zero": {"taught": "the items of families factor_test, factors, factors_story and prime_test"},
     "card.decide_fits_high=too big": {"taught": "the items of family round_cards"},
     "card.decide_fits_low=too small": {"taught": "the items of family round_cards"},
-    "cnt.level": {"taught": "the items of family scale_read"},
-    "eq.write_total": {"taught": "the items of families equation_product, equation_div and equations_mul_div"},
-    "fac.pick_side": {"taught": "the items of families factors, factors_story and other_rectangle"},
-    "fac.recall_pair": {"taught": "the items of families factors, factors_story and other_rectangle"},
-    "frac.decide_num_scale_first=scale the second": {"taught": "the items of families frac_compare_test, frac_compare_model, equiv_test and equiv_test_model"},
     "geo.is_square": {"quirk": "only the 6 by 6 routes of other_rectangle.9d84c0cf need it, because that area is a square number; no problem in the material asks for a square to be recognised from its equal length and width"},
-    "geo.name_figure": {"taught": "the items of family name_figure"},
     "geo.rect_sides_from": {"taught": "the items of families rect_perimeter_units, area_perimeter and larger_perimeter"},
-    "logic.and_not": {"quirk": "multiple_factor_test.0d044295 joins two tests (a multiple, a factor) in one claim and negates the second; no other problem negates a joined condition and the material teaches no such method"},
-    "mix.decide_wholes_differ=compare the fractions": {"taught": "the items of family between_test"},
-    "mix.decide_wholes_differ=the wholes settle it": {"taught": "the items of family between_test"},
-    "mul.square_fact": {"taught": "the items of family larger_perimeter"},
     "pv.tens_count": {"taught": "the items of families regroup_units and expanded"},
-    "aux:rel.missing_part": {"taught": "the items of family angle_equation_straight (the relation the reader found taught there, ang.straight's 180 in its place)"},
-    "aux:rel.square_side": {"taught": "the items of family square_side (as rel.square_side)"},
-    "rel.add_to_make": {"taught": "the items of family to_whole"},
-    "rel.square_area": {"taught": "the items of family larger_perimeter"},
-    "rel.square_perimeter": {"taught": "the items of families larger_perimeter and square_side"},
-    "rel.square_side": {"taught": "the items of family square_side"},
-    "rel.times_as_many": {"taught": "the items of family compare_sum_group, and the material's multiplicative-comparison items"},
-    "unit.compare": {"taught": "the items of families order_units and order_lengths"},
 }

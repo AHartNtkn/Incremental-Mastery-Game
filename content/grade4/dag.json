@@ -2531,30 +2531,6 @@
    "problems": 2
   },
   {
-   "id": "start_gain_loss(gain, loss, start)",
-   "title": "start_gain_loss(gain, loss, start)",
-   "newUnit": "start_gain_loss(gain, loss, start)",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "product(a, b)#1"
-   ],
-   "components": [
-    "start_gain_loss(gain, loss, start)"
-   ],
-   "takes": [
-    "gain",
-    "loss",
-    "start"
-   ],
-   "produces": "start_gain_loss",
-   "own_rules": [
-    "cnt.prev"
-   ],
-   "problems": 1
-  },
-  {
    "id": "amount_sum(xs)~3c5586",
    "title": "amount_sum(xs)~3c5586",
    "newUnit": "amount_sum(xs)~3c5586",
@@ -3880,55 +3856,6 @@
    ]
   },
   {
-   "id": "missing_subtrahend(a, d)",
-   "title": "missing_subtrahend(a, d)",
-   "newUnit": "missing_subtrahend(a, d)",
-   "composite": false,
-   "prereqs": [
-    "digit_value(g, n)",
-    "k_times_x(k, x)~47758e#1"
-   ],
-   "components": [
-    "missing_subtrahend(a, d)"
-   ],
-   "takes": [
-    "a",
-    "d"
-   ],
-   "produces": "missing_subtrahend",
-   "own_rules": [
-    "cnt.prev",
-    "pv.add_ten",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "more_by(d, n)",
-   "title": "more_by(d, n)",
-   "newUnit": "more_by(d, n)",
-   "composite": false,
-   "prereqs": [
-    "digit_value(g, n)",
-    "k_times_x(k, x)~47758e#1"
-   ],
-   "components": [
-    "more_by(d, n)"
-   ],
-   "takes": [
-    "d",
-    "n"
-   ],
-   "produces": "more_by",
-   "own_rules": [
-    "add.carry",
-    "add.decide_carry",
-    "add.fact"
-   ],
-   "problems": 1
-  },
-  {
    "id": "factor_pairs_n(n)",
    "title": "factor_pairs_n(n)",
    "newUnit": "factor_pairs_n(n)",
@@ -5137,33 +5064,6 @@
    "problems": 4
   },
   {
-   "id": "sums_compare(xs, ys)#2",
-   "title": "sums_compare(xs, ys)#2: by turn each into parts (3)",
-   "newUnit": "sums_compare(xs, ys)#2",
-   "composite": false,
-   "prereqs": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "amount_sum(xs)~eab550",
-    "choose:frac_xy_relation(x, y)",
-    "from_expanded(terms)",
-    "k_times_x(k, x)~5f116d"
-   ],
-   "components": [
-    "sums_compare(xs, ys)#2"
-   ],
-   "takes": [
-    "xs",
-    "ys"
-   ],
-   "produces": "sums_compare",
-   "own_rules": [
-    "frac.whole_as",
-    "pv.tenths_as_hundredths"
-   ],
-   "problems": 1
-  },
-  {
    "id": "x_vs_b(b, x)~6e740e",
    "title": "x_vs_b(b, x)~6e740e",
    "newUnit": "x_vs_b(b, x)~6e740e",
@@ -5595,9 +5495,9 @@
   }
  ],
  "notes": [
-  "249 skills from 2298 collected problems of 537 forms; 357 edges where a skill's solutions use another, 321 after transitive reduction (P steps 3-4)",
+  "245 skills from 2298 collected problems of 537 forms; 343 edges where a skill's solutions use another, 308 after transitive reduction (P steps 3-4)",
   "131 skills joined into others solved by the same method",
-  "33 one-problem skills left out as quirks; 4 one-problem skills await the material's verdict",
+  "37 one-problem skills left out as quirks; 0 one-problem skills await the material's verdict",
   "215 form-and-method pairs are practice of the skills they use, not skills",
   "steps left out as one problem's quirk: ['ans.cannot', 'card.largest_left', 'card.smallest_left', 'clock.hour_hand', 'cmp.pick_case', 'geo.adjacent', 'geo.congruent_sides', 'geo.cut', 'geo.has_part', 'geo.is_parallelogram', 'geo.is_quadrilateral', 'geo.is_square', 'geo.lengths_match', 'geo.name_shape', 'geo.outline', 'geo.same_whole', 'geo.triangle_kind', 'pat.rule_add', 'pat.rule_div', 'pat.rule_sub', 'rel.flip', 'test.greater', 'test.less']",
   "calls that are a form's whole solution: ['add_many', 'column_add_many', 'column_sub', 'compare', 'divide', 'divides', 'expanded', 'factor_pairs', 'frac_compare', 'insert_all', 'make_wholes', 'missing_part_of', 'multiply', 'quotient', 'round_digit', 'round_half', 'sub_any']",

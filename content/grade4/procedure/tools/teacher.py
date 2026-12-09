@@ -343,9 +343,8 @@ class Trace:
         # choosing the inputs is a step of its own (note 151 §1, §4), unless an operation call made here wrote
         # the step on the inputs it was called with: that choice is the call's (`helper`)
         if not (self.calls and self.calls[-1]["run"] == (self.stack[-1] if self.stack else None)):
-            # outside every method, the operation as the text calls it: a rename that holds whatever the values,
-            # or a relation read from quantities rather than a clause (another premise sort), keeps its own name
-            op = rule if P.QTY_RELATION.get(raw) == rule else P.RENAMED.get(raw, raw)
+            # outside every method, the operation as the text calls it: a rename that holds whatever the values
+            op = P.RENAMED.get(raw, raw)
             b = self._binding(op, inputs, row)
             if b:
                 st["aux"] = [b]
@@ -372,90 +371,6 @@ def ans(t, refs, reason="write the answer"):
         t.steps[-1]["after"] = list(dict.fromkeys(t.steps[-1].get("after", []) + rows))
     t.answer = [r.ref]
     return r
-
-
-def _n(v):
-    """A quantity in words: a number, or a mixed amount placed as (wholes, parts)."""
-    if isinstance(v, (list, tuple)) and len(v) == 2:
-        w = f"{_n(v[0])} whole{'' if v[0] == 1 else 's'}"
-        p = f"{_n(v[1])} part{'' if v[1] == 1 else 's'}"
-        return f"{w} and {p}" if v[0] and v[1] else w if v[0] else p
-    return f"{v:,}" if isinstance(v, int) else str(v)
-
-
-def _amounts(v):
-    """The quantities a relation placed: mixed amounts placed flat, as wholes then parts, are read in pairs."""
-    return [v[k:k + 2] for k in range(0, len(v), 2)] if len(v) == 4 and all(isinstance(x, int) for x in v) else v
-
-
-# how a learner reads each situation as a relation (rel.*), in words; v: the known quantities as placed
-REL_WHY = {
-    "equal_groups_total": lambda v: f"equal groups, {_n(v[0])} and {_n(v[1])}, and the total is wanted: it is the product of the two",
-    "area": lambda v: f"a rectangle {_n(v[0])} by {_n(v[1])} is covered by rows of unit squares: its area is the product of the length and the width",
-    "join": lambda v: f"{' and '.join(_n(x) for x in v)} are put together: the total is their sum",
-    "perimeter": lambda v: f"the distance around is the sum of the {len(v)} sides",
-    "take_away": lambda v: f"{' and '.join(_n(x) for x in v[1:])} taken from {_n(v[0])}: what is left is the other part of {_n(v[0])}",
-    "missing_part": lambda v: f"{_n(v[0])} in all, and {' and '.join(_n(x) for x in v[1:])} of it known: the rest is the missing part",
-    "share_equally": lambda v: f"{_n(v[0])} shared equally among {_n(v[1])}: one share times {_n(v[1])} makes {_n(v[0])}, so the share is the missing factor",
-    "how_many_groups": lambda v: f"{_n(v[0])} in groups of {_n(v[1])}: {_n(v[1])} times the number of groups makes {_n(v[0])}, so that number is the missing factor",
-    "area_side": lambda v: f"a rectangle covers {_n(v[0])} square units and one side is {_n(v[1])}: that side times the other makes the area, so the other side is the missing factor",
-    "square_area": lambda v: f"a square covers {_n(v[0])} square units: its side times itself makes {_n(v[0])}",
-    "add_to_make": lambda v: f"what is added to {_n(v[1])} to make {_n(v[0])} is the missing part",
-    "equation_addend": lambda v: f"the equation: {_n(_amounts(v)[1])} and the unknown make {_n(_amounts(v)[0])}, so the unknown is the missing part",
-    "square_perimeter": lambda v: f"a square has {_n(v[0])} equal sides of {_n(v[1])}: the distance around is {_n(v[0])} times the side",
-    "times_as_many": lambda v: f"the comparison says {_n(v[0])} times as many as the {_n(v[1])} it points to: that quantity is {_n(v[0])} × {_n(v[1])}",
-    "square_side": lambda v: f"a square's {_n(v[1])} equal sides make {_n(v[0])} around: {_n(v[1])} times the side makes {_n(v[0])}, so the side is the missing factor",
-}
-
-
-
-
-class Op:
-    """The operation a relation is worked with where only one method applies (no step: a choice with no rival)."""
-    def __init__(self, value):
-        self.value, self.ref = value, None
-
-
-def setup(t, part, i=0, extra=(), why=None, show=None, then=None):
-    """Read a clause as a relation and put its known quantities in place (rel.*, keyed by the pattern
-    sought), then, where two methods are taught, choose one (meth.*). part: the clause (a Ref); i: which
-    of its asks; extra: earlier results the clause refers to. Returns (the method, [operand Refs]): the
-    operands in the order the method takes them (total first for an inverse operation; the known factor
-    or part first for a recalled fact)."""
-    ask = part.value["asks"][i]
-    sit = ask["situation"]
-    pat = P.PATTERN[sit]
-    extra = list(extra)
-    # the relation's empty places are the quantities found earlier that the clause refers to (extra), in order
-    found = P._found([None, *[x.value for x in extra]])
-    for x in ask["q"]:      # an earlier result that is a stated quantity fills no empty place
-        if not P._blank(x) and x in found:
-            found.remove(x)
-    # one quantity may fill several places (a rectangle's two equal sides), so the found ones are taken in turn
-    found = itertools.cycle(found) if found else iter(())
-    q = [next(found) if P._blank(x) else x for x in ask["q"]]
-    ctx = []
-    if part.ref.startswith("given:story#") and part.ref.count("#") == 1:
-        n = int(part.ref.rsplit("#", 1)[1])
-        ctx = [t.g("story")[j] for j in range(n)]   # the earlier clauses it is read with
-    if sit == "perimeter" and len(q) == 4:
-        sides = t.step("geo.rect_sides", [part, *ctx, *extra], (f"a square has four sides of {q[0]}" if q[0] == q[1] else f"a rectangle has two sides of {q[0]} and two of {q[1]}"), result=q)
-        extra = [sides]
-    r = t.step(f"rel.{sit}", [part, *ctx, *extra], why or REL_WHY[sit](q) + (f" ({show})" if show else ""), result=[P.INVERSE[pat], *q])
-    xs = [r[k + 1] for k in range(len(q))]
-    if then:      # what is done with the relation before it is worked (an equation written from it)
-        then(Ref(r.ref, r.value), xs)
-    return Op(P.INVERSE[pat]), xs
-
-
-def read_rel(t, sit, refs, why):
-    """A relation read from a figure or from quantities already found (review 13 S-2), keyed like the same
-    relation read from a clause (rel.*); then, where two methods are taught, the choice (as in setup)."""
-    q = [x.value for x in refs]
-    r = t.step(f"rel.{sit}", refs, why, result=[P.INVERSE[P.PATTERN[sit]], *q])
-    xs = [r[k + 1] for k in range(len(q))]
-    ask = {"situation": sit, "q": q}
-    return Op(P.INVERSE[P.PATTERN[sit]]), xs
 
 
 def unknown(t, sym, xs, inverse):
@@ -1270,49 +1185,6 @@ def to_improper(t, w, n, d):
 
 
 @taught
-def compare_mixed(t, x, y):
-    """x, y: (whole, numerator, denominator) Refs. Compare the wholes first, then the fractions."""
-    r = compare(t, x[0], y[0], f"compare the wholes: {x[0].value} and {y[0].value}")
-    opts = (["the wholes settle it", "compare the fractions"], "the wholes are equal")
-    if r.value != "=":
-        t.step("mix.decide_wholes_differ", [r], "the wholes differ, so that settles it", opts)
-        return r
-    t.step("mix.decide_wholes_differ", [r], "the wholes are equal: compare the fractions", opts)
-    return frac_compare(t, x[1], x[2], y[1], y[2])
-
-
-@taught
-def mixed_add(t, w1, n1, w2, n2, d):
-    w = add_any(t, w1, w2, "the first wholes", "the second wholes")
-    n = add_any(t, n1, n2, "the first parts", "the second parts")
-    opts = (["make a whole", "keep the fraction"], "the parts make at least one whole")
-    if n.value >= d.value:
-        t.step("mix.decide_keep", [n, d], f"{n.value} parts are at least {d.value}: they make another whole", opts)
-        n = sub_any(t, n, d, "the parts", "one whole's parts")
-        w = t.step("cnt.next", [w], f"one more whole: {w.value} + 1")
-    else:
-        t.step("mix.decide_keep", [n, d], f"{n.value} parts are less than a whole: keep them as a fraction", opts)
-    return w, n
-
-
-@taught
-def mixed_sub(t, w1, n1, w2, n2, d, missing=False):
-    opts = (["trade a whole", "subtract as is"], "the first fraction's parts are fewer than the second's")
-    if n1.value < n2.value:
-        t.step("mix.decide_no_trade", [n1, n2], f"{n1.value} parts are fewer than {n2.value}: trade one whole for parts", opts)
-        w1 = t.step("cnt.prev", [w1], f"one whole fewer: {w1.value} − 1")
-        one = t.step("frac.whole_as", [d], f"the whole traded is {d.value}/{d.value}")[0]     # LOG item 51; review 9 M-3
-        n1 = add_any(t, n1, one, "the parts", "one whole's parts")
-    else:
-        t.step("mix.decide_no_trade", [n1, n2], f"{n1.value} parts are enough to take {n2.value} away", opts)
-    if missing:      # a missing part: each count is what is added to make the total (LOG item 77)
-        return missing_part_fact(t, w1, w2, "the wholes", "the wholes known"), missing_part_fact(t, n1, n2, "the parts", "the parts known")
-    w = sub_any(t, w1, w2, "the wholes", "the wholes taken away")
-    n = sub_any(t, n1, n2, "the parts", "the parts taken away")
-    return w, n
-
-
-@taught
 def make_wholes(t, n, d):
     """n parts of size 1/d as wholes and parts: decide whether they make a whole, then divide."""
     opts = (["make a whole", "keep the fraction"], "the parts make at least one whole")
@@ -1348,28 +1220,6 @@ def missing_part_of(t, w, ks, what="the known parts", missing=False):
     if missing:
         return missing_part_fact(t, w, s, "the whole", "the known parts together")
     return sub_any(t, w, s, "the whole", "the known parts together")
-
-
-RANGE_METHODS = ["count one past the bound", "choose a number and check it"]
-RANGE_OPTS = (RANGE_METHODS, "either works: one past the bound is inside the range, and so is any number that checks against both bounds")
-
-
-def range_method(t, inputs):
-    m = t.pick("range", RANGE_METHODS, "any number in the range")
-    t.step("cnt.meth_next" if m == RANGE_METHODS[0] else "cnt.meth_choose", inputs, m, RANGE_OPTS, result=m)
-    return m
-
-
-def choose_checked(t, inputs, inside, outside, compare, unit=""):
-    """A number chosen and checked against the bounds (LOG item 41): compare(n) writes the comparisons
-    (with the lower bound first, if there is one, then the upper) and returns them, and the number is
-    kept. A first try outside the range is not a route: the route without it also succeeds, so it is
-    never irredundant (note 36; §7.16 rule 11; LOG item 85). `outside` is unused and kept for callers."""
-    opts = (["keep it", "try another"], "the number is above the lower bound and below the upper one")
-    n = t.step("cnt.choose", inputs, f"try {inside:,}{unit}", result=inside)
-    rels = compare(n)
-    t.step("cnt.decide_keep", rels, f"{inside:,} is inside the range: keep it", opts)
-    return n
 
 
 MIX_METHODS = ["wholes and parts separately", "turn each into parts"]
@@ -1432,49 +1282,3 @@ def insert_all(t, xs, compare, say):
     return placed
 
 
-@taught
-def line_up(t, xs):
-    """Lining up: write the numbers in one place-value chart, order them by how many places
-    they have, then, among those still tied, by the digits of each place from the highest. Returns the
-    numbers from least to greatest."""
-    cs = [chart(t, x, "a number") for x in xs]
-    cnt = [count_places(t, x, "a number") for x in xs]
-    opts = (["settled", "compare the next place"], "some numbers are still tied")
-    r = t.step("ord.by_places", cnt, "order them by how many places they have: fewer places, smaller number")
-    groups = {}
-    why = {x.ref: [r] for x in xs}      # the ordering steps that fix each number's spot (review 8 L-1)
-    for x, c, k in zip(xs, cs, r.value):
-        groups.setdefault(k, []).append((x, c))
-    if all(len(g) == 1 for g in groups.values()):
-        t.step("ord.decide_next_place", [r], "no two have the same number of places: that settles the order", opts)
-    else:
-        t.step("ord.decide_next_place", [r], "some have the same number of places: line them up and compare the highest place", opts)
-    out = []
-    for key in sorted(groups):
-        out += _order_group(t, groups[key], len(groups[key][0][1]) - 1, opts, why)
-    # which number comes next is read off the rankings (LOG item 81): its own key, apart from inserting
-    # a number among those placed; the last one left has no rival and is not a step (LOG item 26)
-    # its inputs: the number, those still left to take, and the rankings (review 22 M-2)
-    return [t.step("ord.next", [x, *out[i + 1:], *why[x.ref]], f"{x.value:,} comes {'first' if i == 0 else 'next'}") if i < len(out) - 1 else x
-            for i, x in enumerate(out)]
-
-
-def _order_group(t, group, k, opts, why):
-    if len(group) == 1 or k < 0:
-        return [x for x, _ in group]
-    r = t.step("ord.by_digit", [c[k] for _, c in group], f"order these by their {PLACE[k]} digits: " + ", ".join(str(c[k].value) for _, c in group))
-    for x, _ in group:
-        why[x.ref].append(r)
-    sub = {}
-    for (x, c), rk in zip(group, r.value):
-        sub.setdefault(rk, []).append((x, c))
-    if k == 0:
-        pass      # the ones are the last place: nothing is left to compare, so no choice (§7.15 item 13; review 22 L-7)
-    elif all(len(g) == 1 for g in sub.values()):
-        t.step("ord.decide_next_place", [r], f"the {PLACE[k]} digits are all different: that settles these", opts)
-    else:
-        t.step("ord.decide_next_place", [r], f"some {PLACE[k]} digits are the same: compare those numbers in the next place", opts)
-    out = []
-    for key in sorted(sub):
-        out += _order_group(t, sub[key], k - 1, opts, why)
-    return out

@@ -7767,46 +7767,6 @@
     "b"
    ]
   },
-  "missing_subtrahend(a, d)": {
-   "contains": [
-    "digit_value(g, n)",
-    "k_times_x(k, x)~47758e#1"
-   ],
-   "givens": {
-    "a": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    },
-    "d": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    }
-   },
-   "own_steps": [
-    "cnt.prev",
-    "pv.add_ten",
-    "sub.decide_lend_here",
-    "sub.decide_no_regroup"
-   ],
-   "produces": "missing_subtrahend",
-   "sampled": [
-    "4493d2206d5a0191e5c0c59711fba5307c3fc272dbe3bf0ef455a21d51823a8c"
-   ],
-   "takes": [
-    "a",
-    "d"
-   ]
-  },
   "mixed_order(order, xs)~bd713e": {
    "contains": [
     "frac_ascending_xs(xs)#1",
@@ -8219,45 +8179,6 @@
    ],
    "takes": [
     "models"
-   ]
-  },
-  "more_by(d, n)": {
-   "contains": [
-    "digit_value(g, n)",
-    "k_times_x(k, x)~47758e#1"
-   ],
-   "givens": {
-    "d": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    },
-    "n": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    }
-   },
-   "own_steps": [
-    "add.carry",
-    "add.decide_carry",
-    "add.fact"
-   ],
-   "produces": "more_by",
-   "sampled": [
-    "b7f30a836b6f065fb0d956458bdcaaa65bdd597c0787aadfae0583b8a1b068d4"
-   ],
-   "takes": [
-    "d",
-    "n"
    ]
   },
   "most_factors_upto(n)": {
@@ -12232,54 +12153,6 @@
     "P"
    ]
   },
-  "start_gain_loss(gain, loss, start)": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "product(a, b)#1"
-   ],
-   "givens": {
-    "gain": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    },
-    "loss": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "mixed"
-     ]
-    },
-    "start": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    }
-   },
-   "own_steps": [
-    "cnt.prev"
-   ],
-   "produces": "start_gain_loss",
-   "sampled": [
-    "df7ecdd5bf329d56d5faf89bf6639952882ef8c07e930c7aca3a187f22540fee"
-   ],
-   "takes": [
-    "gain",
-    "loss",
-    "start"
-   ]
-  },
   "subset_sum(k, sizes, t)~29a30e": {
    "contains": [
     "choose:expr_equal_test(left, right)~830812",
@@ -12929,46 +12802,6 @@
    "takes": [
     "limit",
     "xs"
-   ]
-  },
-  "sums_compare(xs, ys)#2": {
-   "contains": [
-    "amount_difference(x, y)~27bc7b#1",
-    "amount_difference(x, y)~6cebb9#1",
-    "amount_sum(xs)~eab550",
-    "choose:frac_xy_relation(x, y)",
-    "from_expanded(terms)",
-    "k_times_x(k, x)~5f116d"
-   ],
-   "givens": {
-    "xs": {
-     "sorts": [
-      "table"
-     ],
-     "written": [
-      "list of mixed"
-     ]
-    },
-    "ys": {
-     "sorts": [
-      "table"
-     ],
-     "written": [
-      "list of mixed"
-     ]
-    }
-   },
-   "own_steps": [
-    "frac.whole_as",
-    "pv.tenths_as_hundredths"
-   ],
-   "produces": "sums_compare",
-   "sampled": [
-    "fc8820fceaad7517835bbd9f31472e4a37cf2e30bf323ab74b9a4804d1da22e8"
-   ],
-   "takes": [
-    "xs",
-    "ys"
    ]
   },
   "symmetry_line_test(figure, line)": {

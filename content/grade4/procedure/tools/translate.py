@@ -69,10 +69,6 @@ CONVENTIONS = {
         "count-unit-field": {"language": f"a count of at most {DIGITS} digits and the unit word tenths or hundredths", "parse": "[n, unit]"},
         "pair-field": {"language": f"two whole numbers of at most {DIGITS} digits", "parse": "[a, b]"},
         "equation-field": {"language": "numbers, one letter and the signs + − × ÷ =", "parse": "equation string"},
-        # the relation vocabulary: the signs of the operations a relation's unknown is found by (productions.py
-        # INVERSE), every one on every relation-field, whichever the skill's own problems use
-        "relation-field": {"language": "one relation word of the relation vocabulary and its quantities in role boxes", "parse": "the role list",
-                           "signs": list(P.INVERSE.values())},
         "answer-field": {"language": f"one box per part of the answer, each holding a number of at most {DIGITS} digits, a fraction, a decimal, a word of the item's vocabulary or an equation", "parse": "the list of parts"},
         "word-field": {"language": "one word or phrase of the type's vocabulary", "parse": "string"},
     },
@@ -130,15 +126,11 @@ CONVENTIONS = {
 # ---------------------------------------------------------------- vocabularies of option types
 SIGNS = ["<", "=", ">"]
 YESNO = [True, False]
-FIGURE_NAMES = ["point", "line", "line segment", "ray", "angle"]          # the named figures
 VOCAB = {
     **{r: SIGNS for r in ("cmp.digits", "cmp.whole", "frac.cmp_like", "frac.via_benchmark", "frac.via_gap",
-                          "frac.via_numerators", "unit.compare")},
-    **{r: YESNO for r in P.PRODUCTIONS if r.startswith(("test.", "logic.")) or r in ("fac.is_prime", "ang.is_straight")},
+                          "frac.via_numerators")},
+    **{r: YESNO for r in P.PRODUCTIONS if r.startswith("test.") or r == "fac.is_prime"},
     "geo.is_square": ["square", "not a square"],
-    "geo.name_figure": FIGURE_NAMES,
-    "unit.area": ["the length unit", "the square of the length unit"],
-    "unit.perimeter": ["the length unit", "the square of the length unit"],
 }
 
 # Steps whose assessed act is writing a form (§7.18 rule 8, resolution §3 (c)–(d)): a menu of
@@ -217,7 +209,7 @@ def contexts_of(problems):
             walked.append(steps)
         for ti, t in enumerate(q.get("traces") or []):
             steps = walked[ti]
-            results, placed, row, taken, written = {}, [], 0, 0, []
+            results, placed, row = {}, [], 0
             # the chart (note 79 §2): a trace that writes numbers into it and reads its answer off it
             chart = any(s["rule"] == "pv.split" for s, _ in steps) and any(s["rule"] == "pv.compose" for s, _ in steps)
             keys = CH.place_of([[s for s, _ in steps]])[0] if chart else {}
@@ -228,7 +220,7 @@ def contexts_of(problems):
             flat_ints(g, shown)
             for s, _ in steps:
                 ins = [resolve(r, g, results) for r in s["inputs"]]
-                ctx = {"problem": q["id"], "trace": ti, "id": s["id"], "givens": g, "inputs": ins, "placed": list(placed), "row": row, "taken": taken, "written": list(written), "shown": set(shown),
+                ctx = {"problem": q["id"], "trace": ti, "id": s["id"], "givens": g, "inputs": ins, "placed": list(placed), "row": row, "shown": set(shown),
                        "family": q.get("family"), "chart": chart, "key": keys.get(s["id"])}
                 occ[s["rule"]].append((s, ctx))
                 results[s["id"]] = s["result"]
@@ -237,9 +229,6 @@ def contexts_of(problems):
                     placed.append(s["result"])
                 if s["rule"] == "ord.place":
                     row += 1
-                if s["rule"] == "ord.next":
-                    taken += 1
-                    written.append(s["result"])
     return occ
 
 
@@ -314,13 +303,6 @@ def _candidates(rule, occ):
         # last word means no split); no other response is in the field's vocabulary (review 23 L-1)
         out.append(("drag", "word-field", [(words(c), 1) for _, c in occ]))
         return out
-    if rule == "ord.next":                 # drag the number that comes next from those not yet written
-        def n_items(c):
-            g = c["givens"]
-            return len([k for k, v in g.items() if _ints(v)]) if any(_ints(v) for v in g.values()) else len(g.get("in", []))
-        out.append(("drag", "card-drop", [(n_items(c) - c["taken"], 1) for _, c in occ]))
-        out.append(("drag", "number-field", const(10 ** DIGITS)))
-        return out
     if rule == "ord.place":                # drop the item in a gap of the row built so far
         # the row is among the step's inputs (P._place_gap): a row of L has L + 1 gaps
         out.append(("drag", "gap-drop", [(P._place_gap(c["inputs"])[1] + 1, 1) for _, c in occ]))
@@ -351,18 +333,9 @@ def _candidates(rule, occ):
         out.append(("drag", "count-unit-field", const(2 * 10 ** DIGITS)))
         out.append(("drag", "number-board", None, "the response has two parts, a count and a unit; one drop gives one"))
         return out
-    if rule in ("fac.one", "fac.recall_pair"):
+    if rule == "fac.one":
         out.append(("drag", "pair-field", const(10 ** (2 * DIGITS))))
         out.append(("drag", "number-board", None, "the response is a pair; one drop gives one value"))
-        return out
-    if rule in RELS:
-        out.append(("drag", "relation-field", const(len(RELS) * 10 ** DIGITS)))
-        out.append(("drag", "slot-fill", None, "the quantities must be put in roles and the relation named; one drag places one value"))
-        return out
-    if rule in ("ord.by_digit", "ord.by_places"):
-        k = [len(s["result"]) for s, _ in occ]
-        out.append(("drag", "number-field", [(10 ** n, 1) for n in k]))      # a rank digit per item
-        out.append(("drag", "gap-drop", None, "each item is ranked; one drop ranks one item"))
         return out
     raise SystemExit(f"translate: no template class for {rule} (results {res[:3]})")
 
@@ -389,14 +362,6 @@ def response_values(rule, tpl, c):
     None where the template's responses are not whole numbers drawn from the context."""
     if tpl == "card-drop" and rule in ("card.largest_left", "card.smallest_left"):
         return {x for x in c["inputs"] if _ints(x)}
-    if tpl == "card-drop" and rule == "ord.next":
-        g = c["givens"]
-        items = [v for v in g.values() if _ints(v)] if any(_ints(v) for v in g.values()) else list(g.get("in", []))
-        left = list(items)
-        for w in c["written"]:
-            if w in left:
-                left.remove(w)
-        return {x for x in left if _ints(x)}
     if tpl in ("slot-fill", "take") and rule == "copy":
         return {x for x in c["shown"] if _ints(x)}
     if tpl == "gap-drop" and rule == "ord.place":
@@ -404,9 +369,6 @@ def response_values(rule, tpl, c):
     if tpl == "place-drop" and rule == "pv.place_of":
         return set(range(len(c["inputs"][0])))
     return None
-
-
-RELS = sorted(r for r in P.PRODUCTIONS if r.startswith("rel.")) + ["geo.rect_sides"] + sorted(set(P.QTY_RELATION.values()))
 
 
 def field_m(tpl, s):

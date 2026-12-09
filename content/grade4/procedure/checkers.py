@@ -4,15 +4,12 @@ written from a sampled problem crosses to it (note 147 C5; procedure/tasks.md §
 `signature` adds these to the step library's CHECKERS when it loads the subject on the skill side.
 """
 import itertools
-from productions import _lengths_match, _best_axes, _mirror_pairs, _same_length_pairs, _outline_sides, _sym_lines, _sym_about, _merge, _attrs_ok, _shape_attr, _kind_of_shape, _pairs_seen, _attr, _possible, _rel_seen, _kind, _kind_exact, _deg, _corner, _named_angle, _is_angle, _F, _int, _rel, _isqrt, _dec_w, _dec_read, _read999, _periods, _words999, _leftover_kind, _figure_name, sum_forms, prod_forms
+from productions import _lengths_match, _best_axes, _mirror_pairs, _same_length_pairs, _outline_sides, _sym_lines, _sym_about, _merge, _attrs_ok, _shape_attr, _kind_of_shape, _pairs_seen, _attr, _possible, _rel_seen, _kind, _kind_exact, _deg, _corner, _named_angle, _is_angle, _F, _int, _rel, _dec_read, _read999, _periods, _words999
 
 
 def _round(n, u):
     return (n + u // 2) // u * u
 
-def _dec_h(s):
-    n, u = _dec_read(s)
-    return n * (100 // u)
 
 def _words(n):
     """n's name as its words, one tile each (catalog.draw)."""
@@ -24,13 +21,6 @@ def _from_words(w):
     th, rest = _periods(w)
     return (_read999(th) * 1000 if th else 0) + (_read999(rest) if rest else 0)
 
-def _mixed(n, d):
-    """n/d as a mixed number with the same parts (no step of the method changes the size of the parts); a fraction below 1
-    stays a fraction, and whole parts with nothing over are a whole number (review 3 M4). The fraction of a
-    mixed number is its own value [n, d], named by `frac.of_parts` (review 12 M-1)."""
-    if n >= d and n % d == 0:
-        return n // d
-    return [n // d, [n % d, d]] if n >= d else [n, d]
 
 def _factors(n):
     return [k for k in range(1, n + 1) if n % k == 0]
@@ -41,151 +31,16 @@ def _expanded(n):
     ts = [int(c) * 10 ** i for i, c in reversed(list(enumerate(reversed(str(n))))) if c != "0"]
     return ts[0] if len(ts) == 1 else ts
 
-def _ratio(g):
-    return 10 ** (str(g["b"])[::-1].index(str(g["digit"])) - str(g["a"])[::-1].index(str(g["digit"])))
-
-def _mx(w, n, d):
-    return _F(w * d + n, d)
-
-def _leftover(story, total, size):
-    kind = next(k for k in map(_leftover_kind, story) if k)
-    return total // size + (1 if kind == "must_fit" and total % size else 0)
-
-def _cards_ok(g, r):
-    if not _int(r) or sorted(str(r)) != sorted("".join(map(str, g["cards"]))) or _round(r, g["unit"]) != g["target"]:
-        return False
-    if g["want"] == "any":
-        return True
-    ok = [int("".join(map(str, q))) for q in itertools.permutations(g["cards"]) if q[0] != 0 and _round(int("".join(map(str, q))), g["unit"]) == g["target"]]
-    return r == (max(ok) if g["want"] == "greatest" else min(ok))
 
 CHECKERS = {
     "sum": lambda g, p, r: r == g["a"] + g["b"],
     "difference": lambda g, p, r: r == g["a"] - g["b"],
     "missing_addend": lambda g, p, r: r == g["s"] - g["a"],
     "product": lambda g, p, r: r == g["a"] * g["b"],
-    "partial_product": lambda g, p, r: r == g["x"] * g["y"],
-    "product_test": lambda g, p, r: r == (g["a"] * g["b"] == g["c"]),
     "quotient_remainder": lambda g, p, r: r == [g["a"] // g["b"], g["a"] % g["b"]],
-    "quotient": lambda g, p, r: r == g["a"] // g["b"] and g["a"] % g["b"] == 0,
-    "remainder_in_context": lambda g, p, r: r == _leftover(g["story"], g["a"], g["b"]),
-    "rounded": lambda g, p, r: r == _round(g["n"], g["unit"]),
-    "round_test": lambda g, p, r: r == (_round(g["n"], g["unit"]) == g["target"]),
     "expanded": lambda g, p, r: r == _expanded(g["n"]),
-    "relation_test": lambda g, p, r: r == (_rel(g["a"], g["b"]) == g["op"]),
-    "ascending": lambda g, p, r: r == sorted([g["a"], g["b"], g["c"], g["d"]]),
-    "forms_compare": lambda g, p, r: r == [_expanded(g["a"]), _expanded(g["b"]), _rel(g["a"], g["b"])],
-    "digit_ratio": lambda g, p, r: r == _ratio(g),
-    "digit_ratio_test": lambda g, p, r: r == (_ratio(g) == g["ratio"]),
-    "regroup_units": lambda g, p, r: r == g["count"] * g["from_unit"] // g["to_unit"],
-    "from_units": lambda g, p, r: r == g["c1"] * g["u1"] + g["c2"] * g["u2"],
     "factors": lambda g, p, r: r == _factors(g["n"]),
-    "factor_test": lambda g, p, r: r == (g["n"] % g["k"] == 0),
-    "multiple_factor_test": lambda g, p, r: r == ((g["m"] % g["of"] == 0) and ((g["b"] % g["m"] == 0) == g["factor"])),
-    "prime_test": lambda g, p, r: r == (len(_factors(g["n"])) == 2),
-    "equiv_numerator": lambda g, p, r: r == [g["a_n"] * g["D"] // g["a_d"], g["D"]],
-    "equiv_denominator": lambda g, p, r: r == [g["c_n"], g["a_d"] * g["c_n"] // g["a_n"]],
-    "equiv_test": lambda g, p, r: r == (_F(g["a_n"], g["a_d"]) == _F(g["c_n"], g["c_d"])),
-    "frac_relation": lambda g, p, r: r == _rel(_F(g["a_n"], g["a_d"]), _F(g["c_n"], g["c_d"])),
-    "frac_relation_test": lambda g, p, r: r == (_rel(_F(g["a_n"], g["a_d"]), _F(g["c_n"], g["c_d"])) == g["op"]),
-    "between_test": lambda g, p, r: r == (_mx(*g["lo"]) < _mx(*g["mid"]) < _mx(*g["hi"])),
-    "like_sum": lambda g, p, r: r == [sum(g["nums"]), g["d"]],
-    "like_difference": lambda g, p, r: r == [g["a_n"] - g["c_n"], g["d"]],
-    "from_whole": lambda g, p, r: r == [g["d"] - sum(g["nums"]), g["d"]],
-    "sum_test": lambda g, p, r: r == (sum(g["nums"]) == g["t_n"]),
-    "mixed_sum": lambda g, p, r: r == _mixed(g["w1"] * g["d"] + g["n1"] + g["w2"] * g["d"] + g["n2"], g["d"]),
-    "mixed_difference": lambda g, p, r: r == _mixed(g["w1"] * g["d"] + g["n1"] - g["w2"] * g["d"] - g["n2"], g["d"]),
-    "mixed_add_sub": lambda g, p, r: r == _mixed(g["w1"] * g["d"] + g["n1"] + g["w2"] * g["d"] + g["n2"] - g["w3"] * g["d"] - g["n3"], g["d"]),
-    "mixed_missing": lambda g, p, r: r == _mixed(g["w2"] * g["d"] + g["n2"] - g["w1"] * g["d"] - g["n1"], g["d"]),
-    "mixed_from_model": lambda g, p, r: r == [sum(1 for s in g["shapes"] if s["shaded"] == s["parts"]), [g["shapes"][-1]["shaded"], g["shapes"][-1]["parts"]]],
-    "whole_times": lambda g, p, r: r == [g["k"] * g["a_n"], g["a_d"]],
-    "whole_times_mixed": lambda g, p, r: r == _mixed(g["k"] * g["a_n"], g["a_d"]),
-    "whole_times_test": lambda g, p, r: r == (g["k"] * _F(g["a_n"], g["a_d"]) == g["m"] * _F(g["c_n"], g["c_d"])),
-    "model_product": lambda g, p, r: r == [len(g["shapes"]), [g["shapes"][0]["shaded"], g["shapes"][0]["parts"]]],
-    "sum_times": lambda g, p, r: r == _mixed(g["days"] * sum(g["nums"]), g["d"]),
-    "th_sum": lambda g, p, r: r == 10 * g["a"] + g["b"],
-    "th_missing_tenths": lambda g, p, r: r == (g["t"] - g["b"]) // 10,
-    "decimal": lambda g, p, r: r == _dec_w(g["n"], g["d"]),
-    "decimal_test": lambda g, p, r: r == (_F(_dec_h(g["x"]), 100) == _F(g["n"], g["d"])),
-    "dec_relation": lambda g, p, r: r == _rel(_dec_h(g["x"]), _dec_h(g["y"])),
-    "dec_relation_test": lambda g, p, r: r == (_rel(_dec_h(g["x"]), _dec_h(g["y"])) == g["op"]),
-    "tick": lambda g, p, r: r == (_dec_h(g["x"]) - _dec_h(g["start"])) * g["line"]["intervals"] // (_dec_h(g["end"]) - _dec_h(g["start"])),
-    "converted": lambda g, p, r: r == g["q"] * {("L", "mL"): 1000, ("kg", "g"): 1000, ("km", "m"): 1000, ("m", "cm"): 100, ("cm", "mm"): 10, ("h", "min"): 60, ("min", "s"): 60, ("yd", "ft"): 3}[(g["from"], g["to"])] + g.get("extra", 0),
-    "units_ascending": lambda g, p, r: r == sorted(g["units"], key=lambda u: {"mm": 1, "cm": 10, "m": 1000, "km": 1_000_000}[u]),
-    "area": lambda g, p, r: r == g["l"] * g["w"],
-    "perimeter": lambda g, p, r: r == 2 * (g["l"] + g["w"]),
-    "side_from_area": lambda g, p, r: r == g["A"] // g["l"],
-    "square_side": lambda g, p, r: r == g["P"] // 4,
-    "area_perimeter": lambda g, p, r: r == [g["l"] * g["w"], 2 * (g["l"] + g["w"])],
-    "larger_perimeter": lambda g, p, r: r == [2 * (g["A1"] // g["s1"] + g["s1"]), 4 * _isqrt(g["A2"]),
-                                              _rel(2 * (g["A1"] // g["s1"] + g["s1"]), 4 * _isqrt(g["A2"]))],
-    "model_difference": lambda g, p, r: r == [g["models"][0]["shaded"] - g["models"][1]["shaded"], g["models"][0]["parts"]],
-    "model_parts_for": lambda g, p, r: r == g["a_n"] * g["model"]["parts"] // g["a_d"],
-    "equiv_test_model": lambda g, p, r: r == (_F(g["a_n"], g["a_d"]) == _F(g["model"]["shaded"], g["model"]["parts"])),
-    "angle_missing": lambda g, p, r: r == g["whole"] - sum(g["known"]),
-    "angle_sum": lambda g, p, r: r == sum(g["parts"]),
-    "angle_measure": lambda g, p, r: r == (g["ray"]["inner"] if g["base"] == "right" else g["ray"]["outer"]),
-    "circle_fraction": lambda g, p, r: r == [g["deg"], 360],
-    "turn_degrees": lambda g, p, r: r == 360 * g["n"] // g["d"],
-    "count_degrees": lambda g, p, r: r == g["n"],
-    "straight_test": lambda g, p, r: r == (abs(g["figure"]["rays"][0] - g["figure"]["rays"][1]) == 180),
-    "figure_name": lambda g, p, r: r == _figure_name(g["figure"]),
-    "from_words": lambda g, p, r: r == _from_words(g["words"]) and _words(r) == g["words"],
-    "words_relation_test": lambda g, p, r: r == (_rel(_from_words(g["words"]), g["b"]) == g["op"]),
-    "expanded_words_test": lambda g, p, r: r == (sum(c * u for c, u in zip(g["coefs"], g["units"])) == _from_words(g["words"])),
-    "other_rectangle": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[0] * r[1] == g["A"] and sorted(r) != sorted([g["l"], g["A"] // g["l"]]),
-    "dec_between": lambda g, p, r: _dec_h(g["x"]) < _dec_h(r) < _dec_h(g["y"]),
-    "dec_less": lambda g, p, r: 0 < _dec_h(r) < _dec_h(g["x"]),
-    "dec_closest": lambda g, p, r: r in g["cands"] and all(abs(_dec_h(r) - _dec_h(g["x"])) <= abs(_dec_h(c) - _dec_h(g["x"])) for c in g["cands"]),
-    "estimate_total": lambda g, p, r: r == sum(_round(n, g["unit"]) for n in g["nums"]),
-    "closest_left": lambda g, p, r: r in g["cands"] and all(abs(r - (g["goal"] - g["done1"] - g["done2"])) <= abs(c - (g["goal"] - g["done1"] - g["done2"]))
-                                                           for c in g["cands"] if c != r),     # a tie passes either
-    "scale_read": lambda g, p, r: r == g["label"] // g["scale"]["intervals"] * g["scale"]["level"],
-    "between_units": lambda g, p, r: g["low"] < r < g["q"] * 1000,
-    "rounds_to_with_cards": lambda g, p, r: _cards_ok(g, r),
-    "plot_tick": lambda g, p, r: r == g["n"] * g["line"]["intervals"] // g["d"] and (g["n"] * g["line"]["intervals"]) % g["d"] == 0,
-    "mixed_sum_test": lambda g, p, r: r == (g["wholes"] * g["d"] + sum(g["nums"]) == g["t_w"] * g["d"] + g["t_n"]),
-    "more_than_one": lambda g, p, r: r == (g["k"] * g["a_n"] > g["a_d"]),
-    "multiple_with_factor": lambda g, p, r: r == (g["m"] % g["of"] == 0 and g["m"] % g["k"] == 0),
-    "model_sum": lambda g, p, r: r == [sum(s["shaded"] for s in g["shapes"]), g["shapes"][0]["parts"]],
-    "place_quotient_test": lambda g, p, r: r == (g["a"] // g["b"] == g["c"]),
-    "chain_mul_div": lambda g, p, r: r == g["a"] * g["b"] // g["c"] and g["a"] * g["b"] % g["c"] == 0,
-    "chain_mul_add": lambda g, p, r: r == g["n"] * g["p1"] + g["n"] * g["p2"],
-    "chain_mul_group": lambda g, p, r: r == _leftover(g["story"], g["rows"] * g["per_row"], g["size"]),
-    "chain_sub_div": lambda g, p, r: r == _leftover(g["story"], g["total"] - g["used"], g["size"]),
-    "angle_equation_straight": lambda g, p, r: r in sum_forms(180, g['known'][0], g['letter']),
-    "angle_equation": lambda g, p, r: r in sum_forms(g['whole'], g['known'][0], g['letter']),
-    "angle_equation_solve": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["whole"] - g["known"][0] and r[0] in sum_forms(g['whole'], g['known'][0], g['letter']),
-    "equations_mul_div": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[0] in prod_forms(g['a'] * g['b'], g['a'], g['b'])
-        and r[1] in prod_forms(g['a'] * g['b'], g['c'], g['letter']),
-    "frac_relation_model": lambda g, p, r: r == _rel(_F(g["models"][0]["shaded"], g["models"][0]["parts"]), _F(g["models"][1]["shaded"], g["models"][1]["parts"])),
-    "fracs_from_models": lambda g, p, r: r == [[g["models"][0]["shaded"], g["models"][0]["parts"]], [g["models"][1]["shaded"], g["models"][1]["parts"]]],
-    "frac_relation_model_write": lambda g, p, r: r == [g["models"][0]["shaded"], g["models"][0]["parts"], g["models"][1]["shaded"], g["models"][1]["parts"],
-                                                       _rel(_F(g["models"][0]["shaded"], g["models"][0]["parts"]), _F(g["models"][1]["shaded"], g["models"][1]["parts"]))],
-    "dec_less_model": lambda g, p, r: 0 < _dec_h(r) < g["model"]["shaded"] * (100 // g["model"]["parts"]),
-    "perimeter_units": lambda g, p, r: r == [2 * (g["l"] + g["w"]), g["unit"]],
-    "area_units": lambda g, p, r: r == [g["l"] * g["w"], {"square": g["unit"]}],
-    "frac_add_equation": lambda g, p, r: r in sum_forms(f"{sum(g['nums'])}/{g['d']}", f"{g['nums'][0]}/{g['d']}", f"{g['nums'][1]}/{g['d']}"),
-    "to_whole": lambda g, p, r: r == [g["d"] - g["n"], g["d"]],
-    "th_expr": lambda g, p, r: r == [10 * g["a"], g["b"]],
-    "th_expr_model": lambda g, p, r: r == [10 * g["models"][0]["shaded"], g["models"][1]["shaded"]],
-    "model_product_test": lambda g, p, r: r == (len(g["shapes"]) == g["k"] and all(s == {"parts": g["a_d"], "shaded": g["a_n"]} for s in g["shapes"])),
-    "circle_degrees": lambda g, p, r: r == 360,
-    "relation": lambda g, p, r: r == _rel(g["a"], g["b"]),
-    "chain_times_join_group": lambda g, p, r: r == _leftover(g["story"], g["a"] + g["k"] * g["a"], g["size"]),
-    "chain_add_div": lambda g, p, r: r == _leftover(g["story"], g["a"] + g["b"], g["size"]),
-    "chain_add_sub": lambda g, p, r: r == sum(g["nums"]) - g["used"],
-    "improper": lambda g, p, r: r == [g["w"] * g["d"] + g["n"], g["d"]],
-    "to_mixed": lambda g, p, r: r == _mixed(g["n"], g["d"]),
-    "hours_minutes": lambda g, p, r: r == g["w"] * 60 + 60 // g["d"] * g["n"],
-    "lengths_ascending": lambda g, p, r: r == sorted(q * {"in": 1, "ft": 12, "yd": 36}[u] for q, u in zip(g["qs"], g["units"])),
-    "dec_ascending": lambda g, p, r: r == sorted(g["xs"], key=_dec_h),
-    "frac_ascending": lambda g, p, r: r == sorted([g["f1"], g["f2"], g["f3"]], key=lambda f: _F(f[0], f[1])),
     "from_expanded": lambda g, p, r: r == sum(g["terms"]),
-    "missing_whole_times": lambda g, p, r: r == g["m"] * g["c_n"] // g["a_n"] and (g["m"] * g["c_n"]) % g["a_n"] == 0,
-    "equation_total": lambda g, p, r: r in prod_forms(g['letter'], g['k'], g['each']),
-    "whole_minus_times": lambda g, p, r: r == _mixed(g["whole"] * g["a_d"] - g["k"] * g["a_n"], g["a_d"]),
-    "equation_and_answer": lambda g, p, r: isinstance(r, list) and len(r) == 2 and r[1] == g["total"] // g["each"] and r[0] in prod_forms(g['total'], g['each'], g['letter']),
 }
 
 
@@ -847,10 +702,6 @@ def _meets(g, r):
     n, d = fs[0]
     a, b = g["numerator_pair"]
     return _amt([n, d]) == _amt(g["equal_to"]) and n > g["numerator_above"] and n % g["numerator_factor"] == 0 and n == a * b
-
-
-def _dec_eq(a, b):
-    return _dv(a) == _dv(b)
 
 
 def _num_val(v):

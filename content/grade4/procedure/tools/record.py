@@ -70,11 +70,6 @@ def _right(rule, s, ins, v):
     return _js(v) == _js(s["result"])
 
 
-# The unit pair: a measure's unit is the length unit or its square. VOCAB names the two options by role
-# (they set m = 2 and the option set's carrier); an item lists them as this context's words, each the
-# result of one of the pair's productions on the step's inputs, so the right one is listed exactly
-# (§7.18 rules 8, 9; decision "A unit step's options are its context's two unit words").
-UNIT_PAIR = ("unit.perimeter", "unit.area")
 
 
 def listed(rule, tpl, s, c, offer=None):
@@ -84,8 +79,6 @@ def listed(rule, tpl, s, c, offer=None):
     ins = c["inputs"]
     if s.get("options"):
         return [_js(o) for o in s["options"]]
-    if rule in UNIT_PAIR:                  # the two unit words of this context, as the productions name them
-        return [_js(P.PRODUCTIONS[r]["run"](ins)) for r in UNIT_PAIR]
     if rule in VOCAB:
         return [_js(w) for w in VOCAB[rule]]
     pool = []
