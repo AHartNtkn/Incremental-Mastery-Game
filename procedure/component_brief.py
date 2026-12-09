@@ -4,6 +4,7 @@
     python3 procedure/component_brief.py <subject> brief <skill id>          # the maker's brief, as markdown
     python3 procedure/component_brief.py <subject> judge <rule> <inputs> <result>   # right / wrong / out
     python3 procedure/component_brief.py <subject> sorts <value>             # the sorts a value is in
+    python3 procedure/component_brief.py <subject> base <rule> <inputs> <result>    # the base entry a step on these values is, or own
     python3 procedure/component_brief.py <subject> todo                      # skills with no component yet, contained ones first
 
 The brief is written by code from what may cross to the making side (tasks.md, "What crosses between
@@ -98,9 +99,12 @@ def brief(subject, sid):
             out += [f"### `{c}`" + ("" if c in have else " (no component yet: report this, don't build it)"), "",
                     definition(c, defs[c], names, P), ""]
     out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"])
-            + ", and every step the taught method's worked steps tag with `base`. In a base step the player chooses the "
+            + ". Whether any other step is the player's or the base's depends on its values (P, \"Where the graph starts\"): "
+            "the same rule can be base on small values and the player's on larger ones. In a base step the player chooses the "
             "pieces it works on, and the component works out its result by the base rule. No place, line or set of options "
-            "is offered for that result (note 169 §2).", "",
+            "is offered for that result (note 169 §2). In an own step on values that are not base, the player supplies the result. "
+            f"Ask which a step is with `python3 procedure/component_brief.py {subject} base <rule> '<inputs json>' '<result json>'`, "
+            "and make your component decide it the same way; its test checks that on values of both kinds.", "",
             "## What you hand back", "",
             f"- `interfaces/src/library/{subject}/{module_name(sid)}.tsx`: a `ComponentDef` (framework.ts) with `skill: {json.dumps(sid)}`.",
             f"- Its entry in `interfaces/src/library/index.ts` under `{subject}`.",
@@ -130,6 +134,14 @@ def brief(subject, sid):
         out += ["## The file there now", "", f"`{path.relative_to(ROOT)}` was built for an earlier definition of this skill. "
                 "Build the component again to the definition above; keep only what still meets it.", ""]
     return "\n".join(out)
+
+
+def base_verdict(subject, rule, inputs, result):
+    """Whether one step on these values is in the subject's base (P, "Where the graph starts"): the base entry it
+    is, or "own". Only the verdict crosses; the entries' bounds stay with the skill side."""
+    sys.path.insert(0, str(ROOT / "content" / subject / "procedure" / "tools"))
+    import base_map
+    return base_map.step_base({"rule": rule, "result": result}, inputs) or "own"
 
 
 def case_order(defs):
@@ -165,6 +177,8 @@ def main(argv):
     elif cmd == "judge" and len(rest) == 3:
         _, _, P = load(subject)
         print(construct.judge(P, rest[0], json.loads(rest[1]), json.loads(rest[2])))
+    elif cmd == "base" and len(rest) == 3:
+        print(base_verdict(subject, rest[0], json.loads(rest[1]), json.loads(rest[2])))
     elif cmd == "sorts" and len(rest) == 1:
         _, _, P = load(subject)
         print(json.dumps(construct.sorts_of(P, json.loads(rest[0]))))

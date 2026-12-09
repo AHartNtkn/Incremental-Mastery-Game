@@ -277,15 +277,18 @@
      ]
     ],
     "g": [
-     0.008000000000000002,
-     0.2
+     0.2,
+     1
     ],
     "sheet": true
    }
   }
  },
  "findings": [
-  "product(a, b)#1: a player without the skill passes a posing 0.500 of the time, above 0.1",
+  "product(a, b)#1: on problem 1 {\"a\":600,\"b\":50} the step pv.term is base on its values, yet the component offers the player a choice of its result (note 169 §2)",
+  "product(a, b)#1: on problem 2 {\"a\":5,\"b\":80} the step pv.term is base on its values, yet the component offers the player a choice of its result (note 169 §2)",
+  "product(a, b)#1: problem 2 {\"a\":5,\"b\":80} has no step of the player's: every step is base on its values",
+  "product(a, b)#1: a player without the skill passes a posing 1.00 of the time, above 0.1",
   "amount_a_minus_b(a, b): no problems",
   "amount_difference(x, y)~27bc7b#1: no problems",
   "amount_difference(x, y)~27bc7b#2: no problems",
@@ -547,7 +550,7 @@
  "report": {
   "product(a, b)#1": {
    "problems": 2,
-   "guess": 0.5,
+   "guess": 1,
    "met": false
   }
  }

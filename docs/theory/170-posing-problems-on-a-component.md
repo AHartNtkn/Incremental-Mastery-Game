@@ -18,10 +18,13 @@ nothing written by hand.
 - **(C2)** A component is a start state on the givens, a set of drops from each state (`moves`), each adding
   records, and a result read off the end state (note 169 §3). A drop into a contained skill's component may need
   the call that starts it first (note 169, "A contained skill is called, not copied").
-- **(C3)** One step is one drag (note 169). An own step is the player's part: the player supplies the result, and a
-  component that works one out itself fails note 163 test 2. A base step is carried out by the component on the
-  pieces the player picks; a component may carry one out without any drop at all.
-- **(C4)** A skill passes a posing when every own step is right, judged by its rule on the values the player gave
+- **(C3)** One step is one drag (note 169). Whether a step is the player's or the base's is decided step by step
+  from its values (P, "Where the graph starts"), and the worked solution tags each base step with its base entry:
+  the same rule can be base on small values and the player's on larger ones. A player's step is one where the
+  player supplies the result, and a component that works one out itself fails note 163 test 2. A base step is
+  carried out by the component on the pieces the player picks, with no result offered to choose; a component may
+  carry one out without any drop at all.
+- **(C4)** A skill passes a posing when every player's step is right, judged by its rule on the values the player gave
   it, and the end state's answer is the checker's (P, "It must take the skill to pass").
 - **(C5)** The skill-free bound is engine/skillfree.ts's `posingRate` over a `Draw`: per problem an answer class
   and a random-play rate g, per class the answers it accepts, and whether an answer sheet is a strategy (note 136).
@@ -39,18 +42,19 @@ one, cannot be done on its component as the solution does it, and is listed, not
 component's drops replaces any hand-written script, so a change to the component or to the problems changes the
 script with it.
 
-**Random play's rate is the product over own steps of one over the step's options.** At an own step the player
+**Random play's rate is the product over player's steps of one over the step's options.** At a player's step the player
 without the skill picks the inputs and supplies a result. Under C4 the step is judged by its rule on the inputs
 the player picked, so only the result can be wrong. The step's options are the distinct results among the drops
-from that state that apply the same rule to the same values. Every own step must be right, and random play picks
-each uniformly, so a problem passes at random with probability g = Π 1/options over its own steps (C5's g). An
-own step with one option is one the component works out itself (C3), and is listed as a note 163 test 2 failure.
-Base steps contribute nothing: the component carries them out, so they cannot be wrong.
+from that state that apply the same rule to the same values. Every player's step must be right, and random play picks
+each uniformly, so a problem passes at random with probability g = Π 1/options over its player's steps (C5's g). A
+player's step with one option is one the component works out itself (C3), and is listed as a note 163 test 2
+failure. Base steps contribute nothing: the component carries them out, so they cannot be wrong; a base step with
+more than one option is one the component wrongly leaves to the player, and is listed.
 
-**The answer classes are the own steps' results.** Two problems a single remembered answer passes alike are
-those whose own steps have the same results, since those are all the player supplies (C4). So a problem's class
-is the list of its own steps' results, and each class accepts itself. An answer sheet is always a strategy
-(C5): everything a player supplies is an own step's result, so a remembered list of them passes every problem of
+**The answer classes are the player's steps' results.** Two problems a single remembered answer passes alike are
+those whose player's steps have the same results, since those are all the player supplies (C4). So a problem's class
+is the list of its player's steps' results, and each class accepts itself. An answer sheet is always a strategy
+(C5): everything a player supplies is a player's step's result, so a remembered list of them passes every problem of
 its class, and a skill whose problems all fall in one class is passed by it every time. With the problems' own prerequisites
 (`needs`) the `Draw` is complete and `posingRate` gives the bound, at the lesson and over every posable problem;
 a skill above MAX_GUESS is listed.

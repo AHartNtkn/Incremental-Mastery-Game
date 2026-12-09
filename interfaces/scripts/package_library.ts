@@ -18,7 +18,11 @@
 // The script has one entry per worked step, in order: the drops it takes (none for a base step the component
 // carries out without one), and a last entry for the drop that states the answer where the steps don't.
 //
-// Random play on a problem (engine/skillfree.ts `g`): at each of the skill's own steps, the drops that apply
+// Whether a step is the player's or the base's is decided step by step, from its values (P, "Where the graph
+// starts"): a worked step tagged `base` is carried out by the component, so it may take no drop and no drop may
+// offer another result; an untagged step of the skill's own rules is the player's.
+//
+// Random play on a problem (engine/skillfree.ts `g`): at each of the player's own steps, the drops that apply
 // that rule to those same values are the step's options, and a player without the skill picks one of them;
 // g is the product of 1/options. An own step with one option is one the component works out itself, which
 // note 163 test 2 rules out, and is listed. The answer classes are the problems' results on the skill's own
@@ -63,16 +67,16 @@ function added(before: ComponentState, after: ComponentState) {
 }
 const sameAct = (r: { rule: string; inputs: unknown[] }, rule: string, inputs: unknown[]) => r.rule === rule && canon(r.inputs) === canon(inputs);
 
-type Replay = { ok: true; script: number[][]; g: number; ownResults: unknown[]; one: string[] } | { ok: false; why: string };
+type Replay = { ok: true; script: number[][]; g: number; ownResults: unknown[]; one: string[]; chosen: string[] } | { ok: false; why: string };
 
 /** Replay a worked solution on a component: per step, the drops taken (a call first where needed, then the step). */
-function replay(def: AnyDef, givens: Record<string, unknown>, tr: Trace, own: Set<string>, base: Set<string>): Replay {
+function replay(def: AnyDef, givens: Record<string, unknown>, tr: Trace, own: Set<string>): Replay {
   let s = def.start(givens);
   const done = new Map<string, unknown>();
   const script: number[][] = [];
   let g = 1;
   const ownResults: unknown[] = [];
-  const one = new Set<string>();
+  const one = new Set<string>(), chosen = new Set<string>();
   for (const st of tr.steps) {
     const inputs = st.inputs.map((i) => value(i, givens, done));
     const want = (x: ComponentState, from: ComponentState) => { const r = added(from, x); return !!r && sameAct(r, st.rule, inputs) && canon(r.result) === canon(st.result); };
@@ -90,12 +94,15 @@ function replay(def: AnyDef, givens: Record<string, unknown>, tr: Trace, own: Se
       }
     }
     if (!path || !next) {
-      if (base.has(st.rule)) { script.push([]); done.set(st.id, st.result); continue; } // a base step the component makes no drop for
+      if (st.base) { script.push([]); done.set(st.id, st.result); continue; } // a base step the component carries out without a drop
       return { ok: false, why: `no drop does step ${st.id} (${st.rule} on ${canon(inputs)} giving ${canon(st.result)})` };
     }
-    if (own.has(st.rule)) {
-      // the step's options: the drops from the same state that apply the rule to the same values
-      const opts = new Set(allMoves(def, at, find).map((x) => added(at, x)).filter((r) => r && sameAct(r, st.rule, inputs)).map((r) => canon(r!.result)));
+    // the step's options: the drops from the same state that apply the rule to the same values
+    const opts = new Set(allMoves(def, at, find).map((x) => added(at, x)).filter((r) => r && sameAct(r, st.rule, inputs)).map((r) => canon(r!.result)));
+    if (st.base) {
+      // a base step on these values: the component works out its result, so no drop may offer another
+      if (opts.size > 1) chosen.add(st.rule);
+    } else if (own.has(st.rule)) {
       g *= 1 / opts.size;
       if (opts.size === 1) one.add(st.rule);
       ownResults.push(st.result);
@@ -113,7 +120,7 @@ function replay(def: AnyDef, givens: Record<string, unknown>, tr: Trace, own: Se
     if (i >= 0) { script.push([i]); s = ms[i]; } // one entry past the steps: the answer stated
   }
   if (canon(def.result(s)) !== canon(answer)) return { ok: false, why: `the replay ends with ${canon(def.result(s))}, not the worked answer ${canon(answer)}` };
-  return { ok: true, script, g, ownResults, one: [...one] };
+  return { ok: true, script, g, ownResults, one: [...one], chosen: [...chosen] };
 }
 
 const items: Record<string, unknown> = {};
@@ -124,12 +131,13 @@ for (const f of solved) {
   const def = find(f.node);
   if (!def) { findings.push(`${f.node}: no component in the library`); continue; }
   const own = new Set(skills[f.node]?.own_steps ?? []);
-  const base = new Set(f.seeds.flatMap((x) => x.traces[0].steps.filter((st) => st.base).map((st) => st.rule)));
   const kept: { seed: Solved["seeds"][number]; r: Extract<Replay, { ok: true }> }[] = [];
   for (const x of f.seeds) {
-    const r = replay(def, x.givens, x.traces[0], own, base);
+    const r = replay(def, x.givens, x.traces[0], own);
     if (!r.ok) { findings.push(`${f.node}: problem ${x.seed} ${canon(x.givens)} can't be done on its component: ${r.why}`); continue; }
     for (const rule of r.one) findings.push(`${f.node}: on problem ${x.seed} ${canon(x.givens)} the component works out its own step ${rule} itself, leaving the player nothing to get wrong (note 163 test 2)`);
+    for (const rule of r.chosen) findings.push(`${f.node}: on problem ${x.seed} ${canon(x.givens)} the step ${rule} is base on its values, yet the component offers the player a choice of its result (note 169 §2)`);
+    if (!r.ownResults.length) findings.push(`${f.node}: problem ${x.seed} ${canon(x.givens)} has no step of the player's: every step is base on its values`);
     kept.push({ seed: x, r });
   }
   if (!kept.length) continue;
