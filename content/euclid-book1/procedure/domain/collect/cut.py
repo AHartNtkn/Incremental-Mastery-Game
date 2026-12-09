@@ -9,6 +9,8 @@ Where the source prints the solution right after the problem (a worked-example p
 gives "solutions" with "where": "after each question"), it runs from the place's line to the first of:
   - the line before the next place found in that copy (any transcript), or the part's last line;
   - a heading (HEAD below), from the place's third line on: the next proposition, corollary, note, exercise set;
+    not a line naming the book, a broken reference, or a page's head printed where a sentence runs on across a
+    page number (mid_page), and the next numbered remark only in the remark's own numerals;
   - the next item's number (one, two or three past this one), from the third line on, on a line with at least as
     many lower-case letters as capitals, so a running head is not taken for it;
   - the line saying the proof is finished (END), unless the next line goes on with another case (GOON).
@@ -46,7 +48,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent
 HEAD = re.compile(r'^\s*(P[RBEK][O0][PF](OSITION)?\b|P[bk]op\.|PROBLEM\b|THEOREM\b|COR(OLLARY)?\b|Cor\.\s|SCHOLIUM|Sch(olium)?\.|NOTE\b|'
                   r'Note\b|EXERCISES?\b|Exercises\b|EXAMPLES?\b|DEFINITIONS?|APPENDIX|SECTION\b|LECTURE|Ex\.\s*\d+|'
-                  r'Example\s+\d+|Proposition\s+[IVXLC\d]+|Prop\.\s*[IVXLC\d]+|1[89]\d\d\s*\.?\s*$)')
+                  r'Example\s+\d+|Proposition\s+[IVXLC\d]+|Prop\.\s*[IVXLC\d]+|[Pp]roposition\s+[IVXLC]+\b|1[89]\d\d\s*\.?\s*$)')
 END = re.compile(r'(Q\s*[.,]\s*E\s*[.,]\s*[DF]\b|[Ww]hich was to be (proved|done|shewn|shown|demonstrated))')
 GOON = re.compile(r'^\s*(Case|CASE|Again|Or\b|Similarly|Second|Secondly|Next|\(\d\)|\d\.|If\b|Otherwise|Also|'
                   r'In (the|like)|Hence|But)')
@@ -61,13 +63,29 @@ def running_head(line):
         any(sum(c.isupper() for c in w) >= 3 for w in words)
 
 
+# a reference broken across lines, "Prop. 4) : therefore ...", "Prop. 5, Cor. 2] FE'": not a heading
+CITE_CLOSE = re.compile(r"^\s*\S[^()\[\]]{0,25}[)\]]|^\s*Ex\.\s*\d+\s*,\s*p\.\s*\d+")
+
+
+# a page head that is one heading word and the page number, "APPENDIX.  305", "APPENDIX A. 299": not a heading
+PAGE_HEAD = re.compile(r"^\W*[A-Za-z]+\.?\s*([A-Z]\.?)?\s*\d{3}\W*$|^\W*[A-Za-z]+\.?\s+BOOK\s+[IVXL]+\.?\s+[ivxlc\d]+\W*$")
+
+
+# a line naming the book is a running head ("EXERCISES ON EUCLID", "EUCLID'S ELEMENTS"), never a heading that ends a cut
+NAMES_BOOK = re.compile(r"\b[EB][UV][CO][LI1][IL1T]?[DO]|ELEMENTS", re.I)
+
+
 # a page's running head that names the book in mixed case ("116  Euclid's  Elements.", "Lardner's Euclid, p. 91")
 BOOK_HEAD = re.compile(r"^\W*[\dIlOoSi> ]{0,5}[^=+<>]{0,12}\b[EB][uo][cefo][lI1i][il1]d\W{0,3}s?\s+([A-Za-z]{0,3}(lem|LEM|lrof|lbm|lkm|rof)\w*|p\.\s*\d+)[^=+<>]{0,20}$")
 
 
+# the same where the scan garbled the author's name: "EUGLinS  ELEMENTS.", "xxviii  EUCLID'S  ELEMENTS."
+ELEMENTS_HEAD = re.compile(r"^\W*(\S{1,7}\s+)?\S{5,9}\W{0,3}\s+ELEMENTS?\b\W*([\dIlOoSixvXV]{1,7}\W*)?$", re.I)
+
+
 def book_head(line):
     t = line.strip()
-    return len(t) <= 50 and bool(BOOK_HEAD.match(t))
+    return len(t) <= 50 and bool(BOOK_HEAD.match(t) or ELEMENTS_HEAD.match(t))
 
 
 # a page's title on a line of its own, in capitals; words a solution itself puts in capitals are kept
@@ -128,6 +146,27 @@ def rows(path):
     return head, out
 
 
+PAGE_NO = re.compile(r'^\W*\d{1,3}\W*$')
+
+
+def mid_page(lines, i):
+    """Line i is a page's head printed mid-sentence: a page number stands beside it and the words run on across it."""
+    def near(step):
+        j, got = i + step, []
+        while 0 < j <= len(lines) and len(got) < 2:
+            if lines[j - 1].strip():
+                got.append(lines[j - 1].strip())
+            j += step
+        return got
+    before, after = near(-1), near(1)
+    if not any(PAGE_NO.match(t) for t in before + after):
+        return False
+    said = next((t for t in before if not PAGE_NO.match(t)), "")
+    goes = next((t for t in after if not PAGE_NO.match(t)), "")
+    prose = len(re.findall(r'\b[a-z]{2,}\b', said)) >= 3
+    return not re.search(r'[.?!:]\W{0,3}$', said) and (prose or bool(re.match(r'[a-z]', goes)))
+
+
 def cut(lines, a, hard, n):
     if isinstance(n, Remark):
         nums = [r for r, i in ROMAN.items() if n < i <= n + 3] if n.roman else [str(n + j) for j in (1, 2, 3)]
@@ -136,7 +175,7 @@ def cut(lines, a, hard, n):
         nxt = re.compile(r'^\s*\(?(%s)\)?\s*[.,]?\s+\S' % "|".join(str(n + j) for j in (1, 2, 3))) if n else None
     for i in range(a + 2, hard):
         t = lines[i - 1]
-        if HEAD.match(t) or (nxt and nxt.match(t) and
+        if HEAD.match(t) and not (NAMES_BOOK.search(t) or CITE_CLOSE.match(t) or PAGE_HEAD.match(t) or mid_page(lines, i)) or (nxt and nxt.match(t) and
                              sum(c.islower() for c in t) >= sum(c.isupper() for c in t)):
             return i - 1
         last = i if END.search(t) else i + 1 if i < hard - 1 and END.search(t + " " + lines[i]) else None
@@ -150,7 +189,7 @@ def cut(lines, a, hard, n):
 
 
 # where a problem was set, cited in brackets after it, e.g. "(Cam. Ex. Pap. 1861)"
-CITED = re.compile(r"[({\[][^(){}\[\]]{0,200}?(\bPaps?\b|\bPap\.|\b[Pp]aper\b|Exam|\bUniv|Senate|Tripos|Matric)"
+CITED = re.compile(r"[({\[][^(){}\[\]]{0,200}?(\bPaps?\b|\bPap\.|\bPop\b|\b[Pp]aper\b|Exam|\bCam\.?\s+Ex\b|\bUniv|Senate|Tripos|Matric)"
                    r"[^(){}\[\]]{0,200}?([)}\]]|$)")
 # a footnote sending the reader to a book or journal
 FOOTNOTE = re.compile(r"^\s*[*\u2020\u2021\u2666\u2022\u00bb'\"]+\s*.*\b(See|see|Vide|vide|Journal|Proc|Transactions|"
@@ -162,8 +201,9 @@ CITED_OPEN = re.compile(r"(\S+[ \t]+){0,2}\S*\bPaps?\b[ \t,.]*[\w'\"^]{0,6}[ \t,
 
 
 def text(lines, a, b, names=()):
-    body = [t.rstrip() for t in lines[a - 1:b]
-            if not (running_head(t) or book_head(t) or title_line(t) or page_mark(t) or FOOTNOTE.match(t))]
+    body = [t.rstrip() for i, t in enumerate(lines[a - 1:b], a)
+            if not (running_head(t) or book_head(t) or PAGE_HEAD.match(t.strip()) or title_line(t) or page_mark(t) or FOOTNOTE.match(t)
+                    or HEAD.match(t) and mid_page(lines, i))]
     out = CITED_OPEN.sub("", CITED.sub("", "\n".join(body)))
     for n in names:
         out = re.sub(r"(Dr\.?\s+|Mr\.?\s+|Prof\.?\s+|Professor\s+)?" + r"\s+".join(map(re.escape, n.split())) + r"\b", "—", out)
