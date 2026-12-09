@@ -1944,7 +1944,7 @@ ONE_DECISION = {
     'sub.decide_no_regroup': ['sub.decide_no_regroup', 'sub.decide_regroup'],
 }
 # each option's production -> (the decision, the option): the reasons are written per option
-# (tools/single_step.py) and the ports per production, under these names
+# and the ports per production, under these names
 MERGED = {}
 for _canon, _members in ONE_DECISION.items():
     for _m in _members:

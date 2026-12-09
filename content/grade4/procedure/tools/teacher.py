@@ -109,8 +109,7 @@ def helper(op):
                 t.calls.pop()
                 t.leave(out)
             if call["binding"] and len(t.steps) > call["first"]:
-                # the call's operands, what it hands back and how many steps it took, for its anchor
-                # (split_anchor.where_step), which poses the choice with the operation done on it
+                # the call's operands, what it hands back and how many steps it took
                 outs = [r.ref for r in _refs(out)]
                 call["binding"]["call"] = {"inputs": [i.ref for i in ins], "out": outs[0] if len(outs) == 1 else None,
                                            "span": len(t.steps) - call["first"]}
