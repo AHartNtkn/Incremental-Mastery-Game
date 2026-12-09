@@ -61,7 +61,7 @@ def own_steps(d, labels, key, asked):
         lab = labels["steps"][f"{key}.{s['id']}"]
         if lab == "base":
             continue
-        if (s.get("decides") and s["id"] not in read) or lab == sk or lab not in asked:
+        if (s.get("decides") and s["id"] not in read) or lab == sk or lookup.skill_of(labels, lab) not in asked:
             own[s["id"]] = lab
         else:
             uses.append(lab)
@@ -87,8 +87,12 @@ def build(collected, divided, labels, answers, base):
         sols.setdefault(sk, []).append(k)
     split = {k: own_steps(divided[k], labels, k, asked) for k in divided}
 
-    # cases taught on their own become skills of their own
-    case_of = {}  # solution key -> case skill id
+    # cases taught on their own become skills of their own. A solution that needs several taught cases is a
+    # problem of each of them; the skill keeps the solutions that need none. A skill left with no worked solution,
+    # because every one needs a taught case or because sources ask for it but none solves it on its own, is a part
+    # the material teaches but solves no problem for: it stays, with no problems, and is reported, since step 1
+    # then writes a worked solution of ours.
+    case_of = {}  # solution key -> its case skill ids
     case_skills = {}
     for sk, cases in (labels.get("method_case_steps") or {}).items():
         for c in cases:
@@ -97,16 +101,21 @@ def build(collected, divided, labels, answers, base):
                 case_skills[cid] = (sk, c)
                 for k in sols.get(sk, []):
                     if c in split[k][1] or c in split[k][0].values():
-                        case_of[k] = cid
+                        case_of.setdefault(k, set()).add(cid)
     groups = {}
     for k, sk in labels["solutions"].items():
-        groups.setdefault(case_of.get(k, sk), []).append(k)
+        for g in sorted(case_of.get(k) or {sk}):
+            groups.setdefault(g, []).append(k)
+    used = {lookup.skill_of(labels, u) for k in split for u in split[k][1]}
+    unsolved = sorted((set(sols) | used) - set(groups))
+    for sk in unsolved:
+        groups[sk] = []
 
     # quirks: one problem's skill, not taught in its own right
     quirks = {sk for sk, ps in lookup.problems_using(labels).items() if len(ps) == 1 and yes("own_right", sk) is False}
 
     # combinations: no solution has a step of its own
-    combos = {g for g, ks in groups.items() if all(not split[k][0] for k in ks)}
+    combos = {g for g, ks in groups.items() if ks and all(not split[k][0] for k in ks)}
 
     def expand(lab, seen=()):
         """The skills a use of `lab` stands for: itself, or for a combination what all its solutions use."""
@@ -143,6 +152,9 @@ def build(collected, divided, labels, answers, base):
     for g, ks in nodes.items():
         per = [uses_of(k) - {g} for k in own_sols[g]]
         common = set.intersection(*per) if per else set()
+        if g in case_skills and case_skills[g][0] in nodes:
+            # a case's solutions are its skill's method with the extra step: doing the case always involves it
+            common = (common | {case_skills[g][0]}) - {g}
         prereqs[g] = common
         case_uses[g] = sorted(set().union(*per, *[uses_of(k) - {g} for k in ks]) - common)
         own_rules[g] = sorted({lab for k in ks for lab in split[k][0].values()} - {g})
@@ -193,6 +205,9 @@ def build(collected, divided, labels, answers, base):
     notes = [f"{len(quirks)} one-problem skills not taught in their own right, left out",
              f"{len(combos)} methods with no step of their own, practice of the skills they use",
              f"{len(case_skills)} cases taught separately, skills of their own"]
+    if unsolved:
+        notes.append(f"{len(unsolved)} skills with no worked solution of their own, so step 1 writes one of ours: "
+                     + ", ".join(unsolved))
     return {"schema": SCHEMA, "build": "procedure/dag.py (P steps 3-4)", "base": base, "nodes": out_nodes,
             "notes": notes}, problems
 

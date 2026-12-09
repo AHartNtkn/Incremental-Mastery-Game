@@ -38,6 +38,17 @@ def settled_asked(collected, labels):
     return {sk for k, sk in (labels.get("solutions") or {}).items() if k not in ours}
 
 
+def skill_of(labels, lab):
+    """The listed skill a label names: itself, or for a case label "<skill>+<case step>" (labels.json
+    method_case_steps), its skill."""
+    if lab in (labels.get("skills") or {}):
+        return lab
+    for sk, cases in (labels.get("method_case_steps") or {}).items():
+        if any(lab == f"{sk}+{c}" for c in cases):
+            return sk
+    return lab
+
+
 def problems_using(labels):
     """{skill: the collected problems that need it}: those it solves, and those whose solutions use it as a step."""
     out = {}
@@ -45,7 +56,7 @@ def problems_using(labels):
         out.setdefault(sk, set()).add(k.split(".")[0])
     for k, sk in (labels.get("steps") or {}).items():
         if sk != "base":
-            out.setdefault(sk, set()).add(k.split(".")[0])
+            out.setdefault(skill_of(labels, sk), set()).add(k.split(".")[0])
     return out
 
 
@@ -53,7 +64,7 @@ def questions(collected, divided, labels):
     skills = labels["skills"]
     out = {}
     known = settled_asked(collected, labels)
-    used = {v for v in (labels.get("steps") or {}).values() if v != "base"}
+    used = {skill_of(labels, v) for v in (labels.get("steps") or {}).values() if v != "base"}
     for sk in sorted(used - known):
         out[qid("asked", sk)] = {"kind": "asked", "skill": sk, **skills[sk]}
     for sk, cases in sorted((labels.get("method_case_steps") or {}).items()):

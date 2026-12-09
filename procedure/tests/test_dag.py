@@ -1,6 +1,6 @@
 """Steps 3 and 4 on divided, labelled solutions (procedure/dag.py), one rule under P step 3 per test.
 
-A toy subject: adding single digits is base; column addition (`add`), carrying (`carry`), multiplying (`mul`).
+A toy subject: adding single digits is base; column addition (`add`), carrying (`carry`), borrowing (`borrow`), multiplying (`mul`).
 Each problem has one solution "a" unless a test says otherwise."""
 import json
 import pathlib
@@ -15,7 +15,7 @@ import lookup  # noqa: E402
 import solutions  # noqa: E402
 
 SKILLS = {s: {"takes": f"what {s} takes", "produces": f"what {s} makes"}
-          for s in ("add", "carry", "mul", "twice", "order", "sum3", "half", "quirky")}
+          for s in ("add", "carry", "borrow", "mul", "twice", "order", "sum3", "half", "quirky")}
 
 
 class Subject:
@@ -78,6 +78,16 @@ class WhichStepsAreSkills(unittest.TestCase):
             s.problem(p, "mul", [("add", ["given:x"], {"decides": ["s1"]}), ("mul", ["given:x", "given:y"])])
         self.assertEqual(s.nodes()["mul"]["prereqs"], [])
 
+    def test_a_skill_sources_ask_for_but_never_solve_stays_and_asks_for_ours(self):
+        s = Subject()
+        for p in ("m1", "m2"):
+            s.problem(p, "mul", [("half", ["given:x"]), ("mul", ["s0"])])
+        s.answer("asked", "half", yes=True)
+        n = s.nodes()
+        self.assertEqual(n["half"]["problems"], 0)
+        self.assertEqual(n["mul"]["prereqs"], ["half"])
+        self.assertTrue(any("step 1 writes one of ours: half" in x for x in s.build()[0]["notes"]))
+
     def test_unanswered_lookup_refuses(self):
         s = Subject()
         s.problem("m1", "mul", [("half", ["given:x"]), ("mul", ["s0"])])
@@ -105,7 +115,35 @@ class Cases(unittest.TestCase):
         self.s.answer("case", "add", "carry", yes=True)
         n = self.s.nodes()
         self.assertEqual(n["add"]["problems"], 1)
-        self.assertEqual(n["add+carry"]["prereqs"], ["carry"])
+        self.assertEqual(n["add+carry"]["prereqs"], ["add", "carry"])
+
+    def test_a_solution_needing_two_taught_cases_is_a_problem_of_each(self):
+        s = Subject()
+        add_problem(s, "p1"); add_problem(s, "p2", carry=True)
+        s.problem("p3", "add", [("carry", ["given:x"]), ("borrow", ["given:y"]), ("add", ["s0", "s1"])])
+        for p in ("c1", "c2"):
+            s.problem(p, "carry", [("carry", ["given:x"])])
+        for p in ("b1", "b2"):
+            s.problem(p, "borrow", [("borrow", ["given:x"])])
+        s.labels["method_case_steps"] = {"add": ["borrow", "carry"]}
+        s.answer("case", "add", "carry", yes=True)
+        s.answer("case", "add", "borrow", yes=True)
+        n = s.nodes()
+        self.assertEqual(n["add"]["problems"], 1)
+        self.assertEqual(n["add+carry"]["problems"], 2)
+        self.assertEqual(n["add+borrow"]["problems"], 1)
+
+    def test_a_skill_whose_solutions_all_need_a_taught_case_stays_and_asks_for_ours(self):
+        s = Subject()
+        add_problem(s, "p1", carry=True); add_problem(s, "p2", carry=True)
+        for p in ("c1", "c2"):
+            s.problem(p, "carry", [("carry", ["given:x"])])
+        s.labels["method_case_steps"] = {"add": ["carry"]}
+        s.answer("case", "add", "carry", yes=True)
+        n = s.nodes()
+        self.assertEqual(n["add"]["problems"], 0)
+        self.assertEqual(n["add+carry"]["prereqs"], ["add", "carry"])
+        self.assertTrue(any("step 1 writes one of ours: add" in x for x in s.build()[0]["notes"]))
 
 
 class MethodsAndQuestions(unittest.TestCase):

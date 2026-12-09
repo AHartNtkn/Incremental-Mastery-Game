@@ -33,7 +33,9 @@ labels.json   (P step 3; written by job 3)
                  problem belongs to by that solution ("Problems that differ only in what they give",
                  "Different methods and different questions")
       steps      {"<problem>.<solution>.<step>": skill id or "base"}: the skill each step uses, or the base
-                 ("Where the graph starts"). A step with `answers` is labelled with the skill of the problem it
+                 ("Where the graph starts"). A step that uses a skill in one of its cases may name the case as
+                 "<skill>+<case step>"; it counts as that case's skill where the case is a skill of its own, and as
+                 the skill otherwise. A step with `answers` is labelled with the skill of the problem it
                  answers.
       method_case_steps  {skill id: [skill ids]}: for a skill, the steps that only some of its problems need
                  because of what they give: its cases ("Problems that differ only in what they give"). Every
@@ -132,6 +134,13 @@ def check_divided(d, collected):
     return out
 
 
+def lookup_skill_of(labels, lab):
+    for sk, cases in (labels.get("method_case_steps") or {}).items():
+        if any(lab == f"{sk}+{c}" for c in cases):
+            return sk
+    return lab
+
+
 def check_labels(labels, collected, divided):
     out = []
     skills = labels.get("skills") or {}
@@ -140,7 +149,7 @@ def check_labels(labels, collected, divided):
             out.append(f"{k}: no skill for its method (labels.json solutions)")
         for s in divided[k]["steps"]:
             lab = labels.get("steps", {}).get(f"{k}.{s['id']}")
-            if lab != "base" and lab not in skills:
+            if lab != "base" and lookup_skill_of(labels, lab) not in skills:
                 out.append(f"{k}.{s['id']}: unlabelled, or labelled with no listed skill")
     for sk, cs in (labels.get("method_case_steps") or {}).items():
         for c in [sk, *cs]:
