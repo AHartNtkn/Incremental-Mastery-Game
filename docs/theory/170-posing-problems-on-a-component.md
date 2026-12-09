@@ -72,3 +72,6 @@ its `Draw`; and the findings above. `procedure/durations.py` prices each item's 
 
 - The game does not yet run library components. Until it does, a skill's item exists in `items.json` but is not
   posed in the game.
+- A problem whose every step is base on its values (product(a, b)#1 on 5 × 80) has g = 1 here, since g counts only
+  the player's steps and not which pieces a player picks for a base step. Whether such a problem is the skill's at
+  all (P, "Made for this skill"), and what random play passes it at when the choice of pieces is counted, are open.
