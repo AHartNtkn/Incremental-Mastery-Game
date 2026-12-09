@@ -460,17 +460,59 @@ def build(fams, items, P, subject="?"):
     by_form = collections.defaultdict(list)
     for k in skills:
         by_form[k[0]].append(k)
-    stems = collections.Counter(f"{f[0]}({', '.join(f[1])})" for f in by_form)
+    def base_stem(form):
+        return f"{form[0]}({', '.join(form[1])})"
+
+    def kinds(v, out):
+        """Every notation a given's statement names, at any depth."""
+        if isinstance(v, str):
+            try:
+                w = json.loads(v)
+            except ValueError:
+                out.add(v)
+                return out
+            return kinds(w, out) if w != v else out.add(v) or out
+        for x in (v.values() if isinstance(v, dict) else v if isinstance(v, list) else ()):
+            kinds(x, out)
+        return out
+
+    def notation(form):
+        hyp_not = json.loads(form[2])
+        # the kinds of number or text written; "list" and "table" are how givens are grouped, not a notation
+        return {g: "+".join(sorted(kinds(w, set()) - {"list", "table"})) for g, w in sorted((hyp_not[1] or {}).items())}
+    same_stem = collections.defaultdict(list)
+    for f in set(by_form) | set(choice2):
+        same_stem[base_stem(f)].append(f)
 
     def stem(form):
-        """checker(givens); forms that differ only in the relations they give or the goal they ask for are told
-        apart by a digest of those, never by their wording"""
-        t = f"{form[0]}({', '.join(form[1])})"
-        return t if stems[t] == 1 else f"{t}~{hashlib.sha256((form[2] + form[3]).encode()).hexdigest()[:6]}"
-    ids = {}
-    for form, ks in sorted(by_form.items()):
-        for n, k in enumerate(ks):
-            ids[k] = stem(form) if len(ks) == 1 else f"{stem(form)}#{n + 1}"
+        """checker(givens) (P "The graph": what it takes in and what it produces); forms of one question that
+        write their givens in different notations are told apart by those notations, named, so an id stays the
+        same from build to build and reads as what it is. Never a family's id or wording."""
+        t = base_stem(form)
+        sib = same_stem[t]
+        if len(sib) == 1:
+            return t
+        mine = notation(form)
+        differ = [g for g in mine if len({json.dumps(notation(f).get(g)) for f in sib}) > 1]
+        tag = ", ".join(f"{g} {mine[g]}" for g in differ)
+        if tag and sum(1 for f in sib if notation(f) == mine) == 1:
+            return f"{t} with {tag}"
+        # the same notations: what is left to tell them apart is the relations they give or the goal they ask for
+        return f"{t} with {tag + '; ' if tag else ''}{hashlib.sha256((form[2] + form[3]).encode()).hexdigest()[:6]}"
+
+    def name(k):
+        """A skill's id: its form's, then the method it takes where that is not the usual one, then the case the
+        material teaches separately (P "Find skills by solving problems"), each named."""
+        out = stem(k[0])
+        if k[1] != "first":
+            out += f" by {k[1]}"
+        if len(k) > 2:
+            out += " needing " + " and ".join(base_stem(form_of(fams[X])) for X in k[2])
+        return out
+    ids = {k: name(k) for k in skills}
+    clash = [v for v, c in collections.Counter(ids.values()).items() if c > 1]
+    if clash:
+        raise DagError([f"skills with one name: {clash}"])
 
     # choosing between ways
     choices = {}

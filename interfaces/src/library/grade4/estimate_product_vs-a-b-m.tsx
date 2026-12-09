@@ -2,7 +2,7 @@
 // to or more than m, by writing the product and m in a place-value chart and comparing them. Notes 163 (the
 // tests) and 169 (the framework).
 //
-// The skill contains `product(a, b)#1`. Dragging one given onto another calls it on those two givens: the
+// The skill contains `product(a, b)`. Dragging one given onto another calls it on those two givens: the
 // product component is held at calls.p and drawn there by its own drawing (`call`, `drawCall`), at full size
 // while the player works the product, then as a small picture in the corner. When it has an answer, that answer
 // (`callResult`) is the piece p that the comparison goes on with.
@@ -24,7 +24,7 @@ import type { ReactElement } from "react";
 import type { Draggable } from "dragology";
 import { scale, translate } from "dragology";
 import { begin, call, callResult, drawCall, own, type ComponentDef, type ComponentState, type Value } from "../framework";
-import { productAB1 } from "./product-a-b-m1";
+import { productAB1 } from "./product-a-b";
 
 type Sign = "<" | "=" | ">";
 type Row = "p" | "m";

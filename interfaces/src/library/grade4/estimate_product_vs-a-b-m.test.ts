@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { records } from "../framework";
 import { LIBRARY } from "../index";
-import { bodyDrops, type ProductState } from "./product-a-b-m1";
+import { bodyDrops, type ProductState } from "./product-a-b";
 import { callDrops, chipDrops, countDrops, digitDrops, estimateProductVs as def, signDrops, type EstimateState } from "./estimate_product_vs-a-b-m";
 
 const ROOT = resolve(new URL("../../../..", import.meta.url).pathname);
@@ -59,10 +59,10 @@ describe("estimate_product_vs(a, b, m) component", () => {
     expect(def.result(s)).toBeUndefined();
   });
 
-  it("calls product(a, b)#1 on the two givens the player drops together, and reads its answer", () => {
+  it("calls product(a, b) on the two givens the player drops together, and reads its answer", () => {
     const p = player(7, 8, 50);
     p.call("a", "b");
-    expect(p.P.s.steps[0]).toEqual({ kind: "call", skill: "product(a, b)#1", at: "p", givens: { a: 7, b: 8 } });
+    expect(p.P.s.steps[0]).toEqual({ kind: "call", skill: "product(a, b)", at: "p", givens: { a: 7, b: 8 } });
     expect(callDrops(p.P.s, "a")).toEqual([]); // held once
     p.mulAndAnswer();
     expect(records(p.P.s).map((r) => [r.chain.length, (r.record as { rule?: string }).rule ?? "call"])).toEqual([[1, "call"], [2, "mul.fact"], [2, "ans.state"]]);

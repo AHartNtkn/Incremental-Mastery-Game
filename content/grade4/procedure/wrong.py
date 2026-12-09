@@ -81,7 +81,7 @@ def _operand_table_error(g):
     return Any(sorted({a * (b - 1), a * (b + 1), (a - 1) * b, (a + 1) * b}))
 
 
-WRONG["product(a, b)#1"] = [
+WRONG["product(a, b)"] = [
     {"name": "zero is nothing: a number times 0 stays the number",
      "source": "[LTT04] results on 3 x 0: 'all (except for one) of the younger students, who answered "
                "incorrectly, claimed that 3 times 0 (or 0 times 3) equals 3'",

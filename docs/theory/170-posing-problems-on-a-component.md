@@ -61,7 +61,7 @@ a skill above MAX_GUESS is listed.
 
 **A problem whose every step is base is not the skill's.** Anything in the base is never taught or checked (P,
 "Where the graph starts"), and a problem exercises what the skill adds to its prerequisites ("Made for this
-skill"). A worked solution all of whose steps are base on its values (product(a, b)#1 on 5 × 80: 5 × 8 and 4 tens)
+skill"). A worked solution all of whose steps are base on its values (product(a, b) on 5 × 80: 5 × 8 and 4 tens)
 adds nothing, and a player with only the base passes it, so the problems stage refuses it, and an occurrence of the
 skill among the collected problems that is all base is no case a problem must show.
 

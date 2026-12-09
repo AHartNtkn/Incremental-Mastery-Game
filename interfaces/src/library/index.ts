@@ -3,11 +3,11 @@
 // keeps the library in order. A subject is finished when every skill of its graph has an entry.
 import type { AnyDef } from "./framework";
 import { estimateProductVs } from "./grade4/estimate_product_vs-a-b-m";
-import { productAB1 } from "./grade4/product-a-b-m1";
+import { productAB1 } from "./grade4/product-a-b";
 
 export const LIBRARY: Record<string, Record<string, AnyDef>> = {
   grade4: {
     "estimate_product_vs(a, b, m)": estimateProductVs,
-    "product(a, b)#1": productAB1,
+    "product(a, b)": productAB1,
   },
 };

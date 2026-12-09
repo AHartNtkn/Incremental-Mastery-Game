@@ -120,7 +120,7 @@ def brief(subject, sid):
             "- In your report, for each own step: the one drag that does it, what the player supplies in it, and why that is not "
             "chosen from places, cells or options that stand for the step's possible results (note 163 §2). A row of place "
             "columns to drop on for a step whose result is a place is such a set.",
-            # Posing the problems on the component (added 2026-12-09). 1. The failure: product(a, b)#1's component,
+            # Posing the problems on the component (added 2026-12-09). 1. The failure: product(a, b)'s component,
             # handed back, worked out its own step pv.term itself, so a guesser passed every posing; nothing showed it until
             # packaging. 2. It can't be prevented at the source: whether a drop leaves the player a choice depends on the
             # component's whole state space, which only replaying the skill's problems on it shows. 3. The packager is

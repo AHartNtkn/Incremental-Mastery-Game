@@ -28,13 +28,13 @@
  "build": "procedure/definitions.py (procedure/tasks.md, \"What crosses between them\")",
  "schema": "skill-definitions/2",
  "skills": {
-  "amount_difference(x, y)#1": {
+  "amount_difference(x, y)": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
     "count_unit_in(u, x)",
     "difference(a, b)",
     "frac_as_sum(k, x)",
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)"
    ],
    "contains": [],
@@ -189,14 +189,14 @@
     "y"
    ]
   },
-  "amount_difference(x, y)#2": {
+  "amount_difference(x, y) by turn each into parts": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
     "count_unit_in(u, x)",
     "difference(a, b)",
     "frac_as_sum(k, x)",
     "from_expanded(terms)",
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)",
     "sum(a, b)"
    ],
@@ -332,7 +332,7 @@
     "sum(a, b)"
    ],
    "contains": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "unit": {
@@ -422,13 +422,13 @@
     "ys"
    ]
   },
-  "amount_sum(xs)#1": {
+  "amount_sum(xs)": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
     "count_unit_in(u, x)",
     "frac_as_sum(k, x)",
     "from_expanded(terms)",
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)",
     "sum(a, b)"
    ],
@@ -1203,7 +1203,7 @@
     "relation_ab(a, b)"
    ],
    "contains": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "claim": {
@@ -1283,7 +1283,7 @@
   },
   "blocks_value(blocks, cube)": {
    "case_uses": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "from_expanded(terms)"
@@ -1327,8 +1327,8 @@
   "choose:dec_extreme(which, xs)": {
    "case_uses": [],
    "contains": [
-    "dec_extreme(which, xs)#1",
-    "dec_extreme(which, xs)#2"
+    "dec_extreme(which, xs)",
+    "dec_extreme(which, xs) by each tenth is ten hundredths"
    ],
    "givens": {
     "which": {
@@ -1365,8 +1365,8 @@
   "choose:dec_ordered(order, xs)": {
    "case_uses": [],
    "contains": [
-    "dec_ordered(order, xs)#1",
-    "dec_ordered(order, xs)#2"
+    "dec_ordered(order, xs)",
+    "dec_ordered(order, xs) by each tenth is ten hundredths"
    ],
    "givens": {
     "order": {
@@ -1403,8 +1403,8 @@
   "choose:dec_xy_relation(x, y)": {
    "case_uses": [],
    "contains": [
-    "dec_xy_relation(x, y)#1",
-    "dec_xy_relation(x, y)#2"
+    "dec_xy_relation(x, y)",
+    "dec_xy_relation(x, y) by each tenth is ten hundredths"
    ],
    "givens": {
     "x": {
@@ -1453,8 +1453,8 @@
   "choose:divides_test(k, n)": {
    "case_uses": [],
    "contains": [
-    "divides_test(k, n)#1",
-    "divides_test(k, n)#2"
+    "divides_test(k, n)",
+    "divides_test(k, n) by divide"
    ],
    "givens": {
     "k": {
@@ -1503,13 +1503,13 @@
   "choose:frac_xy_relation(x, y)": {
    "case_uses": [],
    "contains": [
-    "frac_xy_relation(x, y)#1",
-    "frac_xy_relation(x, y)#2",
-    "frac_xy_relation(x, y)#3",
-    "frac_xy_relation(x, y)#4",
-    "frac_xy_relation(x, y)#5",
-    "frac_xy_relation(x, y)#6",
-    "frac_xy_relation(x, y)#7"
+    "frac_xy_relation(x, y)",
+    "frac_xy_relation(x, y) by compare each with one half",
+    "frac_xy_relation(x, y) by compare each with one whole",
+    "frac_xy_relation(x, y) by compare the sizes of the parts",
+    "frac_xy_relation(x, y) by compare the sizes of the parts needing product(a, b)",
+    "frac_xy_relation(x, y) by compare what each is short of a whole",
+    "frac_xy_relation(x, y) needing product(a, b)"
    ],
    "givens": {
     "x": {
@@ -1613,8 +1613,8 @@
   "choose:model_of_dec(x)": {
    "case_uses": [],
    "contains": [
-    "model_of_dec(x)#1",
-    "model_of_dec(x)#2"
+    "model_of_dec(x)",
+    "model_of_dec(x) by each tenth is ten hundredths"
    ],
    "givens": {
     "x": {
@@ -1641,7 +1641,7 @@
    "case_uses": [
     "angle_missing_part(known, n, whole)",
     "difference(a, b)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "relation_ab(a, b)"
@@ -1678,15 +1678,15 @@
   },
   "clock_angle_compare(t1, t2)": {
    "case_uses": [
-    "amount_difference(x, y)#1",
-    "amount_sum(xs)#1",
+    "amount_difference(x, y)",
+    "amount_sum(xs)",
     "choose:frac_xy_relation(x, y)",
     "difference(a, b)",
     "sum(a, b)"
    ],
    "contains": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -1726,11 +1726,11 @@
     "t2"
    ]
   },
-  "clue_puzzle(among, names, relations, unit)~34a73d": {
+  "clue_puzzle(among, names, relations, unit) with 34a73d": {
    "case_uses": [],
    "contains": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -1788,7 +1788,7 @@
    "case_uses": [],
    "contains": [
     "frac_as_sum(k, x)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "x": {
@@ -1940,7 +1940,7 @@
   "containers_needed(a, b, k)": {
    "case_uses": [],
    "contains": [
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)"
    ],
    "givens": {
@@ -1988,7 +1988,7 @@
   "count_combinations(units, x)": {
    "case_uses": [
     "difference(a, b)",
-    "product(a, b)#1",
+    "product(a, b)",
     "sum(a, b)"
    ],
    "contains": [
@@ -2186,7 +2186,7 @@
     "v"
    ]
   },
-  "data_min_max(data, which)~14d8a2": {
+  "data_min_max(data, which) with data mixed+whole": {
    "case_uses": [
     "relation_ab(a, b)"
    ],
@@ -2252,12 +2252,12 @@
     "data"
    ]
   },
-  "data_range(data)~3fc14c": {
+  "data_range(data) with data mixed": {
    "case_uses": [
     "relation_ab(a, b)"
    ],
    "contains": [
-    "amount_difference(x, y)#1",
+    "amount_difference(x, y)",
     "choose:frac_xy_relation(x, y)"
    ],
    "givens": {
@@ -2286,7 +2286,7 @@
     "data"
    ]
   },
-  "data_range(data)~b6e862": {
+  "data_range(data) with data whole": {
    "case_uses": [],
    "contains": [
     "difference(a, b)",
@@ -2316,7 +2316,7 @@
   "data_range(plot)": {
    "case_uses": [],
    "contains": [
-    "amount_difference(x, y)#1"
+    "amount_difference(x, y)"
    ],
    "givens": {
     "plot": {
@@ -2340,44 +2340,7 @@
     "plot"
    ]
   },
-  "dec_equal_among(x, xs)~20b0dc": {
-   "case_uses": [],
-   "contains": [
-    "choose:frac_xy_relation(x, y)",
-    "frac_as_sum(k, x)"
-   ],
-   "givens": {
-    "x": {
-     "sorts": [
-      "decimal"
-     ],
-     "written": [
-      "decimal"
-     ]
-    },
-    "xs": {
-     "sorts": [
-      "table"
-     ],
-     "written": [
-      "list of fraction"
-     ]
-    }
-   },
-   "own_steps": [
-    "dec.read"
-   ],
-   "produces": "dec_equal_among",
-   "sampled": [
-    "796f9e062d0543ec6fd033f446f0f9ecdb51a1fc3bba2179416e62b23fa2c782",
-    "92958c6ae1abbbf4f1dfd047f8f598bfe56f5dc4d315ed84151d8ffea17616d0"
-   ],
-   "takes": [
-    "x",
-    "xs"
-   ]
-  },
-  "dec_equal_among(x, xs)~9c7029": {
+  "dec_equal_among(x, xs) with x decimal, xs decimal": {
    "case_uses": [
     "to_decimal(x)"
    ],
@@ -2418,7 +2381,44 @@
     "xs"
    ]
   },
-  "dec_equal_test(x, y)~30c756": {
+  "dec_equal_among(x, xs) with x decimal, xs fraction": {
+   "case_uses": [],
+   "contains": [
+    "choose:frac_xy_relation(x, y)",
+    "frac_as_sum(k, x)"
+   ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "decimal"
+     ],
+     "written": [
+      "decimal"
+     ]
+    },
+    "xs": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of fraction"
+     ]
+    }
+   },
+   "own_steps": [
+    "dec.read"
+   ],
+   "produces": "dec_equal_among",
+   "sampled": [
+    "796f9e062d0543ec6fd033f446f0f9ecdb51a1fc3bba2179416e62b23fa2c782",
+    "92958c6ae1abbbf4f1dfd047f8f598bfe56f5dc4d315ed84151d8ffea17616d0"
+   ],
+   "takes": [
+    "x",
+    "xs"
+   ]
+  },
+  "dec_equal_test(x, y) with x decimal, y decimal": {
    "case_uses": [],
    "contains": [
     "choose:dec_xy_relation(x, y)"
@@ -2475,10 +2475,10 @@
     "y"
    ]
   },
-  "dec_extreme(which, xs)#1": {
+  "dec_extreme(which, xs)": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "relation_ab(a, b)"
@@ -2517,11 +2517,11 @@
     "xs"
    ]
   },
-  "dec_extreme(which, xs)#2": {
+  "dec_extreme(which, xs) by each tenth is ten hundredths": {
    "case_uses": [],
    "contains": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -2557,10 +2557,10 @@
     "xs"
    ]
   },
-  "dec_ordered(order, xs)#1": {
+  "dec_ordered(order, xs)": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "relation_ab(a, b)"
@@ -2607,10 +2607,10 @@
     "xs"
    ]
   },
-  "dec_ordered(order, xs)#2": {
+  "dec_ordered(order, xs) by each tenth is ten hundredths": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "relation_ab(a, b)"
@@ -2679,10 +2679,10 @@
     "x"
    ]
   },
-  "dec_xy_relation(x, y)#1": {
+  "dec_xy_relation(x, y)": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "relation_ab(a, b)"
@@ -2752,7 +2752,7 @@
     "y"
    ]
   },
-  "dec_xy_relation(x, y)#2": {
+  "dec_xy_relation(x, y) by each tenth is ten hundredths": {
    "case_uses": [],
    "contains": [
     "relation_ab(a, b)"
@@ -3282,7 +3282,7 @@
   "digit_ratio_among(g, m, r, xs)": {
    "case_uses": [],
    "contains": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "g": {
@@ -3561,7 +3561,7 @@
     "which"
    ]
   },
-  "divides_test(k, n)#1": {
+  "divides_test(k, n)": {
    "case_uses": [
     "quotient_remainder(a, b)"
    ],
@@ -3695,7 +3695,7 @@
     "n"
    ]
   },
-  "divides_test(k, n)#2": {
+  "divides_test(k, n) by divide": {
    "case_uses": [],
    "contains": [
     "quotient_remainder(a, b)"
@@ -3885,10 +3885,10 @@
     "shape"
    ]
   },
-  "equal_test_xy(x, y)~292658": {
+  "equal_test_xy(x, y) with x fraction": {
    "case_uses": [
     "count_unit_in(u, x)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "choose:frac_xy_relation(x, y)"
@@ -4014,7 +4014,7 @@
   "equations_for_groups_among(equations, k, x)": {
    "case_uses": [],
    "contains": [
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -4062,7 +4062,7 @@
    "case_uses": [],
    "contains": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -4102,7 +4102,7 @@
     "frac_as_sum(k, x)"
    ],
    "contains": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "k": {
@@ -4157,51 +4157,12 @@
     "x"
    ]
   },
-  "equiv_with_denominator(d, x)~dca6cb": {
-   "case_uses": [],
-   "contains": [
-    "angle_missing_part(known, n, whole)",
-    "frac_as_sum(k, x)",
-    "product(a, b)#1"
-   ],
-   "givens": {
-    "d": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    },
-    "x": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "mixed"
-     ]
-    }
-   },
-   "own_steps": [
-    "mix.write"
-   ],
-   "produces": "equiv_with_denominator",
-   "sampled": [
-    "cb1413e6e932f88139ad5ae51b12eed840246491a340bb9a0a5ab87c5d18c7c0"
-   ],
-   "takes": [
-    "d",
-    "x"
-   ]
-  },
-  "equiv_with_denominator(d, x)~ec7a77": {
+  "equiv_with_denominator(d, x) with x fraction": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
     "choose:divides_test(k, n)",
     "frac_as_sum(k, x)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [],
    "givens": {
@@ -4248,7 +4209,46 @@
     "x"
    ]
   },
-  "estimate_quotient(a, b)#2": {
+  "equiv_with_denominator(d, x) with x mixed": {
+   "case_uses": [],
+   "contains": [
+    "angle_missing_part(known, n, whole)",
+    "frac_as_sum(k, x)",
+    "product(a, b)"
+   ],
+   "givens": {
+    "d": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    },
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "mixed"
+     ]
+    }
+   },
+   "own_steps": [
+    "mix.write"
+   ],
+   "produces": "equiv_with_denominator",
+   "sampled": [
+    "cb1413e6e932f88139ad5ae51b12eed840246491a340bb9a0a5ab87c5d18c7c0"
+   ],
+   "takes": [
+    "d",
+    "x"
+   ]
+  },
+  "estimate_quotient(a, b) by find the halfway number": {
    "case_uses": [],
    "contains": [
     "from_expanded(terms)",
@@ -4295,16 +4295,16 @@
     "b"
    ]
   },
-  "expr_equal_test(left, right)~830812": {
+  "expr_equal_test(left, right) with left writing, right whole": {
    "case_uses": [
-    "amount_difference(x, y)#1",
-    "amount_sum(xs)#1",
+    "amount_difference(x, y)",
+    "amount_sum(xs)",
     "choose:frac_xy_relation(x, y)",
     "count_unit_in(u, x)",
     "difference(a, b)",
     "frac_as_sum(k, x)",
     "from_expanded(terms)",
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)",
     "sum(a, b)"
    ],
@@ -4508,7 +4508,7 @@
   },
   "fit_count(A, s)": {
    "case_uses": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "angle_missing_part(known, n, whole)"
@@ -4552,7 +4552,7 @@
    "case_uses": [],
    "contains": [
     "from_expanded(terms)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "pairs": {
@@ -4611,7 +4611,7 @@
     "x"
    ]
   },
-  "frac_ascending_xs(xs)": {
+  "frac_ascending_xs(xs) needing frac_xy_relation(x, y)": {
    "case_uses": [],
    "contains": [
     "choose:frac_xy_relation(x, y)"
@@ -4644,7 +4644,7 @@
   },
   "frac_between(x, y)": {
    "case_uses": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "frac_as_sum(k, x)",
@@ -4687,7 +4687,7 @@
   "frac_greatest(xs)": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "choose:frac_xy_relation(x, y)"
@@ -4735,7 +4735,7 @@
   "frac_sum_model(xs)": {
    "case_uses": [],
    "contains": [
-    "amount_sum(xs)#1"
+    "amount_sum(xs)"
    ],
    "givens": {
     "xs": {
@@ -4758,7 +4758,7 @@
     "xs"
    ]
   },
-  "frac_xy_relation(x, y)#1": {
+  "frac_xy_relation(x, y)": {
    "case_uses": [],
    "contains": [
     "relation_ab(a, b)"
@@ -4906,12 +4906,466 @@
     "y"
    ]
   },
-  "frac_xy_relation(x, y)#2": {
+  "frac_xy_relation(x, y) by compare each with one half": {
+   "case_uses": [],
+   "contains": [
+    "relation_ab(a, b)"
+   ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
+   "own_steps": [
+    "frac.via_benchmark",
+    "mul.double"
+   ],
+   "produces": "frac_xy_relation",
+   "sampled": [
+    "028ec05f48b64d50d9ad5d5ed89ec30ce341478ec0639e609f4eec770595870f",
+    "09a82d33194a6b3885e0c3ad4e037362c42867e83a8bde4b3961885359584d1d",
+    "0d3a3180797dad19a1e9e83620b159c5801b1ba916897dbfaa452136f75cf3aa",
+    "105945328f68c2973ba203738a677e419fe9bc944c876912cbf5b84de8334913",
+    "12a85a20861178a0a73c670cd1cbe717dff48cd60f7afdf5abca35c44bda9326",
+    "14b5b56699a2c8ae32b0a29bc33c47b7b945e7ee86f0e106d05a9142eadc7a93",
+    "174ae4e51e7c05cac952975168eed89898b50384955f9a8944374233472de2d7",
+    "1758fe8d58786414dc755f2a69f5733bc1e68535cba1354f0f4c2cc647b45190",
+    "1b5dd3eeb31df5f8b81351694680907d4c79a105591c550b3e8a6e2a1e3f0963",
+    "1d86385ae575ffdbdf72302143c957deb5c9dd04337985ff56e90091bd966b9b",
+    "235926125dc318710cc51ba77cc487859ac38c288e90a9664545be4a59d84e55",
+    "2773192b62770af294e78fa41008bd19e77b986adf51f5b0fb0608c19a611019",
+    "31d9dd2b9fadb9ab127156a551b5af6b00d706117ebf06cff2cd81e3e0db28ad",
+    "33086aa9b195e678842c8b74677f7c2907587f2539dadd374d0496c8e3dd23ff",
+    "3ad9a0671321b6efbcc5d20500d14a929240ccda7b3de86120fb9f984ccd5497",
+    "42bf11ba29ee1facb8520aa02108442e5f70200ae2bb25025c5828b5be645fea",
+    "47f4743ec62975690c099a575391a8a98a2c037dda2f0fa40120ecdc8f3ddc8c",
+    "48278afb91c0c52a2484336071712ab784fb06b03be0f586869f1a9f0c9a2b1d",
+    "4add66f8ec3cf9e8cc907633aa27f924c06c656c03bc43d5f3944a56e4626407",
+    "4b04f8790d1c546ce20b7b28bd2351da07363fde2d3343283e3fcb82e0b8cf88",
+    "4c1be4222355fcbc145970481ef74bc00554f86961f904116b42c15029f19a62",
+    "4c8aa2d393c4deba8c3ec3ef2a19eb92e125348a0ce902d9169e6aec8f7b7eea",
+    "5092ef7c30e693698954da1402f4a1963a28d4ec897e699bb8296e882c7f0b44",
+    "51a3eb57675d4da4b8b756b197c21ae3bc4e7f2c3393b96637571e88e18dde32",
+    "542681fa198a2cfb520ab38b095324ca9e673c9674b1cb567fc707540dbbb714",
+    "54cda9a17ffea23199eb7c44bbaa272eceda741395f6eb75aa26525fab0841ed",
+    "55053062456be1a45db41713275254400b5ebd93de619feb5bef3ae55e9fd568",
+    "5939acf55e85538ea69422eb85776c8327573cd158242fea7f6b0de406dd965e",
+    "5aec196fb8c827545ee694c3f551e8e238ed936600c3865a62ef2324d77fd4a7",
+    "6434d4dea2e700f45da28a60ae8015de4a6228d6413711d6978e6c74e2f1a8c5",
+    "674da281920f6e56744436bc52cee6da52fe342203f26fd15dec73b47c4c1684",
+    "6a4db8ea1cda236b3e27d6381161ad9ca9bb008853ce9dfe43033f6472958bdf",
+    "6c0daee79e3448f512a61b435391e0f894070cc5fa2ceb6fc1c84d8b75cc4514",
+    "6d2f6cfd34411c94603e332bf437c7959586cef61314bdb1e365daf76abbc3db",
+    "728c5fb2a45f8e2aed2bcaf7035b3b0212f80b68eb76076e6fababa1eacfc84c",
+    "73c5e4dad571d27182c313e1e02a46f59a119706947498710918b2aaa607b8bc",
+    "7babecf490e442a0e347a0d603212c77c1bde468ef4705187145f953c7a84ced",
+    "8259a4ac0e8b5bf8742dc7eef595821f3eb118fc47c92a399eeb542acc11be92",
+    "85529fd1a165537908d6227a42c5d7493443e5fde13e33985154fb118c903a90",
+    "86870151d85689c57a1c4f92ca75db019aecc25d97b44f4e205e1f77afe9f2c7",
+    "9a5f00bc9bde0e7b760b0ec3f3919f1f92cb019fdd0e134c0cf3825d28a9bb1c",
+    "9e29b4841eaab1449b36037f1f82a31c14a24e80cdfbb47b567d66462d1d2f89",
+    "9e4addcfa7095e1a6913725078cb5cdd6402c57f962da883c0245277ad4c00b2",
+    "9e5a062ff4c5c2eca2a48e0501785f6aa2256c7b7f206a75f0c9c6700be5caec",
+    "b1a90b1d71a6dff2210c86ba0cd367d248f2897e34dd409c380d6ad22c988d78",
+    "b6240f2662b482558c081a4deb4798f3ca553ec0646a6157505d414fa91aa026",
+    "b655eb40130b6b8d8a95b90474d9cfbd227ecaae0200a60b152d3fac1fee311e",
+    "bc04c4d1709653cdaa3d8fb34afa1a1951d5dc2a7f69f50daaf4867973795896",
+    "bcd124b2cc16a8c7502dbe02572a3acc7eaa5b263fe5d6e04eebf1d950753f30",
+    "bf9b443188c8aa68524b2e1796894e502b0bb03205b68dcb4182ab90b98637e9",
+    "c049bb55ffb3d9be0bf5c5df266bceba3cc3dcd5f8455bba795eb76fb89bcb0b",
+    "c15449ffcc8c4efea8075fcfff0f24af64fe38f30ba355c6e4a2c0fbefdfeadb",
+    "c2b27ad65e44455466cbd4079f69d22a84276e6bae9147eeb14239d99f339e57",
+    "c45c28c2ee4013e67fc64e9b186543c317ff5f5c5459b7d5da82ba83eeae1ebe",
+    "c92e36be06833245401419a3cacfe73926c467a420e973a6f56b2f6fe61a5a61",
+    "d6cd2504b6a03204c99187caf8f744d869c1fa6806b3ca68ec1d1f3a17c3970e",
+    "d9eb96f72b2cf77166feedd34e3752f4b26f928b695985b4dba78a686718da5f",
+    "debdcc15cec54f9b771d3a231022aa6f733df749f19c6af90ce1189afff886f0",
+    "e06eb4e0bedab48ee7ec94307e72bf3359eeda0d3baca622c791b68f7d471e9c",
+    "e18b702454b841a47394d47b15dcde4441c24d9326c1f3a49df42ab9a3d8e3aa",
+    "e4fad3e1111d4166b825a779c311d77d453a8acd95d53182a57b3fc810aef0e2",
+    "eb04996bfe831472a5a2b6f7b3784948994d51b0a437e7b4cc9fe97247c11ef3",
+    "ee514651d7fa4f3cae677f28fae296ef9a54dfc51daa74d887f0de8a6c4be4a7",
+    "f252ee7d40272ddf7ad96d86034c7e8a042ce3c29e4d034f563bc01c6f603738",
+    "f9abfc8a4cf2c21c04478e2bf45e502ca6b324d4b17e7c9db4e6f3743e87e9f2",
+    "fb69b72da08544ae7dfc0c0931ee8bba1766a1fb8c1dac865f445b84fbd5c8ba",
+    "fc30547505e88640380cf9a81a6655c14d58f7a25b992c1f4856819868ce03c8",
+    "ff3716de4be2a87c9f26df7c5ac177e16cfe229f2d2c709454bb2b8a0e5de554",
+    "ff6daba4ce7f6d776e171b476d2de60b576db2d2db50b29ff022835fcdb242ff"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ]
+  },
+  "frac_xy_relation(x, y) by compare each with one whole": {
+   "case_uses": [],
+   "contains": [
+    "relation_ab(a, b)"
+   ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
+   "own_steps": [
+    "frac.via_benchmark"
+   ],
+   "produces": "frac_xy_relation",
+   "sampled": [
+    "0c24cd606364d8115ec944ceef674bd4a5cdc88a85cdc7439b3e313520081978",
+    "0cc9d2d938906e3a59d5471e1120bb053615f9aa55bd6bdc3a082a74417f44f3",
+    "105945328f68c2973ba203738a677e419fe9bc944c876912cbf5b84de8334913",
+    "1254f52912ab075fbe0dae471cae4a2bad0a0d30661cb7c55b5f9390b6d06115",
+    "14fae7cf78ec4261164d9e3d41be167b83a797f84a13c2aeb0ef12960bc5b18e",
+    "16057e1344aa0cf3e81a9d11010a1d093c5d536357a79b5152cbd760ded78435",
+    "1b5dd3eeb31df5f8b81351694680907d4c79a105591c550b3e8a6e2a1e3f0963",
+    "20ff91cfa4de0050f2af0fafe0817df275c684eaa87280f4685f44d8355c09ab",
+    "29ba9e4b56d8b72c7ea323666855e7ffe46ef7df2c9b87b46e2887eab9137691",
+    "36ce8fb19ee3079c120982a96e8a03d6c36af7ffdfe6df48f5bf91972a2b56f6",
+    "3ad9a0671321b6efbcc5d20500d14a929240ccda7b3de86120fb9f984ccd5497",
+    "42db3298bec50926dd8c6a30c95a3040b2143598be64ca43fa0606d4f43e4c46",
+    "4ab2011114a7acb914bdabeea8b0a3fa07e7c9c9c530435ff1e09332c5a5ef14",
+    "4b04f8790d1c546ce20b7b28bd2351da07363fde2d3343283e3fcb82e0b8cf88",
+    "4c8aa2d393c4deba8c3ec3ef2a19eb92e125348a0ce902d9169e6aec8f7b7eea",
+    "51a3eb57675d4da4b8b756b197c21ae3bc4e7f2c3393b96637571e88e18dde32",
+    "52b83dda43e7329375427e6607004312232034eef05a1c88424373295b79b3dc",
+    "542681fa198a2cfb520ab38b095324ca9e673c9674b1cb567fc707540dbbb714",
+    "544b45089acbd0b5ff5680922561f417013c2e9e6370b6b89ede86ef24cef82b",
+    "546cd904a58f77cb80d3765aa3496c287cfbbf9773335f7a5f7f9dbfc8d9d9f8",
+    "54cda9a17ffea23199eb7c44bbaa272eceda741395f6eb75aa26525fab0841ed",
+    "55a841e1e35333eeaf0bfd4e579cc7101209654571103394a98fb67cbbb5a585",
+    "5aec196fb8c827545ee694c3f551e8e238ed936600c3865a62ef2324d77fd4a7",
+    "5da0c506883e5468063e73d44e666aa59e043a912beb18e19bb1deb18fc6b31a",
+    "6051f111a903d131d96752aa01c5229907e1b7b83e760f4777ec838d39e64f58",
+    "64276cd1499cfa4021f479828b3816c98996f321c6796c77552570a020a3039b",
+    "6434d4dea2e700f45da28a60ae8015de4a6228d6413711d6978e6c74e2f1a8c5",
+    "674da281920f6e56744436bc52cee6da52fe342203f26fd15dec73b47c4c1684",
+    "6a5c726b687732f24628ceec74f9a1245e8a39fb1ae5b47168b4026b04210624",
+    "6c0daee79e3448f512a61b435391e0f894070cc5fa2ceb6fc1c84d8b75cc4514",
+    "6fc67ceb3dd5d826c481b7dae415bc29d721723cb746a0a85672fc3e7b7c6b4d",
+    "728c5fb2a45f8e2aed2bcaf7035b3b0212f80b68eb76076e6fababa1eacfc84c",
+    "73c5e4dad571d27182c313e1e02a46f59a119706947498710918b2aaa607b8bc",
+    "796f9e062d0543ec6fd033f446f0f9ecdb51a1fc3bba2179416e62b23fa2c782",
+    "7babecf490e442a0e347a0d603212c77c1bde468ef4705187145f953c7a84ced",
+    "7d5db76ca34441baa2ec344f3d4ba6fe777579538730bf0b45003bf65834f902",
+    "7ec66e5dae14177fbb1a46bf1ee2191b8031b8209a64ece0349e98bc31bb4505",
+    "8259a4ac0e8b5bf8742dc7eef595821f3eb118fc47c92a399eeb542acc11be92",
+    "83ecea9cd11e35c4b132eac517ebc5e5453266cbd268dfa2da76996d59dc4b0e",
+    "86870151d85689c57a1c4f92ca75db019aecc25d97b44f4e205e1f77afe9f2c7",
+    "9892aeb81a81a74e0ad36fc66b6b8a9f81a923598742273f12321b73f87968b1",
+    "98f0bf28720d674ac93b10231d817f7e1e161721667f6147f810111e5f3678cc",
+    "9c7d9d1184a8172edd342fbcf9507fc3ee0628460bf5fd2d5cb3e33afe8d4fd4",
+    "a1749cd6d6d91a28b6e5b3a8bc2842818792c003cab7ec2f11e5fae8603b7408",
+    "a547ac605c0c5cbc5a874f0981f43be504673afde8fce1e3d988d81445a5e9a3",
+    "bf85d7803d5ed63cf1e2f660702ee6c4b84d5239edec97f9871a719f0c5f5777",
+    "c049bb55ffb3d9be0bf5c5df266bceba3cc3dcd5f8455bba795eb76fb89bcb0b",
+    "c15449ffcc8c4efea8075fcfff0f24af64fe38f30ba355c6e4a2c0fbefdfeadb",
+    "c42aa4bec528789910c8b1458c3c1dd0dd8edb6ea6dfcaa2893f77e787c1704e",
+    "cc84a002098f4a49b6a0b30eb31226e0c9d0bb9f24c13a97cf3615141b6d1ce4",
+    "d10eaf2f4f6d570e48ac0fb9185e3edc0cc1dd583506f6c8e4c77439d39b78f3",
+    "dc502f7413faa2537482ad273053b2b9c444e394789983312a741d3716f9004c",
+    "e18b702454b841a47394d47b15dcde4441c24d9326c1f3a49df42ab9a3d8e3aa",
+    "e28f077ea3a739aab26d81d1f77cc340899a2282e5cc0983cb2d77ac9ed8eff4",
+    "e4a215d24647b54b9e687b45b27a7b119f2b53d490cc13b6d289dcdc1fdd17ae",
+    "e4fad3e1111d4166b825a779c311d77d453a8acd95d53182a57b3fc810aef0e2",
+    "eb04996bfe831472a5a2b6f7b3784948994d51b0a437e7b4cc9fe97247c11ef3",
+    "f252ee7d40272ddf7ad96d86034c7e8a042ce3c29e4d034f563bc01c6f603738",
+    "f6fb5fa4e071f320466d2f1b6fca1b0e9a26597dd8c993c6449a75cc51390c72",
+    "fa8b3c3d4bbc311133c2cdc8793c499ece25f60c2ad87d79093b839714d6dba2",
+    "fe31bc22675265372f2410b99b5c9461486d0f9d7a3b3ba85880cd4b339738a4"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ]
+  },
+  "frac_xy_relation(x, y) by compare the sizes of the parts": {
+   "case_uses": [],
+   "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
+   "own_steps": [
+    "frac.decide_num_same",
+    "frac.via_numerators"
+   ],
+   "produces": "frac_xy_relation",
+   "sampled": [
+    "12a85a20861178a0a73c670cd1cbe717dff48cd60f7afdf5abca35c44bda9326",
+    "16057e1344aa0cf3e81a9d11010a1d093c5d536357a79b5152cbd760ded78435",
+    "1b5dd3eeb31df5f8b81351694680907d4c79a105591c550b3e8a6e2a1e3f0963",
+    "2773192b62770af294e78fa41008bd19e77b986adf51f5b0fb0608c19a611019",
+    "329e9d8253c5cef08bd3ed53051fcf6f9cbf92043553f76df073b641ad3d1194",
+    "33086aa9b195e678842c8b74677f7c2907587f2539dadd374d0496c8e3dd23ff",
+    "3ad9a0671321b6efbcc5d20500d14a929240ccda7b3de86120fb9f984ccd5497",
+    "4a7bca6efd11c45bfd4e4ec989d965e8d0101ab30e1c05290867fcf9efc6caae",
+    "4b04f8790d1c546ce20b7b28bd2351da07363fde2d3343283e3fcb82e0b8cf88",
+    "4b743c3d68e04e434e008dd43d30628a0226c7a16450677a5e6a2f0b6b973516",
+    "4c1be4222355fcbc145970481ef74bc00554f86961f904116b42c15029f19a62",
+    "51a3eb57675d4da4b8b756b197c21ae3bc4e7f2c3393b96637571e88e18dde32",
+    "52b83dda43e7329375427e6607004312232034eef05a1c88424373295b79b3dc",
+    "546cd904a58f77cb80d3765aa3496c287cfbbf9773335f7a5f7f9dbfc8d9d9f8",
+    "5d68f1159cfacefd59c392be4b932a5ef7675242a92328ca58a8bf4b508b585c",
+    "5da0c506883e5468063e73d44e666aa59e043a912beb18e19bb1deb18fc6b31a",
+    "6c0daee79e3448f512a61b435391e0f894070cc5fa2ceb6fc1c84d8b75cc4514",
+    "6fc67ceb3dd5d826c481b7dae415bc29d721723cb746a0a85672fc3e7b7c6b4d",
+    "728c5fb2a45f8e2aed2bcaf7035b3b0212f80b68eb76076e6fababa1eacfc84c",
+    "746ef17e23f06e5b2a1fa23b85c783e16a05ebaee3d433b7efd42a19ccc52d9f",
+    "796f9e062d0543ec6fd033f446f0f9ecdb51a1fc3bba2179416e62b23fa2c782",
+    "8fc96ed212b165e10a5fa990907b2f0e86c1330854771bcec5863b4126cd88d5",
+    "92958c6ae1abbbf4f1dfd047f8f598bfe56f5dc4d315ed84151d8ffea17616d0",
+    "9e4addcfa7095e1a6913725078cb5cdd6402c57f962da883c0245277ad4c00b2",
+    "9e5a062ff4c5c2eca2a48e0501785f6aa2256c7b7f206a75f0c9c6700be5caec",
+    "ae522cfaff8eedb07fd0e594f80b49c49e57c3c60c92b964ac5b0c255a05c240",
+    "bcd124b2cc16a8c7502dbe02572a3acc7eaa5b263fe5d6e04eebf1d950753f30",
+    "c42aa4bec528789910c8b1458c3c1dd0dd8edb6ea6dfcaa2893f77e787c1704e",
+    "d6cd2504b6a03204c99187caf8f744d869c1fa6806b3ca68ec1d1f3a17c3970e",
+    "d9eb96f72b2cf77166feedd34e3752f4b26f928b695985b4dba78a686718da5f",
+    "db4cb09e6f53c5d480d35899ff6994b4a0fffaed78653b429c099b02b247b912",
+    "dc502f7413faa2537482ad273053b2b9c444e394789983312a741d3716f9004c",
+    "e28f077ea3a739aab26d81d1f77cc340899a2282e5cc0983cb2d77ac9ed8eff4",
+    "eb04996bfe831472a5a2b6f7b3784948994d51b0a437e7b4cc9fe97247c11ef3",
+    "edb5a0225f64e3152cfa3892e8f3fe2d9ea83fa4e83057a9ffd56349bf7e730d",
+    "f9c35910d3840a84093d89c54a442c54001b6b19c9bbfdeed38c5e1745e3a992",
+    "fb69b72da08544ae7dfc0c0931ee8bba1766a1fb8c1dac865f445b84fbd5c8ba"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ]
+  },
+  "frac_xy_relation(x, y) by compare the sizes of the parts needing product(a, b)": {
    "case_uses": [
     "angle_missing_part(known, n, whole)"
    ],
    "contains": [
-    "product(a, b)#1",
+    "product(a, b)"
+   ],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
+   "own_steps": [
+    "frac.decide_num_same",
+    "frac.via_numerators"
+   ],
+   "produces": "frac_xy_relation",
+   "sampled": [
+    "028ec05f48b64d50d9ad5d5ed89ec30ce341478ec0639e609f4eec770595870f",
+    "0c24cd606364d8115ec944ceef674bd4a5cdc88a85cdc7439b3e313520081978",
+    "0dc87a7d1d48387c577610ce4f6895003aac99534f687f6973d64d3ccb4c1247",
+    "0f7ac59aa06f590a76451886fc2592ec354c8c0013db97f43aa6a2d689a63404",
+    "1254f52912ab075fbe0dae471cae4a2bad0a0d30661cb7c55b5f9390b6d06115",
+    "14b5b56699a2c8ae32b0a29bc33c47b7b945e7ee86f0e106d05a9142eadc7a93",
+    "1693a959d9dbc9a585bdbcc07770cff07e466462e1d9947165030c614054142a",
+    "1b5dd3eeb31df5f8b81351694680907d4c79a105591c550b3e8a6e2a1e3f0963",
+    "1fc18f360be58a46835a6b25a0c3b677cac2ad1d8fc0755e93c79e12cdac72a9",
+    "20ff91cfa4de0050f2af0fafe0817df275c684eaa87280f4685f44d8355c09ab",
+    "250430494f7a0ca9b2fcfeb13baf112d9a4346fef7b14294c8f3ef1a181cbeb6",
+    "2781fe94a6452f093d49920de57f3d9898ad18dfaead41de06445cff1e4f0b33",
+    "2c1fcb8f64d8c34c47ba1560c8518b36f5e1db3c1ebad58a1e27efd0f2d1c2d1",
+    "36ce8fb19ee3079c120982a96e8a03d6c36af7ffdfe6df48f5bf91972a2b56f6",
+    "3d45055422019ea010de44ee311c8f63c83ad04c0645ff6077e37b5e1ab59ec7",
+    "3f25acf69ee6bf2a90ec993323728f80b7d1899011f103fc2c4beac7cb4ca1a7",
+    "436ddfbe3227e60a58cc6464735af824698f566129fe5de16fbe636ed95207d5",
+    "44e92f894893d866a2b192113e24e2d2d7682d24648d75789aeb9f3e32f55793",
+    "45ad28fada88b090e9ca8772ad92fa9568a00a7c4ef91aa31b01872f1ba4e264",
+    "47f4743ec62975690c099a575391a8a98a2c037dda2f0fa40120ecdc8f3ddc8c",
+    "4ab2011114a7acb914bdabeea8b0a3fa07e7c9c9c530435ff1e09332c5a5ef14",
+    "4add66f8ec3cf9e8cc907633aa27f924c06c656c03bc43d5f3944a56e4626407",
+    "4b04f8790d1c546ce20b7b28bd2351da07363fde2d3343283e3fcb82e0b8cf88",
+    "4c1be4222355fcbc145970481ef74bc00554f86961f904116b42c15029f19a62",
+    "4c8aa2d393c4deba8c3ec3ef2a19eb92e125348a0ce902d9169e6aec8f7b7eea",
+    "544b45089acbd0b5ff5680922561f417013c2e9e6370b6b89ede86ef24cef82b",
+    "58c7e1b8c0d973b165ac4ebb1a4c52ca428829aa55430a5be2d4ee1fb38e6e0e",
+    "5939acf55e85538ea69422eb85776c8327573cd158242fea7f6b0de406dd965e",
+    "5da0c506883e5468063e73d44e666aa59e043a912beb18e19bb1deb18fc6b31a",
+    "6051f111a903d131d96752aa01c5229907e1b7b83e760f4777ec838d39e64f58",
+    "616cce582bcce3ed465cd722fcfc3860f2dae3c37fea780265cb2c9e1e3b2089",
+    "64276cd1499cfa4021f479828b3816c98996f321c6796c77552570a020a3039b",
+    "6434d4dea2e700f45da28a60ae8015de4a6228d6413711d6978e6c74e2f1a8c5",
+    "6c9fca3194ea6f18eba190fc219b8fc875f8e8e6dbe3e9e89ba9aaaeda2d34be",
+    "6cb0aea826176226b0f4f3342b510e4ded58c3df3322d41288374ca29d18a8c5",
+    "6d26a55b65a3d71b56695884aae48c5aa62c0d8de2fdcbe5e944f8707690e6a5",
+    "73210b5b29b88562737dc486ea5a2d0346c5caf86512265196b5757d07d27557",
+    "76d4192caa45bd53c5d17bd25d6946853da47b1ee61d36b63548cfa94ec17c34",
+    "796f9e062d0543ec6fd033f446f0f9ecdb51a1fc3bba2179416e62b23fa2c782",
+    "7a818e17485632e7c6a87d32b5655689afe7313b6f9b83b62787255d6afefd96",
+    "7babecf490e442a0e347a0d603212c77c1bde468ef4705187145f953c7a84ced",
+    "7be3c6a442f58b92a0b35c6203fe309aa4eaf8bbceaeade447871c7abbad3b23",
+    "86870151d85689c57a1c4f92ca75db019aecc25d97b44f4e205e1f77afe9f2c7",
+    "89cbdb9c688fdb5e603f51a792452d8d866b487e440d01990d2111a9160495d2",
+    "9b5707fd59dd464e41d3851f9d37e85ab31f0c88db7b2d10ccdeb515baaec51c",
+    "9d0b8919539528a9143f64857e8c46d28b2976b7de1dd6f73b7332d7891e7d06",
+    "9e4addcfa7095e1a6913725078cb5cdd6402c57f962da883c0245277ad4c00b2",
+    "a450dc741930161ca7c4ef975aa789c2fdeac6bda0988693fe185462d17f7064",
+    "a9afe4f70dec5733931804e2bcb94a12f83e88ea7099e2765d273bde1a3a1c92",
+    "add0c76e2fc8e814d40c7a3db4c7cecc4360eea469906ce0c0efb4573d692d9b",
+    "af34c9ec07956fdb1a108f44885e18cabb88671c944fe952ad75c5f0de812642",
+    "b107aac9bfdc8066f8870dccb5e6459d66a00cb5d1609823bcecef8e8060d2b0",
+    "b60117f63f0e0c2625507edb64ad28632dd5934bf3ef338b0a5baa4a1db79956",
+    "b6240f2662b482558c081a4deb4798f3ca553ec0646a6157505d414fa91aa026",
+    "b655eb40130b6b8d8a95b90474d9cfbd227ecaae0200a60b152d3fac1fee311e",
+    "b77886cbd679b9323d5476e19d59eda55fb4007f7958cb655d5fe181f4631382",
+    "bc04c4d1709653cdaa3d8fb34afa1a1951d5dc2a7f69f50daaf4867973795896",
+    "bd13ab42ab05b3e0f8e41bbfaf42e01f34073d6780fd4bb59636d59daeebbdf1",
+    "be49d4992b17ee9e56b71aa0488bf0df91b47c9e916bf4e5cf42bf8f9b0d9136",
+    "c049bb55ffb3d9be0bf5c5df266bceba3cc3dcd5f8455bba795eb76fb89bcb0b",
+    "c15449ffcc8c4efea8075fcfff0f24af64fe38f30ba355c6e4a2c0fbefdfeadb",
+    "cacf0b3998eb7717549560a83e75974e4cc3d5bedfd5f55d48cb9372ecd568ff",
+    "ccc134586636d7ac290babced29ce9797b015d34f92a17f019d5bd3d549f8714",
+    "d52558ae065a2bf784f4426b98ef2e8b892ec1d0bf62eb35b88dc9cbdae21261",
+    "d55ef87b29473365b4276b26ec457d7ab591723d57decedc66693a07b2e3a4c3",
+    "d65f948372ab9076749bb40dedf55bdc72f6e6900c2f5d5767be59c1aa88bda9",
+    "d6cd2504b6a03204c99187caf8f744d869c1fa6806b3ca68ec1d1f3a17c3970e",
+    "d9eb96f72b2cf77166feedd34e3752f4b26f928b695985b4dba78a686718da5f",
+    "dd915bdbf6b33e1e146b1c3e44245b80be3112582b5074e211633fd54eb9c03d",
+    "e06eb4e0bedab48ee7ec94307e72bf3359eeda0d3baca622c791b68f7d471e9c",
+    "e4b0576ecf77ebb396b47baffdb5835932e230f42a32c6e519eae48f1991fab1",
+    "e4ba3caa49312d9b10428aa05d1cad4d95c0abd64861643c80d93759bd8ca3eb",
+    "e5bb615252cc8095c94da38a3336f1f7b0d2ca3accac35615e52c26fc20d6116",
+    "ea605644d8615758ea30c65be6c15e95a9d65834a44705c479a031012a724183",
+    "eb04996bfe831472a5a2b6f7b3784948994d51b0a437e7b4cc9fe97247c11ef3",
+    "ecaa1af7cbcbfe677f76f648684e395068c3190449eaffcd14efc6ad41e1a95d",
+    "ee514651d7fa4f3cae677f28fae296ef9a54dfc51daa74d887f0de8a6c4be4a7",
+    "f2113749487af67bfa0767f8c434cfd26d73ac53aa82da989b1bbff5b0588061",
+    "f571b5ffa40ab527d2d8c37f2cfe47e604b108b89d044d96dc29b7ba6e6265db",
+    "f7511426aa331b062ba4d1667f44a5b66d39b2c6ccd01ba89ff3d9efd1556475",
+    "f7774578d1ed393a9fffaea21b31bfdfa403f98d4f2f0738b5a7efa08ed598c6",
+    "fb202e98d2c64b6f8719ff9f07674c0041d4e995e8cff77e8b6e5b1337ab9be7",
+    "fc30547505e88640380cf9a81a6655c14d58f7a25b992c1f4856819868ce03c8",
+    "fe31bc22675265372f2410b99b5c9461486d0f9d7a3b3ba85880cd4b339738a4",
+    "ff107dc854eb74df548095d0f5b80762c2295e82c26810b28490a0f19e775233"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ]
+  },
+  "frac_xy_relation(x, y) by compare what each is short of a whole": {
+   "case_uses": [
+    "difference(a, b)"
+   ],
+   "contains": [],
+   "givens": {
+    "x": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    },
+    "y": {
+     "sorts": [
+      "amount",
+      "numbers"
+     ],
+     "written": [
+      "fraction"
+     ]
+    }
+   },
+   "own_steps": [
+    "frac.via_gap",
+    "frac.via_numerators"
+   ],
+   "produces": "frac_xy_relation",
+   "sampled": [
+    "105945328f68c2973ba203738a677e419fe9bc944c876912cbf5b84de8334913",
+    "14b5b56699a2c8ae32b0a29bc33c47b7b945e7ee86f0e106d05a9142eadc7a93",
+    "4add66f8ec3cf9e8cc907633aa27f924c06c656c03bc43d5f3944a56e4626407",
+    "5092ef7c30e693698954da1402f4a1963a28d4ec897e699bb8296e882c7f0b44",
+    "54cda9a17ffea23199eb7c44bbaa272eceda741395f6eb75aa26525fab0841ed",
+    "5da0c506883e5468063e73d44e666aa59e043a912beb18e19bb1deb18fc6b31a",
+    "6a4db8ea1cda236b3e27d6381161ad9ca9bb008853ce9dfe43033f6472958bdf",
+    "6cb0aea826176226b0f4f3342b510e4ded58c3df3322d41288374ca29d18a8c5",
+    "8259a4ac0e8b5bf8742dc7eef595821f3eb118fc47c92a399eeb542acc11be92",
+    "9e4addcfa7095e1a6913725078cb5cdd6402c57f962da883c0245277ad4c00b2",
+    "b6240f2662b482558c081a4deb4798f3ca553ec0646a6157505d414fa91aa026",
+    "b77886cbd679b9323d5476e19d59eda55fb4007f7958cb655d5fe181f4631382",
+    "c049bb55ffb3d9be0bf5c5df266bceba3cc3dcd5f8455bba795eb76fb89bcb0b",
+    "cacf0b3998eb7717549560a83e75974e4cc3d5bedfd5f55d48cb9372ecd568ff",
+    "d52558ae065a2bf784f4426b98ef2e8b892ec1d0bf62eb35b88dc9cbdae21261",
+    "d6cd2504b6a03204c99187caf8f744d869c1fa6806b3ca68ec1d1f3a17c3970e",
+    "d9eb96f72b2cf77166feedd34e3752f4b26f928b695985b4dba78a686718da5f",
+    "ff6daba4ce7f6d776e171b476d2de60b576db2d2db50b29ff022835fcdb242ff"
+   ],
+   "takes": [
+    "x",
+    "y"
+   ]
+  },
+  "frac_xy_relation(x, y) needing product(a, b)": {
+   "case_uses": [
+    "angle_missing_part(known, n, whole)"
+   ],
+   "contains": [
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -5087,460 +5541,6 @@
     "y"
    ]
   },
-  "frac_xy_relation(x, y)#3": {
-   "case_uses": [],
-   "contains": [
-    "relation_ab(a, b)"
-   ],
-   "givens": {
-    "x": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    },
-    "y": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    }
-   },
-   "own_steps": [
-    "frac.via_benchmark",
-    "mul.double"
-   ],
-   "produces": "frac_xy_relation",
-   "sampled": [
-    "028ec05f48b64d50d9ad5d5ed89ec30ce341478ec0639e609f4eec770595870f",
-    "09a82d33194a6b3885e0c3ad4e037362c42867e83a8bde4b3961885359584d1d",
-    "0d3a3180797dad19a1e9e83620b159c5801b1ba916897dbfaa452136f75cf3aa",
-    "105945328f68c2973ba203738a677e419fe9bc944c876912cbf5b84de8334913",
-    "12a85a20861178a0a73c670cd1cbe717dff48cd60f7afdf5abca35c44bda9326",
-    "14b5b56699a2c8ae32b0a29bc33c47b7b945e7ee86f0e106d05a9142eadc7a93",
-    "174ae4e51e7c05cac952975168eed89898b50384955f9a8944374233472de2d7",
-    "1758fe8d58786414dc755f2a69f5733bc1e68535cba1354f0f4c2cc647b45190",
-    "1b5dd3eeb31df5f8b81351694680907d4c79a105591c550b3e8a6e2a1e3f0963",
-    "1d86385ae575ffdbdf72302143c957deb5c9dd04337985ff56e90091bd966b9b",
-    "235926125dc318710cc51ba77cc487859ac38c288e90a9664545be4a59d84e55",
-    "2773192b62770af294e78fa41008bd19e77b986adf51f5b0fb0608c19a611019",
-    "31d9dd2b9fadb9ab127156a551b5af6b00d706117ebf06cff2cd81e3e0db28ad",
-    "33086aa9b195e678842c8b74677f7c2907587f2539dadd374d0496c8e3dd23ff",
-    "3ad9a0671321b6efbcc5d20500d14a929240ccda7b3de86120fb9f984ccd5497",
-    "42bf11ba29ee1facb8520aa02108442e5f70200ae2bb25025c5828b5be645fea",
-    "47f4743ec62975690c099a575391a8a98a2c037dda2f0fa40120ecdc8f3ddc8c",
-    "48278afb91c0c52a2484336071712ab784fb06b03be0f586869f1a9f0c9a2b1d",
-    "4add66f8ec3cf9e8cc907633aa27f924c06c656c03bc43d5f3944a56e4626407",
-    "4b04f8790d1c546ce20b7b28bd2351da07363fde2d3343283e3fcb82e0b8cf88",
-    "4c1be4222355fcbc145970481ef74bc00554f86961f904116b42c15029f19a62",
-    "4c8aa2d393c4deba8c3ec3ef2a19eb92e125348a0ce902d9169e6aec8f7b7eea",
-    "5092ef7c30e693698954da1402f4a1963a28d4ec897e699bb8296e882c7f0b44",
-    "51a3eb57675d4da4b8b756b197c21ae3bc4e7f2c3393b96637571e88e18dde32",
-    "542681fa198a2cfb520ab38b095324ca9e673c9674b1cb567fc707540dbbb714",
-    "54cda9a17ffea23199eb7c44bbaa272eceda741395f6eb75aa26525fab0841ed",
-    "55053062456be1a45db41713275254400b5ebd93de619feb5bef3ae55e9fd568",
-    "5939acf55e85538ea69422eb85776c8327573cd158242fea7f6b0de406dd965e",
-    "5aec196fb8c827545ee694c3f551e8e238ed936600c3865a62ef2324d77fd4a7",
-    "6434d4dea2e700f45da28a60ae8015de4a6228d6413711d6978e6c74e2f1a8c5",
-    "674da281920f6e56744436bc52cee6da52fe342203f26fd15dec73b47c4c1684",
-    "6a4db8ea1cda236b3e27d6381161ad9ca9bb008853ce9dfe43033f6472958bdf",
-    "6c0daee79e3448f512a61b435391e0f894070cc5fa2ceb6fc1c84d8b75cc4514",
-    "6d2f6cfd34411c94603e332bf437c7959586cef61314bdb1e365daf76abbc3db",
-    "728c5fb2a45f8e2aed2bcaf7035b3b0212f80b68eb76076e6fababa1eacfc84c",
-    "73c5e4dad571d27182c313e1e02a46f59a119706947498710918b2aaa607b8bc",
-    "7babecf490e442a0e347a0d603212c77c1bde468ef4705187145f953c7a84ced",
-    "8259a4ac0e8b5bf8742dc7eef595821f3eb118fc47c92a399eeb542acc11be92",
-    "85529fd1a165537908d6227a42c5d7493443e5fde13e33985154fb118c903a90",
-    "86870151d85689c57a1c4f92ca75db019aecc25d97b44f4e205e1f77afe9f2c7",
-    "9a5f00bc9bde0e7b760b0ec3f3919f1f92cb019fdd0e134c0cf3825d28a9bb1c",
-    "9e29b4841eaab1449b36037f1f82a31c14a24e80cdfbb47b567d66462d1d2f89",
-    "9e4addcfa7095e1a6913725078cb5cdd6402c57f962da883c0245277ad4c00b2",
-    "9e5a062ff4c5c2eca2a48e0501785f6aa2256c7b7f206a75f0c9c6700be5caec",
-    "b1a90b1d71a6dff2210c86ba0cd367d248f2897e34dd409c380d6ad22c988d78",
-    "b6240f2662b482558c081a4deb4798f3ca553ec0646a6157505d414fa91aa026",
-    "b655eb40130b6b8d8a95b90474d9cfbd227ecaae0200a60b152d3fac1fee311e",
-    "bc04c4d1709653cdaa3d8fb34afa1a1951d5dc2a7f69f50daaf4867973795896",
-    "bcd124b2cc16a8c7502dbe02572a3acc7eaa5b263fe5d6e04eebf1d950753f30",
-    "bf9b443188c8aa68524b2e1796894e502b0bb03205b68dcb4182ab90b98637e9",
-    "c049bb55ffb3d9be0bf5c5df266bceba3cc3dcd5f8455bba795eb76fb89bcb0b",
-    "c15449ffcc8c4efea8075fcfff0f24af64fe38f30ba355c6e4a2c0fbefdfeadb",
-    "c2b27ad65e44455466cbd4079f69d22a84276e6bae9147eeb14239d99f339e57",
-    "c45c28c2ee4013e67fc64e9b186543c317ff5f5c5459b7d5da82ba83eeae1ebe",
-    "c92e36be06833245401419a3cacfe73926c467a420e973a6f56b2f6fe61a5a61",
-    "d6cd2504b6a03204c99187caf8f744d869c1fa6806b3ca68ec1d1f3a17c3970e",
-    "d9eb96f72b2cf77166feedd34e3752f4b26f928b695985b4dba78a686718da5f",
-    "debdcc15cec54f9b771d3a231022aa6f733df749f19c6af90ce1189afff886f0",
-    "e06eb4e0bedab48ee7ec94307e72bf3359eeda0d3baca622c791b68f7d471e9c",
-    "e18b702454b841a47394d47b15dcde4441c24d9326c1f3a49df42ab9a3d8e3aa",
-    "e4fad3e1111d4166b825a779c311d77d453a8acd95d53182a57b3fc810aef0e2",
-    "eb04996bfe831472a5a2b6f7b3784948994d51b0a437e7b4cc9fe97247c11ef3",
-    "ee514651d7fa4f3cae677f28fae296ef9a54dfc51daa74d887f0de8a6c4be4a7",
-    "f252ee7d40272ddf7ad96d86034c7e8a042ce3c29e4d034f563bc01c6f603738",
-    "f9abfc8a4cf2c21c04478e2bf45e502ca6b324d4b17e7c9db4e6f3743e87e9f2",
-    "fb69b72da08544ae7dfc0c0931ee8bba1766a1fb8c1dac865f445b84fbd5c8ba",
-    "fc30547505e88640380cf9a81a6655c14d58f7a25b992c1f4856819868ce03c8",
-    "ff3716de4be2a87c9f26df7c5ac177e16cfe229f2d2c709454bb2b8a0e5de554",
-    "ff6daba4ce7f6d776e171b476d2de60b576db2d2db50b29ff022835fcdb242ff"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ]
-  },
-  "frac_xy_relation(x, y)#4": {
-   "case_uses": [],
-   "contains": [
-    "relation_ab(a, b)"
-   ],
-   "givens": {
-    "x": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    },
-    "y": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    }
-   },
-   "own_steps": [
-    "frac.via_benchmark"
-   ],
-   "produces": "frac_xy_relation",
-   "sampled": [
-    "0c24cd606364d8115ec944ceef674bd4a5cdc88a85cdc7439b3e313520081978",
-    "0cc9d2d938906e3a59d5471e1120bb053615f9aa55bd6bdc3a082a74417f44f3",
-    "105945328f68c2973ba203738a677e419fe9bc944c876912cbf5b84de8334913",
-    "1254f52912ab075fbe0dae471cae4a2bad0a0d30661cb7c55b5f9390b6d06115",
-    "14fae7cf78ec4261164d9e3d41be167b83a797f84a13c2aeb0ef12960bc5b18e",
-    "16057e1344aa0cf3e81a9d11010a1d093c5d536357a79b5152cbd760ded78435",
-    "1b5dd3eeb31df5f8b81351694680907d4c79a105591c550b3e8a6e2a1e3f0963",
-    "20ff91cfa4de0050f2af0fafe0817df275c684eaa87280f4685f44d8355c09ab",
-    "29ba9e4b56d8b72c7ea323666855e7ffe46ef7df2c9b87b46e2887eab9137691",
-    "36ce8fb19ee3079c120982a96e8a03d6c36af7ffdfe6df48f5bf91972a2b56f6",
-    "3ad9a0671321b6efbcc5d20500d14a929240ccda7b3de86120fb9f984ccd5497",
-    "42db3298bec50926dd8c6a30c95a3040b2143598be64ca43fa0606d4f43e4c46",
-    "4ab2011114a7acb914bdabeea8b0a3fa07e7c9c9c530435ff1e09332c5a5ef14",
-    "4b04f8790d1c546ce20b7b28bd2351da07363fde2d3343283e3fcb82e0b8cf88",
-    "4c8aa2d393c4deba8c3ec3ef2a19eb92e125348a0ce902d9169e6aec8f7b7eea",
-    "51a3eb57675d4da4b8b756b197c21ae3bc4e7f2c3393b96637571e88e18dde32",
-    "52b83dda43e7329375427e6607004312232034eef05a1c88424373295b79b3dc",
-    "542681fa198a2cfb520ab38b095324ca9e673c9674b1cb567fc707540dbbb714",
-    "544b45089acbd0b5ff5680922561f417013c2e9e6370b6b89ede86ef24cef82b",
-    "546cd904a58f77cb80d3765aa3496c287cfbbf9773335f7a5f7f9dbfc8d9d9f8",
-    "54cda9a17ffea23199eb7c44bbaa272eceda741395f6eb75aa26525fab0841ed",
-    "55a841e1e35333eeaf0bfd4e579cc7101209654571103394a98fb67cbbb5a585",
-    "5aec196fb8c827545ee694c3f551e8e238ed936600c3865a62ef2324d77fd4a7",
-    "5da0c506883e5468063e73d44e666aa59e043a912beb18e19bb1deb18fc6b31a",
-    "6051f111a903d131d96752aa01c5229907e1b7b83e760f4777ec838d39e64f58",
-    "64276cd1499cfa4021f479828b3816c98996f321c6796c77552570a020a3039b",
-    "6434d4dea2e700f45da28a60ae8015de4a6228d6413711d6978e6c74e2f1a8c5",
-    "674da281920f6e56744436bc52cee6da52fe342203f26fd15dec73b47c4c1684",
-    "6a5c726b687732f24628ceec74f9a1245e8a39fb1ae5b47168b4026b04210624",
-    "6c0daee79e3448f512a61b435391e0f894070cc5fa2ceb6fc1c84d8b75cc4514",
-    "6fc67ceb3dd5d826c481b7dae415bc29d721723cb746a0a85672fc3e7b7c6b4d",
-    "728c5fb2a45f8e2aed2bcaf7035b3b0212f80b68eb76076e6fababa1eacfc84c",
-    "73c5e4dad571d27182c313e1e02a46f59a119706947498710918b2aaa607b8bc",
-    "796f9e062d0543ec6fd033f446f0f9ecdb51a1fc3bba2179416e62b23fa2c782",
-    "7babecf490e442a0e347a0d603212c77c1bde468ef4705187145f953c7a84ced",
-    "7d5db76ca34441baa2ec344f3d4ba6fe777579538730bf0b45003bf65834f902",
-    "7ec66e5dae14177fbb1a46bf1ee2191b8031b8209a64ece0349e98bc31bb4505",
-    "8259a4ac0e8b5bf8742dc7eef595821f3eb118fc47c92a399eeb542acc11be92",
-    "83ecea9cd11e35c4b132eac517ebc5e5453266cbd268dfa2da76996d59dc4b0e",
-    "86870151d85689c57a1c4f92ca75db019aecc25d97b44f4e205e1f77afe9f2c7",
-    "9892aeb81a81a74e0ad36fc66b6b8a9f81a923598742273f12321b73f87968b1",
-    "98f0bf28720d674ac93b10231d817f7e1e161721667f6147f810111e5f3678cc",
-    "9c7d9d1184a8172edd342fbcf9507fc3ee0628460bf5fd2d5cb3e33afe8d4fd4",
-    "a1749cd6d6d91a28b6e5b3a8bc2842818792c003cab7ec2f11e5fae8603b7408",
-    "a547ac605c0c5cbc5a874f0981f43be504673afde8fce1e3d988d81445a5e9a3",
-    "bf85d7803d5ed63cf1e2f660702ee6c4b84d5239edec97f9871a719f0c5f5777",
-    "c049bb55ffb3d9be0bf5c5df266bceba3cc3dcd5f8455bba795eb76fb89bcb0b",
-    "c15449ffcc8c4efea8075fcfff0f24af64fe38f30ba355c6e4a2c0fbefdfeadb",
-    "c42aa4bec528789910c8b1458c3c1dd0dd8edb6ea6dfcaa2893f77e787c1704e",
-    "cc84a002098f4a49b6a0b30eb31226e0c9d0bb9f24c13a97cf3615141b6d1ce4",
-    "d10eaf2f4f6d570e48ac0fb9185e3edc0cc1dd583506f6c8e4c77439d39b78f3",
-    "dc502f7413faa2537482ad273053b2b9c444e394789983312a741d3716f9004c",
-    "e18b702454b841a47394d47b15dcde4441c24d9326c1f3a49df42ab9a3d8e3aa",
-    "e28f077ea3a739aab26d81d1f77cc340899a2282e5cc0983cb2d77ac9ed8eff4",
-    "e4a215d24647b54b9e687b45b27a7b119f2b53d490cc13b6d289dcdc1fdd17ae",
-    "e4fad3e1111d4166b825a779c311d77d453a8acd95d53182a57b3fc810aef0e2",
-    "eb04996bfe831472a5a2b6f7b3784948994d51b0a437e7b4cc9fe97247c11ef3",
-    "f252ee7d40272ddf7ad96d86034c7e8a042ce3c29e4d034f563bc01c6f603738",
-    "f6fb5fa4e071f320466d2f1b6fca1b0e9a26597dd8c993c6449a75cc51390c72",
-    "fa8b3c3d4bbc311133c2cdc8793c499ece25f60c2ad87d79093b839714d6dba2",
-    "fe31bc22675265372f2410b99b5c9461486d0f9d7a3b3ba85880cd4b339738a4"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ]
-  },
-  "frac_xy_relation(x, y)#5": {
-   "case_uses": [],
-   "contains": [],
-   "givens": {
-    "x": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    },
-    "y": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    }
-   },
-   "own_steps": [
-    "frac.decide_num_same",
-    "frac.via_numerators"
-   ],
-   "produces": "frac_xy_relation",
-   "sampled": [
-    "12a85a20861178a0a73c670cd1cbe717dff48cd60f7afdf5abca35c44bda9326",
-    "16057e1344aa0cf3e81a9d11010a1d093c5d536357a79b5152cbd760ded78435",
-    "1b5dd3eeb31df5f8b81351694680907d4c79a105591c550b3e8a6e2a1e3f0963",
-    "2773192b62770af294e78fa41008bd19e77b986adf51f5b0fb0608c19a611019",
-    "329e9d8253c5cef08bd3ed53051fcf6f9cbf92043553f76df073b641ad3d1194",
-    "33086aa9b195e678842c8b74677f7c2907587f2539dadd374d0496c8e3dd23ff",
-    "3ad9a0671321b6efbcc5d20500d14a929240ccda7b3de86120fb9f984ccd5497",
-    "4a7bca6efd11c45bfd4e4ec989d965e8d0101ab30e1c05290867fcf9efc6caae",
-    "4b04f8790d1c546ce20b7b28bd2351da07363fde2d3343283e3fcb82e0b8cf88",
-    "4b743c3d68e04e434e008dd43d30628a0226c7a16450677a5e6a2f0b6b973516",
-    "4c1be4222355fcbc145970481ef74bc00554f86961f904116b42c15029f19a62",
-    "51a3eb57675d4da4b8b756b197c21ae3bc4e7f2c3393b96637571e88e18dde32",
-    "52b83dda43e7329375427e6607004312232034eef05a1c88424373295b79b3dc",
-    "546cd904a58f77cb80d3765aa3496c287cfbbf9773335f7a5f7f9dbfc8d9d9f8",
-    "5d68f1159cfacefd59c392be4b932a5ef7675242a92328ca58a8bf4b508b585c",
-    "5da0c506883e5468063e73d44e666aa59e043a912beb18e19bb1deb18fc6b31a",
-    "6c0daee79e3448f512a61b435391e0f894070cc5fa2ceb6fc1c84d8b75cc4514",
-    "6fc67ceb3dd5d826c481b7dae415bc29d721723cb746a0a85672fc3e7b7c6b4d",
-    "728c5fb2a45f8e2aed2bcaf7035b3b0212f80b68eb76076e6fababa1eacfc84c",
-    "746ef17e23f06e5b2a1fa23b85c783e16a05ebaee3d433b7efd42a19ccc52d9f",
-    "796f9e062d0543ec6fd033f446f0f9ecdb51a1fc3bba2179416e62b23fa2c782",
-    "8fc96ed212b165e10a5fa990907b2f0e86c1330854771bcec5863b4126cd88d5",
-    "92958c6ae1abbbf4f1dfd047f8f598bfe56f5dc4d315ed84151d8ffea17616d0",
-    "9e4addcfa7095e1a6913725078cb5cdd6402c57f962da883c0245277ad4c00b2",
-    "9e5a062ff4c5c2eca2a48e0501785f6aa2256c7b7f206a75f0c9c6700be5caec",
-    "ae522cfaff8eedb07fd0e594f80b49c49e57c3c60c92b964ac5b0c255a05c240",
-    "bcd124b2cc16a8c7502dbe02572a3acc7eaa5b263fe5d6e04eebf1d950753f30",
-    "c42aa4bec528789910c8b1458c3c1dd0dd8edb6ea6dfcaa2893f77e787c1704e",
-    "d6cd2504b6a03204c99187caf8f744d869c1fa6806b3ca68ec1d1f3a17c3970e",
-    "d9eb96f72b2cf77166feedd34e3752f4b26f928b695985b4dba78a686718da5f",
-    "db4cb09e6f53c5d480d35899ff6994b4a0fffaed78653b429c099b02b247b912",
-    "dc502f7413faa2537482ad273053b2b9c444e394789983312a741d3716f9004c",
-    "e28f077ea3a739aab26d81d1f77cc340899a2282e5cc0983cb2d77ac9ed8eff4",
-    "eb04996bfe831472a5a2b6f7b3784948994d51b0a437e7b4cc9fe97247c11ef3",
-    "edb5a0225f64e3152cfa3892e8f3fe2d9ea83fa4e83057a9ffd56349bf7e730d",
-    "f9c35910d3840a84093d89c54a442c54001b6b19c9bbfdeed38c5e1745e3a992",
-    "fb69b72da08544ae7dfc0c0931ee8bba1766a1fb8c1dac865f445b84fbd5c8ba"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ]
-  },
-  "frac_xy_relation(x, y)#6": {
-   "case_uses": [
-    "angle_missing_part(known, n, whole)"
-   ],
-   "contains": [
-    "product(a, b)#1"
-   ],
-   "givens": {
-    "x": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    },
-    "y": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    }
-   },
-   "own_steps": [
-    "frac.decide_num_same",
-    "frac.via_numerators"
-   ],
-   "produces": "frac_xy_relation",
-   "sampled": [
-    "028ec05f48b64d50d9ad5d5ed89ec30ce341478ec0639e609f4eec770595870f",
-    "0c24cd606364d8115ec944ceef674bd4a5cdc88a85cdc7439b3e313520081978",
-    "0dc87a7d1d48387c577610ce4f6895003aac99534f687f6973d64d3ccb4c1247",
-    "0f7ac59aa06f590a76451886fc2592ec354c8c0013db97f43aa6a2d689a63404",
-    "1254f52912ab075fbe0dae471cae4a2bad0a0d30661cb7c55b5f9390b6d06115",
-    "14b5b56699a2c8ae32b0a29bc33c47b7b945e7ee86f0e106d05a9142eadc7a93",
-    "1693a959d9dbc9a585bdbcc07770cff07e466462e1d9947165030c614054142a",
-    "1b5dd3eeb31df5f8b81351694680907d4c79a105591c550b3e8a6e2a1e3f0963",
-    "1fc18f360be58a46835a6b25a0c3b677cac2ad1d8fc0755e93c79e12cdac72a9",
-    "20ff91cfa4de0050f2af0fafe0817df275c684eaa87280f4685f44d8355c09ab",
-    "250430494f7a0ca9b2fcfeb13baf112d9a4346fef7b14294c8f3ef1a181cbeb6",
-    "2781fe94a6452f093d49920de57f3d9898ad18dfaead41de06445cff1e4f0b33",
-    "2c1fcb8f64d8c34c47ba1560c8518b36f5e1db3c1ebad58a1e27efd0f2d1c2d1",
-    "36ce8fb19ee3079c120982a96e8a03d6c36af7ffdfe6df48f5bf91972a2b56f6",
-    "3d45055422019ea010de44ee311c8f63c83ad04c0645ff6077e37b5e1ab59ec7",
-    "3f25acf69ee6bf2a90ec993323728f80b7d1899011f103fc2c4beac7cb4ca1a7",
-    "436ddfbe3227e60a58cc6464735af824698f566129fe5de16fbe636ed95207d5",
-    "44e92f894893d866a2b192113e24e2d2d7682d24648d75789aeb9f3e32f55793",
-    "45ad28fada88b090e9ca8772ad92fa9568a00a7c4ef91aa31b01872f1ba4e264",
-    "47f4743ec62975690c099a575391a8a98a2c037dda2f0fa40120ecdc8f3ddc8c",
-    "4ab2011114a7acb914bdabeea8b0a3fa07e7c9c9c530435ff1e09332c5a5ef14",
-    "4add66f8ec3cf9e8cc907633aa27f924c06c656c03bc43d5f3944a56e4626407",
-    "4b04f8790d1c546ce20b7b28bd2351da07363fde2d3343283e3fcb82e0b8cf88",
-    "4c1be4222355fcbc145970481ef74bc00554f86961f904116b42c15029f19a62",
-    "4c8aa2d393c4deba8c3ec3ef2a19eb92e125348a0ce902d9169e6aec8f7b7eea",
-    "544b45089acbd0b5ff5680922561f417013c2e9e6370b6b89ede86ef24cef82b",
-    "58c7e1b8c0d973b165ac4ebb1a4c52ca428829aa55430a5be2d4ee1fb38e6e0e",
-    "5939acf55e85538ea69422eb85776c8327573cd158242fea7f6b0de406dd965e",
-    "5da0c506883e5468063e73d44e666aa59e043a912beb18e19bb1deb18fc6b31a",
-    "6051f111a903d131d96752aa01c5229907e1b7b83e760f4777ec838d39e64f58",
-    "616cce582bcce3ed465cd722fcfc3860f2dae3c37fea780265cb2c9e1e3b2089",
-    "64276cd1499cfa4021f479828b3816c98996f321c6796c77552570a020a3039b",
-    "6434d4dea2e700f45da28a60ae8015de4a6228d6413711d6978e6c74e2f1a8c5",
-    "6c9fca3194ea6f18eba190fc219b8fc875f8e8e6dbe3e9e89ba9aaaeda2d34be",
-    "6cb0aea826176226b0f4f3342b510e4ded58c3df3322d41288374ca29d18a8c5",
-    "6d26a55b65a3d71b56695884aae48c5aa62c0d8de2fdcbe5e944f8707690e6a5",
-    "73210b5b29b88562737dc486ea5a2d0346c5caf86512265196b5757d07d27557",
-    "76d4192caa45bd53c5d17bd25d6946853da47b1ee61d36b63548cfa94ec17c34",
-    "796f9e062d0543ec6fd033f446f0f9ecdb51a1fc3bba2179416e62b23fa2c782",
-    "7a818e17485632e7c6a87d32b5655689afe7313b6f9b83b62787255d6afefd96",
-    "7babecf490e442a0e347a0d603212c77c1bde468ef4705187145f953c7a84ced",
-    "7be3c6a442f58b92a0b35c6203fe309aa4eaf8bbceaeade447871c7abbad3b23",
-    "86870151d85689c57a1c4f92ca75db019aecc25d97b44f4e205e1f77afe9f2c7",
-    "89cbdb9c688fdb5e603f51a792452d8d866b487e440d01990d2111a9160495d2",
-    "9b5707fd59dd464e41d3851f9d37e85ab31f0c88db7b2d10ccdeb515baaec51c",
-    "9d0b8919539528a9143f64857e8c46d28b2976b7de1dd6f73b7332d7891e7d06",
-    "9e4addcfa7095e1a6913725078cb5cdd6402c57f962da883c0245277ad4c00b2",
-    "a450dc741930161ca7c4ef975aa789c2fdeac6bda0988693fe185462d17f7064",
-    "a9afe4f70dec5733931804e2bcb94a12f83e88ea7099e2765d273bde1a3a1c92",
-    "add0c76e2fc8e814d40c7a3db4c7cecc4360eea469906ce0c0efb4573d692d9b",
-    "af34c9ec07956fdb1a108f44885e18cabb88671c944fe952ad75c5f0de812642",
-    "b107aac9bfdc8066f8870dccb5e6459d66a00cb5d1609823bcecef8e8060d2b0",
-    "b60117f63f0e0c2625507edb64ad28632dd5934bf3ef338b0a5baa4a1db79956",
-    "b6240f2662b482558c081a4deb4798f3ca553ec0646a6157505d414fa91aa026",
-    "b655eb40130b6b8d8a95b90474d9cfbd227ecaae0200a60b152d3fac1fee311e",
-    "b77886cbd679b9323d5476e19d59eda55fb4007f7958cb655d5fe181f4631382",
-    "bc04c4d1709653cdaa3d8fb34afa1a1951d5dc2a7f69f50daaf4867973795896",
-    "bd13ab42ab05b3e0f8e41bbfaf42e01f34073d6780fd4bb59636d59daeebbdf1",
-    "be49d4992b17ee9e56b71aa0488bf0df91b47c9e916bf4e5cf42bf8f9b0d9136",
-    "c049bb55ffb3d9be0bf5c5df266bceba3cc3dcd5f8455bba795eb76fb89bcb0b",
-    "c15449ffcc8c4efea8075fcfff0f24af64fe38f30ba355c6e4a2c0fbefdfeadb",
-    "cacf0b3998eb7717549560a83e75974e4cc3d5bedfd5f55d48cb9372ecd568ff",
-    "ccc134586636d7ac290babced29ce9797b015d34f92a17f019d5bd3d549f8714",
-    "d52558ae065a2bf784f4426b98ef2e8b892ec1d0bf62eb35b88dc9cbdae21261",
-    "d55ef87b29473365b4276b26ec457d7ab591723d57decedc66693a07b2e3a4c3",
-    "d65f948372ab9076749bb40dedf55bdc72f6e6900c2f5d5767be59c1aa88bda9",
-    "d6cd2504b6a03204c99187caf8f744d869c1fa6806b3ca68ec1d1f3a17c3970e",
-    "d9eb96f72b2cf77166feedd34e3752f4b26f928b695985b4dba78a686718da5f",
-    "dd915bdbf6b33e1e146b1c3e44245b80be3112582b5074e211633fd54eb9c03d",
-    "e06eb4e0bedab48ee7ec94307e72bf3359eeda0d3baca622c791b68f7d471e9c",
-    "e4b0576ecf77ebb396b47baffdb5835932e230f42a32c6e519eae48f1991fab1",
-    "e4ba3caa49312d9b10428aa05d1cad4d95c0abd64861643c80d93759bd8ca3eb",
-    "e5bb615252cc8095c94da38a3336f1f7b0d2ca3accac35615e52c26fc20d6116",
-    "ea605644d8615758ea30c65be6c15e95a9d65834a44705c479a031012a724183",
-    "eb04996bfe831472a5a2b6f7b3784948994d51b0a437e7b4cc9fe97247c11ef3",
-    "ecaa1af7cbcbfe677f76f648684e395068c3190449eaffcd14efc6ad41e1a95d",
-    "ee514651d7fa4f3cae677f28fae296ef9a54dfc51daa74d887f0de8a6c4be4a7",
-    "f2113749487af67bfa0767f8c434cfd26d73ac53aa82da989b1bbff5b0588061",
-    "f571b5ffa40ab527d2d8c37f2cfe47e604b108b89d044d96dc29b7ba6e6265db",
-    "f7511426aa331b062ba4d1667f44a5b66d39b2c6ccd01ba89ff3d9efd1556475",
-    "f7774578d1ed393a9fffaea21b31bfdfa403f98d4f2f0738b5a7efa08ed598c6",
-    "fb202e98d2c64b6f8719ff9f07674c0041d4e995e8cff77e8b6e5b1337ab9be7",
-    "fc30547505e88640380cf9a81a6655c14d58f7a25b992c1f4856819868ce03c8",
-    "fe31bc22675265372f2410b99b5c9461486d0f9d7a3b3ba85880cd4b339738a4",
-    "ff107dc854eb74df548095d0f5b80762c2295e82c26810b28490a0f19e775233"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ]
-  },
-  "frac_xy_relation(x, y)#7": {
-   "case_uses": [
-    "difference(a, b)"
-   ],
-   "contains": [],
-   "givens": {
-    "x": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    },
-    "y": {
-     "sorts": [
-      "amount",
-      "numbers"
-     ],
-     "written": [
-      "fraction"
-     ]
-    }
-   },
-   "own_steps": [
-    "frac.via_gap",
-    "frac.via_numerators"
-   ],
-   "produces": "frac_xy_relation",
-   "sampled": [
-    "105945328f68c2973ba203738a677e419fe9bc944c876912cbf5b84de8334913",
-    "14b5b56699a2c8ae32b0a29bc33c47b7b945e7ee86f0e106d05a9142eadc7a93",
-    "4add66f8ec3cf9e8cc907633aa27f924c06c656c03bc43d5f3944a56e4626407",
-    "5092ef7c30e693698954da1402f4a1963a28d4ec897e699bb8296e882c7f0b44",
-    "54cda9a17ffea23199eb7c44bbaa272eceda741395f6eb75aa26525fab0841ed",
-    "5da0c506883e5468063e73d44e666aa59e043a912beb18e19bb1deb18fc6b31a",
-    "6a4db8ea1cda236b3e27d6381161ad9ca9bb008853ce9dfe43033f6472958bdf",
-    "6cb0aea826176226b0f4f3342b510e4ded58c3df3322d41288374ca29d18a8c5",
-    "8259a4ac0e8b5bf8742dc7eef595821f3eb118fc47c92a399eeb542acc11be92",
-    "9e4addcfa7095e1a6913725078cb5cdd6402c57f962da883c0245277ad4c00b2",
-    "b6240f2662b482558c081a4deb4798f3ca553ec0646a6157505d414fa91aa026",
-    "b77886cbd679b9323d5476e19d59eda55fb4007f7958cb655d5fe181f4631382",
-    "c049bb55ffb3d9be0bf5c5df266bceba3cc3dcd5f8455bba795eb76fb89bcb0b",
-    "cacf0b3998eb7717549560a83e75974e4cc3d5bedfd5f55d48cb9372ecd568ff",
-    "d52558ae065a2bf784f4426b98ef2e8b892ec1d0bf62eb35b88dc9cbdae21261",
-    "d6cd2504b6a03204c99187caf8f744d869c1fa6806b3ca68ec1d1f3a17c3970e",
-    "d9eb96f72b2cf77166feedd34e3752f4b26f928b695985b4dba78a686718da5f",
-    "ff6daba4ce7f6d776e171b476d2de60b576db2d2db50b29ff022835fcdb242ff"
-   ],
-   "takes": [
-    "x",
-    "y"
-   ]
-  },
   "fracs_equal_to_model(model, xs)": {
    "case_uses": [],
    "contains": [
@@ -5678,7 +5678,7 @@
   "groups_model_value(model)": {
    "case_uses": [],
    "contains": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "model": {
@@ -5727,7 +5727,7 @@
     "shape"
    ]
   },
-  "has_perpendicular(shape)~a0271b": {
+  "has_perpendicular(shape) with shape decimal+whole; a0271b": {
    "case_uses": [],
    "contains": [],
    "givens": {
@@ -5763,11 +5763,11 @@
     "shape"
    ]
   },
-  "in_unit(q, to, unit)~c7a2d3": {
+  "in_unit(q, to, unit) with q whole": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
     "frac_as_sum(k, x)",
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)",
     "sum(a, b)"
    ],
@@ -5912,17 +5912,17 @@
     "figure"
    ]
   },
-  "line_between(between, line, nearer)~d4eb23": {
+  "line_between(between, line, nearer) with line whole": {
    "case_uses": [
-    "amount_difference(x, y)#1",
-    "amount_sum(xs)#1",
+    "amount_difference(x, y)",
+    "amount_sum(xs)",
     "angle_missing_part(known, n, whole)",
     "frac_as_sum(k, x)",
     "from_expanded(terms)",
     "to_decimal(x)"
    ],
    "contains": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "between": {
@@ -5969,16 +5969,16 @@
     "nearer"
    ]
   },
-  "line_distance(b, line)~37e4ae": {
+  "line_distance(b, line) with b fraction, line fraction+whole": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
     "count_unit_in(u, x)",
     "frac_as_sum(k, x)",
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)"
    ],
    "contains": [
-    "amount_difference(x, y)#1",
+    "amount_difference(x, y)",
     "choose:frac_xy_relation(x, y)"
    ],
    "givens": {
@@ -6023,12 +6023,12 @@
     "line"
    ]
   },
-  "line_jump(jump, line)~1276ce": {
+  "line_jump(jump, line) with line fraction+whole": {
    "case_uses": [
     "frac_as_sum(k, x)"
    ],
    "contains": [
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -6072,7 +6072,7 @@
     "frac_as_sum(k, x)"
    ],
    "contains": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "line": {
@@ -6099,13 +6099,13 @@
     "line"
    ]
   },
-  "line_mark(line, x)~48ce7e": {
+  "line_mark(line, x) with line whole, x decimal; 48ce7e": {
    "case_uses": [
-    "amount_difference(x, y)#1",
+    "amount_difference(x, y)",
     "angle_missing_part(known, n, whole)",
     "difference(a, b)",
     "frac_as_sum(k, x)",
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)"
    ],
    "contains": [],
@@ -6200,44 +6200,13 @@
     "x"
    ]
   },
-  "line_names(line)~aeb231": {
-   "case_uses": [],
-   "contains": [
-    "frac_as_sum(k, x)",
-    "product(a, b)#1"
-   ],
-   "givens": {
-    "line": {
-     "sorts": [
-      "table"
-     ],
-     "written": [
-      "table of (table of whole) or whole"
-     ]
-    }
-   },
-   "own_steps": [
-    "frac.pick_scale",
-    "line.gaps"
-   ],
-   "produces": "line_names",
-   "sampled": [
-    "3432707e2ce03c08860ff126d0d4f1be37f1ef1cde682c7ac38f36f149eef520",
-    "4cde11d67e9754efa0a0a06cbe2f14ab1f9ed269958b84a288a8080961dc15fc",
-    "8e238d43d4c3f34af9f3d53e9836c9df5661a2b2f2cb1c996255561893c19199",
-    "c003239d1ae98064e5e7d4fa080eb330a2a9320d706e1a79e3d24cc8149ed060"
-   ],
-   "takes": [
-    "line"
-   ]
-  },
-  "line_names(line)~b55f2f": {
+  "line_names(line) with line fraction+whole": {
    "case_uses": [
     "frac_as_sum(k, x)"
    ],
    "contains": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "line": {
@@ -6265,7 +6234,38 @@
     "line"
    ]
   },
-  "line_plot_make(data)~2c0004": {
+  "line_names(line) with line whole": {
+   "case_uses": [],
+   "contains": [
+    "frac_as_sum(k, x)",
+    "product(a, b)"
+   ],
+   "givens": {
+    "line": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of whole) or whole"
+     ]
+    }
+   },
+   "own_steps": [
+    "frac.pick_scale",
+    "line.gaps"
+   ],
+   "produces": "line_names",
+   "sampled": [
+    "3432707e2ce03c08860ff126d0d4f1be37f1ef1cde682c7ac38f36f149eef520",
+    "4cde11d67e9754efa0a0a06cbe2f14ab1f9ed269958b84a288a8080961dc15fc",
+    "8e238d43d4c3f34af9f3d53e9836c9df5661a2b2f2cb1c996255561893c19199",
+    "c003239d1ae98064e5e7d4fa080eb330a2a9320d706e1a79e3d24cc8149ed060"
+   ],
+   "takes": [
+    "line"
+   ]
+  },
+  "line_plot_make(data) with data mixed": {
    "case_uses": [],
    "contains": [],
    "givens": {
@@ -6299,12 +6299,12 @@
     "data"
    ]
   },
-  "line_value(line)~6fd127": {
+  "line_value(line) with line decimal+whole": {
    "case_uses": [],
    "contains": [
     "angle_missing_part(known, n, whole)",
     "frac_as_sum(k, x)",
-    "product(a, b)#1",
+    "product(a, b)",
     "to_decimal(x)"
    ],
    "givens": {
@@ -6329,11 +6329,11 @@
     "line"
    ]
   },
-  "line_value(line)~aeb231": {
+  "line_value(line) with line whole": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
     "frac_as_sum(k, x)",
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)"
    ],
    "contains": [],
@@ -6384,12 +6384,12 @@
     "line"
    ]
   },
-  "line_vs_b(b, line)~37e4ae": {
+  "line_vs_b(b, line) with b fraction, line fraction+whole": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
     "count_unit_in(u, x)",
     "frac_as_sum(k, x)",
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)"
    ],
    "contains": [
@@ -6479,7 +6479,7 @@
     "lines"
    ]
   },
-  "make_numbers_between(digits, hi, k, lo)~012f1b": {
+  "make_numbers_between(digits, hi, k, lo) with k whole": {
    "case_uses": [],
    "contains": [
     "relation_ab(a, b)"
@@ -6545,7 +6545,7 @@
    "case_uses": [],
    "contains": [
     "difference(a, b)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "a": {
@@ -6627,7 +6627,7 @@
   "measure_ordered(order, xs)": {
    "case_uses": [],
    "contains": [
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -6665,13 +6665,13 @@
     "xs"
    ]
   },
-  "measure_ratio(a, b)~0b1167": {
+  "measure_ratio(a, b) with 0b1167": {
    "case_uses": [
     "frac_as_sum(k, x)"
    ],
    "contains": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "a": {
@@ -6714,11 +6714,11 @@
     "b"
    ]
   },
-  "measure_ratio(a, b)~f2686c": {
+  "measure_ratio(a, b) with f2686c": {
    "case_uses": [],
    "contains": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1",
+    "product(a, b)",
     "sum(a, b)"
    ],
    "givens": {
@@ -6753,10 +6753,47 @@
     "b"
    ]
   },
-  "measure_relation(a, b)~0b1167": {
+  "measure_relation(a, b) with a whole+writing": {
+   "case_uses": [],
+   "contains": [
+    "product(a, b)",
+    "relation_ab(a, b)",
+    "sum(a, b)"
+   ],
+   "givens": {
+    "a": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "list of (list of whole or writing) or writing"
+     ]
+    },
+    "b": {
+     "sorts": [
+      "quantity"
+     ],
+     "written": [
+      "writing"
+     ]
+    }
+   },
+   "own_steps": [
+    "unit.factor"
+   ],
+   "produces": "measure_relation",
+   "sampled": [
+    "cbabd6251d59d7d2a75d83aa92f300c921415e1a8fc1cbfea2695f5e65ee3812"
+   ],
+   "takes": [
+    "a",
+    "b"
+   ]
+  },
+  "measure_relation(a, b) with a writing; 0b1167": {
    "case_uses": [
     "choose:frac_xy_relation(x, y)",
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)",
     "relation_ab(a, b)"
    ],
@@ -6809,13 +6846,13 @@
     "b"
    ]
   },
-  "measure_relation(a, b)~1dbddb": {
+  "measure_relation(a, b) with a writing; 1dbddb": {
    "case_uses": [
     "quotient_remainder(a, b)",
     "sum(a, b)"
    ],
    "contains": [
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -6850,50 +6887,13 @@
     "b"
    ]
   },
-  "measure_relation(a, b)~222905": {
-   "case_uses": [],
-   "contains": [
-    "product(a, b)#1",
-    "relation_ab(a, b)",
-    "sum(a, b)"
-   ],
-   "givens": {
-    "a": {
-     "sorts": [
-      "table"
-     ],
-     "written": [
-      "list of (list of whole or writing) or writing"
-     ]
-    },
-    "b": {
-     "sorts": [
-      "quantity"
-     ],
-     "written": [
-      "writing"
-     ]
-    }
-   },
-   "own_steps": [
-    "unit.factor"
-   ],
-   "produces": "measure_relation",
-   "sampled": [
-    "cbabd6251d59d7d2a75d83aa92f300c921415e1a8fc1cbfea2695f5e65ee3812"
-   ],
-   "takes": [
-    "a",
-    "b"
-   ]
-  },
   "measure_total(unit, xs)": {
    "case_uses": [
     "frac_as_sum(k, x)",
     "quotient_remainder(a, b)"
    ],
    "contains": [
-    "product(a, b)#1",
+    "product(a, b)",
     "sum(a, b)"
    ],
    "givens": {
@@ -6976,13 +6976,13 @@
     "unit"
    ]
   },
-  "minute_turn(amount, unit)~b61d1e": {
+  "minute_turn(amount, unit) with amount whole": {
    "case_uses": [
     "difference(a, b)"
    ],
    "contains": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "amount": {
@@ -7144,10 +7144,10 @@
     "b"
    ]
   },
-  "mixed_order(order, xs)~bd713e": {
+  "mixed_order(order, xs) with xs decimal+mixed": {
    "case_uses": [
     "count_unit_in(u, x)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "choose:frac_xy_relation(x, y)",
@@ -7229,7 +7229,7 @@
    "case_uses": [],
    "contains": [
     "frac_as_sum(k, x)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "model": {
@@ -7315,10 +7315,10 @@
     "n"
    ]
   },
-  "model_of_dec(x)#1": {
+  "model_of_dec(x)": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [],
    "givens": {
@@ -7347,7 +7347,7 @@
     "x"
    ]
   },
-  "model_of_dec(x)#2": {
+  "model_of_dec(x) by each tenth is ten hundredths": {
    "case_uses": [],
    "contains": [],
    "givens": {
@@ -7375,7 +7375,7 @@
     "x"
    ]
   },
-  "model_value(model)#1": {
+  "model_value(model)": {
    "case_uses": [
     "frac_as_sum(k, x)"
    ],
@@ -7438,7 +7438,7 @@
     "model"
    ]
   },
-  "model_value(model)#2": {
+  "model_value(model) needing to_decimal(x)": {
    "case_uses": [],
    "contains": [
     "to_decimal(x)"
@@ -7515,7 +7515,7 @@
     "tenths"
    ]
   },
-  "models_equal_to(models, x)~31f6cb": {
+  "models_equal_to(models, x) with x fraction; 31f6cb": {
    "case_uses": [],
    "contains": [
     "choose:frac_xy_relation(x, y)",
@@ -7564,7 +7564,7 @@
     "frac_as_sum(k, x)"
    ],
    "contains": [
-    "amount_sum(xs)#1"
+    "amount_sum(xs)"
    ],
    "givens": {
     "models": {
@@ -7619,10 +7619,10 @@
     "n"
    ]
   },
-  "nearest_among(x, xs)~9c7029#1": {
+  "nearest_among(x, xs) with x decimal, xs decimal": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "difference(a, b)",
@@ -7664,12 +7664,12 @@
     "xs"
    ]
   },
-  "nearest_among(x, xs)~9c7029#2": {
+  "nearest_among(x, xs) with x decimal, xs decimal by each tenth is ten hundredths": {
    "case_uses": [],
    "contains": [
     "angle_missing_part(known, n, whole)",
     "difference(a, b)",
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -7704,11 +7704,11 @@
     "xs"
    ]
   },
-  "nth_in_order(k, xs)~337c3d#2": {
+  "nth_in_order(k, xs) with xs decimal by each tenth is ten hundredths": {
    "case_uses": [],
    "contains": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -7871,9 +7871,9 @@
     "u"
    ]
   },
-  "packages_needed(k, n)~b16783": {
+  "packages_needed(k, n) with n whole": {
    "case_uses": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
     "quotient_remainder(a, b)"
@@ -7925,7 +7925,7 @@
    "case_uses": [],
    "contains": [
     "difference(a, b)",
-    "product(a, b)#1",
+    "product(a, b)",
     "quotient_remainder(a, b)"
    ],
    "givens": {
@@ -8119,11 +8119,11 @@
     "terms"
    ]
   },
-  "perimeter_from_attributes(shape)~067feb": {
+  "perimeter_from_attributes(shape) with shape decimal+mixed+whole+writing; 067feb": {
    "case_uses": [
-    "amount_sum(xs)#1",
+    "amount_sum(xs)",
     "count_corners(shape)",
-    "perimeter_from_attributes(shape)~4d446c"
+    "perimeter_from_attributes(shape) with shape decimal+mixed+whole; 4d446c"
    ],
    "contains": [],
    "givens": {
@@ -8156,34 +8156,10 @@
     "shape"
    ]
   },
-  "perimeter_from_attributes(shape)~4d446c": {
-   "case_uses": [],
-   "contains": [],
-   "givens": {
-    "shape": {
-     "sorts": [
-      "figure"
-     ],
-     "written": [
-      "table of (list of (list of decimal) or (list of decimal or whole)) or (table of mixed) or whole"
-     ]
-    }
-   },
-   "own_steps": [
-    "geo.length_unknown"
-   ],
-   "produces": "perimeter_from_attributes",
-   "sampled": [
-    "dcefdaec2f91745d30f6cfdd1d22d0bd6aac5a7ddfd3c59d5e2dc0800b7009b7"
-   ],
-   "takes": [
-    "shape"
-   ]
-  },
-  "perimeter_from_attributes(shape)~636749": {
+  "perimeter_from_attributes(shape) with shape decimal+mixed+whole+writing; fc955a": {
    "case_uses": [],
    "contains": [
-    "amount_sum(xs)#1"
+    "amount_sum(xs)"
    ],
    "givens": {
     "shape": {
@@ -8213,7 +8189,31 @@
     "shape"
    ]
   },
-  "perimeters_compare(r1, r2)#1": {
+  "perimeter_from_attributes(shape) with shape decimal+mixed+whole; 4d446c": {
+   "case_uses": [],
+   "contains": [],
+   "givens": {
+    "shape": {
+     "sorts": [
+      "figure"
+     ],
+     "written": [
+      "table of (list of (list of decimal) or (list of decimal or whole)) or (table of mixed) or whole"
+     ]
+    }
+   },
+   "own_steps": [
+    "geo.length_unknown"
+   ],
+   "produces": "perimeter_from_attributes",
+   "sampled": [
+    "dcefdaec2f91745d30f6cfdd1d22d0bd6aac5a7ddfd3c59d5e2dc0800b7009b7"
+   ],
+   "takes": [
+    "shape"
+   ]
+  },
+  "perimeters_compare(r1, r2)": {
    "case_uses": [
     "sum(a, b)"
    ],
@@ -8254,7 +8254,7 @@
     "r2"
    ]
   },
-  "perimeters_compare(r1, r2)#2": {
+  "perimeters_compare(r1, r2) by double a length plus a width": {
    "case_uses": [],
    "contains": [
     "relation_ab(a, b)",
@@ -8404,7 +8404,7 @@
     "n"
    ]
   },
-  "product(a, b)#1": {
+  "product(a, b)": {
    "case_uses": [],
    "contains": [],
    "givens": {
@@ -9181,7 +9181,7 @@
     "b"
    ]
   },
-  "product(a, b)#2": {
+  "product(a, b) needing sum_xs(xs)": {
    "case_uses": [
     "from_expanded(terms)",
     "sum(a, b)"
@@ -9587,7 +9587,7 @@
   "quotient_remainder(a, b)": {
    "case_uses": [
     "difference(a, b)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [],
    "givens": {
@@ -10045,10 +10045,10 @@
     "b"
    ]
   },
-  "rect_area_lw(l, w)~2adc26": {
+  "rect_area_lw(l, w) with l whole, w whole": {
    "case_uses": [],
    "contains": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "l": {
@@ -10092,10 +10092,10 @@
     "w"
    ]
   },
-  "rect_from_area_and_difference(A, d)#1": {
+  "rect_from_area_and_difference(A, d)": {
    "case_uses": [],
    "contains": [
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)",
     "sum(a, b)"
    ],
@@ -10168,7 +10168,7 @@
     "b"
    ]
   },
-  "rect_perimeter(l, w)#1": {
+  "rect_perimeter(l, w)": {
    "case_uses": [
     "sum(a, b)"
    ],
@@ -10214,7 +10214,7 @@
    "case_uses": [],
    "contains": [
     "difference(a, b)",
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)"
    ],
    "givens": {
@@ -10287,10 +10287,10 @@
     "l"
    ]
   },
-  "rects_same_area_other_perimeter(r, rects)#1": {
+  "rects_same_area_other_perimeter(r, rects)": {
    "case_uses": [],
    "contains": [
-    "product(a, b)#1",
+    "product(a, b)",
     "sum(a, b)"
    ],
    "givens": {
@@ -11081,7 +11081,7 @@
     "unit"
    ]
   },
-  "round_among(ns, t, u)#1": {
+  "round_among(ns, t, u)": {
    "case_uses": [],
    "contains": [],
    "givens": {
@@ -11134,7 +11134,7 @@
     "u"
    ]
   },
-  "round_among(ns, t, u)#2": {
+  "round_among(ns, t, u) by find the halfway number": {
    "case_uses": [
     "sum(a, b)"
    ],
@@ -11364,7 +11364,7 @@
     "targets"
    ]
   },
-  "rounded_u(n, u)#1": {
+  "rounded_u(n, u)": {
    "case_uses": [],
    "contains": [],
    "givens": {
@@ -11527,7 +11527,7 @@
     "u"
    ]
   },
-  "rounded_u(n, u)#2": {
+  "rounded_u(n, u) by find the halfway number": {
    "case_uses": [
     "from_expanded(terms)",
     "sum(a, b)"
@@ -11719,7 +11719,7 @@
     "shape"
    ]
   },
-  "shape_is(of, shape)~9cf0b0": {
+  "shape_is(of, shape) with shape decimal+whole; 9cf0b0": {
    "case_uses": [],
    "contains": [
     "count_corners(shape)"
@@ -11765,7 +11765,7 @@
     "shape"
    ]
   },
-  "shape_is(of, shape)~ca5c44": {
+  "shape_is(of, shape) with shape whole": {
    "case_uses": [],
    "contains": [
     "count_corners(shape)"
@@ -11878,7 +11878,7 @@
     "shape"
    ]
   },
-  "shapes_of_kind(of, shapes)~5a034e": {
+  "shapes_of_kind(of, shapes) with shapes whole": {
    "case_uses": [],
    "contains": [
     "count_corners(shape)"
@@ -11929,41 +11929,7 @@
     "shapes"
    ]
   },
-  "shapes_with_attributes(of, shapes)~292f3c": {
-   "case_uses": [],
-   "contains": [],
-   "givens": {
-    "of": {
-     "sorts": [
-      "table"
-     ],
-     "written": [
-      "table of whole"
-     ]
-    },
-    "shapes": {
-     "sorts": [
-      "table"
-     ],
-     "written": [
-      "table of (table of (list of (list of decimal or whole) or (list of whole))) or (table of (list of (list of decimal or whole))) or (table of (list of (list of decimal) or (list of decimal or whole)))"
-     ]
-    }
-   },
-   "own_steps": [
-    "ang.is_acute",
-    "cnt.listed"
-   ],
-   "produces": "shapes_with_attributes",
-   "sampled": [
-    "fb9e2a4623db0037212be4d7be2dbac7aba16fb7334c7ce3a38364fb8e7dcbc3"
-   ],
-   "takes": [
-    "of",
-    "shapes"
-   ]
-  },
-  "shapes_with_attributes(of, shapes)~53e3d2": {
+  "shapes_with_attributes(of, shapes) with of whole+writing, shapes decimal+whole; 53e3d2": {
    "case_uses": [],
    "contains": [
     "count_corners(shape)"
@@ -12000,10 +11966,10 @@
     "shapes"
    ]
   },
-  "shapes_with_attributes(of, shapes)~5e675f": {
+  "shapes_with_attributes(of, shapes) with of whole+writing, shapes decimal+whole; 776aec": {
    "case_uses": [],
    "contains": [
-    "symmetry_lines(figure)~acc74a"
+    "symmetry_lines(figure) with acc74a"
    ],
    "givens": {
     "of": {
@@ -12042,9 +12008,9 @@
     "shapes"
    ]
   },
-  "shapes_with_attributes(of, shapes)~6c2669": {
+  "shapes_with_attributes(of, shapes) with of whole+writing, shapes whole; 6c2669": {
    "case_uses": [
-    "symmetry_lines(figure)~acc74a"
+    "symmetry_lines(figure) with acc74a"
    ],
    "contains": [],
    "givens": {
@@ -12087,7 +12053,7 @@
     "shapes"
    ]
   },
-  "shapes_with_attributes(of, shapes)~a63804": {
+  "shapes_with_attributes(of, shapes) with of whole+writing, shapes whole; a63804": {
    "case_uses": [],
    "contains": [
     "count_corners(shape)"
@@ -12122,9 +12088,43 @@
     "shapes"
    ]
   },
-  "side_from_perimeter_attributes(P, shape)~4511f5": {
+  "shapes_with_attributes(of, shapes) with of whole, shapes decimal+whole; 292f3c": {
+   "case_uses": [],
+   "contains": [],
+   "givens": {
+    "of": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of whole"
+     ]
+    },
+    "shapes": {
+     "sorts": [
+      "table"
+     ],
+     "written": [
+      "table of (table of (list of (list of decimal or whole) or (list of whole))) or (table of (list of (list of decimal or whole))) or (table of (list of (list of decimal) or (list of decimal or whole)))"
+     ]
+    }
+   },
+   "own_steps": [
+    "ang.is_acute",
+    "cnt.listed"
+   ],
+   "produces": "shapes_with_attributes",
+   "sampled": [
+    "fb9e2a4623db0037212be4d7be2dbac7aba16fb7334c7ce3a38364fb8e7dcbc3"
+   ],
+   "takes": [
+    "of",
+    "shapes"
+   ]
+  },
+  "side_from_perimeter_attributes(P, shape) with shape decimal+mixed+whole+writing; 4511f5": {
    "case_uses": [
-    "amount_sum(xs)#1",
+    "amount_sum(xs)",
     "difference(a, b)"
    ],
    "contains": [
@@ -12166,7 +12166,7 @@
     "shape"
    ]
   },
-  "side_from_perimeter_attributes(P, shape)~6d4ca5": {
+  "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 6d4ca5": {
    "case_uses": [],
    "contains": [
     "difference(a, b)",
@@ -12204,7 +12204,7 @@
     "shape"
    ]
   },
-  "side_from_perimeter_attributes(P, shape)~7b75be": {
+  "side_from_perimeter_attributes(P, shape) with shape decimal+whole+writing; 7b75be": {
    "case_uses": [],
    "contains": [
     "angle_missing_part(known, n, whole)",
@@ -12280,8 +12280,8 @@
   "signs_to_make(target, xs)": {
    "case_uses": [],
    "contains": [
-    "amount_difference(x, y)#1",
-    "amount_sum(xs)#1",
+    "amount_difference(x, y)",
+    "amount_sum(xs)",
     "choose:frac_xy_relation(x, y)",
     "count_unit_in(u, x)"
    ],
@@ -12378,13 +12378,13 @@
     "p"
    ]
   },
-  "subset_sum(k, sizes, t)~29a30e": {
+  "subset_sum(k, sizes, t) with k flag, sizes fraction+mixed, t whole": {
    "case_uses": [
     "count_unit_in(u, x)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [
-    "amount_sum(xs)#1",
+    "amount_sum(xs)",
     "choose:frac_xy_relation(x, y)"
    ],
    "givens": {
@@ -12439,7 +12439,7 @@
    "contains": [
     "frac_as_sum(k, x)",
     "from_expanded(terms)",
-    "product(a, b)#1",
+    "product(a, b)",
     "relation_ab(a, b)",
     "sum(a, b)"
    ],
@@ -13034,10 +13034,10 @@
     "line"
    ]
   },
-  "symmetry_lines(figure)~7cdf84": {
+  "symmetry_lines(figure) with 7cdf84": {
    "case_uses": [],
    "contains": [
-    "symmetry_lines(figure)~acc74a"
+    "symmetry_lines(figure) with acc74a"
    ],
    "givens": {
     "figure": {
@@ -13070,7 +13070,7 @@
     "figure"
    ]
   },
-  "symmetry_lines(figure)~acc74a": {
+  "symmetry_lines(figure) with acc74a": {
    "case_uses": [],
    "contains": [],
    "givens": {
@@ -13126,8 +13126,8 @@
   "take_away_model(parts, whole)": {
    "case_uses": [],
    "contains": [
-    "amount_difference(x, y)#1",
-    "amount_sum(xs)#1"
+    "amount_difference(x, y)",
+    "amount_sum(xs)"
    ],
    "givens": {
     "parts": {
@@ -13274,7 +13274,7 @@
   "times_as_many_test(a, b, k)": {
    "case_uses": [],
    "contains": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "a": {
@@ -13368,7 +13368,7 @@
     "b"
    ]
   },
-  "times_k(a, b)~f87c1d": {
+  "times_k(a, b) with a whole, b whole": {
    "case_uses": [],
    "contains": [
     "angle_missing_part(known, n, whole)"
@@ -13422,12 +13422,12 @@
     "b"
    ]
   },
-  "times_larger(a, k)~9867d2": {
+  "times_larger(a, k) with a whole, k whole": {
    "case_uses": [
     "frac_as_sum(k, x)"
    ],
    "contains": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "a": {
@@ -13499,48 +13499,7 @@
     "k"
    ]
   },
-  "times_smaller(b, k)~6e4c7e": {
-   "case_uses": [],
-   "contains": [
-    "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
-   ],
-   "givens": {
-    "b": {
-     "sorts": [
-      "quantity",
-      "table"
-     ],
-     "written": [
-      "list of writing",
-      "writing"
-     ]
-    },
-    "k": {
-     "sorts": [
-      "amount",
-      "number"
-     ],
-     "written": [
-      "whole"
-     ]
-    }
-   },
-   "own_steps": [
-    "mcmp.find_smaller",
-    "unit.factor"
-   ],
-   "produces": "times_smaller",
-   "sampled": [
-    "a007f421397c9de70e8da1b279b1119eaaf3a2ef0f2c6cbddb9a79a8aedc10c8",
-    "a1022ed78dc840e2b2573d78e1f2f1df1103c7e7b07e65e9d249b563542aa6d7"
-   ],
-   "takes": [
-    "b",
-    "k"
-   ]
-  },
-  "times_smaller(b, k)~8e01d2": {
+  "times_smaller(b, k) with b whole": {
    "case_uses": [
     "angle_missing_part(known, n, whole)",
     "quotient_remainder(a, b)"
@@ -13593,11 +13552,52 @@
     "k"
    ]
   },
+  "times_smaller(b, k) with b writing": {
+   "case_uses": [],
+   "contains": [
+    "angle_missing_part(known, n, whole)",
+    "product(a, b)"
+   ],
+   "givens": {
+    "b": {
+     "sorts": [
+      "quantity",
+      "table"
+     ],
+     "written": [
+      "list of writing",
+      "writing"
+     ]
+    },
+    "k": {
+     "sorts": [
+      "amount",
+      "number"
+     ],
+     "written": [
+      "whole"
+     ]
+    }
+   },
+   "own_steps": [
+    "mcmp.find_smaller",
+    "unit.factor"
+   ],
+   "produces": "times_smaller",
+   "sampled": [
+    "a007f421397c9de70e8da1b279b1119eaaf3a2ef0f2c6cbddb9a79a8aedc10c8",
+    "a1022ed78dc840e2b2573d78e1f2f1df1103c7e7b07e65e9d249b563542aa6d7"
+   ],
+   "takes": [
+    "b",
+    "k"
+   ]
+  },
   "times_smaller_array(columns, k, rows)": {
    "case_uses": [],
    "contains": [
     "angle_missing_part(known, n, whole)",
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "givens": {
     "columns": {
@@ -13770,7 +13770,7 @@
   },
   "unit_ratio(a, b)": {
    "case_uses": [
-    "product(a, b)#1"
+    "product(a, b)"
    ],
    "contains": [],
    "givens": {

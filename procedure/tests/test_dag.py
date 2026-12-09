@@ -78,7 +78,7 @@ class Forms(unittest.TestCase):
         self.assertNotIn("rider", text)
         self.assertNotIn("secret", text)
         self.assertEqual(len(out["nodes"]), 2)
-        self.assertTrue(all(n["id"].startswith("family(A, B)~") for n in out["nodes"]))
+        self.assertTrue(all(n["id"].startswith("family(A, B) with ") for n in out["nodes"]))
         self.assertEqual(sorted(f["families"][0] for f in forms.values()), ["rider_one", "rider_two"])
 
 
@@ -199,8 +199,8 @@ class Uses(unittest.TestCase):
                   item("t", "twice", trace(("dbl", []))), item("t2", "twice", trace(("dbl", []))),
                   item("q", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []), taken=["doubling"])),
                   item("q2", "total", trace(("add", []), ("z", [])), trace(("dbl", []), ("z", []), taken=["doubling"])))
-        self.assertEqual(sorted(k for k in n if k.startswith("total(")), ["total(a, b, c)#1", "total(a, b, c)#2"])
-        self.assertEqual(sorted(tuple(n[k]["prereqs"]) for k in ("total(a, b, c)#1", "total(a, b, c)#2")), [("sum(a, b)",), ("twice(a)",)])
+        self.assertEqual(sorted(k for k in n if k.startswith("total(")), ["total(a, b, c)", "total(a, b, c) by doubling"])
+        self.assertEqual(sorted(tuple(n[k]["prereqs"]) for k in ("total(a, b, c)", "total(a, b, c) by doubling")), [("sum(a, b)",), ("twice(a)",)])
 
     def test_different_questions_answered_by_one_method_are_one_skill(self):
         # total and big ask different questions, but both are solved by sum then z: one skill; other, solved by
@@ -324,7 +324,7 @@ class Edges(unittest.TestCase):
                   item("q2", "lst", trace(*wx, ("z", []), calls=c), trace(*wy, ("z", []), calls=cy)))
         self.assertEqual(sorted(k for k in n if k.startswith("lst")), ["lst(xs)"])
         self.assertEqual(n["lst(xs)"]["prereqs"], ["choose:cmp(a, b)"])
-        self.assertEqual(sorted(n["choose:cmp(a, b)"]["prereqs"]), ["cmp(a, b)#1", "cmp(a, b)#2"])
+        self.assertEqual(sorted(n["choose:cmp(a, b)"]["prereqs"]), ["cmp(a, b)", "cmp(a, b) by way y"])
 
 
 class Refusals(unittest.TestCase):
