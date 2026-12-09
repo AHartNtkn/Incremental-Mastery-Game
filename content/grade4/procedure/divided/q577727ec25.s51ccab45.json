@@ -1,0 +1,69 @@
+{
+  "problem": "q577727ec25",
+  "solution": "s51ccab45",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "534 = 500 + 30 + 4"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "7 × (500 + 30 + 4) = (7 × 500) + (7 × 30) + (7 × 4)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "7 × 5 hundreds = 35 hundreds"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "35 hundreds = 3,500"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "7 × 3 tens = 21 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "21 tens = 210"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "7 × 4 = 28"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s6",
+        "s7"
+      ],
+      "produces": "3,500 + 210 + 28 = 3,738: 7 × 534 = 3,738",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

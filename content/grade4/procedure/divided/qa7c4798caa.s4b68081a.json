@@ -1,0 +1,56 @@
+{
+  "problem": "qa7c4798caa",
+  "solution": "s4b68081a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "8/10 + 2/10 = 10/10 = 1: 8/10 is 2/10 less than 1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "4/6 + 2/6 = 6/6 = 1: 4/6 is 2/6 less than 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "one whole is 10 tenths and is 6 sixths; 10 parts > 6 parts"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/10 < 1/6"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "2 tenths < 2 sixths: 2/10 < 2/6"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s2",
+        "s5"
+      ],
+      "produces": "8/10 is nearer 1 than 4/6 is: 8/10 > 4/6"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

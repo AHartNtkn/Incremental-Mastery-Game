@@ -1,0 +1,46 @@
+{
+  "problem": "q977d2a09aa",
+  "solution": "sbc030c41",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "96 = 12 × 8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:k"
+      ],
+      "produces": "12 = 3 × 4: 96 = (3 × 4) × 8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "(3 × 4) × 8 = 3 × (4 × 8)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "4 × 8 = 32: 96 = 3 × 32"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:k"
+      ],
+      "produces": "96 = 3 × 32: 3 is a factor of 96, so 96 is a multiple of 3 (and of 32)"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

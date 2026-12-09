@@ -1,0 +1,74 @@
+{
+  "problem": "q1858360894",
+  "solution": "s334d3f3a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 7 ones = 35 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "35 ones = 3 tens 5 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 3 tens = 15 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "15 tens + 3 tens = 18 tens",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "18 tens = 1 hundred 8 tens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "5 × 2 hundreds = 10 hundreds"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "10 hundreds + 1 hundred = 11 hundreds",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "s5",
+        "s2"
+      ],
+      "produces": "11 hundreds 8 tens 5 ones = 1,185: 5 × 237 = 1,185"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

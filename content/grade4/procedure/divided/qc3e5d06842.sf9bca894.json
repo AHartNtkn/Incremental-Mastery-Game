@@ -1,0 +1,49 @@
+{
+  "problem": "qc3e5d06842",
+  "solution": "sf9bca894",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:d"
+      ],
+      "produces": "6 = 2 × 3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": "ones digit of 72 is 2: 72 is even"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2 is a factor of every even number: 2 is a factor of 72"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:n",
+        "given:d"
+      ],
+      "produces": "72 ÷ 3 = 24 by long division, 0 left",
+      "answers": "q011747c9ce"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "remainder 0 (72 = 3 × 24): 3 is a factor of 72"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
+}

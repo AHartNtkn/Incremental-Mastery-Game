@@ -1,0 +1,42 @@
+{
+  "problem": "q11e6395428",
+  "solution": "sa7eacf5b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "2/5 < 1/2",
+      "answers": "q39fde61795"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "6/8 > 1/2",
+      "answers": "q6451da8404"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "2/5 < 1/2 < 6/8, so 2/5 < 6/8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:x",
+        "given:y"
+      ],
+      "produces": "both have 1 one and 2/5 < 6/8: 1 2/5 < 1 6/8"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

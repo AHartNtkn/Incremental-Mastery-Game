@@ -1,0 +1,39 @@
+{
+  "problem": "qea881c31b8",
+  "solution": "se31252ac",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "40 = 4 tens, 20 = 2 tens: 40 × 20 = 4 tens × 2 tens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1 ten × 1 ten = 10 × 10 = 100: each square is 1 hundred"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4 × 2 = 8 squares"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "8 × 1 hundred = 8 hundreds = 800: 40 × 20 = 800"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "problem": "q592c71000d",
+  "solution": "s8bbd9532",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "50 = 10 × 5: 50 × 31 = 10 × (5 × 31)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "5 × 1 one = 5 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "5 × 3 tens = 15 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "15 tens 5 ones = 155: 5 × 31 = 155"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "10 × 155 = 10 × (1 hundred 5 tens 5 ones) = 1 thousand 5 hundreds 5 tens = 1,550: 50 × 31 = 1,550"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

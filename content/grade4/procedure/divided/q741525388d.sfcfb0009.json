@@ -1,0 +1,57 @@
+{
+  "problem": "q741525388d",
+  "solution": "sfcfb0009",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 4 ones = 12 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "12 ones = 1 ten 2 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 2 tens = 6 tens"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2"
+      ],
+      "produces": "6 tens + 1 ten = 7 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "3 × 2 hundreds = 6 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4",
+        "s2"
+      ],
+      "produces": "6 hundreds 7 tens 2 ones = 672: 3 × 224 = 672"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

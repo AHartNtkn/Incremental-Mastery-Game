@@ -1,0 +1,47 @@
+{
+  "problem": "qc4ccab6deb",
+  "solution": "s1c1bca75",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "9/10 + 1/10 = 10/10 = 1: 9/10 is 1/10 less than 1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "3/4 + 1/4 = 4/4 = 1: 3/4 is 1/4 less than 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "one whole is 10 tenths and is 4 fourths; 10 parts > 4 parts"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "more parts in the same whole means smaller parts: 1/10 < 1/4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "9/10 is nearer 1 than 3/4 is: 9/10 > 3/4"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

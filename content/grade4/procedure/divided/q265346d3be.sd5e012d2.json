@@ -1,0 +1,52 @@
+{
+  "problem": "q265346d3be",
+  "solution": "sd5e012d2",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "12 lb = 10 lb + 2 lb"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:to"
+      ],
+      "produces": "10 lb = 160 oz",
+      "answers": "q9ac1fe6886"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:to"
+      ],
+      "produces": "2 lb = 32 oz",
+      "answers": "q264991454b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "160 oz + 32 oz = 192 oz: 12 lb = 192 oz",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "given:q"
+      ],
+      "produces": "12 lb 10 oz = 192 oz + 10 oz = 202 oz",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}
