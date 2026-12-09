@@ -10,6 +10,20 @@ def _tangent_meet(c, r, a1, a2):
 
 
 def solve():
+    # The item states two hypotheses, so two traces, each on its own figure. (1) The number of sides odd: an
+    # equilateral figure of five sides described about a circle is equiangular. (2) Not otherwise: an equilateral
+    # figure of four sides described about a circle that is not equiangular (a rhombus that is not a square).
+    # Configurations: each side of a figure described about a circle touches it at a point within the side (IV Def. 4),
+    # so the figure has no re-entrant angle and the centre lies within every angle; the equilateral five-sided figure
+    # is forced (the regular one), so neither trace has another configuration. One figure has one number of sides:
+    # the first trace is the five-sided case and the second the four-sided one.
+    g1, t1 = odd()
+    g2, t2 = even()
+    t2.goal = g2["goal"]
+    return g1, [("tangents_from_the_corners", t1), ("rhombus_about_a_circle", t2)]
+
+
+def odd():
     # an equilateral five-sided figure ABCDE described about the circle with centre O drawn through F, its sides
     # AB, BC, CD, DE, EA touching the circle at F, G, H, K, L. The figure is forced: an equilateral figure of five
     # sides about a circle is the regular one, so the contacts are 72 degrees apart.
@@ -154,4 +168,95 @@ def solve():
         u = t.step("ax.subst", [W[d_], vang[d_]], f"the angle O{d_}{z} equals the angle O{d_}{y}: so the angle at {d_} is twice the angle O{d_}{y}",
                    out=ang("O", d_, z))
         t.step("ax.trans", [s, u], f"so the angles at {c_} and {d_} are equal")
-    return g, [("tangents_from_the_corners", t)]
+    return g, t
+
+
+def even():
+    """Not otherwise: on a given straight line BD the equilateral triangles ABD, CBD, on either side of it, make the
+    four-sided figure ABCD with its four sides equal. The perpendiculars from O, the middle of BD, on its sides are
+    equal, so the circle about O through the foot F on AB touches every side and ABCD is described about it; yet its
+    angle at B is greater than its angle at A."""
+    g = {"B": pt("B", 0.30, 0.50), "D": pt("D", 0.70, 0.50)}
+    g.update(segs("BD"))
+    g["goal"] = [["about_circle", P.fig_name("q", "ABCD"), "OF"],
+                 eq([seg("A", "B")], [seg("B", "C")]), eq([seg("B", "C")], [seg("C", "D")]),
+                 eq([seg("C", "D")], [seg("D", "A")]), gt([ang("A", "B", "C")], [ang("D", "A", "B")])]
+    t, (B, D) = setup(g, "B", "D")
+    # the four-sided figure
+    A = t.tool("c.I1", [B, D], "A", "on BD describe the equilateral triangle ABD")
+    C = t.tool("c.I1", [D, B], "C", "on BD, on the other side of it, describe the equilateral triangle CBD")
+    eBA, eDA = pick(A, eq([seg("B", "A")], [seg("B", "D")])), pick(A, eq([seg("D", "A")], [seg("B", "D")]))
+    eDC, eBC = pick(C, eq([seg("D", "C")], [seg("B", "D")])), pick(C, eq([seg("B", "C")], [seg("B", "D")]))
+    side = {u + v: t.step("g.join", [t.points[u], t.points[v]], f"join {u}{v}") for u, v in ("AB", "BC", "CD", "DA")}
+    # its four sides are equal
+    s1 = t.step("ax.trans", [eBA, eBC], "BA and BC both equal BD, so AB equals BC")
+    s2 = t.step("ax.trans", [eBC, eDC], "BC and CD both equal BD, so BC equals CD")
+    s3 = t.step("ax.trans", [eDC, eDA], "CD and DA both equal BD, so CD equals DA")
+    # the perpendiculars from the middle of BD on the sides: (foot, the corner on BD, the other corner, the side)
+    perps = (("F", "B", "A", "AB"), ("G", "B", "C", "BC"), ("H", "D", "C", "CD"), ("K", "D", "A", "DA"))
+    O = t.tool("c.I10", [B, D], "O", "bisect BD at O")
+    eBO = pick(O, P.facts_of(O.value)[0])
+    feet = {}
+    for x, u, v, _ in perps:
+        feet[x] = t.tool("c.I12", [O, t.points[u], t.points[v]], x, f"from O draw O{x} perpendicular to {u}{v}")
+        t.step("g.join", [O, feet[x]], f"join O{x}")
+    F, G, H, K = (feet[x] for x in "FGHK")
+    R_ = t.points
+    rt = {x: pick(feet[x], P.facts_of(feet[x].value)[0]) for x in "FGHK"}     # the angle OxB, or OxD, is right
+    # the angles the sides make with BD at B, and at D, are equal
+    cBD = t.step("ax.common", [B, D], "BD is common to the triangles ABD, CBD")
+    aB = t.step("I.8", [s1, cBD, s3], "BA, BD equal BC, BD and the base AD equals the base CD: the angles ABD and CBD are equal")
+    eAD = t.step("ax.trans", [eBA, eDA], "BA and DA both equal BD, so AB equals AD")
+    aA = t.step("I.5", [eAD], "AB equals AD, so the angles ABD and ADB at the base are equal")
+    aC = t.step("I.5", [s2], "CB equals CD, so the angles CBD and CDB at the base are equal")
+
+    def other(V):
+        return "D" if V == "B" else "B"
+
+    def at_o(x, V, a):
+        """The angle aV(other end of BD) is the angle xVO: x is on Va and O on BD."""
+        b = other(V)
+        u = t.step("fig.same_angle", [R_[a], R_[V], R_[b], R_[x]], f"{x} is on {V}{a}, so the angle {x}{V}{b} is the angle {a}{V}{b}")
+        w = t.step("fig.same_angle", [R_[b], R_[V], R_[x], O], f"O is on {V}{b}, so the angle {x}{V}O is the angle {x}{V}{b}")
+        return t.step("ax.trans", [u, w], f"so the angle {a}{V}{b} is the angle {x}{V}O")
+
+    cor = {x: at_o(x, u, v) for x, u, v, _ in perps}
+
+    def at_feet(e, x, V, a, y, W, c):
+        """e: the angle aV(other) equals the angle cW(other); restated as the angle xVO equals the angle yWO."""
+        e = t.step("ax.subst", [e, cor[x]], f"put the angle {x}{V}O for the angle {a}{V}{other(V)}", out=ang(a, V, other(V)))
+        return t.step("ax.subst", [e, cor[y]], f"and the angle {y}{W}O for the angle {c}{W}{other(W)}: "
+                      f"so the angle {x}{V}O equals the angle {y}{W}O", out=ang(c, W, other(W)))
+
+    def right_eq(x, V, y, W):
+        return t.step("ax.trans", [rt[x], rt[y]], f"the angles O{x}{V} and O{y}{W} are both right, so they are equal")
+
+    # OF equals OG: the triangles OBF, OBG
+    e, r = at_feet(aB, "F", "B", "A", "G", "B", "C"), right_eq("F", "B", "G", "B")
+    cOB = t.step("ax.common", [O, B], "OB is common to the triangles OBF, OBG")
+    k1 = t.step("I.26", [e, r, cOB, O, B, F, O, B, G],
+                "two angles of the triangle OBF equal two angles of OBG, and the side OB opposite the right angles is common: OF equals OG")
+    # OF equals OK: the triangles OBF, ODK
+    e, r = at_feet(aA, "F", "B", "A", "K", "D", "A"), right_eq("F", "B", "K", "D")
+    k2 = t.step("I.26", [e, r, eBO, O, B, F, O, D, K],
+                "two angles of the triangle OBF equal two angles of ODK, and the sides OB, OD opposite the right angles are equal: OF equals OK")
+    # OG equals OH: the triangles OBG, ODH
+    e, r = at_feet(aC, "G", "B", "C", "H", "D", "C"), right_eq("G", "B", "H", "D")
+    k3 = t.step("I.26", [e, r, eBO, O, B, G, O, D, H],
+                "two angles of the triangle OBG equal two angles of ODH, and the sides OB, OD opposite the right angles are equal: OG equals OH")
+    rad = {"G": pick(k1, eq([seg("F", "O")], [seg("G", "O")])), "K": pick(k2, eq([seg("F", "O")], [seg("K", "O")]))}
+    rad["H"] = t.step("ax.trans", [rad["G"], pick(k3, eq([seg("G", "O")], [seg("H", "O")]))], "OG equals OF and OG equals OH: so OH equals OF")
+    # the circle about O through F passes through G, H, K, and every side touches it
+    k = t.step("g.circle", [O, F], "with centre O and distance OF describe a circle")
+    on = {x: t.step("def.circle", [k, O, F, R_[x], rad[x]], f"O{x} equals OF, the radius: {x} is on the circle") for x in "GHK"}
+    tch = {x: line_at_right_angles_to_radius_at_its_end_touches(
+        t, k, O, F, R_[x], R_[u], side[s_], rt[x], u, 0.5, rad.get(x), on.get(x),
+        f"{s_} is at right angles to the radius O{x} at its end {x}: it touches the circle at {x}") for x, u, _, s_ in perps}
+    t.step("def.IV.4", [A, B, C, D, F, G, H, K, tch["F"], tch["G"], tch["H"], tch["K"]],
+           "each side of ABCD touches the circle: ABCD is described about the circle")
+    # yet it is not equiangular: the angle at B is greater than the angle at A
+    w = t.step("ax.whole_part_ang", [A, B, C, D], "BD falls within the angle ABC: the angle ABC is greater than its part ABD")
+    b = t.step("I.5", [eDA], "DA equals DB, so the angles DAB and DBA at the base are equal")
+    t.step("ax.trans_unequal", [w, b], "the angle ABD equals the angle DAB: so the angle ABC is greater than the angle DAB, "
+           "and the four-sided figure ABCD, equilateral and described about the circle, is not equiangular")
+    return g, t

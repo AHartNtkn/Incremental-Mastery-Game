@@ -385,6 +385,13 @@ class Trace:
         _replace(self.segs, {k: v for k, v in self.segs.items() if all(c in keep for c in k)})
         _replace(self.lines, [set(L) & keep for L in self.lines if len(set(L) & keep) >= 2])
         _replace(self.pars, [x for x in self.pars if all(c in keep for c in "".join(x[1:]))])
+        # a straight line a proposition proved (I.14), among the inputs, is known in the proof's figure, as the
+        # citing step knows it
+        for i in inputs:
+            v = i.value
+            for f in (P.facts_of(v) if (P.is_fact(v) or isinstance(v, list)) else []):
+                if P.is_fact(f) and f[0] == "line" and all(c in self.coords for c in f[1]):
+                    P.add_line(self.lines, set(f[1]))
         # the construction's own result names are kept for it: no point of the proof takes them
         mine = ([p["pt"] for p in P.result_points(result)] + ([result["pt"]] if P.is_point(result) else [])
                 if result is not None else []) + list(keeps)

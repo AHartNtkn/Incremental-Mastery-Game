@@ -261,6 +261,14 @@ def _d_half_options(t, X, Y, V, other, at=None):
         hit = t.on_drawn(V, other, W)
         if hit is not None and not any({x, y} <= top for _, x, y, r in t.objs if r is hit):
             continue
+        # nor on any other drawn straight line that is not the parallel through V (the parallel through S, drawn
+        # already, excepted): such a W lies where the figure has a coincidence no datum gives, as where the
+        # parallel through S falls along a drawn straight line
+        own = lambda x, y: line is not None and P.collinear(m[S], m[line["aux"]], m[x]) and P.collinear(m[S], m[line["aux"]], m[y])
+        if any(not {x, y} <= top and not own(x, y) and
+               (P.between(m[x], W, m[y]) if kind == "seg" else P.on_ray(W, m[x], m[y]))
+               for kind, x, y, _ in t.objs):
+            continue
         far = P.add_at(m[S], P.sub(Vat, m[T]), 1.0)
         on = 0 if line is not None else sum(1 for k, p in m.items() if k != S and gap(p, m[S], far))
         near = sum(1 for p in m.values() if not _s._apart(t, W, p))

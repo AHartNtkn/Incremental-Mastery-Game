@@ -11,10 +11,10 @@ def rectangle_unequal_parts_with_square_between(t, A, B, C, D, hC, reason, away=
     B. Returns the ref of: the square on CB equals the rectangle AD, DB together with the square on CD. The square
     on CB is described on the side of AB away from the point `away` (a ref), if given. `as_rect`: two facts, AD equal to a straight line U and DB equal to
     a straight line V; the rectangle is then read as the rectangle contained by U, V (Book II Def. 1 reads a
-    rectangle by straight lines equal to its sides)."""
+    rectangle by straight lines equal to its sides). Either fact may be None: that side is read as itself."""
     a, b, c, d = (x.value["pt"] for x in (A, B, C, D))
     left = away is not None and left_of(t, b, c, away.value["pt"])
-    with t.use("lem:rectangle_unequal_parts_with_square_between", reason, inputs=[A, B, C, D, hC] + list(as_rect or ())):
+    with t.use("lem:rectangle_unequal_parts_with_square_between", reason, inputs=[A, B, C, D, hC] + [f for f in (as_rect or ()) if f is not None]):
         m = t.coords
         e_, f_ = fresh_names(t, 2)
         # the square on CB: CEFB, E next to C and F next to B
@@ -151,10 +151,12 @@ def rectangle_unequal_parts_with_square_between(t, A, B, C, D, hC, reason, away=
                            f"{d}{h_}, and {d}{h_} equals {d}{b}, so it is the rectangle {a}{d}, {d}{b}")
         else:
             eU, eV = as_rect
-            u_ = [x for x in P.eq_sides_of(P.one_fact(eU.value)) if x != [seg(a, d)]][0][0][2:]
-            v_ = [x for x in P.eq_sides_of(P.one_fact(eV.value)) if x != [seg(d, b)]][0][0][2:]
-            eHV = t.step("ax.trans", [eDH, eV], f"{d}{h_} equals {d}{b}, which equals {v_}")
-            rect_ = t.step("def.II.1", [gAD, rD, eU, eHV], f"{a}{d}{h_}{k_} is right-angled at {d}: it is contained by {a}{d}, "
+            # a side with no fact to read it by is read as itself
+            u_ = [x for x in P.eq_sides_of(P.one_fact(eU.value)) if x != [seg(a, d)]][0][0][2:] if eU is not None else a + d
+            v_ = [x for x in P.eq_sides_of(P.one_fact(eV.value)) if x != [seg(d, b)]][0][0][2:] if eV is not None else d + b
+            eHV = t.step("ax.trans", [eDH, eV], f"{d}{h_} equals {d}{b}, which equals {v_}") if eV is not None else eDH
+            rect_ = t.step("def.II.1", [gAD, rD] + ([eU] if eU is not None else []) + [eHV],
+                           f"{a}{d}{h_}{k_} is right-angled at {d}: it is contained by {a}{d}, "
                            f"{d}{h_}, which equal {u_}, {v_}, so it is the rectangle {u_}, {v_}")
         # LHGE is the square on CD
         pDG_BF = t.step("I.30", i30(t, pDG, pCE_BF), f"{d}{g_} and {b}{f_} are both parallel to {c}{e_}, so they are parallel")

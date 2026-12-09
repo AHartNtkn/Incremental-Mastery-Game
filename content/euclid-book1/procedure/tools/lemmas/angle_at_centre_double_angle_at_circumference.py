@@ -18,13 +18,21 @@ def angle_at_centre_double_angle_at_circumference(t, k, O, W, V, X, Y, ons=None,
         for a, b in ((V, O), (O, X), (O, Y), (V, X), (V, Y)):
             if not t.drawn(a.value["pt"], b.value["pt"]):
                 t.step("g.join", [a, b], f"join {a.value['pt']}{b.value['pt']}")
-        ray = t.produce(V, O, f"produce {Vn}{On} beyond {On}")
         En = fresh_names(t, 1)[0]
         m = t.coords
         d = P.sub(m[On], m[Vn])
         at = (m[On][0] + 0.45 * d[0], m[On][1] + 0.45 * d[1])
-        E = t.step("g.point", [ray, V, O], f"take a point {En} on {Vn}{On} produced", result=pt(En, *at),
-                   free="any point of the straight line produced beyond the centre: the same argument")
+        along = t.on_drawn(Vn, On, at)
+        if along is None:
+            ray = t.produce(V, O, f"produce {Vn}{On} beyond {On}")
+            E = t.step("g.point", [ray, V, O], f"take a point {En} on {Vn}{On} produced", result=pt(En, *at),
+                       free="any point of the straight line produced beyond the centre: the same argument")
+        else:
+            # VO produced is a straight line drawn already (V's other end of a drawn diameter)
+            a_, b_ = along.value["seg"]
+            E = t.step("g.point", [along, t.points[a_], t.points[b_]],
+                       f"{Vn}{On} produced beyond {On} lies along {a_}{b_}, drawn already: take a point {En} of it beyond {On}", result=pt(En, *at),
+                       free="any point of the straight line beyond the centre: the same argument")
         rad = lambda P_: radius_to(t, k, O, W, P_, ons)
 
         def double(Z):
