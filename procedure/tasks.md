@@ -19,3 +19,5 @@
 9. **Making one building, one upgrade, or one piece of town art (`game/TOWN.md`).** Reads the town so far and the skill that the piece stands for. Never sees the collected problems or solutions.
 
 **Start a new thread when the allowed files change.** Once a thread has read material that another job is not allowed to see, that thread cannot run the other job. Start a fresh thread instead. For example, a thread that collected outside sources cannot divide or sort them. Likewise, a thread that found skills cannot build components, problems, puzzles, or town art.
+
+**What each brief must include.** When an orchestrator starts a thread for a job, the brief names the job and the governing paragraphs that apply to it. The brief also lists the files that the agent may read and write, and the files or folders that it must not open. A brief never pastes in text from a forbidden file. For example, a brief for writing a problem points to the skill's definition and the component library. It tells the agent not to open the collected problems, and it includes no numbers or wording from them.
