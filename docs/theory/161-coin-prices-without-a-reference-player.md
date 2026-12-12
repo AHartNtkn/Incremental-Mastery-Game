@@ -15,7 +15,7 @@ accepted text and the project lead's words give, and what they determine.
 - **Income** ("Two currencies, two jobs"): coins are a steady real-time income; finishing a lesson or review
   never awards coins; how well the player remembers their skills multiplies what upgrades produce; the rate grows
   with how fast the player is learning, so a player at 15 minutes a day and one at several hours have about the
-  same coins by mastery; some upgrades can't be bought until the player has learned or reviewed more.
+  same coins by mastery; a building's upgrades become available as soon as its skill is learned, with no other progress locks.
 - **Form of a price** (A8 "What coins buy"): price = g^J·b(ℓ), J every purchase so far, monuments included, ℓ the
   upgrades its building has; "Waiting is never the best strategy" makes g one factor for every purchase.
 - **Count** (A8): twelve upgrades per building. **Weight** (A8): all upgrades together multiply income by
