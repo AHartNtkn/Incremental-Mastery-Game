@@ -6,7 +6,7 @@
 
 **How this game adapts mastery learning:**
 - *Speed counts.* An attempt passes or fails on whether the player reaches a correct end. How well it went is rated by how long it took compared with the time the intended solution should take, like FSRS's Easy, Good and Hard. So correct but slow work is recorded as weak.
-- *Blame and credit go to the right skill.* A problem is worked with the pieces of several skills, and the game records how long the player spent on each skill's piece and which piece gave a wrong result. A slow or wrong step counts against the skill it belongs to, and a quick, correct one counts for it, even inside a problem for another skill.
+- *Blame and credit go to the right skill.* A problem is worked with the pieces of several skills, and the game records how long the player spent on each skill's piece. Intermediate steps are never judged right or wrong; only the final submission passes or fails. On a solved problem, quick work on a skill's piece counts for it and slow work counts against it, even inside a problem for another skill.
 - *The game estimates how well the player remembers each skill*, and uses those estimates to choose each day's reviews.
 - *Lessons have limits.* A retry gives a new problem, not the same one. After a set number of failed tries the lesson ends, and the player has to wait before taking it again. A failed lesson earns no inspiration.
 
