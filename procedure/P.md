@@ -65,7 +65,7 @@
 
 ## Step 5: components
 
-**Step 5: build each skill's component.** Each skill gets a component in the shared library: the piece on the screen that the player drags to carry out the skill. The component follows these rules:
+**Step 5: build each skill's components.** Each skill gets the reusable component or components in the shared library that represent its pieces and manipulations, never a ready-made problem and with no goal or answer of its own. A component follows these rules:
 
 1. A move does exactly what the skill's rule does to whatever it's given. No legal move is blocked or judged right or wrong; it simply leaves whatever state it produces.
 2. Nothing gives the answer away before the player moves. There are no drop targets that only accept the right piece, no colouring by correctness, no previews of results, and no layout or order chosen by the answer.
