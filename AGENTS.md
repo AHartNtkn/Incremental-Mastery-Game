@@ -8,7 +8,7 @@
 
 **The project lead is a future Book I learner.** The project lead plans to learn Book I of Euclid through the game, so nothing brought to the project lead reveals its content: no theorems, constructions, proof ideas or problems. Reports about Book I carry only process, procedure and numbers, and the project lead doesn't review or playtest Book I content.
 
-**Research.** Claude keeps looking for open questions whose answers would make some part of the game clearly right where it is now unclear. It aims for the most ambitious question that can still be fully answered. Each question is worked out in a numbered note in `docs/theory/`. A question Claude can't settle itself goes to the outside researchers. The notes hold mathematics and research only. Rules for how the work is done don't go in them.
+**Research.** Claude keeps looking for open questions whose answers would make some part of the game clearly right where it is now unclear. It aims for the most ambitious question that can still be fully answered. Each question is worked out in a numbered note in `docs/theory/`. A question Claude can't settle itself goes to the outside researchers. The notes hold non-binding mathematics and research only: they may be cited for calculations, never treated as governing rules, and anything that governs the work belongs in accepted documentation rather than in `docs/theory/`.
 
 **What research questions may contain.** A question sent to the outside researchers is about how we build the game and its content, such as how to set prices or how to find a subject's skills. It never asks about the subject matter itself, never asks for experiments or player data, and is worded so the answer is a rule we can apply ourselves.
 

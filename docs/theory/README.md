@@ -1,18 +1,18 @@
 # Theory notes: index
 
-**What this index is.** This file lists every research note in docs/theory: what it's about, what it governs, and where it stands. A note's row is added or changed in the same commit as the note.
+**What this index is.** This file lists every non-binding research note in `docs/theory/`: what it's about, what area it relates to, and where it stands. A note's row is added or changed in the same commit as the note.
 
-**Where a note stands.** A note is open (a question not yet answered), answered (worked out, but not yet in accepted text or the code), applied (built into the code), or reference (background for other notes). An answer becomes binding only through a paragraph the project lead has accepted.
+**Where a note stands.** A note is open (a question not yet answered), answered (worked out, but not yet reflected in accepted text or code), applied (calculations used in code), or reference (background for other notes). Research notes in `docs/theory/` are explicitly non-governing; anything that governs the work belongs in accepted documentation.
 
 **Notes are kept current.** A note found wrong is rewritten, and one whose question is withdrawn is deleted. The repository's history keeps the old text. Questions sent to the outside researchers, and their answers exactly as they arrived, are in archive/.
 
-Next free number: **171**.
+Next free number: **172**.
 
-## Skill structure and the DAG (governs content builds)
+## Skill structure and the DAG
 
-| Note | Kind | Status | Governs / carried into |
+| Note | Kind | Status | Relates to / cited by |
 |---|---|---|---|
-| [15](15-skill-structure-formulation.md) | Formulation and procedure | **Binding (§7)** | What the skills are and how to find them. §7.3 procedure P; §7.16 order of work and worked-solution rules; §7.17 conflict resolutions. §§0–6 and 8 are background; §9 is a to-do list partly struck. |
+| [15](15-skill-structure-formulation.md) | Formulation and procedure | Reference (superseded by P.md) | Earlier formulation of skill structure; governing procedure is now in `procedure/P.md`. |
 | [39](39-sampling-the-domain.md) | Claude's research | Applied | Sampling the domain (S1–S6); `procedure/` step 1 artefacts; `content/grade4/procedure/domain/README.md`. |
 | [50](50-sampling-from-historical-papers.md) | Claude's research | Applied | Sampling when the instruments are historical papers (H1–H4, H4 amended after domain review 3: a closed set of editions, every reproducing part matched in each); `content/euclid-book1/DOMAIN.md`, `content/euclid-book1/procedure/domain/search/editions.py`. |
 | [51](51-indirect-proofs-in-traces.md) | Claude's research | Applied | How a worked solution that argues by contradiction is stored and checked: `kind: "suppose"` scopes in `procedure/check.py` and the procedure README (removed 2026-12-07; see git history). |
@@ -69,7 +69,7 @@ Next free number: **171**.
 
 ## Interfaces
 
-| Note | Kind | Status | Governs / carried into |
+| Note | Kind | Status | Relates to / cited by |
 |---|---|---|---|
 | [68](68-lesson-refusal-bound.md) | Claude's research | Resolution: three tries per commit site; nothing to count since no move is refused (decision "Items are playgrounds"). The lesson's try count is now derived from Math Academy's window (decision 2026-12-01 "A lesson ends at its third wrong answer, from Math Academy's question window") | game/tools/constants.py `lesson_wrong_answers`; interfaces/src/engine/session.ts |
 | [69](69-compiled-offers-and-wrong-acts.md) | Claude's research | Resolution: offers from the display, wrong acts set their product (compiler pending inputs) | interfaces/src/engine/compile.ts (what a compiled item offers and what a wrong act does) |
@@ -91,9 +91,9 @@ Next free number: **171**.
 | [139](139-copying-is-a-gesture.md) | Claude's research | Resolution, built | G4's copy replay (interfaces/src/engine/gates.ts); point lettering of stored problems (content/euclid-book1/procedure/tools/relabel.py, instances.py); a written anchor's other problems (instances.py anchor) |
 | [155](155-par-and-the-easy-multiple.md) | Claude's research | Rule: par the KLM prediction, r ≈ 1.50 (his goal 12-07 03:07); build pending (§4) | par (procedure/durations.py item_par), the pace bands (game/src/core/pace.ts), constraints L1 |
 
-## Scheduler and memory (governs `game/src/core/`)
+## Scheduler and memory
 
-| Note | Kind | Status | Governs / carried into |
+| Note | Kind | Status | Relates to / cited by |
 |---|---|---|---|
 | [01](01-formulation.md) | Formulation | Reference | The model the scheduler is derived from. |
 | [07](07-learned-models.md) | Note | Reference | Learned memory models as a possible later layer; not adopted. |
@@ -109,9 +109,9 @@ Next free number: **171**.
 | [153](153-scheduling-is-fsrs6s-own.md) | Claude's research | Done: the removals are made; the pass tolerance and guess bound need a new basis (design Part D item 7) | every rule of ours that overrides or reinterprets FSRS-6's schedule at its default desired retention: removal list and items for the project lead |
 | [154](154-pass-rule-and-guess-bound-under-fsrs.md) | Claude's research | Rule, applied (guess bound 1/10, the project lead's goal 12-07) | LESSON_AGREEING_SCORED's source; removes LESSON_COST_RATIO and P_STAR; MAX_GUESS |
 
-## Economy (governs `game/src/core/economy.ts`)
+## Economy
 
-| Note | Kind | Status | Governs / carried into |
+| Note | Kind | Status | Relates to / cited by |
 |---|---|---|---|
 | [14](14-economy-status.md) | Summary | Reference | What 11–13 settled. Its ungameable-pacing question stays unposed until a playtest shows the refund design does not feel right. |
 | [76](76-side-currency-gated-by-learning.md) | Claude's research | Applied | Interactions besides learning: a second currency gated by collected node-days. Decision 2026-11-26. |
@@ -138,7 +138,7 @@ Next free number: **171**.
 
 ## Coordinating the work
 
-| Note | Kind | Status | Governs / carried into |
+| Note | Kind | Status | Relates to / cited by |
 |---|---|---|---|
 | [92](92-coordination-research-program.md) | Claude's research | Program index, open | the program of questions on coordinating content work across Claude threads: its decisions, their order, the inputs the asks cite (objective, measured record, model class), and each ask status |
 | [94](94-fixes-and-construction.md) | Claude's research | C3 decided 2026-11-30: no new automated guard on the remaining work; C9: F0 stands (content separated; theory not separated, record exhausted) (no ask: the unknowns are this project's own process) | docs/workflow-correction.md W5, W6; review procedure |
@@ -170,7 +170,7 @@ Next free number: **171**.
 
 **The archive.** Every question sent to the outside researchers is kept with its answer, exactly as it arrived. The table says what each answer settled and where that was used.
 
-| Note | Kind | Status | Governs / carried into |
+| Note | Kind | Status | Relates to / cited by |
 |---|---|---|---|
 | [16](archive/16-skill-structure-ask.md) | Question | Answered by 17, 18 | — |
 | [17](archive/17-skill-structure-answer.md) | Answer | Answered; mostly unused | Data identification (§7.5), which under the fixed-DAG decision can only evaluate after release. Note 42 derives lesson and review rules from Q3 (optimal tests and banks). |
