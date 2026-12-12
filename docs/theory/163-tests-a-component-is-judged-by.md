@@ -24,12 +24,14 @@ From interfaces/README.md and P, as accepted:
   state they reach is their answer. Multiple choice is one thing this rules out, not the only one."
 - **(R3)** "Every drag is one step." "Every step is a move on the screen, and the state of the pieces shows
   what happened. Text explains only what the pieces can't."
-- **(R4)** "Components work on any values. A component carries out its skill on whatever values the problem
-  and the player give it, judged by the skill's own rule, never by a stored solution."
-- **(R5)** P step 5, rule 1: "A move does exactly what the skill's rule does to whatever it's given. A wrong
-  move isn't blocked; it shows its own wrong result." Rule 2: no drop targets that only accept the right
-  piece, no colouring by correctness, no previews of results. Rule 3: what the player must work out starts
-  out not worked out. Rule 4: among designs that follow these rules, the one guessing beats least.
+- **(R4)** "Components work on any values. A component applies its rules to whatever values the problem and
+  the player give it, and only the final submission is judged against what the problem asks for, never
+  against a stored solution."
+- **(R5)** P step 5, rule 1: "A move does exactly what the skill's rule does to whatever it's given. No legal
+  move is blocked or judged right or wrong; it simply leaves whatever state it produces." Rule 2: no drop
+  targets that only accept the right piece, no colouring by correctness, no previews of results. Rule 3: what
+  the player must work out starts out not worked out. Rule 4: among designs that follow these rules, the one
+  guessing beats least.
 - **(R6)** "A skill's component goes wherever the skill goes": a called skill's component sits inside the
   calling skill's interface, and the player does that step there.
 - **(R7)** design.md, "How rarely guessing can pass": at most 1 time in 10, whatever the player tries.
@@ -38,12 +40,11 @@ From interfaces/README.md and P, as accepted:
 
 **The player supplies what can be wrong (R1).** For a step with inputs x and rule f, if the interface
 showed f(x) after a move whose only content is "apply this step to x", it would perform the step. So in
-every component, whatever distinguishes the right result from the step's other possible results comes
-from the player.
+every component, whatever distinguishes a valid final result from other results comes from the player.
 
 **R5 rule 1 on that reading.** "Whatever it's given" includes what the player supplies. A move takes the
 pieces the player chose and what the player did with them, and the component carries out the
-consequence by the skill's rule (R4), right or wrong.
+consequence by its rules (R4), without blocking or judging the move.
 
 **An answer handed over is ruled out (R2).** A component fails if its end state is a result the player
 worked out somewhere else and then put into the interface: a place that exists only to receive a result,
@@ -61,8 +62,8 @@ For any skill of any subject, a component passes when all of these hold:
 2. **The player's part is the learner's part (R1).** What the player supplies to the action (which pieces,
    how many, where, which action) is exactly what a learner of the skill can get wrong. What the component
    carries out from it is only the consequence of what was supplied.
-3. **A wrong action shows its own result (R5 rules 1 and 2).** A wrong choice is carried out like a right
-   one, and nothing before the move tells the two apart.
+3. **Every legal action shows the state it produces (R5 rules 1 and 2).** No legal move is blocked or judged
+   right or wrong, and nothing before the move tells helpful moves apart from unhelpful ones.
 4. **One drag is one step (R3).** A step that needs several drags, or a drag that does several steps,
    fails.
 5. **The same component everywhere (R4, R6).** It works on any values the skill takes and sits unchanged

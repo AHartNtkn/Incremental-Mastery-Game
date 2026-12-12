@@ -21,15 +21,17 @@ works out the tests every component is judged by:
 - **(C1)** "Each skill has its component in the library, and what that component is follows from the
   skill's own definition. When one skill's work calls another, the called skill's component sits inside
   the calling skill's interface, and the player does that step with it there just as in its own lessons."
-- **(C2)** "Components work on any values. A component carries out its skill on whatever values the
-  problem and the player give it, judged by the skill's own rule, never by a stored solution."
-- **(C3)** "Every drag is one step, so the interface records, for every attempt, which steps were taken,
-  which went wrong and how long each took."
+- **(C2)** "Components work on any values. A component applies its rules to whatever values the problem and
+  the player give it, and only the final submission is judged against what the problem asks for, never
+  against a stored solution."
+- **(C3)** "Every drag is one step, so the interface records, for every attempt, which steps were taken and
+  how long each took, without judging any step right or wrong."
 - **(C4)** "Any valid route counts ... the stored solution is a guide, never the only accepted route."
   "Every problem is something the player builds or carries out with the pieces on the screen, and the
   end state they reach is their answer."
-- **(C5)** P step 5 rules 1 to 3: a move does what the rule does to whatever it's given, and a wrong move
-  isn't blocked; nothing gives the answer away; what the player must work out starts out not worked out.
+- **(C5)** P step 5 rules 1 to 3: a move does what the rule does to whatever it's given, and no legal move
+  is blocked or judged right or wrong; nothing gives the answer away; what the player must work out starts
+  out not worked out.
 - **(C6)** "The walkthrough spells out only the steps the problem is about. Steps that use skills the
   player already has are left for them to do without instructions." "The worked example is shown in the
   same interface as the problems."
@@ -43,18 +45,19 @@ works out the tests every component is judged by:
 givens to a starting state. Nothing else enters it: not the result, not a worked solution. So the same
 component poses any problem of its skill, and what the player must work out starts out not worked out.
 
-**The answer is a piece of the end state (C4).** The component says which piece of its state is its
-result, if one has been made. A problem is passed when the skill's checker (`produces`) accepts that
-result on the problem's givens. Nothing about the route is checked, so any valid route counts.
+**Only the final submission is judged (C2, C4).** The component is a playground: it constrains what pieces
+exist and what manipulations are legal, and says which piece of its state is its result, if one has been
+made. Intermediate steps and intermediate component states have no notion of "right" or "wrong" and are
+never judged. On final submission, a problem passes when the skill's checker (`produces`) accepts the end
+state's result on the problem's givens. Nothing about the route is checked, so any valid route counts.
 
-**Every drop is one step, of one of two kinds (C3, C1).** In a skill's own interface, each drop either
-applies one of the skill's own steps, or works inside a contained skill's component. A drop that applies
-an own step names its rule, the values it acted on, and the result it left. That is the record C3 asks
-for, and the rule's own judgment (`Rules.judge`, the step library run as the game runs it) marks it
-right, wrong, or outside the rule. The mark is recorded and never blocks the drop (C5 rule 1). A drop
-inside a contained component is that component's own step, recorded by it in the same way, so the
-record of a whole attempt is a tree: each record sits under the chain of skills it was made in. Blame
-and credit go to the skill whose rule a wrong record names.
+**Every drop is one step, recorded for timing and walkthroughs (C3, C1).** In a skill's own interface, each
+drop either applies one of the skill's own manipulations, or works inside a contained skill's component. A
+drop records which step was taken (its rule, inputs and resulting state) and how long it took, never
+whether it was "right" or "wrong" (C5 rule 1). A drop inside a contained component is recorded by that
+component in the same way, so the record of a whole attempt is a tree: each record sits under the chain of
+skills it was made in. On a solved problem, timing credit and blame go to the skill whose component the
+time was spent in (design.md, "Blame and credit go to the right skill").
 
 **A base step is carried out by the component (P, "Where the graph starts"; C8 test 2).** The base is
 what every player can already do, and "anything in the base is never taught or checked". So a base step
@@ -63,7 +66,7 @@ In a base step, the player still chooses which pieces it works on, because that 
 skill whose method contains the step (P). The component then works out the result by the base rule. No
 place, line or set of options is offered for a base result, since there is nothing in it for the
 learner to get wrong (note 163 test 2). The drop is recorded like any other, with the base rule's name,
-so its time is counted. It is never judged and never blamed.
+so its time is counted.
 
 **One step is one drag (C8 test 4; P, "One step, however it is written").** Choosing what a step works on
 and doing the step are one step. So the drag that picks a step's pieces also does the step, for example
@@ -78,7 +81,8 @@ everywhere it appears (note 163 test 5), and it never needs to know who called i
 supplies is the givens of the call, which are pieces of its own state. Which pieces the call works on is
 part of the caller's step that makes the call (P: a step that only decides what a step works on belongs
 to the skill whose solution contains it). It is recorded as a call record naming the contained skill and
-the values passed. When the call's own result is made, that piece is available to the caller.
+the values passed. When the call's own result is made, that piece is available to the caller, with no
+intermediate pass/fail check on it.
 
 **A caller's layout doesn't depend on what a contained component holds.** Dragology previews each drop
 by drawing the states it could lead to and comparing where the dragged piece lands in each. If the caller
@@ -102,9 +106,8 @@ the others to the player. So these need no field of their own in a component.
 **What a maker builds (C7).** One module per skill: its skill id, its starting state from the givens,
 its drawing with drags, and its result. The module uses the components of the skills it contains from
 the library, never a copy of them. A maker sees the skill's definition, the definitions of the skills it
-contains, the words and signatures of its own steps' rules, and the library. A judge tool answers, for
-any rule, values and result, whether the rule gives that result, so the maker can check moves without
-seeing any stored solution.
+contains, and the library. No per-step judge is part of the runtime; only final submission is checked
+against what the problem asks for.
 
 ## 3. The contract
 
@@ -126,8 +129,8 @@ In `interfaces/src/library/framework.ts`:
 - `call(state, def, at, givens)`: the state with the contained component started on those givens at
   `at`, and the call record appended.
 - `records(def, state)`: the tree of records in an end state, each with the chain of skills it was made
-  in. The interfaces stage judges the own-step records with `Rules.judge` and the end state with the
-  checker.
+  in, for timing attribution and walkthroughs. On final submission, only the end state's result is checked
+  against the skill's checker.
 
 The library's index maps each skill id to its component. A subject is finished when every skill of its
 graph is in the index (interfaces/README.md, "The library is kept apart from the skill graph").

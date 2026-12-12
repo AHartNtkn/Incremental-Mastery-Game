@@ -67,7 +67,7 @@
 
 **Step 5: build each skill's component.** Each skill gets a component in the shared library: the piece on the screen that the player drags to carry out the skill. The component follows these rules:
 
-1. A move does exactly what the skill's rule does to whatever it's given. A wrong move isn't blocked; it shows its own wrong result.
+1. A move does exactly what the skill's rule does to whatever it's given. No legal move is blocked or judged right or wrong; it simply leaves whatever state it produces.
 2. Nothing gives the answer away before the player moves. There are no drop targets that only accept the right piece, no colouring by correctness, no previews of results, and no layout or order chosen by the answer.
 3. Anything the player must work out, such as which piece goes where, starts out not worked out.
 4. If several designs follow these rules, use the one that guessing beats least often.
