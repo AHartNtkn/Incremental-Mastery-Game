@@ -16,7 +16,7 @@
 
 **Components are building blocks, not problems.** Each skill is represented in the library by the component or components that hold its pieces and manipulations, following from the skill's own definition. A component is never a ready-made problem and has no goal or answer of its own; it is a reusable piece of machinery that composes with other components under one shared framework. Wherever a problem or puzzle involves a skill, that skill's component is brought in and acts the same as in its own lessons, combined with whatever other components the problem needs (such as equation workspaces, arithmetic tools, or other skills' components) plus the problem's starting state and final check. A skill's problems don't all have to use the same interface: they generally include the skill's component, but how they compose and use it can vary.
 
-**Components work on any values.** A component applies its rules to whatever values the problem and the player give it, and only the final submission is judged against what the problem asks for, never against a stored solution. That is what lets one component pose fresh problems, accept every valid route, and sit inside another skill or a puzzle.
+**Components work on any values.** A component applies its rules to whatever values the problem and the player give it, and only the final submission is judged against what the problem asks for, never against a stored solution. That is what lets one component be composed into fresh problems, accept every valid route, and work alongside other skills or in a puzzle.
 
 **The library is kept apart from the skill graph.** Each skill in the graph points to its component in the library. A subject isn't finished until every one of its skills has its component in the library.
 
