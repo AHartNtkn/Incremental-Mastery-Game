@@ -16,7 +16,7 @@
 
 **A skill's component goes wherever the skill goes.** Each skill has its component in the library, and what that component is follows from the skill's own definition. When one skill's work calls another, the called skill's component sits inside the calling skill's interface, and the player does that step with it there just as in its own lessons. One framework makes components fit inside each other, so a new skill's interface is assembled from components that already exist instead of being designed anew each time. A skill's problems don't all have to use the same interface. They generally use the skill's component, but how they use it can vary.
 
-**Components work on any values.** A component carries out its skill on whatever values the problem and the player give it, judged by the skill's own rule, never by a stored solution. That is what lets one component pose fresh problems, accept every valid route, and sit inside another skill or a puzzle.
+**Components work on any values.** A component applies its rules to whatever values the problem and the player give it, and only the final submission is judged against what the problem asks for, never against a stored solution. That is what lets one component pose fresh problems, accept every valid route, and sit inside another skill or a puzzle.
 
 **The library is kept apart from the skill graph.** Each skill in the graph points to its component in the library. A subject isn't finished until every one of its skills has its component in the library.
 
