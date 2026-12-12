@@ -19,9 +19,13 @@ From interfaces/README.md and P, as accepted:
 
 - **(R1)** "No interface ever performs a step that is a skill, so every step a learner must master is one
   the learner performs."
-- **(R2)** "There's no text box." "No prompt with a blank to fill, no answer to type or pick from a list.
-  Every problem is something the player builds or carries out with the pieces on the screen, and the end
-  state they reach is their answer. Multiple choice is one thing this rules out, not the only one."
+- **(R2)** "There's no text box." "We don't make textbook-style questions: no wordy prompt with a blank to
+  fill, no answer to type, no picking from a list of canned answers, and no dragging tiles as a lazy
+  stand-in for typing an answer into a blank. Every problem is something the player builds or works out with
+  physical-feeling manipulations on screen, often with several linked views of the same object that can be
+  manipulated independently, and the end state they reach is their answer. That does not rule out tiles when
+  tiles are genuinely the best manipulative, nor does it rule out problems whose final state falls into a
+  finite set (such as reducing an expression to true or false, or choosing which tool to apply)."
 - **(R3)** "Every drag is one step." "Every step is a move on the screen, and the state of the pieces shows
   what happened. Text explains only what the pieces can't."
 - **(R4)** "Components work on any values. A component applies its rules to whatever values the problem and
@@ -46,19 +50,27 @@ every component, whatever distinguishes a valid final result from other results 
 pieces the player chose and what the player did with them, and the component carries out the
 consequence by its rules (R4), without blocking or judging the move.
 
-**An answer handed over is ruled out (R2).** A component fails if its end state is a result the player
-worked out somewhere else and then put into the interface: a place that exists only to receive a result,
-or a set of targets or options made from the step's possible results. The test is independent of how the
-place or the options look and of how they are filled (keys, tiles, a drag). This replaces, for this
-game, the resolution's sentence quoted above: problem 38 allowed entry, and the accepted interfaces text
-does not.
+**Textbook questions and lazy tile-typing are ruled out; real manipulatives and finite-set outcomes are not (R2).**
+A component fails if it is a textbook question—a prompt with a blank to fill, a typed answer, or a list of
+canned answers to pick among—or if it drags tiles merely as a one-to-one swap for typing an answer into a
+blank. This replaces, for this game, problem 38's allowance for typed entry. What R2 does *not* ban:
+- **Tiles as genuine manipulatives:** tiles are allowed whenever they are genuinely the best physical
+  interface for manipulating the problem's objects, rather than a drag-driven keyboard.
+- **Outcomes in a finite set:** a component whose end state falls in a finite set (such as manipulating an
+  expression until it reduces to true or false, sorting objects, or choosing which tool or method to apply)
+  passes R2 as long as the player reaches that state by manipulating the problem's pieces rather than
+  picking among canned textbook answers.
+- **Multimodal, physical-feeling views:** where helpful, components should show linked simultaneous views
+  of the same object that can be manipulated independently.
 
 ## 3. The tests a component is judged by
 
 For any skill of any subject, a component passes when all of these hold:
 
-1. **The step is an action on pieces (R2, R3, R4).** The player's move acts on pieces of the problem, and
-   the state the action leaves is the step's result. Nothing is handed over (§2).
+1. **Physical manipulation, not a textbook prompt or drag-keyboard (R2, R3, R4).** The player's moves act on
+   pieces of the problem (using tiles only when tiles are genuinely the best manipulative, and linked views
+   where helpful), and the end state reached is the answer. No typed blanks, no canned textbook multiple
+   choice, and no tiles used solely as a stand-in for typing an answer.
 2. **The player's part is the learner's part (R1).** What the player supplies to the action (which pieces,
    how many, where, which action) is exactly what a learner of the skill can get wrong. What the component
    carries out from it is only the consequence of what was supplied.
@@ -70,14 +82,6 @@ For any skill of any subject, a component passes when all of these hold:
    inside any skill that calls it.
 6. **Guessing (R5 rule 4, R7).** Among components that pass 1 to 5, the one guessing beats least.
 
-A step for which no component can pass 1 and 2 together, because nothing the learner can get wrong is
-left once the action's consequence is carried out, is not a step a component can pose. P's "Every skill
-can be done with pieces" then puts the fix in the solutions that found it, not in the component.
-
-## 4. Grade 4 now
-
-Measured on `translation_types.json`: 92 of 143 step types answer through a field, 49 through a chip
-labelled with an option and one through a board of its possible results; all fail test 1. One takes a
-value as it is. The step types are all defined as a value or an option computed from values, so the tests
-are applied when their solutions are written again under P's "Every skill can be done with pieces", and
-each component is designed afresh by its maker against §3.
+A skill whose step only makes sense as reading or filling in a textbook prompt (not acting on the
+mathematical objects themselves) fails P's "Every skill can be done with pieces", and the fix is in the
+solutions that copied the source's presentation, not in a special component.
