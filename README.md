@@ -10,4 +10,4 @@
 
 **Two subjects so far.** The first is fourth-grade math, and the demo uses that alone. The second is Book I of Euclid's Elements, which is for the full game and is finished only when every one of its skills has its lesson in the game.
 
-**Where things are.** `CLAUDE.md` says how the work is done. `docs/design.md` is the game's design, and `procedure/P.md` is how a subject's skills are found and its components and problems are built. `docs/theory/` holds the research notes, with the outside researchers' answers in `docs/theory/archive/`. Each subject's content is in `content/`, the component library and its checks are in `interfaces/`, and the playable game is in `game/`.
+**Where things are.** `AGENTS.md` says how the work is done. `docs/design.md` is the game's design, and `procedure/P.md` is how a subject's skills are found and its components and problems are built. `docs/theory/` holds the research notes, with the outside researchers' answers in `docs/theory/archive/`. Each subject's content is in `content/`, the component library and its checks are in `interfaces/`, and the playable game is in `game/`.
