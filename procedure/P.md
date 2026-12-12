@@ -82,6 +82,6 @@
 
 **The problem writer is free.** Whoever writes a skill's problems can design each one however they see fit, as long as it meets the rules in this section. When a problem is too easy to pass without the skill, the fix is to redesign that problem. For example, it can be built so that getting it right takes several correct decisions rather than one. Every problem is still scored the same way: one problem, one result. How a problem is designed says nothing about the skill's component or the component library, and it's never a reason to change the skill graph, such as merging the skill into another.
 
-**It covers the whole skill.** Across the set, every case the skill includes appears, so passing them means being able to do all of it.
+**It covers the whole skill.** Each skill has a fixed initial practice sequence for its lesson that ramps from easy to medium to hard right after the worked example, and a pool of hard problems for all scored problems and reviews after that. Every hard problem exercises the whole skill on its own, so passing one shows mastery of all of it.
 
 **Memory can't stand in for skill.** The set is large enough that when a problem comes back, the player is unlikely to remember its answer. A set that's too small is reported short.
