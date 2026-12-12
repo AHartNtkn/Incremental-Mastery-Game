@@ -17,3 +17,5 @@
 7. **Designing one puzzle (`docs/design.md`, "Puzzles").** Reads the finished component library and the skill definitions, and builds one open-ended puzzle. Never sees any skill's problems or any collected problems, so puzzles do not turn into dressed-up exercises.
 8. **Playtesting one puzzle before keeping it.** Plays the puzzle only as a player would, to check that good solutions are discoverable without being trivial. Never sees the puzzle's stored solutions or best scores.
 9. **Making one building, one upgrade, or one piece of town art (`game/TOWN.md`).** Reads the town so far and the skill that the piece stands for. Never sees the collected problems or solutions.
+
+**Start a new thread when the allowed files change.** Once a thread has read material that another job is not allowed to see, that thread cannot run the other job. Start a fresh thread instead. For example, a thread that collected outside sources cannot divide or sort them. Likewise, a thread that found skills cannot build components, problems, puzzles, or town art.
