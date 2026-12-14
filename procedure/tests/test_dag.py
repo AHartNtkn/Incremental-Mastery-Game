@@ -102,11 +102,18 @@ class Variations(unittest.TestCase):
         self.s.problem("c1", "carry", [("carry", ["given:x"])])
         self.s.problem("c2", "carry", [("carry", ["given:x"])])
 
-    def test_a_variation_stays_in_the_skill_as_an_extra_of_the_problems_needing_it(self):
+    def test_a_variation_within_one_form_stays_in_the_skill_and_comes_before_it(self):
+        self.s.labels["forms"] = {"p1": "F", "p2": "F"}
         n = self.s.nodes()
         self.assertEqual(n["add"]["problems"], 2)
+        self.assertEqual(n["add"]["prereqs"], ["carry"])  # the form's hard problem carries
+        self.assertEqual(n["add"]["extras"], [])
+
+    def test_a_skill_only_some_forms_need_is_an_extra(self):
+        self.s.labels["forms"] = {"p1": "F", "p2": "G"}
+        n = self.s.nodes()
+        self.assertEqual(n["add"]["prereqs"], [])
         self.assertEqual(n["add"]["extras"], ["carry"])
-        self.assertEqual(n["add"]["prereqs"], [])  # only some of add's problems need carry
 
     def test_variations_no_hard_problem_covers_together_refuse(self):
         self.s.labels["exclusive_cases"] = {"add": [["carry", "borrow"]]}

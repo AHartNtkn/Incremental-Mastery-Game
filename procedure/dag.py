@@ -35,9 +35,10 @@ Job 3 labels each solution with the skill its method is, and each step with the 
 - A skill isn't one problem's quirk. A skill only one collected problem needs is a skill only where the
   material teaches it in its own right (lookup "own_right"). Otherwise it is no skill, and its steps are left out.
 
-and then step 4: skill A comes before skill B when B's method requires A: in every problem of B, every solution of
-B's method uses A, starting from what it gives (a step that answers another problem is one use of that problem's
-skill, never what made B's inputs in a larger problem). A use only some of B's problems need is an extra of those
+and then step 4: skill A comes before skill B when B's method requires A: for every form of B's problems
+(labels.json forms), some problem of that form needs A, since one hard problem covers every variation of a form. A
+problem needs A when every solution of it by B's method uses A, starting from what it gives (a step that answers another problem is one use of that problem's
+skill, never what made B's inputs in a larger problem). A use only problems of some forms need is an extra of those
 problems, listed on the node as `extras`, and adds no edge. A use of a result several methods produce needs the
 method with the fewest skills before it. Edges implied by others are not drawn, and skills that come before each
 other are refused with the problems behind each edge.
@@ -198,6 +199,7 @@ def build(collected, divided, labels, answers, base):
     def uses_of(k):
         return set().union(*[expand(u) for u in split[k][1]]) if split[k][1] else set()
 
+    forms = labels.get("forms") or {}
     prereqs, extras, own_rules = {}, {}, {}
     for g, ks in nodes.items():
         # a problem needs what every one of its solutions of this method uses, since any of them will do; the
@@ -208,7 +210,12 @@ def build(collected, divided, labels, answers, base):
             # a method that uses another method of its own question names that method: "whichever" would be itself
             qu = {u if question(u) == question(g) else question(u) for u in uses_of(k)}
             by_problem.setdefault(k.split(".")[0], []).append(qu - {g})
-        per = [set.intersection(*v) for v in by_problem.values()]
+        # one hard problem covers every variation among problems of one form, so a form needs what any of its
+        # problems needs; the method requires what every form needs, and what only some forms need is an extra
+        byform = {}
+        for p, v in by_problem.items():
+            byform.setdefault(forms.get(p, p), set()).update(set.intersection(*v))
+        per = list(byform.values())
         prereqs[g] = set.intersection(*per) if per else set()
         extras[g] = set().union(*per) - prereqs[g] if per else set()
         own_rules[g] = sorted({lab for k in ks for lab in split[k][0].values()} - {g})
