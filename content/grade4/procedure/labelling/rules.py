@@ -121,7 +121,13 @@ def method(f,pid,d,labs,generic):
 # ---------- fraction comparison
 CMP=re.compile(r'^(.+?) ([<>=]) (.+?)$')
 def cmp_label(t):
-    """a step whose head is 'x < y' between two numbers -> label"""
+    """a step whose head is 'x < y' between two numbers -> label. A step that compares only to decide what to do,
+    and produces something else, is the step it produces (P "One step, however it is written"): its label comes
+    from what it produces, not from the comparison."""
+    if ': ' in t:
+        tail = t.split(': ', 1)[1]
+        if ' = ' in tail and not re.search(r'[<>]', tail):
+            return None
     for seg in ([t.split(': ')[0], t.split(': ')[-1]] if ': ' in t else [t]):
         seg=re.sub(r',? so .*$','',seg.strip())
         parts=re.split(r' ([<>]) ',seg)

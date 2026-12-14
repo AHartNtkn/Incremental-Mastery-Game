@@ -6,6 +6,8 @@ Job 3 must not see the sources, but two of step 3's rules ask about them:
              skill, rather than only as a step inside some method?
   own_right  "A skill isn't one problem's quirk": does the subject's material teach this kind of problem in its
              own right?
+  own_right_method  the same rule for a skill that is one of several methods of one question: what only one
+             problem uses there is the method, so does the material teach this method in its own right?
 
     python3 procedure/lookup.py questions content/<subject>   write lookup/questions.json from labels.json
     python3 procedure/lookup.py check content/<subject>       check lookup/answers.json against the questions
@@ -63,9 +65,11 @@ def questions(collected, divided, labels):
     used = {v for v in (labels.get("steps") or {}).values() if v != "base"}
     for sk in sorted(used - known):
         out[qid("standalone", sk)] = {"kind": "standalone", "skill": sk, **skills[sk]}
+    methods = {m for ms in multi.values() for m in ms}
     for sk, ps in sorted(problems_using(labels).items()):
         if len(ps) == 1 and sk in skills:
-            out[qid("own_right", sk)] = {"kind": "own_right", "skill": sk, **skills[sk]}
+            kind = "own_right_method" if sk in methods else "own_right"
+            out[qid(kind, sk)] = {"kind": kind, "skill": sk, **skills[sk]}
     return out
 
 

@@ -210,6 +210,19 @@ class Quirks(unittest.TestCase):
         self.assertEqual(s.nodes()["quirky"]["prereqs"], ["add"])
 
 
+    def test_one_problem_s_method_of_a_question_is_kept_only_if_the_method_is_taught(self):
+        s = Subject()
+        add_problem(s, "p1"); add_problem(s, "p2")
+        for p in ("m1", "m2"):
+            s.problem(p, "mul", [("mul", ["given:x", "given:y"])])
+        s.problem("z", "quirky", [("add", ["given:x"]), ("quirky", ["s0"])])
+        s.labels["method_of"] = {"mul": "times", "quirky": "times"}
+        s.answer("own_right_method", "quirky", yes=False)
+        self.assertNotIn("quirky", s.nodes())
+        s.answer("own_right_method", "quirky", yes=True)
+        self.assertIn("quirky", s.nodes())
+
+
 class Edges(unittest.TestCase):
     def test_a_use_only_some_problems_need_is_an_extra_and_implied_edges_are_not_drawn(self):
         s = Subject()

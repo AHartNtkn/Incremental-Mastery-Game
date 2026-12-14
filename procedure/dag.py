@@ -33,7 +33,8 @@ Job 3 labels each solution with the skill its method is, and each step with the 
   of each form uses the same skills in the same order it is practice of them, not a skill, and a step using it uses what all its
   solutions use.
 - A skill isn't one problem's quirk. A skill only one collected problem needs is a skill only where the
-  material teaches it in its own right (lookup "own_right"). Otherwise it is no skill, and its steps are left out.
+  material teaches it in its own right (lookup "own_right", or "own_right_method" for one of several methods of a
+  question, where what one problem alone uses is the method). Otherwise it is no skill, and its steps are left out.
 
 and then step 4: skill A comes before skill B when B's method requires A: for every form of B's problems
 (labels.json forms), some problem of that form needs A, since one hard problem covers every variation of a form. A
@@ -148,7 +149,8 @@ def build(collected, divided, labels, answers, base):
         groups[sk] = []
 
     # quirks: one problem's skill, not taught in its own right
-    quirks = {sk for sk, ps in lookup.problems_using(labels).items() if len(ps) == 1 and yes("own_right", sk) is False}
+    quirks = {sk for sk, ps in lookup.problems_using(labels).items()
+              if len(ps) == 1 and False in (yes("own_right", sk), yes("own_right_method", sk))}
 
     def sequence(k):
         """The skills a solution's steps use, in the order its steps take them, each by its question."""
