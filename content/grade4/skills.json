@@ -111,7 +111,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "true or false; when false, a whole number for which it fails",
+   "produces": "true if the property holds for every such number, false if not; when false, also any one whole number of that kind (and in the range) for which it fails",
    "sampled": [
     "5d887b66160003ae4d239df24f8e229886810cf7f2db5d78e89c079179f652ce"
    ],
@@ -124,7 +124,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "all the segments with two of the points as endpoints",
+   "produces": "every segment whose endpoints are two of the points, each listed once (segment PQ and segment QP are the same), in any order",
    "sampled": [
     "2773531da29e415eceb348203ec9c67d5168b0a900ade2d711a158a821d4ce8c",
     "b56231ba9c3124bca3b748ac4986c5bc32c840cc9776cc1cceb881d0f889c226"
@@ -207,7 +207,7 @@
     "difference"
    ],
    "own_steps": [],
-   "produces": "the measure of one unknown part",
+   "produces": "the measure in degrees of one unknown part (all unknown parts are equal)",
    "sampled": [
     "05cb5e4d74c75e51d28143bacd12d385599ef2e59502ce3080d76800f10f33dc",
     "0947c2f7c5870ac641ee30eac1d20f4c97a4ef2d9adbd7bf7126353f9d9b976a",
@@ -248,7 +248,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "what fraction of a full turn it is",
+   "produces": "the fraction of a full turn it is (a full turn is 360°); any fraction equal to it counts",
    "sampled": [
     "c71d43bfeb1d8e85eb205345f78fddbfe1e306c9e9f601ac149084ee3f6df57a"
    ],
@@ -277,7 +277,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "how many angles of that size fill the space around a point exactly",
+   "produces": "the whole number of angles of that size that exactly fill the 360° around a point, or that no whole number does",
    "sampled": [
     "e196ed639bbc7447c2fd621990f9b81c18a735be9b5804c521ca7a4678c36b7c"
    ],
@@ -347,7 +347,7 @@
     "whole_times_frac"
    ],
    "own_steps": [],
-   "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and their product as a fraction",
+   "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "sampled": [
     "ccbd5c07745374b2f7c64acc1160e83352e3b344e87d72920c5aca9c4c0528e3",
     "db8edac07af59260aa88de43d5e83ded60eae56de44d0d929ad88b19e839eb39"
@@ -393,7 +393,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
+   "produces": "which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
    "sampled": [
     "888d5332db9980a8b37d8d4e6583e97f5d9e361114c1a02dac2688fa48ea966a",
     "adcde03bb10c67cf0d974d4d600c97484c380993c1d2d71e75ea3753a5fd990a"
@@ -471,7 +471,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form convert_compound|q:s,to:s that more than one of the methods before this skill solves"
   },
@@ -482,7 +482,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form convert|q:w,to:s,unit:s that more than one of the methods before this skill solves"
   },
@@ -493,7 +493,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form digit_value_ratio|a:w,b:w,g:w that more than one of the methods before this skill solves"
   },
@@ -503,7 +503,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form frac_as_sums|d:w,m:w,x:frac that more than one of the methods before this skill solves"
   },
@@ -520,7 +520,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form frac_compare|x:frac,y:frac that more than one of the methods before this skill solves"
   },
@@ -533,7 +533,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form frac_compare|x:frac,y:mixed that more than one of the methods before this skill solves"
   },
@@ -547,7 +547,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form frac_compare|x:mixed,y:frac that more than one of the methods before this skill solves"
   },
@@ -561,7 +561,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form frac_compare|x:mixed,y:mixed that more than one of the methods before this skill solves"
   },
@@ -574,7 +574,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form frac_difference|x:mixed,y:frac that more than one of the methods before this skill solves"
   },
@@ -587,7 +587,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form frac_difference|x:mixed,y:mixed that more than one of the methods before this skill solves"
   },
@@ -597,7 +597,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form frac_sum|xs:[frac,mixed] that more than one of the methods before this skill solves"
   },
@@ -607,7 +607,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form frac_sum|xs:[mixed] that more than one of the methods before this skill solves"
   },
@@ -619,7 +619,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form groups_total|k:w,x:mixed that more than one of the methods before this skill solves"
   },
@@ -630,7 +630,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form missing_part|part:frac,whole:whole that more than one of the methods before this skill solves"
   },
@@ -641,7 +641,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form missing_part|part:mixed,whole:w that more than one of the methods before this skill solves"
   },
@@ -652,7 +652,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form prime_test|n:w that more than one of the methods before this skill solves"
   },
@@ -665,7 +665,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form product|a:w,b:w that more than one of the methods before this skill solves"
   },
@@ -678,7 +678,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form quotient|a:w,b:w that more than one of the methods before this skill solves"
   },
@@ -688,7 +688,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form rect_side_from_perimeter|P:w,l:w that more than one of the methods before this skill solves"
   },
@@ -699,7 +699,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form square_side_from_perimeter|p:s,to:s that more than one of the methods before this skill solves"
   },
@@ -710,7 +710,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form take_away_many|x:frac,ys:[frac] that more than one of the methods before this skill solves"
   },
@@ -721,7 +721,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form take_away_many|x:whole,ys:[frac] that more than one of the methods before this skill solves"
   },
@@ -732,7 +732,7 @@
    ],
    "extras": [],
    "own_steps": [],
-   "produces": "which of those methods to use on it",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
    "takes": "a problem of form times_as_many|a:mixed,k:w that more than one of the methods before this skill solves"
   },
@@ -803,7 +803,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which collection has the greater total size",
+   "produces": "which collection has the greater total size, or that the totals are equal",
    "sampled": [
     "c24df73ef1978eb41428afb3e53c9ea3510156716181a2a8794710bea7fd2657"
    ],
@@ -854,7 +854,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the candidates that divide every one of the whole numbers",
+   "produces": "every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
    "sampled": [
     "0d57b4b58320eb126f6ed05d9919d467a32b05811f12a629ec8acb4679a1a5c8"
    ],
@@ -896,7 +896,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the whole figure, symmetric about the line",
+   "produces": "the whole figure: the given half together with its mirror image across the line, so that folding along the line puts each half exactly on the other",
    "sampled": [
     "561f0d71cc8296a85bf83ddc95a55a819a26167cb42f2a60e82e7359dcfa1124",
     "74a95bd91b4b743c5fd1818215d4a2875f921f32d6f08ad948cc09476d0e829b",
@@ -933,7 +933,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "a drawing of such a shape and its most specific name",
+   "produces": "a drawing of a shape that has every one of the attributes, and the most specific name that fits every shape with those attributes",
    "sampled": [
     "26202ea4c40812a140c6e026d57d9a3b051dcfbbdb9d003e1e20f3bd0cc918c3",
     "3fb7bef54c7ec34287afd964d99297452d4b6670f9386cfcd4aada7e594eff71",
@@ -979,7 +979,7 @@
     "convert"
    ],
    "own_steps": [],
-   "produces": "those amounts in the smaller unit as a table, and the rule from one column to the other",
+   "produces": "a table with one row for each given amount, in the order given, showing the amount in the larger unit and the same amount in the smaller unit; and the rule: multiply by how many of the smaller unit make one of the larger",
    "sampled": [
     "4f7ad1b77e4209d03477c10769ef292d2a0e3bfb34d0b80faa63b04a74b32f95",
     "5d70489b3d6ff90f747cf6889a4f66775cf93b2682bc5676ff164ff75f18bd0a",
@@ -1002,7 +1002,7 @@
     "product"
    ],
    "own_steps": [],
-   "produces": "those amounts in the smaller unit as a table, and the rule from one column to the other, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "produces": "a table with one row for each given amount, in the order given, showing the amount in the larger unit and the same amount in the smaller unit; and the rule: multiply by how many of the smaller unit make one of the larger, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "sampled": [
     "07bf3e1561a96ca783028d4ec647dfffe151575a1beb17b3d026d0ae951d1a7b",
     "219270e095219c09b71b39c6b48406ab656dab0a34e973f90defe70c05c71a08",
@@ -1156,7 +1156,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "whether the proposed value is right, and the right value if not",
+   "produces": "whether the proposed value is right; if not, the right value in that unit",
    "sampled": [
     "8db926c34415de9740703921cc8b80f5a26ba29f787714a0176342da863a7522",
     "9a09351848fe71fea376437fe85b7337dc8517c3ab0c4056bc32018a8a9512c6",
@@ -1264,7 +1264,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
     "50c4175e66bc6f9154b645bad50fb5ce84493a62ca869005c9d71758824c9328"
    ],
@@ -1334,7 +1334,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the number of pairs of its sides that are perpendicular",
+   "produces": "the number of pairs of its sides that are perpendicular, each pair counted once",
    "sampled": [
     "42eadc0b1c89ec4c8464453253a1e04a8132c291001656d18f5759ce682356f8"
    ],
@@ -1435,7 +1435,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which is greater, or that they are equal",
+   "produces": "which decimal is greater, or that they are equal",
    "sampled": [
     "0ea7704c89e8e3e5767457ef315d5ce47056fa368c775cd632fdd4ba455a37d7",
     "1e5a3102624d8f90a0d7f4490d16aeb70bcbe188dad5e15bb83e1aede3ec44a1",
@@ -1465,7 +1465,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "whether they are the same number",
+   "produces": "yes if they are the same number, no if not",
    "sampled": [
     "87163625ccca2444b3aaa279d29c94747b1b90561d65de5ddf91fca7720f4a63",
     "89e6b9c064277956459bee685a89c3a19751b7ce48d93aaaf78328ad938263d0",
@@ -1483,7 +1483,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the number as a sum of digits times place-value units, the units written as fractions, decimals or both",
+   "produces": "the number as a sum with one term for each nonzero digit, each term the digit times its place value; place values below 1 may be written as fractions (1/10, 1/100) or decimals (0.1, 0.01), as the problem asks",
    "sampled": [
     "045b4b0ffc6c35472fe89114b3a0bdf6ab83c8b8601c5eee48b6bd2be2a41f3e",
     "0639d79b2790dae86cf706d4d2736b5befeb22b641376970260ef547ff53603b",
@@ -1515,7 +1515,7 @@
     "to_decimal"
    ],
    "own_steps": [],
-   "produces": "the number they make, as a decimal or a mixed number",
+   "produces": "the number they make, written as a decimal (or as a mixed number with tenths or hundredths where the problem asks for that)",
    "sampled": [
     "02b7426b28d74c13f3a7ab776645e460595c4511b8b625085b66479abc7e9423",
     "3c41a757c9823b2b54f5cbb040df1e3898ae7a78e2b3225ce650d3a11c84f79f",
@@ -1549,7 +1549,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the decimals in that order",
+   "produces": "every one of the decimals, each listed once, in that order; decimals equal in value may stand in either order",
    "sampled": [
     "818b8c96b6032a22d545e79a798700bc933a5c35798c4d4de6537b4bfe5331c0",
     "a2b1f7ecd7c65031c865e7a06bd35d472b96f3e5a8327c44b03dd5f70e828295"
@@ -1568,7 +1568,7 @@
     "mixed_add"
    ],
    "own_steps": [],
-   "produces": "the total",
+   "produces": "the total, written as a decimal or as a whole or mixed number with tenths or hundredths; any of these equal to it counts",
    "sampled": [
     "008d49411b96beab8683db28f8b7555ede410655a31e2c5fece22d2feaac93ce",
     "342fcbd804cdde3f14aaf77fbf5ebb1714690e62d0eef5f65a7f1d28e84b8930",
@@ -1643,7 +1643,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the decimal written in words",
+   "produces": "the decimal in words: the whole part in words, then \"and\", then the digits after the point read as a whole number followed by \"tenths\" or \"hundredths\" (no \"and\" when the whole part is 0)",
    "sampled": [
     "32c0c7bdea857fb0e680ba0180f065342616054b16a6a35596979f48f35084d9"
    ],
@@ -1660,7 +1660,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the same number as a fraction over 10 or 100",
+   "produces": "the same number as a fraction with denominator 10 for a decimal to tenths and 100 for one to hundredths, not simplified (a whole part, if any, written as a mixed number)",
    "sampled": [
     "acc3e7af7068230be3f1492d91dcd170aebbfaa8a260805b895efa095fd7a19d"
    ],
@@ -1783,7 +1783,7 @@
     "from_unit_counts"
    ],
    "own_steps": [],
-   "produces": "what the digit in that place is worth",
+   "produces": "what the digit in that place is worth, as a number (the digit times the place value)",
    "sampled": [
     "6bb9b21a378c448f80fca2d1614524645a9cc98259cadee7f223de20b7de6e59",
     "efabdbda3c24bae8034d78e3ed8dcd82105e9d59efd7bb0b618ee7d1abca3deb"
@@ -1957,7 +1957,7 @@
     "div_fact_remainder"
    ],
    "own_steps": [],
-   "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
     "004bc7d2f35f1bf941e7b554b61eac9591134a8c05945e701a462f1933217671",
     "030c5995a0905b8cd2c0495d538544b7d5e863d4e9a3fc4e4c5dc8dbdaee724c",
@@ -2273,7 +2273,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "whether the first is a factor of the second, by a method that also finds all its multiples from itself up to the limit",
+   "produces": "whether the first is a factor of the second, by a method that also finds every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "sampled": [
     "5e3b1a37965ba662d5ef7b9bba34db025e63307aedce63473d126afa3c7dae0f",
     "f1a28e0b0b189484eaed57f6c00c7a990a636d75017c8e6911a67127697bc2e5"
@@ -2320,7 +2320,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "another line parallel to it",
+   "produces": "any line parallel to it (a line that never meets it however far both are drawn), drawn on the same page",
    "sampled": [
     "7e44f18968921e01e1ec6c3e279342e98ce939a2d927c00bc43e55ff7444727d"
    ],
@@ -2333,7 +2333,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the line through that point at right angles to it",
+   "produces": "the line through that point that makes a right angle with the given line",
    "sampled": [
     "120dc4ecef41e794c44d595c5e69377f5dec2d3b6b41ec6f9b8d14beaee2e623"
    ],
@@ -2382,7 +2382,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "whether it holds, and a right-hand side that would make it hold if not",
+   "produces": "whether it holds; if not, the value that the right-hand side must have for it to hold, in any form equal to that value",
    "sampled": [
     "6c1de5b24e4b7a36ea5111c307e95a7ba823362470b1e06a0d3c5e3455d99fdc",
     "9aef536ad7ff663e0091c5f871453ad64297705472bc78883856a005beb01891",
@@ -2402,7 +2402,7 @@
     "equiv_scale"
    ],
    "own_steps": [],
-   "produces": "a different fraction equal to x",
+   "produces": "any fraction equal to x other than x itself",
    "sampled": [
     "0931163251d15ba9fd61d79b4b0093315be4966e8ca63a971d8ad8e3fdf40c1b",
     "094385a0c7ce7e5ff705bf43488eca8ee81ca2856b612014e6889b98ad3b0c33",
@@ -2428,7 +2428,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "whether it holds, and a corrected right-hand side if not",
+   "produces": "whether it holds; if not, a fraction equal to the left-hand side with the right-hand side's denominator, or with its numerator where no fraction with that denominator is equal",
    "sampled": [
     "1b3f50f55a306ca6fea4b778bee0934294ee3084ac356c4e1e277dad723adba9",
     "37efce27e7c96d7f3940afb9abc8bef9e744b5b8c50cc886416f97c56caf10e1",
@@ -2467,7 +2467,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the one that differs, and the reason",
+   "produces": "the one fraction that is not equal to the others, and the reason: its value written with the others' common denominator, or the others' value written with its denominator",
    "sampled": [
     "00fa9bd00dc75ef6289bc8ef359a093d7fd73bd1d6d8a5d540005901db612396",
     "509bc2f9707a9c612051e3095db291fa78754ac1e717163c1b78174d1db29655",
@@ -2516,7 +2516,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the equal fraction with both divided by that number, by a method that also finds the candidates that divide every one of the whole numbers",
+   "produces": "the equal fraction with both divided by that number, by a method that also finds every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
    "sampled": [
     "6787bd7ce086fa01b8a07044e112afe42cfbd61dc5d0d9d48588945adb2e2296"
    ],
@@ -2584,7 +2584,7 @@
     "equiv_scale"
    ],
    "own_steps": [],
-   "produces": "the equal fraction with that denominator, or that none exists",
+   "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it",
    "sampled": [
     "0246f4a382042d944986ad75146cfe4fc27b773a5d0bfef5bd38ebd5d6c5fda6",
     "12a2828f3b05e93fc473102b2249ca53010a6d162f3760ccb7b8926c55972b81",
@@ -2627,7 +2627,7 @@
     "mixed_notation"
    ],
    "own_steps": [],
-   "produces": "the equal fraction with that denominator, or that none exists, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
+   "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
    "sampled": [
     "8ad868b4404dccfb4844cf332e74b7e6e25fc24ce7d519ca6f31108366ba46bf",
     "c68c01e5c3e2b3dd087b99ddc94631e94af9eec8136636fa04ee77759beb831b"
@@ -2649,7 +2649,7 @@
     "frac_add_like"
    ],
    "own_steps": [],
-   "produces": "the equal fraction with that denominator, or that none exists, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "sampled": [
     "c313dbe19cc01fe6ea658930b99e5a78d27e3cff20c4d21a599d0805c27fcb7b",
     "cf700650b46213302dcb08e48bec3e0495c9c8fedd7c30dcd51a03968cdef170"
@@ -2666,7 +2666,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the number as a sum of each digit times its place value",
+   "produces": "the number as a sum with one term for each nonzero digit, each term the digit's value (such as 4,000 + 300 + 5), largest place first",
    "sampled": [
     "514dde923e4a477b802cba887dba154fc0df28306a5ed3d09a52655787b94544",
     "54290226cca347ea8e729b6c1c8675de9c021a3805cdbd2916dbfbf560bcdacb",
@@ -2691,7 +2691,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "whether they have the same value",
+   "produces": "whether they have the same value: yes or no, and if no, which is greater",
    "sampled": [
     "35722273e63c3322c7858073f774223f2e80ca20d3fe03a2d3b3548665ad89c3",
     "3a623baf66ddf5f9acbd408af86c024906a69b0f7f6e1a6aa8d34c1cb80cf361",
@@ -2718,7 +2718,7 @@
     "frac_sub_like"
    ],
    "own_steps": [],
-   "produces": "the two addition and two subtraction equations they make",
+   "produces": "the two addition equations and the two subtraction equations the three numbers make, each listed once, in any order",
    "sampled": [
     "06d3f7254a711361e5c4c402b8868a31af882f72b11e64646cac8d1ebf0e9582",
     "368534d42d1fe83d2b009f0cc4d36bac7b5e659dab6dedbe9b6c8785b97d8d4a",
@@ -2804,7 +2804,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "all its factors",
+   "produces": "every whole number that divides it with no remainder, 1 and itself included, each listed once, in any order",
    "sampled": [
     "0fa0dbe717523676210a844ab3627e1e23d41be158e32296ef87ac5991c63ac5",
     "1b697982570fac683f5e92b35b18bfd8839e953f3e1a4693a96ac565e44be9b0",
@@ -2949,7 +2949,7 @@
     "to_mixed"
    ],
    "own_steps": [],
-   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), by a method that also finds their product as a fraction",
+   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), by a method that also finds their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "sampled": [
     "1b9f4a9f5c05fe93e0c7b062fc12ec281ed80b9c0292029c15484602c497ea12",
     "24bd31b8e998e7c63303981b9973bb4abadbe290cae112b09b575e7a46802f08",
@@ -3027,7 +3027,7 @@
     "frac_add_like"
    ],
    "own_steps": [],
-   "produces": "their sum, the fractions first renamed with one denominator",
+   "produces": "their sum, in any form equal to it",
    "sampled": [
     "0621b563f537d4b777abcb5b2d6f41841665dbc96dd6a8fac73e3d2aca8b84f1",
     "0a5af966c6ff7724bbeb6459541df3772b96d77d1704ef125346cfde62ed0521",
@@ -3082,7 +3082,7 @@
     "whole_times_frac"
    ],
    "own_steps": [],
-   "produces": "ways to write it as a whole number times a fraction that is not a unit fraction, by a method that also finds their product as a fraction",
+   "produces": "every way to write it as a whole number k times a fraction m/d with its denominator d, where k × m is its numerator and both k and m are at least 2; each way listed once (k × m/d and m × k/d are two ways when k and m differ), in any order, by a method that also finds their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "sampled": [
     "b4de006477a86f4d9f42fc6b2d2825eebfa7c027fb30762fbe54ca162bb9bdde"
    ],
@@ -3104,7 +3104,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts",
+   "produces": "which is greater, or that they are equal, by writing both as mixed numbers and comparing the whole parts, then the fractional parts",
    "sampled": [
     "07e09b6a3a924a521f7524d319c9aa26fce6fba9796303bd2d3a8741f074e44d",
     "08289a0b15b9cd05919407516b0efe843e5ff5c047ac7a6d07cef4cc036ce4c7",
@@ -3145,7 +3145,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "produces": "which is greater, or that they are equal, by writing both as mixed numbers and comparing the whole parts, then the fractional parts, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "sampled": [
     "480725729945a482d87e5d564d332c1430d1abcaeb49b41ae57355a29d42c8e5",
     "93d900017f5a831e70db5c9bab87da120b5adaf3d9cb630e313cb6596eeba904",
@@ -3204,7 +3204,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
    "sampled": [
     "3602825c75b2f27df7d3aea2ffbd234724d78e50ff05e75dd4eb565129a79fa2",
     "80132fa21a0df9fa7549fdffb28ce59402c801479b9776fb54e927192f5f2ce8",
@@ -3225,7 +3225,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "sampled": [
     "00ef755c60eba5bf8428c83fa54fd915d3d192d7e09f2860c88bda4cba7c0d7f",
     "07fa2be93811dd5149f72f07f9b669a58bab3c2d0c9207e049ebb6034d7871f5",
@@ -3273,7 +3273,7 @@
     "frac_compare"
    ],
    "own_steps": [],
-   "produces": "which is greater, by renaming them with a common denominator and comparing numerators",
+   "produces": "which is greater, or that they are equal, by renaming them with a common denominator and comparing numerators",
    "sampled": [
     "0246f4a382042d944986ad75146cfe4fc27b773a5d0bfef5bd38ebd5d6c5fda6",
     "03b825c3793f49be601c751bee3c48a1618420e2e5d2a76e02dcab2ab815f5e4",
@@ -3338,7 +3338,7 @@
     "frac_compare"
    ],
    "own_steps": [],
-   "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units",
+   "produces": "which is greater, or that they are equal, by renaming them with a common numerator and comparing the sizes of the units",
    "sampled": [
     "100dc9fcfaaa3dff00876e13e510fa113c1188f661544043dc4af67e41d95743",
     "1eb9d01f9374a840693ce0943d757ffb22b8345b6ed96f2a957119b60880b4cf",
@@ -3363,7 +3363,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+   "produces": "which is greater, or that they are equal, by renaming them with a common numerator and comparing the sizes of the units, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "sampled": [
     "03b825c3793f49be601c751bee3c48a1618420e2e5d2a76e02dcab2ab815f5e4",
     "aa5b5f6a4477b0ae5ea5443b890ea661f5a27e63fe7e0ae4b8c1a3ca7d635842",
@@ -3386,7 +3386,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which is greater, by comparing how far each is from 1",
+   "produces": "which is greater, or that they are equal, by comparing how far each is from 1",
    "sampled": [
     "1a571d2d72d11879050521f13c28b19d36470f0cc1b04305d2f1d94110012e68",
     "57ffbe2d8c8de20d58ef427c1a82bea2a785a4ee2a2d8e29e87af5c71c0a2a50",
@@ -3405,7 +3405,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which is greater, by placing both on a number line",
+   "produces": "which is greater, or that they are equal, by placing both on a number line",
    "sampled": [
     "32906493aa59f78750eab96feab81a3d19bf6c53467fae545e8ddd552b3cb95b"
    ],
@@ -3444,7 +3444,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+   "produces": "it written as a sum of two or more fractions with its denominator (a whole number may stand for a whole), whose values add to it; any such sum the problem allows counts",
    "sampled": [
     "10f89236dd1490ee6664405c971237050916e96b2ed275c9228a8486694f0d11",
     "253381531c085a0e337070ffafde22ca5ce6cf9ad877b0b7328027d3db895f64",
@@ -3482,7 +3482,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction), by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "produces": "it written as a sum of two or more fractions with its denominator (a whole number may stand for a whole), whose values add to it; any such sum the problem allows counts, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "sampled": [
     "c83f9d445f7354235b0f893f1e6818dfed894b8bde10143962bc588a26c981bb"
    ],
@@ -3503,7 +3503,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "an estimate of their difference, from each rounded to the nearest whole or half",
+   "produces": "the difference of the two numbers after each is rounded to the nearest whole or half (a number exactly between rounds up), in any form equal to it",
    "sampled": [
     "014bb5faf1540a9f96545235dd5c38a65a2b435afbd32db8b3f433d7cd82ec43",
     "22ef75c8cb804701d75eb70b2824a8f0e23423f2c66cff7a235d0547d5f5e9cf",
@@ -3546,7 +3546,7 @@
     "mixed_add"
    ],
    "own_steps": [],
-   "produces": "an estimate of their sum, from each rounded to the nearest whole or half",
+   "produces": "the sum of the two numbers after each is rounded to the nearest whole or half (a number exactly between rounds up), in any form equal to it",
    "sampled": [
     "0a7d4b915b8086f50c084ac8307d57a78d0d68b510cf9ceb5fde6f077da37548",
     "16bac0a63a6996588019652a849eea19e30cfca29b9e473260794fb52e20b6da",
@@ -3578,7 +3578,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the largest",
+   "produces": "the largest of the fractions, as it is written in the problem",
    "sampled": [
     "09e3a2ef074f70381982664d1d06890140d978c5e81f37618904574d5ffbe398",
     "165ac07d239901412d85e9bb085fea005bd59f8ebc4d8eb54cc1c2bd7b3e1b61",
@@ -3606,7 +3606,7 @@
     "mixed_add"
    ],
    "own_steps": [],
-   "produces": "the unknown addend",
+   "produces": "the unknown addend, in any form equal to it",
    "sampled": [
     "189bab34b0d2611261b4019530ff7e3f13a0af0d09d648033765b4e624472a7f",
     "195f47693428d71c801bd6f761c5006730f1747ca62a5a4384cb02e11cd49a04",
@@ -3628,7 +3628,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "a picture of wholes cut into as many equal parts as the denominator, with as many parts shaded as the numerator",
+   "produces": "a picture of wholes of one size, each cut into as many equal parts as the denominator, with exactly as many parts shaded as the numerator",
    "sampled": [
     "34dd3828a0c622d030af597578c514052fc0dd3544563f5615063f7bb30b0241",
     "4e0205ff36e7a455cc0249cb4cedfbadf0e6f0684822e517594e4dc5c1c73cfe",
@@ -3643,7 +3643,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the fraction shaded, taking each whole as 1",
+   "produces": "the fraction shaded, the denominator being the number of equal parts in one whole and the numerator the number of shaded parts (more than one whole may be shaded)",
    "sampled": [
     "f0633a42d2a709ac1a91d78b7d34679e736966fb623d5515075aebdb79e53990"
    ],
@@ -3673,7 +3673,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the fractions from least to greatest",
+   "produces": "every one of the fractions, each listed once, from least to greatest; fractions equal in value may stand in either order",
    "sampled": [
     "d1bd199b9b5993378ff59bb33a4d81172887604ad45c09e010f3736008a0eef4"
    ],
@@ -3690,7 +3690,7 @@
     "frac_add_like"
    ],
    "own_steps": [],
-   "produces": "the sum of every fraction with that denominator from zero up to one whole",
+   "produces": "the sum of every fraction with that denominator from 0 up to 1 (0 and 1 included), in any form equal to it",
    "sampled": [
     "0fa0dbe717523676210a844ab3627e1e23d41be158e32296ef87ac5991c63ac5",
     "1b697982570fac683f5e92b35b18bfd8839e953f3e1a4693a96ac565e44be9b0",
@@ -3713,7 +3713,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "x − y as a fraction with that denominator (taking away counts of the unit fraction)",
+   "produces": "x − y as a fraction with that denominator",
    "sampled": [
     "148af87e5cfe25da0089f34232376075f8a1b6efdb14833a054eb26b1020fac9",
     "32bdef5f3664b3707075af04e830fe399341b8661035754c8bfe0e227d51736e",
@@ -3748,7 +3748,7 @@
     "frac_compare"
    ],
    "own_steps": [],
-   "produces": "whether the fraction is less than, equal to or greater than it",
+   "produces": "whether the fraction is less than, equal to, or greater than it",
    "sampled": [
     "1dc8655cd4575c8788996b90abea39a11f3a5a0c1dd4244f9fa71ff52c287581",
     "3284a9fec300a83b2273f7e04e8e49b5816dac056f3c721c513589c811672f15",
@@ -3844,7 +3844,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "that number",
+   "produces": "the greatest (or least) of the numbers, as written in the problem",
    "sampled": [
     "24d1d2957b3f1f1597449aca82b297ddf51de8404ce3d1c0f8aa7405786ad9cd",
     "25f3e7cfe63648aa332f873ac6c976bb2fc7da2269ae4b4281aa3127e2c8f9de",
@@ -3916,7 +3916,7 @@
     "mixed_notation"
    ],
    "own_steps": [],
-   "produces": "the total",
+   "produces": "the total, in any form equal to it",
    "sampled": [
     "0810aee038b8ab7de24f89acd752a5bfb5c94a5c707487f760fb4cf6b4269d0d",
     "0b36e65c27942ecab03478d5b7446303cddb841fd3aee1306407e3114b4b4f2d",
@@ -3951,7 +3951,7 @@
     "frac_add_like"
    ],
    "own_steps": [],
-   "produces": "the total, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "produces": "the total, in any form equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "sampled": [
     "c2a952b362e4c6f4c6d221cf40feda42885ca8f5a5439999ef5b2cc2baee28aa"
    ],
@@ -4000,7 +4000,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "how many pieces make the total, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "how many pieces make the total, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
     "108a9e5da9db9df7ad3b94d3408958110a61d9e7d8afe3f31d6c66ea314b868f",
     "cfea1b2dedee0cbb3414ff774dc67965565f61d48273958ba357e496fb09d70e"
@@ -4014,7 +4014,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the name whose amount differs from that one by that much in that direction",
+   "produces": "every name whose amount differs from that one by exactly that much in that direction, each listed once, or that there is none",
    "sampled": [
     "0b72569891f5ef1cacf8a1c7f647dd28a18452a5a91aba20c861bdde8548af4c",
     "e4f0df2182ec3f029ca338ccba49c2bd2a7832d5ac913643b18f4a61194b43f1"
@@ -4054,7 +4054,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "a line plot showing them",
+   "produces": "a number line covering every measurement, marked at the scale of the data, with one mark above a value for each time it occurs",
    "sampled": [
     "b067d7c8363e03e0127ac287bd268deedf8ff32a670a97c4dcab1d7a6adaf5fb",
     "fbdc48a06245b733d580ebde455c55c1a2da91912606d63acf89852399fafc23"
@@ -4084,7 +4084,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "how many of each unit make the amount, or every way to do it",
+   "produces": "how many of each unit make the amount exactly (for every way, each different set of counts listed once, in any order)",
    "sampled": [
     "6d994188f40047b3a5128f8e588e81ff011b42ecd05a6d3a9a377c4c572f1aa7"
    ],
@@ -4100,7 +4100,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which is greater, or that they are equal",
+   "produces": "which amount is greater, or that they are equal",
    "sampled": [
     "21997a072b3b45bd5c34ea3460d77cc7d2b26ee91f3d7b48114ef59f9b6d8e14",
     "276c4420448fb319d497a35f9498e9815ca9c76d3948d0d46bb1166fad8dc24e",
@@ -4179,7 +4179,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the amounts in that order",
+   "produces": "every one of the amounts, each listed once and as written in the problem, in that order; amounts equal in size may stand in either order",
    "sampled": [
     "31c5e7ba4ad29a5f3d19dffe6a58fefb17590455187c3686779fced4bd9de087",
     "4c586ce16291facf4a351907a408623a20b9acbe5a4c6b52966201a0a9c8f0e0",
@@ -4275,7 +4275,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which number is greater for each value the digit could take",
+   "produces": "for each digit 0 to 9, which number is greater, or that they are equal",
    "sampled": [
     "2fbc2203777ecb432156b7c65f62326e0d8ef50fd0dab2b3d6b3d7b5703b5023",
     "6d4a46c66ae117adfbdd737969966e704708b77928881b6b09d976c73dc846b5",
@@ -4356,7 +4356,7 @@
     "to_decimal"
    ],
    "own_steps": [],
-   "produces": "the other part, by a method that also finds the unknown addend",
+   "produces": "the other part, by a method that also finds the unknown addend, in any form equal to it",
    "sampled": [
     "227525ab656d5eb8209f2dfb31fe79aec1736f627f7e8f119cd72f18ef21f7b4",
     "301b5a7f99f49a52151f4360696b7cef50c5092654cb1ecda23da9b0f1a5ead5",
@@ -4555,7 +4555,7 @@
     "dec_order"
    ],
    "own_steps": [],
-   "produces": "the numbers in that order",
+   "produces": "every one of the numbers, each listed once and as written in the problem, in that order; numbers equal in value may stand in either order",
    "sampled": [
     "2f44ca035c04fb16e8d75fd79c8dec5b716c61add0114b0131e1ae107c43c1d6",
     "603ee58e9448a17356cbd013cac68d97b5534f0b3bdc86b50630c354984dc35b",
@@ -4894,7 +4894,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "what they are worth as a fraction of a dollar and as dollars written with a decimal",
+   "produces": "what they are worth as a fraction of a dollar (cents over 100, not simplified) and as dollars written with a decimal point and two places",
    "sampled": [
     "04993cec2052749b19f99ef7764d9dab16b634d58d73fcb7a0582949851d9117",
     "48fd2b2c5f5279b0cb69a1593ee98e7171737ef1a531c2b88165d4c68c6d3f06",
@@ -4917,7 +4917,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the difference in dollars written with a decimal",
+   "produces": "the difference, in dollars written with a decimal point and two places",
    "sampled": [
     "f2a0b5555c817aae7c9efeed7805547f2049f6a5f3f6c0266c37a1ad78e2758f"
    ],
@@ -4943,7 +4943,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "whether together they cover the price, and if not how much is still needed",
+   "produces": "whether together they cover the price; if not, how much more is needed, in dollars written with a decimal point and two places",
    "sampled": [
     "3ec7e4353d16f2c1b63f88595cd3b3de288b63f6260dd57720d7196f28cb219b"
    ],
@@ -4968,7 +4968,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "their total in dollars, as a decimal or a fraction",
+   "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts",
    "sampled": [
     "20d2b5154227fc1171e44b8e80bf7e37a0318fd7921046965a89465e4b7539b2",
     "2bdc1500a61723224f50dfd0ee11adf5dd6d5339441ee39aa6c004687164054f",
@@ -4994,7 +4994,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "their total in dollars, as a decimal or a fraction, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+   "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "sampled": [
     "49354f1ff8a3b7c5544bacfc2936ed7057a8ad0fdbf78a67d2f051e59618f36f",
     "a77a6731245f589c6bf587b42fb91183c7f7f3341edc4f5b1130729b8bb8db2f"
@@ -5055,7 +5055,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "every digit that can be in the ones place of one of its multiples",
+   "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order",
    "sampled": [
     "7b88004a9ffe7eb784e63f55c9db0db866dd06fe5417df9e86a2e4fa64befd63",
     "84fe6ceb17e13f11fb982cc58ddf2f141756535217ad14d90f53e994b22a1466",
@@ -5070,7 +5070,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "all its multiples from itself up to the limit",
+   "produces": "every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "sampled": [
     "e1751afec099eca619cbe7f07148984d802751da9ebf15a7a23590e9ce3b45f2"
    ],
@@ -5083,7 +5083,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "its attributes and its most specific name",
+   "produces": "the most specific name that fits it (for example square rather than rectangle where all its sides are equal), and the attributes that show it",
    "sampled": [
     "39adb56cb23cc429085bfa5caa01f1923d2c5442225337d3d93ec6e592946317",
     "d801b5f5fcf673f88fb64ae5922cddca8f8636c9eb0dcf64e6b2cb7e3f0f03b9"
@@ -5097,7 +5097,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the names of its sides and of its angles",
+   "produces": "the name of each side (by its two corner letters, in either order) and of each angle (by three letters with its corner in the middle, or by its corner letter)",
    "sampled": [
     "48927be77c8d0235629826c46aec672718264ad06ebf189e55936f764aeb0b45"
    ],
@@ -5110,7 +5110,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "a line on which the unit fraction can be marked by cutting each of its parts into equal smaller parts",
+   "produces": "every line on which the unit fraction can be marked by cutting each of its parts into the same number of equal smaller parts",
    "sampled": [
     "dc2e21e29df8797684cf03d380d7478e2dfd9f089849a17159f2d0da93e012cf"
    ],
@@ -5132,7 +5132,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "where the number falls on the line",
+   "produces": "the point on the line where the number falls, or between which two marks it falls",
    "sampled": [
     "00b43621cd2bad9c45c04bc330e0b2aa267eaa5666ed9a289a66228b37d2c913",
     "0edd063991630f9ea0c272b6f7ef016eca91e185b04725cb4dbb2dd5fa3a2a1c",
@@ -5163,7 +5163,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "each fraction placed on the line",
+   "produces": "each fraction marked at its place on the line, on the correct side of the half-way mark",
    "sampled": [
     "3ee0ba4527916e92c21a86341c50d60e12932cc224da645436ec74dd1e5528fe",
     "5856c0ab9e6a7df29ede7fca6884ff05d3d6d5530e8c57af724b32f490e58ced"
@@ -5182,7 +5182,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "each fraction placed on the line, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "produces": "each fraction marked at its place on the line, on the correct side of the half-way mark, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "sampled": [
     "101354489b639581b112eda468c6a9ee412a1e297a230e8c86a5ab2f3e3c1612",
     "cf46e258a56a1c462bd1c32a5623692fee9f09ca55a45c8a478cb2f10908d310"
@@ -5199,7 +5199,7 @@
     "whole_times_frac"
    ],
    "own_steps": [],
-   "produces": "the number at the point",
+   "produces": "the number at the point, in any form equal to it",
    "sampled": [
     "508b6d7eee0a4ee5dd4bbd9727cb16a3a747407874371bbda172911cde90ef24"
    ],
@@ -5220,7 +5220,7 @@
     "dec_compare"
    ],
    "own_steps": [],
-   "produces": "which is greater, or that they are equal",
+   "produces": "which number is greater, or that they are equal",
    "sampled": [
     "1e6613df49023b801c609a3efbc36ecc974f1fad8b3de495f34cf9aeccabb643",
     "24d76a7db7888c5b0f6839ff5edeb088389e85fe9d89e2b2b4619a0bfcc5bf87",
@@ -5243,7 +5243,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the number written in words",
+   "produces": "the number in words, each period (millions, thousands, ones) read as a whole number followed by its name, without \"and\"",
    "sampled": [
     "30c64040e89a94101993ae4e73371a051a6a093587ef5ee6b688283c52c3d7ce",
     "50c1613fed3a9ab3d51b76936fe456fe093bc6761769e7acb26c3a618ab2f060",
@@ -5263,7 +5263,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "every ordered pair of whole numbers with that product",
+   "produces": "every ordered pair of whole numbers with that product, each listed once: a × b and b × a are two pairs when a and b differ, and a × a is one pair; in any order",
    "sampled": [
     "dca0abab6868c902f2d2eea060e246dd26c62d344fe82dea20648b3fcce2031a"
    ],
@@ -5279,7 +5279,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
     "895c2dd89406a72c10fab0655c70f1bff5e7e51f0507640110921018ff26dff7"
    ],
@@ -5295,7 +5295,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "how many spaces are left empty in the fewest packages that hold them all",
+   "produces": "how many spaces are left empty in the least number of packages that hold them all (0 if they fill the packages exactly)",
    "sampled": [
     "ba3ec1fa943dc7524279b9c3bada00aa6ddbc26885cd7c96b34f38a3245ba9a6"
    ],
@@ -5308,7 +5308,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which pairs of its sides are parallel, or that none are",
+   "produces": "every pair of its sides that are parallel, each pair listed once (in either order), or that none are",
    "sampled": [
     "3a036b49c2c3a54fb895307cef7164d2a3d7635c949ab381fb42f6a257fba449",
     "663b03b6c3ae25aae462f6bc24c1c4569b3d22a45ca98f57d4c9e9134dbb5e6c",
@@ -5388,7 +5388,7 @@
     "equiv_reduce"
    ],
    "own_steps": [],
-   "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added; and their product as a fraction",
+   "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added; and their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "sampled": [
     "b9c1097dd8c463c0cc0e34e76a8a2aad77f3f1a2d232be84ffcf68f34162e98a",
     "f6fc6ad8bed821bb69b0e1c3de78037bea4e9ee3b0ba6637516c0558a67acbb9"
@@ -5403,7 +5403,7 @@
     "product"
    ],
    "own_steps": [],
-   "produces": "whether the number appears in the pattern, and where",
+   "produces": "whether the number is a term of the pattern; if it is, its position (the first term is position 1)",
    "sampled": [
     "626f42c9617c44d7c22d5ae0d247202980ce6d58af79f8ca209028238079a9b1",
     "7a096eb1f4574d6c8dd006ab1a4028c4fade5e5990d7c04e1df84fade30969b5"
@@ -5423,7 +5423,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the missing terms",
+   "produces": "the missing terms, each at its place",
    "sampled": [
     "f8225de486795158a0f9c083c9189ea5b3fcabbaee67a0a3d370ad42bdc78995"
    ],
@@ -5441,7 +5441,7 @@
     "more_by"
    ],
    "own_steps": [],
-   "produces": "the missing terms, by a method that also finds the number that much larger",
+   "produces": "the missing terms, each at its place, by a method that also finds the number that much larger",
    "sampled": [
     "721c70c9e0b2c352781768c11b3eb6447a1a224ab5af00e28d847a27193b9e26",
     "9051bfa381fb0f9c56e2f7195f4ceb0f0e52295a00e05c1870387d6603b6079d",
@@ -5472,7 +5472,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the term at that position",
+   "produces": "the term at that position (the first term is position 1)",
    "sampled": [
     "42c56ae1635b20bb7d9ee08e9964044d6b55a9c5549dc711b03c53b53ab5fb94",
     "94af85af085bfe5746b97e143b95b071cf51cf30dde2cfb8ffee9c614a573709",
@@ -5488,7 +5488,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "whether the term at that position is even or odd",
+   "produces": "whether the term at that position (the first term is position 1) is even or odd",
    "sampled": [
     "9b2609787f5203513c371f5c56d539d3211cef9f9566e31ba3c0b5fbec9addf0"
    ],
@@ -5504,7 +5504,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "that many terms of the pattern",
+   "produces": "that many terms of the pattern, starting with the first, in order",
    "sampled": [
     "2830c845652bb7c6ceb82a60f57b52aa24cf94425c7467e43e56e57c66e79653",
     "2d15ad2ec8a52ff8563b7db2bba8fe10357725eca79112f28c27adbe7f287d73",
@@ -5587,7 +5587,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "its right angles and the perpendicular sides at each, or that there are none",
+   "produces": "each right angle of the figure, named by its corner, with the two sides that meet there, or that there are none",
    "sampled": [
     "222c3a4ddc18c91e61ad010023c154defc3c2981546841c5bfa2df771b4bf213",
     "610df4c8bc425f6f98c3706d0829398ab3c419239f7e6415d3cf7e57043a041d",
@@ -5604,7 +5604,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the number with a comma between each group of three places",
+   "produces": "the number with a comma before each group of three digits, counting from the ones",
    "sampled": [
     "a118410f9a09c75ae525ac55b7302c1c2bbeb0a8c9ea0baf6df24d827432123d"
    ],
@@ -5659,7 +5659,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "whether it is prime or composite, by a method that also finds all its factors",
+   "produces": "whether it is prime or composite, by a method that also finds every whole number that divides it with no remainder, 1 and itself included, each listed once, in any order",
    "sampled": [
     "1b697982570fac683f5e92b35b18bfd8839e953f3e1a4693a96ac565e44be9b0",
     "1c9e61f4d98d2cda75d8354c5f1d71cd50900fa49c4738d6da27f568aa776106",
@@ -5686,7 +5686,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which of them are prime",
+   "produces": "every one of them that is prime, each listed once, in any order, or that none is",
    "sampled": [
     "fde26e30414290faac34c892825ea6cc1e8997cad7e22025d14c825528a4de4c"
    ],
@@ -5715,7 +5715,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "all prime numbers up to it",
+   "produces": "every prime number from 2 up to and including the limit, each listed once, in any order",
    "sampled": [
     "6315485ec72c301b81685d71e14aad621953408ec3c819680412d8f32c78e91f"
    ],
@@ -6106,7 +6106,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "a rectangle with the perimeter of the first and less area than the second",
+   "produces": "the length and width of any rectangle whose perimeter equals the first rectangle's and whose area is less than the second's",
    "sampled": [
     "7af8f41a30f39fb85d9bb0fad93ed3c60eeae9f6c294c8221bfcb1b6f92ded7a"
    ],
@@ -6156,7 +6156,7 @@
     "divide"
    ],
    "own_steps": [],
-   "produces": "its width, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "its width, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
     "3cdc7b9e86cd2a14b4313157264964ac8ad5fb463686fc787d2450da3ade0997",
     "a88ff30ee3afc9910f9bb869f5b19b2f365028e9fe923f07a3eae96747178aa3"
@@ -6175,7 +6175,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "its length and width",
+   "produces": "its length and width, the two whole numbers whose product is the area and whose sum is half the perimeter (in either order)",
    "sampled": [
     "70296d236a79e2d418c0221022336d32ecb0c4a72143127c231776504492645d",
     "a6eaab29b5b3c946c76a3264e4f03f2e9dca9e393be8fe7de9d5c7306b86601f"
@@ -6276,7 +6276,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the item at that position",
+   "produces": "the item at that position (the first item is position 1)",
    "sampled": [
     "ca712a895c12cf6d5b1a75919eac6bd9dd3effa20dc7c47b8aac6d9357eb8c2a"
    ],
@@ -6289,7 +6289,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the positions where that item appears",
+   "produces": "every position where that item appears, up to the limit or for the count given (the first item is position 1), each listed once, in increasing order",
    "sampled": [
     "14b95bdbc75d8180295959fc8336c193167f4cbfdaaccbe8ae3e47fd447e1775",
     "d335db2a1f01319e67ba9bd4ed9b049426aa0209e6986c37bccbb5542a634e9f",
@@ -6304,7 +6304,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the same sum as a multiplication",
+   "produces": "the sum written as the number of addends times the addend, or the addend times the number of addends",
    "sampled": [
     "0679685afbfda3ca92fdd0b89a1a89fc6fe2bd9c748b8da906fdae1b5d247939",
     "1e492d512db4f1c7e2fec46da97e5bb10749853f6c47009625b19f4383df5857"
@@ -6321,7 +6321,7 @@
     "whole_compare"
    ],
    "own_steps": [],
-   "produces": "the multiple of that unit nearest the number",
+   "produces": "the multiple of that unit nearest the number; a number exactly half-way between two multiples rounds to the larger",
    "sampled": [
     "00d5faec5139b06cfc807993f0dc771078b5a9403bcebd4de4969da2069c1460",
     "0555c79a2645ad5f2ac60e62a220820e92669333f9a9d3e72ed089dd5162a00c",
@@ -6370,7 +6370,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which of the numbers round to the target at that unit",
+   "produces": "every one of the numbers that rounds to the target at that unit (half-way rounds up), each listed once, in any order",
    "sampled": [
     "2686817afc70f97d506777ef239c3938188bb6075faa9583b8831764147de041"
    ],
@@ -6383,7 +6383,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the greatest or least whole number that rounds to it at that unit",
+   "produces": "the greatest (or least) whole number that rounds to it at that unit, half-way numbers rounding up",
    "sampled": [
     "606e390f7dc39668959b8c82f4620a91217c3843fc0d760ca62fa224ff36ca0c",
     "d94e95e20ffa0c77eae1811c9d171350bb354f2e314d7716883affbd96ad54b3"
@@ -6402,7 +6402,7 @@
     "difference"
    ],
    "own_steps": [],
-   "produces": "a − b with each first rounded to the nearest u",
+   "produces": "a − b with each first rounded to the nearest u (half-way rounds up)",
    "sampled": [
     "1a6ba06b52f38367f0d9464536b757fb0f4697ef976ca99a2c712b69c3b15f93",
     "43ab832c1438e9fdeb196254e66e06f05c97a749c288f645d7321c366c829654",
@@ -6426,7 +6426,7 @@
     "sum"
    ],
    "own_steps": [],
-   "produces": "the sum of the numbers, each first rounded to the nearest u",
+   "produces": "the sum of the numbers, each first rounded to the nearest u (half-way rounds up)",
    "sampled": [
     "803734e5b6c976ecc1c22b279009a426ff01dc0667690f47b70e37e6f2a68dbb",
     "a18a37454530ca38add62b93b79c196e3132001592c0eec2fff0a4532d7b2358",
@@ -6472,7 +6472,7 @@
     "equiv_reduce"
    ],
    "own_steps": [],
-   "produces": "that unit fraction",
+   "produces": "that unit fraction, written with numerator 1",
    "sampled": [
     "67f972d1e0eb82c39545804b9d11ff6b3a09731a828eaf1c2e97e78ad75cabc3",
     "b8d6cccba74e6ab366f7c12c4e79e9dcd44c75ca7caea74c025fd2ae894c23a2",
@@ -6504,7 +6504,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which of them are of that kind",
+   "produces": "every one of the shapes that is of that kind, each listed once, in any order, or that none is",
    "sampled": [
     "756b9d51bec164eb3cb57f74331e5c1fc1579e1a90fed0b088a4263faccf1f37"
    ],
@@ -6520,7 +6520,7 @@
     "divide"
    ],
    "own_steps": [],
-   "produces": "the size of each group and what is left over",
+   "produces": "the whole-number size of each group and what is left over, less than the number of groups",
    "sampled": [
     "0dd8aa3f0f578ebcf65cb5e66d92cf7fece9fc3b9b53a24d7f3cb6297d1db7b3",
     "126e4fe1459936fb93f3ee768590554e05d6b64a7c3ecbc1b5113aecb756a890",
@@ -6569,7 +6569,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "a pair of its sides and whether they are parallel, perpendicular or neither",
+   "produces": "a pair of its sides, named by their corner letters, and whether they are parallel, perpendicular or neither",
    "sampled": [
     "c392a24790cf526a4c8890ef788a33262e0bbedb408c2aabe31e6c91a90c3c8e"
    ],
@@ -6624,7 +6624,7 @@
     "divide"
    ],
    "own_steps": [],
-   "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
     "164e6e80a4f7a6b7a8ad7205095f0dbb95a366d5b8ee43062061fcb255fde3d7",
     "f78d6db04b5c388f0b6c9dbfb34aafc71f68159e878819d5daa379ba52558327"
@@ -6743,7 +6743,7 @@
     "mixed_difference"
    ],
    "own_steps": [],
-   "produces": "which list adds up to less, and by how much",
+   "produces": "which list adds up to less and by how much, or that the totals are equal",
    "sampled": [
     "a4c8ea8088a1bb180d92570c6904000f12810a31434bcdd34aee546de1ce39cb"
    ],
@@ -6756,7 +6756,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "all its lines of symmetry",
+   "produces": "every line of symmetry, each drawn once, or that it has none",
    "sampled": [
     "bcfd93086b11f6c9be38505f0febdaed9601a0af3c9b4c5108b30733bcaa745c"
    ],
@@ -6769,7 +6769,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "its lines of symmetry",
+   "produces": "how many lines of symmetry every shape of that kind has, and where they lie",
    "sampled": [
     "43ca21a79edbf9fed2694c3a60a2dc752b98cd00e4edfde51c1f7ade52f25940",
     "4becd31a6a7daee9ffc6260e72055fc79235d474d82949a877ebf0fb1644613b",
@@ -6810,7 +6810,7 @@
     "difference"
    ],
    "own_steps": [],
-   "produces": "what remains, or how far short it falls",
+   "produces": "what remains, or if the amounts removed are more than the start, how far short it falls; in any form equal to it",
    "sampled": [
     "07d6dc8e2b28df5e3d4cf1a93e231c94cdbaaa3e7b98a7a5382324f77c80fe64",
     "08ed4123c410e250e232e5330ba6c6766a2d9ffe34406f3d4556ae80613b37c6",
@@ -6842,7 +6842,7 @@
     "difference"
    ],
    "own_steps": [],
-   "produces": "an estimate of what remains, rounding every amount to that unit first",
+   "produces": "an estimate of what remains: every amount first rounded to that unit (half-way rounds up), then the rounded amounts taken from the rounded start",
    "sampled": [
     "2ad2966a7551d0971d66e381ab63987dec6ec107a7477ea76f004caf8440f36b",
     "7b49a65f7648a6d94582aee1596a380b4f000daa6e1388bd3f088b19513725df",
@@ -7011,7 +7011,7 @@
     "div_fact_remainder"
    ],
    "own_steps": [],
-   "produces": "the unknown amount",
+   "produces": "the unknown amount, in any form equal to it",
    "sampled": [
     "3e028e4a7d61b589b44d286430c4f5a15ab3d8a0966f69e927959a547813b0e1",
     "3f3ae3f57d49fb487ed37c012d2f43921bb6cee4a31925b59e72c3d89cdf44da",
@@ -7096,7 +7096,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the unknown fraction",
+   "produces": "the unknown fraction, in any form equal to it",
    "sampled": [
     "c070ce185ecf92f447b539f9c0dcbf40b97f51231b5576d93645944739c3a7c3"
    ],
@@ -7179,7 +7179,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the same number as a decimal",
+   "produces": "the same number written as a decimal, with two places for hundredths and one for tenths",
    "sampled": [
     "09c3df491378a15bea1159661ca31404b810a2a0a8d3915969d1cecba5f51942",
     "10cee33bc28efaf9cfcca41f1d8cc01e1de433f5f3b5f78e77b60e98d5e773ad",
@@ -7208,7 +7208,7 @@
     "dec_notation"
    ],
    "own_steps": [],
-   "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal",
+   "produces": "the same number written as a decimal, with two places for hundredths and one for tenths, by a method that also finds their sum written as one decimal",
    "sampled": [
     "0817f9dc56127f53fd99f6748bebd1cbc95e494e7055c5aef09c999b824a2862",
     "1f493865234bb3fccd8fdbf28d1f54c82b887d3788fadd3cfa2c79eeada3b9d0",
@@ -7238,7 +7238,7 @@
     "mixed_notation"
    ],
    "own_steps": [],
-   "produces": "the same number as a whole number and a fraction less than 1",
+   "produces": "the same number as a whole number and a fraction less than 1 with the same denominator",
    "sampled": [
     "02c8c0a4e975f1cb784030dddc09045d581b2c05a3238a3bb3e8229a2cf161e8",
     "02e9f1c46eeeae1fcfcf956eac2aef1f2018e77b906d05987bd1327326b40c6e",
@@ -7276,7 +7276,7 @@
     "sum"
    ],
    "own_steps": [],
-   "produces": "an estimate of the total, rounding each given number to that unit first",
+   "produces": "an estimate of the total: each given number first rounded to that unit (half-way rounds up), then the total worked out from the rounded numbers",
    "sampled": [
     "179cf73087a159a636741eb77d650ecabf2af9f5377880a1365971abc6ec73ca",
     "29b72bcea9a5b5f375aec7bb60a819403eb24c89fc080a9dd567b22dd5348744",
@@ -7332,7 +7332,7 @@
     "compose_units"
    ],
    "own_steps": [],
-   "produces": "a u + b u, in the largest unit possible",
+   "produces": "a u + b u, as a count of the largest place-value unit possible and a count (less than ten) of the next smaller one where needed",
    "sampled": [
     "2d8a1dd3edbd245d0e7adbc9d243674eb481570254b57d44b6a4836c0d8e4388",
     "4b3f7a8c77a39e83a9249c8788e65dc91a9dc265451c128eae0a9b0668777fc7",
@@ -7548,7 +7548,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "which is greater whatever the unknown digits are",
+   "produces": "which number is greater whatever the unknown digits are, or that it depends on the digits",
    "sampled": [
     "cb73e81a77f0918a3ba51a652d98b4be203400247453ea44c05a4f1b3be2f709"
    ],
@@ -7593,7 +7593,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "the numbers in that order",
+   "produces": "every one of the numbers, each listed once, in that order; equal numbers may stand in either order",
    "sampled": [
     "13a120111d5747587b1a0eee7629b0e707e6aa3f8f314d38225203c9827f0c7a"
    ],
@@ -7631,7 +7631,7 @@
     "own"
    ],
    "own_steps": [],
-   "produces": "their product as a fraction",
+   "produces": "their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "sampled": [
     "0024f56331ee326d794c7eaa9328fcb8a105e8060e5d85a714a5a452d79af76a",
     "1613b6845341ce2a5888f95cf714963d009854765397ce655c32deab24c3d682",
@@ -7674,7 +7674,7 @@
     "to_mixed"
    ],
    "own_steps": [],
-   "produces": "their product as a whole or mixed number",
+   "produces": "their product as a whole number, or as a mixed number with the given fraction's denominator whose fraction is less than 1",
    "sampled": [
     "0c740da5b09816c81c2d46a491e796dad26ea51cb9a53e3721e2bdd72d01ba7a",
     "13152547ff25f3c6e0188163f7dfc172eef2848cfd6be7bbfcc80acea87b6598",
@@ -7707,7 +7707,7 @@
     "sum"
    ],
    "own_steps": [],
-   "produces": "their product",
+   "produces": "their product, in any form equal to it",
    "sampled": [
     "021f2a3f865514880aa01a00b55c7aa314f48490ca6c86e719f52acb2fa99254",
     "050df1d548441c9bab41768543688e708c3101bb89a3c6691f395e5af80432bd",
