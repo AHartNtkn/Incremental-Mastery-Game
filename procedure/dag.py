@@ -48,6 +48,7 @@ problems, listed on the node as `extras`, and adds no edge. A use of a result se
 method with the fewest skills before it. Edges implied by others are not drawn, and skills that come before each
 other are refused with the problems behind each edge.
 """
+import difflib
 import graphlib
 import json
 import pathlib
@@ -292,6 +293,44 @@ def build(collected, divided, labels, answers, base, collapse=True):
         return set().union(*[expand(u) for u in split[k][1]]) if split[k][1] else set()
 
     forms = labels.get("forms") or {}
+    versions = {}  # "version:<skill>:<i>" -> the skills that do one step of the skill's method, each in some forms
+
+    def versions_of(g, byform, common):
+        """The steps of g's method that every form takes, each form by a skill no other form uses for it: lined up
+        by the order the skills come in each form's solutions."""
+        if len(byform) < 2:
+            return []
+        seqs = {}
+        for k in own_sols[g]:
+            f = forms.get(k.split(".")[0], k.split(".")[0])
+            t = tuple(question(u) for u in split[k][1])
+            seqs.setdefault(f, {}).setdefault(t, 0)
+            seqs[f][t] += 1
+        # each form's solution lined up with the shortest usual solution of any form, by the solution of that form
+        # whose steps line up with it most
+        usual = {f: max(c, key=lambda t: (c[t], t)) for f, c in seqs.items()}
+        fs = sorted(usual, key=lambda f: (len(usual[f]) == 0, len(usual[f]), f))
+        ref = usual[fs[0]]
+
+        def line_up(t):
+            m = {}
+            for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=ref, b=t, autojunk=False).get_opcodes():
+                if op in ("equal", "replace") and i2 - i1 == j2 - j1:
+                    m.update({i1 + d: t[j1 + d] for d in range(i2 - i1)})
+            return m
+        at = {j: {fs[0]: ref[j]} for j in range(len(ref))}
+        for f in fs[1:]:
+            best = max(seqs[f], key=lambda t: (len(line_up(t)), seqs[f][t], t))
+            for j, v in line_up(best).items():
+                at[j][f] = v
+        out = []
+        for j in range(len(ref)):
+            vs = at[j]
+            if (len(vs) == len(fs) and len(set(vs.values())) > 1 and not set(vs.values()) & common
+                    and all(v in byform.get(f, ()) for f, v in vs.items())
+                    and not any(v == g or is_base(v) for v in vs.values())):
+                out.append(set(vs.values()))
+        return out
     prereqs, extras, own_rules, requests = {}, {}, {}, []
     settled = {(labels["solutions"][k], forms.get(k.split(".")[0])) for k in labels.get("hard_problems") or []}
     for g, ks in nodes.items():
@@ -324,6 +363,12 @@ def build(collected, divided, labels, answers, base, collapse=True):
                                  "example": [st["produces"] for st in divided[ex]["steps"]]})
         prereqs[g] = set.intersection(*per) if per else set()
         extras[g] = set().union(*per) - prereqs[g] if per else set()
+        # a step every form takes, each form by a different skill: B comes after one of those versions, the one
+        # with the fewest skills before it (P step 4, "When every form needs its own version of a step")
+        for i, vs in enumerate(versions_of(g, byform, prereqs[g])):
+            q = f"version:{g}:{i}"
+            versions[q] = sorted(vs)
+            prereqs[g].add(q)
         own_rules[g] = sorted({lab for k in ks for lab in split[k][0].values()} - {g})
 
     # where several methods produce a result a skill uses, only the one with the fewest skills before it comes
@@ -332,6 +377,8 @@ def build(collected, divided, labels, answers, base, collapse=True):
     # settled next. Every skill settled later has at least as many before it, so each pick is the fewest, and a
     # method that could only come after the skill using it is never picked.
     def methods(q):
+        if q in versions:
+            return [m for v in versions[q] for m in methods(v)]
         return [m for m in multi[q] if m in nodes] if q in multi else [q]
     for g in prereqs:
         for q in prereqs[g]:
@@ -355,7 +402,8 @@ def build(collected, divided, labels, answers, base, collapse=True):
         prereqs[g] = {pick(q) for q in needs[g]}
         waiting.discard(g)
     # an extra that uses a result several methods produce names, like an edge, the method with fewest before it
-    extras = {g: sorted({pick(q) if q in multi and any(m in before for m in methods(q)) else q for q in e})
+    extras = {g: sorted({pick(q) if q in multi and any(m in before for m in methods(q)) else q for q in e}
+                        - prereqs.get(g, set()))
               for g, e in extras.items()}
 
     # choosing between methods: a skill where a problem two methods solve has the same form as another problem

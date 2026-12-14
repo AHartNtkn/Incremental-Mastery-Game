@@ -238,6 +238,23 @@ class StepsThatRecurTogether(unittest.TestCase):
         self.assertEqual(s.nodes()["order"]["prereqs"], ["add", "mul"])
 
 
+class VersionsOfAStep(unittest.TestCase):
+    def test_a_step_each_form_does_by_its_own_skill_needs_the_version_with_fewest_before(self):
+        s = Subject()
+        add_problem(s, "p1"); add_problem(s, "p2")
+        for p in ("c1", "c2"):
+            s.problem(p, "carry", [("add", ["given:x"]), ("carry", ["s0"])])
+        for p in ("m1", "m2"):
+            s.problem(p, "mul", [("base", ["given:x"]), ("mul", ["s0"])])
+        # twice: form F adds then doubles, form G carries then doubles; carry has add before it
+        s.problem("t1", "twice", [("add", ["given:x"]), ("mul", ["s0"]), ("twice", ["s1"])])
+        s.problem("t2", "twice", [("carry", ["given:x"]), ("mul", ["s0"]), ("twice", ["s1"])])
+        s.labels["forms"] = {"t1": "F", "t2": "G"}
+        n = s.nodes()
+        self.assertEqual(n["twice"]["prereqs"], ["add", "mul"])
+        self.assertEqual(n["twice"]["extras"], ["carry"])
+
+
 class Quirks(unittest.TestCase):
     def test_one_problem_s_skill_not_taught_in_its_own_right_is_left_out(self):
         s = Subject()
