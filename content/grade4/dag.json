@@ -153,20 +153,6 @@
    "problems": 1
   },
   {
-   "id": "div_fact_remainder",
-   "prereqs": [],
-   "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b",
-   "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
-   "own_steps": [],
-   "extras": [
-    "counts_units_in",
-    "from_unit_counts",
-    "times_ten",
-    "unit_times_digit"
-   ],
-   "problems": 52
-  },
-  {
    "id": "equiv_scale",
    "prereqs": [],
    "takes": "a fraction and a whole number",
@@ -189,7 +175,7 @@
     "product",
     "whole_as_fraction"
    ],
-   "problems": 23
+   "problems": 24
   },
   {
    "id": "as_whole_times_unit",
@@ -263,11 +249,10 @@
     "equiv_scale",
     "equiv_with_denominator",
     "frac_compare_same_part",
-    "frac_vs_benchmark",
     "mixed_notation",
     "whole_as_fraction"
    ],
-   "problems": 20
+   "problems": 18
   },
   {
    "id": "complete_symmetric",
@@ -393,7 +378,6 @@
    "extras": [
     "dec_notation",
     "frac_decompose",
-    "mixed_notation",
     "whole_as_fraction"
    ],
    "problems": 9
@@ -417,19 +401,6 @@
    "problems": 2
   },
   {
-   "id": "digits_number_rounding",
-   "prereqs": [],
-   "takes": "digits each to be used once, a place-value unit, a target, and whether the greatest, least or any such number is wanted",
-   "produces": "a number built from the digits that rounds to the target at that unit",
-   "own_steps": [],
-   "extras": [
-    "from_unit_counts",
-    "round_preimage_extreme",
-    "whole_compare"
-   ],
-   "problems": 3
-  },
-  {
    "id": "mixed_notation",
    "prereqs": [],
    "takes": "a whole number w and a fraction f less than 1 (or a mixed number)",
@@ -446,10 +417,12 @@
    "own_steps": [],
    "extras": [
     "counts_units_in",
+    "expanded",
     "from_unit_counts",
-    "from_unit_counts_regroup"
+    "from_unit_counts_regroup",
+    "times_ten"
    ],
-   "problems": 7
+   "problems": 8
   },
   {
    "id": "factor_regroup",
@@ -462,7 +435,7 @@
     "product",
     "times_ten"
    ],
-   "problems": 11
+   "problems": 12
   },
   {
    "id": "draw_angle",
@@ -587,21 +560,6 @@
    "problems": 14
   },
   {
-   "id": "frac_estimate_difference",
-   "prereqs": [],
-   "takes": "two fractions or mixed numbers, the first not less than the second",
-   "produces": "an estimate of their difference, from each rounded to the nearest whole or half",
-   "own_steps": [],
-   "extras": [
-    "benchmark_nearest",
-    "frac_compare_benchmark",
-    "frac_sub_like",
-    "mixed_sub",
-    "to_mixed"
-   ],
-   "problems": 7
-  },
-  {
    "id": "frac_missing_addend",
    "prereqs": [],
    "takes": "an addition equation in fractions or mixed numbers with one addend unknown",
@@ -640,20 +598,6 @@
    "own_steps": [],
    "extras": [],
    "problems": 1
-  },
-  {
-   "id": "from_unit_counts_regroup",
-   "prereqs": [],
-   "takes": "counts of place-value units, at least one count ten or more",
-   "produces": "the number they make, written with digits",
-   "own_steps": [],
-   "extras": [
-    "compose_units",
-    "from_unit_counts",
-    "sum",
-    "unit_add_sub"
-   ],
-   "problems": 5
   },
   {
    "id": "groups_total",
@@ -871,6 +815,17 @@
    "own_steps": [],
    "extras": [],
    "problems": 6
+  },
+  {
+   "id": "part_plus_times",
+   "prereqs": [],
+   "takes": "an amount and a whole number; a second amount is that many times the first",
+   "produces": "the two amounts together",
+   "own_steps": [],
+   "extras": [
+    "product"
+   ],
+   "problems": 2
   },
   {
    "id": "pattern_contains",
@@ -1201,21 +1156,17 @@
    "problems": 15
   },
   {
-   "id": "square_side_from_perimeter",
+   "id": "square_side_from_perimeter_by_divide",
    "prereqs": [
     "divide_bracket"
    ],
    "takes": "the perimeter of a square",
-   "produces": "the length of a side",
+   "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
    "own_steps": [],
    "extras": [
-    "convert",
-    "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
-    "frac_decompose",
-    "sum",
-    "unit_ratio"
+    "convert"
    ],
-   "problems": 3
+   "problems": 2
   },
   {
    "id": "times_as_many_find_small",
@@ -1233,44 +1184,6 @@
     "unit_times_digit"
    ],
    "problems": 10
-  },
-  {
-   "id": "area_model_divide",
-   "prereqs": [
-    "div_fact_remainder"
-   ],
-   "takes": "a rectangle of known width whose area is cut into parts of known areas, perhaps with a remainder",
-   "produces": "the length of each part along the other side, and that whole side",
-   "own_steps": [],
-   "extras": [
-    "divide_bracket",
-    "sum",
-    "unit_add_sub"
-   ],
-   "problems": 7
-  },
-  {
-   "id": "repeat_nth",
-   "prereqs": [
-    "div_fact_remainder"
-   ],
-   "takes": "a repeating pattern and a position",
-   "produces": "the item at that position",
-   "own_steps": [],
-   "extras": [],
-   "problems": 1
-  },
-  {
-   "id": "share_equally",
-   "prereqs": [
-    "div_fact_remainder",
-    "divide_bracket"
-   ],
-   "takes": "a total and a number of equal groups",
-   "produces": "the size of each group and what is left over",
-   "own_steps": [],
-   "extras": [],
-   "problems": 14
   },
   {
    "id": "area_rows_equiv",
@@ -1386,7 +1299,7 @@
     "equiv_reduce",
     "frac_compare_same_part"
    ],
-   "problems": 25
+   "problems": 28
   },
   {
    "id": "data_range",
@@ -1398,10 +1311,9 @@
    "own_steps": [],
    "extras": [
     "equiv_reduce",
-    "equiv_with_denominator",
-    "greatest_least"
+    "equiv_with_denominator"
    ],
-   "problems": 3
+   "problems": 2
   },
   {
    "id": "frac_estimate_difference_by_mixed_sub",
@@ -1428,6 +1340,22 @@
    "problems": 1
   },
   {
+   "id": "frac_estimate_difference",
+   "prereqs": [
+    "frac_compare_benchmark",
+    "mixed_sub"
+   ],
+   "takes": "two fractions or mixed numbers, the first not less than the second",
+   "produces": "an estimate of their difference, from each rounded to the nearest whole or half",
+   "own_steps": [],
+   "extras": [
+    "benchmark_nearest",
+    "frac_sub_like",
+    "to_mixed"
+   ],
+   "problems": 9
+  },
+  {
    "id": "convert",
    "prereqs": [
     "unit_ratio"
@@ -1438,11 +1366,10 @@
    "extras": [
     "equiv_with_denominator",
     "product",
-    "sum",
     "times_ten",
     "unit_times_digit"
    ],
-   "problems": 60
+   "problems": 58
   },
   {
    "id": "convert_up",
@@ -1585,8 +1512,10 @@
    "takes": "a set of measurements",
    "produces": "the largest minus the smallest, by a method that also finds that number",
    "own_steps": [],
-   "extras": [],
-   "problems": 1
+   "extras": [
+    "mixed_sub"
+   ],
+   "problems": 3
   },
   {
    "id": "to_decimal_by_dec_notation",
@@ -1600,7 +1529,7 @@
     "mixed_notation",
     "to_mixed"
    ],
-   "problems": 7
+   "problems": 9
   },
   {
    "id": "mixed_order",
@@ -1653,6 +1582,20 @@
    "problems": 2
   },
   {
+   "id": "digits_number_rounding",
+   "prereqs": [
+    "from_unit_counts"
+   ],
+   "takes": "digits each to be used once, a place-value unit, a target, and whether the greatest, least or any such number is wanted",
+   "produces": "a number built from the digits that rounds to the target at that unit",
+   "own_steps": [],
+   "extras": [
+    "round_preimage_extreme",
+    "whole_compare"
+   ],
+   "problems": 4
+  },
+  {
    "id": "expanded",
    "prereqs": [
     "from_unit_counts"
@@ -1673,6 +1616,21 @@
    "own_steps": [],
    "extras": [],
    "problems": 1
+  },
+  {
+   "id": "from_unit_counts_regroup",
+   "prereqs": [
+    "compose_units",
+    "from_unit_counts"
+   ],
+   "takes": "counts of place-value units, at least one count ten or more",
+   "produces": "the number they make, written with digits",
+   "own_steps": [],
+   "extras": [
+    "sum",
+    "unit_add_sub"
+   ],
+   "problems": 6
   },
   {
    "id": "times_ten",
@@ -1711,21 +1669,6 @@
    "problems": 1
   },
   {
-   "id": "equiv_with_denominator_by_div_ten",
-   "prereqs": [
-    "div_ten",
-    "equiv_scale"
-   ],
-   "takes": "a fraction and a target denominator",
-   "produces": "the equal fraction with that denominator, or that none exists, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "mixed_notation"
-   ],
-   "problems": 6
-  },
-  {
    "id": "divides_test_by_factor_regroup",
    "prereqs": [
     "factor_regroup"
@@ -1760,10 +1703,26 @@
    "extras": [
     "convert",
     "div_ten",
+    "expanded",
     "mixed_to_fraction",
     "unit_ratio"
    ],
-   "problems": 17
+   "problems": 18
+  },
+  {
+   "id": "equiv_with_denominator_by_div_ten",
+   "prereqs": [
+    "div_ten",
+    "equiv_reduce",
+    "equiv_scale"
+   ],
+   "takes": "a fraction and a target denominator",
+   "produces": "the equal fraction with that denominator, or that none exists, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
+   "own_steps": [],
+   "extras": [
+    "mixed_notation"
+   ],
+   "problems": 7
   },
   {
    "id": "frac_add_like_by_frac_decompose",
@@ -1946,9 +1905,19 @@
    "problems": 6
   },
   {
+   "id": "choose:square_side_from_perimeter|p:s,to:s",
+   "prereqs": [
+    "square_side_from_perimeter_by_divide"
+   ],
+   "takes": "a problem of form square_side_from_perimeter|p:s,to:s that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "extras": [],
+   "problems": 0
+  },
+  {
    "id": "choose:frac_estimate_difference|x:frac,y:frac",
    "prereqs": [
-    "frac_estimate_difference",
     "frac_estimate_difference_by_mixed_sub"
    ],
    "takes": "a problem of form frac_estimate_difference|x:frac,y:frac that more than one of the methods before this skill solves",
@@ -2042,18 +2011,6 @@
    "problems": 2
   },
   {
-   "id": "square_side_from_perimeter_by_divide",
-   "prereqs": [
-    "convert",
-    "divide_bracket"
-   ],
-   "takes": "the perimeter of a square",
-   "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "own_steps": [],
-   "extras": [],
-   "problems": 1
-  },
-  {
    "id": "dec_equal_test",
    "prereqs": [
     "decimal_to_fraction",
@@ -2112,19 +2069,6 @@
    "problems": 2
   },
   {
-   "id": "divide_by_parts",
-   "prereqs": [
-    "counts_units_in",
-    "div_fact_remainder",
-    "expanded"
-   ],
-   "takes": "a whole number a and a one-digit divisor b",
-   "produces": "the quotient and remainder, by splitting a into parts that are easy multiples of b, dividing each part and adding the quotients",
-   "own_steps": [],
-   "extras": [],
-   "problems": 13
-  },
-  {
    "id": "unit_add_sub",
    "prereqs": [
     "expanded"
@@ -2159,6 +2103,22 @@
    "own_steps": [],
    "extras": [],
    "problems": 1
+  },
+  {
+   "id": "div_fact_remainder",
+   "prereqs": [
+    "times_ten"
+   ],
+   "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b",
+   "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
+   "own_steps": [],
+   "extras": [
+    "counts_units_in",
+    "difference_add_up",
+    "from_unit_counts",
+    "unit_times_digit"
+   ],
+   "problems": 53
   },
   {
    "id": "divides_test",
@@ -2196,20 +2156,6 @@
    "problems": 9
   },
   {
-   "id": "divide",
-   "prereqs": [
-    "counts_units_in",
-    "div_fact_remainder",
-    "times_ten",
-    "unit_times_digit"
-   ],
-   "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit",
-   "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "own_steps": [],
-   "extras": [],
-   "problems": 103
-  },
-  {
    "id": "divide_nearby_multiple",
    "prereqs": [
     "times_ten",
@@ -2224,6 +2170,7 @@
   {
    "id": "divide_partial_quotients",
    "prereqs": [
+    "difference_add_up",
     "times_ten",
     "unit_times_digit"
    ],
@@ -2231,11 +2178,11 @@
    "produces": "the quotient and remainder, by taking away multiples of b (b times multiples of ten, then smaller) until less than b is left, and adding the multiples used",
    "own_steps": [],
    "extras": [
-    "difference_add_up",
+    "from_expanded",
     "product",
     "sum"
    ],
-   "problems": 5
+   "problems": 7
   },
   {
    "id": "times_as_many_find_k",
@@ -2576,18 +2523,6 @@
    "problems": 10
   },
   {
-   "id": "choose:square_side_from_perimeter|p:s,to:s",
-   "prereqs": [
-    "square_side_from_perimeter",
-    "square_side_from_perimeter_by_divide"
-   ],
-   "takes": "a problem of form square_side_from_perimeter|p:s,to:s that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "problems": 0
-  },
-  {
    "id": "choose:digit_value_ratio|a:w,b:w,g:w",
    "prereqs": [
     "digit_value_ratio",
@@ -2683,18 +2618,53 @@
    "problems": 34
   },
   {
-   "id": "choose:quotient|a:w,b:w",
+   "id": "divide",
    "prereqs": [
-    "divide_bracket",
-    "divide_by_parts",
-    "divide_nearby_multiple",
-    "divide_partial_quotients"
+    "counts_units_in",
+    "div_fact_remainder",
+    "unit_times_digit"
    ],
-   "takes": "a problem of form quotient|a:w,b:w that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
+   "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit",
+   "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
    "own_steps": [],
    "extras": [],
-   "problems": 0
+   "problems": 103
+  },
+  {
+   "id": "divide_by_parts",
+   "prereqs": [
+    "counts_units_in",
+    "div_fact_remainder",
+    "expanded"
+   ],
+   "takes": "a whole number a and a one-digit divisor b",
+   "produces": "the quotient and remainder, by splitting a into parts that are easy multiples of b, dividing each part and adding the quotients",
+   "own_steps": [],
+   "extras": [],
+   "problems": 13
+  },
+  {
+   "id": "repeat_nth",
+   "prereqs": [
+    "div_fact_remainder"
+   ],
+   "takes": "a repeating pattern and a position",
+   "produces": "the item at that position",
+   "own_steps": [],
+   "extras": [],
+   "problems": 1
+  },
+  {
+   "id": "share_equally",
+   "prereqs": [
+    "div_fact_remainder",
+    "divide_bracket"
+   ],
+   "takes": "a total and a number of equal groups",
+   "produces": "the size of each group and what is left over",
+   "own_steps": [],
+   "extras": [],
+   "problems": 14
   },
   {
    "id": "equiv_reduce_by_common_factor_among",
@@ -3027,6 +2997,21 @@
    "problems": 2
   },
   {
+   "id": "area_model_divide",
+   "prereqs": [
+    "div_fact_remainder",
+    "sum"
+   ],
+   "takes": "a rectangle of known width whose area is cut into parts of known areas, perhaps with a remainder",
+   "produces": "the length of each part along the other side, and that whole side",
+   "own_steps": [],
+   "extras": [
+    "divide_bracket",
+    "unit_add_sub"
+   ],
+   "problems": 8
+  },
+  {
    "id": "convert_compound",
    "prereqs": [
     "convert",
@@ -3152,7 +3137,7 @@
     "difference_add_up",
     "unit_add_sub"
    ],
-   "problems": 3
+   "problems": 4
   },
   {
    "id": "pattern_terms",
@@ -3252,7 +3237,7 @@
     "from_unit_counts",
     "round"
    ],
-   "problems": 6
+   "problems": 7
   },
   {
    "id": "unfolded_perimeter",
@@ -3312,6 +3297,34 @@
    "own_steps": [],
    "extras": [],
    "problems": 6
+  },
+  {
+   "id": "choose:quotient|a:w,b:w",
+   "prereqs": [
+    "divide_bracket",
+    "divide_by_parts",
+    "divide_nearby_multiple",
+    "divide_partial_quotients"
+   ],
+   "takes": "a problem of form quotient|a:w,b:w that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "extras": [],
+   "problems": 0
+  },
+  {
+   "id": "square_side_from_perimeter",
+   "prereqs": [
+    "convert",
+    "divide_bracket",
+    "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
+    "sum"
+   ],
+   "takes": "the perimeter of a square",
+   "produces": "the length of a side",
+   "own_steps": [],
+   "extras": [],
+   "problems": 2
   },
   {
    "id": "choose:frac_as_sums|d:w,m:w,x:frac",
@@ -3433,13 +3446,14 @@
    "own_steps": [],
    "extras": [
     "benchmark_nearest",
+    "equiv_scale",
     "frac_sub_like",
     "frac_vs_benchmark",
     "mixed_sub",
     "sum",
     "to_mixed"
    ],
-   "problems": 9
+   "problems": 11
   },
   {
    "id": "frac_estimate_sum_by_mixed_add",
@@ -3566,6 +3580,21 @@
    "problems": 1
   },
   {
+   "id": "border_area_by_base:add_sub_within_1000",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
+   "produces": "the area of the border left showing, by a method that also finds a + b (or a − b)",
+   "own_steps": [],
+   "extras": [
+    "convert_compound",
+    "mixed_add",
+    "times_ten"
+   ],
+   "problems": 2
+  },
+  {
    "id": "border_area_by_difference",
    "prereqs": [
     "difference_add_up",
@@ -3656,7 +3685,7 @@
     "times_as_many",
     "times_ten"
    ],
-   "problems": 24
+   "problems": 28
   },
   {
    "id": "convert_compound_by_product",
@@ -3717,20 +3746,11 @@
    "own_steps": [],
    "extras": [
     "convert_compound",
-    "convert_to_mixed"
+    "convert_to_mixed",
+    "div_fact_remainder",
+    "unit_times_digit"
    ],
-   "problems": 5
-  },
-  {
-   "id": "part_plus_times",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "an amount and a whole number; a second amount is that many times the first",
-   "produces": "the two amounts together",
-   "own_steps": [],
-   "extras": [],
-   "problems": 3
+   "problems": 6
   },
   {
    "id": "part_plus_times_by_mixed_add_product_whole_times_frac",
@@ -3754,7 +3774,7 @@
    "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "own_steps": [],
    "extras": [],
-   "problems": 2
+   "problems": 3
   },
   {
    "id": "per_each_total",
@@ -3824,7 +3844,7 @@
     "times_ten",
     "unit_times_digit"
    ],
-   "problems": 21
+   "problems": 22
   },
   {
    "id": "rect_areas_sum",
@@ -4087,17 +4107,6 @@
    "problems": 0
   },
   {
-   "id": "choose:border_area|cuts:[[s]],l:s,w:s,width:s",
-   "prereqs": [
-    "border_area_by_difference"
-   ],
-   "takes": "a problem of form border_area|cuts:[[s]],l:s,w:s,width:s that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "problems": 0
-  },
-  {
    "id": "money_missing_part",
    "prereqs": [
     "coins_value_cents",
@@ -4220,7 +4229,6 @@
     "difference_add_up",
     "divide_bracket",
     "mixed_notation",
-    "times_ten",
     "to_mixed",
     "unit_times_digit",
     "whole_times_frac"
@@ -4243,8 +4251,8 @@
  "notes": [
   "142 one-problem skills not taught in their own right, left out",
   "73 methods made of other skills always in the same order, practice of them",
-  "26 methods made of other skills whose next skill differs between problems, skills of their own",
-  "51 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
+  "25 methods made of other skills whose next skill differs between problems, skills of their own",
+  "23 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
  ],
  "subject": "grade4"
 }

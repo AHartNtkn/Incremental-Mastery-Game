@@ -255,16 +255,17 @@
   },
   "area_model_divide": {
    "contains": [
-    "div_fact_remainder"
+    "div_fact_remainder",
+    "sum"
    ],
    "extras": [
     "divide_bracket",
-    "sum",
     "unit_add_sub"
    ],
    "own_steps": [],
    "produces": "the length of each part along the other side, and that whole side",
    "sampled": [
+    "477fffde101f4e612433b60abdc2ad583d31436a7edc1fb68f2017a43c29137d",
     "66933c1b6def867d9d5ec7ff66e3a382398c9d16aa5cf231db4025f3131fd268",
     "893f4de3edcb4a0163a86c27dec5463f8513b3568251da780719df9b56fe41cb",
     "b0fd989e8dc28458df22a572ca4c057430959be08e37b0eb43d5f8b4f64d6f86",
@@ -367,7 +368,6 @@
     "difference_add_up",
     "divide_bracket",
     "mixed_notation",
-    "times_ten",
     "to_mixed",
     "unit_times_digit",
     "whole_times_frac"
@@ -375,9 +375,26 @@
    "own_steps": [],
    "produces": "the area of the border left showing",
    "sampled": [
-    "6a886232c8487191e54d16b9f3f6656127f201aefb87f2a06bf509d64ae0c4df",
+    "7e8a487285c6dc8469a433b715491ab7051037d9c08ab4ef661f294c2507d54d",
     "a0809432cbc67f50f2f06552f8bc80300db691741c9a33a9a18039c9dc523ed6",
     "fcc422f095d8e59f00ccf1c1804bca720162ce3ca7806ac0e1c947706311f52d"
+   ],
+   "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border"
+  },
+  "border_area_by_base:add_sub_within_1000": {
+   "contains": [
+    "product"
+   ],
+   "extras": [
+    "convert_compound",
+    "mixed_add",
+    "times_ten"
+   ],
+   "own_steps": [],
+   "produces": "the area of the border left showing, by a method that also finds a + b (or a − b)",
+   "sampled": [
+    "1ea903b21bb04b0e6da57921f5acbab8a973f88ecf4f1727e173fed258541611",
+    "6a886232c8487191e54d16b9f3f6656127f201aefb87f2a06bf509d64ae0c4df"
    ],
    "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border"
   },
@@ -400,16 +417,6 @@
     "c74b7d96a2ddceaeb251d230cac3e367ee5c35e159c35da9ef564504b6dc0827"
    ],
    "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border"
-  },
-  "choose:border_area|cuts:[[s]],l:s,w:s,width:s": {
-   "contains": [
-    "border_area_by_difference"
-   ],
-   "extras": [],
-   "own_steps": [],
-   "produces": "which of those methods to use on it",
-   "sampled": [],
-   "takes": "a problem of form border_area|cuts:[[s]],l:s,w:s,width:s that more than one of the methods before this skill solves"
   },
   "choose:convert_compound|q:s,to:s": {
    "contains": [
@@ -585,7 +592,6 @@
   },
   "choose:frac_estimate_difference|x:frac,y:frac": {
    "contains": [
-    "frac_estimate_difference",
     "frac_estimate_difference_by_mixed_sub"
    ],
    "extras": [],
@@ -722,7 +728,6 @@
   },
   "choose:square_side_from_perimeter|p:s,to:s": {
    "contains": [
-    "square_side_from_perimeter",
     "square_side_from_perimeter_by_divide"
    ],
    "extras": [],
@@ -988,7 +993,6 @@
    "extras": [
     "equiv_with_denominator",
     "product",
-    "sum",
     "times_ten",
     "unit_times_digit"
    ],
@@ -1030,7 +1034,6 @@
     "8806f562fda9ba599422531d63b1582115dec71f23ba5a1c0d602c8f2074bce0",
     "891a790ad3a413a0c5b5033e2151d49f31c9a3a2959fc16a9e017c88ead060ab",
     "8cef4a7adf0bf68e811a0c4679d116c8ad271b38e3aa20bfc6fdc4e54ae221a1",
-    "909d79f8322bb38df4d4f254c4b32661c1e64da979952cfa38c19d004bb59385",
     "99ffa23a0322892cb1295fa827fe97b8b92e7d37be2856d52b1d6645115b6a2f",
     "9f6b31bdf9a950c11bd7b9dc4d4519a0a473b5c4255d0d5483395ccd17d43125",
     "a53557092cb2fdf13d8077c474a06752ff7c80f2b70a90654db238e8bad72da9",
@@ -1047,7 +1050,6 @@
     "d4e6db422c2d8d328904a5c66ef07d69bdcf618145175172325e18cee2f863f7",
     "dcad6ba6faa5583163929cb5527ea8d592249e08d79ca209aae9731c85139ca4",
     "df19062c71be3135b05fe90956c38c556742fe3045b6ec388014a0c96bb270a1",
-    "e366dd4b01bd564b0722a0e68c3196844fcfa6b2bda94a09ca3d413e1fe1bacb",
     "e82f7288d9847b283843de376b14f023cc55b2e4fe7a57a4200585f6f5a29e02",
     "f0fe1f055cc355e00c3d253e0c7f997e04f46b8d3f2eeeb30a1f74ed10255e03",
     "f1f9d85819969cefda2fb2c3e2f62152382e302af120198bda79854f0ad4199d",
@@ -1084,9 +1086,11 @@
     "5f5e20b6f0ad474036a22bab78160bd35597c863ab853090ad87f4d7dc569bf0",
     "73294cc197064a6ccebc8045d623798adf22a4a6824f783af769338dd1aaa32a",
     "82dc3c3d0bc696c8bad46efa28a2246f18ab1df46cc7347afeb28236b5feecdb",
+    "909d79f8322bb38df4d4f254c4b32661c1e64da979952cfa38c19d004bb59385",
     "9c742f73fd4b7d11a95fb6ebe1dd692c0b333d97ed02bb999fd3d71f509983d3",
     "9f6b31bdf9a950c11bd7b9dc4d4519a0a473b5c4255d0d5483395ccd17d43125",
     "a2277e4d8873665da4f511b469949b9ccc6a37bbfb3fd47854c89f105f88c77e",
+    "ab913f27a7835b0b22daa2ff49671dd073fe41d60ab5bd2817ac24f12c750b8e",
     "b03a5aa2d353656e7b34b9b816d8102c12eb54b40c3bf91383f5e948b0978837",
     "b37516a94ef1dbb686aa6de4b43f07a157ffd698ac5e1b46907a2f96d8e04e87",
     "bf6172d235698cdac52e8b78a2d9fd56db9cee66aa42ce4d3acbf38b48c73887",
@@ -1094,7 +1098,9 @@
     "ccdd7c80181fe842851d2aa37e01d2c3ce81a6c693c601913ad8c8dba8a18195",
     "d2c7e6845352f79d111dd45ad7cf3723529d3c26feafdbf82fea203686f11f6a",
     "da2b55209c36f2c42913f27962ee7a12e3254a33ac4caff018fda8e127521266",
+    "dbee540501edf27c3474c69c39c18984d1794bc04d15e3bbc411d3decabe74b8",
     "e19f9bab33fe963718f77d4c6bd1af9b870072c146dab3ceb01d83af6af5f5d1",
+    "e366dd4b01bd564b0722a0e68c3196844fcfa6b2bda94a09ca3d413e1fe1bacb",
     "e869cb634194a154c7275785f75f0e3b2ff0057a208f4195cc113bc3c414e2d7"
    ],
    "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind"
@@ -1290,14 +1296,12 @@
    ],
    "extras": [
     "equiv_reduce",
-    "equiv_with_denominator",
-    "greatest_least"
+    "equiv_with_denominator"
    ],
    "own_steps": [],
    "produces": "the largest minus the smallest",
    "sampled": [
-    "2a5c5b1336c456fc794d6776edcd9736b9632c667bb9ecab3f7ce2da2f9c8ff8",
-    "fbdc48a06245b733d580ebde455c55c1a2da91912606d63acf89852399fafc23",
+    "248c5b6d7b9db7aa81e4691091a4906fd0a837405833f8c6bce56f67f92fe05e",
     "fc21656000a0cc161f6def558342c9e0f34faeecc0db24c9af2bd6c50840fd63"
    ],
    "takes": "a set of measurements"
@@ -1306,11 +1310,15 @@
    "contains": [
     "greatest_least"
    ],
-   "extras": [],
+   "extras": [
+    "mixed_sub"
+   ],
    "own_steps": [],
    "produces": "the largest minus the smallest, by a method that also finds that number",
    "sampled": [
-    "b067d7c8363e03e0127ac287bd268deedf8ff32a670a97c4dcab1d7a6adaf5fb"
+    "2a5c5b1336c456fc794d6776edcd9736b9632c667bb9ecab3f7ce2da2f9c8ff8",
+    "b067d7c8363e03e0127ac287bd268deedf8ff32a670a97c4dcab1d7a6adaf5fb",
+    "fbdc48a06245b733d580ebde455c55c1a2da91912606d63acf89852399fafc23"
    ],
    "takes": "a set of measurements"
   },
@@ -1653,9 +1661,10 @@
    "takes": "two whole numbers that share a digit, appearing once in each"
   },
   "digits_number_rounding": {
-   "contains": [],
+   "contains": [
+    "from_unit_counts"
+   ],
    "extras": [
-    "from_unit_counts",
     "round_preimage_extreme",
     "whole_compare"
    ],
@@ -1664,6 +1673,7 @@
    "sampled": [
     "303b344319649284795a3bf2af377cd1bb3b33cb07292b48afe07fe3686e3ba3",
     "4e70b1c575d1d0e0cb2398693a76b6fff68a190736fa0163dbfe1fdd34aab114",
+    "5facdfcb49150d4151e50d0406d7a521c750fcde7ca0a3524a5214c58be8ff39",
     "69bd23b59d1076896cabc5074a582b70c2d2fbeed2697207708ea176eabd9eaf"
    ],
    "takes": "digits each to be used once, a place-value unit, a target, and whether the greatest, least or any such number is wanted"
@@ -1681,11 +1691,13 @@
    "takes": "a whole number times a mixed number"
   },
   "div_fact_remainder": {
-   "contains": [],
+   "contains": [
+    "times_ten"
+   ],
    "extras": [
     "counts_units_in",
+    "difference_add_up",
     "from_unit_counts",
-    "times_ten",
     "unit_times_digit"
    ],
    "own_steps": [],
@@ -1716,6 +1728,7 @@
     "8f58221edee976965f4c2f0477bacbf8a87660e718f15f3c0e4023b82be7781c",
     "923eb85c48ee478f139fac43f5df07dc0d76298280076908e274bf8048ce9a48",
     "92784c0bcd56c0e155271925d22b3e628e8e0dc22d092a88c0bcdd93acb7b115",
+    "a4b1f55329743f49b2ab4afa34bca2d940d9084ea6bc6420b54c5b4d9734a032",
     "a91abb6b48aca1827cf0f97c383e013a6b0d23575f700a5ba95b4e2f4b7003c6",
     "afb1b57e0a72314be6a07d56c6703dbd0a24bd1eec1101fca5c4dcd5454bf30c",
     "b49d85d4f9e97c66250dd1ecdffaee8933b8515232f45e256d983953fd978184",
@@ -1750,8 +1763,10 @@
    "contains": [],
    "extras": [
     "counts_units_in",
+    "expanded",
     "from_unit_counts",
-    "from_unit_counts_regroup"
+    "from_unit_counts_regroup",
+    "times_ten"
    ],
    "own_steps": [],
    "produces": "the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
@@ -1760,6 +1775,7 @@
     "2cba4e2228216237fe69b3bfb3d89a5958ed3d7a2395d9f958a63a71f0476f69",
     "42106d3fe61b4647aeb4ae61815a08485bc884c5b315aab67d0d819d8032e746",
     "51f802a4f3e648be9b8f27016ab51b2ba341d70c1827967ae0f8af6dcea09b34",
+    "6e1d5d9e4af7d8b5d808fc84f27eda67987283cf2ddcf132b0e59cd0d8fd5fb4",
     "90f989d0c065ddf71290a48c88b233e42eb76ec676aca2376002b766d44b7a37",
     "b8934471a48f6a34fc3b27b6645f480163083866efd3f5ef277235eabd3afcd0",
     "c260a5577704a172f55bf4ae5fe0159c9e710824fafddfd74607a7a34e328b8e"
@@ -1770,7 +1786,6 @@
    "contains": [
     "counts_units_in",
     "div_fact_remainder",
-    "times_ten",
     "unit_times_digit"
    ],
    "extras": [],
@@ -1939,11 +1954,12 @@
   },
   "divide_partial_quotients": {
    "contains": [
+    "difference_add_up",
     "times_ten",
     "unit_times_digit"
    ],
    "extras": [
-    "difference_add_up",
+    "from_expanded",
     "product",
     "sum"
    ],
@@ -1953,6 +1969,8 @@
     "44d05c87db138314db86da82e1a02a30a93f6e53b5ad28877b8f65aa2f7ae15a",
     "4feaef6dd1581121e970323188d8ca70f0a1f0a007076c5932f5b9df208ef448",
     "713501210bfc8fba565acc1cf10586c8364e1a99318cdc182717c7e5a7ed395e",
+    "9e5df22ca01a63dce4c1b7b6d4ec8aaee1b8207ae87ef88e4bed6def37cb8b0d",
+    "a7de2c115c460232580b3d93c7edfa9c3e833930563a02582c68b864fb20650f",
     "c2222b135680de544fa0127d770ee27da62638b3cb6cce6b069f3519d1283741",
     "ca43f075bc6b36418c72d39fc0377be24e76523a380737c96592fb7802903f41"
    ],
@@ -2266,6 +2284,7 @@
    "extras": [
     "convert",
     "div_ten",
+    "expanded",
     "mixed_to_fraction",
     "unit_ratio"
    ],
@@ -2277,6 +2296,7 @@
     "52683436c0af8ee29e2e7624a9cc51b332804e2e5f7226cb0d4ddd78efde5f82",
     "5cd7927f43e38bafa30d1c5f19abdf4be621daaad8287cb955d327242c138876",
     "63e2704f1aa9f78cfe7402cd52ee06c0aba27669c15a71778bde01c9c9b4cb72",
+    "6c3f421bf6ba7e40a7f4a29f2efca0c8076170d5f51475744c4667b83cf0e230",
     "731d473078e2e562f507fb88d180def23e5b6f54b7a85c3d9a790e483e36b1e9",
     "74962afd89bd68768798735fddb716fb0e902f7a3c694a3c7808bdbd9fb90b9d",
     "88ff4a63a2e65e26dd7a9a836b748f8663c37e15174493b673fd85ac18d21993",
@@ -2295,10 +2315,10 @@
   "equiv_with_denominator_by_div_ten": {
    "contains": [
     "div_ten",
+    "equiv_reduce",
     "equiv_scale"
    ],
    "extras": [
-    "equiv_reduce",
     "mixed_notation"
    ],
    "own_steps": [],
@@ -2307,6 +2327,7 @@
     "12a2828f3b05e93fc473102b2249ca53010a6d162f3760ccb7b8926c55972b81",
     "1a0616e9c11521cecf70ac5494a60588d7b08fea1724dbfcffe13bda5b7706db",
     "6a56a1a96c21fcc503efe26e171cf65d17fe5c7ae52898230b6afe0db16ecea7",
+    "8ad868b4404dccfb4844cf332e74b7e6e25fc24ce7d519ca6f31108366ba46bf",
     "8ed6a1902801a3ce628f43e4ee0c0a246b2c7e37f4713495b938399354bf9aa9",
     "b3626bd4b84cc5de26e91777e7fa5c15eb5286ad05ac5f2eb5fa8e1a80661198",
     "c68c01e5c3e2b3dd087b99ddc94631e94af9eec8136636fa04ee77759beb831b"
@@ -2383,6 +2404,7 @@
     "2fb6ead28b456c58a174ef163543465fa3234d668a013bb4f1178f4a5374e05d",
     "3a8cabc86602bb82aa93a91810a2f6b92f8313a848b4dfc9a921db4794d587eb",
     "7b9654e9f372ca2c570a52973ffe4302ae21868dc8874fefb347ec8fd9b8fac3",
+    "8b5a3bfad9fe51d57b5d187bf75b1db1e3983d4bdac6805f0f26f5d9a422f94a",
     "8d121572d51ae9c093260dff0b465e0c81745de108ee1bb9ee319fa52244189c",
     "9b4f1e14910b9da18dbd6fbdca1739cdb5a670c5d422670e81911e7537041cc8",
     "9df83df69af4b92cbb1fccf36cba3ac87c7ab248ca53ece63062e5a5e2a4dd3e",
@@ -2768,7 +2790,6 @@
     "equiv_scale",
     "equiv_with_denominator",
     "frac_compare_same_part",
-    "frac_vs_benchmark",
     "mixed_notation",
     "whole_as_fraction"
    ],
@@ -2781,7 +2802,6 @@
     "1e605751e10b9043d71b922943f72b00ab83735e40e350b0b7e2dab7b7a1f4c2",
     "40bf49c65625a17607862009995e8c99820c70d9b13e494daeeff1e9a27c0be0",
     "570726277295fdb462af0591eb51afe7bb303b30a4f7957bf55a5fb3a678f4f9",
-    "5e3e4daab2058b0eed0d6dda586e3298bbdc1d55f16f7f0e62209c5d8d98b061",
     "8038c4fb4de3182b5d403bda9ed58033769ee885c9ee50931c7a7b10c05ca6c2",
     "8078fe7684629b8ac79c3e4d1da3ba0ba87a8f99b79967640d4d9f36177a5849",
     "81e376ffbfab4e439459680f70c1ec04fd19b9a5c590f356fa20ba8c4d7217d8",
@@ -2789,7 +2809,6 @@
     "b927ee597d36df7790fd6bfd52083274bab71bfd6162c7a14106fa0401c3119c",
     "c27c3896a7aef86f73f952324c984a2f8716dfb9b5d1b75f48d9bdd19c1536aa",
     "c6e7daf787dc25ec327ace172e66e774dbba529139d2d18afa3aeab4c113361e",
-    "e26ef80b9840525a7aeb273026f9cea76887565e0f86f5926f5554272d1a5ba1",
     "e2961c9a8c3bc16826e6411875b983a2084164e0efe9a3efa6e8ff424f4ef830",
     "e96f18a82609a2ff8720ba28297d480e0fe5054edb48d53da76641a78840fe31",
     "f577fe26faafa1b56480c0fdec200ad3e3104a4e98b516142a996f560a01ed4e",
@@ -2828,9 +2847,11 @@
     "1eb9d01f9374a840693ce0943d757ffb22b8345b6ed96f2a957119b60880b4cf",
     "25ce982f404c235a5997d895a774b7af793436b36fc4353b942b55f576955374",
     "28f0605da4cc8d174ad22047ea4e998780688fb084399f51e67c0d92728183e3",
+    "2b52c8e2d0ff73572ba5e65b453d7efe1beb44450e4c67977c18e28a4287f3b6",
     "4a04b28e6cc9c0393432ed0ebcd9953c7a1d3ae0b6b248af7dbfd4cf8d9a710a",
     "4d321d6f13802a3247a2c2dac5ee976541f08acce472a36e3cb40078a7354318",
     "574ed610d4aa35bfb23c943ce371142c6ba82de063206ec707cd3c139d23f43b",
+    "5e3e4daab2058b0eed0d6dda586e3298bbdc1d55f16f7f0e62209c5d8d98b061",
     "620a3e9efed168356e39f226b83efba61460003c11e44a7f7f5215ecd99d1970",
     "675a17ade46852243a991fffb72b4f6750f002a783b39d97d1b711521b04f268",
     "74892c6e026037596278a1d6024ea4f767b6876e56adc5ef1f58f56729929182",
@@ -2844,6 +2865,7 @@
     "cde740c81972a9ba8fd164c24c1a5017ec5af086f61bdfe5dbfee1b4547bcc85",
     "d17c8a5cd53deef0175a28e60753a51b7ff8792ebfffb769c4d0bc0af650e9ec",
     "d64c354dd4c3a86c061fe48c782f1b7dc15e7402290fe9ed4d7d46ff9802f3dd",
+    "e26ef80b9840525a7aeb273026f9cea76887565e0f86f5926f5554272d1a5ba1",
     "e6641c039fb8abb2f4790544d8c3a72de97b09500972b3022f9e18cf6b7b7f4f",
     "eb0af32aef9ce27b9f090cc9ff6af35622aa7a3f3ee49adde44a0761b38dd628",
     "ee1ebbc8078ac5f11ed28bb326778371d2570bc2d36622aaebbc1b3ca1b8328b",
@@ -3057,12 +3079,13 @@
    "takes": "a fraction or mixed number"
   },
   "frac_estimate_difference": {
-   "contains": [],
+   "contains": [
+    "frac_compare_benchmark",
+    "mixed_sub"
+   ],
    "extras": [
     "benchmark_nearest",
-    "frac_compare_benchmark",
     "frac_sub_like",
-    "mixed_sub",
     "to_mixed"
    ],
    "own_steps": [],
@@ -3073,7 +3096,9 @@
     "5e5fb3b1fa77a36b0deb1c2f1f09efba46f4bad1a83f45a6d4d0731282fdd9b9",
     "631b51b5b563c32d8a56f2423555cf4ee5a83f96637574ea1a9977fa5fa823ff",
     "74722a8949b274756fcb883339a264fe524169094403f569e57e0774ec26e421",
+    "95b5614c7b0a2ced9df17bd80c0bf724e68073d65ac34d3d3e89edb874ca6933",
     "d992f067a726bf2b5c1e251f7a77271d65a8de7dd882534ef91440911ff1c392",
+    "eaad1663c0887167b0494c8df50eb5f3bf46d5eca996a779accd626485ae8274",
     "ec2bf363e730f955210e7c6f6adacf1ec4ae914cd242a70dcb679aa3625865a1"
    ],
    "takes": "two fractions or mixed numbers, the first not less than the second"
@@ -3102,6 +3127,7 @@
    ],
    "extras": [
     "benchmark_nearest",
+    "equiv_scale",
     "frac_sub_like",
     "frac_vs_benchmark",
     "mixed_sub",
@@ -3113,12 +3139,14 @@
    "sampled": [
     "0a7d4b915b8086f50c084ac8307d57a78d0d68b510cf9ceb5fde6f077da37548",
     "180ad456957bd4ddabd3d78e4ea69f6bc5c7e679080a838f9dc334e4ea2d8290",
+    "1db7be4be6331ea68cb76c4a3957104cd95e8f77527ef30ce805fcd965b0800a",
     "21024b05b90ff5b7ad9f73873ec8d50986fc99659cebd9e395aff5f5f9350c8f",
     "2e24b16624bbe73e25e223cc05a15074781867da10f90dca8bcda9f658d3fbba",
     "602c4b0c256e60ac789af41e1546e06fd4af3b9857b4ff1273f0a0e2b416fe6a",
     "6e680bd99d8ddebdb2c0ec88c02d967bbb202f06a848f89938e97d784a198185",
     "78fb946926cc3b1e9c33b43db6248d5928e77188c7c97400316669385230007b",
     "930882754b8e88af879dbd7f43c81c80470290c287142a9b0ceec362ca7b400e",
+    "d42c00c330c8860ac2e24f2b21856219e72148ef44b2604c8be66352b997a044",
     "feb50b1997a1ae5d4ac70b73a5f3a0474c40b7649fbe7bd994867d669ab54827"
    ],
    "takes": "two fractions or mixed numbers"
@@ -3325,10 +3353,11 @@
    "takes": "an amount written as counts of place-value units"
   },
   "from_unit_counts_regroup": {
-   "contains": [],
-   "extras": [
+   "contains": [
     "compose_units",
-    "from_unit_counts",
+    "from_unit_counts"
+   ],
+   "extras": [
     "sum",
     "unit_add_sub"
    ],
@@ -3339,7 +3368,8 @@
     "285296b7984c0bc7db95aab7589a0a9b1c3dfd5872d5e3af71f88e6d03e98b28",
     "6b77bd29ca2339e0bd714b02703a487c2569e5c87104598654aa7b9d02d0bfff",
     "8475f6f64528d4e72d77e5a700b5e3477ab9a2ee87710fe837ed0352c1c926e6",
-    "8cc494e5b372c2fc0812de9545b4a15cbced55ff00264253e32d3d74b0fa7380"
+    "8cc494e5b372c2fc0812de9545b4a15cbced55ff00264253e32d3d74b0fa7380",
+    "e0e3148e4db33d793607b8571b48ed3e3a5c0c60a1177d0dcf141629289d1a6a"
    ],
    "takes": "counts of place-value units, at least one count ten or more"
   },
@@ -3390,12 +3420,15 @@
    ],
    "extras": [
     "convert_compound",
-    "convert_to_mixed"
+    "convert_to_mixed",
+    "div_fact_remainder",
+    "unit_times_digit"
    ],
    "own_steps": [],
    "produces": "the total of that many groups",
    "sampled": [
     "36666693236864a24c2cd9aac923e1cb5c311b4339b796a2b04901eb40a32862",
+    "375a8d57422f48cc58308d456d1cfd8250e747c09ac2cb9e8925808ee343e41b",
     "48635df86323804e33c6825fde74f4739614d1b51b8832e5b5cdbdde99a7e415",
     "6316f364da1f5088f827d9ca59680adf647f22f41e605421328ffbb52262bfc1",
     "afc02af7734cf88b2565a841369c96e1a2d94e7f20682a8a77d3c83acfb646a3",
@@ -4598,19 +4631,19 @@
    "sampled": [
     "17efd3201575439363daea77139e912db9868d3b7e75c7e4332825ce1c0869c4",
     "40820fc8361d29a65c1c5fd09080c224e74975292460bbf8090bd0f4e83c2745",
-    "937ff57635e7b371ff7aaa90444daa08edfa66ebf84807dfca86520daab4aea6"
+    "937ff57635e7b371ff7aaa90444daa08edfa66ebf84807dfca86520daab4aea6",
+    "c8fad31001e588096f79545050503e85a392b7f1b672f9a53126d3a716ff1f7d"
    ],
    "takes": "an amount and a difference; a second amount is the first less the difference"
   },
   "part_plus_times": {
-   "contains": [
+   "contains": [],
+   "extras": [
     "product"
    ],
-   "extras": [],
    "own_steps": [],
    "produces": "the two amounts together",
    "sampled": [
-    "36565421142c2356f4325d6052583979f0fdbfd3958863e90f988971ab8d35b2",
     "36576741eaa5d433153822ffbf11b1d34e3a08662e18f55256b06464534ba3b8",
     "c2a6385b530a5cfb79b4014368144fe5b0f4c09c05c51d9ea2792b405365eebf"
    ],
@@ -4640,7 +4673,8 @@
    "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "sampled": [
     "2951f9cb757e9418f82fb53ccea62561b2e6bee3c99bfc66afa9deff0418527e",
-    "32e0bbf4e2f96b53c24d4c51d5bcaee6fca334a48244e25c9a4a98a5d32fa974"
+    "32e0bbf4e2f96b53c24d4c51d5bcaee6fca334a48244e25c9a4a98a5d32fa974",
+    "36565421142c2356f4325d6052583979f0fdbfd3958863e90f988971ab8d35b2"
    ],
    "takes": "an amount and a whole number; a second amount is that many times the first"
   },
@@ -5151,6 +5185,7 @@
     "726cf472f994c7aad5ed71686918721a9dd4231ddfb7ef770f45fa68862c508b",
     "900fda4e7019c461b325574f5239c80c8f79d1d157f0db394ab10ca21bf8c9e3",
     "95d7de363c2a83274014ba68b8891dbc6f4340615c7e13faa131d6c3a8683b18",
+    "a99780b51c4ac2f6c7185aae8897db2ccc3af2c7e4f36cbbaca760fb5faf5416",
     "acf3f7880c8910b62d39323dd68dba81975acd6aeee94686f646ea1b590ff5c5",
     "b133317bcc5504292fd08e872d1221534240860d036fe0ce8ec81a479b45bdd1",
     "c1579ee86772e436d02349491b98eec07010da450d86865474d2c90610a8d602",
@@ -5622,19 +5657,15 @@
   },
   "square_side_from_perimeter": {
    "contains": [
-    "divide_bracket"
-   ],
-   "extras": [
     "convert",
+    "divide_bracket",
     "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
-    "frac_decompose",
-    "sum",
-    "unit_ratio"
+    "sum"
    ],
+   "extras": [],
    "own_steps": [],
    "produces": "the length of a side",
    "sampled": [
-    "164e6e80a4f7a6b7a8ad7205095f0dbb95a366d5b8ee43062061fcb255fde3d7",
     "d8a3ef6a23fb068db6a596642ce8e24935209787ba4dd38c175357cd4e176379",
     "f78d6db04b5c388f0b6c9dbfb34aafc71f68159e878819d5daa379ba52558327"
    ],
@@ -5642,13 +5673,15 @@
   },
   "square_side_from_perimeter_by_divide": {
    "contains": [
-    "convert",
     "divide_bracket"
    ],
-   "extras": [],
+   "extras": [
+    "convert"
+   ],
    "own_steps": [],
    "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
    "sampled": [
+    "164e6e80a4f7a6b7a8ad7205095f0dbb95a366d5b8ee43062061fcb255fde3d7",
     "f78d6db04b5c388f0b6c9dbfb34aafc71f68159e878819d5daa379ba52558327"
    ],
    "takes": "the perimeter of a square"
@@ -6092,7 +6125,6 @@
    "extras": [
     "dec_notation",
     "frac_decompose",
-    "mixed_notation",
     "whole_as_fraction"
    ],
    "own_steps": [],
@@ -6105,7 +6137,7 @@
     "6123e4ac672ffac559c6104869edea4a801b7ddd48dd5b487c09d8cad0ee3633",
     "a0fbee2c02cabcca1dd2372cc7d9b2236f4c38a3c90a4f7aca1c62ac85789673",
     "ade688e6475651e3d2b4380a7145a87d454066b48dbc963eeb7d813a7c7eabea",
-    "c6cdd1af626098612df539638402547647a6f81ea50e6bec533faf5d7bccfea9",
+    "c0f0df1595f207713b480de276226e899026b2d50a6f9ebe472537fb5e5795db",
     "cd0ed752e452975f5b364a13d82e2999aac2034d8d6441fcbd4eb8270e26e604"
    ],
    "takes": "a fraction over 10 or 100, or a mixed number with one"
@@ -6125,7 +6157,9 @@
     "afd9d68914b73afae3da1ba66fd6faf55ede7ab8fb5fd727f244419c1d423866",
     "b0c56dba9c3298f2143e8295c7b337a92baaa4382ca3713985ff5d8659ac40ab",
     "b4a01311b199da98dc99e019704d1cac0d6134cd3a202d42e7dad0ce74c0f40c",
+    "c6cdd1af626098612df539638402547647a6f81ea50e6bec533faf5d7bccfea9",
     "ec41a2d814a4cfbbe8ea9ebdc4893dda688a8d987ebfd759ef0c09113666cb1f",
+    "ecb4ea4172573bcb021cfa4fefde193b67b1e68ec09b5a182d1385a57662df12",
     "efb23a5be7913407ddab548a20d94cb7f6cd869ce03626b1a1e16d64c9ef4d58",
     "fd3466a0a097896e2af87a1e7b0e0922548a9a6c230cb6b3d737c466b4c1d0bf"
    ],
@@ -6193,6 +6227,7 @@
     "29b72bcea9a5b5f375aec7bb60a819403eb24c89fc080a9dd567b22dd5348744",
     "3077202ff0e7220bda3ea161b8365cac8cc05900f6a3f56cf02bd780435e0409",
     "7ff86dad236dc2c76e76a6705c54d14d7e812a56b079271cdbdb739b589c9905",
+    "97873c002f82459cbd703deebfd305253d93499070b1f8fcf749baa65c183628",
     "dcaec9d3fa0707f5c534cb0b15a7bf0b0f4ab06c2f244455b3b104d1f6e35fd7",
     "f184ba40bd2437c1c3a0d256e4584f6b5106c7490ac0be926ffce2ae00046a20"
    ],
@@ -6491,6 +6526,7 @@
     "502ec7dea1af8315dcb400f773d15cbc0e1b4feffc0074f048c3dee0a0f9323c",
     "6a901a2142555184845be46128fefcbeed0f18791a4da520b646f32cf05300d6",
     "6fb29d28beb4ae66ca96a209aa15c96c3ca8232b6aafc0f7b7b355753daf6cb4",
+    "7184efc634d84a5787a1c1808f08732a6af1a7d02a156ea18590c27f23d850f1",
     "7a40dd3be839e3244d0a3d0feca85dfb77dbd901f66cf439e91218a69fdb09e8",
     "7d6d5701064a4e7156625f9a444265d38e33255d7fe4835baa9dc7dc75a0d15d",
     "988e3ad2c30bfa95d973e0acb2aab30a17c1f9204408a7609b25a60f9762eacf",

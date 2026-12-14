@@ -1,9 +1,9 @@
 [
  {
-  "skill": "area_model_divide",
-  "form": "area_model_divide|areas:[w],left:w,lengths:NoneType,side:w",
-  "takes": "a rectangle of known width whose area is cut into parts of known areas, perhaps with a remainder",
-  "produces": "the length of each part along the other side, and that whole side"
+  "skill": "border_area_by_base:add_sub_within_1000",
+  "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
+  "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
+  "produces": "the area of the border left showing, by a method that also finds a + b (or a − b)"
  },
  {
   "skill": "border_area_by_difference",
@@ -18,40 +18,16 @@
   "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small"
  },
  {
-  "skill": "convert_by_sum",
-  "form": "convert|q:mixed,to:s,unit:s",
-  "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind",
-  "produces": "the amount in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next"
- },
- {
-  "skill": "convert_by_sum",
-  "form": "convert|q:w,to:s,unit:s",
-  "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind",
-  "produces": "the amount in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next"
- },
- {
-  "skill": "data_range",
-  "form": "data_range|data:[mixed]",
+  "skill": "data_range_by_greatest_least",
+  "form": "data_range|data:[frac,mixed]",
   "takes": "a set of measurements",
-  "produces": "the largest minus the smallest"
- },
- {
-  "skill": "digits_number_rounding",
-  "form": "digits_number_rounding|digits:[w],t:w,u:w,which:s",
-  "takes": "digits each to be used once, a place-value unit, a target, and whether the greatest, least or any such number is wanted",
-  "produces": "a number built from the digits that rounds to the target at that unit"
+  "produces": "the largest minus the smallest, by a method that also finds that number"
  },
  {
   "skill": "div_fact_remainder",
-  "form": "quotient_remainder|a:w,b:w",
+  "form": "quotient|a:w,b:w",
   "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b",
   "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)"
- },
- {
-  "skill": "div_ten",
-  "form": "unit_div_ten|c:w,u:s",
-  "takes": "a whole number that is a multiple of 10 (or given as counts of place-value units) and 10, 100 or 1,000",
-  "produces": "the quotient, each digit moved to the place 10, 100 or 1,000 times as small"
  },
  {
   "skill": "divide_bracket",
@@ -60,40 +36,16 @@
   "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between"
  },
  {
-  "skill": "divide_partial_quotients",
-  "form": "quotient|a:w,b:w",
-  "takes": "a whole number a and a one-digit divisor b",
-  "produces": "the quotient and remainder, by taking away multiples of b (b times multiples of ten, then smaller) until less than b is left, and adding the multiples used"
- },
- {
   "skill": "equiv_with_denominator_by_div_ten",
   "form": "equiv_with_denominator|d:w,x:frac",
   "takes": "a fraction and a target denominator",
   "produces": "the equal fraction with that denominator, or that none exists, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small"
  },
  {
-  "skill": "equiv_with_denominator_by_div_ten",
-  "form": "equiv_with_denominator|d:w,x:mixed",
-  "takes": "a fraction and a target denominator",
-  "produces": "the equal fraction with that denominator, or that none exists, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small"
- },
- {
-  "skill": "factor_regroup",
-  "form": "factor_regroup|a:w,d:w,n:w,q:w",
-  "takes": "a whole number written as a product, and a factor of one of its factors",
-  "produces": "the number regrouped as a product of three factors, showing more of its factors"
- },
- {
-  "skill": "frac_compare_benchmark_by_frac_vs_benchmark",
+  "skill": "frac_compare_benchmark",
   "form": "frac_compare|x:mixed,y:mixed",
   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
-  "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it"
- },
- {
-  "skill": "frac_estimate_difference",
-  "form": "frac_estimate_difference|x:frac,y:frac",
-  "takes": "two fractions or mixed numbers, the first not less than the second",
-  "produces": "an estimate of their difference, from each rounded to the nearest whole or half"
+  "produces": "which is greater, by comparing each with the benchmark"
  },
  {
   "skill": "frac_estimate_difference_by_mixed_sub",
@@ -114,51 +66,21 @@
   "produces": "an estimate of their sum, from each rounded to the nearest whole or half, by a method that also finds their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole"
  },
  {
-  "skill": "from_unit_counts_regroup",
-  "form": "from_unit_counts|counts:{10:w,1000:w}",
-  "takes": "counts of place-value units, at least one count ten or more",
-  "produces": "the number they make, written with digits"
- },
- {
-  "skill": "groups_rescale",
-  "form": "groups_rescale|m:w,n:w,t:w",
-  "takes": "the total of some number of equal groups, and another number of groups",
-  "produces": "the total of that many groups"
- },
- {
-  "skill": "part_plus_less",
-  "form": "part_plus_less|a:w,d:w",
-  "takes": "an amount and a difference; a second amount is the first less the difference",
+  "skill": "part_plus_times",
+  "form": "part_plus_times|a:w,k:w",
+  "takes": "an amount and a whole number; a second amount is that many times the first",
   "produces": "the two amounts together"
  },
  {
-  "skill": "rect_area_lw",
-  "form": "rect_area_lw|l:w,w:w",
-  "takes": "the length and width of a rectangle, perhaps in different units",
-  "produces": "its area"
+  "skill": "to_decimal",
+  "form": "to_decimal|x:mixed",
+  "takes": "a fraction over 10 or 100, or a mixed number with one",
+  "produces": "the same number as a decimal"
  },
  {
   "skill": "to_decimal_by_dec_notation",
   "form": "to_decimal|x:frac",
   "takes": "a fraction over 10 or 100, or a mixed number with one",
   "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal"
- },
- {
-  "skill": "to_decimal_by_dec_notation",
-  "form": "to_decimal|x:mixed",
-  "takes": "a fraction over 10 or 100, or a mixed number with one",
-  "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal"
- },
- {
-  "skill": "total_with_mores_estimate",
-  "form": "total_with_mores_estimate|a:w,ds:[w],others:[],u:w",
-  "takes": "a base amount, several amounts each that much more than it by a given difference, other amounts, and a place-value unit",
-  "produces": "an estimate of the total, rounding each given number to that unit first"
- },
- {
-  "skill": "whole_times_frac",
-  "form": "whole_times_frac|k:w,x:frac",
-  "takes": "a whole number and a fraction",
-  "produces": "their product as a fraction"
  }
 ]
