@@ -52,7 +52,7 @@
 
 **Naming the skill each step uses.** Step 3 groups steps by the skill each one uses, so everyone labelling steps has to name a step's skill the same way. Step 3 keeps a list of the subject's skills, each with what it takes in and what it produces, and labels every step with one skill from that list:
 
-1. A skill is identified by what it takes in and produces, never by a caption or a description.
+1. A skill is identified by what it takes in and produces, never by a caption or a description. Where several methods take in and produce the same things, each is also identified by the steps it takes. For example, going across town by bus and going by bike start and end at the same places, and are told apart by the steps each takes.
 2. A fact that applies in different situations, each with its own conditions, is one skill per situation, because a learner can know one and not another. "A year is a leap year if it's divisible by 4 but not by 100, or if it's divisible by 400" is two skills.
 3. A step that only decides which step comes next, or what a step works on, is named by what it decides, not by the option picked. It's a step only where at least two options could actually be used at that point and the learner has to pick one.
 4. Reading something already shown on the screen isn't a step.
