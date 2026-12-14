@@ -7,7 +7,8 @@
 // is its result. Nothing here judges a step or a result: the interfaces stage judges own steps by the
 // subject's rules (engine/rules.ts) and the result by the skill's checker. Nothing here blocks a move.
 
-import type { Draggable, DraggableProps, Svgx } from "dragology";
+import { Children, cloneElement, isValidElement, type ReactNode } from "react";
+import { Modifier, modifier, renderStateReadOnly, type DragFrame, type Draggable, type DraggableProps, type Svgx } from "dragology";
 
 /** A value as the subject's rules take it (numbers, strings, lists, figures as plain data). */
 export type Value = unknown;
@@ -90,10 +91,39 @@ export function call<S extends ComponentState>(state: S, def: AnyDef, at: string
 }
 
 /** Draw the contained component held at `calls[at]` inside the caller, by its own drawing. Its drags and
- *  state changes are lifted back into the caller's state (dragology `embed`). */
+ *  state changes are lifted back into the caller's state (dragology `embed`). Every id the contained
+ *  component draws is namespaced as `<at>.<id>` (and `url(#…)` / `#…` references with it), so a caller never
+ *  has to know or avoid the ids of anything it contains, however deep; the contained component still sees
+ *  its own ids, including in `draggedId`. */
 export function drawCall<S extends ComponentState>(props: DraggableProps<S>, def: AnyDef, at: string): Svgx {
   const embed = props.embed as unknown as (d: Draggable<ComponentState>, path: readonly string[]) => Svgx;
-  return embed(def.draggable as Draggable<ComponentState>, ["calls", at]);
+  const pre = `${at}.`;
+  const inner: Draggable<ComponentState> = (p) => {
+    const id = p.draggedId as string | null | undefined;
+    const own = typeof id === "string" && id.startsWith(pre) ? id.slice(pre.length) : null;
+    const drawn = (def.draggable as Draggable<ComponentState>)({ ...p, draggedId: own } as typeof p);
+    return namespaceIds(drawn, pre) as Svgx;
+  };
+  return embed(inner, ["calls", at]);
+}
+
+const REF = /url\(#([^)]+)\)/g;
+function namespaceIds(node: ReactNode, pre: string): ReactNode {
+  if (Array.isArray(node)) return node.map((n) => namespaceIds(n, pre));
+  if (!isValidElement(node)) return node;
+  const props = node.props as Record<string, unknown>;
+  const next: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "children") continue;
+    if (k === "id" && typeof v === "string" && typeof node.type === "string") next.id = pre + v;
+    else if ((k === "href" || k === "xlinkHref") && typeof v === "string" && v.startsWith("#")) next[k] = "#" + pre + v.slice(1);
+    else if (typeof v === "string" && v.includes("url(#")) next[k] = v.replace(REF, (_m, r) => `url(#${pre}${r})`);
+  }
+  const kids = props.children;
+  const children = kids === undefined ? undefined
+    : Children.count(kids) === 1 && !Array.isArray(kids) ? namespaceIds(kids as ReactNode, pre)
+    : Children.map(kids as ReactNode, (c) => namespaceIds(c, pre));
+  return children === undefined ? cloneElement(node, next) : cloneElement(node, next, children);
 }
 
 /** The result of the contained component held at `at`, once it has one. */
@@ -141,3 +171,19 @@ export function draggedPiece(def: AnyDef, from: ComponentState, to: ComponentSta
   }
   return { at: [], id: def.dragged(to) };
 }
+
+/** A drag modifier for the drop that finishes a step the learner must work out: while the piece is held, the
+ *  rest of the screen keeps showing the state before the drag, so where the drop would leave things, and
+ *  so whether it would be right, shows only once the piece is let go (interfaces/README.md, "The
+ *  interfaces": a result reached just by moving pieces to where the screen already shows they belong has
+ *  been performed by the interface). Put it inside `withFloating`, so the held piece still follows the hand:
+ *  `d.closest(drops).with(blind()).withFloating()`. */
+class Blind<T extends object> extends Modifier<T> {
+  readonly name = "blind";
+  frame(frame: DragFrame) {
+    const r = this.inner.run(frame);
+    const before = renderStateReadOnly(this.ctx, this.ctx.startState);
+    return { ...r, preview: () => before };
+  }
+}
+export const blind = modifier(Blind);

@@ -69,7 +69,7 @@ function moves(s: PrimeTestState): PrimeTestState[] {
   return [...callDrop(s), ...verdictDrops(s)];
 }
 function dragged(_to: PrimeTestState): string {
-  return "ptf-card";
+  return "card";
 }
 
 // ---- drawing --------------------------------------------------------------------------------------------
@@ -81,12 +81,12 @@ const draggable: Draggable<PrimeTestState> = (props) => {
   const els: ReactElement[] = [];
 
   if (called) els.push(<g id="factors-work" transform={`translate(${EMBED.x} ${EMBED.y}) scale(${K})`}>{drawCall(props, factors, FAC)}</g>);
-  else els.push(<rect id="ptf-frame" transform={translate(FRAME.x, FRAME.y)} width={FRAME.w} height={FRAME.h} rx={8} fill="none" stroke={COL.faint} strokeDasharray="6 5" />);
+  else els.push(<rect id="frame" transform={translate(FRAME.x, FRAME.y)} width={FRAME.w} height={FRAME.h} rx={8} fill="none" stroke={COL.faint} strokeDasharray="6 5" />);
 
   for (const v of ["prime", "composite"] as Verdict[]) {
     const b = BINS[v];
     els.push(
-      <g id={`ptf-bin-${v}`} transform={translate(b.x, b.y)}>
+      <g id={`bin-${v}`} transform={translate(b.x, b.y)}>
         <rect width={b.w} height={b.h} rx={10} fill={COL.bin} stroke={COL.muted} strokeWidth={1.5} />
         <text transform={translate(12, 24)} fontSize={16} fill={COL.muted}>{v}</text>
       </g>,
@@ -98,7 +98,7 @@ const draggable: Draggable<PrimeTestState> = (props) => {
   // before the list is called for, any drop of the card starts it; after, the card goes to the bin it is nearest
   const drag = called ? () => d.closest(cands).withFloating().whenFar(s, { gap: 90 }) : () => d.closest(cands).withFloating().whenFar(s, { gap: 900 });
   els.push(
-    <g id="ptf-card" transform={translate(at.x, at.y)} dragologyZIndex={draggedId === "ptf-card" ? "/1" : false} dragologyOnDrag={drag as never} style={{ cursor: "grab" }}>
+    <g id="card" transform={translate(at.x, at.y)} dragologyZIndex={draggedId === "card" ? "/1" : false} dragologyOnDrag={drag as never} style={{ cursor: "grab" }}>
       <rect width={CARD.w} height={CARD.h} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
       <text transform={translate(CARD.w / 2, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
     </g>,

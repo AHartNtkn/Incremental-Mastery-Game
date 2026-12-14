@@ -42,7 +42,7 @@ describe("prime_test_by_factors component", () => {
     const s1 = callDrop(s0)[0];
     expect(s1.steps).toEqual([{ kind: "call", skill: "factors", at: "fac", givens: { n: 12 } }]);
     expect(s1.calls.fac).toEqual(factors.start({ n: 12 }));
-    expect(primeTestByFactors.dragged(s1)).toBe("ptf-card");
+    expect(primeTestByFactors.dragged(s1)).toBe("card");
   });
 
   it("ptf.verdict on a prime: right and wrong are both carried out, and recorded", () => {
@@ -91,7 +91,7 @@ describe("prime_test_by_factors component", () => {
     expect(all.length).toBe(primeTestByFactors.moves(mid).length + factors.moves(mid.calls.fac as FactorsState).length + inner(mid));
     for (const to of all) {
       const p = draggedPiece(primeTestByFactors, mid, to, lib)!;
-      if (p.at.length === 0) expect(p.id).toBe("ptf-card");
+      if (p.at.length === 0) expect(p.id).toBe("card");
       else if (p.at.length === 1) expect(["card", "tile-0-0", "tile-0-1"]).toContain(p.id);
       else expect(["edge-w", "edge-h", "rect"]).toContain(p.id);
     }
