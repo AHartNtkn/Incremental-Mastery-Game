@@ -104,7 +104,7 @@ def brief(subject, sid):
             "pieces it works on, and the component works out its result by the base rule, so no place, line or set of options "
             "stands for that result. Where whether a step is base depends on the result the player is working out, the step "
             "offers the same gesture on every value, and on a base value the component carries out the base result wherever the "
-            "gesture ends, so nothing before the move tells base values from others (P step 5, rule 2). In an own step on values that are not base, the player supplies the result. "
+            "gesture ends, so nothing before the move tells base values from others (P step 5, rule 2). In an own step on values that are not base, the player's own moves produce the result and could leave a wrong one (interfaces/README.md, \"The interfaces\"). "
             f"Ask which a step is with `python3 procedure/component_brief.py {subject} base <rule> '<inputs json>' '<result json>'`, "
             "and make your component decide it the same way; its test checks that on values of both kinds.", "",
             "## What you hand back", "",
