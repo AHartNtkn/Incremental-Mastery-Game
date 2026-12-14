@@ -311,19 +311,6 @@
    "problems": 5
   },
   {
-   "id": "count_unit_in",
-   "prereqs": [],
-   "takes": "an amount x and a unit fraction u",
-   "produces": "how many u make x",
-   "own_steps": [],
-   "extras": [
-    "equiv_with_denominator",
-    "mixed_to_fraction",
-    "product_as_unit_times"
-   ],
-   "problems": 6
-  },
-  {
    "id": "counts_units_in",
    "prereqs": [],
    "takes": "an amount written as counts of place-value units, and a smaller place-value unit",
@@ -520,33 +507,6 @@
    "own_steps": [],
    "extras": [],
    "problems": 21
-  },
-  {
-   "id": "equiv_show",
-   "prereqs": [],
-   "takes": "fractions x and y that are equal",
-   "produces": "a demonstration that x = y",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "equiv_with_denominator",
-    "frac_add_like"
-   ],
-   "problems": 25
-  },
-  {
-   "id": "fact_family",
-   "prereqs": [],
-   "takes": "three numbers, one the sum of the other two",
-   "produces": "the two addition and two subtraction equations they make",
-   "own_steps": [],
-   "extras": [
-    "frac_add_like",
-    "frac_sub_like",
-    "mixed_notation",
-    "mixed_sub"
-   ],
-   "problems": 5
   },
   {
    "id": "factor_pairs",
@@ -847,18 +807,6 @@
    "problems": 8
   },
   {
-   "id": "take_away",
-   "prereqs": [],
-   "takes": "an amount x and an amount y taken away from it",
-   "produces": "how much is left",
-   "own_steps": [],
-   "extras": [
-    "difference_add_up",
-    "mixed_sub"
-   ],
-   "problems": 5
-  },
-  {
    "id": "money_as_dollars",
    "prereqs": [],
    "takes": "numbers of pennies, dimes and quarters",
@@ -1124,20 +1072,6 @@
    "extras": [
     "convert",
     "missing_factor"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "start_gain_loss",
-   "prereqs": [],
-   "takes": "a start amount, an amount gained and an amount lost",
-   "produces": "the end amount",
-   "own_steps": [],
-   "extras": [
-    "less_by",
-    "mixed_difference",
-    "mixed_sum",
-    "more_by"
    ],
    "problems": 2
   },
@@ -1468,35 +1402,6 @@
     "to_mixed"
    ],
    "problems": 4
-  },
-  {
-   "id": "missing_part_by_mixed_sub",
-   "prereqs": [
-    "mixed_sub"
-   ],
-   "takes": "a whole and one of its two parts",
-   "produces": "the other part, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
-   "own_steps": [],
-   "extras": [
-    "mixed_rename",
-    "to_decimal"
-   ],
-   "problems": 4
-  },
-  {
-   "id": "take_away_many_by_mixed_sub",
-   "prereqs": [
-    "mixed_sub"
-   ],
-   "takes": "a starting amount and several amounts removed from it",
-   "produces": "what remains, or how far short it falls, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
-   "own_steps": [],
-   "extras": [
-    "frac_add_like",
-    "frac_sub_like",
-    "mixed_notation"
-   ],
-   "problems": 3
   },
   {
    "id": "expr_compare",
@@ -2587,7 +2492,7 @@
    "id": "choose:missing_part|part:frac,whole:whole",
    "prereqs": [
     "missing_part_by_frac_missing_addend",
-    "missing_part_by_mixed_sub"
+    "mixed_sub"
    ],
    "takes": "a problem of form missing_part|part:frac,whole:whole that more than one of the methods before this skill solves",
    "produces": "which of those methods to use on it",
@@ -2599,7 +2504,7 @@
    "id": "choose:missing_part|part:mixed,whole:w",
    "prereqs": [
     "missing_part_by_frac_missing_addend",
-    "missing_part_by_mixed_sub"
+    "mixed_sub"
    ],
    "takes": "a problem of form missing_part|part:mixed,whole:w that more than one of the methods before this skill solves",
    "produces": "which of those methods to use on it",
@@ -2897,21 +2802,6 @@
    "problems": 17
   },
   {
-   "id": "groups_total_by_divide",
-   "prereqs": [
-    "divide_partial_quotients",
-    "whole_times_frac"
-   ],
-   "takes": "a number of equal groups and the size of one (whole or fraction)",
-   "produces": "the total, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "own_steps": [],
-   "extras": [
-    "mixed_to_fraction",
-    "product"
-   ],
-   "problems": 2
-  },
-  {
    "id": "how_many_fit_by_divide",
    "prereqs": [
     "convert",
@@ -2970,6 +2860,19 @@
    "own_steps": [],
    "extras": [],
    "problems": 14
+  },
+  {
+   "id": "choose:groups_total|k:w,x:mixed",
+   "prereqs": [
+    "divide_partial_quotients",
+    "groups_total",
+    "whole_times_frac"
+   ],
+   "takes": "a problem of form groups_total|k:w,x:mixed that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "extras": [],
+   "problems": 0
   },
   {
    "id": "choose:quotient|a:w,b:w",
@@ -3198,8 +3101,7 @@
    "id": "mixed_sub_from_one_by_frac_add_like",
    "prereqs": [
     "frac_add_like",
-    "mixed_sub",
-    "take_away"
+    "mixed_sub"
    ],
    "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
    "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
@@ -3221,19 +3123,29 @@
    "problems": 24
   },
   {
-   "id": "take_away_many_by_frac_add_like",
+   "id": "choose:take_away_many|x:frac,ys:[frac]",
    "prereqs": [
-    "frac_add_like"
+    "frac_add_like",
+    "take_away_many"
    ],
-   "takes": "a starting amount and several amounts removed from it",
-   "produces": "what remains, or how far short it falls, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "takes": "a problem of form take_away_many|x:frac,ys:[frac] that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
    "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "frac_sub_like",
-    "missing_part"
+   "extras": [],
+   "problems": 0
+  },
+  {
+   "id": "choose:take_away_many|x:whole,ys:[frac]",
+   "prereqs": [
+    "frac_add_like",
+    "frac_missing_addend",
+    "mixed_sub"
    ],
-   "problems": 2
+   "takes": "a problem of form take_away_many|x:whole,ys:[frac] that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "extras": [],
+   "problems": 0
   },
   {
    "id": "choose:frac_compare|x:mixed,y:mixed",
@@ -3479,18 +3391,6 @@
    "own_steps": [],
    "extras": [],
    "problems": 2
-  },
-  {
-   "id": "choose:groups_total|k:w,x:mixed",
-   "prereqs": [
-    "groups_total",
-    "groups_total_by_divide"
-   ],
-   "takes": "a problem of form groups_total|k:w,x:mixed that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "problems": 0
   },
   {
    "id": "choose:rect_side_from_perimeter|P:w,l:w",
@@ -3873,8 +3773,7 @@
    "prereqs": [
     "frac_decompose",
     "mixed_add",
-    "mixed_sub",
-    "take_away"
+    "mixed_sub"
    ],
    "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
    "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction); and their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
@@ -3915,35 +3814,9 @@
     "mixed_add",
     "mixed_sub_count_down",
     "mixed_sub_count_up",
-    "mixed_to_fraction",
-    "take_away"
+    "mixed_to_fraction"
    ],
    "takes": "a problem of form frac_difference|x:mixed,y:frac that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:take_away_many|x:frac,ys:[frac]",
-   "prereqs": [
-    "take_away_many",
-    "take_away_many_by_frac_add_like"
-   ],
-   "takes": "a problem of form take_away_many|x:frac,ys:[frac] that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "problems": 0
-  },
-  {
-   "id": "choose:take_away_many|x:whole,ys:[frac]",
-   "prereqs": [
-    "frac_missing_addend",
-    "take_away_many_by_frac_add_like",
-    "take_away_many_by_mixed_sub"
-   ],
-   "takes": "a problem of form take_away_many|x:whole,ys:[frac] that more than one of the methods before this skill solves",
    "produces": "which of those methods to use on it",
    "own_steps": [],
    "extras": [],
@@ -4162,8 +4035,8 @@
  ],
  "notes": [
   "144 one-problem skills not taught in their own right, left out",
-  "61 methods made of other skills always in the same order, practice of them",
-  "36 methods made of other skills whose next skill differs between problems, skills of their own"
+  "70 methods made of other skills always in the same order, practice of them",
+  "27 methods made of other skills whose next skill differs between problems, skills of their own"
  ],
  "subject": "grade4"
 }

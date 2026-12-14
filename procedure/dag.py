@@ -29,8 +29,8 @@ Job 3 labels each solution with the skill its method is, and each step with the 
   solutions use only one other skill, with no step of their own, has an answer fixed by that skill's results, so it
   belongs to that skill.
 - When a combination is its own skill. A skill whose solutions have no step of their own is made only of other
-  skills. It is a skill when which skill comes next differs between its solutions; when every solution uses the
-  same skills in the same order it is practice of them, not a skill, and a step using it uses what all its
+  skills. It is a skill when which skill comes next differs between its solutions of one form; when every solution
+  of each form uses the same skills in the same order it is practice of them, not a skill, and a step using it uses what all its
   solutions use.
 - A skill isn't one problem's quirk. A skill only one collected problem needs is a skill only where the
   material teaches it in its own right (lookup "own_right"). Otherwise it is no skill, and its steps are left out.
@@ -160,10 +160,18 @@ def build(collected, divided, labels, answers, base):
                 out.append(question(lab))
         return tuple(out)
 
-    # made only of other skills: no solution has a step of its own. Practice when every solution uses the same
-    # skills in the same order; a skill when which skill comes next differs between them
+    # made only of other skills: no solution has a step of its own. Practice when the solutions of each form use the
+    # same skills in the same order; a skill when which skill comes next differs among problems of one form
     made_of_others = {g for g, ks in groups.items() if ks and all(not split[k][0] for k in ks)}
-    combos = {g for g in made_of_others if len({sequence(k) for k in groups[g]}) == 1}
+    forms = labels.get("forms") or {}
+
+    def decides(g):
+        """Whether which skill comes next differs among its problems of one form (labels.json forms)."""
+        by_form = {}
+        for k in groups[g]:
+            by_form.setdefault(forms.get(k.split(".")[0]), set()).add(sequence(k))
+        return any(len(s) > 1 for s in by_form.values())
+    combos = {g for g in made_of_others if not decides(g)}
     decided = made_of_others - combos
 
     def expand(lab, seen=()):

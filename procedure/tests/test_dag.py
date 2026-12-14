@@ -183,9 +183,20 @@ class Combinations(unittest.TestCase):
             s.problem(p, "mul", [("base", ["given:x"]), ("mul", ["s0"])])
         s.problem("q1", "sum3", [("add", ["given:x"]), ("mul", ["s0"])])
         s.problem("q2", "sum3", [("mul", ["given:x"]), ("add", ["s0"]), ("mul", ["s1"])])
+        s.labels["forms"] = {"q1": "F", "q2": "F"}
         n = s.nodes()
         self.assertEqual(n["sum3"]["prereqs"], ["add", "mul"])
         self.assertEqual(n["sum3"]["problems"], 2)
+
+    def test_a_next_skill_that_differs_only_between_forms_is_no_decision(self):
+        s = Subject()
+        add_problem(s, "p1"); add_problem(s, "p2")
+        for p in ("m1", "m2"):
+            s.problem(p, "mul", [("base", ["given:x"]), ("mul", ["s0"])])
+        s.problem("q1", "sum3", [("add", ["given:x"]), ("mul", ["s0"])])
+        s.problem("q2", "sum3", [("mul", ["given:x"]), ("add", ["s0"]), ("mul", ["s1"])])
+        s.labels["forms"] = {"q1": "F", "q2": "G"}
+        self.assertNotIn("sum3", s.nodes())
 
 
 class Quirks(unittest.TestCase):
