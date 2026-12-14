@@ -1,43 +1,33 @@
 [
  {
-  "skill": "border_area_by_base:add_sub_within_1000_product",
-  "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
-  "uses": "convert_compound"
+  "skill": "compare_difference",
+  "form": "compare_difference|a:s,b:s",
+  "uses": "difference"
  },
  {
-  "skill": "border_area_by_base:add_sub_within_1000_product",
-  "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
-  "uses": "mixed_add"
+  "skill": "compare_difference",
+  "form": "compare_difference|a:w,b:w",
+  "uses": "frac_sub_like"
  },
  {
-  "skill": "border_area_by_difference_product",
-  "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
-  "uses": "mixed_add"
- },
- {
-  "skill": "border_area_by_difference_product",
-  "form": "border_area|cuts:[],l:s,w:s,width:s",
-  "uses": "factor_regroup"
- },
- {
-  "skill": "border_area_by_difference_product",
-  "form": "border_area|cuts:[],l:s,w:s,width:s",
-  "uses": "sum"
- },
- {
-  "skill": "border_area_by_difference_product",
-  "form": "border_area|cuts:[],l:s,w:s,width:s",
-  "uses": "times_ten"
- },
- {
-  "skill": "border_area_by_difference_product",
-  "form": "border_area|cuts:[],l:s,w:s,width:s",
-  "uses": "unit_times_digit"
+  "skill": "compare_difference",
+  "form": "compare_difference|a:w,b:w",
+  "uses": "mixed_difference"
  },
  {
   "skill": "data_range_by_greatest_least",
   "form": "data_range|data:[frac,mixed]",
   "uses": "mixed_sub"
+ },
+ {
+  "skill": "dec_sum_as_fractions",
+  "form": "dec_sum|xs:[dec,frac]",
+  "uses": "mixed_add"
+ },
+ {
+  "skill": "dec_sum_as_fractions",
+  "form": "dec_sum|xs:[dec,frac]",
+  "uses": "to_decimal"
  },
  {
   "skill": "div_fact_remainder",
@@ -75,29 +65,74 @@
   "uses": "unit_times_digit"
  },
  {
-  "skill": "frac_estimate_difference_by_mixed_sub",
-  "form": "frac_estimate_difference|x:mixed,y:mixed",
-  "uses": "to_mixed"
+  "skill": "fact_family",
+  "form": "fact_family|xs:[frac,mixed,whole]",
+  "uses": "frac_add_like"
  },
  {
-  "skill": "frac_estimate_sum_by_mixed_add",
-  "form": "frac_estimate_sum|x:frac,y:frac",
-  "uses": "equiv_reduce"
+  "skill": "fact_family",
+  "form": "fact_family|xs:[frac,mixed,whole]",
+  "uses": "frac_sub_like"
  },
  {
-  "skill": "frac_estimate_sum_by_mixed_add",
-  "form": "frac_estimate_sum|x:mixed,y:mixed",
-  "uses": "to_mixed"
+  "skill": "fact_family",
+  "form": "fact_family|xs:[frac]",
+  "uses": "mixed_add"
  },
  {
-  "skill": "frac_estimate_sum_by_mixed_add",
-  "form": "frac_estimate_sum|x:mixed,y:mixed",
-  "uses": "whole_as_fraction"
+  "skill": "fact_family",
+  "form": "fact_family|xs:[frac]",
+  "uses": "mixed_notation"
+ },
+ {
+  "skill": "fact_family",
+  "form": "fact_family|xs:[frac]",
+  "uses": "mixed_sub"
+ },
+ {
+  "skill": "frac_missing_addend",
+  "form": "frac_missing_addend|a:frac,s:whole",
+  "uses": "frac_add_like"
+ },
+ {
+  "skill": "mixed_sub_from_one",
+  "form": "frac_difference|x:mixed,y:frac",
+  "uses": "frac_add_like"
+ },
+ {
+  "skill": "mixed_sub_from_one",
+  "form": "frac_difference|x:mixed,y:frac",
+  "uses": "mixed_notation"
+ },
+ {
+  "skill": "mixed_sub_from_one",
+  "form": "frac_difference|x:mixed,y:frac",
+  "uses": "mixed_sub"
+ },
+ {
+  "skill": "mixed_sub_from_one",
+  "form": "frac_difference|x:mixed,y:mixed",
+  "uses": "frac_decompose"
+ },
+ {
+  "skill": "mixed_sub_from_one",
+  "form": "frac_difference|x:mixed,y:mixed",
+  "uses": "mixed_add"
  },
  {
   "skill": "part_plus_times",
   "form": "part_plus_times|a:w,k:w",
   "uses": "product"
+ },
+ {
+  "skill": "per_each_total",
+  "form": "per_each_total|each:[frac],n:w",
+  "uses": "product"
+ },
+ {
+  "skill": "per_each_total",
+  "form": "per_each_total|each:[frac],n:w",
+  "uses": "sum"
  },
  {
   "skill": "to_decimal",

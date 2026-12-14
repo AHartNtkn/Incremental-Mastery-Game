@@ -1,27 +1,27 @@
 [
  {
-  "skill": "border_area_by_base:add_sub_within_1000_product",
-  "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
-  "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
-  "produces": "the area of the border left showing, by a method that also finds a + b (or a − b); and a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added"
+  "skill": "compare_difference",
+  "form": "compare_difference|a:s,b:s",
+  "takes": "two amounts",
+  "produces": "how much the larger exceeds the smaller"
  },
  {
-  "skill": "border_area_by_difference_product",
-  "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
-  "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
-  "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small; and a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added"
- },
- {
-  "skill": "border_area_by_difference_product",
-  "form": "border_area|cuts:[],l:s,w:s,width:s",
-  "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
-  "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small; and a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added"
+  "skill": "compare_difference",
+  "form": "compare_difference|a:w,b:w",
+  "takes": "two amounts",
+  "produces": "how much the larger exceeds the smaller"
  },
  {
   "skill": "data_range_by_greatest_least",
   "form": "data_range|data:[frac,mixed]",
   "takes": "a set of measurements",
   "produces": "the largest minus the smallest, by a method that also finds that number"
+ },
+ {
+  "skill": "dec_sum_as_fractions",
+  "form": "dec_sum|xs:[dec,frac]",
+  "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers",
+  "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those"
  },
  {
   "skill": "div_fact_remainder",
@@ -42,28 +42,46 @@
   "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)"
  },
  {
-  "skill": "frac_estimate_difference_by_mixed_sub",
-  "form": "frac_estimate_difference|x:mixed,y:mixed",
-  "takes": "two fractions or mixed numbers, the first not less than the second",
-  "produces": "an estimate of their difference, from each rounded to the nearest whole or half, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small"
+  "skill": "fact_family",
+  "form": "fact_family|xs:[frac,mixed,whole]",
+  "takes": "three numbers, one the sum of the other two",
+  "produces": "the two addition and two subtraction equations they make"
  },
  {
-  "skill": "frac_estimate_sum_by_mixed_add",
-  "form": "frac_estimate_sum|x:frac,y:frac",
-  "takes": "two fractions or mixed numbers",
-  "produces": "an estimate of their sum, from each rounded to the nearest whole or half, by a method that also finds their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole"
+  "skill": "fact_family",
+  "form": "fact_family|xs:[frac]",
+  "takes": "three numbers, one the sum of the other two",
+  "produces": "the two addition and two subtraction equations they make"
  },
  {
-  "skill": "frac_estimate_sum_by_mixed_add",
-  "form": "frac_estimate_sum|x:mixed,y:mixed",
-  "takes": "two fractions or mixed numbers",
-  "produces": "an estimate of their sum, from each rounded to the nearest whole or half, by a method that also finds their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole"
+  "skill": "frac_missing_addend",
+  "form": "frac_missing_addend|a:frac,s:whole",
+  "takes": "an addition equation in fractions or mixed numbers with one addend unknown",
+  "produces": "the unknown addend"
+ },
+ {
+  "skill": "mixed_sub_from_one",
+  "form": "frac_difference|x:mixed,y:frac",
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest"
+ },
+ {
+  "skill": "mixed_sub_from_one",
+  "form": "frac_difference|x:mixed,y:mixed",
+  "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest"
  },
  {
   "skill": "part_plus_times",
   "form": "part_plus_times|a:w,k:w",
   "takes": "an amount and a whole number; a second amount is that many times the first",
   "produces": "the two amounts together"
+ },
+ {
+  "skill": "per_each_total",
+  "form": "per_each_total|each:[frac],n:w",
+  "takes": "a count n and the amounts each one costs or needs (two or more)",
+  "produces": "the total for all n"
  },
  {
   "skill": "to_decimal",
