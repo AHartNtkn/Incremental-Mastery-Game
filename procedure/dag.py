@@ -8,7 +8,8 @@ Reads, all on the skill side (procedure/solutions.py says how each is written):
 Writes content/<subject>/dag.json (schema mastery-dag/3), procedure/skill_problems.json (each skill's
 collected problems, which stay on the skill side) and procedure/hard_problem_requests.json (each form of a skill
 whose collected problems don't show whether it needs a skill every other form uses, for step 1 to write a hard
-problem of, naming only the skill and the form; the graph isn't finished while any is open) with
+problem of, naming the skill, the form, the steps its method takes and one worked solution of that form by
+the method, but not the skill in question; the graph isn't finished while any is open) with
 procedure/hard_problem_questions.json (which skill each request is about, for job 3 only). Every refusal is reported together, and nothing is written
 on a refusal.
 
@@ -315,7 +316,12 @@ def build(collected, divided, labels, answers, base, collapse=True):
                 continue  # a hard problem of this form was written: what it doesn't use is an extra (P step 4)
             others = [v for o, v in byform.items() if o != f]
             for a in (set.intersection(*others) - u if others else set()):
-                requests.append({"skill": g, "form": f, "uses": a})
+                # a worked solution of this form by the skill's method, so step 1 can solve the hard problem the
+                # same way: its steps don't use the skill in question, so they don't give it away
+                ex = min((k for k in own_sols[g] if forms.get(k.split(".")[0], k.split(".")[0]) == f),
+                         key=lambda k: (len(divided[k]["steps"]), k))
+                requests.append({"skill": g, "form": f, "uses": a,
+                                 "example": [st["produces"] for st in divided[ex]["steps"]]})
         prereqs[g] = set.intersection(*per) if per else set()
         extras[g] = set().union(*per) - prereqs[g] if per else set()
         own_rules[g] = sorted({lab for k in ks for lab in split[k][0].values()} - {g})
@@ -461,11 +467,12 @@ def main(argv):
     # what step 1 reads: the skill and the form only, so the problem it writes isn't fitted to the skill in question
     asks = sorted({(r["skill"], r["form"]) for r in requests})
     steps = {n["id"]: n.get("method_steps") for n in dag["nodes"]}
+    example = {(r["skill"], r["form"]): r["example"] for r in requests}
     (proc / "hard_problem_requests.json").write_text(json.dumps(
         [{"skill": s, "form": f, **{k: labels["skills"].get(s, {}).get(k) for k in ("takes", "produces")},
-          **({"method_steps": steps[s]} if steps.get(s) else {})} for s, f in asks],
+          **({"method_steps": steps[s]} if steps.get(s) else {}), "example": example[(s, f)]} for s, f in asks],
         indent=1, ensure_ascii=False) + "\n")
-    (proc / "hard_problem_questions.json").write_text(json.dumps(requests, indent=1, ensure_ascii=False) + "\n")
+    (proc / "hard_problem_questions.json").write_text(json.dumps([{k: v for k, v in r.items() if k != "example"} for r in requests], indent=1, ensure_ascii=False) + "\n")
     print(f"{len(dag['nodes'])} skills, {sum(len(n['prereqs']) for n in dag['nodes'])} edges; " + "; ".join(dag["notes"]))
 
 

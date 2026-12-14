@@ -115,7 +115,7 @@ class Variations(unittest.TestCase):
         self.assertEqual(n["add"]["prereqs"], [])
         self.assertEqual(n["add"]["extras"], ["carry"])
         # nothing shows whether form F's hard problem carries: step 1 is asked for one
-        self.assertEqual(self.s.build()[2], [{"skill": "add", "form": "F", "uses": "carry"}])
+        self.assertEqual(self.s.build()[2], [{"skill": "add", "form": "F", "uses": "carry", "example": [0, 1]}])
         # once a hard problem of form F is written, it settles F: nothing more is asked
         self.s.labels["hard_problems"] = ["p1.a"]
         self.assertEqual(self.s.build()[2], [])

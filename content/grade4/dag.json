@@ -202,6 +202,22 @@
    "problems": 22
   },
   {
+   "id": "frac_vs_benchmark",
+   "prereqs": [],
+   "takes": "a fraction and either 1/2 or 1",
+   "produces": "whether the fraction is less than, equal to or greater than it",
+   "own_steps": [],
+   "extras": [
+    "equiv_reduce",
+    "frac_compare_benchmark",
+    "whole_times_frac"
+   ],
+   "method_steps": [
+    "frac_compare"
+   ],
+   "problems": 9
+  },
+  {
    "id": "mixed_sub_count_up",
    "prereqs": [],
    "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator",
@@ -221,22 +237,6 @@
     "mixed_add"
    ],
    "problems": 8
-  },
-  {
-   "id": "frac_vs_benchmark",
-   "prereqs": [],
-   "takes": "a fraction and either 1/2 or 1",
-   "produces": "whether the fraction is less than, equal to or greater than it",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "frac_compare_benchmark",
-    "whole_times_frac"
-   ],
-   "method_steps": [
-    "frac_compare"
-   ],
-   "problems": 9
   },
   {
    "id": "claim_true",
@@ -1474,24 +1474,6 @@
    "problems": 2
   },
   {
-   "id": "data_range",
-   "prereqs": [
-    "mixed_sub_count_up"
-   ],
-   "takes": "a set of measurements",
-   "produces": "the largest minus the smallest",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "equiv_with_denominator"
-   ],
-   "method_steps": [
-    "own",
-    "mixed_sub"
-   ],
-   "problems": 4
-  },
-  {
    "id": "frac_compare_benchmark_by_frac_vs_benchmark",
    "prereqs": [
     "frac_vs_benchmark"
@@ -1508,6 +1490,24 @@
     "own"
    ],
    "problems": 28
+  },
+  {
+   "id": "data_range",
+   "prereqs": [
+    "mixed_sub_count_up"
+   ],
+   "takes": "a set of measurements",
+   "produces": "the largest minus the smallest",
+   "own_steps": [],
+   "extras": [
+    "equiv_reduce",
+    "equiv_with_denominator"
+   ],
+   "method_steps": [
+    "own",
+    "mixed_sub"
+   ],
+   "problems": 4
   },
   {
    "id": "frac_estimate_difference",
