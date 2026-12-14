@@ -9,7 +9,8 @@
 // (src/library). Writes interfaces/src/<subject>/items.json (schema skill-items/2).
 //
 // For each problem of each skill that has a component, it replays the first worked solution on the component,
-// one drop per step (note 169, "One step is one drag"): from the component's start on the problem's givens,
+// one drop per step (a step a component does in several drops, framework.ts `part`, is not replayed yet: such a
+// problem is listed as not replayable): from the component's start on the problem's givens,
 // the drop (among `allMoves`) whose one new record is the step's rule on the step's values, giving the step's
 // result. A drop into a contained component may first need the call that starts it. The replay is the worked
 // example's script. A problem the component can't replay, or whose end state isn't the worked answer, is

@@ -13,10 +13,14 @@ import type { Draggable, DraggableProps, Svgx } from "dragology";
 export type Value = unknown;
 export type Givens = Record<string, Value>;
 
-/** One drop. `own`: one of the skill's own steps, its rule applied to `inputs` leaving `result`. `call`: the
+/** One drop. Every drop belongs to exactly one step (interfaces/README.md, "The interfaces"); a step may take one
+ *  drop or several. `part`: a drop of one of the skill's own steps that doesn't finish it, such as dealing one
+ *  piece out, under the rule of the step it belongs to. `own`: the drop that finishes one of the skill's own
+ *  steps (or the only one), its rule applied to `inputs` leaving `result`. `call`: the
  *  caller's step that starts a contained skill's component on `givens`, held at `calls[at]`. */
 export type StepRecord =
   | { kind: "own"; rule: string; inputs: Value[]; result: Value }
+  | { kind: "part"; rule: string }
   | { kind: "call"; skill: string; at: string; givens: Givens };
 
 /** What every component's state holds besides its own pieces: which skill it is, the records of the drops
@@ -65,6 +69,12 @@ export function begin<P extends object>(skill: string, pieces: P): P & Component
  *  with the step's record appended. A wrong step is recorded the same way as a right one. */
 export function own<S extends ComponentState>(state: S, rule: string, inputs: Value[], result: Value, next: Partial<S> = {}): S {
   return { ...state, ...next, steps: [...state.steps, { kind: "own", rule, inputs, result }] };
+}
+
+/** The state a drop that is part of one of the skill's own steps, without finishing it, leads to: `next` (the
+ *  pieces after the drop), with a `part` record under the step's rule. The drop that finishes the step is `own`. */
+export function part<S extends ComponentState>(state: S, rule: string, next: Partial<S> = {}): S {
+  return { ...state, ...next, steps: [...state.steps, { kind: "part", rule }] };
 }
 
 /** The state a drop that calls a contained skill leads to: that skill's component started on `givens` and

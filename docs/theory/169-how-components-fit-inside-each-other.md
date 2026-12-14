@@ -31,7 +31,7 @@ From accepted text (`interfaces/README.md`, `P.md`, `docs/design.md`, `procedure
 - **(C3) Playground model; no intermediate judging.** Every interface is a playground: legal moves apply the
   component's rules to whatever pieces the player manipulates, with no legal move blocked or judged right or
   wrong. Only final submission passes or fails against what the problem asks for.
-- **(C4) Step and timing recording.** Every drag is one step, and the interface records which steps were
+- **(C4) Step and timing recording.** Every drag belongs to exactly one step (a step may take several), and the interface records which steps were
   taken (tagged by the skill/component they belong to) and how long each took, so timing credit and blame go
   to the right skill on a solved problem and walkthroughs can highlight only the steps of the target skill.
 - **(C5) Same component everywhere.** Wherever a problem or puzzle involves a skill, that skill's component
