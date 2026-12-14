@@ -55,6 +55,8 @@
 
 **Ask about meaning, not about design.** When it's genuinely unclear what the project lead meant, we ask once and give our best reading, and we keep working on that reading in the meantime. What's right, given what he meant, is ours to settle.
 
+**Bring the fix with the problem.** Whenever work turns up a problem in P or any other part of how the work is done, whoever finds it works out a fix and brings that too, without being asked. A report that names a problem but proposes no fix isn't finished.
+
 **State the problem first.** When we can't settle a question, we write it as a precise mathematical problem whose answer would settle it. We solve it ourselves if we can. Anything we can't solve goes to outside researchers. We write it so that it can be understood with nothing else in hand.
 
 **Only real decisions are attributed.** We record what the project lead actually decided, stated in our own words. A rule we adopt ourselves is stated as ours, with our own reason. Whoever makes it, a decision states the general rule that covers its case, not a fix for just the one failure that brought it up.
