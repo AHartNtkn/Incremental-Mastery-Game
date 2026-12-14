@@ -69,6 +69,8 @@
 
 **When a form's problems don't show what it needs.** Sometimes the problems of every other form of B use a skill A, but no collected problem of one form does. The collected problems then don't show whether that form's hard problem needs A. Step 4 reads the answer from a hard problem of that form written in step 1. If its solution uses A, A comes before B. If it doesn't, A is an extra of the other forms' problems.
 
+**When the hard problem takes another method.** Sometimes the hard problem step 1 writes for one form of B can't be solved by B's method, and its solution takes another method that answers the same question. Then B's method doesn't reach that form. That form's problems belong to the method that solved its hard problem, and step 4 doesn't count them among B's forms. For example, biking works for most trips across town, but if the hardest trip of one kind, such as crossing the river at night, can only be made by bus, then trips of that kind belong to the bus, not the bike.
+
 **The graph.** The graph has one node per skill, and its edges are the ones step 4 draws. It is a fact about the subject, worked out from its content before release, the same for everyone, and independent of how any skill is presented.
 
 - *The graph is fixed for everyone.* Player data never changes it. Only each player's frontier and memory differ.
