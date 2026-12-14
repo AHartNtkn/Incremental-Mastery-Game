@@ -1,0 +1,43 @@
+{
+  "problem": "qfe3d94b47c",
+  "solution": "sd8613066",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b",
+        "given:k"
+      ],
+      "produces": "the smaller amount = 17 yd 2 ft ÷ 6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "17 yd 2 ft = (17 × 3 ft) + 2 ft = (30 ft + 21 ft) + 2 ft = 51 ft + 2 ft = 53 ft",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:unit"
+      ],
+      "produces": "53 ft = 53 × 12 in = (53 × 10 in) + (53 × 2 in) = 530 in + 106 in = 636 in",
+      "answers": "q4c22f43ee2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "636 in ÷ 6 = 106 in: the smaller amount is 106 in",
+      "answers": "q7d12d75ddf"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

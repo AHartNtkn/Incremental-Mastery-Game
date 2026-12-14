@@ -1,0 +1,64 @@
+{
+  "problem": "qa157301270",
+  "solution": "sb97e6cc5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 lb = 16 oz"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "18 7/8 lb = 18 lb + 7/8 lb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "18 lb = 18 × 16 oz"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "18 × 16 = (10 × 16) + (8 × 16) = 160 + 128 = 288: 18 lb = 288 oz",
+      "answers": "q0e4753b388"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/8 lb = 16 oz ÷ 8 = 2 oz"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "7/8 lb = 7 × 2 oz = 14 oz"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "288 oz + 14 oz = 302 oz: 18 7/8 lb = 302 oz",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

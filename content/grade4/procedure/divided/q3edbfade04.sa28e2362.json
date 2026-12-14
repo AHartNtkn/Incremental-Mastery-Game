@@ -1,0 +1,84 @@
+{
+  "problem": "q3edbfade04",
+  "solution": "sa28e2362",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4 km = 4 × 1,000 m = 4,000 m"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "4 km 75 m = 4,000 m + 75 m = 4,075 m (0 hundreds)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "4,075 m = 4,075 × 100 cm = 407,500 cm",
+      "answers": "q320d05691d"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4,705 m = 4,705 × 100 cm = 470,500 cm",
+      "answers": "q320d05691d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:xs"
+      ],
+      "produces": "4 km 750 m = 4,000 m + 750 m = 4,750 m"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "4,750 m = 4,750 × 100 cm = 475,000 cm",
+      "answers": "q320d05691d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4,057 m = 4,057 × 100 cm = 405,700 cm",
+      "answers": "q320d05691d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7",
+        "given:xs"
+      ],
+      "produces": "4,057 m 90 cm = 405,700 cm + 90 cm = 405,790 cm"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:xs",
+        "s3",
+        "s4",
+        "s6",
+        "s8"
+      ],
+      "produces": "475,000 cm > 470,500 cm > 470,450 cm > 407,500 cm = 407,500 cm > 405,790 cm: descending 4 km 750 m, 4,705 m, 470,450 cm, 4 km 75 m = 407,500 cm, 4,057 m 90 cm",
+      "answers": "qe50727d255"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

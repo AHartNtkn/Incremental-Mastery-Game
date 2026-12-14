@@ -1,0 +1,81 @@
+{
+  "problem": "q25f7c6bc79",
+  "solution": "sff287628",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "5/6 = 10/12 and 3/4 = 9/12; 10/12 > 9/12: 5/6 > 3/4",
+      "answers": "q078d41e3f3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "5/6 > 3/4: 12 5/6 rounds to 12 + 1 = 13"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "1/4 = 2/8 and 2/8 < 3/8: 3/8 > 1/4",
+      "answers": "q059632700b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "3/4 = 6/8 and 3/8 < 6/8: 3/8 < 3/4",
+      "answers": "q059632700b"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:y",
+        "s3",
+        "s4"
+      ],
+      "produces": "1/4 < 3/8 < 3/4: 4 3/8 rounds to 4 1/2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "13 = 12 + 1 = 12 2/2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "2/2 − 1/2 = 1/2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s5"
+      ],
+      "produces": "12 − 4 = 8"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7",
+        "s8"
+      ],
+      "produces": "13 − 4 1/2 = 8 1/2"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

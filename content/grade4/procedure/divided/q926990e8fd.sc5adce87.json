@@ -1,0 +1,64 @@
+{
+  "problem": "q926990e8fd",
+  "solution": "sc5adce87",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "3/4 = (3 × 3)/(4 × 3) = 9/12",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "12/12 − 7/12 = 5/12: 5 7/12 needs 5/12 more to make 6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "9/12 = 5/12 + 4/12"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "5 7/12 + 5/12 = 5 12/12 = 6"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s3"
+      ],
+      "produces": "6 + 4/12 = 6 4/12"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "4/12 = (4 ÷ 4)/(12 ÷ 4) = 1/3",
+      "answers": "q0e0cb2e55e"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6"
+      ],
+      "produces": "6 4/12 = 6 1/3: 5 7/12 + 3/4 = 6 1/3"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

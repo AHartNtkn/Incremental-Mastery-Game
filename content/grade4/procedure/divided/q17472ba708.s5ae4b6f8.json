@@ -1,0 +1,66 @@
+{
+  "problem": "q17472ba708",
+  "solution": "s5ae4b6f8",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "67/12 = (5 × 12/12) + 7/12 = 5 7/12 (12 × 5 = 60 ≤ 67 < 72 = 12 × 6; 67 − 60 = 7)",
+      "answers": "q1f626bf2bb"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "27/8 = (3 × 8/8) + 3/8 = 3 3/8 (8 × 3 = 24 ≤ 27 < 32 = 8 × 4; 27 − 24 = 3)",
+      "answers": "q1f626bf2bb"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "7/12: 1/2 = 6/12; 7/12 is 7/12 from 0, 1/12 from 1/2 and 5/12 from 1: nearest 1/2",
+      "answers": "q738f9c7914"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "5 7/12 rounds to 5 + 1/2 = 5 1/2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3/8: 1/2 = 4/8; 3/8 is 3/8 from 0, 1/8 from 1/2 and 5/8 from 1: nearest 1/2",
+      "answers": "q738f9c7914"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "3 3/8 rounds to 3 + 1/2 = 3 1/2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "5 1/2 + 3 1/2 = (5 + 3) + (1/2 + 1/2) = 8 + 2/2 = 9",
+      "answers": "q37b53502df"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

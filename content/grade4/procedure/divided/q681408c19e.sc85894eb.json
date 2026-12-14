@@ -1,0 +1,84 @@
+{
+  "problem": "q681408c19e",
+  "solution": "sc85894eb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:u"
+      ],
+      "produces": "hundreds digit 5 ≥ 5, round up: 4,508 ≈ 5,000"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:ds",
+        "given:u"
+      ],
+      "produces": "hundreds digit 3 < 5, round down: 2,391 ≈ 2,000"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:ds",
+        "given:u"
+      ],
+      "produces": "hundreds digit 9 ≥ 5, round up: 960 ≈ 1,000"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:others",
+        "given:u"
+      ],
+      "produces": "hundreds digit 7 ≥ 5, round up: 9 thousands + 1 thousand = 10 thousands"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "10 thousands = 10,000: 9,724 ≈ 10,000"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:others",
+        "given:u"
+      ],
+      "produces": "hundreds digit 0 < 5, round down: 3,099 ≈ 3,000"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "4,508 and 2,391 more ≈ 5,000 + 2,000 = 7,000"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "4,508 and 960 more ≈ 5,000 + 1,000 = 6,000"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s7",
+        "s8",
+        "s5",
+        "s6"
+      ],
+      "produces": "T ≈ 5,000 + 7,000 + 6,000 + 10,000 + 3,000 = 31,000",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

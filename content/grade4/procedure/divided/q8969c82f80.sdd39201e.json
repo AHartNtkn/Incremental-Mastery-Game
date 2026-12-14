@@ -1,0 +1,114 @@
+{
+  "problem": "q8969c82f80",
+  "solution": "sdd39201e",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "29/5 = 25/5 + 4/5 = 5 + 4/5 = 5 4/5 (29 ÷ 5 = 5 R 4)",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4/5 > 1/2: 5 1/2 < 5 4/5 < 6"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "halfway between 5 1/2 and 6 is 5 3/4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "4/5 = 16/20 and 3/4 = 15/20; 16/20 > 15/20: 4/5 > 3/4",
+      "answers": "q0ed88ac303"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "5 4/5 > 5 3/4, so 5 4/5 is nearer 6 than 5 1/2: 29/5 ≈ 6"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "83/10 = 80/10 + 3/10 = 8 + 3/10 = 8 3/10 (83 ÷ 10 = 8 R 3)",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "1/2 = (1 × 5)/(2 × 5) = 5/10",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "3/10 < 5/10 = 1/2: 8 < 8 3/10 < 8 1/2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "halfway between 8 and 8 1/2 is 8 1/4"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "3/10 = 6/20 and 1/4 = 5/20; 6/20 > 5/20: 3/10 > 1/4",
+      "answers": "q078d41e3f3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "8 3/10 > 8 1/4, so 8 3/10 is nearer 8 1/2 than 8: 83/10 ≈ 8 1/2"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s5",
+        "s11"
+      ],
+      "produces": "6 + 8 = 14"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s11"
+      ],
+      "produces": "14 + 1/2 = 14 1/2: 29/5 + 83/10 ≈ 6 + 8 1/2 = 14 1/2"
+    }
+  ],
+  "answer": [
+    "s13"
+  ]
+}
