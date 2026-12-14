@@ -20,7 +20,7 @@
  "angle_from_corners": {
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q0b906f8b90.s9a5b4cee",
      "qc85018558c.s4fb3cc62",
@@ -32,7 +32,7 @@
  "angle_measure_drawn": {
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q1291e59896.sa59ee963",
      "q605408b7ad.s5d3a3882"
@@ -43,7 +43,7 @@
  "angle_missing_part": {
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q33540e9f34.s43406d2e",
      "q3bd0938c8a.s07233ec8",
@@ -69,7 +69,7 @@
   },
   "divide": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "qab2966e91b.s1e25292a",
      "qe4f2269927.sd5f0da03",
@@ -80,7 +80,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q33540e9f34.s43406d2e",
      "q6cae435bea.seb4d09f1",
@@ -93,7 +93,7 @@
  "area_model_divide": {
   "div_fact_remainder": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q0b7ae643f9.s18b5f95b",
      "q2f0c88b2f0.s807c737f",
@@ -107,7 +107,7 @@
   },
   "divide": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q357c226994.s8e98f3f9",
      "qdd329d5789.sa903551d"
@@ -116,7 +116,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q1dfee2716e.sfe6c9b60",
      "qdd329d5789.sa903551d"
@@ -125,7 +125,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q1dfee2716e.sfe6c9b60"
     ]
@@ -190,7 +190,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qe118e031a4.s6f2756b9"
     ]
@@ -200,7 +200,7 @@
  "benchmark_nearest": {
   "mixed_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do − on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q738f9c7914.s05e5a8e4"
     ]
@@ -209,8 +209,8 @@
  },
  "border_area": {
   "base:add_sub_within_1000": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing base:add_sub_within_1000",
+   "case": {
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q1ff3fb8c3d.s282c1d09",
      "q4ef5b8e663.s23c9e34c",
@@ -243,8 +243,8 @@
    }
   },
   "difference": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing − on whole",
+   "case": {
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q3d87ed7848.s64cf0e43",
      "q9de9d14a9c.s22b215cf",
@@ -275,18 +275,13 @@
     "reason": "no solution without it works on givens of these kinds",
     "solutions": [
      "q1ff3fb8c3d.s282c1d09",
+     "q4ef5b8e663.s23c9e34c",
+     "q9de9d14a9c.s22b215cf",
+     "qa483842869.s536e8854",
      "qaf25aa2d2a.sc79f2667",
      "qaf25aa2d2a.secf20c64",
      "qe01270967f.sf3358836",
      "qecb2a51188.s22d1e7d3"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on mixed",
-    "solutions": [
-     "q4ef5b8e663.s23c9e34c",
-     "q9de9d14a9c.s22b215cf",
-     "qa483842869.s536e8854"
     ]
    }
   },
@@ -299,17 +294,22 @@
    }
   },
   "product": {
+   "case": {
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
+    "solutions": [
+     "q4ef5b8e663.s23c9e34c",
+     "qa483842869.s536e8854",
+     "qebf56f26bb.s3fa349c2",
+     "qebf56f26bb.s5d23e0f2"
+    ]
+   },
    "method": {
     "reason": "solutions without it reach the answer without doing × on whole",
     "solutions": [
      "q1ff3fb8c3d.s282c1d09",
-     "q4ef5b8e663.s23c9e34c",
-     "qa483842869.s536e8854",
      "qaf25aa2d2a.sc79f2667",
      "qaf25aa2d2a.secf20c64",
-     "qe01270967f.sf3358836",
-     "qebf56f26bb.s3fa349c2",
-     "qebf56f26bb.s5d23e0f2"
+     "qe01270967f.sf3358836"
     ]
    }
   },
@@ -325,7 +325,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qebf56f26bb.s3fa349c2",
      "qebf56f26bb.s5d23e0f2"
@@ -342,7 +342,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qe01270967f.sf3358836",
      "qebf56f26bb.s3fa349c2"
@@ -350,16 +350,16 @@
    }
   },
   "whole_times_frac": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing × on fraction",
+   "case": {
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qe01270967f.sf3358836"
     ]
    }
   },
   "whole_times_mixed": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing × on mixed",
+   "case": {
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q4ef5b8e663.s23c9e34c",
      "q9de9d14a9c.s22b215cf",
@@ -373,7 +373,7 @@
  "collections_total": {
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q542016a7ae.sf1ed3616"
     ]
@@ -381,7 +381,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q42080dcb66.scf418d37"
     ]
@@ -406,16 +406,16 @@
    }
   },
   "frac_sub_like": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing − on fraction",
+   "case": {
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q2e50e7a7f7.sed173aa9"
     ]
    }
   },
   "mixed_difference": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing − on whole",
+   "case": {
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q9fe7ce4b1a.s0debdb10",
      "q9fe7ce4b1a.s56496d79",
@@ -468,7 +468,7 @@
  "convert": {
   "div_fact_remainder": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q6bd519d4d4.s2e419116",
      "q6bd519d4d4.scf21c49d",
@@ -509,7 +509,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q074af05e71.s43793db6",
      "q164757f20a.s58e4f57e",
@@ -579,7 +579,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q2096deb719.s5e8c33df",
      "q5b7c51350d.s5f125109",
@@ -689,7 +689,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q5b7c51350d.s5f125109",
      "q5df3431629.sf57d5272",
@@ -738,7 +738,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q15361b5cd0.sd3c1816c",
      "q15361b5cd0.se7b0a966",
@@ -825,7 +825,7 @@
  "counts_units_in": {
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on decimal, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q752cb18e2b.s4b00ebda"
     ]
@@ -965,7 +965,7 @@
  "dec_order": {
   "dec_compare": {
    "case": {
-    "reason": "solutions without it, applied here, do < on decimal, which is this step at this size",
+    "reason": "solutions without it, applied here, do <, which is this step on these values",
     "solutions": [
      "qe18de09ec7.s02c44a18"
     ]
@@ -975,16 +975,11 @@
  "dec_sum_as_fractions": {
   "frac_add_like": {
    "case": {
-    "reason": "no solution without it works on givens of these kinds",
-    "solutions": [
-     "qd57d42a6c1.sd6796220"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on fraction",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q81081f9160.s4717b594",
-     "q81081f9160.s6b80d436"
+     "q81081f9160.s6b80d436",
+     "qd57d42a6c1.sd6796220"
     ]
    }
   },
@@ -998,8 +993,8 @@
    }
   },
   "mixed_add": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on mixed",
+   "case": {
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q017fb669ab.s80744c23",
      "q021b569519.s3a6524a2",
@@ -1161,7 +1156,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q05a340fd0a.sffe86280",
      "q09b83c9aab.s65129c2a",
@@ -1230,7 +1225,7 @@
   },
   "whole_compare": {
    "case": {
-    "reason": "solutions without it, applied here, do < on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do <, which is this step on these values",
     "solutions": [
      "q888479cade.s4764cfdb"
     ]
@@ -1255,7 +1250,7 @@
   },
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q7b2f589dca.s34d7911b"
     ]
@@ -1272,7 +1267,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q7b2f589dca.s34d7911b",
      "qa86bb6676c.s271488c6",
@@ -1282,7 +1277,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q3c5344be01.s27a013d0",
      "qfff383c652.s8c722f45"
@@ -1387,7 +1382,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q011747c9ce.s6012077b",
      "q027a0c3d24.s2b718a1b",
@@ -1437,7 +1432,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q009be762db.s7a3e95d5",
      "q011747c9ce.s6012077b",
@@ -1515,7 +1510,7 @@
   },
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q78c12d4819.s765eda84",
      "qa9e9de38a5.s6806e276"
@@ -1541,7 +1536,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q578606b629.s08abd915",
      "qa9e9de38a5.s6806e276"
@@ -1550,7 +1545,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q578606b629.s08abd915"
     ]
@@ -1583,7 +1578,7 @@
  "divide_nearby_multiple": {
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q41025e5f49.s38cf30ed"
     ]
@@ -1591,7 +1586,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q58527b65e1.sb44add2b"
     ]
@@ -1601,7 +1596,7 @@
  "divide_partial_quotients": {
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q3de94ed1f7.s3b66d00f",
      "q65b87b1208.s57390cea",
@@ -1622,7 +1617,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q794872ee5d.s0de48341"
     ]
@@ -1630,7 +1625,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q3de94ed1f7.s3b66d00f",
      "q65b87b1208.s57390cea",
@@ -1640,7 +1635,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q3e6db9e431.s3078d317",
      "q65b87b1208.s57390cea",
@@ -1652,7 +1647,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q3de94ed1f7.s3b66d00f",
      "q794872ee5d.s0de48341",
@@ -1676,7 +1671,7 @@
   },
   "divide": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q3bafdb8609.sd65654d4",
      "q439bb92401.s60d3a9c0",
@@ -1709,7 +1704,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qac816f09af.s5cc6cfb6"
     ]
@@ -1717,7 +1712,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "qc7df3627e2.se09ef2ef",
      "qd29600bb09.s6ef05609"
@@ -1726,7 +1721,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q2ebc6e534d.se4e3143b",
      "q88cfd3853c.s5602cd6f",
@@ -1737,7 +1732,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qc7df3627e2.se09ef2ef",
      "qd29600bb09.s6ef05609"
@@ -1764,7 +1759,7 @@
   },
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "qe7c20af23b.s5602b7f4"
     ]
@@ -1798,7 +1793,7 @@
   },
   "whole_times_frac": {
    "case": {
-    "reason": "solutions without it, applied here, do × on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qf4e40f8f49.s337cb839"
     ]
@@ -1864,8 +1859,8 @@
  },
  "equiv_scale": {
   "times_ten": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing × on fraction",
+   "case": {
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q0081cfbcb1.s9d4564b0"
     ]
@@ -1957,26 +1952,26 @@
   },
   "div_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
+     "q0154417bcf.sbd165d93",
+     "q0d25a0e6f1.s03a30835",
      "q56fa641617.se7dec889",
      "q70ecb903ef.s0bea8e55",
+     "q70ecb903ef.sd260fe24",
+     "qb266a3623a.s2124c805",
+     "qc44cc19389.s6d2d37ec",
      "qc44cc19389.saab65948",
      "qc44cc19389.sda9951d7",
+     "qc817b5463c.s93a3431a",
+     "qc95b4cbccb.s97ce58e4",
      "qd787b00e2d.s10fc5518"
     ]
    },
    "method": {
-    "reason": "solutions without it reach the answer without doing ÷ on decimal",
+    "reason": "solutions without it reach the answer without doing ÷ on whole",
     "solutions": [
-     "q0154417bcf.sbd165d93",
-     "q0d25a0e6f1.s03a30835",
      "q269f70f60a.s77c113dd",
-     "q70ecb903ef.sd260fe24",
-     "qb266a3623a.s2124c805",
-     "qc44cc19389.s6d2d37ec",
-     "qc817b5463c.s93a3431a",
-     "qc95b4cbccb.s97ce58e4",
      "qf7b9c8f502.s00474700"
     ]
    }
@@ -2113,14 +2108,9 @@
   },
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
-     "q2b9c95fa07.sb345d88e"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on fraction",
-    "solutions": [
+     "q2b9c95fa07.sb345d88e",
      "q81ca722bae.s03dcf37f"
     ]
    }
@@ -2135,28 +2125,38 @@
    }
   },
   "times_ten": {
+   "case": {
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
+    "solutions": [
+     "q76f27c364e.sd46b2780"
+    ]
+   },
    "method": {
     "reason": "solutions without it reach the answer without doing × on whole",
     "solutions": [
-     "q1cea22715b.se242d613",
-     "q76f27c364e.sd46b2780"
+     "q1cea22715b.se242d613"
     ]
    }
   },
   "unit_add_sub": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on whole",
+   "case": {
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q0805a8d5b3.sd9d7a20e"
     ]
    }
   },
   "whole_times_frac": {
+   "case": {
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
+    "solutions": [
+     "q9830ad9e1c.sa3614b8a"
+    ]
+   },
    "method": {
     "reason": "solutions without it reach the answer without doing × on fraction",
     "solutions": [
-     "q1cea22715b.se242d613",
-     "q9830ad9e1c.sa3614b8a"
+     "q1cea22715b.se242d613"
     ]
    }
   }
@@ -2183,8 +2183,8 @@
    }
   },
   "mixed_add": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on mixed",
+   "case": {
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "qd2b0475c59.s6f6028ce"
     ]
@@ -2228,7 +2228,7 @@
  "factor_regroup": {
   "divide": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "qc3e5d06842.sf9bca894",
      "qdcd8e20806.s8be18655"
@@ -2237,7 +2237,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qc3e5d06842.sf2faf7d0",
      "qc579057ec0.se0208c37",
@@ -2247,7 +2247,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q41d9f3e83f.sb246b5dc",
      "qd56d78a4c6.sa40217ae"
@@ -2412,7 +2412,7 @@
  "frac_add_tenths_hundredths": {
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q17becc3d22.sc2b99db8",
      "q63c0adc8b0.seefd70ad",
@@ -2426,7 +2426,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q18240bc34d.s7f198722",
      "q4490262b82.s194b9082",
@@ -2453,7 +2453,7 @@
  "frac_add_tenths_hundredths_as_decimals": {
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q19a872af3b.s5351d410",
      "q61ff18c93b.s741994d1",
@@ -2491,7 +2491,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q05276269b5.s4971f5b6",
      "qa637a2a1eb.s68ad22b4",
@@ -2618,21 +2618,16 @@
   },
   "frac_compare": {
    "case": {
-    "reason": "solutions without it, applied here, do < on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do <, which is this step on these values",
     "solutions": [
      "q4b9ea26a53.s42fb7b4c",
      "q5135a1a451.sf770436b",
      "qa84de5fe2b.s9ed5bf36",
-     "qe69162ceae.s178f5233",
-     "qfc33f239ac.s6142bd32"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing < on fraction, frac_compare_as_mixed",
-    "solutions": [
      "qd1d95a68bf.s3958f486",
      "qd1d95a68bf.sebe5484a",
-     "qdf6dd855cd.sf438992f"
+     "qdf6dd855cd.sf438992f",
+     "qe69162ceae.s178f5233",
+     "qfc33f239ac.s6142bd32"
     ]
    }
   },
@@ -2705,7 +2700,7 @@
   },
   "frac_compare": {
    "case": {
-    "reason": "solutions without it, applied here, do < on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do <, which is this step on these values",
     "solutions": [
      "q07c96e9872.sd6bb3cbf",
      "q0ad653eb32.s39236993",
@@ -2872,7 +2867,7 @@
   },
   "frac_compare": {
    "case": {
-    "reason": "solutions without it, applied here, do < on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do <, which is this step on these values",
     "solutions": [
      "q078d41e3f3.sed3c1be5",
      "q0c2b8d91ab.s1df19c9b",
@@ -2901,6 +2896,7 @@
      "qae76e7d490.s4433024c",
      "qae76e7d490.sf25b6a25",
      "qb07413ec82.s40d96876",
+     "qb361cf8dd9.s13872abc",
      "qc5248f0321.sffade6a7",
      "qd79d40aa7a.sd490bfdd",
      "qdbee880c5c.s09bae7a6",
@@ -2910,12 +2906,6 @@
      "qe19dada2c8.se8c8b783",
      "qf0ab120d33.s55479476",
      "qf234822cfe.s86fe4d9a"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing < on mixed",
-    "solutions": [
-     "qb361cf8dd9.s13872abc"
     ]
    }
   },
@@ -2969,7 +2959,7 @@
   },
   "frac_compare": {
    "case": {
-    "reason": "solutions without it, applied here, do < on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do <, which is this step on these values",
     "solutions": [
      "q11e6395428.s8025272f",
      "q6e3644c967.s06353f50",
@@ -3089,7 +3079,7 @@
   },
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q091cab0b0e.sbe60818e"
     ]
@@ -3106,8 +3096,8 @@
    }
   },
   "frac_sub_like": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing − on fraction",
+   "case": {
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q091cab0b0e.sbe60818e",
      "q25f7c6bc79.s3aa0adf3"
@@ -3123,8 +3113,8 @@
    }
   },
   "mixed_sub": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing − on mixed",
+   "case": {
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q1e0803cec6.sf8642c66",
      "q25f7c6bc79.s3aa0adf3",
@@ -3205,7 +3195,7 @@
   },
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q09db1379f8.s2fb6221d"
     ]
@@ -3247,8 +3237,8 @@
    }
   },
   "mixed_add": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on mixed",
+   "case": {
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q09db1379f8.s2fb6221d",
      "q133be4b9a2.s83d1e2d8",
@@ -3291,7 +3281,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q09db1379f8.s2fb6221d",
      "q7c76fe3de1.s48bb18a4"
@@ -3336,19 +3326,14 @@
     "reason": "no solution without it works on givens of these kinds",
     "solutions": [
      "qa0f33a6d2a.s2e0b05cf",
-     "qa0f33a6d2a.s2f86ee9b"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on fraction",
-    "solutions": [
+     "qa0f33a6d2a.s2f86ee9b",
      "qfa7d10323b.s10897d6a"
     ]
    }
   },
   "mixed_add": {
    "case": {
-    "reason": "solutions without it, applied here, do + on mixed, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q013ca11739.sff737544",
      "q01643eb65a.s9b6eed65",
@@ -3425,7 +3410,7 @@
   },
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q099b8898ce.sd7e6e9a9",
      "q1160ea861b.s1e8b278a",
@@ -3456,7 +3441,7 @@
  "frac_sub_like": {
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q3a34bc5a4c.sa1429c17",
      "q57e8bc419f.s4be70095",
@@ -3542,7 +3527,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q6c841e2d7f.s9754f8a1"
     ]
@@ -3570,7 +3555,7 @@
  "groups_of_size": {
   "div_fact_remainder": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q2e16aad8bf.sa6809756",
      "q611f672e08.sa003f1ac",
@@ -3598,7 +3583,7 @@
   },
   "div_fact_remainder": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "qcd0c706378.sd8c6c98f"
     ]
@@ -3606,7 +3591,7 @@
   },
   "divide": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q0ad7a99447.se68482b6",
      "qb393cdc7c5.sc4d17a2e",
@@ -3622,7 +3607,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qcd0c706378.sd8c6c98f"
     ]
@@ -3648,8 +3633,8 @@
    }
   },
   "mixed_add": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on mixed",
+   "case": {
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q512b50c769.s14f71165"
     ]
@@ -3672,7 +3657,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q1f96e0d3b0.saf9a8c8d",
      "q8dbc56c8af.s24391598",
@@ -3686,7 +3671,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q05ae377d36.sfdd34503",
      "q2a297c152d.s7ef3106b",
@@ -3723,7 +3708,7 @@
   },
   "whole_times_frac": {
    "case": {
-    "reason": "solutions without it, applied here, do × on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q05ae377d36.sfdd34503",
      "q2a297c152d.s7ef3106b",
@@ -3799,7 +3784,7 @@
  "less_by": {
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q1a6a12832d.s1171caa9",
      "q1edaf0b828.s83471dc9",
@@ -3828,7 +3813,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q2a9b407cae.s5d76c6bf"
     ]
@@ -3884,7 +3869,7 @@
   },
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q1a1a256cc2.s9619a640",
      "q1e38e43fbc.s73ba973e",
@@ -4017,7 +4002,7 @@
   },
   "mixed_sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q32f51635c9.s64b8e888"
     ]
@@ -4025,7 +4010,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q05937b6fbb.s3f0e041a",
      "q144242d176.sd921f6ad",
@@ -4039,7 +4024,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q269e4d3bac.s9c30120e"
     ]
@@ -4115,7 +4100,7 @@
   },
   "measure_difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q0f4aae4578.sefb8811e",
      "q3f2989e25a.s87d615dd",
@@ -4127,7 +4112,7 @@
   },
   "mixed_difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q0972b471db.se68b5572",
      "q3f2989e25a.sf18be1e1",
@@ -4218,7 +4203,7 @@
   },
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q0daeb10a99.scca163d7",
      "q2f7f3d99cf.s8827345b",
@@ -4258,7 +4243,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q96f19e1cf2.s11b3a7f6",
      "qa83bf9f562.s8d21799b",
@@ -4311,7 +4296,7 @@
   },
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q175b5f99ac.sd153a722",
      "q3dd2e751d8.sdb1d7a1f",
@@ -4336,7 +4321,7 @@
   },
   "mixed_add": {
    "case": {
-    "reason": "solutions without it, applied here, do + on mixed, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q11551d010b.s0755a850",
      "q2440a15866.sa0876ad0",
@@ -4384,7 +4369,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "qccfd49c7c9.s55e3dc1e",
      "qf92d750db0.sf78b4443"
@@ -4410,7 +4395,7 @@
   },
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q1b49939d4c.sfc9783d2",
      "q3f6cfdd151.s3b4b48e7",
@@ -4464,7 +4449,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q5f00158ab0.s1c656e40",
      "q5f00158ab0.s9aff70e4",
@@ -4479,7 +4464,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q9fbda46aba.sea9b4547"
     ]
@@ -4560,7 +4545,7 @@
  "mixed_sub": {
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "qe3229d138a.sfbb68803"
     ]
@@ -4568,7 +4553,7 @@
   },
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q0c46470b41.se3c4529d",
      "q358842f995.sae9f29f3",
@@ -4578,12 +4563,7 @@
      "q635d29f998.s3d34f5ef",
      "q7a19821647.s5090b347",
      "qc29f364f3c.se1e2214e",
-     "qe26e5dfbc9.s389e38b3"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on mixed",
-    "solutions": [
+     "qe26e5dfbc9.s389e38b3",
      "qf34a5a16a1.s23d46b81"
     ]
    }
@@ -4603,44 +4583,39 @@
   },
   "frac_sub_like": {
    "case": {
-    "reason": "solutions without it, applied here, do − on fraction, which is this step at this size",
-    "solutions": [
-     "q28146691a4.s7be77c0e",
-     "q358842f995.sae9f29f3",
-     "q3d6807d47c.s391619f2",
-     "q50435429b5.s83581273",
-     "qb8dde9e00a.se20f8342",
-     "qba39e9a54c.s951f5b18",
-     "qbd451dd63e.see81d3bb",
-     "qf01d5c69bc.s00f36efa"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing − on fraction",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q06e78e0840.sdaf7ba04",
      "q06e78e0840.seda3fc49",
+     "q28146691a4.s7be77c0e",
+     "q358842f995.sae9f29f3",
+     "q3d6807d47c.s391619f2",
      "q3f11a10935.sfeee1b93",
      "q41b33e9ab6.sfd7cd194",
+     "q50435429b5.s83581273",
      "q5536a3f4f4.se0614f15",
      "q5b0ec5596b.s141bd76b",
      "q5b0ec5596b.s15c196dc",
      "q62476ca2de.s6a6ecd56",
      "q635d29f998.s3d34f5ef",
      "q7a19821647.s5090b347",
+     "qb8dde9e00a.se20f8342",
+     "qba39e9a54c.s951f5b18",
+     "qbd451dd63e.see81d3bb",
      "qc29f364f3c.se1e2214e",
      "qc7f0d1a48f.s97113b54",
      "qd81d3e009e.s5d07c313",
      "qe0a726f2af.s30565842",
      "qe0a726f2af.sc81fe0a4",
      "qe26e5dfbc9.s389e38b3",
+     "qf01d5c69bc.s00f36efa",
      "qf4e42469aa.saaf09314"
     ]
    }
   },
   "mixed_add": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on mixed",
+   "case": {
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q0c46470b41.se3c4529d",
      "qf01d5c69bc.s00f36efa",
@@ -4765,7 +4740,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on mixed, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q7dc7c8f805.s1ff66dd0"
     ]
@@ -4774,8 +4749,8 @@
  },
  "mixed_sub_from_one": {
   "frac_add_like": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on fraction",
+   "case": {
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "qa581a2775f.s9e8a216c"
     ]
@@ -4811,10 +4786,12 @@
   },
   "mixed_add": {
    "case": {
-    "reason": "no solution without it works on givens of these kinds",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
+     "q063b81d1e8.s24ebf00e",
      "q0c46470b41.sc4780372",
      "q271458c505.s2d8f3312",
+     "q2d4d85e30c.s28b7de3d",
      "q4ba1e432a0.s51f032db",
      "q68cdb6ba52.sc1fbe8a7",
      "q73e766eb4c.sa5473ef3",
@@ -4824,14 +4801,7 @@
      "qb28656d012.s73164393",
      "qc6edaa5e99.s1eb3c43f",
      "qcc3e7ed587.s261f7059",
-     "qeb4ccc3816.sa3dcc6e0"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on mixed",
-    "solutions": [
-     "q063b81d1e8.s24ebf00e",
-     "q2d4d85e30c.s28b7de3d",
+     "qeb4ccc3816.sa3dcc6e0",
      "qf34a5a16a1.sd35ec2a0",
      "qfe81115405.s913ef354"
     ]
@@ -4935,7 +4905,7 @@
   },
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q264529751c.s4cd14391",
      "q33e55c08a8.s43643721",
@@ -4957,7 +4927,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q0869391e3b.sd060e5db",
      "q0d5b520585.sd981ed13",
@@ -5020,7 +4990,7 @@
   },
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q00418c653d.s8ba9d1ec",
      "q2ca429bed9.sd2d026fa",
@@ -5037,7 +5007,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q145e36084a.s15b6b0c7",
      "q27b1f77651.sab2e2eb7",
@@ -5196,7 +5166,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q3d900430a4.sa9f07857",
      "q89ec3ea183.s0bbb5f99",
@@ -5207,7 +5177,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q0f37c33b70.sdb42349d",
      "q1f9ee53269.s78f0bdca",
@@ -5336,16 +5306,16 @@
  "num_compare_forms": {
   "dec_compare": {
    "case": {
-    "reason": "no solution without it works on givens of these kinds",
+    "reason": "solutions without it, applied here, do <, which is this step on these values",
     "solutions": [
+     "qa1c781fefd.s8a994004",
      "qc7ba23f082.s0b80c6e4"
     ]
    },
    "method": {
     "reason": "solutions without it reach the answer without doing < on decimal",
     "solutions": [
-     "q3f1ca34d86.sf3113fb2",
-     "qa1c781fefd.s8a994004"
+     "q3f1ca34d86.sf3113fb2"
     ]
    }
   },
@@ -5460,7 +5430,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q5fcf00483b.s3d8f42aa",
      "qcec5f5775f.s6276f52f"
@@ -5487,8 +5457,8 @@
    }
   },
   "mixed_add": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on mixed",
+   "case": {
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q4b3b0538ae.s9487fb37",
      "q9de6740fb9.sb1bfd50f",
@@ -5520,7 +5490,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q1eaf1873be.sc6a0f83a",
      "qf66dd83747.s6baccc12"
@@ -5558,7 +5528,7 @@
   },
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q4e68d1eaff.s702215c1",
      "q9dc77b10c3.sff69462b",
@@ -5568,7 +5538,7 @@
   },
   "less_by": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q4e68d1eaff.s702215c1",
      "q9dc77b10c3.sff69462b",
@@ -5590,7 +5560,7 @@
  "pattern_terms": {
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q158837047b.sed359b12",
      "q537759f064.s179063a4",
@@ -5610,48 +5580,33 @@
   },
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
-    "solutions": [
-     "q3d1bb5eabd.s73aa5b0b"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on mixed",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q3d1bb5eabd.s2622411b",
+     "q3d1bb5eabd.s73aa5b0b",
      "q3d1bb5eabd.scc14b5e7"
     ]
    }
   },
   "product": {
    "case": {
-    "reason": "no solution without it works on givens of these kinds",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
+     "q3ea9903644.s80ed02a9",
      "q8d971a23e1.s2a4ea7c0",
      "q8d971a23e1.s73b5473e",
      "qe12d6d20ca.s837abe58"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing × on whole",
-    "solutions": [
-     "q3ea9903644.s80ed02a9"
     ]
    }
   },
   "sum": {
    "case": {
-    "reason": "no solution without it works on givens of these kinds",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
+     "q3ea9903644.s80ed02a9",
      "q8d971a23e1.s2a4ea7c0",
      "q8d971a23e1.s73b5473e",
      "qe12d6d20ca.s837abe58"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing + on whole",
-    "solutions": [
-     "q3ea9903644.s80ed02a9"
     ]
    }
   },
@@ -5695,7 +5650,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "qb97cd6bf88.s017c5a54"
     ]
@@ -5703,7 +5658,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q4e9fa2a760.sc17e25f2"
     ]
@@ -5746,7 +5701,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q58dd68e33a.sa12490bd"
     ]
@@ -5818,7 +5773,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q0e4753b388.s481d3b61",
      "q0f47081263.s472683c1",
@@ -5861,7 +5816,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q1425cd7065.s1d90de37",
      "q3e7f473f3d.s12f263c8",
@@ -5884,7 +5839,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q3e2ce659a0.s9a2a5421",
      "q40d9f301af.s18ad1480",
@@ -5900,7 +5855,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q0be491d1aa.s432aadba",
      "q0e4753b388.s481d3b61",
@@ -5973,7 +5928,7 @@
   },
   "unit_times_unit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q0e4753b388.s481d3b61",
      "q12c0e9edac.s611697d9",
@@ -6024,15 +5979,15 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q4d6f973895.s05da3a8f"
     ]
    }
   },
   "whole_times_frac": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing × on fraction",
+   "case": {
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q67d15ce159.sda935290"
     ]
@@ -6055,7 +6010,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q509d602ccc.s95e78b27",
      "qbc2a76b96f.s69439546"
@@ -6064,7 +6019,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q15c13c73a9.sec9ad954",
      "q7706039da6.s4cb8b633"
@@ -6143,7 +6098,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q01bc589874.sdf63a594",
      "q0747bd1732.s044e65c4",
@@ -6223,7 +6178,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q0ebf94f873.s97c1b687",
      "q0ebf94f873.sca44c8d5",
@@ -6254,7 +6209,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q3952b71ab7.sb8b47069",
      "q55d5ac42d3.s5df7678b",
@@ -6265,7 +6220,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q01bc589874.sdf63a594",
      "q0747bd1732.s044e65c4",
@@ -6346,7 +6301,7 @@
   },
   "unit_times_unit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q01bc589874.sdf63a594",
      "q0747bd1732.s044e65c4",
@@ -6403,7 +6358,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q18dd614a87.s19c4aedc",
      "q2d9b009e41.s4241b3bd",
@@ -6416,7 +6371,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qe5fdd83c8c.s51773885"
     ]
@@ -6424,7 +6379,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qa92f78db04.s9c88eedc",
      "qc04f7e4e5a.s4d018938",
@@ -6464,7 +6419,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q46df28f9b6.s01f1bf50"
     ]
@@ -6490,7 +6445,7 @@
   },
   "mixed_sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q664eb46101.s6b6081ca",
      "qe7ad296796.s291d547d",
@@ -6500,7 +6455,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q11c937c481.seb168c85",
      "q19e79711af.s9a16f936",
@@ -6520,7 +6475,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q11c937c481.seb168c85",
      "q1f3aca5178.s911212ce",
@@ -6538,7 +6493,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q01790eb5fc.sabb71604"
     ]
@@ -6566,7 +6521,7 @@
  "rect_side_from_area": {
   "divide": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q1cafaf9520.s5dadbd4d",
      "q7bd5e52518.s754b7aed",
@@ -6579,7 +6534,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q798da6aa8f.s7001d44a",
      "qf655a40227.sbaaeb64c"
@@ -6599,7 +6554,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q50051aca70.s545478e2"
     ]
@@ -6709,7 +6664,7 @@
   },
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q076740f660.s79d61aa0",
      "q076740f660.s9aa798ef",
@@ -6721,7 +6676,7 @@
   },
   "mixed_difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q21f4cd8ffa.s5226c200",
      "q21f4cd8ffa.s5a8e1074",
@@ -6737,7 +6692,7 @@
   },
   "mixed_sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q2225d8cbf5.s2925b3d9",
      "q2225d8cbf5.s64db1c90",
@@ -6757,7 +6712,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q076740f660.s79d61aa0",
      "q1f7639a8fa.s29516d24",
@@ -6773,7 +6728,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q1f7639a8fa.s8b039501",
      "q2225d8cbf5.sfc642898",
@@ -6817,7 +6772,7 @@
   },
   "whole_compare": {
    "case": {
-    "reason": "solutions without it, applied here, do < on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do <, which is this step on these values",
     "solutions": [
      "q12a18ba886.s16ee0a4d",
      "q164fc88ff5.s1b08c812",
@@ -6862,7 +6817,7 @@
   },
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q0e571695e0.s5546131b",
      "q55251477a3.sf8119bba",
@@ -6885,7 +6840,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q2366ad4713.sd19fb309",
      "q3dd4e6c9f1.s5b43937a",
@@ -6906,7 +6861,7 @@
   },
   "div_fact_remainder": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q084725e3c5.s0dd6f230",
      "q084725e3c5.scb606d48",
@@ -6920,7 +6875,7 @@
   },
   "divide": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q01e673a07e.s70c658a4",
      "q084725e3c5.s58cf2881",
@@ -7082,7 +7037,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q138dfb551a.sd4df562e",
      "q226afab773.sd1e6064b",
@@ -7106,7 +7061,7 @@
  "sum_then_times": {
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q7812a3f31d.se6a2c01d"
     ]
@@ -7114,7 +7069,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qb2e032fe79.sf5e1e8a5"
     ]
@@ -7215,7 +7170,7 @@
   },
   "frac_add_like": {
    "case": {
-    "reason": "solutions without it, applied here, do + on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q28fef50c13.s642a05ef",
      "q96aa7f4afd.s04bd67aa",
@@ -7251,7 +7206,7 @@
   },
   "frac_sub_like": {
    "case": {
-    "reason": "solutions without it, applied here, do − on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q28fef50c13.sc121c2cf",
      "q55211da06a.s11000104",
@@ -7266,7 +7221,7 @@
   },
   "mixed_difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q47423362c8.s0bd5e31d"
     ]
@@ -7284,7 +7239,7 @@
   },
   "mixed_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do − on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q28fef50c13.s642a05ef",
      "q28fef50c13.sbbd2824f"
@@ -7307,7 +7262,7 @@
   },
   "mixed_sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q47423362c8.s0bd5e31d"
     ]
@@ -7344,7 +7299,7 @@
  "take_away_many_estimate": {
   "difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q580cdd286c.s0e7855d8",
      "qc2af68b190.s3ccf40ff"
@@ -7353,7 +7308,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q580cdd286c.s0e7855d8",
      "qc2af68b190.s3ccf40ff",
@@ -7363,7 +7318,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, −, which is this step on these values",
     "solutions": [
      "q99e780ebce.s8731ba43",
      "qefd4128893.s4caa9776"
@@ -7405,7 +7360,7 @@
  "time_before": {
   "mixed_difference": {
    "case": {
-    "reason": "solutions without it, applied here, do − on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q89c7cd3280.s399ec9f3"
     ]
@@ -7415,7 +7370,7 @@
  "times_as_many": {
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q2a8b141cd0.s5b83a09a",
      "q337e4d437a.s995c625b",
@@ -7428,7 +7383,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q3536c012b3.s3d78be10",
      "q36bd7f0a49.s07fa22cc",
@@ -7438,7 +7393,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qcd4f2da437.seeb9bd76"
     ]
@@ -7467,7 +7422,7 @@
  "times_as_many_find_k": {
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q0b252151f1.s2ce3f910"
     ]
@@ -7495,7 +7450,7 @@
   },
   "div_fact_remainder": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q155c060345.s85ed679c",
      "q50f6c0cfc9.s075e9bd6",
@@ -7505,7 +7460,7 @@
   },
   "div_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q4f8ab8827d.s26dffad0",
      "qfc5c10852e.s378cc89c"
@@ -7514,7 +7469,7 @@
   },
   "divide": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "q32e2432059.sc8fd07ae",
      "q4da51a324e.s8221947d",
@@ -7524,7 +7479,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qab5211d039.sf05073f7"
     ]
@@ -7570,13 +7525,8 @@
     "reason": "no solution without it works on givens of these kinds",
     "solutions": [
      "q192feeed65.s92a1edf9",
+     "q5914ac6608.sebb23eda",
      "q7742fd72b6.s346a69cb"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing × on whole",
-    "solutions": [
-     "q5914ac6608.sebb23eda"
     ]
    }
   },
@@ -7589,8 +7539,8 @@
    }
   },
   "whole_times_mixed": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing × on mixed",
+   "case": {
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q92692391e1.s3d6e31be",
      "q92692391e1.sa45e6736"
@@ -7775,7 +7725,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q1154ff9c00.scfe028c3",
      "q681408c19e.sccaf96f9",
@@ -7789,7 +7739,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q2fb993cb8e.s1be4bf1f",
      "q8242c77dcf.sedc48106"
@@ -7816,7 +7766,7 @@
  "unfolded_perimeter": {
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q899ac6de4b.sc2313ef1",
      "qfb4446d818.s50988ed6"
@@ -7827,7 +7777,7 @@
  "unit_add_bundle": {
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q21363e02dd.s88ff877c",
      "q98ae1169f7.sfb940538"
@@ -7933,7 +7883,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q0345c825c5.s92f687a6",
      "q1a0c2e3f19.sa9ff3064",
@@ -7968,7 +7918,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q470d5ffb11.sd98fa7b2",
      "q6925a4620a.sea1ede37",
@@ -7980,7 +7930,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q470d5ffb11.sd98fa7b2",
      "qea881c31b8.s240e3467",
@@ -8014,7 +7964,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qe176feba7a.s650408fa"
     ]
@@ -8022,7 +7972,7 @@
   },
   "times_ten": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q571c10f749.s3686b575",
      "qe1848534e2.s9ecb93d4"
@@ -8031,7 +7981,7 @@
   },
   "unit_add_sub": {
    "case": {
-    "reason": "solutions without it, applied here, do + on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "qe1848534e2.s9ecb93d4"
     ]
@@ -8074,18 +8024,13 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q3ce471496d.s61c7930c",
      "qa388c858da.s849d0ad5",
+     "qcb48607489.s0d871fb1",
      "qd246bcd541.s88022e3f",
      "qd246bcd541.se6e78da5"
-    ]
-   },
-   "method": {
-    "reason": "solutions without it reach the answer without doing × on whole",
-    "solutions": [
-     "qcb48607489.s0d871fb1"
     ]
    }
   },
@@ -8102,8 +8047,8 @@
  },
  "whole_times_frac_mixed": {
   "div_fact_remainder": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing ÷ on fraction",
+   "case": {
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "qf4c42775ee.s16db23e5"
     ]
@@ -8111,7 +8056,7 @@
   },
   "divide": {
    "case": {
-    "reason": "solutions without it, applied here, do ÷ on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ÷, which is this step on these values",
     "solutions": [
      "qfd5d4edd07.s4f16c683"
     ]
@@ -8119,7 +8064,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qd62d7e33ac.s2bf26510",
      "qfd5d4edd07.s4f16c683"
@@ -8149,7 +8094,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qf4c42775ee.s16db23e5"
     ]
@@ -8157,7 +8102,7 @@
   },
   "whole_times_frac": {
    "case": {
-    "reason": "solutions without it, applied here, do × on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qc0347c6708.s9c393b52",
      "qd62d7e33ac.s2bf26510",
@@ -8189,7 +8134,7 @@
   },
   "product": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qa79549fef6.s5d455b15"
     ]
@@ -8197,7 +8142,7 @@
   },
   "sum": {
    "case": {
-    "reason": "solutions without it, applied here, do + on mixed, which is this step at this size",
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q0f9e18a606.sda98b71d",
      "q330c6ade1e.s10d51806",
@@ -8230,7 +8175,7 @@
   },
   "unit_times_digit": {
    "case": {
-    "reason": "solutions without it, applied here, do × on whole, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q471afb7704.sf8e4a2bc"
     ]
@@ -8238,7 +8183,7 @@
   },
   "whole_times_frac": {
    "case": {
-    "reason": "solutions without it, applied here, do × on fraction, which is this step at this size",
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "qb013c98db9.sf2549699"
     ]

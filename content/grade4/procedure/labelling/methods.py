@@ -12,8 +12,9 @@ whether B's solutions without X would still reach the answer on this problem. De
   that work on givens of the same kinds (a solution for other kinds of givens doesn't apply as written) are
   applied as written to this problem: each of their steps does one operation on one kind of number, and on this
   problem it does that same operation on this problem's numbers. If one of those steps does X's operation on X's
-  kind of number, then on this problem that step is X: here it is X's operation at a size the other problems
-  don't have, so the solutions without X need X on this problem. A case. So is X where no solution without X
+  operation, on whatever kind of number, then on this problem that step is X: here it is X's operation on values
+  the other problems don't have, so the solutions without X need X on this problem. A case (P "A new method must
+  differ from the nearest one"). So is X where no solution without X
   works on givens of these kinds: no solution shows the problem done without it.
 - If none does, the solutions without X reach the answer without ever doing X's operation on that kind of
   number: X isn't needed, so the solutions using it are a different method, B_by_<X...>, naming every such X.
@@ -65,7 +66,7 @@ def signs(text):
 def op_of(label, text):
     """The operations a step does: another skill's by that skill, a base step, a rewrite or a step of the
     solution's own skill by the signs it writes."""
-    if label in TEXT or label == 'base' or label in REWRITE:
+    if label in TEXT or label == 'base' or label.startswith('base:') or label in REWRITE:
         return signs(text)
     if label in OP:
         return {(OP[label], kind(text))}
@@ -102,12 +103,15 @@ def verdicts(meth, res, steps_text, gsig, question=lambda x: x):
                     continue
                 same = [k0 for k0 in ks if x not in uses[k0] and gsig[k0[0]] == gsig[k[0]]]
                 free = set().union(*[ops(k0, b) for k0 in same])
+                xop = set().union(*[op_of(l, steps_text[k][st]) for st, l in res[k].items() if question(l) == x])
                 if x in REWRITE:
                     v, why = 'case', 'rewrites into the form the givens or the answer call for'
                 elif not same:
                     v, why = 'case', 'no solution without it works on givens of these kinds'
-                elif (xop := set().union(*[op_of(l, steps_text[k][st]) for st, l in res[k].items() if question(l) == x])) & free:
-                    v, why = 'case', 'solutions without it, applied here, do ' + ', '.join(' on '.join(o) for o in sorted(xop & free)) + ', which is this step at this size'
+                elif {o[0] for o in xop} & {o[0] for o in free}:
+                    # the nearest method, used on this problem, takes this step: the kind of number it works on here is
+                    # this problem's values (P "A new method must differ from the nearest one")
+                    v, why = 'case', 'solutions without it, applied here, do ' + ', '.join(sorted({o[0] for o in xop} & {o[0] for o in free})) + ', which is this step on these values'
                 else:
                     v, why = 'method', 'solutions without it reach the answer without doing ' + ', '.join(' on '.join(o) for o in sorted(xop))
                 out.setdefault(b, {}).setdefault(x, {}).setdefault(v, {'reason': why, 'solutions': []})['solutions'].append('.'.join(k))
