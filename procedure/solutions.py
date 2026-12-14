@@ -42,6 +42,9 @@ labels.json   (P step 3; written by job 3)
       exclusive_cases  {skill id: [[skill id, skill id]]}: for a skill, pairs of extra steps that problems of one
                  form call for and that no single hard problem can cover together ("Problems that differ only in
                  what they give"). Empty where job 3 judged that one hard problem covers every variation.
+      hard_problems  ["<problem>.<solution>"]: solutions of ours that step 1 wrote as hard problems step 4 asked
+                 for (P step 1, "Hard problems step 4 asks for"); a form of a skill with one settles what that form
+                 needs, so step 4 asks for no other
       forms      {problem id: form id}: problems of one form ("Problems that differ only in what they give")
       solvable   {problem id: [skill ids]}: every skill whose method can solve the problem, where that is more
                  than its collected solutions show (for "Choosing between them is a skill of its own only where

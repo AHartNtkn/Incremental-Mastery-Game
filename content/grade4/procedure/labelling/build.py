@@ -110,6 +110,7 @@ for k,r in res.items():
         q=question(l)
         if q and len(_steps_q.get(q,()))>1 and q!=own_q:
             labels['steps'][f'{k[0]}.{k[1]}.{st}']=q
+labels['hard_problems']=sorted('.'.join(k) for k in _HARD)
 for pid,p in c.items():
     labels['forms'][pid]=p['form']+'|'+','.join(f'{k}:{kind(v)}' for k,v in sorted(p['gives'].items()))
 # solvable: every method skill that can solve the problem

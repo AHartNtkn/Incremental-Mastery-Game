@@ -214,6 +214,7 @@ def build(collected, divided, labels, answers, base):
 
     forms = labels.get("forms") or {}
     prereqs, extras, own_rules, requests = {}, {}, {}, []
+    settled = {(labels["solutions"][k], forms.get(k.split(".")[0])) for k in labels.get("hard_problems") or []}
     for g, ks in nodes.items():
         # a problem needs what every one of its solutions of this method uses, since any of them will do; the
         # method requires what every one of its problems needs (P step 4); what only some need is their extra.
@@ -232,6 +233,8 @@ def build(collected, divided, labels, answers, base):
         # a skill every other form uses but one form's collected problems don't: they don't show whether that
         # form's hard problem needs it, so a hard problem of that form is asked of step 1 (P step 4)
         for f, u in byform.items():
+            if (g, f) in settled:
+                continue  # a hard problem of this form was written: what it doesn't use is an extra (P step 4)
             others = [v for o, v in byform.items() if o != f]
             for a in (set.intersection(*others) - u if others else set()):
                 requests.append({"skill": g, "form": f, "uses": a})
