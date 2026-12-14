@@ -1,0 +1,57 @@
+{
+  "problem": "q52e127da13",
+  "solution": "sd3c39fc9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:data"
+      ],
+      "produces": "whole parts 3, 0, 2, 4, 0, 3, 0, 0, 3, 1: greatest 4, only in 4 1/8: greatest 4 1/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:data"
+      ],
+      "produces": "whole part 0 (less than 1): 1/2, 5/8, 3/8, 2/4; every other measurement is at least 1"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "1/2 = (1 × 4)/(2 × 4) = 4/8",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "2/4 = (2 × 2)/(4 × 2) = 4/8",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "4/8, 5/8, 3/8, 4/8: 3 < 4 < 5: least 3/8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s1",
+        "s5"
+      ],
+      "produces": "4 1/8 − 3/8 = 3 9/8 − 3/8 = 3 6/8 (1/8 < 3/8: 4 1/8 = 3 + 8/8 + 1/8 = 3 9/8; 9/8 − 3/8 = 6/8; 3 − 0 = 3): range 3 6/8",
+      "answers": "q2346f675b1"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}
