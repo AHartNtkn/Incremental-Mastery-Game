@@ -18,7 +18,9 @@ replaces that sentence of the resolution for this game (§2).
 From interfaces/README.md and P, as accepted:
 
 - **(R1)** "No interface ever performs a step that is a skill, so every step a learner must master is one
-  the learner performs."
+  the learner performs. A step is the learner's when the learner's own moves could leave a wrong result for
+  it. If every way of doing it ends with the right result, the interface has performed it. Pieces may show
+  what the learner's moves produced by how they sit, and that never counts as the interface performing a step."
 - **(R2)** "There's no text box." "We don't make textbook-style questions: no wordy prompt with a blank to
   fill, no answer to type, no picking from a list of canned answers, and no dragging tiles as a lazy
   stand-in for typing an answer into a blank. Every problem is something the player builds or works out with
@@ -42,9 +44,11 @@ From interfaces/README.md and P, as accepted:
 
 ## 2. What the constraints settle, for any subject
 
-**The player supplies what can be wrong (R1).** For a step with inputs x and rule f, if the interface
-showed f(x) after a move whose only content is "apply this step to x", it would perform the step. So in
-every component, whatever distinguishes a valid final result from other results comes from the player.
+**The player supplies what can be wrong (R1).** A step is the player's exactly when the player's own moves
+could leave a wrong result for it. A design where a mere choice of what to work on (which number to try)
+turns into the step's result, right whatever the player does, performs the step. A design where the
+player does the step's work on the objects (dealing pieces into rows, which can be done unevenly or stopped
+early) leaves it to the player, even though the pieces then show its result by how they sit.
 
 **R5 rule 1 on that reading.** "Whatever it's given" includes what the player supplies. A move takes the
 pieces the player chose and what the player did with them, and the component carries out the
@@ -71,9 +75,9 @@ For any skill of any subject, a component passes when all of these hold:
    pieces of the problem (using tiles only when tiles are genuinely the best manipulative, and linked views
    where helpful), and the end state reached is the answer. No typed blanks, no canned textbook multiple
    choice, and no tiles used solely as a stand-in for typing an answer.
-2. **The player's part is the learner's part (R1).** What the player supplies to the action (which pieces,
-   how many, where, which action) is exactly what a learner of the skill can get wrong. What the component
-   carries out from it is only the consequence of what was supplied.
+2. **The player's part is the learner's part (R1).** For each own step, the player's moves could leave a
+   wrong result for it. What the component carries out from them is only their consequence, and pieces
+   showing that consequence by how they sit is allowed.
 3. **Every legal action shows the state it produces (R5 rules 1 and 2).** No legal move is blocked or judged
    right or wrong, and nothing before the move tells helpful moves apart from unhelpful ones.
 4. **Every drag belongs to one step (R3).** A drag that does parts of several steps fails. A step may take
