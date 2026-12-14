@@ -41,7 +41,9 @@ def base_question(m):
 _new,VERDICTS=methods.verdicts(meth,res,_text,_gsig,base_question)
 # a hard problem step 4 asked for is solved by its skill's method; what it uses beyond the form's other problems is a
 # variation of that skill (P "Problems that differ only in what they give"), so it is never split off as a method
-_HARD={tuple(k.split('.')) for k in json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'hard_problems.json')))['solutions']}
+_HF=set(json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'hard_problems.json')))['forms'])
+_HARD={(pid,s['id']) for pid,p in c.items() for s in p.get('solutions') or [] if s.get('ours')
+       and p['form']+'|'+','.join(f'{k}:{kind(v)}' for k,v in sorted(p['gives'].items())) in _HF}
 _known={m for k,m in _new.items() if k not in _HARD}
 for k in _HARD:  # a method other solutions also take stays; only a method the hard problem alone would found is refused
     if k in _new and _new[k] not in _known: _new[k]=meth[k]
@@ -111,7 +113,7 @@ for k,r in res.items():
         q=question(l)
         if q and len(_steps_q.get(q,()))>1 and q!=own_q:
             labels['steps'][f'{k[0]}.{k[1]}.{st}']=q
-labels['hard_problems']=sorted('.'.join(k) for k in _HARD)
+labels['hard_problems']=sorted('.'.join(k) for k in _HARD if k in meth)
 for pid,p in c.items():
     labels['forms'][pid]=p['form']+'|'+','.join(f'{k}:{kind(v)}' for k,v in sorted(p['gives'].items()))
 # solvable: every method skill that can solve the problem
