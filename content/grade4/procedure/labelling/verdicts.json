@@ -401,6 +401,8 @@
      "q8ad56080fd.s44196661",
      "qc3ad383206.sdcfd7a9c",
      "qc3ad383206.see8ca423",
+     "qc677ff2ef8.s15ca074a",
+     "qda055da3dc.s5ef6aafd",
      "qea2669bd87.s6b774b29"
     ]
    }
@@ -854,6 +856,7 @@
    "case": {
     "reason": "rewrites into the form the givens or the answer call for",
     "solutions": [
+     "q7a04013e11.s887796b0",
      "q8e3bebb094.s28eb105a",
      "qec1d839d26.s4a0d8d2a"
     ]
@@ -878,6 +881,7 @@
      "q24f1b62e5c.s0ecd1d04",
      "q24f1b62e5c.s580b4b42",
      "q24f1b62e5c.sd645ce30",
+     "q7a04013e11.s887796b0",
      "q8e3bebb094.s28eb105a",
      "q9e1759ccc0.s204f5e91",
      "qabf7f28e1c.sb371efe0",
@@ -968,6 +972,48 @@
     "reason": "solutions without it, applied here, do <, which is this step on these values",
     "solutions": [
      "qe18de09ec7.s02c44a18"
+    ]
+   }
+  }
+ },
+ "dec_sum": {
+  "equiv_with_denominator": {
+   "case": {
+    "reason": "rewrites into the form the givens or the answer call for",
+    "solutions": [
+     "q2302705fc6.s7668b269"
+    ]
+   }
+  },
+  "frac_add_like": {
+   "case": {
+    "reason": "no solution without it works on givens of these kinds",
+    "solutions": [
+     "q2302705fc6.s7668b269"
+    ]
+   }
+  },
+  "sum": {
+   "case": {
+    "reason": "no solution without it works on givens of these kinds",
+    "solutions": [
+     "q2302705fc6.s7668b269"
+    ]
+   }
+  },
+  "to_decimal": {
+   "case": {
+    "reason": "rewrites into the form the givens or the answer call for",
+    "solutions": [
+     "q2302705fc6.s7668b269"
+    ]
+   }
+  },
+  "to_mixed": {
+   "case": {
+    "reason": "rewrites into the form the givens or the answer call for",
+    "solutions": [
+     "q2302705fc6.s7668b269"
     ]
    }
   }
@@ -1512,8 +1558,10 @@
    "case": {
     "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
+     "q2a37ee2bc7.sfcff6c90",
      "q78c12d4819.s765eda84",
-     "qa9e9de38a5.s6806e276"
+     "qa9e9de38a5.s6806e276",
+     "qcd803d9758.se8c25321"
     ]
    }
   },
@@ -1521,8 +1569,10 @@
    "method": {
     "reason": "solutions without it reach the answer without doing ÷ on whole",
     "solutions": [
+     "q2a37ee2bc7.sfcff6c90",
      "q578606b629.s08abd915",
-     "q78c12d4819.s765eda84"
+     "q78c12d4819.s765eda84",
+     "q8ef8934178.sec8eed06"
     ]
    }
   },
@@ -1530,7 +1580,17 @@
    "case": {
     "reason": "rewrites into the form the givens or the answer call for",
     "solutions": [
-     "q578606b629.s08abd915"
+     "q578606b629.s08abd915",
+     "q8ef8934178.sec8eed06"
+    ]
+   }
+  },
+  "product": {
+   "case": {
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
+    "solutions": [
+     "q2a37ee2bc7.sfcff6c90",
+     "qcd803d9758.se8c25321"
     ]
    }
   },
@@ -1539,7 +1599,8 @@
     "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q578606b629.s08abd915",
-     "qa9e9de38a5.s6806e276"
+     "qa9e9de38a5.s6806e276",
+     "qcd803d9758.se8c25321"
     ]
    }
   },
@@ -2162,13 +2223,24 @@
   }
  },
  "fact_family": {
+  "difference": {
+   "case": {
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
+    "solutions": [
+     "q59a11b6615.sbaba2283",
+     "q8aa1e50f9b.sd18c84eb"
+    ]
+   }
+  },
   "frac_add_like": {
    "case": {
     "reason": "no solution without it works on givens of these kinds",
     "solutions": [
      "q0538a82a15.sea86347b",
      "q33314de130.sdb09b036",
-     "q37f85a6aa9.s7f51db4c"
+     "q37f85a6aa9.s7f51db4c",
+     "q59a11b6615.sbaba2283",
+     "q8aa1e50f9b.sd18c84eb"
     ]
    }
   },
@@ -2178,7 +2250,9 @@
     "solutions": [
      "q0538a82a15.sea86347b",
      "q33314de130.sdb09b036",
-     "q37f85a6aa9.s7f51db4c"
+     "q37f85a6aa9.s7f51db4c",
+     "q59a11b6615.sbaba2283",
+     "q8aa1e50f9b.sd18c84eb"
     ]
    }
   },
@@ -2201,11 +2275,36 @@
   },
   "mixed_sub": {
    "case": {
-    "reason": "no solution without it works on givens of these kinds",
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
     "solutions": [
      "q83fac7bd09.sc3ff2812",
      "qc3f36bda65.s09123058",
      "qd2b0475c59.s6f6028ce"
+    ]
+   }
+  },
+  "mixed_to_fraction": {
+   "case": {
+    "reason": "rewrites into the form the givens or the answer call for",
+    "solutions": [
+     "q59a11b6615.sbaba2283"
+    ]
+   }
+  },
+  "sum": {
+   "case": {
+    "reason": "solutions without it, applied here, do +, which is this step on these values",
+    "solutions": [
+     "q59a11b6615.sbaba2283",
+     "q8aa1e50f9b.sd18c84eb"
+    ]
+   }
+  },
+  "to_mixed": {
+   "case": {
+    "reason": "rewrites into the form the givens or the answer call for",
+    "solutions": [
+     "q59a11b6615.sbaba2283"
     ]
    }
   }
@@ -3327,6 +3426,7 @@
     "solutions": [
      "qa0f33a6d2a.s2e0b05cf",
      "qa0f33a6d2a.s2f86ee9b",
+     "qd47533ca73.s2c68a6d5",
      "qfa7d10323b.s10897d6a"
     ]
    }
@@ -3347,7 +3447,8 @@
     "reason": "rewrites into the form the givens or the answer call for",
     "solutions": [
      "qa0f33a6d2a.s2e0b05cf",
-     "qa0f33a6d2a.s2f86ee9b"
+     "qa0f33a6d2a.s2f86ee9b",
+     "qd47533ca73.s2c68a6d5"
     ]
    }
   }
@@ -4748,10 +4849,19 @@
   }
  },
  "mixed_sub_from_one": {
+  "difference": {
+   "case": {
+    "reason": "solutions without it, applied here, do −, which is this step on these values",
+    "solutions": [
+     "q00c9bb0f5d.se08da67b"
+    ]
+   }
+  },
   "frac_add_like": {
    "case": {
     "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
+     "q00c9bb0f5d.se08da67b",
      "qa581a2775f.s9e8a216c"
     ]
    }
@@ -4764,6 +4874,7 @@
      "q271458c505.s2d8f3312",
      "q4ba1e432a0.s51f032db",
      "q68cdb6ba52.sc1fbe8a7",
+     "q71191c8012.sb7a02948",
      "q73e766eb4c.sa5473ef3",
      "qa8ffd9f415.sf86da131",
      "qaa8436cd6c.se0b9dc1a",
@@ -4777,6 +4888,7 @@
    "method": {
     "reason": "solutions without it reach the answer without doing frac_decompose",
     "solutions": [
+     "q00c9bb0f5d.se08da67b",
      "q063b81d1e8.s24ebf00e",
      "q2d4d85e30c.s28b7de3d",
      "qf34a5a16a1.sd35ec2a0",
@@ -4811,6 +4923,7 @@
    "case": {
     "reason": "rewrites into the form the givens or the answer call for",
     "solutions": [
+     "q00c9bb0f5d.se08da67b",
      "qa581a2775f.s9e8a216c"
     ]
    }
@@ -4819,11 +4932,51 @@
    "case": {
     "reason": "no solution without it works on givens of these kinds",
     "solutions": [
+     "q00c9bb0f5d.se08da67b",
      "q063b81d1e8.s24ebf00e",
      "q2d4d85e30c.s28b7de3d",
      "qa581a2775f.s9e8a216c",
      "qf34a5a16a1.sd35ec2a0",
      "qfe81115405.s913ef354"
+    ]
+   },
+   "method": {
+    "reason": "solutions without it reach the answer without doing − on fraction, − on mixed",
+    "solutions": [
+     "q71191c8012.sb7a02948"
+    ]
+   }
+  },
+  "take_away": {
+   "method": {
+    "reason": "solutions without it reach the answer without doing take_away",
+    "solutions": [
+     "q063b81d1e8.s24ebf00e",
+     "q0c46470b41.sc4780372",
+     "q271458c505.s2d8f3312",
+     "q2d4d85e30c.s28b7de3d",
+     "q4ba1e432a0.s51f032db",
+     "q68cdb6ba52.sc1fbe8a7",
+     "q73e766eb4c.sa5473ef3",
+     "qa581a2775f.s9e8a216c",
+     "qa8ffd9f415.sf86da131",
+     "qaa8436cd6c.se0b9dc1a",
+     "qb2440c14a3.sdcc6facd",
+     "qb28656d012.s73164393",
+     "qc6edaa5e99.s1eb3c43f",
+     "qcc3e7ed587.s261f7059",
+     "qeb4ccc3816.sa3dcc6e0",
+     "qf34a5a16a1.sd35ec2a0",
+     "qfe81115405.s913ef354"
+    ]
+   }
+  },
+  "whole_as_fraction": {
+   "case": {
+    "reason": "rewrites into the form the givens or the answer call for",
+    "solutions": [
+     "q00c9bb0f5d.se08da67b",
+     "q71191c8012.sb7a02948"
     ]
    }
   }
@@ -5482,6 +5635,7 @@
      "q1eaf1873be.sc6a0f83a",
      "q4ec122eaa0.s3231e861",
      "q9de6740fb9.sb1bfd50f",
+     "qb035103c35.s0c76f361",
      "qd7d4d90bbf.sfaea3ea9",
      "qe43f4d4a29.sf0bf5707",
      "qf66dd83747.s6baccc12"
@@ -5493,6 +5647,7 @@
     "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
      "q1eaf1873be.sc6a0f83a",
+     "qb035103c35.s0c76f361",
      "qf66dd83747.s6baccc12"
     ]
    }
@@ -5592,6 +5747,7 @@
    "case": {
     "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
+     "q1075c5b024.saae5fb17",
      "q3ea9903644.s80ed02a9",
      "q8d971a23e1.s2a4ea7c0",
      "q8d971a23e1.s73b5473e",
@@ -5603,6 +5759,7 @@
    "case": {
     "reason": "solutions without it, applied here, do +, which is this step on these values",
     "solutions": [
+     "q1075c5b024.saae5fb17",
      "q3ea9903644.s80ed02a9",
      "q8d971a23e1.s2a4ea7c0",
      "q8d971a23e1.s73b5473e",
@@ -5614,13 +5771,14 @@
    "case": {
     "reason": "rewrites into the form the givens or the answer call for",
     "solutions": [
+     "q1075c5b024.saae5fb17",
      "q3ea9903644.s80ed02a9"
     ]
    }
   },
   "whole_times_frac": {
-   "method": {
-    "reason": "solutions without it reach the answer without doing × on fraction",
+   "case": {
+    "reason": "solutions without it, applied here, do ×, which is this step on these values",
     "solutions": [
      "q3d1bb5eabd.s2622411b",
      "q3ea9903644.s80ed02a9"
@@ -7603,6 +7761,7 @@
      "q0117c77239.s4166df75",
      "q074bd971af.s8ec981e8",
      "q1f9b1c54ea.s0876c317",
+     "q3432a2f492.sc785832b",
      "q42be2b1d1b.sb031fa3d",
      "q46d89054e6.sc171164a",
      "q5bfb29fc7e.s91d64689",
@@ -7630,6 +7789,7 @@
     "solutions": [
      "q0117c77239.s4166df75",
      "q1f9b1c54ea.s0876c317",
+     "q3432a2f492.sc785832b",
      "q46d89054e6.sc171164a",
      "q5bfb29fc7e.s91d64689",
      "q9ab26ccad8.s0bb898e3",
