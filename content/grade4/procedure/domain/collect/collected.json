@@ -12803,6 +12803,23 @@
   ]
  },
  {
+  "id": "q3e84d97737",
+  "form": "part_plus_times",
+  "gives_what": "an amount a and a whole number k: a second amount is k times a",
+  "asks": "the two amounts together",
+  "gives": {
+   "a": 6047,
+   "k": 6
+  },
+  "solutions": [
+   {
+    "id": "s439b6d1f",
+    "ours": true,
+    "text": "Tape diagram: the first amount is 1 unit of 6,047; below it the second amount is 6 units, each unit 6,047; both bars braced together with ?\nCount the units: 1 unit + 6 units = 7 units, each unit 6,047\n7 units: 7 × 6,047 in columns\n7 × 7 ones = 49 ones: write 9 in the ones, carry 4 tens\n7 × 4 tens = 28 tens, + 4 tens = 32 tens: write 2 in the tens, carry 3 hundreds\n7 × 0 hundreds = 0 hundreds, + 3 hundreds = 3 hundreds: write 3 in the hundreds, nothing to carry\n7 × 6 thousands = 42 thousands: write 2 in the thousands and 4 in the ten thousands\n7 × 6,047 = 42,329\n7 units = 42,329, so the two amounts together are 42,329"
+   }
+  ]
+ },
+ {
   "id": "q3ea9903644",
   "form": "per_each_total",
   "gives_what": "a count n and the amounts each one costs or needs (two or more)",
@@ -15391,6 +15408,25 @@
   ]
  },
  {
+  "id": "q4b207eb12e",
+  "form": "dec_sum",
+  "gives_what": "two or more numbers, at least one written as a decimal, the others as decimals, fractions or mixed numbers",
+  "asks": "their sum",
+  "gives": {
+   "xs": [
+    "4.75",
+    "13/10"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "sd27d961d",
+    "ours": true,
+    "text": "4.75 = 4 75/100\n4 75/100 + 13/10: the denominators are hundredths and tenths, so write the tenths as hundredths: 13/10 = 130/100\n4 75/100 + 130/100\nAdd the whole parts: 4 + 0 = 4\nAdd the fractional parts: 75/100 + 130/100 = 205/100\n205/100 is 2 wholes and 5/100 (200/100 = 2), so regroup the 2 into the whole: 4 + 2 = 6\n4 75/100 + 13/10 = 6 5/100\n6 5/100 = 6.05 (0 tenths, 5 hundredths)\n4.75 + 13/10 = 6.05"
+   }
+  ]
+ },
+ {
   "id": "q4b22c64d44",
   "form": "whole_times_frac",
   "gives_what": "an expression k × x, k whole, x a fraction",
@@ -16904,6 +16940,33 @@
     "id": "sdb91836e",
     "ours": false,
     "text": "tape diagrams: 3 units of 128; 254; A; all braced 2,000\nstandard algorithm: 128 × 3; the regrouped 2 tens written on the line, crossed out once added; 384\n384 + 254 = 638\n2,000 − 638 = 1,362, in columns, renaming across the zeros\nA = 1,362"
+   }
+  ]
+ },
+ {
+  "id": "q52e127da13",
+  "form": "data_range",
+  "gives_what": "a list of measurements (or a line plot)",
+  "asks": "the difference between the greatest and least",
+  "gives": {
+   "data": [
+    "3 7/8",
+    "1/2",
+    "2 3/4",
+    "4 1/8",
+    "5/8",
+    "3 3/4",
+    "3/8",
+    "2/4",
+    "3 1/2",
+    "1 5/8"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "sd3c39fc9",
+    "ours": true,
+    "text": "Greatest: compare the whole-number parts first: 3 7/8, 2 3/4, 4 1/8, 3 3/4, 3 1/2 and 1 5/8 have 3, 2, 4, 3, 3 and 1 wholes; 1/2, 5/8, 3/8 and 2/4 are less than 1 whole.\nOnly 4 1/8 has 4 wholes, and no number has more, so the greatest is 4 1/8.\nLeast: the numbers less than 1 whole are 1/2, 5/8, 3/8 and 2/4, so the least is one of them.\nWrite them all in eighths to compare: 1/2 = 4/8, 5/8 = 5/8, 3/8 = 3/8, 2/4 = 4/8.\n3/8 has the fewest eighths, so the least is 3/8.\nSubtract the least from the greatest: 4 1/8 − 3/8.\nThe fractional part 1/8 is less than 3/8, so rename 1 of the 4 wholes as 8/8: 4 1/8 = 3 + 8/8 + 1/8 = 3 9/8.\nFractional parts: 9/8 − 3/8 = 6/8.\nWhole parts: 3 − 0 = 3.\n4 1/8 − 3/8 = 3 9/8 − 3/8 = 3 6/8.\nThe difference between the greatest and least is 3 6/8."
    }
   ]
  },
@@ -39651,6 +39714,23 @@
   ]
  },
  {
+  "id": "qc691983f9b",
+  "form": "frac_difference",
+  "gives_what": "fractions, mixed numbers or whole numbers x and y, x ≥ y",
+  "asks": "x − y",
+  "gives": {
+   "x": "10 2/5",
+   "y": "4/5"
+  },
+  "solutions": [
+   {
+    "id": "s1eb09142",
+    "ours": true,
+    "text": "2/5 < 4/5, so there are not enough fifths in 10 2/5 to take away 4/5: 10 2/5 = 9 2/5 + 1\n1 − 4/5 = 5/5 − 4/5 = 1/5\n9 2/5 + 1/5 = 9 + (2/5 + 1/5) = 9 3/5\n10 2/5 − 4/5 = 9 3/5"
+   }
+  ]
+ },
+ {
   "id": "qc695716514",
   "form": "frac_difference",
   "gives_what": "fractions, mixed numbers or whole numbers x and y, x ≥ y",
@@ -48298,6 +48378,23 @@
     "id": "s85ab88a6",
     "ours": false,
     "text": "area model: 3 wholes and 2 tenths of the fourth shaded\n8 tenths of the fourth whole are unshaded\n2 tenths + 8 tenths = 10 tenths = 1 whole\n8 tenths: 8/10 = 0.8"
+   }
+  ]
+ },
+ {
+  "id": "qf17f129ccb",
+  "form": "frac_difference",
+  "gives_what": "fractions, mixed numbers or whole numbers x and y, x ≥ y",
+  "asks": "x − y",
+  "gives": {
+   "x": "8 5/12",
+   "y": "3 11/12"
+  },
+  "solutions": [
+   {
+    "id": "s844ac3fb",
+    "ours": true,
+    "text": "8 5/12 − 3 11/12 = (8 5/12 − 3) − 11/12\n8 5/12 − 3 = 5 5/12\n5 5/12 = 4 + 5/12 + 1\n1 − 11/12 = 12/12 − 11/12 = 1/12\n4 + 5/12 + 1/12 = 4 6/12\n8 5/12 − 3 11/12 = 4 6/12"
    }
   ]
  },

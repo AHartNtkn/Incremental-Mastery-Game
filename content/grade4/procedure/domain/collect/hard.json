@@ -4183,5 +4183,111 @@
    "4 tens 0 ones . 0 tenths 9 hundredths = 40.09",
    "40 9/100 = 40.09"
   ]
+ },
+ {
+  "skill": "data_range_by_greatest_least",
+  "form": "data_range|data:[frac,mixed]",
+  "round": 6,
+  "givens": {
+   "data": [
+    "3 7/8",
+    "1/2",
+    "2 3/4",
+    "4 1/8",
+    "5/8",
+    "3 3/4",
+    "3/8",
+    "2/4",
+    "3 1/2",
+    "1 5/8"
+   ]
+  },
+  "solution": [
+   "Greatest: compare the whole-number parts first: 3 7/8, 2 3/4, 4 1/8, 3 3/4, 3 1/2 and 1 5/8 have 3, 2, 4, 3, 3 and 1 wholes; 1/2, 5/8, 3/8 and 2/4 are less than 1 whole.",
+   "Only 4 1/8 has 4 wholes, and no number has more, so the greatest is 4 1/8.",
+   "Least: the numbers less than 1 whole are 1/2, 5/8, 3/8 and 2/4, so the least is one of them.",
+   "Write them all in eighths to compare: 1/2 = 4/8, 5/8 = 5/8, 3/8 = 3/8, 2/4 = 4/8.",
+   "3/8 has the fewest eighths, so the least is 3/8.",
+   "Subtract the least from the greatest: 4 1/8 − 3/8.",
+   "The fractional part 1/8 is less than 3/8, so rename 1 of the 4 wholes as 8/8: 4 1/8 = 3 + 8/8 + 1/8 = 3 9/8.",
+   "Fractional parts: 9/8 − 3/8 = 6/8.",
+   "Whole parts: 3 − 0 = 3.",
+   "4 1/8 − 3/8 = 3 9/8 − 3/8 = 3 6/8.",
+   "The difference between the greatest and least is 3 6/8."
+  ]
+ },
+ {
+  "skill": "dec_sum_as_fractions",
+  "form": "dec_sum|xs:[dec,frac]",
+  "round": 6,
+  "givens": {
+   "xs": [
+    "4.75",
+    "13/10"
+   ]
+  },
+  "solution": [
+   "4.75 = 4 75/100",
+   "4 75/100 + 13/10: the denominators are hundredths and tenths, so write the tenths as hundredths: 13/10 = 130/100",
+   "4 75/100 + 130/100",
+   "Add the whole parts: 4 + 0 = 4",
+   "Add the fractional parts: 75/100 + 130/100 = 205/100",
+   "205/100 is 2 wholes and 5/100 (200/100 = 2), so regroup the 2 into the whole: 4 + 2 = 6",
+   "4 75/100 + 13/10 = 6 5/100",
+   "6 5/100 = 6.05 (0 tenths, 5 hundredths)",
+   "4.75 + 13/10 = 6.05"
+  ]
+ },
+ {
+  "skill": "mixed_sub_from_one_by_take_away",
+  "form": "frac_difference|x:mixed,y:frac",
+  "round": 6,
+  "givens": {
+   "x": "10 2/5",
+   "y": "4/5"
+  },
+  "solution": [
+   "2/5 < 4/5, so there are not enough fifths in 10 2/5 to take away 4/5: 10 2/5 = 9 2/5 + 1",
+   "1 − 4/5 = 5/5 − 4/5 = 1/5",
+   "9 2/5 + 1/5 = 9 + (2/5 + 1/5) = 9 3/5",
+   "10 2/5 − 4/5 = 9 3/5"
+  ]
+ },
+ {
+  "skill": "mixed_sub_from_one_by_take_away",
+  "form": "frac_difference|x:mixed,y:mixed",
+  "round": 6,
+  "givens": {
+   "x": "8 5/12",
+   "y": "3 11/12"
+  },
+  "solution": [
+   "8 5/12 − 3 11/12 = (8 5/12 − 3) − 11/12",
+   "8 5/12 − 3 = 5 5/12",
+   "5 5/12 = 4 + 5/12 + 1",
+   "1 − 11/12 = 12/12 − 11/12 = 1/12",
+   "4 + 5/12 + 1/12 = 4 6/12",
+   "8 5/12 − 3 11/12 = 4 6/12"
+  ]
+ },
+ {
+  "skill": "part_plus_times",
+  "form": "part_plus_times|a:w,k:w",
+  "round": 6,
+  "givens": {
+   "a": 6047,
+   "k": 6
+  },
+  "solution": [
+   "Tape diagram: the first amount is 1 unit of 6,047; below it the second amount is 6 units, each unit 6,047; both bars braced together with ?",
+   "Count the units: 1 unit + 6 units = 7 units, each unit 6,047",
+   "7 units: 7 × 6,047 in columns",
+   "7 × 7 ones = 49 ones: write 9 in the ones, carry 4 tens",
+   "7 × 4 tens = 28 tens, + 4 tens = 32 tens: write 2 in the tens, carry 3 hundreds",
+   "7 × 0 hundreds = 0 hundreds, + 3 hundreds = 3 hundreds: write 3 in the hundreds, nothing to carry",
+   "7 × 6 thousands = 42 thousands: write 2 in the thousands and 4 in the ten thousands",
+   "7 × 6,047 = 42,329",
+   "7 units = 42,329, so the two amounts together are 42,329"
+  ]
  }
 ]
