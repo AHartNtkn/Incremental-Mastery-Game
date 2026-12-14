@@ -12,6 +12,8 @@
 
 **Proposing a change to wording.** A change to documentation is put to the project lead one topic at a time, so that the project lead faces one issue at once. Each proposed paragraph covers a single topic, and separate problems are always proposed as separate paragraphs. Where only some of a paragraph's sentences change, just those sentences are shown, each current sentence beside its replacement. Otherwise the paragraph's current wording is quoted in full, then the proposed wording in full. The next paragraph is put only once this one is accepted or dropped. When a sentence moves from one paragraph to another, both paragraphs are put as one change, with the sentence shown where it leaves and where it arrives.
 
+**Organizing needs no approval.** Changing how documentation is organized without changing its wording is ours to do, and we do it whenever it makes the text read more clearly. That includes splitting a paragraph into one paragraph per topic, turning a list into a numbered list, changing indentation and reordering paragraphs.
+
 **Published isn't proof.** A published number or method is used only when we can say why it applies to this game, never just because it was published.
 
 **The project lead is a future Book I learner.** The project lead plans to learn Book I of Euclid through the game, so nothing brought to the project lead reveals its content: no theorems, constructions, proof ideas or problems. Reports about Book I carry only process, procedure and numbers, and the project lead doesn't review or playtest Book I content.
