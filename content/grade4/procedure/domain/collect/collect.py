@@ -103,7 +103,10 @@ def build():
 
 
 def blind(out):
-    """collected.json: solved problems only, each solution once, nothing naming a source, a place or its kind."""
+    """collected.json: solved problems only, each solution once, nothing naming a source, a place or its kind.
+
+    A solution's id is made from its place (source and ref), and job 2's divisions and job 3's labels are filed
+    under it, so a place's ref is never reworded once written."""
     res = []
     for p in out:
         sols, texts = [], set()
