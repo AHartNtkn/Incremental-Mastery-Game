@@ -1,0 +1,102 @@
+{
+  "problem": "q72eb8cc1e0",
+  "solution": "s8e3e0a9f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "41/6 = (6 × 6/6) + 5/6 = 6 + 5/6 = 6 5/6 (41 ÷ 6 = 6 R 5)",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/2 = 3/6 and 5/6 > 3/6: 5/6 > 1/2",
+      "answers": "q059632700b"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "6 1/2 < 6 5/6 < 7; halfway between 6 1/2 and 7 is 6 3/4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "5/6 = 10/12 and 3/4 = 9/12; 10/12 > 9/12: 5/6 > 3/4",
+      "answers": "q078d41e3f3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": "6 5/6 > 6 3/4: 6 5/6 is nearer 7 than 6 1/2: 41/6 ≈ 7"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "43/10 = (4 × 10/10) + 3/10 = 4 + 3/10 = 4 3/10",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "1/2 = 5/10 and 3/10 < 5/10: 3/10 < 1/2",
+      "answers": "q059632700b"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "4 < 4 3/10 < 4 1/2; halfway between 4 and 4 1/2 is 4 1/4"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "3/10 = 6/20 and 1/4 = 5/20; 6/20 > 5/20: 3/10 > 1/4",
+      "answers": "q078d41e3f3"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s6",
+        "s8",
+        "s9"
+      ],
+      "produces": "4 1/4 < 4 3/10 < 4 1/2: 4 3/10 is nearer 4 1/2 than 4: 43/10 ≈ 4 1/2"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s5",
+        "s10"
+      ],
+      "produces": "7 − 4 1/2 = 6 2/2 − 4 1/2 = 2 1/2",
+      "answers": "q28146691a4"
+    }
+  ],
+  "answer": [
+    "s11"
+  ]
+}

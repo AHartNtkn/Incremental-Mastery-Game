@@ -1,0 +1,68 @@
+{
+  "problem": "q7b2f589dca",
+  "solution": "s34d7911b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "10 × 8 = 80 > 71: the quotient is less than 10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "9 × 8 = 72"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:a"
+      ],
+      "produces": "72 > 71: 9 eights are more than 71"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:b"
+      ],
+      "produces": "8 × 8 = 64"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4",
+        "given:a"
+      ],
+      "produces": "64 < 71 < 72: the most 8s in 71 is 8: quotient 8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:a",
+        "s4"
+      ],
+      "produces": "71 − 64 = 7",
+      "answers": "q268bc81dd7"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:b"
+      ],
+      "produces": "7 < 8: remainder 7"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s7"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "problem": "q4ef5b8e663",
+  "solution": "s23c9e34c",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l"
+      ],
+      "produces": "5 ft 11 in = (5 × 12 in) + 11 in = 60 in + 11 in = 71 in",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:w"
+      ],
+      "produces": "3 ft 9 in = (3 × 12 in) + 9 in = 36 in + 9 in = 45 in",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:cuts"
+      ],
+      "produces": "1 ft 2 in = 12 in + 2 in = 14 in: the first rectangle is 2 1/2 in by 14 in",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:cuts"
+      ],
+      "produces": "1 ft 9 in = 12 in + 9 in = 21 in: the second rectangle is 2 in by 21 in",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:width",
+        "s1"
+      ],
+      "produces": "big rectangle length = 2 1/2 + 71 + 2 1/2 = 71 + 5 = 76 in",
+      "answers": "q0daeb10a99"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:width",
+        "s2"
+      ],
+      "produces": "big rectangle width = 2 1/2 + 45 + 2 1/2 = 45 + 5 = 50 in",
+      "answers": "q0daeb10a99"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5",
+        "s6",
+        "s1",
+        "s2"
+      ],
+      "produces": "border area = (76 in × 50 in) − (71 in × 45 in)"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "76 × 50 = (70 × 50) + (6 × 50) = 3,500 + 300 = 3,800: the big rectangle is 3,800 in²",
+      "answers": "q0747bd1732"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "71 × 45 = (70 × 40) + (70 × 5) + (1 × 40) + (1 × 5) = 2,800 + 350 + 40 + 5 = 3,195: the inner rectangle is 3,195 in²",
+      "answers": "q01bc589874"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "3,800 − 3,195 = 605: the border is 605 in²",
+      "answers": "qcc9af931c2"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "first rectangle: 2 1/2 × 14 = (2 × 14) + (1/2 × 14) = 28 + 14/2 = 28 + 7 = 35 in²",
+      "answers": "q471afb7704"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "second rectangle: 2 × 21 = 42 in²",
+      "answers": "qbb84c71324"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "both rectangles: 35 + 42 = 77 in²",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s10",
+        "s13"
+      ],
+      "produces": "border left uncovered: 605 − 77 = 528 in²",
+      "answers": "qcc9af931c2"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}

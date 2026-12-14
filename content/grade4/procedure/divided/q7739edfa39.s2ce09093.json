@@ -1,0 +1,59 @@
+{
+  "problem": "q7739edfa39",
+  "solution": "s2ce09093",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "4/5 = 16/20 and 3/4 = 15/20; 16/20 > 15/20: 4/5 > 3/4",
+      "answers": "q0ed88ac303"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "4/5 > 3/4: 20 4/5 ≈ 20 + 1 = 21"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "3/10 = 6/20 and 1/4 = 5/20; 6/20 > 5/20: 3/10 > 1/4",
+      "answers": "q078d41e3f3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "3/10 = 6/20 and 3/4 = 15/20; 6/20 < 15/20: 3/10 < 3/4",
+      "answers": "q078d41e3f3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:y",
+        "s3",
+        "s4"
+      ],
+      "produces": "1/4 < 3/10 < 3/4: 6 3/10 ≈ 6 1/2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "21 − 6 1/2 = 20 2/2 − 6 1/2 = 14 1/2",
+      "answers": "q28146691a4"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "problem": "q0d8f760714",
+  "solution": "s7a688822",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:t",
+        "given:u"
+      ],
+      "produces": "rounding down to 40,000 at the nearest 1,000: 40 thousands and hundreds digit 0 to 4, so 40,000 to 40,499"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:t",
+        "given:u"
+      ],
+      "produces": "rounding up to 40,000 at the nearest 1,000: 39 thousands and hundreds digit 5 to 9, so 39,500 to 39,999"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:which"
+      ],
+      "produces": "every number from 39,500 to 39,999 < every number from 40,000 to 40,499: for the least, try 39,500 to 39,999 first",
+      "decides": [
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "given:digits"
+      ],
+      "produces": "ten thousands digit 3 (3 is a given digit)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "given:digits",
+        "s4"
+      ],
+      "produces": "thousands digit 9 (9 is a given digit)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "given:digits",
+        "s4",
+        "s5"
+      ],
+      "produces": "hundreds digit 5 to 9 from the unused 1, 4, 0: 1 < 5, 4 < 5, 0 < 5, so no number of the digits is from 39,500 to 39,999",
+      "decides": [
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "given:digits"
+      ],
+      "produces": "ten thousands digit 4 (4 is a given digit)"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "given:digits",
+        "s7"
+      ],
+      "produces": "thousands digit 0 (0 is a given digit)"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "given:digits",
+        "s7",
+        "s8"
+      ],
+      "produces": "hundreds digit 0 to 4 from the unused 1, 9, 3: 1 or 3; the least is 1"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:digits",
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "produces": "tens digit: the least of the unused 9, 3 is 3"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:digits",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ],
+      "produces": "ones digit: the unused 9"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s7",
+        "s8",
+        "s9",
+        "s10",
+        "s11"
+      ],
+      "produces": "4 ten thousands 0 thousands 1 hundred 3 tens 9 ones = 40,139"
+    }
+  ],
+  "answer": [
+    "s12"
+  ]
+}

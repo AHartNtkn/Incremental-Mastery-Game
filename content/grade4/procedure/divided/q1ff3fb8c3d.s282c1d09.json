@@ -1,0 +1,95 @@
+{
+  "problem": "q1ff3fb8c3d",
+  "solution": "s282c1d09",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l"
+      ],
+      "produces": "2 ft 5 in = (2 × 12 in) + 5 in = 24 in + 5 in = 29 in",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:w"
+      ],
+      "produces": "1 ft 2 in = 12 in + 2 in = 14 in",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:width"
+      ],
+      "produces": "5 1/2 in + 5 1/2 in = (5 + 5) + (1/2 + 1/2) = 10 + 2/2 = 10 + 1 = 11 in",
+      "answers": "q37b53502df"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "outside length = 29 in + 11 in = 40 in",
+      "answers": "qeebd137ecc"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "outside width = 14 in + 11 in = 25 in",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5",
+        "s1",
+        "s2"
+      ],
+      "produces": "border area = (40 in × 25 in) − (29 in × 14 in)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "40 × 25 = 4 tens × 25 = 100 tens = 1,000: the outside area is 1,000 in²",
+      "answers": "q592c71000d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "29 × 14 = (29 × 10) + (29 × 4) = 290 + (80 + 36) = 290 + 116 = 406: the inside area is 406 in²",
+      "answers": "q0e4753b388"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "1,000 − 406 = 594: the border is 594 in²",
+      "answers": "qcc9af931c2"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "given:cuts"
+      ],
+      "produces": "no rectangles laid on the border: 594 in² left uncovered"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

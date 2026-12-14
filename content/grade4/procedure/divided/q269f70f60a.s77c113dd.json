@@ -1,0 +1,52 @@
+{
+  "problem": "q269f70f60a",
+  "solution": "s77c113dd",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "3 70/100 = 3 + 70/100"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:d"
+      ],
+      "produces": "100 ÷ 10 = 10: the denominator is divided by 10, so the numerator is divided by 10 too"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "70 has ones digit 0: 70 ÷ 10 is a whole number",
+      "decides": [
+        "s4"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "70/100 = (70 ÷ 10)/(100 ÷ 10) = 7/10",
+      "answers": "q38f4f05e47"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "3 + 7/10 = 3 7/10: 3 70/100 = 3 7/10"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

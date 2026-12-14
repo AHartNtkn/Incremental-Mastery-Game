@@ -1,0 +1,51 @@
+{
+  "problem": "q6c841e2d7f",
+  "solution": "s9754f8a1",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:counts"
+      ],
+      "produces": "305 tens = 30 hundreds 5 tens (305 ÷ 10 = 30 R 5)",
+      "answers": "q0305fb1a30"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "30 hundreds = 3 thousands 0 hundreds (30 ÷ 10 = 3 R 0)",
+      "answers": "qc47b948f58"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:counts",
+        "s2"
+      ],
+      "produces": "17 thousands + 3 thousands = 20 thousands",
+      "answers": "qeebd137ecc"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "20 thousands = 2 ten thousands 0 thousands (20 ÷ 10 = 2 R 0)",
+      "answers": "qc47b948f58"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "2 ten thousands 0 thousands 0 hundreds 5 tens 0 ones = 20,050"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "problem": "qbb9c76fab7",
+  "solution": "s8bfc8ead",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "9/10 = 18/20 and 3/4 = 15/20; 18/20 > 15/20: 9/10 > 3/4",
+      "answers": "q078d41e3f3"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "9/10 > 3/4: 19 9/10 ≈ 19 + 1 = 20"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "1/2 = 5/10 and 7/10 > 5/10: 7/10 > 1/2",
+      "answers": "q059632700b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "7/10 = 14/20 and 3/4 = 15/20; 14/20 < 15/20: 7/10 < 3/4",
+      "answers": "q078d41e3f3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:y",
+        "s3",
+        "s4"
+      ],
+      "produces": "1/2 < 7/10 < 3/4: 26 7/10 ≈ 26 1/2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "20 + 26 1/2 = 46 + 1/2 = 46 1/2",
+      "answers": "q43d270b9f9"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

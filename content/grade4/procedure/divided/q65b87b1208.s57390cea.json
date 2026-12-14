@@ -1,0 +1,174 @@
+{
+  "problem": "q65b87b1208",
+  "solution": "s57390cea",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "100 × 8 = 800 < 2,463"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s1"
+      ],
+      "produces": "200 × 8 = 1,600 < 2,463"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s2"
+      ],
+      "produces": "300 × 8 = 2,400 < 2,463"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s3"
+      ],
+      "produces": "400 × 8 = 3,200 > 2,463"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "300 × 8 < 2,463 < 400 × 8: the quotient is in the 300s"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:b",
+        "s5"
+      ],
+      "produces": "10 × 8 = 80"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:a",
+        "s3",
+        "s6"
+      ],
+      "produces": "310 × 8 = 2,400 + 80 = 2,480 > 2,463"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s3",
+        "s7"
+      ],
+      "produces": "2,400 < 2,463 < 2,480: the quotient is from 300 to 309 (tens digit 0)"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s3",
+        "s8"
+      ],
+      "produces": "301 × 8 = 2,400 + 8 = 2,408 < 2,463"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s9"
+      ],
+      "produces": "302 × 8 = 2,408 + 8 = 2,416 < 2,463",
+      "answers": "qeebd137ecc"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s10"
+      ],
+      "produces": "303 × 8 = 2,416 + 8 = 2,424 < 2,463",
+      "answers": "qeebd137ecc"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s11"
+      ],
+      "produces": "304 × 8 = 2,424 + 8 = 2,432 < 2,463",
+      "answers": "qeebd137ecc"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s12"
+      ],
+      "produces": "305 × 8 = 2,432 + 8 = 2,440 < 2,463",
+      "answers": "qeebd137ecc"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s13"
+      ],
+      "produces": "306 × 8 = 2,440 + 8 = 2,448 < 2,463"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s14"
+      ],
+      "produces": "307 × 8 = 2,448 + 8 = 2,456 < 2,463",
+      "answers": "qeebd137ecc"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "given:a",
+        "given:b",
+        "s15"
+      ],
+      "produces": "308 × 8 = 2,456 + 8 = 2,464 > 2,463",
+      "answers": "qeebd137ecc"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s15",
+        "s16"
+      ],
+      "produces": "307 × 8 = 2,456 < 2,463 < 2,464 = 308 × 8: the quotient is 307"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "given:a",
+        "s15"
+      ],
+      "produces": "remainder = 2,463 − 2,456 = 7",
+      "answers": "q268bc81dd7"
+    }
+  ],
+  "answer": [
+    "s17",
+    "s18"
+  ]
+}

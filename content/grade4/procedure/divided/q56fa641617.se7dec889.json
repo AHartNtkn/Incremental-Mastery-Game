@@ -1,0 +1,94 @@
+{
+  "problem": "q56fa641617",
+  "solution": "se7dec889",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:d"
+      ],
+      "produces": "1000 = 100 × 10: the denominator is divided by 10, so the numerator is divided by 10 too"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "1000 ÷ 10 = 1 thousand ÷ 10 = 1 hundred = 100"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "3050 has ones digit 0: 3050 ÷ 10 is a whole number",
+      "decides": [
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "3050 = 3 thousands 0 hundreds 5 tens 0 ones"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "3 thousands ÷ 10 = 3 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "0 hundreds ÷ 10 = 0 tens"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "5 tens ÷ 10 = 5 ones"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "0 ones ÷ 10: the digit moved below the ones place is 0, so nothing is lost"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "3050 ÷ 10 = 3 hundreds 0 tens 5 ones = 305"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s2",
+        "s9"
+      ],
+      "produces": "3050/1000 = (3050 ÷ 10)/(1000 ÷ 10) = 305/100"
+    }
+  ],
+  "answer": [
+    "s10"
+  ]
+}

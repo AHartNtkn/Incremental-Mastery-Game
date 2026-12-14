@@ -1,0 +1,70 @@
+{
+  "problem": "qdd329d5789",
+  "solution": "sa903551d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:areas",
+        "given:side"
+      ],
+      "produces": "each part's other side = its area ÷ 7: 4,200 ÷ 7, 630 ÷ 7, 84 ÷ 7"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4,200 ÷ 7 = 42 hundreds ÷ 7 = 6 hundreds = 600",
+      "answers": "q02ca736857"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "630 ÷ 7 = 63 tens ÷ 7 = 9 tens = 90",
+      "answers": "q0cb916e086"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "84 ÷ 7 = 12",
+      "answers": "q027a0c3d24"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:left",
+        "given:side"
+      ],
+      "produces": "5 < 7: the area 5 left over makes no part (remainder 5)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "whole other side = 600 + 90 + 12"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "600 + 90 + 12 = 702",
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s3",
+    "s4",
+    "s7"
+  ]
+}

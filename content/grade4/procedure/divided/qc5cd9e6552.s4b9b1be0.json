@@ -1,0 +1,75 @@
+{
+  "problem": "qc5cd9e6552",
+  "solution": "s4b9b1be0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:d"
+      ],
+      "produces": "18 ÷ 6 = 3: 18 = 3 × 6"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "given:a",
+        "given:q",
+        "s1"
+      ],
+      "produces": "432 = 18 × 24 = (3 × 6) × 24"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "(3 × 6) × 24 = 3 × (6 × 24)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "6 × 24 = 144",
+      "answers": "q1425cd7065"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "432 = 3 × 144: 3 is a factor of 432"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "(3 × 6) × 24 = 6 × (3 × 24)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "3 × 24 = 72",
+      "answers": "q59b22bdade"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "432 = 6 × 72: 6 is a factor of 432"
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5",
+    "s8"
+  ]
+}

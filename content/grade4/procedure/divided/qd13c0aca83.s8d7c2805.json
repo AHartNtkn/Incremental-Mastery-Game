@@ -1,0 +1,72 @@
+{
+  "problem": "qd13c0aca83",
+  "solution": "s8d7c2805",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:unit",
+        "given:to"
+      ],
+      "produces": "1 ft = 12 in"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:q"
+      ],
+      "produces": "16 3/4 ft = 16 ft + 3/4 ft"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "16 ft = 16 × 12 in"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "16 × 12 = (16 × 10) + (16 × 2) = 160 + 32 = 192: 16 ft = 192 in",
+      "answers": "q0ebf94f873"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s1"
+      ],
+      "produces": "1/4 ft = 12 in ÷ 4"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "12 in ÷ 4 = 3 in"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "3/4 ft = 3 × 1/4 ft = 3 × 3 in = 9 in"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "16 3/4 ft = 192 in + 9 in = 201 in",
+      "answers": "q138dfb551a"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "problem": "q6826773671",
+  "solution": "sbbc6e186",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:b"
+      ],
+      "produces": "7 × 1,000 = 7,000 ≤ 7,602: take away 1,000 sevens"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:a",
+        "s1"
+      ],
+      "produces": "7,602 − 7,000 = 602"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:b",
+        "s2"
+      ],
+      "produces": "7 × 100 = 700 > 602: 0 hundreds in the quotient"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:b",
+        "s2",
+        "s3"
+      ],
+      "produces": "7 × 90 = 630 > 602"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:b",
+        "s2",
+        "s4"
+      ],
+      "produces": "7 × 80 = 560 ≤ 602: take away 80 sevens"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "602 − 560 = 42",
+      "answers": "q8d88cb0c74"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:b",
+        "s6"
+      ],
+      "produces": "7 × 6 = 42 ≤ 42: take away 6 sevens"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "42 − 42 = 0 left, 0 < 7: stop, remainder 0"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s1",
+        "s3",
+        "s5",
+        "s7",
+        "s8"
+      ],
+      "produces": "1,000 + 80 + 6 = 1,086: 7,602 ÷ 7 = 1,086"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

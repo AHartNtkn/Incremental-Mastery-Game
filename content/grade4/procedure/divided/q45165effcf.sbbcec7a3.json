@@ -1,0 +1,74 @@
+{
+  "problem": "q45165effcf",
+  "solution": "sbbcec7a3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "38/3 = (12 × 3/3) + 2/3 = 12 2/3 (3 × 12 = 36 ≤ 38 < 39 = 3 × 13; 38 − 36 = 2)",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "73/10 = (7 × 10/10) + 3/10 = 7 3/10 (10 × 7 = 70 ≤ 73 < 80 = 10 × 8; 73 − 70 = 3)",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2/3 = (2 × 2)/(3 × 2) = 4/6",
+      "answers": "q6258170d72"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "4/6 is nearest 1/2: 1/2 = 3/6, 1 = 6/6; 4/6 is 4/6 from 0, 4/6 − 3/6 = 1/6 from 1/2, 6/6 − 4/6 = 2/6 from 1",
+      "answers": "q738f9c7914"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "12 2/3 rounds to 12 1/2"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "3/10 is nearest 1/2: 1/2 = 5/10; 3/10 is 3/10 from 0, 5/10 − 3/10 = 2/10 from 1/2, 10/10 − 3/10 = 7/10 from 1",
+      "answers": "q738f9c7914"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s6"
+      ],
+      "produces": "7 3/10 rounds to 7 1/2"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "12 1/2 + 7 1/2 = (12 + 7) + (1/2 + 1/2) = 19 + 2/2 = 19 + 1 = 20: 38/3 + 73/10 is about 20",
+      "answers": "q37b53502df"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}
