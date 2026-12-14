@@ -98,13 +98,21 @@ def brief(subject, sid):
         for c in used:
             out += [f"### `{c}`" + ("" if c in have else " (no component yet: report this, don't build it)"), "",
                     definition(c, defs[c], names, P), ""]
+    users = [k for k, v in defs.items() if sid in v["contains"] or sid in v.get("extras", [])]
+    if users:
+        out += ["## The skills that use it", "",
+                "Your component will sit, unchanged, inside the components of these skills, where the player does this "
+                "skill as one step of a longer job and its result feeds that job (interfaces/README.md, \"Components are "
+                "building blocks, not problems\"). Design it so it still reads and works there: what it takes in can come "
+                "from another piece, and its result is a piece the rest of the job can pick up.", ""]
+        out += [f"- `{u}`: takes {defs[u]['takes']}; produces {defs[u]['produces']}" for u in users] + [""]
     out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"])
             + ". Whether any other step is the player's or the base's depends on its values (P, \"Where the graph starts\"): "
             "the same rule can be base on small values and the player's on larger ones. In a base step the player chooses the "
             "pieces it works on, and the component works out its result by the base rule, so no place, line or set of options "
             "stands for that result. Where whether a step is base depends on the result the player is working out, the step "
             "offers the same gesture on every value, and on a base value the component carries out the base result wherever the "
-            "gesture ends, so nothing before the move tells base values from others (P step 5, rule 2). In an own step on values that are not base, the player's own moves produce the result and could leave a wrong one (interfaces/README.md, \"The interfaces\"). "
+            "gesture ends, so nothing before the move tells base values from others (P step 5, rule 2). In an own step on values that are not base, a player who can't do the step would leave a wrong result, other than by a slip of the hand (interfaces/README.md, \"The interfaces\"). "
             f"Ask which a step is with `python3 procedure/component_brief.py {subject} base <rule> '<inputs json>' '<result json>'`, "
             "and make your component decide it the same way; its test checks that on values of both kinds.", "",
             "## What you hand back", "",
