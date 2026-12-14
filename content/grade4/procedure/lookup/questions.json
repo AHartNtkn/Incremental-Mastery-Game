@@ -857,12 +857,6 @@
   "skill": "groups_total_by_mixed_add",
   "takes": "a number of equal groups and the size of one (whole or fraction)"
  },
- "own_right_method:25f824e448e5": {
-  "kind": "own_right_method",
-  "produces": "the area of the border left showing, by a method that also finds their product",
-  "skill": "border_area_by_whole_times_mixed",
-  "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border"
- },
  "own_right_method:2857c13801f6": {
   "kind": "own_right_method",
   "produces": "how many pieces make the total, by a method that also finds how many times the second the first is",
@@ -874,6 +868,12 @@
   "produces": "the fraction as its numerator times the unit fraction of its denominator, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
   "skill": "as_whole_times_unit_by_frac_decompose",
   "takes": "a fraction"
+ },
+ "own_right_method:3626ed6441e8": {
+  "kind": "own_right_method",
+  "produces": "the area of the border left showing, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added; and their product",
+  "skill": "border_area_by_product_whole_times_mixed",
+  "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border"
  },
  "own_right_method:3637c7783ab8": {
   "kind": "own_right_method",
@@ -1108,12 +1108,6 @@
   "produces": "the missing terms",
   "skill": "pattern_fill",
   "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
- },
- "own_right_method:b891a7bd5037": {
-  "kind": "own_right_method",
-  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
-  "skill": "divide_bracket_by_div_fact_remainder",
-  "takes": "a whole number a and a one-digit divisor b, the quotient at least 10"
  },
  "own_right_method:b8e2dd8b9b2f": {
   "kind": "own_right_method",
