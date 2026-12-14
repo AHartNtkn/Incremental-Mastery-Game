@@ -19,7 +19,7 @@ describe("factor_pairs component", () => {
   it("is in the library and starts from the given number alone", () => {
     expect(LIBRARY.grade4["factor_pairs"]).toBe(factorPairs);
     const s = factorPairs.start({ n: 36 });
-    expect(s).toMatchObject({ n: 36, a: 0, k: 0, pairs: [], steps: [] });
+    expect(s).toMatchObject({ n: 36, a: 0, k: 0, pairs: [], tried: [], steps: [] });
     expect(factorPairs.result(s)).toBeUndefined();
   });
 
@@ -98,7 +98,10 @@ describe("factor_pairs component", () => {
       s = hop(s, 1);
       ms = factorPairs.moves(s);
       expect(ms.filter((m) => factorPairs.dragged(m) === "rect")).toHaveLength(1);
-      expect(ms.every((m) => ["hopper", "rect"].includes(factorPairs.dragged(m)))).toBe(true);
+      expect(ms.every((m) => ["stride", "hopper", "rect"].includes(factorPairs.dragged(m)))).toBe(true);
+      // the stride can be pulled again after a hop, and starts the count over; the hop lengths tried are kept
+      const again = stride(s, 2);
+      expect(again).toMatchObject({ a: 2, k: 0, tried: [1] });
     }
   });
 });

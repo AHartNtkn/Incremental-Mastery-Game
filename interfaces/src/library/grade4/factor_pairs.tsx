@@ -35,14 +35,14 @@ export type PairsState = ComponentState & {
   a: number; // the stride tried (0: none yet)
   k: number; // the hops made with it
   pairs: Pair[]; // the shelf, in the order they were put there
+  tried: number[]; // the strides that have been hopped, in the order tried (a record of the player's moves)
   g?: Ghost;
 };
 
 // ---- layout ---------------------------------------------------------------------------------------------
 const LX = 50, LW = 740, LY = 150; // the line: left edge, length (0 to 1.25 n), height
-const RX = 70, RY = 290, RW = 380, RH = 270; // the rectangle's room
+const RX = 70, RY = 300, RW = 380, RH = 265; // the rectangle's room
 const SH = { x: 490, y: 250, w: 390, h: 330 }; // the shelf
-const COLS = 3;
 
 const scaleOf = (s: PairsState) => LW / (1.25 * Math.max(1, s.n));
 const px = (s: PairsState, v: number) => LX + v * scaleOf(s);
@@ -56,21 +56,21 @@ export function isBase(n: number, a: number): boolean {
 
 // ---- the start ------------------------------------------------------------------------------------------
 function start(g: Record<string, Value>): PairsState {
-  return begin("factor_pairs", { n: g.n as number, a: 0, k: 0, pairs: [] as Pair[] });
+  return begin("factor_pairs", { n: g.n as number, a: 0, k: 0, pairs: [] as Pair[], tried: [] as number[] });
 }
 
 // ---- what each drop leads to (every target state is built with `own` / `part`, so every drop is recorded) ---
 const ghost = (s: PairsState, g: Ghost): PairsState => ({ ...s, g });
-export const strideDrop = (s: PairsState, a: number): PairsState => ghost(part(s, "fp.partner", { a }), { id: "stride" });
+export const strideDrop = (s: PairsState, a: number): PairsState => ghost(part(s, "fp.partner", { a, k: 0 }), { id: "stride" });
 /** The drop of the hopper at k hops. Where the step is base the component works out the hops. */
 export const hopDrop = (s: PairsState, k: number): PairsState => {
   const result = isBase(s.n, s.a) ? s.n / s.a : k;
-  return ghost(own(s, "fp.partner", [s.n, s.a], result, { k: result }), { id: "hopper" });
+  return ghost(own(s, "fp.partner", [s.n, s.a], result, { k: result, tried: result > 0 && !s.tried.includes(s.a) ? [...s.tried, s.a] : s.tried }), { id: "hopper" });
 };
 export const listDrop = (s: PairsState): PairsState =>
   ghost(own(s, "fp.list", [s.a, s.k], [s.a, s.k], { pairs: [...s.pairs, [s.a, s.k] as Pair], a: 0, k: 0 }), { id: "rect", a: s.a, k: s.k });
 
-const canStride = (s: PairsState) => s.k === 0;
+const canStride = (_s: PairsState) => true;
 const canHop = (s: PairsState) => s.a > 0;
 const canList = (s: PairsState) => s.a > 0 && s.k > 0;
 const hopCands = (s: PairsState): PairsState[] => {
@@ -88,18 +88,27 @@ const COL = {
   cell: "#dbeafe", cellLine: "#2563eb", shelf: "#f8fafc",
 };
 
-/** A rectangle of w columns by h rows, cell size c, its top-left at 0,0 (a pattern for the cells, one rect). Always
- *  the same elements, so it can move between states. */
-function grid(id: string, w: number, h: number, c: number): ReactElement {
-  const pid = `pat-${id}`;
+/** The cell sizes (px) a w x h rectangle is drawn with in a box: square cells as large as fit (at most cmax), but
+ *  never thinner than tmin across, so a thin rectangle stays a strip that can be seen and grabbed. */
+function fit(bw: number, bh: number, w: number, h: number, cmax: number, tmin: number): { cw: number; ch: number } {
+  const c = Math.min(bw / Math.max(1, w), bh / Math.max(1, h), cmax);
+  return { cw: Math.max(c, tmin / Math.max(1, w)), ch: Math.max(c, tmin / Math.max(1, h)) };
+}
+
+/** A rectangle of w columns by h rows with cell sizes cw x ch, its top-left at 0,0. It is one group scaled from
+ *  unit cells, so a grab at any point of it is the same point of it in every state. */
+function grid(id: string, w: number, h: number, cw: number, ch: number, hit = 0): ReactElement {
+  const pid = `pat-${id}`, px = hit / cw, py = hit / ch;
+  const sw = cw >= 8 && ch >= 8 ? 1 : cw >= 2.5 && ch >= 2.5 ? 0.5 : 0;
   return (
-    <g>
+    <g transform={`scale(${cw},${ch})`}>
       <defs>
-        <pattern id={pid} width={c} height={c} patternUnits="userSpaceOnUse">
-          <rect width={c} height={c} fill={COL.cell} stroke={COL.cellLine} strokeWidth={c >= 8 ? 1 : c >= 4 ? 0.5 : 0} />
+        <pattern id={pid} width={1} height={1} patternUnits="userSpaceOnUse">
+          <rect width={1} height={1} fill={COL.cell} stroke={COL.cellLine} strokeWidth={sw} vectorEffect="non-scaling-stroke" />
         </pattern>
       </defs>
-      <rect width={w * c} height={h * c} fill={`url(#${pid})`} stroke={COL.cellLine} strokeWidth={1.5} />
+      <rect x={-px} y={-py} width={w + 2 * px} height={h + 2 * py} fill="transparent" />
+      <rect width={w} height={h} fill={`url(#${pid})`} stroke={COL.cellLine} strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
     </g>
   );
 }
@@ -115,16 +124,22 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
   const X = (v: number) => px(s, v);
   const wallX = X(s.n);
 
-  // the line, the stretch past the wall, the unit ticks
+  // the line, the stretch past the wall, the unit ticks and the numbers on them
   els.push(<rect id="past" x={wallX} y={LY - 70} width={LX + LW - wallX} height={100} fill={COL.past} />);
   els.push(<line id="line" x1={LX} x2={LX + LW} y1={LY} y2={LY} stroke={COL.line} strokeWidth={2} />);
-  const tick = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find((t) => t * u >= 5) ?? 10000;
+  const steps = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
+  const tick = steps.find((t) => t * u >= 5) ?? 10000;
+  const lab = steps.find((t) => t * u >= 30) ?? 10000;
   let dd = "";
   for (let v = 0; v <= 1.25 * s.n; v += tick) dd += `M${X(v)},${LY - 4}V${LY + 4}`;
+  for (let v = 0; v <= 1.25 * s.n; v += lab) dd += `M${X(v)},${LY - 8}V${LY + 8}`;
   els.push(<path id="ticks" d={dd} stroke={COL.line} strokeWidth={1} fill="none" />);
+  for (let v = 0, i = 0; v <= 1.25 * s.n; v += lab, i++) {
+    if (Math.abs(X(v) - wallX) < 14 && v !== s.n) continue;
+    els.push(<text id={`tl-${i}`} transform={translate(X(v), LY + 21)} textAnchor="middle" fontSize={11} fontFamily="monospace" fill={COL.muted}>{v}</text>);
+  }
   els.push(<line id="wall" x1={wallX} x2={wallX} y1={LY - 66} y2={LY + 22} stroke={COL.wall} strokeWidth={3} />);
   els.push(<text id="wall-n" transform={translate(wallX, LY - 74)} textAnchor="middle" fontSize={22} fontFamily="monospace" fill={COL.wall}>{s.n}</text>);
-  els.push(<text id="zero" transform={translate(LX, LY + 36)} textAnchor="middle" fontSize={14} fontFamily="monospace" fill={COL.muted}>0</text>);
 
   // the hops made, one arc each
   const showArcs = s.a * u >= 4;
@@ -135,26 +150,40 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
     }
   } else if (s.k > 0) els.push(<line id="run" x1={X(0)} x2={X(s.k * s.a)} y1={LY - 6} y2={LY - 6} stroke={COL.hop} strokeWidth={4} strokeDasharray="2 2" />);
 
-  // the stride: a bar from the start, with its handle, while no hop is made
-  if (canStride(s)) {
-    const xe = X(s.a);
-    if (s.a > 0) {
-      els.push(<rect id="stride-bar" x={X(0)} y={LY + 8} width={xe - X(0)} height={8} rx={3} fill={COL.stride} opacity={0.85} />);
-      els.push(<text id="stride-a" transform={translate((xe + X(0)) / 2, LY + 40)} textAnchor="middle" fontSize={18} fontFamily="monospace" fill={COL.stride}>{s.a}</text>);
-    }
+  // the stride: a rail under the line with a grip riding on it, always there to pull
+  const SY = LY + 40;
+  els.push(<line id="rail" x1={X(0)} x2={X(1.25 * s.n)} y1={SY} y2={SY} stroke={COL.faint} strokeWidth={8} strokeLinecap="round" />);
+  const xe = X(s.a);
+  if (s.a > 0) {
+    els.push(<line id="stride-bar" x1={X(0)} x2={xe} y1={SY} y2={SY} stroke={COL.stride} strokeWidth={8} strokeLinecap="round" opacity={0.85} />);
+    els.push(<text id="stride-a" transform={translate(xe, SY + 36)} textAnchor="middle" fontSize={20} fontFamily="monospace" fontWeight="bold" fill={COL.stride}>{s.a}</text>);
+  }
+  els.push(
+    <g id="stride" transform={translate(xe, SY)} dragologyZIndex={z("stride")} dragologyOnDrag={spec(strideCands(s), 80) as never} style={{ cursor: "ew-resize" }}>
+      <rect x={-22} y={-18} width={44} height={36} rx={9} fill={COL.strideFill} stroke={COL.stride} strokeWidth={2.5} />
+      <path d="M-8,-7L-15,0L-8,7M8,-7L15,0L8,7" fill="none" stroke={COL.stride} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M-3,-8V8M3,-8V8" stroke={COL.stride} strokeWidth={2} strokeLinecap="round" />
+    </g>,
+  );
+  // the strides already hopped, in the order tried
+  const gap = Math.min(30, 640 / Math.max(1, s.tried.length));
+  s.tried.forEach((a, i) => {
     els.push(
-      <g id="stride" transform={translate(xe, LY + 12)} dragologyZIndex={z("stride")} dragologyOnDrag={spec(strideCands(s), 80) as never} style={{ cursor: "ew-resize" }}>
-        <rect x={-8} y={-15} width={16} height={30} rx={5} fill={COL.strideFill} stroke={COL.stride} strokeWidth={2} />
-        <path d="M-2.5,-6L2.5,0L-2.5,6" fill="none" stroke={COL.stride} strokeWidth={2} />
+      <g id={`tried-${i}`} transform={translate(LX + 16 + i * gap, SY + 74)}>
+        <rect x={-13} y={-10} width={26} height={20} rx={6} fill={COL.strideFill} stroke={COL.stride} strokeWidth={1} />
+        <text textAnchor="middle" y={4} fontSize={a > 99 ? 10 : 12} fontFamily="monospace" fill={COL.stride}>{a}</text>
       </g>,
     );
-  }
-  // the hopper: where the hops have taken it
+  });
+
+  // the hopper: where the hops have taken it, with the number of hops on it; a ring marks where it starts
   if (canHop(s)) {
+    if (s.k > 0 && !isBase(s.n, s.a)) els.push(<circle id="home" cx={X(0)} cy={LY} r={14} fill="none" stroke={COL.muted} strokeWidth={2} strokeDasharray="4 3" />);
     els.push(
       <g id="hopper" transform={translate(X(s.k * s.a), LY)} dragologyZIndex={z("hopper")} dragologyOnDrag={spec(hopCands(s), 90, isBase(s.n, s.a)) as never} style={{ cursor: "grab" }}>
-        <circle r={12} fill="#fff" stroke={COL.hop} strokeWidth={3} />
-        <circle r={4} fill={COL.hop} />
+        <circle r={16} fill="#fff" stroke={COL.hop} strokeWidth={3} />
+        <circle r={s.k > 0 ? 0 : 4} fill={COL.hop} />
+        <text textAnchor="middle" y={5} fontSize={s.k > 99 ? 11 : 14} fontFamily="monospace" fontWeight="bold" fill={COL.hop}>{s.k > 0 ? s.k : ""}</text>
       </g>,
     );
   }
@@ -163,39 +192,37 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
   if (canList(s) || s.g?.id === "rect") {
     const a = s.g?.id === "rect" ? s.g.a! : s.a, k = s.g?.id === "rect" ? s.g.k! : s.k;
     if (s.g?.id === "rect") {
-      const p = slot(s.pairs.length - 1, s.pairs.length), c = thumb(p, a, k);
-      els.push(<g id="rect" transform={translate(p.x, p.y)} opacity={0.9}>{grid("rect", a, k, c)}</g>);
+      const p = slot(s.pairs.length - 1, s.pairs.length), f = fit(p.w, p.h, a, k, 14, 10);
+      els.push(<g id="rect" transform={translate(p.x + (p.w - a * f.cw) / 2, p.y + (p.h - k * f.ch) / 2)} opacity={0.9}>{grid("rect", a, k, f.cw, f.ch)}</g>);
     } else {
-      const c = Math.min(RW / a, RH / k, 22);
+      const f = fit(RW, RH, a, k, 22, 12);
       els.push(
-        <g id="rect" transform={translate(RX, RY)} dragologyZIndex={z("rect")} dragologyOnDrag={spec([listDrop(s)], 170) as never} style={{ cursor: "grab" }}>
-          {grid("rect", a, k, c)}
+        <g id="rect" transform={translate(RX, RY)} dragologyZIndex={z("rect")} dragologyOnDrag={spec([s, listDrop(s)], 0, true) as never} style={{ cursor: "grab" }}>
+          {grid("rect", a, k, f.cw, f.ch, 10)}
         </g>,
       );
-      els.push(<text id="rect-a" transform={translate(RX + (a * c) / 2, RY - 8)} textAnchor="middle" fontSize={16} fontFamily="monospace" fill={COL.muted}>{a}</text>);
-      els.push(<text id="rect-k" transform={translate(RX - 10, RY + (k * c) / 2 + 6)} textAnchor="end" fontSize={16} fontFamily="monospace" fill={COL.muted}>{k}</text>);
+      els.push(<text id="rect-a" transform={translate(RX + (a * f.cw) / 2, RY - 8)} textAnchor="middle" fontSize={16} fontFamily="monospace" fill={COL.muted}>{a}</text>);
+      els.push(<text id="rect-k" transform={translate(RX - 10, RY + (k * f.ch) / 2 + 6)} textAnchor="end" fontSize={16} fontFamily="monospace" fill={COL.muted}>{k}</text>);
     }
   }
 
-  // the shelf of pairs
+  // the shelf of pairs: each piece with its label directly under it
   els.push(<rect id="shelf" x={SH.x} y={SH.y} width={SH.w} height={SH.h} rx={10} fill={COL.shelf} stroke={COL.faint} strokeWidth={2} strokeDasharray={s.pairs.length ? undefined : "8 6"} />);
   s.pairs.forEach(([a, b], i) => {
-    if (s.g?.id === "rect" && i === s.pairs.length - 1) return; // drawn as the piece being dropped
-    const p = slot(i, s.pairs.length), c = thumb(p, a, b);
-    els.push(<g id={`pair-${i}`} transform={translate(p.x, p.y)}>{grid(`p${i}`, a, b, c)}</g>);
-    els.push(<text id={`pair-${i}-label`} transform={translate(p.x + p.w + 8, p.y + p.h / 2 + 5)} fontSize={15} fontFamily="monospace" fill={COL.ink}>{a} × {b}</text>);
+    const p = slot(i, s.pairs.length), f = fit(p.w, p.h, a, b, 14, 10);
+    if (!(s.g?.id === "rect" && i === s.pairs.length - 1)) // the last is drawn as the piece being dropped
+      els.push(<g id={`pair-${i}`} transform={translate(p.x + (p.w - a * f.cw) / 2, p.y + (p.h - b * f.ch) / 2)}>{grid(`p${i}`, a, b, f.cw, f.ch)}</g>);
+    els.push(<text id={`pair-${i}-label`} transform={translate(p.x + p.w / 2, p.y + p.h + 15)} textAnchor="middle" fontSize={14} fontFamily="monospace" fill={COL.ink}>{a} × {b}</text>);
   });
   return <g>{els}</g>;
 };
 
-// ---- the shelf's slots ----------------------------------------------------------------------------------
-const SLOTW = (SH.w - 20) / COLS;
+// ---- the shelf's slots: a piece's box, with its label under the box ------------------------------------
 function slot(i: number, count: number): { x: number; y: number; w: number; h: number } {
-  const rows = Math.max(3, Math.ceil(count / COLS)), h = Math.min(84, (SH.h - 20) / rows);
-  return { x: SH.x + 10 + (i % COLS) * SLOTW, y: SH.y + 10 + Math.floor(i / COLS) * h, w: SLOTW - 70, h: h - 8 };
+  const cols = count > 20 ? 5 : count > 12 ? 4 : 3, rows = Math.max(3, Math.ceil(count / cols));
+  const sw = (SH.w - 20) / cols, sh = Math.min(100, (SH.h - 16) / rows);
+  return { x: SH.x + 10 + (i % cols) * sw + 6, y: SH.y + 8 + Math.floor(i / cols) * sh, w: sw - 12, h: sh - 28 };
 }
-/** The cell size a pair's rectangle is drawn with in its slot. */
-const thumb = (p: { w: number; h: number }, a: number, b: number) => Math.min(p.w / a, p.h / b, 14);
 
 // ---- the component ----------------------------------------------------------------------------------------
 function moves(s: PairsState): PairsState[] {
