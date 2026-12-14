@@ -95,3 +95,17 @@ describe("factor_pairs component", () => {
     expect([...ids].sort()).toEqual(["edge-h", "edge-w", "rect"]);
   });
 });
+
+describe("factor_pairs shelf", () => {
+  it("never runs out: twelve rectangles all go on the shelf, each within it", () => {
+    let s = factorPairs.start({ n: 12 });
+    for (let i = 0; i < 12; i++) {
+      s = { ...heightDrops(s)[0], g: undefined };
+      const to = bodyDrops(s).find((c) => c.pairs.length > s.pairs.length)!;
+      expect(to.g!.y).toBeLessThan(120 + 34 + 5 * 64);
+      s = { ...to, g: undefined };
+    }
+    expect(s.pairs.length).toBe(12);
+    expect(factorPairs.resultPieces!(s).length).toBe(24);
+  });
+});

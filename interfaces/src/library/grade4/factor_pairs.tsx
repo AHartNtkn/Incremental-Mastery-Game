@@ -29,7 +29,7 @@
 import type { ReactElement } from "react";
 import type { Draggable } from "dragology";
 import { translate } from "dragology";
-import { begin, own, part, type ComponentDef, type ComponentState, type Value } from "../framework";
+import { begin, own, part, shows, type ComponentDef, type ComponentState, type Value } from "../framework";
 
 export type Pair = [number, number];
 /** Where the dragged rectangle sits in a preview of a drop (cleared when the drop lands): its centre, and the
@@ -49,9 +49,10 @@ export const PAIR_OR_GO_ON = "fac.pair_or_go_on";
 // ---- layout ---------------------------------------------------------------------------------------------
 const FX = 90, FY = 150; // the rectangle's top-left corner
 const BW = 540, BH = 420; // the board it is stretched on
-const SHELF = { x: 654, y: 120, cols: 2, rows: 5, w: 114, h: 56 };
+const SHELF = { x: 654, y: 120, cols: 2, rows: 5, w: 114, h: 56, gap: 8 };
+const SHELF_H = SHELF.rows * (SHELF.h + SHELF.gap); // the shelf's height, however many pairs it holds
 const BIN = { x: 676, y: 522, w: 150, h: 70 };
-const HW = 44, HT = 16; // a handle's length and thickness
+const HW = 60, HT = 26; // a handle's length and thickness: still easy to grab when a caller draws this smaller
 
 /** Cell size: the rectangle can be pulled to n cells either way, and no cell is larger than 40. */
 export const cellSize = (n: number): number => Math.max(2, Math.min(40, Math.floor(BH / Math.max(n, 1))));
@@ -77,10 +78,15 @@ function start(g: Record<string, Value>): PairsState {
 }
 
 // ---- what each drop leads to (every target state is built with `own` or `part`) --------------------------
-const slotCentre = (i: number) => ({
-  x: SHELF.x + (i % SHELF.cols) * (SHELF.w + 6) + SHELF.w / 2,
-  y: SHELF.y + 34 + Math.floor(i / SHELF.cols) * (SHELF.h + 8) + SHELF.h / 2,
-});
+/** How many slots the shelf shows: ten, or one more than it holds once it holds ten (it never runs out, and
+ *  how many it shows says nothing of how many pairs there are). */
+const nSlots = (held: number) => Math.max(SHELF.cols * SHELF.rows, held + 1 + ((held + 1) % SHELF.cols));
+/** A slot's height: the shelf keeps its height, so its slots shrink once it shows more than ten. */
+const slotH = (slots: number) => Math.min(SHELF.h, SHELF_H / Math.ceil(slots / SHELF.cols) - SHELF.gap);
+const slotCentre = (i: number, slots = SHELF.cols * SHELF.rows) => {
+  const h = slotH(slots);
+  return { x: SHELF.x + (i % SHELF.cols) * (SHELF.w + 6) + SHELF.w / 2, y: SHELF.y + 34 + Math.floor(i / SHELF.cols) * (h + SHELF.gap) + h / 2 };
+};
 const binCentre = { x: BIN.x + BIN.w / 2, y: BIN.y + BIN.h / 2 + 8 };
 
 /** The drops of the right edge: a new width, the bottom edge back to nothing. */
@@ -97,7 +103,7 @@ export function heightDrops(s: PairsState): PairsState[] {
 /** The drops of the rectangle itself: to the shelf, or to the bin. */
 export function bodyDrops(s: PairsState): PairsState[] {
   if (s.b < 1) return [];
-  const shelf = slotCentre(s.pairs.length), inputs = [s.n, s.a, s.b];
+  const shelf = slotCentre(s.pairs.length, nSlots(s.pairs.length + 1)), inputs = [s.n, s.a, s.b];
   return [
     own(s, PAIR_OR_GO_ON, inputs, "pair", { pairs: [...s.pairs, [s.a, s.b] as Pair], b: 0, g: { ...shelf, a: s.a, b: s.b } }),
     own(s, PAIR_OR_GO_ON, inputs, "go on", { b: 0, g: { ...binCentre, a: s.a, b: s.b } }),
@@ -137,18 +143,35 @@ function Cells({ a, b, c, fill, stroke, grid }: { a: number; b: number; c: numbe
   );
 }
 
-/** A pair as a small rectangle in a box, with what it is written as. */
-function Thumb({ p, x, y, w, h }: { p: Pair; x: number; y: number; w: number; h: number }) {
-  const bw = 36, bh = 40, k = Math.min(bw / p[0], bh / p[1]);
+/** The id of one side of the pair in shelf slot i (k 0 or 1): a piece of the result a caller can act on. */
+export const sideId = (i: number, k: number) => `pair-${i}-${k}`;
+const SW = 30, SH = 26; // a side's chip
+
+/** One side of a pair, as a chip with its number; its origin is its top-left corner. */
+function Side({ v }: { v: number }) {
   return (
-    <g transform={translate(x, y)}>
-      <rect width={w} height={h} rx={7} fill={COL.pair} stroke={COL.pairLine} strokeWidth={1.2} />
-      <g transform={translate(8 + (bw - p[0] * k) / 2, 9 + (bh - p[1] * k) / 2)}>
-        <Cells a={p[0]} b={p[1]} c={k} fill={COL.cell} stroke={COL.edge} grid={k >= 7} />
-      </g>
-      <text transform={translate(bw + 16, h / 2 + 5)} fontSize={15} fontFamily="monospace" fill={COL.ink}>{`${p[0]} × ${p[1]}`}</text>
+    <g>
+      <rect width={SW} height={SH} rx={6} fill="#fffbeb" stroke={COL.pairLine} strokeWidth={1.2} />
+      <text transform={translate(SW / 2, SH / 2 + 6)} textAnchor="middle" fontSize={String(v).length > 2 ? 13 : 16} fontFamily="monospace" fill={COL.ink}>{v}</text>
     </g>
   );
+}
+
+/** A pair as a small rectangle in a box, and its two sides as chips: a x b. */
+function thumb(p: Pair, i: number, x: number, y: number, w: number, h: number): ReactElement[] {
+  const bw = 30, bh = Math.min(40, h - 10), k = Math.min(bw / p[0], bh / p[1]);
+  const sy = y + (h - SH) / 2;
+  return [
+    <g id={`pair-${i}`} transform={translate(x, y)}>
+      <rect width={w} height={h} rx={7} fill={COL.pair} stroke={COL.pairLine} strokeWidth={1.2} />
+      <g transform={translate(5 + (bw - p[0] * k) / 2, (h - p[1] * k) / 2)}>
+        <Cells a={p[0]} b={p[1]} c={k} fill={COL.cell} stroke={COL.edge} grid={k >= 7} />
+      </g>
+      <text transform={translate(bw + 8 + SW + 5, h / 2 + 5)} textAnchor="middle" fontSize={13} fill={COL.ink}>×</text>
+    </g>,
+    <g id={sideId(i, 0)} transform={translate(x + bw + 8, sy)}><Side v={p[0]} /></g>,
+    <g id={sideId(i, 1)} transform={translate(x + bw + 8 + SW + 10, sy)}><Side v={p[1]} /></g>,
+  ];
 }
 
 const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
@@ -158,8 +181,8 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
   const ghost = s.g;
   const els: ReactElement[] = [];
 
-  // the number
-  els.push(
+  // the number, unless a caller already shows it
+  if (shows(s, "n")) els.push(
     <g id="number" transform={translate(FX, 36)}>
       <rect width={130} height={62} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
       <text transform={translate(65, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
@@ -169,14 +192,14 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
   // the board, and the shelf and bin
   els.push(<rect id="board" transform={translate(FX - 30, FY - 10)} width={BW + 40} height={BH + 60} rx={8} fill="none" stroke={COL.faint} strokeDasharray="6 5" />);
   els.push(<text id="shelf-title" transform={translate(SHELF.x, SHELF.y + 14)} fontSize={15} fill={COL.muted}>pairs</text>);
-  const nslots = SHELF.cols * SHELF.rows;
+  const nslots = nSlots(s.pairs.length), sh = slotH(nslots);
   for (let i = 0; i < nslots; i++) {
-    const m = slotCentre(i);
-    els.push(<rect id={`slot-${i}`} transform={translate(m.x - SHELF.w / 2, m.y - SHELF.h / 2)} width={SHELF.w} height={SHELF.h} rx={7} fill="none" stroke={COL.faint} strokeDasharray="4 4" />);
+    const m = slotCentre(i, nslots);
+    els.push(<rect id={`slot-${i}`} transform={translate(m.x - SHELF.w / 2, m.y - sh / 2)} width={SHELF.w} height={sh} rx={7} fill="none" stroke={COL.faint} strokeDasharray="4 4" />);
   }
   s.pairs.forEach((p, i) => {
-    const m = slotCentre(i);
-    els.push(<g id={`pair-${i}`}><Thumb p={p} x={m.x - SHELF.w / 2} y={m.y - SHELF.h / 2} w={SHELF.w} h={SHELF.h} /></g>);
+    const m = slotCentre(i, nslots);
+    els.push(...thumb(p, i, m.x - SHELF.w / 2, m.y - sh / 2, SHELF.w, sh));
   });
   els.push(
     <g id="bin" transform={translate(BIN.x, BIN.y)}>
@@ -234,5 +257,6 @@ export const factorPairs: ComponentDef<PairsState> = {
   moves,
   dragged,
   result: (s) => (s.pairs.length ? s.pairs : undefined),
+  resultPieces: (s) => s.pairs.flatMap((p, i) => [0, 1].map((k) => ({ id: sideId(i, k), value: p[k] }))),
   size: { w: 900, h: 620 },
 };

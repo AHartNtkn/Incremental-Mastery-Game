@@ -94,7 +94,9 @@ def brief(subject, sid):
     if used:
         out += ["## The skills it contains, and those some of its problems also use", "",
                 "Use each one's component from the library inside yours (`call`, `drawCall`) wherever the method does that "
-                "skill's step, in every case that does; never copy it, and never do its step yourself (note 169 §2).", ""]
+                "skill's step, in every case that does; never copy it, and never do its step yourself (note 169 §2). Hand it "
+                "givens your screen already shows, so they appear once, and let your own steps act on its result directly, "
+                "not on a copy (interfaces/README.md, \"Built to be contained\").", ""]
         for c in used:
             out += [f"### `{c}`" + ("" if c in have else " (no component yet: report this, don't build it)"), "",
                     definition(c, defs[c], names, P), ""]
@@ -103,8 +105,9 @@ def brief(subject, sid):
         out += ["## The skills that use it", "",
                 "Your component will sit, unchanged, inside the components of these skills, where the player does this "
                 "skill as one step of a longer job and its result feeds that job (interfaces/README.md, \"Components are "
-                "building blocks, not problems\"). Design it so it still reads and works there: what it takes in can come "
-                "from another piece, and its result is a piece the rest of the job can pick up.", ""]
+                "building blocks, not problems\" and \"Built to be contained\"). Design it so it still reads and works there, "
+                "at the smaller size the caller gives it: givens the caller already shows appear once, and the caller's own "
+                "steps can act on your result directly.", ""]
         out += [f"- `{u}`: takes {defs[u]['takes']}; produces {defs[u]['produces']}" for u in users] + [""]
     out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"])
             + ". Whether any other step is the player's or the base's depends on its values (P, \"Where the graph starts\"): "

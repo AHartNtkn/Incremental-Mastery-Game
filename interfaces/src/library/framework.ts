@@ -7,7 +7,7 @@
 // is its result. Nothing here judges a step or a result: the interfaces stage judges own steps by the
 // subject's rules (engine/rules.ts) and the result by the skill's checker. Nothing here blocks a move.
 
-import { Children, cloneElement, isValidElement, type ReactNode } from "react";
+import { Children, cloneElement, createElement, isValidElement, type ReactNode } from "react";
 import { Modifier, modifier, renderStateReadOnly, type DragFrame, type Draggable, type DraggableProps, type Svgx } from "dragology";
 
 /** A value as the subject's rules take it (numbers, strings, lists, figures as plain data). */
@@ -30,7 +30,14 @@ export type ComponentState = {
   skill: string;
   steps: StepRecord[];
   calls: Record<string, ComponentState>;
+  /** The givens the caller already shows, by name, set by `call`: the component doesn't draw these
+   *  (interfaces/README.md, "Built to be contained": what a component shares with its caller appears on
+   *  screen once). Test with `shows`. */
+  shown?: string[];
 };
+
+/** Whether the component draws the given `name` itself: true unless its caller already shows it. */
+export const shows = (state: ComponentState, name: string): boolean => !state.shown?.includes(name);
 
 /** One skill's component, as its maker builds it (procedure/tasks.md job 4). */
 export interface ComponentDef<S extends ComponentState = ComponentState> {
@@ -55,6 +62,10 @@ export interface ComponentDef<S extends ComponentState = ComponentState> {
   /** The canvas it is drawn on in its own interface, in pixels (900 by 600 if not given). A caller places and
    *  scales a contained component itself, with a `<g transform>` around `drawCall`. */
   size?: { w: number; h: number };
+  /** The drawn pieces that make up the result, each with the value it holds: a caller's own steps act on
+   *  these directly (`drawCall`'s `carry` and `place`), never on a copy (interfaces/README.md, "Built to be
+   *  contained"). */
+  resultPieces?(state: S): { id: string; value: Value }[];
 }
 
 /** Any skill's component, whatever its own state's pieces (a caller holds it without knowing them). */
@@ -81,21 +92,37 @@ export function part<S extends ComponentState>(state: S, rule: string, next: Par
 /** The state a drop that calls a contained skill leads to: that skill's component started on `givens` and
  *  held at `calls[at]`, with the call's record appended. `at` is a place name the caller chooses, unique
  *  in its state. */
-export function call<S extends ComponentState>(state: S, def: AnyDef, at: string, givens: Givens, next: Partial<S> = {}): S {
+export function call<S extends ComponentState>(state: S, def: AnyDef, at: string, givens: Givens, next: Partial<S> = {}, shown: string[] = []): S {
   if (state.calls[at]) throw new Error(`${state.skill}: a call is already held at ${at}`);
+  const child = def.start(givens);
   return {
     ...state, ...next,
     steps: [...state.steps, { kind: "call", skill: def.skill, at, givens }],
-    calls: { ...state.calls, [at]: def.start(givens) },
+    calls: { ...state.calls, [at]: shown.length ? { ...child, shown } : child },
   };
 }
+
+/** Where a contained component sits in its caller: its top-left corner and its scale. */
+export type Frame = { x: number; y: number; k: number };
+export type CallOpts = {
+  /** Where the contained component is drawn (default: the caller's origin, full size). */
+  frame?: Frame;
+  /** A drag of the caller's own for a piece of the contained component (one of its `resultPieces`), by the
+   *  piece's id inside that component: the caller's step acts on that piece directly. */
+  carry?: (id: string) => (() => unknown) | undefined;
+  /** Where the caller has put a piece of the contained component, in the caller's coordinates, by the piece's
+   *  id inside that component: it is drawn there, still by its own component, scaled by `k` (default the
+   *  frame's). */
+  place?: (id: string) => { x: number; y: number; k?: number } | undefined;
+};
 
 /** Draw the contained component held at `calls[at]` inside the caller, by its own drawing. Its drags and
  *  state changes are lifted back into the caller's state (dragology `embed`). Every id the contained
  *  component draws is namespaced as `<at>.<id>` (and `url(#…)` / `#…` references with it), so a caller never
  *  has to know or avoid the ids of anything it contains, however deep; the contained component still sees
- *  its own ids, including in `draggedId`. */
-export function drawCall<S extends ComponentState>(props: DraggableProps<S>, def: AnyDef, at: string): Svgx {
+ *  its own ids, including in `draggedId`. With `opts`, the caller's own steps can take up the contained
+ *  component's result pieces (`carry`) and keep them where they were put (`place`). */
+export function drawCall<S extends ComponentState>(props: DraggableProps<S>, def: AnyDef, at: string, opts: CallOpts = {}): Svgx {
   const embed = props.embed as unknown as (d: Draggable<ComponentState>, path: readonly string[]) => Svgx;
   const pre = `${at}.`;
   const inner: Draggable<ComponentState> = (p) => {
@@ -104,7 +131,36 @@ export function drawCall<S extends ComponentState>(props: DraggableProps<S>, def
     const drawn = (def.draggable as Draggable<ComponentState>)({ ...p, draggedId: own } as typeof p);
     return namespaceIds(drawn, pre) as Svgx;
   };
-  return embed(inner, ["calls", at]);
+  const f = opts.frame ?? { x: 0, y: 0, k: 1 };
+  const placed: ReactNode[] = [];
+  // A placed piece keeps the shape of the transform chain it had inside the frame (the same kinds, in the same
+  // order, with the ones inside the frame made identities), so dragology can animate it between the two.
+  const IDENT: Record<string, string> = { translate: "translate(0 0)", scale: "scale(1)", rotate: "rotate(0)" };
+  const kinds = (t: unknown) => (typeof t === "string" ? [...t.matchAll(/(translate|scale|rotate)\s*\(/g)].map((m) => m[1]) : []);
+  const lift = (node: ReactNode, chain: string[] = []): ReactNode => {
+    if (Array.isArray(node)) return node.map((n) => lift(n, chain));
+    if (!isValidElement(node)) return node;
+    const props = node.props as Record<string, unknown>;
+    const id = typeof props.id === "string" && props.id.startsWith(pre) ? props.id.slice(pre.length) : undefined;
+    const next: Record<string, unknown> = {};
+    const drag = id !== undefined ? opts.carry?.(id) : undefined;
+    if (drag) next.dragologyOnDrag = drag;
+    const here = [...chain, ...kinds(props.transform)];
+    const kids = props.children;
+    const children = kids === undefined ? undefined
+      : Children.count(kids) === 1 && !Array.isArray(kids) ? lift(kids as ReactNode, here)
+      : Children.map(kids as ReactNode, (c) => lift(c, here));
+    const el = children === undefined ? cloneElement(node, next) : cloneElement(node, next, children);
+    const at2 = id !== undefined ? opts.place?.(id) : undefined;
+    if (at2) {
+      const t = [`translate(${at2.x} ${at2.y})`, `scale(${at2.k ?? f.k})`, ...here.map((k) => IDENT[k])].join(" ");
+      placed.push(cloneElement(el, { transform: t } as Record<string, unknown>));
+      return null;
+    }
+    return el;
+  };
+  const body = opts.carry || opts.place ? lift(embed(inner, ["calls", at])) : embed(inner, ["calls", at]);
+  return createElement("g", null, createElement("g", { transform: `translate(${f.x} ${f.y}) scale(${f.k})` }, body), ...placed) as Svgx;
 }
 
 const REF = /url\(#([^)]+)\)/g;

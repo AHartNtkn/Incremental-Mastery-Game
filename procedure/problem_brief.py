@@ -24,7 +24,7 @@ import component_brief as CB  # noqa: E402
 GOVERNING = [
     ("procedure/P.md", ["every paragraph of \"A skill's problems\""]),
     ("procedure/tasks.md", ["\"The jobs\", job 5"]),
-    ("interfaces/README.md", ["\"No textbook questions\"", "\"Aim high\"", "\"When a rule seems to stand in the way\"", "\"Several designs first\"", "\"Components are building blocks, not problems\"", "\"Decoration\"", "\"Spare and abstract\"", "\"The example uses the same tools\""]),
+    ("interfaces/README.md", ["\"No textbook questions\"", "\"Aim high\"", "\"When a rule seems to stand in the way\"", "\"Several designs first\"", "\"Components are building blocks, not problems\"", "\"Built to be contained\"", "\"Decoration\"", "\"Spare and abstract\"", "\"The example uses the same tools\""]),
     ("docs/design.md", ["\"How rarely guessing can pass\"", "\"Which problem comes up\""]),
     ("AGENTS.md", ["\"One thing at a time\"", "\"Makers focus; the orchestrator keeps the library\" (you may build new components, or extend this one, whenever your problem needs them)", "\"Would you be proud of it?\""]),
 ]
