@@ -109,7 +109,7 @@ def cycles(prereqs):
     return sorted(out, key=lambda c: sorted(c))
 
 
-def build(collected, divided, labels, answers, base):
+def build(collected, divided, labels, answers, base, collapse=True):
     skills = labels["skills"]
     refusals = []
     qs = lookup.questions(collected, divided, labels)
@@ -141,6 +141,84 @@ def build(collected, divided, labels, answers, base):
         return method_of.get(sk, sk) if method_of.get(sk) in multi else sk
 
     split = {k: own_steps(divided[k], labels, k, standalone) for k in divided}
+
+    # steps that recur together and do what a listed skill does are one step of that skill (P step 3, "Steps that
+    # recur together"): a run of steps, each working on the one before, whose skills in order are the steps another
+    # skill's method takes (method_steps below, from its own solutions, made only of other skills)
+    def collapsed(k):
+        """[(step id, question)] of a solution's steps that use other skills, repeats run together."""
+        out = []
+        for s in divided[k]["steps"]:
+            lab = labels["steps"][f"{k}.{s['id']}"]
+            if lab == "base" or s["id"] in split[k][0]:
+                continue
+            q = question(lab)
+            if out and out[-1][1] == q:
+                out[-1] = (out[-1][0] + [s["id"]], q)
+            else:
+                out.append(([s["id"]], q))
+        return out
+    by_skill = {}
+    for k, sk in labels["solutions"].items():
+        by_skill.setdefault(sk, []).append(k)
+    known = {}
+    for sk, ks in by_skill.items():
+        if all(not split[k][0] for k in ks):
+            counts, per_form = {}, {}
+            for k in ks:
+                t = tuple(q for _, q in collapsed(k))
+                counts[t] = counts.get(t, 0) + 1
+                per_form.setdefault((labels.get("forms") or {}).get(k.split(".")[0]), set()).add(t)
+            if not any(len(v) > 1 for v in per_form.values()):
+                continue  # practice of the skills it uses, no skill to be one step of (P "When a combination ...")
+            t = max(counts, key=lambda x: (counts[x], x))
+            if len(t) >= 2 and not is_base(sk):
+                known.setdefault(t, sk)
+    # a run is one step of S only where S doesn't itself rest on the solution's skill: the graph built without
+    # these groups says which skills come before which
+    after = {}
+    if collapse and known:
+        g0 = build(collected, divided, labels, answers, base, collapse=False)[0]
+        pre = {n["id"]: set(n["prereqs"]) for n in g0["nodes"]}
+        for n in g0["nodes"]:
+            seen, todo = set(), list(pre[n["id"]])
+            while todo:
+                x = todo.pop()
+                if x not in seen:
+                    seen.add(x); todo.extend(pre.get(x, ()))
+            after[n["id"]] = seen
+    grouped = {}  # solution key -> [(skill, step ids)] for each run that is one step of a listed skill
+    for k in (divided if collapse else ()):
+        run, sk = collapsed(k), labels["solutions"][k]
+        feeds = {s["id"]: set(s.get("works_on") or []) for s in divided[k]["steps"]}
+        i = 0
+        while i < len(run):
+            for t, s2 in sorted(known.items(), key=lambda x: -len(x[0])):
+                n = len(t)
+                if (s2 in (sk, question(sk)) or question(sk) in t or tuple(q for _, q in run[i:i + n]) != t
+                        or sk in after.get(s2, ()) or any(m in after.get(s2, ()) for m in multi.get(question(sk), ()))):
+                    continue
+                inside = {x for ids, _ in run[i:i + n] for x in ids}
+                if n == len(run) and not split[k][0]:
+                    continue  # the whole method: the same method as s2 (P "Different methods and different questions"), not a group
+                last = set(run[i + n - 1][0])
+                if any(not any(y in feeds[z] for z in feeds if z not in inside) and y not in last
+                       and not any(y in feeds[z] for z in inside) for y in inside - last):
+                    continue  # a step besides the last gives an answer of its own: the group gives more than s2 does
+                raw = {s["id"] for s in divided[k]["steps"] if labels["steps"][f"{k}.{s['id']}"] == "base"}
+                if (all(feeds[run[j + 1][0][0]] & set(run[j][0]) for j in range(i, i + n - 1))
+                        and all(x.startswith("given:") or x in raw or x in inside
+                                for x in set().union(*(feeds[y] for y in inside)))):
+                    grouped.setdefault(k, []).append((s2, [x for ids, _ in run[i:i + n] for x in ids]))
+                    i += n - 1
+                    break
+            i += 1
+    for k, gs in grouped.items():
+        own, uses = split[k]
+        drop = {x for _, ids in gs for x in ids}
+        kept = [labels["steps"][f"{k}.{s['id']}"] for s in divided[k]["steps"]
+                if s["id"] not in drop and s["id"] not in own and labels["steps"][f"{k}.{s['id']}"] != "base"]
+        split[k] = (own, kept + [s2 for s2, _ in gs])
     groups = {}
     for k, sk in labels["solutions"].items():
         if not is_base(sk):

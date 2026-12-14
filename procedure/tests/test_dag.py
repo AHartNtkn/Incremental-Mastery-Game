@@ -204,6 +204,40 @@ class Combinations(unittest.TestCase):
         self.assertNotIn("sum3", s.nodes())
 
 
+class StepsThatRecurTogether(unittest.TestCase):
+    def subject(self):
+        s = Subject()
+        add_problem(s, "p1"); add_problem(s, "p2")
+        for p in ("m1", "m2"):
+            s.problem(p, "mul", [("base", ["given:x"]), ("mul", ["s0"])])
+        s.problem("q1", "sum3", [("add", ["given:x"]), ("mul", ["s0"])])
+        s.problem("q3", "sum3", [("add", ["given:x"]), ("mul", ["s0"])])
+        s.problem("q2", "sum3", [("mul", ["given:x"]), ("add", ["s0"]), ("mul", ["s1"])])
+        s.labels["forms"] = {"q1": "F", "q2": "F", "q3": "F"}
+        return s
+
+    def test_steps_doing_what_a_listed_skill_does_are_one_step_of_it(self):
+        s = self.subject()
+        for p in ("t1", "t2"):
+            s.problem(p, "twice", [("add", ["given:x"]), ("mul", ["s0"]), ("twice", ["s1"])])
+        self.assertEqual(s.nodes()["twice"]["prereqs"], ["sum3"])
+
+    def test_a_group_with_a_step_giving_an_answer_of_its_own_is_not_one_step(self):
+        s = self.subject()
+        for p in ("t1", "t2"):
+            s.problem(p, "twice", [("add", ["given:x"]), ("add", ["given:y"]), ("mul", ["s0"]), ("twice", ["s2"])])
+            s.divided[f"{p}.a"]["answer"] = ["s1", "s3"]
+        self.assertEqual(s.nodes()["twice"]["prereqs"], ["add", "mul"])
+
+    def test_a_group_that_is_the_whole_method_is_not_one_step(self):
+        s = self.subject()
+        for p in ("t1", "t2"):
+            s.problem(p, "twice", [("add", ["given:x"]), ("mul", ["s0"])])
+        for p in ("u1", "u2"):
+            s.problem(p, "order", [("twice", ["given:x"]), ("order", ["s0"])])
+        self.assertEqual(s.nodes()["order"]["prereqs"], ["add", "mul"])
+
+
 class Quirks(unittest.TestCase):
     def test_one_problem_s_skill_not_taught_in_its_own_right_is_left_out(self):
         s = Subject()

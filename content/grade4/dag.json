@@ -202,22 +202,6 @@
    "problems": 22
   },
   {
-   "id": "frac_vs_benchmark",
-   "prereqs": [],
-   "takes": "a fraction and either 1/2 or 1",
-   "produces": "whether the fraction is less than, equal to or greater than it",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "frac_compare_benchmark",
-    "whole_times_frac"
-   ],
-   "method_steps": [
-    "frac_compare"
-   ],
-   "problems": 9
-  },
-  {
    "id": "mixed_sub_count_up",
    "prereqs": [],
    "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator",
@@ -237,6 +221,22 @@
     "mixed_add"
    ],
    "problems": 8
+  },
+  {
+   "id": "frac_vs_benchmark",
+   "prereqs": [],
+   "takes": "a fraction and either 1/2 or 1",
+   "produces": "whether the fraction is less than, equal to or greater than it",
+   "own_steps": [],
+   "extras": [
+    "equiv_reduce",
+    "frac_compare_benchmark",
+    "whole_times_frac"
+   ],
+   "method_steps": [
+    "frac_compare"
+   ],
+   "problems": 9
   },
   {
    "id": "claim_true",
@@ -1474,24 +1474,6 @@
    "problems": 2
   },
   {
-   "id": "frac_compare_benchmark_by_frac_vs_benchmark",
-   "prereqs": [
-    "frac_vs_benchmark"
-   ],
-   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
-   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "frac_compare_same_part"
-   ],
-   "method_steps": [
-    "frac_vs_benchmark",
-    "own"
-   ],
-   "problems": 28
-  },
-  {
    "id": "data_range",
    "prereqs": [
     "mixed_sub_count_up"
@@ -1508,6 +1490,24 @@
     "mixed_sub"
    ],
    "problems": 4
+  },
+  {
+   "id": "frac_compare_benchmark_by_frac_vs_benchmark",
+   "prereqs": [
+    "frac_vs_benchmark"
+   ],
+   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "own_steps": [],
+   "extras": [
+    "equiv_reduce",
+    "frac_compare_same_part"
+   ],
+   "method_steps": [
+    "frac_vs_benchmark",
+    "own"
+   ],
+   "problems": 28
   },
   {
    "id": "frac_estimate_difference",
@@ -4108,47 +4108,6 @@
    "problems": 10
   },
   {
-   "id": "frac_add_tenths_hundredths_as_decimals",
-   "prereqs": [
-    "equiv_with_denominator",
-    "frac_add_like",
-    "sum",
-    "to_decimal"
-   ],
-   "takes": "fractions with denominators 10 and 100",
-   "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "equiv_with_denominator",
-    "sum",
-    "to_mixed",
-    "to_decimal"
-   ],
-   "problems": 8
-  },
-  {
-   "id": "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
-   "prereqs": [
-    "equiv_with_denominator",
-    "frac_add_like",
-    "frac_decompose",
-    "to_decimal"
-   ],
-   "takes": "fractions with denominators 10 and 100",
-   "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "equiv_with_denominator",
-    "frac_decompose",
-    "frac_add_like",
-    "mixed_notation",
-    "to_decimal"
-   ],
-   "problems": 6
-  },
-  {
    "id": "frac_add_unlike",
    "prereqs": [
     "equiv_with_denominator",
@@ -4243,7 +4202,9 @@
    "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)",
    "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
    "own_steps": [],
-   "extras": [],
+   "extras": [
+    "frac_add_unlike"
+   ],
    "method_steps": [
     "own"
    ],
@@ -4580,24 +4541,6 @@
     "sum"
    ],
    "problems": 2
-  },
-  {
-   "id": "divides_test_by_difference",
-   "prereqs": [
-    "difference_add_up",
-    "product"
-   ],
-   "takes": "two whole numbers",
-   "produces": "whether the first is a factor of the second, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "unit_times_digit",
-    "sum",
-    "difference",
-    "own"
-   ],
-   "problems": 3
   },
   {
    "id": "enough_for",
@@ -4951,38 +4894,43 @@
    "problems": 2
   },
   {
-   "id": "square_side_from_perimeter",
+   "id": "frac_add_tenths_hundredths_as_decimals",
    "prereqs": [
-    "convert",
-    "divide_bracket",
-    "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
-    "sum"
+    "frac_add_unlike",
+    "sum",
+    "to_decimal"
    ],
-   "takes": "the perimeter of a square",
-   "produces": "the length of a side",
+   "takes": "fractions with denominators 10 and 100",
+   "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those",
    "own_steps": [],
    "extras": [],
    "method_steps": [
-    "own",
-    "frac_decompose",
-    "frac_add_tenths_hundredths",
-    "convert"
+    "equiv_with_denominator",
+    "sum",
+    "to_mixed",
+    "to_decimal"
    ],
-   "problems": 2
+   "problems": 8
   },
   {
-   "id": "choose:frac_sum|xs:[frac]",
+   "id": "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
    "prereqs": [
-    "frac_add_like_by_frac_decompose",
-    "frac_add_tenths_hundredths_as_decimals",
-    "frac_add_tenths_hundredths_as_decimals_by_frac_decompose"
+    "frac_add_unlike",
+    "frac_decompose",
+    "to_decimal"
    ],
-   "takes": "a problem of form frac_sum|xs:[frac] that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
+   "takes": "fractions with denominators 10 and 100",
+   "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
    "own_steps": [],
    "extras": [],
-   "method_steps": null,
-   "problems": 0
+   "method_steps": [
+    "equiv_with_denominator",
+    "frac_decompose",
+    "frac_add_like",
+    "mixed_notation",
+    "to_decimal"
+   ],
+   "problems": 6
   },
   {
    "id": "choose:frac_compare|x:frac,y:mixed",
@@ -5119,6 +5067,7 @@
    "own_steps": [],
    "extras": [
     "equiv_reduce",
+    "frac_add_unlike",
     "frac_sub_like",
     "sum"
    ],
@@ -5350,6 +5299,24 @@
    "problems": 2
   },
   {
+   "id": "divides_test_by_difference",
+   "prereqs": [
+    "collections_total",
+    "difference_add_up"
+   ],
+   "takes": "two whole numbers",
+   "produces": "whether the first is a factor of the second, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": [
+    "unit_times_digit",
+    "sum",
+    "difference",
+    "own"
+   ],
+   "problems": 3
+  },
+  {
    "id": "choose:convert|q:w,to:s,unit:s",
    "prereqs": [
     "convert",
@@ -5470,6 +5437,40 @@
    "problems": 0
   },
   {
+   "id": "square_side_from_perimeter",
+   "prereqs": [
+    "convert",
+    "divide_bracket",
+    "frac_add_tenths_hundredths_as_decimals_by_frac_decompose",
+    "sum"
+   ],
+   "takes": "the perimeter of a square",
+   "produces": "the length of a side",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": [
+    "own",
+    "frac_decompose",
+    "frac_add_tenths_hundredths",
+    "convert"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "choose:frac_sum|xs:[frac]",
+   "prereqs": [
+    "frac_add_like_by_frac_decompose",
+    "frac_add_tenths_hundredths_as_decimals",
+    "frac_add_tenths_hundredths_as_decimals_by_frac_decompose"
+   ],
+   "takes": "a problem of form frac_sum|xs:[frac] that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
+  },
+  {
    "id": "choose:frac_sum|xs:[frac,mixed]",
    "prereqs": [
     "mixed_add_make_one"
@@ -5514,7 +5515,7 @@
   "128 one-problem skills not taught in their own right, left out",
   "61 methods made of other skills always in the same order, practice of them",
   "23 methods made of other skills whose next skill differs between problems, skills of their own",
-  "19 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
+  "20 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
  ],
  "subject": "grade4"
 }
