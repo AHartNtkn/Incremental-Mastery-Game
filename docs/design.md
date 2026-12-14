@@ -147,4 +147,4 @@
 
 ### A11. The demo and the release
 
-**The demo and the release.** The demo is a browser game covering part of fourth-grade math, enough to show how the game plays. Book I of Euclid is for the release game, and it gets its own town, buildings and upgrade art once its skill graph is finished, never fourth grade's. In the long run, the game is meant to be a desktop companion, like Rusty's Retirement: it sits at the edge of the screen while you do other things.
+**The demo and the release.** The demo is a browser game covering part of fourth-grade math, enough to show how the game plays. Book I of Euclid is for the release game, and it gets its own town, buildings and upgrade art once its skill graph is finished, never fourth grade's. It is finished only when every one of its skills has its lesson in the game. In the long run, the game is meant to be a desktop companion, like Rusty's Retirement: it sits at the edge of the screen while you do other things.
