@@ -3209,19 +3209,19 @@
  },
  "skills": {
   "all_claim_test": {
-   "produces": "true or false; when false, a whole number for which it fails",
+   "produces": "true if the property holds for every such number, false if not; when false, also any one whole number of that kind (and in the range) for which it fails",
    "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
   },
   "all_claim_test_by_divides_test": {
-   "produces": "true or false; when false, a whole number for which it fails, by a method that also finds whether the first is a factor of the second",
+   "produces": "true if the property holds for every such number, false if not; when false, also any one whole number of that kind (and in the range) for which it fails, by a method that also finds whether the first is a factor of the second",
    "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
   },
   "all_claim_test_by_primes_upto": {
-   "produces": "true or false; when false, a whole number for which it fails, by a method that also finds all prime numbers up to it",
+   "produces": "true if the property holds for every such number, false if not; when false, also any one whole number of that kind (and in the range) for which it fails, by a method that also finds every prime number from 2 up to and including the limit, each listed once, in any order",
    "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
   },
   "all_segments": {
-   "produces": "all the segments with two of the points as endpoints",
+   "produces": "every segment whose endpoints are two of the points, each listed once (segment PQ and segment QP are the same), in any order",
    "takes": "several points with no three on one line"
   },
   "amount_more_by": {
@@ -3241,11 +3241,11 @@
    "takes": "a drawn angle, with a protractor to hand"
   },
   "angle_missing_part": {
-   "produces": "the measure of one unknown part",
+   "produces": "the measure in degrees of one unknown part (all unknown parts are equal)",
    "takes": "an angle of known size (a right angle, a straight angle or a full turn) split into parts, some measured and the rest equal and unknown"
   },
   "angle_turn_fraction": {
-   "produces": "what fraction of a full turn it is",
+   "produces": "the fraction of a full turn it is (a full turn is 360°); any fraction equal to it counts",
    "takes": "an angle in degrees"
   },
   "angle_whole_from_parts": {
@@ -3253,7 +3253,7 @@
    "takes": "the measures of adjacent angles that together make one angle"
   },
   "angles_fill_turn": {
-   "produces": "how many angles of that size fill the space around a point exactly",
+   "produces": "the whole number of angles of that size that exactly fill the 360° around a point, or that no whole number does",
    "takes": "an angle size in degrees"
   },
   "area_model_divide": {
@@ -3265,7 +3265,7 @@
    "takes": "a rectangle cut into equal columns with some shaded, and a number of equal rows to cut it into"
   },
   "area_rows_equiv_by_frac_add_like_whole_times_frac": {
-   "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and their product as a fraction",
+   "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "takes": "a rectangle cut into equal columns with some shaded, and a number of equal rows to cut it into"
   },
   "array_part_plus_times": {
@@ -3297,7 +3297,7 @@
    "takes": "whole numbers a and b, each 0 to 9"
   },
   "benchmark_nearest": {
-   "produces": "which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
+   "produces": "which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
    "takes": "a fraction between 0 and 1"
   },
   "border_area": {
@@ -3337,7 +3337,7 @@
    "takes": "numbers of pennies, dimes and quarters"
   },
   "collections_compare": {
-   "produces": "which collection has the greater total size",
+   "produces": "which collection has the greater total size, or that the totals are equal",
    "takes": "two collections, each given as how many items of each size"
   },
   "collections_total": {
@@ -3353,7 +3353,7 @@
    "takes": "fractions x and y"
   },
   "common_factor_among": {
-   "produces": "the candidates that divide every one of the whole numbers",
+   "produces": "every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
    "takes": "several whole numbers and some candidate numbers"
   },
   "compare_difference": {
@@ -3365,7 +3365,7 @@
    "takes": "an amount a and an amount d: a second amount is d more than a"
   },
   "complete_symmetric": {
-   "produces": "the whole figure, symmetric about the line",
+   "produces": "the whole figure: the given half together with its mirror image across the line, so that folding along the line puts each half exactly on the other",
    "takes": "half a figure and a line along its edge"
   },
   "compose_units": {
@@ -3373,7 +3373,7 @@
    "takes": "a count of ten or more of one place-value unit"
   },
   "construct_with_attributes": {
-   "produces": "a drawing of such a shape and its most specific name",
+   "produces": "a drawing of a shape that has every one of the attributes, and the most specific name that fits every shape with those attributes",
    "takes": "the attributes a shape must have (numbers of sides, equal sides, angle kinds, parallel sides) and the kind of paper to draw on"
   },
   "containers_for_groups": {
@@ -3389,11 +3389,11 @@
    "takes": "an amount a in a unit, a whole number k, and a smaller unit"
   },
   "conversion_table": {
-   "produces": "those amounts in the smaller unit as a table, and the rule from one column to the other",
+   "produces": "a table with one row for each given amount, in the order given, showing the amount in the larger unit and the same amount in the smaller unit; and the rule: multiply by how many of the smaller unit make one of the larger",
    "takes": "two units of one kind and some amounts in the larger"
   },
   "conversion_table_by_product": {
-   "produces": "those amounts in the smaller unit as a table, and the rule from one column to the other, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "produces": "a table with one row for each given amount, in the order given, showing the amount in the larger unit and the same amount in the smaller unit; and the rule: multiply by how many of the smaller unit make one of the larger, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "takes": "two units of one kind and some amounts in the larger"
   },
   "convert": {
@@ -3405,7 +3405,7 @@
    "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind"
   },
   "convert_check": {
-   "produces": "whether the proposed value is right, and the right value if not",
+   "produces": "whether the proposed value is right; if not, the right value in that unit",
    "takes": "an amount, a smaller unit of the same kind, and a proposed value in that unit"
   },
   "convert_compound": {
@@ -3425,7 +3425,7 @@
    "takes": "an amount in one unit and a larger unit of the same kind"
   },
   "convert_up_by_divide": {
-   "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "an amount in one unit and a larger unit of the same kind"
   },
   "corner_by_fitting": {
@@ -3441,7 +3441,7 @@
    "takes": "a whole number and a limit"
   },
   "count_perpendicular_pairs": {
-   "produces": "the number of pairs of its sides that are perpendicular",
+   "produces": "the number of pairs of its sides that are perpendicular, each pair counted once",
    "takes": "a drawn polygon"
   },
   "count_times_total_cost": {
@@ -3473,7 +3473,7 @@
    "takes": "a set of measurements"
   },
   "data_range_by_greatest_least": {
-   "produces": "the largest minus the smallest, by a method that also finds that number",
+   "produces": "the largest minus the smallest, by a method that also finds the greatest (or least) of the numbers, as written in the problem",
    "takes": "a set of measurements"
   },
   "data_total": {
@@ -3481,7 +3481,7 @@
    "takes": "a set of measurements"
   },
   "dec_compare": {
-   "produces": "which is greater, or that they are equal",
+   "produces": "which decimal is greater, or that they are equal",
    "takes": "two decimals"
   },
   "dec_difference": {
@@ -3489,15 +3489,15 @@
    "takes": "two numbers written as decimals, the first at least the second"
   },
   "dec_equal_test": {
-   "produces": "whether they are the same number",
+   "produces": "yes if they are the same number, no if not",
    "takes": "two numbers in tenths or hundredths, each written as a decimal or a fraction"
   },
   "dec_expanded": {
-   "produces": "the number as a sum of digits times place-value units, the units written as fractions, decimals or both",
+   "produces": "the number as a sum with one term for each nonzero digit, each term the digit times its place value; place values below 1 may be written as fractions (1/10, 1/100) or decimals (0.1, 0.01), as the problem asks",
    "takes": "a number with tenths or hundredths, as a decimal, a mixed number or counts of units"
   },
   "dec_from_unit_counts": {
-   "produces": "the number they make, as a decimal or a mixed number",
+   "produces": "the number they make, written as a decimal (or as a mixed number with tenths or hundredths where the problem asks for that)",
    "takes": "counts of place-value units, some of them tenths or hundredths"
   },
   "dec_greater_among": {
@@ -3509,11 +3509,11 @@
    "takes": "a whole number and a decimal less than 1"
   },
   "dec_order": {
-   "produces": "the decimals in that order",
+   "produces": "every one of the decimals, each listed once, in that order; decimals equal in value may stand in either order",
    "takes": "several decimals and whether to go up or down"
   },
   "dec_sum": {
-   "produces": "the total",
+   "produces": "the total, written as a decimal or as a whole or mixed number with tenths or hundredths; any of these equal to it counts",
    "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers"
   },
   "dec_sum_as_fractions": {
@@ -3529,11 +3529,11 @@
    "takes": "a decimal and a unit, tenths or hundredths"
   },
   "dec_words": {
-   "produces": "the decimal written in words",
+   "produces": "the decimal in words: the whole part in words, then \"and\", then the digits after the point read as a whole number followed by \"tenths\" or \"hundredths\" (no \"and\" when the whole part is 0)",
    "takes": "a decimal"
   },
   "decimal_to_fraction": {
-   "produces": "the same number as a fraction over 10 or 100",
+   "produces": "the same number as a fraction with denominator 10 for a decimal to tenths and 100 for one to hundredths, not simplified (a whole part, if any, written as a mixed number)",
    "takes": "a decimal with tenths or hundredths"
   },
   "diagonal_quarters": {
@@ -3561,7 +3561,7 @@
    "takes": "a number in which one digit appears in two places"
   },
   "digit_value": {
-   "produces": "what the digit in that place is worth",
+   "produces": "what the digit in that place is worth, as a number (the digit times the place value)",
    "takes": "a whole number and one of its places"
   },
   "digit_value_ratio": {
@@ -3593,7 +3593,7 @@
    "takes": "a whole number that is a multiple of 10 (or given as counts of place-value units) and 10, 100 or 1,000"
   },
   "divide": {
-   "produces": "the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "a whole number a and a one-digit divisor b, a at least 10 × b times its leading unit"
   },
   "divide_bracket": {
@@ -3629,7 +3629,7 @@
    "takes": "two whole numbers"
   },
   "divides_test_by_multiples_upto": {
-   "produces": "whether the first is a factor of the second, by a method that also finds all its multiples from itself up to the limit",
+   "produces": "whether the first is a factor of the second, by a method that also finds every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "takes": "two whole numbers"
   },
   "division_claim_check": {
@@ -3649,11 +3649,11 @@
    "takes": "a kind of figure (segment, ray, line or angle) and labelled points it must use"
   },
   "draw_parallel": {
-   "produces": "another line parallel to it",
+   "produces": "any line parallel to it (a line that never meets it however far both are drawn), drawn on the same page",
    "takes": "a line"
   },
   "draw_perpendicular": {
-   "produces": "the line through that point at right angles to it",
+   "produces": "the line through that point that makes a right angle with the given line",
    "takes": "a line and a point on it"
   },
   "elapsed_time": {
@@ -3677,11 +3677,11 @@
    "takes": "a multiplication or division equation and a whole number"
   },
   "equation_true_fix": {
-   "produces": "whether it holds, and a right-hand side that would make it hold if not",
+   "produces": "whether it holds; if not, the value that the right-hand side must have for it to hold, in any form equal to that value",
    "takes": "an equation with whole numbers, fractions or mixed numbers"
   },
   "equation_true_fix_by_divide": {
-   "produces": "whether it holds, and a right-hand side that would make it hold if not, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "whether it holds; if not, the value that the right-hand side must have for it to hold, in any form equal to that value, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "an equation with whole numbers, fractions or mixed numbers"
   },
   "equiv_all": {
@@ -3689,11 +3689,11 @@
    "takes": "a list of fractions"
   },
   "equiv_any": {
-   "produces": "a different fraction equal to x",
+   "produces": "any fraction equal to x other than x itself",
    "takes": "a fraction x"
   },
   "equiv_fix": {
-   "produces": "whether it holds, and a corrected right-hand side if not",
+   "produces": "whether it holds; if not, a fraction equal to the left-hand side with the right-hand side's denominator, or with its numerator where no fraction with that denominator is equal",
    "takes": "a claimed equality between two fractions"
   },
   "equiv_into_parts": {
@@ -3709,7 +3709,7 @@
    "takes": "area models of equal rectangles showing equal fractions, each cut into 2 more equal parts than the last with 1 more part shaded"
   },
   "equiv_odd_one_out": {
-   "produces": "the one that differs, and the reason",
+   "produces": "the one fraction that is not equal to the others, and the reason: its value written with the others' common denominator, or the others' value written with its denominator",
    "takes": "several fractions of which all but one are equal"
   },
   "equiv_reduce": {
@@ -3717,7 +3717,7 @@
    "takes": "a fraction and a number that divides both its numerator and denominator"
   },
   "equiv_reduce_by_common_factor_among": {
-   "produces": "the equal fraction with both divided by that number, by a method that also finds the candidates that divide every one of the whole numbers",
+   "produces": "the equal fraction with both divided by that number, by a method that also finds every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
    "takes": "a fraction and a number that divides both its numerator and denominator"
   },
   "equiv_scale": {
@@ -3733,15 +3733,15 @@
    "takes": "two fractions"
   },
   "equiv_with_denominator": {
-   "produces": "the equal fraction with that denominator, or that none exists",
+   "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it",
    "takes": "a fraction and a target denominator"
   },
   "equiv_with_denominator_by_div_ten": {
-   "produces": "the equal fraction with that denominator, or that none exists, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
+   "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
    "takes": "a fraction and a target denominator"
   },
   "equiv_with_denominator_by_frac_add_like": {
-   "produces": "the equal fraction with that denominator, or that none exists, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "takes": "a fraction and a target denominator"
   },
   "estimate_closer": {
@@ -3757,23 +3757,23 @@
    "takes": "two whole numbers"
   },
   "expanded": {
-   "produces": "the number as a sum of each digit times its place value",
+   "produces": "the number as a sum with one term for each nonzero digit, each term the digit's value (such as 4,000 + 300 + 5), largest place first",
    "takes": "a whole number"
   },
   "expr_compare": {
-   "produces": "whether they have the same value",
+   "produces": "whether they have the same value: yes or no, and if no, which is greater",
    "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
   },
   "expr_compare_by_factor_regroup": {
-   "produces": "whether they have the same value, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
+   "produces": "whether they have the same value: yes or no, and if no, which is greater, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
    "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
   },
   "expr_compare_by_times_ten_whole_times_frac": {
-   "produces": "whether they have the same value, by a method that also finds their product; and their product as a fraction",
+   "produces": "whether they have the same value: yes or no, and if no, which is greater, by a method that also finds their product; and their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
   },
   "fact_family": {
-   "produces": "the two addition and two subtraction equations they make",
+   "produces": "the two addition equations and the two subtraction equations the three numbers make, each listed once, in any order",
    "takes": "three numbers, one the sum of the other two"
   },
   "factor_pairs": {
@@ -3789,7 +3789,7 @@
    "takes": "a whole number written as a product, and a factor of one of its factors"
   },
   "factors": {
-   "produces": "all its factors",
+   "produces": "every whole number that divides it with no remainder, 1 and itself included, each listed once, in any order",
    "takes": "a whole number"
   },
   "figure_angle": {
@@ -3817,7 +3817,7 @@
    "takes": "two or more fractions with the same denominator"
   },
   "frac_add_like_by_whole_times_frac": {
-   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), by a method that also finds their product as a fraction",
+   "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), by a method that also finds their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "takes": "two or more fractions with the same denominator"
   },
   "frac_add_tenths_hundredths": {
@@ -3829,23 +3829,23 @@
    "takes": "fractions with denominators 10 and 100"
   },
   "frac_add_unlike": {
-   "produces": "their sum, the fractions first renamed with one denominator",
+   "produces": "their sum, in any form equal to it",
    "takes": "fractions whose denominators differ, one a multiple of the other"
   },
   "frac_as_whole_times_by_ordered_factor_pairs": {
-   "produces": "ways to write it as a whole number times a fraction that is not a unit fraction, by a method that also finds every ordered pair of whole numbers with that product",
+   "produces": "every way to write it as a whole number k times a fraction m/d with its denominator d, where k × m is its numerator and both k and m are at least 2; each way listed once (k × m/d and m × k/d are two ways when k and m differ), in any order, by a method that also finds every ordered pair of whole numbers with that product, each listed once: a × b and b × a are two pairs when a and b differ, and a × a is one pair; in any order",
    "takes": "a fraction"
   },
   "frac_as_whole_times_by_whole_times_frac": {
-   "produces": "ways to write it as a whole number times a fraction that is not a unit fraction, by a method that also finds their product as a fraction",
+   "produces": "every way to write it as a whole number k times a fraction m/d with its denominator d, where k × m is its numerator and both k and m are at least 2; each way listed once (k × m/d and m × k/d are two ways when k and m differ), in any order, by a method that also finds their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "takes": "a fraction"
   },
   "frac_compare_as_mixed": {
-   "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts",
+   "produces": "which is greater, or that they are equal, by writing both as mixed numbers and comparing the whole parts, then the fractional parts",
    "takes": "two fractions or mixed numbers, at least one greater than 1"
   },
   "frac_compare_as_mixed_by_frac_vs_benchmark": {
-   "produces": "which is greater, by writing both as mixed numbers and comparing the whole parts, then the fractional parts, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "produces": "which is greater, or that they are equal, by writing both as mixed numbers and comparing the whole parts, then the fractional parts, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "takes": "two fractions or mixed numbers, at least one greater than 1"
   },
   "frac_compare_benchmark": {
@@ -3853,43 +3853,43 @@
    "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
   },
   "frac_compare_benchmark_by_benchmark_nearest": {
-   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
    "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
   },
   "frac_compare_benchmark_by_benchmark_nearest_frac_sub_like": {
-   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and on which side of 1/2 it lies; and x − y as a fraction with that denominator (taking away counts of the unit fraction)",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2; and x − y as a fraction with that denominator",
    "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
   },
   "frac_compare_benchmark_by_frac_vs_benchmark": {
-   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)"
   },
   "frac_compare_common_denominator": {
-   "produces": "which is greater, by renaming them with a common denominator and comparing numerators",
+   "produces": "which is greater, or that they are equal, by renaming them with a common denominator and comparing numerators",
    "takes": "two fractions or mixed numbers with different denominators and different numerators"
   },
   "frac_compare_common_denominator_by_mixed_sub": {
-   "produces": "which is greater, by renaming them with a common denominator and comparing numerators, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+   "produces": "which is greater, or that they are equal, by renaming them with a common denominator and comparing numerators, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "takes": "two fractions or mixed numbers with different denominators and different numerators"
   },
   "frac_compare_common_denominator_by_product": {
-   "produces": "which is greater, by renaming them with a common denominator and comparing numerators, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "produces": "which is greater, or that they are equal, by renaming them with a common denominator and comparing numerators, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "takes": "two fractions or mixed numbers with different denominators and different numerators"
   },
   "frac_compare_common_numerator": {
-   "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units",
+   "produces": "which is greater, or that they are equal, by renaming them with a common numerator and comparing the sizes of the units",
    "takes": "two fractions with different denominators and different numerators"
   },
   "frac_compare_common_numerator_by_mixed_sub": {
-   "produces": "which is greater, by renaming them with a common numerator and comparing the sizes of the units, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+   "produces": "which is greater, or that they are equal, by renaming them with a common numerator and comparing the sizes of the units, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "takes": "two fractions with different denominators and different numerators"
   },
   "frac_compare_distance_to_one": {
-   "produces": "which is greater, by comparing how far each is from 1",
+   "produces": "which is greater, or that they are equal, by comparing how far each is from 1",
    "takes": "two fractions less than 1 whose distances from 1 are unit fractions (or have one numerator)"
   },
   "frac_compare_number_line": {
-   "produces": "which is greater, by placing both on a number line",
+   "produces": "which is greater, or that they are equal, by placing both on a number line",
    "takes": "two fractions or mixed numbers"
   },
   "frac_compare_same_part": {
@@ -3897,23 +3897,23 @@
    "takes": "two fractions with the same denominator or the same numerator"
   },
   "frac_decompose": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+   "produces": "it written as a sum of two or more fractions with its denominator (a whole number may stand for a whole), whose values add to it; any such sum the problem allows counts",
    "takes": "a fraction or mixed number"
   },
   "frac_decompose_by_frac_add_like": {
-   "produces": "it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction), by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "produces": "it written as a sum of two or more fractions with its denominator (a whole number may stand for a whole), whose values add to it; any such sum the problem allows counts, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "takes": "a fraction or mixed number"
   },
   "frac_estimate_difference": {
-   "produces": "an estimate of their difference, from each rounded to the nearest whole or half",
+   "produces": "the difference of the two numbers after each is rounded to the nearest whole or half (a number exactly between rounds up), in any form equal to it",
    "takes": "two fractions or mixed numbers, the first not less than the second"
   },
   "frac_estimate_sum": {
-   "produces": "an estimate of their sum, from each rounded to the nearest whole or half",
+   "produces": "the sum of the two numbers after each is rounded to the nearest whole or half (a number exactly between rounds up), in any form equal to it",
    "takes": "two fractions or mixed numbers"
   },
   "frac_greatest": {
-   "produces": "the largest",
+   "produces": "the largest of the fractions, as it is written in the problem",
    "takes": "several fractions"
   },
   "frac_less_than": {
@@ -3921,19 +3921,19 @@
    "takes": "a fraction b"
   },
   "frac_missing_addend": {
-   "produces": "the unknown addend",
+   "produces": "the unknown addend, in any form equal to it",
    "takes": "an addition equation in fractions or mixed numbers with one addend unknown"
   },
   "frac_model_make": {
-   "produces": "a picture of wholes cut into as many equal parts as the denominator, with as many parts shaded as the numerator",
+   "produces": "a picture of wholes of one size, each cut into as many equal parts as the denominator, with exactly as many parts shaded as the numerator",
    "takes": "a fraction"
   },
   "frac_model_read": {
-   "produces": "the fraction shaded, taking each whole as 1",
+   "produces": "the fraction shaded, the denominator being the number of equal parts in one whole and the numerator the number of shaded parts (more than one whole may be shaded)",
    "takes": "a picture of wholes cut into equal parts, some shaded"
   },
   "frac_model_read_by_frac_add_like": {
-   "produces": "the fraction shaded, taking each whole as 1, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "produces": "the fraction shaded, the denominator being the number of equal parts in one whole and the numerator the number of shaded parts (more than one whole may be shaded), by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "takes": "a picture of wholes cut into equal parts, some shaded"
   },
   "frac_of_unequal_wholes": {
@@ -3941,27 +3941,27 @@
    "takes": "two fractions, the first smaller"
   },
   "frac_order": {
-   "produces": "the fractions from least to greatest",
+   "produces": "every one of the fractions, each listed once, from least to greatest; fractions equal in value may stand in either order",
    "takes": "several fractions"
   },
   "frac_order_by_mixed_sub": {
-   "produces": "the fractions from least to greatest, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+   "produces": "every one of the fractions, each listed once, from least to greatest; fractions equal in value may stand in either order, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "takes": "several fractions"
   },
   "frac_run_sum": {
-   "produces": "the sum of every fraction with that denominator from zero up to one whole",
+   "produces": "the sum of every fraction with that denominator from 0 up to 1 (0 and 1 included), in any form equal to it",
    "takes": "a denominator"
   },
   "frac_run_sum_by_divide": {
-   "produces": "the sum of every fraction with that denominator from zero up to one whole, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the sum of every fraction with that denominator from 0 up to 1 (0 and 1 included), in any form equal to it, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "a denominator"
   },
   "frac_sub_like": {
-   "produces": "x − y as a fraction with that denominator (taking away counts of the unit fraction)",
+   "produces": "x − y as a fraction with that denominator",
    "takes": "fractions x ≥ y with the same denominator"
   },
   "frac_vs_benchmark": {
-   "produces": "whether the fraction is less than, equal to or greater than it",
+   "produces": "whether the fraction is less than, equal to, or greater than it",
    "takes": "a fraction and either 1/2 or 1"
   },
   "from_expanded": {
@@ -3989,7 +3989,7 @@
    "takes": "a start amount, an amount gained, a first amount lost, and the end amount"
   },
   "greatest_least": {
-   "produces": "that number",
+   "produces": "the greatest (or least) of the numbers, as written in the problem",
    "takes": "several numbers, and whether the greatest or least is wanted"
   },
   "greatest_multiple_below": {
@@ -4033,15 +4033,15 @@
    "takes": "a count of groups g and a group size x, and whole numbers k_g and k_x"
   },
   "groups_total": {
-   "produces": "the total",
+   "produces": "the total, in any form equal to it",
    "takes": "a number of equal groups and the size of one (whole or fraction)"
   },
   "groups_total_by_divide": {
-   "produces": "the total, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the total, in any form equal to it, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "a number of equal groups and the size of one (whole or fraction)"
   },
   "groups_total_by_frac_add_like": {
-   "produces": "the total, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "produces": "the total, in any form equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "takes": "a number of equal groups and the size of one (whole or fraction)"
   },
   "groups_total_less_many": {
@@ -4065,7 +4065,7 @@
    "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind"
   },
   "how_many_fit_by_divide": {
-   "produces": "how many pieces make the total, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "how many pieces make the total, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind"
   },
   "how_many_fit_by_ratio_of": {
@@ -4081,7 +4081,7 @@
    "takes": "two kinds of shape (named), neither a special case of the other"
   },
   "labelled_differ_by": {
-   "produces": "the name whose amount differs from that one by that much in that direction",
+   "produces": "every name whose amount differs from that one by exactly that much in that direction, each listed once, or that there is none",
    "takes": "a table of named amounts, one name, a difference and whether more or less is meant"
   },
   "labelled_times": {
@@ -4105,7 +4105,7 @@
    "takes": "an amount a and amounts d1, d2, ...: the second amount is d1 less than a, the third d2 less than the second, and so on"
   },
   "line_plot_make": {
-   "produces": "a line plot showing them",
+   "produces": "a number line covering every measurement, marked at the scale of the data, with one mark above a value for each time it occurs",
    "takes": "a set of measurements"
   },
   "lines_relation": {
@@ -4113,7 +4113,7 @@
    "takes": "a figure with labelled points and two of its lines or sides"
   },
   "make_with_units": {
-   "produces": "how many of each unit make the amount, or every way to do it",
+   "produces": "how many of each unit make the amount exactly (for every way, each different set of counts listed once, in any order)",
    "takes": "an amount and some unit amounts, each usable as often as wanted or required at least once"
   },
   "measure_between": {
@@ -4121,7 +4121,7 @@
    "takes": "two amounts of the same kind in different units, and a unit"
   },
   "measure_compare": {
-   "produces": "which is greater, or that they are equal",
+   "produces": "which amount is greater, or that they are equal",
    "takes": "two amounts of one kind, each in its own unit or as an expression"
   },
   "measure_difference": {
@@ -4137,7 +4137,7 @@
    "takes": "amounts of the same kind in different units"
   },
   "measure_order": {
-   "produces": "the amounts in that order",
+   "produces": "every one of the amounts, each listed once and as written in the problem, in that order; amounts equal in size may stand in either order",
    "takes": "amounts of one kind in various units, and whether to go up or down"
   },
   "measure_relation_true": {
@@ -4165,7 +4165,7 @@
    "takes": "an equation a + ? = s (or ? + b = s) in whole numbers"
   },
   "missing_digit_compare": {
-   "produces": "which number is greater for each value the digit could take",
+   "produces": "for each digit 0 to 9, which number is greater, or that they are equal",
    "takes": "two whole numbers sharing one unknown digit, placed in each"
   },
   "missing_digit_round": {
@@ -4177,7 +4177,7 @@
    "takes": "a multiplication equation in whole numbers with one factor unknown"
   },
   "missing_factor_by_divide": {
-   "produces": "the unknown factor, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the unknown factor, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "a multiplication equation in whole numbers with one factor unknown"
   },
   "missing_part": {
@@ -4185,7 +4185,7 @@
    "takes": "a whole and one of its two parts"
   },
   "missing_part_by_frac_missing_addend": {
-   "produces": "the other part, by a method that also finds the unknown addend",
+   "produces": "the other part, by a method that also finds the unknown addend, in any form equal to it",
    "takes": "a whole and one of its two parts"
   },
   "missing_part_by_mixed_sub": {
@@ -4217,7 +4217,7 @@
    "takes": "a whole number w and a fraction f less than 1 (or a mixed number)"
   },
   "mixed_order": {
-   "produces": "the numbers in that order",
+   "produces": "every one of the numbers, each listed once and as written in the problem, in that order; numbers equal in value may stand in either order",
    "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
   },
   "mixed_rename": {
@@ -4261,27 +4261,27 @@
    "takes": "a picture of tenths or hundredths with some shaded"
   },
   "money_as_dollars": {
-   "produces": "what they are worth as a fraction of a dollar and as dollars written with a decimal",
+   "produces": "what they are worth as a fraction of a dollar (cents over 100, not simplified) and as dollars written with a decimal point and two places",
    "takes": "numbers of pennies, dimes and quarters"
   },
   "money_missing_part": {
-   "produces": "the difference in dollars written with a decimal",
+   "produces": "the difference, in dollars written with a decimal point and two places",
    "takes": "a sum of money and a smaller one given as dollars and coins"
   },
   "money_short_of": {
-   "produces": "whether together they cover the price, and if not how much is still needed",
+   "produces": "whether together they cover the price; if not, how much more is needed, in dollars written with a decimal point and two places",
    "takes": "several sums of money given as dollars and coins, and a price"
   },
   "money_sum": {
-   "produces": "their total in dollars, as a decimal or a fraction",
+   "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts",
    "takes": "two sums of money, each as dollars and coins"
   },
   "money_sum_by_difference": {
-   "produces": "their total in dollars, as a decimal or a fraction, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+   "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "takes": "two sums of money, each as dollars and coins"
   },
   "money_sum_by_sum": {
-   "produces": "their total in dollars, as a decimal or a fraction, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+   "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
    "takes": "two sums of money, each as dollars and coins"
   },
   "more_by": {
@@ -4297,23 +4297,23 @@
    "takes": "a whole number and one of its multiples"
   },
   "multiple_ones_digits": {
-   "produces": "every digit that can be in the ones place of one of its multiples",
+   "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order",
    "takes": "a whole number"
   },
   "multiple_ones_digits_by_product": {
-   "produces": "every digit that can be in the ones place of one of its multiples, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "takes": "a whole number"
   },
   "multiples_upto": {
-   "produces": "all its multiples from itself up to the limit",
+   "produces": "every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "takes": "a whole number and a limit"
   },
   "name_drawn_shape": {
-   "produces": "its attributes and its most specific name",
+   "produces": "the most specific name that fits it (for example square rather than rectangle where all its sides are equal), and the attributes that show it",
    "takes": "a drawn shape and what is known about its sides and angles"
   },
   "name_parts": {
-   "produces": "the names of its sides and of its angles",
+   "produces": "the name of each side (by its two corner letters, in either order) and of each angle (by three letters with its corner in the middle, or by its corner letter)",
    "takes": "a drawn polygon with labelled corners"
   },
   "names_correct": {
@@ -4321,27 +4321,27 @@
    "takes": "a whole number n and names for it (in words, or as a count of a unit)"
   },
   "nl_choose_line": {
-   "produces": "a line on which the unit fraction can be marked by cutting each of its parts into equal smaller parts",
+   "produces": "every line on which the unit fraction can be marked by cutting each of its parts into the same number of equal smaller parts",
    "takes": "several number lines from 0 to 1, each cut into equal parts, and a unit fraction"
   },
   "nl_locate": {
-   "produces": "where the number falls on the line",
+   "produces": "the point on the line where the number falls, or between which two marks it falls",
    "takes": "a marked number line and a number"
   },
   "nl_locate_by_frac_vs_benchmark": {
-   "produces": "where the number falls on the line, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "produces": "the point on the line where the number falls, or between which two marks it falls, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "takes": "a marked number line and a number"
   },
   "nl_plot_benchmarks": {
-   "produces": "each fraction placed on the line",
+   "produces": "each fraction marked at its place on the line, on the correct side of the half-way mark",
    "takes": "fractions between two consecutive whole numbers, and a line marked only at those wholes and the half between"
   },
   "nl_plot_benchmarks_by_frac_vs_benchmark": {
-   "produces": "each fraction placed on the line, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "produces": "each fraction marked at its place on the line, on the correct side of the half-way mark, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "takes": "fractions between two consecutive whole numbers, and a line marked only at those wholes and the half between"
   },
   "nl_read": {
-   "produces": "the number at the point",
+   "produces": "the number at the point, in any form equal to it",
    "takes": "a number line with a point marked"
   },
   "non_triangle_points": {
@@ -4353,15 +4353,15 @@
    "takes": "a figure drawn with no lengths, its shape described"
   },
   "num_compare_forms": {
-   "produces": "which is greater, or that they are equal",
+   "produces": "which number is greater, or that they are equal",
    "takes": "two numbers written differently (decimal, fraction, mixed number or unit counts)"
   },
   "number_words": {
-   "produces": "the number written in words",
+   "produces": "the number in words, each period (millions, thousands, ones) read as a whole number followed by its name, without \"and\"",
    "takes": "a whole number"
   },
   "number_words_by_unit_add_sub": {
-   "produces": "the number written in words, by a method that also finds their sum or difference, as a count of that unit and as a number",
+   "produces": "the number in words, each period (millions, thousands, ones) read as a whole number followed by its name, without \"and\", by a method that also finds their sum or difference, as a count of that unit and as a number",
    "takes": "a whole number"
   },
   "one_plus_products": {
@@ -4369,7 +4369,7 @@
    "takes": "a fraction n/d greater than 1"
   },
   "ordered_factor_pairs": {
-   "produces": "every ordered pair of whole numbers with that product",
+   "produces": "every ordered pair of whole numbers with that product, each listed once: a × b and b × a are two pairs when a and b differ, and a × a is one pair; in any order",
    "takes": "a whole number"
   },
   "packages_for_amount": {
@@ -4377,7 +4377,7 @@
    "takes": "how much one package holds and how much is needed, perhaps in different units"
   },
   "packages_for_amount_by_divide": {
-   "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "how much one package holds and how much is needed, perhaps in different units"
   },
   "packages_needed": {
@@ -4385,7 +4385,7 @@
    "takes": "a package size k and a needed count n"
   },
   "packages_spare": {
-   "produces": "how many spaces are left empty in the fewest packages that hold them all",
+   "produces": "how many spaces are left empty in the least number of packages that hold them all (0 if they fill the packages exactly)",
    "takes": "how many one package holds and how many are needed"
   },
   "pair_total_compare": {
@@ -4397,7 +4397,7 @@
    "takes": "lines given by how they are drawn: each through a named point, perpendicular to a named line"
   },
   "parallel_pairs": {
-   "produces": "which pairs of its sides are parallel, or that none are",
+   "produces": "every pair of its sides that are parallel, each pair listed once (in either order), or that none are",
    "takes": "a drawn polygon with labelled corners"
   },
   "part_of_groups": {
@@ -4421,11 +4421,11 @@
    "takes": "an amount and a whole number; a second amount is that many times the first"
   },
   "part_plus_times_by_groups_total": {
-   "produces": "the two amounts together, by a method that also finds the total",
+   "produces": "the two amounts together, by a method that also finds the total, in any form equal to it",
    "takes": "an amount and a whole number; a second amount is that many times the first"
   },
   "part_plus_times_by_product_whole_times_frac": {
-   "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added; and their product as a fraction",
+   "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added; and their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "takes": "an amount and a whole number; a second amount is that many times the first"
   },
   "part_plus_times_overlap": {
@@ -4441,15 +4441,15 @@
    "takes": "a product a × b and a worked solution of it: the partial products written and their sum"
   },
   "pattern_contains": {
-   "produces": "whether the number appears in the pattern, and where",
+   "produces": "whether the number is a term of the pattern; if it is, its position (the first term is position 1)",
    "takes": "the first term of a pattern that grows by a fixed amount, that amount, and a number"
   },
   "pattern_fill": {
-   "produces": "the missing terms",
+   "produces": "the missing terms, each at its place",
    "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
   },
   "pattern_fill_by_more_by": {
-   "produces": "the missing terms, by a method that also finds the number that much larger",
+   "produces": "the missing terms, each at its place, by a method that also finds the number that much larger",
    "takes": "a pattern that changes by a fixed amount each step, with some terms missing"
   },
   "pattern_next_from_terms": {
@@ -4457,15 +4457,15 @@
    "takes": "the first terms of a pattern made by one rule"
   },
   "pattern_term": {
-   "produces": "the term at that position",
+   "produces": "the term at that position (the first term is position 1)",
    "takes": "the first term of a pattern that grows by a fixed amount, that amount, and a position"
   },
   "pattern_term_parity": {
-   "produces": "whether the term at that position is even or odd",
+   "produces": "whether the term at that position (the first term is position 1) is even or odd",
    "takes": "the first terms of a pattern and a position"
   },
   "pattern_terms": {
-   "produces": "that many terms of the pattern",
+   "produces": "that many terms of the pattern, starting with the first, in order",
    "takes": "the first term of a pattern that grows by a fixed amount, that amount, and how many terms"
   },
   "per_each_total": {
@@ -4481,7 +4481,7 @@
    "takes": "the lengths and widths of two rectangles"
   },
   "perpendicular_pairs": {
-   "produces": "its right angles and the perpendicular sides at each, or that there are none",
+   "produces": "each right angle of the figure, named by its corner, with the two sides that meet there, or that there are none",
    "takes": "a drawn figure with labelled corners"
   },
   "pieces_from_part": {
@@ -4489,7 +4489,7 @@
    "takes": "an amount p that is 1/k of a whole amount, and a piece size s"
   },
   "place_commas": {
-   "produces": "the number with a comma between each group of three places",
+   "produces": "the number with a comma before each group of three digits, counting from the ones",
    "takes": "a whole number written without separators"
   },
   "prime_test": {
@@ -4501,15 +4501,15 @@
    "takes": "a whole number greater than 1"
   },
   "prime_test_by_factors": {
-   "produces": "whether it is prime or composite, by a method that also finds all its factors",
+   "produces": "whether it is prime or composite, by a method that also finds every whole number that divides it with no remainder, 1 and itself included, each listed once, in any order",
    "takes": "a whole number greater than 1"
   },
   "primes_among": {
-   "produces": "which of them are prime",
+   "produces": "every one of them that is prime, each listed once, in any order, or that none is",
    "takes": "several whole numbers"
   },
   "primes_upto": {
-   "produces": "all prime numbers up to it",
+   "produces": "every prime number from 2 up to and including the limit, each listed once, in any order",
    "takes": "a limit"
   },
   "product": {
@@ -4581,7 +4581,7 @@
    "takes": "two rectangles' lengths and widths"
   },
   "rect_same_perimeter_less_area": {
-   "produces": "a rectangle with the perimeter of the first and less area than the second",
+   "produces": "the length and width of any rectangle whose perimeter equals the first rectangle's and whose area is less than the second's",
    "takes": "two rectangles"
   },
   "rect_scaled_perimeter": {
@@ -4617,7 +4617,7 @@
    "takes": "the perimeter of a rectangle and its length"
   },
   "rect_side_from_perimeter_by_divide": {
-   "produces": "its width, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "its width, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "the perimeter of a rectangle and its length"
   },
   "rect_side_from_perimeter_by_unit_times_digit": {
@@ -4625,7 +4625,7 @@
    "takes": "the perimeter of a rectangle and its length"
   },
   "rect_sides_from_area_perimeter": {
-   "produces": "its length and width",
+   "produces": "its length and width, the two whole numbers whose product is the area and whose sum is half the perimeter (in either order)",
    "takes": "the area and perimeter of a rectangle with whole-number sides"
   },
   "rectilinear_area": {
@@ -4641,15 +4641,15 @@
    "takes": "named amounts, some given and others defined from them by adding, subtracting or multiplying, an expression in the names, and the unit for the answer"
   },
   "repeat_nth": {
-   "produces": "the item at that position",
+   "produces": "the item at that position (the first item is position 1)",
    "takes": "a repeating pattern and a position"
   },
   "repeat_positions": {
-   "produces": "the positions where that item appears",
+   "produces": "every position where that item appears, up to the limit or for the count given (the first item is position 1), each listed once, in increasing order",
    "takes": "a repeating pattern, one of its items, and a limit or count"
   },
   "repeated_sum_as_product": {
-   "produces": "the same sum as a multiplication",
+   "produces": "the sum written as the number of addends times the addend, or the addend times the number of addends",
    "takes": "a sum of equal addends"
   },
   "rest_in_unit": {
@@ -4657,23 +4657,23 @@
    "takes": "a fraction x of a whole and a denominator d"
   },
   "round": {
-   "produces": "the multiple of that unit nearest the number",
+   "produces": "the multiple of that unit nearest the number; a number exactly half-way between two multiples rounds to the larger",
    "takes": "a whole number and a place-value unit"
   },
   "round_among": {
-   "produces": "which of the numbers round to the target at that unit",
+   "produces": "every one of the numbers that rounds to the target at that unit (half-way rounds up), each listed once, in any order",
    "takes": "several whole numbers, a place-value unit and a target"
   },
   "round_by_difference": {
-   "produces": "the multiple of that unit nearest the number, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+   "produces": "the multiple of that unit nearest the number; a number exactly half-way between two multiples rounds to the larger, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "takes": "a whole number and a place-value unit"
   },
   "round_preimage_extreme": {
-   "produces": "the greatest or least whole number that rounds to it at that unit",
+   "produces": "the greatest (or least) whole number that rounds to it at that unit, half-way numbers rounding up",
    "takes": "a multiple of a place-value unit, and whether the greatest or least is wanted"
   },
   "rounded_difference": {
-   "produces": "a − b with each first rounded to the nearest u",
+   "produces": "a − b with each first rounded to the nearest u (half-way rounds up)",
    "takes": "whole numbers a ≥ b and a unit u"
   },
   "rounded_difference_largest": {
@@ -4685,7 +4685,7 @@
    "takes": "a whole number n and a unit u"
   },
   "rounded_sum": {
-   "produces": "the sum of the numbers, each first rounded to the nearest u",
+   "produces": "the sum of the numbers, each first rounded to the nearest u (half-way rounds up)",
    "takes": "whole numbers and a unit u"
   },
   "rounding_test": {
@@ -4705,7 +4705,7 @@
    "takes": "a fraction and two wholes of different sizes"
   },
   "same_unit_fraction": {
-   "produces": "that unit fraction",
+   "produces": "that unit fraction, written with numerator 1",
    "takes": "two fractions that each equal one and the same unit fraction"
   },
   "shape_possible": {
@@ -4713,15 +4713,15 @@
    "takes": "a kind of shape and a condition on its angles"
   },
   "shapes_of_kind": {
-   "produces": "which of them are of that kind",
+   "produces": "every one of the shapes that is of that kind, each listed once, in any order, or that none is",
    "takes": "several drawn shapes and a kind of shape"
   },
   "share_equally": {
-   "produces": "the size of each group and what is left over",
+   "produces": "the whole-number size of each group and what is left over, less than the number of groups",
    "takes": "a total and a number of equal groups"
   },
   "share_equally_by_unit_times_digit": {
-   "produces": "the size of each group and what is left over, by a method that also finds k × c of that unit, as a count of the unit and as a number",
+   "produces": "the whole-number size of each group and what is left over, less than the number of groups, by a method that also finds k × c of that unit, as a count of the unit and as a number",
    "takes": "a total and a number of equal groups"
   },
   "share_left_over": {
@@ -4741,7 +4741,7 @@
    "takes": "a shape's perimeter, some side lengths, and facts about equal sides, parallel sides or symmetry"
   },
   "side_pair_describe": {
-   "produces": "a pair of its sides and whether they are parallel, perpendicular or neither",
+   "produces": "a pair of its sides, named by their corner letters, and whether they are parallel, perpendicular or neither",
    "takes": "a drawn polygon with labelled corners"
   },
   "special_case_attribute": {
@@ -4753,7 +4753,7 @@
    "takes": "the perimeter of a square"
   },
   "square_side_from_perimeter_by_divide": {
-   "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "the perimeter of a square"
   },
   "square_side_from_perimeter_by_missing_factor": {
@@ -4789,15 +4789,15 @@
    "takes": "two or more amounts and a limit"
   },
   "sums_compare": {
-   "produces": "which list adds up to less, and by how much",
+   "produces": "which list adds up to less and by how much, or that the totals are equal",
    "takes": "two lists of amounts"
   },
   "symmetry_lines": {
-   "produces": "all its lines of symmetry",
+   "produces": "every line of symmetry, each drawn once, or that it has none",
    "takes": "a drawn figure"
   },
   "symmetry_lines_of_kind": {
-   "produces": "its lines of symmetry",
+   "produces": "how many lines of symmetry every shape of that kind has, and where they lie",
    "takes": "a named kind of shape"
   },
   "symmetry_tells": {
@@ -4809,31 +4809,31 @@
    "takes": "an amount x and an amount y taken away from it"
   },
   "take_away_many": {
-   "produces": "what remains, or how far short it falls",
+   "produces": "what remains, or if the amounts removed are more than the start, how far short it falls; in any form equal to it",
    "takes": "a starting amount and several amounts removed from it"
   },
   "take_away_many_by_frac_add_like": {
-   "produces": "what remains, or how far short it falls, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+   "produces": "what remains, or if the amounts removed are more than the start, how far short it falls; in any form equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "takes": "a starting amount and several amounts removed from it"
   },
   "take_away_many_by_frac_add_like_frac_missing_addend": {
-   "produces": "what remains, or how far short it falls, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and the unknown addend",
+   "produces": "what remains, or if the amounts removed are more than the start, how far short it falls; in any form equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and the unknown addend, in any form equal to it",
    "takes": "a starting amount and several amounts removed from it"
   },
   "take_away_many_by_frac_add_like_mixed_sub": {
-   "produces": "what remains, or how far short it falls, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+   "produces": "what remains, or if the amounts removed are more than the start, how far short it falls; in any form equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "takes": "a starting amount and several amounts removed from it"
   },
   "take_away_many_by_frac_missing_addend": {
-   "produces": "what remains, or how far short it falls, by a method that also finds the unknown addend",
+   "produces": "what remains, or if the amounts removed are more than the start, how far short it falls; in any form equal to it, by a method that also finds the unknown addend, in any form equal to it",
    "takes": "a starting amount and several amounts removed from it"
   },
   "take_away_many_by_mixed_sub": {
-   "produces": "what remains, or how far short it falls, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+   "produces": "what remains, or if the amounts removed are more than the start, how far short it falls; in any form equal to it, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "takes": "a starting amount and several amounts removed from it"
   },
   "take_away_many_estimate": {
-   "produces": "an estimate of what remains, rounding every amount to that unit first",
+   "produces": "an estimate of what remains: every amount first rounded to that unit (half-way rounds up), then the rounded amounts taken from the rounded start",
    "takes": "a starting amount, several amounts removed from it, and a place-value unit"
   },
   "tape_as_whole_times_unit": {
@@ -4869,7 +4869,7 @@
    "takes": "an amount and a whole number"
   },
   "times_as_many_by_whole_times_mixed": {
-   "produces": "the amount that many times as large, by a method that also finds their product",
+   "produces": "the amount that many times as large, by a method that also finds their product, in any form equal to it",
    "takes": "an amount and a whole number"
   },
   "times_as_many_chain_total": {
@@ -4885,7 +4885,7 @@
    "takes": "two amounts, the second a multiple of the first"
   },
   "times_as_many_find_small": {
-   "produces": "the unknown amount",
+   "produces": "the unknown amount, in any form equal to it",
    "takes": "an amount and a whole number, the amount being that many times an unknown one"
   },
   "times_as_many_in_unit": {
@@ -4909,7 +4909,7 @@
    "takes": "an amount a, a whole number k and an amount d: b is k times a, c is d less than b"
   },
   "times_missing_frac": {
-   "produces": "the unknown fraction",
+   "produces": "the unknown fraction, in any form equal to it",
    "takes": "a multiplication equation of a whole number by an unknown fraction, and the product"
   },
   "times_model_make": {
@@ -4925,15 +4925,15 @@
    "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000"
   },
   "to_decimal": {
-   "produces": "the same number as a decimal",
+   "produces": "the same number written as a decimal, with two places for hundredths and one for tenths",
    "takes": "a fraction over 10 or 100, or a mixed number with one"
   },
   "to_decimal_by_dec_notation": {
-   "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal",
+   "produces": "the same number written as a decimal, with two places for hundredths and one for tenths, by a method that also finds their sum written as one decimal",
    "takes": "a fraction over 10 or 100, or a mixed number with one"
   },
   "to_mixed": {
-   "produces": "the same number as a whole number and a fraction less than 1",
+   "produces": "the same number as a whole number and a fraction less than 1 with the same denominator",
    "takes": "a fraction greater than 1"
   },
   "to_next_group": {
@@ -4957,11 +4957,11 @@
    "takes": "a base amount a, amounts a + d for each d in a list ds, and a list of other amounts"
   },
   "total_with_mores_estimate": {
-   "produces": "an estimate of the total, rounding each given number to that unit first",
+   "produces": "an estimate of the total: each given number first rounded to that unit (half-way rounds up), then the total worked out from the rounded numbers",
    "takes": "a base amount, several amounts each that much more than it by a given difference, other amounts, and a place-value unit"
   },
   "total_with_mores_estimate_by_round": {
-   "produces": "an estimate of the total, rounding each given number to that unit first, by a method that also finds the multiple of that unit nearest the number",
+   "produces": "an estimate of the total: each given number first rounded to that unit (half-way rounds up), then the total worked out from the rounded numbers, by a method that also finds the multiple of that unit nearest the number; a number exactly half-way between two multiples rounds to the larger",
    "takes": "a base amount, several amounts each that much more than it by a given difference, other amounts, and a place-value unit"
   },
   "turn_fraction_angle": {
@@ -4981,7 +4981,7 @@
    "takes": "the sides of a triangle that is half of a shape folded along one of those sides"
   },
   "unit_add_bundle": {
-   "produces": "a u + b u, in the largest unit possible",
+   "produces": "a u + b u, as a count of the largest place-value unit possible and a count (less than ten) of the next smaller one where needed",
    "takes": "counts a and b of the same place-value unit u"
   },
   "unit_add_sub": {
@@ -5029,7 +5029,7 @@
    "takes": "a count and a place-value unit of ten or more"
   },
   "unknown_digits_compare": {
-   "produces": "which is greater whatever the unknown digits are",
+   "produces": "which number is greater whatever the unknown digits are, or that it depends on the digits",
    "takes": "two whole numbers each with one digit unknown, the unknowns independent"
   },
   "whole_as_fraction": {
@@ -5041,7 +5041,7 @@
    "takes": "two whole numbers"
   },
   "whole_order": {
-   "produces": "the numbers in that order",
+   "produces": "every one of the numbers, each listed once, in that order; equal numbers may stand in either order",
    "takes": "several whole numbers and whether to go up or down"
   },
   "whole_run_sum": {
@@ -5049,19 +5049,19 @@
    "takes": "a whole number, and whether to start from 0 or 1"
   },
   "whole_run_sum_by_divide": {
-   "produces": "the sum of all whole numbers from the start up to it, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "produces": "the sum of all whole numbers from the start up to it, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "takes": "a whole number, and whether to start from 0 or 1"
   },
   "whole_times_frac": {
-   "produces": "their product as a fraction",
+   "produces": "their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "takes": "a whole number and a fraction"
   },
   "whole_times_frac_mixed": {
-   "produces": "their product as a whole or mixed number",
+   "produces": "their product as a whole number, or as a mixed number with the given fraction's denominator whose fraction is less than 1",
    "takes": "a whole number and a fraction"
   },
   "whole_times_mixed": {
-   "produces": "their product",
+   "produces": "their product, in any form equal to it",
    "takes": "a whole number and a mixed number"
   },
   "words_number": {
