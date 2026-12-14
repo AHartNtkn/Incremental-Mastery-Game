@@ -3966,6 +3966,23 @@
   ]
  },
  {
+  "id": "q13e854bada",
+  "form": "part_plus_times",
+  "gives_what": "an amount a and a whole number k: a second amount is k times a",
+  "asks": "the two amounts together",
+  "gives": {
+   "a": 3807,
+   "k": 7
+  },
+  "solutions": [
+   {
+    "id": "sd1c53e3e",
+    "ours": true,
+    "text": "Tape diagram: the first amount is 1 unit of 3,807; below it the second amount is 7 units, each 3,807; both bars braced together as ?\n1 unit = 3,807, so the second amount is 7 units: 7 × 3,807\n7 × 3,807 in columns, 7 times each digit of 3,807 from the ones:\n7 × 7 ones = 49 ones: write 9 in the ones, carry 4 to the tens\n7 × 0 tens = 0 tens, + 4 carried tens = 4 tens: write 4 in the tens, nothing to carry\n7 × 8 hundreds = 56 hundreds: write 6 in the hundreds, carry 5 to the thousands\n7 × 3 thousands = 21 thousands, + 5 carried thousands = 26 thousands: write 26 (2 ten thousands, 6 thousands)\n7 × 3,807 = 26,649\nSecond amount = 26,649; both amounts together = first amount + second amount = 3,807 + 26,649\n3,807 + 26,649 in columns, from the ones:\nOnes: 7 + 9 = 16 ones = 1 ten 6 ones: write 6, carry 1 to the tens\nTens: 0 + 4 + 1 carried = 5 tens: write 5\nHundreds: 8 + 6 = 14 hundreds = 1 thousand 4 hundreds: write 4, carry 1 to the thousands\nThousands: 3 + 6 + 1 carried = 10 thousands = 1 ten thousand 0 thousands: write 0, carry 1 to the ten thousands\nTen thousands: 2 + 1 carried = 3 ten thousands: write 3\n3,807 + 26,649 = 30,456\nThe two amounts together: ? = 30,456"
+   }
+  ]
+ },
+ {
   "id": "q13ebf515f0",
   "form": "frac_compare",
   "gives_what": "fractions x and y",
@@ -9206,6 +9223,26 @@
   ]
  },
  {
+  "id": "q2df3c85d9b",
+  "form": "frac_sum",
+  "gives_what": "fractions, mixed numbers or whole numbers (two or more)",
+  "asks": "their sum",
+  "gives": {
+   "xs": [
+    "7 11/12",
+    "11/12",
+    "9 7/12"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "s4d877726",
+    "ours": true,
+    "text": "7 11/12 + 11/12 + 9 7/12\nWhole parts: 7 + 0 + 9 = 16 (11/12 has no whole part, so it adds 0 wholes)\nFractional parts: 11/12 + 11/12 + 7/12 = (11 + 11 + 7)/12 = 29/12\nSo the sum is 16 29/12, and 29/12 is 1 or more, so regroup it into wholes\n12/12 = 1, so 29/12 = 12/12 + 12/12 + 5/12 = 1 + 1 + 5/12 = 2 5/12\n16 29/12 = 16 + 2 + 5/12 = 18 5/12\n7 11/12 + 11/12 + 9 7/12 = 18 5/12"
+   }
+  ]
+ },
+ {
   "id": "q2df83dc469",
   "form": "equiv_any",
   "gives_what": "a fraction x",
@@ -13111,6 +13148,23 @@
     "id": "secc7ce98",
     "ours": false,
     "text": "31 L 433 mL renamed as 30 L 1,433 mL, the milliliters renamed as 13 hundreds 12 tens 13 ones\nsubtracted in columns: 30 L − 12 L = 18 L; 1,433 mL − 876 mL = 557 mL\n18 L 557 mL"
+   }
+  ]
+ },
+ {
+  "id": "q3ffe5f3084",
+  "form": "frac_difference",
+  "gives_what": "fractions, mixed numbers or whole numbers x and y, x ≥ y",
+  "asks": "x − y",
+  "gives": {
+   "x": "10 4/12",
+   "y": "11/12"
+  },
+  "solutions": [
+   {
+    "id": "s1e6f881f",
+    "ours": true,
+    "text": "Compare the fractional parts: 4/12 < 11/12, so 11/12 cannot be taken from the 4/12 of 10 4/12.\nSplit one whole off 10 4/12: 10 4/12 = 9 4/12 + 1.\nWrite the whole as twelfths: 1 = 12/12.\nTake 11/12 away from that whole: 12/12 − 11/12 = 1/12 left.\nAdd what is left of the whole to the rest: 9 4/12 + 1/12.\nWhole parts: 9 + 0 = 9.\nFractional parts: 4/12 + 1/12 = 5/12, which is less than 1, so nothing to regroup.\n10 4/12 − 11/12 = 9 5/12"
    }
   ]
  },
@@ -17152,6 +17206,33 @@
     "id": "sd6eacdaa",
     "ours": false,
     "text": "1 km = 1,000 m\n2 km = 2,000 m"
+   }
+  ]
+ },
+ {
+  "id": "q548d236214",
+  "form": "data_range",
+  "gives_what": "a list of measurements (or a line plot)",
+  "asks": "the difference between the greatest and least",
+  "gives": {
+   "data": [
+    "3 1/2",
+    "5 1/8",
+    "3/4",
+    "4 7/8",
+    "5 2/8",
+    "1 1/8",
+    "5/8",
+    "2 3/4",
+    "4 1/2",
+    "1 1/4"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "s7ff940e5",
+    "ours": true,
+    "text": "Greatest: look at the whole-number parts first; the largest whole-number part is 5, in 5 1/8 and 5 2/8.\n4 7/8 has a bigger fraction part, but its whole-number part 4 is less than 5, so it is not the greatest.\nCompare 5 1/8 and 5 2/8: same whole number 5 and same denominator, and 2/8 > 1/8, so 5 2/8 > 5 1/8.\ngreatest: 5 2/8\nLeast: the numbers with whole-number part 0 are 3/4 and 5/8; every other number is at least 1.\nCompare 3/4 and 5/8: 3/4 = 6/8, and 5/8 < 6/8, so 5/8 < 3/4.\nleast: 5/8\nSubtract: 5 2/8 − 5/8. The fraction part 2/8 is less than 5/8, so rename 1 whole: 5 2/8 = 4 + 8/8 + 2/8 = 4 10/8.\n5 2/8 − 5/8 = 4 10/8 − 5/8 = 4 + (10/8 − 5/8) = 4 5/8\nThe difference between the greatest and least is 4 5/8."
    }
   ]
  },
@@ -30789,6 +30870,23 @@
   ]
  },
  {
+  "id": "q9bdd89ecd4",
+  "form": "quotient",
+  "gives_what": "a, b (b divides a)",
+  "asks": "a ÷ b",
+  "gives": {
+   "a": 63000,
+   "b": 9
+  },
+  "solutions": [
+   {
+    "id": "s9f1e033e",
+    "ours": true,
+    "text": "63 thousands ÷ 9 = 7 thousands\n7 thousands = 7,000"
+   }
+  ]
+ },
+ {
   "id": "q9be040da47",
   "form": "round",
   "gives_what": "a whole number n and a unit u (10, 100, 1,000, ...)",
@@ -32472,6 +32570,27 @@
     "id": "s91349bfa",
     "ours": false,
     "text": "the segments meet to make a right angle\nperpendicular\nchecked with the right angle template"
+   }
+  ]
+ },
+ {
+  "id": "qa31052c6d9",
+  "form": "dec_sum",
+  "gives_what": "two or more numbers, at least one written as a decimal, the others as decimals, fractions or mixed numbers",
+  "asks": "their sum",
+  "gives": {
+   "xs": [
+    "3.05 m",
+    "0.8 m",
+    "2 47/100 m",
+    "7/10 m"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "s8b57b195",
+    "ours": true,
+    "text": "Write each decimal as a fraction or mixed number: 3.05 m has 3 ones, 0 tenths and 5 hundredths, so 3.05 m = 3 5/100 m.\n0.8 m has 0 ones and 8 tenths, so 0.8 m = 8/10 m.\nThe numbers to add are 3 5/100 m + 8/10 m + 2 47/100 m + 7/10 m.\nWrite the tenths as hundredths so all fractional parts have denominator 100: 8/10 = 80/100, so 8/10 m = 80/100 m.\n7/10 = 70/100, so 7/10 m = 70/100 m.\nNow add 3 5/100 m + 80/100 m + 2 47/100 m + 70/100 m.\nAdd the whole parts: 3 + 0 + 2 + 0 = 5.\nAdd the fractional parts: 5/100 + 80/100 + 47/100 + 70/100 = 202/100.\nSo the sum is 5 202/100 m.\n202/100 is more than 1, so regroup it: 202/100 = 100/100 + 100/100 + 2/100 = 2 + 2/100.\nAdd the 2 wholes to the whole part: 5 + 2 = 7, so 5 202/100 m = 7 2/100 m.\nAnswer: the total is 7 2/100 m."
    }
   ]
  },
@@ -35687,6 +35806,26 @@
   ]
  },
  {
+  "id": "qb4c6ff6ec0",
+  "form": "dec_sum",
+  "gives_what": "two or more numbers, at least one written as a decimal, the others as decimals, fractions or mixed numbers",
+  "asks": "their sum",
+  "gives": {
+   "xs": [
+    "5.7",
+    "3.43",
+    "9/10"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "s90714635",
+    "ours": true,
+    "text": "5.7 has 5 ones and 7 tenths, so 5.7 = 5 7/10\n3.43 has 3 ones and 43 hundredths, so 3.43 = 3 43/100\nFind 5 7/10 + 3 43/100 + 9/10\nThe fractional parts are tenths and hundredths, so write the tenths as hundredths: 7/10 = 70/100 and 9/10 = 90/100\n5 70/100 + 3 43/100 + 90/100\nAdd the whole parts: 5 + 3 = 8\nAdd the fractional parts: 70/100 + 43/100 + 90/100 = 203/100\nSo the sum is 8 203/100\n203/100 is 2 wholes (200/100) and 3/100 more, so regroup the 2 wholes: 8 + 2 = 10\nThe sum is 10 3/100\n10 3/100 has 10 ones, 0 tenths and 3 hundredths, so 10 3/100 = 10.03\n5.7 + 3.43 + 9/10 = 10.03"
+   }
+  ]
+ },
+ {
   "id": "qb51e78e28c",
   "form": "angle_classify_drawn",
   "gives_what": "a drawn angle (two rays from one point)",
@@ -36327,6 +36466,22 @@
     "id": "sef4b0713",
     "ours": false,
     "text": "7 times 5 is 35"
+   }
+  ]
+ },
+ {
+  "id": "qb87dd13715",
+  "form": "to_decimal",
+  "gives_what": "a fraction with denominator 10 or 100 (or a mixed number)",
+  "asks": "it written as a decimal",
+  "gives": {
+   "x": "40 9/100"
+  },
+  "solutions": [
+   {
+    "id": "s7bb9e253",
+    "ours": true,
+    "text": "40 9/100 = 40 ones 9 hundredths\n40 ones = 4 tens 0 ones\n9 hundredths = 0 tenths 9 hundredths\n40 ones 9 hundredths = 4 tens 0 ones 0 tenths 9 hundredths\n4 tens 0 ones . 0 tenths 9 hundredths = 40.09\n40 9/100 = 40.09"
    }
   ]
  },
@@ -40119,6 +40274,23 @@
     "id": "s1f978371",
     "ours": false,
     "text": "standard algorithm: 462 × 4; the regrouped 2 hundreds written on the line, crossed out once added; 1,848\nsketch: a square, each side labelled 462 m"
+   }
+  ]
+ },
+ {
+  "id": "qc9443cbb29",
+  "form": "frac_missing_addend",
+  "gives_what": "an equation with one addend unknown: ? + b = s or a + ? = s, in fractions or mixed numbers",
+  "asks": "the unknown addend",
+  "gives": {
+   "a": "4 7/12",
+   "s": "9"
+  },
+  "solutions": [
+   {
+    "id": "s44b747bb",
+    "ours": true,
+    "text": "The equation is 4 7/12 + ? = 9.\nAdd the mixed numbers the usual way: add the whole parts, add the fractional parts, and regroup a fractional sum of 1 into the wholes.\nThe sum 9 has no fractional part, so the fractional parts must add to exactly 1 whole, which regroups into the wholes.\nIn twelfths, 1 whole = 12/12.\nFractional parts: 7/12 + ?/12 = 12/12. Count on from 7 twelfths to 12 twelfths: 8, 9, 10, 11, 12 is 5 more, so 7/12 + 5/12 = 12/12.\nRegroup: 12/12 = 1 whole.\nSo 4 7/12 + 5/12 = 4 + 1 = 5.\nWhole parts: 4 + ? + 1 (regrouped) = 9. Since 4 + 1 = 5 and 5 + 4 = 9, the unknown addend needs 4 wholes.\nThe unknown addend has 4 wholes and 5/12, so ? = 4 5/12.\nWritten as one addition: 4 7/12 + 4 5/12 = (4 + 4) + (7/12 + 5/12) = 8 + 12/12 = 8 + 1 = 9.\nAnswer: ? = 4 5/12"
    }
   ]
  },
@@ -50148,6 +50320,23 @@
     "id": "sc2a2c989",
     "ours": true,
     "text": "Write 43/8 as a mixed number: 8/8 = 1, and 5 × 8 = 40, so 43/8 = 40/8 + 3/8.\n40/8 = 5 × 8/8 = 5, so 43/8 = 5 3/8.\nWrite 79/12 as a mixed number: 12/12 = 1, and 6 × 12 = 72, so 79/12 = 72/12 + 7/12.\n72/12 = 6 × 12/12 = 6, so 79/12 = 6 7/12.\nRound 5 3/8: it is between 5 and 6. The benchmarks to check are 5 = 5 0/8, 5 1/2 = 5 4/8, and 6 = 5 8/8.\nFrom 5 3/8 to 5 0/8 is 3/8; from 5 3/8 to 5 4/8 is 1/8; from 5 3/8 to 5 8/8 is 5/8.\n1/8 is the smallest distance, so 5 3/8 rounds up to 5 1/2.\nRound 6 7/12: it is between 6 and 7. The benchmarks to check are 6 = 6 0/12, 6 1/2 = 6 6/12, and 7 = 6 12/12.\nFrom 6 7/12 to 6 0/12 is 7/12; from 6 7/12 to 6 6/12 is 1/12; from 6 7/12 to 6 12/12 is 5/12.\n1/12 is the smallest distance, so 6 7/12 rounds down to 6 1/2.\nAdd the rounded numbers: 5 1/2 + 6 1/2.\nAdd the whole parts: 5 + 6 = 11.\nAdd the fractional parts: 1/2 + 1/2 = 2/2.\n2/2 = 1, which is 1 or more, so regroup it into the whole: 11 + 1 = 12.\n5 1/2 + 6 1/2 = 12.\nAnswer: 43/8 + 79/12 is about 12."
+   }
+  ]
+ },
+ {
+  "id": "qfa14c7c370",
+  "form": "frac_difference",
+  "gives_what": "fractions, mixed numbers or whole numbers x and y, x ≥ y",
+  "asks": "x − y",
+  "gives": {
+   "x": "10 37/100",
+   "y": "3 82/100"
+  },
+  "solutions": [
+   {
+    "id": "sfe93c244",
+    "ours": true,
+    "text": "10 37/100 − 3 82/100 = (10 37/100 − 3) − 82/100\nTake away the whole part of y: 10 − 3 = 7, so 10 37/100 − 3 = 7 37/100\n37/100 is less than 82/100, so split one whole off: 7 37/100 = 37/100 + 6 + 1\nTake 82/100 from that one whole: 1 = 100/100\n100/100 − 82/100 = 18/100 left of that whole\nAdd what is left to the rest: 6 + 37/100 + 18/100\nFractional parts: 37/100 + 18/100 = 55/100 (less than 1, so nothing to regroup)\nWhole part: 6\n10 37/100 − 3 82/100 = 6 55/100"
    }
   ]
  },

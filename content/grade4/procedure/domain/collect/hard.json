@@ -3960,5 +3960,228 @@
    "106 3/100 = 106 + 0.03 = 106.03",
    "answer: 106.03"
   ]
+ },
+ {
+  "skill": "data_range_by_greatest_least",
+  "form": "data_range|data:[frac,mixed]",
+  "round": 5,
+  "givens": {
+   "data": [
+    "3 1/2",
+    "5 1/8",
+    "3/4",
+    "4 7/8",
+    "5 2/8",
+    "1 1/8",
+    "5/8",
+    "2 3/4",
+    "4 1/2",
+    "1 1/4"
+   ]
+  },
+  "solution": [
+   "Greatest: look at the whole-number parts first; the largest whole-number part is 5, in 5 1/8 and 5 2/8.",
+   "4 7/8 has a bigger fraction part, but its whole-number part 4 is less than 5, so it is not the greatest.",
+   "Compare 5 1/8 and 5 2/8: same whole number 5 and same denominator, and 2/8 > 1/8, so 5 2/8 > 5 1/8.",
+   "greatest: 5 2/8",
+   "Least: the numbers with whole-number part 0 are 3/4 and 5/8; every other number is at least 1.",
+   "Compare 3/4 and 5/8: 3/4 = 6/8, and 5/8 < 6/8, so 5/8 < 3/4.",
+   "least: 5/8",
+   "Subtract: 5 2/8 − 5/8. The fraction part 2/8 is less than 5/8, so rename 1 whole: 5 2/8 = 4 + 8/8 + 2/8 = 4 10/8.",
+   "5 2/8 − 5/8 = 4 10/8 − 5/8 = 4 + (10/8 − 5/8) = 4 5/8",
+   "The difference between the greatest and least is 4 5/8."
+  ]
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[s]",
+  "round": 5,
+  "givens": {
+   "xs": [
+    "3.05 m",
+    "0.8 m",
+    "2 47/100 m",
+    "7/10 m"
+   ]
+  },
+  "solution": [
+   "Write each decimal as a fraction or mixed number: 3.05 m has 3 ones, 0 tenths and 5 hundredths, so 3.05 m = 3 5/100 m.",
+   "0.8 m has 0 ones and 8 tenths, so 0.8 m = 8/10 m.",
+   "The numbers to add are 3 5/100 m + 8/10 m + 2 47/100 m + 7/10 m.",
+   "Write the tenths as hundredths so all fractional parts have denominator 100: 8/10 = 80/100, so 8/10 m = 80/100 m.",
+   "7/10 = 70/100, so 7/10 m = 70/100 m.",
+   "Now add 3 5/100 m + 80/100 m + 2 47/100 m + 70/100 m.",
+   "Add the whole parts: 3 + 0 + 2 + 0 = 5.",
+   "Add the fractional parts: 5/100 + 80/100 + 47/100 + 70/100 = 202/100.",
+   "So the sum is 5 202/100 m.",
+   "202/100 is more than 1, so regroup it: 202/100 = 100/100 + 100/100 + 2/100 = 2 + 2/100.",
+   "Add the 2 wholes to the whole part: 5 + 2 = 7, so 5 202/100 m = 7 2/100 m.",
+   "Answer: the total is 7 2/100 m."
+  ]
+ },
+ {
+  "skill": "dec_sum_as_fractions",
+  "form": "dec_sum|xs:[dec,frac]",
+  "round": 5,
+  "givens": {
+   "xs": [
+    "5.7",
+    "3.43",
+    "9/10"
+   ]
+  },
+  "solution": [
+   "5.7 has 5 ones and 7 tenths, so 5.7 = 5 7/10",
+   "3.43 has 3 ones and 43 hundredths, so 3.43 = 3 43/100",
+   "Find 5 7/10 + 3 43/100 + 9/10",
+   "The fractional parts are tenths and hundredths, so write the tenths as hundredths: 7/10 = 70/100 and 9/10 = 90/100",
+   "5 70/100 + 3 43/100 + 90/100",
+   "Add the whole parts: 5 + 3 = 8",
+   "Add the fractional parts: 70/100 + 43/100 + 90/100 = 203/100",
+   "So the sum is 8 203/100",
+   "203/100 is 2 wholes (200/100) and 3/100 more, so regroup the 2 wholes: 8 + 2 = 10",
+   "The sum is 10 3/100",
+   "10 3/100 has 10 ones, 0 tenths and 3 hundredths, so 10 3/100 = 10.03",
+   "5.7 + 3.43 + 9/10 = 10.03"
+  ]
+ },
+ {
+  "skill": "div_fact_remainder",
+  "form": "quotient|a:w,b:w",
+  "round": 5,
+  "givens": {
+   "a": 63000,
+   "b": 9
+  },
+  "solution": [
+   "63 thousands ÷ 9 = 7 thousands",
+   "7 thousands = 7,000"
+  ]
+ },
+ {
+  "skill": "frac_missing_addend",
+  "form": "frac_missing_addend|a:mixed,s:whole",
+  "round": 5,
+  "givens": {
+   "a": "4 7/12",
+   "s": "9"
+  },
+  "solution": [
+   "The equation is 4 7/12 + ? = 9.",
+   "Add the mixed numbers the usual way: add the whole parts, add the fractional parts, and regroup a fractional sum of 1 into the wholes.",
+   "The sum 9 has no fractional part, so the fractional parts must add to exactly 1 whole, which regroups into the wholes.",
+   "In twelfths, 1 whole = 12/12.",
+   "Fractional parts: 7/12 + ?/12 = 12/12. Count on from 7 twelfths to 12 twelfths: 8, 9, 10, 11, 12 is 5 more, so 7/12 + 5/12 = 12/12.",
+   "Regroup: 12/12 = 1 whole.",
+   "So 4 7/12 + 5/12 = 4 + 1 = 5.",
+   "Whole parts: 4 + ? + 1 (regrouped) = 9. Since 4 + 1 = 5 and 5 + 4 = 9, the unknown addend needs 4 wholes.",
+   "The unknown addend has 4 wholes and 5/12, so ? = 4 5/12.",
+   "Written as one addition: 4 7/12 + 4 5/12 = (4 + 4) + (7/12 + 5/12) = 8 + 12/12 = 8 + 1 = 9.",
+   "Answer: ? = 4 5/12"
+  ]
+ },
+ {
+  "skill": "mixed_add",
+  "form": "frac_sum|xs:[frac,mixed]",
+  "round": 5,
+  "givens": {
+   "xs": [
+    "7 11/12",
+    "11/12",
+    "9 7/12"
+   ]
+  },
+  "solution": [
+   "7 11/12 + 11/12 + 9 7/12",
+   "Whole parts: 7 + 0 + 9 = 16 (11/12 has no whole part, so it adds 0 wholes)",
+   "Fractional parts: 11/12 + 11/12 + 7/12 = (11 + 11 + 7)/12 = 29/12",
+   "So the sum is 16 29/12, and 29/12 is 1 or more, so regroup it into wholes",
+   "12/12 = 1, so 29/12 = 12/12 + 12/12 + 5/12 = 1 + 1 + 5/12 = 2 5/12",
+   "16 29/12 = 16 + 2 + 5/12 = 18 5/12",
+   "7 11/12 + 11/12 + 9 7/12 = 18 5/12"
+  ]
+ },
+ {
+  "skill": "mixed_sub_from_one_by_take_away",
+  "form": "frac_difference|x:mixed,y:frac",
+  "round": 5,
+  "givens": {
+   "x": "10 4/12",
+   "y": "11/12"
+  },
+  "solution": [
+   "Compare the fractional parts: 4/12 < 11/12, so 11/12 cannot be taken from the 4/12 of 10 4/12.",
+   "Split one whole off 10 4/12: 10 4/12 = 9 4/12 + 1.",
+   "Write the whole as twelfths: 1 = 12/12.",
+   "Take 11/12 away from that whole: 12/12 − 11/12 = 1/12 left.",
+   "Add what is left of the whole to the rest: 9 4/12 + 1/12.",
+   "Whole parts: 9 + 0 = 9.",
+   "Fractional parts: 4/12 + 1/12 = 5/12, which is less than 1, so nothing to regroup.",
+   "10 4/12 − 11/12 = 9 5/12"
+  ]
+ },
+ {
+  "skill": "mixed_sub_from_one_by_take_away",
+  "form": "frac_difference|x:mixed,y:mixed",
+  "round": 5,
+  "givens": {
+   "x": "10 37/100",
+   "y": "3 82/100"
+  },
+  "solution": [
+   "10 37/100 − 3 82/100 = (10 37/100 − 3) − 82/100",
+   "Take away the whole part of y: 10 − 3 = 7, so 10 37/100 − 3 = 7 37/100",
+   "37/100 is less than 82/100, so split one whole off: 7 37/100 = 37/100 + 6 + 1",
+   "Take 82/100 from that one whole: 1 = 100/100",
+   "100/100 − 82/100 = 18/100 left of that whole",
+   "Add what is left to the rest: 6 + 37/100 + 18/100",
+   "Fractional parts: 37/100 + 18/100 = 55/100 (less than 1, so nothing to regroup)",
+   "Whole part: 6",
+   "10 37/100 − 3 82/100 = 6 55/100"
+  ]
+ },
+ {
+  "skill": "part_plus_times",
+  "form": "part_plus_times|a:w,k:w",
+  "round": 5,
+  "givens": {
+   "a": 3807,
+   "k": 7
+  },
+  "solution": [
+   "Tape diagram: the first amount is 1 unit of 3,807; below it the second amount is 7 units, each 3,807; both bars braced together as ?",
+   "1 unit = 3,807, so the second amount is 7 units: 7 × 3,807",
+   "7 × 3,807 in columns, 7 times each digit of 3,807 from the ones:",
+   "7 × 7 ones = 49 ones: write 9 in the ones, carry 4 to the tens",
+   "7 × 0 tens = 0 tens, + 4 carried tens = 4 tens: write 4 in the tens, nothing to carry",
+   "7 × 8 hundreds = 56 hundreds: write 6 in the hundreds, carry 5 to the thousands",
+   "7 × 3 thousands = 21 thousands, + 5 carried thousands = 26 thousands: write 26 (2 ten thousands, 6 thousands)",
+   "7 × 3,807 = 26,649",
+   "Second amount = 26,649; both amounts together = first amount + second amount = 3,807 + 26,649",
+   "3,807 + 26,649 in columns, from the ones:",
+   "Ones: 7 + 9 = 16 ones = 1 ten 6 ones: write 6, carry 1 to the tens",
+   "Tens: 0 + 4 + 1 carried = 5 tens: write 5",
+   "Hundreds: 8 + 6 = 14 hundreds = 1 thousand 4 hundreds: write 4, carry 1 to the thousands",
+   "Thousands: 3 + 6 + 1 carried = 10 thousands = 1 ten thousand 0 thousands: write 0, carry 1 to the ten thousands",
+   "Ten thousands: 2 + 1 carried = 3 ten thousands: write 3",
+   "3,807 + 26,649 = 30,456",
+   "The two amounts together: ? = 30,456"
+  ]
+ },
+ {
+  "skill": "to_decimal",
+  "form": "to_decimal|x:mixed",
+  "round": 5,
+  "givens": {
+   "x": "40 9/100"
+  },
+  "solution": [
+   "40 9/100 = 40 ones 9 hundredths",
+   "40 ones = 4 tens 0 ones",
+   "9 hundredths = 0 tenths 9 hundredths",
+   "40 ones 9 hundredths = 4 tens 0 ones 0 tenths 9 hundredths",
+   "4 tens 0 ones . 0 tenths 9 hundredths = 40.09",
+   "40 9/100 = 40.09"
+  ]
  }
 ]
