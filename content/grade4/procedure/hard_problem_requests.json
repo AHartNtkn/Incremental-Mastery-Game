@@ -1,23 +1,5 @@
 [
  {
-  "skill": "compare_difference",
-  "form": "compare_difference|a:s,b:s",
-  "takes": "two amounts",
-  "produces": "how much the larger exceeds the smaller",
-  "method_steps": [
-   "difference"
-  ]
- },
- {
-  "skill": "compare_difference",
-  "form": "compare_difference|a:w,b:w",
-  "takes": "two amounts",
-  "produces": "how much the larger exceeds the smaller",
-  "method_steps": [
-   "difference"
-  ]
- },
- {
   "skill": "data_range_by_greatest_least",
   "form": "data_range|data:[frac,mixed]",
   "takes": "a set of measurements",
@@ -25,6 +7,16 @@
   "method_steps": [
    "greatest_least",
    "mixed_sub"
+  ]
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[s]",
+  "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers",
+  "produces": "the total",
+  "method_steps": [
+   "own",
+   "mixed_add"
   ]
  },
  {
@@ -48,48 +40,8 @@
   ]
  },
  {
-  "skill": "divide_bracket",
-  "form": "quotient_remainder|a:w,b:w",
-  "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
-  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
-  "method_steps": [
-   "own"
-  ]
- },
- {
-  "skill": "divide_bracket_by_div_fact_remainder",
-  "form": "quotient_remainder|a:w,b:w",
-  "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
-  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
-  "method_steps": [
-   "own",
-   "difference",
-   "div_fact_remainder"
-  ]
- },
- {
-  "skill": "fact_family",
-  "form": "fact_family|xs:[frac,mixed,whole]",
-  "takes": "three numbers, one the sum of the other two",
-  "produces": "the two addition and two subtraction equations they make",
-  "method_steps": [
-   "frac_add_like",
-   "frac_sub_like"
-  ]
- },
- {
-  "skill": "fact_family",
-  "form": "fact_family|xs:[frac]",
-  "takes": "three numbers, one the sum of the other two",
-  "produces": "the two addition and two subtraction equations they make",
-  "method_steps": [
-   "frac_add_like",
-   "frac_sub_like"
-  ]
- },
- {
   "skill": "frac_missing_addend",
-  "form": "frac_missing_addend|a:frac,s:whole",
+  "form": "frac_missing_addend|a:mixed,s:whole",
   "takes": "an addition equation in fractions or mixed numbers with one addend unknown",
   "produces": "the unknown addend",
   "method_steps": [
@@ -97,10 +49,10 @@
   ]
  },
  {
-  "skill": "mixed_sub_from_one",
+  "skill": "mixed_sub_from_one_by_take_away",
   "form": "frac_difference|x:mixed,y:frac",
   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds how much is left",
   "method_steps": [
    "frac_decompose",
    "take_away",
@@ -108,10 +60,10 @@
   ]
  },
  {
-  "skill": "mixed_sub_from_one",
+  "skill": "mixed_sub_from_one_by_take_away",
   "form": "frac_difference|x:mixed,y:mixed",
   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds how much is left",
   "method_steps": [
    "frac_decompose",
    "take_away",
@@ -129,16 +81,6 @@
    "own",
    "mixed_sum",
    "own"
-  ]
- },
- {
-  "skill": "per_each_total",
-  "form": "per_each_total|each:[frac],n:w",
-  "takes": "a count n and the amounts each one costs or needs (two or more)",
-  "produces": "the total for all n",
-  "method_steps": [
-   "sum",
-   "product"
   ]
  },
  {

@@ -141,21 +141,6 @@
    "problems": 15
   },
   {
-   "id": "divide_bracket",
-   "prereqs": [],
-   "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
-   "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
-   "own_steps": [],
-   "extras": [
-    "difference_add_up",
-    "times_ten"
-   ],
-   "method_steps": [
-    "own"
-   ],
-   "problems": 2
-  },
-  {
    "id": "angles_fill_turn",
    "prereqs": [],
    "takes": "an angle size in degrees",
@@ -282,22 +267,6 @@
     "own"
    ],
    "problems": 19
-  },
-  {
-   "id": "compare_difference",
-   "prereqs": [],
-   "takes": "two amounts",
-   "produces": "how much the larger exceeds the smaller",
-   "own_steps": [],
-   "extras": [
-    "difference_add_up",
-    "frac_sub_like",
-    "mixed_difference"
-   ],
-   "method_steps": [
-    "difference"
-   ],
-   "problems": 10
   },
   {
    "id": "complete_symmetric",
@@ -622,25 +591,6 @@
    "problems": 4
   },
   {
-   "id": "fact_family",
-   "prereqs": [],
-   "takes": "three numbers, one the sum of the other two",
-   "produces": "the two addition and two subtraction equations they make",
-   "own_steps": [],
-   "extras": [
-    "frac_add_like",
-    "frac_sub_like",
-    "mixed_add",
-    "mixed_notation",
-    "mixed_sub_count_up"
-   ],
-   "method_steps": [
-    "frac_add_like",
-    "frac_sub_like"
-   ],
-   "problems": 6
-  },
-  {
    "id": "factor_pairs",
    "prereqs": [],
    "takes": "a whole number",
@@ -731,22 +681,6 @@
     "own"
    ],
    "problems": 14
-  },
-  {
-   "id": "frac_missing_addend",
-   "prereqs": [],
-   "takes": "an addition equation in fractions or mixed numbers with one addend unknown",
-   "produces": "the unknown addend",
-   "own_steps": [],
-   "extras": [
-    "frac_add_like",
-    "mixed_add",
-    "whole_as_fraction"
-   ],
-   "method_steps": [
-    "mixed_add"
-   ],
-   "problems": 8
   },
   {
    "id": "frac_model_make",
@@ -946,10 +880,10 @@
    "problems": 0
   },
   {
-   "id": "mixed_sub_from_one",
+   "id": "mixed_sub_from_one_by_take_away",
    "prereqs": [],
    "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
-   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
+   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds how much is left",
    "own_steps": [],
    "extras": [
     "frac_add_like",
@@ -1125,24 +1059,6 @@
     "own"
    ],
    "problems": 1
-  },
-  {
-   "id": "per_each_total",
-   "prereqs": [],
-   "takes": "a count n and the amounts each one costs or needs (two or more)",
-   "produces": "the total for all n",
-   "own_steps": [],
-   "extras": [
-    "frac_add_like",
-    "groups_total",
-    "product",
-    "sum"
-   ],
-   "method_steps": [
-    "sum",
-    "product"
-   ],
-   "problems": 3
   },
   {
    "id": "place_commas",
@@ -1460,121 +1376,6 @@
    "problems": 1
   },
   {
-   "id": "angle_missing_part",
-   "prereqs": [
-    "divide_bracket"
-   ],
-   "takes": "an angle of known size (a right angle, a straight angle or a full turn) split into parts, some measured and the rest equal and unknown",
-   "produces": "the measure of one unknown part",
-   "own_steps": [],
-   "extras": [
-    "difference_add_up",
-    "sum"
-   ],
-   "method_steps": [
-    "difference"
-   ],
-   "problems": 25
-  },
-  {
-   "id": "count_affordable",
-   "prereqs": [
-    "divide_bracket"
-   ],
-   "takes": "a sum of money and the price of one item",
-   "produces": "the most items the money pays for",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "divide",
-    "own"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "packages_for_amount_by_divide",
-   "prereqs": [
-    "divide_bracket"
-   ],
-   "takes": "how much one package holds and how much is needed, perhaps in different units",
-   "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "divide",
-    "own"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "packages_spare",
-   "prereqs": [
-    "divide_bracket"
-   ],
-   "takes": "how many one package holds and how many are needed",
-   "produces": "how many spaces are left empty in the fewest packages that hold them all",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "divide",
-    "own"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "rect_side_from_area",
-   "prereqs": [
-    "divide_bracket"
-   ],
-   "takes": "the area of a rectangle and one side",
-   "produces": "the other side",
-   "own_steps": [],
-   "extras": [
-    "times_ten"
-   ],
-   "method_steps": [
-    "own"
-   ],
-   "problems": 15
-  },
-  {
-   "id": "square_side_from_perimeter_by_divide",
-   "prereqs": [
-    "divide_bracket"
-   ],
-   "takes": "the perimeter of a square",
-   "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "own_steps": [],
-   "extras": [
-    "convert"
-   ],
-   "method_steps": [
-    "own",
-    "divide"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "times_as_many_find_small",
-   "prereqs": [
-    "divide_bracket"
-   ],
-   "takes": "an amount and a whole number, the amount being that many times an unknown one",
-   "produces": "the unknown amount",
-   "own_steps": [],
-   "extras": [
-    "convert",
-    "convert_compound",
-    "div_fact_remainder",
-    "div_ten",
-    "unit_times_digit"
-   ],
-   "method_steps": [
-    "div_fact_remainder"
-   ],
-   "problems": 10
-  },
-  {
    "id": "nl_read",
    "prereqs": [
     "whole_times_frac"
@@ -1706,7 +1507,7 @@
     "own",
     "mixed_sub"
    ],
-   "problems": 3
+   "problems": 4
   },
   {
    "id": "frac_estimate_difference",
@@ -1763,24 +1564,6 @@
     "own"
    ],
    "problems": 5
-  },
-  {
-   "id": "convert_up_by_divide",
-   "prereqs": [
-    "divide_bracket",
-    "unit_ratio"
-   ],
-   "takes": "an amount in one unit and a larger unit of the same kind",
-   "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "unit_ratio",
-    "divide",
-    "own"
-   ],
-   "problems": 1
   },
   {
    "id": "count_multiples_upto",
@@ -2123,7 +1906,7 @@
     "own",
     "dec_notation"
    ],
-   "problems": 11
+   "problems": 12
   },
   {
    "id": "divides_test_by_factor_regroup",
@@ -2172,6 +1955,29 @@
     "equiv_reduce"
    ],
    "problems": 3
+  },
+  {
+   "id": "mixed_sub_from_one",
+   "prereqs": [
+    "frac_decompose",
+    "mixed_sub_count_up",
+    "whole_as_fraction"
+   ],
+   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
+   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
+   "own_steps": [],
+   "extras": [
+    "difference_add_up",
+    "frac_add_like",
+    "mixed_notation"
+   ],
+   "method_steps": [
+    "frac_decompose",
+    "whole_as_fraction",
+    "own",
+    "mixed_sub"
+   ],
+   "problems": 2
   },
   {
    "id": "to_mixed",
@@ -2322,39 +2128,6 @@
    "problems": 1
   },
   {
-   "id": "missing_part_by_frac_missing_addend",
-   "prereqs": [
-    "frac_missing_addend"
-   ],
-   "takes": "a whole and one of its two parts",
-   "produces": "the other part, by a method that also finds the unknown addend",
-   "own_steps": [],
-   "extras": [
-    "mixed_notation",
-    "to_decimal",
-    "to_mixed"
-   ],
-   "method_steps": [
-    "frac_missing_addend",
-    "to_decimal"
-   ],
-   "problems": 8
-  },
-  {
-   "id": "choose:groups_total|k:w,x:mixed",
-   "prereqs": [
-    "divide_bracket",
-    "groups_total",
-    "whole_times_frac"
-   ],
-   "takes": "a problem of form groups_total|k:w,x:mixed that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
    "id": "square_side_from_perimeter_by_missing_factor",
    "prereqs": [
     "missing_factor"
@@ -2387,33 +2160,6 @@
     "mixed_sub"
    ],
    "problems": 13
-  },
-  {
-   "id": "corner_by_fitting",
-   "prereqs": [
-    "angle_missing_part"
-   ],
-   "takes": "a shape, copies of one of whose corners fill the space around a point",
-   "produces": "the measure of that corner",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "angle_missing_part"
-   ],
-   "problems": 6
-  },
-  {
-   "id": "choose:square_side_from_perimeter|p:s,to:s",
-   "prereqs": [
-    "square_side_from_perimeter_by_divide"
-   ],
-   "takes": "a problem of form square_side_from_perimeter|p:s,to:s that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
   },
   {
    "id": "conversion_table",
@@ -2460,23 +2206,6 @@
     "own"
    ],
    "problems": 3
-  },
-  {
-   "id": "how_many_fit_by_divide",
-   "prereqs": [
-    "convert",
-    "divide_bracket"
-   ],
-   "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind",
-   "produces": "how many pieces make the total, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "convert",
-    "divide",
-    "own"
-   ],
-   "problems": 2
   },
   {
    "id": "measure_order",
@@ -2547,6 +2276,23 @@
     "own"
    ],
    "problems": 1
+  },
+  {
+   "id": "compare_difference",
+   "prereqs": [
+    "difference_add_up"
+   ],
+   "takes": "two amounts",
+   "produces": "how much the larger exceeds the smaller",
+   "own_steps": [],
+   "extras": [
+    "frac_sub_like",
+    "mixed_difference"
+   ],
+   "method_steps": [
+    "difference"
+   ],
+   "problems": 12
   },
   {
    "id": "figure_angle",
@@ -2663,19 +2409,21 @@
    "problems": 53
   },
   {
-   "id": "divides_test",
+   "id": "divide_bracket",
    "prereqs": [
-    "divide_bracket",
+    "difference_add_up",
     "times_ten"
    ],
-   "takes": "two whole numbers",
-   "produces": "whether the first is a factor of the second",
+   "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
+   "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
    "own_steps": [],
-   "extras": [],
+   "extras": [
+    "product"
+   ],
    "method_steps": [
     "own"
    ],
-   "problems": 17
+   "problems": 3
   },
   {
    "id": "equiv_scale",
@@ -3020,32 +2768,6 @@
    "problems": 1
   },
   {
-   "id": "choose:missing_part|part:frac,whole:whole",
-   "prereqs": [
-    "missing_part_by_frac_missing_addend",
-    "mixed_sub_count_up"
-   ],
-   "takes": "a problem of form missing_part|part:frac,whole:whole that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
-   "id": "choose:missing_part|part:mixed,whole:w",
-   "prereqs": [
-    "missing_part_by_frac_missing_addend",
-    "mixed_sub_count_up"
-   ],
-   "takes": "a problem of form missing_part|part:mixed,whole:w that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
    "id": "measure_compare",
    "prereqs": [
     "convert_to_mixed"
@@ -3218,15 +2940,19 @@
     "counts_units_in",
     "difference_add_up",
     "expanded",
+    "product",
     "times_ten",
     "unit_times_digit"
    ],
    "method_steps": [
+    "product",
     "own",
     "difference",
-    "div_fact_remainder"
+    "div_fact_remainder",
+    "difference",
+    "own"
    ],
-   "problems": 2
+   "problems": 4
   },
   {
    "id": "divide_by_parts",
@@ -3261,6 +2987,133 @@
    "problems": 1
   },
   {
+   "id": "angle_missing_part",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "an angle of known size (a right angle, a straight angle or a full turn) split into parts, some measured and the rest equal and unknown",
+   "produces": "the measure of one unknown part",
+   "own_steps": [],
+   "extras": [
+    "difference_add_up",
+    "sum"
+   ],
+   "method_steps": [
+    "difference"
+   ],
+   "problems": 25
+  },
+  {
+   "id": "convert_up_by_divide",
+   "prereqs": [
+    "divide_bracket",
+    "unit_ratio"
+   ],
+   "takes": "an amount in one unit and a larger unit of the same kind",
+   "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": [
+    "own",
+    "unit_ratio",
+    "divide",
+    "own"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "count_affordable",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "a sum of money and the price of one item",
+   "produces": "the most items the money pays for",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": [
+    "divide",
+    "own"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "divides_test",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "two whole numbers",
+   "produces": "whether the first is a factor of the second",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": [
+    "own"
+   ],
+   "problems": 17
+  },
+  {
+   "id": "how_many_fit_by_divide",
+   "prereqs": [
+    "convert",
+    "divide_bracket"
+   ],
+   "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind",
+   "produces": "how many pieces make the total, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": [
+    "convert",
+    "divide",
+    "own"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "packages_for_amount_by_divide",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "how much one package holds and how much is needed, perhaps in different units",
+   "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": [
+    "divide",
+    "own"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "packages_spare",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "how many one package holds and how many are needed",
+   "produces": "how many spaces are left empty in the fewest packages that hold them all",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": [
+    "divide",
+    "own"
+   ],
+   "problems": 1
+  },
+  {
+   "id": "rect_side_from_area",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "the area of a rectangle and one side",
+   "produces": "the other side",
+   "own_steps": [],
+   "extras": [
+    "times_ten"
+   ],
+   "method_steps": [
+    "own"
+   ],
+   "problems": 15
+  },
+  {
    "id": "share_equally",
    "prereqs": [
     "div_fact_remainder",
@@ -3274,6 +3127,57 @@
     "divide"
    ],
    "problems": 14
+  },
+  {
+   "id": "square_side_from_perimeter_by_divide",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "the perimeter of a square",
+   "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "own_steps": [],
+   "extras": [
+    "convert"
+   ],
+   "method_steps": [
+    "own",
+    "divide"
+   ],
+   "problems": 2
+  },
+  {
+   "id": "times_as_many_find_small",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "an amount and a whole number, the amount being that many times an unknown one",
+   "produces": "the unknown amount",
+   "own_steps": [],
+   "extras": [
+    "convert",
+    "convert_compound",
+    "div_fact_remainder",
+    "div_ten",
+    "unit_times_digit"
+   ],
+   "method_steps": [
+    "div_fact_remainder"
+   ],
+   "problems": 10
+  },
+  {
+   "id": "choose:groups_total|k:w,x:mixed",
+   "prereqs": [
+    "divide_bracket",
+    "groups_total",
+    "whole_times_frac"
+   ],
+   "takes": "a problem of form groups_total|k:w,x:mixed that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
   },
   {
    "id": "area_rows_equiv",
@@ -3514,6 +3418,23 @@
    "problems": 1
   },
   {
+   "id": "frac_missing_addend",
+   "prereqs": [
+    "frac_add_like"
+   ],
+   "takes": "an addition equation in fractions or mixed numbers with one addend unknown",
+   "produces": "the unknown addend",
+   "own_steps": [],
+   "extras": [
+    "mixed_add",
+    "whole_as_fraction"
+   ],
+   "method_steps": [
+    "mixed_add"
+   ],
+   "problems": 9
+  },
+  {
    "id": "frac_run_sum",
    "prereqs": [
     "equiv_reduce",
@@ -3551,20 +3472,6 @@
     "take_away_many"
    ],
    "takes": "a problem of form take_away_many|x:frac,ys:[frac] that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
-   "id": "choose:take_away_many|x:whole,ys:[frac]",
-   "prereqs": [
-    "frac_add_like",
-    "frac_missing_addend",
-    "mixed_sub_count_up"
-   ],
-   "takes": "a problem of form take_away_many|x:whole,ys:[frac] that more than one of the methods before this skill solves",
    "produces": "which of those methods to use on it",
    "own_steps": [],
    "extras": [],
@@ -3766,6 +3673,29 @@
     "sum"
    ],
    "problems": 2
+  },
+  {
+   "id": "fact_family",
+   "prereqs": [
+    "frac_add_like",
+    "frac_sub_like",
+    "sum"
+   ],
+   "takes": "three numbers, one the sum of the other two",
+   "produces": "the two addition and two subtraction equations they make",
+   "own_steps": [],
+   "extras": [
+    "mixed_add",
+    "mixed_notation",
+    "mixed_sub_count_up",
+    "mixed_to_fraction",
+    "to_mixed"
+   ],
+   "method_steps": [
+    "frac_add_like",
+    "frac_sub_like"
+   ],
+   "problems": 8
   },
   {
    "id": "figure_angle_by_sum",
@@ -4088,6 +4018,34 @@
    "problems": 0
   },
   {
+   "id": "corner_by_fitting",
+   "prereqs": [
+    "angle_missing_part"
+   ],
+   "takes": "a shape, copies of one of whose corners fill the space around a point",
+   "produces": "the measure of that corner",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": [
+    "own",
+    "angle_missing_part"
+   ],
+   "problems": 6
+  },
+  {
+   "id": "choose:square_side_from_perimeter|p:s,to:s",
+   "prereqs": [
+    "square_side_from_perimeter_by_divide",
+    "square_side_from_perimeter_by_missing_factor"
+   ],
+   "takes": "a problem of form square_side_from_perimeter|p:s,to:s that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
+  },
+  {
    "id": "dec_compare",
    "prereqs": [
     "decimal_to_fraction",
@@ -4321,6 +4279,38 @@
    "problems": 0
   },
   {
+   "id": "missing_part_by_frac_missing_addend",
+   "prereqs": [
+    "frac_missing_addend"
+   ],
+   "takes": "a whole and one of its two parts",
+   "produces": "the other part, by a method that also finds the unknown addend",
+   "own_steps": [],
+   "extras": [
+    "mixed_notation",
+    "to_decimal",
+    "to_mixed"
+   ],
+   "method_steps": [
+    "frac_missing_addend",
+    "to_decimal"
+   ],
+   "problems": 8
+  },
+  {
+   "id": "choose:take_away_many|x:whole,ys:[frac]",
+   "prereqs": [
+    "frac_missing_addend",
+    "mixed_sub_count_up"
+   ],
+   "takes": "a problem of form take_away_many|x:whole,ys:[frac] that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
+  },
+  {
    "id": "frac_compare_benchmark_by_benchmark_nearest",
    "prereqs": [
     "benchmark_nearest"
@@ -4422,6 +4412,7 @@
     "frac_sub_like",
     "mixed_sub_count_down",
     "mixed_sub_from_one",
+    "mixed_sub_from_one_by_take_away",
     "mixed_to_fraction"
    ],
    "takes": "a problem of form frac_difference|x:mixed,y:frac that more than one of the methods before this skill solves",
@@ -4678,25 +4669,27 @@
     "own",
     "product"
    ],
-   "problems": 4
+   "problems": 5
   },
   {
-   "id": "per_each_total_by_whole_times_frac",
+   "id": "per_each_total",
    "prereqs": [
-    "equiv_with_denominator",
-    "frac_add_like",
-    "product",
-    "whole_times_frac"
+    "product"
    ],
    "takes": "a count n and the amounts each one costs or needs (two or more)",
-   "produces": "the total for all n, by a method that also finds their product as a fraction",
+   "produces": "the total for all n",
    "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "whole_times_frac",
-    "frac_add_like"
+   "extras": [
+    "equiv_with_denominator",
+    "frac_add_like",
+    "to_mixed",
+    "whole_times_frac"
    ],
-   "problems": 2
+   "method_steps": [
+    "sum",
+    "product"
+   ],
+   "problems": 5
   },
   {
    "id": "perimeter_of_kind",
@@ -4932,7 +4925,6 @@
   {
    "id": "choose:rect_side_from_perimeter|P:w,l:w",
    "prereqs": [
-    "difference_add_up",
     "rect_side_from_perimeter_by_divide"
    ],
    "takes": "a problem of form rect_side_from_perimeter|P:w,l:w that more than one of the methods before this skill solves",
@@ -5072,12 +5064,18 @@
    "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers",
    "produces": "the total",
    "own_steps": [],
-   "extras": [],
+   "extras": [
+    "equiv_with_denominator",
+    "frac_add_like",
+    "sum",
+    "to_decimal",
+    "to_mixed"
+   ],
    "method_steps": [
     "own",
     "mixed_add"
    ],
-   "problems": 2
+   "problems": 3
   },
   {
    "id": "frac_estimate_sum",
@@ -5132,14 +5130,14 @@
    "problems": 24
   },
   {
-   "id": "mixed_sub_from_one_by_frac_decompose",
+   "id": "mixed_sub_from_one_by_frac_decompose_take_away",
    "prereqs": [
     "frac_decompose",
     "mixed_add",
     "mixed_sub_count_up"
    ],
    "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
-   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction); and how much is left",
    "own_steps": [],
    "extras": [],
    "method_steps": [
@@ -5171,6 +5169,32 @@
     "equiv_reduce"
    ],
    "problems": 2
+  },
+  {
+   "id": "choose:missing_part|part:frac,whole:whole",
+   "prereqs": [
+    "missing_part_by_frac_missing_addend",
+    "mixed_sub_count_up"
+   ],
+   "takes": "a problem of form missing_part|part:frac,whole:whole that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
+  },
+  {
+   "id": "choose:missing_part|part:mixed,whole:w",
+   "prereqs": [
+    "missing_part_by_frac_missing_addend",
+    "mixed_sub_count_up"
+   ],
+   "takes": "a problem of form missing_part|part:mixed,whole:w that more than one of the methods before this skill solves",
+   "produces": "which of those methods to use on it",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
   },
   {
    "id": "choose:frac_compare|x:frac,y:frac",
@@ -5352,19 +5376,6 @@
    "problems": 0
   },
   {
-   "id": "choose:per_each_total|each:[frac],n:w",
-   "prereqs": [
-    "per_each_total",
-    "per_each_total_by_whole_times_frac"
-   ],
-   "takes": "a problem of form per_each_total|each:[frac],n:w that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
    "id": "perimeters_compare",
    "prereqs": [
     "rect_perimeter"
@@ -5488,7 +5499,7 @@
     "frac_sub_like",
     "mixed_sub_count_down",
     "mixed_sub_from_one",
-    "mixed_sub_from_one_by_frac_decompose",
+    "mixed_sub_from_one_by_frac_decompose_take_away",
     "mixed_to_fraction"
    ],
    "takes": "a problem of form frac_difference|x:mixed,y:mixed that more than one of the methods before this skill solves",
@@ -5502,8 +5513,8 @@
  "notes": [
   "128 one-problem skills not taught in their own right, left out",
   "61 methods made of other skills always in the same order, practice of them",
-  "25 methods made of other skills whose next skill differs between problems, skills of their own",
-  "30 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
+  "23 methods made of other skills whose next skill differs between problems, skills of their own",
+  "19 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
  ],
  "subject": "grade4"
 }

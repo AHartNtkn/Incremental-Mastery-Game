@@ -1,23 +1,33 @@
 [
  {
-  "skill": "compare_difference",
-  "form": "compare_difference|a:s,b:s",
-  "uses": "difference"
- },
- {
-  "skill": "compare_difference",
-  "form": "compare_difference|a:w,b:w",
-  "uses": "frac_sub_like"
- },
- {
-  "skill": "compare_difference",
-  "form": "compare_difference|a:w,b:w",
-  "uses": "mixed_difference"
- },
- {
   "skill": "data_range_by_greatest_least",
   "form": "data_range|data:[frac,mixed]",
   "uses": "mixed_sub"
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[s]",
+  "uses": "equiv_with_denominator"
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[s]",
+  "uses": "frac_add_like"
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[s]",
+  "uses": "sum"
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[s]",
+  "uses": "to_decimal"
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[s]",
+  "uses": "to_mixed"
  },
  {
   "skill": "dec_sum_as_fractions",
@@ -35,87 +45,32 @@
   "uses": "difference"
  },
  {
-  "skill": "divide_bracket",
-  "form": "quotient_remainder|a:w,b:w",
-  "uses": "difference"
- },
- {
-  "skill": "divide_bracket",
-  "form": "quotient_remainder|a:w,b:w",
-  "uses": "times_ten"
- },
- {
-  "skill": "divide_bracket_by_div_fact_remainder",
-  "form": "quotient_remainder|a:w,b:w",
-  "uses": "counts_units_in"
- },
- {
-  "skill": "divide_bracket_by_div_fact_remainder",
-  "form": "quotient_remainder|a:w,b:w",
-  "uses": "expanded"
- },
- {
-  "skill": "divide_bracket_by_div_fact_remainder",
-  "form": "quotient_remainder|a:w,b:w",
-  "uses": "times_ten"
- },
- {
-  "skill": "divide_bracket_by_div_fact_remainder",
-  "form": "quotient_remainder|a:w,b:w",
-  "uses": "unit_times_digit"
- },
- {
-  "skill": "fact_family",
-  "form": "fact_family|xs:[frac,mixed,whole]",
-  "uses": "frac_add_like"
- },
- {
-  "skill": "fact_family",
-  "form": "fact_family|xs:[frac,mixed,whole]",
-  "uses": "frac_sub_like"
- },
- {
-  "skill": "fact_family",
-  "form": "fact_family|xs:[frac]",
-  "uses": "mixed_add"
- },
- {
-  "skill": "fact_family",
-  "form": "fact_family|xs:[frac]",
-  "uses": "mixed_notation"
- },
- {
-  "skill": "fact_family",
-  "form": "fact_family|xs:[frac]",
-  "uses": "mixed_sub"
- },
- {
   "skill": "frac_missing_addend",
-  "form": "frac_missing_addend|a:frac,s:whole",
-  "uses": "frac_add_like"
+  "form": "frac_missing_addend|a:mixed,s:whole",
+  "uses": "whole_as_fraction"
  },
  {
-  "skill": "mixed_sub_from_one",
+  "skill": "mixed_sub_from_one_by_take_away",
   "form": "frac_difference|x:mixed,y:frac",
   "uses": "frac_add_like"
  },
  {
-  "skill": "mixed_sub_from_one",
+  "skill": "mixed_sub_from_one_by_take_away",
   "form": "frac_difference|x:mixed,y:frac",
   "uses": "mixed_notation"
  },
  {
-  "skill": "mixed_sub_from_one",
+  "skill": "mixed_sub_from_one_by_take_away",
   "form": "frac_difference|x:mixed,y:frac",
   "uses": "mixed_sub"
  },
  {
-  "skill": "mixed_sub_from_one",
+  "skill": "mixed_sub_from_one_by_take_away",
   "form": "frac_difference|x:mixed,y:mixed",
   "uses": "frac_decompose"
  },
  {
-  "skill": "mixed_sub_from_one",
+  "skill": "mixed_sub_from_one_by_take_away",
   "form": "frac_difference|x:mixed,y:mixed",
   "uses": "mixed_add"
  },
@@ -123,16 +78,6 @@
   "skill": "part_plus_times",
   "form": "part_plus_times|a:w,k:w",
   "uses": "product"
- },
- {
-  "skill": "per_each_total",
-  "form": "per_each_total|each:[frac],n:w",
-  "uses": "product"
- },
- {
-  "skill": "per_each_total",
-  "form": "per_each_total|each:[frac],n:w",
-  "uses": "sum"
  },
  {
   "skill": "to_decimal",
