@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What one component maker is given (procedure/tasks.md job 4; note 169), and the judge it checks moves with.
 
-    python3 procedure/component_brief.py <subject> brief <skill id>          # the maker's brief, as markdown
+    python3 procedure/component_brief.py <subject> brief <skill id> [k]      # maker k's brief, as markdown
     python3 procedure/component_brief.py <subject> judge <rule> <inputs> <result>   # right / wrong / out
     python3 procedure/component_brief.py <subject> sorts <value>             # the sorts a value is in
     python3 procedure/component_brief.py <subject> base <rule> <inputs> <result>    # the base entry a step on these values is, or own
@@ -173,12 +173,30 @@ def module_name(sid):
     return re.sub(r"[^A-Za-z0-9_]+", "-", sid.replace("#", " m")).strip("-")
 
 
+# Where each of a skill's independent makers starts (procedure/tasks.md job 4: "each started from a different
+# idea of what the skill's pieces could be"). Maker k gets STARTS[k % len(STARTS)].
+STARTS = [
+    "the skill's objects as a physical material the hands work directly: something that can be cut, folded, poured, "
+    "stacked, bent or dealt out",
+    "the skill's idea as space and shape: where things sit, how they line up, fit together or cover one another",
+    "the skill's idea as motion or rhythm: something that moves, repeats, swings or turns, and lands somewhere",
+    "two or more linked views of one object, each of which the hands can work, so that working in one shows the "
+    "consequence in the other",
+]
+
+
+def start_section(k):
+    return ("\n## Your starting point\n\nYou are one of several makers building this skill's component independently; each "
+            "is playtested and the best is kept (procedure/tasks.md job 4). Start your designs from " + STARTS[k % len(STARTS)]
+            + ". It is where you start, not a limit: if the best design you find leaves it behind, build that.\n")
+
+
 def main(argv):
     if len(argv) < 2:
         sys.exit(__doc__)
     subject, cmd, rest = argv[0], argv[1], argv[2:]
-    if cmd == "brief" and len(rest) == 1:
-        print(brief(subject, rest[0]))
+    if cmd == "brief" and len(rest) in (1, 2):
+        print(brief(subject, rest[0]) + (start_section(int(rest[1])) if len(rest) == 2 else ""))
     elif cmd == "judge" and len(rest) == 3:
         _, _, P = load(subject)
         print(construct.judge(P, rest[0], json.loads(rest[1]), json.loads(rest[2])))
