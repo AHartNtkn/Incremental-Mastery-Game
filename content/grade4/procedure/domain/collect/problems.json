@@ -6712,6 +6712,79 @@
   ]
  },
  {
+  "id": "compare_difference-92c51f3c",
+  "form": "compare_difference",
+  "gives": "amounts a and b",
+  "asks": "how much more a is than b",
+  "givens": {
+   "a": "40,203 m",
+   "b": "12,596 m"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of compare_difference|a:s,b:s for compare_difference, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "40,203 m − 12,596 m: both amounts are in metres, so subtract 40,203 − 12,596 and keep the unit metres",
+      "40,203 − 12,596 written in a column, ones under ones, tens under tens, hundreds under hundreds, thousands under thousands, ten thousands under ten thousands",
+      "ones: 3 ones is not enough to take away 6 ones, and there are 0 tens to rename",
+      "1 hundred renamed as 10 tens: 2 hundreds 0 tens rewritten as 1 hundred 10 tens",
+      "1 ten renamed as 10 ones: 10 tens 3 ones rewritten as 9 tens 13 ones",
+      "ones: 13 − 6 = 7",
+      "tens: 9 − 9 = 0",
+      "hundreds: 1 hundred is not enough to take away 5 hundreds, and there are 0 thousands to rename",
+      "1 ten thousand renamed as 10 thousands: 4 ten thousands 0 thousands rewritten as 3 ten thousands 10 thousands",
+      "1 thousand renamed as 10 hundreds: 10 thousands 1 hundred rewritten as 9 thousands 11 hundreds",
+      "hundreds: 11 − 5 = 6",
+      "thousands: 9 − 2 = 7",
+      "ten thousands: 3 − 1 = 2",
+      "difference: 27,607",
+      "40,203 m is more than 12,596 m by 27,607 m"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "compare_difference-93e22710",
+  "form": "compare_difference",
+  "gives": "amounts a and b",
+  "asks": "how much more a is than b",
+  "givens": {
+   "a": 600203,
+   "b": 287465
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of compare_difference|a:w,b:w for compare_difference, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "600,203 is greater than 287,465, so subtract: 600,203 − 287,465, written in a column, ones under ones",
+      "ones: 3 ones is less than 5 ones, so a ten is needed, but there are 0 tens",
+      "rename 1 hundred as 10 tens: 2 hundreds 0 tens rewritten as 1 hundred 10 tens",
+      "rename 1 ten as 10 ones: 10 tens 3 ones rewritten as 9 tens 13 ones",
+      "ones: 13 − 5 = 8",
+      "tens: 9 − 6 = 3",
+      "hundreds: 1 hundred is less than 4 hundreds, so a thousand is needed, but there are 0 thousands and 0 ten thousands",
+      "rename 1 hundred thousand as 10 ten thousands: 6 hundred thousands 0 ten thousands rewritten as 5 hundred thousands 10 ten thousands",
+      "rename 1 ten thousand as 10 thousands: 10 ten thousands 0 thousands rewritten as 9 ten thousands 10 thousands",
+      "rename 1 thousand as 10 hundreds: 10 thousands 1 hundred rewritten as 9 thousands 11 hundreds",
+      "hundreds: 11 − 4 = 7",
+      "thousands: 9 − 7 = 2",
+      "ten thousands: 9 − 8 = 1",
+      "hundred thousands: 5 − 2 = 3",
+      "difference: 312,738",
+      "600,203 is 312,738 more than 287,465"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "compare_difference-94b158fe",
   "form": "compare_difference",
   "gives": "amounts a and b",
@@ -14972,6 +15045,49 @@
   ]
  },
  {
+  "id": "data_range-1321fc38",
+  "form": "data_range",
+  "gives": "a list of measurements (or a line plot)",
+  "asks": "the difference between the greatest and least",
+  "givens": {
+   "data": [
+    "4 1/4",
+    "7/8",
+    "3 7/8",
+    "6/8",
+    "4 3/8",
+    "1 1/2",
+    "5/4",
+    "4 1/8",
+    "2 3/4",
+    "3 1/2"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of data_range|data:[frac,mixed] for data_range_by_greatest_least, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Find the greatest: compare the whole-number parts first. The largest whole-number part is 4, in 4 1/4, 4 3/8 and 4 1/8.",
+      "Compare their fractional parts in eighths: 1/4 = 2/8, so the parts are 2/8, 3/8 and 1/8. 3/8 is the largest, since 3 > 2 > 1.",
+      "The greatest is 4 3/8.",
+      "Find the least: the numbers less than 1 whole could be 7/8, 6/8 and 5/4. But 5/4 is 5 fourths, more than 4/4 = 1, so 5/4 = 1 1/4 is not less than 1.",
+      "Compare 7/8 and 6/8: the denominators are the same and 6 < 7, so 6/8 < 7/8.",
+      "The least is 6/8.",
+      "Subtract: 4 3/8 − 6/8.",
+      "The fractional part 3/8 is less than 6/8, so rename 1 of the 4 wholes as 8/8: 4 3/8 = 3 + 8/8 + 3/8 = 3 11/8.",
+      "Subtract the fractional parts: 11/8 − 6/8 = 5/8.",
+      "Subtract the whole parts: 3 − 0 = 3.",
+      "4 3/8 − 6/8 = 3 11/8 − 6/8 = 3 5/8.",
+      "The difference between the greatest and the least is 3 5/8."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "data_range-2e55763f",
   "form": "data_range",
   "gives": "a list of measurements (or a line plot)",
@@ -17745,6 +17861,41 @@
       "6 62/100 + 2 98/100, with 62/100 split as 60/100 and 2/100",
       "= 9 60/100",
       "6.62 + 2.98 = 9.6"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dec_sum-e2ddf6fd",
+  "form": "dec_sum",
+  "gives": "two or more numbers, at least one written as a decimal, the others as decimals, fractions or mixed numbers",
+  "asks": "their sum",
+  "givens": {
+   "xs": [
+    "4.8",
+    "0.75",
+    "47/100"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of dec_sum|xs:[dec,frac] for dec_sum_as_fractions, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Write each decimal as a fraction: 4.8 is 4 ones and 8 tenths, so 4.8 = 4 8/10.",
+      "0.75 is 0 ones and 75 hundredths, so 0.75 = 75/100.",
+      "The sum is 4 8/10 + 75/100 + 47/100.",
+      "Tenths and hundredths: rename the tenths as hundredths, 8/10 = 80/100, so 4 8/10 = 4 80/100.",
+      "Now the sum is 4 80/100 + 75/100 + 47/100.",
+      "Add the whole parts: 4 + 0 + 0 = 4.",
+      "Add the fractional parts: 80/100 + 75/100 + 47/100 = 202/100.",
+      "202/100 is 1 or more, so regroup: 202/100 = 100/100 + 100/100 + 2/100 = 1 + 1 + 2/100 = 2 2/100.",
+      "Put the regrouped wholes with the whole part: 4 + 2 2/100 = 6 2/100.",
+      "Write 6 2/100 as a decimal: 6 ones, 0 tenths, 2 hundredths, so 6 2/100 = 6.02.",
+      "4.8 + 0.75 + 47/100 = 6.02"
      ]
     ]
    }
@@ -29238,6 +29389,51 @@
   ]
  },
  {
+  "id": "fact_family-391ca55d",
+  "form": "fact_family",
+  "gives": "three numbers, one the sum of the other two",
+  "asks": "the two addition and two subtraction sentences relating them",
+  "givens": {
+   "xs": [
+    "17/12",
+    "4 7/12",
+    "6"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of fact_family|xs:[frac,mixed,whole] for fact_family, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Number bond: 6 is the whole, with parts 17/12 and 4 7/12.",
+      "Addition 1: 17/12 + 4 7/12.",
+      "Add the twelfths: 17/12 + 7/12 = 24/12 (17 twelfths + 7 twelfths = 24 twelfths).",
+      "24/12 = 12/12 + 12/12, which is 2 wholes.",
+      "Add the wholes: 4 + 2 = 6.",
+      "17/12 + 4 7/12 = 6",
+      "Addition 2: 4 7/12 + 17/12.",
+      "Add the twelfths: 7/12 + 17/12 = 24/12 (7 twelfths + 17 twelfths = 24 twelfths), which is 2 wholes.",
+      "Add the wholes: 4 + 2 = 6.",
+      "4 7/12 + 17/12 = 6",
+      "Subtraction 1: 6 − 17/12.",
+      "6 has no twelfths, and 17/12 is more than 12/12, so rename 2 of the 6 wholes as twelfths: 6 = 4 + 12/12 + 12/12 = 4 24/12.",
+      "Take away the twelfths: 24/12 − 17/12 = 7/12 (24 twelfths − 17 twelfths = 7 twelfths).",
+      "The 4 wholes stay: 6 − 17/12 = 4 7/12",
+      "Subtraction 2: 6 − 4 7/12.",
+      "6 has no twelfths, so rename 1 whole as twelfths: 6 = 5 + 12/12 = 5 12/12.",
+      "Take away the twelfths: 12/12 − 7/12 = 5/12 (12 twelfths − 7 twelfths = 5 twelfths).",
+      "Take away the wholes: 5 − 4 = 1, so the difference is 1 5/12.",
+      "Write 1 5/12 in twelfths to match the given number: 12/12 + 5/12 = 17/12.",
+      "6 − 4 7/12 = 17/12",
+      "Fact family: 17/12 + 4 7/12 = 6, 4 7/12 + 17/12 = 6, 6 − 17/12 = 4 7/12, 6 − 4 7/12 = 17/12."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "fact_family-49bd4bab",
   "form": "fact_family",
   "gives": "three numbers, one the sum of the other two",
@@ -29373,6 +29569,35 @@
       "8/8 + 7/8 = 15/8",
       "15/8 − 8/8 = 7/8",
       "15/8 − 7/8 = 8/8"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fact_family-e4ff179b",
+  "form": "fact_family",
+  "gives": "three numbers, one the sum of the other two",
+  "asks": "the two addition and two subtraction sentences relating them",
+  "givens": {
+   "xs": [
+    "19/12",
+    "31/12",
+    "12/12"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of fact_family|xs:[frac] for fact_family, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "19/12 + 12/12: add the counts of twelfths, 19 + 12 = 31, so 19/12 + 12/12 = 31/12",
+      "12/12 + 19/12: add the counts of twelfths, 12 + 19 = 31, so 12/12 + 19/12 = 31/12",
+      "31/12 − 12/12: take away the counts of twelfths, 31 − 12 = 19, so 31/12 − 12/12 = 19/12",
+      "31/12 − 19/12: take away the counts of twelfths, 31 − 19 = 12, so 31/12 − 19/12 = 12/12",
+      "Fact family: 19/12 + 12/12 = 31/12, 12/12 + 19/12 = 31/12, 31/12 − 12/12 = 19/12, 31/12 − 19/12 = 12/12"
      ]
     ]
    }
@@ -38527,6 +38752,36 @@
   ]
  },
  {
+  "id": "frac_difference-4ad5cd7e",
+  "form": "frac_difference",
+  "gives": "fractions, mixed numbers or whole numbers x and y, x ≥ y",
+  "asks": "x − y",
+  "givens": {
+   "x": "100 3/12",
+   "y": "46 7/12"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_difference|x:mixed,y:mixed for mixed_sub_from_one, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "3/12 is less than 7/12, so there are not enough twelfths to take 7/12 from 3/12",
+      "number bond: 100 3/12 split into 99 3/12 and 1",
+      "number bond: 46 7/12 split into 46 and 7/12",
+      "take 7/12 from the 1: 1 − 7/12 = 12/12 − 7/12 = 5/12",
+      "take 46 from 99 3/12, ones: 9 − 6 = 3",
+      "tens: 9 − 4 = 5",
+      "99 3/12 − 46 = 53 3/12",
+      "add what is left of the 1: 53 3/12 + 5/12 = 53 + (3/12 + 5/12) = 53 8/12",
+      "100 3/12 − 46 7/12 = 53 8/12"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "frac_difference-4b2bacbf",
   "form": "frac_difference",
   "gives": "fractions, mixed numbers or whole numbers x and y, x ≥ y",
@@ -38574,6 +38829,34 @@
     "source": "NYSTP",
     "ref": "2024 22",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "frac_difference-4d90655b",
+  "form": "frac_difference",
+  "gives": "fractions, mixed numbers or whole numbers x and y, x ≥ y",
+  "asks": "x − y",
+  "givens": {
+   "x": "10 4/12",
+   "y": "9/12"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_difference|x:mixed,y:frac for mixed_sub_from_one, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "10 4/12 − 9/12: there are only 4 twelfths in 10 4/12, not enough to take away 9 twelfths, so take the 9/12 from one whole",
+      "number bond: 10 4/12 split into 9 4/12 and 1",
+      "1 − 9/12 = 12/12 − 9/12 = 3/12",
+      "add what is left of that whole to the rest: 9 4/12 + 3/12",
+      "whole parts: 9 + 0 = 9",
+      "fractional parts: 4/12 + 3/12 = 7/12, which is less than 1, so there is nothing to regroup",
+      "10 4/12 − 9/12 = 9 4/12 + 3/12 = 9 7/12"
+     ]
+    ]
    }
   ]
  },
@@ -42719,6 +43002,33 @@
     "source": "NYSTP",
     "ref": "2025 27",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "frac_missing_addend-15e06ebf",
+  "form": "frac_missing_addend",
+  "gives": "an equation with one addend unknown: ? + b = s or a + ? = s, in fractions or mixed numbers",
+  "asks": "the unknown addend",
+  "givens": {
+   "a": "5/12",
+   "s": "6"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_missing_addend|a:frac,s:whole for frac_missing_addend, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "5/12 + ? = 6, so ? is a mixed number: some wholes and some twelfths",
+      "Fractional parts: 5/12 + ?/12 must make a whole, and 12 twelfths make 1, so 5/12 + 7/12 = 12/12",
+      "Regroup: 12/12 = 1, so the fractional parts give 1 whole to add to the whole parts",
+      "Whole parts: 0 + ? + 1 regrouped whole = 6, and 0 + 5 + 1 = 6, so the whole part of ? is 5",
+      "Put together: 5/12 + 5 7/12 = (0 + 5) + (5/12 + 7/12) = 5 + 12/12 = 5 + 1 = 6",
+      "? = 5 7/12"
+     ]
+    ]
    }
   ]
  },
@@ -72131,6 +72441,41 @@
   ]
  },
  {
+  "id": "part_plus_times-8db8c6fc",
+  "form": "part_plus_times",
+  "gives": "an amount a and a whole number k: a second amount is k times a",
+  "asks": "the two amounts together",
+  "givens": {
+   "a": 2507,
+   "k": 7
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of part_plus_times|a:w,k:w for part_plus_times, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Tape diagram: first amount is 1 unit of 2,507; second amount below it is 7 units of 2,507; both amounts braced together: ?",
+      "Second amount = 7 × 2,507, in a column: 2,507 on top, 7 under it",
+      "7 × 7 ones = 49 ones: write 9 in the ones, regroup 4 tens (write a small 4 above the tens)",
+      "7 × 0 tens = 0 tens, + 4 tens = 4 tens: write 4 in the tens, nothing to regroup",
+      "7 × 5 hundreds = 35 hundreds: write 5 in the hundreds, regroup 3 thousands (write a small 3 above the thousands)",
+      "7 × 2 thousands = 14 thousands, + 3 thousands = 17 thousands: write 7 in the thousands and 1 in the ten thousands",
+      "Second amount = 17,549",
+      "Both amounts together = 2,507 + 17,549: write 17,549 on top and 2,507 under it, ones under ones",
+      "Ones: 9 + 7 = 16 ones: write 6 in the ones, regroup 1 ten",
+      "Tens: 4 + 0 + 1 = 5 tens: write 5 in the tens",
+      "Hundreds: 5 + 5 = 10 hundreds: write 0 in the hundreds, regroup 1 thousand",
+      "Thousands: 7 + 2 + 1 = 10 thousands: write 0 in the thousands, regroup 1 ten thousand",
+      "Ten thousands: 1 + 1 = 2 ten thousands: write 2 in the ten thousands",
+      "Both amounts together = 20,056"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "part_plus_times-9869c81a",
   "form": "part_plus_times",
   "gives": "an amount a and a whole number k: a second amount is k times a",
@@ -73481,6 +73826,45 @@
     "source": "NYSTP",
     "ref": "2026 11",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "per_each_total-0a4cc07a",
+  "form": "per_each_total",
+  "gives": "a count n and the amounts each one costs or needs (two or more)",
+  "asks": "the total for all n",
+  "givens": {
+   "n": 9,
+   "each": [
+    "809/100",
+    "64/100",
+    "576/100"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of per_each_total|each:[frac],n:w for per_each_total, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Find the amount for one first: 809/100 + 64/100 + 576/100. The denominators are all 100, so add the numerators 809 + 64 + 576 and keep hundredths.",
+      "Ones: 9 + 4 + 6 = 19 ones. Write 9 in the ones place and regroup 10 ones as 1 ten.",
+      "Tens: 0 + 6 + 7 = 13 tens, plus the regrouped 1 ten is 14 tens. Write 4 in the tens place and regroup 10 tens as 1 hundred.",
+      "Hundreds: 8 + 5 = 13 hundreds, plus the regrouped 1 hundred is 14 hundreds. Write 4 in the hundreds place and regroup 10 hundreds as 1 thousand.",
+      "Thousands: the regrouped 1 thousand. Write 1 in the thousands place.",
+      "809 + 64 + 576 = 1,449, so the amount for one is 1449/100.",
+      "Now find the amount for all 9: 9 × 1449/100 = (9 × 1449)/100. Multiply 1,449 × 9 by the standard algorithm.",
+      "Ones: 9 × 9 = 81. Write 1 in the ones place and regroup 8 tens.",
+      "Tens: 9 × 4 = 36, plus the regrouped 8 is 44. Write 4 in the tens place and regroup 4 hundreds.",
+      "Hundreds: 9 × 4 = 36, plus the regrouped 4 is 40. Write 0 in the hundreds place and regroup 4 thousands.",
+      "Thousands: 9 × 1 = 9, plus the regrouped 4 is 13. Write 13: 3 in the thousands place and 1 in the ten thousands place.",
+      "1,449 × 9 = 13,041, so 9 × 1449/100 = 13041/100.",
+      "13041/100 is 13,000 hundredths and 41 hundredths: 13000/100 = 130 wholes, so 13041/100 = 130 41/100.",
+      "Answer: the total for all 9 is 13041/100 = 130 41/100."
+     ]
+    ]
    }
   ]
  },
@@ -83548,6 +83932,32 @@
   ]
  },
  {
+  "id": "quotient-311abad4",
+  "form": "quotient",
+  "gives": "a, b (b divides a)",
+  "asks": "a ÷ b",
+  "givens": {
+   "a": 5600,
+   "b": 7
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of quotient|a:w,b:w for div_fact_remainder, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "5,600 = 5 thousands 6 hundreds; 5 thousands is fewer than 7, so read 5,600 as 56 hundreds",
+      "56 hundreds ÷ 7: the greatest count of hundreds with count × 7 at most 56 is 8, because 8 × 7 = 56 and 9 × 7 = 63 is more than 56",
+      "hundreds left: 56 − 56 = 0 hundreds",
+      "56 hundreds ÷ 7 = 8 hundreds = 800",
+      "5,600 ÷ 7 = 800"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "quotient-31d1d9c9",
   "form": "quotient",
   "gives": "a, b (b divides a)",
@@ -86762,6 +87172,38 @@
   ]
  },
  {
+  "id": "quotient_remainder-38c2599b",
+  "form": "quotient_remainder",
+  "gives": "a, b",
+  "asks": "the whole-number quotient of a ÷ b and the remainder",
+  "givens": {
+   "a": 741,
+   "b": 7
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of quotient_remainder|a:w,b:w for divide_bracket, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Find the two multiples of 7 that come one after the other with 741 between them.",
+      "Start with hundreds: 7 × 100 = 700, and 700 is less than 741.",
+      "7 × 200 = 1,400, and 1,400 is more than 741, so the quotient is between 100 and 200.",
+      "Try tens: 7 × 110 = 770, and 770 is more than 741, so the quotient is between 100 and 110 (it has 0 tens).",
+      "Try ones: 7 × 105 = 735, and 735 is less than 741.",
+      "7 × 106 = 742, and 742 is more than 741.",
+      "So 741 lies between the consecutive multiples 7 × 105 = 735 and 7 × 106 = 742.",
+      "741 has not reached 742, so 7 goes into 741 only 105 times: the quotient is 105.",
+      "The remainder is how far 741 is past 735: 741 − 735 = 6.",
+      "6 is less than 7, so it is the remainder (it is only 1 short of another group of 7).",
+      "741 ÷ 7 = 105 R6"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "quotient_remainder-3bb6c89a",
   "form": "quotient_remainder",
   "gives": "a, b",
@@ -87690,6 +88132,38 @@
       "tape diagram: 225 split into units of 4, how many ?, a remainder shaded",
       "long division 225 ÷ 4: 22 tens: 5 written, 20 subtracted, 2 left; 25 ones: 6 written, 24 subtracted, 1 left; quotient 56 R1",
       "56 groups of 4, and 1 left over"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quotient_remainder-c0c1e993",
+  "form": "quotient_remainder",
+  "gives": "a, b",
+  "asks": "the whole-number quotient of a ÷ b and the remainder",
+  "givens": {
+   "a": 2067,
+   "b": 9
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of quotient_remainder|a:w,b:w for divide_bracket_by_div_fact_remainder, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Multiples of 9 that are also multiples of 10 near 2,067: 9 × 220 = 1,980 and 9 × 230 = 2,070.",
+      "1,980 ≤ 2,067 < 2,070, so 2,067 lies between them: 1,980 (220 nines) is the greatest multiple of 10 that is also a multiple of 9 within 2,067.",
+      "Subtract 2,067 − 1,980, place by place. Ones: 7 − 0 = 7.",
+      "Tens: 6 − 8 cannot be done, and there are 0 hundreds to rename, so rename 1 of the 2 thousands as 10 hundreds: 1 thousand, 10 hundreds.",
+      "Rename 1 of the 10 hundreds as 10 tens: 9 hundreds, 6 + 10 = 16 tens.",
+      "Tens: 16 − 8 = 8.",
+      "Hundreds: 9 − 9 = 0.",
+      "Thousands: 1 − 1 = 0.",
+      "So 2,067 − 1,980 = 87.",
+      "87 is not a multiple of 9; the greatest multiple of 9 within 87 is 9 × 9 = 81, so 9 more nines, and 87 − 81 = 6 remain (6 is less than 9).",
+      "220 nines and 9 more nines make 229 nines, with 6 left over: 2,067 ÷ 9 = 229 R6."
      ]
     ]
    }
@@ -111616,6 +112090,35 @@
       "60 + 0.04 = 60.04",
       "check: 60.04 reads as 60 and 4 hundredths, the same as 60 4/100",
       "60 4/100 = 60.04"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "to_decimal-034b1074",
+  "form": "to_decimal",
+  "gives": "a fraction with denominator 10 or 100 (or a mixed number)",
+  "asks": "it written as a decimal",
+  "givens": {
+   "x": "106 3/100"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of to_decimal|x:mixed for to_decimal, round 4",
+    "kind": "ours",
+    "solutions": [
+     [
+      "106 3/100 is 106 wholes and 3/100",
+      "the whole number part: 106 = 1 hundred, 0 tens, 6 ones",
+      "the fraction part: 3/100 = 3 hundredths",
+      "3 hundredths has 0 tenths and 3 hundredths, so the tenths place holds 0",
+      "place value chart: hundreds 1 | tens 0 | ones 6 | . | tenths 0 | hundredths 3",
+      "the decimal point goes after the ones digit, between the wholes and the tenths",
+      "3/100 = 0.03",
+      "106 3/100 = 106 + 0.03 = 106.03",
+      "answer: 106.03"
      ]
     ]
    }
