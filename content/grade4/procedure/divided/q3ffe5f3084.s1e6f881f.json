@@ -1,0 +1,48 @@
+{
+  "problem": "q3ffe5f3084",
+  "solution": "s1e6f881f",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "4/12 < 11/12: 10 4/12 = 9 4/12 + 1"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1 = 12/12"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:y"
+      ],
+      "produces": "12/12 − 11/12 = 1/12"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "4/12 + 1/12 = 5/12 (less than 1)"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "9 4/12 + 1/12 = 9 + 5/12 = 9 5/12: 10 4/12 − 11/12 = 9 5/12"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

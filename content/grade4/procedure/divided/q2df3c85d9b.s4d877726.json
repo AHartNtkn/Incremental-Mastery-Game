@@ -1,0 +1,57 @@
+{
+  "problem": "q2df3c85d9b",
+  "solution": "s4d877726",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "whole parts: 7 + 0 + 9 = 16"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "11 + 11 + 7 = 29",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs",
+        "s2"
+      ],
+      "produces": "11/12 + 11/12 + 7/12 = 29/12"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "29/12 = 12/12 + 12/12 + 5/12 = 1 + 1 + 5/12 = 2 5/12",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s4"
+      ],
+      "produces": "16 + 2 = 18",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "s4"
+      ],
+      "produces": "18 + 5/12 = 18 5/12: 7 11/12 + 11/12 + 9 7/12 = 18 5/12"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

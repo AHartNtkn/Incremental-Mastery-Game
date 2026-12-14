@@ -1,0 +1,49 @@
+{
+  "problem": "qc9443cbb29",
+  "solution": "s44b747bb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:s"
+      ],
+      "produces": "9 = 9 + 0/12: the fractional parts must add to 1 whole = 12/12"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:a"
+      ],
+      "produces": "7/12 + 5/12 = 12/12 (7 + 5 = 12)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:a"
+      ],
+      "produces": "12/12 = 1: 4 7/12 + 5/12 = 4 + 1 = 5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:s"
+      ],
+      "produces": "5 + 4 = 9: the unknown addend has 4 wholes"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "? = 4 + 5/12 = 4 5/12"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "problem": "q548d236214",
+  "solution": "s7ff940e5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:data"
+      ],
+      "produces": "whole parts 3, 5, 0, 4, 5, 1, 0, 2, 4, 1: greatest 5, in 5 1/8 and 5 2/8 (4 7/8 has 4 < 5 wholes)"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "2/8 > 1/8: 5 2/8 > 5 1/8: greatest 5 2/8"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:data"
+      ],
+      "produces": "whole parts: only 3/4 and 5/8 have 0 wholes; every other measurement is at least 1"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3/4 = (3 × 2)/(4 × 2) = 6/8",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "5/8 < 6/8: 5/8 < 3/4: least 5/8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s5"
+      ],
+      "produces": "5 2/8 − 5/8 = 4 10/8 − 5/8 = 4 5/8 (2/8 < 5/8: 5 2/8 = 4 + 8/8 + 2/8 = 4 10/8; 10/8 − 5/8 = 5/8)",
+      "answers": "q2346f675b1"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}
