@@ -23,7 +23,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "procedure"))
 import construct  # noqa: E402
 
-# What a maker reads, by path and paragraph title; the brief names them and pastes none of them (CLAUDE.md,
+# What a maker reads, by path and paragraph title; the brief names them and pastes none of them (AGENTS.md,
 # "Briefing another thread").
 GOVERNING = [
     ("procedure/P.md", ["Step 5: build each skill's component", "Every skill can be done with pieces",
@@ -31,7 +31,7 @@ GOVERNING = [
     ("interfaces/README.md", ["every paragraph"]),
     ("docs/theory/163-tests-a-component-is-judged-by.md", ["§3, the tests a component is judged by"]),
     ("docs/theory/169-how-components-fit-inside-each-other.md", ["§2 and §3, the framework's contract"]),
-    ("CLAUDE.md", ["One thing at a time", "Makers focus; the orchestrator keeps the library", "Would you be proud of it?"]),
+    ("AGENTS.md", ["One thing at a time", "Makers focus; the orchestrator keeps the library", "Would you be proud of it?"]),
 ]
 # What a maker never opens (tasks.md jobs 1 to 3 and "What crosses between them").
 NEVER = ["content/<subject>/procedure/ (all of it: the collected problems, their solutions, the step library's source and the skill side's tools)",
@@ -62,7 +62,7 @@ def signature(P, rule):
 
 
 def definition(sid, d, names, P):
-    takes = ", ".join(d["takes"]) if "takes" in d else ("the givens of the skill it chooses to use" if sid.startswith("choose:") else "(none listed)")
+    takes = (d["takes"] if isinstance(d["takes"], str) else ", ".join(d["takes"])) if "takes" in d else ("the givens of the skill it chooses to use" if sid.startswith("choose:") else "(none listed)")
     lines = [f"- takes: {takes}"]
     for g, k in (d.get("givens") or {}).items():
         lines.append(f"  - `{g}`: written as {' or '.join(k.get('written', ['?']))}"

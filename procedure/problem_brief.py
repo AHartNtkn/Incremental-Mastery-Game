@@ -26,7 +26,7 @@ GOVERNING = [
     ("procedure/tasks.md", ["\"The jobs\", job 5"]),
     ("interfaces/README.md", ["\"No textbook questions\"", "\"Decoration\"", "\"Spare and abstract\"", "\"The example uses the same tools\""]),
     ("docs/design.md", ["\"How rarely guessing can pass\"", "\"Which problem comes up\""]),
-    ("CLAUDE.md", ["\"One thing at a time\"", "\"Would you be proud of it?\""]),
+    ("AGENTS.md", ["\"One thing at a time\"", "\"Would you be proud of it?\""]),
 ]
 
 
