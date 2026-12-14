@@ -1,0 +1,156 @@
+{
+  "problem": "q3d87ed7848",
+  "solution": "s64cf0e43",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l"
+      ],
+      "produces": "6 ft = 6 × 12 in = 72 in",
+      "answers": "q6c213d7194"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:width"
+      ],
+      "produces": "3/4 ft: 12 in ÷ 4 = 3 in, so 1/4 ft = 3 in; 3 × 3 in = 9 in, so 3/4 ft = 9 in",
+      "answers": "qd13c0aca83"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:cuts"
+      ],
+      "produces": "1 ft 9 in = 12 in + 9 in = 21 in: the first cut is 21 in by 9 in",
+      "answers": "q73c4d77dfd"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:cuts"
+      ],
+      "produces": "1/2 ft = 12 in ÷ 2 = 6 in: the second cut is 8 in by 6 in",
+      "answers": "q5108bb79cf"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "outer length = 9 in + 72 in + 9 in"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "9 + 72 + 9 = 90: outer length 90 in",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:w",
+        "s2"
+      ],
+      "produces": "outer width = 9 in + 27 in + 9 in"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s7"
+      ],
+      "produces": "9 + 27 + 9 = 45: outer width 45 in",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s6",
+        "s8"
+      ],
+      "produces": "outer area = 90 in × 45 in = (90 × 40) + (90 × 5) = 3,600 + 450 = 4,050 in²",
+      "answers": "q18dd614a87"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s1",
+        "given:w"
+      ],
+      "produces": "inner area = 72 in × 27 in = (72 × 20) + (72 × 7) = 1,440 + 504 = 1,944 in²",
+      "answers": "q18dd614a87"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s9",
+        "s10"
+      ],
+      "produces": "whole border = 4,050 in² − 1,944 in²"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s11"
+      ],
+      "produces": "4,050 − 1,944 = 2,106: whole border 2,106 in²",
+      "answers": "q3243567020"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "first cut area = 21 in × 9 in = (20 × 9) + (1 × 9) = 180 + 9 = 189 in²",
+      "answers": "q18dd614a87"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "given:cuts",
+        "s4"
+      ],
+      "produces": "second cut area = 8 in × 6 in = 48 in²",
+      "answers": "q16a004d0c9"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s12",
+        "s13"
+      ],
+      "produces": "border left after the first cut = 2,106 in² − 189 in²"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s15"
+      ],
+      "produces": "2,106 − 189 = 1,917: 1,917 in²",
+      "answers": "q5593b60055"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s16",
+        "s14"
+      ],
+      "produces": "border left after the second cut = 1,917 in² − 48 in²"
+    },
+    {
+      "id": "s18",
+      "works_on": [
+        "s17"
+      ],
+      "produces": "1,917 − 48 = 1,869: A = 1,869 in²",
+      "answers": "qaab8fe5d2b"
+    }
+  ],
+  "answer": [
+    "s18"
+  ]
+}

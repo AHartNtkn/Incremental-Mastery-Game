@@ -1,0 +1,38 @@
+{
+  "problem": "qac96669323",
+  "solution": "s19c3d0e9",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "60 4/100 = 60 + 4/100"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "4/100 = 0 tenths 4 hundredths (4 < 10)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "0 tenths 4 hundredths = 0.04: 4/100 = 0.04"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "60 + 0.04 = 60.04: 60 4/100 = 60.04"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

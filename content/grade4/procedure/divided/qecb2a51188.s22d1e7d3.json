@@ -1,0 +1,86 @@
+{
+  "problem": "qecb2a51188",
+  "solution": "s22d1e7d3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l"
+      ],
+      "produces": "4 ft 10 in = (4 × 12 in) + 10 in = 48 in + 10 in = 58 in",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:width"
+      ],
+      "produces": "each side of the outer rectangle = the inner side + 5 1/2 in + 5 1/2 in"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "5 1/2 + 5 1/2 = (5 + 5) + (1/2 + 1/2) = 10 + 2/2 = 10 + 1 = 11: 11 in",
+      "answers": "q37b53502df"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "outer length = 58 in + 11 in = 69 in",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:w",
+        "s2",
+        "s3"
+      ],
+      "produces": "outer width = 47 in + 11 in = 58 in",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "outer area = 69 in × 58 in = (69 × 8) + (69 × 50) = 552 + 3,450 = 4,002 in²",
+      "answers": "q18dd614a87"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "given:w"
+      ],
+      "produces": "inner area = 58 in × 47 in = (58 × 7) + (58 × 40) = 406 + 2,320 = 2,726 in²",
+      "answers": "q18dd614a87"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "A = 4,002 in² − 2,726 in²"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "4,002 − 2,726 = 1,276: A = 1,276 in²",
+      "answers": "qcc9af931c2"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "problem": "q0d25a0e6f1",
+  "solution": "s03a30835",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:d"
+      ],
+      "produces": "100 ÷ 10 = 10 (1 hundred ÷ 10 = 1 ten): denominator 100 ÷ 10 = denominator 10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "250 has 0 ones, so 250 ÷ 10 is a whole number: a fraction with denominator 10 equal to 250/100 exists",
+      "decides": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "250 = 2 hundreds 5 tens 0 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "2 hundreds 5 tens 0 ones ÷ 10 = 2 tens 5 ones 0 tenths",
+      "answers": "q7f785a3284"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "2 tens 5 ones = 25: 250 ÷ 10 = 25"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:x",
+        "s1",
+        "s5"
+      ],
+      "produces": "250/100 = (250 ÷ 10)/(100 ÷ 10) = 25/10"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

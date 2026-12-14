@@ -1,0 +1,147 @@
+{
+  "problem": "q578606b629",
+  "solution": "s08abd915",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "9,054 = 9 thousands 0 hundreds 5 tens 4 ones"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:b"
+      ],
+      "produces": "9 thousands ÷ 6: 1 × 6 = 6 ≤ 9 < 12 = 2 × 6: 1 thousand in the quotient"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:b"
+      ],
+      "produces": "1 thousand × 6 = 6 thousands"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "9 thousands − 6 thousands = 3 thousands left"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
+        "s1"
+      ],
+      "produces": "3 thousands = 30 hundreds; 30 hundreds + 0 hundreds = 30 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:b"
+      ],
+      "produces": "30 hundreds ÷ 6: 5 × 6 = 30 ≤ 30 < 36 = 6 × 6: 5 hundreds in the quotient"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "given:b"
+      ],
+      "produces": "5 hundreds × 6 = 30 hundreds"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s7"
+      ],
+      "produces": "30 hundreds − 30 hundreds = 0 hundreds left"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "s1"
+      ],
+      "produces": "0 hundreds and 5 tens = 5 tens"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s9",
+        "given:b"
+      ],
+      "produces": "5 tens ÷ 6: 0 × 6 = 0 ≤ 5 < 6 = 1 × 6: 0 tens in the quotient"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10",
+        "given:b"
+      ],
+      "produces": "0 tens × 6 = 0 tens"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s9",
+        "s11"
+      ],
+      "produces": "5 tens − 0 tens = 5 tens left"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s12",
+        "s1"
+      ],
+      "produces": "5 tens = 50 ones; 50 ones + 4 ones = 54 ones"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s13",
+        "given:b"
+      ],
+      "produces": "54 ones ÷ 6: 9 × 6 = 54 ≤ 54 < 60 = 10 × 6: 9 ones in the quotient"
+    },
+    {
+      "id": "s15",
+      "works_on": [
+        "s14",
+        "given:b"
+      ],
+      "produces": "9 ones × 6 = 54 ones"
+    },
+    {
+      "id": "s16",
+      "works_on": [
+        "s13",
+        "s15"
+      ],
+      "produces": "54 ones − 54 ones = 0 ones left"
+    },
+    {
+      "id": "s17",
+      "works_on": [
+        "s2",
+        "s6",
+        "s10",
+        "s14",
+        "s16"
+      ],
+      "produces": "quotient 1 thousand 5 hundreds 0 tens 9 ones = 1,509, nothing left: 9,054 ÷ 6 = 1,509"
+    }
+  ],
+  "answer": [
+    "s17"
+  ]
+}
