@@ -37,6 +37,8 @@
 
 **Code is ours to change, not to report.** Code and its configuration are ours. We change them without asking, and we don't bring them up, as a question or as news, unless the project lead asks about something they touch.
 
+**Content work runs only with permission.** Work that makes a subject's content, such as its skill graph, components, problems or art, starts only with the project lead's permission and stops when the project lead says so. What's asked is only whether it may run. Its particulars aren't brought to the project lead.
+
 **Putting a constraint to the project lead.** A constraint on the game is put to the project lead together with what it would concretely do to the game, and with the realistic alternatives and what each of those would do. This is on trial: it's dropped if the next ten constraints put this way bring out nothing the project lead would have answered differently.
 
 **Briefing another thread.** A thread is briefed from the repository, naming the accepted paragraphs that govern its task. When it reports, its result is checked against them before it counts as done.
