@@ -6,7 +6,7 @@
 
 **Notes are kept current.** A note found wrong is rewritten, and one whose question is withdrawn is deleted. The repository's history keeps the old text. Questions sent to the outside researchers, and their answers exactly as they arrived, are in archive/.
 
-Next free number: **172**.
+Next free number: **173**.
 
 ## Skill structure and the DAG
 
@@ -57,6 +57,7 @@ Next free number: **172**.
 | [159](159-recall-of-a-solved-problem.md) | Claude's research | Applied | POOL_PROBLEMS = 14: each problem's answer a card first rated Again and never reviewed, recall below 1/2 when it returns on the densest schedule |
 | [167](167-what-counts-as-one-skill.md) | Claude's research | In P (accepted 12-08); builder rebuild in progress | what counts as one skill: problems of one form whose solutions use the same skills; which steps are skills of their own, cases, choices, edges from methods, the base, and collecting that covers the material (P; grade 4 and Book I rebuilds) |
 | [168](168-how-established-systems-find-skills.md) | Literature review | Reference | how KLI, cognitive task analysis, Q-matrices and LFA, knowledge space theory and ALEKS, Math Academy, Khan Academy, and Bloom and Keller find skills, their prerequisites, base and grain; each of P's rules set against that precedent (input to P's redraft); corrects note 15 §7.1's reading of Math Academy's grain |
+| [172](172-marble-skill-taxonomy.md) | Outside project review | Reference | what Marble's open skill taxonomy (os-taxonomy) does: one assessable claim per topic, curriculum-standard units, judged hard/soft edges with reasons, coverage ledgers, age-order and mutation checks; lessons for P: a standards coverage ledger, a split test, edge witnesses and an outside order check, single-problem skill evidence |
 | [169](169-how-components-fit-inside-each-other.md) | Claude's research | Open (revised 2026-12-12) | how components fit together into problems and puzzles: components are reusable Dragology building blocks (never ready-made problems, no answer/goal of their own), intermediate steps are never judged right or wrong, problems and puzzles compose components into a workspace with a final-submission check; concrete `framework.ts` composition API open |
 | [170](170-posing-problems-on-a-component.md) | Claude's research | Open (revised 2026-12-12) | how a skill's problems are posed and checked: each problem composes library components with an initial state, final-submission check, prerequisites and worked-solution guide; `package_library.ts` format and end-state skill-free pass rate open |
 | [171](171-uses-of-a-result-several-methods-produce.md) | Claude's research | Applied | what a skill needs when it uses a result several methods produce: one method of that question, the one with the fewest skills before it; labels record `method_of` |
