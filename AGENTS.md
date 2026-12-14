@@ -53,7 +53,7 @@
 
 **Numbers are derived.** Every constant follows from the constraints. Sometimes the constraints leave a number free. Then we work out what each possible value would trade off, and propose an extra goal that would settle it. The project lead chooses among goals, never among values.
 
-**Ask about meaning, not about design.** When it's genuinely unclear what the project lead meant, we ask once and give our best reading, and we keep working on that reading in the meantime. What's right, given what he meant, is ours to settle.
+**Ask about meaning, not about design.** When it's genuinely unclear what the project lead meant, we ask once and give our best reading, and we keep working on that reading in the meantime. What's right, given what the project lead meant, is ours to settle.
 
 **Bring the fix with the problem.** Whenever work turns up a problem in P or any other part of how the work is done, whoever finds it works out a fix and brings that too, without being asked. A report that names a problem but proposes no fix isn't finished.
 
