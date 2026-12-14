@@ -1,0 +1,76 @@
+{
+  "problem": "q8aa1e50f9b",
+  "solution": "sd18c84eb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "19 + 12 = 31",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": "19/12 + 12/12 = 31/12"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "12 + 19 = 31",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs",
+        "s3"
+      ],
+      "produces": "12/12 + 19/12 = 31/12"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "31 − 12 = 19",
+      "answers": "q05a340fd0a"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:xs",
+        "s5"
+      ],
+      "produces": "31/12 − 12/12 = 19/12"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "31 − 19 = 12",
+      "answers": "q05a340fd0a"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:xs",
+        "s7"
+      ],
+      "produces": "31/12 − 19/12 = 12/12"
+    }
+  ],
+  "answer": [
+    "s2",
+    "s4",
+    "s6",
+    "s8"
+  ]
+}

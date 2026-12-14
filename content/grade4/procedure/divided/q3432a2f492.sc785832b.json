@@ -1,0 +1,45 @@
+{
+  "problem": "q3432a2f492",
+  "solution": "sc785832b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "106 3/100 = 106 + 3/100"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "106 = 1 hundred 0 tens 6 ones"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "3/100 = 3 hundredths = 0 tenths 3 hundredths"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "3/100 = 0.03"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "106 + 0.03 = 106.03 (hundreds 1, tens 0, ones 6, tenths 0, hundredths 3)"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
+}

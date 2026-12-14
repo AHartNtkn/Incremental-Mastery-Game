@@ -1,0 +1,55 @@
+{
+  "problem": "q7a04013e11",
+  "solution": "s887796b0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:data"
+      ],
+      "produces": "the greatest whole-number part is 4: 4 1/4, 4 3/8 and 4 1/8"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "1/4 = (1 × 2)/(4 × 2) = 2/8",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "fraction parts 2/8, 3/8, 1/8: 3/8 is greatest (3 > 2 > 1): the greatest is 4 3/8"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:data"
+      ],
+      "produces": "5/4 > 4/4 = 1: the numbers less than 1 are 7/8 and 6/8"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "6/8 < 7/8 (6 < 7): the least is 6/8"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "4 3/8 − 6/8 = 3 11/8 − 6/8 = 3 5/8 (3/8 < 6/8: 4 3/8 = 3 + 8/8 + 3/8 = 3 11/8; 11/8 − 6/8 = 5/8; 3 − 0 = 3): the range is 3 5/8",
+      "answers": "q2346f675b1"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

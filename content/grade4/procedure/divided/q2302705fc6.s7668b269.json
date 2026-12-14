@@ -1,0 +1,84 @@
+{
+  "problem": "q2302705fc6",
+  "solution": "s7668b269",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "4.8 = 4 ones 8 tenths = 4 8/10"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "0.75 = 75 hundredths = 75/100"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "8/10 = 80/100: 4 8/10 = 4 80/100",
+      "answers": "q56273609b3"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "s2",
+        "given:xs"
+      ],
+      "produces": "whole parts: 4 + 0 + 0 = 4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s2",
+        "given:xs"
+      ],
+      "produces": "80 + 75 + 47 = 202",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s2",
+        "given:xs",
+        "s5"
+      ],
+      "produces": "80/100 + 75/100 + 47/100 = 202/100"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "202/100 = 100/100 + 100/100 + 2/100 = 1 + 1 + 2/100 = 2 2/100",
+      "answers": "q086694866d"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4",
+        "s7"
+      ],
+      "produces": "4 + 2 2/100 = 6 2/100"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "6 2/100 = 6 ones 0 tenths 2 hundredths = 6.02: 4.8 + 0.75 + 47/100 = 6.02",
+      "answers": "q3432a2f492"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

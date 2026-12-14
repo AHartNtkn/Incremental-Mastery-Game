@@ -1,0 +1,39 @@
+{
+  "problem": "qd47533ca73",
+  "solution": "s2c68a6d5",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "5/12 + 7/12 = 12/12 (12 − 5 = 7): the fraction part of ? is 7/12"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": "12/12 = 1: 1 whole to add to the whole parts"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:s",
+        "s2"
+      ],
+      "produces": "0 + ? + 1 = 6: 6 − 1 = 5, the whole part of ? is 5"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s3"
+      ],
+      "produces": "? = 5 + 7/12 = 5 7/12"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

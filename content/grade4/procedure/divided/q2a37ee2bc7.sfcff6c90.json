@@ -1,0 +1,70 @@
+{
+  "problem": "q2a37ee2bc7",
+  "solution": "sfcff6c90",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "9 × 220 = 1,980",
+      "answers": "q132e5421a0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "9 × 230 = 2,070",
+      "answers": "q132e5421a0"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:a",
+        "s1",
+        "s2"
+      ],
+      "produces": "1,980 ≤ 2,067 < 2,070: 1,980 = 220 nines is the greatest multiple of 9 and 10 within 2,067"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:a",
+        "s3"
+      ],
+      "produces": "2,067 − 1,980 = 87",
+      "answers": "q09b83c9aab"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:b",
+        "s4"
+      ],
+      "produces": "9 × 9 = 81 ≤ 87 < 90 = 9 × 10: 9 more nines"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "87 − 81 = 6 < 9: remainder 6",
+      "answers": "qd78f219998"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s3",
+        "s5",
+        "s6"
+      ],
+      "produces": "220 + 9 = 229 nines: quotient 229 (2,067 ÷ 9 = 229 R6)"
+    }
+  ],
+  "answer": [
+    "s7",
+    "s6"
+  ]
+}
