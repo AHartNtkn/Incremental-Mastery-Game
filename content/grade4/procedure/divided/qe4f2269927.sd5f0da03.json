@@ -1,0 +1,45 @@
+{
+  "problem": "qe4f2269927",
+  "solution": "sd5f0da03",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:whole",
+        "given:known",
+        "given:n"
+      ],
+      "produces": "97° + 128° + 63° + (4 equal parts) = 360°"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:known"
+      ],
+      "produces": "97 + 128 + 63 = 288: the known parts make 288°",
+      "answers": "q3ded58876c"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "given:whole"
+      ],
+      "produces": "360 − 288 = 72: the 4 equal parts make 72°",
+      "answers": "qaab8fe5d2b"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:n"
+      ],
+      "produces": "72 ÷ 4 = 18: each unknown part is 18°",
+      "answers": "q00e511d685"
+    }
+  ],
+  "answer": [
+    "s4"
+  ]
+}

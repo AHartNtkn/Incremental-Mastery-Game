@@ -1,0 +1,63 @@
+{
+  "problem": "qb97cd6bf88",
+  "solution": "s017c5a54",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:shape"
+      ],
+      "produces": "a regular hexagon has 6 equal sides"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:side"
+      ],
+      "produces": "P = 6 × 13 ft 9 in"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "6 × 13 ft 9 in = (6 × 13 ft) + (6 × 9 in)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "6 × 13 = 78: 6 × 13 ft = 78 ft",
+      "answers": "q655f5ecae4"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "6 × 9 in = 54 in"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "54 in = 4 ft 6 in (4 × 12 in = 48 in, 54 in − 48 in = 6 in)",
+      "answers": "qe2b3cd02ae"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s4",
+        "s6"
+      ],
+      "produces": "78 ft + 4 ft = 82 ft: P = 82 ft 6 in",
+      "answers": "qeebd137ecc"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

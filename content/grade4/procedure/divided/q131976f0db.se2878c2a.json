@@ -1,0 +1,66 @@
+{
+  "problem": "q131976f0db",
+  "solution": "se2878c2a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1/2 = 5/10 and 7/10 > 5/10: 7/10 > 1/2",
+      "answers": "q6451da8404"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "7/10 = 14/20 and 3/4 = 15/20; 14/20 < 15/20: 7/10 < 3/4",
+      "answers": "q078d41e3f3"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:x",
+        "s1",
+        "s2"
+      ],
+      "produces": "1/2 < 7/10 < 3/4: 6 7/10 rounds to 6 1/2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "5/6 = 10/12 and 3/4 = 9/12; 10/12 > 9/12: 5/6 > 3/4",
+      "answers": "q078d41e3f3"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:y",
+        "s4"
+      ],
+      "produces": "5/6 > 3/4: 3 5/6 rounds to 3 + 1 = 4"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": "6 + 4 = 10"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "10 + 1/2 = 10 1/2"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

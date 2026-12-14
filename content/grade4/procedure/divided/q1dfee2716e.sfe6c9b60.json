@@ -1,0 +1,113 @@
+{
+  "problem": "q1dfee2716e",
+  "solution": "sfe6c9b60",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:areas"
+      ],
+      "produces": "7,000 + 350 = 7,350"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:areas"
+      ],
+      "produces": "7,350 + 140 = 7,490",
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:areas"
+      ],
+      "produces": "7,490 + 42 = 7,532",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
+        "given:left"
+      ],
+      "produces": "7,532 + 5 = 7,537: the whole area is 7,537"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:side",
+        "given:areas"
+      ],
+      "produces": "7,000 ÷ 7 = 1,000 (7 thousands ÷ 7 = 1 thousand)"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:side",
+        "given:areas"
+      ],
+      "produces": "350 ÷ 7 = 50 (35 tens ÷ 7 = 5 tens)"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:side",
+        "given:areas"
+      ],
+      "produces": "140 ÷ 7 = 20 (14 tens ÷ 7 = 2 tens)"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:side",
+        "given:areas"
+      ],
+      "produces": "42 ÷ 7 = 6"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "given:left",
+        "given:side"
+      ],
+      "produces": "5 < 7: the 5 left over is the remainder"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "produces": "whole other side = (7,000 ÷ 7) + (350 ÷ 7) + (140 ÷ 7) + (42 ÷ 7) = 1,000 + 50 + 20 + 6"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s10"
+      ],
+      "produces": "1,000 + 50 + 20 + 6 = 1,076"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "s4",
+        "s11",
+        "s9"
+      ],
+      "produces": "7,537 ÷ 7 = 1,076 R 5"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s11",
+    "s12"
+  ]
+}

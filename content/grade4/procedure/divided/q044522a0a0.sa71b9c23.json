@@ -1,0 +1,65 @@
+{
+  "problem": "q044522a0a0",
+  "solution": "sa71b9c23",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a"
+      ],
+      "produces": "405,000 = 405 thousands"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": "498,000 = 498 thousands"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "405 + 498, ones: 5 ones + 8 ones = 13 ones = 1 ten 3 ones"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "produces": "tens: 0 tens + 9 tens + 1 ten = 10 tens = 1 hundred 0 tens"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": "hundreds: 4 hundreds + 4 hundreds + 1 hundred = 9 hundreds"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "9 hundreds 0 tens 3 ones = 903: 405 thousands + 498 thousands = 903 thousands"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "903 thousands = 903,000"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
+}

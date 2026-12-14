@@ -1,0 +1,80 @@
+{
+  "problem": "q8a9c120fe3",
+  "solution": "s8d0b080d",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1/2 = (1 × 6)/(2 × 6) = 6/12",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "14 5/12 − 14 = 5/12: 14 5/12 is 5/12 from 14"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:x"
+      ],
+      "produces": "6/12 − 5/12 = 1/12: 14 5/12 is 1/12 from 14 1/2"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2",
+        "s3"
+      ],
+      "produces": "1/12 < 5/12: 14 5/12 ≈ 14 1/2"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "1/2 = (1 × 5)/(2 × 5) = 5/10",
+      "answers": "q0f84847311"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:y"
+      ],
+      "produces": "7/10 − 5/10 = 2/10: 8 7/10 is 2/10 from 8 1/2"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "10/10 − 7/10 = 3/10: 8 7/10 is 3/10 from 9"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s6",
+        "s7"
+      ],
+      "produces": "2/10 < 3/10: 8 7/10 ≈ 8 1/2"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s4",
+        "s8"
+      ],
+      "produces": "14 1/2 + 8 1/2 = 22 + 2/2 = 22 + 1 = 23: 14 5/12 + 8 7/10 ≈ 23",
+      "answers": "qf92d750db0"
+    }
+  ],
+  "answer": [
+    "s9"
+  ]
+}

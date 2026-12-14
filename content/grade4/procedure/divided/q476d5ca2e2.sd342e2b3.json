@@ -1,0 +1,65 @@
+{
+  "problem": "q476d5ca2e2",
+  "solution": "sd342e2b3",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:t",
+        "given:u"
+      ],
+      "produces": "least whole number that rounds to 5,000 at the nearest hundred: 4,950",
+      "answers": "qe4e88aa878"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:digits"
+      ],
+      "produces": "thousands digit 4 (the least numbers that round to 5,000 are from 4,950 to 4,999; 4 is a given digit)"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "given:digits",
+        "s2"
+      ],
+      "produces": "hundreds digit 9 (49 hundreds; 9 is a given digit)"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s1",
+        "given:digits",
+        "s2",
+        "s3"
+      ],
+      "produces": "tens digit 5 or more from the unused 6, 0, 5, 2: the least is 5"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:digits",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "produces": "ones digit: the least of the unused 6, 0, 2 is 0"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "produces": "4 thousands 9 hundreds 5 tens 0 ones = 4,950"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
+}

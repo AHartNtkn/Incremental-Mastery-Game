@@ -1,0 +1,124 @@
+{
+  "problem": "qa483842869",
+  "solution": "s536e8854",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:l"
+      ],
+      "produces": "4 ft 2 in = (4 × 12 in) + 2 in = 48 in + 2 in = 50 in",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:w"
+      ],
+      "produces": "3 ft = 3 × 12 in = 36 in",
+      "answers": "q64f7b91f40"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:cuts"
+      ],
+      "produces": "1 ft 3 in = 12 in + 3 in = 15 in: the first rectangle is 15 in by 2 in",
+      "answers": "q15361b5cd0"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:width",
+        "s1",
+        "s2"
+      ],
+      "produces": "border = 2 long pieces of 2 1/2 in by (2 1/2 in + 50 in + 2 1/2 in) + 2 short pieces of 2 1/2 in by 36 in"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "2 1/2 in + 50 in + 2 1/2 in = 54 in + 1 in = 55 in",
+      "answers": "q0daeb10a99"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s4",
+        "s5"
+      ],
+      "produces": "one long piece: 2 1/2 × 55 = (2 × 55) + (1/2 × 55) = 110 + 55/2 = 110 + 27 1/2 = 137 1/2 in²",
+      "answers": "q0f9e18a606"
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": "two long pieces: 137 1/2 + 137 1/2 = 274 + 1 = 275 in²",
+      "answers": "qf92d750db0"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "one short piece: 2 1/2 × 36 = (2 × 36) + (1/2 × 36) = 72 + 18 = 90 in²",
+      "answers": "q471afb7704"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8"
+      ],
+      "produces": "two short pieces: 90 + 90 = 9 tens + 9 tens = 18 tens = 180 in²"
+    },
+    {
+      "id": "s10",
+      "works_on": [
+        "s7",
+        "s9"
+      ],
+      "produces": "whole border: 275 + 180 = 455 in²",
+      "answers": "q138dfb551a"
+    },
+    {
+      "id": "s11",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "first rectangle: 15 × 2 = 30 in²",
+      "answers": "q655f5ecae4"
+    },
+    {
+      "id": "s12",
+      "works_on": [
+        "given:cuts"
+      ],
+      "produces": "second rectangle: 2 1/2 × 8 = (2 × 8) + (1/2 × 8) = 16 + 4 = 20 in²",
+      "answers": "q471afb7704"
+    },
+    {
+      "id": "s13",
+      "works_on": [
+        "s11",
+        "s12"
+      ],
+      "produces": "both rectangles: 30 + 20 = 50 in²"
+    },
+    {
+      "id": "s14",
+      "works_on": [
+        "s10",
+        "s13"
+      ],
+      "produces": "border left uncovered: 455 − 50 = 405 in²",
+      "answers": "qd78f219998"
+    }
+  ],
+  "answer": [
+    "s14"
+  ]
+}
