@@ -1,117 +1,83 @@
 import { describe, expect, it } from "vitest";
 import { records } from "../framework";
 import { LIBRARY } from "../index";
-import { capOf, factorPairs, isBase, isBaseDivision, pullDrops, stateDrops, takeBackDrops, PARTNER, STATE, type PairsState } from "./factor_pairs";
+import { basePartner, colsOf, factorPairs, isBase, land, rowsOf, RULE, type PairsState } from "./factor_pairs";
 
-// The skill's definition lists no own steps and the judge has no rules for them, so the verdict of `fp.partner`
-// is the checker's own relation: the side given times the side made is the number.
-const verdict = (inputs: number[], result: number) => (inputs[1] * result === inputs[0] ? "right" : "wrong");
-
+// The subject's step library has no rule for this skill's own step yet (its definition lists no own steps, and
+// `component_brief.py judge fp.pair ...` answers None), so the test judges records by the rule as the component
+// states it: fp.pair on [n, K] is right when K × q = n, out when K is not a whole number from 1.
+const judge = (rule: string, inputs: number[], result: number): "right" | "wrong" | "out" => {
+  if (rule !== RULE) throw new Error(`no rule ${rule}`);
+  const [n, k] = inputs;
+  if (!Number.isInteger(k) || k < 1) return "out";
+  return k * result === n ? "right" : "wrong";
+};
 type Own = Extract<PairsState["steps"][number], { kind: "own" }>;
 const last = (s: PairsState) => s.steps[s.steps.length - 1] as Own;
-const land = (s: PairsState): PairsState => ({ ...s, g: undefined });
-
-/** The drop of a handle that leaves side `v` there. */
-const pull = (s: PairsState, axis: "a" | "b", v: number): PairsState => {
-  const c = pullDrops(s, axis).filter((x) => (axis === "a" ? x.a : x.b) === v);
-  expect(c.length, `a drop of ${axis} to ${v}`).toBe(1);
-  return land(c[0]);
-};
+const verdict = (s: PairsState) => judge(last(s).rule, last(s).inputs as number[], last(s).result as number);
 
 describe("factor_pairs component", () => {
-  it("is in the library and starts from the number alone, nothing worked out", () => {
+  it("is in the library and starts from the givens alone", () => {
     expect(LIBRARY.grade4["factor_pairs"]).toBe(factorPairs);
-    const s = factorPairs.start({ n: 36 });
-    expect(s).toMatchObject({ n: 36, kept: [], steps: [] });
-    expect(s.a).toBeUndefined();
-    expect(s.b).toBeUndefined();
+    const s = factorPairs.start({ n: 24 });
+    expect(s).toMatchObject({ n: 24, rects: [], steps: [], drag: { x: 0, y: 0 } });
     expect(factorPairs.result(s)).toBeUndefined();
   });
 
-  it("fp.partner, base values: the player chooses a side, the component works out the other, in one drag", () => {
-    const s = pull(factorPairs.start({ n: 36 }), "a", 4);
-    expect(s.steps).toHaveLength(1);
-    expect(last(s)).toMatchObject({ kind: "own", rule: PARTNER, inputs: [36, 4], result: 9 });
-    expect(s).toMatchObject({ a: 4, b: 9 });
-    expect(isBase(PARTNER, [36, 4], 9)).toBe(true);
-    expect(verdict([36, 4], 9)).toBe("right");
-    // the same from the other side
-    const t = pull(factorPairs.start({ n: 36 }), "b", 6);
-    expect(last(t)).toMatchObject({ inputs: [36, 6], result: 6 });
-    expect(t).toMatchObject({ a: 6, b: 6 });
-    // with a base side in place the handle offers the one result the rule gives, no other
-    const again = pullDrops(s, "b");
-    expect(again).toHaveLength(1);
-    expect(again[0].b).toBe(9);
+  it("fp.pair, not base: the player supplies both sides; right and wrong are recorded alike", () => {
+    let s = factorPairs.start({ n: 96 });
+    s = land(s, 2, 48);
+    expect(last(s)).toMatchObject({ rule: "fp.pair", inputs: [96, 2], result: 48 });
+    expect(isBase(RULE, [96, 2], 48)).toBe(false);
+    expect(verdict(s)).toBe("right");
+    s = land(s, 3, 30); // a wrong partner: the frame holds 90, six tiles are left over
+    expect(last(s)).toMatchObject({ inputs: [96, 3], result: 30 });
+    expect(verdict(s)).toBe("wrong");
+    s = land(s, 5, 20); // 5 is no factor of 96: every frame 5 rows high is wrong
+    expect(verdict(s)).toBe("wrong");
+    expect(factorPairs.result(s)).toEqual([[2, 48], [3, 30], [5, 20]]);
   });
 
-  it("fp.partner, values that are not base: the first drag is a part, the player supplies the other side", () => {
-    // 36 = 3 x 12: the quotient is over 9
-    expect(isBaseDivision(36, 3)).toBe(false);
-    let s = pull(factorPairs.start({ n: 36 }), "a", 3);
-    expect(s.steps).toEqual([{ kind: "part", rule: PARTNER }]);
-    expect(s.a).toBe(3);
-    expect(s.b).toBeUndefined();
-    // every whole number up to the ruler's end is a drop, the right one and the wrong ones alike
-    expect(pullDrops(s, "b").map((c) => c.b)).toEqual(Array.from({ length: capOf(36) }, (_, i) => i + 1));
-    const right = pull(s, "b", 12);
-    expect(last(right)).toMatchObject({ kind: "own", rule: PARTNER, inputs: [36, 3], result: 12 });
-    expect(verdict(last(right).inputs as number[], 12)).toBe("right");
-    expect(isBase(PARTNER, [36, 3], 12)).toBe(false);
-    const wrong = pull(s, "b", 11);
-    expect(last(wrong)).toMatchObject({ inputs: [36, 3], result: 11 });
-    expect(verdict([36, 3], 11)).toBe("wrong");
-    expect(wrong.b).toBe(11); // carried out as given: 33 squares in the rectangle, 3 left over
-    // a side that does not divide: still only a part, and any other side can be made
-    s = pull(factorPairs.start({ n: 36 }), "a", 5);
-    expect(s.steps).toEqual([{ kind: "part", rule: PARTNER }]);
-    expect(verdict([36, 5], 8)).toBe("wrong");
-    expect(last(pull(s, "b", 8))).toMatchObject({ inputs: [36, 5], result: 8 });
-    // a number whose sides are all over 9, and a prime
-    s = pull(factorPairs.start({ n: 97 }), "a", 1); // 97 = 1 x 97: the quotient is over 9
-    expect(s.steps).toEqual([{ kind: "part", rule: PARTNER }]);
-    expect(last(pull(s, "b", 97))).toMatchObject({ inputs: [97, 1], result: 97 });
-    // where n is small, the same step is base: 7 = 1 x 7
-    expect(last(pull(factorPairs.start({ n: 7 }), "a", 1))).toMatchObject({ kind: "own", inputs: [7, 1], result: 7 });
+  it("fp.pair, base: the player chooses K and the component gives the partner", () => {
+    const s0 = factorPairs.start({ n: 24 });
+    expect(basePartner(24, 3)).toBe(8);
+    expect(isBase(RULE, [24, 3], 8)).toBe(true);
+    for (const q of [1, 5, 8, 20]) {
+      const s = land(s0, 3, q);
+      expect(last(s)).toMatchObject({ inputs: [24, 3], result: 8 });
+      expect(s.rects[0]).toMatchObject({ k: 3, q: 8 });
+    }
+    // values of the other kind on the same n: 2 × 12 (partner past 9), 5 (no partner), 1 × 24
+    expect(basePartner(24, 2)).toBeUndefined();
+    expect(basePartner(24, 5)).toBeUndefined();
+    expect(basePartner(24, 1)).toBeUndefined();
+    expect(land(s0, 2, 11).rects[0]).toMatchObject({ k: 2, q: 11 });
+    expect(verdict(land(s0, 2, 11))).toBe("wrong");
+    expect(verdict(land(s0, 2, 12))).toBe("right");
+    expect(basePartner(7, 1)).toBe(7);
+    expect(basePartner(81, 9)).toBe(9);
+    expect(basePartner(90, 9)).toBeUndefined(); // 90 ÷ 9 = 10, past the facts
   });
 
-  it("fp.state: a finished rectangle is taken to the tray, and a pair back out; every pull drop is recorded", () => {
-    let s = pull(pull(factorPairs.start({ n: 36 }), "a", 4), "b", 9);
-    expect(stateDrops(factorPairs.start({ n: 36 }))).toEqual([]); // nothing to take yet
-    const d = stateDrops(s);
-    expect(d).toHaveLength(1);
-    s = land(d[0]);
-    expect(s.kept).toEqual([[4, 9]]);
-    expect(s.a).toBeUndefined();
-    expect(last(s)).toMatchObject({ rule: STATE, inputs: [4, 9], result: [4, 9] });
-    expect(isBase(STATE, [4, 9], 0)).toBe(true);
-    s = pull(pull(s, "a", 3), "b", 12);
-    s = land(stateDrops(s)[0]);
-    expect(factorPairs.result(s)).toEqual([[4, 9], [3, 12]]);
-    // a wrong pair is stated as it is
-    s = pull(pull(s, "a", 5), "b", 8);
-    s = land(stateDrops(s)[0]);
-    expect(s.kept.at(-1)).toEqual([5, 8]);
-    // and taken back
-    const back = land(takeBackDrops(s, 2)[0]);
-    expect(back.kept).toEqual([[4, 9], [3, 12]]);
-    expect(back).toMatchObject({ a: 5, b: 8 });
-    expect(records(s).map((r) => (r.record as Own).rule)).toEqual([PARTNER, PARTNER, STATE, PARTNER, PARTNER, STATE, PARTNER, PARTNER, STATE]);
+  it("finds all pairs of 24 in four drags, by the method", () => {
+    let s = factorPairs.start({ n: 24 });
+    for (const [k, q] of [[1, 24], [2, 12], [3, 8], [4, 6]]) s = land(s, k, q);
+    expect(factorPairs.result(s)).toEqual([[1, 24], [2, 12], [3, 8], [4, 6]]);
+    expect(records(s).map((r) => (r.record as Own).inputs)).toEqual([[24, 1], [24, 2], [24, 3], [24, 4]]);
+    expect(s.steps.filter((r) => r.kind === "own").every((r) => isBase(RULE, (r as Own).inputs as number[], (r as Own).result as number) || judge(RULE, (r as Own).inputs as number[], (r as Own).result as number) === "right")).toBe(true);
   });
 
-  it("works on any number; its moves are its drags' targets and name the piece dragged", () => {
-    for (const n of [1, 2, 7, 36, 97, 100, 240]) {
+  it("its moves are the frame let go at every cell of the grid, each one drop with one record", () => {
+    for (const n of [1, 7, 24, 36, 96, 100]) {
       const s = factorPairs.start({ n });
       const ms = factorPairs.moves(s);
-      expect(ms.length).toBe(2 * capOf(n));
-      for (const m of ms) {
-        expect(m.steps).toHaveLength(1);
-        expect(["h-a", "h-b"]).toContain(factorPairs.dragged(m));
-      }
+      const R = rowsOf(n), C = colsOf(n);
+      expect(R === n || R * R > n).toBe(true); // every K, or past the last worth trying: its height says nothing
+      const baseRows = Array.from({ length: R }, (_, i) => i + 1).filter((k) => basePartner(n, k) !== undefined).length;
+      expect(ms.length).toBe(baseRows + (R - baseRows) * C);
+      expect(ms.every((m) => m.steps.length === 1 && m.rects.length === 1 && m.drag.x === 0 && m.drag.y === 0)).toBe(true);
+      expect(ms.every((m) => factorPairs.dragged(m) === "knob")).toBe(true);
+      expect(new Set(ms.map((m) => JSON.stringify(m.rects[0]))).size).toBe(ms.length);
     }
-    const s = pull(pull(factorPairs.start({ n: 12 }), "a", 3), "b", 4);
-    const ms = factorPairs.moves(s);
-    expect(ms.filter((m) => factorPairs.dragged(m) === "piece")).toHaveLength(1);
-    expect(ms.every((m) => m.steps.length === s.steps.length + 1)).toBe(true);
   });
 });
