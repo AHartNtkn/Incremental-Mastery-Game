@@ -494,6 +494,23 @@ def build(collected, divided, labels, answers, base, collapse=True):
              f"{len(decided)} methods made of other skills whose next skill differs between problems, skills of their own",
              f"{len(requests)} forms whose collected problems don't show whether they need a skill every other form uses: "
              "a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"]
+    # a form of B whose hard problem, asked for B, only another method of the same question solved: B's method
+    # doesn't reach it, and the form's problems belong to that method (P step 4, "When the hard problem takes
+    # another method")
+    mo = labels.get("method_of") or {}
+    took = {}
+    for k in labels.get("hard_problems") or []:
+        took.setdefault(forms.get(k.split(".")[0]), set()).add(labels["solutions"][k])
+    moved = {}
+    for r in requests:
+        b, f = r["skill"], r["form"]
+        others = sorted(m for m in took.get(f, ()) if m != b and mo.get(b) is not None and mo.get(m) == mo.get(b))
+        if others and b not in took.get(f, ()):
+            moved.update({k: others[0] for k, sk in labels["solutions"].items()
+                          if sk == b and forms.get(k.split(".")[0]) == f})
+    if moved:
+        return build(collected, divided, {**labels, "solutions": {**labels["solutions"], **moved}}, answers, base,
+                     collapse)
     return {"schema": SCHEMA, "build": "procedure/dag.py (P steps 3-4)", "base": base, "nodes": out_nodes,
             "notes": notes}, problems, sorted(requests, key=lambda r: (r["skill"], r["form"], r["uses"]))
 

@@ -306,18 +306,6 @@
    "problems": 12
   },
   {
-   "id": "greatest_least",
-   "prereqs": [],
-   "takes": "several numbers, and whether the greatest or least is wanted",
-   "produces": "that number",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own"
-   ],
-   "problems": 6
-  },
-  {
    "id": "data_total",
    "prereqs": [],
    "takes": "a set of measurements",
@@ -580,6 +568,18 @@
     "own"
    ],
    "problems": 1
+  },
+  {
+   "id": "greatest_least",
+   "prereqs": [],
+   "takes": "several numbers, and whether the greatest or least is wanted",
+   "produces": "that number",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": [
+    "own"
+   ],
+   "problems": 6
   },
   {
    "id": "groups_total",
@@ -1392,23 +1392,6 @@
     "own"
    ],
    "problems": 5
-  },
-  {
-   "id": "data_range_by_greatest_least",
-   "prereqs": [
-    "greatest_least"
-   ],
-   "takes": "a set of measurements",
-   "produces": "the largest minus the smallest, by a method that also finds that number",
-   "own_steps": [],
-   "extras": [
-    "mixed_sub_count_up"
-   ],
-   "method_steps": [
-    "greatest_least",
-    "mixed_sub"
-   ],
-   "problems": 3
   },
   {
    "id": "difference_add_up",
@@ -3992,7 +3975,8 @@
    "own_steps": [],
    "extras": [
     "equiv_reduce",
-    "equiv_with_denominator"
+    "equiv_with_denominator",
+    "greatest_least"
    ],
    "method_steps": [
     "own",
@@ -4000,7 +3984,7 @@
     "own",
     "mixed_sub"
    ],
-   "problems": 6
+   "problems": 7
   },
   {
    "id": "frac_compare_common_numerator_by_mixed_sub",
@@ -5348,9 +5332,9 @@
  ],
  "notes": [
   "123 one-problem skills not taught in their own right, left out",
-  "57 methods made of other skills always in the same order, practice of them",
+  "58 methods made of other skills always in the same order, practice of them",
   "22 methods made of other skills whose next skill differs between problems, skills of their own",
-  "1 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
+  "0 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
  ],
  "subject": "grade4"
 }

@@ -120,6 +120,19 @@ class Variations(unittest.TestCase):
         self.s.labels["hard_problems"] = ["p1.a"]
         self.assertEqual(self.s.build()[2], [])
 
+    def test_a_form_whose_hard_problem_only_another_method_solves_goes_to_that_method(self):
+        self.s.labels["forms"] = {"p1": "F", "p2": "G", "h1": "F", "h2": "F"}
+        self.s.labels["method_of"] = {"add": "total", "sum3": "total"}
+        for h in ("h1", "h2"):
+            self.s.problem(h, "sum3", [("base", ["given:x"]), ("sum3", ["s0"])], ours=True)
+        self.s.labels["hard_problems"] = ["h1.a"]
+        for q in lookup.questions(self.s.collected, self.s.divided, self.s.labels):
+            self.s.answers.setdefault(q, True)
+        dag_, problems, requests = self.s.build()
+        self.assertEqual(requests, [])
+        self.assertEqual(problems["add"], ["p2"])
+        self.assertIn("p1", problems["sum3"])
+
     def test_variations_no_hard_problem_covers_together_refuse(self):
         self.s.labels["exclusive_cases"] = {"add": [["carry", "borrow"]]}
         with self.assertRaises(dag.DagError):
