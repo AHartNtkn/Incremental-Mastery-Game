@@ -5,8 +5,10 @@
 Reads, all on the skill side (procedure/solutions.py says how each is written):
   procedure/domain/collect/collected.json, procedure/divided/, procedure/labels.json,
   procedure/lookup/answers.json, procedure/domain/collect/base.json
-Writes content/<subject>/dag.json (schema mastery-dag/3) and procedure/skill_problems.json (each skill's
-collected problems, which stay on the skill side). Every refusal is reported together, and nothing is written
+Writes content/<subject>/dag.json (schema mastery-dag/3), procedure/skill_problems.json (each skill's
+collected problems, which stay on the skill side) and procedure/hard_problem_requests.json (each form of a skill
+whose collected problems don't show whether it needs a skill every other form uses, for step 1 to write a hard
+problem of; the graph isn't finished while any is open). Every refusal is reported together, and nothing is written
 on a refusal.
 
 Job 3 labels each solution with the skill its method is, and each step with the skill it uses or the base
@@ -210,7 +212,7 @@ def build(collected, divided, labels, answers, base):
         return set().union(*[expand(u) for u in split[k][1]]) if split[k][1] else set()
 
     forms = labels.get("forms") or {}
-    prereqs, extras, own_rules = {}, {}, {}
+    prereqs, extras, own_rules, requests = {}, {}, {}, []
     for g, ks in nodes.items():
         # a problem needs what every one of its solutions of this method uses, since any of them will do; the
         # method requires what every one of its problems needs (P step 4); what only some need is their extra.
@@ -226,6 +228,12 @@ def build(collected, divided, labels, answers, base):
         for p, v in by_problem.items():
             byform.setdefault(forms.get(p, p), set()).update(set.intersection(*v))
         per = list(byform.values())
+        # a skill every other form uses but one form's collected problems don't: they don't show whether that
+        # form's hard problem needs it, so a hard problem of that form is asked of step 1 (P step 4)
+        for f, u in byform.items():
+            others = [v for o, v in byform.items() if o != f]
+            for a in (set.intersection(*others) - u if others else set()):
+                requests.append({"skill": g, "form": f, "uses": a})
         prereqs[g] = set.intersection(*per) if per else set()
         extras[g] = set().union(*per) - prereqs[g] if per else set()
         own_rules[g] = sorted({lab for k in ks for lab in split[k][0].values()} - {g})
@@ -322,9 +330,11 @@ def build(collected, divided, labels, answers, base):
     problems = {g: sorted({k.split(".")[0] for k in nodes[g]}) for g in nodes}
     notes = [f"{len(quirks)} one-problem skills not taught in their own right, left out",
              f"{len(combos)} methods made of other skills always in the same order, practice of them",
-             f"{len(decided)} methods made of other skills whose next skill differs between problems, skills of their own"]
+             f"{len(decided)} methods made of other skills whose next skill differs between problems, skills of their own",
+             f"{len(requests)} forms whose collected problems don't show whether they need a skill every other form uses: "
+             "a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"]
     return {"schema": SCHEMA, "build": "procedure/dag.py (P steps 3-4)", "base": base, "nodes": out_nodes,
-            "notes": notes}, problems
+            "notes": notes}, problems, sorted(requests, key=lambda r: (r["skill"], r["form"], r["uses"]))
 
 
 def main(argv):
@@ -340,13 +350,14 @@ def main(argv):
         answers = lookup.answers(proc, lookup.questions(collected, divided, labels))
         base_path = proc / "domain/collect/base.json"
         base = json.loads(base_path.read_text()) if base_path.exists() else []
-        dag, problems = build(collected, divided, labels, answers, base)
+        dag, problems, requests = build(collected, divided, labels, answers, base)
     except (DagError, solutions.FormatError) as e:
         print(f"refused:\n{e}", file=sys.stderr)
         sys.exit(1)
     dag["subject"] = subject.name
     (subject / "dag.json").write_text(json.dumps(dag, indent=1, ensure_ascii=False) + "\n")
     (proc / "skill_problems.json").write_text(json.dumps(problems, indent=1, sort_keys=True) + "\n")
+    (proc / "hard_problem_requests.json").write_text(json.dumps(requests, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(dag['nodes'])} skills, {sum(len(n['prereqs']) for n in dag['nodes'])} edges; " + "; ".join(dag["notes"]))
 
 

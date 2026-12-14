@@ -114,6 +114,8 @@ class Variations(unittest.TestCase):
         n = self.s.nodes()
         self.assertEqual(n["add"]["prereqs"], [])
         self.assertEqual(n["add"]["extras"], ["carry"])
+        # nothing shows whether form F's hard problem carries: step 1 is asked for one
+        self.assertEqual(self.s.build()[2], [{"skill": "add", "form": "F", "uses": "carry"}])
 
     def test_variations_no_hard_problem_covers_together_refuse(self):
         self.s.labels["exclusive_cases"] = {"add": [["carry", "borrow"]]}
