@@ -35,6 +35,8 @@
 
 **Working in the repository.** Claude owns the repository's contents and commits straight to main, with no pull requests. Other threads work in it at the same time, so pull before starting and before each commit, and don't move files someone else is editing. Before pushing, run the tests for the code you changed.
 
+**Code is ours to change, not to report.** Code and its configuration are ours. We change them without asking, and we don't bring them up, as a question or as news, unless the project lead asks about something they touch.
+
 **Putting a constraint to the project lead.** A constraint on the game is put to the project lead together with what it would concretely do to the game, and with the realistic alternatives and what each of those would do. This is on trial: it's dropped if the next ten constraints put this way bring out nothing the project lead would have answered differently.
 
 **Briefing another thread.** A thread is briefed from the repository, naming the accepted paragraphs that govern its task. When it reports, its result is checked against them before it counts as done.
