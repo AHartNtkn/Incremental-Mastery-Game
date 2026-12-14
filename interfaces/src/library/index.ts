@@ -2,6 +2,7 @@
 // is kept apart from the skill graph"; note 169). A maker adds its component's module here; the orchestrator
 // keeps the library in order. A subject is finished when every skill of its graph has an entry.
 import type { AnyDef } from "./framework";
+import { factors } from "./grade4/factors";
 import { factorPairs } from "./grade4/factor_pairs";
 import { productAB1 } from "./grade4/multiply";
 
@@ -9,5 +10,6 @@ export const LIBRARY: Record<string, Record<string, AnyDef>> = {
   grade4: {
     "multiply": productAB1,
     "factor_pairs": factorPairs,
+    "factors": factors,
   },
 };
