@@ -361,12 +361,14 @@
    "contains": [
     "convert_compound",
     "mixed_add",
+    "rect_area_lw",
     "whole_times_mixed"
    ],
    "extras": [
     "convert",
     "difference_add_up",
     "divide_bracket",
+    "equiv_reduce",
     "mixed_notation",
     "to_mixed",
     "unit_times_digit",
@@ -375,13 +377,16 @@
    "own_steps": [],
    "produces": "the area of the border left showing",
    "sampled": [
+    "22c94bb87bc7b5c022baa7ac74861fc67f5cb7ceef742a189e9650b3b7a773f5",
+    "39955d232e6049dd13984ba8f651941fcdc2f78ba5d31290af38f9ef90cdc4b7",
     "7e8a487285c6dc8469a433b715491ab7051037d9c08ab4ef661f294c2507d54d",
     "a0809432cbc67f50f2f06552f8bc80300db691741c9a33a9a18039c9dc523ed6",
+    "daea349f9b001173205b9dfe6c35742e46f6117272bd9fe6c709550aa5713342",
     "fcc422f095d8e59f00ccf1c1804bca720162ce3ca7806ac0e1c947706311f52d"
    ],
    "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border"
   },
-  "border_area_by_base:add_sub_within_1000": {
+  "border_area_by_base:add_sub_within_1000_product": {
    "contains": [
     "product"
    ],
@@ -391,14 +396,14 @@
     "times_ten"
    ],
    "own_steps": [],
-   "produces": "the area of the border left showing, by a method that also finds a + b (or a − b)",
+   "produces": "the area of the border left showing, by a method that also finds a + b (or a − b); and a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "sampled": [
     "1ea903b21bb04b0e6da57921f5acbab8a973f88ecf4f1727e173fed258541611",
     "6a886232c8487191e54d16b9f3f6656127f201aefb87f2a06bf509d64ae0c4df"
    ],
    "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border"
   },
-  "border_area_by_difference": {
+  "border_area_by_difference_product": {
    "contains": [
     "difference_add_up",
     "product"
@@ -411,7 +416,7 @@
     "unit_times_digit"
    ],
    "own_steps": [],
-   "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+   "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small; and a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "sampled": [
     "6a886232c8487191e54d16b9f3f6656127f201aefb87f2a06bf509d64ae0c4df",
     "c74b7d96a2ddceaeb251d230cac3e367ee5c35e159c35da9ef564504b6dc0827"
@@ -1302,6 +1307,7 @@
    "produces": "the largest minus the smallest",
    "sampled": [
     "248c5b6d7b9db7aa81e4691091a4906fd0a837405833f8c6bce56f67f92fe05e",
+    "2dbc07aca208042447892a34a3313b58734788a9d56df36047c3ccabc8bb0069",
     "fc21656000a0cc161f6def558342c9e0f34faeecc0db24c9af2bd6c50840fd63"
    ],
    "takes": "a set of measurements"
@@ -1912,6 +1918,25 @@
    ],
    "takes": "a whole number a and a one-digit divisor b, the quotient at least 10"
   },
+  "divide_bracket_by_div_fact_remainder": {
+   "contains": [
+    "div_fact_remainder"
+   ],
+   "extras": [
+    "counts_units_in",
+    "difference_add_up",
+    "expanded",
+    "times_ten",
+    "unit_times_digit"
+   ],
+   "own_steps": [],
+   "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
+   "sampled": [
+    "1eaaa7d5b68a735dc0da13da3165d116a727585c0b7f5f0289ac5a6c8af4fcac",
+    "96f5e5b51a7e092889a0900208b6bc7fca0544899d1d307ccde3f2aa05df0b02"
+   ],
+   "takes": "a whole number a and a one-digit divisor b, the quotient at least 10"
+  },
   "divide_by_parts": {
    "contains": [
     "counts_units_in",
@@ -1972,7 +1997,8 @@
     "9e5df22ca01a63dce4c1b7b6d4ec8aaee1b8207ae87ef88e4bed6def37cb8b0d",
     "a7de2c115c460232580b3d93c7edfa9c3e833930563a02582c68b864fb20650f",
     "c2222b135680de544fa0127d770ee27da62638b3cb6cce6b069f3519d1283741",
-    "ca43f075bc6b36418c72d39fc0377be24e76523a380737c96592fb7802903f41"
+    "ca43f075bc6b36418c72d39fc0377be24e76523a380737c96592fb7802903f41",
+    "dcfe3fe59bbf586c610c2bed808e48b7a2532a3f1f2f25c94370bfcbe7bf2503"
    ],
    "takes": "a whole number a and a one-digit divisor b"
   },
@@ -2327,6 +2353,7 @@
     "12a2828f3b05e93fc473102b2249ca53010a6d162f3760ccb7b8926c55972b81",
     "1a0616e9c11521cecf70ac5494a60588d7b08fea1724dbfcffe13bda5b7706db",
     "6a56a1a96c21fcc503efe26e171cf65d17fe5c7ae52898230b6afe0db16ecea7",
+    "7e7026966d115d06072108dc473ff0087248e8f9dc2691ce24b32d607817df35",
     "8ad868b4404dccfb4844cf332e74b7e6e25fc24ce7d519ca6f31108366ba46bf",
     "8ed6a1902801a3ce628f43e4ee0c0a246b2c7e37f4713495b938399354bf9aa9",
     "b3626bd4b84cc5de26e91777e7fa5c15eb5286ad05ac5f2eb5fa8e1a80661198",
@@ -2810,6 +2837,7 @@
     "c27c3896a7aef86f73f952324c984a2f8716dfb9b5d1b75f48d9bdd19c1536aa",
     "c6e7daf787dc25ec327ace172e66e774dbba529139d2d18afa3aeab4c113361e",
     "e2961c9a8c3bc16826e6411875b983a2084164e0efe9a3efa6e8ff424f4ef830",
+    "e8e089d87a78ff9b98f8678a3dd3f8596ec7d10689c0f3e7fda1086074ff565d",
     "e96f18a82609a2ff8720ba28297d480e0fe5054edb48d53da76641a78840fe31",
     "f577fe26faafa1b56480c0fdec200ad3e3104a4e98b516142a996f560a01ed4e",
     "fbf7cbf445c434fa70a6753a6051ce41ac91f47b43d1627b3b7b68a740f98db3",
@@ -3085,7 +3113,9 @@
    ],
    "extras": [
     "benchmark_nearest",
+    "difference_add_up",
     "frac_sub_like",
+    "mixed_notation",
     "to_mixed"
    ],
    "own_steps": [],
@@ -3097,6 +3127,7 @@
     "631b51b5b563c32d8a56f2423555cf4ee5a83f96637574ea1a9977fa5fa823ff",
     "74722a8949b274756fcb883339a264fe524169094403f569e57e0774ec26e421",
     "95b5614c7b0a2ced9df17bd80c0bf724e68073d65ac34d3d3e89edb874ca6933",
+    "97b0d4962e61723701d804ed4099cb10bfb6fecdfd0344da1ebc1b16ed6bbb3d",
     "d992f067a726bf2b5c1e251f7a77271d65a8de7dd882534ef91440911ff1c392",
     "eaad1663c0887167b0494c8df50eb5f3bf46d5eca996a779accd626485ae8274",
     "ec2bf363e730f955210e7c6f6adacf1ec4ae914cd242a70dcb679aa3625865a1"
@@ -3122,15 +3153,20 @@
   },
   "frac_estimate_sum": {
    "contains": [
+    "benchmark_nearest",
     "frac_compare_benchmark",
     "mixed_add"
    ],
    "extras": [
-    "benchmark_nearest",
+    "as_whole_times_unit",
+    "difference_add_up",
     "equiv_scale",
+    "frac_add_like",
+    "frac_decompose",
     "frac_sub_like",
     "frac_vs_benchmark",
     "mixed_sub",
+    "product",
     "sum",
     "to_mixed"
    ],
@@ -3145,7 +3181,9 @@
     "602c4b0c256e60ac789af41e1546e06fd4af3b9857b4ff1273f0a0e2b416fe6a",
     "6e680bd99d8ddebdb2c0ec88c02d967bbb202f06a848f89938e97d784a198185",
     "78fb946926cc3b1e9c33b43db6248d5928e77188c7c97400316669385230007b",
+    "87073bc3ff6006b59c6a2fb16805bebcef55d3e9e8eac9fbd5d9b9a0fbba4b8d",
     "930882754b8e88af879dbd7f43c81c80470290c287142a9b0ceec362ca7b400e",
+    "b8201e8430792adda03242a64fd579cc8901533f648d9551dfd9cc593c7f1467",
     "d42c00c330c8860ac2e24f2b21856219e72148ef44b2604c8be66352b997a044",
     "feb50b1997a1ae5d4ac70b73a5f3a0474c40b7649fbe7bd994867d669ab54827"
    ],
@@ -4674,7 +4712,8 @@
    "sampled": [
     "2951f9cb757e9418f82fb53ccea62561b2e6bee3c99bfc66afa9deff0418527e",
     "32e0bbf4e2f96b53c24d4c51d5bcaee6fca334a48244e25c9a4a98a5d32fa974",
-    "36565421142c2356f4325d6052583979f0fdbfd3958863e90f988971ab8d35b2"
+    "36565421142c2356f4325d6052583979f0fdbfd3958863e90f988971ab8d35b2",
+    "71a9448b3f79bc26d754d3c666725f19bd9b914042238d7e1dc9842c020f9509"
    ],
    "takes": "an amount and a whole number; a second amount is that many times the first"
   },
@@ -6144,16 +6183,18 @@
   },
   "to_decimal_by_dec_notation": {
    "contains": [
-    "dec_notation"
+    "dec_notation",
+    "mixed_notation"
    ],
    "extras": [
-    "mixed_notation",
     "to_mixed"
    ],
    "own_steps": [],
    "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal",
    "sampled": [
     "1f493865234bb3fccd8fdbf28d1f54c82b887d3788fadd3cfa2c79eeada3b9d0",
+    "2f33fbcc99fdcd9d454fec34ee939c822a374fea7f006651bedd7df9e5564b18",
+    "87e8a78f97d5961fe64b3a3ef01cfb9990b6892011a95ad3a370e711e23002ab",
     "afd9d68914b73afae3da1ba66fd6faf55ede7ab8fb5fd727f244419c1d423866",
     "b0c56dba9c3298f2143e8295c7b337a92baaa4382ca3713985ff5d8659ac40ab",
     "b4a01311b199da98dc99e019704d1cac0d6134cd3a202d42e7dad0ce74c0f40c",

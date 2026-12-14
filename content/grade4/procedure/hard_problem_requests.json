@@ -1,21 +1,21 @@
 [
  {
-  "skill": "border_area_by_base:add_sub_within_1000",
+  "skill": "border_area_by_base:add_sub_within_1000_product",
   "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
   "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
-  "produces": "the area of the border left showing, by a method that also finds a + b (or a − b)"
+  "produces": "the area of the border left showing, by a method that also finds a + b (or a − b); and a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added"
  },
  {
-  "skill": "border_area_by_difference",
+  "skill": "border_area_by_difference_product",
   "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
   "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
-  "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small"
+  "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small; and a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added"
  },
  {
-  "skill": "border_area_by_difference",
+  "skill": "border_area_by_difference_product",
   "form": "border_area|cuts:[],l:s,w:s,width:s",
   "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
-  "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small"
+  "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small; and a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added"
  },
  {
   "skill": "data_range_by_greatest_least",
@@ -36,16 +36,10 @@
   "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between"
  },
  {
-  "skill": "equiv_with_denominator_by_div_ten",
-  "form": "equiv_with_denominator|d:w,x:frac",
-  "takes": "a fraction and a target denominator",
-  "produces": "the equal fraction with that denominator, or that none exists, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small"
- },
- {
-  "skill": "frac_compare_benchmark",
-  "form": "frac_compare|x:mixed,y:mixed",
-  "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
-  "produces": "which is greater, by comparing each with the benchmark"
+  "skill": "divide_bracket_by_div_fact_remainder",
+  "form": "quotient_remainder|a:w,b:w",
+  "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
+  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)"
  },
  {
   "skill": "frac_estimate_difference_by_mixed_sub",
@@ -76,11 +70,5 @@
   "form": "to_decimal|x:mixed",
   "takes": "a fraction over 10 or 100, or a mixed number with one",
   "produces": "the same number as a decimal"
- },
- {
-  "skill": "to_decimal_by_dec_notation",
-  "form": "to_decimal|x:frac",
-  "takes": "a fraction over 10 or 100, or a mixed number with one",
-  "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal"
  }
 ]

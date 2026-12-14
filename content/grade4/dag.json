@@ -202,19 +202,6 @@
    "problems": 22
   },
   {
-   "id": "frac_vs_benchmark",
-   "prereqs": [],
-   "takes": "a fraction and either 1/2 or 1",
-   "produces": "whether the fraction is less than, equal to or greater than it",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "frac_compare_benchmark",
-    "whole_times_frac"
-   ],
-   "problems": 9
-  },
-  {
    "id": "mixed_sub",
    "prereqs": [],
    "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction",
@@ -229,6 +216,19 @@
     "to_mixed"
    ],
    "problems": 38
+  },
+  {
+   "id": "frac_vs_benchmark",
+   "prereqs": [],
+   "takes": "a fraction and either 1/2 or 1",
+   "produces": "whether the fraction is less than, equal to or greater than it",
+   "own_steps": [],
+   "extras": [
+    "equiv_reduce",
+    "frac_compare_benchmark",
+    "whole_times_frac"
+   ],
+   "problems": 9
   },
   {
    "id": "claim_true",
@@ -252,7 +252,7 @@
     "mixed_notation",
     "whole_as_fraction"
    ],
-   "problems": 18
+   "problems": 19
   },
   {
    "id": "complete_symmetric",
@@ -1288,20 +1288,6 @@
    "problems": 2
   },
   {
-   "id": "frac_compare_benchmark_by_frac_vs_benchmark",
-   "prereqs": [
-    "frac_vs_benchmark"
-   ],
-   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
-   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "frac_compare_same_part"
-   ],
-   "problems": 28
-  },
-  {
    "id": "data_range",
    "prereqs": [
     "mixed_sub"
@@ -1313,7 +1299,7 @@
     "equiv_reduce",
     "equiv_with_denominator"
    ],
-   "problems": 2
+   "problems": 3
   },
   {
    "id": "frac_estimate_difference_by_mixed_sub",
@@ -1327,6 +1313,20 @@
     "to_mixed"
    ],
    "problems": 4
+  },
+  {
+   "id": "frac_compare_benchmark_by_frac_vs_benchmark",
+   "prereqs": [
+    "frac_vs_benchmark"
+   ],
+   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to or greater than it",
+   "own_steps": [],
+   "extras": [
+    "equiv_reduce",
+    "frac_compare_same_part"
+   ],
+   "problems": 28
   },
   {
    "id": "expr_compare",
@@ -1350,10 +1350,12 @@
    "own_steps": [],
    "extras": [
     "benchmark_nearest",
+    "difference_add_up",
     "frac_sub_like",
+    "mixed_notation",
     "to_mixed"
    ],
-   "problems": 9
+   "problems": 10
   },
   {
    "id": "convert",
@@ -1518,20 +1520,6 @@
    "problems": 3
   },
   {
-   "id": "to_decimal_by_dec_notation",
-   "prereqs": [
-    "dec_notation"
-   ],
-   "takes": "a fraction over 10 or 100, or a mixed number with one",
-   "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal",
-   "own_steps": [],
-   "extras": [
-    "mixed_notation",
-    "to_mixed"
-   ],
-   "problems": 9
-  },
-  {
    "id": "mixed_order",
    "prereqs": [
     "to_decimal"
@@ -1669,6 +1657,20 @@
    "problems": 1
   },
   {
+   "id": "to_decimal_by_dec_notation",
+   "prereqs": [
+    "dec_notation",
+    "mixed_notation"
+   ],
+   "takes": "a fraction over 10 or 100, or a mixed number with one",
+   "produces": "the same number as a decimal, by a method that also finds their sum written as one decimal",
+   "own_steps": [],
+   "extras": [
+    "to_mixed"
+   ],
+   "problems": 11
+  },
+  {
    "id": "divides_test_by_factor_regroup",
    "prereqs": [
     "factor_regroup"
@@ -1722,7 +1724,7 @@
    "extras": [
     "mixed_notation"
    ],
-   "problems": 7
+   "problems": 8
   },
   {
    "id": "frac_add_like_by_frac_decompose",
@@ -2182,7 +2184,7 @@
     "product",
     "sum"
    ],
-   "problems": 7
+   "problems": 8
   },
   {
    "id": "times_as_many_find_k",
@@ -2629,6 +2631,23 @@
    "own_steps": [],
    "extras": [],
    "problems": 103
+  },
+  {
+   "id": "divide_bracket_by_div_fact_remainder",
+   "prereqs": [
+    "div_fact_remainder"
+   ],
+   "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
+   "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
+   "own_steps": [],
+   "extras": [
+    "counts_units_in",
+    "difference_add_up",
+    "expanded",
+    "times_ten",
+    "unit_times_digit"
+   ],
+   "problems": 2
   },
   {
    "id": "divide_by_parts",
@@ -3438,6 +3457,7 @@
   {
    "id": "frac_estimate_sum",
    "prereqs": [
+    "benchmark_nearest",
     "frac_compare_benchmark",
     "mixed_add"
    ],
@@ -3445,15 +3465,19 @@
    "produces": "an estimate of their sum, from each rounded to the nearest whole or half",
    "own_steps": [],
    "extras": [
-    "benchmark_nearest",
+    "as_whole_times_unit",
+    "difference_add_up",
     "equiv_scale",
+    "frac_add_like",
+    "frac_decompose",
     "frac_sub_like",
     "frac_vs_benchmark",
     "mixed_sub",
+    "product",
     "sum",
     "to_mixed"
    ],
-   "problems": 11
+   "problems": 13
   },
   {
    "id": "frac_estimate_sum_by_mixed_add",
@@ -3580,12 +3604,12 @@
    "problems": 1
   },
   {
-   "id": "border_area_by_base:add_sub_within_1000",
+   "id": "border_area_by_base:add_sub_within_1000_product",
    "prereqs": [
     "product"
    ],
    "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
-   "produces": "the area of the border left showing, by a method that also finds a + b (or a − b)",
+   "produces": "the area of the border left showing, by a method that also finds a + b (or a − b); and a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "own_steps": [],
    "extras": [
     "convert_compound",
@@ -3595,13 +3619,13 @@
    "problems": 2
   },
   {
-   "id": "border_area_by_difference",
+   "id": "border_area_by_difference_product",
    "prereqs": [
     "difference_add_up",
     "product"
    ],
    "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
-   "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+   "produces": "the area of the border left showing, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small; and a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "own_steps": [],
    "extras": [
     "factor_regroup",
@@ -3774,7 +3798,7 @@
    "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "own_steps": [],
    "extras": [],
-   "problems": 3
+   "problems": 4
   },
   {
    "id": "per_each_total",
@@ -4219,6 +4243,7 @@
    "prereqs": [
     "convert_compound",
     "mixed_add",
+    "rect_area_lw",
     "whole_times_mixed"
    ],
    "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
@@ -4228,12 +4253,13 @@
     "convert",
     "difference_add_up",
     "divide_bracket",
+    "equiv_reduce",
     "mixed_notation",
     "to_mixed",
     "unit_times_digit",
     "whole_times_frac"
    ],
-   "problems": 3
+   "problems": 6
   },
   {
    "id": "choose:times_as_many|a:mixed,k:w",
@@ -4249,7 +4275,7 @@
   }
  ],
  "notes": [
-  "142 one-problem skills not taught in their own right, left out",
+  "141 one-problem skills not taught in their own right, left out",
   "73 methods made of other skills always in the same order, practice of them",
   "25 methods made of other skills whose next skill differs between problems, skills of their own",
   "23 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"

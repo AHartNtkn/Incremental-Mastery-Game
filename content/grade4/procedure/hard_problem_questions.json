@@ -1,36 +1,36 @@
 [
  {
-  "skill": "border_area_by_base:add_sub_within_1000",
+  "skill": "border_area_by_base:add_sub_within_1000_product",
   "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
   "uses": "convert_compound"
  },
  {
-  "skill": "border_area_by_base:add_sub_within_1000",
+  "skill": "border_area_by_base:add_sub_within_1000_product",
   "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
   "uses": "mixed_add"
  },
  {
-  "skill": "border_area_by_difference",
+  "skill": "border_area_by_difference_product",
   "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
   "uses": "mixed_add"
  },
  {
-  "skill": "border_area_by_difference",
+  "skill": "border_area_by_difference_product",
   "form": "border_area|cuts:[],l:s,w:s,width:s",
   "uses": "factor_regroup"
  },
  {
-  "skill": "border_area_by_difference",
+  "skill": "border_area_by_difference_product",
   "form": "border_area|cuts:[],l:s,w:s,width:s",
   "uses": "sum"
  },
  {
-  "skill": "border_area_by_difference",
+  "skill": "border_area_by_difference_product",
   "form": "border_area|cuts:[],l:s,w:s,width:s",
   "uses": "times_ten"
  },
  {
-  "skill": "border_area_by_difference",
+  "skill": "border_area_by_difference_product",
   "form": "border_area|cuts:[],l:s,w:s,width:s",
   "uses": "unit_times_digit"
  },
@@ -55,19 +55,24 @@
   "uses": "times_ten"
  },
  {
-  "skill": "equiv_with_denominator_by_div_ten",
-  "form": "equiv_with_denominator|d:w,x:frac",
-  "uses": "mixed_notation"
+  "skill": "divide_bracket_by_div_fact_remainder",
+  "form": "quotient_remainder|a:w,b:w",
+  "uses": "counts_units_in"
  },
  {
-  "skill": "frac_compare_benchmark",
-  "form": "frac_compare|x:mixed,y:mixed",
-  "uses": "frac_compare_same_part"
+  "skill": "divide_bracket_by_div_fact_remainder",
+  "form": "quotient_remainder|a:w,b:w",
+  "uses": "expanded"
  },
  {
-  "skill": "frac_compare_benchmark",
-  "form": "frac_compare|x:mixed,y:mixed",
-  "uses": "whole_as_fraction"
+  "skill": "divide_bracket_by_div_fact_remainder",
+  "form": "quotient_remainder|a:w,b:w",
+  "uses": "times_ten"
+ },
+ {
+  "skill": "divide_bracket_by_div_fact_remainder",
+  "form": "quotient_remainder|a:w,b:w",
+  "uses": "unit_times_digit"
  },
  {
   "skill": "frac_estimate_difference_by_mixed_sub",
@@ -108,10 +113,5 @@
   "skill": "to_decimal",
   "form": "to_decimal|x:mixed",
   "uses": "whole_as_fraction"
- },
- {
-  "skill": "to_decimal_by_dec_notation",
-  "form": "to_decimal|x:frac",
-  "uses": "mixed_notation"
  }
 ]
