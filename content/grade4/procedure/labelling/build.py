@@ -25,7 +25,20 @@ import methods
 D_by={(d['problem'],d['solution']):d for ds in D.values() for d in ds}
 _text={k:{x['id']:x['produces'] for x in D_by[k]['steps']} for k in meth}
 _gsig={pid:','.join(f'{k}:{kind(v)}' for k,v in sorted(p['gives'].items())) for pid,p in c.items()}
-_new,VERDICTS=methods.verdicts(meth,res,_text,_gsig)
+# the question each method answers, for the methods rules.split() tells apart: P "Different methods and different
+# questions", two solutions that use the same other skills, each done whichever way, use the same method
+SPLIT_FROM={'divide_by_parts':'divide','divide_partial_quotients':'divide','divide_nearby_multiple':'divide','divide_bracket':'divide',
+ 'difference_add_up':'difference','difference_count_up':'difference',
+ 'product_partial':'product','product_by_regrouping':'product','product_compensation':'product',
+ 'mixed_add_make_one':'mixed_add','mixed_add_improper':'mixed_add',
+ 'mixed_sub_count_up':'mixed_sub','mixed_sub_count_down':'mixed_sub','mixed_sub_from_one':'mixed_sub','mixed_sub_improper':'mixed_sub',
+ 'base:compare_same_part':'frac_compare'}
+def base_question(m):
+    for suf in ('_as_decimals','_as_fractions'):
+        if m.endswith(suf): return base_question(m[:-len(suf)])
+    if m.startswith('frac_compare_'): return 'frac_compare'
+    return SPLIT_FROM.get(m,m)
+_new,VERDICTS=methods.verdicts(meth,res,_text,_gsig,base_question)
 VIA={}
 for k,m in _new.items():
     if m!=meth[k]: VIA[m]=(meth[k],sorted(x for x,vs in VERDICTS[meth[k]].items() if '.'.join(k) in vs.get('method',{}).get('solutions',[])))
@@ -37,7 +50,7 @@ json.dump(VERDICTS,open(__import__('os').path.join(__import__('os').path.dirname
 BASE={b['id']:b for b in json.load(open(P+'domain/collect/base.json'))}
 DEFS=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'defs.json'))) if __import__('os').path.exists(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'defs.json')) else {}
 def strip(t): return re.sub(r'\s*\((?:such as|e\.g\.)[^)]*\)','',t).strip()
-labels={'skills':{},'solutions':{},'steps':{},'method_case_steps':{},'forms':{},'solvable':{}}
+labels={'skills':{},'solutions':{},'steps':{},'exclusive_cases':{},'forms':{},'solvable':{}}
 used=set(meth.values())|{l for r in res.values() for l in r.values() if l!='base'}
 byform=collections.defaultdict(list)
 for p in c.values(): byform[p['form']].append(p)
@@ -68,36 +81,17 @@ for (p,sid),m in sorted(meth.items()):
     labels['solutions'][f'{p}.{sid}']=m
     for st,l in res[(p,sid)].items():
         labels['steps'][f'{p}.{sid}.{st}']=l
-# method_case_steps: for each skill, the step skills that only some of its problems need because of what they give
-# P step 3, "Problems that differ only in what they give": a step only some of a skill's problems need is a case.
-# It counts when the problem decides it: some problem's solutions all use the step and another's all don't.
-# (Where solutions of one problem differ on it, that is how the step was recorded, not the problem.)
-sols=collections.defaultdict(list)
-for k,m in meth.items(): sols[m].append(k)
-CASES={}
-for m,ks in sorted(sols.items()):
-    byp=collections.defaultdict(list)
-    for k in ks: byp[k[0]].append(set(res[k].values())-{'base',m})
-    for x in sorted(set().union(*[u for us in byp.values() for u in us])):
-        if any(all(x in u for u in us) for us in byp.values()) and any(all(x not in u for u in us) for us in byp.values()):
-            CASES.setdefault(m,[]).append(x)
-labels['method_case_steps']=CASES
+# exclusive_cases: P step 3, "Problems that differ only in what they give": variations of one form stay one skill when
+# a single hard problem covers them all. Job 3 judged every pair of extra steps that problems of one form call for
+# but no collected solution takes together (python3 cases.py lists them): each is coverable in one hard problem, so
+# none is listed.
 # forms: job-1 form + notation of each given
 # method_of: the question each method skill answers. A method split off as B_by_X, or as B worked in the other
 # notation, answers B's question; the methods rules.split() tells apart answer the question of the skill they
 # were split from.
-SPLIT_FROM={'divide_by_parts':'divide','divide_partial_quotients':'divide','divide_nearby_multiple':'divide','divide_bracket':'divide',
- 'difference_add_up':'difference','difference_count_up':'difference',
- 'product_partial':'product','product_by_regrouping':'product','product_compensation':'product',
- 'mixed_add_make_one':'mixed_add','mixed_add_improper':'mixed_add',
- 'mixed_sub_count_up':'mixed_sub','mixed_sub_count_down':'mixed_sub','mixed_sub_from_one':'mixed_sub','mixed_sub_improper':'mixed_sub',
- 'base:compare_same_part':'frac_compare'}
 def question(m):
     if m in VIA: return question(VIA[m][0])
-    for suf,_ in (('_as_decimals',0),('_as_fractions',0)):
-        if m.endswith(suf): return question(m[:-len(suf)])
-    if m.startswith('frac_compare_'): return 'frac_compare'
-    return SPLIT_FROM.get(m,m)
+    return base_question(m)
 labels['method_of']={m:question(m) for m in sorted(set(meth.values()))}
 # P step 4: a step that uses a result several methods produce names the question, and dag.py picks the method;
 # a step inside a method of that same question names the method it uses
@@ -147,4 +141,4 @@ if __name__=='__main__':
     out=sys.argv[1]
     json.dump(labels,open(out,'w'),indent=1,ensure_ascii=False,sort_keys=True)
     print(len(labels['skills']),'skills','from job 1 wording,' ,sum(1 for k in labels['skills'] if _def(k).get('_job1')),'; methods split off:',len(VIA),';',
-          sum(len(v) for v in labels['method_case_steps'].values()),'case steps')
+          sum(len(v) for v in labels['exclusive_cases'].values()),'exclusive variations')

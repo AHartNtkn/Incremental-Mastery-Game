@@ -72,9 +72,11 @@ def op_of(label, text):
     return {(label,)}
 
 
-def verdicts(meth, res, steps_text, gsig):
+def verdicts(meth, res, steps_text, gsig, question=lambda x: x):
     """meth {key: skill}, res {key: {step: label}}, steps_text {key: {step: produces}}, gsig {problem: the kinds
-    of what it gives}."""
+    of what it gives}, question(skill) the question a method answers. A step's skill counts by its question: two
+    solutions that use the same other skills, each done whichever way, use the same method (P "Different methods
+    and different questions")."""
     def ops(k, b):
         out = set()
         for st, l in res[k].items():
@@ -89,7 +91,7 @@ def verdicts(meth, res, steps_text, gsig):
         byp = collections.defaultdict(list)
         for k in ks:
             byp[k[0]].append(k)
-        uses = {k: set(res[k].values()) - {'base', b} for k in ks}
+        uses = {k: {question(l) for l in res[k].values() if l not in ('base', b)} for k in ks}
         cand = [x for x in sorted(set().union(*uses.values()))
                 if any(all(x in uses[k] for k in kk) for kk in byp.values())
                 and any(all(x not in uses[k] for k in kk) for kk in byp.values())]
@@ -104,7 +106,7 @@ def verdicts(meth, res, steps_text, gsig):
                     v, why = 'case', 'rewrites into the form the givens or the answer call for'
                 elif not same:
                     v, why = 'case', 'no solution without it works on givens of these kinds'
-                elif (xop := set().union(*[op_of(x, steps_text[k][st]) for st, l in res[k].items() if l == x])) & free:
+                elif (xop := set().union(*[op_of(l, steps_text[k][st]) for st, l in res[k].items() if question(l) == x])) & free:
                     v, why = 'case', 'solutions without it, applied here, do ' + ', '.join(' on '.join(o) for o in sorted(xop & free)) + ', which is this step at this size'
                 else:
                     v, why = 'method', 'solutions without it reach the answer without doing ' + ', '.join(' on '.join(o) for o in sorted(xop))

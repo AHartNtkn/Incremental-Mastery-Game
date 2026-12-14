@@ -33,17 +33,15 @@ labels.json   (P step 3; written by job 3)
                  problem belongs to by that solution ("Problems that differ only in what they give",
                  "Different methods and different questions")
       steps      {"<problem>.<solution>.<step>": skill id or "base"}: the skill each step uses, or the base
-                 ("Where the graph starts"). A step that uses a skill in one of its cases may name the case as
-                 "<skill>+<case step>"; it counts as that case's skill where the case is a skill of its own, and as
-                 the skill otherwise. A step that uses a result several methods produce names the question
+                 ("Where the graph starts"). A step that uses a result several methods produce names the question
                  (method_of), not one of its methods, since it can be done by any of them (P step 4), except inside a
                  method of that same question, where it names the method it uses. A step with
                  `answers` is labelled with the skill of the problem it answers.
       method_of  {skill id: question}: the question each method answers. Skills sharing a question are its
                  methods; P step 4 puts before a skill only the method with the fewest skills before it.
-      method_case_steps  {skill id: [skill ids]}: for a skill, the steps that only some of its problems need
-                 because of what they give: its cases ("Problems that differ only in what they give"). Every
-                 other difference between two solutions of one skill is a different method, so a different skill.
+      exclusive_cases  {skill id: [[skill id, skill id]]}: for a skill, pairs of extra steps that problems of one
+                 form call for and that no single hard problem can cover together ("Problems that differ only in
+                 what they give"). Empty where job 3 judged that one hard problem covers every variation.
       forms      {problem id: form id}: problems of one form ("Problems that differ only in what they give")
       solvable   {problem id: [skill ids]}: every skill whose method can solve the problem, where that is more
                  than its collected solutions show (for "Choosing between them is a skill of its own only where
@@ -138,13 +136,6 @@ def check_divided(d, collected):
     return out
 
 
-def lookup_skill_of(labels, lab):
-    for sk, cases in (labels.get("method_case_steps") or {}).items():
-        if any(lab == f"{sk}+{c}" for c in cases):
-            return sk
-    return lab
-
-
 def check_labels(labels, collected, divided):
     out = []
     skills = labels.get("skills") or {}
@@ -164,15 +155,15 @@ def check_labels(labels, collected, divided):
             lab = labels.get("steps", {}).get(f"{k}.{s['id']}")
             if lab == "base" or lab in multi:
                 continue
-            if lookup_skill_of(labels, lab) not in skills:
+            if lab not in skills:
                 out.append(f"{k}.{s['id']}: unlabelled, or labelled with no listed skill")
             elif method_of.get(lab) in multi and method_of.get(lab) != method_of.get(own):
                 out.append(f"{k}.{s['id']}: uses {lab}, one of the methods of {method_of[lab]}; "
                            f"a step uses the question, by whichever method (P step 4)")
-    for sk, cs in (labels.get("method_case_steps") or {}).items():
-        for c in [sk, *cs]:
+    for sk, pairs in (labels.get("exclusive_cases") or {}).items():
+        for c in [sk, *(x for p in pairs for x in p)]:
             if c not in skills:
-                out.append(f"method_case_steps: {c} is not a listed skill")
+                out.append(f"exclusive_cases: {c} is not a listed skill")
     for pid in labels.get("forms") or {}:
         if pid not in collected:
             out.append(f"forms: {pid} is not collected")

@@ -61,12 +61,12 @@ class WhichStepsAreSkills(unittest.TestCase):
         s.problem("t2", "twice", [("add", ["given:x", "given:x"]), ("twice", ["s0"])])
         self.assertEqual(s.nodes()["twice"]["prereqs"], ["add"])
 
-    def test_a_step_no_source_asks_for_is_the_solution_s_own(self):
+    def test_a_step_not_practiced_on_its_own_is_the_solution_s_own(self):
         s = Subject()
         add_problem(s, "p1"); add_problem(s, "p2")
         s.problem("m1", "mul", [("half", ["given:x"]), ("mul", ["s0", "given:y"])])
         s.problem("m2", "mul", [("half", ["given:x"]), ("mul", ["s0", "given:y"])])
-        s.answer("asked", "half", yes=False)
+        s.answer("standalone", "half", yes=False)
         n = s.nodes()
         self.assertNotIn("half", n)
         self.assertEqual(n["mul"]["own_steps"], ["half"])
@@ -78,11 +78,11 @@ class WhichStepsAreSkills(unittest.TestCase):
             s.problem(p, "mul", [("add", ["given:x"], {"decides": ["s1"]}), ("mul", ["given:x", "given:y"])])
         self.assertEqual(s.nodes()["mul"]["prereqs"], [])
 
-    def test_a_skill_sources_ask_for_but_solve_only_as_a_step_stays_with_no_problems(self):
+    def test_a_skill_practiced_on_its_own_but_solved_only_as_a_step_stays_with_no_problems(self):
         s = Subject()
         for p in ("m1", "m2"):
             s.problem(p, "mul", [("half", ["given:x"]), ("mul", ["s0"])])
-        s.answer("asked", "half", yes=True)
+        s.answer("standalone", "half", yes=True)
         n = s.nodes()
         self.assertEqual(n["half"]["problems"], 0)
         self.assertEqual(n["mul"]["prereqs"], ["half"])
@@ -95,53 +95,23 @@ class WhichStepsAreSkills(unittest.TestCase):
             s.build()
 
 
-class Cases(unittest.TestCase):
+class Variations(unittest.TestCase):
     def setUp(self):
         self.s = Subject()
         add_problem(self.s, "p1"); add_problem(self.s, "p2", carry=True)
         self.s.problem("c1", "carry", [("carry", ["given:x"])])
         self.s.problem("c2", "carry", [("carry", ["given:x"])])
-        self.s.labels["method_case_steps"] = {"add": ["carry"]}
 
-    def test_a_case_not_taught_separately_stays_in_the_skill(self):
-        self.s.answer("case", "add", "carry", yes=False)
+    def test_a_variation_stays_in_the_skill_as_an_extra_of_the_problems_needing_it(self):
         n = self.s.nodes()
         self.assertEqual(n["add"]["problems"], 2)
-        self.assertEqual(n["add"]["case_uses"], ["carry"])
-        self.assertEqual(n["add"]["prereqs"], ["carry"])  # its problems must include the carrying case
+        self.assertEqual(n["add"]["extras"], ["carry"])
+        self.assertEqual(n["add"]["prereqs"], [])  # only some of add's problems need carry
 
-    def test_a_case_taught_separately_is_its_own_skill(self):
-        self.s.answer("case", "add", "carry", yes=True)
-        n = self.s.nodes()
-        self.assertEqual(n["add"]["problems"], 1)
-        self.assertEqual(n["add+carry"]["prereqs"], ["add", "carry"])
-
-    def test_a_solution_needing_two_taught_cases_is_a_problem_of_each(self):
-        s = Subject()
-        add_problem(s, "p1"); add_problem(s, "p2", carry=True)
-        s.problem("p3", "add", [("carry", ["given:x"]), ("borrow", ["given:y"]), ("add", ["s0", "s1"])])
-        for p in ("c1", "c2"):
-            s.problem(p, "carry", [("carry", ["given:x"])])
-        for p in ("b1", "b2"):
-            s.problem(p, "borrow", [("borrow", ["given:x"])])
-        s.labels["method_case_steps"] = {"add": ["borrow", "carry"]}
-        s.answer("case", "add", "carry", yes=True)
-        s.answer("case", "add", "borrow", yes=True)
-        n = s.nodes()
-        self.assertEqual(n["add"]["problems"], 1)
-        self.assertEqual(n["add+carry"]["problems"], 2)
-        self.assertEqual(n["add+borrow"]["problems"], 1)
-
-    def test_a_skill_whose_solutions_all_need_a_taught_case_stays_with_no_problems(self):
-        s = Subject()
-        add_problem(s, "p1", carry=True); add_problem(s, "p2", carry=True)
-        for p in ("c1", "c2"):
-            s.problem(p, "carry", [("carry", ["given:x"])])
-        s.labels["method_case_steps"] = {"add": ["carry"]}
-        s.answer("case", "add", "carry", yes=True)
-        n = s.nodes()
-        self.assertEqual(n["add"]["problems"], 0)
-        self.assertEqual(n["add+carry"]["prereqs"], ["add", "carry"])
+    def test_variations_no_hard_problem_covers_together_refuse(self):
+        self.s.labels["exclusive_cases"] = {"add": [["carry", "borrow"]]}
+        with self.assertRaises(dag.DagError):
+            self.s.build()
 
 
 class MethodsAndQuestions(unittest.TestCase):
@@ -199,6 +169,17 @@ class Combinations(unittest.TestCase):
         s.problem("t2", "twice", [("sum3", ["given:x"]), ("twice", ["s0"])])
         self.assertEqual(s.nodes()["twice"]["prereqs"], ["add", "mul"])
 
+    def test_a_method_of_other_skills_whose_next_skill_differs_between_problems_is_a_skill(self):
+        s = Subject()
+        add_problem(s, "p1"); add_problem(s, "p2")
+        for p in ("m1", "m2"):
+            s.problem(p, "mul", [("base", ["given:x"]), ("mul", ["s0"])])
+        s.problem("q1", "sum3", [("add", ["given:x"]), ("mul", ["s0"])])
+        s.problem("q2", "sum3", [("mul", ["given:x"]), ("add", ["s0"]), ("mul", ["s1"])])
+        n = s.nodes()
+        self.assertEqual(n["sum3"]["prereqs"], ["add", "mul"])
+        self.assertEqual(n["sum3"]["problems"], 2)
+
 
 class Quirks(unittest.TestCase):
     def test_one_problem_s_skill_not_taught_in_its_own_right_is_left_out(self):
@@ -212,16 +193,18 @@ class Quirks(unittest.TestCase):
 
 
 class Edges(unittest.TestCase):
-    def test_a_use_some_cases_need_is_an_edge_and_implied_edges_are_not_drawn(self):
+    def test_a_use_only_some_problems_need_is_an_extra_and_implied_edges_are_not_drawn(self):
         s = Subject()
         add_problem(s, "p1"); add_problem(s, "p2")
         for p in ("m1", "m2"):
             s.problem(p, "mul", [("add", ["given:x"]), ("mul", ["s0"])])
-        s.problem("t1", "twice", [("add", ["given:x"]), ("mul", ["s0"]), ("twice", ["s1"])])
-        s.problem("t2", "twice", [("mul", ["given:x"]), ("twice", ["s0"])])
+        s.problem("t1", "twice", [("add", ["given:x"]), ("mul", ["s0"]), ("sum3", ["s1"]), ("twice", ["s2"])])
+        s.problem("t2", "twice", [("add", ["given:x"]), ("mul", ["s0"]), ("twice", ["s1"])])
+        s.problem("u1", "sum3", [("base", ["given:x"]), ("sum3", ["s0"])])
+        s.problem("u2", "sum3", [("base", ["given:x"]), ("sum3", ["s0"])])
         n = s.nodes()
-        self.assertEqual(n["twice"]["prereqs"], ["mul"])
-        self.assertEqual(n["twice"]["case_uses"], ["add"])
+        self.assertEqual(n["twice"]["prereqs"], ["mul"])  # add is implied through mul
+        self.assertEqual(n["twice"]["extras"], ["sum3"])
 
     def test_a_problem_needs_only_what_every_one_of_its_solutions_uses(self):
         s = Subject()

@@ -5,7 +5,7 @@
 Reads, all on the skill side (procedure/solutions.py says how each is written):
   procedure/domain/collect/collected.json, procedure/divided/, procedure/labels.json,
   procedure/lookup/answers.json, procedure/domain/collect/base.json
-Writes content/<subject>/dag.json (schema mastery-dag/2) and procedure/skill_problems.json (each skill's
+Writes content/<subject>/dag.json (schema mastery-dag/3) and procedure/skill_problems.json (each skill's
 collected problems, which stay on the skill side). Every refusal is reported together, and nothing is written
 on a refusal.
 
@@ -13,30 +13,34 @@ Job 3 labels each solution with the skill its method is, and each step with the 
 (P step 3, "Naming the skill each step uses"). From those labels this file applies the rules under P step 3:
 
 - Which steps are skills. A step that decides which step comes next or what a step works on, and whose result no
-  later step works on, belongs to the skill of the solution it is in. So does a step whose skill no outside
-  source asks for as the whole answer of a problem: a collected outside problem solved by that skill shows that
-  one does, and otherwise the lookup answers (procedure/lookup.py, "asked"). So does a step labelled with the
-  solution's own skill. These are the solution's own steps. Every other step that isn't base uses a skill.
+  later step works on, belongs to the skill of the solution it is in. So does an internal step of a method whose
+  skill isn't taught or practiced as a standalone skill of the subject: a collected outside problem solved by that
+  skill shows that it is practiced on its own, and otherwise the lookup answers (procedure/lookup.py,
+  "standalone"). So does a step labelled with the solution's own skill. These are the solution's own steps. Every
+  other step that isn't base uses a skill.
 - Problems that differ only in what they give. Solutions labelled with one skill are that skill's problems,
-  whatever they give or ask. A step only some of them need is a case (labels.json method_case_steps), and a case
-  is a skill of its own only when the sources teach its extra step separately and set exercises just for it
-  (lookup "case"); that skill's problems are the ones whose solutions use the extra step.
+  whatever they give or ask. Variations that problems of one form call for stay in the skill when one hard problem
+  can cover them all; job 3 records in labels.json `exclusive_cases` any that can't, and since P doesn't say how
+  such a skill divides, the build refuses rather than guess.
 - Different methods and different questions. Each method is its own skill, since job 3 labels each method with
-  its own skill. Choosing between two methods that solve one problem is a skill of its own only where another
-  problem of the same form (labels.json forms) can be solved with just one of them (its collected solutions and
-  labels.json solvable). A problem whose solutions use only one other skill, with no step of their own, has an
-  answer fixed by that skill's results, so it belongs to that skill.
-- When a combination is its own skill. A skill whose solutions have no step of their own needs nothing beyond
-  the skills it uses: it is practice of them, not a skill. A step using it uses what all its solutions use.
+  its own skill, counting the other skills a solution uses by the question each answers. Choosing between two
+  methods that solve one problem is a skill of its own only where another problem of the same form (labels.json
+  forms) can be solved with just one of them (its collected solutions and labels.json solvable). A problem whose
+  solutions use only one other skill, with no step of their own, has an answer fixed by that skill's results, so it
+  belongs to that skill.
+- When a combination is its own skill. A skill whose solutions have no step of their own is made only of other
+  skills. It is a skill when which skill comes next differs between its solutions; when every solution uses the
+  same skills in the same order it is practice of them, not a skill, and a step using it uses what all its
+  solutions use.
 - A skill isn't one problem's quirk. A skill only one collected problem needs is a skill only where the
   material teaches it in its own right (lookup "own_right"). Otherwise it is no skill, and its steps are left out.
 
-and then step 4: skill A comes before skill B when some problem of B needs A: every one of that problem's
-solutions of B's method uses A, starting from what it gives (a step that answers another problem is one use of
-that problem's skill, never what made B's inputs in a larger problem). One problem is enough, because a skill's
-problems must include every case. A use only some of B's problems need is also listed as a case use. Edges
-implied by others are not drawn, and skills that come before each other are refused with the problems behind
-each edge.
+and then step 4: skill A comes before skill B when B's method requires A: in every problem of B, every solution of
+B's method uses A, starting from what it gives (a step that answers another problem is one use of that problem's
+skill, never what made B's inputs in a larger problem). A use only some of B's problems need is an extra of those
+problems, listed on the node as `extras`, and adds no edge. A use of a result several methods produce needs the
+method with the fewest skills before it. Edges implied by others are not drawn, and skills that come before each
+other are refused with the problems behind each edge.
 """
 import graphlib
 import json
@@ -48,14 +52,14 @@ sys.path.insert(0, str(HERE))
 import lookup  # noqa: E402
 import solutions  # noqa: E402
 
-SCHEMA = "mastery-dag/2"
+SCHEMA = "mastery-dag/3"
 
 
 class DagError(Exception):
     pass
 
 
-def own_steps(d, labels, key, asked):
+def own_steps(d, labels, key, standalone):
     """{step id: label} of a solution's own steps, and [labels] of the skills its other steps use."""
     sk = labels["solutions"][key]
     read = {w for s in d["steps"] for w in s.get("works_on") or []}
@@ -64,7 +68,7 @@ def own_steps(d, labels, key, asked):
         lab = labels["steps"][f"{key}.{s['id']}"]
         if lab == "base":
             continue
-        if (s.get("decides") and s["id"] not in read) or lab == sk or lookup.skill_of(labels, lab) not in asked:
+        if (s.get("decides") and s["id"] not in read) or lab == sk or lab not in standalone:
             own[s["id"]] = lab
         else:
             uses.append(lab)
@@ -107,16 +111,20 @@ def build(collected, divided, labels, answers, base):
     pending = sorted(q for q in qs if q not in answers)
     if pending:
         raise DagError(f"{len(pending)} lookup questions have no answer yet (procedure/lookup.py): " + ", ".join(pending))
+    if any(labels.get("exclusive_cases") or {}):
+        raise DagError("labels.json exclusive_cases lists variations no single hard problem covers: P makes them "
+                       "separate skills but doesn't say which problems go to which, so this build stops there: "
+                       + ", ".join(sorted(labels["exclusive_cases"])))
 
     def yes(kind, *parts):
         q = lookup.qid(kind, *parts)
         return answers[q] if q in answers else None
 
-    asked = set(lookup.settled_asked(collected, labels)) | {sk for sk in skills if yes("asked", sk)}
+    standalone = set(lookup.settled_standalone(collected, labels)) | {sk for sk in skills if yes("standalone", sk)}
     # a question several methods answer (labels.json method_of): a step may use its result, by whichever method
     method_of = labels.get("method_of") or {}
     multi = lookup.multi_method_questions(labels)
-    asked |= {q for q in multi if any(m in asked for m in multi[q])}
+    standalone |= {q for q in multi if any(m in standalone for m in multi[q])}
 
     base_ids = {f"base:{b['id']}" for b in base}
 
@@ -127,63 +135,60 @@ def build(collected, divided, labels, answers, base):
     def question(sk):
         return method_of.get(sk, sk) if method_of.get(sk) in multi else sk
 
-    sols = {}  # skill -> [solution keys]
-    for k, sk in labels["solutions"].items():
-        sols.setdefault(sk, []).append(k)
-    split = {k: own_steps(divided[k], labels, k, asked) for k in divided}
-
-    # cases taught on their own become skills of their own. A solution that needs several taught cases is a
-    # problem of each of them; the skill keeps the solutions that need none. A skill left with no collected
-    # problem of its own, because every solution needs a taught case or because sources ask for it but solve it only
-    # as a step, stays, with no problems: skills come from the steps, and collected problems are never posed.
-    case_of = {}  # solution key -> its case skill ids
-    case_skills = {}
-    for sk, cases in (labels.get("method_case_steps") or {}).items():
-        for c in cases:
-            if yes("case", sk, c):
-                cid = f"{sk}+{c}"
-                case_skills[cid] = (sk, c)
-                for k in sols.get(sk, []):
-                    if c in split[k][1] or c in split[k][0].values():
-                        case_of.setdefault(k, set()).add(cid)
+    split = {k: own_steps(divided[k], labels, k, standalone) for k in divided}
     groups = {}
     for k, sk in labels["solutions"].items():
-        if is_base(sk):
-            continue
-        for g in sorted(case_of.get(k) or {sk}):
-            groups.setdefault(g, []).append(k)
-    used = {lookup.skill_of(labels, u) for k in split for u in split[k][1]} - set(multi)
-    for sk in {x for x in set(sols) | used if not is_base(x)} - set(groups):
+        if not is_base(sk):
+            groups.setdefault(sk, []).append(k)
+    # a skill that steps use but no collected problem is solved by stays, with no problems: skills come from the
+    # steps, and collected problems are never posed
+    used = {u for k in split for u in split[k][1]} - set(multi)
+    for sk in {x for x in used if not is_base(x)} - set(groups):
         groups[sk] = []
 
     # quirks: one problem's skill, not taught in its own right
     quirks = {sk for sk, ps in lookup.problems_using(labels).items() if len(ps) == 1 and yes("own_right", sk) is False}
 
-    # combinations: no solution has a step of its own
-    combos = {g for g, ks in groups.items() if ks and all(not split[k][0] for k in ks)}
+    def sequence(k):
+        """The skills a solution's steps use, in the order its steps take them, each by its question."""
+        sk = labels["solutions"][k]
+        out = []
+        for s in divided[k]["steps"]:
+            lab = labels["steps"][f"{k}.{s['id']}"]
+            if s["id"] not in split[k][0] and lab != "base":
+                out.append(question(lab))
+        return tuple(out)
+
+    # made only of other skills: no solution has a step of its own. Practice when every solution uses the same
+    # skills in the same order; a skill when which skill comes next differs between them
+    made_of_others = {g for g, ks in groups.items() if ks and all(not split[k][0] for k in ks)}
+    combos = {g for g in made_of_others if len({sequence(k) for k in groups[g]}) == 1}
+    decided = made_of_others - combos
 
     def expand(lab, seen=()):
-        """The skills a use of `lab` stands for: itself, or for a combination what all its solutions use."""
+        """The skills a use of `lab` stands for: itself, or for practice of others what all its solutions use."""
         if lab in quirks or is_base(lab):
             return set()
         if lab not in combos:
             return {lab}
         if lab in seen:
-            refusals.append(f"{lab}: a combination that uses itself")
+            refusals.append(f"{lab}: practice that uses itself")
             return set()
         per = [set().union(*[expand(u, seen + (lab,)) for u in split[k][1]]) for k in groups[lab]]
         return set.intersection(*per) if per else set()
 
     nodes = {}
-    attached = {}  # a combination of one skill's results belongs to that skill
+    attached = {}  # a problem fixed by one skill's results on several inputs belongs to that skill
     for g, ks in sorted(groups.items()):
         if g in quirks:
             continue
-        if g in combos:
+        if g in made_of_others:
             single = {u for k in ks for u in split[k][1]}
             if len(single) == 1:
                 attached.setdefault(next(iter(single)), []).extend(ks)
-            continue
+                continue
+            if g in combos:
+                continue
         nodes[g] = ks
     own_sols = dict(nodes)  # a skill's prerequisites come from its own solutions: an attached problem is one use of it
     for t, ks in attached.items():
@@ -193,23 +198,19 @@ def build(collected, divided, labels, answers, base):
     def uses_of(k):
         return set().union(*[expand(u) for u in split[k][1]]) if split[k][1] else set()
 
-    prereqs, case_uses, own_rules = {}, {}, {}
+    prereqs, extras, own_rules = {}, {}, {}
     for g, ks in nodes.items():
-        # a problem needs what every one of its solutions uses, since any of them will do; the skill needs what
-        # any of its problems needs, since its problems must include every case (P, "A skill's problems")
-        # a use is of a question: by whichever of its methods (P step 4)
+        # a problem needs what every one of its solutions of this method uses, since any of them will do; the
+        # method requires what every one of its problems needs (P step 4); what only some need is their extra.
+        # A use is of a question, by whichever of its methods (P step 4)
         by_problem = {}
         for k in own_sols[g]:
             # a method that uses another method of its own question names that method: "whichever" would be itself
             qu = {u if question(u) == question(g) else question(u) for u in uses_of(k)}
             by_problem.setdefault(k.split(".")[0], []).append(qu - {g})
         per = [set.intersection(*v) for v in by_problem.values()]
-        common = set().union(*per)
-        case_uses[g] = common - set.intersection(*per) if per else set()  # needed by only some cases
-        if g in case_skills and case_skills[g][0] in nodes:
-            # a case's solutions are its skill's method with the extra step: doing the case always involves it
-            common = (common | {case_skills[g][0]}) - {g}
-        prereqs[g] = common
+        prereqs[g] = set.intersection(*per) if per else set()
+        extras[g] = set().union(*per) - prereqs[g] if per else set()
         own_rules[g] = sorted({lab for k in ks for lab in split[k][0].values()} - {g})
 
     # where several methods produce a result a skill uses, only the one with the fewest skills before it comes
@@ -239,8 +240,10 @@ def build(collected, divided, labels, answers, base):
         g = min(ready, key=lambda r: (len(sized[r]), r))
         before[g] = sized[g]
         prereqs[g] = {pick(q) for q in needs[g]}
-        case_uses[g] = sorted(pick(q) for q in case_uses[g] if q in needs[g])
         waiting.discard(g)
+    # an extra that uses a result several methods produce names, like an edge, the method with fewest before it
+    extras = {g: sorted({pick(q) if q in multi and any(m in before for m in methods(q)) else q for q in e})
+              for g, e in extras.items()}
 
     # choosing between methods: a skill where a problem two methods solve has the same form as another problem
     # only one of them solves. It is named by what it decides (P step 3, naming item 3): which method a problem of
@@ -264,9 +267,9 @@ def build(collected, divided, labels, answers, base):
                     chosen.setdefault(f, set()).update({a, b})
     for f, ms in sorted(chosen.items()):
         cid = f"choose:{f}"
-        # a method that is a combination is the skills it uses (its expansion); a base method needs nothing
+        # a method that is practice is the skills it uses (its expansion); a base method needs nothing
         prereqs[cid] = {pick(q) if q in multi else q for q in set().union(*[expand(m) for m in ms])}
-        case_uses[cid], own_rules[cid] = [], []
+        extras[cid], own_rules[cid] = [], []
         nodes[cid] = []
 
     for g, ps in prereqs.items():
@@ -293,17 +296,16 @@ def build(collected, divided, labels, answers, base):
 
     out_nodes = []
     for g in order:
-        base_skill = case_skills.get(g, (g, None))[0]
-        info = skills.get(base_skill, {}) if not g.startswith("choose:") else {
+        info = skills.get(g, {}) if not g.startswith("choose:") else {
             "takes": f"a problem of form {g[len('choose:'):]} that more than one of the methods before this skill solves",
             "produces": "which of those methods to use on it"}
         out_nodes.append({"id": g, "prereqs": reduced[g], "takes": info.get("takes"), "produces": info.get("produces"),
-                          "own_steps": own_rules[g], "case_uses": case_uses[g],
+                          "own_steps": own_rules[g], "extras": extras[g],
                           "problems": len({k.split(".")[0] for k in nodes[g]})})
     problems = {g: sorted({k.split(".")[0] for k in nodes[g]}) for g in nodes}
     notes = [f"{len(quirks)} one-problem skills not taught in their own right, left out",
-             f"{len(combos)} methods with no step of their own, practice of the skills they use",
-             f"{len(case_skills)} cases taught separately, skills of their own"]
+             f"{len(combos)} methods made of other skills always in the same order, practice of them",
+             f"{len(decided)} methods made of other skills whose next skill differs between problems, skills of their own"]
     return {"schema": SCHEMA, "build": "procedure/dag.py (P steps 3-4)", "base": base, "nodes": out_nodes,
             "notes": notes}, problems
 

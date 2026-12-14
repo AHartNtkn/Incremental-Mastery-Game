@@ -9,7 +9,7 @@ dag.json:
   takes, produces   what the skill takes in and what it produces, as job 3 wrote them in labels.json's skill list
   contains          the skills its solutions use, its prerequisites in dag.json
   own_steps         the skills of the steps that are its own (labels from the same list)
-  case_uses         the skills only some of its cases use
+  extras            the skills only some of its problems use: they unlock those problems, not the skill
   sampled           the SHA-256 digest of each of its collected problems' givens, so a tool can answer yes or no to
                     whether a new problem matches a collected one without the making side reading them
 
@@ -34,9 +34,9 @@ def build(subject):
     skills = {}
     for n in dag["nodes"]:
         skills[n["id"]] = {"takes": n["takes"], "produces": n["produces"], "contains": n["prereqs"],
-                           "own_steps": n["own_steps"], "case_uses": n["case_uses"],
+                           "own_steps": n["own_steps"], "extras": n["extras"],
                            "sampled": sorted({digest(collected[p].get("gives") or {}) for p in problems.get(n["id"], [])})}
-    return {"schema": "skill-definitions/3", "subject": dag["subject"],
+    return {"schema": "skill-definitions/4", "subject": dag["subject"],
             "build": "procedure/definitions.py (procedure/tasks.md, \"What crosses between them\")",
             "base": dag["base"], "skills": skills}
 

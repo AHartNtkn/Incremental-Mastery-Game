@@ -58,9 +58,9 @@ def brief(subject, sid):
     out += ["", f"Never open content/{subject}/procedure/ (the collected problems, their solutions and the skill side's tools), "
             f"except content/{subject}/procedure/wrong.py, nor docs/theory/archive/.", "",
             "## The skill", "", CB.definition(sid, d, names, P), ""]
-    used = d["contains"] + [c for c in d.get("case_uses", []) if c not in d["contains"]]
+    used = d["contains"] + [c for c in d.get("extras", []) if c not in d["contains"]]
     if used:
-        out += ["## The skills it contains, and those some of its cases use", ""]
+        out += ["## The skills it contains, and those some of its problems also use", ""]
         for c in used:
             out += [f"### `{c}`", "", CB.definition(c, defs[c], names, P), ""]
     comp = f"interfaces/src/library/{subject}/{CB.module_name(sid)}.tsx"

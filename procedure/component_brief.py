@@ -70,8 +70,8 @@ def definition(sid, d, names, P):
     lines += [
              f"- produces: a result judged by the checker `{d['produces']}`" if "produces" in d else "- produces: (none listed)",
              f"- contains: {', '.join(f'`{x}`' for x in d['contains']) or 'no other skill'}"]
-    if d.get("case_uses"):
-        lines.append(f"- some of its cases also use: {', '.join(f'`{x}`' for x in d['case_uses'])}")
+    if d.get("extras"):
+        lines.append(f"- some of its problems also use (extras): {', '.join(f'`{x}`' for x in d["extras"])}")
     for r in d.get("own_steps", []):
         lines.append(f"- own step `{r}`: \"{names['types'].get(r, '(no words yet)')}\"; {signature(P, r)}")
     if sid.startswith("choose:"):
@@ -90,9 +90,9 @@ def brief(subject, sid):
     out += [f"- `{p}`: " + "; ".join(f"\"{t}\"" if not t.startswith(("§", "every")) else t for t in ts) for p, ts in GOVERNING]
     out += ["", "Never open: " + "; ".join(x.replace("<subject>", subject) for x in NEVER) + ".", "",
             "## The skill", "", definition(sid, d, names, P), ""]
-    used = d["contains"] + [c for c in d.get("case_uses", []) if c not in d["contains"]]
+    used = d["contains"] + [c for c in d.get("extras", []) if c not in d["contains"]]
     if used:
-        out += ["## The skills it contains, and those some of its cases use", "",
+        out += ["## The skills it contains, and those some of its problems also use", "",
                 "Use each one's component from the library inside yours (`call`, `drawCall`) wherever the method does that "
                 "skill's step, in every case that does; never copy it, and never do its step yourself (note 169 §2).", ""]
         for c in used:
@@ -154,7 +154,7 @@ def case_order(defs):
     deps = {s: set(d["contains"]) for s, d in defs.items()}
     later = []
     for s, d in defs.items():
-        for c in d.get("case_uses", []):
+        for c in d.get("extras", []):
             deps[s].add(c)
             try:
                 tuple(graphlib.TopologicalSorter(deps).static_order())

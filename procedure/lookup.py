@@ -1,23 +1,20 @@
 """The yes/no lookup job 3 asks the sources through (procedure/tasks.md job 3; CLAUDE.md "Keep out of view what
 the work must not depend on").
 
-Job 3 must not see the sources, but three of step 3's rules ask about them:
-  asked     "Which steps are skills": does some outside source ask for this skill's result as the whole answer
-            of a problem, whether or not that source solves the problem?
-  case      "Problems that differ only in what they give": do the sources teach this case's extra step
-            separately and set exercises just for it?
-  own_right "A skill isn't one problem's quirk": does the subject's material teach this kind of problem in its
-            own right?
+Job 3 must not see the sources, but two of step 3's rules ask about them:
+  standalone "Which steps are skills": does the subject's material teach or practice this skill as a standalone
+             skill, rather than only as a step inside some method?
+  own_right  "A skill isn't one problem's quirk": does the subject's material teach this kind of problem in its
+             own right?
 
     python3 procedure/lookup.py questions content/<subject>   write lookup/questions.json from labels.json
     python3 procedure/lookup.py check content/<subject>       check lookup/answers.json against the questions
 
-A question carries only what job 3 wrote: the skill's takes and produces from labels.json, and for a case the
-extra step's skill. Someone on the collecting side, who sees the sources (job 1), answers each one in
+A question carries only what job 3 wrote: the skill's takes and produces from labels.json. Someone on the collecting side, who sees the sources (job 1), answers each one in
 lookup/answers.json as {question id: true or false} and nothing else; `check` refuses anything else, so no
 source material comes back. A question needs no answer where the collected problems already settle it: a skill
-some collected problem's solution is labelled with is asked for by an outside source (P step 1 collects only
-outside problems and ours, and ours are marked).
+some collected outside problem's solution is labelled with is practiced on its own by an outside source (P step 1
+collects only outside problems and ours, and ours are marked).
 """
 import hashlib
 import json
@@ -32,21 +29,10 @@ def qid(kind, *parts):
     return kind + ":" + hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:12]
 
 
-def settled_asked(collected, labels):
-    """Skills that a collected outside problem is solved by: asked for by an outside source, no question needed."""
+def settled_standalone(collected, labels):
+    """Skills that a collected outside problem is solved by: practiced on their own, no question needed."""
     ours = {f"{p}.{s['id']}" for p, q in collected.items() for s in q.get("solutions") or [] if s.get("ours")}
     return {sk for k, sk in (labels.get("solutions") or {}).items() if k not in ours}
-
-
-def skill_of(labels, lab):
-    """The listed skill a label names: itself, or for a case label "<skill>+<case step>" (labels.json
-    method_case_steps), its skill."""
-    if lab in (labels.get("skills") or {}):
-        return lab
-    for sk, cases in (labels.get("method_case_steps") or {}).items():
-        if any(lab == f"{sk}+{c}" for c in cases):
-            return sk
-    return lab
 
 
 def multi_method_questions(labels):
@@ -64,22 +50,19 @@ def problems_using(labels):
         out.setdefault(sk, set()).add(k.split(".")[0])
     for k, sk in (labels.get("steps") or {}).items():
         if sk != "base":
-            out.setdefault(skill_of(labels, sk), set()).add(k.split(".")[0])
+            out.setdefault(sk, set()).add(k.split(".")[0])
     return out
 
 
 def questions(collected, divided, labels):
     skills = labels["skills"]
     out = {}
-    known = settled_asked(collected, labels)
+    known = settled_standalone(collected, labels)
     multi = multi_method_questions(labels)
     known |= {q for q, ms in multi.items() if set(ms) & known}
-    used = {skill_of(labels, v) for v in (labels.get("steps") or {}).values() if v != "base"}
+    used = {v for v in (labels.get("steps") or {}).values() if v != "base"}
     for sk in sorted(used - known):
-        out[qid("asked", sk)] = {"kind": "asked", "skill": sk, **skills[sk]}
-    for sk, cases in sorted((labels.get("method_case_steps") or {}).items()):
-        for c in cases:
-            out[qid("case", sk, c)] = {"kind": "case", "skill": sk, **skills[sk], "extra_step": {"skill": c, **skills[c]}}
+        out[qid("standalone", sk)] = {"kind": "standalone", "skill": sk, **skills[sk]}
     for sk, ps in sorted(problems_using(labels).items()):
         if len(ps) == 1 and sk in skills:
             out[qid("own_right", sk)] = {"kind": "own_right", "skill": sk, **skills[sk]}
