@@ -442,6 +442,28 @@
   ]
  },
  {
+  "id": "q0213928961",
+  "form": "sum_vs",
+  "gives_what": "amounts (two or more) and a limit",
+  "asks": "whether their total is less than, equal to or more than the limit",
+  "gives": {
+   "xs": [
+    "2 h 48 min",
+    "95 min",
+    "1 h 37 min",
+    "3 h 5 min"
+   ],
+   "limit": "544 min"
+  },
+  "solutions": [
+   {
+    "id": "s004f2fb1",
+    "ours": true,
+    "text": "The amounts and the limit are not all in the same units, so first write each one in hours and minutes.\n1 h = 60 min.\n95 min = 60 min + 35 min.\nSo 95 min = 1 h 35 min.\nFor the limit, count hours in 544 min: 9 × 60 = 540, and 10 × 60 = 600 is too many.\n544 − 540 = 4.\nSo 544 min = 9 h 4 min.\nNow the amounts are 2 h 48 min, 1 h 35 min, 1 h 37 min and 3 h 5 min.\nAdd the minutes: 48 min + 35 min = 83 min.\n83 min + 37 min = 120 min.\n120 min + 5 min = 125 min.\nAdd the hours: 2 h + 1 h = 3 h.\n3 h + 1 h = 4 h.\n4 h + 3 h = 7 h.\nSo far the total is 7 h 125 min.\n125 min is more than 60 min, so regroup: 125 min = 60 min + 60 min + 5 min.\nSo 125 min = 2 h 5 min.\n7 h + 2 h 5 min = 9 h 5 min.\nThe total is 9 h 5 min.\nCompare 9 h 5 min with the limit 9 h 4 min: the hours are the same, 9 h and 9 h.\nCompare the minutes: 5 min is more than 4 min.\nAnswer: the total, 9 h 5 min, is more than the limit of 544 min (9 h 4 min), by 1 min."
+   }
+  ]
+ },
+ {
   "id": "q021b569519",
   "form": "dec_sum",
   "gives_what": "two or more numbers, at least one written as a decimal, the others as decimals, fractions or mixed numbers",
@@ -564,6 +586,30 @@
   ]
  },
  {
+  "id": "q031dbe41bb",
+  "form": "measure_order",
+  "gives_what": "amounts of the same kind in different units, and a direction",
+  "asks": "the amounts in that order",
+  "gives": {
+   "order": "descending",
+   "unit": "m",
+   "xs": [
+    "6 km 45 m",
+    "6,450 m",
+    "604,800 cm",
+    "6 km 408 m",
+    "6,054 m"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "sda56c715",
+    "ours": true,
+    "text": "The amounts are in km, m and cm, so write every amount in meters before comparing.\nFacts: 1 km = 1,000 m and 1 m = 100 cm.\n6 km 45 m: 6 km = 6 × 1,000 m = 6,000 m.\n6,000 m + 45 m = 6,045 m. The 45 m has no hundreds, so write 0 in the hundreds place: 6,045 m, not 6,450 m.\n6,450 m is already in meters.\n604,800 cm: every 100 cm make 1 m, so find how many hundreds are in 604,800.\n604,800 is 6,048 hundreds with 0 left over, so 604,800 cm ÷ 100 = 6,048 m.\nCheck: 6,048 × 100 = 604,800, so 604,800 cm = 6,048 m.\n6 km 408 m: 6 km = 6,000 m, and 6,000 m + 408 m = 6,408 m.\n6,054 m is already in meters.\nNow compare 6,045 m, 6,450 m, 6,048 m, 6,408 m and 6,054 m. Line up the places.\nThousands: all have 6 thousands, so look at the hundreds.\nHundreds: 6,450 and 6,408 have 4 hundreds; 6,045, 6,048 and 6,054 have 0 hundreds. So 6,450 and 6,408 are the two greatest.\nCompare 6,450 and 6,408 in the tens: 5 tens > 0 tens, so 6,450 > 6,408.\nCompare 6,045, 6,048 and 6,054 in the tens: 6,054 has 5 tens, the others have 4 tens, so 6,054 is the greatest of these three.\nCompare 6,045 and 6,048 in the ones: 8 ones > 5 ones, so 6,048 > 6,045.\nGreatest to least in meters: 6,450 m > 6,408 m > 6,054 m > 6,048 m > 6,045 m.\nWrite each amount back as it was given: 6,450 m is 6,450 m; 6,408 m is 6 km 408 m; 6,054 m is 6,054 m; 6,048 m is 604,800 cm; 6,045 m is 6 km 45 m.\nDescending order: 6,450 m, 6 km 408 m, 6,054 m, 604,800 cm, 6 km 45 m."
+   }
+  ]
+ },
+ {
   "id": "q0345c825c5",
   "form": "product",
   "gives_what": "a, b",
@@ -668,6 +714,23 @@
   ]
  },
  {
+  "id": "q044522a0a0",
+  "form": "sum",
+  "gives_what": "a, b",
+  "asks": "a + b",
+  "gives": {
+   "a": 405000,
+   "b": 498000
+  },
+  "solutions": [
+   {
+    "id": "s7c6cb30d",
+    "ours": true,
+    "text": "Find 405,000 + 498,000.\nBoth numbers end in 000, so both are counts of thousands.\n405,000 is 405 thousands.\n498,000 is 498 thousands.\nSo add the counts: 405 thousands + 498 thousands.\nWrite 405 + 498 in a column, ones under ones.\nOnes: 5 + 8 = 13.\n13 ones is 1 ten and 3 ones: write 3 in the ones place and regroup 1 ten.\nTens: 0 + 9 + 1 regrouped ten = 10.\n10 tens is 1 hundred and 0 tens: write 0 in the tens place and regroup 1 hundred.\nHundreds: 4 + 4 + 1 regrouped hundred = 9.\nWrite 9 in the hundreds place.\nSo 405 + 498 = 903.\nCheck: 903 - 498 = 405.\nSo 405 thousands + 498 thousands = 903 thousands.\n903 thousands written as a number is 903,000.\nAnswer: 405,000 + 498,000 = 903 thousands = 903,000."
+   }
+  ]
+ },
+ {
   "id": "q045795b9e9",
   "form": "factor_regroup",
   "gives_what": "a whole number n = a × q (a may be left for the learner to find: None), and a factor d of a",
@@ -683,6 +746,23 @@
     "id": "se386e35b",
     "ours": false,
     "text": "42 = 6 × 7\n= (2 × 3) × 7\n= 2 × (3 × 7)\n= 2 × 21\n= 42"
+   }
+  ]
+ },
+ {
+  "id": "q04815288e2",
+  "form": "difference",
+  "gives_what": "a, b (a ≥ b)",
+  "asks": "a − b",
+  "gives": {
+   "a": 704000,
+   "b": 268000
+  },
+  "solutions": [
+   {
+    "id": "s196dc5e9",
+    "ours": true,
+    "text": "Find the difference: 704,000 − 268,000.\nBoth numbers end in 000, so both are a whole number of thousands.\n704,000 is 704 thousands.\n268,000 is 268 thousands.\nSo 704,000 − 268,000 is the same as 704 thousands − 268 thousands.\nSubtract the counts: 704 − 268, written in a column, ones under ones.\nOnes: 4 − 8 cannot be done, so we need more ones.\nTens: there are 0 tens in 704, so there is no ten to rename yet.\nRename 1 hundred as 10 tens: 7 hundreds 0 tens becomes 6 hundreds 10 tens.\nRename 1 ten as 10 ones: 10 tens 4 ones becomes 9 tens 14 ones.\n704 is now 6 hundreds 9 tens 14 ones.\nOnes: 14 − 8 = 6.\nTens: 9 − 6 = 3.\nHundreds: 6 − 2 = 4.\n704 − 268 = 436.\nSo 704 thousands − 268 thousands = 436 thousands.\n436 thousands is 436,000.\nCheck: 436 + 268 = 704, so 436 thousands + 268 thousands = 704 thousands = 704,000.\nAnswer: 704,000 − 268,000 = 436 thousands = 436,000."
    }
   ]
  },
@@ -725,6 +805,25 @@
     "id": "s8285a346",
     "ours": false,
     "text": "the whole angle is 90° and one part is 60°: subtract to find the other part\n90 − 60 = 30: 30°"
+   }
+  ]
+ },
+ {
+  "id": "q04f77351ab",
+  "form": "units_div_ten",
+  "gives_what": "a number given as counts of place-value units (such as 4 ten thousands 2 tens)",
+  "asks": "the number ÷ 10",
+  "gives": {
+   "counts": {
+    "1000": 47,
+    "100": 136
+   }
+  },
+  "solutions": [
+   {
+    "id": "s3f7e80a8",
+    "ours": true,
+    "text": "The number is 47 thousands and 136 hundreds. First write it as one number in standard form.\n47 thousands = 47 × 1,000 = 47,000.\n136 hundreds = 136 × 100 = 13,600.\n136 hundreds is more than 9 hundreds, so regroup: 136 hundreds = 1 ten thousand, 3 thousands, 6 hundreds.\n47 thousands is more than 9 thousands, so regroup: 47 thousands = 4 ten thousands, 7 thousands.\nAdd place by place. Ones: 0 + 0 = 0 ones.\nTens: 0 + 0 = 0 tens.\nHundreds: 0 + 6 = 6 hundreds.\nThousands: 7 + 3 = 10 thousands. 10 thousands is too many for one place, so regroup: 10 thousands = 1 ten thousand and 0 thousands. Write 0 in the thousands place.\nTen thousands: 4 + 1 = 5, plus the 1 regrouped ten thousand = 6 ten thousands.\nSo the number is 6 ten thousands, 0 thousands, 6 hundreds, 0 tens, 0 ones = 60,600.\nCheck: 47,000 + 13,600 = 60,600.\nNow divide by 10. Dividing by 10 makes each digit 10 times as small, so each digit moves one place to the right.\nPlace-value chart before: ten thousands 6, thousands 0, hundreds 6, tens 0, ones 0.\nThe 6 in the ten thousands place moves to the thousands place: 6 ten thousands ÷ 10 = 6 thousands.\nThe 0 in the thousands place moves to the hundreds place: 0 hundreds.\nThe 6 in the hundreds place moves to the tens place: 6 hundreds ÷ 10 = 6 tens.\nThe 0 in the tens place moves to the ones place: 0 ones.\nThe 0 in the ones place moves past the ones place and drops off; it was 0, so nothing is lost.\nPlace-value chart after: thousands 6, hundreds 0, tens 6, ones 0.\nKeep the zeros in the hundreds and ones places as placeholders: 6 thousands, 0 hundreds, 6 tens, 0 ones = 6,060.\nCheck by multiplying back: 6,060 × 10 = 60,600.\nAnswer: (47 thousands 136 hundreds) ÷ 10 = 6,060."
    }
   ]
  },
@@ -3534,6 +3633,23 @@
   ]
  },
  {
+  "id": "q131976f0db",
+  "form": "frac_estimate_sum",
+  "gives_what": "fractions or mixed numbers x and y",
+  "asks": "an estimate of x + y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "gives": {
+   "x": "6 7/10",
+   "y": "3 5/6"
+  },
+  "solutions": [
+   {
+    "id": "s81c7145e",
+    "ours": true,
+    "text": "Round each mixed number to the nearest whole or half. Look only at the fraction part.\nThe benchmarks between 0 and 1 are 0, 1/2 and 1. Halfway between 0 and 1/2 is 1/4; halfway between 1/2 and 1 is 3/4.\nSo a fraction part less than 1/4 rounds down to the whole, one between 1/4 and 3/4 rounds to the half, and one more than 3/4 rounds up to the next whole.\nFirst, 6 7/10. Its fraction part is 7/10.\n7/10 is more than 1/2, because 1/2 = 5/10 and 7 tenths is more than 5 tenths.\nIs 7/10 more or less than 3/4? Write both with denominator 20.\n7/10 = 14/20.\n3/4 = 15/20.\n14/20 is less than 15/20, so 7/10 is less than 3/4.\nCheck by distances: from 1/2 = 10/20 to 14/20 is 4/20; from 14/20 to 1 = 20/20 is 6/20. 4/20 is smaller, so 7/10 is closer to 1/2.\nSo 6 7/10 rounds to 6 1/2.\nNext, 3 5/6. Its fraction part is 5/6.\nIs 5/6 more or less than 3/4? Write both with denominator 12.\n5/6 = 10/12.\n3/4 = 9/12.\n10/12 is more than 9/12, so 5/6 is more than 3/4.\nCheck by distances: from 5/6 to 1 is 1/6 = 2/12; from 1/2 = 6/12 to 10/12 is 4/12. 2/12 is smaller, so 5/6 is closer to 1.\nSo the fraction part rounds up to 1 whole, and 3 + 1 = 4: 3 5/6 rounds to 4.\nNow add the rounded numbers: 6 1/2 + 4.\nAdd the wholes: 6 + 4 = 10.\nBring along the half: 10 + 1/2 = 10 1/2.\nAnswer: 6 7/10 + 3 5/6 is about 10 1/2."
+   }
+  ]
+ },
+ {
   "id": "q13209b8473",
   "form": "quotient_remainder",
   "gives_what": "a, b",
@@ -4566,6 +4682,23 @@
   ]
  },
  {
+  "id": "q17472ba708",
+  "form": "frac_estimate_sum",
+  "gives_what": "fractions or mixed numbers x and y",
+  "asks": "an estimate of x + y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "gives": {
+   "x": "67/12",
+   "y": "27/8"
+  },
+  "solutions": [
+   {
+    "id": "s5ae4b6f8",
+    "ours": true,
+    "text": "Write x = 67/12 as a mixed number: how many groups of 12/12 are in 67/12?\n12 × 5 = 60 and 12 × 6 = 72, so there are 5 wholes, since 72 is more than 67.\n67 − 60 = 7, so 7/12 is left over.\n67/12 = 5 7/12.\nWrite y = 27/8 as a mixed number: how many groups of 8/8 are in 27/8?\n8 × 3 = 24 and 8 × 4 = 32, so there are 3 wholes, since 32 is more than 27.\n27 − 24 = 3, so 3/8 is left over.\n27/8 = 3 3/8.\nRound 5 7/12 to the nearest whole or half: it lies between 5, 5 1/2 and 6.\nWrite 1/2 with twelfths: 1/2 = 6/12.\nDistance from 7/12 to 0: 7/12.\nDistance from 7/12 to 1/2: 7/12 − 6/12 = 1/12.\nDistance from 7/12 to 1: 12/12 − 7/12 = 5/12.\n1/12 is the smallest distance, so 5 7/12 rounds down to 5 1/2.\nRound 3 3/8 to the nearest whole or half: it lies between 3, 3 1/2 and 4.\nWrite 1/2 with eighths: 1/2 = 4/8.\nDistance from 3/8 to 0: 3/8.\nDistance from 3/8 to 1/2: 4/8 − 3/8 = 1/8.\nDistance from 3/8 to 1: 8/8 − 3/8 = 5/8.\n1/8 is the smallest distance, so 3 3/8 rounds up to 3 1/2.\nAdd the rounded numbers: 5 1/2 + 3 1/2.\nAdd the whole parts: 5 + 3 = 8.\nAdd the fractional parts: 1/2 + 1/2 = 2/2.\n2/2 = 1 whole, so regroup it into the wholes: 8 + 1 = 9.\n5 1/2 + 3 1/2 = 9.\nAnswer: 67/12 + 27/8 is about 9."
+   }
+  ]
+ },
+ {
   "id": "q175b5f99ac",
   "form": "frac_sum",
   "gives_what": "fractions, mixed numbers or whole numbers (two or more)",
@@ -5008,6 +5141,33 @@
     "id": "s9a16f936",
     "ours": false,
     "text": "sketch: 8 m by 4 m, split by dashed lines into 4 copies of the 4 m by 2 m rectangle\nP = 2 × (l + w)\n= 2 × 12 m\n= 24 meters"
+   }
+  ]
+ },
+ {
+  "id": "q19fee8f265",
+  "form": "relation_total",
+  "gives_what": "named amounts, each given as a number or as another named amount plus or minus d ([name, ±d])",
+  "asks": "the total of all the amounts",
+  "gives": {
+   "amounts": {
+    "A": 90847,
+    "B": 236478,
+    "C": [
+     "B",
+     163547
+    ],
+    "D": [
+     "C",
+     -187369
+    ]
+   }
+  },
+  "solutions": [
+   {
+    "id": "s86eadc94",
+    "ours": true,
+    "text": "tape diagram: a tape A of 90,847; a tape B of 236,478; a tape C as long as B and 163,547 more; a tape D as long as C but 187,369 shorter; a bracket ? beside all four\nC depends on B and D depends on C, so find C first, then D, then the total\nC = 236,478 + 163,547\n236,478 + 163,547 written in a column, ones under ones\nones: 8 + 7 = 15; write 5, regroup 1 ten written on the line under the tens\ntens: 7 + 4 + 1 = 12; write 2, regroup 1 hundred written on the line under the hundreds\nhundreds: 4 + 5 + 1 = 10; write 0, regroup 1 thousand written on the line under the thousands\nthousands: 6 + 3 + 1 = 10; write 0, regroup 1 ten thousand written on the line under the ten thousands\nten thousands: 3 + 6 + 1 = 10; write 0, regroup 1 hundred thousand written on the line under the hundred thousands\nhundred thousands: 2 + 1 + 1 = 4; write 4\nsum: C = 400,025\nD = 400,025 − 187,369\n400,025 − 187,369 written in a column, ones under ones\nnot enough ones (5 < 9): 1 ten renamed as 10 ones; 2 tens 5 ones rewritten as 1 ten 15 ones\nones: 15 − 9 = 6\nnot enough tens (1 < 6), and there are 0 hundreds, 0 thousands and 0 ten thousands to rename from, so go to the hundred thousands\n1 hundred thousand renamed as 10 ten thousands; 4 hundred thousands 0 ten thousands rewritten as 3 hundred thousands 10 ten thousands\n1 ten thousand renamed as 10 thousands; 10 ten thousands 0 thousands rewritten as 9 ten thousands 10 thousands\n1 thousand renamed as 10 hundreds; 10 thousands 0 hundreds rewritten as 9 thousands 10 hundreds\n1 hundred renamed as 10 tens; 10 hundreds 1 ten rewritten as 9 hundreds 11 tens\ntens: 11 − 6 = 5\nhundreds: 9 − 3 = 6\nthousands: 9 − 7 = 2\nten thousands: 9 − 8 = 1\nhundred thousands: 3 − 1 = 2\ndifference: D = 212,656\ncheck D by adding back: 212,656 + 187,369 = 400,025\ntotal = 90,847 + 236,478 + 400,025 + 212,656\n90,847 + 236,478 + 400,025 + 212,656 written in a column, ones under ones\nones: 7 + 8 + 5 + 6 = 26; write 6, regroup 2 tens written on the line under the tens\ntens: 4 + 7 + 2 + 5 + 2 = 20; write 0, regroup 2 hundreds written on the line under the hundreds\nhundreds: 8 + 4 + 0 + 6 + 2 = 20; write 0, regroup 2 thousands written on the line under the thousands\nthousands: 0 + 6 + 0 + 2 + 2 = 10; write 0, regroup 1 ten thousand written on the line under the ten thousands\nten thousands: 9 + 3 + 0 + 1 + 1 = 14; write 4, regroup 1 hundred thousand written on the line under the hundred thousands\nhundred thousands: 2 + 4 + 2 + 1 = 9; write 9\nsum: 940,006\nreasonable: about 91,000 + 236,000 + 400,000 + 213,000 = 940,000\nthe total of all four amounts is 940,006"
    }
   ]
  },
@@ -5505,6 +5665,23 @@
   ]
  },
  {
+  "id": "q1cafaf9520",
+  "form": "rect_side_from_area",
+  "gives_what": "a rectangle's area and one side length",
+  "asks": "the other side length",
+  "gives": {
+   "area": 4872,
+   "side": 8
+  },
+  "solutions": [
+   {
+    "id": "sfe10f3e8",
+    "ours": true,
+    "text": "A rectangle's area is one side times the other side, so the other side is the area divided by the given side.\nWrite the division: 4872 ÷ 8.\nEstimate first: 8 × 600 = 4800, so the answer is a little more than 600.\nSet up long division with 8 outside and 4872 inside.\nLook at the thousands digit, 4. 4 is less than 8, so 8 does not go into 4; write no digit there.\nUse the first two digits instead: 48 hundreds.\n8 goes into 48 six times (8 × 6 = 48). Write 6 above the hundreds digit.\nSubtract: 48 − 48 = 0.\nBring down the tens digit, 7. Now we have 07, which is 7.\n8 does not go into 7, so write 0 above the tens digit. Do not skip this zero.\nMultiply: 8 × 0 = 0. Subtract: 7 − 0 = 7.\nBring down the ones digit, 2. Now we have 72.\n8 goes into 72 nine times (8 × 9 = 72). Write 9 above the ones digit.\nSubtract: 72 − 72 = 0. There is no remainder.\nThe quotient is 609.\nCompare with the estimate: 609 is a little more than 600, so it makes sense.\nCheck by multiplying: 8 × 609 = 8 × 600 + 8 × 9 = 4800 + 72 = 4872, which is the area.\nThe other side is 609."
+   }
+  ]
+ },
+ {
   "id": "q1cb6b5f5ea",
   "form": "convert_compound",
   "gives_what": "an amount in two units (such as 2 lb 8 oz) and the smaller unit",
@@ -5660,6 +5837,35 @@
     "id": "s4855943c",
     "ours": false,
     "text": "421 is 21 away from 400 and 79 away from 500\nnearest multiple of 100: 400"
+   }
+  ]
+ },
+ {
+  "id": "q1dfee2716e",
+  "form": "area_model_divide",
+  "gives_what": "an area diagram: a rectangle with one side w, its area split into parts of the given areas and an area left over that makes no part (0 if none); the other side's parts are labelled with their lengths, or not (lengths None)",
+  "asks": "the other side of each part and of the whole rectangle",
+  "gives": {
+   "side": 7,
+   "areas": [
+    7000,
+    350,
+    140,
+    42
+   ],
+   "left": 5,
+   "lengths": [
+    1000,
+    50,
+    20,
+    6
+   ]
+  },
+  "solutions": [
+   {
+    "id": "sa66b201d",
+    "ours": true,
+    "text": "The rectangle has one side 7. Its area is split into parts 7000, 350, 140 and 42, with 5 left over.\nWhole area: 7000 + 350 = 7350.\n7350 + 140 = 7490.\n7490 + 42 = 7532.\n7532 + 5 = 7537, so the whole area is 7537.\nEach part's other side is its area ÷ 7.\nPart 1: 7000 ÷ 7 = 1000, because 7 × 1000 = 7000. Matches the label 1000.\nPart 2: 350 ÷ 7 = 50, because 7 × 5 = 35, so 7 × 50 = 350. Matches the label 50.\nPart 3: 140 ÷ 7 = 20, because 7 × 2 = 14, so 7 × 20 = 140. Matches the label 20.\nPart 4: 42 ÷ 7 = 6, because 7 × 6 = 42. Matches the label 6.\nThe 5 left over is less than 7, so it cannot make another part with side 7: it is the remainder.\nWhole other side: (7000 ÷ 7) + (350 ÷ 7) + (140 ÷ 7) + (42 ÷ 7)\n= 1000 + 50 + 20 + 6\n1000 + 50 = 1050.\n1050 + 20 = 1070.\n1070 + 6 = 1076.\nThere are no hundreds, so the hundreds digit of 1076 is 0.\nSo 7537 ÷ 7 = 1076 R 5.\nCheck: 1076 × 7 = (1000 × 7) + (0 × 7) + (70 × 7) + (6 × 7)\n= 7000 + 0 + 490 + 42\n= 7532.\n7532 + 5 = 7537, the whole area. Correct.\nAnswer: the parts' other sides are 1000, 50, 20 and 6; the whole other side is 1076, with 5 left over (7537 ÷ 7 = 1076 R 5)."
    }
   ]
  },
@@ -7107,6 +7313,23 @@
   ]
  },
  {
+  "id": "q25f7c6bc79",
+  "form": "frac_estimate_difference",
+  "gives_what": "fractions or mixed numbers x ≥ y",
+  "asks": "an estimate of x − y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "gives": {
+   "x": "12 5/6",
+   "y": "4 3/8"
+  },
+  "solutions": [
+   {
+    "id": "sff287628",
+    "ours": true,
+    "text": "Round 12 5/6 to the nearest whole or half by looking at its fraction part, 5/6.\nThe benchmarks for the fraction part are 0, 1/2 and 1; the halfway points between them are 1/4 and 3/4.\nCompare 5/6 with 3/4 using twelfths: 5/6 = 10/12 and 3/4 = 9/12.\n10/12 > 9/12, so 5/6 is more than 3/4 and is closest to 1.\nSo 12 5/6 rounds up to the next whole number: 12 + 1 = 13.\nRound 4 3/8 by looking at its fraction part, 3/8.\nCompare 3/8 with 1/4 and 3/4 using eighths: 1/4 = 2/8 and 3/4 = 6/8.\n2/8 < 3/8 < 6/8, so 3/8 is between 1/4 and 3/4 and is closest to 1/2.\nSo 4 3/8 rounds to 4 1/2.\nSubtract the rounded numbers: 13 − 4 1/2.\nThere is no fraction in 13 to take 1/2 from, so rename 13 as 12 + 1 = 12 2/2.\nSubtract the fraction parts: 2/2 − 1/2 = 1/2.\nSubtract the whole numbers: 12 − 4 = 8.\nSo 13 − 4 1/2 = 8 1/2.\nAnswer: 12 5/6 − 4 3/8 is about 8 1/2."
+   }
+  ]
+ },
+ {
   "id": "q261fb5ba96",
   "form": "unit_form_difference",
   "gives_what": "counts a ≥ b of one fractional unit (such as 3 fifths and 1 fifth)",
@@ -7870,6 +8093,37 @@
     "id": "sdb8dc0c8",
     "ours": false,
     "text": "1 qt = 2 pt\nrule: multiply the number of quarts by 2\ntable: 1 → 2, 2 → 4, 3 → 6, 4 → 8, 5 → 10, 6 → 12, 7 → 14, 8 → 16, 9 → 18, 10 → 20"
+   }
+  ]
+ },
+ {
+  "id": "q29cdf271d3",
+  "form": "figure_angle",
+  "gives_what": "lines and rays through one point (named by points on them, with any right angles marked), the measures of some angles there, and one angle to find",
+  "asks": "that angle's measure",
+  "gives": {
+   "figure": {
+    "lines": [
+     "AB",
+     "CE"
+    ],
+    "meet": "D",
+    "rays": [
+     "DF"
+    ]
+   },
+   "find": "∠EDB",
+   "known": {
+    "∠ADC": 124,
+    "∠ADF": 47,
+    "∠FDE": 103
+   }
+  },
+  "solutions": [
+   {
+    "id": "sd328c7b8",
+    "ours": true,
+    "text": "Points C, D and E are on line CE, so ∠CDE is a straight angle: it measures 180°.\nRay DA splits the straight angle CDE into ∠ADC and ∠ADE, so ∠ADC + ∠ADE = 180°.\nPut in what we know: 124° + ∠ADE = 180°, so ∠ADE = 180° − 124°.\nSubtract 180 − 124: ones, 0 − 4 can't be done, so regroup 1 ten: 8 tens become 7 tens and the ones become 10.\nOnes: 10 − 4 = 6.\nTens: 7 − 2 = 5.\nHundreds: 1 − 1 = 0.\nSo ∠ADE = 56°.\nNow find where ray DF is. ∠ADF = 47° is less than both ∠ADE (56°) and ∠ADC (124°), so ray DF is either inside ∠ADE or inside ∠ADC.\nIf DF were inside ∠ADE, ∠FDE would be 56° − 47° = 9°, but ∠FDE is 103°, so DF is not inside ∠ADE.\nSo ray DF is inside ∠ADC, on the other side of DA from DE.\nThen ∠FDE is made of ∠FDA and ∠ADE, so ∠ADE = ∠FDE − ∠ADF = 103° − 47°.\nSubtract 103 − 47: ones, 3 − 7 can't be done, and there are 0 tens, so regroup 1 hundred into 10 tens.\nThen regroup 1 of those 10 tens: 9 tens remain and the ones become 13.\nOnes: 13 − 7 = 6.\nTens: 9 − 4 = 5.\nHundreds: 0 − 0 = 0.\nSo 103 − 47 = 56: ∠ADE = 56° again, which checks our first answer.\nPoints A, D and B are on line AB, so ∠ADB is a straight angle: it measures 180°.\nRay DE splits the straight angle ADB into ∠ADE and ∠EDB, so ∠ADE + ∠EDB = 180°.\nPut in what we know: 56° + ∠EDB = 180°, so ∠EDB = 180° − 56°.\nSubtract 180 − 56: ones, 0 − 6 can't be done, so regroup 1 ten: 8 tens become 7 tens and the ones become 10.\nOnes: 10 − 6 = 4.\nTens: 7 − 5 = 2.\nHundreds: 1 − 0 = 1.\nSo ∠EDB = 124°.\nCheck by adding: 56 + 124 = 180. Correct.\n∠EDB = 124°"
    }
   ]
  },
@@ -9591,6 +9845,23 @@
   ]
  },
  {
+  "id": "q323d291aa7",
+  "form": "frac_compare",
+  "gives_what": "fractions x and y",
+  "asks": "which is greater (or that they are equal)",
+  "gives": {
+   "x": "8 3/5",
+   "y": "8 5/12"
+  },
+  "solutions": [
+   {
+    "id": "s47638afa",
+    "ours": true,
+    "text": "Compare the whole-number parts first: 8 3/5 has 8 wholes and 8 5/12 has 8 wholes.\nThe whole numbers are the same, so compare the fraction parts 3/5 and 5/12.\nThe denominators 5 and 12 are different, and the numerators 3 and 5 are different, so use the benchmark 1/2.\nDo not decide by the bigger numbers: 5/12 has a bigger numerator and denominator, but that does not make it greater.\nA fraction equals 1/2 when its numerator is exactly half of its denominator, that is, when double the numerator equals the denominator.\nCompare 3/5 with 1/2.\n5 is odd, so 1/2 cannot be written in fifths; double the numerator instead: 3 × 2 = 6.\n6 is greater than the denominator 5.\nSo 3/5 is greater than 1/2.\nCompare 5/12 with 1/2.\nHalf of the denominator 12 is 12 ÷ 2 = 6, so 1/2 = 6/12.\nThe numerator 5 is less than 6.\nSo 5/12 is less than 1/2.\n3/5 is greater than 1/2 and 5/12 is less than 1/2, so 3/5 > 5/12.\nThe whole numbers are equal, so the mixed numbers compare the same way as their fraction parts.\n8 3/5 > 8 5/12\nAnswer: 8 3/5 is greater."
+   }
+  ]
+ },
+ {
   "id": "q323ff69b61",
   "form": "full_groups_of_total",
   "gives_what": "amounts to put together and a group size",
@@ -9685,6 +9956,23 @@
     "id": "s4d89dcfa",
     "ours": false,
     "text": "619,493 rounded to the nearest hundred thousand is 600,000\n496,804 is about 500,000\n600,000 − 500,000 = 100,000\n122,689 rounded to the nearest hundred thousand is 100,000, so 122,689 is reasonable"
+   }
+  ]
+ },
+ {
+  "id": "q32e2432059",
+  "form": "times_as_many_find_small",
+  "gives_what": "an amount b (a number or a quantity) and a whole number k, b being k times as many as an unknown amount",
+  "asks": "the unknown amount",
+  "gives": {
+   "b": 8435,
+   "k": 7
+  },
+  "solutions": [
+   {
+    "id": "sb86a1e94",
+    "ours": true,
+    "text": "8,435 is 7 times as many as the unknown amount.\nTape diagram: the larger amount is 7 equal units, together 8,435; the unknown amount is 1 of those units.\nSo the unknown amount is 8,435 ÷ 7.\nDivide the thousands: 8 thousands ÷ 7 = 1 thousand, with 1 thousand left over (7 × 1 = 7, 8 − 7 = 1).\nRegroup the 1 leftover thousand as 10 hundreds: 10 hundreds + 4 hundreds = 14 hundreds.\nDivide the hundreds: 14 hundreds ÷ 7 = 2 hundreds, with 0 hundreds left over (7 × 2 = 14, 14 − 14 = 0).\nDivide the tens: 3 tens ÷ 7 = 0 tens, because 3 is less than 7; write 0 in the tens place of the answer.\nThe 3 tens are all left over (7 × 0 = 0, 3 − 0 = 3).\nRegroup the 3 leftover tens as 30 ones: 30 ones + 5 ones = 35 ones.\nDivide the ones: 35 ones ÷ 7 = 5 ones, with 0 left over (7 × 5 = 35, 35 − 35 = 0).\nPut the places together: 1 thousand, 2 hundreds, 0 tens, 5 ones = 1,205.\nCheck by multiplying: 7 × 1,205 = 7 × 1,000 + 7 × 200 + 7 × 5 = 7,000 + 1,400 + 35 = 8,435. Correct.\nThe unknown amount is 1,205."
    }
   ]
  },
@@ -11314,6 +11602,24 @@
   ]
  },
  {
+  "id": "q3b152ec33c",
+  "form": "from_unit_counts",
+  "gives_what": "counts of place-value units (such as 4 thousands and 30 tens)",
+  "asks": "the number in standard form",
+  "gives": {
+   "counts": {
+    "0.1": 207
+   }
+  },
+  "solutions": [
+   {
+    "id": "sa5fa8d4f",
+    "ours": true,
+    "text": "We have 207 tenths.\n10 tenths make 1 one, so we make as many groups of 10 tenths as we can.\n207 = 200 + 7, and 200 tenths is 20 groups of 10 tenths.\nTrade each group of 10 tenths for 1 one: 20 groups make 20 ones.\n7 tenths are left over, not enough for another one.\nSo 207 tenths = 20 ones and 7 tenths.\n10 ones make 1 ten, so trade 20 ones for 2 tens.\nNo ones are left over, so there are 0 ones.\nSo 207 tenths = 2 tens, 0 ones and 7 tenths.\nWrite it in a place-value chart: tens 2, ones 0, decimal point, tenths 7.\nWrite a 0 in the ones place to hold the place; do not skip it.\nCheck: 2 tens = 20, 0 ones = 0, 7 tenths = 0.7, and 20 + 0 + 0.7 = 20.7.\nAs a mixed number, 7 tenths is 7/10, so it is 20 7/10.\nAnswer: 20.7 (which is 20 7/10)."
+   }
+  ]
+ },
+ {
   "id": "q3b50163e64",
   "form": "frac_compare",
   "gives_what": "fractions x and y",
@@ -12179,6 +12485,44 @@
   ]
  },
  {
+  "id": "q3ea9903644",
+  "form": "per_each_total",
+  "gives_what": "a count n and the amounts each one costs or needs (two or more)",
+  "asks": "the total for all n",
+  "gives": {
+   "n": 7,
+   "each": [
+    "3/10",
+    "59/100",
+    "8/10"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "s51720d64",
+    "ours": true,
+    "text": "Each one needs 3/10, 59/100 and 8/10, and there are 7 of them, so find 7 times each amount, then add.\n7 × 3/10: multiply the numerator by 7 and keep the denominator: 7 × 3 = 21, so 7 × 3/10 = 21/10.\n7 × 59/100: multiply 59 by 7 in columns.\nOnes: 7 × 9 = 63; write 3 in the ones place and regroup 6 tens.\nTens: 7 × 5 = 35 tens, plus the 6 regrouped tens is 41 tens; write 41.\n7 × 59 = 413, so 7 × 59/100 = 413/100.\n7 × 8/10: 7 × 8 = 56, so 7 × 8/10 = 56/10.\nThe denominators are not all the same: 21/10 and 56/10 are tenths, 413/100 is hundredths.\nRename the tenths as hundredths: 1 tenth = 10 hundredths, so multiply numerator and denominator by 10.\n21/10 = (21 × 10)/(10 × 10) = 210/100.\n56/10 = (56 × 10)/(10 × 10) = 560/100.\nNow add like fractions by adding the numerators: 210/100 + 413/100 + 560/100.\n210 + 413 = 623.\n623 + 560 = 1183, so the total is 1183/100.\n1183/100 is more than 1, so rewrite it as a mixed number: 100/100 = 1 whole.\n1183 ÷ 100 = 11 with 83 left over, so 1183/100 = 1100/100 + 83/100 = 11 83/100.\nAnswer: the total for all 7 is 11 83/100."
+   }
+  ]
+ },
+ {
+  "id": "q3eaff8a312",
+  "form": "equiv_with_denominator",
+  "gives_what": "a fraction x and a denominator d",
+  "asks": "the fraction with denominator d equal to x, or that there is none",
+  "gives": {
+   "x": "5 9/12",
+   "d": 8
+  },
+  "solutions": [
+   {
+    "id": "s1e6b1466",
+    "ours": true,
+    "text": "We want 5 9/12 written with denominator 8.\nThe whole number 5 stays the same; only the fraction part 9/12 needs denominator 8.\nCan we multiply 12 by a whole number to get 8? 12 × 1 = 12, which is already more than 8, so no.\nSo we cannot get eighths straight from twelfths by multiplying; first write 9/12 with a smaller denominator.\nFactors of 9: 1, 3, 9.\nFactors of 12: 1, 2, 3, 4, 6, 12.\n3 is a factor of both 9 and 12.\nDivide the numerator by 3: 9 ÷ 3 = 3.\nDivide the denominator by 3: 12 ÷ 3 = 4.\nSo 9/12 = (9 ÷ 3)/(12 ÷ 3) = 3/4.\nNow can we multiply 4 by a whole number to get 8? 4 × 2 = 8, so yes.\nMultiply the numerator by 2: 3 × 2 = 6.\nMultiply the denominator by 2: 4 × 2 = 8.\nSo 3/4 = (3 × 2)/(4 × 2) = 6/8.\nSo 9/12 = 3/4 = 6/8.\nCheck with a common denominator of 24: 9/12 = (9 × 2)/(12 × 2) = 18/24.\n6/8 = (6 × 3)/(8 × 3) = 18/24.\nBoth are 18/24, so 9/12 = 6/8.\nPut the whole number back: 5 9/12 = 5 6/8.\nAs a fraction with denominator 8: 5 = 5 × 8/8 = 40/8, and 40/8 + 6/8 = 46/8.\nAnswer: 5 9/12 = 5 6/8 (which is also 46/8)."
+   }
+  ]
+ },
+ {
   "id": "q3eb23ddf49",
   "form": "unit_times_ten",
   "gives_what": "a count c of a place-value unit u (ones, tens, hundreds, ...)",
@@ -12210,6 +12554,30 @@
     "id": "s0474dc4b",
     "ours": false,
     "text": "1 1/2 minutes is 1 minute and 1/2 minute\n1 minute and 30 seconds, which is 90 seconds"
+   }
+  ]
+ },
+ {
+  "id": "q3edbfade04",
+  "form": "measure_order",
+  "gives_what": "amounts of the same kind in different units, and a direction",
+  "asks": "the amounts in that order",
+  "gives": {
+   "order": "descending",
+   "xs": [
+    "4 km 75 m",
+    "470,450 cm",
+    "4,705 m",
+    "4 km 750 m",
+    "407,500 cm",
+    "4,057 m 90 cm"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "sa28e2362",
+    "ours": true,
+    "text": "Descending means greatest to least.\nThe amounts use km, m and cm, so write every amount in the smallest unit, cm.\n1 km = 1,000 m and 1 m = 100 cm.\n4 km 75 m: 4 km = 4 × 1,000 m = 4,000 m.\n75 m has no hundreds, so 4,000 m + 75 m = 4,075 m (not 4,750 m; the 0 holds the hundreds place).\n4,075 m = 4,075 × 100 cm = 407,500 cm.\n470,450 cm is already in cm.\n4,705 m = 4,705 × 100 cm = 470,500 cm.\n4 km 750 m: 4 km = 4,000 m, and 4,000 m + 750 m = 4,750 m.\n4,750 m = 4,750 × 100 cm = 475,000 cm.\n407,500 cm is already in cm.\n4,057 m 90 cm: 4,057 m = 4,057 × 100 cm = 405,700 cm.\n405,700 cm + 90 cm = 405,790 cm.\nNow compare 407,500; 470,450; 470,500; 475,000; 407,500; 405,790. All have 6 digits, so compare place by place from the left.\nHundred thousands: all are 4.\nTen thousands: 470,450, 470,500 and 475,000 have 7; 407,500, 407,500 and 405,790 have 0. The 7s are greater.\nAmong the 7s, thousands: 475,000 has 5, and 470,450 and 470,500 have 0. So 475,000 is greatest.\n470,450 and 470,500: thousands are both 0; hundreds: 5 > 4, so 470,500 > 470,450.\nAmong the 0s, thousands: 407,500 and 407,500 have 7, and 405,790 has 5. So 405,790 is least.\n407,500 cm and 407,500 cm are the same, so 4 km 75 m = 407,500 cm; they are equal and stand side by side.\nGreatest to least in cm: 475,000 > 470,500 > 470,450 > 407,500 = 407,500 > 405,790.\nWrite each in its given form: 4 km 750 m, 4,705 m, 470,450 cm, 4 km 75 m and 407,500 cm (equal), 4,057 m 90 cm.\nAnswer: 4 km 750 m > 4,705 m > 470,450 cm > 4 km 75 m = 407,500 cm > 4,057 m 90 cm"
    }
   ]
  },
@@ -12541,6 +12909,25 @@
     "id": "sd3585f86",
     "ours": false,
     "text": "4 × 20 = 4 × 2 tens = 4 × 2 × 10 = 8 × 10\n4 × 2 = 8\n8 × 10 = 80\nchart: 4 × 2 is 8 ones; an arrow labelled × 10 moves them to 8 tens\n4 × 20 = (4 × 2) × 10"
+   }
+  ]
+ },
+ {
+  "id": "q40a855d073",
+  "form": "from_unit_counts",
+  "gives_what": "counts of place-value units (such as 4 thousands and 30 tens)",
+  "asks": "the number in standard form",
+  "gives": {
+   "counts": {
+    "1000": 138,
+    "1": 2047
+   }
+  },
+  "solutions": [
+   {
+    "id": "sd272ebd1",
+    "ours": true,
+    "text": "Place-value chart: 138 thousands in the thousands column, 2,047 ones in the ones column; the other columns are empty.\nStart with the ones: 2,047 ones is more than 9, so regroup them.\nMake groups of 10 ones: 204 groups of 10 is 2,040 ones, and 2,047 - 2,040 = 7 ones are left.\nTrade the 204 groups of 10 ones for 204 tens; the ones column now holds 7.\nTens: 204 tens is more than 9, so make groups of 10 tens: 20 groups of 10 is 200 tens, and 204 - 200 = 4 tens are left.\nTrade the 20 groups of 10 tens for 20 hundreds; the tens column now holds 4.\nHundreds: 20 hundreds is more than 9, so make groups of 10 hundreds: 2 groups of 10 is 20 hundreds, and 20 - 20 = 0 hundreds are left.\nTrade the 2 groups of 10 hundreds for 2 thousands; the hundreds column now holds 0.\nThousands: 138 thousands + 2 thousands = 140 thousands.\n140 thousands is more than 9, so make groups of 10 thousands: 14 groups of 10 is 140 thousands, and 140 - 140 = 0 thousands are left.\nTrade the 14 groups of 10 thousands for 14 ten thousands; the thousands column now holds 0.\nTen thousands: 14 ten thousands is more than 9, so make groups of 10: 1 group of 10 is 10 ten thousands, and 14 - 10 = 4 ten thousands are left.\nTrade the 1 group of 10 ten thousands for 1 hundred thousand; the ten thousands column now holds 4.\nHundred thousands: 1 hundred thousand is 9 or less, so it stays.\nEvery column now holds 9 or less: 1 hundred thousand, 4 ten thousands, 0 thousands, 0 hundreds, 4 tens, 7 ones.\nWrite the digits in order, with 0 in the thousands and hundreds places: 140,047.\nCheck: 138 thousands = 138,000 and 138,000 + 2,047 = 140,047.\n140,047"
    }
   ]
  },
@@ -13987,6 +14374,33 @@
   ]
  },
  {
+  "id": "q476d5ca2e2",
+  "form": "digits_number_rounding",
+  "gives_what": "digits to use once each, a unit u, a target t, and which (any, greatest or least)",
+  "asks": "a number made of the digits that rounds to t at the nearest u",
+  "gives": {
+   "choose": 4,
+   "digits": [
+    6,
+    0,
+    9,
+    5,
+    2,
+    4
+   ],
+   "t": 5000,
+   "u": 100,
+   "which": "least"
+  },
+  "solutions": [
+   {
+    "id": "s3125545e",
+    "ours": true,
+    "text": "We need a 4-digit number that uses 4 of the digits 6, 0, 9, 5, 2, 4, each at most once, and rounds to 5,000 at the nearest hundred.\nRounding to the nearest hundred looks at the tens digit: 0 to 4 rounds down, 5 to 9 rounds up.\nA number that rounds down to 5,000 is from 5,000 to 5,049.\nA number that rounds up to 5,000 is from 4,950 to 4,999, because 49 hundreds rounds up to 50 hundreds when the tens digit is 5 or more.\nSo the number must be from 4,950 to 5,049.\nEvery number from 4,950 to 4,999 is less than every number from 5,000 to 5,049, so look for the least number from 4,950 to 4,999 first.\nThousands digit: it must be 4. We have a 4, so use it.\nHundreds digit: it must be 9. We have a 9, so use it.\nTens digit: it must be 5 or more to round up. The unused digits are 6, 0, 5, 2. The ones that are 5 or more are 5 and 6.\nFor the least number, pick the smaller tens digit: 5.\nOnes digit: the unused digits are 6, 0, 2. For the least number, pick the smallest: 0.\nThe number is 4,950.\nCheck: 4,950 uses 4, 9, 5, 0, each once, and each is one of the given digits.\nCheck the rounding: the tens digit of 4,950 is 5, so it rounds up from 4,900 to 5,000.\nAnswer: 4,950"
+   }
+  ]
+ },
+ {
   "id": "q4772405820",
   "form": "quotient_remainder",
   "gives_what": "a, b",
@@ -15195,6 +15609,23 @@
     "id": "sc17e25f2",
     "ours": false,
     "text": "tape diagram: 3 units of 5 ft 10 in, the whole ?\n3 × 5 ft 10 in = (3 × 5 ft) + (3 × 10 in) = 15 ft 30 in\n30 in decomposed as 24 in and 6 in; 24 in = 2 ft\n= 17 ft 6 in"
+   }
+  ]
+ },
+ {
+  "id": "q4ec122eaa0",
+  "form": "part_plus_times",
+  "gives_what": "an amount a and a whole number k: a second amount is k times a",
+  "asks": "the two amounts together",
+  "gives": {
+   "a": 2607,
+   "k": 7
+  },
+  "solutions": [
+   {
+    "id": "s4e838597",
+    "ours": true,
+    "text": "Draw a tape diagram: the first amount is 1 unit of 2,607.\nBelow it draw the second amount: 7 units, each the same size as the first, because it is 7 times 2,607.\nBrace both tapes together and label the brace ?.\n1 unit = 2,607.\nCount the units in both tapes: 1 + 7 = 8 units.\nSo the two amounts together are 8 units: 8 × 2,607.\nWrite 2,607 with 8 under its ones digit and multiply in columns, starting with the ones.\n8 × 7 ones = 56 ones: write 6 in the ones and carry 5 above the tens.\n8 × 0 tens = 0 tens, + 5 tens carried = 5 tens: write 5 in the tens; nothing to carry.\n8 × 6 hundreds = 48 hundreds: write 8 in the hundreds and carry 4 above the thousands.\n8 × 2 thousands = 16 thousands, + 4 thousands carried = 20 thousands: write 0 in the thousands and 2 in the ten thousands.\nThe product is 20,856.\nCheck by estimating: 2,607 is about 2,600, and 8 × 2,600 = 20,800, which is close to 20,856.\nThe two amounts together are 20,856."
    }
   ]
  },
@@ -17307,6 +17738,23 @@
   ]
  },
  {
+  "id": "q5914ac6608",
+  "form": "times_as_many_more_than",
+  "gives_what": "an amount a and a whole number k",
+  "asks": "how many more k times as many as a is than a",
+  "gives": {
+   "a": "14 7/12",
+   "k": 9
+  },
+  "solutions": [
+   {
+    "id": "sd8b7d239",
+    "ours": true,
+    "text": "tape diagram: the amount is 1 unit of 14 7/12; 9 times as many is 9 units of 14 7/12\nthe 9 units are longer than the 1 unit by 9 − 1 = 8 units\nso the difference is 8 × 14 7/12\n8 × 14 7/12 = 8 × (14 + 7/12)\n= (8 × 14) + (8 × 7/12)\n8 × 14 = 8 × (10 + 4)\n= (8 × 10) + (8 × 4)\n= 80 + 32\n= 112\n8 × 7/12 = 8 × 7 twelfths\n= 56 twelfths = 56/12\n56/12 is more than 1 whole, because 12 twelfths make 1 whole\n4 × 12 = 48, so 48/12 = 4 wholes\n56 − 48 = 8, so 8 twelfths are left over\n56/12 = 4 8/12\n8/12 = (8 ÷ 4)/(12 ÷ 4) = 2/3, so 4 8/12 = 4 2/3\n(8 × 14) + (8 × 7/12) = 112 + 4 2/3\n= 116 2/3\n9 times as many as 14 7/12 is 116 2/3 more than 14 7/12"
+   }
+  ]
+ },
+ {
   "id": "q591b8773df",
   "form": "quotient",
   "gives_what": "a, b (b divides a)",
@@ -18111,6 +18559,23 @@
     "id": "seb31c237",
     "ours": false,
     "text": "1 × 7 = 7\nfactors of 7: 1, 7"
+   }
+  ]
+ },
+ {
+  "id": "q5da0a89e93",
+  "form": "square_side_from_perimeter",
+  "gives_what": "a square's perimeter",
+  "asks": "its side length",
+  "gives": {
+   "p": "5 yd 1 ft 4 in",
+   "to": "in"
+  },
+  "solutions": [
+   {
+    "id": "sc7c11478",
+    "ours": true,
+    "text": "A square has 4 equal sides, so its perimeter is 4 times one side: P = 4 × s.\nSo one side is the perimeter cut into 4 equal parts: s = P ÷ 4.\nThe answer must be in inches, so first change the whole perimeter, 5 yd 1 ft 4 in, into inches.\n1 yd = 3 ft, so 5 yd = 5 × 3 ft = 15 ft.\n1 ft = 12 in, so 15 ft = 15 × 12 in = 180 in.\nSo 5 yd = 180 in.\n1 ft = 12 in.\nAdd the parts: 180 in + 12 in + 4 in = 196 in.\nSo P = 196 in.\nNow divide: 196 in ÷ 4.\nHundreds: 1 ÷ 4 is 0 hundreds, so regroup 1 hundred as 10 tens; with the 9 tens that makes 19 tens.\nTens: 19 ÷ 4 = 4 tens, since 4 × 4 = 16; 19 − 16 = 3 tens left over.\nRegroup the 3 leftover tens as 30 ones; with the 6 ones that makes 36 ones.\nOnes: 36 ÷ 4 = 9 ones, since 4 × 9 = 36; 36 − 36 = 0 left over.\nSo 196 ÷ 4 = 49.\nCheck: 4 × 49 = 196, and 196 in is the perimeter.\ns = 49 in"
    }
   ]
  },
@@ -19874,6 +20339,23 @@
   ]
  },
  {
+  "id": "q664eb46101",
+  "form": "rect_perimeter",
+  "gives_what": "a rectangle's length and width",
+  "asks": "its perimeter",
+  "gives": {
+   "l": "46 ft 11 in",
+   "w": "70 in"
+  },
+  "solutions": [
+   {
+    "id": "s9e26a3c0",
+    "ours": true,
+    "text": "The length is in feet and inches, but the width is only in inches, so first write the width in feet and inches.\n1 ft = 12 in.\n70 ÷ 12: 12 × 5 = 60 and 12 × 6 = 72, so 12 goes into 70 five times.\n70 - 60 = 10, so 70 ÷ 12 = 5 R 10.\nw = 70 in = 5 ft 10 in.\nPerimeter of a rectangle: P = 2 × (l + w).\nFind l + w = 46 ft 11 in + 5 ft 10 in, adding inches to inches and feet to feet.\nInches: 11 in + 10 in = 21 in.\nFeet: 46 ft + 5 ft: ones 6 + 5 = 11, write 1, regroup 1 ten; tens 4 + 1 = 5; so 51 ft.\nSo l + w = 51 ft 21 in.\n21 in is more than 12 in, so rename it: 21 in = 12 in + 9 in = 1 ft 9 in.\n51 ft + 1 ft + 9 in = 52 ft 9 in, so l + w = 52 ft 9 in.\nP = 2 × 52 ft 9 in, doubling inches and feet separately.\nInches: 2 × 9 in = 18 in.\nFeet: 2 × 52: ones 2 × 2 = 4; tens 2 × 5 = 10 tens, write 0 tens and 1 hundred; so 104 ft.\nSo P = 104 ft 18 in.\n18 in is more than 12 in, so rename it: 18 in = 12 in + 6 in = 1 ft 6 in.\n104 ft + 1 ft + 6 in = 105 ft 6 in.\nCheck in inches: l = 46 × 12 + 11 = 552 + 11 = 563 in; l + w = 563 + 70 = 633 in; P = 2 × 633 = 1266 in; 1266 ÷ 12 = 105 R 6, which is 105 ft 6 in.\nP = 105 ft 6 in"
+   }
+  ]
+ },
+ {
   "id": "q6670a6b3ae",
   "form": "same_unit_fraction",
   "gives_what": "two fractions that are equal to one unit fraction",
@@ -20190,6 +20672,23 @@
   ]
  },
  {
+  "id": "q67d52cf203",
+  "form": "frac_compare",
+  "gives_what": "fractions x and y",
+  "asks": "which is greater (or that they are equal)",
+  "gives": {
+   "x": "9",
+   "y": "73/8"
+  },
+  "solutions": [
+   {
+    "id": "s37f7c250",
+    "ours": true,
+    "text": "x = 9 is a whole number, so as a mixed number it is 9 with no fractional part: 9 = 9 0/8.\ny = 73/8 has numerator 73 greater than denominator 8, so it is greater than 1; write it as a mixed number.\nFind how many groups of 8 eighths are in 73 eighths: divide 73 ÷ 8.\n8 × 9 = 72, and 8 × 10 = 80 is more than 73, so the quotient is 9.\nRemainder: 73 − 72 = 1.\nSo 73/8 = 72/8 + 1/8 = 9 + 1/8 = 9 1/8.\nCheck: 9 × 8 + 1 = 72 + 1 = 73, so 9 1/8 = 73/8.\nCompare the whole parts: 9 and 9 are equal, so the whole parts do not decide it.\nCompare the fractional parts: 0/8 and 1/8 have the same denominator, and 1 > 0, so 1/8 > 0/8.\nSo 9 1/8 > 9 0/8, which means 73/8 > 9.\nAnswer: 9 < 73/8 (73/8 is greater)."
+   }
+  ]
+ },
+ {
   "id": "q67dbd25fb7",
   "form": "compare_difference",
   "gives_what": "amounts a and b",
@@ -20269,6 +20768,47 @@
   ]
  },
  {
+  "id": "q681408c19e",
+  "form": "total_with_mores_estimate",
+  "gives_what": "a base amount a, amounts a + d for each d in a list ds, a list of other amounts, and a unit u",
+  "asks": "the total estimated by rounding a, each d and each other amount to the nearest u before adding",
+  "gives": {
+   "a": 4508,
+   "ds": [
+    2391,
+    960
+   ],
+   "others": [
+    9724,
+    3099
+   ],
+   "u": 1000
+  },
+  "solutions": [
+   {
+    "id": "sc85894eb",
+    "ours": true,
+    "text": "Draw a tape diagram: a tape of 4,508; a tape of 4,508 and 2,391 more; a tape of 4,508 and 960 more; a tape of 9,724; a tape of 3,099; a bracket T beside all five tapes.\nRound every given number to the nearest thousand before adding.\n4,508: the thousands digit is 4 and the hundreds digit is 5.\nThe hundreds digit 5 is 5 or more, so round up: 4,508 ≈ 5,000.\n2,391: the thousands digit is 2 and the hundreds digit is 3.\nThe hundreds digit 3 is less than 5, so round down: 2,391 ≈ 2,000.\n960: the thousands digit is 0 and the hundreds digit is 9.\nThe hundreds digit 9 is 5 or more, so round up: 960 ≈ 1,000.\n9,724: the thousands digit is 9 and the hundreds digit is 7.\nThe hundreds digit 7 is 5 or more, so round up: 9 thousands + 1 thousand = 10 thousands, so 9,724 ≈ 10,000.\n3,099: the thousands digit is 3 and the hundreds digit is 0.\nThe hundreds digit 0 is less than 5, so round down: 3,099 ≈ 3,000.\nThe first amount is about 5,000.\nThe second amount is 4,508 and 2,391 more, so it is about 5,000 + 2,000 = 7,000.\nThe third amount is 4,508 and 960 more, so it is about 5,000 + 1,000 = 6,000.\nThe fourth amount is about 10,000.\nThe fifth amount is about 3,000.\nAdd 5,000 + 7,000 + 6,000 + 10,000 + 3,000 in a column, lining up the places.\nOnes: 0 + 0 + 0 + 0 + 0 = 0. Write 0.\nTens: 0 + 0 + 0 + 0 + 0 = 0. Write 0.\nHundreds: 0 + 0 + 0 + 0 + 0 = 0. Write 0.\nThousands: 5 + 7 + 6 + 0 + 3 = 21. Write 1 and carry 2 to the ten thousands.\nTen thousands: 1 + 2 carried = 3. Write 3.\n5,000 + 7,000 + 6,000 + 10,000 + 3,000 = 31,000.\nT is about 31,000."
+   }
+  ]
+ },
+ {
+  "id": "q6839860e8f",
+  "form": "to_decimal",
+  "gives_what": "a fraction with denominator 10 or 100 (or a mixed number)",
+  "asks": "it written as a decimal",
+  "gives": {
+   "x": "405/100"
+  },
+  "solutions": [
+   {
+    "id": "s3d3c43bc",
+    "ours": true,
+    "text": "The denominator is 100, so 405/100 means 405 hundredths.\nThe numerator 405 is more than 100, so the number is more than 1 whole.\n100 hundredths make 1 one, so split 405 hundredths into 400 hundredths and 5 hundredths: 405/100 = 400/100 + 5/100.\n400/100 = 4, because 400 hundredths make 4 groups of 100 hundredths: 4 ones.\nNow look at what is left: 5/100.\n10 hundredths make 1 tenth, but 5 hundredths is less than 10 hundredths, so there are 0 tenths.\n5/100 is 5 hundredths.\nAs decimals: 4 = 4 and 5/100 = 0.05, so the sum is 4 + 0.05.\nSo 405/100 = 4 ones + 0 tenths + 5 hundredths.\nWrite it in a place-value chart: ones 4 | tenths 0 | hundredths 5.\nWrite the ones digit 4, then the decimal point, then the tenths digit 0, then the hundredths digit 5.\nThe 0 in the tenths place must be written; without it the number would read 4.5, which is 4 and 5 tenths.\n405/100 = 4.05"
+   }
+  ]
+ },
+ {
   "id": "q68440321aa",
   "form": "frac_estimate_sum",
   "gives_what": "fractions or mixed numbers x and y",
@@ -20316,6 +20856,31 @@
     "id": "s19641546",
     "ours": false,
     "text": "1.7 = 17/10 and 1.70 = 170/100\n17/10 and 170/100 are equivalent, so 1.7 = 1.70"
+   }
+  ]
+ },
+ {
+  "id": "q68722f74aa",
+  "form": "mixed_order",
+  "gives_what": "a list of numbers, some decimals and some fractions or mixed numbers, and a direction",
+  "asks": "the list in that order",
+  "gives": {
+   "order": "descending",
+   "xs": [
+    "0.9",
+    "16/10",
+    "1.06",
+    "1 and 56 hundredths",
+    "93/100",
+    "0.4",
+    "40/100"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "sfe5e2cbf",
+    "ours": true,
+    "text": "Write every number as a decimal with two places (hundredths) so they can be lined up and compared.\n0.9 is 9 tenths; 9 tenths = 90 hundredths, so 0.9 = 0.90.\n16/10 is 16 tenths; 10 tenths make 1 whole, so 16 tenths = 1 whole and 6 tenths = 1.6.\n1.6 = 1 whole and 60 hundredths = 1.60.\n1.06 already has two places: 1 whole, 0 tenths, 6 hundredths = 1.06.\n1 and 56 hundredths is 1 whole and 56 hundredths = 1.56.\n93/100 is 93 hundredths, less than 1 whole = 0.93.\n0.4 is 4 tenths; 4 tenths = 40 hundredths, so 0.4 = 0.40.\n40/100 is 40 hundredths = 0.40.\nThe list as two-place decimals: 0.90, 1.60, 1.06, 1.56, 0.93, 0.40, 0.40.\nCompare the ones place first: 1.60, 1.06 and 1.56 have 1 one; 0.90, 0.93, 0.40 and 0.40 have 0 ones.\nSo 1.60, 1.06 and 1.56 are all greater than 0.90, 0.93, 0.40 and 0.40.\nAmong the numbers with 1 one, compare tenths: 1.60 has 6 tenths, 1.56 has 5 tenths, 1.06 has 0 tenths.\n6 tenths > 5 tenths > 0 tenths, so 1.60 > 1.56 > 1.06 (1.56 has more digits but is still less than 1.6).\nAmong the numbers with 0 ones, compare tenths: 0.90 and 0.93 have 9 tenths, 0.40 and 0.40 have 4 tenths.\n9 tenths > 4 tenths, so 0.90 and 0.93 are both greater than 0.40 and 0.40.\n0.90 and 0.93 have the same tenths, so compare hundredths: 3 hundredths > 0 hundredths, so 0.93 > 0.90.\n0.40 and 0.40 have the same ones, tenths and hundredths, so 0.4 = 40/100; they are equal and sit side by side.\nGreatest to least: 1.60 > 1.56 > 1.06 > 0.93 > 0.90 > 0.40 = 0.40.\nPut back in the given forms: 16/10 > 1 and 56 hundredths > 1.06 > 93/100 > 0.9 > 0.4 = 40/100.\nAnswer (descending): 16/10, 1 and 56 hundredths, 1.06, 93/100, 0.9, 0.4, 40/100."
    }
   ]
  },
@@ -20962,6 +21527,27 @@
     "id": "sf067500c",
     "ours": false,
     "text": "standard algorithm: 365 × 3; the regrouped 1 ten and 1 hundred written on the line, each crossed out once added; 1,095"
+   }
+  ]
+ },
+ {
+  "id": "q6c355b6106",
+  "form": "sum_vs",
+  "gives_what": "amounts (two or more) and a limit",
+  "asks": "whether their total is less than, equal to or more than the limit",
+  "gives": {
+   "xs": [
+    "2 5/8",
+    "1 7/8",
+    "3 4/8"
+   ],
+   "limit": "8"
+  },
+  "solutions": [
+   {
+    "id": "sd976bca2",
+    "ours": true,
+    "text": "Add the amounts: 2 5/8 + 1 7/8 + 3 4/8.\nThe fractions all have the same denominator, 8, so add the whole numbers and the fractions separately.\nAdd the whole numbers: 2 + 1 = 3.\n3 + 3 = 6, so the whole numbers make 6.\nAdd the fractions: 5/8 + 7/8 = 12/8.\n12/8 + 4/8 = 16/8, so the fractions make 16/8.\n16/8 is more than 8/8, so rename it as wholes: number bond 16/8 split into 8/8 and 8/8.\n8/8 = 1 and 8/8 = 1, so 16/8 = 2 with 0/8 left over.\nTotal: 6 + 2 = 8.\nSo 2 5/8 + 1 7/8 + 3 4/8 = 8.\nCompare the total with the limit: 8 and 8 are the same number.\nThe total is equal to the limit, 8."
    }
   ]
  },
@@ -22727,6 +23313,23 @@
   ]
  },
  {
+  "id": "q7742fd72b6",
+  "form": "times_as_many_more_than",
+  "gives_what": "an amount a and a whole number k",
+  "asks": "how many more k times as many as a is than a",
+  "gives": {
+   "a": 58,
+   "k": 69
+  },
+  "solutions": [
+   {
+    "id": "s5900b6d4",
+    "ours": true,
+    "text": "Tape diagram: the amount 58 is 1 unit; 69 times as many is 69 units of 58.\nThe longer tape is 69 × 58; the difference is the part of it beyond the first unit, marked p.\nSo p = 69 × 58 − 58.\nMultiply 58 × 69 vertically, first by the 9 ones.\n9 × 8 ones = 72 ones; write 2 in the ones place, regroup 7 tens.\n9 × 5 tens = 45 tens; 45 tens + 7 tens = 52 tens; write 52.\nFirst partial product: 9 × 58 = 522.\nNow multiply by the 6 tens (60): write 0 in the ones place.\n6 × 8 = 48; write 8 in the tens place, regroup 4 hundreds.\n6 × 5 = 30; 30 + 4 = 34; write 34.\nSecond partial product: 60 × 58 = 3,480.\nAdd the partial products: 522 + 3,480.\nOnes: 2 + 0 = 2.\nTens: 2 + 8 = 10 tens; write 0, regroup 1 hundred.\nHundreds: 5 + 4 + 1 = 10 hundreds; write 0, regroup 1 thousand.\nThousands: 3 + 1 = 4.\n69 × 58 = 4,002.\nCheck with an area model: (60 + 9) × (50 + 8) = 3,000 + 480 + 450 + 72 = 4,002.\nNow subtract: 4,002 − 58.\nOnes: 2 is less than 8, and the tens and hundreds are 0, so rename from the thousands.\n4 thousands = 3 thousands + 10 hundreds.\n10 hundreds = 9 hundreds + 10 tens.\n10 tens = 9 tens + 10 ones; the ones become 10 + 2 = 12.\nOnes: 12 − 8 = 4.\nTens: 9 − 5 = 4.\nHundreds: 9 − 0 = 9.\nThousands: 3 − 0 = 3.\n4,002 − 58 = 3,944.\nCheck: the difference is 68 units of 58, and 68 × 58 = 3,944.\np = 3,944"
+   }
+  ]
+ },
+ {
   "id": "q774ce1fafc",
   "form": "measure_compare",
   "gives_what": "two amounts of the same kind, each in its own unit (or given as an expression)",
@@ -23642,6 +24245,23 @@
     "id": "s48bb18a4",
     "ours": false,
     "text": "15 + 30 = 45"
+   }
+  ]
+ },
+ {
+  "id": "q7c7a141179",
+  "form": "rect_area_lw",
+  "gives_what": "a rectangle's length and width (maybe in different units)",
+  "asks": "its area",
+  "gives": {
+   "l": "5 ft 8 in",
+   "w": "3 ft 1 in"
+  },
+  "solutions": [
+   {
+    "id": "sa0877f94",
+    "ours": true,
+    "text": "The length and width use feet and inches together, so write both in one unit, inches, before multiplying.\n1 ft = 12 in.\nLength: 5 ft = 5 × 12 in = 60 in.\nLength: 60 in + 8 in = 68 in.\nWidth: 3 ft = 3 × 12 in = 36 in.\nWidth: 36 in + 1 in = 37 in.\nArea of a rectangle: A = l × w.\nA = 68 in × 37 in.\nMultiply 68 × 37 in columns. First multiply 68 by the 7 ones.\n7 × 8 = 56: write 6 in the ones place, regroup 5 tens.\n7 × 6 tens = 42 tens, plus the 5 regrouped tens = 47 tens: write 7 in the tens place and 4 in the hundreds place.\nFirst partial product: 68 × 7 = 476.\nNow multiply 68 by the 3 tens (30). Write 0 in the ones place.\n3 × 8 = 24: write 4 in the tens place, regroup 2 hundreds.\n3 × 6 = 18, plus the 2 regrouped = 20: write 0 in the hundreds place and 2 in the thousands place.\nSecond partial product: 68 × 30 = 2,040.\nAdd the partial products: 476 + 2,040.\nOnes: 6 + 0 = 6.\nTens: 7 + 4 = 11: write 1, regroup 1 hundred.\nHundreds: 4 + 0 + 1 = 5.\nThousands: 0 + 2 = 2.\n476 + 2,040 = 2,516.\nCheck by estimating: 70 × 40 = 2,800, and 2,516 is close, so the answer is reasonable.\nArea is measured in square units; the sides were in inches, so the area is in square inches.\nAnswer: the area is 2,516 square inches."
    }
   ]
  },
@@ -24645,6 +25265,23 @@
   ]
  },
  {
+  "id": "q8268da492b",
+  "form": "perimeter_of_kind",
+  "gives_what": "a kind of shape (named) and one side length",
+  "asks": "its perimeter",
+  "gives": {
+   "shape": "regular octagon",
+   "side": 5069
+  },
+  "solutions": [
+   {
+    "id": "s26e6c997",
+    "ours": true,
+    "text": "A regular octagon has 8 sides, and in a regular shape all the sides are the same length.\nSo every one of the 8 sides is 5,069 long.\nPerimeter is the distance all the way around: add the lengths of all the sides.\n5,069 + 5,069 + 5,069 + 5,069 + 5,069 + 5,069 + 5,069 + 5,069 is 8 groups of 5,069, so the perimeter = 8 × 5,069.\nEstimate first: 5,069 is about 5,000, and 8 × 5,000 = 40,000, so the perimeter should be a little more than 40,000.\nWrite 5,069 with × 8 under it, lined up at the ones place.\nOnes: 8 × 9 ones = 72 ones.\n72 ones = 7 tens and 2 ones; write 2 in the ones place and regroup the 7 tens above the tens column.\nTens: 8 × 6 tens = 48 tens.\nAdd the regrouped tens: 48 tens + 7 tens = 55 tens.\n55 tens = 5 hundreds and 5 tens; write 5 in the tens place and regroup the 5 hundreds above the hundreds column.\nHundreds: 8 × 0 hundreds = 0 hundreds.\nAdd the regrouped hundreds: 0 hundreds + 5 hundreds = 5 hundreds; write 5 in the hundreds place (nothing to regroup).\nThousands: 8 × 5 thousands = 40 thousands.\nNo thousands were regrouped, so write 40 thousands: 0 in the thousands place and 4 in the ten thousands place.\nRead the product: 40,552.\nCheck against the estimate: 40,552 is a little more than 40,000, so it is reasonable.\nThe perimeter of the regular octagon is 40,552."
+   }
+  ]
+ },
+ {
   "id": "q826ea4e6c7",
   "form": "convert_compound",
   "gives_what": "an amount in two units (such as 2 lb 8 oz) and the smaller unit",
@@ -24756,6 +25393,23 @@
   ]
  },
  {
+  "id": "q83403d3a13",
+  "form": "rect_perimeter",
+  "gives_what": "a rectangle's length and width",
+  "asks": "its perimeter",
+  "gives": {
+   "l": 587,
+   "w": 368
+  },
+  "solutions": [
+   {
+    "id": "s34fd336f",
+    "ours": true,
+    "text": "Sketch a rectangle; label the two long sides 587 units and the two short sides 368 units.\nA rectangle's opposite sides are equal, so the perimeter is length + width + length + width.\nPerimeter formula: P = 2 × (l + w).\nWrite it with the numbers: P = 2 × (587 + 368).\nFirst add the length and width: 587 + 368, lined up by place value.\nOnes: 7 + 8 = 15. Write 5 in the ones place, regroup 1 ten.\nTens: 8 + 6 = 14, plus the regrouped 1 makes 15 tens. Write 5 in the tens place, regroup 1 hundred.\nHundreds: 5 + 3 = 8, plus the regrouped 1 makes 9 hundreds. Write 9 in the hundreds place.\nSo 587 + 368 = 955.\nNow P = 2 × 955.\nOnes: 2 × 5 = 10. Write 0 in the ones place, regroup 1 ten.\nTens: 2 × 5 = 10, plus the regrouped 1 makes 11 tens. Write 1 in the tens place, regroup 1 hundred.\nHundreds: 2 × 9 = 18, plus the regrouped 1 makes 19 hundreds. Write 9 in the hundreds place and 1 in the thousands place.\nSo 2 × 955 = 1,910.\nCheck by adding all four sides: 587 + 587 = 1,174 and 368 + 368 = 736; 1,174 + 736 = 1,910. It matches.\nP = 1,910 units."
+   }
+  ]
+ },
+ {
   "id": "q835f223c98",
   "form": "measure_difference",
   "gives_what": "amounts a and b of the same kind in different units",
@@ -24769,6 +25423,23 @@
     "id": "sfa014d5a",
     "ours": false,
     "text": "21 L = 21,000 mL and 2 L 8 mL = 2,008 mL\n21,000 mL − 2,008 mL in columns, 21,000 renamed as 20 thousands 9 hundreds 9 tens 10 ones: 18,992 mL"
+   }
+  ]
+ },
+ {
+  "id": "q836981c244",
+  "form": "quotient_remainder",
+  "gives_what": "a, b",
+  "asks": "the whole-number quotient of a ÷ b and the remainder",
+  "gives": {
+   "a": 6340,
+   "b": 7
+  },
+  "solutions": [
+   {
+    "id": "sf3cdb55f",
+    "ours": true,
+    "text": "Divide 6340 by 7 with long division, one place at a time, starting with the greatest place.\n6340 is 6 thousands, 3 hundreds, 4 tens and 0 ones.\nThousands: 6 thousands ÷ 7. Since 1 × 7 = 7 and 7 is more than 6, no thousand can go in each group: 0 thousands.\nChange the 6 thousands into 60 hundreds.\nAdd the 3 hundreds: 60 + 3 = 63 hundreds.\nHundreds: 63 hundreds ÷ 7. Find the greatest number that times 7 is at most 63: 9 × 7 = 63, and 10 × 7 = 70 is too many. So 9 hundreds.\nWrite 9 in the hundreds place of the quotient.\nMultiply: 9 × 7 = 63 hundreds.\nSubtract: 63 − 63 = 0 hundreds left.\nBring down the 4 tens: 0 hundreds and 4 tens make 4 tens.\nTens: 4 tens ÷ 7. Since 1 × 7 = 7 and 7 is more than 4, no ten can go in each group: 0 tens.\nWrite 0 in the tens place of the quotient (do not skip it).\nMultiply: 0 × 7 = 0 tens.\nSubtract: 4 − 0 = 4 tens left.\nChange the 4 tens into 40 ones.\nBring down the 0 ones: 40 + 0 = 40 ones.\nOnes: 40 ones ÷ 7. Find the greatest number that times 7 is at most 40: 5 × 7 = 35, and 6 × 7 = 42 is more than 40. So 5 ones.\nWrite 5 in the ones place of the quotient.\nMultiply: 5 × 7 = 35 ones.\nSubtract: 40 − 35 = 5 ones left.\n5 is less than 7, so 5 is the remainder.\nThe quotient is 9 hundreds, 0 tens, 5 ones = 905.\nCheck: 905 × 7 = 6335.\nCheck: 6335 + 5 = 6340, which is the number we divided.\nAnswer: 6340 ÷ 7 = 905 R5 (quotient 905, remainder 5)."
    }
   ]
  },
@@ -25868,6 +26539,23 @@
   ]
  },
  {
+  "id": "q8969c82f80",
+  "form": "frac_estimate_sum",
+  "gives_what": "fractions or mixed numbers x and y",
+  "asks": "an estimate of x + y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "gives": {
+   "x": "29/5",
+   "y": "83/10"
+  },
+  "solutions": [
+   {
+    "id": "sdd39201e",
+    "ours": true,
+    "text": "Estimate 29/5 + 83/10 by rounding each fraction to the nearest whole or half, then adding.\nFirst write 29/5 as a mixed number. Five fifths make 1 whole, so find how many groups of 5 are in 29.\n29 ÷ 5 = 5 R 4, because 5 × 5 = 25 and 29 − 25 = 4.\nSo 29/5 = 25/5 + 4/5 = 5 + 4/5 = 5 4/5.\n5 4/5 is between 5 and 6. Its fraction part 4/5 is more than 1/2, so 5 4/5 is between 5 1/2 and 6.\nThe point halfway between 5 1/2 and 6 is 5 3/4, so compare 4/5 with 3/4.\nThe denominators 5 and 4 are different, so rename both with the common denominator 20.\n4/5 = (4 × 4)/(5 × 4) = 16/20.\n3/4 = (3 × 5)/(4 × 5) = 15/20.\n16/20 > 15/20, so 4/5 > 3/4.\nSo 5 4/5 is past the halfway point 5 3/4, which means it is closer to 6 than to 5 1/2.\n29/5 rounds to 6.\nNext write 83/10 as a mixed number. Ten tenths make 1 whole, so find how many groups of 10 are in 83.\n83 ÷ 10 = 8 R 3, because 8 × 10 = 80 and 83 − 80 = 3.\nSo 83/10 = 80/10 + 3/10 = 8 + 3/10 = 8 3/10.\n8 3/10 is between 8 and 9. Its fraction part 3/10 is less than 1/2 (which is 5/10), so 8 3/10 is between 8 and 8 1/2.\nThe point halfway between 8 and 8 1/2 is 8 1/4, so compare 3/10 with 1/4.\nThe denominators 10 and 4 are different, so rename both with the common denominator 20.\n3/10 = (3 × 2)/(10 × 2) = 6/20.\n1/4 = (1 × 5)/(4 × 5) = 5/20.\n6/20 > 5/20, so 3/10 > 1/4.\nSo 8 3/10 is past the halfway point 8 1/4, which means it is closer to 8 1/2 than to 8.\n83/10 rounds to 8 1/2.\nAdd the rounded numbers: 6 + 8 1/2.\nAdd the wholes: 6 + 8 = 14.\nThere is no other fraction to add to the 1/2, so 6 + 8 1/2 = 14 1/2.\n29/5 + 83/10 is about 14 1/2."
+   }
+  ]
+ },
+ {
   "id": "q897d518feb",
   "form": "product",
   "gives_what": "a, b",
@@ -26103,6 +26791,23 @@
     "id": "s6a6006d7",
     "ours": false,
     "text": "number bond: 5 1/2 h as 300 min and 30 min\n5 1/2 h = 330 min"
+   }
+  ]
+ },
+ {
+  "id": "q8a9c120fe3",
+  "form": "frac_estimate_sum",
+  "gives_what": "fractions or mixed numbers x and y",
+  "asks": "an estimate of x + y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "gives": {
+   "x": "14 5/12",
+   "y": "8 7/10"
+  },
+  "solutions": [
+   {
+    "id": "s7733ddbf",
+    "ours": true,
+    "text": "Round 14 5/12 to the nearest whole or half: it is between 14 and 15, and the benchmarks to check are 14, 14 1/2 and 15.\nWrite 1/2 in twelfths: 1/2 = 6/12.\n5/12 is 5/12 more than 0, so 14 5/12 is 5/12 away from 14.\n5/12 is 1/12 less than 6/12, so 14 5/12 is 1/12 away from 14 1/2.\n1/12 is less than 5/12, so 14 5/12 is closest to 14 1/2 (it is even farther from 15).\n14 5/12 rounds to 14 1/2.\nRound 8 7/10 to the nearest whole or half: it is between 8 and 9, and the benchmarks to check are 8, 8 1/2 and 9.\nWrite 1/2 in tenths: 1/2 = 5/10.\n7/10 is 2/10 more than 5/10, so 8 7/10 is 2/10 away from 8 1/2.\n7/10 is 3/10 less than 10/10 = 1, so 8 7/10 is 3/10 away from 9.\n2/10 is less than 3/10, so 8 7/10 is closest to 8 1/2 (it is even farther from 8).\n8 7/10 rounds to 8 1/2.\nAdd the rounded numbers: 14 1/2 + 8 1/2.\nAdd the whole parts: 14 + 8 = 22.\nAdd the fractional parts: 1/2 + 1/2 = 2/2.\n2/2 = 1, which is 1 or more, so regroup it into the wholes: 22 + 1 = 23.\nSo 14 1/2 + 8 1/2 = 23.\nEstimate: 14 5/12 + 8 7/10 is about 23."
    }
   ]
  },
@@ -27370,6 +28075,24 @@
   ]
  },
  {
+  "id": "q9172ed85d8",
+  "form": "convert",
+  "gives_what": "an amount q (whole, fraction or mixed number) in a unit and a smaller unit of the same kind",
+  "asks": "q in the smaller unit",
+  "gives": {
+   "q": 9,
+   "unit": "lb",
+   "to": "oz"
+  },
+  "solutions": [
+   {
+    "id": "s1d730c1c",
+    "ours": true,
+    "text": "1 lb = 16 oz.\nSo 9 lb is 9 groups of 16 oz: 16 + 16 + 16 + 16 + 16 + 16 + 16 + 16 + 16.\nEach 16 is 1 ten and 6 ones.\nAdd the ones: 6 + 6 + 6 + 6 + 6 + 6 + 6 + 6 + 6 = 54 ones.\n54 ones is 5 tens and 4 ones.\nWrite 4 in the ones place and carry the 5 tens to the tens place.\nAdd the tens: 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 9 tens.\nAdd the 5 carried tens: 9 + 5 = 14 tens.\n14 tens is 1 hundred and 4 tens.\nWrite 4 in the tens place and carry the 1 hundred to the hundreds place.\nAdd the hundreds: there are no hundreds in the addends, so 0 + 1 carried = 1 hundred.\nWrite 1 in the hundreds place.\nThe sum is 1 hundred, 4 tens, 4 ones = 144.\n9 lb = 144 oz."
+   }
+  ]
+ },
+ {
   "id": "q91b98eca1a",
   "form": "quotient",
   "gives_what": "a, b (b divides a)",
@@ -27500,6 +28223,25 @@
     "id": "sa45e6736",
     "ours": false,
     "text": "tape diagrams: 5 3/16 drawn as 5 and 3/16; the other as 4 copies; the difference marked ?\n4 × 5 3/16 = 4 × (5 + 3/16)\n= (4 × 5) + (4 × 3/16)\n= 20 + 12/16\n= 20 12/16\n20 12/16 − 5 3/16 = 15 12/16 − 3/16; number bond: 15 12/16 split into 15 and 12/16\n= 15 9/16"
+   }
+  ]
+ },
+ {
+  "id": "q926990e8fd",
+  "form": "frac_sum",
+  "gives_what": "fractions, mixed numbers or whole numbers (two or more)",
+  "asks": "their sum",
+  "gives": {
+   "xs": [
+    "5 7/12",
+    "3/4"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "sc5adce87",
+    "ours": true,
+    "text": "Find the sum 5 7/12 + 3/4.\nThe fractional parts have different denominators, 12 and 4.\n12 is a multiple of 4, because 4 × 3 = 12, so rename 3/4 in twelfths.\n3/4 = (3 × 3)/(4 × 3) = 9/12.\nSo the sum is 5 7/12 + 9/12.\nLook at 5 7/12: it needs 12/12 - 7/12 = 5/12 more to make the next whole, 6.\nSplit 9/12 into the part that completes the whole and the part left over: 9/12 = 5/12 + 4/12.\nAdd the 5/12 to 5 7/12: 5 7/12 + 5/12 = 5 12/12 = 6.\nAdd the part left over: 6 + 4/12 = 6 4/12.\nSimplify 4/12: 4 and 12 are both divisible by 4.\n4/12 = (4 ÷ 4)/(12 ÷ 4) = 1/3.\nSo 6 4/12 = 6 1/3.\nCheck: 5 7/12 + 9/12 = 5 16/12, and 16/12 = 1 4/12, so 5 + 1 4/12 = 6 4/12 = 6 1/3.\nAnswer: 5 7/12 + 3/4 = 6 1/3."
    }
   ]
  },
@@ -27975,6 +28717,35 @@
     "id": "sd43dde06",
     "ours": false,
     "text": "area model: side 4 + 10, other side 12; parts 4 × 12 and 10 × 12\nvertically: 12 × 14; partial products 48 (4 ones × 12 ones) and 120 (1 ten × 12 ones); sum 168"
+   }
+  ]
+ },
+ {
+  "id": "q94c9e03b81",
+  "form": "rect_areas_sum",
+  "gives_what": "several rectangles' lengths and widths",
+  "asks": "their total area",
+  "gives": {
+   "rects": [
+    [
+     36,
+     27
+    ],
+    [
+     409,
+     6
+    ],
+    [
+     18,
+     18
+    ]
+   ]
+  },
+  "solutions": [
+   {
+    "id": "s2e4c2a81",
+    "ours": true,
+    "text": "Each rectangle's area is length × width. Find all three areas, then add them.\nRectangle 1: 36 by 27. Area = 36 × 27.\nSplit 27 into 20 + 7.\n36 × 7: 6 × 7 = 42, write 2, regroup 4 tens.\n3 tens × 7 = 21 tens, plus 4 tens = 25 tens. So 36 × 7 = 252.\n36 × 20: 36 × 2 = 72, so 36 × 20 = 720.\nAdd the partial products: 252 + 720 = 972.\nArea of rectangle 1 = 972 square units.\nRectangle 2: 409 by 6. Area = 409 × 6.\nOnes: 9 × 6 = 54, write 4, regroup 5 tens.\nTens: 0 × 6 = 0 tens, plus 5 tens = 5 tens, write 5.\nHundreds: 4 × 6 = 24 hundreds, write 24.\nSo 409 × 6 = 2,454.\nArea of rectangle 2 = 2,454 square units.\nRectangle 3: 18 by 18 (a square). Area = 18 × 18.\nSplit 18 into 10 + 8.\n18 × 8: 8 × 8 = 64, write 4, regroup 6 tens.\n1 ten × 8 = 8 tens, plus 6 tens = 14 tens. So 18 × 8 = 144.\n18 × 10 = 180.\nAdd the partial products: 144 + 180 = 324.\nArea of rectangle 3 = 324 square units.\nAdd the areas: 972 + 2,454 + 324.\nFirst 972 + 2,454.\nOnes: 2 + 4 = 6.\nTens: 7 + 5 = 12 tens, write 2, regroup 1 hundred.\nHundreds: 9 + 4 + 1 = 14 hundreds, write 4, regroup 1 thousand.\nThousands: 0 + 2 + 1 = 3.\nSo 972 + 2,454 = 3,426.\nNext 3,426 + 324.\nOnes: 6 + 4 = 10, write 0, regroup 1 ten.\nTens: 2 + 2 + 1 = 5.\nHundreds: 4 + 3 = 7.\nThousands: 3.\nSo 3,426 + 324 = 3,750.\nCheck by estimating: about 1,000 + 2,400 + 300 = 3,700, close to 3,750.\nTotal area = 3,750 square units."
    }
   ]
  },
@@ -30670,6 +31441,24 @@
   ]
  },
  {
+  "id": "qa157301270",
+  "form": "convert",
+  "gives_what": "an amount q (whole, fraction or mixed number) in a unit and a smaller unit of the same kind",
+  "asks": "q in the smaller unit",
+  "gives": {
+   "q": "18 7/8",
+   "unit": "lb",
+   "to": "oz"
+  },
+  "solutions": [
+   {
+    "id": "sb97e6cc5",
+    "ours": true,
+    "text": "1 lb = 16 oz.\nSplit 18 7/8 lb into its whole part and its fraction part: 18 lb and 7/8 lb.\nWhole part: 18 lb = 18 × 16 oz.\nBreak 18 into 10 and 8.\n10 × 16 = 160.\n8 × 16 = 128.\nAdd the partial products 160 + 128, one place at a time.\nOnes: 0 + 8 = 8 ones.\nTens: 6 + 2 = 8 tens.\nHundreds: 1 + 1 = 2 hundreds.\n160 + 128 = 288, so 18 lb = 288 oz.\nFraction part: 7/8 lb is 7 eighths of a pound.\n1/8 lb = 16 ÷ 8 = 2 oz.\n7/8 lb = 7 × 2 oz = 14 oz.\nNow add the two parts: 288 oz + 14 oz.\nOnes: 8 + 4 = 12 ones.\nRegroup 10 ones as 1 ten; 2 ones are left.\nTens: 8 + 1 = 9 tens, plus the regrouped 1 ten = 10 tens.\nRegroup 10 tens as 1 hundred; 0 tens are left.\nHundreds: 2 + 0 = 2 hundreds, plus the regrouped 1 hundred = 3 hundreds.\n288 + 14 = 302.\nCheck the size: 18 lb = 288 oz and 19 lb = 304 oz, and 302 oz is between them, just under 19 lb.\n18 7/8 lb = 302 oz."
+   }
+  ]
+ },
+ {
   "id": "qa16463d193",
   "form": "mixed_difference",
   "gives_what": "amounts a ≥ b of the same kind, each in one unit or two (such as 1 m 15 cm), and `unit` 'any' or 'mixed' as in mixed_sum",
@@ -31204,6 +31993,34 @@
     "id": "s74d3aa40",
     "ours": false,
     "text": "the least is 13 hundredths and the greatest 4 tenths: endpoints 0.1, the tenth before 13 hundredths, and 0.4\nnumber line from 0.1 to 0.4 marked in hundredths; points at 13/100, 17/100, 2/10, 3/10, 34/100, 4/10\nthe same points labelled as decimals: 0.13, 0.17, 0.2, 0.3, 0.34, 0.4\n0.13, 0.17, 0.2, 0.3, 0.34, 0.4"
+   }
+  ]
+ },
+ {
+  "id": "qa483842869",
+  "form": "border_area",
+  "gives_what": "a rectangle's length and width, the width of a border all around it, and the lengths and widths of any smaller rectangles placed in the border",
+  "asks": "the area of the border they leave uncovered",
+  "gives": {
+   "l": "4 ft 2 in",
+   "w": "3 ft",
+   "width": "2 1/2 in",
+   "cuts": [
+    [
+     "1 ft 3 in",
+     "2 in"
+    ],
+    [
+     "2 1/2 in",
+     "8 in"
+    ]
+   ]
+  },
+  "solutions": [
+   {
+    "id": "s4f9e147e",
+    "ours": true,
+    "text": "Unlike units: change every measure to inches (1 ft = 12 in).\nLength: 4 ft 2 in = (4 × 12) in + 2 in\n= 48 in + 2 in\n= 50 in\nWidth: 3 ft = 3 × 12 in = 36 in\nBorder width: 2 1/2 in (already in inches)\nFirst rectangle on the border: 1 ft 3 in = 12 in + 3 in = 15 in, so it is 15 in by 2 in\nSecond rectangle on the border: 2 1/2 in by 8 in (already in inches)\nPlan: cut the border into two long pieces that run the whole outside length, and two short pieces that fit between them along the 36 in sides.\nOutside length = 2 1/2 + 50 + 2 1/2\n= 55 in\nEach long piece is 2 1/2 in by 55 in; each short piece is 2 1/2 in by 36 in.\nOne long piece: 2 1/2 × 55 = (2 × 55) + (1/2 × 55)\n= 110 + 55/2\n= 110 + 27 1/2\n= 137 1/2 in²\nTwo long pieces: 137 1/2 + 137 1/2 = 275 in²\nOne short piece: 2 1/2 × 36 = (2 × 36) + (1/2 × 36)\n= 72 + 36/2\n= 72 + 18\n= 90 in²\nTwo short pieces: 90 + 90 = 180 in²\nWhole border: 275 + 180 = 455 in²\nFirst rectangle on the border: 15 × 2 = 30 in²\nSecond rectangle on the border: 2 1/2 × 8 = (2 × 8) + (1/2 × 8)\n= 16 + 8/2\n= 16 + 4\n= 20 in²\nBoth rectangles together: 30 + 20 = 50 in²\nBorder left showing: 455 − 50 = 405 in²\nAnswer: 405 in²"
    }
   ]
  },
@@ -32315,6 +33132,23 @@
   ]
  },
  {
+  "id": "qa9e9de38a5",
+  "form": "quotient",
+  "gives_what": "a, b (b divides a)",
+  "asks": "a ÷ b",
+  "gives": {
+   "a": 4056,
+   "b": 8
+  },
+  "solutions": [
+   {
+    "id": "sa6fa77f3",
+    "ours": true,
+    "text": "Find 4,056 ÷ 8 by taking away multiples of 8.\nTry thousands: 8 × 1,000 = 8,000.\n8,000 is more than 4,056, so no thousands can be taken away.\nTry hundreds: 8 × 100 = 800, which is less than 4,056.\nFind the most hundreds: 8 × 500 = 4,000, which is less than 4,056.\n8 × 600 = 4,800, which is more than 4,056, so use 500.\nTake away 4,000: 4,056 − 4,000 = 56.\nWrite 500 as the first part of the quotient.\nTry tens: 8 × 10 = 80.\n80 is more than 56, so no tens can be taken away (the tens part is 0).\nTry ones: find the multiple of 8 that is 56 or just less.\n8 × 7 = 56.\nTake away 56: 56 − 56 = 0.\nWrite 7 as the next part of the quotient.\n0 is less than 8, so stop. The remainder is 0.\nAdd the parts of the quotient: 500 + 7 = 507.\nCheck: 507 × 8 = 4,000 + 56 = 4,056.\n4,056 ÷ 8 = 507."
+   }
+  ]
+ },
+ {
   "id": "qaa02a76b98",
   "form": "quotient",
   "gives_what": "a, b (b divides a)",
@@ -32466,6 +33300,24 @@
     "id": "s7c5e2bee",
     "ours": false,
     "text": "9 9/10 + 2 45/100 = 9 90/100 + 2 45/100, with 45/100 split as 10/100 and 35/100\n= 12 35/100\n9.9 + 2.45 = 12.35"
+   }
+  ]
+ },
+ {
+  "id": "qab2966e91b",
+  "form": "angle_missing_part",
+  "gives_what": "a whole angle (right, straight or full turn), the measures of some of its parts, and a count n of equal unknown parts",
+  "asks": "the measure of each unknown part",
+  "gives": {
+   "whole": 360,
+   "known": [],
+   "n": 8
+  },
+  "solutions": [
+   {
+    "id": "saf1676e6",
+    "ours": true,
+    "text": "The whole angle is a full turn, which measures 360°.\nNo parts are measured, so all of the 360° is shared among the 8 equal unknown parts.\nEach part is 360° ÷ 8.\nDivide 360 by 8 starting at the hundreds place.\nHundreds: 3 hundreds ÷ 8 is less than 1, so write no hundreds digit in the quotient.\nRegroup the 3 hundreds as 30 tens; 30 tens + 6 tens = 36 tens.\nTens: 36 ÷ 8 = 4, because 8 × 4 = 32 and 8 × 5 = 40 is too much; write 4 in the tens place.\n36 − 32 = 4 tens left over.\nRegroup the 4 tens as 40 ones; 40 ones + 0 ones = 40 ones.\nOnes: 40 ÷ 8 = 5, because 8 × 5 = 40; write 5 in the ones place.\n40 − 40 = 0, so there is no remainder.\nThe quotient is 45, so 360 ÷ 8 = 45.\nCheck: 45 × 8 = 360, so 8 parts of 45° make the full turn of 360°.\nEach unknown part measures 45°."
    }
   ]
  },
@@ -32810,6 +33662,26 @@
     "id": "se54b1a90",
     "ours": false,
     "text": "the rectangle cut on both diagonals: 4 triangles, 2 on the long sides and 2 on the short sides\na long-side triangle cut in half along the line through the centre parallel to the short sides\nthe two halves put side by side make a triangle that exactly covers a short-side triangle\nso the 4 triangles have equal area: each is 1 fourth of the rectangle"
+   }
+  ]
+ },
+ {
+  "id": "qad1e7c9def",
+  "form": "units_times_ten",
+  "gives_what": "a number given as counts of place-value units (such as 3 hundreds 2 tens)",
+  "asks": "10 × the number",
+  "gives": {
+   "counts": {
+    "1000": 9,
+    "100": 10,
+    "10": 16
+   }
+  },
+  "solutions": [
+   {
+    "id": "s00bf63f2",
+    "ours": true,
+    "text": "The number is 9 thousands 10 hundreds 16 tens. We need 10 × this number.\nFirst write the number with one digit in each place. Start with the tens.\n16 tens = 10 tens + 6 tens.\n10 tens = 1 hundred, so 16 tens = 1 hundred 6 tens.\nMove the 1 hundred to the hundreds: 10 hundreds + 1 hundred = 11 hundreds.\n11 hundreds = 10 hundreds + 1 hundred.\n10 hundreds = 1 thousand, so 11 hundreds = 1 thousand 1 hundred.\nMove the 1 thousand to the thousands: 9 thousands + 1 thousand = 10 thousands.\n10 thousands = 1 ten thousand 0 thousands.\nSo the number is 1 ten thousand 0 thousands 1 hundred 6 tens 0 ones.\nIn digits: 10,160 (the 0 in the thousands place holds the empty place).\nCheck: 9,000 + 1,000 + 160 = 10,160.\nNow multiply by 10: each digit moves one place to the left, to a place worth 10 times as much.\n1 ten thousand × 10 = 1 hundred thousand.\n0 thousands × 10 = 0 ten thousands.\n1 hundred × 10 = 1 thousand.\n6 tens × 10 = 6 hundreds.\n0 ones × 10 = 0 tens, and the ones place is now empty, so write 0 ones.\nSo 10 × 10,160 = 1 hundred thousand 0 ten thousands 1 thousand 6 hundreds 0 tens 0 ones.\nIn digits: 101,600.\nAnswer: 10 × (9 thousands 10 hundreds 16 tens) = 101,600."
    }
   ]
  },
@@ -33885,6 +34757,22 @@
   ]
  },
  {
+  "id": "qb44de276fb",
+  "form": "square_side_from_perimeter",
+  "gives_what": "a square's perimeter",
+  "asks": "its side length",
+  "gives": {
+   "P": 7628
+  },
+  "solutions": [
+   {
+    "id": "s394696b4",
+    "ours": true,
+    "text": "A square has 4 equal sides, so its perimeter is 4 times the length of one side.\nSo the side length is the perimeter divided by 4: 7628 ÷ 4.\nDivide the thousands: 7 thousands ÷ 4 = 1 thousand, because 4 × 1 = 4.\nSubtract: 7 − 4 = 3 thousands left over.\nRegroup the 3 thousands as 30 hundreds and add the 6 hundreds: 30 + 6 = 36 hundreds.\nDivide the hundreds: 36 hundreds ÷ 4 = 9 hundreds, because 4 × 9 = 36.\nSubtract: 36 − 36 = 0 hundreds left over.\nBring down the 2 tens: 0 + 2 = 2 tens.\nDivide the tens: 2 tens ÷ 4 = 0 tens, because 4 does not go into 2; write 0 in the tens place of the answer.\nSubtract: 2 − 0 = 2 tens left over.\nRegroup the 2 tens as 20 ones and add the 8 ones: 20 + 8 = 28 ones.\nDivide the ones: 28 ones ÷ 4 = 7 ones, because 4 × 7 = 28.\nSubtract: 28 − 28 = 0, so there is no remainder.\nRead the quotient: 1 thousand, 9 hundreds, 0 tens, 7 ones = 1907.\nCheck by multiplying: 4 × 1907 = 4 × 1000 + 4 × 900 + 4 × 7 = 4000 + 3600 + 28 = 7628, which matches the perimeter.\nThe side length of the square is 1907."
+   }
+  ]
+ },
+ {
   "id": "qb466fc632d",
   "form": "compose_units",
   "gives_what": "a count c of a place-value unit u (such as 16 hundredths)",
@@ -34132,6 +35020,35 @@
     "id": "sec9f2237",
     "ours": false,
     "text": "tape diagram: 9 units, the first marked 1/2, the whole marked ?\n9 × 1/2 = (4 × 2/2) + 1/2 = 4 1/2\nnumber line from 0 to 5 in halves: a jump of 4 × 2/2 from 0 to 4, then a jump of 1/2 to 4 1/2\n4 1/2"
+   }
+  ]
+ },
+ {
+  "id": "qb5567f810d",
+  "form": "rect_areas_sum",
+  "gives_what": "several rectangles' lengths and widths",
+  "asks": "their total area",
+  "gives": {
+   "rects": [
+    [
+     "3 ft 8 in",
+     "26 in"
+    ],
+    [
+     "2 yd",
+     "15 in"
+    ],
+    [
+     "9 in",
+     "7 in"
+    ]
+   ]
+  },
+  "solutions": [
+   {
+    "id": "s7df40dba",
+    "ours": true,
+    "text": "The sides are in different units, so change every length to inches, the smallest unit given.\nRectangle 1: 3 ft = 3 × 12 in = 36 in.\n3 ft 8 in = 36 in + 8 in = 44 in.\nRectangle 1 is 44 in by 26 in.\nRectangle 2: 2 yd = 2 × 3 ft = 6 ft.\n6 ft = 6 × 12 in = 72 in.\nRectangle 2 is 72 in by 15 in.\nRectangle 3 is already in inches: 9 in by 7 in.\nArea of a rectangle = length × width.\nRectangle 1: A = 44 × 26.\n44 × 6 = 264 (4 × 6 = 24, write 4, carry 2; 4 × 6 = 24, plus 2 is 26).\n44 × 20 = 880 (44 × 2 = 88, then times 10).\n264 + 880 = 1,144 (4 + 0 = 4; 6 + 8 = 14, write 4, carry 1; 2 + 8 + 1 = 11).\nRectangle 1 area = 1,144 square inches.\nRectangle 2: A = 72 × 15.\n72 × 5 = 360 (2 × 5 = 10, write 0, carry 1; 7 × 5 = 35, plus 1 is 36).\n72 × 10 = 720.\n360 + 720 = 1,080 (0 + 0 = 0; 6 + 2 = 8; 3 + 7 = 10).\nRectangle 2 area = 1,080 square inches.\nRectangle 3: A = 9 × 7 = 63 square inches.\nAdd the three areas: 1,144 + 1,080 + 63.\n1,144 + 1,080 = 2,224 (4 + 0 = 4; 4 + 8 = 12, write 2, carry 1; 1 + 0 + 1 = 2; 1 + 1 = 2).\n2,224 + 63 = 2,287 (4 + 3 = 7; 2 + 6 = 8; 2 + 0 = 2; 2).\nCombined area = 2,287 square inches."
    }
   ]
  },
@@ -34415,6 +35332,23 @@
   ]
  },
  {
+  "id": "qb69ffe6fc6",
+  "form": "frac_compare",
+  "gives_what": "fractions x and y",
+  "asks": "which is greater (or that they are equal)",
+  "gives": {
+   "x": "5 3/4",
+   "y": "34/6"
+  },
+  "solutions": [
+   {
+    "id": "s767ab909",
+    "ours": true,
+    "text": "Compare 5 3/4 and 34/6.\nFirst write 5 3/4 as a fraction.\n5 = 20/4, because 5 × 4 = 20.\n20/4 + 3/4 = 23/4, so 5 3/4 = 23/4.\nNow compare 23/4 and 34/6.\nThe denominators 4 and 6 are different, and 4 is not a factor of 6, so we need a common denominator.\nMultiples of 4: 4, 8, 12.\nMultiples of 6: 6, 12.\n12 is a multiple of both 4 and 6, so use 12 as the common denominator.\n4 × 3 = 12, so multiply the numerator and denominator of 23/4 by 3.\n23/4 = (23 × 3)/(4 × 3) = 69/12.\n6 × 2 = 12, so multiply the numerator and denominator of 34/6 by 2.\n34/6 = (34 × 2)/(6 × 2) = 68/12.\nBoth fractions are now twelfths, so compare the numerators: 69 > 68.\nSo 69/12 > 68/12.\n5 3/4 > 34/6"
+   }
+  ]
+ },
+ {
   "id": "qb6cd95ccff",
   "form": "multiple_ones_digits",
   "gives_what": "a whole number k",
@@ -34556,6 +35490,24 @@
   ]
  },
  {
+  "id": "qb85c267076",
+  "form": "whole_times_frac",
+  "gives_what": "an expression k × x, k whole, x a fraction",
+  "asks": "its value as a fraction",
+  "gives": {
+   "k": 6,
+   "x": "5/8",
+   "order": "x × k"
+  },
+  "solutions": [
+   {
+    "id": "sbdcc509a",
+    "ours": true,
+    "text": "The problem is 5/8 × 6.\nMultiplying gives the same answer in either order, so 5/8 × 6 = 6 × 5/8.\n6 × 5/8 means 6 groups of 5/8.\n5/8 is 5 eighths, so 5/8 = 5 × 1/8.\nSo 6 × 5/8 = 6 × (5 × 1/8) = (6 × 5) × 1/8.\n6 × 5 = 30.\nSo 6 × 5/8 = 30 × 1/8 = 30 eighths.\n30 eighths is written 30/8.\nCheck by adding: 5/8 + 5/8 + 5/8 + 5/8 + 5/8 + 5/8 = 30/8.\nThe numerator 30 and the denominator 8 can both be divided by 2.\n30 ÷ 2 = 15.\n8 ÷ 2 = 4.\nSo 30/8 = 15/4.\n15 and 4 have no common factor other than 1, so 15/4 is in simplest form.\n15/4 is more than 1 because 15 is greater than 4.\n4 fourths make 1 whole, and 15 ÷ 4 = 3 remainder 3.\nSo 15/4 = 3 wholes and 3/4 left over = 3 3/4.\nAnswer: 5/8 × 6 = 30/8 = 15/4 (which is 3 3/4)."
+   }
+  ]
+ },
+ {
   "id": "qb86cd72769",
   "form": "times_as_many",
   "gives_what": "an amount a and a whole number k",
@@ -34689,6 +35641,40 @@
     "id": "sda1099e7",
     "ours": false,
     "text": "standard algorithm: 392 × 6; the regrouped 1 ten and 5 hundreds written on the line, each crossed out once added; 2,352"
+   }
+  ]
+ },
+ {
+  "id": "qb96c3868c4",
+  "form": "frac_estimate_difference",
+  "gives_what": "fractions or mixed numbers x ≥ y",
+  "asks": "an estimate of x − y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "gives": {
+   "x": "10 1/8",
+   "y": "3 3/8"
+  },
+  "solutions": [
+   {
+    "id": "s30b2fa1d",
+    "ours": true,
+    "text": "Round 10 1/8 to the nearest whole or half: its fraction part is 1/8.\n1/8 is 1/8 away from 0 and 3/8 away from 1/2 (1/2 = 4/8), so 1/8 is closer to 0.\nSo 10 1/8 rounds to 10.\nRound 3 3/8 to the nearest whole or half: its fraction part is 3/8.\n3/8 is 3/8 away from 0, 1/8 away from 1/2 (4/8), and 5/8 away from 1 (8/8), so 3/8 is closest to 1/2.\nSo 3 3/8 rounds to 3 1/2.\nEstimate: 10 − 3 1/2.\nThere is no half in 10 to take 1/2 from, so rename 1 of the 10 wholes as 2/2: 10 = 9 2/2.\nSubtract the fraction parts: 2/2 − 1/2 = 1/2.\nSubtract the whole parts: 9 − 3 = 6.\nThe estimate is 6 1/2.\nCheck by finding the difference itself: 10 1/8 − 3 3/8.\nThe fraction parts: 1/8 is less than 3/8, so 3/8 cannot be taken from 1/8.\nRename 1 of the 10 wholes as 8/8: 10 1/8 = 9 + 8/8 + 1/8 = 9 9/8.\nSubtract the fraction parts: 9/8 − 3/8 = 6/8.\nSubtract the whole parts: 9 − 3 = 6.\nThe difference is 6 6/8.\n6/8 = 3/4 (divide top and bottom by 2), so the difference is 6 3/4.\n6 3/4 is close to the estimate 6 1/2 (only 1/4 more), so the estimate is reasonable.\nAnswer: the difference is about 6 1/2."
+   }
+  ]
+ },
+ {
+  "id": "qb97cd6bf88",
+  "form": "perimeter_of_kind",
+  "gives_what": "a kind of shape (named) and one side length",
+  "asks": "its perimeter",
+  "gives": {
+   "shape": "regular hexagon",
+   "side": "13 ft 9 in"
+  },
+  "solutions": [
+   {
+    "id": "sd838ccae",
+    "ours": true,
+    "text": "A hexagon has 6 sides.\nA regular hexagon has all 6 sides the same length, so every side is 13 ft 9 in.\nPerimeter is the distance all the way around: add the 6 sides.\nAdding 6 equal sides is the same as multiplying by 6: perimeter = 6 × 13 ft 9 in.\nMultiply the feet and the inches separately: (6 × 13 ft) + (6 × 9 in).\nFeet: 6 × 13 with the standard algorithm.\n6 × 3 ones = 18 ones; write 8 in the ones place and regroup 1 ten.\n6 × 1 ten = 6 tens; add the regrouped 1 ten to get 7 tens.\n6 × 13 = 78, so 6 × 13 ft = 78 ft.\nInches: 6 × 9 in = 54 in.\nSo far the perimeter is 78 ft 54 in.\n54 in is more than 12 in, so rename inches as feet: 1 ft = 12 in.\n4 × 12 in = 48 in, and 5 × 12 in = 60 in is too much, so 54 in holds 4 whole feet.\n54 in - 48 in = 6 in left over.\nSo 54 in = 4 ft 6 in.\nAdd the 4 ft to the feet: 78 ft + 4 ft = 82 ft.\n78 ft 54 in = 82 ft 6 in.\nCheck: 6 sides of 13 ft 9 in; 13 ft 9 in = 13 × 12 + 9 = 165 in; 6 × 165 in = 990 in; 82 × 12 + 6 = 984 + 6 = 990 in. It matches.\nThe perimeter of the regular hexagon is 82 ft 6 in."
    }
   ]
  },
@@ -36115,6 +37101,23 @@
     "id": "s7c180481",
     "ours": false,
     "text": "tape diagram: A one unit of 1/2 h; B six such units; A and B together ?\n1 unit = 1/2 h\n7 units = 7 × 1/2 h = 7/2 h = 3 1/2 h\n1/2 h = 30 min\n3 h = 180 min\n3 1/2 h = 180 min + 30 min = 210 min"
+   }
+  ]
+ },
+ {
+  "id": "qbf81a059ac",
+  "form": "quotient_remainder",
+  "gives_what": "a, b",
+  "asks": "the whole-number quotient of a ÷ b and the remainder",
+  "gives": {
+   "a": 7405,
+   "b": 7
+  },
+  "solutions": [
+   {
+    "id": "se1631831",
+    "ours": true,
+    "text": "Divide 7,405 by 7 by taking away multiples of 7 until less than 7 is left.\nStart with the thousands: 7 × 1,000 = 7,000.\n7,000 is not more than 7,405, so take away 1,000 sevens.\n7,405 − 7,000 = 405.\nWrite down 1,000 as the first part of the quotient.\n405 is left. Try the hundreds: 7 × 100 = 700.\n700 is more than 405, so no hundreds of sevens can be taken away.\nTry tens of sevens: 7 × 50 = 350.\nCheck the next ten: 7 × 60 = 420, and 420 is more than 405, so 50 sevens is the most.\nTake away 350 from 405.\nOnes: 5 − 0 = 5.\nTens: 0 − 5 can't be done, so regroup 1 hundred as 10 tens: 4 hundreds become 3 hundreds, 0 tens become 10 tens.\nTens: 10 − 5 = 5.\nHundreds: 3 − 3 = 0.\n405 − 350 = 55.\nWrite down 50 as the second part of the quotient.\n55 is left. Try ones of sevens: 7 × 7 = 49.\nCheck the next one: 7 × 8 = 56, and 56 is more than 55, so 7 sevens is the most.\nTake away 49 from 55.\nOnes: 5 − 9 can't be done, so regroup 1 ten as 10 ones: 5 tens become 4 tens, 5 ones become 15 ones.\nOnes: 15 − 9 = 6.\nTens: 4 − 4 = 0.\n55 − 49 = 6.\nWrite down 7 as the third part of the quotient.\n6 is left, and 6 is less than 7, so stop: 6 is the remainder.\nAdd the parts of the quotient: 1,000 + 50 + 7 = 1,057.\nThe quotient has 0 hundreds because no hundreds of sevens were taken away.\nCheck: 1,057 × 7 = 7,000 + 350 + 49 = 7,399.\nAdd the remainder: 7,399 + 6 = 7,405, the number we started with.\nAnswer: 7,405 ÷ 7 = 1,057 R6."
    }
   ]
  },
@@ -39084,6 +40087,26 @@
   ]
  },
  {
+  "id": "qccfd49c7c9",
+  "form": "frac_sum",
+  "gives_what": "fractions, mixed numbers or whole numbers (two or more)",
+  "asks": "their sum",
+  "gives": {
+   "xs": [
+    "3 5/8",
+    "2 7/8",
+    "4 6/8"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "sb620c663",
+    "ours": true,
+    "text": "Find 3 5/8 + 2 7/8 + 4 6/8.\nAll three fractions are eighths, so we can add them as they are.\nAdd the ones first: 3 + 2 + 4 = 9.\nKeep the first fraction with the ones: 9 5/8. Now we must add 7/8 and then 6/8.\nStep 1: add 7/8 to 9 5/8.\n9 5/8 needs 3/8 more to make the next whole, 10, because 5/8 + 3/8 = 8/8 = 1.\nNumber bond: split 7/8 into 3/8 and 4/8 (3/8 + 4/8 = 7/8).\n9 5/8 + 3/8 = 10.\n10 + 4/8 = 10 4/8.\nSo 9 5/8 + 7/8 = 10 4/8.\nStep 2: add 6/8 to 10 4/8.\n10 4/8 needs 4/8 more to make the next whole, 11, because 4/8 + 4/8 = 8/8 = 1.\nNumber bond: split 6/8 into 4/8 and 2/8 (4/8 + 2/8 = 6/8).\n10 4/8 + 4/8 = 11.\n11 + 2/8 = 11 2/8.\nSo 10 4/8 + 6/8 = 11 2/8.\nCheck: the eighths are 5/8 + 7/8 + 6/8 = 18/8 = 8/8 + 8/8 + 2/8 = 2 2/8, and 9 + 2 2/8 = 11 2/8.\nAnswer: 3 5/8 + 2 7/8 + 4 6/8 = 11 2/8."
+   }
+  ]
+ },
+ {
   "id": "qccffe678d4",
   "form": "quotient_remainder",
   "gives_what": "a, b",
@@ -39453,6 +40476,23 @@
     "id": "s93aaaeb4",
     "ours": false,
     "text": "tape diagram: 2,400 in 5 equal units; 4 of the units marked ?\nlong division 2,400 ÷ 5: 24 hundreds: 4 written, 20 subtracted, 4 left; 40 tens: 8 written, 40 subtracted, 0 left; 0 ones: 0 written, 0 subtracted, 0 left; quotient 480\n480 × 4 = 1,920\n1,920 in 4 groups; the group size is unknown"
+   }
+  ]
+ },
+ {
+  "id": "qcec5f5775f",
+  "form": "part_plus_less",
+  "gives_what": "an amount a and an amount d: a second amount is d less than a",
+  "asks": "the two amounts together",
+  "gives": {
+   "a": "5 kg 406 g",
+   "d": "1,780 g"
+  },
+  "solutions": [
+   {
+    "id": "s7bac131b",
+    "ours": true,
+    "text": "Tape diagram: a tape of 5 kg 406 g; below it a second tape 1,780 g shorter; a bracket marked ? beside both tapes together.\nThe second amount is 5 kg 406 g − 1,780 g, and the answer is 5 kg 406 g + the second amount.\nThe units are not alike, so write 5 kg 406 g in grams.\n1 kg = 1,000 g, so 5 kg = 5 × 1,000 g = 5,000 g.\n5 kg 406 g = 5,000 g + 406 g = 5,406 g.\nFind the second amount: write 5,406 − 1,780 in a column, ones under ones.\nOnes: 6 − 0 = 6.\nTens: 0 tens − 8 tens is not enough tens.\nRename 1 hundred as 10 tens: 4 hundreds 0 tens becomes 3 hundreds 10 tens.\nTens: 10 − 8 = 2.\nHundreds: 3 hundreds − 7 hundreds is not enough hundreds.\nRename 1 thousand as 10 hundreds: 5 thousands 3 hundreds becomes 4 thousands 13 hundreds.\nHundreds: 13 − 7 = 6.\nThousands: 4 − 1 = 3.\nDifference: 5,406 − 1,780 = 3,626, so the second amount is 3,626 g.\nCheck by adding: 3,626 + 1,780 = 5,406, which matches.\nFind both amounts together: write 5,406 + 3,626 in a column, ones under ones.\nOnes: 6 + 6 = 12; write 2, regroup 10 ones as 1 ten.\nTens: 0 + 2 + 1 = 3.\nHundreds: 4 + 6 = 10; write 0, regroup 10 hundreds as 1 thousand.\nThousands: 5 + 3 + 1 = 9.\nSum: 5,406 + 3,626 = 9,032 g.\nEstimate to check: about 5,400 + 3,600 = 9,000, close to 9,032.\nWrite 9,032 g in kilograms and grams: 9,032 g = 9,000 g + 32 g = 9 kg 32 g.\nAnswer: 9 kg 32 g."
    }
   ]
  },
@@ -40430,6 +41470,23 @@
     "id": "s9b183538",
     "ours": false,
     "text": "chart: 23 as 2 tens 3 ones; 1 more group of 2 tens 3 ones drawn\nones: 2 × 3 ones = 6 ones = 6\ntens: 2 × 2 tens = 4 tens = 40\nvertically: 23 × 2; 6 (2 × 3 ones); + 40 (2 × 2 tens); 46\n2 × 2 tens + 2 × 3 ones = 4 tens + 6 ones = 46"
+   }
+  ]
+ },
+ {
+  "id": "qd4df1c75ce",
+  "form": "frac_compare",
+  "gives_what": "fractions x and y",
+  "asks": "which is greater (or that they are equal)",
+  "gives": {
+   "x": "3 5/12",
+   "y": "3 3/5"
+  },
+  "solutions": [
+   {
+    "id": "s73ca7781",
+    "ours": true,
+    "text": "Compare the whole numbers first: 3 5/12 has 3 wholes and 3 3/5 has 3 wholes.\nThe whole numbers are the same, so the fraction parts decide: compare 5/12 and 3/5.\nBoth numbers are between 3 and 4, so use the benchmark 3 1/2, which means comparing each fraction part with 1/2.\nLook at 5/12: half of 12 is 6, so 1/2 = 6/12.\n5 is less than 6, so 5/12 < 6/12, which means 5/12 < 1/2.\nSo 3 5/12 < 3 1/2.\nLook at 3/5: half of 5 is 2 1/2, so 1/2 is 2 1/2 fifths.\n3 is more than 2 1/2, so 3/5 > 1/2.\nSo 3 3/5 > 3 1/2.\n3 5/12 is less than 3 1/2 and 3 3/5 is more than 3 1/2, so 3 5/12 < 3 3/5.\nNote: 5/12 has the bigger numerator and the bigger denominator, but it is still the smaller fraction.\nAnswer: 3 3/5 is greater (3 5/12 < 3 3/5)."
    }
   ]
  },
@@ -42255,6 +43312,25 @@
   ]
  },
  {
+  "id": "qdcd8e20806",
+  "form": "factor_regroup",
+  "gives_what": "a whole number n = a × q (a may be left for the learner to find: None), and a factor d of a",
+  "asks": "n written as c × (d × q) with a = c × d, showing c and d are factors of n too",
+  "gives": {
+   "n": 96,
+   "a": null,
+   "q": 4,
+   "d": 3
+  },
+  "solutions": [
+   {
+    "id": "s46bf03e1",
+    "ours": true,
+    "text": "First find a, the missing factor: 96 = a × 4, so a = 96 ÷ 4.\nDivide the tens: 9 tens ÷ 4 = 2 tens, with 1 ten left over (2 × 4 = 8, 9 - 8 = 1).\nRegroup the 1 leftover ten as 10 ones: 10 ones + 6 ones = 16 ones.\nDivide the ones: 16 ones ÷ 4 = 4 ones, with 0 left over.\nSo a = 24.\nCheck: 24 × 4 = 96, so 96 = 24 × 4.\nNext split a using the factor d = 3: 24 = c × 3, so c = 24 ÷ 3 = 8.\nSo 24 = 8 × 3.\nReplace 24 with 8 × 3: 96 = (8 × 3) × 4.\nRegroup the factors so 3 goes with 4: (8 × 3) × 4 = 8 × (3 × 4).\nMultiply inside the parentheses: 3 × 4 = 12.\nSo 96 = 8 × 12.\nCheck by multiplying 8 × 12: 8 × 2 ones = 16 ones; write 6 ones and regroup 1 ten.\n8 × 1 ten = 8 tens; add the regrouped 1 ten: 8 + 1 = 9 tens.\n8 × 12 = 96, which matches n.\n8 is a factor of 96 because 96 = 8 × 12.\n3 is a factor of 96 because 96 = 3 × 32 (96 ÷ 3 = 32: 9 tens ÷ 3 = 3 tens, 6 ones ÷ 3 = 2 ones).\nAnswer: 96 = 8 × (3 × 4) = 8 × 12, with a = 24 = 8 × 3, so c = 8 and d = 3 are both factors of 96."
+   }
+  ]
+ },
+ {
   "id": "qdcffb1c007",
   "form": "frac_sum",
   "gives_what": "fractions, mixed numbers or whole numbers (two or more)",
@@ -42502,6 +43578,24 @@
   ]
  },
  {
+  "id": "qdf99a82939",
+  "form": "groups_rescale",
+  "gives_what": "the total t of n equal groups, and a count m",
+  "asks": "the total of m such groups",
+  "gives": {
+   "t": "77 lb 4 oz",
+   "n": 6,
+   "m": 7
+  },
+  "solutions": [
+   {
+    "id": "s14f1aa10",
+    "ours": true,
+    "text": "Tape diagram: 6 equal units together make 77 lb 4 oz; below it a tape of 7 such units marked ?\n7 is not a multiple of 6, so first find 1 unit, then multiply by 7.\nThe total mixes pounds and ounces, so change it all to ounces first: 1 lb = 16 oz.\n77 lb = 77 × 16 oz.\n77 × 10 = 770.\n77 × 6 = 462.\n770 + 462 = 1,232, so 77 lb = 1,232 oz.\n77 lb 4 oz = 1,232 oz + 4 oz = 1,236 oz.\n1 unit = 1,236 oz ÷ 6.\nLong division 1,236 ÷ 6: 1 thousand is less than 6, so use 12 hundreds.\n12 hundreds ÷ 6 = 2 hundreds: write 2, 6 × 2 = 12, 12 − 12 = 0 left.\nBring down 3 tens: 3 tens ÷ 6 = 0 tens: write 0, 6 × 0 = 0, 3 − 0 = 3 tens left.\nBring down 6 ones: 36 ones ÷ 6 = 6 ones: write 6, 6 × 6 = 36, 36 − 36 = 0 left.\nQuotient 206, remainder 0, so 1 unit = 206 oz.\nCheck: 206 × 6 = 1,236. Correct.\n7 units = 206 oz × 7.\nOnes: 6 × 7 = 42; write 2, regroup 4 tens.\nTens: 0 × 7 = 0; 0 + 4 = 4; write 4.\nHundreds: 2 × 7 = 14; write 14.\n206 × 7 = 1,442, so 7 units = 1,442 oz.\nChange back to pounds and ounces: 16 × 9 = 144, so 16 × 90 = 1,440, and 90 lb = 1,440 oz.\n16 × 91 = 1,456 is more than 1,442, so 90 whole pounds fit.\n1,442 oz − 1,440 oz = 2 oz left over.\n1,442 oz = 90 lb 2 oz.\nAnswer: 7 groups total 90 lb 2 oz (1,442 oz)."
+   }
+  ]
+ },
+ {
   "id": "qdfb1f7c890",
   "form": "quotient_remainder",
   "gives_what": "a, b",
@@ -42561,6 +43655,25 @@
     "id": "sda3c33da",
     "ours": false,
     "text": "add like units: 13 gal 6 qt\n6 qt decomposed as 1 gal 2 qt\n14 gal 2 qt"
+   }
+  ]
+ },
+ {
+  "id": "qe01270967f",
+  "form": "border_area",
+  "gives_what": "a rectangle's length and width, the width of a border all around it, and the lengths and widths of any smaller rectangles placed in the border",
+  "asks": "the area of the border they leave uncovered",
+  "gives": {
+   "l": "2 ft 3 in",
+   "w": "1 ft 5 in",
+   "width": "2 1/2 in",
+   "cuts": []
+  },
+  "solutions": [
+   {
+    "id": "sb238e10b",
+    "ours": true,
+    "text": "The lengths are in feet and inches, and the border width is in inches, so change everything to inches.\n1 ft = 12 in.\nLength: 2 ft = 2 × 12 in = 24 in.\nLength: 24 in + 3 in = 27 in.\nWidth: 1 ft = 12 in.\nWidth: 12 in + 5 in = 17 in.\nThe border goes all around, so it adds 2 1/2 in at each end of the length.\nTwo border widths: 2 1/2 + 2 1/2 = 5 in.\nOutside length: 27 in + 5 in = 32 in.\nCut the border into 4 rectangles: two long pieces 2 1/2 in by 32 in (top and bottom, corners included) and two short pieces 2 1/2 in by 17 in (the two sides).\nArea = 2 × (2 1/2 × 32) + 2 × (2 1/2 × 17)\nLong piece: 2 1/2 × 32 = (2 × 32) + (1/2 × 32)\n2 × 32 = 64\n1/2 × 32 = 32/2 = 16\n64 + 16 = 80, so one long piece is 80 in².\nShort piece: 2 1/2 × 17 = (2 × 17) + (1/2 × 17)\n2 × 17 = 34\n1/2 × 17 = 17/2\n17/2 = 16/2 + 1/2 = 8 1/2\n34 + 8 1/2 = 42 1/2, so one short piece is 42 1/2 in².\nTwo long pieces: 2 × 80 = 160 in².\nTwo short pieces: 2 × 42 1/2 = 84 + 2/2 = 84 + 1 = 85 in².\nBorder area: 160 + 85 = 245 in².\nCheck: outside width 17 in + 5 in = 22 in.\nOutside rectangle: 32 × 22 = 704 in².\nInside rectangle: 27 × 17 = 459 in².\n704 − 459 = 245 in², which matches.\nNo rectangles are laid on the border, so nothing is covered.\nAnswer: 245 in²"
    }
   ]
  },
@@ -42730,6 +43843,27 @@
     "id": "sde960d62",
     "ours": false,
     "text": "tape diagrams: $1, 20¢, 7¢; $2, 75¢, 9¢\n1 dollar 27 cents + 2 dollars 84 cents\n= 3 dollars 111 cents, with 111 cents as 100 and 11\n= 4 dollars 11 cents\n= $4.11"
+   }
+  ]
+ },
+ {
+  "id": "qe12d6d20ca",
+  "form": "per_each_total",
+  "gives_what": "a count n and the amounts each one costs or needs (two or more)",
+  "asks": "the total for all n",
+  "gives": {
+   "amounts": [
+    409,
+    288,
+    379
+   ],
+   "n": 8
+  },
+  "solutions": [
+   {
+    "id": "s3ce489b7",
+    "ours": true,
+    "text": "Each one needs 409, 288 and 379, so first find the amount for one: 409 + 288 + 379.\nWrite the three numbers in columns, lining up ones, tens and hundreds.\nOnes: 9 + 8 + 9 = 26; write 6 in the ones place and regroup 2 tens.\nTens: 0 + 8 + 7 = 15, plus the 2 regrouped tens is 17; write 7 in the tens place and regroup 1 hundred.\nHundreds: 4 + 2 + 3 = 9, plus the 1 regrouped hundred is 10; write 0 in the hundreds place and regroup 1 thousand.\nThousands: there are no other thousands, so write the regrouped 1 in the thousands place.\nSo one needs 409 + 288 + 379 = 1,076.\nEstimate check: about 400 + 300 + 400 = 1,100, which is close to 1,076.\nNow find the total for all 8: 1,076 × 8.\nOnes: 6 × 8 = 48; write 8 in the ones place and regroup 4 tens.\nTens: 7 × 8 = 56, plus the 4 regrouped tens is 60; write 0 in the tens place and regroup 6 hundreds.\nHundreds: 0 × 8 = 0, plus the 6 regrouped hundreds is 6; write 6 in the hundreds place, with nothing to regroup.\nThousands: 1 × 8 = 8; write 8 in the thousands place.\nSo 1,076 × 8 = 8,608.\nEstimate check: about 1,100 × 8 = 8,800, which is close to 8,608.\nThe total for all 8 is 8,608."
    }
   ]
  },
@@ -42938,6 +44072,22 @@
     "id": "s731133be",
     "ours": false,
     "text": "tape diagram: parts of 1/4, 7 shaded, the first 4 bracketed as 1\n7/4 = 7 × 1/4"
+   }
+  ]
+ },
+ {
+  "id": "qe21b57fea6",
+  "form": "to_decimal",
+  "gives_what": "a fraction with denominator 10 or 100 (or a mixed number)",
+  "asks": "it written as a decimal",
+  "gives": {
+   "x": "40 7/100"
+  },
+  "solutions": [
+   {
+    "id": "s5ea94148",
+    "ours": true,
+    "text": "40 7/100 is a whole-number part and a fraction part: 40 7/100 = 40 + 7/100.\nThe denominator is 100, so the fraction part counts hundredths: 7/100 is 7 hundredths.\n7 is less than 10, so 7 hundredths does not make even one tenth: 7/100 = 0 tenths + 7 hundredths.\nPlace value chart after the decimal point: the first place is tenths, the second place is hundredths.\nWrite 0 in the tenths place to hold it, and 7 in the hundredths place: 7/100 = 0.07.\nDo not write 0.7, because 0.7 is 7 tenths = 70/100, not 7/100.\nThe whole-number part 40 is 4 tens and 0 ones; write it to the left of the decimal point: 40.\nPut the parts together: 40 + 0.07 = 40.07.\nCheck by reading it: 40.07 is read forty and seven hundredths, which is 40 7/100.\nAnswer: 40 7/100 = 40.07"
    }
   ]
  },
@@ -43537,6 +44687,28 @@
     "id": "sc64d0275",
     "ours": false,
     "text": "vertical number line: 42,000, 42,500, 43,000, 43,500, 44,000\na bracket from 42,500 to 43,499 beside 43,000\nthe least is 42,500"
+   }
+  ]
+ },
+ {
+  "id": "qe4f2269927",
+  "form": "angle_missing_part",
+  "gives_what": "a whole angle (right, straight or full turn), the measures of some of its parts, and a count n of equal unknown parts",
+  "asks": "the measure of each unknown part",
+  "gives": {
+   "whole": 360,
+   "known": [
+    97,
+    128,
+    63
+   ],
+   "n": 4
+  },
+  "solutions": [
+   {
+    "id": "s135ce8d8",
+    "ours": true,
+    "text": "The whole angle is a full turn, so all the parts together make 360°.\nThe parts are 97°, 128°, 63° and 4 equal unknown parts.\nFirst add the known parts: 97 + 128 + 63.\nOnes: 7 + 8 + 3 = 18. Write 8, carry 1 ten.\nTens: 9 + 2 + 6 + 1 = 18. Write 8, carry 1 hundred.\nHundreds: 1 + 1 = 2. Write 2.\nThe known parts add to 288°.\nNext subtract from the whole: 360 − 288.\nOnes: 0 is less than 8, so regroup 1 ten from the 6 tens. Now 5 tens and 10 ones.\n10 − 8 = 2. Write 2 in the ones.\nTens: 5 is less than 8, so regroup 1 hundred from the 3 hundreds. Now 2 hundreds and 15 tens.\n15 − 8 = 7. Write 7 in the tens.\nHundreds: 2 − 2 = 0.\nThe 4 equal unknown parts together make 72°.\nNow share 72° equally among the 4 parts: 72 ÷ 4.\nTens: 7 ÷ 4 = 1 with 3 left over. Write 1 in the tens.\nRegroup the 3 leftover tens as 30 ones: 30 + 2 = 32 ones.\nOnes: 32 ÷ 4 = 8. Write 8 in the ones.\n72 ÷ 4 = 18, so each unknown part is 18°.\nCheck: 18 × 4 = 72, and 288 + 72 = 360.\nEach unknown part measures 18°."
    }
   ]
  },
@@ -44851,6 +46023,33 @@
   ]
  },
  {
+  "id": "qec1d839d26",
+  "form": "data_range",
+  "gives_what": "a list of measurements (or a line plot)",
+  "asks": "the difference between the greatest and least",
+  "gives": {
+   "data": [
+    "2 7/8",
+    "6/8",
+    "3 1/8",
+    "1 1/2",
+    "7/8",
+    "3 1/4",
+    "1 1/8",
+    "2 3/4",
+    "1 5/8",
+    "3 1/8"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "sde21ad7e",
+    "ours": true,
+    "text": "Range = greatest measurement − least measurement.\nWrite every measurement in eighths so they can be compared: 1/2 = 4/8 and 1/4 = 2/8 and 3/4 = 6/8.\nThe list in eighths: 2 7/8, 6/8, 3 1/8, 1 4/8, 7/8, 3 2/8, 1 1/8, 2 6/8, 1 5/8, 3 1/8.\nFind the greatest: the largest whole number part is 3, in 3 1/8, 3 2/8 and 3 1/8.\nCompare their fraction parts: 2/8 > 1/8, so 3 2/8 is greatest.\n2 7/8 has a bigger fraction part, but its whole number 2 is less than 3, so it is not the greatest.\nThe greatest measurement is 3 1/4 (which is 3 2/8).\nFind the least: the measurements with no whole number part are 6/8 and 7/8.\nCompare them: 6/8 < 7/8, so 6/8 is the least.\nThe least measurement is 6/8.\nSubtract: 3 1/4 − 6/8.\nRename 3 1/4 with eighths: 3 1/4 = 3 2/8.\nNow subtract: 3 2/8 − 6/8.\n2/8 is less than 6/8, so rename 3 2/8: take 1 whole from the 3 and make it 8/8.\n3 2/8 = 2 + 8/8 + 2/8 = 2 10/8.\nSubtract the fractions: 10/8 − 6/8 = 4/8.\nBring down the whole number: 2 − 0 = 2.\n3 2/8 − 6/8 = 2 4/8.\n4/8 = 1/2, so 2 4/8 = 2 1/2.\nCheck by adding: 2 4/8 + 6/8 = 2 10/8 = 3 2/8 = 3 1/4. Correct.\nThe range is 2 1/2."
+   }
+  ]
+ },
+ {
   "id": "qec2166636c",
   "form": "convert_to_mixed",
   "gives_what": "an amount in a unit and a larger unit of the same kind",
@@ -45531,6 +46730,23 @@
     "id": "sa92e1b25",
     "ours": false,
     "text": "1,996 − 24 written in columns, nothing decomposed\ncolumn by column: 6 − 4 = 2, 9 − 2 = 7, 9 − 0 = 9, 1 − 0 = 1\n1,996 − 24 = 1,972"
+   }
+  ]
+ },
+ {
+  "id": "qef9f535cbf",
+  "form": "frac_vs_benchmark",
+  "gives_what": "a fraction x and a benchmark b (1/2 or 1)",
+  "asks": "whether x is less than, equal to or greater than b",
+  "gives": {
+   "x": "3/8 × 3",
+   "b": 1
+  },
+  "solutions": [
+   {
+    "id": "s1f296179",
+    "ours": true,
+    "text": "The fraction is 3/8 × 3 and the benchmark is 1.\nFirst find the value of 3/8 × 3.\n3/8 × 3 means 3 groups of 3/8, so add 3/8 three times: 3/8 + 3/8 + 3/8.\nThe parts are all eighths, so add the numerators and keep the denominator 8.\n3/8 + 3/8 = 6/8.\n6/8 + 3/8 = 9/8.\nSo 3/8 × 3 = 9/8 (the same as 3 × 3 = 9 eighths).\nNow compare 9/8 with 1.\nWrite 1 as eighths: 1 whole = 8/8.\nBoth fractions are eighths, so compare the numerators: 9 and 8.\n9 > 8, so 9/8 > 8/8.\n9/8 is 1/8 more than 1, because 9/8 = 8/8 + 1/8 = 1 1/8.\nSo 3/8 × 3 is greater than 1: 9/8 > 1."
    }
   ]
  },
@@ -46371,6 +47587,23 @@
     "id": "s50898e69",
     "ours": false,
     "text": "one number line from 0 to 1 cut into 8 equal parts; 1/4, 3/8 plotted from left to right\n3/8 > 1/4"
+   }
+  ]
+ },
+ {
+  "id": "qf3322f5692",
+  "form": "equiv_with_denominator",
+  "gives_what": "a fraction x and a denominator d",
+  "asks": "the fraction with denominator d equal to x, or that there is none",
+  "gives": {
+   "x": "10/8",
+   "d": 12
+  },
+  "solutions": [
+   {
+    "id": "s91a69e24",
+    "ours": true,
+    "text": "We want a fraction with denominator 12 that is equal to 10/8.\nTry multiplying: 8 × 1 = 8 and 8 × 2 = 16, so no whole number times 8 makes 12.\nTry dividing: 12 is bigger than 8, so we cannot divide 8 to get 12.\nSo first write 10/8 with fewer, larger parts by dividing the top and bottom by the same number.\n10 and 8 are both even, so both can be divided by 2.\n10 ÷ 2 = 5.\n8 ÷ 2 = 4.\nSo 10/8 = (10 ÷ 2)/(8 ÷ 2) = 5/4.\n5 and 4 have no common factor other than 1, so 5/4 cannot be divided down any further.\nCheck if 12 is a multiple of 4: 4 × 3 = 12, so it is, and an equal fraction with denominator 12 exists.\nMultiply the top and bottom of 5/4 by 3.\n5 × 3 = 15.\n4 × 3 = 12.\nSo 5/4 = (5 × 3)/(4 × 3) = 15/12.\nCheck: 10/8 is 1 whole and 2/8 more, and 2/8 = 1/4; 15/12 is 1 whole and 3/12 more, and 3/12 = 1/4. Both are 1 and 1/4.\nAnswer: 10/8 = 15/12."
    }
   ]
  },
@@ -48627,6 +49860,31 @@
   ]
  },
  {
+  "id": "qfcf999cde6",
+  "form": "mixed_order",
+  "gives_what": "a list of numbers, some decimals and some fractions or mixed numbers, and a direction",
+  "asks": "the list in that order",
+  "gives": {
+   "xs": [
+    "2.4",
+    "245/100",
+    "2",
+    "9/10",
+    "2 5/10",
+    "2.05",
+    "2 41/100"
+   ],
+   "order": "ascending"
+  },
+  "solutions": [
+   {
+    "id": "sa27b6e1d",
+    "ours": true,
+    "text": "Ascending means from least to greatest.\nWrite every number as a decimal so they all look alike.\n2.4 is already a decimal.\n245/100 is 245 hundredths, which is 200 hundredths and 45 hundredths, so 245/100 = 2 45/100 = 2.45.\n2 is a whole number: 2 ones, 0 tenths, 0 hundredths, so 2 = 2.00.\n9/10 is 9 tenths, so 9/10 = 0.9.\n2 5/10 is 2 ones and 5 tenths, so 2 5/10 = 2.5.\n2.05 is already a decimal: 2 ones, 0 tenths, 5 hundredths.\n2 41/100 is 2 ones and 41 hundredths, so 2 41/100 = 2.41.\nNow write every decimal to the hundredths place so each has two digits after the decimal point.\n2.4 = 2.40 (4 tenths is 40 hundredths).\n2.45 stays 2.45.\n2 = 2.00.\n0.9 = 0.90 (9 tenths is 90 hundredths).\n2.5 = 2.50 (5 tenths is 50 hundredths).\n2.05 stays 2.05.\n2.41 stays 2.41.\nThe list is now: 2.40, 2.45, 2.00, 0.90, 2.50, 2.05, 2.41.\nCompare the ones place first: 0.90 has 0 ones and all the others have 2 ones.\nSo 0.90 is the least.\nNow compare the tenths place of the numbers with 2 ones: 2.40 has 4, 2.45 has 4, 2.00 has 0, 2.50 has 5, 2.05 has 0, 2.41 has 4.\nThe numbers with 0 tenths are 2.00 and 2.05; they are the least of these.\nCompare their hundredths: 2.00 has 0 hundredths and 2.05 has 5 hundredths, so 2.00 < 2.05.\nThe numbers with 4 tenths come next: 2.40, 2.45, 2.41.\nCompare their hundredths: 0 < 1 < 5, so 2.40 < 2.41 < 2.45.\nThe number with 5 tenths, 2.50, is the greatest.\nCareful: 2.05 is less than 2.5 even though both show a 5, because the 5 in 2.05 is 5 hundredths and the 5 in 2.5 is 5 tenths.\nCareful: 2.5 is greater than 2.45 even though 2.45 has more digits, because 5 tenths is more than 4 tenths.\nIn order: 0.90 < 2.00 < 2.05 < 2.40 < 2.41 < 2.45 < 2.50.\nWrite each number back in its given form: 9/10 < 2 < 2.05 < 2.4 < 2 41/100 < 245/100 < 2 5/10.\nAnswer: 9/10, 2, 2.05, 2.4, 2 41/100, 245/100, 2 5/10"
+   }
+  ]
+ },
+ {
   "id": "qfd0cb374ad",
   "form": "sum_vs",
   "gives_what": "amounts (two or more) and a limit",
@@ -48783,6 +50041,24 @@
     "id": "s554197d0",
     "ours": false,
     "text": "chart, one row per partial product: 1 ten 2 ones; 6 tens; 8 thousands\nthe columns totalled under the chart: 8 0 7 2\nvertically: 4,036 × 2; 12; 60; 000; + 8,000; 8,072"
+   }
+  ]
+ },
+ {
+  "id": "qfe3d94b47c",
+  "form": "times_as_many_find_small",
+  "gives_what": "an amount b (a number or a quantity) and a whole number k, b being k times as many as an unknown amount",
+  "asks": "the unknown amount",
+  "gives": {
+   "b": "17 yd 2 ft",
+   "k": 6,
+   "unit": "in"
+  },
+  "solutions": [
+   {
+    "id": "sd8613066",
+    "ours": true,
+    "text": "tape diagram: the larger amount is 6 equal units, together 17 yd 2 ft; the smaller amount is 1 unit, ?\nso the smaller amount = 17 yd 2 ft ÷ 6, and the answer is wanted in inches\nfirst change 17 yd 2 ft to inches\n1 yd = 3 ft, so 17 yd = 17 × 3 ft\n10 × 3 = 30\n7 × 3 = 21\n30 + 21 = 51: 17 yd is 51 ft\n51 ft + 2 ft = 53 ft: 17 yd 2 ft is 53 ft\n1 ft = 12 in, so 53 ft = 53 × 12 in\n53 × 10 = 530\n53 × 2 = 106\n530 + 106 = 636: 53 ft is 636 in\nnow divide: 636 ÷ 6\nhundreds: 6 hundreds ÷ 6 = 1 hundred; write 1 in the hundreds place\n1 × 6 = 6; 6 − 6 = 0 hundreds left\ntens: 3 tens ÷ 6 = 0 tens, because 3 is less than 6; write 0 in the tens place\n0 × 6 = 0; 3 − 0 = 3 tens left\nregroup the 3 tens as 30 ones; 30 ones + 6 ones = 36 ones\nones: 36 ones ÷ 6 = 6 ones; write 6 in the ones place\n6 × 6 = 36; 36 − 36 = 0, so there is no remainder\n636 ÷ 6 = 106\ncheck: 106 × 6 = 600 + 36 = 636 in, which is 53 ft, which is 17 yd 2 ft\nthe unknown amount is 106 in"
    }
   ]
  },

@@ -1393,6 +1393,29 @@
     "source": "IM4",
     "ref": "U7 PR C3 a",
     "kind": "exercise"
+   },
+   {
+    "source": "ours",
+    "ref": "hard problem of angle_missing_part|known:[],n:w,whole:w for angle_missing_part",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The whole angle is a full turn, which measures 360°.",
+      "No parts are measured, so all of the 360° is shared among the 8 equal unknown parts.",
+      "Each part is 360° ÷ 8.",
+      "Divide 360 by 8 starting at the hundreds place.",
+      "Hundreds: 3 hundreds ÷ 8 is less than 1, so write no hundreds digit in the quotient.",
+      "Regroup the 3 hundreds as 30 tens; 30 tens + 6 tens = 36 tens.",
+      "Tens: 36 ÷ 8 = 4, because 8 × 4 = 32 and 8 × 5 = 40 is too much; write 4 in the tens place.",
+      "36 − 32 = 4 tens left over.",
+      "Regroup the 4 tens as 40 ones; 40 ones + 0 ones = 40 ones.",
+      "Ones: 40 ÷ 8 = 5, because 8 × 5 = 40; write 5 in the ones place.",
+      "40 − 40 = 0, so there is no remainder.",
+      "The quotient is 45, so 360 ÷ 8 = 45.",
+      "Check: 45 × 8 = 360, so 8 parts of 45° make the full turn of 360°.",
+      "Each unknown part measures 45°."
+     ]
+    ]
    }
   ]
  },
@@ -1818,6 +1841,53 @@
     "source": "IM4",
     "ref": "U7 L15 A1 C top",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "angle_missing_part-8b9082a1",
+  "form": "angle_missing_part",
+  "gives": "a whole angle (right, straight or full turn), the measures of some of its parts, and a count n of equal unknown parts",
+  "asks": "the measure of each unknown part",
+  "givens": {
+   "whole": 360,
+   "known": [
+    97,
+    128,
+    63
+   ],
+   "n": 4
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of angle_missing_part|known:[w],n:w,whole:w for angle_missing_part",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The whole angle is a full turn, so all the parts together make 360°.",
+      "The parts are 97°, 128°, 63° and 4 equal unknown parts.",
+      "First add the known parts: 97 + 128 + 63.",
+      "Ones: 7 + 8 + 3 = 18. Write 8, carry 1 ten.",
+      "Tens: 9 + 2 + 6 + 1 = 18. Write 8, carry 1 hundred.",
+      "Hundreds: 1 + 1 = 2. Write 2.",
+      "The known parts add to 288°.",
+      "Next subtract from the whole: 360 − 288.",
+      "Ones: 0 is less than 8, so regroup 1 ten from the 6 tens. Now 5 tens and 10 ones.",
+      "10 − 8 = 2. Write 2 in the ones.",
+      "Tens: 5 is less than 8, so regroup 1 hundred from the 3 hundreds. Now 2 hundreds and 15 tens.",
+      "15 − 8 = 7. Write 7 in the tens.",
+      "Hundreds: 2 − 2 = 0.",
+      "The 4 equal unknown parts together make 72°.",
+      "Now share 72° equally among the 4 parts: 72 ÷ 4.",
+      "Tens: 7 ÷ 4 = 1 with 3 left over. Write 1 in the tens.",
+      "Regroup the 3 leftover tens as 30 ones: 30 + 2 = 32 ones.",
+      "Ones: 32 ÷ 4 = 8. Write 8 in the ones.",
+      "72 ÷ 4 = 18, so each unknown part is 18°.",
+      "Check: 18 × 4 = 72, and 288 + 72 = 360.",
+      "Each unknown part measures 18°."
+     ]
+    ]
    }
   ]
  },
@@ -3101,6 +3171,62 @@
   ]
  },
  {
+  "id": "area_model_divide-ac4ce956",
+  "form": "area_model_divide",
+  "gives": "an area diagram: a rectangle with one side w, its area split into parts of the given areas and an area left over that makes no part (0 if none); the other side's parts are labelled with their lengths, or not (lengths None)",
+  "asks": "the other side of each part and of the whole rectangle",
+  "givens": {
+   "side": 7,
+   "areas": [
+    7000,
+    350,
+    140,
+    42
+   ],
+   "left": 5,
+   "lengths": [
+    1000,
+    50,
+    20,
+    6
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of area_model_divide|areas:[w],left:w,lengths:[w],side:w for area_model_divide",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The rectangle has one side 7. Its area is split into parts 7000, 350, 140 and 42, with 5 left over.",
+      "Whole area: 7000 + 350 = 7350.",
+      "7350 + 140 = 7490.",
+      "7490 + 42 = 7532.",
+      "7532 + 5 = 7537, so the whole area is 7537.",
+      "Each part's other side is its area ÷ 7.",
+      "Part 1: 7000 ÷ 7 = 1000, because 7 × 1000 = 7000. Matches the label 1000.",
+      "Part 2: 350 ÷ 7 = 50, because 7 × 5 = 35, so 7 × 50 = 350. Matches the label 50.",
+      "Part 3: 140 ÷ 7 = 20, because 7 × 2 = 14, so 7 × 20 = 140. Matches the label 20.",
+      "Part 4: 42 ÷ 7 = 6, because 7 × 6 = 42. Matches the label 6.",
+      "The 5 left over is less than 7, so it cannot make another part with side 7: it is the remainder.",
+      "Whole other side: (7000 ÷ 7) + (350 ÷ 7) + (140 ÷ 7) + (42 ÷ 7)",
+      "= 1000 + 50 + 20 + 6",
+      "1000 + 50 = 1050.",
+      "1050 + 20 = 1070.",
+      "1070 + 6 = 1076.",
+      "There are no hundreds, so the hundreds digit of 1076 is 0.",
+      "So 7537 ÷ 7 = 1076 R 5.",
+      "Check: 1076 × 7 = (1000 × 7) + (0 × 7) + (70 × 7) + (6 × 7)",
+      "= 7000 + 0 + 490 + 42",
+      "= 7532.",
+      "7532 + 5 = 7537, the whole area. Correct.",
+      "Answer: the parts' other sides are 1000, 50, 20 and 6; the whole other side is 1076, with 5 left over (7537 ÷ 7 = 1076 R 5)."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "area_model_divide-b2ceec5b",
   "form": "area_model_divide",
   "gives": "an area diagram: a rectangle with one side w, its area split into parts of the given areas and an area left over that makes no part (0 if none); the other side's parts are labelled with their lengths, or not (lengths None)",
@@ -4354,6 +4480,69 @@
   ]
  },
  {
+  "id": "border_area-5e4e0cd2",
+  "form": "border_area",
+  "gives": "a rectangle's length and width, the width of a border all around it, and the lengths and widths of any smaller rectangles placed in the border",
+  "asks": "the area of the border they leave uncovered",
+  "givens": {
+   "l": "4 ft 2 in",
+   "w": "3 ft",
+   "width": "2 1/2 in",
+   "cuts": [
+    [
+     "1 ft 3 in",
+     "2 in"
+    ],
+    [
+     "2 1/2 in",
+     "8 in"
+    ]
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of border_area|cuts:[[s]],l:s,w:s,width:s for border_area",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Unlike units: change every measure to inches (1 ft = 12 in).",
+      "Length: 4 ft 2 in = (4 × 12) in + 2 in",
+      "= 48 in + 2 in",
+      "= 50 in",
+      "Width: 3 ft = 3 × 12 in = 36 in",
+      "Border width: 2 1/2 in (already in inches)",
+      "First rectangle on the border: 1 ft 3 in = 12 in + 3 in = 15 in, so it is 15 in by 2 in",
+      "Second rectangle on the border: 2 1/2 in by 8 in (already in inches)",
+      "Plan: cut the border into two long pieces that run the whole outside length, and two short pieces that fit between them along the 36 in sides.",
+      "Outside length = 2 1/2 + 50 + 2 1/2",
+      "= 55 in",
+      "Each long piece is 2 1/2 in by 55 in; each short piece is 2 1/2 in by 36 in.",
+      "One long piece: 2 1/2 × 55 = (2 × 55) + (1/2 × 55)",
+      "= 110 + 55/2",
+      "= 110 + 27 1/2",
+      "= 137 1/2 in²",
+      "Two long pieces: 137 1/2 + 137 1/2 = 275 in²",
+      "One short piece: 2 1/2 × 36 = (2 × 36) + (1/2 × 36)",
+      "= 72 + 36/2",
+      "= 72 + 18",
+      "= 90 in²",
+      "Two short pieces: 90 + 90 = 180 in²",
+      "Whole border: 275 + 180 = 455 in²",
+      "First rectangle on the border: 15 × 2 = 30 in²",
+      "Second rectangle on the border: 2 1/2 × 8 = (2 × 8) + (1/2 × 8)",
+      "= 16 + 8/2",
+      "= 16 + 4",
+      "= 20 in²",
+      "Both rectangles together: 30 + 20 = 50 in²",
+      "Border left showing: 455 − 50 = 405 in²",
+      "Answer: 405 in²"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "border_area-67ef854a",
   "form": "border_area",
   "gives": "a rectangle's length and width, the width of a border all around it, and the lengths and widths of any smaller rectangles placed in the border",
@@ -4443,6 +4632,58 @@
       "A = 350 − (3 × 5)",
       "= 350 − 15",
       "= 335: 335 cm²"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "border_area-f360d926",
+  "form": "border_area",
+  "gives": "a rectangle's length and width, the width of a border all around it, and the lengths and widths of any smaller rectangles placed in the border",
+  "asks": "the area of the border they leave uncovered",
+  "givens": {
+   "l": "2 ft 3 in",
+   "w": "1 ft 5 in",
+   "width": "2 1/2 in",
+   "cuts": []
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of border_area|cuts:[],l:s,w:s,width:s for border_area",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The lengths are in feet and inches, and the border width is in inches, so change everything to inches.",
+      "1 ft = 12 in.",
+      "Length: 2 ft = 2 × 12 in = 24 in.",
+      "Length: 24 in + 3 in = 27 in.",
+      "Width: 1 ft = 12 in.",
+      "Width: 12 in + 5 in = 17 in.",
+      "The border goes all around, so it adds 2 1/2 in at each end of the length.",
+      "Two border widths: 2 1/2 + 2 1/2 = 5 in.",
+      "Outside length: 27 in + 5 in = 32 in.",
+      "Cut the border into 4 rectangles: two long pieces 2 1/2 in by 32 in (top and bottom, corners included) and two short pieces 2 1/2 in by 17 in (the two sides).",
+      "Area = 2 × (2 1/2 × 32) + 2 × (2 1/2 × 17)",
+      "Long piece: 2 1/2 × 32 = (2 × 32) + (1/2 × 32)",
+      "2 × 32 = 64",
+      "1/2 × 32 = 32/2 = 16",
+      "64 + 16 = 80, so one long piece is 80 in².",
+      "Short piece: 2 1/2 × 17 = (2 × 17) + (1/2 × 17)",
+      "2 × 17 = 34",
+      "1/2 × 17 = 17/2",
+      "17/2 = 16/2 + 1/2 = 8 1/2",
+      "34 + 8 1/2 = 42 1/2, so one short piece is 42 1/2 in².",
+      "Two long pieces: 2 × 80 = 160 in².",
+      "Two short pieces: 2 × 42 1/2 = 84 + 2/2 = 84 + 1 = 85 in².",
+      "Border area: 160 + 85 = 245 in².",
+      "Check: outside width 17 in + 5 in = 22 in.",
+      "Outside rectangle: 32 × 22 = 704 in².",
+      "Inside rectangle: 27 × 17 = 459 in².",
+      "704 − 459 = 245 in², which matches.",
+      "No rectangles are laid on the border, so nothing is covered.",
+      "Answer: 245 in²"
      ]
     ]
    }
@@ -8334,6 +8575,42 @@
   ]
  },
  {
+  "id": "convert-01e8ac46",
+  "form": "convert",
+  "gives": "an amount q (whole, fraction or mixed number) in a unit and a smaller unit of the same kind",
+  "asks": "q in the smaller unit",
+  "givens": {
+   "q": 9,
+   "unit": "lb",
+   "to": "oz"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of convert|q:w,to:s,unit:s for convert_by_sum",
+    "kind": "ours",
+    "solutions": [
+     [
+      "1 lb = 16 oz.",
+      "So 9 lb is 9 groups of 16 oz: 16 + 16 + 16 + 16 + 16 + 16 + 16 + 16 + 16.",
+      "Each 16 is 1 ten and 6 ones.",
+      "Add the ones: 6 + 6 + 6 + 6 + 6 + 6 + 6 + 6 + 6 = 54 ones.",
+      "54 ones is 5 tens and 4 ones.",
+      "Write 4 in the ones place and carry the 5 tens to the tens place.",
+      "Add the tens: 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 = 9 tens.",
+      "Add the 5 carried tens: 9 + 5 = 14 tens.",
+      "14 tens is 1 hundred and 4 tens.",
+      "Write 4 in the tens place and carry the 1 hundred to the hundreds place.",
+      "Add the hundreds: there are no hundreds in the addends, so 0 + 1 carried = 1 hundred.",
+      "Write 1 in the hundreds place.",
+      "The sum is 1 hundred, 4 tens, 4 ones = 144.",
+      "9 lb = 144 oz."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "convert-070d1a4b",
   "form": "convert",
   "gives": "an amount q (whole, fraction or mixed number) in a unit and a smaller unit of the same kind",
@@ -11172,6 +11449,51 @@
      [
       "1 km = 1,000 m",
       "7 km = 7,000 m"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "convert-f82bf794",
+  "form": "convert",
+  "gives": "an amount q (whole, fraction or mixed number) in a unit and a smaller unit of the same kind",
+  "asks": "q in the smaller unit",
+  "givens": {
+   "q": "18 7/8",
+   "unit": "lb",
+   "to": "oz"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of convert|q:mixed,to:s,unit:s for convert_by_sum",
+    "kind": "ours",
+    "solutions": [
+     [
+      "1 lb = 16 oz.",
+      "Split 18 7/8 lb into its whole part and its fraction part: 18 lb and 7/8 lb.",
+      "Whole part: 18 lb = 18 × 16 oz.",
+      "Break 18 into 10 and 8.",
+      "10 × 16 = 160.",
+      "8 × 16 = 128.",
+      "Add the partial products 160 + 128, one place at a time.",
+      "Ones: 0 + 8 = 8 ones.",
+      "Tens: 6 + 2 = 8 tens.",
+      "Hundreds: 1 + 1 = 2 hundreds.",
+      "160 + 128 = 288, so 18 lb = 288 oz.",
+      "Fraction part: 7/8 lb is 7 eighths of a pound.",
+      "1/8 lb = 16 ÷ 8 = 2 oz.",
+      "7/8 lb = 7 × 2 oz = 14 oz.",
+      "Now add the two parts: 288 oz + 14 oz.",
+      "Ones: 8 + 4 = 12 ones.",
+      "Regroup 10 ones as 1 ten; 2 ones are left.",
+      "Tens: 8 + 1 = 9 tens, plus the regrouped 1 ten = 10 tens.",
+      "Regroup 10 tens as 1 hundred; 0 tens are left.",
+      "Hundreds: 2 + 0 = 2 hundreds, plus the regrouped 1 hundred = 3 hundreds.",
+      "288 + 14 = 302.",
+      "Check the size: 18 lb = 288 oz and 19 lb = 304 oz, and 302 oz is between them, just under 19 lb.",
+      "18 7/8 lb = 302 oz."
      ]
     ]
    }
@@ -14492,6 +14814,58 @@
   ]
  },
  {
+  "id": "data_range-de2a43f2",
+  "form": "data_range",
+  "gives": "a list of measurements (or a line plot)",
+  "asks": "the difference between the greatest and least",
+  "givens": {
+   "data": [
+    "2 7/8",
+    "6/8",
+    "3 1/8",
+    "1 1/2",
+    "7/8",
+    "3 1/4",
+    "1 1/8",
+    "2 3/4",
+    "1 5/8",
+    "3 1/8"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of data_range|data:[frac,mixed] for data_range",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Range = greatest measurement − least measurement.",
+      "Write every measurement in eighths so they can be compared: 1/2 = 4/8 and 1/4 = 2/8 and 3/4 = 6/8.",
+      "The list in eighths: 2 7/8, 6/8, 3 1/8, 1 4/8, 7/8, 3 2/8, 1 1/8, 2 6/8, 1 5/8, 3 1/8.",
+      "Find the greatest: the largest whole number part is 3, in 3 1/8, 3 2/8 and 3 1/8.",
+      "Compare their fraction parts: 2/8 > 1/8, so 3 2/8 is greatest.",
+      "2 7/8 has a bigger fraction part, but its whole number 2 is less than 3, so it is not the greatest.",
+      "The greatest measurement is 3 1/4 (which is 3 2/8).",
+      "Find the least: the measurements with no whole number part are 6/8 and 7/8.",
+      "Compare them: 6/8 < 7/8, so 6/8 is the least.",
+      "The least measurement is 6/8.",
+      "Subtract: 3 1/4 − 6/8.",
+      "Rename 3 1/4 with eighths: 3 1/4 = 3 2/8.",
+      "Now subtract: 3 2/8 − 6/8.",
+      "2/8 is less than 6/8, so rename 3 2/8: take 1 whole from the 3 and make it 8/8.",
+      "3 2/8 = 2 + 8/8 + 2/8 = 2 10/8.",
+      "Subtract the fractions: 10/8 − 6/8 = 4/8.",
+      "Bring down the whole number: 2 − 0 = 2.",
+      "3 2/8 − 6/8 = 2 4/8.",
+      "4/8 = 1/2, so 2 4/8 = 2 1/2.",
+      "Check by adding: 2 4/8 + 6/8 = 2 10/8 = 3 2/8 = 3 1/4. Correct.",
+      "The range is 2 1/2."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "data_sum_at-978b7881",
   "form": "data_sum_at",
   "gives": "a list of measurements (or a line plot) and a value v",
@@ -17709,6 +18083,46 @@
   ]
  },
  {
+  "id": "difference-53bc3d09",
+  "form": "difference",
+  "gives": "a, b (a ≥ b)",
+  "asks": "a − b",
+  "givens": {
+   "a": 704000,
+   "b": 268000
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of difference|a:w,b:w for unit_add_sub",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Find the difference: 704,000 − 268,000.",
+      "Both numbers end in 000, so both are a whole number of thousands.",
+      "704,000 is 704 thousands.",
+      "268,000 is 268 thousands.",
+      "So 704,000 − 268,000 is the same as 704 thousands − 268 thousands.",
+      "Subtract the counts: 704 − 268, written in a column, ones under ones.",
+      "Ones: 4 − 8 cannot be done, so we need more ones.",
+      "Tens: there are 0 tens in 704, so there is no ten to rename yet.",
+      "Rename 1 hundred as 10 tens: 7 hundreds 0 tens becomes 6 hundreds 10 tens.",
+      "Rename 1 ten as 10 ones: 10 tens 4 ones becomes 9 tens 14 ones.",
+      "704 is now 6 hundreds 9 tens 14 ones.",
+      "Ones: 14 − 8 = 6.",
+      "Tens: 9 − 6 = 3.",
+      "Hundreds: 6 − 2 = 4.",
+      "704 − 268 = 436.",
+      "So 704 thousands − 268 thousands = 436 thousands.",
+      "436 thousands is 436,000.",
+      "Check: 436 + 268 = 704, so 436 thousands + 268 thousands = 704 thousands = 704,000.",
+      "Answer: 704,000 − 268,000 = 436 thousands = 436,000."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "difference-55141486",
   "form": "difference",
   "gives": "a, b (a ≥ b)",
@@ -19784,6 +20198,52 @@
     "source": "MCAS",
     "ref": "2026 12a",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "digits_number_rounding-ad01aefe",
+  "form": "digits_number_rounding",
+  "gives": "digits to use once each, a unit u, a target t, and which (any, greatest or least)",
+  "asks": "a number made of the digits that rounds to t at the nearest u",
+  "givens": {
+   "choose": 4,
+   "digits": [
+    6,
+    0,
+    9,
+    5,
+    2,
+    4
+   ],
+   "t": 5000,
+   "u": 100,
+   "which": "least"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of digits_number_rounding|choose:w,digits:[w],t:w,u:w,which:s for digits_number_rounding",
+    "kind": "ours",
+    "solutions": [
+     [
+      "We need a 4-digit number that uses 4 of the digits 6, 0, 9, 5, 2, 4, each at most once, and rounds to 5,000 at the nearest hundred.",
+      "Rounding to the nearest hundred looks at the tens digit: 0 to 4 rounds down, 5 to 9 rounds up.",
+      "A number that rounds down to 5,000 is from 5,000 to 5,049.",
+      "A number that rounds up to 5,000 is from 4,950 to 4,999, because 49 hundreds rounds up to 50 hundreds when the tens digit is 5 or more.",
+      "So the number must be from 4,950 to 5,049.",
+      "Every number from 4,950 to 4,999 is less than every number from 5,000 to 5,049, so look for the least number from 4,950 to 4,999 first.",
+      "Thousands digit: it must be 4. We have a 4, so use it.",
+      "Hundreds digit: it must be 9. We have a 9, so use it.",
+      "Tens digit: it must be 5 or more to round up. The unused digits are 6, 0, 5, 2. The ones that are 5 or more are 5 and 6.",
+      "For the least number, pick the smaller tens digit: 5.",
+      "Ones digit: the unused digits are 6, 0, 2. For the least number, pick the smallest: 0.",
+      "The number is 4,950.",
+      "Check: 4,950 uses 4, 9, 5, 0, each once, and each is one of the given digits.",
+      "Check the rounding: the tens digit of 4,950 is 5, so it rounds up from 4,900 to 5,000.",
+      "Answer: 4,950"
+     ]
+    ]
    }
   ]
  },
@@ -25282,6 +25742,43 @@
   ]
  },
  {
+  "id": "equiv_with_denominator-07e49b8f",
+  "form": "equiv_with_denominator",
+  "gives": "a fraction x and a denominator d",
+  "asks": "the fraction with denominator d equal to x, or that there is none",
+  "givens": {
+   "x": "10/8",
+   "d": 12
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of equiv_with_denominator|d:w,x:frac for equiv_with_denominator",
+    "kind": "ours",
+    "solutions": [
+     [
+      "We want a fraction with denominator 12 that is equal to 10/8.",
+      "Try multiplying: 8 × 1 = 8 and 8 × 2 = 16, so no whole number times 8 makes 12.",
+      "Try dividing: 12 is bigger than 8, so we cannot divide 8 to get 12.",
+      "So first write 10/8 with fewer, larger parts by dividing the top and bottom by the same number.",
+      "10 and 8 are both even, so both can be divided by 2.",
+      "10 ÷ 2 = 5.",
+      "8 ÷ 2 = 4.",
+      "So 10/8 = (10 ÷ 2)/(8 ÷ 2) = 5/4.",
+      "5 and 4 have no common factor other than 1, so 5/4 cannot be divided down any further.",
+      "Check if 12 is a multiple of 4: 4 × 3 = 12, so it is, and an equal fraction with denominator 12 exists.",
+      "Multiply the top and bottom of 5/4 by 3.",
+      "5 × 3 = 15.",
+      "4 × 3 = 12.",
+      "So 5/4 = (5 × 3)/(4 × 3) = 15/12.",
+      "Check: 10/8 is 1 whole and 2/8 more, and 2/8 = 1/4; 15/12 is 1 whole and 3/12 more, and 3/12 = 1/4. Both are 1 and 1/4.",
+      "Answer: 10/8 = 15/12."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "equiv_with_denominator-0c2fe125",
   "form": "equiv_with_denominator",
   "gives": "a fraction x and a denominator d",
@@ -25499,6 +25996,48 @@
       "area models of 1: one cut into 10 columns with 8 columns shaded = one cut into 100 squares with 80 shaded",
       "8/10 = 80/100",
       "0.8 = 0.80"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "equiv_with_denominator-521f8128",
+  "form": "equiv_with_denominator",
+  "gives": "a fraction x and a denominator d",
+  "asks": "the fraction with denominator d equal to x, or that there is none",
+  "givens": {
+   "x": "5 9/12",
+   "d": 8
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of equiv_with_denominator|d:w,x:mixed for equiv_with_denominator",
+    "kind": "ours",
+    "solutions": [
+     [
+      "We want 5 9/12 written with denominator 8.",
+      "The whole number 5 stays the same; only the fraction part 9/12 needs denominator 8.",
+      "Can we multiply 12 by a whole number to get 8? 12 × 1 = 12, which is already more than 8, so no.",
+      "So we cannot get eighths straight from twelfths by multiplying; first write 9/12 with a smaller denominator.",
+      "Factors of 9: 1, 3, 9.",
+      "Factors of 12: 1, 2, 3, 4, 6, 12.",
+      "3 is a factor of both 9 and 12.",
+      "Divide the numerator by 3: 9 ÷ 3 = 3.",
+      "Divide the denominator by 3: 12 ÷ 3 = 4.",
+      "So 9/12 = (9 ÷ 3)/(12 ÷ 3) = 3/4.",
+      "Now can we multiply 4 by a whole number to get 8? 4 × 2 = 8, so yes.",
+      "Multiply the numerator by 2: 3 × 2 = 6.",
+      "Multiply the denominator by 2: 4 × 2 = 8.",
+      "So 3/4 = (3 × 2)/(4 × 2) = 6/8.",
+      "So 9/12 = 3/4 = 6/8.",
+      "Check with a common denominator of 24: 9/12 = (9 × 2)/(12 × 2) = 18/24.",
+      "6/8 = (6 × 3)/(8 × 3) = 18/24.",
+      "Both are 18/24, so 9/12 = 6/8.",
+      "Put the whole number back: 5 9/12 = 5 6/8.",
+      "As a fraction with denominator 8: 5 = 5 × 8/8 = 40/8, and 40/8 + 6/8 = 46/8.",
+      "Answer: 5 9/12 = 5 6/8 (which is also 46/8)."
      ]
     ]
    }
@@ -28910,6 +29449,47 @@
   ]
  },
  {
+  "id": "factor_regroup-d944909f",
+  "form": "factor_regroup",
+  "gives": "a whole number n = a × q (a may be left for the learner to find: None), and a factor d of a",
+  "asks": "n written as c × (d × q) with a = c × d, showing c and d are factors of n too",
+  "givens": {
+   "n": 96,
+   "a": null,
+   "q": 4,
+   "d": 3
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of factor_regroup|a:NoneType,d:w,n:w,q:w for factor_regroup",
+    "kind": "ours",
+    "solutions": [
+     [
+      "First find a, the missing factor: 96 = a × 4, so a = 96 ÷ 4.",
+      "Divide the tens: 9 tens ÷ 4 = 2 tens, with 1 ten left over (2 × 4 = 8, 9 - 8 = 1).",
+      "Regroup the 1 leftover ten as 10 ones: 10 ones + 6 ones = 16 ones.",
+      "Divide the ones: 16 ones ÷ 4 = 4 ones, with 0 left over.",
+      "So a = 24.",
+      "Check: 24 × 4 = 96, so 96 = 24 × 4.",
+      "Next split a using the factor d = 3: 24 = c × 3, so c = 24 ÷ 3 = 8.",
+      "So 24 = 8 × 3.",
+      "Replace 24 with 8 × 3: 96 = (8 × 3) × 4.",
+      "Regroup the factors so 3 goes with 4: (8 × 3) × 4 = 8 × (3 × 4).",
+      "Multiply inside the parentheses: 3 × 4 = 12.",
+      "So 96 = 8 × 12.",
+      "Check by multiplying 8 × 12: 8 × 2 ones = 16 ones; write 6 ones and regroup 1 ten.",
+      "8 × 1 ten = 8 tens; add the regrouped 1 ten: 8 + 1 = 9 tens.",
+      "8 × 12 = 96, which matches n.",
+      "8 is a factor of 96 because 96 = 8 × 12.",
+      "3 is a factor of 96 because 96 = 3 × 32 (96 ÷ 3 = 32: 9 tens ÷ 3 = 3 tens, 6 ones ÷ 3 = 2 ones).",
+      "Answer: 96 = 8 × (3 × 4) = 8 × 12, with a = 24 = 8 × 3, so c = 8 and d = 3 are both factors of 96."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "factor_regroup-d9ced1fd",
   "form": "factor_regroup",
   "gives": "a whole number n = a × q (a may be left for the learner to find: None), and a factor d of a",
@@ -29302,6 +29882,69 @@
      [
       "1 × 6 = 6; 2 × 3 = 6",
       "factors of 6: 1, 2, 3, 6"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "figure_angle-16beb6d1",
+  "form": "figure_angle",
+  "gives": "lines and rays through one point (named by points on them, with any right angles marked), the measures of some angles there, and one angle to find",
+  "asks": "that angle's measure",
+  "givens": {
+   "figure": {
+    "lines": [
+     "AB",
+     "CE"
+    ],
+    "meet": "D",
+    "rays": [
+     "DF"
+    ]
+   },
+   "find": "∠EDB",
+   "known": {
+    "∠ADC": 124,
+    "∠ADF": 47,
+    "∠FDE": 103
+   }
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of figure_angle|figure:{lines:[s],meet:s,rays:[s]},find:s,known:{∠ADC:w,∠ADF:w,∠FDE:w} for figure_angle",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Points C, D and E are on line CE, so ∠CDE is a straight angle: it measures 180°.",
+      "Ray DA splits the straight angle CDE into ∠ADC and ∠ADE, so ∠ADC + ∠ADE = 180°.",
+      "Put in what we know: 124° + ∠ADE = 180°, so ∠ADE = 180° − 124°.",
+      "Subtract 180 − 124: ones, 0 − 4 can't be done, so regroup 1 ten: 8 tens become 7 tens and the ones become 10.",
+      "Ones: 10 − 4 = 6.",
+      "Tens: 7 − 2 = 5.",
+      "Hundreds: 1 − 1 = 0.",
+      "So ∠ADE = 56°.",
+      "Now find where ray DF is. ∠ADF = 47° is less than both ∠ADE (56°) and ∠ADC (124°), so ray DF is either inside ∠ADE or inside ∠ADC.",
+      "If DF were inside ∠ADE, ∠FDE would be 56° − 47° = 9°, but ∠FDE is 103°, so DF is not inside ∠ADE.",
+      "So ray DF is inside ∠ADC, on the other side of DA from DE.",
+      "Then ∠FDE is made of ∠FDA and ∠ADE, so ∠ADE = ∠FDE − ∠ADF = 103° − 47°.",
+      "Subtract 103 − 47: ones, 3 − 7 can't be done, and there are 0 tens, so regroup 1 hundred into 10 tens.",
+      "Then regroup 1 of those 10 tens: 9 tens remain and the ones become 13.",
+      "Ones: 13 − 7 = 6.",
+      "Tens: 9 − 4 = 5.",
+      "Hundreds: 0 − 0 = 0.",
+      "So 103 − 47 = 56: ∠ADE = 56° again, which checks our first answer.",
+      "Points A, D and B are on line AB, so ∠ADB is a straight angle: it measures 180°.",
+      "Ray DE splits the straight angle ADB into ∠ADE and ∠EDB, so ∠ADE + ∠EDB = 180°.",
+      "Put in what we know: 56° + ∠EDB = 180°, so ∠EDB = 180° − 56°.",
+      "Subtract 180 − 56: ones, 0 − 6 can't be done, so regroup 1 ten: 8 tens become 7 tens and the ones become 10.",
+      "Ones: 10 − 6 = 4.",
+      "Tens: 7 − 5 = 2.",
+      "Hundreds: 1 − 0 = 1.",
+      "So ∠EDB = 124°.",
+      "Check by adding: 56 + 124 = 180. Correct.",
+      "∠EDB = 124°"
      ]
     ]
    }
@@ -31792,6 +32435,43 @@
   ]
  },
  {
+  "id": "frac_compare-1d47684d",
+  "form": "frac_compare",
+  "gives": "fractions x and y",
+  "asks": "which is greater (or that they are equal)",
+  "givens": {
+   "x": "5 3/4",
+   "y": "34/6"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_compare|x:mixed,y:frac for frac_compare_common_denominator",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Compare 5 3/4 and 34/6.",
+      "First write 5 3/4 as a fraction.",
+      "5 = 20/4, because 5 × 4 = 20.",
+      "20/4 + 3/4 = 23/4, so 5 3/4 = 23/4.",
+      "Now compare 23/4 and 34/6.",
+      "The denominators 4 and 6 are different, and 4 is not a factor of 6, so we need a common denominator.",
+      "Multiples of 4: 4, 8, 12.",
+      "Multiples of 6: 6, 12.",
+      "12 is a multiple of both 4 and 6, so use 12 as the common denominator.",
+      "4 × 3 = 12, so multiply the numerator and denominator of 23/4 by 3.",
+      "23/4 = (23 × 3)/(4 × 3) = 69/12.",
+      "6 × 2 = 12, so multiply the numerator and denominator of 34/6 by 2.",
+      "34/6 = (34 × 2)/(6 × 2) = 68/12.",
+      "Both fractions are now twelfths, so compare the numerators: 69 > 68.",
+      "So 69/12 > 68/12.",
+      "5 3/4 > 34/6"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "frac_compare-1e84f8d9",
   "form": "frac_compare",
   "gives": "fractions x and y",
@@ -33231,6 +33911,38 @@
   ]
  },
  {
+  "id": "frac_compare-75b78b78",
+  "form": "frac_compare",
+  "gives": "fractions x and y",
+  "asks": "which is greater (or that they are equal)",
+  "givens": {
+   "x": "9",
+   "y": "73/8"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_compare|x:whole,y:frac for frac_compare_as_mixed",
+    "kind": "ours",
+    "solutions": [
+     [
+      "x = 9 is a whole number, so as a mixed number it is 9 with no fractional part: 9 = 9 0/8.",
+      "y = 73/8 has numerator 73 greater than denominator 8, so it is greater than 1; write it as a mixed number.",
+      "Find how many groups of 8 eighths are in 73 eighths: divide 73 ÷ 8.",
+      "8 × 9 = 72, and 8 × 10 = 80 is more than 73, so the quotient is 9.",
+      "Remainder: 73 − 72 = 1.",
+      "So 73/8 = 72/8 + 1/8 = 9 + 1/8 = 9 1/8.",
+      "Check: 9 × 8 + 1 = 72 + 1 = 73, so 9 1/8 = 73/8.",
+      "Compare the whole parts: 9 and 9 are equal, so the whole parts do not decide it.",
+      "Compare the fractional parts: 0/8 and 1/8 have the same denominator, and 1 > 0, so 1/8 > 0/8.",
+      "So 9 1/8 > 9 0/8, which means 73/8 > 9.",
+      "Answer: 9 < 73/8 (73/8 is greater)."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "frac_compare-7600b89f",
   "form": "frac_compare",
   "gives": "fractions x and y",
@@ -33290,6 +34002,39 @@
       "9/10 is close to 1",
       "3/5 is close to 1/2",
       "9/10 > 3/5"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "frac_compare-79634550",
+  "form": "frac_compare",
+  "gives": "fractions x and y",
+  "asks": "which is greater (or that they are equal)",
+  "givens": {
+   "x": "3 5/12",
+   "y": "3 3/5"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_compare|x:mixed,y:mixed for frac_compare_benchmark",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Compare the whole numbers first: 3 5/12 has 3 wholes and 3 3/5 has 3 wholes.",
+      "The whole numbers are the same, so the fraction parts decide: compare 5/12 and 3/5.",
+      "Both numbers are between 3 and 4, so use the benchmark 3 1/2, which means comparing each fraction part with 1/2.",
+      "Look at 5/12: half of 12 is 6, so 1/2 = 6/12.",
+      "5 is less than 6, so 5/12 < 6/12, which means 5/12 < 1/2.",
+      "So 3 5/12 < 3 1/2.",
+      "Look at 3/5: half of 5 is 2 1/2, so 1/2 is 2 1/2 fifths.",
+      "3 is more than 2 1/2, so 3/5 > 1/2.",
+      "So 3 3/5 > 3 1/2.",
+      "3 5/12 is less than 3 1/2 and 3 3/5 is more than 3 1/2, so 3 5/12 < 3 3/5.",
+      "Note: 5/12 has the bigger numerator and the bigger denominator, but it is still the smaller fraction.",
+      "Answer: 3 3/5 is greater (3 5/12 < 3 3/5)."
      ]
     ]
    }
@@ -35062,6 +35807,44 @@
     "source": "IM4",
     "ref": "U2 L13 A1 5",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "frac_compare-dfc3a0fb",
+  "form": "frac_compare",
+  "gives": "fractions x and y",
+  "asks": "which is greater (or that they are equal)",
+  "givens": {
+   "x": "8 3/5",
+   "y": "8 5/12"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_compare|x:mixed,y:mixed for frac_compare_benchmark_by_frac_vs_benchmark",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Compare the whole-number parts first: 8 3/5 has 8 wholes and 8 5/12 has 8 wholes.",
+      "The whole numbers are the same, so compare the fraction parts 3/5 and 5/12.",
+      "The denominators 5 and 12 are different, and the numerators 3 and 5 are different, so use the benchmark 1/2.",
+      "Do not decide by the bigger numbers: 5/12 has a bigger numerator and denominator, but that does not make it greater.",
+      "A fraction equals 1/2 when its numerator is exactly half of its denominator, that is, when double the numerator equals the denominator.",
+      "Compare 3/5 with 1/2.",
+      "5 is odd, so 1/2 cannot be written in fifths; double the numerator instead: 3 × 2 = 6.",
+      "6 is greater than the denominator 5.",
+      "So 3/5 is greater than 1/2.",
+      "Compare 5/12 with 1/2.",
+      "Half of the denominator 12 is 12 ÷ 2 = 6, so 1/2 = 6/12.",
+      "The numerator 5 is less than 6.",
+      "So 5/12 is less than 1/2.",
+      "3/5 is greater than 1/2 and 5/12 is less than 1/2, so 3/5 > 5/12.",
+      "The whole numbers are equal, so the mixed numbers compare the same way as their fraction parts.",
+      "8 3/5 > 8 5/12",
+      "Answer: 8 3/5 is greater."
+     ]
+    ]
    }
   ]
  },
@@ -39294,6 +40077,42 @@
   ]
  },
  {
+  "id": "frac_estimate_difference-5c1d5f53",
+  "form": "frac_estimate_difference",
+  "gives": "fractions or mixed numbers x ≥ y",
+  "asks": "an estimate of x − y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "givens": {
+   "x": "12 5/6",
+   "y": "4 3/8"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_estimate_difference|x:mixed,y:mixed for frac_estimate_difference",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Round 12 5/6 to the nearest whole or half by looking at its fraction part, 5/6.",
+      "The benchmarks for the fraction part are 0, 1/2 and 1; the halfway points between them are 1/4 and 3/4.",
+      "Compare 5/6 with 3/4 using twelfths: 5/6 = 10/12 and 3/4 = 9/12.",
+      "10/12 > 9/12, so 5/6 is more than 3/4 and is closest to 1.",
+      "So 12 5/6 rounds up to the next whole number: 12 + 1 = 13.",
+      "Round 4 3/8 by looking at its fraction part, 3/8.",
+      "Compare 3/8 with 1/4 and 3/4 using eighths: 1/4 = 2/8 and 3/4 = 6/8.",
+      "2/8 < 3/8 < 6/8, so 3/8 is between 1/4 and 3/4 and is closest to 1/2.",
+      "So 4 3/8 rounds to 4 1/2.",
+      "Subtract the rounded numbers: 13 − 4 1/2.",
+      "There is no fraction in 13 to take 1/2 from, so rename 13 as 12 + 1 = 12 2/2.",
+      "Subtract the fraction parts: 2/2 − 1/2 = 1/2.",
+      "Subtract the whole numbers: 12 − 4 = 8.",
+      "So 13 − 4 1/2 = 8 1/2.",
+      "Answer: 12 5/6 − 4 3/8 is about 8 1/2."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "frac_estimate_difference-6a6ce0a1",
   "form": "frac_estimate_difference",
   "gives": "fractions or mixed numbers x ≥ y",
@@ -39334,6 +40153,47 @@
      [
       "number line from 0 to 7: 2 1/12 rounded to 2 and 6 1/8 to 6, the estimated difference bracketed",
       "6 − 2 = 4"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "frac_estimate_difference-7a082adf",
+  "form": "frac_estimate_difference",
+  "gives": "fractions or mixed numbers x ≥ y",
+  "asks": "an estimate of x − y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "givens": {
+   "x": "10 1/8",
+   "y": "3 3/8"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_estimate_difference|x:mixed,y:mixed for frac_estimate_difference_by_mixed_sub",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Round 10 1/8 to the nearest whole or half: its fraction part is 1/8.",
+      "1/8 is 1/8 away from 0 and 3/8 away from 1/2 (1/2 = 4/8), so 1/8 is closer to 0.",
+      "So 10 1/8 rounds to 10.",
+      "Round 3 3/8 to the nearest whole or half: its fraction part is 3/8.",
+      "3/8 is 3/8 away from 0, 1/8 away from 1/2 (4/8), and 5/8 away from 1 (8/8), so 3/8 is closest to 1/2.",
+      "So 3 3/8 rounds to 3 1/2.",
+      "Estimate: 10 − 3 1/2.",
+      "There is no half in 10 to take 1/2 from, so rename 1 of the 10 wholes as 2/2: 10 = 9 2/2.",
+      "Subtract the fraction parts: 2/2 − 1/2 = 1/2.",
+      "Subtract the whole parts: 9 − 3 = 6.",
+      "The estimate is 6 1/2.",
+      "Check by finding the difference itself: 10 1/8 − 3 3/8.",
+      "The fraction parts: 1/8 is less than 3/8, so 3/8 cannot be taken from 1/8.",
+      "Rename 1 of the 10 wholes as 8/8: 10 1/8 = 9 + 8/8 + 1/8 = 9 9/8.",
+      "Subtract the fraction parts: 9/8 − 3/8 = 6/8.",
+      "Subtract the whole parts: 9 − 3 = 6.",
+      "The difference is 6 6/8.",
+      "6/8 = 3/4 (divide top and bottom by 2), so the difference is 6 3/4.",
+      "6 3/4 is close to the estimate 6 1/2 (only 1/4 more), so the estimate is reasonable.",
+      "Answer: the difference is about 6 1/2."
      ]
     ]
    }
@@ -39533,6 +40393,49 @@
   ]
  },
  {
+  "id": "frac_estimate_sum-6ed9abb0",
+  "form": "frac_estimate_sum",
+  "gives": "fractions or mixed numbers x and y",
+  "asks": "an estimate of x + y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "givens": {
+   "x": "6 7/10",
+   "y": "3 5/6"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_estimate_sum|x:mixed,y:mixed for frac_estimate_sum",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Round each mixed number to the nearest whole or half. Look only at the fraction part.",
+      "The benchmarks between 0 and 1 are 0, 1/2 and 1. Halfway between 0 and 1/2 is 1/4; halfway between 1/2 and 1 is 3/4.",
+      "So a fraction part less than 1/4 rounds down to the whole, one between 1/4 and 3/4 rounds to the half, and one more than 3/4 rounds up to the next whole.",
+      "First, 6 7/10. Its fraction part is 7/10.",
+      "7/10 is more than 1/2, because 1/2 = 5/10 and 7 tenths is more than 5 tenths.",
+      "Is 7/10 more or less than 3/4? Write both with denominator 20.",
+      "7/10 = 14/20.",
+      "3/4 = 15/20.",
+      "14/20 is less than 15/20, so 7/10 is less than 3/4.",
+      "Check by distances: from 1/2 = 10/20 to 14/20 is 4/20; from 14/20 to 1 = 20/20 is 6/20. 4/20 is smaller, so 7/10 is closer to 1/2.",
+      "So 6 7/10 rounds to 6 1/2.",
+      "Next, 3 5/6. Its fraction part is 5/6.",
+      "Is 5/6 more or less than 3/4? Write both with denominator 12.",
+      "5/6 = 10/12.",
+      "3/4 = 9/12.",
+      "10/12 is more than 9/12, so 5/6 is more than 3/4.",
+      "Check by distances: from 5/6 to 1 is 1/6 = 2/12; from 1/2 = 6/12 to 10/12 is 4/12. 2/12 is smaller, so 5/6 is closer to 1.",
+      "So the fraction part rounds up to 1 whole, and 3 + 1 = 4: 3 5/6 rounds to 4.",
+      "Now add the rounded numbers: 6 1/2 + 4.",
+      "Add the wholes: 6 + 4 = 10.",
+      "Bring along the half: 10 + 1/2 = 10 1/2.",
+      "Answer: 6 7/10 + 3 5/6 is about 10 1/2."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "frac_estimate_sum-7acba1ff",
   "form": "frac_estimate_sum",
   "gives": "fractions or mixed numbers x and y",
@@ -39597,6 +40500,45 @@
       "4 8/9 is 1/9 less than 5: round up to 5",
       "number line from 3 to 5 with 3 1/5 and 4 8/9 marked",
       "3 + 5 = 8"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "frac_estimate_sum-9881c43a",
+  "form": "frac_estimate_sum",
+  "gives": "fractions or mixed numbers x and y",
+  "asks": "an estimate of x + y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "givens": {
+   "x": "14 5/12",
+   "y": "8 7/10"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_estimate_sum|x:mixed,y:mixed for frac_estimate_sum_by_mixed_add",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Round 14 5/12 to the nearest whole or half: it is between 14 and 15, and the benchmarks to check are 14, 14 1/2 and 15.",
+      "Write 1/2 in twelfths: 1/2 = 6/12.",
+      "5/12 is 5/12 more than 0, so 14 5/12 is 5/12 away from 14.",
+      "5/12 is 1/12 less than 6/12, so 14 5/12 is 1/12 away from 14 1/2.",
+      "1/12 is less than 5/12, so 14 5/12 is closest to 14 1/2 (it is even farther from 15).",
+      "14 5/12 rounds to 14 1/2.",
+      "Round 8 7/10 to the nearest whole or half: it is between 8 and 9, and the benchmarks to check are 8, 8 1/2 and 9.",
+      "Write 1/2 in tenths: 1/2 = 5/10.",
+      "7/10 is 2/10 more than 5/10, so 8 7/10 is 2/10 away from 8 1/2.",
+      "7/10 is 3/10 less than 10/10 = 1, so 8 7/10 is 3/10 away from 9.",
+      "2/10 is less than 3/10, so 8 7/10 is closest to 8 1/2 (it is even farther from 8).",
+      "8 7/10 rounds to 8 1/2.",
+      "Add the rounded numbers: 14 1/2 + 8 1/2.",
+      "Add the whole parts: 14 + 8 = 22.",
+      "Add the fractional parts: 1/2 + 1/2 = 2/2.",
+      "2/2 = 1, which is 1 or more, so regroup it into the wholes: 22 + 1 = 23.",
+      "So 14 1/2 + 8 1/2 = 23.",
+      "Estimate: 14 5/12 + 8 7/10 is about 23."
      ]
     ]
    }
@@ -39718,6 +40660,101 @@
       "3 3/8 is close to 3 1/2",
       "5 1/9 is close to 5",
       "3 1/2 + 5 = 8 1/2"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "frac_estimate_sum-f839d6c6",
+  "form": "frac_estimate_sum",
+  "gives": "fractions or mixed numbers x and y",
+  "asks": "an estimate of x + y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "givens": {
+   "x": "29/5",
+   "y": "83/10"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_estimate_sum|x:frac,y:frac for frac_estimate_sum",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Estimate 29/5 + 83/10 by rounding each fraction to the nearest whole or half, then adding.",
+      "First write 29/5 as a mixed number. Five fifths make 1 whole, so find how many groups of 5 are in 29.",
+      "29 ÷ 5 = 5 R 4, because 5 × 5 = 25 and 29 − 25 = 4.",
+      "So 29/5 = 25/5 + 4/5 = 5 + 4/5 = 5 4/5.",
+      "5 4/5 is between 5 and 6. Its fraction part 4/5 is more than 1/2, so 5 4/5 is between 5 1/2 and 6.",
+      "The point halfway between 5 1/2 and 6 is 5 3/4, so compare 4/5 with 3/4.",
+      "The denominators 5 and 4 are different, so rename both with the common denominator 20.",
+      "4/5 = (4 × 4)/(5 × 4) = 16/20.",
+      "3/4 = (3 × 5)/(4 × 5) = 15/20.",
+      "16/20 > 15/20, so 4/5 > 3/4.",
+      "So 5 4/5 is past the halfway point 5 3/4, which means it is closer to 6 than to 5 1/2.",
+      "29/5 rounds to 6.",
+      "Next write 83/10 as a mixed number. Ten tenths make 1 whole, so find how many groups of 10 are in 83.",
+      "83 ÷ 10 = 8 R 3, because 8 × 10 = 80 and 83 − 80 = 3.",
+      "So 83/10 = 80/10 + 3/10 = 8 + 3/10 = 8 3/10.",
+      "8 3/10 is between 8 and 9. Its fraction part 3/10 is less than 1/2 (which is 5/10), so 8 3/10 is between 8 and 8 1/2.",
+      "The point halfway between 8 and 8 1/2 is 8 1/4, so compare 3/10 with 1/4.",
+      "The denominators 10 and 4 are different, so rename both with the common denominator 20.",
+      "3/10 = (3 × 2)/(10 × 2) = 6/20.",
+      "1/4 = (1 × 5)/(4 × 5) = 5/20.",
+      "6/20 > 5/20, so 3/10 > 1/4.",
+      "So 8 3/10 is past the halfway point 8 1/4, which means it is closer to 8 1/2 than to 8.",
+      "83/10 rounds to 8 1/2.",
+      "Add the rounded numbers: 6 + 8 1/2.",
+      "Add the wholes: 6 + 8 = 14.",
+      "There is no other fraction to add to the 1/2, so 6 + 8 1/2 = 14 1/2.",
+      "29/5 + 83/10 is about 14 1/2."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "frac_estimate_sum-fd1ab605",
+  "form": "frac_estimate_sum",
+  "gives": "fractions or mixed numbers x and y",
+  "asks": "an estimate of x + y, from x and y rounded to benchmark numbers (wholes or halves)",
+  "givens": {
+   "x": "67/12",
+   "y": "27/8"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_estimate_sum|x:frac,y:frac for frac_estimate_sum_by_mixed_add",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Write x = 67/12 as a mixed number: how many groups of 12/12 are in 67/12?",
+      "12 × 5 = 60 and 12 × 6 = 72, so there are 5 wholes, since 72 is more than 67.",
+      "67 − 60 = 7, so 7/12 is left over.",
+      "67/12 = 5 7/12.",
+      "Write y = 27/8 as a mixed number: how many groups of 8/8 are in 27/8?",
+      "8 × 3 = 24 and 8 × 4 = 32, so there are 3 wholes, since 32 is more than 27.",
+      "27 − 24 = 3, so 3/8 is left over.",
+      "27/8 = 3 3/8.",
+      "Round 5 7/12 to the nearest whole or half: it lies between 5, 5 1/2 and 6.",
+      "Write 1/2 with twelfths: 1/2 = 6/12.",
+      "Distance from 7/12 to 0: 7/12.",
+      "Distance from 7/12 to 1/2: 7/12 − 6/12 = 1/12.",
+      "Distance from 7/12 to 1: 12/12 − 7/12 = 5/12.",
+      "1/12 is the smallest distance, so 5 7/12 rounds down to 5 1/2.",
+      "Round 3 3/8 to the nearest whole or half: it lies between 3, 3 1/2 and 4.",
+      "Write 1/2 with eighths: 1/2 = 4/8.",
+      "Distance from 3/8 to 0: 3/8.",
+      "Distance from 3/8 to 1/2: 4/8 − 3/8 = 1/8.",
+      "Distance from 3/8 to 1: 8/8 − 3/8 = 5/8.",
+      "1/8 is the smallest distance, so 3 3/8 rounds up to 3 1/2.",
+      "Add the rounded numbers: 5 1/2 + 3 1/2.",
+      "Add the whole parts: 5 + 3 = 8.",
+      "Add the fractional parts: 1/2 + 1/2 = 2/2.",
+      "2/2 = 1 whole, so regroup it into the wholes: 8 + 1 = 9.",
+      "5 1/2 + 3 1/2 = 9.",
+      "Answer: 67/12 + 27/8 is about 9."
      ]
     ]
    }
@@ -44560,6 +45597,48 @@
   ]
  },
  {
+  "id": "frac_sum-6cea3817",
+  "form": "frac_sum",
+  "gives": "fractions, mixed numbers or whole numbers (two or more)",
+  "asks": "their sum",
+  "givens": {
+   "xs": [
+    "3 5/8",
+    "2 7/8",
+    "4 6/8"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_sum|xs:[mixed] for mixed_add_make_one",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Find 3 5/8 + 2 7/8 + 4 6/8.",
+      "All three fractions are eighths, so we can add them as they are.",
+      "Add the ones first: 3 + 2 + 4 = 9.",
+      "Keep the first fraction with the ones: 9 5/8. Now we must add 7/8 and then 6/8.",
+      "Step 1: add 7/8 to 9 5/8.",
+      "9 5/8 needs 3/8 more to make the next whole, 10, because 5/8 + 3/8 = 8/8 = 1.",
+      "Number bond: split 7/8 into 3/8 and 4/8 (3/8 + 4/8 = 7/8).",
+      "9 5/8 + 3/8 = 10.",
+      "10 + 4/8 = 10 4/8.",
+      "So 9 5/8 + 7/8 = 10 4/8.",
+      "Step 2: add 6/8 to 10 4/8.",
+      "10 4/8 needs 4/8 more to make the next whole, 11, because 4/8 + 4/8 = 8/8 = 1.",
+      "Number bond: split 6/8 into 4/8 and 2/8 (4/8 + 2/8 = 6/8).",
+      "10 4/8 + 4/8 = 11.",
+      "11 + 2/8 = 11 2/8.",
+      "So 10 4/8 + 6/8 = 11 2/8.",
+      "Check: the eighths are 5/8 + 7/8 + 6/8 = 18/8 = 8/8 + 8/8 + 2/8 = 2 2/8, and 9 + 2 2/8 = 11 2/8.",
+      "Answer: 3 5/8 + 2 7/8 + 4 6/8 = 11 2/8."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "frac_sum-6e23ab05",
   "form": "frac_sum",
   "gives": "fractions, mixed numbers or whole numbers (two or more)",
@@ -46278,6 +47357,43 @@
   ]
  },
  {
+  "id": "frac_sum-d1604764",
+  "form": "frac_sum",
+  "gives": "fractions, mixed numbers or whole numbers (two or more)",
+  "asks": "their sum",
+  "givens": {
+   "xs": [
+    "5 7/12",
+    "3/4"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_sum|xs:[frac,mixed] for mixed_add_make_one",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Find the sum 5 7/12 + 3/4.",
+      "The fractional parts have different denominators, 12 and 4.",
+      "12 is a multiple of 4, because 4 × 3 = 12, so rename 3/4 in twelfths.",
+      "3/4 = (3 × 3)/(4 × 3) = 9/12.",
+      "So the sum is 5 7/12 + 9/12.",
+      "Look at 5 7/12: it needs 12/12 - 7/12 = 5/12 more to make the next whole, 6.",
+      "Split 9/12 into the part that completes the whole and the part left over: 9/12 = 5/12 + 4/12.",
+      "Add the 5/12 to 5 7/12: 5 7/12 + 5/12 = 5 12/12 = 6.",
+      "Add the part left over: 6 + 4/12 = 6 4/12.",
+      "Simplify 4/12: 4 and 12 are both divisible by 4.",
+      "4/12 = (4 ÷ 4)/(12 ÷ 4) = 1/3.",
+      "So 6 4/12 = 6 1/3.",
+      "Check: 5 7/12 + 9/12 = 5 16/12, and 16/12 = 1 4/12, so 5 + 1 4/12 = 6 4/12 = 6 1/3.",
+      "Answer: 5 7/12 + 3/4 = 6 1/3."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "frac_sum-d384d9e1",
   "form": "frac_sum",
   "gives": "fractions, mixed numbers or whole numbers (two or more)",
@@ -47455,6 +48571,40 @@
   ]
  },
  {
+  "id": "frac_vs_benchmark-9d8a661a",
+  "form": "frac_vs_benchmark",
+  "gives": "a fraction x and a benchmark b (1/2 or 1)",
+  "asks": "whether x is less than, equal to or greater than b",
+  "givens": {
+   "x": "3/8 × 3",
+   "b": 1
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of frac_vs_benchmark|b:w,x:s for frac_vs_benchmark",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The fraction is 3/8 × 3 and the benchmark is 1.",
+      "First find the value of 3/8 × 3.",
+      "3/8 × 3 means 3 groups of 3/8, so add 3/8 three times: 3/8 + 3/8 + 3/8.",
+      "The parts are all eighths, so add the numerators and keep the denominator 8.",
+      "3/8 + 3/8 = 6/8.",
+      "6/8 + 3/8 = 9/8.",
+      "So 3/8 × 3 = 9/8 (the same as 3 × 3 = 9 eighths).",
+      "Now compare 9/8 with 1.",
+      "Write 1 as eighths: 1 whole = 8/8.",
+      "Both fractions are eighths, so compare the numerators: 9 and 8.",
+      "9 > 8, so 9/8 > 8/8.",
+      "9/8 is 1/8 more than 1, because 9/8 = 8/8 + 1/8 = 1 1/8.",
+      "So 3/8 × 3 is greater than 1: 9/8 > 1."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "frac_vs_benchmark-cbb66d99",
   "form": "frac_vs_benchmark",
   "gives": "a fraction x and a benchmark b (1/2 or 1)",
@@ -47791,6 +48941,47 @@
   ]
  },
  {
+  "id": "from_unit_counts-722ed7c5",
+  "form": "from_unit_counts",
+  "gives": "counts of place-value units (such as 4 thousands and 30 tens)",
+  "asks": "the number in standard form",
+  "givens": {
+   "counts": {
+    "1000": 138,
+    "1": 2047
+   }
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of from_unit_counts|counts:{1:w,1000:w} for from_unit_counts_regroup",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Place-value chart: 138 thousands in the thousands column, 2,047 ones in the ones column; the other columns are empty.",
+      "Start with the ones: 2,047 ones is more than 9, so regroup them.",
+      "Make groups of 10 ones: 204 groups of 10 is 2,040 ones, and 2,047 - 2,040 = 7 ones are left.",
+      "Trade the 204 groups of 10 ones for 204 tens; the ones column now holds 7.",
+      "Tens: 204 tens is more than 9, so make groups of 10 tens: 20 groups of 10 is 200 tens, and 204 - 200 = 4 tens are left.",
+      "Trade the 20 groups of 10 tens for 20 hundreds; the tens column now holds 4.",
+      "Hundreds: 20 hundreds is more than 9, so make groups of 10 hundreds: 2 groups of 10 is 20 hundreds, and 20 - 20 = 0 hundreds are left.",
+      "Trade the 2 groups of 10 hundreds for 2 thousands; the hundreds column now holds 0.",
+      "Thousands: 138 thousands + 2 thousands = 140 thousands.",
+      "140 thousands is more than 9, so make groups of 10 thousands: 14 groups of 10 is 140 thousands, and 140 - 140 = 0 thousands are left.",
+      "Trade the 14 groups of 10 thousands for 14 ten thousands; the thousands column now holds 0.",
+      "Ten thousands: 14 ten thousands is more than 9, so make groups of 10: 1 group of 10 is 10 ten thousands, and 14 - 10 = 4 ten thousands are left.",
+      "Trade the 1 group of 10 ten thousands for 1 hundred thousand; the ten thousands column now holds 4.",
+      "Hundred thousands: 1 hundred thousand is 9 or less, so it stays.",
+      "Every column now holds 9 or less: 1 hundred thousand, 4 ten thousands, 0 thousands, 0 hundreds, 4 tens, 7 ones.",
+      "Write the digits in order, with 0 in the thousands and hundreds places: 140,047.",
+      "Check: 138 thousands = 138,000 and 138,000 + 2,047 = 140,047.",
+      "140,047"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "from_unit_counts-7e2a986e",
   "form": "from_unit_counts",
   "gives": "counts of place-value units (such as 4 thousands and 30 tens)",
@@ -47974,6 +49165,42 @@
       "10 of the thousands circled, arrow to 1 more dot in the ten thousands column; 1 thousand left",
       "2 groups of 10 ten thousands circled, arrows to 2 dots in the hundred thousands column; 5 ten thousands left",
       "251,000"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "from_unit_counts-ed088996",
+  "form": "from_unit_counts",
+  "gives": "counts of place-value units (such as 4 thousands and 30 tens)",
+  "asks": "the number in standard form",
+  "givens": {
+   "counts": {
+    "0.1": 207
+   }
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of from_unit_counts|counts:{0.1:w} for dec_from_unit_counts",
+    "kind": "ours",
+    "solutions": [
+     [
+      "We have 207 tenths.",
+      "10 tenths make 1 one, so we make as many groups of 10 tenths as we can.",
+      "207 = 200 + 7, and 200 tenths is 20 groups of 10 tenths.",
+      "Trade each group of 10 tenths for 1 one: 20 groups make 20 ones.",
+      "7 tenths are left over, not enough for another one.",
+      "So 207 tenths = 20 ones and 7 tenths.",
+      "10 ones make 1 ten, so trade 20 ones for 2 tens.",
+      "No ones are left over, so there are 0 ones.",
+      "So 207 tenths = 2 tens, 0 ones and 7 tenths.",
+      "Write it in a place-value chart: tens 2, ones 0, decimal point, tenths 7.",
+      "Write a 0 in the ones place to hold the place; do not skip it.",
+      "Check: 2 tens = 20, 0 ones = 0, 7 tenths = 0.7, and 20 + 0 + 0.7 = 20.7.",
+      "As a mixed number, 7 tenths is 7/10, so it is 20 7/10.",
+      "Answer: 20.7 (which is 20 7/10)."
      ]
     ]
    }
@@ -49062,6 +50289,53 @@
      [
       "tape diagram: 20 groups take 15 oz; 120 groups as 6 units of 15 oz",
       "6 × 15 oz = 90 oz"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "groups_rescale-62d06d46",
+  "form": "groups_rescale",
+  "gives": "the total t of n equal groups, and a count m",
+  "asks": "the total of m such groups",
+  "givens": {
+   "t": "77 lb 4 oz",
+   "n": 6,
+   "m": 7
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of groups_rescale|m:w,n:w,t:s for groups_rescale",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Tape diagram: 6 equal units together make 77 lb 4 oz; below it a tape of 7 such units marked ?",
+      "7 is not a multiple of 6, so first find 1 unit, then multiply by 7.",
+      "The total mixes pounds and ounces, so change it all to ounces first: 1 lb = 16 oz.",
+      "77 lb = 77 × 16 oz.",
+      "77 × 10 = 770.",
+      "77 × 6 = 462.",
+      "770 + 462 = 1,232, so 77 lb = 1,232 oz.",
+      "77 lb 4 oz = 1,232 oz + 4 oz = 1,236 oz.",
+      "1 unit = 1,236 oz ÷ 6.",
+      "Long division 1,236 ÷ 6: 1 thousand is less than 6, so use 12 hundreds.",
+      "12 hundreds ÷ 6 = 2 hundreds: write 2, 6 × 2 = 12, 12 − 12 = 0 left.",
+      "Bring down 3 tens: 3 tens ÷ 6 = 0 tens: write 0, 6 × 0 = 0, 3 − 0 = 3 tens left.",
+      "Bring down 6 ones: 36 ones ÷ 6 = 6 ones: write 6, 6 × 6 = 36, 36 − 36 = 0 left.",
+      "Quotient 206, remainder 0, so 1 unit = 206 oz.",
+      "Check: 206 × 6 = 1,236. Correct.",
+      "7 units = 206 oz × 7.",
+      "Ones: 6 × 7 = 42; write 2, regroup 4 tens.",
+      "Tens: 0 × 7 = 0; 0 + 4 = 4; write 4.",
+      "Hundreds: 2 × 7 = 14; write 14.",
+      "206 × 7 = 1,442, so 7 units = 1,442 oz.",
+      "Change back to pounds and ounces: 16 × 9 = 144, so 16 × 90 = 1,440, and 90 lb = 1,440 oz.",
+      "16 × 91 = 1,456 is more than 1,442, so 90 whole pounds fit.",
+      "1,442 oz − 1,440 oz = 2 oz left over.",
+      "1,442 oz = 90 lb 2 oz.",
+      "Answer: 7 groups total 90 lb 2 oz (1,442 oz)."
      ]
     ]
    }
@@ -54290,6 +55564,57 @@
   ]
  },
  {
+  "id": "measure_order-96c76fd8",
+  "form": "measure_order",
+  "gives": "amounts of the same kind in different units, and a direction",
+  "asks": "the amounts in that order",
+  "givens": {
+   "order": "descending",
+   "xs": [
+    "4 km 75 m",
+    "470,450 cm",
+    "4,705 m",
+    "4 km 750 m",
+    "407,500 cm",
+    "4,057 m 90 cm"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of measure_order|order:s,xs:[s] for measure_order",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Descending means greatest to least.",
+      "The amounts use km, m and cm, so write every amount in the smallest unit, cm.",
+      "1 km = 1,000 m and 1 m = 100 cm.",
+      "4 km 75 m: 4 km = 4 × 1,000 m = 4,000 m.",
+      "75 m has no hundreds, so 4,000 m + 75 m = 4,075 m (not 4,750 m; the 0 holds the hundreds place).",
+      "4,075 m = 4,075 × 100 cm = 407,500 cm.",
+      "470,450 cm is already in cm.",
+      "4,705 m = 4,705 × 100 cm = 470,500 cm.",
+      "4 km 750 m: 4 km = 4,000 m, and 4,000 m + 750 m = 4,750 m.",
+      "4,750 m = 4,750 × 100 cm = 475,000 cm.",
+      "407,500 cm is already in cm.",
+      "4,057 m 90 cm: 4,057 m = 4,057 × 100 cm = 405,700 cm.",
+      "405,700 cm + 90 cm = 405,790 cm.",
+      "Now compare 407,500; 470,450; 470,500; 475,000; 407,500; 405,790. All have 6 digits, so compare place by place from the left.",
+      "Hundred thousands: all are 4.",
+      "Ten thousands: 470,450, 470,500 and 475,000 have 7; 407,500, 407,500 and 405,790 have 0. The 7s are greater.",
+      "Among the 7s, thousands: 475,000 has 5, and 470,450 and 470,500 have 0. So 475,000 is greatest.",
+      "470,450 and 470,500: thousands are both 0; hundreds: 5 > 4, so 470,500 > 470,450.",
+      "Among the 0s, thousands: 407,500 and 407,500 have 7, and 405,790 has 5. So 405,790 is least.",
+      "407,500 cm and 407,500 cm are the same, so 4 km 75 m = 407,500 cm; they are equal and stand side by side.",
+      "Greatest to least in cm: 475,000 > 470,500 > 470,450 > 407,500 = 407,500 > 405,790.",
+      "Write each in its given form: 4 km 750 m, 4,705 m, 470,450 cm, 4 km 75 m and 407,500 cm (equal), 4,057 m 90 cm.",
+      "Answer: 4 km 750 m > 4,705 m > 470,450 cm > 4 km 75 m = 407,500 cm > 4,057 m 90 cm"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "measure_order-a851e930",
   "form": "measure_order",
   "gives": "amounts of the same kind in different units, and a direction",
@@ -54367,6 +55692,53 @@
     "source": "MCAS",
     "ref": "2026 13",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "measure_order-cc3db991",
+  "form": "measure_order",
+  "gives": "amounts of the same kind in different units, and a direction",
+  "asks": "the amounts in that order",
+  "givens": {
+   "order": "descending",
+   "unit": "m",
+   "xs": [
+    "6 km 45 m",
+    "6,450 m",
+    "604,800 cm",
+    "6 km 408 m",
+    "6,054 m"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of measure_order|order:s,unit:s,xs:[s] for measure_order",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The amounts are in km, m and cm, so write every amount in meters before comparing.",
+      "Facts: 1 km = 1,000 m and 1 m = 100 cm.",
+      "6 km 45 m: 6 km = 6 × 1,000 m = 6,000 m.",
+      "6,000 m + 45 m = 6,045 m. The 45 m has no hundreds, so write 0 in the hundreds place: 6,045 m, not 6,450 m.",
+      "6,450 m is already in meters.",
+      "604,800 cm: every 100 cm make 1 m, so find how many hundreds are in 604,800.",
+      "604,800 is 6,048 hundreds with 0 left over, so 604,800 cm ÷ 100 = 6,048 m.",
+      "Check: 6,048 × 100 = 604,800, so 604,800 cm = 6,048 m.",
+      "6 km 408 m: 6 km = 6,000 m, and 6,000 m + 408 m = 6,408 m.",
+      "6,054 m is already in meters.",
+      "Now compare 6,045 m, 6,450 m, 6,048 m, 6,408 m and 6,054 m. Line up the places.",
+      "Thousands: all have 6 thousands, so look at the hundreds.",
+      "Hundreds: 6,450 and 6,408 have 4 hundreds; 6,045, 6,048 and 6,054 have 0 hundreds. So 6,450 and 6,408 are the two greatest.",
+      "Compare 6,450 and 6,408 in the tens: 5 tens > 0 tens, so 6,450 > 6,408.",
+      "Compare 6,045, 6,048 and 6,054 in the tens: 6,054 has 5 tens, the others have 4 tens, so 6,054 is the greatest of these three.",
+      "Compare 6,045 and 6,048 in the ones: 8 ones > 5 ones, so 6,048 > 6,045.",
+      "Greatest to least in meters: 6,450 m > 6,408 m > 6,054 m > 6,048 m > 6,045 m.",
+      "Write each amount back as it was given: 6,450 m is 6,450 m; 6,408 m is 6 km 408 m; 6,054 m is 6,054 m; 6,048 m is 604,800 cm; 6,045 m is 6 km 45 m.",
+      "Descending order: 6,450 m, 6 km 408 m, 6,054 m, 604,800 cm, 6 km 45 m."
+     ]
+    ]
    }
   ]
  },
@@ -58822,6 +60194,66 @@
   ]
  },
  {
+  "id": "mixed_order-97a55d6b",
+  "form": "mixed_order",
+  "gives": "a list of numbers, some decimals and some fractions or mixed numbers, and a direction",
+  "asks": "the list in that order",
+  "givens": {
+   "xs": [
+    "2.4",
+    "245/100",
+    "2",
+    "9/10",
+    "2 5/10",
+    "2.05",
+    "2 41/100"
+   ],
+   "order": "ascending"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of mixed_order|order:s,xs:[dec,frac,mixed,whole] for mixed_order",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Ascending means from least to greatest.",
+      "Write every number as a decimal so they all look alike.",
+      "2.4 is already a decimal.",
+      "245/100 is 245 hundredths, which is 200 hundredths and 45 hundredths, so 245/100 = 2 45/100 = 2.45.",
+      "2 is a whole number: 2 ones, 0 tenths, 0 hundredths, so 2 = 2.00.",
+      "9/10 is 9 tenths, so 9/10 = 0.9.",
+      "2 5/10 is 2 ones and 5 tenths, so 2 5/10 = 2.5.",
+      "2.05 is already a decimal: 2 ones, 0 tenths, 5 hundredths.",
+      "2 41/100 is 2 ones and 41 hundredths, so 2 41/100 = 2.41.",
+      "Now write every decimal to the hundredths place so each has two digits after the decimal point.",
+      "2.4 = 2.40 (4 tenths is 40 hundredths).",
+      "2.45 stays 2.45.",
+      "2 = 2.00.",
+      "0.9 = 0.90 (9 tenths is 90 hundredths).",
+      "2.5 = 2.50 (5 tenths is 50 hundredths).",
+      "2.05 stays 2.05.",
+      "2.41 stays 2.41.",
+      "The list is now: 2.40, 2.45, 2.00, 0.90, 2.50, 2.05, 2.41.",
+      "Compare the ones place first: 0.90 has 0 ones and all the others have 2 ones.",
+      "So 0.90 is the least.",
+      "Now compare the tenths place of the numbers with 2 ones: 2.40 has 4, 2.45 has 4, 2.00 has 0, 2.50 has 5, 2.05 has 0, 2.41 has 4.",
+      "The numbers with 0 tenths are 2.00 and 2.05; they are the least of these.",
+      "Compare their hundredths: 2.00 has 0 hundredths and 2.05 has 5 hundredths, so 2.00 < 2.05.",
+      "The numbers with 4 tenths come next: 2.40, 2.45, 2.41.",
+      "Compare their hundredths: 0 < 1 < 5, so 2.40 < 2.41 < 2.45.",
+      "The number with 5 tenths, 2.50, is the greatest.",
+      "Careful: 2.05 is less than 2.5 even though both show a 5, because the 5 in 2.05 is 5 hundredths and the 5 in 2.5 is 5 tenths.",
+      "Careful: 2.5 is greater than 2.45 even though 2.45 has more digits, because 5 tenths is more than 4 tenths.",
+      "In order: 0.90 < 2.00 < 2.05 < 2.40 < 2.41 < 2.45 < 2.50.",
+      "Write each number back in its given form: 9/10 < 2 < 2.05 < 2.4 < 2 41/100 < 245/100 < 2 5/10.",
+      "Answer: 9/10, 2, 2.05, 2.4, 2 41/100, 245/100, 2 5/10"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "mixed_order-b109d477",
   "form": "mixed_order",
   "gives": "a list of numbers, some decimals and some fractions or mixed numbers, and a direction",
@@ -58870,6 +60302,56 @@
     "source": "IM4",
     "ref": "U4 PR A9",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "mixed_order-ccd606f1",
+  "form": "mixed_order",
+  "gives": "a list of numbers, some decimals and some fractions or mixed numbers, and a direction",
+  "asks": "the list in that order",
+  "givens": {
+   "order": "descending",
+   "xs": [
+    "0.9",
+    "16/10",
+    "1.06",
+    "1 and 56 hundredths",
+    "93/100",
+    "0.4",
+    "40/100"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of mixed_order|order:s,xs:[dec,frac,s] for mixed_order",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Write every number as a decimal with two places (hundredths) so they can be lined up and compared.",
+      "0.9 is 9 tenths; 9 tenths = 90 hundredths, so 0.9 = 0.90.",
+      "16/10 is 16 tenths; 10 tenths make 1 whole, so 16 tenths = 1 whole and 6 tenths = 1.6.",
+      "1.6 = 1 whole and 60 hundredths = 1.60.",
+      "1.06 already has two places: 1 whole, 0 tenths, 6 hundredths = 1.06.",
+      "1 and 56 hundredths is 1 whole and 56 hundredths = 1.56.",
+      "93/100 is 93 hundredths, less than 1 whole = 0.93.",
+      "0.4 is 4 tenths; 4 tenths = 40 hundredths, so 0.4 = 0.40.",
+      "40/100 is 40 hundredths = 0.40.",
+      "The list as two-place decimals: 0.90, 1.60, 1.06, 1.56, 0.93, 0.40, 0.40.",
+      "Compare the ones place first: 1.60, 1.06 and 1.56 have 1 one; 0.90, 0.93, 0.40 and 0.40 have 0 ones.",
+      "So 1.60, 1.06 and 1.56 are all greater than 0.90, 0.93, 0.40 and 0.40.",
+      "Among the numbers with 1 one, compare tenths: 1.60 has 6 tenths, 1.56 has 5 tenths, 1.06 has 0 tenths.",
+      "6 tenths > 5 tenths > 0 tenths, so 1.60 > 1.56 > 1.06 (1.56 has more digits but is still less than 1.6).",
+      "Among the numbers with 0 ones, compare tenths: 0.90 and 0.93 have 9 tenths, 0.40 and 0.40 have 4 tenths.",
+      "9 tenths > 4 tenths, so 0.90 and 0.93 are both greater than 0.40 and 0.40.",
+      "0.90 and 0.93 have the same tenths, so compare hundredths: 3 hundredths > 0 hundredths, so 0.93 > 0.90.",
+      "0.40 and 0.40 have the same ones, tenths and hundredths, so 0.4 = 40/100; they are equal and sit side by side.",
+      "Greatest to least: 1.60 > 1.56 > 1.06 > 0.93 > 0.90 > 0.40 = 0.40.",
+      "Put back in the given forms: 16/10 > 1 and 56 hundredths > 1.06 > 93/100 > 0.9 > 0.4 = 40/100.",
+      "Answer (descending): 16/10, 1 and 56 hundredths, 1.06, 93/100, 0.9, 0.4, 40/100."
+     ]
+    ]
    }
   ]
  },
@@ -68955,6 +70437,52 @@
   ]
  },
  {
+  "id": "part_plus_less-69bee996",
+  "form": "part_plus_less",
+  "gives": "an amount a and an amount d: a second amount is d less than a",
+  "asks": "the two amounts together",
+  "givens": {
+   "a": "5 kg 406 g",
+   "d": "1,780 g"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of part_plus_less|a:s,d:s for part_plus_less",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Tape diagram: a tape of 5 kg 406 g; below it a second tape 1,780 g shorter; a bracket marked ? beside both tapes together.",
+      "The second amount is 5 kg 406 g − 1,780 g, and the answer is 5 kg 406 g + the second amount.",
+      "The units are not alike, so write 5 kg 406 g in grams.",
+      "1 kg = 1,000 g, so 5 kg = 5 × 1,000 g = 5,000 g.",
+      "5 kg 406 g = 5,000 g + 406 g = 5,406 g.",
+      "Find the second amount: write 5,406 − 1,780 in a column, ones under ones.",
+      "Ones: 6 − 0 = 6.",
+      "Tens: 0 tens − 8 tens is not enough tens.",
+      "Rename 1 hundred as 10 tens: 4 hundreds 0 tens becomes 3 hundreds 10 tens.",
+      "Tens: 10 − 8 = 2.",
+      "Hundreds: 3 hundreds − 7 hundreds is not enough hundreds.",
+      "Rename 1 thousand as 10 hundreds: 5 thousands 3 hundreds becomes 4 thousands 13 hundreds.",
+      "Hundreds: 13 − 7 = 6.",
+      "Thousands: 4 − 1 = 3.",
+      "Difference: 5,406 − 1,780 = 3,626, so the second amount is 3,626 g.",
+      "Check by adding: 3,626 + 1,780 = 5,406, which matches.",
+      "Find both amounts together: write 5,406 + 3,626 in a column, ones under ones.",
+      "Ones: 6 + 6 = 12; write 2, regroup 10 ones as 1 ten.",
+      "Tens: 0 + 2 + 1 = 3.",
+      "Hundreds: 4 + 6 = 10; write 0, regroup 10 hundreds as 1 thousand.",
+      "Thousands: 5 + 3 + 1 = 9.",
+      "Sum: 5,406 + 3,626 = 9,032 g.",
+      "Estimate to check: about 5,400 + 3,600 = 9,000, close to 9,032.",
+      "Write 9,032 g in kilograms and grams: 9,032 g = 9,000 g + 32 g = 9 kg 32 g.",
+      "Answer: 9 kg 32 g."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "part_plus_less-84c339fb",
   "form": "part_plus_less",
   "gives": "an amount a and an amount d: a second amount is d less than a",
@@ -69191,6 +70719,41 @@
       "230 cents × 4 = 920 cents, in a column",
       "920 cents - 4 cents = 916 cents",
       "= $9.16"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "part_plus_times-21ae4fee",
+  "form": "part_plus_times",
+  "gives": "an amount a and a whole number k: a second amount is k times a",
+  "asks": "the two amounts together",
+  "givens": {
+   "a": 2607,
+   "k": 7
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of part_plus_times|a:w,k:w for part_plus_times",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Draw a tape diagram: the first amount is 1 unit of 2,607.",
+      "Below it draw the second amount: 7 units, each the same size as the first, because it is 7 times 2,607.",
+      "Brace both tapes together and label the brace ?.",
+      "1 unit = 2,607.",
+      "Count the units in both tapes: 1 + 7 = 8 units.",
+      "So the two amounts together are 8 units: 8 × 2,607.",
+      "Write 2,607 with 8 under its ones digit and multiply in columns, starting with the ones.",
+      "8 × 7 ones = 56 ones: write 6 in the ones and carry 5 above the tens.",
+      "8 × 0 tens = 0 tens, + 5 tens carried = 5 tens: write 5 in the tens; nothing to carry.",
+      "8 × 6 hundreds = 48 hundreds: write 8 in the hundreds and carry 4 above the thousands.",
+      "8 × 2 thousands = 16 thousands, + 4 thousands carried = 20 thousands: write 0 in the thousands and 2 in the ten thousands.",
+      "The product is 20,856.",
+      "Check by estimating: 2,607 is about 2,600, and 8 × 2,600 = 20,800, which is close to 20,856.",
+      "The two amounts together are 20,856."
      ]
     ]
    }
@@ -70714,6 +72277,89 @@
   ]
  },
  {
+  "id": "per_each_total-c56bdd37",
+  "form": "per_each_total",
+  "gives": "a count n and the amounts each one costs or needs (two or more)",
+  "asks": "the total for all n",
+  "givens": {
+   "n": 7,
+   "each": [
+    "3/10",
+    "59/100",
+    "8/10"
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of per_each_total|each:[frac],n:w for per_each_total",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Each one needs 3/10, 59/100 and 8/10, and there are 7 of them, so find 7 times each amount, then add.",
+      "7 × 3/10: multiply the numerator by 7 and keep the denominator: 7 × 3 = 21, so 7 × 3/10 = 21/10.",
+      "7 × 59/100: multiply 59 by 7 in columns.",
+      "Ones: 7 × 9 = 63; write 3 in the ones place and regroup 6 tens.",
+      "Tens: 7 × 5 = 35 tens, plus the 6 regrouped tens is 41 tens; write 41.",
+      "7 × 59 = 413, so 7 × 59/100 = 413/100.",
+      "7 × 8/10: 7 × 8 = 56, so 7 × 8/10 = 56/10.",
+      "The denominators are not all the same: 21/10 and 56/10 are tenths, 413/100 is hundredths.",
+      "Rename the tenths as hundredths: 1 tenth = 10 hundredths, so multiply numerator and denominator by 10.",
+      "21/10 = (21 × 10)/(10 × 10) = 210/100.",
+      "56/10 = (56 × 10)/(10 × 10) = 560/100.",
+      "Now add like fractions by adding the numerators: 210/100 + 413/100 + 560/100.",
+      "210 + 413 = 623.",
+      "623 + 560 = 1183, so the total is 1183/100.",
+      "1183/100 is more than 1, so rewrite it as a mixed number: 100/100 = 1 whole.",
+      "1183 ÷ 100 = 11 with 83 left over, so 1183/100 = 1100/100 + 83/100 = 11 83/100.",
+      "Answer: the total for all 7 is 11 83/100."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "per_each_total-cc9b5075",
+  "form": "per_each_total",
+  "gives": "a count n and the amounts each one costs or needs (two or more)",
+  "asks": "the total for all n",
+  "givens": {
+   "amounts": [
+    409,
+    288,
+    379
+   ],
+   "n": 8
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of per_each_total|amounts:[w],n:w for per_each_total",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Each one needs 409, 288 and 379, so first find the amount for one: 409 + 288 + 379.",
+      "Write the three numbers in columns, lining up ones, tens and hundreds.",
+      "Ones: 9 + 8 + 9 = 26; write 6 in the ones place and regroup 2 tens.",
+      "Tens: 0 + 8 + 7 = 15, plus the 2 regrouped tens is 17; write 7 in the tens place and regroup 1 hundred.",
+      "Hundreds: 4 + 2 + 3 = 9, plus the 1 regrouped hundred is 10; write 0 in the hundreds place and regroup 1 thousand.",
+      "Thousands: there are no other thousands, so write the regrouped 1 in the thousands place.",
+      "So one needs 409 + 288 + 379 = 1,076.",
+      "Estimate check: about 400 + 300 + 400 = 1,100, which is close to 1,076.",
+      "Now find the total for all 8: 1,076 × 8.",
+      "Ones: 6 × 8 = 48; write 8 in the ones place and regroup 4 tens.",
+      "Tens: 7 × 8 = 56, plus the 4 regrouped tens is 60; write 0 in the tens place and regroup 6 hundreds.",
+      "Hundreds: 0 × 8 = 0, plus the 6 regrouped hundreds is 6; write 6 in the hundreds place, with nothing to regroup.",
+      "Thousands: 1 × 8 = 8; write 8 in the thousands place.",
+      "So 1,076 × 8 = 8,608.",
+      "Estimate check: about 1,100 × 8 = 8,800, which is close to 8,608.",
+      "The total for all 8 is 8,608."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "perimeter_expr_match-988781a8",
   "form": "perimeter_expr_match",
   "gives": "drawn shapes with some sides labelled and their attributes, and perimeter expressions",
@@ -71555,6 +73201,85 @@
      [
       "standard algorithm: 462 × 4; the regrouped 2 hundreds written on the line, crossed out once added; 1,848",
       "sketch: a square, each side labelled 462 m"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "perimeter_of_kind-5c2ff665",
+  "form": "perimeter_of_kind",
+  "gives": "a kind of shape (named) and one side length",
+  "asks": "its perimeter",
+  "givens": {
+   "shape": "regular octagon",
+   "side": 5069
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of perimeter_of_kind|shape:s,side:w for perimeter_of_kind",
+    "kind": "ours",
+    "solutions": [
+     [
+      "A regular octagon has 8 sides, and in a regular shape all the sides are the same length.",
+      "So every one of the 8 sides is 5,069 long.",
+      "Perimeter is the distance all the way around: add the lengths of all the sides.",
+      "5,069 + 5,069 + 5,069 + 5,069 + 5,069 + 5,069 + 5,069 + 5,069 is 8 groups of 5,069, so the perimeter = 8 × 5,069.",
+      "Estimate first: 5,069 is about 5,000, and 8 × 5,000 = 40,000, so the perimeter should be a little more than 40,000.",
+      "Write 5,069 with × 8 under it, lined up at the ones place.",
+      "Ones: 8 × 9 ones = 72 ones.",
+      "72 ones = 7 tens and 2 ones; write 2 in the ones place and regroup the 7 tens above the tens column.",
+      "Tens: 8 × 6 tens = 48 tens.",
+      "Add the regrouped tens: 48 tens + 7 tens = 55 tens.",
+      "55 tens = 5 hundreds and 5 tens; write 5 in the tens place and regroup the 5 hundreds above the hundreds column.",
+      "Hundreds: 8 × 0 hundreds = 0 hundreds.",
+      "Add the regrouped hundreds: 0 hundreds + 5 hundreds = 5 hundreds; write 5 in the hundreds place (nothing to regroup).",
+      "Thousands: 8 × 5 thousands = 40 thousands.",
+      "No thousands were regrouped, so write 40 thousands: 0 in the thousands place and 4 in the ten thousands place.",
+      "Read the product: 40,552.",
+      "Check against the estimate: 40,552 is a little more than 40,000, so it is reasonable.",
+      "The perimeter of the regular octagon is 40,552."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "perimeter_of_kind-bca56cf2",
+  "form": "perimeter_of_kind",
+  "gives": "a kind of shape (named) and one side length",
+  "asks": "its perimeter",
+  "givens": {
+   "shape": "regular hexagon",
+   "side": "13 ft 9 in"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of perimeter_of_kind|shape:s,side:s for perimeter_of_kind",
+    "kind": "ours",
+    "solutions": [
+     [
+      "A hexagon has 6 sides.",
+      "A regular hexagon has all 6 sides the same length, so every side is 13 ft 9 in.",
+      "Perimeter is the distance all the way around: add the 6 sides.",
+      "Adding 6 equal sides is the same as multiplying by 6: perimeter = 6 × 13 ft 9 in.",
+      "Multiply the feet and the inches separately: (6 × 13 ft) + (6 × 9 in).",
+      "Feet: 6 × 13 with the standard algorithm.",
+      "6 × 3 ones = 18 ones; write 8 in the ones place and regroup 1 ten.",
+      "6 × 1 ten = 6 tens; add the regrouped 1 ten to get 7 tens.",
+      "6 × 13 = 78, so 6 × 13 ft = 78 ft.",
+      "Inches: 6 × 9 in = 54 in.",
+      "So far the perimeter is 78 ft 54 in.",
+      "54 in is more than 12 in, so rename inches as feet: 1 ft = 12 in.",
+      "4 × 12 in = 48 in, and 5 × 12 in = 60 in is too much, so 54 in holds 4 whole feet.",
+      "54 in - 48 in = 6 in left over.",
+      "So 54 in = 4 ft 6 in.",
+      "Add the 4 ft to the feet: 78 ft + 4 ft = 82 ft.",
+      "78 ft 54 in = 82 ft 6 in.",
+      "Check: 6 sides of 13 ft 9 in; 13 ft 9 in = 13 × 12 + 9 = 165 in; 6 × 165 in = 990 in; 82 × 12 + 6 = 984 + 6 = 990 in. It matches.",
+      "The perimeter of the regular hexagon is 82 ft 6 in."
      ]
     ]
    }
@@ -82888,6 +84613,45 @@
   ]
  },
  {
+  "id": "quotient-f9235c89",
+  "form": "quotient",
+  "gives": "a, b (b divides a)",
+  "asks": "a ÷ b",
+  "givens": {
+   "a": 4056,
+   "b": 8
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of quotient|a:w,b:w for divide_partial_quotients",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Find 4,056 ÷ 8 by taking away multiples of 8.",
+      "Try thousands: 8 × 1,000 = 8,000.",
+      "8,000 is more than 4,056, so no thousands can be taken away.",
+      "Try hundreds: 8 × 100 = 800, which is less than 4,056.",
+      "Find the most hundreds: 8 × 500 = 4,000, which is less than 4,056.",
+      "8 × 600 = 4,800, which is more than 4,056, so use 500.",
+      "Take away 4,000: 4,056 − 4,000 = 56.",
+      "Write 500 as the first part of the quotient.",
+      "Try tens: 8 × 10 = 80.",
+      "80 is more than 56, so no tens can be taken away (the tens part is 0).",
+      "Try ones: find the multiple of 8 that is 56 or just less.",
+      "8 × 7 = 56.",
+      "Take away 56: 56 − 56 = 0.",
+      "Write 7 as the next part of the quotient.",
+      "0 is less than 8, so stop. The remainder is 0.",
+      "Add the parts of the quotient: 500 + 7 = 507.",
+      "Check: 507 × 8 = 4,000 + 56 = 4,056.",
+      "4,056 ÷ 8 = 507."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "quotient-f9dbf514",
   "form": "quotient",
   "gives": "a, b (b divides a)",
@@ -84283,6 +86047,57 @@
   ]
  },
  {
+  "id": "quotient_remainder-b675a68e",
+  "form": "quotient_remainder",
+  "gives": "a, b",
+  "asks": "the whole-number quotient of a ÷ b and the remainder",
+  "givens": {
+   "a": 7405,
+   "b": 7
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of quotient_remainder|a:w,b:w for divide_partial_quotients",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Divide 7,405 by 7 by taking away multiples of 7 until less than 7 is left.",
+      "Start with the thousands: 7 × 1,000 = 7,000.",
+      "7,000 is not more than 7,405, so take away 1,000 sevens.",
+      "7,405 − 7,000 = 405.",
+      "Write down 1,000 as the first part of the quotient.",
+      "405 is left. Try the hundreds: 7 × 100 = 700.",
+      "700 is more than 405, so no hundreds of sevens can be taken away.",
+      "Try tens of sevens: 7 × 50 = 350.",
+      "Check the next ten: 7 × 60 = 420, and 420 is more than 405, so 50 sevens is the most.",
+      "Take away 350 from 405.",
+      "Ones: 5 − 0 = 5.",
+      "Tens: 0 − 5 can't be done, so regroup 1 hundred as 10 tens: 4 hundreds become 3 hundreds, 0 tens become 10 tens.",
+      "Tens: 10 − 5 = 5.",
+      "Hundreds: 3 − 3 = 0.",
+      "405 − 350 = 55.",
+      "Write down 50 as the second part of the quotient.",
+      "55 is left. Try ones of sevens: 7 × 7 = 49.",
+      "Check the next one: 7 × 8 = 56, and 56 is more than 55, so 7 sevens is the most.",
+      "Take away 49 from 55.",
+      "Ones: 5 − 9 can't be done, so regroup 1 ten as 10 ones: 5 tens become 4 tens, 5 ones become 15 ones.",
+      "Ones: 15 − 9 = 6.",
+      "Tens: 4 − 4 = 0.",
+      "55 − 49 = 6.",
+      "Write down 7 as the third part of the quotient.",
+      "6 is left, and 6 is less than 7, so stop: 6 is the remainder.",
+      "Add the parts of the quotient: 1,000 + 50 + 7 = 1,057.",
+      "The quotient has 0 hundreds because no hundreds of sevens were taken away.",
+      "Check: 1,057 × 7 = 7,000 + 350 + 49 = 7,399.",
+      "Add the remainder: 7,399 + 6 = 7,405, the number we started with.",
+      "Answer: 7,405 ÷ 7 = 1,057 R6."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "quotient_remainder-b826b078",
   "form": "quotient_remainder",
   "gives": "a, b",
@@ -84772,6 +86587,52 @@
      [
       "long division 9,008 ÷ 3: 9 thousands: 3 written, 9 subtracted, 0 left; 0 hundreds: 0 written, 0 subtracted, 0 left; 0 tens: 0 written, 0 subtracted, 0 left; 8 ones: 2 written, 6 subtracted, 2 left; quotient 3,002 R2",
       "check: 3,002 × 3 = 9,006; 9,006 + 2 = 9,008"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quotient_remainder-eba538fd",
+  "form": "quotient_remainder",
+  "gives": "a, b",
+  "asks": "the whole-number quotient of a ÷ b and the remainder",
+  "givens": {
+   "a": 6340,
+   "b": 7
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of quotient_remainder|a:w,b:w for div_fact_remainder",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Divide 6340 by 7 with long division, one place at a time, starting with the greatest place.",
+      "6340 is 6 thousands, 3 hundreds, 4 tens and 0 ones.",
+      "Thousands: 6 thousands ÷ 7. Since 1 × 7 = 7 and 7 is more than 6, no thousand can go in each group: 0 thousands.",
+      "Change the 6 thousands into 60 hundreds.",
+      "Add the 3 hundreds: 60 + 3 = 63 hundreds.",
+      "Hundreds: 63 hundreds ÷ 7. Find the greatest number that times 7 is at most 63: 9 × 7 = 63, and 10 × 7 = 70 is too many. So 9 hundreds.",
+      "Write 9 in the hundreds place of the quotient.",
+      "Multiply: 9 × 7 = 63 hundreds.",
+      "Subtract: 63 − 63 = 0 hundreds left.",
+      "Bring down the 4 tens: 0 hundreds and 4 tens make 4 tens.",
+      "Tens: 4 tens ÷ 7. Since 1 × 7 = 7 and 7 is more than 4, no ten can go in each group: 0 tens.",
+      "Write 0 in the tens place of the quotient (do not skip it).",
+      "Multiply: 0 × 7 = 0 tens.",
+      "Subtract: 4 − 0 = 4 tens left.",
+      "Change the 4 tens into 40 ones.",
+      "Bring down the 0 ones: 40 + 0 = 40 ones.",
+      "Ones: 40 ones ÷ 7. Find the greatest number that times 7 is at most 40: 5 × 7 = 35, and 6 × 7 = 42 is more than 40. So 5 ones.",
+      "Write 5 in the ones place of the quotient.",
+      "Multiply: 5 × 7 = 35 ones.",
+      "Subtract: 40 − 35 = 5 ones left.",
+      "5 is less than 7, so 5 is the remainder.",
+      "The quotient is 9 hundreds, 0 tens, 5 ones = 905.",
+      "Check: 905 × 7 = 6335.",
+      "Check: 6335 + 5 = 6340, which is the number we divided.",
+      "Answer: 6340 ÷ 7 = 905 R5 (quotient 905, remainder 5)."
      ]
     ]
    }
@@ -85539,6 +87400,52 @@
   ]
  },
  {
+  "id": "rect_area_lw-5d28fcc0",
+  "form": "rect_area_lw",
+  "gives": "a rectangle's length and width (maybe in different units)",
+  "asks": "its area",
+  "givens": {
+   "l": "5 ft 8 in",
+   "w": "3 ft 1 in"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of rect_area_lw|l:s,w:s for rect_area_lw",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The length and width use feet and inches together, so write both in one unit, inches, before multiplying.",
+      "1 ft = 12 in.",
+      "Length: 5 ft = 5 × 12 in = 60 in.",
+      "Length: 60 in + 8 in = 68 in.",
+      "Width: 3 ft = 3 × 12 in = 36 in.",
+      "Width: 36 in + 1 in = 37 in.",
+      "Area of a rectangle: A = l × w.",
+      "A = 68 in × 37 in.",
+      "Multiply 68 × 37 in columns. First multiply 68 by the 7 ones.",
+      "7 × 8 = 56: write 6 in the ones place, regroup 5 tens.",
+      "7 × 6 tens = 42 tens, plus the 5 regrouped tens = 47 tens: write 7 in the tens place and 4 in the hundreds place.",
+      "First partial product: 68 × 7 = 476.",
+      "Now multiply 68 by the 3 tens (30). Write 0 in the ones place.",
+      "3 × 8 = 24: write 4 in the tens place, regroup 2 hundreds.",
+      "3 × 6 = 18, plus the 2 regrouped = 20: write 0 in the hundreds place and 2 in the thousands place.",
+      "Second partial product: 68 × 30 = 2,040.",
+      "Add the partial products: 476 + 2,040.",
+      "Ones: 6 + 0 = 6.",
+      "Tens: 7 + 4 = 11: write 1, regroup 1 hundred.",
+      "Hundreds: 4 + 0 + 1 = 5.",
+      "Thousands: 0 + 2 = 2.",
+      "476 + 2,040 = 2,516.",
+      "Check by estimating: 70 × 40 = 2,800, and 2,516 is close, so the answer is reasonable.",
+      "Area is measured in square units; the sides were in inches, so the area is in square inches.",
+      "Answer: the area is 2,516 square inches."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "rect_area_lw-5f60bfe0",
   "form": "rect_area_lw",
   "gives": "a rectangle's length and width (maybe in different units)",
@@ -85944,6 +87851,132 @@
   ]
  },
  {
+  "id": "rect_areas_sum-28044536",
+  "form": "rect_areas_sum",
+  "gives": "several rectangles' lengths and widths",
+  "asks": "their total area",
+  "givens": {
+   "rects": [
+    [
+     "3 ft 8 in",
+     "26 in"
+    ],
+    [
+     "2 yd",
+     "15 in"
+    ],
+    [
+     "9 in",
+     "7 in"
+    ]
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of rect_areas_sum|rects:[[s]] for rect_areas_sum",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The sides are in different units, so change every length to inches, the smallest unit given.",
+      "Rectangle 1: 3 ft = 3 × 12 in = 36 in.",
+      "3 ft 8 in = 36 in + 8 in = 44 in.",
+      "Rectangle 1 is 44 in by 26 in.",
+      "Rectangle 2: 2 yd = 2 × 3 ft = 6 ft.",
+      "6 ft = 6 × 12 in = 72 in.",
+      "Rectangle 2 is 72 in by 15 in.",
+      "Rectangle 3 is already in inches: 9 in by 7 in.",
+      "Area of a rectangle = length × width.",
+      "Rectangle 1: A = 44 × 26.",
+      "44 × 6 = 264 (4 × 6 = 24, write 4, carry 2; 4 × 6 = 24, plus 2 is 26).",
+      "44 × 20 = 880 (44 × 2 = 88, then times 10).",
+      "264 + 880 = 1,144 (4 + 0 = 4; 6 + 8 = 14, write 4, carry 1; 2 + 8 + 1 = 11).",
+      "Rectangle 1 area = 1,144 square inches.",
+      "Rectangle 2: A = 72 × 15.",
+      "72 × 5 = 360 (2 × 5 = 10, write 0, carry 1; 7 × 5 = 35, plus 1 is 36).",
+      "72 × 10 = 720.",
+      "360 + 720 = 1,080 (0 + 0 = 0; 6 + 2 = 8; 3 + 7 = 10).",
+      "Rectangle 2 area = 1,080 square inches.",
+      "Rectangle 3: A = 9 × 7 = 63 square inches.",
+      "Add the three areas: 1,144 + 1,080 + 63.",
+      "1,144 + 1,080 = 2,224 (4 + 0 = 4; 4 + 8 = 12, write 2, carry 1; 1 + 0 + 1 = 2; 1 + 1 = 2).",
+      "2,224 + 63 = 2,287 (4 + 3 = 7; 2 + 6 = 8; 2 + 0 = 2; 2).",
+      "Combined area = 2,287 square inches."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rect_areas_sum-6c573ee0",
+  "form": "rect_areas_sum",
+  "gives": "several rectangles' lengths and widths",
+  "asks": "their total area",
+  "givens": {
+   "rects": [
+    [
+     36,
+     27
+    ],
+    [
+     409,
+     6
+    ],
+    [
+     18,
+     18
+    ]
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of rect_areas_sum|rects:[[w]] for rect_areas_sum",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Each rectangle's area is length × width. Find all three areas, then add them.",
+      "Rectangle 1: 36 by 27. Area = 36 × 27.",
+      "Split 27 into 20 + 7.",
+      "36 × 7: 6 × 7 = 42, write 2, regroup 4 tens.",
+      "3 tens × 7 = 21 tens, plus 4 tens = 25 tens. So 36 × 7 = 252.",
+      "36 × 20: 36 × 2 = 72, so 36 × 20 = 720.",
+      "Add the partial products: 252 + 720 = 972.",
+      "Area of rectangle 1 = 972 square units.",
+      "Rectangle 2: 409 by 6. Area = 409 × 6.",
+      "Ones: 9 × 6 = 54, write 4, regroup 5 tens.",
+      "Tens: 0 × 6 = 0 tens, plus 5 tens = 5 tens, write 5.",
+      "Hundreds: 4 × 6 = 24 hundreds, write 24.",
+      "So 409 × 6 = 2,454.",
+      "Area of rectangle 2 = 2,454 square units.",
+      "Rectangle 3: 18 by 18 (a square). Area = 18 × 18.",
+      "Split 18 into 10 + 8.",
+      "18 × 8: 8 × 8 = 64, write 4, regroup 6 tens.",
+      "1 ten × 8 = 8 tens, plus 6 tens = 14 tens. So 18 × 8 = 144.",
+      "18 × 10 = 180.",
+      "Add the partial products: 144 + 180 = 324.",
+      "Area of rectangle 3 = 324 square units.",
+      "Add the areas: 972 + 2,454 + 324.",
+      "First 972 + 2,454.",
+      "Ones: 2 + 4 = 6.",
+      "Tens: 7 + 5 = 12 tens, write 2, regroup 1 hundred.",
+      "Hundreds: 9 + 4 + 1 = 14 hundreds, write 4, regroup 1 thousand.",
+      "Thousands: 0 + 2 + 1 = 3.",
+      "So 972 + 2,454 = 3,426.",
+      "Next 3,426 + 324.",
+      "Ones: 6 + 4 = 10, write 0, regroup 1 ten.",
+      "Tens: 2 + 2 + 1 = 5.",
+      "Hundreds: 4 + 3 = 7.",
+      "Thousands: 3.",
+      "So 3,426 + 324 = 3,750.",
+      "Check by estimating: about 1,000 + 2,400 + 300 = 3,700, close to 3,750.",
+      "Total area = 3,750 square units."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "rect_areas_sum-b52a0432",
   "form": "rect_areas_sum",
   "gives": "several rectangles' lengths and widths",
@@ -86121,6 +88154,43 @@
   ]
  },
  {
+  "id": "rect_perimeter-0b56257d",
+  "form": "rect_perimeter",
+  "gives": "a rectangle's length and width",
+  "asks": "its perimeter",
+  "givens": {
+   "l": 587,
+   "w": 368
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of rect_perimeter|l:w,w:w for rect_perimeter",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Sketch a rectangle; label the two long sides 587 units and the two short sides 368 units.",
+      "A rectangle's opposite sides are equal, so the perimeter is length + width + length + width.",
+      "Perimeter formula: P = 2 × (l + w).",
+      "Write it with the numbers: P = 2 × (587 + 368).",
+      "First add the length and width: 587 + 368, lined up by place value.",
+      "Ones: 7 + 8 = 15. Write 5 in the ones place, regroup 1 ten.",
+      "Tens: 8 + 6 = 14, plus the regrouped 1 makes 15 tens. Write 5 in the tens place, regroup 1 hundred.",
+      "Hundreds: 5 + 3 = 8, plus the regrouped 1 makes 9 hundreds. Write 9 in the hundreds place.",
+      "So 587 + 368 = 955.",
+      "Now P = 2 × 955.",
+      "Ones: 2 × 5 = 10. Write 0 in the ones place, regroup 1 ten.",
+      "Tens: 2 × 5 = 10, plus the regrouped 1 makes 11 tens. Write 1 in the tens place, regroup 1 hundred.",
+      "Hundreds: 2 × 9 = 18, plus the regrouped 1 makes 19 hundreds. Write 9 in the hundreds place and 1 in the thousands place.",
+      "So 2 × 955 = 1,910.",
+      "Check by adding all four sides: 587 + 587 = 1,174 and 368 + 368 = 736; 1,174 + 736 = 1,910. It matches.",
+      "P = 1,910 units."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "rect_perimeter-0c8247de",
   "form": "rect_perimeter",
   "gives": "a rectangle's length and width",
@@ -86142,6 +88212,47 @@
       "= 2 × 35",
       "= 70",
       "P = 70 in"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rect_perimeter-1ae3d0fe",
+  "form": "rect_perimeter",
+  "gives": "a rectangle's length and width",
+  "asks": "its perimeter",
+  "givens": {
+   "l": "46 ft 11 in",
+   "w": "70 in"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of rect_perimeter|l:s,w:s for rect_perimeter",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The length is in feet and inches, but the width is only in inches, so first write the width in feet and inches.",
+      "1 ft = 12 in.",
+      "70 ÷ 12: 12 × 5 = 60 and 12 × 6 = 72, so 12 goes into 70 five times.",
+      "70 - 60 = 10, so 70 ÷ 12 = 5 R 10.",
+      "w = 70 in = 5 ft 10 in.",
+      "Perimeter of a rectangle: P = 2 × (l + w).",
+      "Find l + w = 46 ft 11 in + 5 ft 10 in, adding inches to inches and feet to feet.",
+      "Inches: 11 in + 10 in = 21 in.",
+      "Feet: 46 ft + 5 ft: ones 6 + 5 = 11, write 1, regroup 1 ten; tens 4 + 1 = 5; so 51 ft.",
+      "So l + w = 51 ft 21 in.",
+      "21 in is more than 12 in, so rename it: 21 in = 12 in + 9 in = 1 ft 9 in.",
+      "51 ft + 1 ft + 9 in = 52 ft 9 in, so l + w = 52 ft 9 in.",
+      "P = 2 × 52 ft 9 in, doubling inches and feet separately.",
+      "Inches: 2 × 9 in = 18 in.",
+      "Feet: 2 × 52: ones 2 × 2 = 4; tens 2 × 5 = 10 tens, write 0 tens and 1 hundred; so 104 ft.",
+      "So P = 104 ft 18 in.",
+      "18 in is more than 12 in, so rename it: 18 in = 12 in + 6 in = 1 ft 6 in.",
+      "104 ft + 1 ft + 6 in = 105 ft 6 in.",
+      "Check in inches: l = 46 × 12 + 11 = 552 + 11 = 563 in; l + w = 563 + 70 = 633 in; P = 2 × 633 = 1266 in; 1266 ÷ 12 = 105 R 6, which is 105 ft 6 in.",
+      "P = 105 ft 6 in"
      ]
     ]
    }
@@ -87305,6 +89416,45 @@
   ]
  },
  {
+  "id": "rect_side_from_area-c7f59b83",
+  "form": "rect_side_from_area",
+  "gives": "a rectangle's area and one side length",
+  "asks": "the other side length",
+  "givens": {
+   "area": 4872,
+   "side": 8
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of rect_side_from_area|area:w,side:w for rect_side_from_area",
+    "kind": "ours",
+    "solutions": [
+     [
+      "A rectangle's area is one side times the other side, so the other side is the area divided by the given side.",
+      "Write the division: 4872 ÷ 8.",
+      "Estimate first: 8 × 600 = 4800, so the answer is a little more than 600.",
+      "Set up long division with 8 outside and 4872 inside.",
+      "Look at the thousands digit, 4. 4 is less than 8, so 8 does not go into 4; write no digit there.",
+      "Use the first two digits instead: 48 hundreds.",
+      "8 goes into 48 six times (8 × 6 = 48). Write 6 above the hundreds digit.",
+      "Subtract: 48 − 48 = 0.",
+      "Bring down the tens digit, 7. Now we have 07, which is 7.",
+      "8 does not go into 7, so write 0 above the tens digit. Do not skip this zero.",
+      "Multiply: 8 × 0 = 0. Subtract: 7 − 0 = 7.",
+      "Bring down the ones digit, 2. Now we have 72.",
+      "8 goes into 72 nine times (8 × 9 = 72). Write 9 above the ones digit.",
+      "Subtract: 72 − 72 = 0. There is no remainder.",
+      "The quotient is 609.",
+      "Compare with the estimate: 609 is a little more than 600, so it makes sense.",
+      "Check by multiplying: 8 × 609 = 8 × 600 + 8 × 9 = 4800 + 72 = 4872, which is the area.",
+      "The other side is 609."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "rect_side_from_area-d8f7d44f",
   "form": "rect_side_from_area",
   "gives": "a rectangle's area and one side length",
@@ -87911,6 +90061,75 @@
       "11,650 + 6,700 + 3,200 written in a column, ones under ones",
       "regrouped units written on the line: 1 under the thousands, 1 under the ten thousands",
       "sum: 21,550"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "relation_total-88ea5931",
+  "form": "relation_total",
+  "gives": "named amounts, each given as a number or as another named amount plus or minus d ([name, ±d])",
+  "asks": "the total of all the amounts",
+  "givens": {
+   "amounts": {
+    "A": 90847,
+    "B": 236478,
+    "C": [
+     "B",
+     163547
+    ],
+    "D": [
+     "C",
+     -187369
+    ]
+   }
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of relation_total|amounts:{A:w,B:w,C:[s,w],D:[s,w]} for relation_total",
+    "kind": "ours",
+    "solutions": [
+     [
+      "tape diagram: a tape A of 90,847; a tape B of 236,478; a tape C as long as B and 163,547 more; a tape D as long as C but 187,369 shorter; a bracket ? beside all four",
+      "C depends on B and D depends on C, so find C first, then D, then the total",
+      "C = 236,478 + 163,547",
+      "236,478 + 163,547 written in a column, ones under ones",
+      "ones: 8 + 7 = 15; write 5, regroup 1 ten written on the line under the tens",
+      "tens: 7 + 4 + 1 = 12; write 2, regroup 1 hundred written on the line under the hundreds",
+      "hundreds: 4 + 5 + 1 = 10; write 0, regroup 1 thousand written on the line under the thousands",
+      "thousands: 6 + 3 + 1 = 10; write 0, regroup 1 ten thousand written on the line under the ten thousands",
+      "ten thousands: 3 + 6 + 1 = 10; write 0, regroup 1 hundred thousand written on the line under the hundred thousands",
+      "hundred thousands: 2 + 1 + 1 = 4; write 4",
+      "sum: C = 400,025",
+      "D = 400,025 − 187,369",
+      "400,025 − 187,369 written in a column, ones under ones",
+      "not enough ones (5 < 9): 1 ten renamed as 10 ones; 2 tens 5 ones rewritten as 1 ten 15 ones",
+      "ones: 15 − 9 = 6",
+      "not enough tens (1 < 6), and there are 0 hundreds, 0 thousands and 0 ten thousands to rename from, so go to the hundred thousands",
+      "1 hundred thousand renamed as 10 ten thousands; 4 hundred thousands 0 ten thousands rewritten as 3 hundred thousands 10 ten thousands",
+      "1 ten thousand renamed as 10 thousands; 10 ten thousands 0 thousands rewritten as 9 ten thousands 10 thousands",
+      "1 thousand renamed as 10 hundreds; 10 thousands 0 hundreds rewritten as 9 thousands 10 hundreds",
+      "1 hundred renamed as 10 tens; 10 hundreds 1 ten rewritten as 9 hundreds 11 tens",
+      "tens: 11 − 6 = 5",
+      "hundreds: 9 − 3 = 6",
+      "thousands: 9 − 7 = 2",
+      "ten thousands: 9 − 8 = 1",
+      "hundred thousands: 3 − 1 = 2",
+      "difference: D = 212,656",
+      "check D by adding back: 212,656 + 187,369 = 400,025",
+      "total = 90,847 + 236,478 + 400,025 + 212,656",
+      "90,847 + 236,478 + 400,025 + 212,656 written in a column, ones under ones",
+      "ones: 7 + 8 + 5 + 6 = 26; write 6, regroup 2 tens written on the line under the tens",
+      "tens: 4 + 7 + 2 + 5 + 2 = 20; write 0, regroup 2 hundreds written on the line under the hundreds",
+      "hundreds: 8 + 4 + 0 + 6 + 2 = 20; write 0, regroup 2 thousands written on the line under the thousands",
+      "thousands: 0 + 6 + 0 + 2 + 2 = 10; write 0, regroup 1 ten thousand written on the line under the ten thousands",
+      "ten thousands: 9 + 3 + 0 + 1 + 1 = 14; write 4, regroup 1 hundred thousand written on the line under the hundred thousands",
+      "hundred thousands: 2 + 4 + 2 + 1 = 9; write 9",
+      "sum: 940,006",
+      "reasonable: about 91,000 + 236,000 + 400,000 + 213,000 = 940,000",
+      "the total of all four amounts is 940,006"
      ]
     ]
    }
@@ -99102,6 +101321,80 @@
   ]
  },
  {
+  "id": "square_side_from_perimeter-d46030a7",
+  "form": "square_side_from_perimeter",
+  "gives": "a square's perimeter",
+  "asks": "its side length",
+  "givens": {
+   "p": "5 yd 1 ft 4 in",
+   "to": "in"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of square_side_from_perimeter|p:s,to:s for square_side_from_perimeter",
+    "kind": "ours",
+    "solutions": [
+     [
+      "A square has 4 equal sides, so its perimeter is 4 times one side: P = 4 × s.",
+      "So one side is the perimeter cut into 4 equal parts: s = P ÷ 4.",
+      "The answer must be in inches, so first change the whole perimeter, 5 yd 1 ft 4 in, into inches.",
+      "1 yd = 3 ft, so 5 yd = 5 × 3 ft = 15 ft.",
+      "1 ft = 12 in, so 15 ft = 15 × 12 in = 180 in.",
+      "So 5 yd = 180 in.",
+      "1 ft = 12 in.",
+      "Add the parts: 180 in + 12 in + 4 in = 196 in.",
+      "So P = 196 in.",
+      "Now divide: 196 in ÷ 4.",
+      "Hundreds: 1 ÷ 4 is 0 hundreds, so regroup 1 hundred as 10 tens; with the 9 tens that makes 19 tens.",
+      "Tens: 19 ÷ 4 = 4 tens, since 4 × 4 = 16; 19 − 16 = 3 tens left over.",
+      "Regroup the 3 leftover tens as 30 ones; with the 6 ones that makes 36 ones.",
+      "Ones: 36 ÷ 4 = 9 ones, since 4 × 9 = 36; 36 − 36 = 0 left over.",
+      "So 196 ÷ 4 = 49.",
+      "Check: 4 × 49 = 196, and 196 in is the perimeter.",
+      "s = 49 in"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "square_side_from_perimeter-de90c310",
+  "form": "square_side_from_perimeter",
+  "gives": "a square's perimeter",
+  "asks": "its side length",
+  "givens": {
+   "P": 7628
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of square_side_from_perimeter|P:w for square_side_from_perimeter",
+    "kind": "ours",
+    "solutions": [
+     [
+      "A square has 4 equal sides, so its perimeter is 4 times the length of one side.",
+      "So the side length is the perimeter divided by 4: 7628 ÷ 4.",
+      "Divide the thousands: 7 thousands ÷ 4 = 1 thousand, because 4 × 1 = 4.",
+      "Subtract: 7 − 4 = 3 thousands left over.",
+      "Regroup the 3 thousands as 30 hundreds and add the 6 hundreds: 30 + 6 = 36 hundreds.",
+      "Divide the hundreds: 36 hundreds ÷ 4 = 9 hundreds, because 4 × 9 = 36.",
+      "Subtract: 36 − 36 = 0 hundreds left over.",
+      "Bring down the 2 tens: 0 + 2 = 2 tens.",
+      "Divide the tens: 2 tens ÷ 4 = 0 tens, because 4 does not go into 2; write 0 in the tens place of the answer.",
+      "Subtract: 2 − 0 = 2 tens left over.",
+      "Regroup the 2 tens as 20 ones and add the 8 ones: 20 + 8 = 28 ones.",
+      "Divide the ones: 28 ones ÷ 4 = 7 ones, because 4 × 7 = 28.",
+      "Subtract: 28 − 28 = 0, so there is no remainder.",
+      "Read the quotient: 1 thousand, 9 hundreds, 0 tens, 7 ones = 1907.",
+      "Check by multiplying: 4 × 1907 = 4 × 1000 + 4 × 900 + 4 × 7 = 4000 + 3600 + 28 = 7628, which matches the perimeter.",
+      "The side length of the square is 1907."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "square_side_from_perimeter-fdea9a33",
   "form": "square_side_from_perimeter",
   "gives": "a square's perimeter",
@@ -100350,6 +102643,44 @@
   ]
  },
  {
+  "id": "sum-dd5739b2",
+  "form": "sum",
+  "gives": "a, b",
+  "asks": "a + b",
+  "givens": {
+   "a": 405000,
+   "b": 498000
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of sum|a:w,b:w for unit_add_sub",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Find 405,000 + 498,000.",
+      "Both numbers end in 000, so both are counts of thousands.",
+      "405,000 is 405 thousands.",
+      "498,000 is 498 thousands.",
+      "So add the counts: 405 thousands + 498 thousands.",
+      "Write 405 + 498 in a column, ones under ones.",
+      "Ones: 5 + 8 = 13.",
+      "13 ones is 1 ten and 3 ones: write 3 in the ones place and regroup 1 ten.",
+      "Tens: 0 + 9 + 1 regrouped ten = 10.",
+      "10 tens is 1 hundred and 0 tens: write 0 in the tens place and regroup 1 hundred.",
+      "Hundreds: 4 + 4 + 1 regrouped hundred = 9.",
+      "Write 9 in the hundreds place.",
+      "So 405 + 498 = 903.",
+      "Check: 903 - 498 = 405.",
+      "So 405 thousands + 498 thousands = 903 thousands.",
+      "903 thousands written as a number is 903,000.",
+      "Answer: 405,000 + 498,000 = 903 thousands = 903,000."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "sum-e362dad1",
   "form": "sum",
   "gives": "a, b",
@@ -100982,6 +103313,54 @@
   ]
  },
  {
+  "id": "sum_vs-7a73a655",
+  "form": "sum_vs",
+  "gives": "amounts (two or more) and a limit",
+  "asks": "whether their total is less than, equal to or more than the limit",
+  "givens": {
+   "xs": [
+    "2 h 48 min",
+    "95 min",
+    "1 h 37 min",
+    "3 h 5 min"
+   ],
+   "limit": "544 min"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of sum_vs|limit:s,xs:[s] for sum_vs",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The amounts and the limit are not all in the same units, so first write each one in hours and minutes.",
+      "1 h = 60 min.",
+      "95 min = 60 min + 35 min.",
+      "So 95 min = 1 h 35 min.",
+      "For the limit, count hours in 544 min: 9 × 60 = 540, and 10 × 60 = 600 is too many.",
+      "544 − 540 = 4.",
+      "So 544 min = 9 h 4 min.",
+      "Now the amounts are 2 h 48 min, 1 h 35 min, 1 h 37 min and 3 h 5 min.",
+      "Add the minutes: 48 min + 35 min = 83 min.",
+      "83 min + 37 min = 120 min.",
+      "120 min + 5 min = 125 min.",
+      "Add the hours: 2 h + 1 h = 3 h.",
+      "3 h + 1 h = 4 h.",
+      "4 h + 3 h = 7 h.",
+      "So far the total is 7 h 125 min.",
+      "125 min is more than 60 min, so regroup: 125 min = 60 min + 60 min + 5 min.",
+      "So 125 min = 2 h 5 min.",
+      "7 h + 2 h 5 min = 9 h 5 min.",
+      "The total is 9 h 5 min.",
+      "Compare 9 h 5 min with the limit 9 h 4 min: the hours are the same, 9 h and 9 h.",
+      "Compare the minutes: 5 min is more than 4 min.",
+      "Answer: the total, 9 h 5 min, is more than the limit of 544 min (9 h 4 min), by 1 min."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "sum_vs-88b1cb0d",
   "form": "sum_vs",
   "gives": "amounts (two or more) and a limit",
@@ -101121,6 +103500,43 @@
     "source": "IM4",
     "ref": "U4 L22 A1 a",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "sum_vs-f811d5ba",
+  "form": "sum_vs",
+  "gives": "amounts (two or more) and a limit",
+  "asks": "whether their total is less than, equal to or more than the limit",
+  "givens": {
+   "xs": [
+    "2 5/8",
+    "1 7/8",
+    "3 4/8"
+   ],
+   "limit": "8"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of sum_vs|limit:whole,xs:[mixed] for sum_vs",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Add the amounts: 2 5/8 + 1 7/8 + 3 4/8.",
+      "The fractions all have the same denominator, 8, so add the whole numbers and the fractions separately.",
+      "Add the whole numbers: 2 + 1 = 3.",
+      "3 + 3 = 6, so the whole numbers make 6.",
+      "Add the fractions: 5/8 + 7/8 = 12/8.",
+      "12/8 + 4/8 = 16/8, so the fractions make 16/8.",
+      "16/8 is more than 8/8, so rename it as wholes: number bond 16/8 split into 8/8 and 8/8.",
+      "8/8 = 1 and 8/8 = 1, so 16/8 = 2 with 0/8 left over.",
+      "Total: 6 + 2 = 8.",
+      "So 2 5/8 + 1 7/8 + 3 4/8 = 8.",
+      "Compare the total with the limit: 8 and 8 are the same number.",
+      "The total is equal to the limit, 8."
+     ]
+    ]
    }
   ]
  },
@@ -106167,6 +108583,51 @@
   ]
  },
  {
+  "id": "times_as_many_find_small-227adf59",
+  "form": "times_as_many_find_small",
+  "gives": "an amount b (a number or a quantity) and a whole number k, b being k times as many as an unknown amount",
+  "asks": "the unknown amount",
+  "givens": {
+   "b": "17 yd 2 ft",
+   "k": 6,
+   "unit": "in"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of times_as_many_find_small|b:s,k:w,unit:s for times_as_many_find_small",
+    "kind": "ours",
+    "solutions": [
+     [
+      "tape diagram: the larger amount is 6 equal units, together 17 yd 2 ft; the smaller amount is 1 unit, ?",
+      "so the smaller amount = 17 yd 2 ft ÷ 6, and the answer is wanted in inches",
+      "first change 17 yd 2 ft to inches",
+      "1 yd = 3 ft, so 17 yd = 17 × 3 ft",
+      "10 × 3 = 30",
+      "7 × 3 = 21",
+      "30 + 21 = 51: 17 yd is 51 ft",
+      "51 ft + 2 ft = 53 ft: 17 yd 2 ft is 53 ft",
+      "1 ft = 12 in, so 53 ft = 53 × 12 in",
+      "53 × 10 = 530",
+      "53 × 2 = 106",
+      "530 + 106 = 636: 53 ft is 636 in",
+      "now divide: 636 ÷ 6",
+      "hundreds: 6 hundreds ÷ 6 = 1 hundred; write 1 in the hundreds place",
+      "1 × 6 = 6; 6 − 6 = 0 hundreds left",
+      "tens: 3 tens ÷ 6 = 0 tens, because 3 is less than 6; write 0 in the tens place",
+      "0 × 6 = 0; 3 − 0 = 3 tens left",
+      "regroup the 3 tens as 30 ones; 30 ones + 6 ones = 36 ones",
+      "ones: 36 ones ÷ 6 = 6 ones; write 6 in the ones place",
+      "6 × 6 = 36; 36 − 36 = 0, so there is no remainder",
+      "636 ÷ 6 = 106",
+      "check: 106 × 6 = 600 + 36 = 636 in, which is 53 ft, which is 17 yd 2 ft",
+      "the unknown amount is 106 in"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "times_as_many_find_small-2f25e98b",
   "form": "times_as_many_find_small",
   "gives": "an amount b (a number or a quantity) and a whole number k, b being k times as many as an unknown amount",
@@ -106214,6 +108675,40 @@
     "source": "IM4",
     "ref": "U9 L7 A2 apartment",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "times_as_many_find_small-5e0ddee8",
+  "form": "times_as_many_find_small",
+  "gives": "an amount b (a number or a quantity) and a whole number k, b being k times as many as an unknown amount",
+  "asks": "the unknown amount",
+  "givens": {
+   "b": 8435,
+   "k": 7
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of times_as_many_find_small|b:w,k:w for times_as_many_find_small",
+    "kind": "ours",
+    "solutions": [
+     [
+      "8,435 is 7 times as many as the unknown amount.",
+      "Tape diagram: the larger amount is 7 equal units, together 8,435; the unknown amount is 1 of those units.",
+      "So the unknown amount is 8,435 ÷ 7.",
+      "Divide the thousands: 8 thousands ÷ 7 = 1 thousand, with 1 thousand left over (7 × 1 = 7, 8 − 7 = 1).",
+      "Regroup the 1 leftover thousand as 10 hundreds: 10 hundreds + 4 hundreds = 14 hundreds.",
+      "Divide the hundreds: 14 hundreds ÷ 7 = 2 hundreds, with 0 hundreds left over (7 × 2 = 14, 14 − 14 = 0).",
+      "Divide the tens: 3 tens ÷ 7 = 0 tens, because 3 is less than 7; write 0 in the tens place of the answer.",
+      "The 3 tens are all left over (7 × 0 = 0, 3 − 0 = 3).",
+      "Regroup the 3 leftover tens as 30 ones: 30 ones + 5 ones = 35 ones.",
+      "Divide the ones: 35 ones ÷ 7 = 5 ones, with 0 left over (7 × 5 = 35, 35 − 35 = 0).",
+      "Put the places together: 1 thousand, 2 hundreds, 0 tens, 5 ones = 1,205.",
+      "Check by multiplying: 7 × 1,205 = 7 × 1,000 + 7 × 200 + 7 × 5 = 7,000 + 1,400 + 35 = 8,435. Correct.",
+      "The unknown amount is 1,205."
+     ]
+    ]
    }
   ]
  },
@@ -106688,6 +109183,57 @@
   ]
  },
  {
+  "id": "times_as_many_more_than-49805d50",
+  "form": "times_as_many_more_than",
+  "gives": "an amount a and a whole number k",
+  "asks": "how many more k times as many as a is than a",
+  "givens": {
+   "a": 58,
+   "k": 69
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of times_as_many_more_than|a:w,k:w for times_as_many_more_than",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Tape diagram: the amount 58 is 1 unit; 69 times as many is 69 units of 58.",
+      "The longer tape is 69 × 58; the difference is the part of it beyond the first unit, marked p.",
+      "So p = 69 × 58 − 58.",
+      "Multiply 58 × 69 vertically, first by the 9 ones.",
+      "9 × 8 ones = 72 ones; write 2 in the ones place, regroup 7 tens.",
+      "9 × 5 tens = 45 tens; 45 tens + 7 tens = 52 tens; write 52.",
+      "First partial product: 9 × 58 = 522.",
+      "Now multiply by the 6 tens (60): write 0 in the ones place.",
+      "6 × 8 = 48; write 8 in the tens place, regroup 4 hundreds.",
+      "6 × 5 = 30; 30 + 4 = 34; write 34.",
+      "Second partial product: 60 × 58 = 3,480.",
+      "Add the partial products: 522 + 3,480.",
+      "Ones: 2 + 0 = 2.",
+      "Tens: 2 + 8 = 10 tens; write 0, regroup 1 hundred.",
+      "Hundreds: 5 + 4 + 1 = 10 hundreds; write 0, regroup 1 thousand.",
+      "Thousands: 3 + 1 = 4.",
+      "69 × 58 = 4,002.",
+      "Check with an area model: (60 + 9) × (50 + 8) = 3,000 + 480 + 450 + 72 = 4,002.",
+      "Now subtract: 4,002 − 58.",
+      "Ones: 2 is less than 8, and the tens and hundreds are 0, so rename from the thousands.",
+      "4 thousands = 3 thousands + 10 hundreds.",
+      "10 hundreds = 9 hundreds + 10 tens.",
+      "10 tens = 9 tens + 10 ones; the ones become 10 + 2 = 12.",
+      "Ones: 12 − 8 = 4.",
+      "Tens: 9 − 5 = 4.",
+      "Hundreds: 9 − 0 = 9.",
+      "Thousands: 3 − 0 = 3.",
+      "4,002 − 58 = 3,944.",
+      "Check: the difference is 68 units of 58, and 68 × 58 = 3,944.",
+      "p = 3,944"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "times_as_many_more_than-a3b2cac9",
   "form": "times_as_many_more_than",
   "gives": "an amount a and a whole number k",
@@ -106701,6 +109247,46 @@
     "source": "IM4",
     "ref": "U5 L5 A1 c",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "times_as_many_more_than-abf90011",
+  "form": "times_as_many_more_than",
+  "gives": "an amount a and a whole number k",
+  "asks": "how many more k times as many as a is than a",
+  "givens": {
+   "a": "14 7/12",
+   "k": 9
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of times_as_many_more_than|a:mixed,k:w for times_as_many_more_than",
+    "kind": "ours",
+    "solutions": [
+     [
+      "tape diagram: the amount is 1 unit of 14 7/12; 9 times as many is 9 units of 14 7/12",
+      "the 9 units are longer than the 1 unit by 9 − 1 = 8 units",
+      "so the difference is 8 × 14 7/12",
+      "8 × 14 7/12 = 8 × (14 + 7/12)",
+      "= (8 × 14) + (8 × 7/12)",
+      "8 × 14 = 8 × (10 + 4)",
+      "= (8 × 10) + (8 × 4)",
+      "= 80 + 32",
+      "= 112",
+      "8 × 7/12 = 8 × 7 twelfths",
+      "= 56 twelfths = 56/12",
+      "56/12 is more than 1 whole, because 12 twelfths make 1 whole",
+      "4 × 12 = 48, so 48/12 = 4 wholes",
+      "56 − 48 = 8, so 8 twelfths are left over",
+      "56/12 = 4 8/12",
+      "8/12 = (8 ÷ 4)/(12 ÷ 4) = 2/3, so 4 8/12 = 4 2/3",
+      "(8 × 14) + (8 × 7/12) = 112 + 4 2/3",
+      "= 116 2/3",
+      "9 times as many as 14 7/12 is 116 2/3 more than 14 7/12"
+     ]
+    ]
    }
   ]
  },
@@ -107586,6 +110172,36 @@
   ]
  },
  {
+  "id": "to_decimal-5c790764",
+  "form": "to_decimal",
+  "gives": "a fraction with denominator 10 or 100 (or a mixed number)",
+  "asks": "it written as a decimal",
+  "givens": {
+   "x": "40 7/100"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of to_decimal|x:mixed for to_decimal_by_dec_notation",
+    "kind": "ours",
+    "solutions": [
+     [
+      "40 7/100 is a whole-number part and a fraction part: 40 7/100 = 40 + 7/100.",
+      "The denominator is 100, so the fraction part counts hundredths: 7/100 is 7 hundredths.",
+      "7 is less than 10, so 7 hundredths does not make even one tenth: 7/100 = 0 tenths + 7 hundredths.",
+      "Place value chart after the decimal point: the first place is tenths, the second place is hundredths.",
+      "Write 0 in the tenths place to hold it, and 7 in the hundredths place: 7/100 = 0.07.",
+      "Do not write 0.7, because 0.7 is 7 tenths = 70/100, not 7/100.",
+      "The whole-number part 40 is 4 tens and 0 ones; write it to the left of the decimal point: 40.",
+      "Put the parts together: 40 + 0.07 = 40.07.",
+      "Check by reading it: 40.07 is read forty and seven hundredths, which is 40 7/100.",
+      "Answer: 40 7/100 = 40.07"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "to_decimal-73fb26d5",
   "form": "to_decimal",
   "gives": "a fraction with denominator 10 or 100 (or a mixed number)",
@@ -107906,6 +110522,39 @@
     "source": "IM4",
     "ref": "U4 L1 A2 b c decimal",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "to_decimal-feb62af1",
+  "form": "to_decimal",
+  "gives": "a fraction with denominator 10 or 100 (or a mixed number)",
+  "asks": "it written as a decimal",
+  "givens": {
+   "x": "405/100"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of to_decimal|x:frac for to_decimal_by_dec_notation",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The denominator is 100, so 405/100 means 405 hundredths.",
+      "The numerator 405 is more than 100, so the number is more than 1 whole.",
+      "100 hundredths make 1 one, so split 405 hundredths into 400 hundredths and 5 hundredths: 405/100 = 400/100 + 5/100.",
+      "400/100 = 4, because 400 hundredths make 4 groups of 100 hundredths: 4 ones.",
+      "Now look at what is left: 5/100.",
+      "10 hundredths make 1 tenth, but 5 hundredths is less than 10 hundredths, so there are 0 tenths.",
+      "5/100 is 5 hundredths.",
+      "As decimals: 4 = 4 and 5/100 = 0.05, so the sum is 4 + 0.05.",
+      "So 405/100 = 4 ones + 0 tenths + 5 hundredths.",
+      "Write it in a place-value chart: ones 4 | tenths 0 | hundredths 5.",
+      "Write the ones digit 4, then the decimal point, then the tenths digit 0, then the hundredths digit 5.",
+      "The 0 in the tenths place must be written; without it the number would read 4.5, which is 4 and 5 tenths.",
+      "405/100 = 4.05"
+     ]
+    ]
    }
   ]
  },
@@ -109023,6 +111672,60 @@
       "tape diagram: a tape of 563; a tape of 563 and 888 more; a tape of 904; a bracket T beside all three",
       "600 + 600 + 900 + 900 = 3,000, in a column",
       "about 3,000"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "total_with_mores_estimate-ffcd88c5",
+  "form": "total_with_mores_estimate",
+  "gives": "a base amount a, amounts a + d for each d in a list ds, a list of other amounts, and a unit u",
+  "asks": "the total estimated by rounding a, each d and each other amount to the nearest u before adding",
+  "givens": {
+   "a": 4508,
+   "ds": [
+    2391,
+    960
+   ],
+   "others": [
+    9724,
+    3099
+   ],
+   "u": 1000
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of total_with_mores_estimate|a:w,ds:[w],others:[w],u:w for total_with_mores_estimate",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Draw a tape diagram: a tape of 4,508; a tape of 4,508 and 2,391 more; a tape of 4,508 and 960 more; a tape of 9,724; a tape of 3,099; a bracket T beside all five tapes.",
+      "Round every given number to the nearest thousand before adding.",
+      "4,508: the thousands digit is 4 and the hundreds digit is 5.",
+      "The hundreds digit 5 is 5 or more, so round up: 4,508 ≈ 5,000.",
+      "2,391: the thousands digit is 2 and the hundreds digit is 3.",
+      "The hundreds digit 3 is less than 5, so round down: 2,391 ≈ 2,000.",
+      "960: the thousands digit is 0 and the hundreds digit is 9.",
+      "The hundreds digit 9 is 5 or more, so round up: 960 ≈ 1,000.",
+      "9,724: the thousands digit is 9 and the hundreds digit is 7.",
+      "The hundreds digit 7 is 5 or more, so round up: 9 thousands + 1 thousand = 10 thousands, so 9,724 ≈ 10,000.",
+      "3,099: the thousands digit is 3 and the hundreds digit is 0.",
+      "The hundreds digit 0 is less than 5, so round down: 3,099 ≈ 3,000.",
+      "The first amount is about 5,000.",
+      "The second amount is 4,508 and 2,391 more, so it is about 5,000 + 2,000 = 7,000.",
+      "The third amount is 4,508 and 960 more, so it is about 5,000 + 1,000 = 6,000.",
+      "The fourth amount is about 10,000.",
+      "The fifth amount is about 3,000.",
+      "Add 5,000 + 7,000 + 6,000 + 10,000 + 3,000 in a column, lining up the places.",
+      "Ones: 0 + 0 + 0 + 0 + 0 = 0. Write 0.",
+      "Tens: 0 + 0 + 0 + 0 + 0 = 0. Write 0.",
+      "Hundreds: 0 + 0 + 0 + 0 + 0 = 0. Write 0.",
+      "Thousands: 5 + 7 + 6 + 0 + 3 = 21. Write 1 and carry 2 to the ten thousands.",
+      "Ten thousands: 1 + 2 carried = 3. Write 3.",
+      "5,000 + 7,000 + 6,000 + 10,000 + 3,000 = 31,000.",
+      "T is about 31,000."
      ]
     ]
    }
@@ -110452,6 +113155,52 @@
   ]
  },
  {
+  "id": "units_div_ten-5e63ad68",
+  "form": "units_div_ten",
+  "gives": "a number given as counts of place-value units (such as 4 ten thousands 2 tens)",
+  "asks": "the number ÷ 10",
+  "givens": {
+   "counts": {
+    "1000": 47,
+    "100": 136
+   }
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of units_div_ten|counts:{100:w,1000:w} for div_ten",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The number is 47 thousands and 136 hundreds. First write it as one number in standard form.",
+      "47 thousands = 47 × 1,000 = 47,000.",
+      "136 hundreds = 136 × 100 = 13,600.",
+      "136 hundreds is more than 9 hundreds, so regroup: 136 hundreds = 1 ten thousand, 3 thousands, 6 hundreds.",
+      "47 thousands is more than 9 thousands, so regroup: 47 thousands = 4 ten thousands, 7 thousands.",
+      "Add place by place. Ones: 0 + 0 = 0 ones.",
+      "Tens: 0 + 0 = 0 tens.",
+      "Hundreds: 0 + 6 = 6 hundreds.",
+      "Thousands: 7 + 3 = 10 thousands. 10 thousands is too many for one place, so regroup: 10 thousands = 1 ten thousand and 0 thousands. Write 0 in the thousands place.",
+      "Ten thousands: 4 + 1 = 5, plus the 1 regrouped ten thousand = 6 ten thousands.",
+      "So the number is 6 ten thousands, 0 thousands, 6 hundreds, 0 tens, 0 ones = 60,600.",
+      "Check: 47,000 + 13,600 = 60,600.",
+      "Now divide by 10. Dividing by 10 makes each digit 10 times as small, so each digit moves one place to the right.",
+      "Place-value chart before: ten thousands 6, thousands 0, hundreds 6, tens 0, ones 0.",
+      "The 6 in the ten thousands place moves to the thousands place: 6 ten thousands ÷ 10 = 6 thousands.",
+      "The 0 in the thousands place moves to the hundreds place: 0 hundreds.",
+      "The 6 in the hundreds place moves to the tens place: 6 hundreds ÷ 10 = 6 tens.",
+      "The 0 in the tens place moves to the ones place: 0 ones.",
+      "The 0 in the ones place moves past the ones place and drops off; it was 0, so nothing is lost.",
+      "Place-value chart after: thousands 6, hundreds 0, tens 6, ones 0.",
+      "Keep the zeros in the hundreds and ones places as placeholders: 6 thousands, 0 hundreds, 6 tens, 0 ones = 6,060.",
+      "Check by multiplying back: 6,060 × 10 = 60,600.",
+      "Answer: (47 thousands 136 hundreds) ÷ 10 = 6,060."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "units_div_ten-bb1618bb",
   "form": "units_div_ten",
   "gives": "a number given as counts of place-value units (such as 4 ten thousands 2 tens)",
@@ -110944,6 +113693,51 @@
       "3 groups of 10 thousands circled, arrows to 3 dots in the ten thousands column; 2 thousands left",
       "×10 arrows: 3 ten thousands to 3 dots in the hundred thousands column, 2 thousands to 2 dots in the ten thousands column, 1 hundred to 1 dot in the thousands column, 4 ones to 4 dots in the tens column",
       "(32 thousands 1 hundred 4 ones) × 10 = 321,040"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "units_times_ten-65dfc119",
+  "form": "units_times_ten",
+  "gives": "a number given as counts of place-value units (such as 3 hundreds 2 tens)",
+  "asks": "10 × the number",
+  "givens": {
+   "counts": {
+    "1000": 9,
+    "100": 10,
+    "10": 16
+   }
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of units_times_ten|counts:{10:w,100:w,1000:w} for times_ten",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The number is 9 thousands 10 hundreds 16 tens. We need 10 × this number.",
+      "First write the number with one digit in each place. Start with the tens.",
+      "16 tens = 10 tens + 6 tens.",
+      "10 tens = 1 hundred, so 16 tens = 1 hundred 6 tens.",
+      "Move the 1 hundred to the hundreds: 10 hundreds + 1 hundred = 11 hundreds.",
+      "11 hundreds = 10 hundreds + 1 hundred.",
+      "10 hundreds = 1 thousand, so 11 hundreds = 1 thousand 1 hundred.",
+      "Move the 1 thousand to the thousands: 9 thousands + 1 thousand = 10 thousands.",
+      "10 thousands = 1 ten thousand 0 thousands.",
+      "So the number is 1 ten thousand 0 thousands 1 hundred 6 tens 0 ones.",
+      "In digits: 10,160 (the 0 in the thousands place holds the empty place).",
+      "Check: 9,000 + 1,000 + 160 = 10,160.",
+      "Now multiply by 10: each digit moves one place to the left, to a place worth 10 times as much.",
+      "1 ten thousand × 10 = 1 hundred thousand.",
+      "0 thousands × 10 = 0 ten thousands.",
+      "1 hundred × 10 = 1 thousand.",
+      "6 tens × 10 = 6 hundreds.",
+      "0 ones × 10 = 0 tens, and the ones place is now empty, so write 0 ones.",
+      "So 10 × 10,160 = 1 hundred thousand 0 ten thousands 1 thousand 6 hundreds 0 tens 0 ones.",
+      "In digits: 101,600.",
+      "Answer: 10 × (9 thousands 10 hundreds 16 tens) = 101,600."
      ]
     ]
    }
@@ -113224,6 +116018,46 @@
     "source": "IM4",
     "ref": "U3 L5 A2 a I",
     "kind": "exercise"
+   }
+  ]
+ },
+ {
+  "id": "whole_times_frac-d5b3859d",
+  "form": "whole_times_frac",
+  "gives": "an expression k × x, k whole, x a fraction",
+  "asks": "its value as a fraction",
+  "givens": {
+   "k": 6,
+   "x": "5/8",
+   "order": "x × k"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of whole_times_frac|k:w,order:s,x:frac for whole_times_frac",
+    "kind": "ours",
+    "solutions": [
+     [
+      "The problem is 5/8 × 6.",
+      "Multiplying gives the same answer in either order, so 5/8 × 6 = 6 × 5/8.",
+      "6 × 5/8 means 6 groups of 5/8.",
+      "5/8 is 5 eighths, so 5/8 = 5 × 1/8.",
+      "So 6 × 5/8 = 6 × (5 × 1/8) = (6 × 5) × 1/8.",
+      "6 × 5 = 30.",
+      "So 6 × 5/8 = 30 × 1/8 = 30 eighths.",
+      "30 eighths is written 30/8.",
+      "Check by adding: 5/8 + 5/8 + 5/8 + 5/8 + 5/8 + 5/8 = 30/8.",
+      "The numerator 30 and the denominator 8 can both be divided by 2.",
+      "30 ÷ 2 = 15.",
+      "8 ÷ 2 = 4.",
+      "So 30/8 = 15/4.",
+      "15 and 4 have no common factor other than 1, so 15/4 is in simplest form.",
+      "15/4 is more than 1 because 15 is greater than 4.",
+      "4 fourths make 1 whole, and 15 ÷ 4 = 3 remainder 3.",
+      "So 15/4 = 3 wholes and 3/4 left over = 3 3/4.",
+      "Answer: 5/8 × 6 = 30/8 = 15/4 (which is 3 3/4)."
+     ]
+    ]
    }
   ]
  },

@@ -1,8 +1,9 @@
 """Problems and worked solutions we wrote ourselves (P step 1: "There, we write a problem and its worked solution
 ourselves, as a careful teacher would show it, and mark them as ours").
 
-Each is for a part of grade 4 that the sources teach but solve no problem for. ref names the part: the source
-and the place that teaches it, so the record shows why the problem was written.
+Each is for a part of grade 4 that the sources teach but solve no problem for, or is a hard problem step 4 asked
+for (P step 1, "Hard problems step 4 asks for"; those are kept in hard.json). ref says why the problem was written:
+the source and place that teach the part, or the form and skill the hard problem was asked for.
 
     O(ref, form, solution, **givens)
 """
@@ -75,3 +76,16 @@ O("IM4 U7 L14: the angle between a clock's hands", "clock_angle", t="4:00", solu
     "at 4:00 the minute hand points to 12 and the hour hand to 4",
     "from 12 to 4 is 4 spaces: 4 × 30° = 120°",
     "the other way round is 360° − 120° = 240°, so the smaller angle is 120°"])
+
+
+# Hard problems step 4 asks for (P step 1, "Hard problems step 4 asks for"): one per request in
+# procedure/hard_problem_requests.json, each written of exactly the requested form, by its own writer, and kept in
+# hard.json with the skill and form it was asked for.
+def _hard():
+    import json
+    import pathlib
+    for h in json.loads((pathlib.Path(__file__).parent / "hard.json").read_text()):
+        O(f"hard problem of {h['form']} for {h['skill']}", h["form"].split("|")[0], h["solution"], **h["givens"])
+
+
+_hard()
