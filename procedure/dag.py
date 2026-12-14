@@ -8,7 +8,8 @@ Reads, all on the skill side (procedure/solutions.py says how each is written):
 Writes content/<subject>/dag.json (schema mastery-dag/3), procedure/skill_problems.json (each skill's
 collected problems, which stay on the skill side) and procedure/hard_problem_requests.json (each form of a skill
 whose collected problems don't show whether it needs a skill every other form uses, for step 1 to write a hard
-problem of; the graph isn't finished while any is open). Every refusal is reported together, and nothing is written
+problem of, naming only the skill and the form; the graph isn't finished while any is open) with
+procedure/hard_problem_questions.json (which skill each request is about, for job 3 only). Every refusal is reported together, and nothing is written
 on a refusal.
 
 Job 3 labels each solution with the skill its method is, and each step with the skill it uses or the base
@@ -357,7 +358,12 @@ def main(argv):
     dag["subject"] = subject.name
     (subject / "dag.json").write_text(json.dumps(dag, indent=1, ensure_ascii=False) + "\n")
     (proc / "skill_problems.json").write_text(json.dumps(problems, indent=1, sort_keys=True) + "\n")
-    (proc / "hard_problem_requests.json").write_text(json.dumps(requests, indent=1, ensure_ascii=False) + "\n")
+    # what step 1 reads: the skill and the form only, so the problem it writes isn't fitted to the skill in question
+    asks = sorted({(r["skill"], r["form"]) for r in requests})
+    (proc / "hard_problem_requests.json").write_text(json.dumps(
+        [{"skill": s, "form": f, **{k: labels["skills"].get(s, {}).get(k) for k in ("takes", "produces")}} for s, f in asks],
+        indent=1, ensure_ascii=False) + "\n")
+    (proc / "hard_problem_questions.json").write_text(json.dumps(requests, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(dag['nodes'])} skills, {sum(len(n['prereqs']) for n in dag['nodes'])} edges; " + "; ".join(dag["notes"]))
 
 
