@@ -80,12 +80,12 @@ O("IM4 U7 L14: the angle between a clock's hands", "clock_angle", t="4:00", solu
 
 # Hard problems step 4 asks for (P step 1, "Hard problems step 4 asks for"): one per request in
 # procedure/hard_problem_requests.json, each written of exactly the requested form, by its own writer, and kept in
-# hard.json with the skill and form it was asked for.
+# hard.json with the skill and form it was asked for and the round of requests it answered.
 def _hard():
     import json
     import pathlib
     for h in json.loads((pathlib.Path(__file__).parent / "hard.json").read_text()):
-        O(f"hard problem of {h['form']} for {h['skill']}", h["form"].split("|")[0], h["solution"], **h["givens"])
+        O(f"hard problem of {h['form']} for {h['skill']}, round {h['round']}", h["form"].split("|")[0], h["solution"], **h["givens"])
 
 
 _hard()
