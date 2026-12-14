@@ -104,6 +104,16 @@
  "build": "procedure/definitions.py (procedure/tasks.md, \"What crosses between them\")",
  "schema": "skill-definitions/4",
  "skills": {
+  "all_claim_test": {
+   "contains": [],
+   "extras": [],
+   "own_steps": [],
+   "produces": "true or false; when false, a whole number for which it fails",
+   "sampled": [
+    "5d887b66160003ae4d239df24f8e229886810cf7f2db5d78e89c079179f652ce"
+   ],
+   "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
+  },
   "all_segments": {
    "contains": [],
    "extras": [],
@@ -492,8 +502,7 @@
   },
   "choose:frac_difference|x:mixed,y:frac": {
    "contains": [
-    "frac_sub_like",
-    "mixed_add",
+    "mixed_sub_by_mixed_add",
     "mixed_sub_count_down",
     "mixed_sub_count_up",
     "mixed_to_fraction"
@@ -507,7 +516,6 @@
   "choose:frac_difference|x:mixed,y:mixed": {
    "contains": [
     "frac_sub_like",
-    "mixed_sub_by_frac_compare",
     "mixed_sub_count_down",
     "mixed_sub_count_up",
     "mixed_sub_from_one_by_frac_decompose_mixed_add",
@@ -1088,6 +1096,19 @@
     "17c3e3a341d24409700a2e1fe0d66773b7fcef8bc8f77536ff297c368344377a",
     "2216f9e244361db0eb2a70dd773770a38f309713e825193acbb5edb09bb2dce3",
     "89d48b7e902a238dd2f86ede505a66d063cfc609b3664f2541c793e550d88928"
+   ],
+   "takes": "an amount in one unit and a larger unit of the same kind"
+  },
+  "convert_up_by_divide": {
+   "contains": [
+    "divide_partial_quotients",
+    "unit_ratio"
+   ],
+   "extras": [],
+   "own_steps": [],
+   "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "sampled": [
+    "50c4175e66bc6f9154b645bad50fb5ce84493a62ca869005c9d71758824c9328"
    ],
    "takes": "an amount in one unit and a larger unit of the same kind"
   },
@@ -3789,6 +3810,7 @@
   "mixed_sub": {
    "contains": [],
    "extras": [
+    "difference_add_up",
     "frac_add_like",
     "frac_sub_like",
     "mixed_notation",
@@ -3798,11 +3820,13 @@
    "own_steps": [],
    "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "sampled": [
+    "13ff993789af4be991432b3ba80f7c92e040f4fd677e8b52ea5bb3add375c825",
     "194e87bb440ae76d4ad0a66bbc35f9729c4e8a0dfcc5932d828f9a67630d0400",
     "1a852ca25e7b01f5fbc341f0252d9ae64a43eec0e1bd24d866ed5b1709d9ded7",
     "2278b75d0b9fd817dc9d1f8ccabbed600d2372e6f18a3a6371bbd463053b78a0",
     "23fdb11622788a6a703ca06fff0545f2c8fc5b82b6b2ac83eb1665ab7a5f686e",
     "28ad2a5b8e9e9f1817ebc2a1f8bbefed4aa1b79f3d6d2b5c792bd39955261b87",
+    "2d94c8ed261b1217f565e51d675ac3d285c9119baf1bbb8b79e3d8c3fd7d8624",
     "39ec3aaf071435b7807bee6ed0740708b594ccca1e906880238dbe76009ca636",
     "469b1529aaf58e631de230b9ea3b2f2a06569e75dbc855e2053ec4c279119795",
     "48931d35a4316a36382e2a998e8a21b5e5e15c40636ed80f1e55b2f5e8bbce89",
@@ -3810,48 +3834,30 @@
     "561c44052a16293e8e962c9d0f476e44ccfab3311e7bbcb311f20d1bd5a2fa01",
     "66d4897c0ec9e61ba6ce8129d1268b648f4eb0d10430ab4f9494bf65213ce8f7",
     "686031f10dd4a610ef59d2032aebdef3ac0d1a9348bd3107bdec85d5a993b2c0",
-    "6d668e772f91c0bd21449fac4d8f23bdad8584f957b848ab1c5be9ee3a8c4096",
+    "6d2679897cc216bce2998fedb72a2a0522248b6b4eb1a5cf6c41e0fa72716ec9",
     "73ef3a467d19ffe4121329c9b38fb588d7900afe9d7f7ba6e69dae22eef27c98",
     "7b1e1307186657d740d30060cb5e7513ef23e20d47474691a2225a3dc2635416",
+    "8a6abaf0e46ed8062664905db04a5bc6b69e14cdb0c188766f8f9b40b707c3ec",
     "8a7e390f1e84dbf38ace9ba288e27d7ca9d9ce6a409caaaf800c03f352f45891",
     "8f7c9fdf439f500f11b7ddaf4433626a3107425ff113be7d5a43d7be7e29de5d",
     "9c1111085c546236206a9767bb1b55e5c2081cf89a7f216aead987e7185a95c6",
+    "a08575a5b37109be8ad47db3b6d725d499a94f8144ec770e83d102e7d328e923",
     "a3357cf4e6eaa0b30f91348e0c6ab41f7d2b1ed1cfd0b553455201695c4304ed",
     "a5c1d2cd3a9e26a68dcbdf7eacc1d53776ba474ecbe6cd89e296f5795b6f41c0",
+    "ad169955607525427f7855bae8f777fbd605df1a36dddbba8d94d41b77e6322f",
     "aeb10aabc1e40e0311ee7fba0593a21ff664a168768025396b71f509292de1f5",
     "b1d5d8e810bd3e091f0e62a25681c5eb0151482a445fbe8e35a0ef3c4171b960",
     "ba8e59188536642098ab2d1c066cbe96d0693e85b0acab9e4be72d2a3f10e8fa",
+    "bbb203ebc8a2619e7ef33bfaf92d70d82527820328643f5d6e5b9df02c839fe9",
     "c3ae1452cf79f55dd121faf8ed63b3595e2cdddf30ed70d2391e7c63d9e12033",
     "c45f06c31585646aa880e935031b7127de5b156b782989bfb202bed16a8d07de",
     "cbd9a8f494eaf948de16e26d61482458febeac1825017d57b0323750c0b472bc",
     "d97d07c3a0d584ed845886c87b84beb016a3619b5241681dbe165dcf81a30ac7",
     "ee31baa66c9d3f9f1e50af0ac90e35069cb64171f676f672b149ce64e5867f68",
     "f4a8c5031d5b3d5f3fdd25530d3c50adccf803086b224c31e240d0fc96933131",
-    "fe5793f7ff9ef2a8211be7ca2c0f420df8c90c7366913b6d65a52f65136cc419"
-   ],
-   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
-  },
-  "mixed_sub_by_frac_compare": {
-   "contains": [
-    "frac_compare_benchmark"
-   ],
-   "extras": [
-    "difference_add_up",
-    "frac_sub_like",
-    "mixed_notation"
-   ],
-   "own_steps": [],
-   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small, by a method that also finds which is greater (or that they are equal)",
-   "sampled": [
-    "13ff993789af4be991432b3ba80f7c92e040f4fd677e8b52ea5bb3add375c825",
-    "2d94c8ed261b1217f565e51d675ac3d285c9119baf1bbb8b79e3d8c3fd7d8624",
-    "6d2679897cc216bce2998fedb72a2a0522248b6b4eb1a5cf6c41e0fa72716ec9",
-    "8a6abaf0e46ed8062664905db04a5bc6b69e14cdb0c188766f8f9b40b707c3ec",
-    "a08575a5b37109be8ad47db3b6d725d499a94f8144ec770e83d102e7d328e923",
-    "ad169955607525427f7855bae8f777fbd605df1a36dddbba8d94d41b77e6322f",
-    "bbb203ebc8a2619e7ef33bfaf92d70d82527820328643f5d6e5b9df02c839fe9",
     "f7828a52012bfdc3a5bdb8c2ba0f6e3e7051d8606b93906ed94825c670b106d0",
-    "fa0551db9c2f1335d1718dcbcd4fcb9222b73b013535ad844c0294d605910719"
+    "fa0551db9c2f1335d1718dcbcd4fcb9222b73b013535ad844c0294d605910719",
+    "fe5793f7ff9ef2a8211be7ca2c0f420df8c90c7366913b6d65a52f65136cc419"
    ],
    "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
   },
@@ -3874,6 +3880,20 @@
     "b3e4433ed9063ea27fdf72997cfdb15dd90f47383a3f4dfd142bba5e0e0da5e7",
     "e13ad6d463172862b8992e7ea9b4fabed29020e874bdb3f0a3f274235835b7f5",
     "f43e383a06c5388866730e28f11918addf7d5a8ceef65a27c43664ee13f4d390"
+   ],
+   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
+  },
+  "mixed_sub_by_mixed_add": {
+   "contains": [
+    "frac_sub_like",
+    "mixed_add"
+   ],
+   "extras": [],
+   "own_steps": [],
+   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small, by a method that also finds their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
+   "sampled": [
+    "6d668e772f91c0bd21449fac4d8f23bdad8584f957b848ab1c5be9ee3a8c4096",
+    "f5f15fc6f90420980d6e6ce6a145f36122050a3bf4e4c1b5d557db14c3308c32"
    ],
    "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction"
   },
@@ -4361,6 +4381,18 @@
     "dca0abab6868c902f2d2eea060e246dd26c62d344fe82dea20648b3fcce2031a"
    ],
    "takes": "a whole number"
+  },
+  "packages_for_amount_by_divide": {
+   "contains": [
+    "divide_partial_quotients"
+   ],
+   "extras": [],
+   "own_steps": [],
+   "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+   "sampled": [
+    "895c2dd89406a72c10fab0655c70f1bff5e7e51f0507640110921018ff26dff7"
+   ],
+   "takes": "how much one package holds and how much is needed, perhaps in different units"
   },
   "packages_spare": {
    "contains": [
