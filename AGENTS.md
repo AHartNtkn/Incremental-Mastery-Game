@@ -16,6 +16,8 @@
 
 **Published isn't proof.** A published number or method is used only when we can say why it applies to this game, never just because it was published.
 
+**The project lead is a role.** Documentation refers to the project lead only as "the project lead", never by name or by a pronoun that identifies them, because the role may pass to someone else.
+
 **The project lead is a future Book I learner.** The project lead plans to learn Book I of Euclid through the game, so nothing brought to the project lead reveals its content: no theorems, constructions, proof ideas or problems. Reports about Book I carry only process, procedure and numbers, and the project lead doesn't review or playtest Book I content.
 
 **Research.** Claude keeps looking for open questions whose answers would make some part of the game clearly right where it is now unclear. It aims for the most ambitious question that can still be fully answered. Each question is worked out in a numbered note in `docs/theory/`. A question Claude can't settle itself goes to the outside researchers. The notes hold non-binding mathematics and research only: they may be cited for calculations, never treated as governing rules, and anything that governs the work belongs in accepted documentation rather than in `docs/theory/`.
