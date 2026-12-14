@@ -3114,5 +3114,498 @@
    "91 is more than 8, so the product is greater than 1, as expected: 13 × 7/8 is less than 13 but more than 1.",
    "13 × 7/8 = 91/8."
   ]
+ },
+ {
+  "skill": "border_area_by_base:add_sub_within_1000",
+  "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
+  "round": 3,
+  "givens": {
+   "l": "19 ft",
+   "w": "12 ft",
+   "width": "2 1/2 ft",
+   "cuts": [
+    [
+     "30 in",
+     "2 ft"
+    ],
+    [
+     "3 ft",
+     "2 ft"
+    ]
+   ]
+  },
+  "solution": [
+   "plan: the 19 ft by 12 ft rectangle, with a border 2 1/2 ft wide all around it, and the two small rectangles lying on the border",
+   "Change 30 in to feet: 1 ft = 12 in, so 24 in = 2 ft",
+   "30 in = 24 in + 6 in = 2 ft 6 in",
+   "6 in is 6 of the 12 inches in a foot: 6/12 ft = 1/2 ft",
+   "So 30 in = 2 1/2 ft, and the first small rectangle is 2 1/2 ft by 2 ft",
+   "Outer length = 19 + 2 1/2 + 2 1/2 (the border adds its width at both ends)",
+   "2 1/2 + 2 1/2 = 4 + 2/2 = 4 + 1 = 5",
+   "Outer length = 19 + 5 = 24 ft",
+   "Outer width = 12 + 2 1/2 + 2 1/2 = 12 + 5 = 17 ft",
+   "So the whole rectangle with its border is 24 ft by 17 ft",
+   "Inner rectangle: 19 × 12 = (19 × 10) + (19 × 2) = 190 + 38 = 228 ft²",
+   "First small rectangle: 2 1/2 × 2 = (2 × 2) + (1/2 × 2) = 4 + 1 = 5 ft²",
+   "Second small rectangle: 3 × 2 = 6 ft²",
+   "F = 228 + 5 + 6",
+   "228 + 5: ones 8 + 5 = 13, write 3, carry 1 ten; tens 2 + 1 = 3; hundreds 2: 233",
+   "233 + 6: ones 3 + 6 = 9; tens 3; hundreds 2: 239",
+   "F = 239: the inner and small rectangles cover 239 ft²",
+   "Whole rectangle: 24 × 17 = (24 × 10) + (24 × 7) = 240 + 168 = 408 ft²",
+   "A = 408 − 239",
+   "Ones: 8 is less than 9, and there are 0 tens, so take 1 hundred: 4 hundreds become 3 hundreds and 10 tens",
+   "Take 1 ten: 10 tens become 9 tens, and 8 ones become 18 ones",
+   "Ones: 18 − 9 = 9",
+   "Tens: 9 − 3 = 6",
+   "Hundreds: 3 − 2 = 1",
+   "A = 169",
+   "Check: 169 + 239 = 408",
+   "Answer: 169 ft² of the border is left showing"
+  ]
+ },
+ {
+  "skill": "border_area_by_difference",
+  "form": "border_area|cuts:[[s]],l:s,w:s,width:s",
+  "round": 3,
+  "givens": {
+   "l": "6 ft",
+   "w": "27 in",
+   "width": "3/4 ft",
+   "cuts": [
+    [
+     "1 ft 9 in",
+     "9 in"
+    ],
+    [
+     "8 in",
+     "1/2 ft"
+    ]
+   ]
+  },
+  "solution": [
+   "the lengths use feet and inches, so change every length to inches: 1 ft = 12 in",
+   "length: 6 ft = 6 × 12 in = 72 in",
+   "width: 27 in",
+   "border width: 3/4 ft = 3/4 of 12 in",
+   "12 ÷ 4 = 3, so 1/4 ft = 3 in",
+   "3 × 3 = 9, so 3/4 ft = 9 in",
+   "first cut: 1 ft 9 in = 12 in + 9 in = 21 in, so it is 21 in by 9 in",
+   "second cut: 1/2 ft = 12 ÷ 2 = 6 in, so it is 8 in by 6 in",
+   "diagram: the 72 in by 27 in rectangle inside a larger rectangle, 9 in between them all around",
+   "length of the larger rectangle: 9 + 72 + 9 = 90: 90 in",
+   "width of the larger rectangle: 9 + 27 + 9 = 45: 45 in",
+   "area of the larger rectangle: 90 × 45 = (90 × 40) + (90 × 5)",
+   "= 3600 + 450",
+   "= 4050: 4050 in²",
+   "area of the inner rectangle: 72 × 27 = (72 × 20) + (72 × 7)",
+   "= 1440 + 504",
+   "= 1944: 1944 in²",
+   "whole border = 4050 − 1944",
+   "4050 is 4 thousands 0 hundreds 5 tens 0 ones; 1944 is 1 thousand 9 hundreds 4 tens 4 ones",
+   "ones: 0 is less than 4, so rename 1 ten as 10 ones: 4 thousands 0 hundreds 4 tens 10 ones",
+   "ones: 10 − 4 = 6",
+   "tens: 4 − 4 = 0",
+   "hundreds: 0 is less than 9, so rename 1 thousand as 10 hundreds: 3 thousands 10 hundreds 0 tens 6 ones",
+   "hundreds: 10 − 9 = 1",
+   "thousands: 3 − 1 = 2",
+   "4050 − 1944 = 2106: the whole border is 2106 in²",
+   "area of the first cut: 21 × 9 = (20 × 9) + (1 × 9) = 180 + 9 = 189: 189 in²",
+   "area of the second cut: 8 × 6 = 48: 48 in²",
+   "take away the first cut: 2106 − 189",
+   "2106 is 2 thousands 1 hundred 0 tens 6 ones; 189 is 1 hundred 8 tens 9 ones",
+   "ones: 6 is less than 9, but there are 0 tens to rename, so first rename 1 hundred as 10 tens: 2 thousands 0 hundreds 10 tens 6 ones",
+   "now rename 1 ten as 10 ones: 2 thousands 0 hundreds 9 tens 16 ones",
+   "ones: 16 − 9 = 7",
+   "tens: 9 − 8 = 1",
+   "hundreds: 0 is less than 1, so rename 1 thousand as 10 hundreds: 1 thousand 10 hundreds 1 ten 7 ones",
+   "hundreds: 10 − 1 = 9",
+   "thousands: 1 − 0 = 1",
+   "2106 − 189 = 1917: 1917 in² left after the first cut",
+   "take away the second cut: 1917 − 48",
+   "1917 is 1 thousand 9 hundreds 1 ten 7 ones; 48 is 4 tens 8 ones",
+   "ones: 7 is less than 8, so rename 1 ten as 10 ones: 1 thousand 9 hundreds 0 tens 17 ones",
+   "ones: 17 − 8 = 9",
+   "tens: 0 is less than 4, so rename 1 hundred as 10 tens: 1 thousand 8 hundreds 10 tens 9 ones",
+   "tens: 10 − 4 = 6",
+   "hundreds: 8 − 0 = 8",
+   "thousands: 1 − 0 = 1",
+   "1917 − 48 = 1869",
+   "A = 1869: 1869 in²"
+  ]
+ },
+ {
+  "skill": "border_area_by_difference",
+  "form": "border_area|cuts:[],l:s,w:s,width:s",
+  "round": 3,
+  "givens": {
+   "l": "4 ft 10 in",
+   "w": "47 in",
+   "width": "5 1/2 in",
+   "cuts": []
+  },
+  "solution": [
+   "diagram: the inner rectangle inside a larger rectangle, with a 5 1/2 in border between them all around",
+   "The measures use feet and inches, so change the length to inches first.",
+   "4 ft = 4 × 12 in = 48 in",
+   "4 ft 10 in = 48 in + 10 in = 58 in",
+   "inner rectangle: 58 in long and 47 in wide; border: 5 1/2 in wide",
+   "The border adds 5 1/2 in on each of the two sides: 5 1/2 + 5 1/2 = 10 + 2/2 = 10 + 1 = 11: 11 in",
+   "length of the larger rectangle: 58 + 11 = 69: 69 in",
+   "width of the larger rectangle: 47 + 11 = 58: 58 in",
+   "area of the larger rectangle: 69 × 58",
+   "69 × 8 = 552",
+   "69 × 50 = 3,450",
+   "552 + 3,450 = 4,002: 4,002 in²",
+   "area of the inner rectangle: 58 × 47",
+   "58 × 7 = 406",
+   "58 × 40 = 2,320",
+   "406 + 2,320 = 2,726: 2,726 in²",
+   "A = 4,002 − 2,726",
+   "4,002 is 4 thousands, 0 hundreds, 0 tens, 2 ones",
+   "2,726 is 2 thousands, 7 hundreds, 2 tens, 6 ones",
+   "ones: 2 is less than 6, so a ten is needed, but there are 0 tens and 0 hundreds",
+   "rename 1 thousand as 10 hundreds: 3 thousands, 10 hundreds, 0 tens, 2 ones",
+   "rename 1 hundred as 10 tens: 3 thousands, 9 hundreds, 10 tens, 2 ones",
+   "rename 1 ten as 10 ones: 3 thousands, 9 hundreds, 9 tens, 12 ones",
+   "ones: 12 − 6 = 6",
+   "tens: 9 − 2 = 7",
+   "hundreds: 9 − 7 = 2",
+   "thousands: 3 − 2 = 1",
+   "1 thousand, 2 hundreds, 7 tens, 6 ones = 1,276",
+   "A = 1,276: 1,276 in²"
+  ]
+ },
+ {
+  "skill": "data_range_by_greatest_least",
+  "form": "data_range|data:[frac,mixed]",
+  "round": 3,
+  "givens": {
+   "data": [
+    "2 3/8",
+    "3/4",
+    "4 1/8",
+    "3 1/2",
+    "7/8",
+    "4 1/4",
+    "2 6/8",
+    "3 7/8",
+    "4 2/8",
+    "1 1/2"
+   ]
+  },
+  "solution": [
+   "The measurements use halves, fourths and eighths, so write each one in eighths to compare them.",
+   "2 3/8 is already in eighths.",
+   "3/4 = 6/8, because 3 × 2 = 6 and 4 × 2 = 8.",
+   "4 1/8 is already in eighths.",
+   "3 1/2 = 3 4/8, because 1 × 4 = 4 and 2 × 4 = 8.",
+   "7/8 is already in eighths.",
+   "4 1/4 = 4 2/8, because 1 × 2 = 2 and 4 × 2 = 8.",
+   "2 6/8 is already in eighths.",
+   "3 7/8 is already in eighths.",
+   "4 2/8 is already in eighths.",
+   "1 1/2 = 1 4/8, because 1 × 4 = 4 and 2 × 4 = 8.",
+   "Greatest: the biggest whole number is 4, held by 4 1/8, 4 2/8 (written 4 1/4) and 4 2/8.",
+   "Compare their eighths: 2/8 > 1/8, so the greatest is 4 2/8 (4 1/4 and 4 2/8 are the same amount).",
+   "Least: the only measurements with 0 wholes are 6/8 (written 3/4) and 7/8.",
+   "Compare their eighths: 6/8 < 7/8, so the least is 3/4 = 6/8.",
+   "Range = greatest − least = 4 2/8 − 6/8.",
+   "2/8 is less than 6/8, so we cannot take 6/8 from 2/8 yet.",
+   "Number bond: split 4 2/8 into 3 and 1 2/8.",
+   "1 whole = 8/8, so 1 2/8 = 8/8 + 2/8 = 10/8.",
+   "So 4 2/8 = 3 10/8.",
+   "4 2/8 − 6/8 = 3 10/8 − 6/8.",
+   "Subtract the fractions: 10/8 − 6/8 = 4/8.",
+   "Subtract the wholes: 3 − 0 = 3.",
+   "3 10/8 − 6/8 = 3 4/8.",
+   "4/8 = 1/2, because 4 ÷ 4 = 1 and 8 ÷ 4 = 2, so 3 4/8 = 3 1/2.",
+   "The range is 3 1/2 (which is 3 4/8)."
+  ]
+ },
+ {
+  "skill": "div_fact_remainder",
+  "form": "quotient|a:w,b:w",
+  "round": 3,
+  "givens": {
+   "a": 9054,
+   "b": 6
+  },
+  "solution": [
+   "9054 is 9 thousands, 0 hundreds, 5 tens, 4 ones; divide by 6 one place at a time, starting with the thousands.",
+   "Thousands: we have 9 thousands to divide by 6.",
+   "1 × 6 = 6, which is at most 9; 2 × 6 = 12, which is more than 9.",
+   "So the greatest count is 1 thousand: write 1 in the thousands place of the quotient.",
+   "Left over: 9 − 6 = 3 thousands.",
+   "Rename the 3 thousands left as 30 hundreds; with the 0 hundreds in 9054 that makes 30 + 0 = 30 hundreds.",
+   "Hundreds: we have 30 hundreds to divide by 6.",
+   "5 × 6 = 30, which is at most 30; 6 × 6 = 36, which is more than 30.",
+   "So the greatest count is 5 hundreds: write 5 in the hundreds place of the quotient.",
+   "Left over: 30 − 30 = 0 hundreds.",
+   "Nothing to rename, so we have just the 5 tens in 9054.",
+   "Tens: we have 5 tens to divide by 6.",
+   "0 × 6 = 0, which is at most 5; 1 × 6 = 6, which is more than 5.",
+   "So the greatest count is 0 tens: write 0 in the tens place of the quotient (it holds the place).",
+   "Left over: 5 − 0 = 5 tens.",
+   "Rename the 5 tens left as 50 ones; with the 4 ones in 9054 that makes 50 + 4 = 54 ones.",
+   "Ones: we have 54 ones to divide by 6.",
+   "9 × 6 = 54, which is at most 54; 10 × 6 = 60, which is more than 54.",
+   "So the greatest count is 9 ones: write 9 in the ones place of the quotient.",
+   "Left over: 54 − 54 = 0 ones, so nothing is left.",
+   "The quotient is 1 thousand, 5 hundreds, 0 tens, 9 ones = 1509.",
+   "Check: 1509 × 6 = 9054.",
+   "9054 ÷ 6 = 1509"
+  ]
+ },
+ {
+  "skill": "divide_bracket",
+  "form": "quotient_remainder|a:w,b:w",
+  "round": 3,
+  "givens": {
+   "a": 3548,
+   "b": 7
+  },
+  "solution": [
+   "Find the two multiples of 7 next to each other that 3548 lies between.",
+   "3 thousands is less than 7, so start with multiples of 7 by hundreds.",
+   "7 × 100 = 700, less than 3548.",
+   "7 × 200 = 1400, less than 3548.",
+   "7 × 300 = 2100, less than 3548.",
+   "7 × 400 = 2800, less than 3548.",
+   "7 × 500 = 3500, less than 3548.",
+   "7 × 600 = 4200, more than 3548.",
+   "So 3548 lies between 7 × 500 = 3500 and 7 × 600 = 4200: the quotient is 500 and something.",
+   "Now go up from 500 by tens.",
+   "7 × 510 = 3570, more than 3548.",
+   "So 3548 lies between 7 × 500 = 3500 and 7 × 510 = 3570: the tens digit of the quotient is 0.",
+   "Now go up from 500 by ones.",
+   "7 × 501 = 3507, less than 3548.",
+   "7 × 502 = 3514, less than 3548.",
+   "7 × 503 = 3521, less than 3548.",
+   "7 × 504 = 3528, less than 3548.",
+   "7 × 505 = 3535, less than 3548.",
+   "7 × 506 = 3542, less than 3548.",
+   "7 × 507 = 3549, more than 3548.",
+   "So 3548 lies between the consecutive multiples 7 × 506 = 3542 and 7 × 507 = 3549.",
+   "The quotient is the number of 7s in the smaller multiple, 3542: 506.",
+   "The remainder is how far 3548 is past 3542: 3548 − 3542 = 6.",
+   "Check the remainder is less than the divisor: 6 < 7.",
+   "Check: 7 × 506 = 3542; 3542 + 6 = 3548.",
+   "Answer: 3548 ÷ 7 = 506 R6 (quotient 506, remainder 6)."
+  ]
+ },
+ {
+  "skill": "equiv_with_denominator_by_div_ten",
+  "form": "equiv_with_denominator|d:w,x:frac",
+  "round": 3,
+  "givens": {
+   "x": "250/100",
+   "d": 10
+  },
+  "solution": [
+   "The fraction is 250/100 and the new denominator must be 10.",
+   "To go from hundredths to tenths, divide the denominator 100 by 10.",
+   "100 ÷ 10: the 1 hundred moves to the tens place, so 100 ÷ 10 = 10, the denominator we want.",
+   "So the numerator must be divided by 10 too: 250 ÷ 10.",
+   "Check the ones digit of 250: it is 0, so 250 ÷ 10 is a whole number and an equal fraction with denominator 10 exists.",
+   "250 = 2 hundreds 5 tens 0 ones.",
+   "Dividing by 10 moves each digit to the place 10 times as small.",
+   "The 2 hundreds become 2 tens.",
+   "The 5 tens become 5 ones.",
+   "The 0 ones become 0 tenths, which we do not need to write.",
+   "So 250 ÷ 10 = 2 tens 5 ones = 25.",
+   "250/100 = (250 ÷ 10)/(100 ÷ 10) = 25/10.",
+   "Check: 25 × 10 = 250 and 10 × 10 = 100, so 25/10 = 250/100.",
+   "Answer: 250/100 = 25/10."
+  ]
+ },
+ {
+  "skill": "frac_compare_benchmark",
+  "form": "frac_compare|x:mixed,y:mixed",
+  "round": 3,
+  "givens": {
+   "x": "6 5/12",
+   "y": "6 3/5"
+  },
+  "solution": [
+   "Both mixed numbers have the same whole number, 6, so each one is between 6 and 7.",
+   "Use the benchmark halfway between 6 and 7: 6 1/2.",
+   "Compare the fraction part of 6 5/12 with 1/2.",
+   "Double the numerator: 5 + 5 = 10.",
+   "10 is less than the denominator 12, so 5 twelfths is less than half of 12 twelfths.",
+   "So 5/12 is less than 1/2.",
+   "So 6 5/12 is less than 6 1/2.",
+   "Compare the fraction part of 6 3/5 with 1/2.",
+   "Double the numerator: 3 + 3 = 6.",
+   "6 is more than the denominator 5, so 3 fifths is more than half of 5 fifths.",
+   "So 3/5 is greater than 1/2.",
+   "So 6 3/5 is greater than 6 1/2.",
+   "6 5/12 is less than 6 1/2, and 6 3/5 is greater than 6 1/2.",
+   "6 5/12 < 6 3/5, so 6 3/5 is greater."
+  ]
+ },
+ {
+  "skill": "frac_estimate_difference_by_mixed_sub",
+  "form": "frac_estimate_difference|x:mixed,y:mixed",
+  "round": 3,
+  "givens": {
+   "x": "40 9/10",
+   "y": "16 5/8"
+  },
+  "solution": [
+   "Round 40 9/10 to the nearest whole or half: it is between 40 1/2 and 41.",
+   "Write 1/2 in tenths: 1/2 = 5/10.",
+   "9/10 is 9/10 − 5/10 = 4/10 more than 1/2.",
+   "9/10 is 10/10 − 9/10 = 1/10 less than 1.",
+   "1/10 is less than 4/10, so 9/10 is closer to 1, and 40 9/10 rounds up to 41.",
+   "Round 16 5/8 to the nearest whole or half: it is between 16 1/2 and 17.",
+   "Write 1/2 in eighths: 1/2 = 4/8.",
+   "5/8 is 5/8 − 4/8 = 1/8 more than 1/2.",
+   "5/8 is 8/8 − 5/8 = 3/8 less than 1.",
+   "1/8 is less than 3/8, so 5/8 is closer to 1/2, and 16 5/8 rounds to 16 1/2.",
+   "Subtract the rounded numbers: 41 − 16 1/2.",
+   "41 has no fractional part to take 1/2 from, so rename 1 of its wholes as a fraction: 41 = 40 + 1 = 40 + 2/2 = 40 2/2.",
+   "Now find 40 2/2 − 16 1/2.",
+   "Subtract the fractional parts: 2/2 − 1/2 = 1/2.",
+   "Subtract the whole parts: 40 − 16.",
+   "Ones: 0 is less than 6, so regroup 1 ten as 10 ones: 40 = 3 tens 10 ones.",
+   "Ones: 10 − 6 = 4.",
+   "Tens: 3 − 1 = 2.",
+   "40 − 16 = 24.",
+   "Put the whole part and the fractional part together: 24 + 1/2 = 24 1/2.",
+   "Check by adding: 16 1/2 + 24 1/2 = 40 2/2 = 41.",
+   "The estimate of 40 9/10 − 16 5/8 is 24 1/2."
+  ]
+ },
+ {
+  "skill": "frac_estimate_sum_by_mixed_add",
+  "form": "frac_estimate_sum|x:frac,y:frac",
+  "round": 3,
+  "givens": {
+   "x": "43/8",
+   "y": "79/12"
+  },
+  "solution": [
+   "Write 43/8 as a mixed number: 8/8 = 1, and 5 × 8 = 40, so 43/8 = 40/8 + 3/8.",
+   "40/8 = 5 × 8/8 = 5, so 43/8 = 5 3/8.",
+   "Write 79/12 as a mixed number: 12/12 = 1, and 6 × 12 = 72, so 79/12 = 72/12 + 7/12.",
+   "72/12 = 6 × 12/12 = 6, so 79/12 = 6 7/12.",
+   "Round 5 3/8: it is between 5 and 6. The benchmarks to check are 5 = 5 0/8, 5 1/2 = 5 4/8, and 6 = 5 8/8.",
+   "From 5 3/8 to 5 0/8 is 3/8; from 5 3/8 to 5 4/8 is 1/8; from 5 3/8 to 5 8/8 is 5/8.",
+   "1/8 is the smallest distance, so 5 3/8 rounds up to 5 1/2.",
+   "Round 6 7/12: it is between 6 and 7. The benchmarks to check are 6 = 6 0/12, 6 1/2 = 6 6/12, and 7 = 6 12/12.",
+   "From 6 7/12 to 6 0/12 is 7/12; from 6 7/12 to 6 6/12 is 1/12; from 6 7/12 to 6 12/12 is 5/12.",
+   "1/12 is the smallest distance, so 6 7/12 rounds down to 6 1/2.",
+   "Add the rounded numbers: 5 1/2 + 6 1/2.",
+   "Add the whole parts: 5 + 6 = 11.",
+   "Add the fractional parts: 1/2 + 1/2 = 2/2.",
+   "2/2 = 1, which is 1 or more, so regroup it into the whole: 11 + 1 = 12.",
+   "5 1/2 + 6 1/2 = 12.",
+   "Answer: 43/8 + 79/12 is about 12."
+  ]
+ },
+ {
+  "skill": "frac_estimate_sum_by_mixed_add",
+  "form": "frac_estimate_sum|x:mixed,y:mixed",
+  "round": 3,
+  "givens": {
+   "x": "26 3/10",
+   "y": "47 2/3"
+  },
+  "solution": [
+   "Round 26 3/10 to the nearest whole or half. It is between 26 and 27, and 26 1/2 is halfway between them.",
+   "Write 1/2 in tenths: 1/2 = 5/10, so 26 1/2 = 26 5/10.",
+   "3/10 < 5/10, so 26 3/10 is between 26 and 26 1/2.",
+   "Distance from 26 up to 26 3/10: 3/10.",
+   "Distance from 26 3/10 up to 26 5/10: 5/10 - 3/10 = 2/10.",
+   "2/10 < 3/10, so 26 3/10 is closer to 26 1/2 than to 26.",
+   "26 3/10 rounds up to 26 1/2.",
+   "Round 47 2/3 to the nearest whole or half. It is between 47 and 48, and 47 1/2 is halfway between them.",
+   "Write the fractions in sixths: 1/2 = 3/6, 2/3 = 4/6, and 1 = 6/6.",
+   "3/6 < 4/6, so 47 2/3 is between 47 1/2 and 48.",
+   "Distance from 47 3/6 up to 47 4/6: 4/6 - 3/6 = 1/6.",
+   "Distance from 47 4/6 up to 48 = 47 6/6: 6/6 - 4/6 = 2/6.",
+   "1/6 < 2/6, so 47 2/3 is closer to 47 1/2 than to 48.",
+   "47 2/3 rounds down to 47 1/2.",
+   "Estimate the sum: 26 1/2 + 47 1/2.",
+   "Add the whole parts, ones first: 6 + 7 = 13 ones; write 3, regroup 1 ten.",
+   "Tens: 2 + 4 + 1 = 7 tens. The whole parts add to 73.",
+   "Add the fractional parts: 1/2 + 1/2 = 2/2.",
+   "2/2 = 1, which is 1 or more, so regroup it into the whole: 73 + 1 = 74.",
+   "26 1/2 + 47 1/2 = 74.",
+   "Answer: 26 3/10 + 47 2/3 is about 74."
+  ]
+ },
+ {
+  "skill": "part_plus_times",
+  "form": "part_plus_times|a:w,k:w",
+  "round": 3,
+  "givens": {
+   "a": 2504,
+   "k": 7
+  },
+  "solution": [
+   "Tape diagram: the first amount is 1 unit of 2,504; below it the second amount is 7 units of 2,504; both bars braced together with ?",
+   "Second amount = 7 × 2,504; write 2,504 in a column with × 7 under the ones",
+   "7 × 4 ones = 28 ones: write 8 in the ones, write the 2 tens above the tens",
+   "7 × 0 tens = 0 tens, + 2 tens = 2 tens: write 2 in the tens, nothing to carry",
+   "7 × 5 hundreds = 35 hundreds: write 5 in the hundreds, write the 3 thousands above the thousands",
+   "7 × 2 thousands = 14 thousands, + 3 thousands = 17 thousands: write 7 in the thousands and 1 in the ten thousands",
+   "Second amount = 17,528",
+   "Both together = 2,504 + 17,528; write 17,528 above 2,504 in a column, ones under ones",
+   "Ones: 8 + 4 = 12 ones: write 2 in the ones, regroup 1 ten above the tens",
+   "Tens: 1 + 2 + 0 = 3 tens: write 3 in the tens",
+   "Hundreds: 5 + 5 = 10 hundreds: write 0 in the hundreds, regroup 1 thousand above the thousands",
+   "Thousands: 1 + 7 + 2 = 10 thousands: write 0 in the thousands, regroup 1 ten thousand above the ten thousands",
+   "Ten thousands: 1 + 1 = 2 ten thousands: write 2 in the ten thousands",
+   "Both together = 20,032",
+   "Answer: 20,032"
+  ]
+ },
+ {
+  "skill": "to_decimal",
+  "form": "to_decimal|x:mixed",
+  "round": 3,
+  "givens": {
+   "x": "60 4/100"
+  },
+  "solution": [
+   "number bond: 60 4/100 is 60 and 4/100",
+   "60 4/100 = 60 + 4/100",
+   "the whole-number part is 60: 6 tens and 0 ones",
+   "the fraction part has denominator 100, so it counts hundredths",
+   "4/100 is 4 hundredths",
+   "4 hundredths is fewer than 10 hundredths, so it makes 0 tenths",
+   "place value chart: tens 6 | ones 0 | . | tenths 0 | hundredths 4",
+   "write 0 in the ones place to keep 6 in the tens place: 60",
+   "write 0 in the tenths place to keep 4 in the hundredths place: 4/100 = 0.04",
+   "60 + 0.04 = 60.04",
+   "check: 60.04 reads as 60 and 4 hundredths, the same as 60 4/100",
+   "60 4/100 = 60.04"
+  ]
+ },
+ {
+  "skill": "to_decimal_by_dec_notation",
+  "form": "to_decimal|x:frac",
+  "round": 3,
+  "givens": {
+   "x": "806/100"
+  },
+  "solution": [
+   "806/100 means 806 hundredths.",
+   "100 hundredths make 1 whole, so look for the wholes inside 806 hundredths.",
+   "800 hundredths is 8 groups of 100 hundredths, and 806 - 800 = 6 hundredths are left over.",
+   "number bond: 806/100 is 800/100 and 6/100",
+   "800/100 = 8 wholes",
+   "area model: 9 wholes each cut into 100 hundredths; 8 wholes shaded, then 6 hundredths of the ninth",
+   "806/100 = 8 6/100",
+   "8 6/100 = 8 + 6/100",
+   "6/100 has 0 tenths and 6 hundredths, so in decimal notation the tenths place needs a 0.",
+   "6/100 = 0.06",
+   "8 + 0.06 = 8.06",
+   "number bond: 8.06 is 8 and 0.06",
+   "check the place values of 8.06: 8 ones, 0 tenths, 6 hundredths = 806 hundredths",
+   "806/100 = 8.06"
+  ]
  }
 ]
