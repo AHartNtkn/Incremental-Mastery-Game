@@ -24,7 +24,7 @@ import component_brief as CB  # noqa: E402
 GOVERNING = [
     ("procedure/P.md", ["every paragraph of \"A skill's problems\""]),
     ("procedure/tasks.md", ["\"The jobs\", job 5"]),
-    ("interfaces/README.md", ["\"No textbook questions\"", "\"Aim high\"", "\"Decoration\"", "\"Spare and abstract\"", "\"The example uses the same tools\""]),
+    ("interfaces/README.md", ["\"No textbook questions\"", "\"Aim high\"", "\"Components are building blocks, not problems\"", "\"Decoration\"", "\"Spare and abstract\"", "\"The example uses the same tools\""]),
     ("docs/design.md", ["\"How rarely guessing can pass\"", "\"Which problem comes up\""]),
     ("AGENTS.md", ["\"One thing at a time\"", "\"Would you be proud of it?\""]),
 ]
@@ -52,7 +52,7 @@ def brief(subject, sid):
     d, have = defs[sid], CB.library_index(subject)
     s = the_set(subject, sid)
     out = [f"# Write one problem for one {subject} skill: `{sid}`", "",
-           "Your whole job is one problem: one set of givens for this skill, added to its set (procedure/tasks.md job 5). "
+           "Your whole job is one problem for this skill, added to its set (procedure/tasks.md job 5). The problem is yours to design, not only its values: what the player starts from, how the givens are shown, which components it brings in and how they are arranged and linked, and what end state passes (P, \"The problem writer is free\"). "
            "Read these first, and write to them:", ""]
     out += [f"- `{p}`: " + "; ".join(ts) for p, ts in GOVERNING]
     out += ["", f"Never open content/{subject}/procedure/ (the collected problems, their solutions and the skill side's tools), "
@@ -65,14 +65,14 @@ def brief(subject, sid):
             out += [f"### `{c}`", "", CB.definition(c, defs[c], names, P), ""]
     comp = f"interfaces/src/library/{subject}/{CB.module_name(sid)}.tsx"
     out += ["## Its component", "",
-            (f"`{comp}`. Your problem is posed on it. Look at your givens on it from `interfaces/`: "
+            (f"`{comp}`. Your problem generally uses it, composed with whatever else the problem needs (interfaces/README.md, \"Components are building blocks, not problems\"). Look at givens on it from `interfaces/`: "
              f"`node --import tsx scripts/look.ts {subject} '{sid}' '<givens json>' <out dir>`."
              if sid in have else "None yet in the library: report this and write nothing."), ""]
     out += ["## The problems written so far", ""]
     out += [f"{i}. `{json.dumps(p['givens'], ensure_ascii=False)}`: {p.get('why', '')}" for i, p in enumerate(s["problems"], 1)] or ["None yet."]
     out += ["", "The problems stage on the set as it stands:", "", "```", stage(subject, sid) if s["problems"] else "(no problems yet)", "```", "",
             "## What you do", "",
-            "1. Choose what your problem is for: a case no problem shows yet, if any, else one the set shows least, "
+            "1. Choose what your problem is for, and design how it is posed: a case no problem shows yet, if any, else one the set shows least, "
             "and the well-known wrong methods of the skill that it must defeat (P, \"It must take the skill to pass\").",
             f"2. Try givens with `cd content/{subject}/procedure && python3 tools/problems.py solve '{sid}' '<givens json>'`. "
             "It prints the taught method worked on them, or why they are refused. Look at the worked solution and at the "
