@@ -1,15 +1,21 @@
 # 172. What Marble's open skill taxonomy can teach P
 
-**Status:** reference (Claude, 2026-12-14). A study of one outside project, not a rule. Input to P
-(`procedure/P.md`) and to grade 4's rebuild. Builds on note 168 (how established systems find skills)
-and note 167 (what counts as one skill); read those first.
+**Status:** reference (Claude, 2026-12-14; rewritten the same day after the project lead's correction
+that the goal is P, not any one graph). A study of one outside project, not a rule. Input to P
+(`procedure/P.md`). Builds on note 168 (how established systems find skills) and note 167 (what counts
+as one skill); read those first.
 
 **The question.** The project lead pointed to Marble's open-source skill taxonomy
 (github.com/withmarbleapp/os-taxonomy, read at commit d0e6832 of 2026-11-30) as a fully public
-mastery-learning graph that uses AI openly. How does it define and split skills, draw prerequisites,
-use AI and check its work? And which of its practices would fix the problems our grade 4 graph has now:
-skills split too finely, no multi-digit addition or subtraction, edges drawn from one odd problem, and
-skills that rest on a single problem?
+mastery-learning project that uses AI openly. The repository exists to make a method that turns any
+subject into a game (README, "The repository is a way of making it"); grade 4 and Book I are tests of
+that method. So the question is about method only: how does Marble reason when it decides what a skill
+is, where an edge goes and how AI produces and checks its work, which of its failures are the same
+kind as P's, and what in its method would make P produce the right skills for any subject from P's
+own inputs? Grade 4's current faults (skills split too finely, no node for multi-digit addition or
+subtraction, edges drawn from one odd problem, skills resting on one problem) are used only as
+symptoms of P. Marble's graph is not a reference to copy or check against, and nothing here uses an
+outside list of skills, standards or topics as an input or a check, since most subjects have none.
 
 ## 1. What the project is
 
@@ -97,99 +103,104 @@ So its edges are not a better source of edges than ours. Two things it does with
 
 None of these uses learner data. Like note 168's systems, it does not claim its graph is right.
 
-## 5. Lessons for our problems
+## 5. Where Marble's method fails the way P does
 
-### 5.1 Missing multi-digit addition and subtraction: a standards coverage ledger
+**Both methods emit a unit per input item and only merge afterwards.** Marble's agents read one
+standard at a time and wrote topics for it, so the same skill appeared once per grade, country and
+context until a later pass retired a third of them (§2). P's earlier versions read one solution step at
+a time and wrote a skill for each distinct step or combination of steps (note 167 §1, note 168 §1).
+The unit of generation was the input item in both, and in both the merge came later, as a cleanup,
+against a list that had already grown. The cause is the same: the generating step never had to show
+that a new unit differs from an existing one before adding it.
 
-Our grade 4 base stops at adding within 1,000, and no skill adds or subtracts multi-digit numbers by
-the standard algorithm (only `difference_add_up`, subtraction by adding up). Common Core 4.NBT.4 is
-exactly that skill. Marble would catch this at once, because every standard must get a disposition
-naming the topics that cover it, and a standard with none is a Gap that must be filled.
+**Both draw edges for progression and method preference.** Marble's hard edges often say "extends",
+and its passes keep softening edges that "imposed an optional sequence, advanced bundle or method"
+(§3). P's odd-problem edges are the same fault in another form: an edge read off what one problem
+happened to do, rather than off what every accepted way of doing the later skill requires.
 
-P's step 1 already uses a source's chapters and sections to find "any part of the subject that the
-material teaches but solves no problem for", and then has us write a problem for it. The fault is that
-it uses only the collected sources' own structure; a skill used inside larger solutions but never
-posed as a whole problem (multi-digit addition inside every money or measurement problem) never shows
-up as a part with no problem. Marble also has a name for the fix: an **extracted claim**, "knowledge
-already used inside broader topics" given its own topic so it can be taught and assessed (four of
-Ontario grade 2's five additions were these).
+**Neither can see a unit that no input poses whole.** Marble found knowledge "already used inside
+broader topics" with no topic of its own and called the fix an extracted claim (Ontario grade 2: four
+of five additions). P's equivalent is grade 4's multi-digit addition: used inside many solutions, never
+the whole of a collected problem, so no rule promoted it.
 
-**Lesson.** After step 3, put every standard of the subject's published standards (for grade 4, the
-Common Core grade 4 list, 29 standards, 37 counting lettered parts) against the skill list and record a disposition for each, as
-Marble does. The ledger decides no skill, which keeps "Chapters and sections decide no skill": a Gap
-sends step 1 to write a problem and worked solution, and the skills still come from solutions. The four
-things AGENTS.md asks for a new step are there: the failure happened (no multi-digit addition; note
-167 R10 found whole strands missing for the same reason); it can't be fixed only by better rules
-because no solution-driven rule sees a skill that no collected problem poses whole; a 37-row table
-costs far less than a rebuild; and it can be removed if it finds no gap in its first two subjects. Book
-I has no standards list; there the analogue is the edition's own list of propositions, which step 1
-already collects in full.
+## 6. Lessons for P's method
 
-### 5.2 Skills split too finely: "does success on one establish the other?"
+Each lesson uses only what P already has: the collected problems, their worked solutions, the steps
+and the skill list. None depends on the subject having a curriculum.
 
-Marble's split test is the KC test of note 168 §1 in one sentence: two things are separate skills
-only when success on one does not establish success on the other. P's "Problems that differ only in
-what they give" says the same thing in terms of one hard problem covering all variations. Marble's own
-data shows what happens without a tool behind the rule: its agents split by grade and digit count
-anyway, and a later cleanup removed a third of them. The lesson is AGENTS.md's "make the right thing
-easy": the rule works only where a tool groups the candidates. Marble's cleanup worked by listing
-**merge candidates** (topics whose claims overlap) and deciding each with a written reason and a
-mapping from retired id to surviving id. Our `labelling/verdicts.json` already records case-or-method
-verdicts per candidate step; a pass that lists, for each produced quantity, every skill that produces
-it (note 168 found 35 variants of one in an earlier build) and asks the split question once per pair
-would be the same tool applied to whole skills.
+### 6.1 Reuse first, and an addition needs a written mismatch
 
-### 5.3 Edges from one odd problem: a reason per edge and an outside order check
+Marble's curation rule: before adding a topic, search the existing ones, inspect the candidates'
+whole claims, and "record the decisive mismatch". Its split test is that two things are separate only
+"when success on one does not establish the other". In P's terms: when step 3 meets a step that no
+skill on its list yet names, it may add a skill only by writing down the existing skill nearest to it
+and a concrete problem that the candidate solves and the nearest skill's method does not (or the
+reverse). A candidate that differs only by values, digit count or a step that drops out has no such
+problem, and P's "Problems that differ only in what they give" already says it is the same skill; the
+written mismatch makes the rule something a tool can enforce at the moment of adding rather than in a
+cleanup. This changes the unit of generation from "each step" to "each step that survives a comparison
+with the list", which is the cause §5 names.
 
-P step 4 already says an edge comes from B's hard problems under B's method, not from whatever happened
-to come first in one collected problem. Two of Marble's practices would make violations visible:
+### 6.2 A recurring group of steps is a candidate skill
 
-1. **Every edge carries its reason.** For us the reason is a witness: the hard problem of B and the
-   step in its solution that uses A. An edge whose only witness is one collected problem, rather than
-   B's method, is then visible in the data instead of hidden in a closure.
-2. **An outside order check as a detector.** Marble flags a hard edge A→B when a curriculum teaches A
-   later than B. For grade 4 the Common Core grade of each skill gives the same test: an edge from a
-   grade 5 idea into a grade 3 one is almost certainly an odd-problem edge. "Published isn't proof"
-   holds: curriculum order never adds or removes an edge (P says so), it only picks which edges to
-   re-examine against step 4. It is cheap, and the odd-problem edges are a failure that happened.
+P's step 2 makes "a group of steps that together answer another collected problem" one step. Nothing
+treats a group of steps that recurs across many solutions, always with the same kind of input and
+output, as a candidate skill when no collected problem poses it whole. Marble's extracted claims are
+exactly such groups. A rule for P: where the same sequence of skills, taking and producing the same
+kinds of thing, appears in solutions of several different problems, it is put to step 3 as a candidate
+skill on its own, and if accepted, step 1 writes a problem and worked solution that poses it whole (as
+P already does for a skill the material teaches but solves no problem for). This finds multi-digit
+addition in grade 4 from the solutions alone, and works the same in any subject where a method is
+always used inside larger problems.
 
-Marble's hard/soft split is also note 168's two kinds of edge in practice: hard where B is done with
-A, soft where A helps learn B. Its passes show the same pressure we have, toward drawing hard edges
-for "extends" and method preferences, and its fix is the same as P's: only necessity is hard.
+### 6.3 Every edge carries its witness, and an edge must hold for every accepted method
 
-### 5.4 Skills that rest on a single problem: evidence beyond one problem
+Marble writes a reason on every edge, and its repairs remove edges that impose one method or an
+optional sequence. For P the reason is a witness: the hard problem of B and the step of B's method that
+uses A. Two things follow that a tool can apply. An edge whose witness is a step of one collected
+problem, rather than of B's method, is not an edge (P step 4 already says so; the witness makes it
+visible). And an edge holds only if every method the game accepts for B's hard problems uses A; where
+one accepted method does without A, A is a skill of that method, not of B. This is the general form of
+Marble's "imposed a method" repair, stated so a literal reader applies it the same way each time.
 
-Every Marble mathematics topic is linked to at least one standard, and its curation rules require a
-documented reason before any topic is added. P's "A skill isn't one problem's quirk" states the rule;
-what is missing is the report. **Lesson.** For each skill, count the collected problems whose
-solutions use it; any skill used by one problem only must show that the material teaches it in its
-own right (a standard, a section, a worked example of its own), or it is dropped as the rule says. The
-same ledger as 5.1 supplies the evidence, so this costs one extra column.
+### 6.4 A skill needs more than one problem of its own form
 
-### 5.5 Smaller lessons
+Marble asks each topic for evidence that tells understanding from a lucky answer: "a successful case,
+a near miss and a transfer to a different context". The general form for P: a skill exists only if
+several distinct problems of its own form can be posed, differing in what they give, and each needs the
+skill. A step whose only instance is one collected problem, and for which no second problem of the same
+form exists, is the quirk P's "A skill isn't one problem's quirk" excludes. Counting, for each skill,
+how many collected problems use it, and asking for a second problem of its form where the count is one,
+turns that rule into a report.
 
-- **Test the checks.** Marble's mutation tests are a cheap way to show a validator rejects the faults
-  it is meant to catch. Ours (`procedure/tests`) could add one deliberately wrong input per check.
-- **Retire with a mapping.** When skills merge, Marble records old id → new id with the reason, so
-  nothing that pointed at the old skill is silently lost. Our rebuilds replace the graph wholesale,
-  which is fine under "no backwards compatibility", but the mapping would make each rebuild's changes
-  reviewable.
-- **Say what was checked.** Each report separates mechanically validated, reviewed and unchecked.
-  That matches "checks are not the goal" and would make thread reports easier to judge against their
-  governing paragraphs.
+### 6.5 How the AI work is organised
 
-## 6. What not to take
+- **A versioned rule file plus reviewed precedents.** Marble's agents work from a short principles
+  file and a file of reviewed example decisions, each saying what it decided and warning against
+  over-generalising it. P has the rules; it has no set of decided cases (case or method, merge or
+  split, edge or not) that a labelling agent reads beside them. Precedents calibrate how an agent reads
+  a rule; they would be drawn from both subjects' decisions, written as process only for Book I.
+- **Bounded slices with checkpoints.** Each Marble pass has a frozen scope, input hashes and a report
+  of what it decided and why, so a pass can be reviewed and resumed. P's jobs could record the same.
+- **Validators tested by mutation.** A check is shown to catch faults by feeding it deliberately wrong
+  input (§4). This is "a check that passes on wrong work is a wrong check" as a test.
+- **Retire with a mapping, and say what was checked.** Merges record old to new with the reason; each
+  report separates what was mechanically validated, what was reviewed and what was not checked.
 
-- **Its skills or edges as a reference graph.** Its grain is right but its boundaries follow curriculum
-  grades in places, and a quarter of its hard mathematics edges are progression. Comparing our skill
-  list with its topics is useful for spotting gaps, not for deciding boundaries.
-- **Standards as the source of skills.** Its history shows what that gives: one topic per standard per
-  country, then a cleanup. Our solution-driven method plus a standards ledger as a completeness check
-  takes the useful half.
-- **Its assessment prompts.** They are questions for a parent to ask, often one example; our "it must
-  take the skill to pass" standard is far stricter.
+Each lesson that would add a step to the work still needs the four things AGENTS.md asks for before it
+is proposed.
 
-## 7. Sources
+## 7. What not to take
+
+- **Its graph, or any outside list, as a reference or a check.** Its grain happens to be near the
+  target, but its boundaries follow curriculum grades in places and a quarter of its hard mathematics
+  edges are progression; more basically, P must work for subjects with no such list.
+- **Curriculum standards as units.** Its history (§2, §5) is the evidence against generating units per
+  source item.
+- **Its assessment prompts.** They are a parent's single question; P's "it must take the skill to pass"
+  is stricter.
+
+## 8. Sources
 
 - withmarbleapp/os-taxonomy, README.md, AGENTS.md, CHANGELOG.md, PROVENANCE.md,
   docs/curation/principles.md, docs/curation/alignment-guidelines.md, docs/curation/reviewed-examples.md,
