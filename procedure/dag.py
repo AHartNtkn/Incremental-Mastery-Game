@@ -313,23 +313,29 @@ def build(collected, divided, labels, answers, base, collapse=True):
         ref = usual[fs[0]]
 
         def line_up(t):
+            """ref's step -> (the skills of t at that step, whether they line up one for one)"""
             m = {}
             for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=ref, b=t, autojunk=False).get_opcodes():
-                if op in ("equal", "replace") and i2 - i1 == j2 - j1:
-                    m.update({i1 + d: t[j1 + d] for d in range(i2 - i1)})
+                if op == "equal" or (op == "replace" and i2 - i1 == j2 - j1):
+                    m.update({i1 + d: ({t[j1 + d]}, True) for d in range(i2 - i1)})
+                elif op == "replace" and i2 - i1 == 1:
+                    m[i1] = (set(t[j1:j2]), False)  # one step of ref done in several here: one of them is it
             return m
-        at = {j: {fs[0]: ref[j]} for j in range(len(ref))}
+        at = {j: {fs[0]: ({ref[j]}, True)} for j in range(len(ref))}
         for f in fs[1:]:
-            best = max(seqs[f], key=lambda t: (len(line_up(t)), seqs[f][t], t))
+            best = max(seqs[f], key=lambda t: (sum(2 if ok else 1 for _, ok in line_up(t).values()), seqs[f][t], t))
             for j, v in line_up(best).items():
                 at[j][f] = v
         out = []
         for j in range(len(ref)):
             vs = at[j]
-            if (len(vs) == len(fs) and len(set(vs.values())) > 1 and not set(vs.values()) & common
-                    and all(v in byform.get(f, ()) for f, v in vs.items())
-                    and not any(v == g or is_base(v) for v in vs.values())):
-                out.append(set(vs.values()))
+            every = set().union(*[v for v, _ in vs.values()])
+            if (len(vs) == len(fs) and len(every) > 1 and not every & common
+                    and all(v <= byform.get(f, set()) for f, (v, _) in vs.items())
+                    and not any(v == g or is_base(v) for v in every)):
+                # the version picked is one that lines up one for one; a form that does the step in several
+                # skills shows it takes the step, not which of them is it
+                out.append({x for v, ok in vs.values() if ok for x in v})
         return out
     prereqs, extras, own_rules, requests = {}, {}, {}, []
     settled = {(labels["solutions"][k], forms.get(k.split(".")[0])) for k in labels.get("hard_problems") or []}

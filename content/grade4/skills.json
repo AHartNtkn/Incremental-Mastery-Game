@@ -1936,9 +1936,10 @@
    "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b"
   },
   "div_ten": {
-   "contains": [],
+   "contains": [
+    "counts_units_in"
+   ],
    "extras": [
-    "counts_units_in",
     "expanded",
     "from_unit_counts",
     "from_unit_counts_regroup",
@@ -2695,10 +2696,11 @@
    "takes": "a whole number"
   },
   "expr_compare": {
-   "contains": [],
+   "contains": [
+    "frac_compare_benchmark"
+   ],
    "extras": [
     "frac_add_like",
-    "frac_compare_benchmark",
     "unit_add_sub",
     "whole_times_frac"
    ],
@@ -2882,12 +2884,13 @@
    "takes": "a figure with what is known about it, and a claim about it"
   },
   "forms_compare": {
-   "contains": [],
+   "contains": [
+    "from_unit_counts"
+   ],
    "extras": [
     "counts_units_in",
     "difference_add_up",
     "from_expanded",
-    "from_unit_counts",
     "from_unit_counts_regroup",
     "sum"
    ],
@@ -3506,8 +3509,7 @@
   "frac_estimate_difference": {
    "contains": [
     "frac_compare_benchmark",
-    "mixed_sub_count_up",
-    "to_mixed"
+    "mixed_sub_count_up"
    ],
    "extras": [
     "benchmark_nearest",
@@ -4315,10 +4317,11 @@
    "takes": "a multiplication equation in whole numbers with one factor unknown"
   },
   "missing_part": {
-   "contains": [],
+   "contains": [
+    "difference_add_up"
+   ],
    "extras": [
     "decimal_to_fraction",
-    "difference_add_up",
     "frac_missing_addend",
     "measure_difference_by_sum",
     "mixed_difference",
@@ -4674,7 +4677,6 @@
   },
   "mixed_sub_count_down": {
    "contains": [
-    "frac_decompose",
     "mixed_rename",
     "mixed_sub_count_up"
    ],
@@ -4705,9 +4707,10 @@
    "takes": "a mixed number x and a fraction or mixed number y with one denominator"
   },
   "mixed_sub_count_up": {
-   "contains": [],
+   "contains": [
+    "frac_add_like"
+   ],
    "extras": [
-    "frac_add_like",
     "mixed_add",
     "mixed_notation",
     "mixed_to_fraction",
@@ -4965,11 +4968,12 @@
    "takes": "several sums of money given as dollars and coins, and a price"
   },
   "money_sum": {
-   "contains": [],
+   "contains": [
+    "dec_sum"
+   ],
    "extras": [
     "coins_value_cents",
     "convert_to_mixed",
-    "dec_sum",
     "difference_add_up",
     "equiv_scale",
     "sum",
@@ -5220,12 +5224,13 @@
    "takes": "a number line with a point marked"
   },
   "num_compare_forms": {
-   "contains": [],
+   "contains": [
+    "to_decimal"
+   ],
    "extras": [
     "dec_compare",
     "decimal_to_fraction",
     "frac_add_tenths_hundredths",
-    "to_decimal",
     "to_mixed"
    ],
    "method_steps": [
@@ -6550,10 +6555,11 @@
    "takes": "a total and a number of equal groups"
   },
   "side_from_perimeter_attributes": {
-   "contains": [],
+   "contains": [
+    "div_fact_remainder"
+   ],
    "extras": [
     "difference_add_up",
-    "div_fact_remainder",
     "divide_bracket",
     "sum"
    ],
@@ -6717,10 +6723,11 @@
    "takes": "amounts a and b and a whole number k"
   },
   "sum_vs": {
-   "contains": [],
+   "contains": [
+    "mixed_add"
+   ],
    "extras": [
     "convert_to_mixed",
-    "mixed_add",
     "sum"
    ],
    "method_steps": [
