@@ -101,8 +101,10 @@ def brief(subject, sid):
     out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"])
             + ". Whether any other step is the player's or the base's depends on its values (P, \"Where the graph starts\"): "
             "the same rule can be base on small values and the player's on larger ones. In a base step the player chooses the "
-            "pieces it works on, and the component works out its result by the base rule. No place, line or set of options "
-            "is offered for that result (note 169 §2). In an own step on values that are not base, the player supplies the result. "
+            "pieces it works on, and the component works out its result by the base rule, so no place, line or set of options "
+            "stands for that result. Where whether a step is base depends on the result the player is working out, the step "
+            "offers the same gesture on every value, and on a base value the component carries out the base result wherever the "
+            "gesture ends, so nothing before the move tells base values from others (P step 5, rule 2). In an own step on values that are not base, the player supplies the result. "
             f"Ask which a step is with `python3 procedure/component_brief.py {subject} base <rule> '<inputs json>' '<result json>'`, "
             "and make your component decide it the same way; its test checks that on values of both kinds.", "",
             "## What you hand back", "",

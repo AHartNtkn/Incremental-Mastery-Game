@@ -12,6 +12,8 @@
 
 **When a rule seems to stand in the way.** A maker whose best design seems to break a rule first checks whether it really does, by what the rule protects rather than only by its letter. If it really does, the maker builds the best design that keeps the rule, and reports the design it gave up, the rule that stopped it, and what that rule would have to say to allow it. A safer design is never chosen silently, because those reports are how the rules get better.
 
+**Several designs first.** Before building anything, a maker writes down several genuinely different designs, each starting from a different idea of what the pieces could be and how hands could move them, not variations on one. At least one starts where no textbook, worksheet or existing component would. Each is weighed against "Aim high" and the rules, and only then is the best one built. Existing components show how the framework works, never what a new design should look like.
+
 **Decoration.** A component can be decorated or stylized for a problem, for example drawn as eggs to count or as a fence along a field, as long as it still acts the same and is recognizable as the same component. Interpreting sentences is never the skill being tested, since that would test English comprehension, not the subject.
 
 **Spare and abstract.** A problem uses only the words that are needed, and it stays fully understandable with all its decoration removed. Decoration never carries anything the player needs. This isn't required for mastery learning; it's an aesthetic principle the game holds to.
