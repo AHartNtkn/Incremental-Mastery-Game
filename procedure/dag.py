@@ -323,13 +323,32 @@ def build(collected, divided, labels, answers, base):
         reach[g] = set(prereqs[g]).union(*[reach[a] for a in prereqs[g]]) if prereqs[g] else set()
     reduced = {g: sorted(a for a in prereqs[g] if not any(a in reach[b] for b in prereqs[g] if b != a)) for g in nodes}
 
+    def method_steps(g):
+        """The steps a skill's method takes, which tell it apart from other methods that take in and produce the
+        same things (P step 3, naming item 1): the skills its solutions' steps use, in order, each by its question, "own" for a step of its own, repeats run together;
+        the order most of its solutions take."""
+        if not own_sols.get(g):
+            return None
+        seqs = {}
+        for k in own_sols[g]:
+            out = []
+            for s in divided[k]["steps"]:
+                lab = labels["steps"][f"{k}.{s['id']}"]
+                if lab == "base":
+                    continue
+                x = "own" if s["id"] in split[k][0] else question(lab)
+                if not out or out[-1] != x:
+                    out.append(x)
+            seqs[tuple(out)] = seqs.get(tuple(out), 0) + 1
+        return list(max(seqs, key=lambda t: (seqs[t], t)))
+
     out_nodes = []
     for g in order:
         info = skills.get(g, {}) if not g.startswith("choose:") else {
             "takes": f"a problem of form {g[len('choose:'):]} that more than one of the methods before this skill solves",
             "produces": "which of those methods to use on it"}
         out_nodes.append({"id": g, "prereqs": reduced[g], "takes": info.get("takes"), "produces": info.get("produces"),
-                          "own_steps": own_rules[g], "extras": extras[g],
+                          "own_steps": own_rules[g], "extras": extras[g], "method_steps": method_steps(g),
                           "problems": len({k.split(".")[0] for k in nodes[g]})})
     problems = {g: sorted({k.split(".")[0] for k in nodes[g]}) for g in nodes}
     notes = [f"{len(quirks)} one-problem skills not taught in their own right, left out",
@@ -363,8 +382,10 @@ def main(argv):
     (proc / "skill_problems.json").write_text(json.dumps(problems, indent=1, sort_keys=True) + "\n")
     # what step 1 reads: the skill and the form only, so the problem it writes isn't fitted to the skill in question
     asks = sorted({(r["skill"], r["form"]) for r in requests})
+    steps = {n["id"]: n.get("method_steps") for n in dag["nodes"]}
     (proc / "hard_problem_requests.json").write_text(json.dumps(
-        [{"skill": s, "form": f, **{k: labels["skills"].get(s, {}).get(k) for k in ("takes", "produces")}} for s, f in asks],
+        [{"skill": s, "form": f, **{k: labels["skills"].get(s, {}).get(k) for k in ("takes", "produces")},
+          **({"method_steps": steps[s]} if steps.get(s) else {})} for s, f in asks],
         indent=1, ensure_ascii=False) + "\n")
     (proc / "hard_problem_questions.json").write_text(json.dumps(requests, indent=1, ensure_ascii=False) + "\n")
     print(f"{len(dag['nodes'])} skills, {sum(len(n['prereqs']) for n in dag['nodes'])} edges; " + "; ".join(dag["notes"]))

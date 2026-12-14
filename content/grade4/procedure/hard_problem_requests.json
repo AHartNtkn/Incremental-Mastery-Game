@@ -3,90 +3,151 @@
   "skill": "compare_difference",
   "form": "compare_difference|a:s,b:s",
   "takes": "two amounts",
-  "produces": "how much the larger exceeds the smaller"
+  "produces": "how much the larger exceeds the smaller",
+  "method_steps": [
+   "difference"
+  ]
  },
  {
   "skill": "compare_difference",
   "form": "compare_difference|a:w,b:w",
   "takes": "two amounts",
-  "produces": "how much the larger exceeds the smaller"
+  "produces": "how much the larger exceeds the smaller",
+  "method_steps": [
+   "difference"
+  ]
  },
  {
   "skill": "data_range_by_greatest_least",
   "form": "data_range|data:[frac,mixed]",
   "takes": "a set of measurements",
-  "produces": "the largest minus the smallest, by a method that also finds that number"
+  "produces": "the largest minus the smallest, by a method that also finds that number",
+  "method_steps": [
+   "greatest_least",
+   "mixed_sub"
+  ]
  },
  {
   "skill": "dec_sum_as_fractions",
   "form": "dec_sum|xs:[dec,frac]",
   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers",
-  "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those"
+  "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those",
+  "method_steps": [
+   "decimal_to_fraction",
+   "mixed_add",
+   "to_decimal"
+  ]
  },
  {
   "skill": "div_fact_remainder",
   "form": "quotient|a:w,b:w",
   "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b",
-  "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)"
+  "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
+  "method_steps": [
+   "own"
+  ]
  },
  {
   "skill": "divide_bracket",
   "form": "quotient_remainder|a:w,b:w",
   "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
-  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between"
+  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
+  "method_steps": [
+   "own"
+  ]
  },
  {
   "skill": "divide_bracket_by_div_fact_remainder",
   "form": "quotient_remainder|a:w,b:w",
   "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
-  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)"
+  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
+  "method_steps": [
+   "own",
+   "difference",
+   "div_fact_remainder"
+  ]
  },
  {
   "skill": "fact_family",
   "form": "fact_family|xs:[frac,mixed,whole]",
   "takes": "three numbers, one the sum of the other two",
-  "produces": "the two addition and two subtraction equations they make"
+  "produces": "the two addition and two subtraction equations they make",
+  "method_steps": [
+   "frac_add_like",
+   "frac_sub_like"
+  ]
  },
  {
   "skill": "fact_family",
   "form": "fact_family|xs:[frac]",
   "takes": "three numbers, one the sum of the other two",
-  "produces": "the two addition and two subtraction equations they make"
+  "produces": "the two addition and two subtraction equations they make",
+  "method_steps": [
+   "frac_add_like",
+   "frac_sub_like"
+  ]
  },
  {
   "skill": "frac_missing_addend",
   "form": "frac_missing_addend|a:frac,s:whole",
   "takes": "an addition equation in fractions or mixed numbers with one addend unknown",
-  "produces": "the unknown addend"
+  "produces": "the unknown addend",
+  "method_steps": [
+   "mixed_add"
+  ]
  },
  {
   "skill": "mixed_sub_from_one",
   "form": "frac_difference|x:mixed,y:frac",
   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest"
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
+  "method_steps": [
+   "frac_decompose",
+   "take_away",
+   "mixed_add"
+  ]
  },
  {
   "skill": "mixed_sub_from_one",
   "form": "frac_difference|x:mixed,y:mixed",
   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
-  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest"
+  "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
+  "method_steps": [
+   "frac_decompose",
+   "take_away",
+   "mixed_add"
+  ]
  },
  {
   "skill": "part_plus_times",
   "form": "part_plus_times|a:w,k:w",
   "takes": "an amount and a whole number; a second amount is that many times the first",
-  "produces": "the two amounts together"
+  "produces": "the two amounts together",
+  "method_steps": [
+   "own",
+   "product",
+   "own",
+   "mixed_sum",
+   "own"
+  ]
  },
  {
   "skill": "per_each_total",
   "form": "per_each_total|each:[frac],n:w",
   "takes": "a count n and the amounts each one costs or needs (two or more)",
-  "produces": "the total for all n"
+  "produces": "the total for all n",
+  "method_steps": [
+   "sum",
+   "product"
+  ]
  },
  {
   "skill": "to_decimal",
   "form": "to_decimal|x:mixed",
   "takes": "a fraction over 10 or 100, or a mixed number with one",
-  "produces": "the same number as a decimal"
+  "produces": "the same number as a decimal",
+  "method_steps": [
+   "own"
+  ]
  }
 ]
