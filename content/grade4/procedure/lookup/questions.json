@@ -281,12 +281,6 @@
   "skill": "rect_area_left",
   "takes": "a rectangle's width w and a whole number k (its length is k times w), and a smaller rectangle's length and width"
  },
- "own_right:692209a68a26": {
-  "kind": "own_right",
-  "produces": "the numbers in that order",
-  "skill": "whole_order",
-  "takes": "several whole numbers and whether to go up or down"
- },
  "own_right:6bdc803ffdda": {
   "kind": "own_right",
   "produces": "whether n rounded to the nearest u is at least n, and if not, how many short",
@@ -496,12 +490,6 @@
   "produces": "how many complete groups the combined amount makes",
   "skill": "full_groups_of_total",
   "takes": "amounts to combine and a group size"
- },
- "own_right:a3b17924eab7": {
-  "kind": "own_right",
-  "produces": "the product as the whole number times the whole part plus the whole number times the fraction part",
-  "skill": "distribute_over_mixed",
-  "takes": "a whole number times a mixed number"
  },
  "own_right:a6caa04705f6": {
   "kind": "own_right",
@@ -869,6 +857,12 @@
   "skill": "groups_total_by_mixed_add",
   "takes": "a number of equal groups and the size of one (whole or fraction)"
  },
+ "own_right_method:25f824e448e5": {
+  "kind": "own_right_method",
+  "produces": "the area of the border left showing, by a method that also finds their product",
+  "skill": "border_area_by_whole_times_mixed",
+  "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border"
+ },
  "own_right_method:2857c13801f6": {
   "kind": "own_right_method",
   "produces": "how many pieces make the total, by a method that also finds how many times the second the first is",
@@ -953,6 +947,18 @@
   "skill": "packages_for_amount_by_divide",
   "takes": "how much one package holds and how much is needed, perhaps in different units"
  },
+ "own_right_method:67d8d86f4116": {
+  "kind": "own_right_method",
+  "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
+  "skill": "square_side_from_perimeter_by_divide",
+  "takes": "the perimeter of a square"
+ },
+ "own_right_method:6ae30b01473c": {
+  "kind": "own_right_method",
+  "produces": "an estimate of the total, rounding each given number to that unit first, by a method that also finds the multiple of that unit nearest the number",
+  "skill": "total_with_mores_estimate_by_round",
+  "takes": "a base amount, several amounts each that much more than it by a given difference, other amounts, and a place-value unit"
+ },
  "own_right_method:6babab1a02fa": {
   "kind": "own_right_method",
   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
@@ -995,6 +1001,12 @@
   "skill": "turn_fraction_angle_by_angle_measure_drawn",
   "takes": "a fraction of a full turn"
  },
+ "own_right_method:885134c1d91d": {
+  "kind": "own_right_method",
+  "produces": "the length of a side, by a method that also finds the unknown factor",
+  "skill": "square_side_from_perimeter_by_missing_factor",
+  "takes": "the perimeter of a square"
+ },
  "own_right_method:8baf82919b62": {
   "kind": "own_right_method",
   "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, dividing place by place from the largest unit and renaming what is left as the next smaller unit",
@@ -1006,6 +1018,12 @@
   "produces": "whether the first is a factor of the second, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
   "skill": "divides_test_by_factor_regroup",
   "takes": "two whole numbers"
+ },
+ "own_right_method:95905d8ddf5d": {
+  "kind": "own_right_method",
+  "produces": "which is greater, by renaming them with a common denominator and comparing numerators, by a method that also finds which is greater (or that they are equal)",
+  "skill": "frac_compare_common_denominator_by_frac_compare",
+  "takes": "two fractions or mixed numbers with different denominators and different numerators"
  },
  "own_right_method:96697e58c54b": {
   "kind": "own_right_method",
@@ -1049,23 +1067,29 @@
   "skill": "frac_model_read_by_frac_add_like",
   "takes": "a picture of wholes cut into equal parts, some shaded"
  },
- "own_right_method:a011fcd7703f": {
-  "kind": "own_right_method",
-  "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
-  "skill": "divide_bracket",
-  "takes": "a whole number a and a one-digit divisor b, the quotient at least 10"
- },
  "own_right_method:a1955492f2db": {
   "kind": "own_right_method",
   "produces": "true or false; when false, a whole number for which it fails",
   "skill": "all_claim_test",
   "takes": "a claim that a property holds for every whole number of a stated kind, maybe within a range"
  },
+ "own_right_method:a8d9ba126b8a": {
+  "kind": "own_right_method",
+  "produces": "the largest minus the smallest, by a method that also finds that number",
+  "skill": "data_range_by_greatest_least",
+  "takes": "a set of measurements"
+ },
  "own_right_method:a9fb73c727a3": {
   "kind": "own_right_method",
   "produces": "roughly how many times the second fits into the first, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
   "skill": "estimate_quotient_by_div_fact_remainder",
   "takes": "two whole numbers"
+ },
+ "own_right_method:aa782431d7a2": {
+  "kind": "own_right_method",
+  "produces": "whether their total is below, at or above the limit, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+  "skill": "sum_vs_by_difference",
+  "takes": "two or more amounts and a limit"
  },
  "own_right_method:ac462113a561": {
   "kind": "own_right_method",
@@ -1163,6 +1187,12 @@
   "skill": "expr_compare_by_frac_add_like",
   "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
  },
+ "own_right_method:d114002a5f93": {
+  "kind": "own_right_method",
+  "produces": "how much more than the amount that many times it is, by a method that also finds their product",
+  "skill": "times_as_many_more_than_by_whole_times_mixed",
+  "takes": "an amount and a whole number"
+ },
  "own_right_method:d38ea33570c1": {
   "kind": "own_right_method",
   "produces": "how many degrees the hour hand turns from one to the other, by a method that also finds k × c of that unit, as a count of the unit and as a number",
@@ -1174,6 +1204,12 @@
   "produces": "its width, by a method that also finds k × c of that unit, as a count of the unit and as a number",
   "skill": "rect_side_from_perimeter_by_unit_times_digit",
   "takes": "the perimeter of a rectangle and its length"
+ },
+ "own_right_method:d74c0299aa08": {
+  "kind": "own_right_method",
+  "produces": "the total for all n, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
+  "skill": "per_each_total_by_frac_add_like",
+  "takes": "a count n and the amounts each one costs or needs (two or more)"
  },
  "own_right_method:d822597f2e15": {
   "kind": "own_right_method",
@@ -1234,6 +1270,12 @@
   "produces": "whether they have the same value, by a method that also finds their product; and their product as a fraction",
   "skill": "expr_compare_by_times_ten_whole_times_frac",
   "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
+ },
+ "own_right_method:e7dddb44f100": {
+  "kind": "own_right_method",
+  "produces": "the total for all n, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and their product as a fraction",
+  "skill": "per_each_total_by_frac_add_like_whole_times_frac",
+  "takes": "a count n and the amounts each one costs or needs (two or more)"
  },
  "own_right_method:ed6e363f7f17": {
   "kind": "own_right_method",

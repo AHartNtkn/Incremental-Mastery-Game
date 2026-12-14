@@ -39,6 +39,11 @@ def base_question(m):
     if m.startswith('frac_compare_'): return 'frac_compare'
     return SPLIT_FROM.get(m,m)
 _new,VERDICTS=methods.verdicts(meth,res,_text,_gsig,base_question)
+# a hard problem step 4 asked for is solved by its skill's method; what it uses beyond the form's other problems is a
+# variation of that skill (P "Problems that differ only in what they give"), so it is never split off as a method
+_HARD={tuple(k.split('.')) for k in json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'hard_problems.json')))['solutions']}
+for k in _HARD:
+    if k in _new: _new[k]=meth[k]
 VIA={}
 for k,m in _new.items():
     if m!=meth[k]: VIA[m]=(meth[k],sorted(x for x,vs in VERDICTS[meth[k]].items() if '.'.join(k) in vs.get('method',{}).get('solutions',[])))
