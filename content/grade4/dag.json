@@ -648,7 +648,7 @@
    "method_steps": [
     "own"
    ],
-   "problems": 9
+   "problems": 10
   },
   {
    "id": "frac_compare_same_part",
@@ -1507,7 +1507,7 @@
     "own",
     "mixed_sub"
    ],
-   "problems": 4
+   "problems": 5
   },
   {
    "id": "frac_estimate_difference",
@@ -1957,6 +1957,29 @@
    "problems": 3
   },
   {
+   "id": "mixed_sub_by_frac_decompose",
+   "prereqs": [
+    "frac_decompose",
+    "whole_as_fraction"
+   ],
+   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction",
+   "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
+   "own_steps": [],
+   "extras": [
+    "frac_add_like",
+    "frac_sub_like",
+    "mixed_notation",
+    "sum",
+    "unit_add_sub"
+   ],
+   "method_steps": [
+    "frac_decompose",
+    "frac_sub_like",
+    "frac_add_like"
+   ],
+   "problems": 8
+  },
+  {
    "id": "mixed_sub_from_one",
    "prereqs": [
     "frac_decompose",
@@ -2400,13 +2423,14 @@
    "extras": [
     "counts_units_in",
     "difference_add_up",
+    "expanded",
     "from_unit_counts",
     "unit_times_digit"
    ],
    "method_steps": [
     "own"
    ],
-   "problems": 53
+   "problems": 54
   },
   {
    "id": "divide_bracket",
@@ -3426,13 +3450,12 @@
    "produces": "the unknown addend",
    "own_steps": [],
    "extras": [
-    "mixed_add",
-    "whole_as_fraction"
+    "mixed_add"
    ],
    "method_steps": [
     "mixed_add"
    ],
-   "problems": 9
+   "problems": 10
   },
   {
    "id": "frac_run_sum",
@@ -4208,7 +4231,7 @@
    "method_steps": [
     "own"
    ],
-   "problems": 25
+   "problems": 26
   },
   {
    "id": "nl_plot_benchmarks",
@@ -4371,6 +4394,7 @@
    "id": "choose:frac_difference|x:mixed,y:frac",
    "prereqs": [
     "frac_sub_like",
+    "mixed_sub_by_frac_decompose",
     "mixed_sub_count_down",
     "mixed_sub_from_one",
     "mixed_sub_from_one_by_take_away",
@@ -4609,10 +4633,10 @@
    "own_steps": [],
    "extras": [],
    "method_steps": [
-    "own",
-    "product"
+    "product",
+    "sum"
    ],
-   "problems": 5
+   "problems": 6
   },
   {
    "id": "per_each_total",
@@ -5013,17 +5037,13 @@
    "produces": "the total",
    "own_steps": [],
    "extras": [
-    "equiv_with_denominator",
-    "frac_add_like",
-    "sum",
-    "to_decimal",
-    "to_mixed"
+    "to_decimal"
    ],
    "method_steps": [
     "own",
     "mixed_add"
    ],
-   "problems": 3
+   "problems": 5
   },
   {
    "id": "frac_estimate_sum",
@@ -5513,9 +5533,9 @@
  ],
  "notes": [
   "128 one-problem skills not taught in their own right, left out",
-  "61 methods made of other skills always in the same order, practice of them",
+  "60 methods made of other skills always in the same order, practice of them",
   "23 methods made of other skills whose next skill differs between problems, skills of their own",
-  "20 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
+  "9 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
  ],
  "subject": "grade4"
 }
