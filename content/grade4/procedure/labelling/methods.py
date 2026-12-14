@@ -28,14 +28,14 @@ REWRITE = {'from_unit_counts', 'compose_units', 'counts_units_in', 'expanded', '
            'to_mixed', 'mixed_notation', 'whole_as_fraction', 'mixed_to_fraction', 'convert_to_mixed', 'mixed_rename',
            'to_decimal', 'decimal_to_fraction', 'equiv_with_denominator', 'equiv_scale', 'equiv_reduce',
            'common_denominator_pair', 'as_whole_times_unit', 'convert', 'convert_compound', 'convert_up', 'unit_ratio',
-           'dec_units'}
+           'dec_units', 'frac_decompose'}
 OP = {}
 for s in ('sum', 'frac_add_like', 'frac_add_unlike', 'frac_add_tenths_hundredths', 'mixed_add',
           'mixed_add_make_one', 'mixed_add_improper', 'dec_sum', 'mixed_sum', 'measure_sum', 'more_by'):
     OP[s] = '+'
 for s in ('difference', 'difference_add_up', 'difference_count_up', 'frac_sub_like', 'frac_sub_unlike', 'mixed_sub',
           'mixed_sub_count_up', 'mixed_sub_count_down', 'mixed_sub_from_one', 'mixed_sub_improper', 'dec_difference',
-          'mixed_difference', 'measure_difference', 'less_by'):
+          'mixed_difference', 'measure_difference', 'less_by', 'take_away'):
     OP[s] = '−'
 for s in ('unit_times_digit', 'unit_times_unit', 'times_ten', 'product', 'product_partial', 'product_by_regrouping',
           'product_compensation', 'whole_times_frac', 'whole_times_frac_mixed', 'whole_times_mixed', 'times_as_many'):
@@ -58,9 +58,15 @@ def kind(text):
 
 
 def signs(text):
-    text = text.split(': ')[0].split(' = ')[0]  # the operation a step does is the one on what it starts from
-    k = kind(text)
-    return {(('<' if g == '>' else g), k) for g in ('×', '÷', '+', '−', '<', '>') if f' {g} ' in text}
+    # the operation a step does is the one on what it starts from: the first part, before a ': ', that writes
+    # one (a part like "5 units" before the colon only names what follows)
+    for part in text.split(': '):
+        lhs = part.split(' = ')[0]
+        k = kind(lhs)
+        out = {(('<' if g == '>' else g), k) for g in ('×', '÷', '+', '−', '<', '>') if f' {g} ' in lhs}
+        if out:
+            return out
+    return set()
 
 
 def op_of(label, text):

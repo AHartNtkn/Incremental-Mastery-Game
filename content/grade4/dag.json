@@ -202,22 +202,6 @@
    "problems": 22
   },
   {
-   "id": "frac_vs_benchmark",
-   "prereqs": [],
-   "takes": "a fraction and either 1/2 or 1",
-   "produces": "whether the fraction is less than, equal to or greater than it",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "frac_compare_benchmark",
-    "whole_times_frac"
-   ],
-   "method_steps": [
-    "frac_compare"
-   ],
-   "problems": 9
-  },
-  {
    "id": "mixed_sub_count_up",
    "prereqs": [],
    "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator",
@@ -237,6 +221,22 @@
     "mixed_add"
    ],
    "problems": 8
+  },
+  {
+   "id": "frac_vs_benchmark",
+   "prereqs": [],
+   "takes": "a fraction and either 1/2 or 1",
+   "produces": "whether the fraction is less than, equal to or greater than it",
+   "own_steps": [],
+   "extras": [
+    "equiv_reduce",
+    "frac_compare_benchmark",
+    "whole_times_frac"
+   ],
+   "method_steps": [
+    "frac_compare"
+   ],
+   "problems": 9
   },
   {
    "id": "claim_true",
@@ -861,13 +861,14 @@
     "frac_missing_addend",
     "measure_difference_by_sum",
     "mixed_difference",
+    "mixed_rename",
     "mixed_sub_count_up",
     "to_decimal"
    ],
    "method_steps": [
     "mixed_difference"
    ],
-   "problems": 20
+   "problems": 22
   },
   {
    "id": "mixed_rename",
@@ -878,26 +879,6 @@
    "extras": [],
    "method_steps": null,
    "problems": 0
-  },
-  {
-   "id": "mixed_sub_from_one_by_take_away",
-   "prereqs": [],
-   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
-   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds how much is left",
-   "own_steps": [],
-   "extras": [
-    "frac_add_like",
-    "frac_decompose",
-    "mixed_add",
-    "mixed_notation",
-    "mixed_sub_count_up"
-   ],
-   "method_steps": [
-    "frac_decompose",
-    "take_away",
-    "mixed_add"
-   ],
-   "problems": 13
   },
   {
    "id": "money_as_dollars",
@@ -923,7 +904,7 @@
    "extras": [
     "coins_value_cents",
     "convert_to_mixed",
-    "dec_sum_as_fractions",
+    "dec_sum",
     "difference_add_up",
     "equiv_scale",
     "sum",
@@ -987,10 +968,10 @@
     "to_mixed"
    ],
    "method_steps": [
-    "frac_add_tenths_hundredths",
-    "own"
+    "to_decimal",
+    "dec_compare"
    ],
-   "problems": 8
+   "problems": 9
   },
   {
    "id": "parallel_pairs",
@@ -1003,24 +984,6 @@
     "own"
    ],
    "problems": 6
-  },
-  {
-   "id": "part_plus_times",
-   "prereqs": [],
-   "takes": "an amount and a whole number; a second amount is that many times the first",
-   "produces": "the two amounts together",
-   "own_steps": [],
-   "extras": [
-    "product"
-   ],
-   "method_steps": [
-    "own",
-    "product",
-    "own",
-    "mixed_sum",
-    "own"
-   ],
-   "problems": 2
   },
   {
    "id": "pattern_contains",
@@ -1474,6 +1437,48 @@
    "problems": 2
   },
   {
+   "id": "data_range",
+   "prereqs": [
+    "mixed_sub_count_up"
+   ],
+   "takes": "a set of measurements",
+   "produces": "the largest minus the smallest",
+   "own_steps": [],
+   "extras": [
+    "equiv_reduce",
+    "equiv_with_denominator"
+   ],
+   "method_steps": [
+    "own",
+    "equiv_with_denominator",
+    "own",
+    "mixed_sub"
+   ],
+   "problems": 6
+  },
+  {
+   "id": "mixed_sub_from_one",
+   "prereqs": [
+    "mixed_sub_count_up"
+   ],
+   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
+   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
+   "own_steps": [],
+   "extras": [
+    "frac_add_like",
+    "frac_decompose",
+    "mixed_add",
+    "mixed_notation",
+    "whole_as_fraction"
+   ],
+   "method_steps": [
+    "frac_decompose",
+    "take_away",
+    "mixed_add"
+   ],
+   "problems": 15
+  },
+  {
    "id": "frac_compare_benchmark_by_frac_vs_benchmark",
    "prereqs": [
     "frac_vs_benchmark"
@@ -1490,24 +1495,6 @@
     "own"
    ],
    "problems": 28
-  },
-  {
-   "id": "data_range",
-   "prereqs": [
-    "mixed_sub_count_up"
-   ],
-   "takes": "a set of measurements",
-   "produces": "the largest minus the smallest",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "equiv_with_denominator"
-   ],
-   "method_steps": [
-    "own",
-    "mixed_sub"
-   ],
-   "problems": 5
   },
   {
    "id": "frac_estimate_difference",
@@ -1980,29 +1967,6 @@
    "problems": 8
   },
   {
-   "id": "mixed_sub_from_one",
-   "prereqs": [
-    "frac_decompose",
-    "mixed_sub_count_up",
-    "whole_as_fraction"
-   ],
-   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
-   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
-   "own_steps": [],
-   "extras": [
-    "difference_add_up",
-    "frac_add_like",
-    "mixed_notation"
-   ],
-   "method_steps": [
-    "frac_decompose",
-    "whole_as_fraction",
-    "own",
-    "mixed_sub"
-   ],
-   "problems": 2
-  },
-  {
    "id": "to_mixed",
    "prereqs": [
     "mixed_notation",
@@ -2330,9 +2294,10 @@
    ],
    "method_steps": [
     "own",
+    "sum",
     "difference"
    ],
-   "problems": 8
+   "problems": 10
   },
   {
    "id": "rectilinear_area",
@@ -3371,26 +3336,6 @@
    "problems": 2
   },
   {
-   "id": "dec_sum_as_fractions",
-   "prereqs": [
-    "decimal_to_fraction",
-    "frac_add_like"
-   ],
-   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers",
-   "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those",
-   "own_steps": [],
-   "extras": [
-    "mixed_add",
-    "to_decimal"
-   ],
-   "method_steps": [
-    "decimal_to_fraction",
-    "mixed_add",
-    "to_decimal"
-   ],
-   "problems": 17
-  },
-  {
    "id": "equation_true_fix",
    "prereqs": [
     "as_whole_times_unit",
@@ -3519,21 +3464,6 @@
     "own"
    ],
    "problems": 2
-  },
-  {
-   "id": "frac_compare_distance_to_one",
-   "prereqs": [
-    "frac_sub_like"
-   ],
-   "takes": "two fractions less than 1 whose distances from 1 are unit fractions (or have one numerator)",
-   "produces": "which is greater, by comparing how far each is from 1",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "frac_sub_like",
-    "own"
-   ],
-   "problems": 1
   },
   {
    "id": "mixed_sub",
@@ -3719,23 +3649,6 @@
     "frac_sub_like"
    ],
    "problems": 8
-  },
-  {
-   "id": "figure_angle_by_sum",
-   "prereqs": [
-    "difference_add_up",
-    "sum"
-   ],
-   "takes": "rays and lines meeting at one point, some angles there measured or marked right",
-   "produces": "the measure of a named angle at that point, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "sum",
-    "difference"
-   ],
-   "problems": 3
   },
   {
    "id": "measure_difference_by_sum",
@@ -4167,14 +4080,14 @@
    "problems": 48
   },
   {
-   "id": "frac_compare_distance_to_one_by_frac_compare",
+   "id": "frac_compare_distance_to_one",
    "prereqs": [
     "equiv_with_denominator",
     "frac_compare_same_part",
     "frac_sub_like"
    ],
    "takes": "two fractions less than 1 whose distances from 1 are unit fractions (or have one numerator)",
-   "produces": "which is greater, by comparing how far each is from 1, by a method that also finds which is greater (or that they are equal)",
+   "produces": "which is greater, by comparing how far each is from 1",
    "own_steps": [],
    "extras": [],
    "method_steps": [
@@ -4183,7 +4096,7 @@
     "frac_compare",
     "own"
    ],
-   "problems": 3
+   "problems": 4
   },
   {
    "id": "frac_greatest",
@@ -4358,19 +4271,6 @@
    "problems": 50
   },
   {
-   "id": "choose:figure_angle|figure:{lines:[s],meet:s,rays:[s]},find:s,known:{∠ADC:w,∠ADF:w,∠FDE:w}",
-   "prereqs": [
-    "figure_angle",
-    "figure_angle_by_sum"
-   ],
-   "takes": "a problem of form figure_angle|figure:{lines:[s],meet:s,rays:[s]},find:s,known:{∠ADC:w,∠ADF:w,∠FDE:w} that more than one of the methods before this skill solves",
-   "produces": "which of those methods to use on it",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
    "id": "product_as_unit_times",
    "prereqs": [
     "mixed_to_fraction",
@@ -4397,7 +4297,6 @@
     "mixed_sub_by_frac_decompose",
     "mixed_sub_count_down",
     "mixed_sub_from_one",
-    "mixed_sub_from_one_by_take_away",
     "mixed_to_fraction"
    ],
    "takes": "a problem of form frac_difference|x:mixed,y:frac that more than one of the methods before this skill solves",
@@ -4624,19 +4523,21 @@
    "problems": 6
   },
   {
-   "id": "part_plus_times_by_product",
+   "id": "part_plus_times",
    "prereqs": [
     "product"
    ],
    "takes": "an amount and a whole number; a second amount is that many times the first",
-   "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "produces": "the two amounts together",
    "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "product",
+   "extras": [
     "sum"
    ],
-   "problems": 6
+   "method_steps": [
+    "own",
+    "product"
+   ],
+   "problems": 9
   },
   {
    "id": "per_each_total",
@@ -5046,6 +4947,25 @@
    "problems": 5
   },
   {
+   "id": "dec_sum_as_fractions",
+   "prereqs": [
+    "decimal_to_fraction",
+    "mixed_add"
+   ],
+   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers",
+   "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those",
+   "own_steps": [],
+   "extras": [
+    "to_decimal"
+   ],
+   "method_steps": [
+    "decimal_to_fraction",
+    "mixed_add",
+    "to_decimal"
+   ],
+   "problems": 18
+  },
+  {
    "id": "frac_estimate_sum",
    "prereqs": [
     "benchmark_nearest",
@@ -5099,14 +5019,15 @@
    "problems": 24
   },
   {
-   "id": "mixed_sub_from_one_by_frac_decompose_take_away",
+   "id": "mixed_sub_from_one_by_frac_decompose",
    "prereqs": [
+    "difference_add_up",
     "frac_decompose",
     "mixed_add",
     "mixed_sub_count_up"
    ],
    "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
-   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction); and how much is left",
+   "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest, by a method that also finds it written as a sum of fractions with its denominator (such as a sum of unit fractions, or a whole plus a fraction)",
    "own_steps": [],
    "extras": [],
    "method_steps": [
@@ -5116,7 +5037,7 @@
     "take_away",
     "mixed_add"
    ],
-   "problems": 4
+   "problems": 6
   },
   {
    "id": "part_plus_times_by_product_whole_times_frac",
@@ -5155,8 +5076,8 @@
   {
    "id": "choose:missing_part|part:mixed,whole:w",
    "prereqs": [
-    "missing_part_by_frac_missing_addend",
-    "mixed_sub_count_up"
+    "missing_part",
+    "missing_part_by_frac_missing_addend"
    ],
    "takes": "a problem of form missing_part|part:mixed,whole:w that more than one of the methods before this skill solves",
    "produces": "which of those methods to use on it",
@@ -5176,8 +5097,7 @@
     "frac_compare_common_denominator",
     "frac_compare_common_numerator",
     "frac_compare_common_numerator_by_mixed_sub",
-    "frac_compare_distance_to_one",
-    "frac_compare_distance_to_one_by_frac_compare"
+    "frac_compare_distance_to_one"
    ],
    "takes": "a problem of form frac_compare|x:frac,y:frac that more than one of the methods before this skill solves",
    "produces": "which of those methods to use on it",
@@ -5520,7 +5440,7 @@
     "frac_sub_like",
     "mixed_sub_count_down",
     "mixed_sub_from_one",
-    "mixed_sub_from_one_by_frac_decompose_take_away",
+    "mixed_sub_from_one_by_frac_decompose",
     "mixed_to_fraction"
    ],
    "takes": "a problem of form frac_difference|x:mixed,y:mixed that more than one of the methods before this skill solves",
@@ -5533,9 +5453,9 @@
  ],
  "notes": [
   "128 one-problem skills not taught in their own right, left out",
-  "60 methods made of other skills always in the same order, practice of them",
+  "59 methods made of other skills always in the same order, practice of them",
   "23 methods made of other skills whose next skill differs between problems, skills of their own",
-  "9 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
+  "5 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
  ],
  "subject": "grade4"
 }
