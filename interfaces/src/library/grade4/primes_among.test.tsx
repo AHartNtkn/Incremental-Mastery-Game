@@ -8,7 +8,7 @@ import { primesAmong, type PrimesAmongState } from "./primes_among";
 import { verdictDrops, type PrimeTestPairsState } from "./prime_test_by_factor_pairs";
 
 const lib = (s: string) => LIBRARY.grade4[s];
-const ready = (ns: number[]) => primesAmong.start({ ns });
+const ready = (ns: number[]) => primesAmong.start({ xs: ns });
 const open = (s: PrimesAmongState, i: number) => primesAmong.moves(s).find((t) => t.open === i && t.calls[`t${i}`] && !s.calls[`t${i}`])!;
 /** The verdict drop of the test held at t<i>: its card carried to a bin, as the contained component offers it. */
 const verdict = (s: PrimesAmongState, i: number, v: "prime" | "composite"): PrimesAmongState => {
@@ -97,7 +97,7 @@ describe("primes_among reopening", () => {
   it("a put-away test comes back whole by a drop that counts for nothing", async () => {
     const { reopenDrop } = await import("./primes_among");
     const { counts } = await import("../framework");
-    let s = primesAmong.start({ ns: [7, 12] });
+    let s = primesAmong.start({ xs: [7, 12] });
     s = primesAmong.moves(s)[0]; // 7 to the bench
     s = primesAmong.moves(s).find((t) => t.open === 1)!; // 12 to the bench: 7 is put away
     const back = reopenDrop(s, 0);

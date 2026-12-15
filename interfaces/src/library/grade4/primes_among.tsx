@@ -48,11 +48,8 @@ const BINS: Record<Verdict, { x: number; y: number }> = { prime: { x: 690, y: 40
 const KIN = 0.55; // a card in a bin
 const inBin = (v: Verdict, j: number) => ({ x: BINS[v].x + 14 + (j % 3) * (CARD.w * KIN + 8), y: BINS[v].y + 52 + Math.floor(j / 3) * (CARD.h * KIN + 8) });
 
-/** The number given as a list, under whatever name the problem gives it. */
-function listOf(g: Record<string, Value>): number[] {
-  const named = g.ns ?? g.numbers ?? g.xs ?? Object.values(g).find(Array.isArray);
-  return (Array.isArray(named) ? named : Object.values(g)).map(Number);
-}
+/** The numbers, given as `xs` (skills.json). */
+const listOf = (g: Record<string, Value>): number[] => (g.xs as number[]).map(Number);
 
 function start(g: Record<string, Value>): PrimesAmongState {
   return begin("primes_among", { ns: listOf(g) });
