@@ -17,7 +17,7 @@ replaces that sentence of the resolution for this game (§2).
 
 From interfaces/README.md and P, as accepted:
 
-- **(R1)** "No interface ever takes a step of thought for the learner, even one the subject assumes they already know. It may do what the objects themselves would do, such as pieces staying where they are put or fitting together or not, and it may spare tedium that takes no thought, such as redrawing a diagram after each move. When a configuration the learner reached makes a conclusion obvious, reaching it was the learner's work. A step is the learner's when a learner who can't do it would leave a wrong result for
+- **(R1)** "An interface never does anything by itself that the learner couldn't predict without working it out; anything that would take working out, the learner does. The steps it leaves to the learner are the steps of the skill's own method, not of some other method that reaches the same result. A step is the learner's when a learner who can't do it would leave a wrong result for
   it, and not only through a slip of the hand. If the right result can be reached just by moving pieces to
   where the screen already shows they belong, the interface has performed it. Pieces may show
   what the learner's moves produced by how they sit, and that never counts as the interface performing a step."
