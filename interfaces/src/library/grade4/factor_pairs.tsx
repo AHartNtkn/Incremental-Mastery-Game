@@ -40,6 +40,7 @@ export type PairsState = ComponentState & {
   a: number; // width of the rectangle (columns)
   b: number; // height (rows); 0 until pulled
   pairs: Pair[]; // the shelf
+  tried?: Pair[]; // the rectangles carried to the "not a pair" bin, in order: shown there, never part of the result
   c?: number; // the board's cell size, once it has zoomed out (see `view`)
   g?: Ghost;
 };
@@ -52,8 +53,10 @@ const FX = 90, FY = 150; // the rectangle's top-left corner
 const BW = 540, BH = 420; // the board it is stretched on
 const SHELF = { x: 654, y: 120, cols: 2, rows: 5, w: 114, h: 56, gap: 8 };
 const SHELF_H = SHELF.rows * (SHELF.h + SHELF.gap); // the shelf's height, however many pairs it holds
-const BIN = { x: 676, y: 522, w: 150, h: 70 };
-const HW = 84, HT = 36; // a handle's length and thickness: still easy to grab when a caller draws this smaller
+const BIN = { x: 664, y: 500, w: 230, h: 110 };
+const HW = 84, HT = 36;
+const WH = 50; // the width handle's height: it stands just above the rectangle's top right corner, the height
+// handle just under its bottom left one, so the two never meet and each is always in the same place on the rectangle // a handle's length and thickness: still easy to grab when a caller draws this smaller
 
 /** Cell size: the rectangle can be pulled to n cells either way, and no cell is larger than 40. */
 export const cellSize = (n: number): number => Math.max(2, Math.min(40, Math.floor(BH / Math.max(n, 1))));
@@ -121,7 +124,7 @@ export function bodyDrops(s: PairsState): PairsState[] {
   const shelf = slotCentre(s.pairs.length, nSlots(s.pairs.length + 1)), inputs = [s.n, s.a, s.b];
   return [
     own(s, PAIR_OR_GO_ON, inputs, "pair", { pairs: [...s.pairs, [s.a, s.b] as Pair], b: 0, g: { ...shelf, a: s.a, b: s.b } }),
-    own(s, PAIR_OR_GO_ON, inputs, "go on", { b: 0, g: { ...binCentre, a: s.a, b: s.b } }),
+    own(s, PAIR_OR_GO_ON, inputs, "go on", { b: 0, tried: [...(s.tried ?? []), [s.a, s.b] as Pair], g: { ...binCentre, a: s.a, b: s.b } }),
   ];
 }
 
@@ -215,7 +218,7 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
   }
   if (s.pairs.length === 0) {
     const m = slotCentre(0, nslots);
-    els.push(<text id="shelf-hint" transform={translate(m.x - SHELF.w / 2 + 8, m.y + 5)} fontSize={13} fill={COL.muted}>drag a rectangle here</text>);
+    els.push(<text id="shelf-hint" transform={translate(m.x - SHELF.w / 2 + 8, m.y + 5)} fontSize={16} fill={COL.muted}>a pair goes here</text>);
   }
   s.pairs.forEach((p, i) => {
     const m = slotCentre(i, nslots);
@@ -225,6 +228,9 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
     <g id="bin" transform={translate(BIN.x, BIN.y)}>
       <rect width={BIN.w} height={BIN.h} rx={10} fill={COL.bin} stroke={COL.line} strokeWidth={1.5} />
       <text transform={translate(BIN.w / 2, 26)} textAnchor="middle" fontSize={19} fill={COL.muted}>not a pair</text>
+      {(s.tried ?? []).map((p, j) => (
+        <text transform={translate(12 + (j % 3) * 72, 54 + Math.floor(j / 3) * 20)} fontSize={15} fontFamily="monospace" fill={COL.ink}>{`${p[0]}×${p[1]}`}</text>
+      ))}
     </g>,
   );
 
@@ -254,14 +260,14 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
     if (wB >= 1) els.push(<text id="lbl-b" transform={translate(px - 14, py + (wB * c) / 2 + 7)} textAnchor="end" fontSize={26} fontFamily="monospace" fill={COL.edge}>{wB}</text>);
     // the right edge: pulled out to choose the width
     els.push(
-      <g id="edge-w" transform={translate(px + s.a * c + 6, py + (Math.max(wB, 1) * c) / 2 - HW / 2)} dragologyZIndex={z("edge-w")} dragologyOnDrag={spec(widthDrops(s)) as never} style={{ cursor: "ew-resize" }}>
-        <rect width={HT} height={HW} rx={5} fill={COL.grip} stroke={COL.edge} strokeWidth={1.5} />
-        <text transform={translate(HT / 2, HW / 2 + 9)} textAnchor="middle" fontSize={26} fill={COL.ink}>⇔</text>
+      <g id="edge-w" transform={translate(px + s.a * c + 6, py - WH)} dragologyZIndex={z("edge-w")} dragologyOnDrag={spec(widthDrops(s)) as never} style={{ cursor: "ew-resize" }}>
+        <rect width={HT} height={WH} rx={5} fill={COL.grip} stroke={COL.edge} strokeWidth={1.5} />
+        <text transform={translate(HT / 2, WH / 2 + 9)} textAnchor="middle" fontSize={26} fill={COL.ink}>⇔</text>
       </g>,
     );
     // the bottom edge: pulled down to choose the height
     els.push(
-      <g id="edge-h" transform={translate(Math.max(4, px + (s.a * c) / 2 - HW / 2 - (s.a * c < HW + 10 ? HW / 2 + 12 : 0)), py + wB * c + 6)} dragologyZIndex={z("edge-h")} dragologyOnDrag={spec(heightDrops(s)) as never} style={{ cursor: "ns-resize" }}>
+      <g id="edge-h" transform={translate(px, py + wB * c + 6)} dragologyZIndex={z("edge-h")} dragologyOnDrag={spec(heightDrops(s)) as never} style={{ cursor: "ns-resize" }}>
         <rect width={HW} height={HT} rx={5} fill={COL.grip} stroke={COL.edge} strokeWidth={1.5} />
         <text transform={translate(HW / 2, HT / 2 + 4)} textAnchor="middle" fontSize={26} fill={COL.ink}>⇕</text>
       </g>,
