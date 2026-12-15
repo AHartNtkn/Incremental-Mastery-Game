@@ -125,8 +125,8 @@ export type CallOpts = {
   carry?: (id: string) => (() => unknown) | undefined;
   /** Where the caller has put a piece of the contained component, in the caller's coordinates, by the piece's
    *  id inside that component: it is drawn there, still by its own component, scaled by `k` (default the
-   *  frame's). */
-  place?: (id: string) => { x: number; y: number; k?: number } | undefined;
+   *  frame's), and raised above the caller's other pieces by `z` (a dragology z-index) where it would be hidden. */
+  place?: (id: string) => { x: number; y: number; k?: number; z?: number } | undefined;
 };
 
 /** Draw the contained component held at `calls[at]` inside the caller, by its own drawing. Its drags and
@@ -167,7 +167,7 @@ export function drawCall<S extends ComponentState>(props: DraggableProps<S>, def
     const at2 = id !== undefined ? opts.place?.(id) : undefined;
     if (at2) {
       const t = [`translate(${at2.x} ${at2.y})`, `scale(${at2.k ?? f.k})`, ...here.map((k) => IDENT[k])].join(" ");
-      placed.push(cloneElement(el, { transform: t } as Record<string, unknown>));
+      placed.push(cloneElement(el, (at2.z !== undefined ? { transform: t, dragologyZIndex: at2.z } : { transform: t }) as Record<string, unknown>));
       return null;
     }
     return el;
