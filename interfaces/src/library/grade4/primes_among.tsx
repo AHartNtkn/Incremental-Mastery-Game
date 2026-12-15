@@ -9,7 +9,7 @@
 // tested: the player carries a card up to the bench slot, which calls the prime test on it (a drop that belongs
 // to no skill), and the test's own component takes the card over, under the same id, and is drawn there whole.
 // Every test's two bins are put in one place on the right, so they are the same two bins for every number, and a
-// card stays in the bin it was given. Carrying the next card to the bench puts the bench's test away, shrunk: beside
+// card stays in the bin it was given. A test's first verdict, or carrying the next card to the bench, puts the bench's test away, shrunk and marked as one to drag back: beside
 // its card in the bin once it has a verdict, else in its number's place in the row under its card; carrying that shrunk test back
 // to the bench brings it back whole, as it was left (a drop that belongs to no skill). The skill's result is the
 // numbers whose cards stand in the prime bin. While a test with a verdict is on the bench, a ring marks its card.
@@ -31,6 +31,12 @@ export type PrimesAmongState = ComponentState & {
 const at = (i: number) => `t${i}`;
 const called = (s: PrimesAmongState, i: number) => s.calls[at(i)] !== undefined;
 const verdictOf = (s: PrimesAmongState, i: number): Verdict | undefined => callResult(s, primeTestByFactorPairs, at(i)) as Verdict | undefined;
+/** The test on the bench: the open one, until its first verdict puts it away; one brought back stays until the next. */
+const onBench = (s: PrimesAmongState): number | undefined => {
+  if (s.open === undefined) return undefined;
+  const last = s.steps[s.steps.length - 1];
+  return verdictOf(s, s.open) === undefined || last?.kind === "move" ? s.open : undefined;
+};
 
 // ---- layout ---------------------------------------------------------------------------------------------
 const KB = 0.9; // the bench: the contained component's scale
@@ -64,7 +70,7 @@ const callDrop = (s: PrimesAmongState, i: number): PrimesAmongState => call(s, p
  *  belongs to no skill (interfaces/README.md, "The interfaces"), so it is a `move`. */
 export const reopenDrop = (s: PrimesAmongState, i: number): PrimesAmongState => move(s, { open: i });
 function moves(s: PrimesAmongState): PrimesAmongState[] {
-  return s.ns.flatMap((_, i) => (!called(s, i) ? [callDrop(s, i)] : s.open === i ? [] : [reopenDrop(s, i)]));
+  return s.ns.flatMap((_, i) => (!called(s, i) ? [callDrop(s, i)] : onBench(s) === i ? [] : [reopenDrop(s, i)]));
 }
 function dragged(to: PrimesAmongState): string {
   const r = to.steps[to.steps.length - 1];
@@ -81,7 +87,8 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
   els.push(
     <g id="slot" transform={translate(SLOT.x, SLOT.y)}>
       <rect width={CARD.w * KC} height={CARD.h * KC} rx={8} fill="none" stroke={COL.faint} strokeWidth={2} strokeDasharray="6 5" />
-      {s.open === undefined ? <text transform={translate(CARD.w * KC + 14, CARD.h * KC / 2 + 6)} fontSize={17} fill={COL.muted}>bring a number here to test it</text> : null}
+      {(() => { const b = onBench(s); return b !== undefined && verdictOf(s, b) ? <text transform={translate(CARD.w * KC / 2, CARD.h * KC / 2 + 12)} textAnchor="middle" fontSize={32} fontFamily="monospace" fill={COL.muted}>{s.ns[b]}</text> : null; })()}
+      {onBench(s) === undefined ? <text transform={translate(CARD.w * KC + 14, CARD.h * KC / 2 + 6)} fontSize={17} fill={COL.muted}>bring a number here to test it</text> : null}
     </g>,
   );
   // each called test: whole on the bench if it is the open one, else shrunk in its place in the row; either way
@@ -92,17 +99,17 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
     const l = lineAt(i);
     const v0 = verdictOf(s, i);
     const opts: CallOpts = {
-      frame: s.open === i ? BENCH : v0 ? { ...miniInBin(v0, order(v0, i)), k: KMB } : { x: l.x, y: l.y - 20, k: KM },
+      frame: onBench(s) === i ? BENCH : v0 ? { ...miniInBin(v0, order(v0, i)), k: KMB } : { x: l.x, y: l.y - 20, k: KM },
       place: (id) => {
         if (id === "bin-prime" || id === "bin-composite") { const v = id.slice(4) as Verdict; return { ...BINS[v], k: KBIN, z: -1 }; } // under every other piece
         const v = verdictOf(s, i);
         if (id === "card" && v) return { ...inBin(v, order(v, i)), k: KIN, z: 1 }; // above every test's bins
-        if (id === "card" && s.open !== i) return { x: l.x + 18, y: l.y + 30, k: 0.7 }; // a put-away test's number, readable
+        if (id === "card" && onBench(s) !== i) return { x: l.x + 18, y: l.y + 30, k: 0.7 }; // a put-away test's number, readable
         return undefined;
       },
     };
     // a grip under a put-away test (its card, above it, keeps its own drags): carried to the bench, it brings that test back
-    const open = s.open === i;
+    const open = onBench(s) === i;
     const g = open ? { x: SLOT.x, y: SLOT.y, w: 1, h: 1 } : v0 ? { ...miniInBin(v0, order(v0, i)), w: 90, h: 48 } : { x: l.x - 6, y: l.y - 26, w: 128, h: 96 };
     if (open && v0) {
       // the open test's card stays in its bin: a ring marks which card the bench is showing
@@ -116,6 +123,11 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
       </g>,
     );
     els.push(<g id={`test-${i}`}>{drawCall(props, primeTestByFactorPairs, at(i), opts)}</g>);
+    // the put-away test says it can be brought back
+    if (!open && draggedId !== `grip-${i}`) {
+      const t = v0 ? { x: g.x + g.w / 2, y: g.y + g.h / 2 + 6 } : { x: g.x + g.w / 2, y: g.y - 6 };
+      els.push(<g id={`open-${i}`} transform={translate(t.x, t.y)} style={{ pointerEvents: "none" }}><text textAnchor="middle" fontSize={15} fill={COL.muted} stroke="#ffffff" strokeWidth={4} paintOrder="stroke">↩ drag to bench</text></g>);
+    }
   });
   s.ns.forEach((n, i) => {
     if (called(s, i)) return;
