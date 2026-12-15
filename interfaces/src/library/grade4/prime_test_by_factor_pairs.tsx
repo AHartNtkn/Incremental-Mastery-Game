@@ -15,6 +15,9 @@
 //                 the count of pairs nor which bin is right. Right when listed is every factor pair of n once and
 //                 the result is "prime" exactly when the only pair is 1 x n. The card may be carried at any time:
 //                 the verdict is carried out as given, wherever the list stands.
+// The number is a piece this component moves (the card), so it is drawn here even when a caller's state lists "n"
+// in `shown`: the caller draws its own copy only before calling. The contained `factor_pairs` only displays it, so
+// it is called with it shown and doesn't draw it.
 // Not a step with a drag: finding the pairs (the contained component's, drawn and dragged inside it), calling it
 // (at the start), and stopping.
 import type { ReactElement } from "react";

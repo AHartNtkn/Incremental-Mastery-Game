@@ -1,5 +1,8 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { createElement } from "react";
+import { DraggableRenderer } from "dragology";
 import { describe, expect, it } from "vitest";
-import { allMoves, callResult, draggedPiece, records } from "../framework";
+import { allMoves, begin, call, callResult, drawCall, type ComponentDef, type ComponentState, draggedPiece, records } from "../framework";
 import { LIBRARY } from "../index";
 import { VERDICT, primeTestByFactorPairs, verdictDrops, type PrimeTestPairsState } from "./prime_test_by_factor_pairs";
 import { bodyDrops, heightDrops, widthDrops, type PairsState } from "./factor_pairs";
@@ -82,5 +85,35 @@ describe("prime_test_by_factor_pairs component", () => {
       if (p.at.length === 0) expect(p.id).toBe("card");
       else expect(["edge-w", "edge-h", "rect"]).toContain(p.id);
     }
+  });
+});
+
+// Started the way a caller starts it: `call(..., shown)` from a minimal caller state that shows the number itself.
+type CallerState = ComponentState & { n: number };
+const caller: ComponentDef<CallerState> = {
+  skill: "caller",
+  start: (g) => call(begin("caller", { n: g.n as number }), primeTestByFactorPairs, "ptfp", { n: g.n }, {}, ["n"]),
+  draggable: (props) => <g id="caller">{drawCall(props, primeTestByFactorPairs, "ptfp", { frame: { x: 0, y: 0, k: 0.6 } })}</g>,
+  result: (s) => callResult(s, primeTestByFactorPairs, "ptfp"),
+  moves: () => [],
+  dragged: () => "caller",
+};
+
+describe("prime_test_by_factor_pairs inside a caller", () => {
+  it("started by call(..., shown): the number draws once (the card), factor_pairs' own copy hidden", () => {
+    const s = caller.start({ n: 12 }) as CallerState;
+    expect(s.calls.ptfp.shown).toEqual(["n"]);
+    expect(s.calls.ptfp.calls.fp.shown).toEqual(["n"]);
+    expect(s.calls.ptfp.calls.fp).toEqual({ ...LIBRARY.grade4.factor_pairs.start({ n: 12 }), shown: ["n"] });
+    const html = renderToStaticMarkup(createElement(DraggableRenderer as never, { draggable: caller.draggable, initialState: caller.start({ n: 12 }), width: 900, height: 500, onDropState: () => {} } as never));
+    expect(html).toContain('id="ptfp.card"');
+    expect(html).toContain('id="ptfp.fp.edge-w"');
+    expect(html).not.toContain('id="ptfp.fp.number"');
+    expect(html.match(/>12</g)?.length).toBe(1);
+    // the caller sees the result once the card is in a bin
+    expect(caller.result(s)).toBeUndefined();
+    const done = allMoves(caller, s, lib).find((t) => (t.calls.ptfp as PrimeTestPairsState).verdict === "composite")!;
+    expect(caller.result(done as CallerState)).toBe("composite");
+    expect(records(done).map((r) => r.chain.join(">") + ":" + r.record.kind)).toEqual(["caller:call", "caller>prime_test_by_factor_pairs:call", "caller>prime_test_by_factor_pairs:own"]);
   });
 });
