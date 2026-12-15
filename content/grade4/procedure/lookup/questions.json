@@ -339,7 +339,7 @@
   "kind": "own_right",
   "produces": "how many of its multiples are at most the limit",
   "skill": "count_multiples_upto",
-  "takes": "a whole number and a limit"
+  "takes": "a whole number, 1 or more, and a whole-number limit"
  },
  "own_right:7e4bff42e96b": {
   "kind": "own_right",
@@ -747,7 +747,7 @@
   "kind": "own_right",
   "produces": "every one of them that is prime, each listed once, in any order, or that none is",
   "skill": "primes_among",
-  "takes": "several whole numbers"
+  "takes": "several different whole numbers, each greater than 1 (0 and 1 are never among them)"
  },
  "own_right:f5366a318882": {
   "kind": "own_right",
@@ -777,7 +777,7 @@
   "kind": "own_right",
   "produces": "which multiple it is: what the number must be multiplied by to give it",
   "skill": "multiple_index",
-  "takes": "a whole number and one of its multiples"
+  "takes": "a whole number, 1 or more, and one of its multiples"
  },
  "own_right_method:0405762e87e7": {
   "kind": "own_right_method",
@@ -921,7 +921,7 @@
   "kind": "own_right_method",
   "produces": "whether the first is a factor of the second, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
   "skill": "divides_test_by_factor_regroup",
-  "takes": "two whole numbers"
+  "takes": "two whole numbers, the first 1 or more"
  },
  "own_right_method:96697e58c54b": {
   "kind": "own_right_method",
@@ -933,7 +933,7 @@
   "kind": "own_right_method",
   "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
   "skill": "multiple_ones_digits_by_product",
-  "takes": "a whole number"
+  "takes": "a whole number, 1 or more"
  },
  "own_right_method:9e62db97207c": {
   "kind": "own_right_method",
@@ -1134,12 +1134,20 @@
   "takes": "an angle in degrees"
  },
  "standalone:0be3656560a9": {
+  "givens": {
+   "d": "a whole number, 1 or more",
+   "w": "a whole number (or a fraction whose numerator is a multiple of its denominator)"
+  },
   "kind": "standalone",
   "produces": "the whole number written as a fraction with denominator d (or such a fraction written as the whole number)",
   "skill": "whole_as_fraction",
   "takes": "a whole number and a denominator d (any d, including 5, 10, 12 and 100)"
  },
  "standalone:3905c039c94f": {
+  "givens": {
+   "w": "a whole number",
+   "x": "a decimal less than 1"
+  },
   "kind": "standalone",
   "produces": "their sum written as one decimal",
   "skill": "dec_notation",
@@ -1152,6 +1160,10 @@
   "takes": "a decimal"
  },
  "standalone:49766a2af863": {
+  "givens": {
+   "d": "a whole number, 1 or more",
+   "x": "a mixed number or a whole number"
+  },
   "kind": "standalone",
   "produces": "the same number with one whole fewer and d more parts of 1/d (such as a whole number as one less whole plus d/d)",
   "skill": "mixed_rename",

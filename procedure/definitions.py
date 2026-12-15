@@ -7,6 +7,10 @@ out by code that leaves out every number and every piece of wording from the col
 dag.json:
 
   takes, produces   what the skill takes in and what it produces, as job 3 wrote them in labels.json's skill list
+  givens            the name of each given its problems hand over, as the collected problems' "gives" name them
+                    (and as "sampled" digests them), with the kind of value it is: from the forms of its problems
+                    (labels.json forms), from the form a choosing skill is named by, or as job 3 wrote it in the
+                    skill list for a skill no collected problem asks for. A given only some problems have says so
   contains          the skills its solutions use, its prerequisites in dag.json
   own_steps         the skills of the steps that are its own (labels from the same list)
   extras            the skills only some of its problems use: they unlock those problems, not the skill
@@ -18,6 +22,7 @@ dag.json:
 The collected problems, their solutions and the step records stay on the skill side.
 """
 import hashlib
+import re
 import json
 import pathlib
 import sys
@@ -27,19 +32,97 @@ def digest(gives):
     return hashlib.sha256(json.dumps(gives, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
 
 
+KIND = {"w": "a whole number", "whole": "a whole number", "frac": "a fraction", "mixed": "a mixed number",
+        "dec": "a decimal", "s": "text (an amount with its unit, a time, a name or a statement, as written)",
+        "NoneType": "nothing", "bool": "true or false"}
+
+
+def split_top(t):
+    """t's parts separated by commas outside brackets"""
+    out, depth, cur = [], 0, ""
+    for ch in t:
+        if ch in "[{":
+            depth += 1
+        elif ch in "]}":
+            depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    return out + [cur] if cur else out
+
+
+def kind_words(code):
+    """A form's code for one given (w, frac, [w], {a:w,b:s}, ...) in words."""
+    if code.startswith("[") and code.endswith("]"):
+        inner = sorted({kind_words(c) for c in split_top(code[1:-1])})
+        return "an empty list" if not inner else "a list, each item " + " or ".join(inner)
+    if code.startswith("{") and code.endswith("}"):
+        parts = [x.split(":", 1) if ":" in x else [x, "s"] for x in split_top(code[1:-1])]
+        if parts and all(re.fullmatch(r"[a-z][a-z_]+", k) for k, _ in parts):
+            return "a record of " + "; ".join(f"{k}: {kind_words(v)}" for k, v in parts)
+        # keys that are themselves data (labels, units, positions): only what the values are
+        inner = sorted({kind_words(v) for _, v in parts})
+        return "a record keyed by labels or numbers, each value " + " or ".join(inner)
+    return KIND.get(code, code)
+
+
+def merged_records(codes):
+    """Several record codes with named fields, as one record whose fields some problems lack say so; else None."""
+    recs = []
+    for c in set(codes):
+        if not (c.startswith("{") and c.endswith("}")):
+            return None
+        parts = [x.split(":", 1) if ":" in x else [x, "s"] for x in split_top(c[1:-1])]
+        if not parts or not all(re.fullmatch(r"[a-z][a-z_]+", f) for f, _ in parts):
+            return None
+        recs.append(dict(parts))
+    if len(recs) < 2:
+        return None
+    fields = sorted(set().union(*recs))
+    return ["a record of " + "; ".join(
+        f"{f}: " + " or ".join(sorted({kind_words(r[f]) for r in recs if f in r}))
+        + ("" if all(f in r for r in recs) else " (only in some problems)") for f in fields)]
+
+
+def givens_of(forms):
+    """{given: kind} over the forms of a skill's problems; a given some forms lack says so."""
+    per = []
+    for f in forms:
+        if "|" not in f:
+            continue
+        per.append({k: v for k, v in (x.split(":", 1) for x in split_top(f.split("|", 1)[1]) if ":" in x)})
+    if not per:
+        return None
+    out = {}
+    for k in sorted(set().union(*per)):
+        ks = merged_records([d[k] for d in per if k in d]) or sorted({kind_words(d[k]) for d in per if k in d})
+        out[k] = " or ".join(ks) + ("" if all(k in d for d in per) else " (only in some problems)")
+    return out
+
+
 def build(subject):
     subject = pathlib.Path(subject)
     proc = subject / "procedure"
     dag = json.loads((subject / "dag.json").read_text())
     problems = json.loads((proc / "skill_problems.json").read_text())
     collected = {p["id"]: p for p in json.loads((proc / "domain/collect/collected.json").read_text())}
+    labels = json.loads((proc / "labels.json").read_text())
+    forms = labels.get("forms") or {}
     skills = {}
     for n in dag["nodes"]:
-        skills[n["id"]] = {"takes": n["takes"], "produces": n["produces"], "contains": n["prereqs"],
+        g = n["id"]
+        if g.startswith("choose:"):
+            givens = givens_of([g[len("choose:"):]])
+        else:
+            givens = (labels["skills"].get(g) or {}).get("givens") or \
+                givens_of(sorted({forms[p] for p in problems.get(g, []) if p in forms}))
+        skills[n["id"]] = {"takes": n["takes"], "givens": givens, "produces": n["produces"], "contains": n["prereqs"],
                            "own_steps": n["own_steps"], "extras": n["extras"],
                            **({"method_steps": n["method_steps"]} if n.get("method_steps") else {}),
                            "sampled": sorted({digest(collected[p].get("gives") or {}) for p in problems.get(n["id"], [])})}
-    return {"schema": "skill-definitions/4", "subject": dag["subject"],
+    return {"schema": "skill-definitions/5", "subject": dag["subject"],
             "build": "procedure/definitions.py (procedure/tasks.md, \"What crosses between them\")",
             "base": dag["base"], "skills": skills}
 

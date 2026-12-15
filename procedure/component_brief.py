@@ -65,6 +65,9 @@ def definition(sid, d, names, P):
     takes = (d["takes"] if isinstance(d["takes"], str) else ", ".join(d["takes"])) if "takes" in d else ("the givens of the skill it chooses to use" if sid.startswith("choose:") else "(none listed)")
     lines = [f"- takes: {takes}"]
     for g, k in (d.get("givens") or {}).items():
+        if isinstance(k, str):  # a subject whose definitions give each given's kind in words
+            lines.append(f"  - `{g}`: {k}")
+            continue
         lines.append(f"  - `{g}`: written as {' or '.join(k.get('written', ['?']))}"
                      + (f"; step-library sorts {', '.join(k['sorts'])}" if k.get("sorts") else ""))
     lines += [

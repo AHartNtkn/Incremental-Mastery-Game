@@ -270,7 +270,7 @@
   {
    "id": "multiples_upto",
    "prereqs": [],
-   "takes": "a whole number and a limit",
+   "takes": "a whole number, 1 or more, and a whole-number limit not less than it",
    "produces": "every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "own_steps": [],
    "extras": [],
@@ -464,7 +464,7 @@
   {
    "id": "factor_pairs",
    "prereqs": [],
-   "takes": "a whole number",
+   "takes": "a whole number, 1 or more",
    "produces": "every factor pair of the number, each listed once: a factor pair is two whole numbers whose product is the number; order within a pair doesn't count (a × b and b × a are one pair); a number times itself is one pair; the pairs may be listed in any order",
    "own_steps": [],
    "extras": [],
@@ -1216,7 +1216,7 @@
    "prereqs": [
     "multiples_upto"
    ],
-   "takes": "a whole number and a limit",
+   "takes": "a whole number, 1 or more, and a whole-number limit",
    "produces": "how many of its multiples are at most the limit",
    "own_steps": [],
    "extras": [],
@@ -1231,7 +1231,7 @@
    "prereqs": [
     "multiples_upto"
    ],
-   "takes": "two whole numbers",
+   "takes": "two whole numbers, the first 1 or more",
    "produces": "whether the first is a factor of the second, by a method that also finds every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "own_steps": [],
    "extras": [],
@@ -1246,7 +1246,7 @@
    "prereqs": [
     "multiples_upto"
    ],
-   "takes": "a whole number and a bound",
+   "takes": "a whole number, 1 or more, and a whole-number bound greater than it",
    "produces": "its largest multiple below the bound",
    "own_steps": [],
    "extras": [],
@@ -1261,7 +1261,7 @@
    "prereqs": [
     "multiples_upto"
    ],
-   "takes": "a whole number and one of its multiples",
+   "takes": "a whole number, 1 or more, and one of its multiples",
    "produces": "which multiple it is: what the number must be multiplied by to give it",
    "own_steps": [],
    "extras": [],
@@ -1276,7 +1276,7 @@
    "prereqs": [
     "multiples_upto"
    ],
-   "takes": "a whole number",
+   "takes": "a whole number, 1 or more",
    "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order",
    "own_steps": [],
    "extras": [],
@@ -1291,7 +1291,7 @@
    "prereqs": [
     "multiples_upto"
    ],
-   "takes": "a limit",
+   "takes": "a whole number limit, 2 or more",
    "produces": "every prime number from 2 up to and including the limit, each listed once, in any order",
    "own_steps": [],
    "extras": [],
@@ -1614,7 +1614,7 @@
    "prereqs": [
     "factor_pairs"
    ],
-   "takes": "a whole number",
+   "takes": "a whole number, 1 or more",
    "produces": "every whole number that divides it with no remainder, 1 and itself included, each listed once, in any order",
    "own_steps": [],
    "extras": [],
@@ -1629,7 +1629,7 @@
    "prereqs": [
     "factor_pairs"
    ],
-   "takes": "a whole number",
+   "takes": "a whole number, 1 or more",
    "produces": "every ordered pair of whole numbers with that product, each listed once: a × b and b × a are two pairs when a and b differ, and a × a is one pair; in any order",
    "own_steps": [],
    "extras": [],
@@ -1915,7 +1915,7 @@
    "prereqs": [
     "divides_test_by_multiples_upto"
    ],
-   "takes": "several whole numbers and some candidate numbers",
+   "takes": "several whole numbers, each 1 or more, and some candidate whole numbers, each 1 or more",
    "produces": "every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
    "own_steps": [],
    "extras": [],
@@ -1930,7 +1930,7 @@
    "prereqs": [
     "divides_test_by_multiples_upto"
    ],
-   "takes": "a whole number",
+   "takes": "a whole number, 1 or more",
    "produces": "every factor pair of the number, each listed once: a factor pair is two whole numbers whose product is the number; order within a pair doesn't count (a × b and b × a are one pair); a number times itself is one pair; the pairs may be listed in any order, by a method that also finds whether the first is a factor of the second",
    "own_steps": [],
    "extras": [],
@@ -2417,7 +2417,7 @@
    "prereqs": [
     "prime_test_by_factor_pairs"
    ],
-   "takes": "several whole numbers",
+   "takes": "several different whole numbers, each greater than 1 (0 and 1 are never among them)",
    "produces": "every one of them that is prime, each listed once, in any order, or that none is",
    "own_steps": [],
    "extras": [],
@@ -2736,7 +2736,7 @@
    "prereqs": [
     "divide_bracket"
    ],
-   "takes": "two whole numbers",
+   "takes": "two whole numbers, the first 1 or more",
    "produces": "whether the first is a factor of the second",
    "own_steps": [],
    "extras": [],
@@ -3012,7 +3012,7 @@
    "prereqs": [
     "factor_regroup"
    ],
-   "takes": "two whole numbers",
+   "takes": "two whole numbers, the first 1 or more",
    "produces": "whether the first is a factor of the second, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
    "own_steps": [],
    "extras": [],
@@ -5100,7 +5100,7 @@
     "collections_total",
     "difference_add_up"
    ],
-   "takes": "two whole numbers",
+   "takes": "two whole numbers, the first 1 or more",
    "produces": "whether the first is a factor of the second, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "own_steps": [],
    "extras": [],
