@@ -4,6 +4,7 @@
 import type { AnyDef } from "./framework";
 import { factors } from "./grade4/factors";
 import { primeTestByFactors } from "./grade4/prime_test_by_factors";
+import { primeTestByFactorPairs } from "./grade4/prime_test_by_factor_pairs";
 import { factorPairs } from "./grade4/factor_pairs";
 import { productAB1 } from "./grade4/multiply";
 
@@ -13,5 +14,6 @@ export const LIBRARY: Record<string, Record<string, AnyDef>> = {
     "factor_pairs": factorPairs,
     "factors": factors,
     "prime_test_by_factors": primeTestByFactors,
+    "prime_test_by_factor_pairs": primeTestByFactorPairs,
   },
 };
