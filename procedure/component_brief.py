@@ -126,9 +126,9 @@ def brief(subject, sid):
     out += ["## Base", "", "What every player can already do, never a step of yours: " + "; ".join((f"`{b['id']}` (takes {b['takes']}; gives {b['gives']})" if isinstance(b, dict) else f"`{b}`") for b in skills["base"])
             + ". Whether any other step is the player's or the base's depends on its values (P, \"Where the graph starts\"): "
             "the same rule can be base on small values and the player's on larger ones. A base step is recorded as the base's, "
-            "not as a step of this skill, but the player still does it with their own hands, exactly as on a skill's step: the "
-            "component carries out nothing that wouldn't happen by itself on paper, so it never works out a base result for the "
-            "player either. The same gesture serves every value, so nothing before the move tells base values from others. In an own step on values that are not base, a player who can't do the step would leave a wrong result, other than by a slip of the hand (interfaces/README.md, \"The interfaces\"). "
+            "not as a step of this skill, but the player still takes it, exactly as a skill's step: the component never takes a "
+            "step of thought for the player, a base one included, though it may do what the objects themselves would do and "
+            "spare tedium that takes no thought (interfaces/README.md, \"The interfaces\"). The same gesture serves every value, so nothing before the move tells base values from others. In an own step on values that are not base, a player who can't do the step would leave a wrong result, other than by a slip of the hand (interfaces/README.md, \"The interfaces\"). "
             + (f"Ask which a step is with `python3 procedure/component_brief.py {subject} base <rule> '<inputs json>' '<result json>'`, "
                "and make your component decide it the same way; its test checks that on values of both kinds."
                if (ROOT / "procedure" / "base_map.py").exists() else
