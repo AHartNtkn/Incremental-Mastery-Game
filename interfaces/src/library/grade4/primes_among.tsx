@@ -48,7 +48,7 @@ const KM = 0.11; // a put-away test with no verdict, shrunk in its place in the 
 const KMB = 0.001; // a put-away test with a verdict, shrunk to nothing under its grip in the bin
 const KC = 0.9 * KB; // a card, as the contained component draws it on the bench
 const CARD = { w: 130, h: 62 };
-const SLOT = { x: 90 * 0.9 * KB, y: 36 * 0.9 * KB }; // where the test shows its number
+const SLOT = { x: 30 * 0.9 * KB, y: 10 * 0.9 * KB }; // where the test shows its number
 const DX = 140;
 const LINE = { x: 24, y: 530 };
 const lineAt = (i: number) => ({ x: LINE.x + i * DX, y: LINE.y });

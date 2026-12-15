@@ -41,7 +41,7 @@ const K = 0.95; // the contained component's scale
 const EMBED = { x: 0, y: 0, k: K };
 const PX = 980;
 const CARD = { w: 130, h: 62 };
-const HOME = { x: EMBED.x + 0.78 * 80 * K, y: EMBED.y + 0.78 * 26 * K, k: 0.78 * K }; // where `factors` shows its number
+const HOME = { x: EMBED.x + 0.78 * 30 * K, y: EMBED.y + (4 + 10 * 0.78) * K, k: 0.78 * K }; // where `factors` shows its number
 const BINS: Record<Verdict, { x: number; y: number; w: number; h: number }> = {
   prime: { x: PX, y: 120, w: 210, h: 130 },
   composite: { x: PX, y: 280, w: 210, h: 130 },

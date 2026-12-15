@@ -42,13 +42,13 @@ const PANEL_X = 712;
 const TC = 1.25; // a chip's scale in the tray, from its size in `factor_pairs`
 const TRAY = { x: PANEL_X, y: 150, w: 270, h: 300 };
 const slot = (j: number) => ({ x: TRAY.x + 12 + (j % 6) * 42, y: TRAY.y + 40 + Math.floor(j / 6) * 40 });
-const CARD = { x: 80 * K, y: 26 * K, w: 130, h: 62 };
+const CARD = { x: 30 * K, y: EMBED.y + 10 * K, w: 130, h: 62 }; // drawn at the contained component's scale
 
 const pairsOf = (s: FactorsState): Pair[] => (callResult(s, factorPairs, FP) as Pair[] | undefined) ?? [];
 /** A chip in the list of pairs: one side of one pair, by its id in `factor_pairs`. */
 type Chip = { id: string; i: number; v: number };
 const chipsOf = (s: FactorsState): Chip[] =>
-  s.calls[FP] ? (factorPairs.resultPieces!(s.calls[FP] as never) ?? []).map((c) => ({ id: c.id, i: Number(c.id.split("-")[1]), v: c.value as number })) : [];
+  s.calls[FP] ? (factorPairs.resultPieces!(s.calls[FP] as never) ?? []).filter((c) => /^pair-\d+-\d$/.test(c.id)).map((c) => ({ id: c.id, i: Number(c.id.split("-")[1]), v: c.value as number })) : [];
 
 function start(g: Record<string, Value>): FactorsState {
   const s = begin("factors", { n: g.n as number, taken: [] as string[], listed: [] as number[] });
@@ -97,7 +97,7 @@ const draggable: Draggable<FactorsState> = (props) => {
   );
   // the number, unless a caller already shows it
   if (shows(s, "n")) els.push(
-    <g id="card" transform={translate(CARD.x, CARD.y)}>
+    <g id="card" transform={`${translate(CARD.x, CARD.y)} scale(${K})`}>
       <rect width={CARD.w} height={CARD.h} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
       <text transform={translate(CARD.w / 2, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
     </g>,

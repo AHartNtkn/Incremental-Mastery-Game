@@ -1,299 +1,200 @@
-// The component of `factor_pairs` (grade 4): every factor pair of a whole number, each listed once. Notes 163
-// (the tests) and 169 (the framework).
+// The component of `factor_pairs` (grade 4): every factor pair of a whole number n (1 to 100), each listed once.
+// Notes 163 (the tests) and 169 (the framework).
 //
-// The picture: a corner board, and a list. Every rectangle on the board starts at its top-left corner, and the
-// board is ruled in units, numbered along its top (across) and its left side (down). The player holds the pin
-// that sits in the corner, stretches a rectangle out of it like a rubber band, and lets go at the rectangle's
-// far corner: that rectangle, a across and b down, is laid on the board and listed as the pair a x b. Nothing
-// says what its area is or whether it is the number: the player reads a x b against the number themselves.
-// What the drops leave shows by how the pieces sit: the rectangles of one number's pairs all reach the same
-// curve, so one of another area sticks out of it or falls short; each laid rectangle shows, dashed, itself
-// turned on its side, so a pair laid again the other way round lands on a shape already there (a x b and b x a
-// are one pair); and a number times itself is the one rectangle that is its own turned shape.
+// The picture is the number as a heap of n unit tiles, and a frame to deal them into. The frame is r rows by c
+// columns; the tiles go into it row by row, as many as fit, and what is left stays in the heap. The frame has two
+// handles: the bottom one sets the rows r, the right one sets the columns c. A pair is found by choosing r and
+// stretching the frame to the c it takes, then keeping the frame: its card, "r x c", is carried to the list.
 //
-// The board shows as many units as fit at a size a hand can aim at; where the number is larger than that, two
-// sliders, under the board and beside it, move the view along in tens (a drop that belongs to no skill). They
-// follow only what the player pulls, so they say nothing of where a pair lies.
+// Own steps (the judge has no rule for this skill, so the rules are decided here, from the definition):
+//   fp.partner  stretch the right handle (the bottom handle's drags are `part`s of it: they choose the rows).
+//               inputs [n, r], result c, the columns the player stretched the frame to. Right when r x c = n.
+//               Base (the quotient fact_quotient: n = b x q, b 1 to 9, q 0 to 9) when r is 1 to 9, divides n and
+//               n / r is at most 9: the player chose r, and the component sets c = n / r wherever the handle is
+//               let go. Otherwise the player supplies c by how far the handle is pulled. The gesture is the
+//               same on every value.
+//   fp.list     carry the card "r x c" to the list. inputs [n, the list before, r, c], result the list with [r, c]
+//               added. Never base: whether this frame is worth keeping, and whether that pair is already in the
+//               list, is the player's to see. Right when r x c = n and neither [r, c] nor [c, r] is already in
+//               the list. Any card goes to the list as it is.
+// Not a step with a drag: stopping (every pair found is read off the list when the result is judged).
 //
-// The skill contains no other skill and its definition lists no own-step rules, so its one step is decided
-// here, from the definition ("every factor pair, each listed once") and the base list:
-//   fac.partner   drag the pin to a grid point and let go: the pair a x b is laid and listed. inputs
-//                 [n, a, the pairs listed before], result b. a is where across the pin is let go (the player's
-//                 choice of what to try), b is where down. Right when a x b = n and the pair is not listed yet,
-//                 either way round. Base where n / a is a fact quotient (a from 1 to 9, n = a x q with q from 1
-//                 to 9): the component then lays the rectangle n / a down wherever the pin is let go in that
-//                 column. While the pin is held nothing but the stretched rectangle and its two sides show, the
-//                 same on every column, so nothing before the drop tells base columns, or divisors, from others.
-//                 Elsewhere the player supplies b by how far down the pin is let go.
-// Not a step with a drag: stopping. The list is the result; a player who stops early hands in a short list,
-// and one who tries past the point where pairs repeat lays shapes already on the board.
+// While a handle is held, the rest of the screen shows the frame as it was (`blind`), so where the drop leaves
+// the tiles shows only once it is let go.
 import type { ReactElement } from "react";
 import type { Draggable } from "dragology";
-import { param, translate } from "dragology";
-import { begin, move, own, shows, type ComponentDef, type ComponentState, type Value } from "../framework";
+import { translate } from "dragology";
+import { begin, blind, own, part, shows, type ComponentDef, type ComponentState, type Value } from "../framework";
 
 export type Pair = [number, number];
+type Ghost = { x: number; y: number };
 export type PairsState = ComponentState & {
   n: number;
-  pairs: Pair[]; // the list, in the order laid, each as laid (across, down)
-  a0: number; // the view: the first unit across shown is a0 + 1
-  b0: number; // and down
-  g?: { x: number; y: number }; // the pin while it is held, in pixels from the board's corner
-  pa?: number; // the across slider while it is held (a continuous a0)
-  pb?: number; // the down slider while it is held
-  slid?: "a" | "b"; // the slider the last view drop moved
+  r: number; // rows of the frame
+  c: number; // columns of the frame
+  pairs: Pair[]; // the list, in the order kept
+  last?: string; // the piece of the last drop
+  g?: Ghost; // where the card is, in a preview of its drop
 };
 
-export const PARTNER = "fac.partner";
+export const PARTNER = "fp.partner";
+export const LIST = "fp.list";
 
 // ---- layout ---------------------------------------------------------------------------------------------
-const X0 = 90, Y0 = 150; // the board's corner
-const L = 420; // the board's side
-const MINU = 10, MAXU = 40; // a unit's size on the board: never smaller than a hand can aim at
-const STEP = 10; // the view moves in tens
-const LIST = { x: 588, y: 112, cols: 2, rows: 5, w: 146, h: 52, gap: 8 };
-const LIST_H = LIST.rows * (LIST.h + LIST.gap);
-const SW = 30, SH = 26; // a side's chip
-const SLIDE = 14; // a slider's thickness
+const FX = 76, FY = 270; // the frame's top-left corner
+const rmax = (n: number) => Math.min(n, 10); // the smaller side of a pair is at most 10
+const cmax = (n: number) => n;
+/** A tile's side: every column the frame can have, and every row, fits. */
+const unit = (n: number) => Math.max(6, Math.min(32, Math.floor(800 / cmax(n)), Math.floor(300 / rmax(n))));
+const HEAP = { x: 30, y: 86 };
+const heapCols = (n: number) => Math.ceil(Math.sqrt(2 * n));
+const CARD = { x: 30, y: 10, w: 130, h: 62 };
+const TOK = { x: 190, y: 20, w: 150, h: 46 };
+const LISTBOX = { x: 370, y: 10, w: 510, h: 236 };
+const PW = 156, PH = 44;
+const slotAt = (j: number) => ({ x: LISTBOX.x + 12 + (j % 3) * (PW + 8), y: LISTBOX.y + 34 + Math.floor(j / 3) * (PH + 8) });
 
-/** A unit's size on the board for the number n: the board holds n units either way where they fit at a size a
- *  hand can aim at, else as many as fit at that size. */
-export const unit = (n: number): number => Math.max(MINU, Math.min(MAXU, Math.floor(L / Math.max(n, 1))));
-/** How many units the board shows either way. */
-export const span = (n: number): number => Math.floor(L / unit(n));
-/** The furthest the view can move: far enough that n itself shows, in tens. */
-export const maxOffset = (n: number): number => Math.max(0, Math.ceil((n - span(n)) / STEP) * STEP);
-
-/** Whether a step on these values is the base's: the quotient of n by a is a fact (a from 1 to 9, n = a x q
- *  with q from 1 to 9: fact_quotient). `component_brief.py base` does not run (see the report), so this is
- *  the base list's own wording. */
-export function isBase(rule: string, inputs: unknown[]): boolean {
-  if (rule !== PARTNER) return false;
-  const [n, a] = inputs as number[];
-  return a >= 1 && a <= 9 && n % a === 0 && n / a >= 1 && n / a <= 9;
-}
-
-const same = (p: Pair, q: Pair) => (p[0] === q[0] && p[1] === q[1]) || (p[0] === q[1] && p[1] === q[0]);
-/** Whether a drop's record is right by the rule above (the judge has no rule for this skill's step). */
-export function partnerRight(n: number, a: number, listed: Pair[], b: number): boolean {
-  return a * b === n && !listed.some((p) => same(p, [a, b]));
+/** A tile's place: in the frame's cell if the frame holds it, else in the heap, a little off its cell by a fixed jiggle. */
+function tileAt(s: PairsState, i: number): { x: number; y: number } {
+  const u = unit(s.n);
+  if (i < Math.min(s.n, s.r * s.c)) return { x: FX + (i % s.c) * u, y: FY + Math.floor(i / s.c) * u };
+  const hc = heapCols(s.n), cell = u * 1.5;
+  const jx = ((i * 37) % 11) / 11 - 0.5, jy = ((i * 53) % 13) / 13 - 0.5;
+  return { x: HEAP.x + (i % hc) * cell + jx * u * 0.5, y: HEAP.y + Math.floor(i / hc) * cell + jy * u * 0.5 };
 }
 
 // ---- the start ------------------------------------------------------------------------------------------
 function start(g: Record<string, Value>): PairsState {
-  return begin("factor_pairs", { n: g.n as number, pairs: [] as Pair[], a0: 0, b0: 0 });
+  return begin("factor_pairs", { n: g.n as number, r: 1, c: 1, pairs: [] as Pair[] });
 }
 
-// ---- what each drop leads to ----------------------------------------------------------------------------
-const clean = <T extends PairsState>(t: T): T => ({ ...t, g: undefined, pa: undefined, pb: undefined });
-
-/** The drop of the pin at the grid point a across, b down: the rectangle laid and listed (on a base column the
- *  base's b, wherever the pin was let go in it). */
-export function pinDrop(s: PairsState, a: number, b: number): PairsState {
-  const base = isBase(PARTNER, [s.n, a]);
-  const bb = base ? s.n / a : b;
-  return own(clean(s), PARTNER, [s.n, a, s.pairs], bb, { pairs: [...s.pairs, [a, bb] as Pair], slid: undefined });
-}
-/** Every drop of the pin: each grid point the board shows (one per base column). */
-export function pinDrops(s: PairsState): PairsState[] {
-  const V = span(s.n), out: PairsState[] = [];
-  for (let a = s.a0 + 1; a <= s.a0 + V; a++) {
-    if (isBase(PARTNER, [s.n, a])) { out.push(pinDrop(s, a, s.n / a)); continue; }
-    for (let b = s.b0 + 1; b <= s.b0 + V; b++) out.push(pinDrop(s, a, b));
-  }
-  return out;
-}
-/** Where a pin let go at (x, y) pixels from the board's corner lands: a grid point the board shows, or none. */
-function pinAt(s: PairsState, x: number, y: number): PairsState {
-  const u = unit(s.n), V = span(s.n);
-  const i = Math.round(x / u), j = Math.round(y / u);
-  if (i < 1 || j < 1 || i > V || j > V) return clean(s); // let go off the board: nothing laid
-  return pinDrop(s, s.a0 + i, s.b0 + j);
+/** Whether the quotient step on these values is the base's (fact_quotient: n = b x q, b 1 to 9, q 0 to 9). */
+export function isBase(n: number, r: number): boolean {
+  return r >= 1 && r <= 9 && n % r === 0 && n / r <= 9;
 }
 
-/** The drop of a slider: the view moved to `to` (a tens offset). A drop that belongs to no skill. */
-export function slideDrop(s: PairsState, k: "a" | "b", to: number): PairsState {
-  return move(clean(s), k === "a" ? { a0: to, slid: "a" } : { b0: to, slid: "b" });
-}
-export function slideDrops(s: PairsState): PairsState[] {
-  const out: PairsState[] = [];
-  const M = maxOffset(s.n);
-  for (const k of ["a", "b"] as const) for (let o = 0; o <= M; o += STEP) if (o !== (k === "a" ? s.a0 : s.b0)) out.push(slideDrop(s, k, o));
-  return out;
-}
-const snap = (n: number, v: number) => Math.max(0, Math.min(maxOffset(n), Math.round(v / STEP) * STEP));
+// ---- what each drop leads to (every target state is built with `own` or `part`) --------------------------
+/** The drop of the bottom handle: the frame gets r rows. */
+export const rowsDrop = (s: PairsState, r: number): PairsState => part(s, PARTNER, { r, last: "hr", g: undefined });
+/** The drop of the right handle, wherever it is let go at column c: where the step is base, the quotient. */
+export const colsDrop = (s: PairsState, c: number): PairsState => {
+  const to = isBase(s.n, s.r) ? s.n / s.r : c;
+  return own(s, PARTNER, [s.n, s.r], to, { c: to, last: "hc", g: undefined });
+};
+const slotCenter = (j: number) => ({ x: slotAt(j).x + PW / 2, y: slotAt(j).y + PH / 2 });
+/** The drop of the card "r x c" on the list: [r, c] is listed, and the frame is cleared for the next one. */
+export const keepDrop = (s: PairsState): PairsState =>
+  own(s, LIST, [s.n, s.pairs, s.r, s.c], [...s.pairs, [s.r, s.c]], { pairs: [...s.pairs, [s.r, s.c]], r: 1, c: 1, last: "tok" });
+/** One pair listed straight away: the keep drop of a frame set to [a, b]. */
+export const pinDrop = (s: PairsState, a: number, b: number): PairsState => keepDrop({ ...s, r: a, c: b });
 
+const rowCands = (s: PairsState) => Array.from({ length: rmax(s.n) }, (_, i) => rowsDrop(s, i + 1));
+const colCands = (s: PairsState) => (isBase(s.n, s.r) ? [colsDrop(s, 1)] : Array.from({ length: cmax(s.n) }, (_, i) => colsDrop(s, i + 1)));
 function moves(s: PairsState): PairsState[] {
-  const seen = new Set<string>(), out: PairsState[] = [];
-  for (const t of pinDrops(s)) { const k = JSON.stringify(t.pairs); if (!seen.has(k)) { seen.add(k); out.push(t); } }
-  return [...out, ...slideDrops(s)];
+  return [...rowCands(s), ...colCands(s), keepDrop(s)];
 }
-function dragged(to: PairsState): string {
-  const r = to.steps[to.steps.length - 1];
-  if (r.kind === "own") return "pin";
-  return to.slid === "b" ? "slide-b" : "slide-a";
-}
+const dragged = (to: PairsState): string => to.last as string;
 
 // ---- drawing --------------------------------------------------------------------------------------------
-const COL = {
-  ink: "#0f172a", muted: "#64748b", line: "#94a3b8", faint: "#e2e8f0", mid: "#cbd5e1",
-  cell: "#bfdbfe", edge: "#2563eb", pin: "#1d4ed8", entry: "#fef3c7", entryLine: "#b45309", band: "#f59e0b",
-};
-
-/** The id of one side of the pair in list entry i (k 0 or 1): a piece of the result a caller can act on. */
-export const sideId = (i: number, k: number) => `pair-${i}-${k}`;
-
-/** One side of a pair, as a chip with its number; its origin is its top-left corner. */
-function Side({ v }: { v: number }) {
-  const len = String(v).length;
-  return (
-    <g>
-      <rect width={SW} height={SH} rx={6} fill="#fffbeb" stroke={COL.entryLine} strokeWidth={1.2} />
-      <text transform={translate(SW / 2, SH / 2 + (len > 3 ? 4 : 6))} textAnchor="middle" fontSize={len > 3 ? 10 : len > 2 ? 13 : 16} fontFamily="monospace" fill={COL.ink}>{v}</text>
-    </g>
-  );
-}
-
-/** How many entries the list shows: those it holds and one empty one, where the next pair lands. */
-const nSlots = (held: number) => held + 1;
-/** An entry's height: the list keeps its height, so its entries shrink once it holds more than ten. */
-const slotH = (slots: number) => Math.min(LIST.h, LIST_H / Math.ceil(slots / LIST.cols) - LIST.gap);
-const slotAt = (i: number, slots: number) => {
-  const h = slotH(slots);
-  return { x: LIST.x + (i % LIST.cols) * (LIST.w + LIST.gap), y: LIST.y + 34 + Math.floor(i / LIST.cols) * (h + LIST.gap), h };
-};
+const COL = { ink: "#0f172a", muted: "#64748b", line: "#94a3b8", faint: "#cbd5e1", tile: "#bfdbfe", tileLine: "#2563eb", handle: "#fde68a", handleLine: "#b45309", box: "#f8fafc" };
 
 const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
-  const u = unit(s.n), V = span(s.n), M = maxOffset(s.n);
-  const L = V * u; // the board's side as drawn: a whole number of units
-  // the view, as it is or as a held slider has it
-  const a0 = s.pa ?? s.a0, b0 = s.pb ?? s.b0;
   const els: ReactElement[] = [];
+  const u = unit(s.n);
+  const z = (id: string) => (draggedId === id ? "/1" : false);
 
   // the number, unless a caller already shows it
   if (shows(s, "n")) els.push(
-    <g id="number" transform={translate(X0, 36)}>
-      <rect width={130} height={62} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
-      <text transform={translate(65, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
+    <g id="card" transform={translate(CARD.x, CARD.y)}>
+      <rect width={CARD.w} height={CARD.h} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
+      <text transform={translate(CARD.w / 2, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
     </g>,
   );
 
-  // ---- the board: its rules, numbered every unit where there is room, else every five
-  const lab = u >= 24 ? 1 : u >= 14 ? 2 : 5;
-  const rules: ReactElement[] = [];
-  const first = Math.floor(Math.min(a0, b0)), last = Math.ceil(Math.max(a0, b0)) + V + 1;
-  for (let k = first; k <= last; k++) {
-    const w = k % 10 === 0 ? 1.4 : k % 5 === 0 ? 1 : 0.6;
-    const c = k % 10 === 0 ? COL.line : k % 5 === 0 ? COL.mid : COL.faint;
-    const x = (k - a0) * u, y = (k - b0) * u;
-    if (x >= 0 && x <= L) rules.push(<line x1={x} x2={x} y1={0} y2={L} stroke={c} strokeWidth={w} />);
-    if (y >= 0 && y <= L) rules.push(<line x1={0} x2={L} y1={y} y2={y} stroke={c} strokeWidth={w} />);
+  // the two rulers: one tick to a tile, along the frame's top and left side
+  const ticks: ReactElement[] = [];
+  for (let k = 0; k <= cmax(s.n); k++) {
+    const big = k % 10 === 0, mid = k % 5 === 0;
+    ticks.push(<line x1={FX + k * u} x2={FX + k * u} y1={FY - 4} y2={FY - (big ? 12 : mid ? 9 : 6)} stroke={COL.line} strokeWidth={1} />);
+    if (big && k > 0) ticks.push(<text transform={translate(FX + k * u, FY - 16)} textAnchor="middle" fontSize={11} fill={COL.muted}>{k}</text>);
   }
-  const nums: ReactElement[] = [];
-  for (let k = Math.ceil(a0) + 1; k <= a0 + V; k++) if (k % lab === 0) {
-    nums.push(<text id={`na-${k}`} transform={translate(X0 + (k - a0) * u, Y0 - 7)} textAnchor="middle" fontSize={13} fontFamily="monospace" fill={COL.muted}>{k}</text>);
+  for (let k = 0; k <= rmax(s.n); k++) {
+    const big = k % 5 === 0;
+    ticks.push(<line x1={FX - 4} x2={FX - (big ? 12 : 6)} y1={FY + k * u} y2={FY + k * u} stroke={COL.line} strokeWidth={1} />);
+    if (big && k > 0) ticks.push(<text transform={translate(FX - 16, FY + k * u + 4)} textAnchor="end" fontSize={11} fill={COL.muted}>{k}</text>);
   }
-  for (let k = Math.ceil(b0) + 1; k <= b0 + V; k++) if (k % lab === 0) {
-    nums.push(<text id={`nb-${k}`} transform={translate(X0 - 7, Y0 + (k - b0) * u + 4)} textAnchor="end" fontSize={13} fontFamily="monospace" fill={COL.muted}>{k}</text>);
-  }
+  els.push(<g id="rulers">{ticks}</g>);
 
-  // the laid rectangles, each with itself turned on its side, dashed; all from the board's corner
-  const laid: ReactElement[] = [];
-  // a rectangle from the board's corner to (a, b), cut to the part of it the view shows
-  const box = (a: number, b: number) => {
-    const w = Math.max(0, Math.min(L, (a - a0) * u)), h = Math.max(0, Math.min(L, (b - b0) * u));
-    return { x: 0, y: 0, width: w, height: h, visibility: w > 0 && h > 0 ? undefined : ("hidden" as const) };
-  };
-  s.pairs.forEach(([a, b], i) => {
-    if (a !== b) laid.push(<rect id={`turned-${i}`} {...box(b, a)} fill="none" stroke={COL.edge} strokeWidth={1.4} strokeDasharray="5 4" opacity={0.7} />);
-  });
-  s.pairs.forEach(([a, b], i) => {
-    laid.push(<rect id={`rect-${i}`} {...box(a, b)} fill={COL.cell} fillOpacity={0.3} stroke={COL.edge} strokeWidth={2.2} />);
-    const cx = (a - a0) * u, cy = (b - b0) * u;
-    laid.push(<circle id={`corner-${i}`} transform={translate(cx, cy)} r={4} fill={COL.edge} visibility={cx >= 0 && cx <= L && cy >= 0 && cy <= L ? undefined : "hidden"} />);
-  });
-  // the rectangle being stretched, while the pin is held
-  const g = s.g;
-  let band: ReactElement | null = null;
-  if (g) {
-    const gx = Math.max(0, Math.min(L, g.x)), gy = Math.max(0, Math.min(L, g.y));
-    band = <rect id="band" width={gx} height={gy} fill={COL.band} fillOpacity={0.12} stroke={COL.band} strokeWidth={2.5} />;
-  }
+  // the frame: its cells, outlined
+  const lines: string[] = [];
+  for (let i = 1; i < s.c; i++) lines.push(`M${FX + i * u} ${FY}V${FY + s.r * u}`);
+  for (let j = 1; j < s.r; j++) lines.push(`M${FX} ${FY + j * u}H${FX + s.c * u}`);
   els.push(
-    <g id="board" transform={translate(X0, Y0)}>
-      <rect id="board-bg" width={L} height={L} fill="#ffffff" stroke={COL.line} strokeWidth={1.5} />
-      <g id="board-in">
-        {rules}
-        {laid}
-        {band}
-      </g>
-      {/* an edge the view has moved past is torn: the board, and every rectangle on it, goes on past it */}
-      {a0 > 0 ? <line id="torn-a" x1={0} x2={0} y1={0} y2={L} stroke={COL.muted} strokeWidth={4} strokeDasharray="3 5" /> : null}
-      {b0 > 0 ? <line id="torn-b" x1={0} x2={L} y1={0} y2={0} stroke={COL.muted} strokeWidth={4} strokeDasharray="3 5" /> : null}
+    <g id="frame">
+      <rect transform={translate(FX, FY)} width={s.c * u} height={s.r * u} fill="#ffffff" stroke={COL.muted} strokeWidth={1.5} />
+      <path d={lines.join("")} stroke={COL.faint} strokeWidth={1} fill="none" />
     </g>,
   );
-  els.push(<g id="numbers">{nums}</g>);
 
-  // the sliders that move the view along, where the number is larger than the board
-  if (M > 0) {
-    const len = Math.max(40, (L * V) / (M + V));
-    const pos = (o: number) => ((L - len) * o) / M;
-    const slide = (k: "a" | "b") => () =>
-      d.vary({ ...s, [k === "a" ? "pa" : "pb"]: k === "a" ? s.a0 : s.b0 }, param(k === "a" ? "pa" : "pb"))
-        .onDrop((p: PairsState) => {
-          const to = snap(s.n, (k === "a" ? p.pa : p.pb) ?? 0);
-          return to === (k === "a" ? s.a0 : s.b0) ? s : slideDrop(s, k, to);
-        });
-    els.push(<rect id="track-a" transform={translate(X0, Y0 + L + 10)} width={L} height={SLIDE} rx={7} fill={COL.faint} />);
-    els.push(<rect id="track-b" transform={translate(X0 + L + 10, Y0)} width={SLIDE} height={L} rx={7} fill={COL.faint} />);
-    els.push(
-      <g id="slide-a" transform={translate(X0 + pos(a0), Y0 + L + 10)} dragologyZIndex={draggedId === "slide-a" ? "/1" : 2} dragologyOnDrag={slide("a") as never} style={{ cursor: "ew-resize" }}>
-        <rect width={len} height={SLIDE} rx={7} fill={COL.line} />
-        <text transform={translate(len / 2, SLIDE - 3)} textAnchor="middle" fontSize={12} fill="#ffffff">⇔</text>
-      </g>,
-    );
-    els.push(
-      <g id="slide-b" transform={translate(X0 + L + 10, Y0 + pos(b0))} dragologyZIndex={draggedId === "slide-b" ? "/1" : 2} dragologyOnDrag={slide("b") as never} style={{ cursor: "ns-resize" }}>
-        <rect width={SLIDE} height={len} rx={7} fill={COL.line} />
-        <text transform={translate(SLIDE / 2, len / 2 + 4)} textAnchor="middle" fontSize={12} fill="#ffffff">⇕</text>
-      </g>,
-    );
+  // the tiles: in the frame, or in the heap
+  for (let i = 0; i < s.n; i++) {
+    const p = tileAt(s, i);
+    els.push(<rect id={`t-${i}`} transform={translate(p.x, p.y)} width={u - 1.5} height={u - 1.5} rx={Math.min(3, u / 6)} fill={COL.tile} stroke={COL.tileLine} strokeWidth={1} style={{ pointerEvents: "none" }} />);
   }
 
-  // ---- the list: each pair as laid, its two sides as chips, and an empty entry where the next lands
-  els.push(<text id="list-title" transform={translate(LIST.x, LIST.y + 14)} fontSize={20} fill={COL.muted}>pairs</text>);
-  const slots = nSlots(s.pairs.length);
-  for (let i = 0; i < slots; i++) {
-    const m = slotAt(i, slots);
-    if (i === s.pairs.length) {
-      els.push(<rect id={`slot-${i}`} transform={translate(m.x, m.y)} width={LIST.w} height={m.h} rx={7} fill="none" stroke={COL.mid} strokeDasharray="4 4" />);
-      continue;
-    }
-    const [a, b] = s.pairs[i];
-    const sy = m.y + (m.h - SH) / 2;
-    els.push(
-      <g id={`pair-${i}`} transform={translate(m.x, m.y)}>
-        <rect width={LIST.w} height={m.h} rx={7} fill={COL.entry} stroke={COL.entryLine} strokeWidth={1.2} />
-        <text transform={translate(14 + SW + 12, m.h / 2 + 5)} textAnchor="middle" fontSize={16} fill={COL.ink}>×</text>
-      </g>,
-    );
-    els.push(<g id={sideId(i, 0)} transform={translate(m.x + 14, sy)}><Side v={a} /></g>);
-    els.push(<g id={sideId(i, 1)} transform={translate(m.x + 14 + SW + 24, sy)}><Side v={b} /></g>);
-  }
-
-  // ---- the pin: in the board's corner, held to stretch a rectangle out of it
-  const p = g ?? { x: 0, y: 0 };
-  const held = g ? { a: Math.round(a0 + Math.max(0, p.x) / u), b: Math.round(b0 + Math.max(0, p.y) / u) } : undefined;
+  // the handles: bottom sets rows, right sets columns; blind while held (the screen keeps the frame as it was)
+  const hw = 16;
+  const rowsSpec = () => d.closest(rowCands(s)).with(blind(s)).withFloating();
+  const colsSpec = () => d.closest(colCands(s)).with(blind(s)).withFloating();
+  const barW = 34, barH = Math.max(s.r * u, 36);
   els.push(
-    <g id="pin" transform={translate(X0 + p.x, Y0 + p.y)} dragologyZIndex={draggedId === "pin" ? "/1" : 2}
-      dragologyOnDrag={(() => d.vary({ ...s, g: { x: 0, y: 0 } }, [param("g", "x"), param("g", "y")]).onDrop((q: PairsState) => (q.g ? pinAt(s, q.g.x, q.g.y) : s))) as never}
-      style={{ cursor: "grab" }}>
-      <circle r={22} fill="#ffffff" fillOpacity={0.01} />
-      <circle r={10} fill={COL.pin} stroke="#ffffff" strokeWidth={2.5} />
-      <circle r={3} fill="#ffffff" />
-      {held && held.a >= 1 && held.b >= 1 ? (
-        <text transform={translate(16, 30)} fontSize={18} fontFamily="monospace" fill={COL.ink} stroke="#ffffff" strokeWidth={4} paintOrder="stroke">{`${held.a} × ${held.b}`}</text>
-      ) : null}
+    <g id="hr" transform={translate(FX - 68, FY + s.r * u - hw / 2)} dragologyZIndex={z("hr")} dragologyOnDrag={rowsSpec as never} style={{ cursor: "ns-resize" }}>
+      <rect width={barW} height={hw} rx={5} fill={COL.handle} stroke={COL.handleLine} strokeWidth={1.5} />
+      <text transform={translate(barW / 2, hw - 4)} textAnchor="middle" fontSize={11} fill={COL.ink}>rows</text>
+    </g>,
+  );
+  els.push(
+    <g id="hc" transform={translate(FX + s.c * u + 4, FY)} dragologyZIndex={z("hc")} dragologyOnDrag={colsSpec as never} style={{ cursor: "ew-resize" }}>
+      <rect width={hw} height={barH} rx={5} fill={COL.handle} stroke={COL.handleLine} strokeWidth={1.5} />
+      <text transform={`${translate(hw / 2 + 4, barH / 2)} rotate(-90)`} textAnchor="middle" fontSize={12} fill={COL.ink}>cols</text>
+    </g>,
+  );
+
+  // the list: each pair kept, as a card holding its two sides
+  els.push(
+    <g id="list" transform={translate(LISTBOX.x, LISTBOX.y)}>
+      <rect width={LISTBOX.w} height={LISTBOX.h} rx={10} fill={COL.box} stroke={COL.line} strokeWidth={1.5} />
+      <text transform={translate(12, 22)} fontSize={15} fill={COL.muted}>pairs</text>
+    </g>,
+  );
+  const shownPairs = s.g ? s.pairs.length - 1 : s.pairs.length;
+  s.pairs.slice(0, shownPairs).forEach((p, j) => {
+    const at = slotAt(j);
+    els.push(
+      <g id={`pair-${j}`} transform={translate(at.x, at.y)}>
+        <rect width={PW} height={PH} rx={8} fill="#ffffff" stroke={COL.ink} strokeWidth={1.5} />
+        <g id={`pair-${j}-0`} transform={translate(8, 6)}>
+          <rect width={56} height={PH - 12} rx={6} fill="#dbeafe" stroke="#2563eb" strokeWidth={1.2} />
+          <text transform={translate(28, 24)} textAnchor="middle" fontSize={20} fontFamily="monospace" fill={COL.ink}>{p[0]}</text>
+        </g>
+        <text transform={translate(PW / 2, 29)} textAnchor="middle" fontSize={18} fill={COL.muted}>×</text>
+        <g id={`pair-${j}-1`} transform={translate(PW - 64, 6)}>
+          <rect width={56} height={PH - 12} rx={6} fill="#dcfce7" stroke="#15803d" strokeWidth={1.2} />
+          <text transform={translate(28, 24)} textAnchor="middle" fontSize={20} fontFamily="monospace" fill={COL.ink}>{p[1]}</text>
+        </g>
+      </g>,
+    );
+  });
+
+  // the card of the frame, "r x c": carried to the list to keep the pair
+  const shownDims: Pair = s.g ? s.pairs[s.pairs.length - 1] : [s.r, s.c];
+  const at = s.g ? { x: s.g.x - PW / 2, y: s.g.y - PH / 2 } : TOK;
+  const tokSpec = () => d.closest([{ ...keepDrop(s), g: slotCenter(s.pairs.length) }]).whenFar(s, { gap: 260 }).withFloating().onDrop((p: PairsState) => ({ ...p, g: undefined }));
+  if (!s.g) els.push(<rect id="tok-home" transform={translate(TOK.x, TOK.y)} width={TOK.w} height={TOK.h} rx={9} fill="none" stroke={COL.faint} strokeWidth={2} strokeDasharray="6 5" />);
+  els.push(
+    <g id="tok" transform={translate(at.x, at.y)} dragologyZIndex={z("tok")} dragologyOnDrag={tokSpec as never} style={{ cursor: "grab" }}>
+      <rect width={s.g ? PW : TOK.w} height={s.g ? PH : TOK.h} rx={9} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
+      <text transform={translate((s.g ? PW : TOK.w) / 2, (s.g ? PH : TOK.h) / 2 + 8)} textAnchor="middle" fontSize={s.g ? 20 : 24} fontFamily="monospace" fill={COL.ink}>{shownDims[0]} × {shownDims[1]}</text>
     </g>,
   );
   return <g>{els}</g>;
@@ -306,6 +207,10 @@ export const factorPairs: ComponentDef<PairsState> = {
   moves,
   dragged,
   result: (s) => (s.pairs.length ? s.pairs : undefined),
-  resultPieces: (s) => s.pairs.flatMap((p, i) => [0, 1].map((k) => ({ id: sideId(i, k), value: p[k] }))),
+  resultPieces: (s) => s.pairs.flatMap((p, j) => [
+    { id: `pair-${j}`, value: p },
+    { id: `pair-${j}-0`, value: p[0] },
+    { id: `pair-${j}-1`, value: p[1] },
+  ]),
   size: { w: 900, h: 600 },
 };

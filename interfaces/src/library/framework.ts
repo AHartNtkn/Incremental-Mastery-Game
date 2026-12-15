@@ -8,7 +8,7 @@
 // subject's rules (engine/rules.ts) and the result by the skill's checker. Nothing here blocks a move.
 
 import { Children, cloneElement, createElement, isValidElement, type ReactNode } from "react";
-import { Modifier, modifier, renderStateReadOnly, type DragFrame, type Draggable, type DraggableProps, type Svgx } from "dragology";
+import { Modifier, modifier, renderStateReadOnly, type DragFrame, type DragInitContext, type DragSpecData, type Draggable, type DraggableProps, type Svgx } from "dragology";
 
 /** A value as the subject's rules take it (numbers, strings, lists, figures as plain data). */
 export type Value = unknown;
@@ -246,12 +246,17 @@ export function draggedPiece(def: AnyDef, from: ComponentState, to: ComponentSta
  *  so whether it would be right, shows only once the piece is let go (interfaces/README.md, "The
  *  interfaces": a result reached just by moving pieces to where the screen already shows they belong has
  *  been performed by the interface). Put it inside `withFloating`, so the held piece still follows the hand:
- *  `d.closest(drops).with(blind()).withFloating()`. */
+ *  `d.closest(drops).with(blind(state)).withFloating()`, with the component's own state. */
 class Blind<T extends object> extends Modifier<T> {
   readonly name = "blind";
+  /** `start` is the component's own state when the drag began: inside a caller, the drag context's start state
+   *  is the caller's, which this component's drawing can't draw. Leave it out only in a component drawn alone. */
+  constructor(ctx: DragInitContext<T>, inner: DragSpecData<T>, private readonly start?: T) {
+    super(ctx, inner);
+  }
   frame(frame: DragFrame) {
     const r = this.inner.run(frame);
-    const before = renderStateReadOnly(this.ctx, this.ctx.startState);
+    const before = renderStateReadOnly(this.ctx, this.start ?? this.ctx.startState);
     return { ...r, preview: () => before };
   }
 }
