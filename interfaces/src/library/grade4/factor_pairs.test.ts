@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { allMoves, records } from "../framework";
 import { LIBRARY } from "../index";
-import { PAIR_OR_GO_ON, PARTNER, baseRows, bodyDrops, factorPairs, heightDrops, isBase, widthDrops, type PairsState } from "./factor_pairs";
+import { PARTNER, factorPairs, isBase, maxOffset, partnerRight, pinDrop, pinDrops, slideDrop, slideDrops, span, unit, type PairsState } from "./factor_pairs";
 
 const ROOT = resolve(new URL("../../../..", import.meta.url).pathname);
 const judge = (rule: string, inputs: unknown, result: unknown): string =>
@@ -11,101 +11,74 @@ const judge = (rule: string, inputs: unknown, result: unknown): string =>
 
 type Own = Extract<PairsState["steps"][number], { kind: "own" }>;
 const last = (s: PairsState) => s.steps[s.steps.length - 1] as Own;
-const land = (s: PairsState): PairsState => ({ ...s, g: undefined });
-const wide = (s: PairsState, a: number) => land(widthDrops(s).find((c) => c.a === a)!);
-const tall = (s: PairsState, b: number) => land(heightDrops(s).find((c) => c.b === b)!);
-const carry = (s: PairsState, rule: "pair" | "go on") => land(bodyDrops(s).find((c) => last(c).result === rule)!);
 
-// The skill's own rules are not in the judge (it knows the step library's rules; this skill's definition lists
-// none), so the verdict of a record is what the rule above says, and the judge is asked where a rule of the
-// library says the same thing (the fact quotient, for a base partner).
-const partnerRight = (n: number, a: number, b: number) => a * b === n;
-
+// The judge has no rule for this skill's step (it answers "None" for fac.partner), so an own drop's verdict is
+// the rule in factor_pairs.tsx (`partnerRight`); a base drop is checked against the judge's fact quotient.
 describe("factor_pairs component", () => {
   it("is in the library and starts from the givens alone", () => {
     expect(LIBRARY.grade4["factor_pairs"]).toBe(factorPairs);
     const s = factorPairs.start({ n: 36 });
-    expect(s).toMatchObject({ n: 36, a: 1, b: 0, pairs: [], steps: [] });
+    expect(s).toMatchObject({ n: 36, pairs: [], a0: 0, b0: 0, steps: [] });
     expect(factorPairs.result(s)).toBeUndefined();
   });
 
-  it("fac.partner, off the base: the player supplies the rows; right and wrong are both carried out", () => {
-    const s0 = wide(factorPairs.start({ n: 36 }), 2);
-    expect(s0.steps).toEqual([{ kind: "part", rule: PARTNER }]);
+  it("fac.partner, off the base: the player supplies b by where the pin is let go; right and wrong are both laid", () => {
+    const s = factorPairs.start({ n: 36 });
     expect(isBase(PARTNER, [36, 2])).toBe(false);
-    expect(heightDrops(s0).length).toBeGreaterThan(18);
-    const right = tall(s0, 18), wrong = tall(s0, 17);
-    expect(last(right)).toMatchObject({ rule: PARTNER, inputs: [36, 2], result: 18 });
-    expect(partnerRight(36, 2, 18)).toBe(true);
+    const right = pinDrop(s, 2, 18), wrong = pinDrop(s, 2, 17);
+    expect(last(right)).toMatchObject({ rule: PARTNER, inputs: [36, 2, []], result: 18 });
+    expect(partnerRight(36, 2, [], 18)).toBe(true);
     expect(last(wrong)).toMatchObject({ result: 17 });
-    expect(wrong.b).toBe(17);
-    expect(partnerRight(36, 2, 17)).toBe(false);
-    // a width over 9 is never base
-    expect(isBase(PARTNER, [96, 12])).toBe(false);
+    expect(wrong.pairs).toEqual([[2, 17]]);
+    expect(partnerRight(36, 2, [], 17)).toBe(false);
+    // every row of an own column is a drop
+    expect(pinDrops(s).filter((t) => last(t).inputs[1] === 2).length).toBe(span(36));
+    // a pair already listed, laid again the other way round, is wrong
+    const again = pinDrop(right, 18, 2);
+    expect(partnerRight(36, 18, right.pairs, 2)).toBe(false);
+    expect(last(again).inputs[2]).toEqual([[2, 18]]);
+    expect(isBase(PARTNER, [96, 12])).toBe(false); // a width over 9 is never base
   });
 
-  it("fac.partner, on the base: the component gives the rows wherever the edge is let go", () => {
-    const s0 = wide(factorPairs.start({ n: 36 }), 4);
+  it("fac.partner, on the base: the component lays n / a wherever the pin is let go in the column", () => {
+    const s = factorPairs.start({ n: 36 });
     expect(isBase(PARTNER, [36, 4])).toBe(true);
-    const d = heightDrops(s0);
-    expect(d.length).toBe(1);
-    expect(last(d[0])).toMatchObject({ inputs: [36, 4], result: 9 });
-    expect(judge("div.fact", [36, 4], last(d[0]).result)).toBe("right");
-    // a width that does not divide: the most rows that fit, so the rectangle is not the number
-    const s1 = wide(factorPairs.start({ n: 36 }), 5);
-    expect(heightDrops(s1).map((c) => c.b)).toEqual([baseRows(36, 5)]);
-    expect(isBase(PARTNER, [36, 5])).toBe(true);
-    expect(isBase(PARTNER, [36, 3])).toBe(false); // 12 rows is not a fact
+    const t = pinDrop(s, 4, 3);
+    expect(last(t)).toMatchObject({ inputs: [36, 4, []], result: 9 });
+    expect(judge("div.fact", [36, 4], 9)).toBe("right");
+    expect(pinDrops(s).filter((x) => last(x).inputs[1] === 4).every((x) => last(x).result === 9)).toBe(true);
+    // a column whose quotient is not a fact is the player's: 36 / 3 is 12, and 5 does not divide 36
+    expect(isBase(PARTNER, [36, 3])).toBe(false);
+    expect(judge("div.fact", [36, 3], 12)).toBe("out");
+    expect(isBase(PARTNER, [36, 5])).toBe(false);
+    expect(pinDrop(s, 5, 7).pairs).toEqual([[5, 7]]);
   });
 
-  it("fac.pair_or_go_on: the shelf and the bin take any rectangle, as it is", () => {
-    let s = wide(factorPairs.start({ n: 36 }), 6);
-    s = tall(s, 6);
-    const pair = carry(s, "pair"), go = carry(s, "go on");
-    expect(last(pair)).toMatchObject({ rule: PAIR_OR_GO_ON, inputs: [36, 6, 6], result: "pair" });
-    expect(pair.pairs).toEqual([[6, 6]]);
-    expect(pair.b).toBe(0);
-    expect(go.pairs).toEqual([]);
-    // a rectangle that is not the number is listed as it is
-    const bad = carry(tall(wide(factorPairs.start({ n: 36 }), 5), 7), "pair");
-    expect(bad.pairs).toEqual([[5, 7]]);
-    expect(5 * 7 === 36).toBe(false);
-    // no rectangle, nothing to carry
-    expect(bodyDrops(factorPairs.start({ n: 36 }))).toEqual([]);
-  });
-
-  it("a whole session on 12 gives the shelf the pairs, and its records are all there", () => {
-    let s = factorPairs.start({ n: 12 }) as PairsState;
-    for (const [a, b] of [[1, 12], [2, 6], [3, 4]]) {
-      if (a !== s.a) s = wide(s, a);
-      s = tall(s, b); s = carry(s, "pair");
-    }
-    expect(factorPairs.result(s)).toEqual([[1, 12], [2, 6], [3, 4]]);
-    expect(records(s).filter((r) => r.record.kind === "own").length).toBe(6);
-    expect(s.steps.filter((r) => r.kind === "part").length).toBe(2); // the width starts at 1, so no pull for the first
-  });
-
-  it("moves are the union of the drops, and dragged names the piece", () => {
-    let s = wide(factorPairs.start({ n: 12 }), 3);
-    s = tall(s, 4);
-    const m = factorPairs.moves(s);
-    expect(m.length).toBe(widthDrops(s).length + heightDrops(s).length + 2);
-    expect(allMoves(factorPairs, s, () => undefined).length).toBe(m.length);
-    const ids = new Set(m.map((t) => factorPairs.dragged(t)));
-    expect([...ids].sort()).toEqual(["edge-h", "edge-w", "rect"]);
-  });
-});
-
-describe("factor_pairs shelf", () => {
-  it("never runs out: twelve rectangles all go on the shelf, each within it", () => {
+  it("a whole session on 12 lists the pairs, and its records are all there", () => {
     let s = factorPairs.start({ n: 12 });
-    for (let i = 0; i < 12; i++) {
-      s = { ...heightDrops(s)[0], g: undefined };
-      const to = bodyDrops(s).find((c) => c.pairs.length > s.pairs.length)!;
-      expect(to.g!.y).toBeLessThan(120 + 34 + 5 * 64);
-      s = { ...to, g: undefined };
-    }
-    expect(s.pairs.length).toBe(12);
-    expect(factorPairs.resultPieces!(s).length).toBe(24);
+    for (const [a, b] of [[1, 12], [2, 6], [3, 4]]) s = pinDrop(s, a, b);
+    expect(factorPairs.result(s)).toEqual([[1, 12], [2, 6], [3, 4]]);
+    expect(records(s).filter((r) => r.record.kind === "own").length).toBe(3);
+    expect(factorPairs.resultPieces!(s).map((p) => p.id)).toEqual(["pair-0-0", "pair-0-1", "pair-1-0", "pair-1-1", "pair-2-0", "pair-2-1"]);
+  });
+
+  it("moves are the drops of the pin and of the sliders, and dragged names the piece", () => {
+    const s = factorPairs.start({ n: 12 });
+    expect(maxOffset(12)).toBe(0);
+    const m = factorPairs.moves(s);
+    expect(allMoves(factorPairs, s, () => undefined).length).toBe(m.length);
+    expect(new Set(m.map((t) => factorPairs.dragged(t)))).toEqual(new Set(["pin"]));
+    const big = factorPairs.start({ n: 91 });
+    expect(unit(91)).toBe(10);
+    expect(maxOffset(91)).toBe(50); // 91 shows once the view has moved on by 50
+    const mb = factorPairs.moves(big);
+    expect(new Set(mb.map((t) => factorPairs.dragged(t)))).toEqual(new Set(["pin", "slide-a", "slide-b"]));
+    // a slider drop belongs to no skill and moves only the view
+    const v = slideDrop(big, "b", 50);
+    expect(v.steps).toEqual([{ kind: "move" }]);
+    expect(v.pairs).toEqual([]);
+    expect(slideDrops(big).length).toBe(10);
+    // with the view moved on, the pin reaches 91
+    expect(pinDrops(v).some((t) => t.pairs[0][0] === 1 && t.pairs[0][1] === 91)).toBe(true);
   });
 });

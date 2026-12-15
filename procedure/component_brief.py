@@ -123,15 +123,18 @@ def brief(subject, sid):
                 "may `place` any of your pieces elsewhere, draw each result piece and each place it lands in as its own "
                 "piece with an id.", ""]
         out += [f"- `{u}`: takes {defs[u]['takes']}; produces {defs[u]['produces']}" for u in users] + [""]
-    out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"])
+    out += ["## Base", "", "What every player can already do, never a step of yours: " + "; ".join((f"`{b['id']}` (takes {b['takes']}; gives {b['gives']})" if isinstance(b, dict) else f"`{b}`") for b in skills["base"])
             + ". Whether any other step is the player's or the base's depends on its values (P, \"Where the graph starts\"): "
             "the same rule can be base on small values and the player's on larger ones. In a base step the player chooses the "
             "pieces it works on, and the component works out its result by the base rule, so no place, line or set of options "
             "stands for that result. Where whether a step is base depends on the result the player is working out, the step "
             "offers the same gesture on every value, and on a base value the component carries out the base result wherever the "
             "gesture ends, so nothing before the move tells base values from others (P step 5, rule 2). In an own step on values that are not base, a player who can't do the step would leave a wrong result, other than by a slip of the hand (interfaces/README.md, \"The interfaces\"). "
-            f"Ask which a step is with `python3 procedure/component_brief.py {subject} base <rule> '<inputs json>' '<result json>'`, "
-            "and make your component decide it the same way; its test checks that on values of both kinds.", "",
+            + (f"Ask which a step is with `python3 procedure/component_brief.py {subject} base <rule> '<inputs json>' '<result json>'`, "
+               "and make your component decide it the same way; its test checks that on values of both kinds."
+               if (ROOT / "procedure" / "base_map.py").exists() else
+               "No tool answers which a step is yet: decide it from the base list's own words, say in your report how you read "
+               "them, and have the component's test check that on values of both kinds."), "",
             "## What you hand back", "",
             f"- `interfaces/src/library/{subject}/{module_name(sid)}.tsx`: a `ComponentDef` (framework.ts) with `skill: {json.dumps(sid)}`.",
             f"- Its entry in `interfaces/src/library/index.ts` under `{subject}`.",
@@ -140,8 +143,9 @@ def brief(subject, sid):
             "- A test beside it that starts it on givens of your own, makes a right and a wrong move of each own step, "
             "and checks each move's record with the judge.",
             f"- Check moves with `python3 procedure/component_brief.py {subject} judge <rule> '<inputs json>' '<result json>'`.",
-            f"- See the taught method worked on givens of your own: from `content/{subject}/procedure`, run "
-            f"`python3 tools/problems.py solve '<skill id>' '<givens json>'` (run it; don't open the folder's files).",
+            *([f"- See the taught method worked on givens of your own: from `content/{subject}/procedure`, run "
+               f"`python3 tools/problems.py solve '<skill id>' '<givens json>'` (run it; don't open the folder's files)."]
+              if (ROOT / "content" / subject / "procedure" / "tools" / "problems.py").exists() else []),
             f"- Look at it, and drag it: from `interfaces/`, `node --import tsx scripts/look.ts {subject} '<skill id>' '<givens json>' <out dir> '[[x1,y1,x2,y2], ...]'` "
             "writes a screenshot before and after each drag and prints each drop's records. Look at every screenshot.",
             "- In your report, for each own step: the drag or drags that do it, what the player supplies in them, and why that is not "

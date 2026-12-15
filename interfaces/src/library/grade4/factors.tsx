@@ -3,15 +3,15 @@
 //
 // The method: find the number's factor pairs (the contained skill `factor_pairs`, called, never copied), then
 // list the numbers of those pairs, each once. The picture: `factor_pairs`' own component on the left (its
-// rectangle, shelf and bin, drawn by it), started on the number from the outset, since the method always
-// begins there; the number shows once, here, above it. Each pair on its shelf shows its two sides as chips. On
-// the right, a tray, "factors". The player carries chips from the shelf, one at a time, into the tray: the same
+// board and list of pairs, drawn by it), started on the number from the outset, since the method always
+// begins there; the number shows once, here, above it. Each pair in its list shows its two sides as chips. On
+// the right, a tray, "factors". The player carries chips from that list, one at a time, into the tray: the same
 // chips, which then sit in the tray, not copies of them (interfaces/README.md, "Built to be contained"). The tray
 // is the result, in the order the chips came.
 //
 // The skill's definition lists no own-step rules, so the step is decided here, from the definition and the
 // method ("list the numbers of the pairs, each once"):
-//   fac.list   carry one side of one pair on the shelf to the tray. inputs [n, [a, b], v, listed], result the
+//   fac.list   carry one side of one pair in the list of pairs to the tray. inputs [n, [a, b], v, listed], result the
 //              list with v added. Never base: the method's decision of what to list, and what not to list twice
 //              (a number times itself shows two chips; a number in two pairs shows it twice), is the player's,
 //              and the screen shows neither which chips repeat a listed number nor how many there should be.
@@ -45,7 +45,7 @@ const slot = (j: number) => ({ x: TRAY.x + 12 + (j % 6) * 42, y: TRAY.y + 40 + M
 const CARD = { x: 80 * K, y: 26 * K, w: 130, h: 62 };
 
 const pairsOf = (s: FactorsState): Pair[] => (callResult(s, factorPairs, FP) as Pair[] | undefined) ?? [];
-/** A chip on the shelf: one side of one pair, by its id in `factor_pairs`. */
+/** A chip in the list of pairs: one side of one pair, by its id in `factor_pairs`. */
 type Chip = { id: string; i: number; v: number };
 const chipsOf = (s: FactorsState): Chip[] =>
   s.calls[FP] ? (factorPairs.resultPieces!(s.calls[FP] as never) ?? []).map((c) => ({ id: c.id, i: Number(c.id.split("-")[1]), v: c.value as number })) : [];

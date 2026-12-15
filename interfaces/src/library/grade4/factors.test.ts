@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { allMoves, callResult, draggedPiece, records } from "../framework";
 import { LIBRARY } from "../index";
 import { LIST, factors, takeDrops, type FactorsState } from "./factors";
-import { factorPairs, bodyDrops, heightDrops, widthDrops, type PairsState } from "./factor_pairs";
+import { factorPairs, pinDrop, type PairsState } from "./factor_pairs";
 
 const lib = (s: string) => LIBRARY.grade4[s];
 type Own = Extract<FactorsState["steps"][number], { kind: "own" }>;
@@ -12,14 +12,8 @@ const lastOwn = (s: FactorsState) => s.steps[s.steps.length - 1] as Own;
 const listRight = ([n, p, v, listed]: [number, [number, number], number, number[]]) => p[0] * p[1] === n && p.includes(v) && !listed.includes(v);
 
 const inner = (s: FactorsState, f: (p: PairsState) => PairsState): FactorsState => ({ ...s, calls: { ...s.calls, fp: f(s.calls.fp as PairsState) } });
-const land = (p: PairsState): PairsState => ({ ...p, g: undefined });
-/** Make the pair a x b on the shelf, by the contained component's own drops. */
-const shelve = (s: FactorsState, a: number, b: number): FactorsState => {
-  let r = s;
-  if ((r.calls.fp as PairsState).a !== a) r = inner(r, (p) => land(widthDrops(p).find((c) => c.a === a)!));
-  r = inner(r, (p) => land(heightDrops(p).find((c) => c.b === b)!));
-  return inner(r, (p) => land(bodyDrops(p).find((c) => (c.pairs.length > p.pairs.length))!));
-};
+/** List the pair a x b, by the contained component's own drop. */
+const shelve = (s: FactorsState, a: number, b: number): FactorsState => inner(s, (p) => pinDrop(p, a, b));
 const take = (s: FactorsState, id: string) => takeDrops(s).find((c) => c.tile === id)!;
 
 describe("factors component", () => {
@@ -76,7 +70,7 @@ describe("factors component", () => {
     for (const to of m) {
       const p = draggedPiece(factors, s, to, lib)!;
       if (p.at.length === 0) expect(["fp.pair-0-0", "fp.pair-0-1"]).toContain(p.id);
-      else expect(["edge-w", "edge-h", "rect"]).toContain(p.id);
+      else expect(["pin", "slide-a", "slide-b"]).toContain(p.id);
     }
   });
 });

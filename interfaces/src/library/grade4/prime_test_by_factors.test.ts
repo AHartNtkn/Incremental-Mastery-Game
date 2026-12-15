@@ -3,7 +3,7 @@ import { allMoves, callResult, draggedPiece, records } from "../framework";
 import { LIBRARY } from "../index";
 import { VERDICT, primeTestByFactors, verdictDrops, type PrimeTestState } from "./prime_test_by_factors";
 import { factors, takeDrops, type FactorsState } from "./factors";
-import { bodyDrops, heightDrops, widthDrops, type PairsState } from "./factor_pairs";
+import { pinDrop, type PairsState } from "./factor_pairs";
 
 const lib = (s: string) => LIBRARY.grade4[s];
 type Own = Extract<PrimeTestState["steps"][number], { kind: "own" }>;
@@ -20,14 +20,8 @@ const verdictRight = ([n, listed]: [number, number[]], result: string) => {
 const inFac = (s: PrimeTestState, f: (p: FactorsState) => FactorsState): PrimeTestState => ({ ...s, calls: { ...s.calls, fac: f(s.calls.fac as FactorsState) } });
 const inFp = (s: PrimeTestState, f: (p: PairsState) => PairsState): PrimeTestState =>
   inFac(s, (fs) => ({ ...fs, calls: { ...fs.calls, fp: f(fs.calls.fp as PairsState) } }));
-const land = (p: PairsState): PairsState => ({ ...p, g: undefined });
-/** The factors component's own drops, made inside this one: shelve a x b, carry chips. */
-const shelve = (s: PrimeTestState, a: number, b: number): PrimeTestState => {
-  let r = s;
-  if ((r.calls.fac.calls.fp as PairsState).a !== a) r = inFp(r, (p) => land(widthDrops(p).find((c) => c.a === a)!));
-  r = inFp(r, (p) => land(heightDrops(p).find((c) => c.b === b)!));
-  return inFp(r, (p) => land(bodyDrops(p).find((c) => c.pairs.length > p.pairs.length)!));
-};
+/** The factors component's own drops, made inside this one: list a x b, carry chips. */
+const shelve = (s: PrimeTestState, a: number, b: number): PrimeTestState => inFp(s, (p) => pinDrop(p, a, b));
 const take = (s: PrimeTestState, id: string) => inFac(s, (f) => takeDrops(f).find((c) => c.tile === id)!);
 const ready = (n: number): PrimeTestState => primeTestByFactors.start({ n });
 
@@ -90,7 +84,7 @@ describe("prime_test_by_factors component", () => {
       const p = draggedPiece(primeTestByFactors, mid, to, lib)!;
       if (p.at.length === 0) expect(p.id).toBe("card");
       else if (p.at.length === 1) expect(["fp.pair-0-0", "fp.pair-0-1"]).toContain(p.id);
-      else expect(["edge-w", "edge-h", "rect"]).toContain(p.id);
+      else expect(["pin", "slide-a", "slide-b"]).toContain(p.id);
     }
   });
 });

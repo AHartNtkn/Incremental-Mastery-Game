@@ -9,16 +9,16 @@
 // composite when there is another. That is the one own step of this skill.
 //
 // The picture: the number is a card that stands where the contained component would have shown it. The
-// contained component's rectangle and shelf fill the left; two bins, "prime" and "composite", stand on the right.
+// contained component's board and list of pairs fill the left; two bins, "prime" and "composite", stand on the right.
 // The player carries the card to a bin; the card stays where it is let go and can be carried again. While it is
 // held the rest of the screen keeps showing what it was, so nothing says what the drop leaves. Nothing is blocked
 // (the card can go to a bin before the list is made, or on a list that is short) and nothing is coloured: the
-// bins look the same whatever the shelf holds.
+// bins look the same whatever the list holds.
 //
 // Own step (the judge has no rule for this skill, so the rule is decided here, from the definition):
-//   ptfp.verdict   carry the card to a bin. inputs [n, the pairs on the contained shelf, as they are], result
+//   ptfp.verdict   carry the card to a bin. inputs [n, the pairs in the contained list, as they are], result
 //                  "prime" or "composite" by the bin. Never base: it is read off the list by the player, with
-//                  nothing on the screen telling which bin the list says. Right when the shelf holds every
+//                  nothing on the screen telling which bin the list says. Right when the list holds every
 //                  pair and the bin is "prime" exactly when that is the one pair 1 x n.
 // The result is the verdict; the pieces that make it up are the card (`card`, which sits in the bin it was
 // carried to) and the two bins (`bin-prime`, `bin-composite`), each drawn as a piece with an id, so a caller can
@@ -76,7 +76,7 @@ const draggable: Draggable<PrimeTestPairsState> = (props) => {
   // the contained skill's component, whole, where the number's card has been put in its place
   els.push(<g id="pairs">{drawCall(props, factorPairs, FP, { frame: { x: 0, y: 0, k: K_FP } })}</g>);
 
-  // the two bins: the same, whatever the shelf holds
+  // the two bins: the same, whatever the list holds
   (["prime", "composite"] as Verdict[]).forEach((v) => {
     els.push(
       <g id={`bin-${v}`} transform={translate(BIN.x, BIN.y[v])}>

@@ -4,10 +4,12 @@ import { DraggableRenderer } from "dragology";
 import { describe, expect, it } from "vitest";
 import { allMoves, callResult, draggedPiece, records } from "../framework";
 import { LIBRARY } from "../index";
-import { factorPairs, bodyDrops, heightDrops, widthDrops, type PairsState } from "./factor_pairs";
+import { factorPairs, pinDrop, type PairsState } from "./factor_pairs";
 import { VERDICT, primeTestByFactorPairs as def, verdictDrops, type PrimeTestPairsState } from "./prime_test_by_factor_pairs";
 
 const lib = (s: string) => LIBRARY.grade4[s];
+/** The drawing without factor_pairs' board numbering (its units, not a given). */
+const unruled = (h: string) => h.replace(/<text id="[^"]*\bn[ab]-\d+"[^>]*>\d+<\/text>/g, "");
 // The judge has no rule for this skill's own step (it prints None), so a verdict is right by the rule in the
 // component's header: the shelf holds every pair, and "prime" exactly when that is the one pair 1 x n.
 const allPairs = (n: number) => { const o: number[][] = []; for (let a = 1; a * a <= n; a++) if (n % a === 0) o.push([a, n / a]); return o; };
@@ -15,11 +17,7 @@ const rightVerdict = (n: number, shelf: number[][]) => (shelf.length === allPair
 
 const inFp = (s: PrimeTestPairsState, f: (c: PairsState) => PairsState): PrimeTestPairsState => ({ ...s, calls: { ...s.calls, fp: f(s.calls.fp as PairsState) } });
 /** One pair listed in the contained component, by its own drops. */
-const list = (s: PrimeTestPairsState, a: number, b: number) => inFp(s, (c) => {
-  if (c.a !== a) c = { ...widthDrops(c).find((t) => t.a === a)!, g: undefined };
-  c = { ...heightDrops(c).find((t) => t.b === b)!, g: undefined };
-  return { ...bodyDrops(c).find((t) => t.pairs.length > c.pairs.length)!, g: undefined };
-});
+const list = (s: PrimeTestPairsState, a: number, b: number) => inFp(s, (c) => pinDrop(c, a, b));
 const carry = (s: PrimeTestPairsState, v: string) => verdictDrops(s).find((t) => t.verdict === v)!;
 type Own = Extract<PrimeTestPairsState["steps"][number], { kind: "own" }>;
 const lastOwn = (s: PrimeTestPairsState) => s.steps[s.steps.length - 1] as Own;
@@ -84,12 +82,12 @@ describe("prime_test_by_factor_pairs component", () => {
   });
 
   it("draws the number once, as the card, and the contained component whole", () => {
-    const html = (st: PrimeTestPairsState) => renderToStaticMarkup(createElement(DraggableRenderer as never, { draggable: def.draggable, initialState: st, width: 1070, height: 570, onDropState: () => {} } as never));
+    const html = (st: PrimeTestPairsState) => unruled(renderToStaticMarkup(createElement(DraggableRenderer as never, { draggable: def.draggable, initialState: st, width: 1070, height: 570, onDropState: () => {} } as never)));
     for (const st of [def.start({ n: 12 }), carry(def.start({ n: 12 }), "prime")]) {
       const h = html(st);
       expect(h.match(/>12</g)?.length).toBe(1);
       expect(h).toContain('id="card"');
-      expect(h).toContain('id="fp.edge-w"');
+      expect(h).toContain('id="fp.pin"');
       expect(h).toContain('id="bin-prime"');
       expect(h).toContain('id="bin-composite"');
     }
