@@ -17,8 +17,9 @@ replaces that sentence of the resolution for this game (§2).
 
 From interfaces/README.md and P, as accepted:
 
-- **(R1)** "No interface ever performs a step that is a skill, so every step a learner must master is one
-  the learner performs. A step is the learner's when a learner who can't do it would leave a wrong result for
+- **(R1)** "No interface ever does automatically what wouldn't happen by itself on paper: every step a
+  learner would do by hand on paper, even one the subject assumes they already know, the learner does in the
+  game too. A step is the learner's when a learner who can't do it would leave a wrong result for
   it, and not only through a slip of the hand. If the right result can be reached just by moving pieces to
   where the screen already shows they belong, the interface has performed it. Pieces may show
   what the learner's moves produced by how they sit, and that never counts as the interface performing a step."
