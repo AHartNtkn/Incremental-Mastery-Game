@@ -86,7 +86,7 @@ describe("primes_among component", () => {
     const h1 = html(s1);
     expect(h1.match(/>7</g)?.length).toBe(1);
     expect(h1).toContain('id="t1.card"');
-    expect(h1).toContain('id="t1.fp.tok"');
+    expect(h1).toContain('id="t1.fp.ha"');
     // a put-away test: its card is placed on the tally, the number still drawn once
     const s2 = open(verdict(s1, 1, "prime"), 2);
     const h2 = html(s2);

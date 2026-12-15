@@ -84,7 +84,7 @@ describe("prime_test_by_factors component", () => {
       const p = draggedPiece(primeTestByFactors, mid, to, lib)!;
       if (p.at.length === 0) expect(p.id).toBe("card");
       else if (p.at.length === 1) expect(["fp.pair-0-0", "fp.pair-0-1"]).toContain(p.id);
-      else expect(["hr", "hc", "tok"]).toContain(p.id);
+      else expect(["ha", "hb", "pair-0"]).toContain(p.id);
     }
   });
 });
