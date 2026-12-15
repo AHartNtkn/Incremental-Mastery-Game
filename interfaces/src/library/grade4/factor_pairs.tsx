@@ -236,14 +236,14 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
     els.push(
       <g id="edge-w" transform={translate(px + s.a * c + 6, py + (Math.max(wB, 1) * c) / 2 - HW / 2)} dragologyZIndex={z("edge-w")} dragologyOnDrag={spec(widthDrops(s)) as never} style={{ cursor: "ew-resize" }}>
         <rect width={HT} height={HW} rx={5} fill={COL.grip} stroke={COL.edge} strokeWidth={1.5} />
-        <text transform={translate(HT / 2, HW / 2 + 9)} textAnchor="middle" fontSize={28} fill={COL.ink}>›</text>
+        <text transform={translate(HT / 2, HW / 2 + 9)} textAnchor="middle" fontSize={26} fill={COL.ink}>⇔</text>
       </g>,
     );
     // the bottom edge: pulled down to choose the height
     els.push(
       <g id="edge-h" transform={translate(px + (s.a * c) / 2 - HW / 2 - (s.a * c < HW + 10 ? HW / 2 + 12 : 0), py + wB * c + 6)} dragologyZIndex={z("edge-h")} dragologyOnDrag={spec(heightDrops(s)) as never} style={{ cursor: "ns-resize" }}>
         <rect width={HW} height={HT} rx={5} fill={COL.grip} stroke={COL.edge} strokeWidth={1.5} />
-        <text transform={translate(HW / 2, HT / 2 + 4)} textAnchor="middle" fontSize={28} fill={COL.ink}>⌄</text>
+        <text transform={translate(HW / 2, HT / 2 + 4)} textAnchor="middle" fontSize={26} fill={COL.ink}>⇕</text>
       </g>,
     );
   }

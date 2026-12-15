@@ -20,7 +20,7 @@ import type { ReactElement } from "react";
 import type { Draggable } from "dragology";
 import { translate } from "dragology";
 import { begin, call, callResult, drawCall, move, type CallOpts, type ComponentDef, type ComponentState, type Value } from "../framework";
-import { primeTestByFactorPairs, verdictDrops, type PrimeTestPairsState, type Verdict } from "./prime_test_by_factor_pairs";
+import { primeTestByFactorPairs, type Verdict } from "./prime_test_by_factor_pairs";
 
 export type PrimesAmongState = ComponentState & {
   ns: number[];
@@ -78,6 +78,7 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
   els.push(
     <g id="slot" transform={translate(SLOT.x, SLOT.y)}>
       <rect width={CARD.w * KC} height={CARD.h * KC} rx={8} fill="none" stroke={COL.faint} strokeWidth={2} strokeDasharray="6 5" />
+      {s.open === undefined ? <text transform={translate(CARD.w * KC + 14, CARD.h * KC / 2 + 6)} fontSize={17} fill={COL.muted}>bring a number here to test it</text> : null}
     </g>,
   );
   // each called test: whole on the bench if it is the open one, else shrunk in its place in the row; either way
@@ -96,15 +97,15 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
         return undefined;
       },
     };
-    els.push(<g id={`test-${i}`}>{drawCall(props, primeTestByFactorPairs, at(i), opts)}</g>);
-    // a grip over a put-away test: carried to the bench, it brings that test back
+    // a grip under a put-away test (its card, above it, keeps its own drags): carried to the bench, it brings that test back
     const open = s.open === i;
     els.push(
-      <g id={`grip-${i}`} transform={translate(open ? 260 : l.x - 6, open ? 260 : l.y - 26)} dragologyZIndex={draggedId === `grip-${i}` ? "/1" : false}
-        {...(open ? { style: { pointerEvents: "none" } } : { dragologyOnDrag: (() => d.closest([reopenDrop(s, i)]).withFloating().whenFar(s, { gap: 260 })) as never, style: { cursor: "grab" } })}>
+      <g id={`grip-${i}`} transform={translate(open ? SLOT.x : l.x - 6, open ? SLOT.y : l.y - 26)} dragologyZIndex={draggedId === `grip-${i}` ? "/1" : false}
+        {...(open ? { style: { pointerEvents: "none" } } : { dragologyOnDrag: (() => d.closest([reopenDrop(s, i)]).withFloating().whenFar(s, { gap: 420 })) as never, style: { cursor: "grab" } })}>
         <rect width={open ? 1 : 128} height={open ? 1 : 96} rx={8} fill="#ffffff" fillOpacity={open ? 0 : 0.01} stroke={open ? "none" : COL.muted} strokeWidth={1.2} />
       </g>,
     );
+    els.push(<g id={`test-${i}`}>{drawCall(props, primeTestByFactorPairs, at(i), opts)}</g>);
   });
   s.ns.forEach((n, i) => {
     if (called(s, i)) return;
