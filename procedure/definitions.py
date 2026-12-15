@@ -7,6 +7,9 @@ out by code that leaves out every number and every piece of wording from the col
 dag.json:
 
   takes, produces   what the skill takes in and what it produces, as job 3 wrote them in labels.json's skill list
+  takes             ends with how large its values get: the power of ten that covers every number in its problems'
+                    givens and in what its steps work on in any solution (P step 3, "Naming the skill each step
+                    uses", rule 1), and each given says the same of itself
   givens            the name of each given its problems hand over, as the collected problems' "gives" name them
                     (and as "sampled" digests them), with the kind of value it is: from the forms of its problems
                     (labels.json forms), from the form a choosing skill is named by, or as job 3 wrote it in the
@@ -102,6 +105,37 @@ def givens_of(forms):
     return out
 
 
+NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def numbers(v):
+    """Every number written in a value: whole numbers, and the numbers in text (numerators, denominators, whole
+    parts, decimals, the amounts in measures)."""
+    if isinstance(v, bool) or v is None:
+        return []
+    if isinstance(v, (int, float)):
+        return [abs(v)]
+    if isinstance(v, str):
+        return [float(x.replace(",", "")) for x in NUM.findall(v)]
+    if isinstance(v, list):
+        return [x for i in v for x in numbers(i)]
+    if isinstance(v, dict):
+        return [x for i in v.values() for x in numbers(i)]
+    return []
+
+
+def power_of_ten(m):
+    """The power of ten that covers m: the least 10^k (k at least 0) with m at most 10^k."""
+    p = 1
+    while p < m:
+        p *= 10
+    return p
+
+
+def size(p):
+    return f"{int(p):,}"
+
+
 def build(subject):
     subject = pathlib.Path(subject)
     proc = subject / "procedure"
@@ -110,15 +144,41 @@ def build(subject):
     collected = {p["id"]: p for p in json.loads((proc / "domain/collect/collected.json").read_text())}
     labels = json.loads((proc / "labels.json").read_text())
     forms = labels.get("forms") or {}
+    # how large a skill's values get (P step 3, "Naming the skill each step uses", rule 1): the largest number in
+    # the givens of its problems, and in what its step works on wherever a solution's step uses it
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    import solutions
+    _, divided, _ = solutions.read(subject)
+    on_steps = {}
+    for key, lab in labels["steps"].items():
+        k, st = key.rsplit(".", 1)
+        rec = next((x for x in divided.get(k, {}).get("steps", []) if x["id"] == st), None)
+        if rec is not None:
+            text = str(rec["produces"]).split(": ")[0].split(" = ")[0]
+            on_steps.setdefault(lab, []).extend(numbers(text))
+    by_form = {}
+    for pid, f in forms.items():
+        by_form.setdefault(f, []).append(pid)
     skills = {}
     for n in dag["nodes"]:
         g = n["id"]
+        ps = by_form.get(g[len("choose:"):], []) if g.startswith("choose:") else problems.get(g, [])
+        per_given = {}
+        for pid in ps:
+            for key, v in (collected[pid].get("gives") or {}).items():
+                per_given.setdefault(key, []).extend(numbers(v))
+        every = [x for v in per_given.values() for x in v] + on_steps.get(g, [])
+        bound = power_of_ten(max(every)) if every else None
         if g.startswith("choose:"):
             givens = givens_of([g[len("choose:"):]])
         else:
             givens = (labels["skills"].get(g) or {}).get("givens") or \
                 givens_of(sorted({forms[p] for p in problems.get(g, []) if p in forms}))
-        skills[n["id"]] = {"takes": n["takes"], "givens": givens, "produces": n["produces"], "contains": n["prereqs"],
+        if givens and bound:
+            # what its steps work on isn't told apart by given, so each given is held to the skill's bound
+            givens = {k: v + f", every number in it at most {size(bound)}" for k, v in givens.items()}
+        takes = n["takes"] + (f"; every number in what it takes is at most {size(bound)}" if bound else "")
+        skills[n["id"]] = {"takes": takes, "givens": givens, "produces": n["produces"], "contains": n["prereqs"],
                            "own_steps": n["own_steps"], "extras": n["extras"],
                            **({"method_steps": n["method_steps"]} if n.get("method_steps") else {}),
                            "sampled": sorted({digest(collected[p].get("gives") or {}) for p in problems.get(n["id"], [])})}
