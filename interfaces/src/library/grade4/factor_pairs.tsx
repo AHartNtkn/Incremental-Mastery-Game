@@ -42,6 +42,7 @@ export type PairsState = ComponentState & {
   pairs: Pair[]; // the shelf
   tried?: Pair[]; // the rectangles carried to the "not a pair" bin, in order: shown there, never part of the result
   c?: number; // the board's cell size, once it has zoomed out (see `view`)
+  out?: true; // the last drop shrank the view
   g?: Ghost;
 };
 
@@ -70,7 +71,11 @@ const maxWide = (s: PairsState): number => Math.max(1, Math.min(s.n, Math.floor(
  *  while it is small. */
 function zoom<T extends PairsState>(t: T): T {
   let c = view(t);
+  const was = c;
   while (c > 1 && (t.a * c > 0.85 * BW || t.b * c > 0.85 * BH)) c = c / 2;
+  // a view that just shrank says so by its handle, so the player knows a side can now be pulled further
+  const out = c < was ? true : undefined;
+  if (out !== t.out) t = { ...t, out };
   // and back in, up to where it started, while the rectangle would still fill under 40% of the board
   const home = Math.max(8, cellSize(t.n));
   while (c * 2 <= home && t.a * c * 2 <= 0.4 * BW && t.b * c * 2 <= 0.4 * BH) c = c * 2;
@@ -243,6 +248,7 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
     const cx = ghost ? ghost.x : px + (ga * c) / 2, cy = ghost ? ghost.y : py + (gb * c) / 2;
     els.push(
       <g id="rect" transform={translate(cx, cy)} dragologyZIndex={z("rect")} {...(ghost ? {} : { dragologyOnDrag: spec(bodyDrops(s)) as never })} style={{ cursor: "grab" }}>
+        <rect x={-Math.max(ga * c, 40) / 2} y={-Math.max(gb * c, 40) / 2} width={Math.max(ga * c, 40)} height={Math.max(gb * c, 40)} fill="#ffffff" fillOpacity={0.01} />
         <g transform={translate(-(ga * c) / 2, -(gb * c) / 2)}>
           <Cells a={ga} b={gb} c={c} fill={COL.cell} stroke={COL.edge} grid={c >= 5} />
         </g>
@@ -272,6 +278,7 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
         <text transform={translate(HW / 2, HT / 2 + 4)} textAnchor="middle" fontSize={26} fill={COL.ink}>⇕</text>
       </g>,
     );
+    if (s.out && !ghost) els.push(<text id="zoomed" transform={translate(px + HW + 12, py + wB * c + 6 + HT / 2 + 6)} fontSize={17} fill={COL.muted}>the grid shrank: pull again to go further</text>);
   }
   return <g>{els}</g>;
 };

@@ -42,7 +42,7 @@ const onBench = (s: PrimesAmongState): number | undefined => {
 const KB = 0.9; // the bench: the contained component's scale
 const BENCH = { x: 0, y: 0, k: KB };
 const KM = 0.11; // a put-away test with no verdict, shrunk in its place in the row
-const KMB = 0.08; // a put-away test with a verdict, shrunk beside its card in the bin
+const KMB = 0.001; // a put-away test with a verdict, shrunk to nothing under its grip in the bin
 const KC = 0.9 * KB; // a card, as the contained component draws it on the bench
 const CARD = { w: 130, h: 62 };
 const SLOT = { x: 90 * 0.9 * KB, y: 36 * 0.9 * KB }; // where the test shows its number
@@ -53,9 +53,11 @@ const lineAt = (i: number) => ({ x: LINE.x + i * DX, y: LINE.y });
 const KBIN = 1.6;
 const BINS: Record<Verdict, { x: number; y: number }> = { prime: { x: 745, y: 24 }, composite: { x: 745, y: 268 } };
 const KIN = 0.55; // a card in a bin
-/** Entry j of a bin: a card, and beside it its test, shrunk. */
-const inBin = (v: Verdict, j: number) => ({ x: BINS[v].x + 16, y: BINS[v].y + 72 + j * 50 });
-const miniInBin = (v: Verdict, j: number) => ({ x: BINS[v].x + 16 + CARD.w * KIN + 12, y: BINS[v].y + 64 + j * 50 });
+/** Entry j of a bin, in two columns: a card, and beside it its test, shrunk under a grip that brings it back. */
+const ENTRY = { w: 166, h: 46 };
+const inBin = (v: Verdict, j: number) => ({ x: BINS[v].x + 12 + (j % 2) * ENTRY.w, y: BINS[v].y + 72 + Math.floor(j / 2) * ENTRY.h });
+const GRIP_BIN = { w: 76, h: 38 };
+const miniInBin = (v: Verdict, j: number) => { const c = inBin(v, j); return { x: c.x + CARD.w * KIN + 6, y: c.y - 2 }; };
 
 /** The numbers, given as `xs` (skills.json). */
 const listOf = (g: Record<string, Value>): number[] => (g.xs as number[]).map(Number);
@@ -87,7 +89,6 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
   els.push(
     <g id="slot" transform={translate(SLOT.x, SLOT.y)}>
       <rect width={CARD.w * KC} height={CARD.h * KC} rx={8} fill="none" stroke={COL.faint} strokeWidth={2} strokeDasharray="6 5" />
-      {(() => { const b = onBench(s); return b !== undefined && verdictOf(s, b) ? <text transform={translate(CARD.w * KC / 2, CARD.h * KC / 2 + 12)} textAnchor="middle" fontSize={32} fontFamily="monospace" fill={COL.muted}>{s.ns[b]}</text> : null; })()}
       {onBench(s) === undefined ? <text transform={translate(CARD.w * KC + 14, CARD.h * KC / 2 + 6)} fontSize={17} fill={COL.muted}>bring a number here to test it</text> : null}
     </g>,
   );
@@ -110,24 +111,27 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
     };
     // a grip under a put-away test (its card, above it, keeps its own drags): carried to the bench, it brings that test back
     const open = onBench(s) === i;
-    const g = open ? { x: SLOT.x, y: SLOT.y, w: 1, h: 1 } : v0 ? { ...miniInBin(v0, order(v0, i)), w: 90, h: 48 } : { x: l.x - 6, y: l.y - 26, w: 128, h: 96 };
+    const g = open ? { x: SLOT.x, y: SLOT.y, w: 1, h: 1 } : v0 ? { ...miniInBin(v0, order(v0, i)), ...GRIP_BIN } : { x: l.x - 6, y: l.y - 26, w: 128, h: 96 };
     if (open && v0) {
       // the open test's card stays in its bin: a ring marks which card the bench is showing
       const c = inBin(v0, order(v0, i));
       els.push(<g id="open-ring" transform={translate(c.x - 5, c.y - 5)}><rect width={CARD.w * KIN + 10} height={CARD.h * KIN + 10} rx={8} fill="none" stroke="#2563eb" strokeWidth={2.5} /></g>);
     }
-    els.push(
+    // in a bin the grip covers the shrunk test (too small to read) and says what it does; in the row it lies
+    // under the test, whose card keeps its own drags
+    const inABin = !open && !!v0;
+    const grip = (
       <g id={`grip-${i}`} transform={translate(g.x, g.y)} dragologyZIndex={draggedId === `grip-${i}` ? "/1" : false}
         {...(open ? { style: { pointerEvents: "none" } } : { dragologyOnDrag: (() => d.closest([reopenDrop(s, i)]).withFloating().whenFar(s, { gap: 420 })) as never, style: { cursor: "grab" } })}>
-        <rect width={g.w} height={g.h} rx={8} fill="#ffffff" fillOpacity={open ? 0 : 0.01} stroke={open ? "none" : COL.muted} strokeWidth={1.2} />
-      </g>,
+        <rect width={g.w} height={g.h} rx={8} fill="#ffffff" fillOpacity={open ? 0 : inABin ? 1 : 0.01} stroke={open ? "none" : COL.muted} strokeWidth={1.2} />
+        {inABin ? <text transform={translate(g.w / 2, g.h / 2 + 5)} textAnchor="middle" fontSize={13} fill={COL.muted}>↩ look again</text> : null}
+      </g>
     );
+    if (!inABin) els.push(grip);
     els.push(<g id={`test-${i}`}>{drawCall(props, primeTestByFactorPairs, at(i), opts)}</g>);
-    // the put-away test says it can be brought back
-    if (!open && draggedId !== `grip-${i}`) {
-      const t = v0 ? { x: g.x + g.w / 2, y: g.y + g.h / 2 + 6 } : { x: g.x + g.w / 2, y: g.y - 6 };
-      els.push(<g id={`open-${i}`} transform={translate(t.x, t.y)} style={{ pointerEvents: "none" }}><text textAnchor="middle" fontSize={15} fill={COL.muted} stroke="#ffffff" strokeWidth={4} paintOrder="stroke">↩ drag to bench</text></g>);
-    }
+    if (inABin) els.push(grip);
+    else if (!open && draggedId !== `grip-${i}`)
+      els.push(<g id={`open-${i}`} transform={translate(g.x + g.w / 2, g.y - 6)} style={{ pointerEvents: "none" }}><text textAnchor="middle" fontSize={15} fill={COL.muted} stroke="#ffffff" strokeWidth={4} paintOrder="stroke">↩ drag up to look again</text></g>);
   });
   s.ns.forEach((n, i) => {
     if (called(s, i)) return;
