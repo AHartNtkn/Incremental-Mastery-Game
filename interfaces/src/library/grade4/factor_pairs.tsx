@@ -40,6 +40,7 @@ export type PairsState = ComponentState & {
   a: number; // width of the rectangle (columns)
   b: number; // height (rows); 0 until pulled
   pairs: Pair[]; // the shelf
+  c?: number; // the board's cell size, once it has zoomed out (see `view`)
   g?: Ghost;
 };
 
@@ -56,8 +57,22 @@ const HW = 84, HT = 36; // a handle's length and thickness: still easy to grab w
 
 /** Cell size: the rectangle can be pulled to n cells either way, and no cell is larger than 40. */
 export const cellSize = (n: number): number => Math.max(2, Math.min(40, Math.floor(BH / Math.max(n, 1))));
-const maxSide = (n: number): number => Math.max(1, Math.min(n, Math.floor(BH / cellSize(n))));
-const maxWide = (n: number): number => Math.max(1, Math.min(n, Math.floor(BW / cellSize(n))));
+/** The board's cell size now: it starts from the number (never below 8, so cells stay readable), and halves
+ *  whenever a drop leaves the rectangle reaching the board's far edge, so a long side can be pulled further in
+ *  the next drag. It follows only what the player has pulled, so it says nothing of where a partner lies. */
+export const view = (s: PairsState): number => s.c ?? Math.max(8, cellSize(s.n));
+const maxSide = (s: PairsState): number => Math.max(1, Math.min(s.n, Math.floor(BH / view(s))));
+const maxWide = (s: PairsState): number => Math.max(1, Math.min(s.n, Math.floor(BW / view(s))));
+/** The view after a drop: halved while the rectangle reaches past 85% of the board either way, doubled back
+ *  while it is small. */
+function zoom<T extends PairsState>(t: T): T {
+  let c = view(t);
+  while (c > 1 && (t.a * c > 0.85 * BW || t.b * c > 0.85 * BH)) c = c / 2;
+  // and back in, up to where it started, while the rectangle would still fill under 40% of the board
+  const home = Math.max(8, cellSize(t.n));
+  while (c * 2 <= home && t.a * c * 2 <= 0.4 * BW && t.b * c * 2 <= 0.4 * BH) c = c * 2;
+  return c === view(t) ? t : { ...t, c };
+}
 
 /** Whether a step on these values is the base's (the answer `component_brief.py base` would give; it does not
  *  run for this skill, so this is the rule above): a width of one digit whose most rows under the number are
@@ -92,12 +107,12 @@ const binCentre = { x: BIN.x + BIN.w / 2, y: BIN.y + BIN.h / 2 + 8 };
 /** The drops of the right edge: a new width, the bottom edge back to nothing. */
 export function widthDrops(s: PairsState): PairsState[] {
   const out: PairsState[] = [];
-  for (let a = 1; a <= maxWide(s.n); a++) if (a !== s.a) out.push(part(s, PARTNER, { a, b: 0, g: undefined }));
+  for (let a = 1; a <= maxWide(s); a++) if (a !== s.a) out.push(part(s, PARTNER, { a, b: 0, g: undefined }));
   return out;
 }
 /** The drops of the bottom edge: where the step is base the one the rule gives, else each height it can be pulled to. */
 export function heightDrops(s: PairsState): PairsState[] {
-  const rows = isBase(PARTNER, [s.n, s.a]) ? [baseRows(s.n, s.a)] : Array.from({ length: maxSide(s.n) }, (_, i) => i + 1);
+  const rows = isBase(PARTNER, [s.n, s.a]) ? [baseRows(s.n, s.a)] : Array.from({ length: maxSide(s) }, (_, i) => i + 1);
   return rows.map((b) => own(s, PARTNER, [s.n, s.a], b, { b, g: undefined }));
 }
 /** The drops of the rectangle itself: to the shelf, or to the bin. */
@@ -112,7 +127,7 @@ export function bodyDrops(s: PairsState): PairsState[] {
 
 /** Every drop of every piece. */
 function moves(s: PairsState): PairsState[] {
-  return [...widthDrops(s), ...heightDrops(s), ...bodyDrops(s)];
+  return [...widthDrops(s).map(zoom), ...heightDrops(s).map(zoom), ...bodyDrops(s)];
 }
 /** The piece a drop dragged. */
 function dragged(to: PairsState): string {
@@ -176,8 +191,9 @@ function thumb(p: Pair, i: number, x: number, y: number, w: number, h: number): 
 
 const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
   const z = (id: string) => (draggedId === id ? "/1" : false);
-  const spec = (cands: PairsState[]) => () => d.closest(cands).withFloating().whenFar(s, { gap: 70 }).onDrop((p: PairsState) => ({ ...p, g: undefined }));
-  const c = cellSize(s.n);
+  // the board zooms only once a drop lands, so every target is where the hand put it
+  const spec = (cands: PairsState[]) => () => d.closest(cands).withFloating().whenFar(s, { gap: 70 }).onDrop((p: PairsState) => (p === s ? s : zoom({ ...p, g: undefined })));
+  const c = view(s);
   const ghost = s.g;
   const els: ReactElement[] = [];
 
@@ -222,7 +238,7 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
     els.push(
       <g id="rect" transform={translate(cx, cy)} dragologyZIndex={z("rect")} {...(ghost ? {} : { dragologyOnDrag: spec(bodyDrops(s)) as never })} style={{ cursor: "grab" }}>
         <g transform={translate(-(ga * c) / 2, -(gb * c) / 2)}>
-          <Cells a={ga} b={gb} c={c} fill={COL.cell} stroke={COL.edge} grid={c >= 9} />
+          <Cells a={ga} b={gb} c={c} fill={COL.cell} stroke={COL.edge} grid={c >= 5} />
         </g>
       </g>,
     );
@@ -245,7 +261,7 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
     );
     // the bottom edge: pulled down to choose the height
     els.push(
-      <g id="edge-h" transform={translate(px + (s.a * c) / 2 - HW / 2 - (s.a * c < HW + 10 ? HW / 2 + 12 : 0), py + wB * c + 6)} dragologyZIndex={z("edge-h")} dragologyOnDrag={spec(heightDrops(s)) as never} style={{ cursor: "ns-resize" }}>
+      <g id="edge-h" transform={translate(Math.max(4, px + (s.a * c) / 2 - HW / 2 - (s.a * c < HW + 10 ? HW / 2 + 12 : 0)), py + wB * c + 6)} dragologyZIndex={z("edge-h")} dragologyOnDrag={spec(heightDrops(s)) as never} style={{ cursor: "ns-resize" }}>
         <rect width={HW} height={HT} rx={5} fill={COL.grip} stroke={COL.edge} strokeWidth={1.5} />
         <text transform={translate(HW / 2, HT / 2 + 4)} textAnchor="middle" fontSize={26} fill={COL.ink}>⇕</text>
       </g>,
