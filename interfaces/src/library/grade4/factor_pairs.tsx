@@ -197,6 +197,10 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
     const m = slotCentre(i, nslots);
     els.push(<rect id={`slot-${i}`} transform={translate(m.x - SHELF.w / 2, m.y - sh / 2)} width={SHELF.w} height={sh} rx={7} fill="none" stroke={COL.faint} strokeDasharray="4 4" />);
   }
+  if (s.pairs.length === 0) {
+    const m = slotCentre(0, nslots);
+    els.push(<text id="shelf-hint" transform={translate(m.x - SHELF.w / 2 + 8, m.y + 5)} fontSize={13} fill={COL.muted}>drag a rectangle here</text>);
+  }
   s.pairs.forEach((p, i) => {
     const m = slotCentre(i, nslots);
     els.push(...thumb(p, i, m.x - SHELF.w / 2, m.y - sh / 2, SHELF.w, sh));

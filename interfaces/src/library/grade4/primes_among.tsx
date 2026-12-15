@@ -9,10 +9,10 @@
 // tested: the player carries a card up to the bench slot, which calls the prime test on it (a drop that belongs
 // to no skill), and the test's own component takes the card over, under the same id, and is drawn there whole.
 // Every test's two bins are put in one place on the right, so they are the same two bins for every number, and a
-// card stays in the bin it was given. Carrying the next card to the bench puts the bench's test away, shrunk in its
-// number's place in the row (its card stays readable there until it has a verdict); carrying that shrunk test back
+// card stays in the bin it was given. Carrying the next card to the bench puts the bench's test away, shrunk: beside
+// its card in the bin once it has a verdict, else in its number's place in the row under its card; carrying that shrunk test back
 // to the bench brings it back whole, as it was left (a drop that belongs to no skill). The skill's result is the
-// numbers whose cards stand in the prime bin.
+// numbers whose cards stand in the prime bin. While a test with a verdict is on the bench, a ring marks its card.
 //
 // No own step, so nothing to judge here: the drops are the calls and reopenings (`call` and `move` records, which
 // count for nothing) and the contained components' own. A given that is also a piece this component moves (each number's card) is left out of `shown`.
@@ -35,7 +35,8 @@ const verdictOf = (s: PrimesAmongState, i: number): Verdict | undefined => callR
 // ---- layout ---------------------------------------------------------------------------------------------
 const KB = 0.9; // the bench: the contained component's scale
 const BENCH = { x: 0, y: 0, k: KB };
-const KM = 0.11; // a put-away test, shrunk in its place in the row
+const KM = 0.11; // a put-away test with no verdict, shrunk in its place in the row
+const KMB = 0.08; // a put-away test with a verdict, shrunk beside its card in the bin
 const KC = 0.9 * KB; // a card, as the contained component draws it on the bench
 const CARD = { w: 130, h: 62 };
 const SLOT = { x: 90 * 0.9 * KB, y: 36 * 0.9 * KB }; // where the test shows its number
@@ -43,10 +44,12 @@ const DX = 140;
 const LINE = { x: 24, y: 530 };
 const lineAt = (i: number) => ({ x: LINE.x + i * DX, y: LINE.y });
 /** The two bins, shared by every test: each test's own bins are put here, so a verdict stays where it was given. */
-const KBIN = 1.3;
-const BINS: Record<Verdict, { x: number; y: number }> = { prime: { x: 745, y: 40 }, composite: { x: 745, y: 250 } };
+const KBIN = 1.6;
+const BINS: Record<Verdict, { x: number; y: number }> = { prime: { x: 745, y: 24 }, composite: { x: 745, y: 268 } };
 const KIN = 0.55; // a card in a bin
-const inBin = (v: Verdict, j: number) => ({ x: BINS[v].x + 14 + (j % 3) * (CARD.w * KIN + 8), y: BINS[v].y + 52 + Math.floor(j / 3) * (CARD.h * KIN + 8) });
+/** Entry j of a bin: a card, and beside it its test, shrunk. */
+const inBin = (v: Verdict, j: number) => ({ x: BINS[v].x + 16, y: BINS[v].y + 72 + j * 50 });
+const miniInBin = (v: Verdict, j: number) => ({ x: BINS[v].x + 16 + CARD.w * KIN + 12, y: BINS[v].y + 64 + j * 50 });
 
 /** The numbers, given as `xs` (skills.json). */
 const listOf = (g: Record<string, Value>): number[] => (g.xs as number[]).map(Number);
@@ -87,10 +90,11 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
   s.ns.forEach((_, i) => {
     if (!called(s, i)) return;
     const l = lineAt(i);
+    const v0 = verdictOf(s, i);
     const opts: CallOpts = {
-      frame: s.open === i ? BENCH : { x: l.x, y: l.y - 20, k: KM },
+      frame: s.open === i ? BENCH : v0 ? { ...miniInBin(v0, order(v0, i)), k: KMB } : { x: l.x, y: l.y - 20, k: KM },
       place: (id) => {
-        if (id === "bin-prime" || id === "bin-composite") { const v = id.slice(4) as Verdict; return { ...BINS[v], k: KBIN }; }
+        if (id === "bin-prime" || id === "bin-composite") { const v = id.slice(4) as Verdict; return { ...BINS[v], k: KBIN, z: -1 }; } // under every other piece
         const v = verdictOf(s, i);
         if (id === "card" && v) return { ...inBin(v, order(v, i)), k: KIN, z: 1 }; // above every test's bins
         if (id === "card" && s.open !== i) return { x: l.x + 18, y: l.y + 30, k: 0.7 }; // a put-away test's number, readable
@@ -99,10 +103,16 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
     };
     // a grip under a put-away test (its card, above it, keeps its own drags): carried to the bench, it brings that test back
     const open = s.open === i;
+    const g = open ? { x: SLOT.x, y: SLOT.y, w: 1, h: 1 } : v0 ? { ...miniInBin(v0, order(v0, i)), w: 90, h: 48 } : { x: l.x - 6, y: l.y - 26, w: 128, h: 96 };
+    if (open && v0) {
+      // the open test's card stays in its bin: a ring marks which card the bench is showing
+      const c = inBin(v0, order(v0, i));
+      els.push(<g id="open-ring" transform={translate(c.x - 5, c.y - 5)}><rect width={CARD.w * KIN + 10} height={CARD.h * KIN + 10} rx={8} fill="none" stroke="#2563eb" strokeWidth={2.5} /></g>);
+    }
     els.push(
-      <g id={`grip-${i}`} transform={translate(open ? SLOT.x : l.x - 6, open ? SLOT.y : l.y - 26)} dragologyZIndex={draggedId === `grip-${i}` ? "/1" : false}
+      <g id={`grip-${i}`} transform={translate(g.x, g.y)} dragologyZIndex={draggedId === `grip-${i}` ? "/1" : false}
         {...(open ? { style: { pointerEvents: "none" } } : { dragologyOnDrag: (() => d.closest([reopenDrop(s, i)]).withFloating().whenFar(s, { gap: 420 })) as never, style: { cursor: "grab" } })}>
-        <rect width={open ? 1 : 128} height={open ? 1 : 96} rx={8} fill="#ffffff" fillOpacity={open ? 0 : 0.01} stroke={open ? "none" : COL.muted} strokeWidth={1.2} />
+        <rect width={g.w} height={g.h} rx={8} fill="#ffffff" fillOpacity={open ? 0 : 0.01} stroke={open ? "none" : COL.muted} strokeWidth={1.2} />
       </g>,
     );
     els.push(<g id={`test-${i}`}>{drawCall(props, primeTestByFactorPairs, at(i), opts)}</g>);
@@ -138,5 +148,5 @@ export const primesAmong: ComponentDef<PrimesAmongState> = {
   dragged,
   result,
   resultPieces: (s) => s.ns.flatMap((n, i) => (verdictOf(s, i) === "prime" ? [{ id: `${at(i)}.card`, value: n }] : [])),
-  size: { w: 1035, h: 640 },
+  size: { w: 1095, h: 640 },
 };
