@@ -12,7 +12,7 @@
 // card stays in the bin it was given. A test's first verdict, or carrying the next card to the bench, puts the bench's test away, shrunk and marked as one to drag back: beside
 // its card in the bin once it has a verdict, else in its number's place in the row under its card; carrying that shrunk test back
 // to the bench brings it back whole, as it was left (a drop that belongs to no skill). The skill's result is the
-// numbers whose cards stand in the prime bin. While a test with a verdict is on the bench, a ring marks its card.
+// numbers whose cards stand in the prime bin. While a test with a verdict is on the bench, its card is there too, and a dashed ring keeps its place in its bin.
 //
 // No own step, so nothing to judge here: the drops are the calls and reopenings (`call` and `move` records, which
 // count for nothing) and the contained components' own. A given that is also a piece this component moves (each number's card) is left out of `shown`.
@@ -26,16 +26,19 @@ export type PrimesAmongState = ComponentState & {
   ns: number[];
   /** The index of the number on the bench: the last one called. */
   open?: number;
+  /** The verdict the open test had when it was brought back: a new one puts it away again. */
+  seen?: Verdict;
 };
 
 const at = (i: number) => `t${i}`;
 const called = (s: PrimesAmongState, i: number) => s.calls[at(i)] !== undefined;
 const verdictOf = (s: PrimesAmongState, i: number): Verdict | undefined => callResult(s, primeTestByFactorPairs, at(i)) as Verdict | undefined;
-/** The test on the bench: the open one, until its first verdict puts it away; one brought back stays until the next. */
+/** The test on the bench: the open one, until a verdict puts it away; one brought back stays until its verdict changes or the next is brought. */
 const onBench = (s: PrimesAmongState): number | undefined => {
   if (s.open === undefined) return undefined;
   const last = s.steps[s.steps.length - 1];
-  return verdictOf(s, s.open) === undefined || last?.kind === "move" ? s.open : undefined;
+  const v = verdictOf(s, s.open);
+  return v === undefined || (last?.kind === "move" && v === s.seen) ? s.open : undefined;
 };
 
 // ---- layout ---------------------------------------------------------------------------------------------
@@ -70,7 +73,7 @@ function start(g: Record<string, Value>): PrimesAmongState {
 const callDrop = (s: PrimesAmongState, i: number): PrimesAmongState => call(s, primeTestByFactorPairs, at(i), { n: s.ns[i] }, { open: i });
 /** The drop of a put-away test, shrunk in the row, on the bench: it comes back whole, as it was left. A drop that
  *  belongs to no skill (interfaces/README.md, "The interfaces"), so it is a `move`. */
-export const reopenDrop = (s: PrimesAmongState, i: number): PrimesAmongState => move(s, { open: i });
+export const reopenDrop = (s: PrimesAmongState, i: number): PrimesAmongState => move(s, { open: i, seen: verdictOf(s, i) });
 function moves(s: PrimesAmongState): PrimesAmongState[] {
   return s.ns.flatMap((_, i) => (!called(s, i) ? [callDrop(s, i)] : onBench(s) === i ? [] : [reopenDrop(s, i)]));
 }
@@ -104,7 +107,8 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
       place: (id) => {
         if (id === "bin-prime" || id === "bin-composite") { const v = id.slice(4) as Verdict; return { ...BINS[v], k: KBIN, z: -1 }; } // under every other piece
         const v = verdictOf(s, i);
-        if (id === "card" && v) return { ...inBin(v, order(v, i)), k: KIN, z: 1 }; // above every test's bins
+        if (id === "card" && v && onBench(s) !== i) return { ...inBin(v, order(v, i)), k: KIN, z: 1 }; // above every test's bins
+        if (id === "card" && v) return { ...SLOT, k: KC, z: 1 }; // brought back to the bench: in its slot
         if (id === "card" && onBench(s) !== i) return { x: l.x + 18, y: l.y + 30, k: 0.7 }; // a put-away test's number, readable
         return undefined;
       },
@@ -113,9 +117,9 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
     const open = onBench(s) === i;
     const g = open ? { x: SLOT.x, y: SLOT.y, w: 1, h: 1 } : v0 ? { ...miniInBin(v0, order(v0, i)), ...GRIP_BIN } : { x: l.x - 6, y: l.y - 26, w: 128, h: 96 };
     if (open && v0) {
-      // the open test's card stays in its bin: a ring marks which card the bench is showing
+      // the open test's card is on the bench: a dashed ring keeps its place in its bin
       const c = inBin(v0, order(v0, i));
-      els.push(<g id="open-ring" transform={translate(c.x - 5, c.y - 5)}><rect width={CARD.w * KIN + 10} height={CARD.h * KIN + 10} rx={8} fill="none" stroke="#2563eb" strokeWidth={2.5} /></g>);
+      els.push(<g id="open-ring" transform={translate(c.x - 5, c.y - 5)}><rect width={CARD.w * KIN + 10} height={CARD.h * KIN + 10} rx={8} fill="none" stroke="#2563eb" strokeWidth={2} strokeDasharray="5 4" /></g>);
     }
     // in a bin the grip covers the shrunk test (too small to read) and says what it does; in the row it lies
     // under the test, whose card keeps its own drags

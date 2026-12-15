@@ -200,7 +200,8 @@ function thumb(p: Pair, i: number, x: number, y: number, w: number, h: number): 
 const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
   const z = (id: string) => (draggedId === id ? "/1" : false);
   // the board zooms only once a drop lands, so every target is where the hand put it
-  const spec = (cands: PairsState[]) => () => d.closest(cands).withFloating().whenFar(s, { gap: 70 }).onDrop((p: PairsState) => (p === s ? s : zoom({ ...p, g: undefined })));
+  // a handle pulled past the board's edge stops at the last place it can go, not back where it started
+  const spec = (cands: PairsState[], gap = 70) => () => d.closest(cands).withFloating().whenFar(s, { gap }).onDrop((p: PairsState) => (p === s ? s : zoom({ ...p, g: undefined })));
   const c = view(s);
   const ghost = s.g;
   const els: ReactElement[] = [];
@@ -266,14 +267,14 @@ const draggable: Draggable<PairsState> = ({ state: s, d, draggedId }) => {
     if (wB >= 1) els.push(<text id="lbl-b" transform={translate(px - 14, py + (wB * c) / 2 + 7)} textAnchor="end" fontSize={26} fontFamily="monospace" fill={COL.edge}>{wB}</text>);
     // the right edge: pulled out to choose the width
     els.push(
-      <g id="edge-w" transform={translate(px + s.a * c + 6, py - WH)} dragologyZIndex={z("edge-w")} dragologyOnDrag={spec(widthDrops(s)) as never} style={{ cursor: "ew-resize" }}>
+      <g id="edge-w" transform={translate(px + s.a * c + 6, py - WH)} dragologyZIndex={z("edge-w")} dragologyOnDrag={spec(widthDrops(s), 400) as never} style={{ cursor: "ew-resize" }}>
         <rect width={HT} height={WH} rx={5} fill={COL.grip} stroke={COL.edge} strokeWidth={1.5} />
         <text transform={translate(HT / 2, WH / 2 + 9)} textAnchor="middle" fontSize={26} fill={COL.ink}>⇔</text>
       </g>,
     );
     // the bottom edge: pulled down to choose the height
     els.push(
-      <g id="edge-h" transform={translate(px, py + wB * c + 6)} dragologyZIndex={z("edge-h")} dragologyOnDrag={spec(heightDrops(s)) as never} style={{ cursor: "ns-resize" }}>
+      <g id="edge-h" transform={translate(px, py + wB * c + 6)} dragologyZIndex={z("edge-h")} dragologyOnDrag={spec(heightDrops(s), 400) as never} style={{ cursor: "ns-resize" }}>
         <rect width={HW} height={HT} rx={5} fill={COL.grip} stroke={COL.edge} strokeWidth={1.5} />
         <text transform={translate(HW / 2, HT / 2 + 4)} textAnchor="middle" fontSize={26} fill={COL.ink}>⇕</text>
       </g>,
