@@ -4,7 +4,7 @@
     python3 procedure/component_brief.py <subject> brief <skill id> [k]      # maker k's brief, as markdown
     python3 procedure/component_brief.py <subject> judge <rule> <inputs> <result>   # right / wrong / out
     python3 procedure/component_brief.py <subject> sorts <value>             # the sorts a value is in
-    python3 procedure/component_brief.py <subject> base <rule> <inputs> <result>    # the base entry a step on these values is, or own
+    python3 procedure/component_brief.py <subject> base <rule> <inputs> <result>    # the base entry a step on these values is, or own (once procedure/base_map.py exists)
     python3 procedure/component_brief.py <subject> todo                      # skills with no component yet, contained ones first
 
 The brief is written by code from what may cross to the making side (tasks.md, "What crosses between
@@ -229,6 +229,8 @@ def main(argv):
     elif cmd == "judge" and len(rest) == 3:
         _, _, P = load(subject)
         print(construct.judge(P, rest[0], json.loads(rest[1]), json.loads(rest[2])))
+    elif cmd == "base" and not (ROOT / "procedure" / "base_map.py").exists():
+        sys.exit("No tool answers which a step is yet: decide it from the base list's own words (see your brief).")
     elif cmd == "base" and len(rest) == 3:
         print(base_verdict(subject, rest[0], json.loads(rest[1]), json.loads(rest[2])))
     elif cmd == "sorts" and len(rest) == 1:
