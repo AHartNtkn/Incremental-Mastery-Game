@@ -24,7 +24,7 @@
 
 **Built to be contained.** A component works as well inside a caller as on its own. Whatever it shares with its caller, such as its givens or its result, appears on screen once. The caller's own steps can act on the component's result directly, not on a copy of it. The component stays readable and usable at the size a caller gives it.
 
-**Components work on any values.** A component applies its rules to whatever values the problem and the player give it, and only the final submission is judged against what the problem asks for, never against a stored solution. That is what lets one component be composed into fresh problems, accept every valid route, and work alongside other skills or in a puzzle.
+**Components work on any values.** A component applies its rules to whatever values the problem and the player give it, and only the final submission is judged against what the problem asks for, never against a stored solution. Its picture is chosen to stay readable and usable for every value its skill takes, the largest included: a picture that works only for small values is the wrong picture, and shrinking it is no fix. That is what lets one component be composed into fresh problems, accept every valid route, and work alongside other skills or in a puzzle.
 
 **The library is kept apart from the skill graph.** Each skill in the graph points to its component in the library. A subject isn't finished until every one of its skills has its component in the library.
 

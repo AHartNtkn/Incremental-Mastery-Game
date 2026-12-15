@@ -63,7 +63,7 @@ def signature(P, rule):
 
 def definition(sid, d, names, P):
     takes = (d["takes"] if isinstance(d["takes"], str) else ", ".join(d["takes"])) if "takes" in d else ("the givens of the skill it chooses to use" if sid.startswith("choose:") else "(none listed)")
-    lines = [f"- takes: {takes}"]
+    lines = [f"- takes: {takes} (the picture stays readable and usable for every one of these, the largest included: interfaces/README.md, \"Components work on any values\")"]
     for g, k in (d.get("givens") or {}).items():
         if isinstance(k, str):  # a subject whose definitions give each given's kind in words
             lines.append(f"  - `{g}`: {k}")
