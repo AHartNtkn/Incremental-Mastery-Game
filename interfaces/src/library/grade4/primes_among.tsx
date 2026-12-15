@@ -26,19 +26,19 @@ export type PrimesAmongState = ComponentState & {
   ns: number[];
   /** The index of the number on the bench: the last one called. */
   open?: number;
-  /** The verdict the open test had when it was brought back: a new one puts it away again. */
-  seen?: Verdict;
+  /** How many verdicts the open test had been given when it was brought back: another puts it away again. */
+  seen?: number;
 };
 
 const at = (i: number) => `t${i}`;
 const called = (s: PrimesAmongState, i: number) => s.calls[at(i)] !== undefined;
+const verdicts = (s: PrimesAmongState, i: number): number => s.calls[at(i)]?.steps.length ?? 0;
 const verdictOf = (s: PrimesAmongState, i: number): Verdict | undefined => callResult(s, primeTestByFactorPairs, at(i)) as Verdict | undefined;
-/** The test on the bench: the open one, until a verdict puts it away; one brought back stays until its verdict changes or the next is brought. */
+/** The test on the bench: the open one, until a verdict puts it away; one brought back stays until it is given a verdict again (the same or another) or the next is brought. */
 const onBench = (s: PrimesAmongState): number | undefined => {
   if (s.open === undefined) return undefined;
   const last = s.steps[s.steps.length - 1];
-  const v = verdictOf(s, s.open);
-  return v === undefined || (last?.kind === "move" && v === s.seen) ? s.open : undefined;
+  return verdictOf(s, s.open) === undefined || (last?.kind === "move" && verdicts(s, s.open) === s.seen) ? s.open : undefined;
 };
 
 // ---- layout ---------------------------------------------------------------------------------------------
@@ -73,7 +73,7 @@ function start(g: Record<string, Value>): PrimesAmongState {
 const callDrop = (s: PrimesAmongState, i: number): PrimesAmongState => call(s, primeTestByFactorPairs, at(i), { n: s.ns[i] }, { open: i });
 /** The drop of a put-away test, shrunk in the row, on the bench: it comes back whole, as it was left. A drop that
  *  belongs to no skill (interfaces/README.md, "The interfaces"), so it is a `move`. */
-export const reopenDrop = (s: PrimesAmongState, i: number): PrimesAmongState => move(s, { open: i, seen: verdictOf(s, i) });
+export const reopenDrop = (s: PrimesAmongState, i: number): PrimesAmongState => move(s, { open: i, seen: verdicts(s, i) });
 function moves(s: PrimesAmongState): PrimesAmongState[] {
   return s.ns.flatMap((_, i) => (!called(s, i) ? [callDrop(s, i)] : onBench(s) === i ? [] : [reopenDrop(s, i)]));
 }
@@ -92,7 +92,7 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
   els.push(
     <g id="slot" transform={translate(SLOT.x, SLOT.y)}>
       <rect width={CARD.w * KC} height={CARD.h * KC} rx={8} fill="none" stroke={COL.faint} strokeWidth={2} strokeDasharray="6 5" />
-      {onBench(s) === undefined ? <text transform={translate(CARD.w * KC + 14, CARD.h * KC / 2 + 6)} fontSize={17} fill={COL.muted}>bring a number here to test it</text> : null}
+      {onBench(s) === undefined && s.ns.some((_, i) => !called(s, i)) ? <text transform={translate(CARD.w * KC + 14, CARD.h * KC / 2 + 6)} fontSize={17} fill={COL.muted}>bring a number here to test it</text> : null}
     </g>,
   );
   // each called test: whole on the bench if it is the open one, else shrunk in its place in the row; either way
@@ -128,7 +128,7 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
       <g id={`grip-${i}`} transform={translate(g.x, g.y)} dragologyZIndex={draggedId === `grip-${i}` ? "/1" : false}
         {...(open ? { style: { pointerEvents: "none" } } : { dragologyOnDrag: (() => d.closest([reopenDrop(s, i)]).withFloating().whenFar(s, { gap: 420 })) as never, style: { cursor: "grab" } })}>
         <rect width={g.w} height={g.h} rx={8} fill="#ffffff" fillOpacity={open ? 0 : inABin ? 1 : 0.01} stroke={open ? "none" : COL.muted} strokeWidth={1.2} />
-        {inABin ? <text transform={translate(g.w / 2, g.h / 2 + 5)} textAnchor="middle" fontSize={13} fill={COL.muted}>↩ look again</text> : null}
+        {inABin ? <text transform={translate(g.w / 2, g.h / 2 + 5)} textAnchor="middle" fontSize={13} fill={COL.muted}>↩ drag back</text> : null}
       </g>
     );
     if (!inABin) els.push(grip);
