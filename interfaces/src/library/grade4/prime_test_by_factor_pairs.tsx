@@ -93,7 +93,7 @@ const draggable: Draggable<PrimeTestPairsState> = (props) => {
     </g>,
   );
   const at = cardAt(s.verdict);
-  const drag = () => d.closest(verdictDrops(s)).whenFar(s, { gap: 90 }).withFloating();
+  const drag = () => d.closest(verdictDrops(s)).whenFar(s, { gap: 220 }).withFloating();
   els.push(
     <g id="card" transform={`translate(${at.x} ${at.y}) scale(${K_CARD})`} dragologyZIndex={draggedId === "card" ? "/1" : false} dragologyOnDrag={drag as never} style={{ cursor: "grab" }}>
       <rect width={CARD.w} height={CARD.h} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />

@@ -33,18 +33,18 @@ const called = (s: PrimesAmongState, i: number) => s.calls[at(i)] !== undefined;
 const verdictOf = (s: PrimesAmongState, i: number): Verdict | undefined => callResult(s, primeTestByFactorPairs, at(i)) as Verdict | undefined;
 
 // ---- layout ---------------------------------------------------------------------------------------------
-const KB = 0.8; // the bench: the contained component's scale
+const KB = 0.9; // the bench: the contained component's scale
 const BENCH = { x: 0, y: 0, k: KB };
 const KM = 0.11; // a put-away test, shrunk in its place in the row
 const KC = 0.9 * KB; // a card, as the contained component draws it on the bench
 const CARD = { w: 130, h: 62 };
 const SLOT = { x: 90 * 0.9 * KB, y: 36 * 0.9 * KB }; // where the test shows its number
 const DX = 140;
-const LINE = { x: 24, y: 500 };
+const LINE = { x: 24, y: 530 };
 const lineAt = (i: number) => ({ x: LINE.x + i * DX, y: LINE.y });
 /** The two bins, shared by every test: each test's own bins are put here, so a verdict stays where it was given. */
 const KBIN = 1.3;
-const BINS: Record<Verdict, { x: number; y: number }> = { prime: { x: 690, y: 40 }, composite: { x: 690, y: 250 } };
+const BINS: Record<Verdict, { x: number; y: number }> = { prime: { x: 745, y: 40 }, composite: { x: 745, y: 250 } };
 const KIN = 0.55; // a card in a bin
 const inBin = (v: Verdict, j: number) => ({ x: BINS[v].x + 14 + (j % 3) * (CARD.w * KIN + 8), y: BINS[v].y + 52 + Math.floor(j / 3) * (CARD.h * KIN + 8) });
 
@@ -138,5 +138,5 @@ export const primesAmong: ComponentDef<PrimesAmongState> = {
   dragged,
   result,
   resultPieces: (s) => s.ns.flatMap((n, i) => (verdictOf(s, i) === "prime" ? [{ id: `${at(i)}.card`, value: n }] : [])),
-  size: { w: 980, h: 600 },
+  size: { w: 1035, h: 640 },
 };
