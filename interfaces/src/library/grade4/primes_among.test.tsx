@@ -92,3 +92,20 @@ describe("primes_among component", () => {
     expect(h2.match(/>9</g)?.length).toBe(1);
   });
 });
+
+describe("primes_among reopening", () => {
+  it("a put-away test comes back whole by a drop that counts for nothing", async () => {
+    const { reopenDrop } = await import("./primes_among");
+    const { counts } = await import("../framework");
+    let s = primesAmong.start({ ns: [7, 12] });
+    s = primesAmong.moves(s)[0]; // 7 to the bench
+    s = primesAmong.moves(s).find((t) => t.open === 1)!; // 12 to the bench: 7 is put away
+    const back = reopenDrop(s, 0);
+    expect(primesAmong.moves(s)).toContainEqual(back);
+    expect(back.open).toBe(0);
+    expect(back.calls).toBe(s.calls);
+    const last = back.steps[back.steps.length - 1];
+    expect(last.kind).toBe("move");
+    expect(counts(last)).toBe(false);
+  });
+});

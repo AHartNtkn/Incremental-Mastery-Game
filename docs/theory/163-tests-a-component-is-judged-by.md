@@ -29,7 +29,7 @@ From interfaces/README.md and P, as accepted:
   manipulated independently, and the end state they reach is their answer. That does not rule out tiles when
   tiles are genuinely the best manipulative, nor does it rule out problems whose final state falls into a
   finite set (such as reducing an expression to true or false, or choosing which tool to apply)."
-- **(R3)** "Every drag belongs to exactly one step." "A step may take one drag or several, such as dealing pieces out one at a time, whichever way the hands would most naturally do it." "Every step is a move on the screen, and the state of the pieces shows
+- **(R3)** "A drag that works a skill's component belongs to one step of that skill and counts toward it. Other drags, such as bringing earlier work back into view or connecting one component to another, belong to no skill and count for nothing." "A step may take one drag or several, such as dealing pieces out one at a time, whichever way the hands would most naturally do it." "Every step is a move on the screen, and the state of the pieces shows
   what happened. Text explains only what the pieces can't."
 - **(R4)** "Components work on any values. A component applies its rules to whatever values the problem and
   the player give it, and only the final submission is judged against what the problem asks for, never
@@ -83,7 +83,9 @@ For any skill of any subject, a component passes when all of these hold:
    showing that consequence by how they sit is allowed.
 3. **Every legal action shows the state it produces (R5 rules 1 and 2).** No legal move is blocked or judged
    right or wrong, and nothing before the move tells helpful moves apart from unhelpful ones.
-4. **Every drag belongs to one step (R3).** A drag that does parts of several steps fails. A step may take
+4. **Every drag of a skill's pieces belongs to one step of it (R3).** A drag that does parts of several steps
+   fails. A drag that belongs to no skill (bringing work back into view, connecting components: framework.ts
+   `move`, and starting a contained component with `call`) counts for nothing and must change no skill's work. A step may take
    several drags (framework.ts `part`, then `own` for the drag that finishes it), when that is how the hands
    would most naturally do it.
 5. **The same component everywhere (R4, R6).** It works on any values the skill takes and sits unchanged

@@ -6,22 +6,22 @@
 // and the result is read from them (note 169 §2).
 //
 // The picture: the numbers wait as cards in a row along the bottom. The bench, on the left, is where one number is
-// tested: the player carries a card up to the bench slot, which calls the prime test on it (the call is the
-// caller's step), and the test's own component takes the card over, under the same id, and is drawn there whole.
+// tested: the player carries a card up to the bench slot, which calls the prime test on it (a drop that belongs
+// to no skill), and the test's own component takes the card over, under the same id, and is drawn there whole.
 // Carrying the next card to the bench puts the bench's number away: its card, still the test's own card and
 // still carried by the test's own drag, goes to the tally on the right (a row for "prime" lined up with the
 // test's own prime bin, a row for "composite" lined up with its own composite bin, one column per number), or, if
 // no verdict was given, back to its place in the row. The test's other pieces are put away with it (drawn at no
-// size) and can't be reached again; its card can, and carrying it to the other row gives the other verdict as the
-// test's own step records it. The skill's result is the numbers whose cards stand in the prime row.
+// size); carrying its card back to the bench slot brings the whole test back as it was left (a drop that belongs
+// to no skill), and carrying it to the other row gives the other verdict as the test's own step records it. The skill's result is the numbers whose cards stand in the prime row.
 //
-// No own step, so nothing to judge here: the drops are the calls (`call` records) and the contained components'
-// own. A given that is also a piece this component moves (each number's card) is left out of `shown`.
+// No own step, so nothing to judge here: the drops are the calls and reopenings (`call` and `move` records, which
+// count for nothing) and the contained components' own. A given that is also a piece this component moves (each number's card) is left out of `shown`.
 import type { ReactElement } from "react";
 import type { Draggable } from "dragology";
 import { translate } from "dragology";
-import { begin, call, callResult, drawCall, type CallOpts, type ComponentDef, type ComponentState, type Value } from "../framework";
-import { primeTestByFactorPairs, type Verdict } from "./prime_test_by_factor_pairs";
+import { begin, call, callResult, drawCall, move, type CallOpts, type ComponentDef, type ComponentState, type Value } from "../framework";
+import { primeTestByFactorPairs, verdictDrops, type PrimeTestPairsState, type Verdict } from "./prime_test_by_factor_pairs";
 
 export type PrimesAmongState = ComponentState & {
   ns: number[];
@@ -59,8 +59,11 @@ function start(g: Record<string, Value>): PrimesAmongState {
 
 /** The drop of number i's card on the bench: the call of the prime test on it. */
 const callDrop = (s: PrimesAmongState, i: number): PrimesAmongState => call(s, primeTestByFactorPairs, at(i), { n: s.ns[i] }, { open: i });
+/** The drop of a put-away number's card back on the bench: its test comes back into view, whole and as it was
+ *  left. A drop that belongs to no skill (interfaces/README.md, "The interfaces"), so it is a `move`. */
+export const reopenDrop = (s: PrimesAmongState, i: number): PrimesAmongState => move(s, { open: i });
 function moves(s: PrimesAmongState): PrimesAmongState[] {
-  return s.ns.flatMap((_, i) => (called(s, i) ? [] : [callDrop(s, i)]));
+  return s.ns.flatMap((_, i) => (!called(s, i) ? [callDrop(s, i)] : s.open === i ? [] : [reopenDrop(s, i)]));
 }
 function dragged(to: PrimesAmongState): string {
   return `${at(to.open as number)}.card`;
@@ -87,6 +90,12 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
         const v = verdictOf(s, i);
         const p = v ? shelfAt(v, i) : lineAt(i);
         return { ...p, k: KC };
+      },
+      // a put-away card: back on the bench to reopen its test, or to either verdict row as the test's own step
+      carry: (id) => {
+        if (id !== "card" || s.open === i) return undefined;
+        const lifted = verdictDrops(s.calls[at(i)] as PrimeTestPairsState).map((c) => ({ ...s, calls: { ...s.calls, [at(i)]: c } }));
+        return () => d.closest([reopenDrop(s, i), ...lifted]).withFloating().whenFar(s, { gap: 120 });
       },
     };
     els.push(<g id={`test-${i}`}>{drawCall(props, primeTestByFactorPairs, at(i), opts)}</g>);

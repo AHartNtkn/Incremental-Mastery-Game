@@ -1,5 +1,5 @@
 // One problem on its library component, in a card over the town (interfaces/README.md "The interfaces").
-// The component is drawn and dragged by its own drawing (dragology); every drop is one step and adds one record
+// The component is drawn and dragged by its own drawing (dragology); every drop adds one record, counted toward a skill only when it works that skill's pieces
 // (interfaces/src/library/framework.ts). Undo is free and gives no time back. Nothing is judged here: the card
 // judges the end state the player hands in with Done (interfaces/src/library/item.ts judge).
 //

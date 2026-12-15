@@ -14,15 +14,22 @@ import { Modifier, modifier, renderStateReadOnly, type DragFrame, type Draggable
 export type Value = unknown;
 export type Givens = Record<string, Value>;
 
-/** One drop. Every drop belongs to exactly one step (interfaces/README.md, "The interfaces"); a step may take one
- *  drop or several. `part`: a drop of one of the skill's own steps that doesn't finish it, such as dealing one
- *  piece out, under the rule of the step it belongs to. `own`: the drop that finishes one of the skill's own
- *  steps (or the only one), its rule applied to `inputs` leaving `result`. `call`: the
- *  caller's step that starts a contained skill's component on `givens`, held at `calls[at]`. */
+/** The record of one drop (interfaces/README.md, "The interfaces"). A drop that works this skill's pieces belongs to
+ *  one step of it and counts toward it; a step may take one drop or several. `part`: a drop of one of the skill's
+ *  own steps that doesn't finish it, such as dealing one piece out, under the rule of the step it belongs to.
+ *  `own`: the drop that finishes one of the skill's own steps (or the only one), its rule applied to `inputs`
+ *  leaving `result`. The other two belong to no skill and count for nothing; they are kept only so the records
+ *  read in order: `call`, which starts a contained skill's component on `givens`, held at `calls[at]` (whether by
+ *  a drop or at the start), and `move`, any other drop that changes no skill's work, such as bringing earlier
+ *  work back into view. */
 export type StepRecord =
   | { kind: "own"; rule: string; inputs: Value[]; result: Value }
   | { kind: "part"; rule: string }
-  | { kind: "call"; skill: string; at: string; givens: Givens };
+  | { kind: "call"; skill: string; at: string; givens: Givens }
+  | { kind: "move" };
+
+/** Whether a record counts toward its skill (`own` and `part`) or belongs to no skill (`call` and `move`). */
+export const counts = (r: StepRecord): boolean => r.kind === "own" || r.kind === "part";
 
 /** What every component's state holds besides its own pieces: which skill it is, the records of the drops
  *  made in it, in order, and the states of the contained components it has called, by place. */
@@ -87,6 +94,12 @@ export function own<S extends ComponentState>(state: S, rule: string, inputs: Va
  *  pieces after the drop), with a `part` record under the step's rule. The drop that finishes the step is `own`. */
 export function part<S extends ComponentState>(state: S, rule: string, next: Partial<S> = {}): S {
   return { ...state, ...next, steps: [...state.steps, { kind: "part", rule }] };
+}
+
+/** The state a drop that belongs to no skill leads to, such as bringing earlier work back into view: `next`
+ *  changes only how the work is laid out, never a skill's work, and the record counts for nothing. */
+export function move<S extends ComponentState>(state: S, next: Partial<S> = {}): S {
+  return { ...state, ...next, steps: [...state.steps, { kind: "move" }] };
 }
 
 /** The state a drop that calls a contained skill leads to: that skill's component started on `givens` and
