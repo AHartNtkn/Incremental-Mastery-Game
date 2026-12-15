@@ -94,9 +94,16 @@ def brief(subject, sid):
     if used:
         out += ["## The skills it contains, and those some of its problems also use", "",
                 "Use each one's component from the library inside yours (`call`, `drawCall`) wherever the method does that "
-                "skill's step, in every case that does; never copy it, and never do its step yourself (note 169 §2). Hand it "
-                "givens your screen already shows, so they appear once, and let your own steps act on its result directly, "
-                "not on a copy (interfaces/README.md, \"Built to be contained\").", ""]
+                "skill's step, in every case that does; never copy it, and never do its step yourself (note 169 §2). Whatever "
+                "it shares with yours appears once and is acted on directly (interfaces/README.md, \"Built to be contained\"). "
+                "The framework's means: a given your screen only displays is passed in `call`'s `shown`, and it doesn't draw it; "
+                "a given that is also a piece the player moves in it is drawn by it alone once it is called (draw yours only "
+                "before that). Its result pieces (`resultPieces`) are yours to act on: `drawCall`'s `carry` gives your own drag "
+                "to one, and `place` puts any of its pieces where your screen needs it, including the places its result lands "
+                "in, which can serve as your own. Never restate its result in pieces or places of your own: a step of yours "
+                "that only moves its result to where its result already says it belongs is not a step (interfaces/README.md, "
+                "\"The interfaces\"); where the method's own step only gathers contained results, it has no drag, and your "
+                "result is read from theirs.", ""]
         for c in used:
             out += [f"### `{c}`" + ("" if c in have else " (no component yet: report this, don't build it)"), "",
                     definition(c, defs[c], names, P), ""]
@@ -106,8 +113,11 @@ def brief(subject, sid):
                 "Your component will sit, unchanged, inside the components of these skills, where the player does this "
                 "skill as one step of a longer job and its result feeds that job (interfaces/README.md, \"Components are "
                 "building blocks, not problems\" and \"Built to be contained\"). Design it so it still reads and works there, "
-                "at the smaller size the caller gives it: givens the caller already shows appear once, and the caller's own "
-                "steps can act on your result directly.", ""]
+                "at the smaller size the caller gives it (`drawCall`'s `frame`). A given the caller already shows arrives "
+                "named in your state's `shown`: draw it only where `shows(state, name)` is true. Name the pieces that make "
+                "up your result in `resultPieces`, so the caller's own steps can act on them directly; and since a caller "
+                "may `place` any of your pieces elsewhere, draw each result piece and each place it lands in as its own "
+                "piece with an id.", ""]
         out += [f"- `{u}`: takes {defs[u]['takes']}; produces {defs[u]['produces']}" for u in users] + [""]
     out += ["## Base", "", "What every player can already do, never a step of yours: " + ", ".join(f"`{b}`" for b in skills["base"])
             + ". Whether any other step is the player's or the base's depends on its values (P, \"Where the graph starts\"): "
