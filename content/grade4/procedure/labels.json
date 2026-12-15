@@ -3354,7 +3354,7 @@
   },
   "common_factor_among": {
    "produces": "every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
-   "takes": "several whole numbers and some candidate numbers"
+   "takes": "several whole numbers, each 1 or more, and some candidate whole numbers, each 1 or more"
   },
   "compare_difference": {
    "produces": "how much the larger exceeds the smaller",
@@ -3438,7 +3438,7 @@
   },
   "count_multiples_upto": {
    "produces": "how many of its multiples are at most the limit",
-   "takes": "a whole number and a limit"
+   "takes": "a whole number, 1 or more, and a whole-number limit"
   },
   "count_perpendicular_pairs": {
    "produces": "the number of pairs of its sides that are perpendicular, each pair counted once",
@@ -3505,6 +3505,10 @@
    "takes": "a decimal x and a list of decimals"
   },
   "dec_notation": {
+   "givens": {
+    "w": "a whole number",
+    "x": "a decimal less than 1"
+   },
    "produces": "their sum written as one decimal",
    "takes": "a whole number and a decimal less than 1"
   },
@@ -3618,19 +3622,19 @@
   },
   "divides_test": {
    "produces": "whether the first is a factor of the second",
-   "takes": "two whole numbers"
+   "takes": "two whole numbers, the first 1 or more"
   },
   "divides_test_by_difference": {
    "produces": "whether the first is a factor of the second, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "takes": "two whole numbers"
+   "takes": "two whole numbers, the first 1 or more"
   },
   "divides_test_by_factor_regroup": {
    "produces": "whether the first is a factor of the second, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
-   "takes": "two whole numbers"
+   "takes": "two whole numbers, the first 1 or more"
   },
   "divides_test_by_multiples_upto": {
    "produces": "whether the first is a factor of the second, by a method that also finds every multiple of it from the number itself up to and including the limit, each listed once, in any order",
-   "takes": "two whole numbers"
+   "takes": "two whole numbers, the first 1 or more"
   },
   "division_claim_check": {
    "produces": "whether the claim is right, and if not, what is wrong and the right quotient and remainder",
@@ -3778,11 +3782,11 @@
   },
   "factor_pairs": {
    "produces": "every factor pair of the number, each listed once: a factor pair is two whole numbers whose product is the number; order within a pair doesn't count (a × b and b × a are one pair); a number times itself is one pair; the pairs may be listed in any order",
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "factor_pairs_by_divides_test": {
    "produces": "every factor pair of the number, each listed once: a factor pair is two whole numbers whose product is the number; order within a pair doesn't count (a × b and b × a are one pair); a number times itself is one pair; the pairs may be listed in any order, by a method that also finds whether the first is a factor of the second",
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "factor_regroup": {
    "produces": "the number regrouped as a product of three factors, showing more of its factors",
@@ -3790,7 +3794,7 @@
   },
   "factors": {
    "produces": "every whole number that divides it with no remainder, 1 and itself included, each listed once, in any order",
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "figure_angle": {
    "produces": "the measure of a named angle at that point",
@@ -3994,7 +3998,7 @@
   },
   "greatest_multiple_below": {
    "produces": "its largest multiple below the bound",
-   "takes": "a whole number and a bound"
+   "takes": "a whole number, 1 or more, and a whole-number bound greater than it"
   },
   "groups_area_expression": {
    "produces": "an area model of them and an expression for the total area",
@@ -4221,6 +4225,10 @@
    "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down"
   },
   "mixed_rename": {
+   "givens": {
+    "d": "a whole number, 1 or more",
+    "x": "a mixed number or a whole number"
+   },
    "produces": "the same number with one whole fewer and d more parts of 1/d (such as a whole number as one less whole plus d/d)",
    "takes": "a mixed number or whole number and a denominator d"
   },
@@ -4294,19 +4302,19 @@
   },
   "multiple_index": {
    "produces": "which multiple it is: what the number must be multiplied by to give it",
-   "takes": "a whole number and one of its multiples"
+   "takes": "a whole number, 1 or more, and one of its multiples"
   },
   "multiple_ones_digits": {
    "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order",
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "multiple_ones_digits_by_product": {
    "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "multiples_upto": {
    "produces": "every multiple of it from the number itself up to and including the limit, each listed once, in any order",
-   "takes": "a whole number and a limit"
+   "takes": "a whole number, 1 or more, and a whole-number limit not less than it"
   },
   "name_drawn_shape": {
    "produces": "the most specific name that fits it (for example square rather than rectangle where all its sides are equal), and the attributes that show it",
@@ -4370,7 +4378,7 @@
   },
   "ordered_factor_pairs": {
    "produces": "every ordered pair of whole numbers with that product, each listed once: a × b and b × a are two pairs when a and b differ, and a × a is one pair; in any order",
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "packages_for_amount": {
    "produces": "the fewest packages that hold at least that much",
@@ -4506,11 +4514,11 @@
   },
   "primes_among": {
    "produces": "every one of them that is prime, each listed once, in any order, or that none is",
-   "takes": "several whole numbers"
+   "takes": "several different whole numbers, each greater than 1 (0 and 1 are never among them)"
   },
   "primes_upto": {
    "produces": "every prime number from 2 up to and including the limit, each listed once, in any order",
-   "takes": "a limit"
+   "takes": "a whole number limit, 2 or more"
   },
   "product": {
    "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
@@ -5033,6 +5041,10 @@
    "takes": "two whole numbers each with one digit unknown, the unknowns independent"
   },
   "whole_as_fraction": {
+   "givens": {
+    "d": "a whole number, 1 or more",
+    "w": "a whole number (or a fraction whose numerator is a multiple of its denominator)"
+   },
    "produces": "the whole number written as a fraction with denominator d (or such a fraction written as the whole number)",
    "takes": "a whole number and a denominator d (any d, including 5, 10, 12 and 100)"
   },

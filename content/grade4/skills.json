@@ -102,11 +102,14 @@
   }
  ],
  "build": "procedure/definitions.py (procedure/tasks.md, \"What crosses between them\")",
- "schema": "skill-definitions/4",
+ "schema": "skill-definitions/5",
  "skills": {
   "all_claim_test": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "claim": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -120,6 +123,9 @@
   "all_segments": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "points": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -134,6 +140,9 @@
   "angle_classify_drawn": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "angle": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); rays: a list, each item a list, each item a list, each item a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -163,6 +172,9 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "corners": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "sum"
@@ -182,6 +194,9 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "d": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -203,6 +218,12 @@
     "difference_add_up",
     "sum"
    ],
+   "givens": {
+    "d": "a whole number (only in some problems)",
+    "known": "a list, each item a whole number or an empty list (only in some problems)",
+    "n": "a whole number (only in some problems)",
+    "whole": "a whole number (only in some problems)"
+   },
    "method_steps": [
     "difference"
    ],
@@ -242,6 +263,9 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "d": "a whole number"
+   },
    "method_steps": [
     "own",
     "product",
@@ -259,6 +283,9 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "parts": "a list, each item a whole number"
+   },
    "method_steps": [
     "sum"
    ],
@@ -273,6 +300,9 @@
   "angles_fill_turn": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "d": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -292,6 +322,12 @@
     "divide_bracket",
     "unit_add_sub"
    ],
+   "givens": {
+    "areas": "a list, each item a whole number",
+    "left": "a whole number",
+    "lengths": "a list, each item a whole number or nothing",
+    "side": "a whole number"
+   },
    "method_steps": [
     "own",
     "div_fact_remainder"
@@ -315,6 +351,10 @@
     "equiv_scale"
    ],
    "extras": [],
+   "givens": {
+    "model": "a record of columns: a whole number; shaded: a whole number",
+    "r": "a whole number"
+   },
    "method_steps": [
     "equiv_scale"
    ],
@@ -340,6 +380,10 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "model": "a record of columns: a whole number; shaded: a whole number",
+    "r": "a whole number"
+   },
    "method_steps": [
     "own",
     "equiv_scale",
@@ -359,6 +403,9 @@
     "frac_decompose"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -386,6 +433,9 @@
     "mixed_sub_count_up"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction"
+   },
    "method_steps": [
     "own",
     "frac_vs_benchmark",
@@ -418,6 +468,12 @@
     "unit_times_digit",
     "whole_times_frac"
    ],
+   "givens": {
+    "cuts": "a list, each item a list, each item text (an amount with its unit, a time, a name or a statement, as written) or an empty list",
+    "l": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "w": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "width": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "sum",
     "own",
@@ -447,6 +503,12 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "cuts": "an empty list",
+    "l": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "w": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "width": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "mixed_add",
@@ -470,6 +532,10 @@
     "convert_compound_by_product"
    ],
    "extras": [],
+   "givens": {
+    "q": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -481,6 +547,11 @@
     "convert_by_sum"
    ],
    "extras": [],
+   "givens": {
+    "q": "a whole number",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -492,6 +563,11 @@
     "times_ten"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number",
+    "g": "a whole number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -502,6 +578,11 @@
     "frac_decompose_by_frac_add_like"
    ],
    "extras": [],
+   "givens": {
+    "d": "a whole number",
+    "m": "a whole number",
+    "x": "a fraction"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -519,6 +600,10 @@
     "frac_compare_distance_to_one"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction",
+    "y": "a fraction"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -532,6 +617,10 @@
     "frac_compare_common_numerator"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction",
+    "y": "a mixed number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -546,6 +635,10 @@
     "frac_compare_number_line"
    ],
    "extras": [],
+   "givens": {
+    "x": "a mixed number",
+    "y": "a fraction"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -560,6 +653,10 @@
     "frac_compare_common_numerator_by_mixed_sub"
    ],
    "extras": [],
+   "givens": {
+    "x": "a mixed number",
+    "y": "a mixed number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -573,6 +670,10 @@
     "mixed_to_fraction"
    ],
    "extras": [],
+   "givens": {
+    "x": "a mixed number",
+    "y": "a fraction"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -586,6 +687,10 @@
     "mixed_to_fraction"
    ],
    "extras": [],
+   "givens": {
+    "x": "a mixed number",
+    "y": "a mixed number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -596,6 +701,9 @@
     "mixed_add_make_one"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction or a mixed number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -606,6 +714,9 @@
     "mixed_add_make_one"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a mixed number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -618,6 +729,10 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "x": "a mixed number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -629,6 +744,10 @@
     "mixed_sub_count_up"
    ],
    "extras": [],
+   "givens": {
+    "part": "a fraction",
+    "whole": "a whole number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -640,6 +759,10 @@
     "missing_part_by_frac_missing_addend"
    ],
    "extras": [],
+   "givens": {
+    "part": "a mixed number",
+    "whole": "a whole number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -651,6 +774,9 @@
     "prime_test_by_factors"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -664,6 +790,10 @@
     "unit_times_digit_by_factor_regroup"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -677,6 +807,10 @@
     "divide_partial_quotients"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -687,6 +821,10 @@
     "rect_side_from_perimeter_by_divide"
    ],
    "extras": [],
+   "givens": {
+    "P": "a whole number",
+    "l": "a whole number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -698,6 +836,10 @@
     "square_side_from_perimeter_by_missing_factor"
    ],
    "extras": [],
+   "givens": {
+    "p": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -709,6 +851,10 @@
     "take_away_many"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction",
+    "ys": "a list, each item a fraction"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -720,6 +866,10 @@
     "mixed_sub_count_up"
    ],
    "extras": [],
+   "givens": {
+    "x": "a whole number",
+    "ys": "a list, each item a fraction"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -731,6 +881,10 @@
     "whole_times_mixed"
    ],
    "extras": [],
+   "givens": {
+    "a": "a mixed number",
+    "k": "a whole number"
+   },
    "own_steps": [],
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "sampled": [],
@@ -739,6 +893,9 @@
   "claim_true": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "claim": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -759,6 +916,9 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "t": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "product",
     "own",
@@ -778,6 +938,9 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "coins": "a record of dime: a whole number; penny: a whole number; quarter: a whole number"
+   },
    "method_steps": [
     "own",
     "product"
@@ -796,6 +959,10 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "a": "a list, each item a list, each item a fraction or a whole number",
+    "b": "a list, each item a list, each item a fraction or a whole number"
+   },
    "method_steps": [
     "whole_times_frac",
     "to_mixed",
@@ -814,6 +981,9 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "pairs": "a list, each item a list, each item a whole number"
+   },
    "method_steps": [
     "unit_times_digit",
     "sum"
@@ -832,6 +1002,10 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "limit": "a whole number",
+    "pairs": "a list, each item a list, each item a fraction or a whole number"
+   },
    "method_steps": [
     "whole_times_frac",
     "to_mixed",
@@ -849,6 +1023,10 @@
     "divides_test_by_multiples_upto"
    ],
    "extras": [],
+   "givens": {
+    "candidates": "a list, each item a whole number",
+    "ns": "a list, each item a whole number"
+   },
    "method_steps": [
     "divides_test",
     "own"
@@ -858,7 +1036,7 @@
    "sampled": [
     "0d57b4b58320eb126f6ed05d9919d467a32b05811f12a629ec8acb4679a1a5c8"
    ],
-   "takes": "several whole numbers and some candidate numbers"
+   "takes": "several whole numbers, each 1 or more, and some candidate whole numbers, each 1 or more"
   },
   "compare_difference": {
    "contains": [
@@ -868,6 +1046,10 @@
     "frac_sub_like",
     "mixed_difference"
    ],
+   "givens": {
+    "a": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)",
+    "b": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "difference"
    ],
@@ -892,6 +1074,9 @@
   "complete_symmetric": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "half": "a record of line: a list, each item a list, each item a whole number; path: a list, each item a list, each item a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); polygon: a list, each item a list, each item a whole number (only in some problems)"
+   },
    "method_steps": [
     "own"
    ],
@@ -907,6 +1092,10 @@
   "compose_units": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "c": "a whole number",
+    "u": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -929,6 +1118,10 @@
   "construct_with_attributes": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "paper": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "shape": "a record of equal_sides: a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a whole number (only in some problems); obtuse_angles: a whole number (only in some problems); parallel_pairs: a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a whole number (only in some problems); right_angles: a whole number (only in some problems); sides: a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -954,6 +1147,11 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number",
+    "k": "a whole number"
+   },
    "method_steps": [
     "product",
     "divide",
@@ -973,6 +1171,11 @@
     "convert"
    ],
    "extras": [],
+   "givens": {
+    "big": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "counts": "a list, each item a whole number",
+    "small": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "unit_ratio",
     "own",
@@ -994,6 +1197,11 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "big": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "counts": "a list, each item a whole number",
+    "small": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "unit_ratio",
     "own",
@@ -1028,6 +1236,13 @@
     "times_ten",
     "unit_times_digit"
    ],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "q": "a fraction or a mixed number or a whole number (only in some problems)",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)"
+   },
    "method_steps": [
     "unit_ratio",
     "own"
@@ -1107,6 +1322,11 @@
     "times_as_many",
     "times_ten"
    ],
+   "givens": {
+    "q": "a mixed number or a whole number",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "unit_ratio",
     "own",
@@ -1151,6 +1371,12 @@
     "convert"
    ],
    "extras": [],
+   "givens": {
+    "claim": "a whole number",
+    "q": "a whole number",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "convert",
     "own"
@@ -1170,6 +1396,10 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "q": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "convert",
     "sum"
@@ -1199,6 +1429,10 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "q": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "unit_ratio",
     "own",
@@ -1218,6 +1452,11 @@
     "convert"
    ],
    "extras": [],
+   "givens": {
+    "q": "a whole number",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "unit_ratio",
     "own"
@@ -1236,6 +1475,11 @@
     "unit_ratio"
    ],
    "extras": [],
+   "givens": {
+    "q": "a whole number",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "unit_ratio",
     "own"
@@ -1257,6 +1501,11 @@
     "unit_ratio"
    ],
    "extras": [],
+   "givens": {
+    "q": "a whole number",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "unit_ratio",
@@ -1275,6 +1524,10 @@
     "angle_missing_part"
    ],
    "extras": [],
+   "givens": {
+    "corner": "a whole number",
+    "shape": "a record of polygon: a list, each item a list, each item a whole number"
+   },
    "method_steps": [
     "own",
     "angle_missing_part"
@@ -1296,6 +1549,10 @@
     "divide_bracket"
    ],
    "extras": [],
+   "givens": {
+    "money": "a whole number",
+    "price": "a whole number"
+   },
    "method_steps": [
     "divide",
     "own"
@@ -1313,6 +1570,10 @@
     "multiples_upto"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "multiples_upto",
     "own"
@@ -1322,13 +1583,16 @@
    "sampled": [
     "d935bdd3df712103f77ed49749b9840a2d2746f597cd24cc468d03175e99af16"
    ],
-   "takes": "a whole number and a limit"
+   "takes": "a whole number, 1 or more, and a whole-number limit"
   },
   "count_perpendicular_pairs": {
    "contains": [
     "perpendicular_pairs"
    ],
    "extras": [],
+   "givens": {
+    "shape": "a record of polygon: a list, each item a list, each item a whole number"
+   },
    "method_steps": [
     "perpendicular_pairs",
     "own"
@@ -1345,6 +1609,10 @@
    "extras": [
     "sum"
    ],
+   "givens": {
+    "counts": "a record keyed by labels or numbers, each value a whole number",
+    "u": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -1371,6 +1639,10 @@
     "times_ten"
    ],
    "extras": [],
+   "givens": {
+    "counts": "a record keyed by labels or numbers, each value a whole number",
+    "u": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "times_ten"
@@ -1391,6 +1663,9 @@
     "equiv_with_denominator",
     "greatest_least"
    ],
+   "givens": {
+    "data": "a list, each item a fraction or a mixed number or a list, each item a mixed number"
+   },
    "method_steps": [
     "own",
     "equiv_with_denominator",
@@ -1413,6 +1688,9 @@
   "data_total": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "plot": "a record keyed by labels or numbers, each value a whole number"
+   },
    "method_steps": [
     "own",
     "frac_add_like",
@@ -1431,6 +1709,10 @@
     "equiv_with_denominator"
    ],
    "extras": [],
+   "givens": {
+    "x": "a decimal",
+    "y": "a decimal"
+   },
    "method_steps": [
     "own"
    ],
@@ -1461,6 +1743,10 @@
     "equiv_scale"
    ],
    "extras": [],
+   "givens": {
+    "x": "a decimal",
+    "y": "a decimal"
+   },
    "method_steps": [
     "own"
    ],
@@ -1479,6 +1765,10 @@
    "extras": [
     "to_decimal"
    ],
+   "givens": {
+    "counts": "a record keyed by labels or numbers, each value a whole number (only in some problems)",
+    "x": "a decimal (only in some problems)"
+   },
    "method_steps": [
     "own"
    ],
@@ -1510,6 +1800,9 @@
    "extras": [
     "to_decimal"
    ],
+   "givens": {
+    "counts": "a record keyed by labels or numbers, each value a whole number"
+   },
    "method_steps": [
     "own",
     "to_decimal"
@@ -1533,6 +1826,10 @@
   "dec_notation": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "w": "a whole number",
+    "x": "a decimal less than 1"
+   },
    "own_steps": [],
    "produces": "their sum written as one decimal",
    "sampled": [],
@@ -1543,6 +1840,10 @@
     "dec_compare"
    ],
    "extras": [],
+   "givens": {
+    "order": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "xs": "a list, each item a decimal"
+   },
    "method_steps": [
     "own",
     "dec_compare",
@@ -1563,6 +1864,9 @@
    "extras": [
     "to_decimal"
    ],
+   "givens": {
+    "xs": "a list, each item a decimal or a fraction or a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "mixed_add"
@@ -1586,6 +1890,9 @@
    "extras": [
     "to_decimal"
    ],
+   "givens": {
+    "xs": "a list, each item a decimal or a list, each item a decimal or a fraction"
+   },
    "method_steps": [
     "decimal_to_fraction",
     "mixed_add",
@@ -1620,6 +1927,10 @@
     "counts_units_in"
    ],
    "extras": [],
+   "givens": {
+    "u": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "x": "a decimal"
+   },
    "method_steps": [
     "own",
     "counts_units_in"
@@ -1637,6 +1948,9 @@
     "decimal_to_fraction"
    ],
    "extras": [],
+   "givens": {
+    "x": "a decimal"
+   },
    "method_steps": [
     "own",
     "decimal_to_fraction",
@@ -1654,6 +1968,9 @@
     "counts_units_in"
    ],
    "extras": [],
+   "givens": {
+    "x": "a decimal"
+   },
    "method_steps": [
     "own",
     "counts_units_in",
@@ -1673,6 +1990,16 @@
     "unit_add_sub"
    ],
    "extras": [],
+   "givens": {
+    "P": "a whole number (only in some problems)",
+    "a": "a whole number (only in some problems)",
+    "b": "a whole number (only in some problems)",
+    "change": "a whole number (only in some problems)",
+    "end": "a whole number (only in some problems)",
+    "l": "a whole number (only in some problems)",
+    "s": "a whole number (only in some problems)",
+    "t": "a whole number (only in some problems)"
+   },
    "method_steps": [
     "counts_units_in",
     "unit_add_sub",
@@ -1730,6 +2057,10 @@
     "from_unit_counts"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "own",
     "from_unit_counts"
@@ -1747,6 +2078,10 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "unit_add_sub",
     "sum"
@@ -1762,6 +2097,10 @@
   "digit_places_compare": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "n": "a decimal",
+    "places": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -1778,6 +2117,10 @@
     "from_unit_counts"
    ],
    "extras": [],
+   "givens": {
+    "g": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "own",
     "from_unit_counts"
@@ -1795,6 +2138,11 @@
     "digit_value"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number",
+    "g": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -1814,6 +2162,13 @@
     "round_preimage_extreme",
     "whole_compare"
    ],
+   "givens": {
+    "choose": "a whole number (only in some problems)",
+    "digits": "a list, each item a whole number",
+    "t": "a whole number",
+    "u": "a whole number",
+    "which": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -1832,6 +2187,9 @@
     "mixed_notation"
    ],
    "extras": [],
+   "givens": {
+    "expr": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "mixed_notation",
     "own"
@@ -1854,6 +2212,14 @@
     "from_unit_counts",
     "unit_times_digit"
    ],
+   "givens": {
+    "a": "a whole number (only in some problems)",
+    "b": "a whole number (only in some problems)",
+    "k": "a whole number (only in some problems)",
+    "n": "a whole number (only in some problems)",
+    "t": "a whole number (only in some problems)",
+    "x": "a whole number (only in some problems)"
+   },
    "method_steps": [
     "own"
    ],
@@ -1927,6 +2293,11 @@
     "from_unit_counts_regroup",
     "times_ten"
    ],
+   "givens": {
+    "c": "a whole number (only in some problems)",
+    "counts": "a record keyed by labels or numbers, each value a whole number (only in some problems)",
+    "u": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)"
+   },
    "method_steps": [
     "own"
    ],
@@ -1951,6 +2322,13 @@
     "unit_times_digit"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number (only in some problems)",
+    "b": "a whole number (only in some problems)",
+    "p": "a whole number (only in some problems)",
+    "t": "a whole number (only in some problems)",
+    "x": "a whole number (only in some problems)"
+   },
    "method_steps": [
     "div_fact_remainder",
     "times_ten",
@@ -2073,6 +2451,10 @@
    "extras": [
     "product"
    ],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -2097,6 +2479,10 @@
     "times_ten",
     "unit_times_digit"
    ],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "product",
     "own",
@@ -2122,6 +2508,10 @@
     "expanded"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "div_fact_remainder"
    ],
@@ -2150,6 +2540,10 @@
     "unit_times_digit"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "unit_times_digit",
     "base:add_sub_within_1000",
@@ -2176,6 +2570,10 @@
     "product",
     "sum"
    ],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "unit_times_digit",
     "product"
@@ -2199,6 +2597,10 @@
     "divide_bracket"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -2223,7 +2625,7 @@
     "d59338595e18e2ea8d9a5e09306241e70893db19b199119672ca90f3f0781ff7",
     "f840eea0e610da916e3020cdd07adc428793e2a56c8a56248a787ad8dd776cd6"
    ],
-   "takes": "two whole numbers"
+   "takes": "two whole numbers, the first 1 or more"
   },
   "divides_test_by_difference": {
    "contains": [
@@ -2231,6 +2633,10 @@
     "difference_add_up"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "unit_times_digit",
     "sum",
@@ -2244,13 +2650,17 @@
     "ba6ba3b8933ce21b2c9e3a481b1024fd3908fcbf1805f06bf3bd4d4fd4152c49",
     "de5bbf7064620d5d6173f6e5fa5d4d5c111220b54a3e8529593c4d9ec7b71aa9"
    ],
-   "takes": "two whole numbers"
+   "takes": "two whole numbers, the first 1 or more"
   },
   "divides_test_by_factor_regroup": {
    "contains": [
     "factor_regroup"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "own",
     "factor_regroup",
@@ -2261,13 +2671,17 @@
    "sampled": [
     "c93ad502de05572f670453a3fd8ffa524d1a297ba6b9b1c5ffb6967ebfb4baf8"
    ],
-   "takes": "two whole numbers"
+   "takes": "two whole numbers, the first 1 or more"
   },
   "divides_test_by_multiples_upto": {
    "contains": [
     "multiples_upto"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "multiples_upto",
     "own"
@@ -2278,11 +2692,14 @@
     "5e3b1a37965ba662d5ef7b9bba34db025e63307aedce63473d126afa3c7dae0f",
     "f1a28e0b0b189484eaed57f6c00c7a990a636d75017c8e6911a67127697bc2e5"
    ],
-   "takes": "two whole numbers"
+   "takes": "two whole numbers, the first 1 or more"
   },
   "draw_angle": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "d": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -2300,6 +2717,10 @@
   "draw_named": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "figure": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "points": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -2316,6 +2737,9 @@
   "draw_parallel": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "line": "a record of lines: a list, each item a list, each item a list, each item a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -2329,6 +2753,9 @@
   "draw_perpendicular": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "line": "a record of lines: a list, each item a list, each item a list, each item a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -2345,6 +2772,11 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "amount": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "each": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "n": "a whole number"
+   },
    "method_steps": [
     "product",
     "convert",
@@ -2362,6 +2794,10 @@
   "equation_shows_times": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "eq": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "k": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -2378,6 +2814,9 @@
     "frac_add_like"
    ],
    "extras": [],
+   "givens": {
+    "eq": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -2398,6 +2837,9 @@
     "equiv_scale"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction"
+   },
    "method_steps": [
     "equiv_scale"
    ],
@@ -2423,6 +2865,9 @@
     "equiv_scale"
    ],
    "extras": [],
+   "givens": {
+    "statement": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "equiv_scale",
     "own"
@@ -2444,6 +2889,10 @@
     "equiv_scale"
    ],
    "extras": [],
+   "givens": {
+    "p": "a whole number",
+    "x": "a fraction"
+   },
    "method_steps": [
     "own",
     "equiv_scale"
@@ -2462,6 +2911,9 @@
     "equiv_with_denominator"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "equiv_with_denominator",
     "own"
@@ -2478,6 +2930,10 @@
   "equiv_reduce": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "k": "a whole number (only in some problems)",
+    "x": "a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -2511,6 +2967,9 @@
     "common_factor_among"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction"
+   },
    "method_steps": [
     "common_factor_among",
     "own"
@@ -2527,6 +2986,10 @@
     "times_ten"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "x": "a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -2553,6 +3016,10 @@
     "equiv_with_denominator"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction",
+    "y": "a fraction"
+   },
    "method_steps": [
     "equiv_with_denominator",
     "own"
@@ -2580,6 +3047,11 @@
     "mixed_to_fraction",
     "unit_ratio"
    ],
+   "givens": {
+    "d": "a whole number (only in some problems)",
+    "x": "a fraction or a mixed number",
+    "y": "a fraction (only in some problems)"
+   },
    "method_steps": [
     "equiv_scale"
    ],
@@ -2619,6 +3091,10 @@
     "mixed_notation"
    ],
    "extras": [],
+   "givens": {
+    "d": "a whole number",
+    "x": "a mixed number"
+   },
    "method_steps": [
     "mixed_notation",
     "div_ten",
@@ -2641,6 +3117,10 @@
     "frac_add_like"
    ],
    "extras": [],
+   "givens": {
+    "d": "a whole number",
+    "x": "a fraction"
+   },
    "method_steps": [
     "own",
     "div_ten",
@@ -2661,6 +3141,9 @@
     "from_unit_counts"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "from_unit_counts",
     "own"
@@ -2686,6 +3169,12 @@
     "unit_add_sub",
     "whole_times_frac"
    ],
+   "givens": {
+    "left": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "right": "a fraction or a whole number (only in some problems)",
+    "x": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "y": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)"
+   },
    "method_steps": [
     "whole_times_frac",
     "own"
@@ -2713,6 +3202,9 @@
     "mixed_to_fraction",
     "to_mixed"
    ],
+   "givens": {
+    "xs": "a list, each item a fraction or a list, each item a fraction or a mixed number or a whole number"
+   },
    "method_steps": [
     "frac_add_like",
     "frac_sub_like"
@@ -2734,6 +3226,9 @@
   "factor_pairs": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -2742,13 +3237,16 @@
    "sampled": [
     "b867a3a25c79830e76cfe31656f01a7ba653332984d850df2cb480ca7502ced9"
    ],
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "factor_pairs_by_divides_test": {
    "contains": [
     "divides_test_by_multiples_upto"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "divides_test",
     "own"
@@ -2763,7 +3261,7 @@
     "de06d48c3733fc40471a01df059a6b76abf4a6f4d6a968656e8b09ac55fdc4c2",
     "e510ecf8f97f7d817409ef4ebe6b69ac6f7ecd27f991462afb05fc8057d7e9fd"
    ],
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "factor_regroup": {
    "contains": [
@@ -2773,6 +3271,12 @@
     "divide_bracket",
     "product"
    ],
+   "givens": {
+    "a": "a whole number or nothing",
+    "d": "a whole number",
+    "n": "a whole number",
+    "q": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -2799,6 +3303,9 @@
     "factor_pairs"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "factor_pairs",
     "own"
@@ -2820,7 +3327,7 @@
     "e2cd7da94272d95cdb8150ee1e16b9c8b905e168a1c7ce41a86f5bc2762f4feb",
     "e3e8cf019b55fda9bd64e988edc38de6b667f43a996f4fe223e3c3a2b2a2057e"
    ],
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "figure_angle": {
    "contains": [
@@ -2829,6 +3336,11 @@
    "extras": [
     "sum"
    ],
+   "givens": {
+    "figure": "a record of lines: a list, each item text (an amount with its unit, a time, a name or a statement, as written); meet: text (an amount with its unit, a time, a name or a statement, as written); rays: a list, each item text (an amount with its unit, a time, a name or a statement, as written) (only in some problems); right: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "find": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "known": "a record keyed by labels or numbers, each value a whole number"
+   },
    "method_steps": [
     "own",
     "sum",
@@ -2853,6 +3365,10 @@
   "figure_claim_true": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "claim": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "figure": "a record of equal: a list, each item a list, each item a whole number (only in some problems); labels: a record keyed by labels or numbers, each value a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number; right: a list, each item a whole number (only in some problems); unit: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)"
+   },
    "method_steps": [
     "own"
    ],
@@ -2876,6 +3392,10 @@
     "from_unit_counts_regroup",
     "sum"
    ],
+   "givens": {
+    "a": "a record of difference: a list, each item a record of units: a record keyed by labels or numbers, each value a whole number (only in some problems); expanded: a list, each item a whole number (only in some problems); units: a record keyed by labels or numbers, each value a whole number (only in some problems)",
+    "b": "a record of standard: a whole number (only in some problems); sum: a list, each item a record of units: a record keyed by labels or numbers, each value a whole number (only in some problems); units: a record keyed by labels or numbers, each value a whole number (only in some problems); words: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)"
+   },
    "method_steps": [
     "from_unit_counts",
     "own"
@@ -2903,6 +3423,9 @@
     "to_mixed"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -2943,6 +3466,9 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "own",
     "whole_times_frac",
@@ -2965,6 +3491,9 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "equiv_with_denominator",
     "frac_add_like"
@@ -2992,6 +3521,9 @@
     "to_decimal"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "equiv_with_denominator",
     "sum",
@@ -3022,6 +3554,9 @@
     "frac_add_like"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "equiv_with_denominator",
     "frac_add_like"
@@ -3074,6 +3609,10 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "ways": "a whole number",
+    "x": "a fraction"
+   },
    "method_steps": [
     "as_whole_times_unit",
     "own",
@@ -3099,6 +3638,10 @@
     "frac_compare_same_part",
     "mixed_rename"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number or a whole number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "to_mixed",
     "own"
@@ -3139,6 +3682,10 @@
     "equiv_reduce",
     "equiv_scale"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "to_mixed",
     "frac_vs_benchmark",
@@ -3166,6 +3713,10 @@
     "mixed_notation",
     "whole_as_fraction"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "own"
    ],
@@ -3199,6 +3750,10 @@
     "benchmark_nearest"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction",
+    "y": "a fraction"
+   },
    "method_steps": [
     "benchmark_nearest",
     "own"
@@ -3220,6 +3775,10 @@
     "equiv_reduce",
     "frac_compare_same_part"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "frac_vs_benchmark",
     "own"
@@ -3268,6 +3827,10 @@
     "mixed_to_fraction",
     "multiples_upto"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "common_denominator_pair",
     "frac_compare"
@@ -3332,6 +3895,10 @@
     "frac_compare_same_part"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction or a mixed number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "equiv_scale",
     "own",
@@ -3356,6 +3923,10 @@
     "mixed_sub_count_up"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction or a mixed number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "mixed_sub",
     "own",
@@ -3379,6 +3950,10 @@
     "frac_sub_like"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction",
+    "y": "a fraction"
+   },
    "method_steps": [
     "to_mixed",
     "frac_sub_like",
@@ -3400,6 +3975,10 @@
     "nl_locate"
    ],
    "extras": [],
+   "givens": {
+    "x": "a mixed number",
+    "y": "a fraction"
+   },
    "method_steps": [
     "nl_locate",
     "own"
@@ -3414,6 +3993,10 @@
   "frac_compare_same_part": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "x": "a fraction",
+    "y": "a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -3440,6 +4023,12 @@
     "mixed_to_fraction",
     "whole_as_fraction"
    ],
+   "givens": {
+    "d": "a whole number (only in some problems)",
+    "k": "a whole number (only in some problems)",
+    "m": "a whole number (only in some problems)",
+    "x": "a fraction or a mixed number or a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -3476,6 +4065,11 @@
     "frac_add_like"
    ],
    "extras": [],
+   "givens": {
+    "d": "a whole number",
+    "m": "a whole number",
+    "x": "a fraction"
+   },
    "method_steps": [
     "own",
     "frac_add_like",
@@ -3499,6 +4093,10 @@
     "frac_sub_like",
     "mixed_notation"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "own"
    ],
@@ -3541,6 +4139,10 @@
     "to_mixed",
     "whole_as_fraction"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "own",
     "mixed_add"
@@ -3574,6 +4176,9 @@
     "equiv_with_denominator"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -3602,6 +4207,10 @@
    "extras": [
     "mixed_add"
    ],
+   "givens": {
+    "a": "a fraction or a mixed number or text (an amount with its unit, a time, a name or a statement, as written)",
+    "s": "a whole number"
+   },
    "method_steps": [
     "mixed_add"
    ],
@@ -3624,6 +4233,10 @@
   "frac_model_make": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "d": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -3639,6 +4252,9 @@
   "frac_model_read": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "model": "a record of parts: a whole number; shaded: a whole number; wholes: a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -3652,6 +4268,10 @@
   "frac_of_unequal_wholes": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "x": "a fraction",
+    "y": "a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -3667,6 +4287,9 @@
     "frac_decompose"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "own",
     "frac_decompose",
@@ -3685,6 +4308,9 @@
     "frac_add_like"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "own",
     "frac_add_like"
@@ -3709,6 +4335,10 @@
     "to_mixed"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction",
+    "y": "a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -3744,6 +4374,10 @@
     "equiv_reduce",
     "whole_times_frac"
    ],
+   "givens": {
+    "b": "a fraction or a mixed number or a whole number",
+    "x": "a fraction or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "frac_compare"
    ],
@@ -3767,6 +4401,9 @@
     "from_unit_counts"
    ],
    "extras": [],
+   "givens": {
+    "terms": "a list, each item a whole number"
+   },
    "method_steps": [
     "own",
     "from_unit_counts"
@@ -3781,6 +4418,9 @@
   "from_unit_counts": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "counts": "a record keyed by labels or numbers, each value a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -3800,6 +4440,9 @@
     "sum",
     "unit_add_sub"
    ],
+   "givens": {
+    "counts": "a record keyed by labels or numbers, each value a whole number"
+   },
    "method_steps": [
     "compose_units",
     "sum",
@@ -3824,6 +4467,10 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "size": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "product",
@@ -3840,6 +4487,10 @@
   "greatest_least": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "which": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "xs": "a list, each item a decimal or a list, each item a decimal or a fraction or a mixed number or a list, each item a decimal or a mixed number or a list, each item a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -3860,6 +4511,10 @@
     "multiples_upto"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "multiples_upto",
     "own"
@@ -3869,7 +4524,7 @@
    "sampled": [
     "7f908aedb48d991b6eb05c3c22e114595f16616630097eca0cd83440190d7189"
    ],
-   "takes": "a whole number and a bound"
+   "takes": "a whole number, 1 or more, and a whole-number bound greater than it"
   },
   "groups_rescale": {
    "contains": [
@@ -3882,6 +4537,11 @@
     "div_fact_remainder",
     "unit_times_digit"
    ],
+   "givens": {
+    "m": "a whole number",
+    "n": "a whole number",
+    "t": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "divide",
     "product"
@@ -3908,6 +4568,10 @@
     "to_mixed",
     "whole_times_frac"
    ],
+   "givens": {
+    "k": "a whole number",
+    "x": "a fraction or a mixed number or a whole number or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "whole_times_frac",
@@ -3946,6 +4610,10 @@
     "frac_add_like"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "x": "a fraction"
+   },
    "method_steps": [
     "own",
     "frac_add_like"
@@ -3960,6 +4628,9 @@
   "has_perpendicular": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "shape": "a record of lines: a list, each item a list, each item a list, each item a whole number (only in some problems); segments: a list, each item a list, each item a list, each item a whole number (only in some problems)"
+   },
    "method_steps": [
     "own"
    ],
@@ -3976,6 +4647,10 @@
   "hour_turn": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "end": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "start": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -3994,6 +4669,10 @@
     "divide_bracket"
    ],
    "extras": [],
+   "givens": {
+    "A": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "s": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "convert",
     "divide",
@@ -4010,6 +4689,12 @@
   "labelled_differ_by": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "d": "a whole number",
+    "direction": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "label": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "table": "a record keyed by labels or numbers, each value a fraction or a mixed number"
+   },
    "method_steps": [
     "own"
    ],
@@ -4027,6 +4712,10 @@
     "unit_add_sub"
    ],
    "extras": [],
+   "givens": {
+    "d": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "difference"
    ],
@@ -4048,6 +4737,9 @@
     "equiv_with_denominator"
    ],
    "extras": [],
+   "givens": {
+    "data": "a list, each item a fraction or a mixed number or a list, each item a mixed number"
+   },
    "method_steps": [
     "own",
     "equiv_with_denominator",
@@ -4064,6 +4756,10 @@
   "lines_relation": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "figure": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number; segments: a list, each item a list, each item a list, each item a whole number",
+    "lines": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -4080,6 +4776,10 @@
   "make_with_units": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "units": "a list, each item a whole number",
+    "x": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -4095,6 +4795,10 @@
     "convert_to_mixed"
    ],
    "extras": [],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "convert",
     "own"
@@ -4121,6 +4825,10 @@
     "difference_add_up"
    ],
    "extras": [],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "unit_ratio"
    ],
@@ -4147,6 +4855,10 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "convert",
     "sum",
@@ -4172,6 +4884,11 @@
     "convert_up",
     "expanded"
    ],
+   "givens": {
+    "order": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "expanded",
     "convert",
@@ -4194,6 +4911,11 @@
     "convert"
    ],
    "extras": [],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "rel": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "convert",
     "own"
@@ -4211,6 +4933,10 @@
     "mixed_sum"
    ],
    "extras": [],
+   "givens": {
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "convert"
    ],
@@ -4241,6 +4967,10 @@
     "convert"
    ],
    "extras": [],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "convert",
@@ -4257,6 +4987,10 @@
   "minute_turn": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "amount": "a whole number",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -4271,6 +5005,10 @@
   "missing_digit_compare": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -4287,6 +5025,10 @@
   "missing_factor": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "p": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -4311,6 +5053,11 @@
     "mixed_sub_count_up",
     "to_decimal"
    ],
+   "givens": {
+    "part": "a decimal or a fraction or a mixed number or a whole number or text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "whole": "a mixed number or a whole number or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "mixed_difference"
    ],
@@ -4351,6 +5098,10 @@
     "to_decimal",
     "to_mixed"
    ],
+   "givens": {
+    "part": "a fraction or a mixed number",
+    "whole": "a whole number"
+   },
    "method_steps": [
     "frac_missing_addend",
     "to_decimal"
@@ -4378,6 +5129,9 @@
    "extras": [
     "frac_add_unlike"
    ],
+   "givens": {
+    "xs": "a list, each item a fraction or a mixed number or a list, each item a mixed number"
+   },
    "method_steps": [
     "own"
    ],
@@ -4423,6 +5177,9 @@
     "frac_sub_like",
     "sum"
    ],
+   "givens": {
+    "xs": "a list, each item a fraction or a mixed number or a list, each item a mixed number"
+   },
    "method_steps": [
     "frac_decompose",
     "mixed_add",
@@ -4464,6 +5221,11 @@
     "difference_add_up"
    ],
    "extras": [],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "difference"
@@ -4526,6 +5288,9 @@
   "mixed_notation": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction or a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -4550,6 +5315,10 @@
     "equiv_scale",
     "to_mixed"
    ],
+   "givens": {
+    "order": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "xs": "a list, each item a decimal or a fraction or a mixed number or a list, each item a decimal or a fraction or a mixed number or a whole number or a list, each item a decimal or a fraction or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "to_decimal",
     "dec_order"
@@ -4571,6 +5340,10 @@
   "mixed_rename": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "d": "a whole number, 1 or more",
+    "x": "a mixed number or a whole number"
+   },
    "own_steps": [],
    "produces": "the same number with one whole fewer and d more parts of 1/d (such as a whole number as one less whole plus d/d)",
    "sampled": [],
@@ -4592,6 +5365,10 @@
     "unit_add_sub",
     "whole_as_fraction"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number or a whole number",
+    "y": "a fraction or a mixed number or a whole number"
+   },
    "method_steps": [
     "mixed_rename",
     "own"
@@ -4663,6 +5440,10 @@
     "mixed_sub_count_up"
    ],
    "extras": [],
+   "givens": {
+    "x": "a mixed number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "frac_decompose",
     "mixed_sub",
@@ -4698,6 +5479,10 @@
     "mixed_to_fraction",
     "sum"
    ],
+   "givens": {
+    "x": "a mixed number or a whole number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "own",
     "mixed_add",
@@ -4728,6 +5513,10 @@
     "frac_add_like",
     "mixed_notation"
    ],
+   "givens": {
+    "x": "a mixed number",
+    "y": "a fraction or a mixed number"
+   },
    "method_steps": [
     "frac_decompose",
     "take_away",
@@ -4767,6 +5556,12 @@
     "difference_add_up"
    ],
    "extras": [],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "d": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)"
+   },
    "method_steps": [
     "convert_to_mixed",
     "own"
@@ -4834,6 +5629,9 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "x": "a mixed number"
+   },
    "method_steps": [
     "mixed_notation",
     "sum"
@@ -4873,6 +5671,9 @@
     "to_decimal"
    ],
    "extras": [],
+   "givens": {
+    "model": "a record of parts: a whole number; shaded: a whole number; wholes: a whole number"
+   },
    "method_steps": [
     "own",
     "to_decimal"
@@ -4890,6 +5691,9 @@
     "coins_value_cents",
     "to_mixed"
    ],
+   "givens": {
+    "coins": "a record of dime: a whole number (only in some problems); penny: a whole number (only in some problems); quarter: a whole number (only in some problems)"
+   },
    "method_steps": [
     "own"
    ],
@@ -4910,6 +5714,10 @@
     "difference_add_up"
    ],
    "extras": [],
+   "givens": {
+    "part": "a record of dime: a whole number; dollar: a whole number; penny: a whole number",
+    "whole": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "coins_value_cents",
     "difference",
@@ -4930,6 +5738,10 @@
     "difference_add_up"
    ],
    "extras": [],
+   "givens": {
+    "amounts": "a list, each item a record of dime: a whole number; dollar: a whole number; penny: a whole number or a record of dime: a whole number; penny: a whole number or a record of dollar: a whole number; penny: a whole number",
+    "price": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "coins_value_cents",
@@ -4961,6 +5773,10 @@
     "sum",
     "to_mixed"
    ],
+   "givens": {
+    "a": "a record of dime: a whole number (only in some problems); dollar: a whole number (only in some problems); penny: a whole number (only in some problems)",
+    "b": "a record of dime: a whole number (only in some problems); dollar: a whole number (only in some problems); penny: a whole number (only in some problems); quarter: a whole number (only in some problems)"
+   },
    "method_steps": [
     "own",
     "coins_value_cents",
@@ -4987,6 +5803,10 @@
     "difference_add_up"
    ],
    "extras": [],
+   "givens": {
+    "a": "a record of dime: a whole number; dollar: a whole number; penny: a whole number",
+    "b": "a record of dime: a whole number (only in some problems); dollar: a whole number; penny: a whole number (only in some problems); quarter: a whole number"
+   },
    "method_steps": [
     "coins_value_cents",
     "own",
@@ -5006,6 +5826,10 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "d": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "unit_add_sub",
     "from_unit_counts"
@@ -5034,6 +5858,10 @@
     "multiples_upto"
    ],
    "extras": [],
+   "givens": {
+    "b": "a whole number",
+    "v": "a whole number"
+   },
    "method_steps": [
     "multiples_upto",
     "own"
@@ -5043,13 +5871,16 @@
    "sampled": [
     "4277974fe16387e0f4e5c056db12ba802fa772498553f001644d2998711f8a38"
    ],
-   "takes": "a whole number and one of its multiples"
+   "takes": "a whole number, 1 or more, and one of its multiples"
   },
   "multiple_ones_digits": {
    "contains": [
     "multiples_upto"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number"
+   },
    "method_steps": [
     "multiples_upto",
     "own"
@@ -5061,11 +5892,15 @@
     "84fe6ceb17e13f11fb982cc58ddf2f141756535217ad14d90f53e994b22a1466",
     "e16c5319975c3ff228bed6e636183ee7867700ccd9a64ba4c4d3458188cb4378"
    ],
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "multiples_upto": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -5074,11 +5909,15 @@
    "sampled": [
     "e1751afec099eca619cbe7f07148984d802751da9ebf15a7a23590e9ce3b45f2"
    ],
-   "takes": "a whole number and a limit"
+   "takes": "a whole number, 1 or more, and a whole-number limit not less than it"
   },
   "name_drawn_shape": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "facts": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "shape": "a record of polygon: a list, each item a list, each item a whole number (only in some problems); polygons: a list, each item a list, each item a list, each item a whole number (only in some problems)"
+   },
    "method_steps": [
     "own"
    ],
@@ -5093,6 +5932,10 @@
   "name_parts": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "polygon": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "vertices": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -5106,6 +5949,10 @@
   "nl_choose_line": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "lines": "a list, each item a whole number",
+    "x": "a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -5127,6 +5974,10 @@
     "to_decimal",
     "to_mixed"
    ],
+   "givens": {
+    "line": "a record of from: a whole number (only in some problems); labels: a record keyed by labels or numbers, each value a whole number or a record keyed by labels or numbers, each value text (an amount with its unit, a time, a name or a statement, as written) (only in some problems); parts: a whole number (only in some problems); ticks: a whole number (only in some problems); to: a whole number (only in some problems)",
+    "x": "a decimal or a fraction or a mixed number or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "to_mixed",
     "own"
@@ -5157,6 +6008,10 @@
     "equiv_with_denominator"
    ],
    "extras": [],
+   "givens": {
+    "w": "a whole number",
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "own",
     "equiv_with_denominator",
@@ -5176,6 +6031,10 @@
     "to_mixed"
    ],
    "extras": [],
+   "givens": {
+    "w": "a whole number",
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "to_mixed",
     "frac_vs_benchmark",
@@ -5194,6 +6053,9 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "line": "a record of labels: a record keyed by labels or numbers, each value a whole number; point: a whole number; ticks: a whole number"
+   },
    "method_steps": [
     "own",
     "whole_times_frac"
@@ -5215,6 +6077,10 @@
     "frac_add_tenths_hundredths",
     "to_mixed"
    ],
+   "givens": {
+    "x": "a decimal or a record keyed by labels or numbers, each value a whole number",
+    "y": "a decimal or a fraction or a mixed number or a record keyed by labels or numbers, each value a whole number"
+   },
    "method_steps": [
     "to_decimal",
     "dec_compare"
@@ -5239,6 +6105,9 @@
     "counts_units_in"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -5258,6 +6127,9 @@
     "factor_pairs"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "factor_pairs",
     "own"
@@ -5267,13 +6139,17 @@
    "sampled": [
     "dca0abab6868c902f2d2eea060e246dd26c62d344fe82dea20648b3fcce2031a"
    ],
-   "takes": "a whole number"
+   "takes": "a whole number, 1 or more"
   },
   "packages_for_amount_by_divide": {
    "contains": [
     "divide_bracket"
    ],
    "extras": [],
+   "givens": {
+    "amount": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "size": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "divide",
     "own"
@@ -5290,6 +6166,10 @@
     "divide_bracket"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "n": "a whole number"
+   },
    "method_steps": [
     "divide",
     "own"
@@ -5304,6 +6184,9 @@
   "parallel_pairs": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "figure": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -5329,6 +6212,10 @@
     "difference_add_up",
     "unit_add_sub"
    ],
+   "givens": {
+    "a": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)",
+    "d": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "difference",
     "sum"
@@ -5352,6 +6239,10 @@
     "convert_to_mixed",
     "sum"
    ],
+   "givens": {
+    "a": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)",
+    "k": "a whole number"
+   },
    "method_steps": [
     "own",
     "product"
@@ -5379,6 +6270,10 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "a": "a mixed number",
+    "k": "a whole number"
+   },
    "method_steps": [
     "own",
     "whole_times_frac",
@@ -5398,6 +6293,11 @@
   "pattern_contains": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "start": "a whole number",
+    "step": "a whole number",
+    "v": "a whole number"
+   },
    "method_steps": [
     "own",
     "product"
@@ -5416,6 +6316,9 @@
     "less_by"
    ],
    "extras": [],
+   "givens": {
+    "terms": "a list, each item a whole number or nothing"
+   },
    "method_steps": [
     "difference",
     "less_by",
@@ -5436,6 +6339,9 @@
     "more_by"
    ],
    "extras": [],
+   "givens": {
+    "terms": "a list, each item a whole number or nothing"
+   },
    "method_steps": [
     "own",
     "more_by"
@@ -5454,6 +6360,9 @@
     "less_by"
    ],
    "extras": [],
+   "givens": {
+    "terms": "a list, each item a whole number"
+   },
    "method_steps": [
     "unit_add_sub",
     "less_by"
@@ -5468,6 +6377,11 @@
   "pattern_term": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "n": "a whole number",
+    "start": "a whole number",
+    "step": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -5483,6 +6397,10 @@
   "pattern_term_parity": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "n": "a whole number",
+    "terms": "a list, each item a whole number"
+   },
    "method_steps": [
     "pattern_terms",
     "own"
@@ -5499,6 +6417,11 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "start": "a whole number",
+    "step": "a whole number"
+   },
    "method_steps": [
     "sum",
     "own"
@@ -5525,6 +6448,11 @@
     "to_mixed",
     "whole_times_frac"
    ],
+   "givens": {
+    "amounts": "a list, each item a whole number (only in some problems)",
+    "each": "a list, each item a fraction (only in some problems)",
+    "n": "a whole number"
+   },
    "method_steps": [
     "sum",
     "product"
@@ -5549,6 +6477,10 @@
     "sum",
     "times_ten"
    ],
+   "givens": {
+    "shape": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "side": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "product"
@@ -5568,6 +6500,10 @@
     "rect_perimeter"
    ],
    "extras": [],
+   "givens": {
+    "r1": "a list, each item a whole number",
+    "r2": "a list, each item a whole number"
+   },
    "method_steps": [
     "rect_perimeter"
    ],
@@ -5583,6 +6519,9 @@
   "perpendicular_pairs": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "figure": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -5600,6 +6539,9 @@
   "place_commas": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -5615,6 +6557,9 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "product",
     "own"
@@ -5632,6 +6577,9 @@
     "factor_pairs"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "factor_pairs",
     "own"
@@ -5654,6 +6602,9 @@
     "factors"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "factors",
     "own"
@@ -5681,6 +6632,9 @@
     "prime_test_by_factor_pairs"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a whole number"
+   },
    "method_steps": [
     "prime_test",
     "own"
@@ -5690,13 +6644,16 @@
    "sampled": [
     "fde26e30414290faac34c892825ea6cc1e8997cad7e22025d14c825528a4de4c"
    ],
-   "takes": "several whole numbers"
+   "takes": "several different whole numbers, each greater than 1 (0 and 1 are never among them)"
   },
   "primes_upto": {
    "contains": [
     "multiples_upto"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number"
+   },
    "method_steps": [
     "own",
     "multiples_upto",
@@ -5719,7 +6676,7 @@
    "sampled": [
     "6315485ec72c301b81685d71e14aad621953408ec3c819680412d8f32c78e91f"
    ],
-   "takes": "a limit"
+   "takes": "a whole number limit, 2 or more"
   },
   "product": {
    "contains": [
@@ -5727,6 +6684,11 @@
     "unit_times_unit"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number",
+    "x": "a whole number (only in some problems)"
+   },
    "method_steps": [
     "own",
     "unit_times_digit"
@@ -5813,6 +6775,9 @@
     "unit_times_digit"
    ],
    "extras": [],
+   "givens": {
+    "expr": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "mixed_to_fraction",
     "own",
@@ -5835,6 +6800,10 @@
     "unit_times_digit"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "factor_regroup",
     "unit_times_digit",
@@ -5863,6 +6832,10 @@
     "unit_times_unit"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "own",
     "unit_times_digit",
@@ -5942,6 +6915,10 @@
   "ratio_of": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -5957,6 +6934,10 @@
     "times_ten"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "times_ten",
     "own"
@@ -5974,6 +6955,11 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "cuts": "a list, each item a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
+    "l": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "w": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "product",
@@ -5996,6 +6982,10 @@
     "times_ten",
     "unit_times_digit"
    ],
+   "givens": {
+    "l": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)",
+    "w": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -6036,6 +7026,9 @@
     "convert_compound",
     "unit_times_digit"
    ],
+   "givens": {
+    "rects": "a list, each item a list, each item a whole number or a list, each item a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "unit_times_digit",
@@ -6063,6 +7056,10 @@
     "mixed_sum",
     "unit_times_digit"
    ],
+   "givens": {
+    "l": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)",
+    "w": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "product"
@@ -6099,6 +7096,10 @@
     "rect_perimeter"
    ],
    "extras": [],
+   "givens": {
+    "r1": "a list, each item a whole number",
+    "r2": "a list, each item a whole number"
+   },
    "method_steps": [
     "rect_perimeter",
     "own",
@@ -6119,6 +7120,11 @@
    "extras": [
     "times_ten"
    ],
+   "givens": {
+    "A": "a whole number (only in some problems)",
+    "area": "a whole number (only in some problems)",
+    "side": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -6149,6 +7155,10 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "P": "a whole number",
+    "l": "a whole number"
+   },
    "method_steps": [
     "own",
     "sum",
@@ -6169,6 +7179,10 @@
     "rect_perimeter"
    ],
    "extras": [],
+   "givens": {
+    "A": "a whole number",
+    "P": "a whole number"
+   },
    "method_steps": [
     "factor_pairs",
     "rect_perimeter",
@@ -6187,6 +7201,10 @@
     "difference_add_up"
    ],
    "extras": [],
+   "givens": {
+    "sides": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "product",
@@ -6205,6 +7223,9 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "amounts": "a record keyed by labels or numbers, each value a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a whole number"
+   },
    "method_steps": [
     "difference",
     "sum"
@@ -6234,6 +7255,12 @@
     "product",
     "sum"
    ],
+   "givens": {
+    "find": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "given": "a record keyed by labels or numbers, each value text (an amount with its unit, a time, a name or a statement, as written)",
+    "relations": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "convert"
@@ -6270,6 +7297,10 @@
     "div_fact_remainder"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number",
+    "unit": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "div_fact_remainder",
@@ -6285,6 +7316,11 @@
   "repeat_positions": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "item": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "k": "a whole number",
+    "unit": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -6300,6 +7336,9 @@
   "repeated_sum_as_product": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -6316,6 +7355,10 @@
     "whole_compare"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number",
+    "u": "a whole number"
+   },
    "method_steps": [
     "own",
     "whole_compare"
@@ -6365,6 +7408,11 @@
     "round"
    ],
    "extras": [],
+   "givens": {
+    "ns": "a list, each item a whole number",
+    "t": "a whole number",
+    "u": "a whole number"
+   },
    "method_steps": [
     "round",
     "own"
@@ -6379,6 +7427,11 @@
   "round_preimage_extreme": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "t": "a whole number",
+    "u": "a whole number",
+    "which": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -6397,6 +7450,11 @@
     "round"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number",
+    "u": "a whole number"
+   },
    "method_steps": [
     "round",
     "difference"
@@ -6421,6 +7479,10 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "ns": "a list, each item a whole number",
+    "u": "a whole number"
+   },
    "method_steps": [
     "round",
     "sum"
@@ -6440,6 +7502,9 @@
   "same_decimal_more": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "x": "a decimal"
+   },
    "method_steps": [
     "own"
    ],
@@ -6453,6 +7518,10 @@
   "same_fraction_different_wholes": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "wholes": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
+    "x": "a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -6468,6 +7537,10 @@
     "equiv_reduce"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction",
+    "y": "a fraction"
+   },
    "method_steps": [
     "equiv_reduce"
    ],
@@ -6483,6 +7556,10 @@
   "shape_possible": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "condition": "a record of acute_angles: a whole number (only in some problems); obtuse_angles: a whole number (only in some problems); right_angles: a whole number (only in some problems)",
+    "shape": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -6500,6 +7577,10 @@
   "shapes_of_kind": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "of": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "shapes": "a record keyed by labels or numbers, each value a record of polygon: a list, each item a list, each item a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -6516,6 +7597,10 @@
     "divide_bracket"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "t": "a whole number"
+   },
    "method_steps": [
     "divide"
    ],
@@ -6548,6 +7633,10 @@
     "divide_bracket",
     "sum"
    ],
+   "givens": {
+    "P": "a whole number",
+    "shape": "a record of labels: a record keyed by labels or numbers, each value a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a record keyed by labels or numbers, each value text (an amount with its unit, a time, a name or a statement, as written); line: a list, each item a list, each item a whole number (only in some problems); lines: a list, each item a list, each item a list, each item a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); polygon: a list, each item a list, each item a whole number; symmetry_lines: a whole number (only in some problems); unit: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)"
+   },
    "method_steps": [
     "own",
     "sum",
@@ -6565,6 +7654,9 @@
   "side_pair_describe": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "shape": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon_names: text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -6578,6 +7670,10 @@
   "special_case_attribute": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "of": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "shape": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -6598,6 +7694,10 @@
     "frac_add_tenths_hundredths"
    ],
    "extras": [],
+   "givens": {
+    "p": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "frac_decompose",
@@ -6619,6 +7719,11 @@
    "extras": [
     "convert"
    ],
+   "givens": {
+    "P": "a whole number (only in some problems)",
+    "p": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)"
+   },
    "method_steps": [
     "own",
     "divide"
@@ -6636,6 +7741,9 @@
     "missing_factor"
    ],
    "extras": [],
+   "givens": {
+    "P": "a whole number"
+   },
    "method_steps": [
     "own",
     "missing_factor"
@@ -6653,6 +7761,13 @@
     "unit_add_sub"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number (only in some problems)",
+    "b": "a whole number (only in some problems)",
+    "ds": "a list, each item a whole number (only in some problems)",
+    "ns": "a list, each item a whole number (only in some problems)",
+    "others": "a list, each item a whole number or an empty list (only in some problems)"
+   },
    "method_steps": [
     "compose_units",
     "unit_add_sub",
@@ -6695,6 +7810,11 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number",
+    "k": "a whole number"
+   },
    "method_steps": [
     "unit_times_digit",
     "sum"
@@ -6715,6 +7835,10 @@
     "convert_to_mixed",
     "sum"
    ],
+   "givens": {
+    "limit": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)",
+    "xs": "a list, each item a mixed number or a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "mixed_add",
     "own"
@@ -6735,6 +7859,10 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
+    "ys": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "mixed_sum",
@@ -6752,6 +7880,9 @@
   "symmetry_lines": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "figure": "a record of polygon: a list, each item a list, each item a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -6765,6 +7896,9 @@
   "symmetry_lines_of_kind": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "shape": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -6780,6 +7914,10 @@
   "symmetry_tells": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "about": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
+    "figure": "a record of lines: a list, each item a list, each item a list, each item a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -6805,6 +7943,10 @@
     "mixed_sum",
     "mixed_to_fraction"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number or a whole number or text (an amount with its unit, a time, a name or a statement, as written)",
+    "ys": "a list, each item a fraction or a list, each item a whole number or a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "sum",
     "difference"
@@ -6836,6 +7978,11 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "u": "a whole number",
+    "x": "a whole number",
+    "ys": "a list, each item a whole number"
+   },
    "method_steps": [
     "own",
     "sum",
@@ -6856,6 +8003,9 @@
     "as_whole_times_unit"
    ],
    "extras": [],
+   "givens": {
+    "tape": "a record of shaded: a whole number; whole: a whole number"
+   },
    "method_steps": [
     "frac_decompose",
     "as_whole_times_unit"
@@ -6876,6 +8026,9 @@
     "frac_decompose"
    ],
    "extras": [],
+   "givens": {
+    "tape": "a record of groups: a list, each item a whole number; whole: a whole number"
+   },
    "method_steps": [
     "frac_decompose",
     "own"
@@ -6893,6 +8046,9 @@
     "to_mixed"
    ],
    "extras": [],
+   "givens": {
+    "tape": "a record of groups: a list, each item a whole number; whole: a whole number"
+   },
    "method_steps": [
     "own",
     "frac_decompose"
@@ -6912,6 +8068,9 @@
     "frac_add_like"
    ],
    "extras": [],
+   "givens": {
+    "tape": "a record of groups: a list, each item a whole number; whole: a whole number"
+   },
    "method_steps": [
     "frac_add_like",
     "own",
@@ -6930,6 +8089,10 @@
     "mixed_difference"
    ],
    "extras": [],
+   "givens": {
+    "d": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "t": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -6951,6 +8114,10 @@
     "unit_times_digit",
     "whole_times_frac_mixed"
    ],
+   "givens": {
+    "a": "a fraction or a mixed number or a whole number",
+    "k": "a whole number"
+   },
    "own_steps": [],
    "produces": "the amount that many times as large",
    "sampled": [
@@ -6984,6 +8151,10 @@
     "unit_times_digit"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "own_steps": [],
    "produces": "how many times the first the second is",
    "sampled": [
@@ -7007,6 +8178,11 @@
     "div_ten",
     "unit_times_digit"
    ],
+   "givens": {
+    "b": "a whole number or text (an amount with its unit, a time, a name or a statement, as written)",
+    "k": "a whole number",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)"
+   },
    "method_steps": [
     "div_fact_remainder"
    ],
@@ -7032,6 +8208,11 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "d": "a whole number",
+    "k": "a whole number"
+   },
    "method_steps": [
     "product",
     "difference"
@@ -7047,6 +8228,10 @@
   "times_as_many_model": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "k": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -7069,6 +8254,10 @@
     "to_mixed",
     "whole_times_mixed"
    ],
+   "givens": {
+    "a": "a mixed number or a whole number",
+    "k": "a whole number"
+   },
    "method_steps": [
     "whole_times_mixed",
     "mixed_sub"
@@ -7089,6 +8278,10 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "p": "a fraction"
+   },
    "method_steps": [
     "as_whole_times_unit",
     "own",
@@ -7105,6 +8298,9 @@
   "times_model_make": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "expr": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -7127,6 +8323,13 @@
     "compose_units",
     "from_unit_counts_regroup"
    ],
+   "givens": {
+    "a": "a whole number (only in some problems)",
+    "b": "a whole number (only in some problems)",
+    "c": "a whole number (only in some problems)",
+    "counts": "a record keyed by labels or numbers, each value a whole number (only in some problems)",
+    "u": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)"
+   },
    "method_steps": [
     "own"
    ],
@@ -7175,6 +8378,9 @@
     "frac_decompose",
     "whole_as_fraction"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number"
+   },
    "method_steps": [
     "own"
    ],
@@ -7202,6 +8408,9 @@
     "frac_decompose",
     "to_mixed"
    ],
+   "givens": {
+    "x": "a fraction or a mixed number"
+   },
    "method_steps": [
     "mixed_notation",
     "own",
@@ -7233,6 +8442,9 @@
     "whole_as_fraction"
    ],
    "extras": [],
+   "givens": {
+    "x": "a fraction"
+   },
    "method_steps": [
     "frac_decompose",
     "mixed_notation"
@@ -7271,6 +8483,12 @@
    "extras": [
     "round"
    ],
+   "givens": {
+    "a": "a whole number",
+    "ds": "a list, each item a whole number",
+    "others": "a list, each item a whole number or an empty list",
+    "u": "a whole number"
+   },
    "method_steps": [
     "round",
     "sum"
@@ -7291,6 +8509,9 @@
   "turn_fraction_angle": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "f": "a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -7307,6 +8528,10 @@
     "times_ten"
    ],
    "extras": [],
+   "givens": {
+    "fold": "a whole number",
+    "sides": "a list, each item a whole number"
+   },
    "method_steps": [
     "own",
     "times_ten",
@@ -7327,6 +8552,11 @@
     "unit_add_sub"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number",
+    "u": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "unit_add_sub",
     "compose_units"
@@ -7348,6 +8578,10 @@
     "compose_units",
     "counts_units_in"
    ],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "own",
     "from_unit_counts"
@@ -7369,6 +8603,11 @@
   "unit_form_difference": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -7385,6 +8624,11 @@
   "unit_form_sum": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -7399,6 +8643,10 @@
   "unit_ratio": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -7419,6 +8667,10 @@
     "from_unit_counts"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "own"
    ],
@@ -7456,6 +8708,10 @@
     "factor_regroup"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "factor_regroup",
     "times_ten"
@@ -7481,6 +8737,10 @@
     "unit_times_digit"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "own",
     "from_unit_counts"
@@ -7510,6 +8770,10 @@
     "unit_add_sub"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number",
+    "u": "a whole number"
+   },
    "method_steps": [
     "expanded",
     "own",
@@ -7528,6 +8792,10 @@
     "unit_add_sub"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "u": "a whole number"
+   },
    "method_steps": [
     "own",
     "compose_units",
@@ -7544,6 +8812,10 @@
   "unknown_digits_compare": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "a": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -7557,6 +8829,10 @@
   "whole_as_fraction": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "d": "a whole number, 1 or more",
+    "w": "a whole number (or a fraction whose numerator is a multiple of its denominator)"
+   },
    "own_steps": [],
    "produces": "the whole number written as a fraction with denominator d (or such a fraction written as the whole number)",
    "sampled": [],
@@ -7567,6 +8843,10 @@
     "expanded"
    ],
    "extras": [],
+   "givens": {
+    "a": "a whole number",
+    "b": "a whole number"
+   },
    "method_steps": [
     "expanded",
     "own"
@@ -7589,6 +8869,10 @@
   "whole_order": {
    "contains": [],
    "extras": [],
+   "givens": {
+    "ns": "a list, each item a whole number",
+    "order": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own"
    ],
@@ -7604,6 +8888,10 @@
     "product"
    ],
    "extras": [],
+   "givens": {
+    "n": "a whole number",
+    "start": "a whole number"
+   },
    "method_steps": [
     "own",
     "times_ten",
@@ -7627,6 +8915,11 @@
     "product",
     "whole_as_fraction"
    ],
+   "givens": {
+    "k": "a whole number",
+    "order": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "x": "a fraction"
+   },
    "method_steps": [
     "own"
    ],
@@ -7669,6 +8962,10 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "k": "a whole number",
+    "x": "a fraction"
+   },
    "method_steps": [
     "own",
     "to_mixed"
@@ -7701,6 +8998,11 @@
     "whole_times_frac"
    ],
    "extras": [],
+   "givens": {
+    "a": "a mixed number (only in some problems)",
+    "expr": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems)",
+    "k": "a whole number (only in some problems)"
+   },
    "method_steps": [
     "own",
     "to_mixed",
@@ -7737,6 +9039,9 @@
     "sum"
    ],
    "extras": [],
+   "givens": {
+    "words": "text (an amount with its unit, a time, a name or a statement, as written)"
+   },
    "method_steps": [
     "own",
     "sum"
