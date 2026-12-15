@@ -1,25 +1,28 @@
 // The component of `prime_test_by_factor_pairs` (grade 4): whether a whole number greater than 1 is prime or
-// composite, by a method that also finds every factor pair of it, each listed once. Notes 163 and 169.
+// composite, by finding every factor pair of it and reading the list. Notes 163 (the tests) and 169 (the
+// framework).
 //
-// The method: find the number's factor pairs (the contained skill `factor_pairs`, called, never copied: its
-// component is drawn here whole), then look at the list: only 1 x n, prime; any other pair too, composite. The
-// picture: `factor_pairs`' component, started on the number from the outset, and the number as a card where it
-// would show it, the only place it shows (interfaces/README.md, "Built to be contained"). On the right two bins,
-// "prime" and "composite"; the player carries the card to the bin they say it belongs in. The bin the card sits
-// in is the result, and the card is the result piece a caller acts on.
+// The method has two parts. First its contained skill `factor_pairs` lists the pairs of the number: that
+// skill's component is called once, at once (the number is the only thing there is to work on, so the call has
+// no choice in it and no drag), and drawn whole, never copied; nothing of its work is done here. Then the
+// player reads the list it left and says what the number is: prime when the only pair is 1 x the number,
+// composite when there is another. That is the one own step of this skill.
 //
-// The skill's definition lists no own-step rules, so the step is decided here:
-//   ptfp.verdict  carry the number card to one of the two bins. inputs [n, listed] (listed: the pairs on
-//                 `factor_pairs`' shelf when the card is carried), result "prime" or "composite". Never base: it is
-//                 the method's decision, reading the list for any pair besides 1 x n, and the screen shows neither
-//                 the count of pairs nor which bin is right. Right when listed is every factor pair of n once and
-//                 the result is "prime" exactly when the only pair is 1 x n. The card may be carried at any time:
-//                 the verdict is carried out as given, wherever the list stands.
-// The number is a piece this component moves (the card), so it is drawn here even when a caller's state lists "n"
-// in `shown`: the caller draws its own copy only before calling. The contained `factor_pairs` only displays it, so
-// it is called with it shown and doesn't draw it.
-// Not a step with a drag: finding the pairs (the contained component's, drawn and dragged inside it), calling it
-// (at the start), and stopping.
+// The picture: the number is a card that stands where the contained component would have shown it. The
+// contained component's rectangle and shelf fill the left; two bins, "prime" and "composite", stand on the right.
+// The player carries the card to a bin; the card stays where it is let go and can be carried again. While it is
+// held the rest of the screen keeps showing what it was, so nothing says what the drop leaves. Nothing is blocked
+// (the card can go to a bin before the list is made, or on a list that is short) and nothing is coloured: the
+// bins look the same whatever the shelf holds.
+//
+// Own step (the judge has no rule for this skill, so the rule is decided here, from the definition):
+//   ptfp.verdict   carry the card to a bin. inputs [n, the pairs on the contained shelf, as they are], result
+//                  "prime" or "composite" by the bin. Never base: it is read off the list by the player, with
+//                  nothing on the screen telling which bin the list says. Right when the shelf holds every
+//                  pair and the bin is "prime" exactly when that is the one pair 1 x n.
+// The result is the verdict; the pieces that make it up are the card (`card`, which sits in the bin it was
+// carried to) and the two bins (`bin-prime`, `bin-composite`), each drawn as a piece with an id, so a caller can
+// place them.
 import type { ReactElement } from "react";
 import type { Draggable } from "dragology";
 import { translate } from "dragology";
@@ -29,59 +32,70 @@ import { factorPairs, type Pair } from "./factor_pairs";
 export type Verdict = "prime" | "composite";
 export type PrimeTestPairsState = ComponentState & {
   n: number;
-  verdict?: Verdict; // the bin the card sits in
+  /** Where the card was last carried; none until it is. */
+  verdict?: Verdict;
 };
 
 export const VERDICT = "ptfp.verdict";
 const FP = "fp";
 
 // ---- layout ---------------------------------------------------------------------------------------------
-const K = 0.9; // the contained component's scale
-const EMBED = { x: 0, y: 0, k: K };
-const PX = 830;
+const K_FP = 0.9; // the contained component's scale
 const CARD = { w: 130, h: 62 };
-const HOME = { x: 90 * K, y: 36 * K, k: K }; // where `factor_pairs` would show its number
-const BINS: Record<Verdict, { x: number; y: number; w: number; h: number }> = {
-  prime: { x: PX, y: 110, w: 190, h: 130 },
-  composite: { x: PX, y: 270, w: 190, h: 130 },
-};
-const cardAt = (v: Verdict | undefined) => (v ? { x: BINS[v].x + (BINS[v].w - CARD.w) / 2, y: BINS[v].y + 46, k: 1 } : HOME);
+const K_CARD = 0.9;
+/** Where the number's card waits: where the contained component would have drawn the number. */
+const HOME = { x: 90 * K_FP, y: 36 * K_FP };
+const BIN = { x: 840, w: 210, h: 140, y: { prime: 110, composite: 270 } as Record<Verdict, number> };
+const cardAt = (v: Verdict | undefined) =>
+  v ? { x: BIN.x + (BIN.w - CARD.w * K_CARD) / 2, y: BIN.y[v] + 46 } : HOME;
 
-/** The pairs on the contained component's shelf. */
-const listedOf = (s: PrimeTestPairsState): Pair[] => (callResult(s, factorPairs, FP) as Pair[] | undefined) ?? [];
-
+// ---- the start ------------------------------------------------------------------------------------------
 function start(g: Record<string, Value>): PrimeTestPairsState {
-  const s = begin("prime_test_by_factor_pairs", { n: g.n as number });
-  return call(s, factorPairs, FP, { n: s.n }, {}, ["n"]);
+  const n = g.n as number;
+  // the number is drawn by the card here, so the contained component is told it is already shown
+  return call(begin("prime_test_by_factor_pairs", { n }) as PrimeTestPairsState, factorPairs, FP, { n }, {}, ["n"]);
 }
 
-/** The drops of the card into a bin: each bin it is not in. */
+// ---- what each drop leads to (every target state is built with `own`) ------------------------------------
+const pairsOf = (s: PrimeTestPairsState): Pair[] => (callResult(s, factorPairs, FP) as Pair[] | undefined) ?? [];
+
+/** The drops of the card: to the "prime" bin, to the "composite" bin. Both are always there. */
 export function verdictDrops(s: PrimeTestPairsState): PrimeTestPairsState[] {
-  return (["prime", "composite"] as Verdict[]).filter((v) => v !== s.verdict).map((v) => own(s, VERDICT, [s.n, listedOf(s)], v, { verdict: v }));
+  return (["prime", "composite"] as Verdict[]).map((v) => own(s, VERDICT, [s.n, pairsOf(s)], v, { verdict: v }));
 }
 const moves = verdictDrops;
-const dragged = (_to: PrimeTestPairsState): string => "card";
+const dragged = (): string => "card";
 
 // ---- drawing --------------------------------------------------------------------------------------------
-const COL = { ink: "#0f172a", muted: "#64748b", bin: "#f8fafc" };
+const COL = { ink: "#0f172a", muted: "#64748b", line: "#94a3b8", faint: "#cbd5e1", bin: "#f1f5f9" };
 
 const draggable: Draggable<PrimeTestPairsState> = (props) => {
   const { state: s, d, draggedId } = props;
-  const els: ReactElement[] = [<g id="pairs-work">{drawCall(props, factorPairs, FP, { frame: EMBED })}</g>];
-  for (const v of ["prime", "composite"] as Verdict[]) {
-    const b = BINS[v];
+  const els: ReactElement[] = [];
+
+  // the contained skill's component, whole, where the number's card has been put in its place
+  els.push(<g id="pairs">{drawCall(props, factorPairs, FP, { frame: { x: 0, y: 0, k: K_FP } })}</g>);
+
+  // the two bins: the same, whatever the shelf holds
+  (["prime", "composite"] as Verdict[]).forEach((v) => {
     els.push(
-      <g id={`bin-${v}`} transform={translate(b.x, b.y)}>
-        <rect width={b.w} height={b.h} rx={10} fill={COL.bin} stroke={COL.muted} strokeWidth={1.5} />
-        <text transform={translate(12, 24)} fontSize={16} fill={COL.muted}>{v}</text>
+      <g id={`bin-${v}`} transform={translate(BIN.x, BIN.y[v])}>
+        <rect width={BIN.w} height={BIN.h} rx={12} fill={COL.bin} stroke={COL.line} strokeWidth={1.5} />
+        <text transform={translate(BIN.w / 2, 30)} textAnchor="middle" fontSize={20} fill={COL.muted}>{v}</text>
       </g>,
     );
-  }
-  // the card goes to the bin it is nearest when let go, or back where it was
-  const at = cardAt(s.verdict);
-  const drag = () => d.closest(verdictDrops(s)).withFloating().whenFar(s, { gap: 120 });
+  });
+
+  // where the card waits, and the card itself: the number, carried to a bin
   els.push(
-    <g id="card" transform={`translate(${at.x} ${at.y}) scale(${at.k})`} dragologyZIndex={draggedId === "card" ? "/1" : false} dragologyOnDrag={drag as never} style={{ cursor: "grab" }}>
+    <g id="home" transform={translate(HOME.x, HOME.y)}>
+      <rect width={CARD.w * K_CARD} height={CARD.h * K_CARD} rx={9} fill="none" stroke={COL.faint} strokeWidth={2} strokeDasharray="6 5" />
+    </g>,
+  );
+  const at = cardAt(s.verdict);
+  const drag = () => d.closest(verdictDrops(s)).whenFar(s, { gap: 90 }).withFloating();
+  els.push(
+    <g id="card" transform={`translate(${at.x} ${at.y}) scale(${K_CARD})`} dragologyZIndex={draggedId === "card" ? "/1" : false} dragologyOnDrag={drag as never} style={{ cursor: "grab" }}>
       <rect width={CARD.w} height={CARD.h} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
       <text transform={translate(CARD.w / 2, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
     </g>,
@@ -96,6 +110,6 @@ export const primeTestByFactorPairs: ComponentDef<PrimeTestPairsState> = {
   moves,
   dragged,
   result: (s) => s.verdict,
-  resultPieces: (s) => (s.verdict ? [{ id: "card", value: s.n }] : []),
-  size: { w: 1040, h: 570 },
+  resultPieces: (s) => (s.verdict ? [{ id: "card", value: s.verdict }, { id: `bin-${s.verdict}`, value: s.verdict }] : []),
+  size: { w: 1070, h: 570 },
 };
