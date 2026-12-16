@@ -75,6 +75,10 @@ def definition(sid, d, names, P):
              f"- contains: {', '.join(f'`{x}`' for x in d['contains']) or 'no other skill'}"]
     if d.get("extras"):
         lines.append(f"- some of its problems also use (extras): {', '.join(f'`{x}`' for x in d["extras"])}")
+    if d.get("result"):
+        lines.append(f"- its result is {d['result']}")
+    for r, w in (d.get("rules") or {}).items():
+        lines.append(f"- rule `{r}`: {w}" if r != "result" else f"- what it produces from its givens (rule `result`): {w}")
     for r in d.get("own_steps", []):
         lines.append(f"- own step `{r}`: \"{names['types'].get(r, '(no words yet)')}\"; {signature(P, r)}")
     if sid.startswith("choose:"):
@@ -141,7 +145,10 @@ def brief(subject, sid):
             "`dragged(to)`: the id of the drawn piece whose drop leads to `to` (note 169 §3).",
             "- A test beside it that starts it on givens of your own, makes a right and a wrong move of each own step, "
             "and checks each move's record with the judge.",
-            f"- Check moves with `python3 procedure/component_brief.py {subject} judge <rule> '<inputs json>' '<result json>'`.",
+            (f"- Check moves with `python3 procedure/rules.py judge content/{subject} {sid} <rule> '<inputs json, by name>' '<result json>'`: "
+             "it prints right, wrong or out, and nothing else."
+             if d.get("rules") else
+             f"- Check moves with `python3 procedure/component_brief.py {subject} judge <rule> '<inputs json>' '<result json>'`."),
             *([f"- See the taught method worked on givens of your own: from `content/{subject}/procedure`, run "
                f"`python3 tools/problems.py solve '<skill id>' '<givens json>'` (run it; don't open the folder's files)."]
               if (ROOT / "content" / subject / "procedure" / "tools" / "problems.py").exists() else []),

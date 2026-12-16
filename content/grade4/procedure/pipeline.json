@@ -65,6 +65,20 @@
    "note": "The collecting side answers each question in lookup/answers.json, yes or no only; the command refuses anything else."
   },
   {
+   "id": "rules",
+   "governs": "procedure/P.md step 2 and step 3, \"Each step's rule\"; procedure/tasks.md job 3",
+   "run": [
+    [
+     "python3",
+     "../../../procedure/rules.py",
+     "check",
+     "../../grade4"
+    ]
+   ],
+   "outputs": [],
+   "note": "Job 3 writes step_rules.py; the command checks every rule against every step that uses its skill (procedure/rules.py)."
+  },
+  {
    "id": "dag",
    "governs": "procedure/P.md steps 3 and 4; procedure/tasks.md \"What crosses between them\"",
    "run": [

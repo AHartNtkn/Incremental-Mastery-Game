@@ -1,34 +1,127 @@
 {
-  "problem": "q60d3955306",
-  "solution": "s46a514cd",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:half"
-      ],
-      "produces": "side (2,7)–(4,7) runs 2 units from the line x = 4: its image (4,7)–(6,7), 2 units on the other side"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:half"
-      ],
-      "produces": "side (0,1)–(4,1) runs 4 units from the line x = 4: its image (4,1)–(8,1), 4 units on the other side"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:half",
-        "s1",
-        "s2"
-      ],
-      "produces": "side (0,1)–(2,7) goes up 6 and over 2: its image (8,1)–(6,7), up 6 and over 2 the other way, joining the new ends"
-    }
-  ],
-  "answer": [
+ "problem": "q60d3955306",
+ "solution": "s46a514cd",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:half"
+   ],
+   "produces": [
+    [
+     4,
+     7
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "inputs": {
+    "piece": [
+     [
+      2,
+      7
+     ],
+     [
+      4,
+      7
+     ]
+    ],
+    "line": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:half"
+   ],
+   "produces": [
+    [
+     4,
+     1
+    ],
+    [
+     8,
+     1
+    ]
+   ],
+   "inputs": {
+    "piece": [
+     [
+      0,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ],
+    "line": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:half",
     "s1",
-    "s2",
-    "s3"
-  ]
+    "s2"
+   ],
+   "produces": [
+    [
+     8,
+     1
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "inputs": {
+    "piece": [
+     [
+      0,
+      1
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    "line": [
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      8
+     ]
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2",
+  "s3"
+ ]
 }

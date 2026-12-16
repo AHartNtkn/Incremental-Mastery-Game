@@ -21,7 +21,10 @@ divided/<problem>.<solution>.json   (P step 2; written by job 2)
                  order means nothing beyond that, since steps that don't depend on each other have no order
                    works_on   what the step works on: "given:<name>" for what the problem gives, or the id of
                               an earlier step
-                   produces   what it produces, as values, figures and relations, never the source's words
+                   produces   what it produces, written the way the problem's givens are (numbers, lists, points
+                              and so on), never as a sentence (P step 2)
+                   inputs     (where a rule applies to the step: procedure/rules.py) {name: value}, the values it
+                              works on, each taken from what works_on refers to
                    decides    (only for a step that decides which step comes next or what a step works on) the
                               ids of the later steps it decides
                    answers    (only for a group of steps that together answer another collected problem) that

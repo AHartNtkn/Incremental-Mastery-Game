@@ -20,6 +20,12 @@ dag.json:
   method_steps      the steps its method takes (P step 3, naming item 1): {steps, uses}, the skills its steps use and
                     "own" for a step of its own, and which works on which's result; no order beyond that, since
                     steps that don't depend on each other have none. Absent for a skill with no solution of its own
+  rules             {rule name: its words}: what each of its own steps does, and "result", what the skill produces
+                    from its givens (P step 3, "Each step's rule"; content/<subject>/procedure/step_rules.py). Only the
+                    words cross; a move is judged by `procedure/rules.py judge`, which prints only a verdict
+  result            the kind of value it produces, in the same words as its givens' kinds, read from the answer steps'
+                    values of its collected solutions (P step 2; procedure/tasks.md, "What passes between the two
+                    groups")
   sampled           the SHA-256 digest of each of its collected problems' givens, so a tool can answer yes or no to
                     whether a new problem matches a collected one without the making side reading them
 
@@ -90,6 +96,29 @@ def merged_records(codes):
         + ("" if all(f in r for r in recs) else " (only in some problems)") for f in fields)]
 
 
+def value_kind(v):
+    """A value's kind in the words its givens' kinds use."""
+    if isinstance(v, bool):
+        return KIND["bool"]
+    if v is None:
+        return KIND["NoneType"]
+    if isinstance(v, int):
+        return KIND["w"]
+    if isinstance(v, float):
+        return KIND["dec"]
+    if isinstance(v, str):
+        return KIND["s"]
+    if isinstance(v, list):
+        inner = sorted({value_kind(x) for x in v})
+        return "an empty list" if not inner else "a list, each item " + " or ".join(inner)
+    if isinstance(v, dict):
+        if v and all(re.fullmatch(r"[a-z][a-z_]+", k) for k in v):
+            return "a record of " + "; ".join(f"{k}: {value_kind(x)}" for k, x in sorted(v.items()))
+        inner = sorted({value_kind(x) for x in v.values()})
+        return "a record keyed by labels or numbers, each value " + " or ".join(inner)
+    return str(type(v).__name__)
+
+
 def givens_of(forms):
     """{given: kind} over the forms of a skill's problems; a given some forms lack says so."""
     per = []
@@ -150,13 +179,26 @@ def build(subject):
     sys.path.insert(0, str(pathlib.Path(__file__).parent))
     import solutions
     _, divided, _ = solutions.read(subject)
+    import rules as R
+    step_rules = R.load(subject)
     on_steps = {}
     for key, lab in labels["steps"].items():
         k, st = key.rsplit(".", 1)
         rec = next((x for x in divided.get(k, {}).get("steps", []) if x["id"] == st), None)
         if rec is not None:
+            if "inputs" in rec:  # written as values: what it works on, exactly
+                on_steps.setdefault(lab, []).extend(numbers(rec["inputs"]))
+                continue
             text = str(rec["produces"]).split(": ")[0].split(" = ")[0]
             on_steps.setdefault(lab, []).extend(numbers(text))
+    # the kind of each skill's result: its answer steps' values, wherever its solutions' steps are written as values
+    # (a step still written as a sentence says nothing of it)
+    result_kinds = {}
+    for k, d in divided.items():
+        vals = {s["id"]: s["produces"] for s in d["steps"]}
+        if all("inputs" in s for s in d["steps"] if s["id"] in d["answer"]):
+            ans = [vals[a] for a in d["answer"]]
+            result_kinds.setdefault(labels["solutions"][k], set()).add(value_kind(ans if len(ans) > 1 else ans[0]))
     by_form = {}
     for pid, f in forms.items():
         by_form.setdefault(f, []).append(pid)
@@ -182,6 +224,8 @@ def build(subject):
         skills[n["id"]] = {"takes": takes, "givens": givens, "produces": n["produces"], "contains": n["prereqs"],
                            "own_steps": n["own_steps"], "extras": n["extras"],
                            **({"method_steps": n["method_steps"]} if n.get("method_steps") else {}),
+                           **({"rules": {r: x["words"] for r, x in step_rules[g].items()}} if g in step_rules else {}),
+                           **({"result": " or ".join(sorted(result_kinds[g]))} if result_kinds.get(g) else {}),
                            "sampled": sorted({digest(collected[p].get("gives") or {}) for p in problems.get(n["id"], [])})}
     return {"schema": "skill-definitions/5", "subject": dag["subject"],
             "build": "procedure/definitions.py (procedure/tasks.md, \"What crosses between them\")",

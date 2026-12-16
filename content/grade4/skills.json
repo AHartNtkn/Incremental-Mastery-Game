@@ -1301,7 +1301,7 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "half": "a record of line: a list, each item a list, each item a whole number; path: a list, each item a list, each item a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); polygon: a list, each item a list, each item a whole number (only in some problems), every number in it at most 100"
+    "half": "a record of line: a list, each item a list, each item a whole number; path: a list, each item a list, each item a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); polygon: a list, each item a list, each item a whole number (only in some problems), every number in it at most 10"
    },
    "method_steps": {
     "steps": [
@@ -1311,12 +1311,17 @@
    },
    "own_steps": [],
    "produces": "the whole figure: the given half together with its mirror image across the line, so that folding along the line puts each half exactly on the other",
+   "result": "a list, each item a list, each item a list, each item a whole number",
+   "rules": {
+    "reflect": "a point's or a segment's mirror image across the line: each point goes to the point as far from the line on the other side, along the perpendicular to the line",
+    "result": "the mirror image across the line of every side of the half that doesn't lie on the line, as a set of segments (a segment's two ends in either order)"
+   },
    "sampled": [
     "561f0d71cc8296a85bf83ddc95a55a819a26167cb42f2a60e82e7359dcfa1124",
     "74a95bd91b4b743c5fd1818215d4a2875f921f32d6f08ad948cc09476d0e829b",
     "7601a721b186fd53d1857139615fc2eb979b04a230f2635773163107c7c97545"
    ],
-   "takes": "half a figure and a line along its edge; every number in what it takes is at most 100"
+   "takes": "half a figure and a line along its edge; every number in what it takes is at most 10"
   },
   "compose_units": {
    "contains": [],
