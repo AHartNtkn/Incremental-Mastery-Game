@@ -1,141 +1,163 @@
 {
- "problem": "qdcd8e20806",
- "solution": "s8be18655",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:n",
-    "given:q"
-   ],
-   "produces": [
-    96,
-    4
-   ],
-   "inputs": {
-    "n": 96,
-    "q": 4
-   },
-   "rule": "setup"
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "s1"
-   ],
-   "produces": [
-    24,
-    0
-   ],
-   "answers": "q00e511d685",
-   "inputs": {
-    "a": 96,
-    "b": 4
-   }
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s2",
-    "given:d"
-   ],
-   "produces": [
-    8,
-    3
-   ]
-  },
-  {
-   "id": "s4",
-   "works_on": [
-    "given:n",
-    "given:q",
-    "s3"
-   ],
-   "produces": [
-    [
-     8,
-     3
-    ],
-    4
-   ],
-   "inputs": {
-    "q": 4,
-    "split": [
-     8,
-     3
-    ]
-   },
-   "rule": "substitute"
-  },
-  {
-   "id": "s5",
-   "works_on": [
-    "s4"
-   ],
-   "produces": [
-    8,
-    [
-     3,
-     4
-    ]
-   ],
-   "inputs": {
-    "product": [
-     [
-      8,
-      3
-     ],
-     4
-    ]
-   },
-   "rule": "regroup"
-  },
-  {
-   "id": "s6",
-   "works_on": [
-    "s5"
-   ],
-   "produces": [
-    8,
-    12
-   ]
-  },
-  {
-   "id": "s7",
-   "works_on": [
-    "s6"
-   ],
-   "produces": [
-    8
-   ],
-   "inputs": {
-    "product": [
-     8,
-     12
-    ]
-   },
-   "rule": "shown"
-  },
-  {
-   "id": "s8",
-   "works_on": [
-    "given:n",
-    "given:d"
-   ],
-   "produces": [
-    32,
-    0
-   ],
-   "answers": "q009be762db",
-   "inputs": {
-    "a": 96,
-    "b": 3
-   }
-  }
- ],
- "answer": [
-  "s5",
-  "s7",
-  "s8"
- ]
+  "problem": "qdcd8e20806",
+  "solution": "s8be18655",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n",
+        "given:q"
+      ],
+      "produces": [
+        96,
+        4
+      ],
+      "inputs": {
+        "n": 96,
+        "q": 4
+      },
+      "rule": "setup"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": [
+        24,
+        0
+      ],
+      "answers": "q00e511d685",
+      "inputs": {
+        "a": 96,
+        "b": 4
+      }
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "given:d"
+      ],
+      "produces": [
+        8,
+        3
+      ],
+      "inputs": {
+        "a": 24,
+        "d": 3
+      },
+      "rule": "split"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:n",
+        "given:q",
+        "s3"
+      ],
+      "produces": [
+        [
+          8,
+          3
+        ],
+        4
+      ],
+      "inputs": {
+        "q": 4,
+        "split": [
+          8,
+          3
+        ]
+      },
+      "rule": "substitute"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": [
+        8,
+        [
+          3,
+          4
+        ]
+      ],
+      "inputs": {
+        "product": [
+          [
+            8,
+            3
+          ],
+          4
+        ]
+      },
+      "rule": "regroup"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6"
+      ],
+      "produces": [
+        8
+      ],
+      "inputs": {
+        "product": [
+          8,
+          12
+        ]
+      },
+      "rule": "shown"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:n",
+        "given:d"
+      ],
+      "produces": [
+        32,
+        0
+      ],
+      "answers": "q009be762db",
+      "inputs": {
+        "a": 96,
+        "b": 3
+      }
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s8",
+        "given:d"
+      ],
+      "produces": [
+        3
+      ],
+      "inputs": {
+        "product": [
+          3,
+          32
+        ]
+      },
+      "rule": "shown"
+    }
+  ],
+  "answer": [
+    "s5",
+    "s7",
+    "s9"
+  ]
 }

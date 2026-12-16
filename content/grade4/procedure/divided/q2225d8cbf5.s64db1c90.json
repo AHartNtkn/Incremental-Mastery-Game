@@ -3,13 +3,28 @@
  "solution": "s64db1c90",
  "steps": [
   {
-   "id": "s1",
+   "id": "s0",
    "works_on": [
     "given:relations"
    ],
-   "produces": "1 gal 3 qt",
+   "produces": [
+    1,
+    "3/4"
+   ],
    "inputs": {
-    "q": "1 3/4",
+    "xs": [
+     "1 3/4"
+    ]
+   }
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "s0"
+   ],
+   "produces": 3,
+   "inputs": {
+    "q": "3/4",
     "unit": "gal",
     "to": "qt"
    },
@@ -21,20 +36,22 @@
     "given:given",
     "given:relations"
    ],
-   "produces": "8 gal 4 qt",
-   "inputs": {
-    "xs": [
-     "4 gal 2 qt",
-     "4 gal 2 qt"
-    ],
-    "unit": "any"
-   },
-   "answers": "q0d5b520585"
+   "produces": 8
+  },
+  {
+   "id": "s2q",
+   "works_on": [
+    "given:given",
+    "given:relations"
+   ],
+   "produces": 4
   },
   {
    "id": "s3",
    "works_on": [
     "s2",
+    "s2q",
+    "s0",
     "s1"
    ],
    "produces": "10 gal 3 qt",

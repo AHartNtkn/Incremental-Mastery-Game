@@ -8,12 +8,12 @@
         "given:a",
         "given:b"
       ],
-      "produces": "25 min 8 s − 12 min = 13 min 8 s (25 − 12 = 13)",
+      "produces": "13 min 8 s",
       "inputs": {
-        "a": 25,
-        "b": 12
+        "x": "25 min 8 s",
+        "y": "12 min"
       },
-      "answers": "qd78f219998"
+      "rule": "subtract"
     },
     {
       "id": "s2",
@@ -44,18 +44,29 @@
     {
       "id": "s4",
       "works_on": [
-        "s3",
+        "s3"
+      ],
+      "produces": "12 min 60 s",
+      "inputs": {
+        "amount": "13 min"
+      },
+      "rule": "rename"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4",
         "s2"
       ],
-      "produces": "60 s − 38 s = 22 s: 13 min − 38 s = 12 min 22 s",
+      "produces": "12 min 22 s",
       "inputs": {
-        "a": 60,
-        "b": 38
+        "x": "12 min 60 s",
+        "y": "38 s"
       },
-      "answers": "q05a340fd0a"
+      "rule": "subtract"
     }
   ],
   "answer": [
-    "s4"
+    "s5"
   ]
 }

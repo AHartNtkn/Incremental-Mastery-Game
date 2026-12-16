@@ -31,18 +31,39 @@
     {
       "id": "s3",
       "works_on": [
-        "s2",
+        "s2"
+      ],
+      "produces": "1 m 100 cm",
+      "inputs": {
+        "amount": "2 m"
+      },
+      "rule": "rename"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
         "s1"
       ],
-      "produces": "2 m − 22 cm = 1 m + (100 cm − 22 cm) = 1 m 78 cm",
+      "produces": 78
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "1 m 78 cm",
       "inputs": {
-        "a": 100,
-        "b": 22
+        "xs": [
+          "1 m",
+          "78 cm"
+        ]
       },
-      "answers": "q09b83c9aab"
+      "rule": "add"
     }
   ],
   "answer": [
-    "s3"
+    "s5"
   ]
 }

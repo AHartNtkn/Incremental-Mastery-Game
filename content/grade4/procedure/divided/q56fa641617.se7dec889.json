@@ -1,154 +1,138 @@
 {
-  "problem": "q56fa641617",
-  "solution": "se7dec889",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:d"
-      ],
-      "produces": 10,
-      "inputs": {
-        "x": "3050/1000",
-        "d": 100
-      },
-      "rule": "factor"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": 100,
-      "inputs": {
-        "counts": {
-          "1000": 1
-        }
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": true,
-      "inputs": {
-        "n": 3050,
-        "k": 10
-      },
-      "rule": "divides",
-      "decides": [
-        "s4",
-        "s5",
-        "s6",
-        "s7",
-        "s8",
-        "s9"
-      ]
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": {
-        "1000": 3,
-        "100": 0,
-        "10": 5,
-        "1": 0
-      },
-      "inputs": {
-        "n": 3050
-      }
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": {
-        "100": 3
-      },
-      "inputs": {
-        "c": 3,
-        "u": "thousands"
-      }
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s4"
-      ],
-      "produces": {
-        "10": 0
-      },
-      "inputs": {
-        "c": 0,
-        "u": "hundreds"
-      }
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s4"
-      ],
-      "produces": {
-        "1": 5
-      },
-      "inputs": {
-        "c": 5,
-        "u": "tens"
-      }
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s4"
-      ],
-      "produces": {
-        "0.1": 0
-      },
-      "inputs": {
-        "c": 0,
-        "u": "ones"
-      }
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s5",
-        "s6",
-        "s7",
-        "s8"
-      ],
-      "produces": 305,
-      "inputs": {
-        "counts": {
-          "100": 3,
-          "10": 0,
-          "1": 5,
-          "0.1": 0
-        }
-      }
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s2",
-        "s9"
-      ],
-      "produces": "305/100",
-      "inputs": {
-        "n": 305,
-        "d": 100
-      },
-      "rule": "assemble"
+ "problem": "q56fa641617",
+ "solution": "se7dec889",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:d"
+   ],
+   "produces": 10,
+   "inputs": {
+    "x": "3050/1000",
+    "d": 100
+   },
+   "rule": "factor"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": 100,
+   "inputs": {
+    "counts": {
+     "1000": 1
     }
-  ],
-  "answer": [
-    "s10"
-  ]
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": true,
+   "inputs": {
+    "n": 3050,
+    "k": 10
+   },
+   "rule": "divides",
+   "decides": [
+    "s5",
+    "s6",
+    "s7",
+    "s8",
+    "s9"
+   ]
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": {
+    "100": 3
+   },
+   "inputs": {
+    "c": 3,
+    "u": "thousands"
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": {
+    "10": 0
+   },
+   "inputs": {
+    "c": 0,
+    "u": "hundreds"
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": {
+    "1": 5
+   },
+   "inputs": {
+    "c": 5,
+    "u": "tens"
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": {
+    "0.1": 0
+   },
+   "inputs": {
+    "c": 0,
+    "u": "ones"
+   }
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s5",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "produces": 305,
+   "inputs": {
+    "counts": {
+     "100": 3,
+     "10": 0,
+     "1": 5,
+     "0.1": 0
+    }
+   }
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s2",
+    "s9"
+   ],
+   "produces": "305/100",
+   "inputs": {
+    "n": 305,
+    "d": 100
+   },
+   "rule": "assemble"
+  }
+ ],
+ "answer": [
+  "s10"
+ ]
 }

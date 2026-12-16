@@ -117,6 +117,12 @@ RULES = {
                                                        if _made_of(n, digits, choose)],
             "same": sorted,
         },
+        "pick": {
+            "words": "of the numbers found, the least where which is \"least\", the greatest where it is \"greatest\", "
+                     "as comparing them shows",
+            "run": lambda ns, which: (min if which == "least" else max)(ns) if which in ("least", "greatest")
+            else (_ for _ in ()).throw(ValueError(which)),
+        },
         "keep": {
             "words": "the number, kept as the answer once it is seen to lie in the range of numbers that round to "
                      "the target; null if it doesn't",

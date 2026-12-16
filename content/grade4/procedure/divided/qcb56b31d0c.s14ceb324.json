@@ -1,88 +1,83 @@
 {
-  "problem": "qcb56b31d0c",
-  "solution": "s14ceb324",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": {
-        "100": 1,
-        "10": 3
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s1"
-      ],
-      "produces": {
-        "1000": 1,
-        "100": 5
-      },
-      "inputs": {
-        "c": 15,
-        "u": "hundreds"
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s2"
-      ],
-      "produces": 6000,
-      "inputs": {
-        "ns": [
-          4000,
-          1000,
-          1000
-        ]
-      }
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": {
-        "100000": 1,
-        "10000": 0
-      },
-      "inputs": {
-        "c": 10,
-        "u": "ten thousands"
-      }
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a",
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "produces": 106538,
-      "inputs": {
-        "counts": {
-          "100000": 1,
-          "10000": 0,
-          "1000": 6,
-          "100": 5,
-          "10": 3,
-          "1": 8
-        }
-      }
+ "problem": "qcb56b31d0c",
+ "solution": "s14ceb324",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 1,
+    "10": 3
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s1"
+   ],
+   "produces": {
+    "1000": 1,
+    "100": 5
+   },
+   "inputs": {
+    "c": 15,
+    "u": "hundreds"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s2"
+   ],
+   "produces": {
+    "1000": 6
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100000": 1,
+    "10000": 0
+   },
+   "inputs": {
+    "c": 10,
+    "u": "ten thousands"
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:a",
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "produces": 106538,
+   "inputs": {
+    "counts": {
+     "100000": 1,
+     "10000": 0,
+     "1000": 6,
+     "100": 5,
+     "10": 3,
+     "1": 8
     }
-  ],
-  "answer": [
-    "s5"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

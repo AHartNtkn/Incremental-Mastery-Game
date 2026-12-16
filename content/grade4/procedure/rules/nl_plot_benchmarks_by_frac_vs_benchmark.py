@@ -57,6 +57,13 @@ def _chain(x, y, y_side):
     raise ValueError("x against y and y against the half-way mark don't settle x against it")
 
 
+def _place(x, side):
+    """x's point, put on the side of the half-way mark found for it."""
+    if side != _side(x):
+        raise ValueError("the side found isn't x's side of the half-way mark")
+    return x
+
+
 def _same_set(v):
     return sorted(str(_num(x)) for x in (v if isinstance(v, list) else [v]))
 
@@ -74,6 +81,12 @@ RULES = {
                      "mark: \"<\" where its fraction part is less than one half, \"=\" where it is one half, \">\" "
                      "where it is more",
             "run": _side,
+        },
+        "place": {
+            "words": "a number's point, from the number and which side of the half-way mark it falls on: the point on "
+                     "that side of the mark, between the wholes, named by its number",
+            "run": _place,
+            "same": _same_set,
         },
         "chain": {
             "words": "which side of the half-way mark a number falls on, from where it falls against another number "

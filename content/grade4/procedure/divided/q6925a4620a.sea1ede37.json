@@ -14,19 +14,33 @@
    "id": "s2",
    "works_on": [
     "given:a",
-    "given:b",
-    "s1"
+    "given:b"
    ],
-   "produces": "1 ten × 1 ten = 1 hundred: 7 tens × 8 tens = 56 hundreds",
+   "produces": 100,
    "inputs": {
     "a": 10,
     "b": 10
    }
   },
   {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": {
+    "100": 56
+   },
+   "inputs": {
+    "count": 56,
+    "unit": 100
+   },
+   "rule": "combine"
+  },
+  {
    "id": "s3",
    "works_on": [
-    "s2"
+    "s4"
    ],
    "produces": 5600,
    "inputs": {

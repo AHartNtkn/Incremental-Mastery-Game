@@ -1,61 +1,66 @@
 {
-  "problem": "q117aac7655",
-  "solution": "sfaaff4d1",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:counts"
-      ],
-      "produces": [
-        [
-          4,
-          10
-        ],
-        [
-          2,
-          1
-        ],
-        [
-          6,
-          "1/10"
-        ]
-      ],
-      "inputs": {
-        "counts": {
-          "10": 4,
-          "1": 2,
-          "0.1": 6
-        }
-      },
-      "rule": "with_fractions"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": [
-        [
-          4,
-          10
-        ],
-        [
-          2,
-          1
-        ],
-        [
-          6,
-          "0.1"
-        ]
-      ],
-      "inputs": {
-        "x": "1/10"
-      }
+ "problem": "q117aac7655",
+ "solution": "sfaaff4d1",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:counts"
+   ],
+   "produces": [
+    [
+     4,
+     10
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     6,
+     "1/10"
+    ]
+   ],
+   "inputs": {
+    "counts": {
+     "10": 4,
+     "1": 2,
+     "0.1": 6
     }
-  ],
-  "answer": [
-    "s1",
-    "s2"
-  ]
+   },
+   "rule": "with_fractions"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:counts"
+   ],
+   "produces": [
+    [
+     4,
+     10
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     6,
+     "0.1"
+    ]
+   ],
+   "inputs": {
+    "counts": {
+     "10": 4,
+     "1": 2,
+     "0.1": 6
+    }
+   },
+   "rule": "with_decimals"
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2"
+ ]
 }

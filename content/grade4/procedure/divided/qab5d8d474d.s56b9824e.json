@@ -31,18 +31,29 @@
     {
       "id": "s3",
       "works_on": [
-        "s2",
+        "s2"
+      ],
+      "produces": "6 h 60 min",
+      "inputs": {
+        "amount": "7 h"
+      },
+      "rule": "rename"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3",
         "s1"
       ],
-      "produces": "60 min − 23 min = 37 min: 7 h − 23 min = 6 h 37 min",
+      "produces": "6 h 37 min",
       "inputs": {
-        "a": 60,
-        "b": 23
+        "x": "6 h 60 min",
+        "y": "23 min"
       },
-      "answers": "q05a340fd0a"
+      "rule": "subtract"
     }
   ],
   "answer": [
-    "s3"
+    "s4"
   ]
 }

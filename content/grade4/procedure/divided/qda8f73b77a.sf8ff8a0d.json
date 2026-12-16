@@ -7,12 +7,14 @@
       "works_on": [
         "given:b"
       ],
-      "produces": 14,
+      "produces": [
+        "14 s",
+        "13 min"
+      ],
       "inputs": {
-        "a": 60,
-        "b": 46
+        "start": "12 min 46 s"
       },
-      "answers": "q05a340fd0a"
+      "rule": "to_next"
     },
     {
       "id": "s2",
@@ -20,12 +22,14 @@
         "given:a",
         "s1"
       ],
-      "produces": "25 min 8 s + 14 s = 25 min 22 s (8 + 14 = 22)",
+      "produces": "25 min 22 s",
       "inputs": {
-        "a": 8,
-        "b": 14
+        "xs": [
+          "25 min 8 s",
+          "14 s"
+        ]
       },
-      "answers": "q138dfb551a"
+      "rule": "add"
     },
     {
       "id": "s3",
@@ -33,12 +37,12 @@
         "s2",
         "s1"
       ],
-      "produces": "25 min 22 s − 13 min = 12 min 22 s (25 − 13 = 12)",
+      "produces": "12 min 22 s",
       "inputs": {
-        "a": 25,
-        "b": 13
+        "x": "25 min 22 s",
+        "y": "13 min"
       },
-      "answers": "qd78f219998"
+      "rule": "subtract"
     }
   ],
   "answer": [

@@ -114,10 +114,10 @@ def _split_same(v):
 RULES = {
     "whole_times_frac": {
         "result": {
-            "words": "the product as a fraction with the fraction's denominator: numerator the whole number times "
-                     "the fraction's numerator",
+            "words": "the product: the whole number times the fraction's numerator, over the fraction's denominator, "
+                     "or any fraction, mixed number or whole number equal to it (the problems ask for its value)",
             "run": _times,
-            "same": _form,
+            "same": _by_value,
         },
         "times": {
             "words": "the whole number times the fraction, as a fraction with the fraction's denominator: numerator "

@@ -7,10 +7,10 @@
    "works_on": [
     "given:relations"
    ],
-   "produces": "A + B = 3 \u00d7 A",
+   "produces": "A + B = 3 × A",
    "inputs": {
     "relations": [
-     "B = 2 \u00d7 A"
+     "B = 2 × A"
     ]
    }
   },
@@ -31,33 +31,21 @@
    "produces": "9 qt"
   },
   {
-   "id": "s4",
-   "works_on": [
-    "s3"
-   ],
-   "produces": [
-    2,
-    1
-   ],
-   "inputs": {
-    "q": 9,
-    "unit": "qt",
-    "to": "gal"
-   },
-   "answers": "qe2b3cd02ae"
-  },
-  {
    "id": "s5",
    "works_on": [
     "s2",
-    "s4"
+    "s3",
+    "given:unit"
    ],
    "produces": "23 gal 1 qt",
    "inputs": {
-    "a": "21 gal",
-    "b": "2 gal 1 qt"
+    "xs": [
+     "21 gal",
+     "9 qt"
+    ],
+    "unit": "any"
    },
-   "answers": "q226afab773"
+   "answers": "q87923df611"
   }
  ],
  "answer": [

@@ -1,92 +1,87 @@
 {
- "problem": "qb85c267076",
- "solution": "sa275bb11",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:x",
-    "given:k",
-    "given:order"
-   ],
-   "produces": [
-    6,
-    "5/8"
-   ],
-   "inputs": {
-    "k": 6,
-    "x": "5/8",
-    "order": "x × k"
-   },
-   "rule": "commute"
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "given:x"
-   ],
-   "produces": "5 × 1/8",
-   "inputs": {
-    "x": "5/8"
-   }
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s1",
-    "s2"
-   ],
-   "produces": [
-    [
-     6,
-     5
-    ],
-    "1/8"
-   ],
-   "inputs": {
-    "product": [
-     6,
-     [
-      5,
-      "1/8"
-     ]
-    ]
-   }
-  },
-  {
-   "id": "s4",
-   "works_on": [
-    "s3"
-   ],
-   "produces": 30
-  },
-  {
-   "id": "s5",
-   "works_on": [
-    "s3",
-    "s4"
-   ],
-   "produces": "30/8",
-   "inputs": {
-    "product": [
-     30,
-     "1/8"
-    ]
-   }
-  },
-  {
-   "id": "s6",
-   "works_on": [
-    "s5"
-   ],
-   "produces": "15/4",
-   "inputs": {
-    "x": "30/8"
-   },
-   "answers": "q2bcd7b9b0b"
-  }
- ],
- "answer": [
-  "s6"
- ]
+  "problem": "qb85c267076",
+  "solution": "sa275bb11",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:k",
+        "given:order"
+      ],
+      "produces": [
+        6,
+        "5/8"
+      ],
+      "inputs": {
+        "k": 6,
+        "x": "5/8",
+        "order": "x × k"
+      },
+      "rule": "commute"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "5 × 1/8",
+      "inputs": {
+        "x": "5/8"
+      }
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": [
+        [
+          6,
+          5
+        ],
+        8
+      ],
+      "inputs": {
+        "k": 6,
+        "x": "5 × 1/8"
+      },
+      "rule": "times"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": 30
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s3",
+        "s4"
+      ],
+      "produces": "30/8",
+      "inputs": {
+        "n": 30,
+        "d": 8
+      },
+      "rule": "over"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": "15/4",
+      "inputs": {
+        "x": "30/8"
+      },
+      "answers": "q2bcd7b9b0b"
+    }
+  ],
+  "answer": [
+    "s6"
+  ]
 }

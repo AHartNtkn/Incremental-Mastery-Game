@@ -208,6 +208,16 @@ def _left(border, cuts):
     return _num(_q(border) - covered)
 
 
+def _in_larger(q, unit, to):
+    """q of the smaller unit as "q/n", n how many of the smaller unit make one of the larger."""
+    if _KIND[unit] != _KIND[to] or _F(_LENGTH[to]) / _LENGTH[unit] <= 1:
+        raise ValueError((unit, to))
+    n = _F(_LENGTH[to]) / _LENGTH[unit]
+    if n.denominator != 1 or isinstance(q, bool) or not isinstance(q, int):
+        raise ValueError((q, unit, to))
+    return f"{q}/{int(n)}"
+
+
 _expr = {"same": lambda v: _tree(v)}
 
 RULES = {
@@ -259,6 +269,11 @@ RULES = {
                      "its value where that is found)",
             "run": _strips_area,
             **_expr,
+        },
+        "in_larger": {
+            "words": "a count of a smaller unit written as a fraction of a larger unit of the same kind: the count "
+                     "over how many of the smaller unit make one of the larger",
+            "run": _in_larger,
         },
         "left": {
             "words": "the border's area left showing: the border's area less the area of each rectangle laid on it "

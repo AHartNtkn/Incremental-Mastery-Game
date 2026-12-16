@@ -1,93 +1,88 @@
 {
-  "problem": "q3ded58876c",
-  "solution": "s79f46d91",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:ns"
-      ],
-      "produces": {
-        "10": 1,
-        "1": 6
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:ns",
-        "s1"
-      ],
-      "produces": {
-        "100": 2,
-        "10": 2
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:ns",
-        "s2"
-      ],
-      "produces": {
-        "1000": 1,
-        "100": 0
-      }
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:ns",
-        "s3"
-      ],
-      "produces": {
-        "10000": 1,
-        "1000": 6
-      },
-      "inputs": {
-        "c": 16,
-        "u": "thousands"
-      }
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:ns",
-        "s4"
-      ],
-      "produces": 80000,
-      "inputs": {
-        "ns": [
-          30000,
-          40000,
-          10000
-        ]
-      }
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "given:ns"
-      ],
-      "produces": 286026,
-      "inputs": {
-        "counts": {
-          "100000": 2,
-          "10000": 8,
-          "1000": 6,
-          "100": 0,
-          "10": 2,
-          "1": 6
-        }
-      }
+ "problem": "q3ded58876c",
+ "solution": "s79f46d91",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:ns"
+   ],
+   "produces": {
+    "10": 1,
+    "1": 6
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:ns",
+    "s1"
+   ],
+   "produces": {
+    "100": 2,
+    "10": 2
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:ns",
+    "s2"
+   ],
+   "produces": {
+    "1000": 1,
+    "100": 0
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:ns",
+    "s3"
+   ],
+   "produces": {
+    "10000": 1,
+    "1000": 6
+   },
+   "inputs": {
+    "c": 16,
+    "u": "thousands"
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:ns",
+    "s4"
+   ],
+   "produces": {
+    "10000": 8
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "given:ns"
+   ],
+   "produces": 286026,
+   "inputs": {
+    "counts": {
+     "100000": 2,
+     "10000": 8,
+     "1000": 6,
+     "100": 0,
+     "10": 2,
+     "1": 6
     }
-  ],
-  "answer": [
-    "s6"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

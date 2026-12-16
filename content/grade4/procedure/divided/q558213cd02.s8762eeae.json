@@ -1,61 +1,101 @@
 {
- "problem": "q558213cd02",
- "solution": "s8762eeae",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:x"
-   ],
-   "produces": [
-    "0 < 5/12 < 1",
-    "5/12 < 1/2",
-    "1/2"
-   ],
-   "answers": "qd5757bf926",
-   "inputs": {
-    "x": "5/12"
-   }
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "given:y",
-    "given:x"
-   ],
-   "produces": "4/12",
-   "answers": "q2efb49ab06",
-   "inputs": {
-    "x": "1/3",
-    "d": 12
-   }
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s1",
-    "s2"
-   ],
-   "produces": "2/12",
-   "inputs": {
-    "x": "6/12",
-    "y": "4/12"
-   }
-  },
-  {
-   "id": "s4",
-   "works_on": [
-    "s1",
-    "s3"
-   ],
-   "produces": ">",
-   "inputs": {
-    "x": "1/12",
-    "y": "2/12"
-   }
-  }
- ],
- "answer": [
-  "s4"
- ]
+  "problem": "q558213cd02",
+  "solution": "s8762eeae",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": [
+        "0 < 5/12 < 1",
+        "5/12 < 1/2",
+        "1/2"
+      ],
+      "answers": "qd5757bf926",
+      "inputs": {
+        "x": "5/12"
+      }
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y",
+        "given:x"
+      ],
+      "produces": "4/12",
+      "answers": "q2efb49ab06",
+      "inputs": {
+        "x": "1/3",
+        "d": 12
+      }
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "given:x"
+      ],
+      "produces": "6/12",
+      "answers": "q2efb49ab06",
+      "inputs": {
+        "x": "1/2",
+        "d": 12
+      }
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s5",
+        "s2"
+      ],
+      "produces": "2/12",
+      "inputs": {
+        "x": "6/12",
+        "y": "4/12"
+      }
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5",
+        "given:x"
+      ],
+      "produces": "1/12",
+      "inputs": {
+        "x": "6/12",
+        "y": "5/12"
+      }
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s6",
+        "s3"
+      ],
+      "produces": "<",
+      "inputs": {
+        "x": "1/12",
+        "y": "2/12"
+      }
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s1",
+        "s3",
+        "s4"
+      ],
+      "produces": ">",
+      "inputs": {
+        "x_vs": "5/12 < 1/2",
+        "x_to_b": "1/12",
+        "y_to_b": "2/12",
+        "nearer": "<"
+      }
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
 }

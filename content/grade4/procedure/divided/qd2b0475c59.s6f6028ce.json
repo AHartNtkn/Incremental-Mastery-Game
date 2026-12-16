@@ -1,60 +1,112 @@
 {
-  "problem": "qd2b0475c59",
-  "solution": "s6f6028ce",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "8 3/7 + 4/7 = 9",
-      "inputs": {
-        "xs": [
-          "8 3/7",
-          "4/7"
-        ]
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4/7 + 8 3/7 = 9",
-      "inputs": {
-        "xs": [
-          "4/7",
-          "8 3/7"
-        ]
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "9 − 4/7 = 8 3/7",
-      "inputs": {
-        "x": 9,
-        "y": "4/7"
-      }
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "9 − 8 3/7 = 4/7",
-      "inputs": {
-        "x": 9,
-        "y": "8 3/7"
-      }
-    }
-  ],
-  "answer": [
+ "problem": "qd2b0475c59",
+ "solution": "s6f6028ce",
+ "steps": [
+  {
+   "id": "s0",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 9,
+   "inputs": {
+    "xs": [
+     "4/7",
+     "9",
+     "8 3/7"
+    ]
+   },
+   "rule": "whole",
+   "decides": [
     "s1",
     "s2",
     "s3",
     "s4"
-  ]
+   ]
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:xs",
+    "s0"
+   ],
+   "produces": "7/7",
+   "inputs": {
+    "xs": [
+     "3/7",
+     "4/7"
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5"
+   ],
+   "produces": 1
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs",
+    "s0",
+    "s6"
+   ],
+   "produces": "8 3/7 + 4/7 = 9",
+   "inputs": {
+    "a": "8 3/7",
+    "b": "4/7",
+    "made": 1
+   },
+   "rule": "add"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s0",
+    "s6"
+   ],
+   "produces": "4/7 + 8 3/7 = 9",
+   "inputs": {
+    "a": "4/7",
+    "b": "8 3/7",
+    "made": 1
+   },
+   "rule": "add"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s0"
+   ],
+   "produces": "9 − 4/7 = 8 3/7",
+   "inputs": {
+    "whole": 9,
+    "take": "4/7",
+    "left": "8 3/7"
+   },
+   "rule": "subtract"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:xs",
+    "s0"
+   ],
+   "produces": "9 − 8 3/7 = 4/7",
+   "inputs": {
+    "whole": 9,
+    "take": "8 3/7",
+    "left": "4/7"
+   },
+   "rule": "subtract"
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2",
+  "s3",
+  "s4"
+ ]
 }

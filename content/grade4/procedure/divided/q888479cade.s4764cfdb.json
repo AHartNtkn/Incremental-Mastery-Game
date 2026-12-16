@@ -1,61 +1,91 @@
 {
- "problem": "q888479cade",
- "solution": "s4764cfdb",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:t",
-    "given:u"
-   ],
-   "produces": [
-    3450,
-    3549
-   ],
-   "inputs": {
-    "t": 3500,
-    "u": 100
-   },
-   "rule": "range"
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "s1",
-    "given:digits"
-   ],
-   "produces": [
-    3459,
-    3549
-   ],
-   "inputs": {
-    "range": [
-     3450,
-     3549
-    ],
-    "digits": [
-     5,
-     9,
-     3,
-     4
-    ]
-   },
-   "rule": "all_in_range"
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s2",
-    "given:which"
-   ],
-   "produces": 3459,
-   "inputs": {
-    "a": 3459,
-    "b": 3549
-   }
-  }
- ],
- "answer": [
-  "s3"
- ]
+  "problem": "q888479cade",
+  "solution": "s4764cfdb",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:t",
+        "given:u"
+      ],
+      "produces": [
+        3450,
+        3549
+      ],
+      "inputs": {
+        "t": 3500,
+        "u": 100
+      },
+      "rule": "range"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:digits"
+      ],
+      "produces": [
+        3459,
+        3495,
+        3549
+      ],
+      "inputs": {
+        "range": [
+          3450,
+          3549
+        ],
+        "digits": [
+          5,
+          9,
+          3,
+          4
+        ]
+      },
+      "rule": "all_in_range"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "<",
+      "inputs": {
+        "a": 3459,
+        "b": 3495
+      }
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s2"
+      ],
+      "produces": "<",
+      "inputs": {
+        "a": 3459,
+        "b": 3549
+      }
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s3",
+        "s4",
+        "given:which"
+      ],
+      "produces": 3459,
+      "inputs": {
+        "ns": [
+          3459,
+          3495,
+          3549
+        ],
+        "which": "least"
+      },
+      "rule": "pick"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
 }

@@ -1,59 +1,49 @@
 {
-  "problem": "q9ee6cd970c",
-  "solution": "sc79f42e4",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": [
-        4,
-        "3/5"
-      ],
-      "inputs": {
-        "xs": [
-          "4 3/5"
-        ]
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4 × 5/5",
-      "inputs": {
-        "x": 4
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "20/5",
-      "inputs": {
-        "w": 4,
-        "d": 5
-      }
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "23/5",
-      "inputs": {
-        "xs": [
-          "20/5",
-          "3/5"
-        ]
-      }
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q9ee6cd970c",
+ "solution": "sc79f42e4",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    4,
+    "3/5"
+   ],
+   "inputs": {
+    "xs": [
+     "4 3/5"
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "20/5",
+   "inputs": {
+    "w": 4,
+    "d": 5
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "23/5",
+   "inputs": {
+    "xs": [
+     "20/5",
+     "3/5"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

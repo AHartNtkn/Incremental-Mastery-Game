@@ -33,18 +33,31 @@
       "id": "s4",
       "works_on": [
         "s3",
-        "given:b",
-        "s2"
+        "given:b"
       ],
-      "produces": "900 m − 40 m = 860 m: 7 km − 140 m = 6 km 860 m",
+      "produces": 860,
       "inputs": {
         "a": 900,
         "b": 40
+      }
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "6 km 860 m",
+      "inputs": {
+        "xs": [
+          "6 km",
+          "860 m"
+        ]
       },
-      "answers": "q05a340fd0a"
+      "rule": "add"
     }
   ],
   "answer": [
-    "s4"
+    "s5"
   ]
 }

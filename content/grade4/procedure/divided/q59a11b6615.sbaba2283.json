@@ -1,231 +1,259 @@
 {
-  "problem": "q59a11b6615",
-  "solution": "sbaba2283",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": 6,
-      "inputs": {
-        "xs": [
-          "17/12",
-          "4 7/12",
-          "6"
-        ]
-      },
-      "rule": "whole",
-      "decides": [
-        "s2",
-        "s6",
-        "s9",
-        "s13"
-      ]
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": 24,
-      "inputs": {
-        "a": 17,
-        "b": 7
-      },
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s2"
-      ],
-      "produces": "24/12",
-      "inputs": {
-        "xs": [
-          "17/12",
-          "7/12"
-        ]
-      }
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": 2,
-      "inputs": {
-        "x": "24/12"
-      },
-      "answers": "q086694866d"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:xs",
-        "s4"
-      ],
-      "produces": "17/12 + 4 7/12 = 6",
-      "inputs": {
-        "a": "17/12",
-        "b": "4 7/12",
-        "made": 2
-      },
-      "rule": "add"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": 24,
-      "inputs": {
-        "a": 7,
-        "b": 17
-      },
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "given:xs",
-        "s6"
-      ],
-      "produces": "24/12",
-      "inputs": {
-        "xs": [
-          "7/12",
-          "17/12"
-        ]
-      }
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "given:xs",
-        "s7",
-        "s4"
-      ],
-      "produces": "4 7/12 + 17/12 = 6",
-      "inputs": {
-        "a": "4 7/12",
-        "b": "17/12",
-        "made": 2
-      },
-      "rule": "add"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "4 24/12",
-      "inputs": {
-        "whole": 6,
-        "take": "17/12"
-      },
-      "rule": "rename"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s9",
-        "given:xs"
-      ],
-      "produces": 7,
-      "inputs": {
-        "a": 24,
-        "b": 17
-      },
-      "answers": "q05a340fd0a"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s9",
-        "s10"
-      ],
-      "produces": "7/12",
-      "inputs": {
-        "x": "24/12",
-        "y": "17/12"
-      }
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "s9",
-        "s11"
-      ],
-      "produces": "4 7/12",
-      "inputs": {
-        "w": 4,
-        "x": "7/12"
-      },
-      "rule": "combine"
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "5 12/12",
-      "inputs": {
-        "whole": 6,
-        "take": "4 7/12"
-      },
-      "rule": "rename"
-    },
-    {
-      "id": "s14",
-      "works_on": [
-        "s13",
-        "given:xs"
-      ],
-      "produces": "5/12",
-      "inputs": {
-        "x": "12/12",
-        "y": "7/12"
-      }
-    },
-    {
-      "id": "s15",
-      "works_on": [
-        "s13",
-        "given:xs"
-      ],
-      "produces": 1
-    },
-    {
-      "id": "s16",
-      "works_on": [
-        "s14",
-        "s15"
-      ],
-      "produces": "1 5/12",
-      "inputs": {
-        "w": 1,
-        "x": "5/12"
-      },
-      "rule": "combine"
-    },
-    {
-      "id": "s17",
-      "works_on": [
-        "s16"
-      ],
-      "produces": "17/12",
-      "inputs": {
-        "x": "1 5/12"
-      },
-      "answers": "q00418c653d"
-    }
-  ],
-  "answer": [
-    "s5",
-    "s8",
-    "s12",
+ "problem": "q59a11b6615",
+ "solution": "sbaba2283",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 6,
+   "inputs": {
+    "xs": [
+     "17/12",
+     "4 7/12",
+     "6"
+    ]
+   },
+   "rule": "whole",
+   "decides": [
+    "s2",
+    "s6",
+    "s9",
+    "s13"
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 24,
+   "inputs": {
+    "a": 17,
+    "b": 7
+   },
+   "answers": "q138dfb551a"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s2"
+   ],
+   "produces": "24/12",
+   "inputs": {
+    "xs": [
+     "17/12",
+     "7/12"
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 2,
+   "inputs": {
+    "x": "24/12"
+   },
+   "answers": "q086694866d"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:xs",
+    "s4"
+   ],
+   "produces": "17/12 + 4 7/12 = 6",
+   "inputs": {
+    "a": "17/12",
+    "b": "4 7/12",
+    "made": 2
+   },
+   "rule": "add"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 24,
+   "inputs": {
+    "a": 7,
+    "b": 17
+   },
+   "answers": "q138dfb551a"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "given:xs",
+    "s6"
+   ],
+   "produces": "24/12",
+   "inputs": {
+    "xs": [
+     "7/12",
+     "17/12"
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "given:xs",
+    "s7",
+    "s4"
+   ],
+   "produces": "4 7/12 + 17/12 = 6",
+   "inputs": {
+    "a": "4 7/12",
+    "b": "17/12",
+    "made": 2
+   },
+   "rule": "add"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": "4 24/12",
+   "inputs": {
+    "whole": 6,
+    "take": "17/12"
+   },
+   "rule": "rename"
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s9",
+    "given:xs"
+   ],
+   "produces": 7,
+   "inputs": {
+    "a": 24,
+    "b": 17
+   },
+   "answers": "q05a340fd0a"
+  },
+  {
+   "id": "s11",
+   "works_on": [
+    "s9",
+    "s10"
+   ],
+   "produces": "7/12",
+   "inputs": {
+    "x": "24/12",
+    "y": "17/12"
+   }
+  },
+  {
+   "id": "s12",
+   "works_on": [
+    "s9",
+    "s11"
+   ],
+   "produces": "4 7/12",
+   "inputs": {
+    "w": 4,
+    "x": "7/12"
+   },
+   "rule": "combine"
+  },
+  {
+   "id": "s13",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": "5 12/12",
+   "inputs": {
+    "whole": 6,
+    "take": "4 7/12"
+   },
+   "rule": "rename"
+  },
+  {
+   "id": "s14",
+   "works_on": [
+    "s13",
+    "given:xs"
+   ],
+   "produces": "5/12",
+   "inputs": {
+    "x": "12/12",
+    "y": "7/12"
+   }
+  },
+  {
+   "id": "s15",
+   "works_on": [
+    "s13",
+    "given:xs"
+   ],
+   "produces": 1
+  },
+  {
+   "id": "s16",
+   "works_on": [
+    "s14",
+    "s15"
+   ],
+   "produces": "1 5/12",
+   "inputs": {
+    "w": 1,
+    "x": "5/12"
+   },
+   "rule": "combine"
+  },
+  {
+   "id": "s17",
+   "works_on": [
+    "s16"
+   ],
+   "produces": "17/12",
+   "inputs": {
+    "x": "1 5/12"
+   },
+   "answers": "q00418c653d"
+  },
+  {
+   "id": "s18",
+   "works_on": [
+    "given:xs",
+    "s12"
+   ],
+   "produces": "6 − 17/12 = 4 7/12",
+   "inputs": {
+    "whole": 6,
+    "take": "17/12",
+    "left": "4 7/12"
+   },
+   "rule": "subtract"
+  },
+  {
+   "id": "s19",
+   "works_on": [
+    "given:xs",
     "s17"
-  ]
+   ],
+   "produces": "6 − 4 7/12 = 17/12",
+   "inputs": {
+    "whole": 6,
+    "take": "4 7/12",
+    "left": "17/12"
+   },
+   "rule": "subtract"
+  }
+ ],
+ "answer": [
+  "s5",
+  "s8",
+  "s18",
+  "s19"
+ ]
 }

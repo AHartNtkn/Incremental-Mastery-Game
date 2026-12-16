@@ -37,18 +37,24 @@ def _total(counts):
     return sum(_F(k) * c for k, c in counts.items())
 
 
-def _tenth(c, u):
-    """c of unit u divided by 10, as the same count of the unit 10 times as small."""
-    return {_key(_unit(u) / 10): c}
+def _divisor(b):
+    if b not in (10, 100, 1000):
+        raise ValueError("not 10, 100 or 1,000")
+    return b
 
 
-def _result(c=None, u=None, counts=None):
+def _tenth(c, u, b=10):
+    """c of unit u divided by b (10, 100 or 1,000), as the same count of the unit b times as small."""
+    return {_key(_unit(u) / _divisor(b)): c}
+
+
+def _result(c=None, u=None, counts=None, b=10):
     if counts is not None:
-        q = _total(counts) / 10
+        q = _total(counts) / _divisor(b)
         if q.denominator != 1:
-            raise ValueError("not a multiple of 10")
+            raise ValueError("not a multiple of the divisor")
         return int(q)
-    return _tenth(c, u)
+    return _tenth(c, u, b)
 
 
 def _split(c, u):
@@ -73,15 +79,15 @@ def _same(v):
 RULES = {
     "div_ten": {
         "result": {
-            "words": "the amount divided by 10: an amount given as counts of place-value units gives the number it "
-                     "makes divided by 10, written with digits; a count of one unit gives the same count of the unit "
-                     "10 times as small",
+            "words": "the amount divided by b (10 where no b is given; 10, 100 or 1,000): an amount given as counts "
+                     "of place-value units gives the number it makes divided by b, written with digits; a count of "
+                     "one unit gives the same count of the unit b times as small",
             "run": _result,
             "same": _same,
         },
         "move": {
-            "words": "a count of one place-value unit divided by 10: the same count, moved to the place 10 times as "
-                     "small",
+            "words": "a count of one place-value unit divided by b (10 where no b is given; 10, 100 or 1,000): the "
+                     "same count, moved to the place b times as small",
             "run": _tenth,
             "same": _same,
         },

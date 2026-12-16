@@ -1,87 +1,129 @@
 {
-  "problem": "q031dbe41bb",
-  "solution": "s479e4170",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": 6000,
-      "inputs": {
-        "q": 6,
-        "unit": "km",
-        "to": "m"
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:xs"
-      ],
-      "produces": 6045,
-      "inputs": {
-        "a": 6000,
-        "b": 45
-      },
-      "rule": "join"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": 6048,
-      "inputs": {
-        "q": 604800,
-        "unit": "cm",
-        "to": "m"
-      },
-      "answers": "q35b8ac9cac"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "given:xs"
-      ],
-      "produces": 6408,
-      "inputs": {
-        "a": 6000,
-        "b": 408
-      },
-      "rule": "join"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:xs",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "produces": [
-        "6,450 m",
-        "6 km 408 m",
-        "6,054 m",
-        "604,800 cm",
-        "6 km 45 m"
-      ],
-      "inputs": {
-        "ns": [
-          6045,
-          6450,
-          6048,
-          6408,
-          6054
-        ],
-        "order": "descending"
-      },
-      "answers": "qe50727d255"
-    }
-  ],
-  "answer": [
+ "problem": "q031dbe41bb",
+ "solution": "s479e4170",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 6000,
+   "inputs": {
+    "q": 6,
+    "unit": "km",
+    "to": "m"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:xs"
+   ],
+   "produces": 6045,
+   "inputs": {
+    "a": 6000,
+    "b": 45
+   },
+   "rule": "join"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 6048,
+   "inputs": {
+    "q": 604800,
+    "unit": "cm",
+    "to": "m"
+   },
+   "answers": "q35b8ac9cac"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "given:xs"
+   ],
+   "produces": 6408,
+   "inputs": {
+    "a": 6000,
+    "b": 408
+   },
+   "rule": "join"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s3",
+    "s4",
+    "given:xs",
+    "given:order"
+   ],
+   "produces": [
+    6450,
+    6408,
+    6054,
+    6048,
+    6045
+   ],
+   "inputs": {
+    "ns": [
+     6045,
+     6450,
+     6048,
+     6408,
+     6054
+    ],
+    "order": "descending"
+   },
+   "answers": "qe50727d255"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "given:xs",
+    "s2",
+    "s3",
+    "s4",
     "s5"
-  ]
+   ],
+   "produces": [
+    "6,450 m",
+    "6 km 408 m",
+    "6,054 m",
+    "604,800 cm",
+    "6 km 45 m"
+   ],
+   "inputs": {
+    "xs": [
+     "6 km 45 m",
+     "6,450 m",
+     "604,800 cm",
+     "6 km 408 m",
+     "6,054 m"
+    ],
+    "values": [
+     6045,
+     6450,
+     6048,
+     6408,
+     6054
+    ],
+    "ordered": [
+     6450,
+     6408,
+     6054,
+     6048,
+     6045
+    ]
+   },
+   "rule": "as_given"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

@@ -1,45 +1,45 @@
 {
-  "problem": "q56273609b3",
-  "solution": "sc2991293",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": 10,
-      "inputs": {
-        "q": "1/10",
-        "unit": "m",
-        "to": "cm"
-      },
-      "answers": "q026c3a3df4"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:d"
-      ],
-      "produces": 100,
-      "inputs": {
-        "a": "m",
-        "b": "cm"
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "10/100",
-      "inputs": {
-        "x": "1/100",
-        "k": 10
-      }
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q56273609b3",
+ "solution": "sc2991293",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": 10,
+   "inputs": {
+    "q": "1/10",
+    "unit": "m",
+    "to": "cm"
+   },
+   "answers": "q026c3a3df4"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:d"
+   ],
+   "produces": 100,
+   "inputs": {
+    "a": "m",
+    "b": "cm"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "10/100",
+   "inputs": {
+    "k": 10,
+    "x": "1/100"
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

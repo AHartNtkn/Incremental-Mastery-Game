@@ -1,35 +1,35 @@
 {
-  "problem": "q774ce1fafc",
-  "solution": "s71040139",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": 533900,
-      "inputs": {
-        "q": 5339,
-        "unit": "m",
-        "to": "cm"
-      },
-      "answers": "q320d05691d"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "=",
-      "inputs": {
-        "q": 533900,
-        "unit": "cm",
-        "to": "cm"
-      }
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q774ce1fafc",
+ "solution": "s71040139",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": 533900,
+   "inputs": {
+    "q": 5339,
+    "unit": "m",
+    "to": "cm"
+   },
+   "answers": "q320d05691d"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": "=",
+   "inputs": {
+    "a": 533900,
+    "b": 533900
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

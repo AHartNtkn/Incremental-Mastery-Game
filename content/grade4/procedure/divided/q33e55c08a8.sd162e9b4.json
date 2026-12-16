@@ -1,104 +1,127 @@
 {
- "problem": "q33e55c08a8",
- "solution": "sd162e9b4",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:xs"
-   ],
-   "produces": 15,
-   "answers": "q09b83c9aab",
-   "inputs": {
-    "a": 600,
-    "b": 585
-   }
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "given:xs"
-   ],
-   "produces": [
-    400,
-    20
-   ],
-   "inputs": {
-    "count": 420
-   },
-   "rule": "split"
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s2",
-    "s1"
-   ],
-   "produces": 5,
-   "answers": "q05a340fd0a",
-   "inputs": {
-    "a": 20,
-    "b": 15
-   }
-  },
-  {
-   "id": "s4",
-   "works_on": [
-    "s1",
-    "s2"
-   ],
-   "produces": {
-    "100": 10
-   }
-  },
-  {
-   "id": "s5",
-   "works_on": [
-    "s4"
-   ],
-   "produces": "1 L",
-   "inputs": {
-    "units": [
-     "L",
-     "mL"
-    ],
-    "smaller": {
-     "100": 10
+  "problem": "q33e55c08a8",
+  "solution": "sd162e9b4",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": 15
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": [
+        15,
+        405
+      ],
+      "inputs": {
+        "count": 420,
+        "need": 15
+      },
+      "rule": "split"
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "given:xs",
+        "s1"
+      ],
+      "produces": 600
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s8"
+      ],
+      "produces": [
+        400,
+        5
+      ],
+      "inputs": {
+        "count": 405,
+        "need": 400
+      },
+      "rule": "split"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s8",
+        "s3"
+      ],
+      "produces": {
+        "100": 10
+      }
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "1 L",
+      "inputs": {
+        "units": [
+          "L",
+          "mL"
+        ],
+        "smaller": {
+          "100": 10
+        }
+      },
+      "rule": "add"
+    },
+    {
+      "id": "s9",
+      "works_on": [
+        "s5",
+        "s3"
+      ],
+      "produces": "1 L 5 mL",
+      "inputs": {
+        "units": [
+          "L",
+          "mL"
+        ],
+        "larger": 1,
+        "smaller": 5
+      },
+      "rule": "add"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": 45
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s6",
+        "s9"
+      ],
+      "produces": "46 L 5 mL",
+      "inputs": {
+        "units": [
+          "L",
+          "mL"
+        ],
+        "larger": [
+          45,
+          1
+        ],
+        "smaller": 5
+      },
+      "rule": "add"
     }
-   },
-   "rule": "add"
-  },
-  {
-   "id": "s6",
-   "works_on": [
-    "given:xs"
-   ],
-   "produces": 45,
-   "answers": "q226afab773",
-   "inputs": {
-    "a": 32,
-    "b": 13
-   }
-  },
-  {
-   "id": "s7",
-   "works_on": [
-    "s6",
-    "s5",
-    "s3"
-   ],
-   "produces": "46 L 5 mL",
-   "answers": "q226afab773",
-   "inputs": {
-    "ns": [
-     45,
-     "1 L",
-     5
-    ]
-   }
-  }
- ],
- "answer": [
-  "s7"
- ]
+  ],
+  "answer": [
+    "s7"
+  ]
 }

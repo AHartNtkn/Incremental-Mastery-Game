@@ -20,12 +20,6 @@
      "2 lb 5 oz"
     ]
    ],
-   "decides": [
-    "s2",
-    "s3",
-    "s4",
-    "s5"
-   ],
    "inputs": {
     "xs": [
      "5 lb 12 oz",
@@ -46,7 +40,7 @@
   {
    "id": "s2",
    "works_on": [
-    "given:xs"
+    "s1"
    ],
    "produces": "7 lb",
    "answers": "q0d5b520585",
@@ -60,7 +54,7 @@
   {
    "id": "s3",
    "works_on": [
-    "given:xs"
+    "s1"
    ],
    "produces": "22 oz",
    "answers": "qbb84c71324",
@@ -72,7 +66,7 @@
   {
    "id": "s4",
    "works_on": [
-    "given:xs",
+    "s1",
     "s2",
     "s3"
    ],
@@ -90,7 +84,7 @@
    "id": "s5",
    "works_on": [
     "s4",
-    "given:ys"
+    "s1"
    ],
    "produces": "11 lb 13 oz",
    "answers": "q10d80aa251",
@@ -98,9 +92,22 @@
     "a": "14 lb 2 oz",
     "b": "2 lb 5 oz"
    }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s4",
+    "s1"
+   ],
+   "produces": ">",
+   "inputs": {
+    "a": "14 lb 2 oz",
+    "b": "2 lb 5 oz"
+   }
   }
  ],
  "answer": [
+  "s6",
   "s5"
  ]
 }

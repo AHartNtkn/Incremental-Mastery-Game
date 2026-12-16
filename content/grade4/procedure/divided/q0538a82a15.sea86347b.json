@@ -3,52 +3,81 @@
   "solution": "sea86347b",
   "steps": [
     {
-      "id": "s1",
+      "id": "s0",
       "works_on": [
         "given:xs"
       ],
-      "produces": "7/8 + 8/8 = 15/8",
+      "produces": "15/8",
       "inputs": {
         "xs": [
           "7/8",
-          "8/8"
+          "8/8",
+          "15/8"
         ]
-      }
+      },
+      "rule": "whole",
+      "decides": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs",
+        "s0"
+      ],
+      "produces": "7/8 + 8/8 = 15/8",
+      "inputs": {
+        "a": "7/8",
+        "b": "8/8",
+        "whole": "15/8"
+      },
+      "rule": "add"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "given:xs",
+        "s0"
       ],
       "produces": "8/8 + 7/8 = 15/8",
       "inputs": {
-        "xs": [
-          "8/8",
-          "7/8"
-        ]
-      }
+        "a": "8/8",
+        "b": "7/8",
+        "whole": "15/8"
+      },
+      "rule": "add"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1"
+        "given:xs",
+        "s0"
       ],
       "produces": "15/8 − 8/8 = 7/8",
       "inputs": {
-        "x": "15/8",
-        "y": "8/8"
-      }
+        "whole": "15/8",
+        "take": "8/8",
+        "left": "7/8"
+      },
+      "rule": "subtract"
     },
     {
       "id": "s4",
       "works_on": [
-        "s1"
+        "given:xs",
+        "s0"
       ],
       "produces": "15/8 − 7/8 = 8/8",
       "inputs": {
-        "x": "15/8",
-        "y": "7/8"
-      }
+        "whole": "15/8",
+        "take": "7/8",
+        "left": "8/8"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

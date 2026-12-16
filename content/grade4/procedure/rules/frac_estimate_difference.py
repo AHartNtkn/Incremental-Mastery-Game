@@ -44,6 +44,31 @@ def _round_half(x):
     return _F(math.floor(2 * _q(x) + _F(1, 2)), 2)
 
 
+def _halves(x):
+    """Every whole or half nearest x: one, or the two either side where x is exactly between them."""
+    q = 2 * _q(x)
+    lo, hi = _F(math.floor(q), 2), _F(math.ceil(q), 2)
+    if lo == hi or q - math.floor(q) != _F(1, 2):
+        return {_round_half(x)}
+    return {lo, hi}
+
+
+def _round_check(result, x):
+    return _q(result) in _halves(x)
+
+
+def _result_check(result, x, y):
+    return _q(result) in {a - b for a in _halves(x) for b in _halves(y)}
+
+
+def _unit(x, y, x_whole, y_whole):
+    """Halves where rounding to wholes moved x and y opposite ways (the estimate drifts from the difference)."""
+    dx, dy = _q(x_whole) - _q(x), _q(y_whole) - _q(y)
+    if _q(x_whole) != _round_whole(x) or _q(y_whole) != _round_whole(y):
+        raise ValueError("not the numbers rounded to wholes")
+    return "halves" if dx * dy < 0 else "wholes"
+
+
 def _value(v):
     """A number in a form in which equal numbers are equal."""
     return str(_q(v))
@@ -73,23 +98,29 @@ def _halfway(x):
 RULES = {
     "frac_estimate_difference": {
         "result": {
-            "words": "each number rounded to the nearest whole or half (a number exactly between two of them rounds "
-                     "up), and the second rounded number taken from the first",
-            "run": lambda x, y: _fmt(_round_half(x) - _round_half(y)),
-            "same": _value,
+            "words": "each number rounded to the nearest whole or half (a number exactly between two of them, a "
+                     "whole and a quarter or three quarters, to either), and the second rounded number taken from "
+                     "the first",
+            "check": _result_check,
         },
         "round": {
             "words": "the number rounded to the nearest whole or half: its fraction part below a quarter rounds "
-                     "down to the whole, from a quarter up to below three quarters rounds to the half, from three "
-                     "quarters up rounds up to the next whole",
-            "run": lambda x: _fmt(_round_half(x)),
-            "same": _value,
+                     "down to the whole, above a quarter and below three quarters to the half, above three quarters "
+                     "up to the next whole; exactly a quarter or three quarters is as near the one as the other and "
+                     "rounds to either",
+            "check": _round_check,
         },
         "round_whole": {
             "words": "the number rounded to the nearest whole: its fraction part below a half rounds down, from a "
                      "half up rounds up",
             "run": _round_whole,
             "same": _value,
+        },
+        "unit": {
+            "words": "whether to estimate with halves or wholes, from the numbers and the numbers rounded to the "
+                     "nearest whole: halves where rounding to wholes moved one number up and the other down (so the "
+                     "estimate moves away from the difference), wholes otherwise",
+            "run": _unit,
         },
         "rename": {
             "words": "a whole number written as one whole fewer and that whole as two halves, so that a half can "

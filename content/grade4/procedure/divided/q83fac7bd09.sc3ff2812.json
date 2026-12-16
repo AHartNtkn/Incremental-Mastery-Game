@@ -1,60 +1,89 @@
 {
-  "problem": "q83fac7bd09",
-  "solution": "sc3ff2812",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "6 + 3/8 = 6 3/8",
-      "inputs": {
-        "xs": [
-          6,
-          "3/8"
-        ]
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3/8 + 6 = 6 3/8",
-      "inputs": {
-        "xs": [
-          "3/8",
-          6
-        ]
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "6 3/8 − 3/8 = 6",
-      "inputs": {
-        "x": "6 3/8",
-        "y": "3/8"
-      }
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "6 3/8 − 6 = 3/8",
-      "inputs": {
-        "x": "6 3/8",
-        "y": 6
-      }
-    }
-  ],
-  "answer": [
+ "problem": "q83fac7bd09",
+ "solution": "sc3ff2812",
+ "steps": [
+  {
+   "id": "s0",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": "6 3/8",
+   "inputs": {
+    "xs": [
+     "6",
+     "6 3/8",
+     "3/8"
+    ]
+   },
+   "rule": "whole",
+   "decides": [
     "s1",
     "s2",
     "s3",
     "s4"
-  ]
+   ]
+  },
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs",
+    "s0"
+   ],
+   "produces": "6 + 3/8 = 6 3/8",
+   "inputs": {
+    "a": 6,
+    "b": "3/8",
+    "made": 0
+   },
+   "rule": "add"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s0"
+   ],
+   "produces": "3/8 + 6 = 6 3/8",
+   "inputs": {
+    "a": "3/8",
+    "b": 6,
+    "made": 0
+   },
+   "rule": "add"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s0"
+   ],
+   "produces": "6 3/8 − 3/8 = 6",
+   "inputs": {
+    "whole": "6 3/8",
+    "take": "3/8",
+    "left": 6
+   },
+   "rule": "subtract"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:xs",
+    "s0"
+   ],
+   "produces": "6 3/8 − 6 = 3/8",
+   "inputs": {
+    "whole": "6 3/8",
+    "take": 6,
+    "left": "3/8"
+   },
+   "rule": "subtract"
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2",
+  "s3",
+  "s4"
+ ]
 }

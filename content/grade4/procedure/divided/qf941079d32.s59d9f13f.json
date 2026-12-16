@@ -1,57 +1,53 @@
 {
-  "problem": "qf941079d32",
-  "solution": "s59d9f13f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": [
-        "3 g",
-        "240 g"
-      ]
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": [
-        "60 g",
-        "300 g"
-      ],
-      "inputs": {
-        "start": "240 g"
-      },
-      "rule": "to_next"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:a"
-      ],
-      "produces": [
-        "700 g",
-        "1 kg"
-      ],
-      "inputs": {
-        "start": "300 g"
-      },
-      "rule": "to_next"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "produces": 763
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qf941079d32",
+ "solution": "s59d9f13f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": [
+    "3 g",
+    "240 g"
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    "60 g",
+    "300 g"
+   ]
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:a"
+   ],
+   "produces": [
+    "700 g",
+    "1 kg"
+   ],
+   "inputs": {
+    "start": "300 g"
+   },
+   "rule": "to_next"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "produces": 763
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

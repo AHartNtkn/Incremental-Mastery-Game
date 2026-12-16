@@ -66,6 +66,11 @@ RULES = {
                      "reversed",
             "run": _from_gaps,
         },
+        "vs": {
+            "words": "a number compared with the benchmark b it is measured from (b written as a number or as a "
+                     "fraction equal to it): \"<\" below it, \"=\" at it, \">\" above it",
+            "run": lambda x, b: _cmp(_q(x), _q(b)),
+        },
         "same_whole": {
             "words": "two mixed numbers with the same whole part compare as their fraction parts",
             "run": _same_whole,

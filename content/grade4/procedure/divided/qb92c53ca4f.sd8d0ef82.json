@@ -1,101 +1,100 @@
 {
-  "problem": "qb92c53ca4f",
-  "solution": "sd8d0ef82",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:unit",
-        "given:to"
-      ],
-      "produces": 60
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:q"
-      ],
-      "produces": [
-        3,
-        "1/2"
-      ],
-      "inputs": {
-        "q": "3 1/2"
-      },
-      "rule": "split"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": [
-        3,
-        60
-      ],
-      "inputs": {
-        "count": 3,
-        "ratio": 60
-      },
-      "rule": "times"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": 180,
-      "inputs": {
-        "a": 3,
-        "b": 60
-      },
-      "answers": "qbb7e57a747"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": [
-        60,
-        2
-      ],
-      "inputs": {
-        "fraction": "1/2",
-        "ratio": 60
-      },
-      "rule": "share"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": 30,
-      "inputs": {
-        "dividend": 60,
-        "divisor": 2
-      },
-      "rule": "divide"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s4",
-        "s6",
-        "s2"
-      ],
-      "produces": 210,
-      "inputs": {
-        "a": 180,
-        "b": 30
-      },
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s7"
-  ]
+ "problem": "qb92c53ca4f",
+ "solution": "sd8d0ef82",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:unit",
+    "given:to"
+   ],
+   "produces": 60
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:q"
+   ],
+   "produces": [
+    3,
+    "1/2"
+   ],
+   "inputs": {
+    "q": "3 1/2"
+   },
+   "rule": "split"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": [
+    3,
+    60
+   ],
+   "inputs": {
+    "count": 3,
+    "ratio": 60
+   },
+   "rule": "times"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 180,
+   "inputs": {
+    "a": 3,
+    "b": 60
+   },
+   "answers": "qbb7e57a747"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": [
+    60,
+    2
+   ],
+   "inputs": {
+    "fraction": "1/2",
+    "ratio": 60
+   },
+   "rule": "share"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5"
+   ],
+   "produces": 30,
+   "inputs": {
+    "a": 60,
+    "b": 2
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s4",
+    "s6",
+    "s2"
+   ],
+   "produces": 210,
+   "inputs": {
+    "a": 180,
+    "b": 30
+   },
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

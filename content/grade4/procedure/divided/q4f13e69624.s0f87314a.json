@@ -1,46 +1,50 @@
 {
- "problem": "q4f13e69624",
- "solution": "s0f87314a",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:x",
-    "given:y"
-   ],
-   "produces": [
-    "2/3",
-    1
-   ],
-   "inputs": {
-    "x": "1",
-    "y": "2/3"
-   },
-   "rule": "set_up"
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "given:x"
-   ],
-   "produces": "3/3"
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s1",
-    "s2"
-   ],
-   "produces": "1/3",
-   "inputs": {
-    "xs": [
-     "2/3",
-     "1/3"
-    ]
-   }
-  }
- ],
- "answer": [
-  "s3"
- ]
+  "problem": "q4f13e69624",
+  "solution": "s0f87314a",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": [
+        "2/3",
+        1
+      ],
+      "inputs": {
+        "x": "1",
+        "y": "2/3"
+      },
+      "rule": "set_up"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "given:y"
+      ],
+      "produces": "3/3",
+      "inputs": {
+        "w": 1,
+        "d": 3
+      }
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "1/3",
+      "inputs": {
+        "start": "2/3",
+        "target": "3/3"
+      },
+      "rule": "missing_addend"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
 }

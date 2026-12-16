@@ -3,25 +3,40 @@
  "solution": "sa6f71b42",
  "steps": [
   {
+   "id": "s0",
+   "works_on": [
+    "given:given"
+   ],
+   "produces": [
+    3,
+    "1/3"
+   ],
+   "inputs": {
+    "xs": [
+     "3 1/3"
+    ]
+   }
+  },
+  {
    "id": "s1",
    "works_on": [
     "given:relations"
    ],
-   "produces": "B \u2212 A = 2 \u00d7 A",
+   "produces": "B − A = 2 × A",
    "inputs": {
     "relations": [
-     "B = 3 \u00d7 A"
+     "B = 3 × A"
     ]
    }
   },
   {
    "id": "s2",
    "works_on": [
-    "given:given"
+    "s0"
    ],
-   "produces": "3 ft 4 in",
+   "produces": 4,
    "inputs": {
-    "q": "3 1/3",
+    "q": "1/3",
     "unit": "ft",
     "to": "in"
    },
@@ -31,12 +46,13 @@
    "id": "s3",
    "works_on": [
     "s1",
-    "s2"
+    "s2",
+    "s0"
    ],
-   "produces": "B \u2212 A = (2 \u00d7 3 ft) + (2 \u00d7 4 in)",
+   "produces": "B − A = (2 × 3 ft) + (2 × 4 in)",
    "inputs": {
     "facts": [
-     "B \u2212 A = 2 \u00d7 A"
+     "B − A = 2 × A"
     ],
     "A": "3 ft 4 in"
    }

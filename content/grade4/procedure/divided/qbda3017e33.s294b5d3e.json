@@ -64,11 +64,53 @@
     "x": "1 5/6"
    },
    "rule": "side"
+  },
+  {
+   "id": "p1",
+   "works_on": [
+    "s1",
+    "s4",
+    "given:w"
+   ],
+   "produces": "1 1/3",
+   "inputs": {
+    "x": "1 1/3",
+    "side": "<"
+   },
+   "rule": "place"
+  },
+  {
+   "id": "p2",
+   "works_on": [
+    "s2",
+    "s6",
+    "given:w"
+   ],
+   "produces": "1 5/6",
+   "inputs": {
+    "x": "1 5/6",
+    "side": ">"
+   },
+   "rule": "place"
+  },
+  {
+   "id": "p3",
+   "works_on": [
+    "s3",
+    "s5",
+    "given:w"
+   ],
+   "produces": "1 5/12",
+   "inputs": {
+    "x": "1 5/12",
+    "side": "<"
+   },
+   "rule": "place"
   }
  ],
  "answer": [
-  "s4",
-  "s5",
-  "s6"
+  "p1",
+  "p2",
+  "p3"
  ]
 }

@@ -3,15 +3,30 @@
  "solution": "se0b5b7cd",
  "steps": [
   {
+   "id": "s0",
+   "works_on": [
+    "given:given"
+   ],
+   "produces": [
+    3,
+    "1/3"
+   ],
+   "inputs": {
+    "xs": [
+     "3 1/3"
+    ]
+   }
+  },
+  {
    "id": "s1",
    "works_on": [
     "given:relations",
     "given:given"
    ],
-   "produces": "B \u2212 A = 3 1/3 ft + 3 1/3 ft",
+   "produces": "B − A = 3 1/3 ft + 3 1/3 ft",
    "inputs": {
     "relations": [
-     "B = 3 \u00d7 A"
+     "B = 3 × A"
     ],
     "given": {
      "A": "3 1/3 ft"
@@ -21,11 +36,11 @@
   {
    "id": "s2",
    "works_on": [
-    "given:given"
+    "s0"
    ],
-   "produces": "3 ft 4 in",
+   "produces": 4,
    "inputs": {
-    "q": "3 1/3",
+    "q": "1/3",
     "unit": "ft",
     "to": "in"
    },
@@ -35,7 +50,8 @@
    "id": "s3",
    "works_on": [
     "s1",
-    "s2"
+    "s2",
+    "s0"
    ],
    "produces": "6 ft 8 in",
    "inputs": {

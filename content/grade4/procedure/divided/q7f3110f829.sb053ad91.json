@@ -1,55 +1,49 @@
 {
-  "problem": "q7f3110f829",
-  "solution": "sb053ad91",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": [
-        2,
-        "2/3"
-      ],
-      "inputs": {
-        "xs": [
-          "2 2/3"
-        ]
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "2 × 3/3",
-      "inputs": {
-        "x": 2
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "6/3"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "8/3",
-      "inputs": {
-        "xs": [
-          "6/3",
-          "2/3"
-        ]
-      }
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q7f3110f829",
+ "solution": "sb053ad91",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    2,
+    "2/3"
+   ],
+   "inputs": {
+    "xs": [
+     "2 2/3"
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "6/3",
+   "inputs": {
+    "w": 2,
+    "d": 3
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "8/3",
+   "inputs": {
+    "xs": [
+     "6/3",
+     "2/3"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

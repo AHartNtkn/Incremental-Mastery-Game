@@ -1,68 +1,61 @@
 {
- "problem": "qc3e5d06842",
- "solution": "sf9bca894",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:a",
-    "given:d"
-   ],
-   "produces": [
-    2,
-    3
-   ],
-   "inputs": {
-    "a": 6,
-    "d": 3
-   },
-   "rule": "split"
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "given:n"
-   ],
-   "produces": true
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s1",
-    "s2"
-   ],
-   "produces": [
-    2
-   ]
-  },
-  {
-   "id": "s4",
-   "works_on": [
-    "given:n",
-    "given:d"
-   ],
-   "produces": [
-    24,
-    0
-   ],
-   "answers": "q011747c9ce",
-   "inputs": {
-    "a": 72,
-    "b": 3
-   }
-  },
-  {
-   "id": "s5",
-   "works_on": [
-    "s4"
-   ],
-   "produces": [
-    3
-   ]
-  }
- ],
- "answer": [
-  "s3",
-  "s5"
- ]
+  "problem": "qc3e5d06842",
+  "solution": "sf9bca894",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:a",
+        "given:d"
+      ],
+      "produces": [
+        2,
+        3
+      ],
+      "inputs": {
+        "a": 6,
+        "d": 3
+      },
+      "rule": "split"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:n",
+        "s1"
+      ],
+      "produces": true,
+      "inputs": {
+        "k": 2,
+        "n": 72
+      }
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:n",
+        "given:d"
+      ],
+      "produces": true,
+      "inputs": {
+        "k": 3,
+        "n": 72
+      }
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": [
+        2,
+        3
+      ]
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
 }

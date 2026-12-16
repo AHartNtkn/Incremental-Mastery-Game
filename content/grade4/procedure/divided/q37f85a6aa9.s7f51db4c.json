@@ -3,52 +3,81 @@
   "solution": "s7f51db4c",
   "steps": [
     {
-      "id": "s1",
+      "id": "s0",
       "works_on": [
         "given:xs"
       ],
-      "produces": "8/5 + 2/5 = 10/5",
+      "produces": "10/5",
       "inputs": {
         "xs": [
           "8/5",
-          "2/5"
+          "2/5",
+          "10/5"
         ]
-      }
+      },
+      "rule": "whole",
+      "decides": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs",
+        "s0"
+      ],
+      "produces": "8/5 + 2/5 = 10/5",
+      "inputs": {
+        "a": "8/5",
+        "b": "2/5",
+        "whole": "10/5"
+      },
+      "rule": "add"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "given:xs",
+        "s0"
       ],
       "produces": "2/5 + 8/5 = 10/5",
       "inputs": {
-        "xs": [
-          "2/5",
-          "8/5"
-        ]
-      }
+        "a": "2/5",
+        "b": "8/5",
+        "whole": "10/5"
+      },
+      "rule": "add"
     },
     {
       "id": "s3",
       "works_on": [
-        "s1"
+        "given:xs",
+        "s0"
       ],
       "produces": "10/5 − 2/5 = 8/5",
       "inputs": {
-        "x": "10/5",
-        "y": "2/5"
-      }
+        "whole": "10/5",
+        "take": "2/5",
+        "left": "8/5"
+      },
+      "rule": "subtract"
     },
     {
       "id": "s4",
       "works_on": [
-        "s1"
+        "given:xs",
+        "s0"
       ],
       "produces": "10/5 − 8/5 = 2/5",
       "inputs": {
-        "x": "10/5",
-        "y": "8/5"
-      }
+        "whole": "10/5",
+        "take": "8/5",
+        "left": "2/5"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

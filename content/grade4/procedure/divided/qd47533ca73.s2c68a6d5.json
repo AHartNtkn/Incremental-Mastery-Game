@@ -3,33 +3,46 @@
   "solution": "s2c68a6d5",
   "steps": [
     {
+      "id": "s0",
+      "works_on": [
+        "given:a",
+        "given:s"
+      ],
+      "produces": "12/12",
+      "inputs": {
+        "a": "5/12",
+        "s": "6"
+      },
+      "rule": "parts_target"
+    },
+    {
       "id": "s1",
       "works_on": [
-        "given:a"
+        "given:a",
+        "s0"
       ],
       "produces": "7/12",
       "inputs": {
-        "xs": [
-          "5/12",
-          "7/12"
-        ]
-      }
+        "a": "5/12",
+        "s": "12/12"
+      },
+      "rule": "missing_count"
     },
     {
       "id": "s2",
       "works_on": [
-        "s1"
+        "s0"
       ],
       "produces": 1,
       "inputs": {
-        "w": "12/12",
-        "d": 12
+        "w": "12/12"
       }
     },
     {
       "id": "s3",
       "works_on": [
         "given:s",
+        "given:a",
         "s2"
       ],
       "produces": 5,

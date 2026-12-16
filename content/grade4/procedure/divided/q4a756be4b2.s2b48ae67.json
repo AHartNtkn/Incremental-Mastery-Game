@@ -1,79 +1,74 @@
 {
-  "problem": "q4a756be4b2",
-  "solution": "s2b48ae67",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": {
-        "10": 1,
-        "1": 5
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:b",
-        "s1"
-      ],
-      "produces": {
-        "10": 8
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": {
-        "1000": 1,
-        "100": 4
-      },
-      "inputs": {
-        "c": 14,
-        "u": "hundreds"
-      }
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s3"
-      ],
-      "produces": 4000,
-      "inputs": {
-        "ns": [
-          2000,
-          1000,
-          1000
-        ]
-      }
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "produces": 4485,
-      "inputs": {
-        "counts": {
-          "1000": 4,
-          "100": 4,
-          "10": 8,
-          "1": 5
-        }
-      }
+ "problem": "q4a756be4b2",
+ "solution": "s2b48ae67",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "10": 1,
+    "1": 5
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:b",
+    "s1"
+   ],
+   "produces": {
+    "10": 8
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1000": 1,
+    "100": 4
+   },
+   "inputs": {
+    "c": 14,
+    "u": "hundreds"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s3"
+   ],
+   "produces": {
+    "1000": 4
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "produces": 4485,
+   "inputs": {
+    "counts": {
+     "1000": 4,
+     "100": 4,
+     "10": 8,
+     "1": 5
     }
-  ],
-  "answer": [
-    "s5"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

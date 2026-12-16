@@ -1,52 +1,55 @@
 {
-  "problem": "qec2166636c",
-  "solution": "sa4ef7038",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:unit",
-        "given:to"
-      ],
-      "produces": 1000,
-      "inputs": {
-        "a": "L",
-        "b": "mL"
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:q"
-      ],
-      "produces": [
-        1000,
-        200
-      ],
-      "inputs": {
-        "q": 1200,
-        "ratio": 1000
-      },
-      "rule": "split"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": [
-        1,
-        200
-      ],
-      "inputs": {
-        "q": 1000,
-        "unit": "mL",
-        "to": "L"
-      }
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qec2166636c",
+ "solution": "sa4ef7038",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:unit",
+    "given:to"
+   ],
+   "produces": 1000,
+   "inputs": {
+    "a": "L",
+    "b": "mL"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:q"
+   ],
+   "produces": [
+    1000,
+    200
+   ],
+   "inputs": {
+    "q": 1200,
+    "ratio": 1000
+   },
+   "rule": "split"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": [
+    1,
+    200
+   ],
+   "inputs": {
+    "split": [
+     1000,
+     200
+    ],
+    "ratio": 1000
+   },
+   "rule": "rename"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

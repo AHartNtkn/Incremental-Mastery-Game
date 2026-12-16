@@ -13,13 +13,15 @@ _UNITS = {
     "mass": {"g": 1, "kg": 1000, "oz": 1, "lb": 16},
     "capacity": {"mL": 1, "L": 1000, "fl oz": 1, "c": 8, "pt": 16, "qt": 32, "gal": 128},
     "time": {"s": 1, "min": 60, "h": 3600, "day": 86400, "week": 604800, "year": 31536000},
+    "money": {"cent": 1, "dollar": 100},
 }
 _SPELLINGS = {"sec": "s", "second": "s", "seconds": "s", "minute": "min", "minutes": "min", "mins": "min",
               "hr": "h", "hour": "h", "hours": "h", "hrs": "h", "days": "day", "weeks": "week", "years": "year",
               "inch": "in", "inches": "in", "foot": "ft", "feet": "ft", "yard": "yd", "yards": "yd",
               "mile": "mi", "miles": "mi", "pound": "lb", "pounds": "lb", "lbs": "lb", "ounce": "oz",
               "ounces": "oz", "cup": "c", "cups": "c", "pint": "pt", "pints": "pt", "quart": "qt",
-              "quarts": "qt", "gallon": "gal", "gallons": "gal", "l": "L", "ml": "mL"}
+              "quarts": "qt", "gallon": "gal", "gallons": "gal", "l": "L", "ml": "mL",
+              "cents": "cent", "dollars": "dollar"}
 # Metric and customary units of one kind don't convert into each other by a whole number; they are kept apart.
 _SYSTEM = {"in": "c", "ft": "c", "yd": "c", "mi": "c", "oz": "c", "lb": "c", "fl oz": "c", "c": "c", "pt": "c",
            "qt": "c", "gal": "c"}
@@ -30,7 +32,7 @@ def _unit(name):
     u = _SPELLINGS.get(name.strip(), name.strip())
     for kind, sizes in _UNITS.items():
         if u in sizes:
-            return kind, _SYSTEM.get(u, "m") if kind != "time" else "t", sizes[u]
+            return kind, _SYSTEM.get(u, "m") if kind not in ("time", "money") else kind, sizes[u]
     raise ValueError(f"unknown unit {name!r}")
 
 

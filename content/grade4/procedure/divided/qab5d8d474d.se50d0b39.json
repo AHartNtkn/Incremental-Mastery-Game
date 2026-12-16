@@ -7,12 +7,14 @@
       "works_on": [
         "given:b"
       ],
-      "produces": 22,
+      "produces": [
+        "22 min",
+        "1 h"
+      ],
       "inputs": {
-        "a": 60,
-        "b": 38
+        "start": "38 min"
       },
-      "answers": "q05a340fd0a"
+      "rule": "to_next"
     },
     {
       "id": "s2",
@@ -20,12 +22,14 @@
         "given:a",
         "s1"
       ],
-      "produces": "7 h 15 min + 22 min = 7 h 37 min (15 + 22 = 37)",
+      "produces": "7 h 37 min",
       "inputs": {
-        "a": 15,
-        "b": 22
+        "xs": [
+          "7 h 15 min",
+          "22 min"
+        ]
       },
-      "answers": "q226afab773"
+      "rule": "add"
     },
     {
       "id": "s3",

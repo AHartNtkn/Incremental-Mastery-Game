@@ -1,44 +1,50 @@
 {
-  "problem": "q68548255ea",
-  "solution": "s19641546",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:y"
-      ],
-      "produces": [
-        "17/10",
-        "170/100"
-      ],
-      "inputs": {
-        "x": [
-          "1.7",
-          "1.70"
-        ]
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "170/100",
-      "inputs": {
-        "x": "17/10",
-        "k": 10
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": true
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q68548255ea",
+ "solution": "s19641546",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:y"
+   ],
+   "produces": [
+    "17/10",
+    "170/100"
+   ],
+   "inputs": {
+    "x": [
+     "1.7",
+     "1.70"
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "170/100",
+   "inputs": {
+    "x": "17/10",
+    "k": 10
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": true,
+   "inputs": {
+    "x": "170/100",
+    "y": "170/100"
+   },
+   "rule": "equal"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

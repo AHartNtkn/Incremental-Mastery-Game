@@ -1,91 +1,98 @@
 {
- "problem": "qae76e7d490",
- "solution": "s7906f628",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:x"
-   ],
-   "produces": "3/6",
-   "inputs": {
-    "x": "1/2",
-    "d": 6
-   },
-   "answers": "q4091a87a06"
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "given:x",
-    "s1"
-   ],
-   "produces": "1/6",
-   "inputs": {
-    "x": "3/6",
-    "y": "2/6"
-   }
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "given:y"
-   ],
-   "produces": "6/12",
-   "inputs": {
-    "x": "1/2",
-    "d": 12
-   },
-   "answers": "q073368d8d4"
-  },
-  {
-   "id": "s4",
-   "works_on": [
-    "given:y",
-    "s3"
-   ],
-   "produces": "1/12",
-   "inputs": {
-    "x": "6/12",
-    "y": "5/12"
-   }
-  },
-  {
-   "id": "s5",
-   "works_on": [
-    "s2",
-    "s4"
-   ],
-   "produces": "<"
-  },
-  {
-   "id": "s6",
-   "works_on": [
-    "s5"
-   ],
-   "produces": ">",
-   "inputs": {
-    "x": "1/6",
-    "y": "1/12"
-   }
-  },
-  {
-   "id": "s7",
-   "works_on": [
-    "s2",
-    "s4",
-    "s6"
-   ],
-   "produces": "<",
-   "inputs": {
-    "x_gap": "1/6",
-    "y_gap": "1/12",
-    "gaps": ">"
-   },
-   "rule": "from_gaps"
-  }
- ],
- "answer": [
-  "s7"
- ]
+  "problem": "qae76e7d490",
+  "solution": "s7906f628",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "3/6",
+      "inputs": {
+        "x": "1/2",
+        "d": 6
+      },
+      "answers": "q4091a87a06"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "1/6",
+      "inputs": {
+        "x": "3/6",
+        "y": "2/6"
+      }
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "6/12",
+      "inputs": {
+        "x": "1/2",
+        "d": 12
+      },
+      "answers": "q073368d8d4"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:y",
+        "s3"
+      ],
+      "produces": "1/12",
+      "inputs": {
+        "x": "6/12",
+        "y": "5/12"
+      }
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:x",
+        "s1"
+      ],
+      "produces": "<",
+      "inputs": {
+        "x": "2/6",
+        "b": "3/6"
+      },
+      "rule": "vs"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": ">",
+      "inputs": {
+        "x": "1/6",
+        "y": "1/12"
+      }
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s2",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "produces": "<",
+      "inputs": {
+        "x_gap": "1/6",
+        "y_gap": "1/12",
+        "gaps": ">"
+      },
+      "rule": "from_gaps"
+    }
+  ],
+  "answer": [
+    "s7"
+  ]
 }

@@ -33,18 +33,31 @@
       "id": "s4",
       "works_on": [
         "s3",
-        "given:b",
-        "s2"
+        "given:b"
       ],
-      "produces": "800 g − 50 g = 750 g: 8 kg − 250 g = 7 kg 750 g",
+      "produces": 750,
       "inputs": {
         "a": 800,
         "b": 50
+      }
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": "7 kg 750 g",
+      "inputs": {
+        "xs": [
+          "7 kg",
+          "750 g"
+        ]
       },
-      "answers": "q05a340fd0a"
+      "rule": "add"
     }
   ],
   "answer": [
-    "s4"
+    "s5"
   ]
 }

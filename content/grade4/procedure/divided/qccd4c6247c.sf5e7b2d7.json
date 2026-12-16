@@ -1,54 +1,48 @@
 {
-  "problem": "qccd4c6247c",
-  "solution": "sf5e7b2d7",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": [
-        4,
-        "1/4"
-      ],
-      "inputs": {
-        "xs": [
-          "4 1/4"
-        ]
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4 × 4/4",
-      "inputs": {
-        "x": 4
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "16/4"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "17/4",
-      "answers": "q226afab773",
-      "inputs": {
-        "a": "16/4",
-        "b": "1/4"
-      }
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qccd4c6247c",
+ "solution": "sf5e7b2d7",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    4,
+    "1/4"
+   ],
+   "inputs": {
+    "xs": [
+     "4 1/4"
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "16/4",
+   "inputs": {
+    "w": 4,
+    "d": 4
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "17/4",
+   "answers": "q226afab773",
+   "inputs": {
+    "a": "16/4",
+    "b": "1/4"
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

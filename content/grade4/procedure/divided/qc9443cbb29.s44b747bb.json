@@ -23,31 +23,35 @@
       ],
       "produces": "5/12",
       "inputs": {
-        "xs": [
-          "7/12",
-          "5/12"
-        ]
-      }
+        "a": "7/12",
+        "s": "12/12"
+      },
+      "rule": "missing_count"
     },
     {
       "id": "s3",
       "works_on": [
-        "s2",
-        "given:a"
+        "s1"
       ],
-      "produces": 5,
+      "produces": 1,
       "inputs": {
-        "w": "12/12",
-        "d": 12
+        "w": "12/12"
       }
     },
     {
       "id": "s4",
       "works_on": [
-        "s3",
-        "given:s"
+        "given:a",
+        "given:s",
+        "s3"
       ],
-      "produces": 4
+      "produces": 4,
+      "inputs": {
+        "s": "9",
+        "a": "4 7/12",
+        "carry": 1
+      },
+      "rule": "whole_part"
     },
     {
       "id": "s5",

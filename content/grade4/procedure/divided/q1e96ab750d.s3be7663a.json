@@ -1,44 +1,50 @@
 {
-  "problem": "q1e96ab750d",
-  "solution": "s3be7663a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:expr",
-        "given:estimates"
-      ],
-      "produces": "9 − 2",
-      "inputs": {
-        "expr": "8 5/8 − 2 1/3",
-        "estimate": "7"
-      },
-      "rule": "rounded"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:expr",
-        "given:estimates"
-      ],
-      "produces": "8 1/2 − 2",
-      "inputs": {
-        "expr": "8 5/8 − 2 1/3",
-        "estimate": "6 1/2"
-      },
-      "rule": "rounded"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "6 1/2",
-      "rule": "closer"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q1e96ab750d",
+ "solution": "s3be7663a",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:expr",
+    "given:estimates"
+   ],
+   "produces": "9 − 2",
+   "inputs": {
+    "expr": "8 5/8 − 2 1/3",
+    "estimate": "7"
+   },
+   "rule": "rounded"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:expr",
+    "given:estimates"
+   ],
+   "produces": "8 1/2 − 2",
+   "inputs": {
+    "expr": "8 5/8 − 2 1/3",
+    "estimate": "6 1/2"
+   },
+   "rule": "rounded"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:expr",
+    "s1",
+    "s2"
+   ],
+   "produces": "6 1/2",
+   "inputs": {
+    "expr": "8 5/8 − 2 1/3",
+    "first": "9 − 2",
+    "second": "8 1/2 − 2"
+   },
+   "rule": "closer"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

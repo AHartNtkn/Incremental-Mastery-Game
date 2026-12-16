@@ -3,24 +3,32 @@
   "solution": "sd18c84eb",
   "steps": [
     {
+      "id": "s0",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": "31/12",
+      "inputs": {
+        "xs": [
+          "19/12",
+          "31/12",
+          "12/12"
+        ]
+      },
+      "rule": "whole",
+      "decides": [
+        "s2",
+        "s4",
+        "s6",
+        "s8"
+      ]
+    },
+    {
       "id": "s1",
       "works_on": [
         "given:xs"
       ],
-      "produces": 31,
-      "inputs": {
-        "a": 19,
-        "b": 12
-      },
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "19/12 + 12/12 = 31/12",
+      "produces": "31/12",
       "inputs": {
         "xs": [
           "19/12",
@@ -29,24 +37,26 @@
       }
     },
     {
+      "id": "s2",
+      "works_on": [
+        "given:xs",
+        "s0",
+        "s1"
+      ],
+      "produces": "19/12 + 12/12 = 31/12",
+      "inputs": {
+        "a": "19/12",
+        "b": "12/12",
+        "whole": "31/12"
+      },
+      "rule": "add"
+    },
+    {
       "id": "s3",
       "works_on": [
         "given:xs"
       ],
-      "produces": 31,
-      "inputs": {
-        "a": 12,
-        "b": 19
-      },
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:xs",
-        "s3"
-      ],
-      "produces": "12/12 + 19/12 = 31/12",
+      "produces": "31/12",
       "inputs": {
         "xs": [
           "12/12",
@@ -55,52 +65,73 @@
       }
     },
     {
-      "id": "s5",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": 19,
-      "inputs": {
-        "a": 31,
-        "b": 12
-      },
-      "answers": "q05a340fd0a"
-    },
-    {
-      "id": "s6",
+      "id": "s4",
       "works_on": [
         "given:xs",
-        "s5"
+        "s0",
+        "s3"
       ],
-      "produces": "31/12 − 12/12 = 19/12",
+      "produces": "12/12 + 19/12 = 31/12",
+      "inputs": {
+        "a": "12/12",
+        "b": "19/12",
+        "whole": "31/12"
+      },
+      "rule": "add"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:xs",
+        "s0"
+      ],
+      "produces": "19/12",
       "inputs": {
         "x": "31/12",
         "y": "12/12"
       }
     },
     {
+      "id": "s6",
+      "works_on": [
+        "given:xs",
+        "s0",
+        "s5"
+      ],
+      "produces": "31/12 − 12/12 = 19/12",
+      "inputs": {
+        "whole": "31/12",
+        "take": "12/12",
+        "left": "19/12"
+      },
+      "rule": "subtract"
+    },
+    {
       "id": "s7",
       "works_on": [
-        "given:xs"
+        "given:xs",
+        "s0"
       ],
-      "produces": 12,
+      "produces": "12/12",
       "inputs": {
-        "a": 31,
-        "b": 19
-      },
-      "answers": "q05a340fd0a"
+        "x": "31/12",
+        "y": "19/12"
+      }
     },
     {
       "id": "s8",
       "works_on": [
         "given:xs",
+        "s0",
         "s7"
       ],
       "produces": "31/12 − 19/12 = 12/12",
       "inputs": {
-        "x": "31/12",
-        "y": "19/12"
-      }
+        "whole": "31/12",
+        "take": "19/12",
+        "left": "12/12"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

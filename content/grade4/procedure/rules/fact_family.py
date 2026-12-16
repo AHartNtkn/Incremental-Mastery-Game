@@ -156,6 +156,13 @@ def _combine(w, x):
     return _fmt(_q(w) + _q(x))
 
 
+def _sub_sentence(whole, take, left):
+    """The subtraction sentence whole − take = left, the three numbers as written, where it is true."""
+    if _q(whole) - _q(take) != _q(left):
+        raise ValueError("the difference isn't whole less take")
+    return f"{_as_given(whole)} − {_as_given(take)} = {_as_given(left)}"
+
+
 def _same_form(v):
     """A mixed number as (whole, numerator, denominator), as written."""
     m = re.fullmatch(r"\s*(\d+)\s+(\d+)\s*/\s*(\d+)\s*", str(v))
@@ -187,6 +194,12 @@ RULES = {
                      "renamed in the amount's unit as leave enough of that unit to take the amount's fraction away",
             "run": _rename,
             "same": _same_form,
+        },
+        "subtract": {
+            "words": "the whole, a part taken from it and the difference found: the subtraction sentence whole less "
+                     "that part making the difference",
+            "run": _sub_sentence,
+            "same": _sentence,
         },
         "combine": {
             "words": "a whole number and a fraction less than 1: the mixed number they make",

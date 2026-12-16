@@ -1,63 +1,62 @@
 {
-  "problem": "q5d6bbbb465",
-  "solution": "sbaabb8d5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:price",
-        "given:money"
-      ],
-      "produces": [
-        9,
-        18,
-        27,
-        36,
-        45,
-        54,
-        63,
-        72,
-        81,
-        90,
-        99,
-        108,
-        117
-      ],
-      "inputs": {
-        "k": 9,
-        "n": 110
-      },
-      "answers": "q5a236e2e36"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:money"
-      ],
-      "produces": 12,
-      "inputs": {
-        "multiples": [
-          9,
-          18,
-          27,
-          36,
-          45,
-          54,
-          63,
-          72,
-          81,
-          90,
-          99,
-          108,
-          117
-        ],
-        "money": 110
-      },
-      "rule": "count_multiples"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q5d6bbbb465",
+ "solution": "sbaabb8d5",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:price",
+    "given:money"
+   ],
+   "produces": [
+    9,
+    18,
+    27,
+    36,
+    45,
+    54,
+    63,
+    72,
+    81,
+    90,
+    99,
+    108,
+    117
+   ],
+   "inputs": {
+    "k": 9,
+    "n": 110
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:money"
+   ],
+   "produces": 12,
+   "inputs": {
+    "multiples": [
+     9,
+     18,
+     27,
+     36,
+     45,
+     54,
+     63,
+     72,
+     81,
+     90,
+     99,
+     108,
+     117
+    ],
+    "money": 110
+   },
+   "rule": "count_multiples"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

@@ -1,70 +1,68 @@
 {
- "problem": "q67d15ce159",
- "solution": "sda935290",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:expr"
-   ],
-   "produces": [
-    [
-     3,
-     6
-    ],
-    "1/8"
-   ],
-   "inputs": {
-    "n": "18/8",
-    "a": "6/8",
-    "q": 3,
-    "d": "1/8"
-   }
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "s1"
-   ],
-   "produces": 18
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s1",
-    "s2"
-   ],
-   "produces": "18 × 1/8",
-   "inputs": {
-    "k": 18,
-    "unit": "1/8"
-   }
-  },
-  {
-   "id": "s4",
-   "works_on": [
-    "s3"
-   ],
-   "produces": "18/8",
-   "inputs": {
-    "k": 18,
-    "x": "1/8"
-   }
-  },
-  {
-   "id": "s5",
-   "works_on": [
-    "s4"
-   ],
-   "produces": "2 2/8",
-   "answers": "q31e0c62575",
-   "inputs": {
-    "x": "18/8"
-   }
-  }
- ],
- "answer": [
-  "s3",
-  "s5"
- ]
+  "problem": "q67d15ce159",
+  "solution": "sda935290",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:expr"
+      ],
+      "produces": [
+        [
+          3,
+          6
+        ],
+        8
+      ],
+      "inputs": {
+        "k": 3,
+        "x": "6/8"
+      }
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": 18
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": "18 × 1/8",
+      "inputs": {
+        "k": 18,
+        "unit": "1/8"
+      }
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "18/8",
+      "inputs": {
+        "k": 18,
+        "x": "1/8"
+      }
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s4"
+      ],
+      "produces": "2 2/8",
+      "answers": "q31e0c62575",
+      "inputs": {
+        "x": "18/8"
+      }
+    }
+  ],
+  "answer": [
+    "s3",
+    "s5"
+  ]
 }

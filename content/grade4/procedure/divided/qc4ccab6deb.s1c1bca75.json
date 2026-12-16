@@ -1,74 +1,70 @@
 {
- "problem": "qc4ccab6deb",
- "solution": "s1c1bca75",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:x"
-   ],
-   "produces": "1/10",
-   "inputs": {
-    "xs": [
-     "9/10",
-     "1/10"
-    ]
-   }
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "given:y"
-   ],
-   "produces": "1/4",
-   "inputs": {
-    "xs": [
-     "3/4",
-     "1/4"
-    ]
-   }
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s1",
-    "s2"
-   ],
-   "produces": ">",
-   "inputs": {
-    "x": "1/10",
-    "y": "1/4"
-   },
-   "rule": "part_counts"
-  },
-  {
-   "id": "s4",
-   "works_on": [
-    "s3"
-   ],
-   "produces": "<",
-   "inputs": {
-    "x": "1/10",
-    "y": "1/4"
-   }
-  },
-  {
-   "id": "s5",
-   "works_on": [
-    "s1",
-    "s2",
-    "s4"
-   ],
-   "produces": ">",
-   "inputs": {
-    "x_gap": "1/10",
-    "y_gap": "1/4",
-    "gaps": "<"
-   },
-   "rule": "from_gaps"
-  }
- ],
- "answer": [
-  "s5"
- ]
+  "problem": "qc4ccab6deb",
+  "solution": "s1c1bca75",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:x"
+      ],
+      "produces": "1/10",
+      "inputs": {
+        "a": "9/10",
+        "s": 1
+      }
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:y"
+      ],
+      "produces": "1/4",
+      "inputs": {
+        "a": "3/4",
+        "s": 1
+      }
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": ">",
+      "inputs": {
+        "x": "1/10",
+        "y": "1/4"
+      },
+      "rule": "part_counts"
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": "<",
+      "inputs": {
+        "x": "1/10",
+        "y": "1/4"
+      }
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": ">",
+      "inputs": {
+        "x_gap": "1/10",
+        "y_gap": "1/4",
+        "gaps": "<"
+      },
+      "rule": "from_gaps"
+    }
+  ],
+  "answer": [
+    "s5"
+  ]
 }

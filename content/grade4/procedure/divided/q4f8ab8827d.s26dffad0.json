@@ -1,50 +1,51 @@
 {
- "problem": "q4f8ab8827d",
- "solution": "s26dffad0",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:b",
-    "given:k"
-   ],
-   "produces": [
-    5000,
-    1000
-   ],
-   "inputs": {
-    "b": 5000,
-    "k": 1000
-   },
-   "rule": "setup"
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "given:b"
-   ],
-   "produces": [
-    5000
-   ],
-   "inputs": {
-    "n": 5000
-   }
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s1",
-    "s2"
-   ],
-   "produces": 5,
-   "inputs": {
-    "counts": {
-     "1000": 5
+  "problem": "q4f8ab8827d",
+  "solution": "s26dffad0",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:b",
+        "given:k"
+      ],
+      "produces": [
+        5000,
+        1000
+      ],
+      "inputs": {
+        "b": 5000,
+        "k": 1000
+      },
+      "rule": "setup"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:b"
+      ],
+      "produces": [
+        5000
+      ],
+      "inputs": {
+        "n": 5000
+      }
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s1",
+        "s2"
+      ],
+      "produces": 5,
+      "inputs": {
+        "counts": {
+          "1000": 5
+        },
+        "b": 1000
+      }
     }
-   }
-  }
- ],
- "answer": [
-  "s3"
- ]
+  ],
+  "answer": [
+    "s3"
+  ]
 }

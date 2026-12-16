@@ -1,50 +1,54 @@
 {
- "problem": "q32f51635c9",
- "solution": "s64b8e888",
- "steps": [
-  {
-   "id": "s1",
-   "works_on": [
-    "given:xs"
-   ],
-   "produces": "28 L 1,290 mL",
-   "inputs": {
-    "xs": [
-     "25 L 478 mL",
-     "3 L 812 mL"
-    ],
-    "unit": "any"
-   },
-   "answers": "q33e55c08a8"
-  },
-  {
-   "id": "s2",
-   "works_on": [
-    "s1"
-   ],
-   "produces": 28000,
-   "inputs": {
-    "q": 28,
-    "unit": "L",
-    "to": "mL"
-   },
-   "answers": "q0072591da2"
-  },
-  {
-   "id": "s3",
-   "works_on": [
-    "s2",
-    "s1"
-   ],
-   "produces": 29290,
-   "inputs": {
-    "a": 28000,
-    "b": 1290
-   },
-   "answers": "q226afab773"
-  }
- ],
- "answer": [
-  "s3"
- ]
+  "problem": "q32f51635c9",
+  "solution": "s64b8e888",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": 28
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:xs"
+      ],
+      "produces": 1290,
+      "inputs": {
+        "a": 478,
+        "b": 812
+      },
+      "answers": "q226afab773"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": 28000,
+      "inputs": {
+        "q": 28,
+        "unit": "L",
+        "to": "mL"
+      },
+      "answers": "q0072591da2"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "s2",
+        "s4"
+      ],
+      "produces": 29290,
+      "inputs": {
+        "a": 28000,
+        "b": 1290
+      },
+      "answers": "q226afab773"
+    }
+  ],
+  "answer": [
+    "s3"
+  ]
 }

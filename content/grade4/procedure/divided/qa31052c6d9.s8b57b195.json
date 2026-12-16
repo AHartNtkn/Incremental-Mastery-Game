@@ -1,126 +1,126 @@
 {
-  "problem": "qa31052c6d9",
-  "solution": "s8b57b195",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "3 5/100 m",
-      "inputs": {
-        "x": "3.05 m"
-      }
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "8/10 m",
-      "inputs": {
-        "x": "0.8 m"
-      }
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "80/100 m",
-      "inputs": {
-        "x": "8/10 m",
-        "d": 100
-      },
-      "answers": "qb266a3623a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "70/100 m",
-      "inputs": {
-        "x": "7/10 m",
-        "d": 100
-      },
-      "answers": "q56273609b3"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s3",
-        "s4",
-        "given:xs"
-      ],
-      "produces": 5
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s3",
-        "s4",
-        "given:xs"
-      ],
-      "produces": 202,
-      "inputs": {
-        "ns": [
-          5,
-          80,
-          47,
-          70
-        ]
-      },
-      "answers": "q3ded58876c"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s1",
-        "s3",
-        "s4",
-        "given:xs",
-        "s6"
-      ],
-      "produces": "202/100",
-      "inputs": {
-        "xs": [
-          "5/100",
-          "80/100",
-          "47/100",
-          "70/100"
-        ]
-      }
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7"
-      ],
-      "produces": "2 2/100",
-      "inputs": {
-        "x": "202/100"
-      },
-      "answers": "q086694866d"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s5",
-        "s8"
-      ],
-      "produces": "7 2/100 m",
-      "inputs": {
-        "xs": [
-          5,
-          "2 2/100"
-        ]
-      }
-    }
-  ],
-  "answer": [
-    "s9"
-  ]
+ "problem": "qa31052c6d9",
+ "solution": "s8b57b195",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": "3 5/100 m",
+   "inputs": {
+    "x": "3.05 m"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": "8/10 m",
+   "inputs": {
+    "x": "0.8 m"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "80/100 m",
+   "inputs": {
+    "x": "8/10 m",
+    "d": 100
+   },
+   "answers": "qb266a3623a"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": "70/100 m",
+   "inputs": {
+    "x": "7/10 m",
+    "d": 100
+   },
+   "answers": "q56273609b3"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s3",
+    "s4",
+    "given:xs"
+   ],
+   "produces": "5 m"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s1",
+    "s3",
+    "s4",
+    "given:xs"
+   ],
+   "produces": 202,
+   "inputs": {
+    "ns": [
+     5,
+     80,
+     47,
+     70
+    ]
+   },
+   "answers": "q3ded58876c"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s1",
+    "s3",
+    "s4",
+    "given:xs",
+    "s6"
+   ],
+   "produces": "202/100",
+   "inputs": {
+    "xs": [
+     "5/100",
+     "80/100",
+     "47/100",
+     "70/100"
+    ]
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7"
+   ],
+   "produces": "2 2/100",
+   "inputs": {
+    "x": "202/100"
+   },
+   "answers": "q086694866d"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s5",
+    "s8"
+   ],
+   "produces": "7 2/100 m",
+   "inputs": {
+    "xs": [
+     "5 m",
+     "2 2/100"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s9"
+ ]
 }

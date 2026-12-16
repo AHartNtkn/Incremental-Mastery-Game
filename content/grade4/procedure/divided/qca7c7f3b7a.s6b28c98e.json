@@ -33,14 +33,29 @@
     "s1",
     "s2"
    ],
-   "produces": 93000,
+   "produces": "<",
    "inputs": {
     "a": 458,
     "b": 2542
    }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:b",
+    "given:a"
+   ],
+   "produces": 93000,
+   "inputs": {
+    "compare": "<",
+    "x": 93000,
+    "y": 90000
+   },
+   "rule": "nearer"
   }
  ],
  "answer": [
-  "s3"
+  "s4"
  ]
 }

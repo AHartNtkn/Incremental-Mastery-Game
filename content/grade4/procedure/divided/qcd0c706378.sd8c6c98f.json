@@ -23,167 +23,20 @@
       "works_on": [
         "s1"
       ],
-      "produces": {
-        "100": 56
-      },
+      "produces": [
+        806,
+        0
+      ],
       "inputs": {
-        "left": {
-          "1000": 5
-        },
-        "next": {
-          "100": 6
-        }
-      },
-      "rule": "regroup"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:n"
-      ],
-      "produces": {
-        "100": 8
-      },
-      "inputs": {
-        "a": {
-          "100": 56
-        },
-        "b": 7
-      }
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:n"
-      ],
-      "produces": 5600,
-      "inputs": {
-        "a": 800,
-        "b": 7
-      }
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s4"
-      ],
-      "produces": {
-        "100": 0
-      }
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s1"
-      ],
-      "produces": {
-        "10": 4
-      }
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "given:n"
-      ],
-      "produces": {
-        "10": 0
-      },
-      "inputs": {
-        "counts": {
-          "10": 4
-        },
+        "a": 5642,
         "b": 7
       },
-      "rule": "quotient_digit"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "given:n"
-      ],
-      "produces": {
-        "10": 0
-      }
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s6",
-        "s8"
-      ],
-      "produces": {
-        "10": 4
-      }
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s9",
-        "s1"
-      ],
-      "produces": {
-        "1": 42
-      }
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s10",
-        "given:n"
-      ],
-      "produces": {
-        "1": 6
-      }
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "s11",
-        "given:n"
-      ],
-      "produces": {
-        "1": 42
-      }
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "s10",
-        "s12"
-      ],
-      "produces": {
-        "1": 0
-      },
-      "inputs": {
-        "amount": {
-          "1": 42
-        },
-        "used": {
-          "1": 42
-        }
-      },
-      "rule": "left"
-    },
-    {
-      "id": "s14",
-      "works_on": [
-        "s3",
-        "s7",
-        "s11",
-        "s13"
-      ],
-      "produces": 806
+      "answers": "q591b8773df"
     },
     {
       "id": "s15",
       "works_on": [
-        "s14",
+        "s2",
         "given:m"
       ],
       "produces": [
