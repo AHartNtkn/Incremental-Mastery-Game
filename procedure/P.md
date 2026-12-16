@@ -28,7 +28,7 @@
 
 ## Step 2: dividing
 
-**Step 2: divide each worked solution into its steps.** Each worked solution collected in step 1, ours included, is divided into the steps a student takes, by the rule below. Where a source does several steps in one line, or skips a step, each is written as a step of its own. The exception is a group of steps that together answer another collected problem: that group is one step, and its steps aren't written out again. Each step records what it works on (what the problem gives, or what earlier steps produced) and what it produces, written as the values, figures and relations involved, not in the source's words.
+**Step 2: divide each worked solution into its steps.** Each worked solution collected in step 1, ours included, is divided into the steps a student takes, by the rule below. Where a source does several steps in one line, or skips a step, each is written as a step of its own. The exception is a group of steps that together answer another collected problem: that group is one step, and its steps aren't written out again. Each step records what it works on (what the problem gives, or what earlier steps produced) and what it produces, written the same way the problem's givens are written, as numbers, lists, points and so on, never as a sentence, so that the step's rule can be checked against it.
 
 **One step, however it is written.** A solution may write one step on several lines, such as deciding to do something and then doing it. Those lines are one step. Lines are separate steps only where a learner could do one without the other.
 
