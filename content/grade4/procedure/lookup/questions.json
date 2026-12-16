@@ -725,12 +725,6 @@
   "skill": "names_correct",
   "takes": "a whole number n and names for it (in words, or as a count of a unit)"
  },
- "own_right:f034d13ede31": {
-  "kind": "own_right",
-  "produces": "how many of that unit are in the number",
-  "skill": "units_in",
-  "takes": "a whole number and a place-value unit of ten or more"
- },
  "own_right:f27118dfacc4": {
   "kind": "own_right",
   "produces": "a + b + c",
@@ -893,12 +887,6 @@
   "skill": "nl_locate_by_frac_vs_benchmark",
   "takes": "a marked number line and a number"
  },
- "own_right_method:862190ec0eff": {
-  "kind": "own_right_method",
-  "produces": "whether they have the same value: yes or no, and if no, which is greater, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
-  "skill": "expr_compare_by_factor_regroup",
-  "takes": "two expressions built from sums, differences and products of whole numbers and fractions"
- },
  "own_right_method:86669db3ad1b": {
   "kind": "own_right_method",
   "produces": "that turn in degrees, by a method that also finds its measure in degrees",
@@ -910,6 +898,12 @@
   "produces": "the length of a side, by a method that also finds the unknown factor",
   "skill": "square_side_from_perimeter_by_missing_factor",
   "takes": "the perimeter of a square"
+ },
+ "own_right_method:89febb88e6fb": {
+  "kind": "own_right_method",
+  "produces": "the product as a whole number times a unit fraction, and its value",
+  "skill": "product_as_unit_times",
+  "takes": "a whole number times a fraction or mixed number"
  },
  "own_right_method:8baf82919b62": {
   "kind": "own_right_method",
@@ -1133,6 +1127,12 @@
   "skill": "angle_turn_fraction",
   "takes": "an angle in degrees"
  },
+ "standalone:0b46ccd99c51": {
+  "kind": "standalone",
+  "produces": "the same amount, with one unit of the nearest larger place that has any renamed as the units of each place down to the smaller unit",
+  "skill": "decompose_unit",
+  "takes": "an amount written as counts of place-value units, listing every place it is written in, a place with none as 0, and a smaller place-value unit"
+ },
  "standalone:0be3656560a9": {
   "givens": {
    "d": "a whole number, 1 or more",
@@ -1210,6 +1210,12 @@
   "produces": "the number at the point, in any form equal to it",
   "skill": "nl_read",
   "takes": "a number line with a point marked"
+ },
+ "standalone:bdf09c3524bf": {
+  "kind": "standalone",
+  "produces": "every multiple of it from the number itself up to the limit, and the first multiple more than the limit, each listed once, in any order",
+  "skill": "multiples_past",
+  "takes": "a whole number, 1 or more, and a whole-number limit"
  },
  "standalone:c2ab2af6c80c": {
   "kind": "standalone",

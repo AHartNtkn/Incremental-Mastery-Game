@@ -2,8 +2,9 @@
 
 Written by job 3 from the divided solutions. An amount as counts of place-value units is {place's value: count},
 the place's value written as a number ("0.1" for tenths); a unit is named in words ("hundredths"). A count of a unit
-is a whole number; one place's count regrouped one whole at a time may be written as a list of the parts, one for
-each.
+is a whole number. How many of one unit an amount is, is a count of that unit, written as every count of one unit
+is: a record {unit's value: count}, such as {"100": 36} for 36 hundreds. One place's count regrouped one whole at a
+time may be written as a list of the parts, one record for each.
 """
 from fractions import Fraction as _F
 
@@ -21,19 +22,56 @@ def _whole(q):
     return int(q)
 
 
+def _key(v):
+    """A unit's value as a record key: "1000", "1", "0.1", "0.01"."""
+    v = _F(v)
+    if v.denominator == 1:
+        return str(v.numerator)
+    s = f"{float(v):.10f}".rstrip("0")
+    if _F(s) != v:
+        raise ValueError(f"{v} is not a place-value unit")
+    return s
+
+
+def _of(c, unit):
+    return {_key(unit): c}
+
+
+def _one(rec):
+    """(unit's value, count) of a count of one unit."""
+    if not isinstance(rec, dict) or len(rec) != 1:
+        raise ValueError(rec)
+    (u, c), = rec.items()
+    return _place(u), c
+
+
 def _in_units(counts, u):
     unit = _PLACES[u]
-    return _whole(sum(n * _place(p) for p, n in counts.items()) / unit)
+    return _of(_whole(sum(n * _place(p) for p, n in counts.items()) / unit), unit)
 
 
 def _regroup(count, place, u):
     if _place(place) <= _PLACES[u]:
         raise ValueError("not a larger place")
-    return _whole(count * _place(place) / _PLACES[u])
+    return _of(_whole(count * _place(place) / _PLACES[u]), _PLACES[u])
 
 
 def _total(v):
-    return sum(v) if isinstance(v, list) else v
+    """A count of one unit, or its parts (all of one unit), as one count of the unit."""
+    parts = v if isinstance(v, list) else [v]
+    units = {_one(x)[0] for x in parts}
+    if len(units) != 1:
+        raise ValueError("not one unit")
+    return _of(sum(_one(x)[1] for x in parts), units.pop())
+
+
+def _add(regrouped, count):
+    r, c = _total(regrouped), _total(count)
+    (ur, nr), = r.items()
+    (uc, nc), = c.items()
+    if _place(ur) != _place(uc):
+        raise ValueError("not one unit")
+    return _of(nr + nc, _place(ur))
 
 
 RULES = {
@@ -52,8 +90,8 @@ RULES = {
         },
         "add": {
             "words": "the regrouped count (or its parts) added to the count the amount already has of the smaller "
-                     "unit",
-            "run": lambda regrouped, count: _total(regrouped) + count,
+                     "unit, as a count of that unit",
+            "run": _add,
         },
     },
 }

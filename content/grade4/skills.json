@@ -426,8 +426,8 @@
     "sum"
    ],
    "extras": [
-    "difference_add_up",
-    "divide_bracket"
+    "divide_bracket",
+    "unit_add_sub"
    ],
    "givens": {
     "areas": "a list, each item a whole number, every number in it at most 10,000",
@@ -613,8 +613,8 @@
    "result": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
    "rules": {
     "between": "the fraction placed between 0 and 1: greater than 0 and less than 1 (or equal to one of them)",
-    "nearest": "the benchmark the fraction is nearest: its distance from 0 is the fraction itself, from 1/2 the distance found, from 1 what it lacks of 1; the one with the least distance (any of them where two are equally near)",
-    "result": "where the fraction lies between 0 and 1, whether it is less than, equal to or greater than 1/2, and which of 0, 1/2 and 1 it is nearest (any of them equally near)"
+    "nearest": "the benchmark the fraction is nearest: its distance from 0 is the fraction itself, from 1/2 the distance found, from 1 what it lacks of 1 (or the distance found); the one with the least distance (any of them where two are equally near)",
+    "result": "where the fraction lies between 0 and 1, whether it is less than, equal to or greater than 1/2 (\"<\", \"=\" or \">\"), and which of 0, 1/2 and 1 it is nearest (any of them equally near)"
    },
    "sampled": [
     "888d5332db9980a8b37d8d4e6583e97f5d9e361114c1a02dac2688fa48ea966a",
@@ -632,13 +632,11 @@
    "extras": [
     "convert",
     "difference_add_up",
-    "divide_bracket",
     "equiv_reduce",
     "mixed_notation",
+    "product",
     "times_ten",
-    "to_mixed",
-    "unit_times_digit",
-    "whole_times_frac"
+    "unit_times_digit"
    ],
    "givens": {
     "cuts": "a list, each item a list, each item text (an amount with its unit, a time, a name or a statement, as written) or an empty list, every number in it at most 10,000",
@@ -649,7 +647,6 @@
    "method_steps": {
     "steps": [
      "difference",
-     "factor_regroup",
      "own",
      "product",
      "sum",
@@ -658,28 +655,24 @@
     ],
     "uses": [
      [
-      "factor_regroup",
-      "product"
-     ],
-     [
-      "factor_regroup",
-      "times_ten"
-     ],
-     [
-      "factor_regroup",
-      "unit_times_digit"
-     ],
-     [
       "own",
       "difference"
      ],
      [
-      "product",
-      "sum"
+      "own",
+      "product"
      ],
      [
-      "sum",
-      "factor_regroup"
+      "own",
+      "times_ten"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "product",
+      "sum"
      ],
      [
       "sum",
@@ -702,6 +695,7 @@
     "area_of": "a rectangle's area to be found: its length times its width",
     "both_ends": "what the border adds to each side of the rectangle: its width at both ends, to be added",
     "cover": "the area the rectangle and the rectangles laid on its border cover together: the sum of their areas, each written as an area or as a rectangle's length times its width",
+    "in_larger": "a count of a smaller unit written as a fraction of a larger unit of the same kind: the count over how many of the smaller unit make one of the larger",
     "left": "the border's area left showing: the border's area less the area of each rectangle laid on it (all of it, where none is)",
     "outer_side": "a side of the rectangle with its border: the border's width, the side, and the border's width again, to be added",
     "result": "the area of the border left showing: the rectangle with the border all around it (each side longer by twice the border's width), less the rectangle, less each rectangle laid on the border; in any of the units the givens use, squared",
@@ -822,7 +816,7 @@
   "choose:digit_value_ratio|a:w,b:w,g:w": {
    "contains": [
     "digit_value_ratio",
-    "times_ten"
+    "times_as_many_find_k"
    ],
    "extras": [],
    "givens": {
@@ -1124,6 +1118,7 @@
   },
   "choose:take_away_many|x:whole,ys:[frac]": {
    "contains": [
+    "frac_add_like",
     "frac_missing_addend",
     "mixed_sub_count_up"
    ],
@@ -1235,6 +1230,46 @@
     "0d000eaab9290b3ce8cdaee428d5cda2c8f1dfe4d298038210e0412de9465491"
    ],
    "takes": "a time of day; every number in what it takes is at most 1,000"
+  },
+  "closer_to": {
+   "contains": [
+    "difference_add_up",
+    "whole_compare"
+   ],
+   "extras": [],
+   "givens": {
+    "a": "a whole number, every number in it at most 100,000",
+    "b": "a whole number, every number in it at most 100,000",
+    "n": "a whole number, every number in it at most 100,000"
+   },
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "whole_compare"
+    ],
+    "uses": [
+     [
+      "difference",
+      "whole_compare"
+     ],
+     [
+      "whole_compare",
+      "own"
+     ]
+    ]
+   },
+   "own_steps": [],
+   "produces": "which of a and b is nearer n",
+   "result": "a whole number",
+   "rules": {
+    "nearer": "x and y, and their distances from n compared: the one whose distance is smaller, or \"equal\" if the distances are equal",
+    "result": "whichever of a and b is the smaller distance from n, or \"equal\" if they are equally far"
+   },
+   "sampled": [
+    "5a191b66a5d5425ed2af9bf35ab15c58ee9997307a07b16c3adb5480c27d649a"
+   ],
+   "takes": "a whole number n and two numbers a < n < b; every number in what it takes is at most 100,000"
   },
   "coins_value_cents": {
    "contains": [
@@ -1439,7 +1474,7 @@
    "rules": {
     "as_fraction": "the decimal amount with its number written as a fraction: the digits without the point over 10 for one decimal place, 100 for two; the unit kept",
     "as_hundredths": "the amount with its fraction rewritten in hundredths: numerator and denominator multiplied by what makes the denominator 100; the unit kept",
-    "result": "how much the larger amount is more than the smaller: the smaller taken from the larger, in the same kind of unit"
+    "result": "how much the larger amount is more than the smaller: the smaller taken from the larger, in the same kind of unit (where both are in one unit, a plain number is a count of that unit)"
    },
    "sampled": [
     "08649036038e4922782501b5624bdd0ca733d1af9283025d4472cfa3f8f822cb",
@@ -1487,8 +1522,8 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "c": "a whole number, every number in it at most 1,000,000",
-    "u": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
+    "c": "a whole number, every number in it at most 10,000",
+    "u": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
    },
    "method_steps": {
     "steps": [
@@ -1516,7 +1551,7 @@
     "f6cdf48889eb885cb78c226ffa07c8b762cd3c51e1257307cc10d4ef9a24d4d8",
     "fd842a1046e7999f2475845ba26dd68c57d95301d52ef719f90634dfbe76c1d5"
    ],
-   "takes": "a count of ten or more of one place-value unit; every number in what it takes is at most 1,000,000"
+   "takes": "a count of ten or more of one place-value unit; every number in what it takes is at most 10,000"
   },
   "construct_with_attributes": {
    "contains": [],
@@ -1598,7 +1633,9 @@
      ]
     ]
    },
-   "own_steps": [],
+   "own_steps": [
+    "multiples_past"
+   ],
    "produces": "the least number of containers that holds every item",
    "result": "a whole number",
    "rules": {
@@ -1721,11 +1758,11 @@
     "unit_times_digit"
    ],
    "givens": {
-    "a": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000",
-    "b": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000",
-    "q": "a fraction or a mixed number or a whole number (only in some problems), every number in it at most 1,000,000",
-    "to": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000",
-    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000"
+    "a": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000",
+    "q": "a fraction or a mixed number or a whole number (only in some problems), every number in it at most 100,000",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000"
    },
    "method_steps": {
     "steps": [
@@ -1816,7 +1853,7 @@
     "f7f4dc92d1b4165fd1346a6232f04159a37ca602573cdac1984a7f5e02cbd24a",
     "fcb66fd6dee0c6f5485af923d640caa6e1a8383c011b722c76a3b8a134633446"
    ],
-   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind; every number in what it takes is at most 1,000,000"
+   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind; every number in what it takes is at most 100,000"
   },
   "convert_by_sum": {
    "contains": [
@@ -2027,7 +2064,7 @@
   },
   "convert_to_mixed": {
    "contains": [
-    "convert"
+    "unit_ratio"
    ],
    "extras": [],
    "givens": {
@@ -2214,7 +2251,9 @@
      ]
     ]
    },
-   "own_steps": [],
+   "own_steps": [
+    "multiples_past"
+   ],
    "produces": "the most items the money pays for",
    "result": "a whole number",
    "rules": {
@@ -2297,12 +2336,10 @@
   },
   "counts_units_in": {
    "contains": [],
-   "extras": [
-    "sum"
-   ],
+   "extras": [],
    "givens": {
-    "counts": "a record keyed by labels or numbers, each value a whole number, every number in it at most 1,000",
-    "u": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
+    "counts": "a record keyed by labels or numbers, each value a whole number, every number in it at most 100",
+    "u": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
    "method_steps": {
     "steps": [
@@ -2312,9 +2349,9 @@
    },
    "own_steps": [],
    "produces": "how many of the smaller unit the amount is",
-   "result": "a whole number",
+   "result": "a record keyed by labels or numbers, each value a whole number",
    "rules": {
-    "add": "the regrouped count (or its parts) added to the count the amount already has of the smaller unit",
+    "add": "the regrouped count (or its parts) added to the count the amount already has of the smaller unit, as a count of that unit",
     "regroup": "one larger place's count as a count of the smaller unit: the count times how many of the smaller unit make one of that place (written as one number, or as one part for each of the place's units)",
     "result": "how many of the smaller unit the amount is: each place's count times how many of the smaller unit make one of that place, added"
    },
@@ -2332,7 +2369,7 @@
     "df25b37c4fbeb0a4c250511e9cfcd10dc48b750e9819c2122c0151cd9d124e41",
     "ec87572955c387ec17fcb6de0a489eb89f66e2f4dee09c699bd819bfe65a43c2"
    ],
-   "takes": "an amount written as counts of place-value units, and a smaller place-value unit; every number in what it takes is at most 1,000"
+   "takes": "an amount written as counts of place-value units, and a smaller place-value unit; every number in what it takes is at most 100"
   },
   "counts_units_in_by_times_ten": {
    "contains": [
@@ -2504,8 +2541,8 @@
    ],
    "extras": [],
    "givens": {
-    "x": "a decimal, every number in it at most 100",
-    "y": "a decimal, every number in it at most 100"
+    "x": "a decimal, every number in it at most 1,000",
+    "y": "a decimal, every number in it at most 1,000"
    },
    "method_steps": {
     "steps": [
@@ -2528,13 +2565,11 @@
     "a59ef962aede23c288589a29edce5f9b253c49eb03de433af245d442116a7841",
     "badfc37122ae2c05e1666c556bea473fc2d69e74dfdeb84436c0ee5e5c918fe6"
    ],
-   "takes": "two numbers in tenths or hundredths, each written as a decimal or a fraction; every number in what it takes is at most 100"
+   "takes": "two numbers in tenths or hundredths, each written as a decimal or a fraction; every number in what it takes is at most 1,000"
   },
   "dec_expanded": {
    "contains": [],
-   "extras": [
-    "to_decimal"
-   ],
+   "extras": [],
    "givens": {
     "counts": "a record keyed by labels or numbers, each value a whole number (only in some problems), every number in it at most 1,000",
     "x": "a decimal (only in some problems), every number in it at most 1,000"
@@ -2776,12 +2811,12 @@
    },
    "own_steps": [],
    "produces": "how many of that unit the decimal is",
-   "result": "a whole number",
+   "result": "a record keyed by labels or numbers, each value a whole number",
    "rules": {
     "places": "the decimal as counts of place-value units: each digit as that many of its place's unit (ones, tenths, hundredths and so on)",
     "rename": "a count of one place's unit as the same amount counted in the smaller unit u: the count times how many of u make one of that place's unit",
     "result": "how many of the unit (tenths or hundredths) make the decimal",
-    "total": "the counts of the same unit added together"
+    "total": "the counts of the same unit added together, as a count of that unit"
    },
    "sampled": [
     "3e1855b2ee3718aedf35d3d6f7c3694a5437db920fb4e86203eb07f8580a4209",
@@ -2865,7 +2900,6 @@
   },
   "difference": {
    "contains": [
-    "counts_units_in",
     "from_expanded",
     "unit_add_sub"
    ],
@@ -2882,13 +2916,13 @@
    },
    "method_steps": {
     "steps": [
-     "counts_units_in",
      "from_unit_counts",
+     "own",
      "unit_add_sub"
     ],
     "uses": [
      [
-      "counts_units_in",
+      "own",
       "unit_add_sub"
      ],
      [
@@ -2897,7 +2931,9 @@
      ]
     ]
    },
-   "own_steps": [],
+   "own_steps": [
+    "decompose_unit"
+   ],
    "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "result": "a whole number",
    "rules": {
@@ -2975,39 +3011,6 @@
    "rules": {
     "place": "the digit that, added to b's digit at this place and the 1 carried in (if any), makes a sum whose ones digit is a's digit at this place; and the carry to the next place: 1 if that sum is ten or more, else 0",
     "result": "a − b: the number that added to b gives a"
-   },
-   "sampled": [
-    "5018e626a69f4fc7c7bb6b479fc0d6268139fcc0c41e4280be456809f39035aa",
-    "d515281b44dfe2cce0d7ff6cbf43cc51447b56782e91c114444acbf7179fd82b"
-   ],
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a; every number in what it takes is at most 100,000"
-  },
-  "difference_count_up": {
-   "contains": [
-    "sum"
-   ],
-   "extras": [],
-   "givens": {
-    "a": "a whole number, every number in it at most 100,000",
-    "b": "a whole number, every number in it at most 100,000"
-   },
-   "method_steps": {
-    "steps": [
-     "sum",
-     "unit_add_sub"
-    ],
-    "uses": [
-     [
-      "unit_add_sub",
-      "sum"
-     ]
-    ]
-   },
-   "own_steps": [],
-   "produces": "a − b, found by counting up from b to a in jumps to round numbers and adding the jumps",
-   "result": "a whole number",
-   "rules": {
-    "result": "a − b: the sum of the jumps that count up from b to a"
    },
    "sampled": [
     "5018e626a69f4fc7c7bb6b479fc0d6268139fcc0c41e4280be456809f39035aa",
@@ -3136,6 +3139,7 @@
     "first_range": "of two ranges with no number in common, the one to search first: the lower one for the least number, the higher one for the greatest",
     "keep": "the number, kept as the answer once it is seen to lie in the range of numbers that round to the target; null if it doesn't",
     "next_digit": "a digit for the next place, from the digits not yet used, that some number in the range has there after the digits placed so far (or some number from the low end up, where only that is known; any unused digit where no range is known); null where no unused digit can go there",
+    "pick": "of the numbers found, the least where which is \"least\", the greatest where it is \"greatest\", as comparing them shows",
     "pick_number": "a number made of the given count of the digits, each used at most once, not starting with 0",
     "range": "the whole numbers that round to t at the nearest u: from t less half of u up to one less than t plus half of u",
     "range_down": "the whole numbers that round down to t at the nearest u: from t up to one less than t plus half of u",
@@ -3189,9 +3193,9 @@
    "extras": [
     "counts_units_in",
     "difference_add_up",
-    "expanded",
     "from_unit_counts",
-    "unit_times_digit"
+    "unit_times_digit",
+    "units_in"
    ],
    "givens": {
     "a": "a whole number (only in some problems), every number in it at most 100,000",
@@ -3274,13 +3278,13 @@
   },
   "div_ten": {
    "contains": [
-    "counts_units_in"
+    "from_unit_counts"
    ],
    "extras": [
-    "expanded",
-    "from_unit_counts",
+    "counts_units_in",
     "from_unit_counts_regroup",
-    "times_ten"
+    "times_ten",
+    "units_in"
    ],
    "givens": {
     "c": "a whole number (only in some problems), every number in it at most 100,000",
@@ -3297,9 +3301,9 @@
    "produces": "the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
    "result": "a record keyed by labels or numbers, each value a whole number or a whole number",
    "rules": {
-    "move": "a count of one place-value unit divided by 10: the same count, moved to the place 10 times as small",
+    "move": "a count of one place-value unit divided by b (10 where no b is given; 10, 100 or 1,000): the same count, moved to the place b times as small",
     "number": "a whole number that is a multiple of 10, divided by 10: every digit moved one place to the right, the 0 in the ones place dropped",
-    "result": "the amount divided by 10: an amount given as counts of place-value units gives the number it makes divided by 10, written with digits; a count of one unit gives the same count of the unit 10 times as small",
+    "result": "the amount divided by b (10 where no b is given; 10, 100 or 1,000): an amount given as counts of place-value units gives the number it makes divided by b, written with digits; a count of one unit gives the same count of the unit b times as small",
     "split": "a count of one place-value unit that is a multiple of 10, divided by 10: shared into 10 equal groups, one group's count of the same unit"
    },
    "sampled": [
@@ -3504,7 +3508,8 @@
     "expanded",
     "product",
     "times_ten",
-    "unit_times_digit"
+    "unit_times_digit",
+    "units_in"
    ],
    "givens": {
     "a": "a whole number, every number in it at most 10,000",
@@ -3513,11 +3518,11 @@
    "method_steps": {
     "steps": [
      "div_fact_remainder",
-     "expanded"
+     "units_in"
     ],
     "uses": [
      [
-      "expanded",
+      "units_in",
       "div_fact_remainder"
      ]
     ]
@@ -3541,8 +3546,7 @@
   "divide_by_parts": {
    "contains": [
     "counts_units_in",
-    "div_fact_remainder",
-    "expanded"
+    "div_fact_remainder"
    ],
    "extras": [],
    "givens": {
@@ -3822,17 +3826,13 @@
    },
    "method_steps": {
     "steps": [
-     "multiples_upto",
      "own"
     ],
-    "uses": [
-     [
-      "multiples_upto",
-      "own"
-     ]
-    ]
+    "uses": []
    },
-   "own_steps": [],
+   "own_steps": [
+    "multiples_past"
+   ],
    "produces": "whether the first is a factor of the second, by a method that also finds every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "result": "true or false",
    "rules": {
@@ -4286,9 +4286,7 @@
    "takes": "a fraction and a number that divides both its numerator and denominator; every number in what it takes is at most 100"
   },
   "equiv_scale": {
-   "contains": [
-    "times_ten"
-   ],
+   "contains": [],
    "extras": [],
    "givens": {
     "k": "a whole number, every number in it at most 100",
@@ -4369,9 +4367,11 @@
    "extras": [
     "convert",
     "div_ten",
-    "expanded",
+    "from_unit_counts",
+    "mixed_notation",
     "mixed_to_fraction",
-    "unit_ratio"
+    "unit_ratio",
+    "whole_times_frac"
    ],
    "givens": {
     "d": "a whole number (only in some problems), every number in it at most 10,000",
@@ -4547,6 +4547,7 @@
    ],
    "extras": [
     "frac_add_like",
+    "times_ten",
     "unit_add_sub",
     "whole_times_frac"
    ],
@@ -4580,21 +4581,20 @@
     "35722273e63c3322c7858073f774223f2e80ca20d3fe03a2d3b3548665ad89c3",
     "3a623baf66ddf5f9acbd408af86c024906a69b0f7f6e1a6aa8d34c1cb80cf361",
     "7dcdc45f9854d91b15e03d848b1fa53c8aa10fa9d6fc5b44ceeff18c5d163072",
-    "cc5cc43bef2fad8fd3132f79c830ce830e10401dc9df665112c83f0e806f1497"
+    "cc5cc43bef2fad8fd3132f79c830ce830e10401dc9df665112c83f0e806f1497",
+    "d0f2cceb90122479ee44101d646de88da43f330f162308c9a1d9d9d6d9ed4f0d"
    ],
    "takes": "two expressions built from sums, differences and products of whole numbers and fractions; every number in what it takes is at most 100,000"
   },
   "fact_family": {
    "contains": [
     "frac_add_like",
-    "frac_sub_like",
-    "sum"
+    "frac_sub_like"
    ],
    "extras": [
-    "mixed_add",
-    "mixed_notation",
-    "mixed_sub_count_up",
+    "difference_add_up",
     "mixed_to_fraction",
+    "sum",
     "to_mixed"
    ],
    "givens": {
@@ -4602,24 +4602,19 @@
    },
    "method_steps": {
     "steps": [
-     "frac_add_like",
-     "frac_sub_like"
+     "own"
     ],
-    "uses": [
-     [
-      "frac_add_like",
-      "frac_sub_like"
-     ]
-    ]
+    "uses": []
    },
    "own_steps": [],
    "produces": "the two addition equations and the two subtraction equations the three numbers make, each listed once, in any order",
    "result": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
    "rules": {
-    "add": "two numbers to add, and the whole number their fraction parts make together: the addition sentence whose sum is their whole numbers and that whole number added",
+    "add": "two parts to add, and either the whole they make (the greatest of the three numbers) or the whole number their fraction parts make together: the addition sentence of the two parts whose sum is that whole, or is their whole numbers and that whole number added",
     "combine": "a whole number and a fraction less than 1: the mixed number they make",
     "rename": "a whole number and an amount to take from it: the whole number with as few of its wholes renamed in the amount's unit as leave enough of that unit to take the amount's fraction away",
     "result": "of the three numbers, the greatest is the sum of the other two: the two addition sentences, the parts in each order making the whole, and the two subtraction sentences, the whole less each part making the other, each listed once",
+    "subtract": "the whole, a part taken from it and the difference found: the subtraction sentence whole less that part making the difference",
     "whole": "the three numbers: the greatest, which is the whole the other two are parts of"
    },
    "sampled": [
@@ -4882,11 +4877,11 @@
     "from_unit_counts"
    ],
    "extras": [
-    "counts_units_in",
     "difference_add_up",
     "from_expanded",
     "from_unit_counts_regroup",
-    "sum"
+    "sum",
+    "whole_compare"
    ],
    "givens": {
     "a": "a record of difference: a list, each item a record of units: a record keyed by labels or numbers, each value a whole number (only in some problems); expanded: a list, each item a whole number (only in some problems); units: a record keyed by labels or numbers, each value a whole number (only in some problems), every number in it at most 1,000,000",
@@ -5231,7 +5226,7 @@
     "equiv_scale",
     "equiv_with_denominator",
     "frac_compare_same_part",
-    "mixed_rename"
+    "whole_as_fraction"
    ],
    "givens": {
     "x": "a fraction or a mixed number or a whole number, every number in it at most 100",
@@ -5511,12 +5506,12 @@
    },
    "method_steps": {
     "steps": [
-     "common_denominator_pair",
+     "equiv_with_denominator",
      "frac_compare"
     ],
     "uses": [
      [
-      "common_denominator_pair",
+      "equiv_with_denominator",
       "frac_compare"
      ]
     ]
@@ -5722,7 +5717,8 @@
    "rules": {
     "from_gaps": "two fractions below the same whole, given how far each falls short of it and how those gaps compare: the one with the larger gap is the smaller, so the fractions compare as the gaps reversed",
     "result": "which of the two numbers is greater, or that they are equal: of two numbers just below the same whole, the one farther from it is smaller",
-    "same_whole": "two mixed numbers with the same whole part compare as their fraction parts"
+    "same_whole": "two mixed numbers with the same whole part compare as their fraction parts",
+    "vs": "a number compared with the benchmark b it is measured from (b written as a number or as a fraction equal to it): \"<\" below it, \"=\" at it, \">\" above it"
    },
    "sampled": [
     "1a571d2d72d11879050521f13c28b19d36470f0cc1b04305d2f1d94110012e68",
@@ -5806,9 +5802,7 @@
    "extras": [
     "equiv_scale",
     "frac_add_like",
-    "mixed_notation",
-    "mixed_to_fraction",
-    "whole_as_fraction"
+    "mixed_notation"
    ],
    "givens": {
     "d": "a whole number (only in some problems), every number in it at most 10,000",
@@ -5873,6 +5867,10 @@
     ],
     "uses": [
      [
+      "frac_add_like",
+      "own"
+     ],
+     [
       "own",
       "frac_add_like"
      ]
@@ -5880,7 +5878,7 @@
    },
    "own_steps": [],
    "produces": "it written as a sum of two or more fractions with its denominator (a whole number may stand for a whole), whose values add to it; any such sum the problem allows counts, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
-   "result": "a list, each item a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a list, each item text (an amount with its unit, a time, a name or a statement, as written) or text (an amount with its unit, a time, a name or a statement, as written)",
+   "result": "a list, each item a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
    "rules": {
     "result": "the number written as a sum of two or more fractions with its denominator (a whole number may stand for a whole) whose values add to it; where a denominator is named, with that denominator; where several ways are asked for, they must differ in their terms; any such sum counts",
     "split": "the number as a sum of two or more terms whose values add to it, each a fraction with its denominator (or the denominator named) or a whole number: the count of its unit fraction split into counts that add to it; any such sum counts"
@@ -5918,9 +5916,10 @@
    "rules": {
     "halfway": "the point halfway between the whole or half just below the number and the whole or half just above it",
     "rename": "a whole number written as one whole fewer and that whole as two halves, so that a half can be taken from it",
-    "result": "each number rounded to the nearest whole or half (a number exactly between two of them rounds up), and the second rounded number taken from the first",
-    "round": "the number rounded to the nearest whole or half: its fraction part below a quarter rounds down to the whole, from a quarter up to below three quarters rounds to the half, from three quarters up rounds up to the next whole",
-    "round_whole": "the number rounded to the nearest whole: its fraction part below a half rounds down, from a half up rounds up"
+    "result": "each number rounded to the nearest whole or half (a number exactly between two of them, a whole and a quarter or three quarters, to either), and the second rounded number taken from the first",
+    "round": "the number rounded to the nearest whole or half: its fraction part below a quarter rounds down to the whole, above a quarter and below three quarters to the half, above three quarters up to the next whole; exactly a quarter or three quarters is as near the one as the other and rounds to either",
+    "round_whole": "the number rounded to the nearest whole: its fraction part below a half rounds down, from a half up rounds up",
+    "unit": "whether to estimate with halves or wholes, from the numbers and the numbers rounded to the nearest whole: halves where rounding to wholes moved one number up and the other down (so the estimate moves away from the difference), wholes otherwise"
    },
    "sampled": [
     "014bb5faf1540a9f96545235dd5c38a65a2b435afbd32db8b3f433d7cd82ec43",
@@ -5945,7 +5944,6 @@
     "mixed_add"
    ],
    "extras": [
-    "as_whole_times_unit",
     "difference_add_up",
     "equiv_reduce",
     "equiv_scale",
@@ -6045,10 +6043,10 @@
   },
   "frac_missing_addend": {
    "contains": [
-    "frac_add_like"
+    "whole_as_fraction"
    ],
    "extras": [
-    "mixed_add"
+    "frac_add_like"
    ],
    "givens": {
     "a": "a fraction or a mixed number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
@@ -6056,7 +6054,7 @@
    },
    "method_steps": {
     "steps": [
-     "mixed_add"
+     "own"
     ],
     "uses": []
    },
@@ -6243,7 +6241,6 @@
   },
   "frac_sub_like": {
    "contains": [
-    "difference_add_up",
     "to_mixed"
    ],
    "extras": [],
@@ -6507,9 +6504,7 @@
    "takes": "several numbers, and whether the greatest or least is wanted; every number in what it takes is at most 100,000"
   },
   "greatest_multiple_below": {
-   "contains": [
-    "multiples_upto"
-   ],
+   "contains": [],
    "extras": [],
    "givens": {
     "k": "a whole number, every number in it at most 100",
@@ -6517,17 +6512,13 @@
    },
    "method_steps": {
     "steps": [
-     "multiples_upto",
      "own"
     ],
-    "uses": [
-     [
-      "multiples_upto",
-      "own"
-     ]
-    ]
+    "uses": []
    },
-   "own_steps": [],
+   "own_steps": [
+    "multiples_past"
+   ],
    "produces": "its largest multiple below the bound",
    "result": "a whole number",
    "rules": {
@@ -6546,9 +6537,7 @@
    ],
    "extras": [
     "convert_compound",
-    "convert_to_mixed",
-    "div_fact_remainder",
-    "unit_times_digit"
+    "convert_to_mixed"
    ],
    "givens": {
     "m": "a whole number, every number in it at most 10,000",
@@ -6957,6 +6946,7 @@
   },
   "measure_compare": {
    "contains": [
+    "convert",
     "convert_to_mixed"
    ],
    "extras": [],
@@ -7073,13 +7063,13 @@
   },
   "measure_order": {
    "contains": [
+    "convert",
     "convert_to_mixed",
+    "convert_up",
     "whole_order"
    ],
    "extras": [
-    "convert_compound",
-    "convert_up",
-    "expanded"
+    "convert_compound"
    ],
    "givens": {
     "order": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000",
@@ -7102,6 +7092,7 @@
    "produces": "every one of the amounts, each listed once and as written in the problem, in that order; amounts equal in size may stand in either order",
    "result": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
    "rules": {
+    "as_given": "the amounts as the problem writes them, each one's value, and those values in order: each value in the order replaced by the amount it is the value of, as the problem writes it (amounts with equal values in either order)",
     "ascending": "the amounts as the problem writes them, and each one's value written alike (numbers of one unit, or counts of the same larger and smaller unit, compared larger unit first): the amounts from least value to greatest, equal ones in either order",
     "join": "the two parts of an amount, the larger unit's part already written in the smaller unit: the whole amount in the smaller unit, their sum",
     "result": "every one of the amounts, as the problem writes it, each once, in the order asked for (least first for ascending, greatest first for descending), by their sizes once all are written in one unit; equal amounts in either order"
@@ -7152,7 +7143,9 @@
   },
   "measure_sum": {
    "contains": [
-    "mixed_sum"
+    "convert_compound",
+    "convert_up",
+    "unit_add_sub"
    ],
    "extras": [],
    "givens": {
@@ -7161,7 +7154,7 @@
    },
    "method_steps": {
     "steps": [
-     "convert"
+     "convert_up"
     ],
     "uses": []
    },
@@ -7193,9 +7186,7 @@
    "takes": "amounts of one kind in various units, and the unit wanted; every number in what it takes is at most 10,000"
   },
   "measure_times": {
-   "contains": [
-    "convert"
-   ],
+   "contains": [],
    "extras": [],
    "givens": {
     "a": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
@@ -7538,7 +7529,8 @@
   "mixed_difference": {
    "contains": [
     "convert_compound",
-    "difference_add_up"
+    "difference_add_up",
+    "unit_add_sub"
    ],
    "extras": [],
    "givens": {
@@ -7548,15 +7540,9 @@
    },
    "method_steps": {
     "steps": [
-     "difference",
      "own"
     ],
-    "uses": [
-     [
-      "own",
-      "difference"
-     ]
-    ]
+    "uses": []
    },
    "own_steps": [],
    "produces": "the larger minus the smaller",
@@ -7793,7 +7779,6 @@
     "933351a81821fc658ac308d632db9b478c4b0cb30587e95c2dd91783a87f0c81",
     "9c1111085c546236206a9767bb1b55e5c2081cf89a7f216aead987e7185a95c6",
     "a08575a5b37109be8ad47db3b6d725d499a94f8144ec770e83d102e7d328e923",
-    "a298c99b0b78ff7c95ca88810bdcb783363ecaa55e68dcc7636fbd02e83803e7",
     "a3357cf4e6eaa0b30f91348e0c6ab41f7d2b1ed1cfd0b553455201695c4304ed",
     "a5c1d2cd3a9e26a68dcbdf7eacc1d53776ba474ecbe6cd89e296f5795b6f41c0",
     "a77ab80e74f89a57bb7a11d5f0809537bbbe35fbc98be29b665d6b63ba642436",
@@ -7823,6 +7808,7 @@
   },
   "mixed_sub_count_down": {
    "contains": [
+    "frac_decompose",
     "mixed_rename",
     "mixed_sub_count_up"
    ],
@@ -7878,7 +7864,7 @@
   },
   "mixed_sub_count_up": {
    "contains": [
-    "frac_add_like"
+    "whole_as_fraction"
    ],
    "extras": [
     "mixed_add",
@@ -7933,13 +7919,11 @@
   },
   "mixed_sub_from_one": {
    "contains": [
-    "mixed_add",
-    "mixed_sub_count_up"
+    "mixed_add"
    ],
    "extras": [
-    "difference_add_up",
-    "frac_add_like",
-    "mixed_notation"
+    "frac_sub_like",
+    "mixed_sub_count_up"
    ],
    "givens": {
     "x": "a mixed number, every number in it at most 100",
@@ -7989,6 +7973,7 @@
     "7dcd36ddc1dab97fa99100c9e1df240ac30fcc66aa47736c7ad03ce74244804f",
     "8774ff7dc422fb798b3e4d38bad7de8a3ea734666cb9422591718acc6cd14f66",
     "87d8a97dcd9208ed14ff6ebf02a7d239e04d4cb21d3d2775e3c8e5b9dbeb1533",
+    "a298c99b0b78ff7c95ca88810bdcb783363ecaa55e68dcc7636fbd02e83803e7",
     "a63436fe58a0e14fa58c923a00a5fa076a456f35bbd046eafa28a985f363b8dc",
     "bdc0f4b8b84fdc647b68c657cc2244cfe7445c4db0dc6576d035c0ea07f11fe2",
     "c2a7c377feb2fb6cbfa828494990108d8553f768d7b1c68d1c01e6f94ba5bf5f",
@@ -8004,6 +7989,7 @@
    "contains": [
     "convert_compound",
     "convert_to_mixed",
+    "convert_up",
     "difference_add_up"
    ],
    "extras": [],
@@ -8089,7 +8075,6 @@
   },
   "mixed_to_fraction": {
    "contains": [
-    "as_whole_times_unit",
     "frac_add_like",
     "sum"
    ],
@@ -8226,8 +8211,7 @@
     "steps": [
      "coins_value_cents",
      "difference",
-     "own",
-     "sum"
+     "own"
     ],
     "uses": [
      [
@@ -8235,20 +8219,22 @@
       "difference"
      ],
      [
-      "difference",
+      "coins_value_cents",
       "own"
      ],
      [
       "difference",
-      "sum"
+      "own"
      ],
      [
-      "sum",
-      "own"
+      "own",
+      "difference"
      ]
     ]
    },
-   "own_steps": [],
+   "own_steps": [
+    "decompose_unit"
+   ],
    "produces": "the difference, in dollars written with a decimal point and two places",
    "result": "text (an amount with its unit, a time, a name or a statement, as written)",
    "rules": {
@@ -8265,7 +8251,6 @@
   "money_short_of": {
    "contains": [
     "coins_value_cents",
-    "counts_units_in",
     "difference_add_up"
    ],
    "extras": [],
@@ -8277,7 +8262,6 @@
     "steps": [
      "coins_value_cents",
      "convert_to_mixed",
-     "counts_units_in",
      "difference",
      "own",
      "sum"
@@ -8294,10 +8278,6 @@
      [
       "convert_to_mixed",
       "own"
-     ],
-     [
-      "counts_units_in",
-      "difference"
      ],
      [
       "difference",
@@ -8317,7 +8297,9 @@
      ]
     ]
    },
-   "own_steps": [],
+   "own_steps": [
+    "decompose_unit"
+   ],
    "produces": "whether together they cover the price; if not, how much more is needed, in dollars written with a decimal point and two places",
    "result": "a list, each item text (an amount with its unit, a time, a name or a statement, as written) or true or false",
    "rules": {
@@ -8441,7 +8423,8 @@
   },
   "more_by": {
    "contains": [
-    "sum"
+    "sum",
+    "unit_add_sub"
    ],
    "extras": [],
    "givens": {
@@ -8662,8 +8645,8 @@
     "convert_compound",
     "convert_to_mixed",
     "convert_up",
+    "dec_expanded",
     "equiv_reduce",
-    "frac_decompose",
     "to_decimal",
     "to_mixed"
    ],
@@ -8760,6 +8743,10 @@
     ],
     "uses": [
      [
+      "frac_vs_benchmark",
+      "own"
+     ],
+     [
       "to_mixed",
       "frac_vs_benchmark"
      ],
@@ -8774,6 +8761,7 @@
    "result": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
    "rules": {
     "chain": "which side of the half-way mark a number falls on, from where it falls against another number and where that number falls against the half-way mark: before a number that is before the mark is before it too, after a number after the mark is after it too",
+    "place": "a number's point, from the number and which side of the half-way mark it falls on: the point on that side of the mark, between the wholes, named by its number",
     "result": "each fraction's point on the line between the wholes, on its side of the half-way mark: the points, named by their numbers, in any order",
     "side": "which side of the half-way mark between its wholes the mixed number falls on, against that mark: \"<\" where its fraction part is less than one half, \"=\" where it is one half, \">\" where it is more"
    },
@@ -8821,7 +8809,6 @@
    ],
    "extras": [
     "dec_compare",
-    "decimal_to_fraction",
     "frac_add_tenths_hundredths",
     "to_mixed"
    ],
@@ -8831,15 +8818,9 @@
    },
    "method_steps": {
     "steps": [
-     "frac_add_tenths_hundredths",
      "own"
     ],
-    "uses": [
-     [
-      "frac_add_tenths_hundredths",
-      "own"
-     ]
-    ]
+    "uses": []
    },
    "own_steps": [],
    "produces": "which number is greater, or that they are equal",
@@ -9185,15 +9166,9 @@
    },
    "method_steps": {
     "steps": [
-     "own",
-     "product"
+     "own"
     ],
-    "uses": [
-     [
-      "own",
-      "product"
-     ]
-    ]
+    "uses": []
    },
    "own_steps": [],
    "produces": "whether the number is a term of the pattern; if it is, its position (the first term is position 1)",
@@ -9211,7 +9186,6 @@
   },
   "pattern_fill": {
    "contains": [
-    "counts_units_in",
     "less_by"
    ],
    "extras": [],
@@ -9220,16 +9194,11 @@
    },
    "method_steps": {
     "steps": [
-     "counts_units_in",
      "difference",
      "less_by",
      "own"
     ],
     "uses": [
-     [
-      "counts_units_in",
-      "own"
-     ],
      [
       "difference",
       "less_by"
@@ -9240,11 +9209,13 @@
      ],
      [
       "less_by",
-      "counts_units_in"
+      "own"
      ]
     ]
    },
-   "own_steps": [],
+   "own_steps": [
+    "decompose_unit"
+   ],
    "produces": "the missing terms, each at its place",
    "result": "a list, each item a whole number",
    "rules": {
@@ -9258,7 +9229,6 @@
   },
   "pattern_fill_by_more_by": {
    "contains": [
-    "counts_units_in",
     "less_by",
     "more_by"
    ],
@@ -9278,7 +9248,9 @@
      ]
     ]
    },
-   "own_steps": [],
+   "own_steps": [
+    "decompose_unit"
+   ],
    "produces": "the missing terms, each at its place, by a method that also finds the number that much larger",
    "result": "a list, each item a whole number",
    "rules": {
@@ -9485,7 +9457,7 @@
    ],
    "extras": [
     "convert_to_mixed",
-    "sum",
+    "mixed_sum",
     "times_ten"
    ],
    "givens": {
@@ -9795,6 +9767,7 @@
   "product": {
    "contains": [
     "sum",
+    "unit_add_sub",
     "unit_times_unit"
    ],
    "extras": [],
@@ -9898,6 +9871,7 @@
   },
   "product_as_unit_times": {
    "contains": [
+    "as_whole_times_unit",
     "mixed_to_fraction",
     "unit_times_digit"
    ],
@@ -9953,6 +9927,7 @@
    "contains": [
     "factor_regroup",
     "sum",
+    "unit_add_sub",
     "unit_times_digit"
    ],
    "extras": [],
@@ -10005,6 +9980,7 @@
    "contains": [
     "from_expanded",
     "sum",
+    "unit_add_sub",
     "unit_times_unit"
    ],
    "extras": [],
@@ -10415,8 +10391,11 @@
    },
    "own_steps": [],
    "produces": "the length and width of any rectangle whose perimeter equals the first rectangle's and whose area is less than the second's",
+   "result": "a list, each item a whole number",
    "rules": {
     "area": "a rectangle's area from its length and width: length times width",
+    "guess": "a perimeter: any rectangle with whole-number sides and that perimeter, [length, width] (the length and width adding to half the perimeter)",
+    "keep": "a guessed rectangle, its area and the area to beat: the rectangle, where its area is less (otherwise there is none yet, and another is guessed)",
     "result": "any rectangle, [length, width] in whole numbers, whose perimeter is the first rectangle's and whose area is less than the second rectangle's"
    },
    "sampled": [
@@ -10428,9 +10407,7 @@
    "contains": [
     "divide_bracket"
    ],
-   "extras": [
-    "times_ten"
-   ],
+   "extras": [],
    "givens": {
     "A": "a whole number (only in some problems), every number in it at most 10,000",
     "area": "a whole number (only in some problems), every number in it at most 10,000",
@@ -10563,6 +10540,7 @@
    "extras": [],
    "givens": {
     "sides": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
+    "turns": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
    "method_steps": {
@@ -10668,9 +10646,15 @@
    },
    "method_steps": {
     "steps": [
-     "mixed_sum"
+     "mixed_sum",
+     "own"
     ],
-    "uses": []
+    "uses": [
+     [
+      "own",
+      "mixed_sum"
+     ]
+    ]
    },
    "own_steps": [],
    "produces": "the value of the expression in that unit",
@@ -10798,7 +10782,7 @@
   },
   "round": {
    "contains": [
-    "whole_compare"
+    "from_unit_counts"
    ],
    "extras": [],
    "givens": {
@@ -10807,15 +10791,9 @@
    },
    "method_steps": {
     "steps": [
-     "own",
-     "whole_compare"
+     "own"
     ],
-    "uses": [
-     [
-      "own",
-      "whole_compare"
-     ]
-    ]
+    "uses": []
    },
    "own_steps": [],
    "produces": "the multiple of that unit nearest the number; a number exactly half-way between two multiples rounds to the larger",
@@ -10931,9 +10909,9 @@
   },
   "rounded_difference": {
    "contains": [
-    "compose_units",
     "difference_add_up",
-    "round"
+    "round",
+    "unit_add_sub"
    ],
    "extras": [],
    "givens": {
@@ -10974,7 +10952,8 @@
   "rounded_sum": {
    "contains": [
     "round",
-    "sum"
+    "sum",
+    "unit_add_sub"
    ],
    "extras": [],
    "givens": {
@@ -11409,9 +11388,11 @@
   "sum": {
    "contains": [
     "compose_units",
+    "from_unit_counts"
+   ],
+   "extras": [
     "unit_add_sub"
    ],
-   "extras": [],
    "givens": {
     "a": "a whole number (only in some problems), every number in it at most 1,000,000",
     "b": "a whole number (only in some problems), every number in it at most 1,000,000",
@@ -11422,20 +11403,11 @@
    "method_steps": {
     "steps": [
      "compose_units",
-     "from_unit_counts",
-     "unit_add_sub"
+     "from_unit_counts"
     ],
     "uses": [
      [
       "compose_units",
-      "from_unit_counts"
-     ],
-     [
-      "compose_units",
-      "unit_add_sub"
-     ],
-     [
-      "unit_add_sub",
       "from_unit_counts"
      ]
     ]
@@ -11551,6 +11523,7 @@
   },
   "sums_compare": {
    "contains": [
+    "measure_compare",
     "mixed_difference",
     "mixed_sum",
     "product"
@@ -11562,6 +11535,7 @@
    },
    "method_steps": {
     "steps": [
+     "measure_compare",
      "mixed_difference",
      "mixed_sum",
      "own",
@@ -11570,7 +11544,27 @@
     "uses": [
      [
       "mixed_sum",
+      "measure_compare"
+     ],
+     [
+      "mixed_sum",
       "mixed_difference"
+     ],
+     [
+      "own",
+      "measure_compare"
+     ],
+     [
+      "own",
+      "mixed_difference"
+     ],
+     [
+      "own",
+      "mixed_sum"
+     ],
+     [
+      "own",
+      "product"
      ],
      [
       "product",
@@ -11580,7 +11574,7 @@
    },
    "own_steps": [],
    "produces": "which list adds up to less and by how much, or that the totals are equal",
-   "result": "text (an amount with its unit, a time, a name or a statement, as written)",
+   "result": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)",
    "rules": {
     "drop_common": "the two lists with every amount that is in both taken out of both, as many times as it is in both (equal amounts add the same to each total, so the difference stays): [what is left of the first list, what is left of the second]",
     "result": "each list's amounts added, and the totals compared: [\"<\", \"=\" or \">\" for the first total against the second, how much the larger total exceeds the smaller]"
@@ -11730,7 +11724,8 @@
   "take_away_many_estimate": {
    "contains": [
     "difference_add_up",
-    "sum"
+    "sum",
+    "unit_add_sub"
    ],
    "extras": [],
    "givens": {
@@ -11920,9 +11915,7 @@
    "takes": "a strip of equal parts, a known number of them making 1, with groups of parts bracketed; every number in what it takes is at most 10"
   },
   "time_before": {
-   "contains": [
-    "mixed_difference"
-   ],
+   "contains": [],
    "extras": [],
    "givens": {
     "d": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
@@ -11999,13 +11992,11 @@
    "takes": "an amount and a whole number; every number in what it takes is at most 100,000"
   },
   "times_as_many_find_k": {
-   "contains": [
-    "unit_times_digit"
-   ],
+   "contains": [],
    "extras": [],
    "givens": {
-    "a": "a whole number, every number in it at most 100",
-    "b": "a whole number, every number in it at most 100"
+    "a": "a whole number, every number in it at most 1,000,000",
+    "b": "a whole number, every number in it at most 1,000,000"
    },
    "method_steps": {
     "steps": [],
@@ -12026,18 +12017,17 @@
     "e7d6a438d3e3912c6627f75bb39c2f6282d9cda40a396ff596d98796c04fa164",
     "fd140355badfa5af6f49cb8697685f92f3e38fa6d951df627907b1639267b896"
    ],
-   "takes": "two amounts, the second a multiple of the first; every number in what it takes is at most 100"
+   "takes": "two amounts, the second a multiple of the first; every number in what it takes is at most 1,000,000"
   },
   "times_as_many_find_small": {
    "contains": [
-    "convert",
     "divide_bracket"
    ],
    "extras": [
+    "convert",
     "convert_compound",
     "div_fact_remainder",
-    "div_ten",
-    "unit_times_digit"
+    "div_ten"
    ],
    "givens": {
     "b": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100,000",
@@ -12475,7 +12465,8 @@
   },
   "total_with_mores_estimate": {
    "contains": [
-    "sum"
+    "sum",
+    "unit_add_sub"
    ],
    "extras": [
     "from_unit_counts",
@@ -12628,11 +12619,10 @@
   },
   "unit_add_sub": {
    "contains": [
-    "expanded"
+    "units_in"
    ],
    "extras": [
-    "compose_units",
-    "counts_units_in"
+    "compose_units"
    ],
    "givens": {
     "a": "a whole number, every number in it at most 1,000,000",
@@ -12650,7 +12640,9 @@
      ]
     ]
    },
-   "own_steps": [],
+   "own_steps": [
+    "decompose_unit"
+   ],
    "produces": "their sum or difference, as a count of that unit and as a number",
    "result": "a whole number",
    "rules": {
@@ -12895,31 +12887,22 @@
   },
   "units_in": {
    "contains": [
-    "unit_add_sub"
+    "expanded"
    ],
    "extras": [],
    "givens": {
-    "n": "a whole number, every number in it at most 10,000",
-    "u": "a whole number, every number in it at most 10,000"
+    "n": "a whole number, every number in it at most 1,000,000",
+    "u": "a whole number, every number in it at most 1,000,000"
    },
    "method_steps": {
     "steps": [
      "expanded",
-     "own",
-     "unit_add_sub"
+     "own"
     ],
     "uses": [
      [
       "expanded",
       "own"
-     ],
-     [
-      "expanded",
-      "unit_add_sub"
-     ],
-     [
-      "own",
-      "unit_add_sub"
      ]
     ]
    },
@@ -12933,7 +12916,7 @@
    "sampled": [
     "9dd3e6955ea80b742a425c943e1db57152589d70268d284c5500bb8837bebc19"
    ],
-   "takes": "a whole number and a place-value unit of ten or more; every number in what it takes is at most 10,000"
+   "takes": "a whole number and a place-value unit of ten or more; every number in what it takes is at most 1,000,000"
   },
   "units_value": {
    "contains": [
@@ -13144,7 +13127,6 @@
    "extras": [
     "as_whole_times_unit",
     "equiv_reduce",
-    "factor_regroup",
     "mixed_notation",
     "product",
     "whole_as_fraction"
@@ -13168,7 +13150,7 @@
     "commute": "a fraction times a whole number written the other way round, the whole number first: the list [whole number, fraction]",
     "over": "a count of the unit fraction one over d written as a fraction: the count over d",
     "repeat": "the product written as a sum: the fraction added to itself as many times as the whole number says",
-    "result": "the product as a fraction with the fraction's denominator: numerator the whole number times the fraction's numerator",
+    "result": "the product: the whole number times the fraction's numerator, over the fraction's denominator, or any fraction, mixed number or whole number equal to it (the problems ask for its value); where the product is the last factor of a longer product, that product with the product found in its place",
     "scale": "the product found from the known product of m copies of the fraction (mx): mx times the whole number, divided by m; any form equal to it",
     "split": "the whole number split into a part m whose product with the fraction is already known (mx) and the rest: the product written as mx plus the rest times the fraction, the list [mx, [rest, fraction]]",
     "times": "the whole number times the fraction, as a fraction with the fraction's denominator: numerator the whole number times the fraction's numerator (that product may be left to work out)",
@@ -13206,8 +13188,8 @@
    "contains": [
     "div_fact_remainder",
     "divide_bracket",
-    "product",
     "to_mixed",
+    "unit_times_digit",
     "whole_times_frac"
    ],
    "extras": [],

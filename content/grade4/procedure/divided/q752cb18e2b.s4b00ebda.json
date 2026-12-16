@@ -8,7 +8,9 @@
         "given:counts",
         "given:u"
       ],
-      "produces": 70,
+      "produces": {
+        "0.01": 70
+      },
       "inputs": {
         "count": 7,
         "place": "0.1",
@@ -19,15 +21,21 @@
     {
       "id": "s2",
       "works_on": [
-        "given:counts",
-        "s1"
+        "s1",
+        "given:counts"
       ],
-      "produces": 107,
-      "inputs": {
-        "a": 37,
-        "b": 70
+      "produces": {
+        "0.01": 107
       },
-      "answers": "q138dfb551a"
+      "inputs": {
+        "regrouped": {
+          "0.01": 70
+        },
+        "count": {
+          "0.01": 37
+        }
+      },
+      "rule": "add"
     }
   ],
   "answer": [

@@ -139,6 +139,20 @@ def _ascending(result, xs, values):
     return _in_order(result, xs, keys, "ascending")
 
 
+def _as_given(result, xs, values, ordered):
+    """Each value of the ordered list replaced by the amount, as the problem writes it, that has that value."""
+    if len(xs) != len(values) or not isinstance(result, list) or len(result) != len(ordered):
+        raise ValueError("an amount without its value")
+    if sorted(result) != sorted(xs) or sorted(map(_key, ordered)) != sorted(map(_key, values)):
+        return False
+    left = list(zip(xs, map(_key, values)))
+    for r, o in zip(result, ordered):
+        if (r, _key(o)) not in left:
+            return False
+        left.remove((r, _key(o)))
+    return True
+
+
 RULES = {
     "measure_order": {
         "result": {
@@ -158,6 +172,12 @@ RULES = {
                      "unit, or counts of the same larger and smaller unit, compared larger unit first): the amounts "
                      "from least value to greatest, equal ones in either order",
             "check": _ascending,
+        },
+        "as_given": {
+            "words": "the amounts as the problem writes them, each one's value, and those values in order: each value "
+                     "in the order replaced by the amount it is the value of, as the problem writes it (amounts with "
+                     "equal values in either order)",
+            "check": _as_given,
         },
     },
 }

@@ -57,10 +57,13 @@ def _result(c=None, u=None, counts=None, b=10):
     return _tenth(c, u, b)
 
 
-def _split(c, u):
-    if c % 10:
+def _split(c):
+    if not isinstance(c, dict) or len(c) != 1:
+        raise ValueError("not a count of one unit")
+    (k, n), = c.items()
+    if n % 10:
         raise ValueError("the count is not a multiple of 10")
-    return {_key(_unit(u)): c // 10}
+    return {_key(_F(k)): n // 10}
 
 
 def _number(n):

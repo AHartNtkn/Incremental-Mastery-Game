@@ -1,7 +1,8 @@
 """Grade 4: benchmark_nearest's step rules (P step 3, "Each step's rule"; format and checker in procedure/rules.py).
 
-Written by job 3 from the divided solutions. A fraction is written "n/d". Where x lies is written as the problems'
-solutions write it, as a statement: "0 < 7/8 < 1", "7/8 > 1/2". The benchmark it is nearest is one of "0", "1/2",
+Written by job 3 from the divided solutions. A fraction is written "n/d". Where x lies between 0 and 1 is written as
+a statement: "0 < 7/8 < 1"; how x compares with 1/2 is written as every comparison with a benchmark the step knows
+is, "<", "=" or ">", read x against 1/2. The benchmark it is nearest is one of "0", "1/2",
 "1". Two statements are the same when one reads the other backwards ("1/2 < 7/8" is "7/8 > 1/2").
 """
 import re
@@ -47,9 +48,11 @@ def _statement(s):
     return [terms, signs]
 
 
-def _nearest_set(x, to_half=None):
+def _nearest_set(x, to_half=None, to_one=None):
     q = _q(x)
-    d = {"0": q, "1/2": _q(to_half) if to_half is not None else abs(q - _F(1, 2)), "1": 1 - q}
+    if to_half is not None and _q(to_half) != abs(q - _F(1, 2)) or to_one is not None and _q(to_one) != 1 - q:
+        raise ValueError("a distance that isn't x's")
+    d = {"0": q, "1/2": abs(q - _F(1, 2)), "1": 1 - q}
     m = min(d.values())
     return {b for b in _BENCH if d[b] == m}
 
@@ -65,7 +68,7 @@ def _num(q):
 def _result_check(result, x):
     if not isinstance(result, list) or len(result) != 3:
         return False
-    return (_statement(result[0]) == _statement(_between(x)) and _statement(result[1]) == _statement(_vs_half(x))
+    return (_statement(result[0]) == _statement(_between(x)) and result[1] == _vs_half(x).split()[1]
             and _bench(result[2]) in _nearest_set(x))
 
 
@@ -73,7 +76,7 @@ RULES = {
     "benchmark_nearest": {
         "result": {
             "words": "where the fraction lies between 0 and 1, whether it is less than, equal to or greater than "
-                     "1/2, and which of 0, 1/2 and 1 it is nearest (any of them equally near)",
+                     "1/2 (\"<\", \"=\" or \">\"), and which of 0, 1/2 and 1 it is nearest (any of them equally near)",
             "check": _result_check,
         },
         "between": {
@@ -83,9 +86,10 @@ RULES = {
         },
         "nearest": {
             "words": "the benchmark the fraction is nearest: its distance from 0 is the fraction itself, from 1/2 "
-                     "the distance found, from 1 what it lacks of 1; the one with the least distance (any of them "
+                     "the distance found, from 1 what it lacks of 1 (or the distance found); the one with the least "
+                     "distance (any of them "
                      "where two are equally near)",
-            "check": lambda result, x, to_half: _bench(result) in _nearest_set(x, to_half),
+            "check": lambda result, x, to_half, to_one=None: _bench(result) in _nearest_set(x, to_half, to_one),
         },
     },
 }

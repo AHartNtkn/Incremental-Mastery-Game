@@ -22,7 +22,9 @@
         "s1",
         "given:u"
       ],
-      "produces": 300
+      "produces": {
+        "0.01": 300
+      }
     },
     {
       "id": "s3",
@@ -30,7 +32,9 @@
         "s1",
         "given:u"
       ],
-      "produces": 60,
+      "produces": {
+        "0.01": 60
+      },
       "inputs": {
         "counts": {
           "0.1": 6
@@ -45,11 +49,17 @@
         "s2",
         "s3"
       ],
-      "produces": 360,
+      "produces": {
+        "0.01": 360
+      },
       "inputs": {
         "parts": [
-          300,
-          60
+          {
+            "0.01": 300
+          },
+          {
+            "0.01": 60
+          }
         ]
       },
       "rule": "total"

@@ -68,6 +68,15 @@ def _check(result, k, r, c):
     return model == _model(k, r, c) and is_expression and v == k * r * c
 
 
+def _expression(model):
+    """The total area of the model: its joined side, k equal lengths, as k × r, times its other side."""
+    side, c = model
+    if not side or len(set(side)) != 1:
+        raise ValueError("not a side of equal lengths joined")
+    _whole(len(side), side[0], c)
+    return f"({len(side)} × {side[0]}) × {c}"
+
+
 RULES = {
     "groups_area_expression": {
         "result": {
@@ -80,6 +89,12 @@ RULES = {
             "words": "the area model of k rectangles r by c joined along their sides of length c: one rectangle "
                      "whose side is the k sides of length r end to end and whose other side is c",
             "run": _model,
+        },
+        "expression": {
+            "words": "the area model: an expression for its area, the joined side written as the number of lengths "
+                     "times the length, in brackets, times the other side",
+            "run": _expression,
+            "same": lambda v: _re.sub(r"\s+", "", str(v)),
         },
     },
 }

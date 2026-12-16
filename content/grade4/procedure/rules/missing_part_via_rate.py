@@ -3,8 +3,8 @@ procedure/rules.py).
 
 Written by job 3 from the divided solutions. Amounts are written with their units as the problems' givens write them
 ("3 L", "2 kg 710 g"); the rate is "1 L = 1 kg", how much of the second unit one of the first is; an amount whose unit
-is fixed is a plain number of the part's smallest unit. Every step of the skill's solutions uses another skill whole, so the
-skill has only its result.
+is fixed is a plain number of the part's smallest unit. The skill's own step writes the whole in the part's kind by
+the rate; its other steps use other skills whole.
 """
 import re as _re
 from fractions import Fraction as _F
@@ -108,12 +108,32 @@ def _check(result, whole, rate, part):
     return _val(result) * min(_unit(u)[1] for u in _units_of(part)) == want
 
 
+def _apply_rate(whole, rate):
+    """The whole in the rate's second unit: as many of the rate's second amount as the whole holds of its first."""
+    (k1, r1), _ = _rate(rate)
+    kw, w = _amount(whole)
+    if kw != k1:
+        raise ValueError("the rate doesn't start from the whole's kind")
+    second = rate.split("=")[1].strip()
+    parts = _re.findall(rf"({_NUM}) ([A-Za-z][A-Za-z]*(?: oz)?)", second)
+    if len(parts) != 1:
+        raise ValueError("the rate's second amount is not in one unit")
+    (n2, u2), = parts
+    return f"{_out(w / r1 * _val(n2))} {u2}"
+
+
 RULES = {
     "missing_part_via_rate": {
         "result": {
             "words": "the other part: the whole written in the part's unit by the rate, minus the part, in any form "
                      "equal to it (a plain number is a count of the part's smallest unit)",
             "check": _check,
+        },
+        "apply_rate": {
+            "words": "the whole and the rate: the whole written in the rate's second unit, as many of the rate's "
+                     "second amount as the whole holds of its first",
+            "run": _apply_rate,
+            "same": lambda v: [str(x) for x in _amount(v)],
         },
     },
 }

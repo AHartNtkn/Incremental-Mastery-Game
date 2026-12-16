@@ -212,7 +212,7 @@ def _place_range(place):
     else:
         a, g, b = _stmt(between)
         r = (a, _q(b), True, _q(b), True)
-    for extra in (_range_of(half), (r[0], _q(near) - _F(1, 4), True, _q(near) + _F(1, 4), True)):
+    for extra in (_side(half, "1/2"), (r[0], _q(near) - _F(1, 4), True, _q(near) + _F(1, 4), True)):
         r = _meet(r, extra)
     return r
 

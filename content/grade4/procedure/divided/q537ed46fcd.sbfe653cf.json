@@ -25,15 +25,22 @@
      8,
      4
     ]
-   }
+   },
+   "rule": "area"
   },
   {
    "id": "s3",
    "works_on": [
     "s1"
    ],
-   "produces": "an 11 by 1 rectangle: P = 11 + 1 + 11 + 1 = 24, R1's perimeter",
-   "answers": "qfcb0860eef"
+   "produces": [
+    11,
+    1
+   ],
+   "inputs": {
+    "p": 24
+   },
+   "rule": "guess"
   },
   {
    "id": "s4",
@@ -46,19 +53,32 @@
      11,
      1
     ]
-   }
+   },
+   "rule": "area"
   },
   {
    "id": "s5",
    "works_on": [
+    "s3",
     "s4",
     "s2"
    ],
-   "produces": "<"
+   "produces": [
+    11,
+    1
+   ],
+   "inputs": {
+    "rect": [
+     11,
+     1
+    ],
+    "area": 11,
+    "limit": 32
+   },
+   "rule": "keep"
   }
  ],
  "answer": [
-  "s3",
   "s5"
  ]
 }

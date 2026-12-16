@@ -9,8 +9,12 @@
         "given:u"
       ],
       "produces": [
-        10,
-        10
+        {
+          "0.1": 10
+        },
+        {
+          "0.1": 10
+        }
       ],
       "inputs": {
         "count": 2,
@@ -25,13 +29,21 @@
         "s1",
         "given:counts"
       ],
-      "produces": 24,
+      "produces": {
+        "0.1": 24
+      },
       "inputs": {
         "regrouped": [
-          10,
-          10
+          {
+            "0.1": 10
+          },
+          {
+            "0.1": 10
+          }
         ],
-        "count": 4
+        "count": {
+          "0.1": 4
+        }
       },
       "rule": "add"
     }

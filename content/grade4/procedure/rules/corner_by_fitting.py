@@ -1,8 +1,8 @@
 """Grade 4: corner_by_fitting's step rules (P step 3, "Each step's rule"; format and checker in procedure/rules.py).
 
 Written by job 3 from the divided solutions. A shape is {"polygon": [[x, y], ...]} as drawn, its corners numbered
-from 0 in that order; an angle drawn is [[x, y] on one ray, the vertex, [x, y] on the other ray]; a measure is a
-whole number of degrees.
+from 0 in that order; an angle drawn is {"rays": [[vertex, point], [vertex, point]]}, as draw_angle draws it; a
+measure is a whole number of degrees.
 
 A drawn shape's corners are only near their true size, so a corner is measured the way the skill measures it: by how
 many copies of it fit around a point (360 divided by the drawn corner, to the nearest whole number), the corner then
@@ -37,7 +37,10 @@ def _measure(shape, corner):
 
 
 def _angle(a):
-    (ax, ay), (bx, by), (cx, cy) = a
+    (v, p), (w, q) = a["rays"]
+    if v != w:
+        raise ValueError("the rays don't share their endpoint")
+    (ax, ay), (bx, by), (cx, cy) = p, v, q
     t = abs(math.degrees(math.atan2(ay - by, ax - bx) - math.atan2(cy - by, cx - bx))) % 360
     return round(min(t, 360 - t))
 

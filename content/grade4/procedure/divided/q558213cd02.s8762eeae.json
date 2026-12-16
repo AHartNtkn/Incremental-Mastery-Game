@@ -9,7 +9,7 @@
       ],
       "produces": [
         "0 < 5/12 < 1",
-        "5/12 < 1/2",
+        "<",
         "1/2"
       ],
       "answers": "qd5757bf926",
@@ -80,19 +80,32 @@
       }
     },
     {
+      "id": "s8",
+      "works_on": [
+        "given:y",
+        "s1"
+      ],
+      "produces": "<",
+      "inputs": {
+        "x": "1/3",
+        "b": "1/2"
+      },
+      "answers": "q6451da8404"
+    },
+    {
       "id": "s7",
       "works_on": [
         "s1",
-        "s3",
+        "s8",
         "s4"
       ],
       "produces": ">",
       "inputs": {
-        "x_vs": "5/12 < 1/2",
-        "x_to_b": "1/12",
-        "y_to_b": "2/12",
+        "x_vs": "<",
+        "y_vs": "<",
         "nearer": "<"
-      }
+      },
+      "rule": "conclude"
     }
   ],
   "answer": [

@@ -2,7 +2,8 @@
 
 Written by job 3 from the divided solutions. The figure is given as its sides in order around it, each "20 ft", or
 "?" where the figure doesn't give it; every corner is a right angle, so the sides take turns going across and going
-up or down. An area is a plain number (the unit given beside the sides fixes its unit). A rectangle piece is
+up or down; where the sides alone could close into more than one figure, the figure's turns are given too, the
+turn at the end of each side in order, "left" or "right" going around. An area is a plain number (the unit given beside the sides fixes its unit). A rectangle piece is
 [across, up] (its two lengths, either way round), "?" for a length still to be found. A cut is the list of pieces
 the figure is cut into, or {"whole": the rectangle around the figure, "less": the pieces cut out of it}. A step
 that only sets up a calculation for later steps produces the list of values those calculations work on: the pieces'
@@ -32,9 +33,24 @@ def _crosses(e, f):
     return ex0 <= fx1 and fx0 <= ex1 and ey0 <= fy1 and fy0 <= ey1
 
 
-def _figures(sides):
-    """Every figure the sides can make: the corners in order, for each way of turning at the corners that closes
-    the figure without it crossing itself, with the one length not given (if any) worked out."""
+def _turns_of(pts):
+    n = len(pts)
+    out = []
+    for i in range(n):
+        (ax, ay), (bx, by), (cx, cy) = pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
+        out.append("left" if (bx - ax) * (cy - by) - (by - ay) * (cx - bx) > 0 else "right")
+    return out
+
+
+def _figures(sides, turns=None):
+    """Every figure the sides can make (with the turns, where given): the corners in order, for each way of turning
+    at the corners that closes the figure without it crossing itself, with the one length not given (if any) worked
+    out. Figures that are mirror images of each other are the same figure."""
+    if turns is not None:
+        if len(turns) != len(sides) or set(turns) - {"left", "right"}:
+            raise ValueError("not a turn at the end of each side")
+        flipped = ["right" if t == "left" else "left" for t in turns]
+        return [f for f in _figures(sides) if _turns_of(f) in (list(turns), flipped)]
     ls = [_length(s) for s in sides]
     n = len(ls)
     unknown = [i for i, x in enumerate(ls) if x is None]
@@ -72,8 +88,8 @@ def _area_of(pts):
     return abs(sum(pts[i][0] * pts[(i + 1) % n][1] - pts[(i + 1) % n][0] * pts[i][1] for i in range(n))) / 2
 
 
-def _area(sides, unit=None):
-    areas = {_area_of(p) for p in _figures(sides)}
+def _area(sides, unit=None, turns=None):
+    areas = {_area_of(p) for p in _figures(sides, turns)}
     if len(areas) != 1:
         raise ValueError("the sides don't fix the area")
     a = areas.pop()
@@ -166,8 +182,8 @@ def _match(pieces, reals):
     return go(0, list(reals))
 
 
-def _cut_ok(result, sides):
-    for pts in _figures(sides):
+def _cut_ok(result, sides, turns=None):
+    for pts in _figures(sides, turns):
         lists, takes = _cuts(pts)
         if isinstance(result, dict):
             if set(result) != {"whole", "less"}:

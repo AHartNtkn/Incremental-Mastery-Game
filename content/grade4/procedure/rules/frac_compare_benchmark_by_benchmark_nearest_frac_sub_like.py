@@ -1,7 +1,8 @@
 """Grade 4: frac_compare_benchmark_by_benchmark_nearest_frac_sub_like's step rules (P step 3, "Each step's rule"; format and checker in
 procedure/rules.py).
 
-Written by job 3 from the divided solutions. It has no steps of its own: its solutions use other skills whole.
+Written by job 3 from the divided solutions. Its one own step concludes from the two numbers' sides of the benchmark
+and which is nearer it; its other steps use other skills whole.
 Values are written the way the problems' givens are: a fraction "7/12", a mixed number "4 4/10". How x compares with
 y is written "<", "=" or ">", read from x to y. A number placed against a benchmark (a whole number, or a whole
 number and a half) is written as a sign "<", "=" or ">" where the benchmark is known from what the step works on,
@@ -201,12 +202,35 @@ def _bench_between(result, x, y):
     return lo != hi and _is_bench(result) and lo <= _q(result) <= hi
 
 
+def _conclude(x_vs, y_vs, nearer):
+    """How x compares with y, from each one's side of the same benchmark ("<", "=" or ">", read against it) and how
+    x's distance from the benchmark compares with y's: on different sides, the one above is greater; both below,
+    the nearer is greater; both above, the nearer is less."""
+    order = {"<": 0, "=": 1, ">": 2}
+    if x_vs not in order or y_vs not in order or nearer not in order:
+        raise ValueError((x_vs, y_vs, nearer))
+    if x_vs != y_vs:
+        return "<" if order[x_vs] < order[y_vs] else ">"
+    if x_vs == "=":
+        return "="
+    if nearer == "=":
+        return "="
+    flip = {"<": ">", ">": "<"}
+    return flip[nearer] if x_vs == "<" else nearer
+
+
 RULES = {
     "frac_compare_benchmark_by_benchmark_nearest_frac_sub_like": {
         "result": {
             "words": "how x compares with y: \"<\" when x is less, \">\" when x is greater, \"=\" when they "
                      "are the same number (a true statement comparing the two says the same)",
             "check": _result,
+        },
+        "conclude": {
+            "words": "each number's side of the same benchmark and which is nearer it: on different sides, the one "
+                     "above the benchmark is greater; both below, the nearer one is greater; both above, the nearer "
+                     "one is less; as \"<\", \"=\" or \">\" read x against y",
+            "run": _conclude,
         },
     },
 }

@@ -9,9 +9,19 @@
         "given:u"
       ],
       "produces": [
-        100,
-        100
-      ]
+        {
+          "0.01": 100
+        },
+        {
+          "0.01": 100
+        }
+      ],
+      "inputs": {
+        "count": 2,
+        "place": "1",
+        "u": "hundredths"
+      },
+      "rule": "regroup"
     },
     {
       "id": "s2",
@@ -19,13 +29,21 @@
         "s1",
         "given:counts"
       ],
-      "produces": 240,
+      "produces": {
+        "0.01": 240
+      },
       "inputs": {
         "regrouped": [
-          100,
-          100
+          {
+            "0.01": 100
+          },
+          {
+            "0.01": 100
+          }
         ],
-        "count": 40
+        "count": {
+          "0.01": 40
+        }
       },
       "rule": "add"
     }

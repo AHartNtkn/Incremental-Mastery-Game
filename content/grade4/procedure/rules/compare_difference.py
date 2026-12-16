@@ -118,13 +118,27 @@ def _as_hundredths(a):
     return " ".join([f"{n * (100 // d)}/100", *unit])
 
 
+def _one_unit(v):
+    """The one unit an amount is written in, or None for a bare number or an amount in several units."""
+    toks = [t for t in str(v).split() if t in _UNITS] if isinstance(v, str) else []
+    return toks[0] if len(toks) == 1 else None
+
+
+def _result_check(result, a, b):
+    """The difference as an amount, or, where a and b are both written in the same one unit, as the plain count of
+    that unit (the way the subtraction that finds it records it)."""
+    want = _difference(a, b)
+    if not isinstance(result, str) and _one_unit(a) and _one_unit(a) == _one_unit(b):
+        return _size(result) == _size(want.rsplit(" ", 1)[0])
+    return _size(result) == _size(want)
+
+
 RULES = {
     "compare_difference": {
         "result": {
             "words": "how much the larger amount is more than the smaller: the smaller taken from the larger, in the "
-                     "same kind of unit",
-            "run": lambda a, b: _difference(a, b),
-            "same": _size,
+                     "same kind of unit (where both are in one unit, a plain number is a count of that unit)",
+            "check": _result_check,
         },
         "as_fraction": {
             "words": "the decimal amount with its number written as a fraction: the digits without the point over "

@@ -106,6 +106,30 @@ def _by_value(v):
     return [q.numerator, q.denominator]
 
 
+def _norm(e):
+    return re.sub(r"\s*×\s*", " × ", re.sub(r"\s+", " ", str(e).strip()))
+
+
+def _result(k, x, order=None, within=None):
+    """k × x; where the product is the last factor of a longer product (within), that product with k × x replaced
+    by it and the other factors kept as written."""
+    p = _times(k, x)
+    if within is None:
+        return p
+    w, tail = _norm(within), _norm(f"{k} × {x}")
+    if not w.endswith(" × " + tail):
+        raise ValueError("the product is not the last factor of the expression")
+    return w[: -len(tail)] + p
+
+
+def _result_same(v):
+    """A value by its value; a product holding one, as its other factors and the value of its last."""
+    if isinstance(v, str) and "×" in v:
+        *head, last = _norm(v).split(" × ")
+        return [head, _by_value(last)]
+    return _by_value(v)
+
+
 def _split_same(v):
     a, (j, x) = v
     return [_by_value(a), _whole(j), _by_value(x)]
@@ -115,9 +139,11 @@ RULES = {
     "whole_times_frac": {
         "result": {
             "words": "the product: the whole number times the fraction's numerator, over the fraction's denominator, "
-                     "or any fraction, mixed number or whole number equal to it (the problems ask for its value)",
-            "run": _times,
-            "same": _by_value,
+                     "or any fraction, mixed number or whole number equal to it (the problems ask for its value); "
+                     "where the product is the last factor of a longer product, that product with the product "
+                     "found in its place",
+            "run": _result,
+            "same": _result_same,
         },
         "times": {
             "words": "the whole number times the fraction, as a fraction with the fraction's denominator: numerator "

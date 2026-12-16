@@ -6,7 +6,15 @@ Values are written the way the problems' givens are: a decimal "0.47", a fractio
 """
 from fractions import Fraction as _F
 
-_DEN = {"tenths": 10, "hundredths": 100}
+_DEN = {"0.1": 10, "0.01": 100}
+
+
+def _count_fraction(n):
+    """A count of tenths or hundredths, {"0.01": 47}, as a fraction."""
+    if not isinstance(n, dict) or len(n) != 1:
+        raise ValueError(n)
+    (u, c), = n.items()
+    return _written(c, _DEN[u])
 
 
 def _places(x):
@@ -68,7 +76,7 @@ RULES = {
         "fraction": {
             "words": "a count of tenths or hundredths as a fraction: the count over 10 for tenths or over 100 for "
                      "hundredths, a whole part, if any, written as a mixed number",
-            "run": lambda n, u: _written(n, _DEN[u]),
+            "run": _count_fraction,
             "same": _same,
         },
     },

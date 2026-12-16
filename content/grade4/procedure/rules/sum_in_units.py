@@ -51,5 +51,11 @@ RULES = {
                      "value, added",
             "run": _value,
         },
+        "write": {
+            "words": "a whole number written as counts of the units named: as many of the largest unit as fit, then "
+                     "as many of the next, down to the smallest",
+            "run": _in_units,
+            "same": _same_counts,
+        },
     },
 }

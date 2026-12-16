@@ -131,7 +131,15 @@ def _whole_part(x):
     return int(m.group(1)) if m else 0
 
 
-def _add(a, b, made):
+def _add(a, b, made=None, whole=None):
+    """a + b: where the whole is already picked out, the sentence making that whole as written; otherwise, from the
+    whole number the fraction parts make together, the sum their whole numbers and that number make."""
+    if (made is None) == (whole is None):
+        raise ValueError("give the whole, or the wholes the fraction parts make")
+    if whole is not None:
+        if _q(a) + _q(b) != _q(whole):
+            raise ValueError("the parts don't make the whole")
+        return f"{a} + {b} = {_as_given(whole)}"
     if (_q(a) - _whole_part(a)) + (_q(b) - _whole_part(b)) != made:
         raise ValueError("the fraction parts don't make that many wholes")
     return f"{a} + {b} = {_fmt(_whole_part(a) + _whole_part(b) + made)}"
@@ -184,8 +192,9 @@ RULES = {
             "same": lambda v: str(_q(v)),
         },
         "add": {
-            "words": "two numbers to add, and the whole number their fraction parts make together: the addition "
-                     "sentence whose sum is their whole numbers and that whole number added",
+            "words": "two parts to add, and either the whole they make (the greatest of the three numbers) or the "
+                     "whole number their fraction parts make together: the addition sentence of the two parts whose "
+                     "sum is that whole, or is their whole numbers and that whole number added",
             "run": _add,
             "same": _sentence,
         },
