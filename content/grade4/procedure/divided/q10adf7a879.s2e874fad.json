@@ -7,7 +7,15 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "4,103 m = 4 km 103 m",
+      "produces": [
+        4,
+        103
+      ],
+      "inputs": {
+        "q": 4103,
+        "unit": "m",
+        "to": "km"
+      },
       "answers": "qf51efd329c"
     },
     {
@@ -16,7 +24,18 @@
         "given:a",
         "s1"
       ],
-      "produces": "410 km > 4 km: 410 km 3 m > 4,103 m"
+      "produces": ">",
+      "inputs": {
+        "a": [
+          410,
+          3
+        ],
+        "b": [
+          4,
+          103
+        ]
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

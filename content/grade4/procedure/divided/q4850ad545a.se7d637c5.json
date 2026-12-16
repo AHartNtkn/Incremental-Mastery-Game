@@ -8,42 +8,78 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 1,254 = 3 × 4 ones + 3 × 5 tens + 3 × 2 hundreds + 3 × 1 thousand"
+   "produces": [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     50
+    ],
+    [
+     3,
+     200
+    ],
+    [
+     3,
+     1000
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 1254
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 4 ones = 12 ones"
+   "produces": 12
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 5 tens = 15 tens"
+   "produces": 150,
+   "inputs": {
+    "a": 3,
+    "b": 50
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 hundreds = 6 hundreds"
+   "produces": 600,
+   "inputs": {
+    "a": 3,
+    "b": 200
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 thousand = 3 thousands"
+   "produces": 3000,
+   "inputs": {
+    "a": 3,
+    "b": 1000
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s1"
    ],
-   "produces": "12 ones = 1 ten 2 ones"
+   "produces": {
+    "10": 1,
+    "1": 2
+   }
   },
   {
    "id": "s6",
@@ -51,15 +87,22 @@
     "s2",
     "s5"
    ],
-   "produces": "15 tens + 1 ten = 16 tens",
-   "answers": "q226afab773"
+   "produces": 160,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 150,
+    "b": 10
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "16 tens = 1 hundred 6 tens"
+   "produces": {
+    "100": 1,
+    "10": 6
+   }
   },
   {
    "id": "s8",
@@ -67,7 +110,7 @@
     "s3",
     "s7"
    ],
-   "produces": "6 hundreds + 1 hundred = 7 hundreds"
+   "produces": 700
   },
   {
    "id": "s9",
@@ -77,7 +120,15 @@
     "s7",
     "s5"
    ],
-   "produces": "3 thousands 7 hundreds 6 tens 2 ones = 3,762: 3 × 1,254 = 3,762"
+   "produces": 3762,
+   "inputs": {
+    "counts": {
+     "1000": 3,
+     "100": 7,
+     "10": 6,
+     "1": 2
+    }
+   }
   }
  ],
  "answer": [

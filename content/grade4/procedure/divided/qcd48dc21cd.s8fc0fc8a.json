@@ -7,7 +7,11 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "1,000 g − 250 g = 750 g: 2 kg 250 g + 750 g = 3 kg",
+      "produces": 750,
+      "inputs": {
+        "a": 1000,
+        "b": 250
+      },
       "answers": "qcc9af931c2"
     },
     {
@@ -16,7 +20,10 @@
         "s1",
         "given:a"
       ],
-      "produces": "3 kg + 7 kg = 10 kg"
+      "produces": [
+        "7 kg",
+        "10 kg"
+      ]
     },
     {
       "id": "s3",
@@ -24,7 +31,14 @@
         "s1",
         "s2"
       ],
-      "produces": "750 g + 7 kg = 7 kg 750 g"
+      "produces": "7 kg 750 g",
+      "inputs": {
+        "xs": [
+          "750 g",
+          "7 kg"
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

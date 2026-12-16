@@ -8,28 +8,53 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 212 = 3 × 2 ones + 3 × 1 ten + 3 × 2 hundreds"
+   "produces": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     200
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 212
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 ones = 6 ones"
+   "produces": 6
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 ten = 3 tens"
+   "produces": 30,
+   "inputs": {
+    "a": 3,
+    "b": 10
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 hundreds = 6 hundreds"
+   "produces": 600,
+   "inputs": {
+    "a": 3,
+    "b": 200
+   }
   },
   {
    "id": "s4",
@@ -38,7 +63,7 @@
     "s2",
     "s1"
    ],
-   "produces": "6 hundreds 3 tens 6 ones = 636"
+   "produces": 636
   }
  ],
  "answer": [

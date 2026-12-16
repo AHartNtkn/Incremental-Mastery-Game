@@ -7,7 +7,10 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "46 = 40 + 6"
+   "produces": [
+    40,
+    6
+   ]
   },
   {
    "id": "split",
@@ -15,28 +18,59 @@
     "given:b",
     "s1"
    ],
-   "produces": "46 × 25 = 6 × 5 ones + 6 × 2 tens + 4 tens × 5 + 4 tens × 2 tens"
+   "produces": [
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     20
+    ],
+    [
+     40,
+     5
+    ],
+    [
+     40,
+     20
+    ]
+   ],
+   "inputs": {
+    "a": [
+     40,
+     6
+    ],
+    "b": 25
+   }
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 5 ones = 30 ones"
+   "produces": 30
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "30 ones = 3 tens 0 ones"
+   "produces": {
+    "10": 3,
+    "1": 0
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 2 tens = 12 tens"
+   "produces": 120,
+   "inputs": {
+    "a": 6,
+    "b": 20
+   }
   },
   {
    "id": "s5",
@@ -44,8 +78,12 @@
     "s4",
     "s3"
    ],
-   "produces": "12 tens + 3 tens = 15 tens",
-   "answers": "q226afab773"
+   "produces": 150,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 120,
+    "b": 30
+   }
   },
   {
    "id": "s6",
@@ -53,28 +91,36 @@
     "s5",
     "s3"
    ],
-   "produces": "15 tens 0 ones = 150: 6 × 25 = 150"
+   "produces": 150
   },
   {
    "id": "s7",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 5 = 20 tens"
+   "produces": 200,
+   "inputs": {
+    "a": 40,
+    "b": 5
+   }
   },
   {
    "id": "s8",
    "works_on": [
     "s7"
    ],
-   "produces": "20 tens = 200"
+   "produces": 200
   },
   {
    "id": "s9",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 2 tens = 8 hundreds = 800"
+   "produces": 800,
+   "inputs": {
+    "a": 40,
+    "b": 20
+   }
   },
   {
    "id": "s10",
@@ -82,14 +128,19 @@
     "s8",
     "s9"
    ],
-   "produces": "2 hundreds + 8 hundreds = 10 hundreds"
+   "produces": 1000
   },
   {
    "id": "s11",
    "works_on": [
     "s10"
    ],
-   "produces": "10 hundreds = 1,000: 40 × 25 = 1,000"
+   "produces": 1000,
+   "inputs": {
+    "counts": {
+     "100": 10
+    }
+   }
   },
   {
    "id": "s12",
@@ -97,7 +148,11 @@
     "s6",
     "s11"
    ],
-   "produces": "150 + 1,000 = 1 thousand 1 hundred 5 tens = 1,150: 46 × 25 = 1,150"
+   "produces": 1150,
+   "inputs": {
+    "a": 150,
+    "b": 1000
+   }
   }
  ],
  "answer": [

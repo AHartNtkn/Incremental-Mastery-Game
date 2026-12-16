@@ -8,35 +8,68 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 6,212 = 3 × 2 ones + 3 × 1 ten + 3 × 2 hundreds + 3 × 6 thousands"
+   "produces": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     200
+    ],
+    [
+     3,
+     6000
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 6212
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 ones = 6 ones"
+   "produces": 6
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 ten = 3 tens"
+   "produces": 30,
+   "inputs": {
+    "a": 3,
+    "b": 10
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 hundreds = 6 hundreds"
+   "produces": 600,
+   "inputs": {
+    "a": 3,
+    "b": 200
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 6 thousands = 18 thousands"
+   "produces": 18000,
+   "inputs": {
+    "a": 3,
+    "b": 6000
+   }
   },
   {
    "id": "s5",
@@ -46,7 +79,15 @@
     "s2",
     "s1"
    ],
-   "produces": "18 thousands 6 hundreds 3 tens 6 ones = 18,636"
+   "produces": 18636,
+   "inputs": {
+    "counts": {
+     "1000": 18,
+     "100": 6,
+     "10": 3,
+     "1": 6
+    }
+   }
   }
  ],
  "answer": [

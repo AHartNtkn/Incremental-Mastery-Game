@@ -8,28 +8,56 @@
     "given:a",
     "given:b"
    ],
-   "produces": "23 × 78 = 3 × 8 ones + 3 × 7 tens + 2 tens × 8 + 2 tens × 7 tens"
+   "produces": [
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     70
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     20,
+     70
+    ]
+   ],
+   "inputs": {
+    "a": 23,
+    "b": 78
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 8 ones = 24 ones"
+   "produces": 24
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "24 ones = 2 tens 4 ones: 4 ones written, 2 tens regrouped"
+   "produces": {
+    "10": 2,
+    "1": 4
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 7 tens = 21 tens"
+   "produces": 210,
+   "inputs": {
+    "a": 3,
+    "b": 70
+   }
   },
   {
    "id": "s4",
@@ -37,8 +65,12 @@
     "s3",
     "s2"
    ],
-   "produces": "21 tens + 2 tens = 23 tens",
-   "answers": "q226afab773"
+   "produces": 230,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 210,
+    "b": 20
+   }
   },
   {
    "id": "s5",
@@ -46,35 +78,48 @@
     "s4",
     "s2"
    ],
-   "produces": "23 tens 4 ones = 234: 3 × 78 = 234"
+   "produces": 234
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 8 = 16 tens"
+   "produces": 160,
+   "inputs": {
+    "a": 20,
+    "b": 8
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "16 tens = 160"
+   "produces": 160
   },
   {
    "id": "s8",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 7 tens = 14 hundreds"
+   "produces": 1400,
+   "inputs": {
+    "a": 20,
+    "b": 70
+   }
   },
   {
    "id": "s9",
    "works_on": [
     "s8"
    ],
-   "produces": "14 hundreds = 1,400"
+   "produces": 1400,
+   "inputs": {
+    "counts": {
+     "100": 14
+    }
+   }
   },
   {
    "id": "s10",
@@ -82,8 +127,12 @@
     "s7",
     "s9"
    ],
-   "produces": "160 + 1,400 = 1,560: 20 × 78 = 1,560",
-   "answers": "q226afab773"
+   "produces": 1560,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 160,
+    "b": 1400
+   }
   },
   {
    "id": "s11",
@@ -91,8 +140,12 @@
     "s5",
     "s10"
    ],
-   "produces": "234 + 1,560 = 1,794: 23 × 78 = 1,794",
-   "answers": "q226afab773"
+   "produces": 1794,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 234,
+    "b": 1560
+   }
   }
  ],
  "answer": [

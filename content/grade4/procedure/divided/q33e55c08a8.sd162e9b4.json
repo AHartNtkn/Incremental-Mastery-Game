@@ -1,66 +1,104 @@
 {
-  "problem": "q33e55c08a8",
-  "solution": "sd162e9b4",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "600 mL − 585 mL = 15 mL: 585 mL + 15 mL = 600 mL",
-      "answers": "q09b83c9aab"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "420 mL = 400 mL + 20 mL"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "20 mL − 15 mL = 5 mL: 420 mL = 400 mL + 15 mL + 5 mL",
-      "answers": "q05a340fd0a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "600 + 400: 6 hundreds + 4 hundreds = 10 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "10 hundreds = 1 thousand = 1,000: 585 mL + 15 mL + 400 mL = 600 mL + 400 mL = 1,000 mL = 1 L"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "32 L + 13 L = 45 L",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "s5",
-        "s3"
-      ],
-      "produces": "45 L + 1 L + 5 mL = 46 L 5 mL",
-      "answers": "q226afab773"
+ "problem": "q33e55c08a8",
+ "solution": "sd162e9b4",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 15,
+   "answers": "q09b83c9aab",
+   "inputs": {
+    "a": 600,
+    "b": 585
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": [
+    400,
+    20
+   ],
+   "inputs": {
+    "count": 420
+   },
+   "rule": "split"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": 5,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 20,
+    "b": 15
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": {
+    "100": 10
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "1 L",
+   "inputs": {
+    "units": [
+     "L",
+     "mL"
+    ],
+    "smaller": {
+     "100": 10
     }
-  ],
-  "answer": [
-    "s7"
-  ]
+   },
+   "rule": "add"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 45,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 32,
+    "b": 13
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6",
+    "s5",
+    "s3"
+   ],
+   "produces": "46 L 5 mL",
+   "answers": "q226afab773",
+   "inputs": {
+    "ns": [
+     45,
+     "1 L",
+     5
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

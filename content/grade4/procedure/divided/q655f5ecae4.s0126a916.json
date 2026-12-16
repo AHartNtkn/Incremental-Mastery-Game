@@ -8,28 +8,48 @@
     "given:a",
     "given:b"
    ],
-   "produces": "2 × 36 = 2 × 6 ones + 2 × 3 tens"
+   "produces": [
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     30
+    ]
+   ],
+   "inputs": {
+    "a": 2,
+    "b": 36
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 6 ones = 12 ones"
+   "produces": 12
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 3 tens = 6 tens"
+   "produces": 60,
+   "inputs": {
+    "a": 2,
+    "b": 30
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s1"
    ],
-   "produces": "12 ones = 1 ten 2 ones"
+   "produces": {
+    "10": 1,
+    "1": 2
+   }
   },
   {
    "id": "s4",
@@ -37,7 +57,7 @@
     "s2",
     "s3"
    ],
-   "produces": "6 tens + 1 ten = 7 tens"
+   "produces": 70
   },
   {
    "id": "s5",
@@ -45,7 +65,7 @@
     "s4",
     "s3"
    ],
-   "produces": "7 tens 2 ones = 72: 2 × 36 = 72"
+   "produces": 72
   }
  ],
  "answer": [

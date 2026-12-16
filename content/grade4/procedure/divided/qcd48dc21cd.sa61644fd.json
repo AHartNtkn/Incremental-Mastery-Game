@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "10 kg = 9 kg 1,000 g (1 kg = 1,000 g)"
+      "produces": "9 kg 1,000 g",
+      "inputs": {
+        "amount": "10 kg"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,7 @@
         "s1",
         "given:b"
       ],
-      "produces": "9 kg − 2 kg = 7 kg"
+      "produces": 7
     },
     {
       "id": "s3",
@@ -23,7 +27,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "1,000 g − 250 g = 750 g",
+      "produces": 750,
+      "inputs": {
+        "a": 1000,
+        "b": 250
+      },
       "answers": "q09b83c9aab"
     }
   ],

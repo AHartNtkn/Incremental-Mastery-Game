@@ -7,14 +7,20 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "26 = 20 + 6"
+   "produces": [
+    20,
+    6
+   ]
   },
   {
    "id": "s2",
    "works_on": [
     "given:b"
    ],
-   "produces": "35 = 30 + 5"
+   "produces": [
+    30,
+    5
+   ]
   },
   {
    "id": "split",
@@ -22,49 +28,88 @@
     "s1",
     "s2"
    ],
-   "produces": "26 × 35 = 6 × 5 + 6 × 3 tens + 2 tens × 5 + 2 tens × 3 tens"
+   "produces": [
+    [
+     6,
+     5
+    ],
+    [
+     6,
+     30
+    ],
+    [
+     20,
+     5
+    ],
+    [
+     20,
+     30
+    ]
+   ],
+   "inputs": {
+    "a": [
+     20,
+     6
+    ],
+    "b": [
+     30,
+     5
+    ]
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 5 = 30"
+   "produces": 30
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 3 tens = 18 tens"
+   "produces": 180,
+   "inputs": {
+    "a": 6,
+    "b": 30
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "18 tens = 180"
+   "produces": 180
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 5 = 10 tens"
+   "produces": 100,
+   "inputs": {
+    "a": 20,
+    "b": 5
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "10 tens = 100"
+   "produces": 100
   },
   {
    "id": "s8",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 3 tens = 6 hundreds = 600"
+   "produces": 600,
+   "inputs": {
+    "a": 20,
+    "b": 30
+   }
   },
   {
    "id": "s9",
@@ -72,8 +117,12 @@
     "s3",
     "s5"
    ],
-   "produces": "30 + 180 = 210: 6 × 35 = 210",
-   "answers": "q138dfb551a"
+   "produces": 210,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 30,
+    "b": 180
+   }
   },
   {
    "id": "s10",
@@ -81,7 +130,7 @@
     "s7",
     "s8"
    ],
-   "produces": "1 hundred + 6 hundreds = 7 hundreds = 700: 20 × 35 = 700"
+   "produces": 700
   },
   {
    "id": "s11",
@@ -89,8 +138,12 @@
     "s9",
     "s10"
    ],
-   "produces": "210 + 700 = 910: 26 × 35 = 910",
-   "answers": "q226afab773"
+   "produces": 910,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 210,
+    "b": 700
+   }
   }
  ],
  "answer": [

@@ -8,14 +8,18 @@
         "given:a",
         "given:b"
       ],
-      "produces": "10 km − 3 km = 7 km"
+      "produces": 7
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "7 km = 6 km 1,000 m (1 km = 1,000 m)"
+      "produces": "6 km 1,000 m",
+      "inputs": {
+        "amount": "7 km"
+      },
+      "rule": "rename"
     },
     {
       "id": "s3",
@@ -23,7 +27,7 @@
         "s2",
         "given:b"
       ],
-      "produces": "1,000 m − 100 m = 900 m"
+      "produces": 900
     },
     {
       "id": "s4",
@@ -33,6 +37,10 @@
         "s2"
       ],
       "produces": "900 m − 40 m = 860 m: 7 km − 140 m = 6 km 860 m",
+      "inputs": {
+        "a": 900,
+        "b": 40
+      },
       "answers": "q05a340fd0a"
     }
   ],

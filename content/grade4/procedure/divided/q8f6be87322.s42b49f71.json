@@ -8,28 +8,52 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 238 = 4 × 8 ones + 4 × 3 tens + 4 × 2 hundreds"
+   "produces": [
+    [
+     4,
+     8
+    ],
+    [
+     4,
+     30
+    ],
+    [
+     4,
+     200
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 238
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 8 ones = 32 ones"
+   "produces": 32
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "32 ones = 3 tens 2 ones: 2 ones written, 3 tens regrouped"
+   "produces": {
+    "10": 3,
+    "1": 2
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 3 tens = 12 tens"
+   "produces": 120,
+   "inputs": {
+    "a": 4,
+    "b": 30
+   }
   },
   {
    "id": "s4",
@@ -37,22 +61,33 @@
     "s3",
     "s2"
    ],
-   "produces": "12 tens + 3 tens = 15 tens",
-   "answers": "q226afab773"
+   "produces": 150,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 120,
+    "b": 30
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "15 tens = 1 hundred 5 tens: 5 tens written, 1 hundred regrouped"
+   "produces": {
+    "100": 1,
+    "10": 5
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 2 hundreds = 8 hundreds"
+   "produces": 800,
+   "inputs": {
+    "a": 4,
+    "b": 200
+   }
   },
   {
    "id": "s7",
@@ -60,7 +95,7 @@
     "s6",
     "s5"
    ],
-   "produces": "8 hundreds + 1 hundred = 9 hundreds"
+   "produces": 900
   },
   {
    "id": "s8",
@@ -69,7 +104,7 @@
     "s5",
     "s2"
    ],
-   "produces": "9 hundreds 5 tens 2 ones = 952"
+   "produces": 952
   }
  ],
  "answer": [

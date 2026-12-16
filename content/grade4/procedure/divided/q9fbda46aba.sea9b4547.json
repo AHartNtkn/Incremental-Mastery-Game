@@ -7,7 +7,11 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "3,400 mL + 600 mL = 4,000 mL (4 hundreds + 6 hundreds = 10 hundreds)"
+      "produces": 4000,
+      "inputs": {
+        "a": 3400,
+        "b": 600
+      }
     },
     {
       "id": "s2",
@@ -15,7 +19,15 @@
         "s1",
         "given:a"
       ],
-      "produces": "4,000 mL + 3 L = 7 L (4,000 mL = 4 L; 7 − 4 = 3)"
+      "produces": [
+        "3 L",
+        "7 L"
+      ],
+      "inputs": {
+        "start": "4,000 mL",
+        "target": "7 L"
+      },
+      "rule": "jump"
     },
     {
       "id": "s3",
@@ -23,7 +35,14 @@
         "s1",
         "s2"
       ],
-      "produces": "600 mL + 3 L = 3 L 600 mL"
+      "produces": "3 L 600 mL",
+      "inputs": {
+        "xs": [
+          "600 mL",
+          "3 L"
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

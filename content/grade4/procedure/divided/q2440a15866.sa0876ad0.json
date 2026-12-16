@@ -7,7 +7,11 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "1/4 = (1 × 2)/(4 × 2) = 2/8",
+      "produces": "2/8",
+      "inputs": {
+        "x": "1/4",
+        "d": 8
+      },
       "answers": "q0f84847311"
     },
     {
@@ -15,7 +19,13 @@
       "works_on": [
         "s1"
       ],
-      "produces": "2/8 = 1/8 + 1/8 (1 7/8 needs 1/8 to make 2)"
+      "produces": [
+        "1/8",
+        "1/8"
+      ],
+      "inputs": {
+        "x": "2/8"
+      }
     },
     {
       "id": "s3",
@@ -23,7 +33,13 @@
         "given:xs",
         "s2"
       ],
-      "produces": "1 7/8 + 1/8 = 2"
+      "produces": 2,
+      "inputs": {
+        "xs": [
+          "1 7/8",
+          "1/8"
+        ]
+      }
     },
     {
       "id": "s4",
@@ -31,7 +47,13 @@
         "s3",
         "s2"
       ],
-      "produces": "2 + 1/8 = 2 1/8"
+      "produces": "2 1/8",
+      "inputs": {
+        "xs": [
+          2,
+          "1/8"
+        ]
+      }
     }
   ],
   "answer": [

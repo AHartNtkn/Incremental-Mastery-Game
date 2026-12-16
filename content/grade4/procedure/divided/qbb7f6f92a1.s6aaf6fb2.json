@@ -1,24 +1,55 @@
 {
-  "problem": "qbb7f6f92a1",
-  "solution": "s6aaf6fb2",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:k"
-      ],
-      "produces": "multiples of 10 from 1 to 100: 10, 20, 30, ..., 90, 100",
-      "answers": "q5a236e2e36"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "their ones digits: all 0"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qbb7f6f92a1",
+ "solution": "s6aaf6fb2",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:k"
+   ],
+   "produces": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100
+   ],
+   "inputs": {
+    "k": 10,
+    "n": 100
+   },
+   "answers": "q5a236e2e36"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    0
+   ],
+   "inputs": {
+    "multiples": [
+     10,
+     20,
+     30,
+     40,
+     50,
+     60,
+     70,
+     80,
+     90,
+     100
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

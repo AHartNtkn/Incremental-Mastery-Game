@@ -7,35 +7,65 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "13 hundredths is the least and 4 tenths the greatest: a number line from 0.1 to 0.4 marked in hundredths"
+      "produces": [
+        "0.1",
+        "0.4"
+      ],
+      "inputs": {
+        "xs": [
+          "3 tenths",
+          "0.17",
+          "13 hundredths",
+          "0.2",
+          "34/100",
+          "4/10"
+        ]
+      },
+      "rule": "line_ends"
     },
     {
       "id": "s2",
       "works_on": [
         "given:xs"
       ],
-      "produces": "3 tenths = 30 hundredths"
+      "produces": "30 hundredths",
+      "inputs": {
+        "x": "3 tenths"
+      },
+      "rule": "as_hundredths"
     },
     {
       "id": "s3",
       "works_on": [
         "given:xs"
       ],
-      "produces": "0.2 = 20 hundredths"
+      "produces": "20 hundredths",
+      "inputs": {
+        "x": "0.2"
+      },
+      "rule": "as_hundredths"
     },
     {
       "id": "s4",
       "works_on": [
         "given:xs"
       ],
-      "produces": "4/10 = 40/100"
+      "produces": "40/100",
+      "inputs": {
+        "x": "4/10",
+        "k": 10
+      }
     },
     {
       "id": "s5",
       "works_on": [
         "given:xs"
       ],
-      "produces": "0.17 = 17 hundredths"
+      "produces": "17 hundredths",
+      "inputs": {
+        "x": "0.17"
+      },
+      "rule": "as_hundredths"
     },
     {
       "id": "s6",
@@ -43,7 +73,15 @@
         "s1",
         "given:xs"
       ],
-      "produces": "13 hundredths at the 3rd mark after 0.1"
+      "produces": 3,
+      "inputs": {
+        "line": [
+          "0.1",
+          "0.4"
+        ],
+        "x": "13 hundredths"
+      },
+      "rule": "locate"
     },
     {
       "id": "s7",
@@ -51,7 +89,15 @@
         "s1",
         "s5"
       ],
-      "produces": "17 hundredths at the 7th mark after 0.1"
+      "produces": 7,
+      "inputs": {
+        "line": [
+          "0.1",
+          "0.4"
+        ],
+        "x": "17 hundredths"
+      },
+      "rule": "locate"
     },
     {
       "id": "s8",
@@ -59,7 +105,15 @@
         "s1",
         "s3"
       ],
-      "produces": "20 hundredths at 0.2"
+      "produces": 10,
+      "inputs": {
+        "line": [
+          "0.1",
+          "0.4"
+        ],
+        "x": "20 hundredths"
+      },
+      "rule": "locate"
     },
     {
       "id": "s9",
@@ -67,7 +121,15 @@
         "s1",
         "s2"
       ],
-      "produces": "30 hundredths at 0.3"
+      "produces": 20,
+      "inputs": {
+        "line": [
+          "0.1",
+          "0.4"
+        ],
+        "x": "30 hundredths"
+      },
+      "rule": "locate"
     },
     {
       "id": "s10",
@@ -75,7 +137,15 @@
         "s1",
         "given:xs"
       ],
-      "produces": "34 hundredths at the 4th mark after 0.3"
+      "produces": 24,
+      "inputs": {
+        "line": [
+          "0.1",
+          "0.4"
+        ],
+        "x": "34/100"
+      },
+      "rule": "locate"
     },
     {
       "id": "s11",
@@ -83,7 +153,15 @@
         "s1",
         "s4"
       ],
-      "produces": "40 hundredths at 0.4"
+      "produces": 30,
+      "inputs": {
+        "line": [
+          "0.1",
+          "0.4"
+        ],
+        "x": "40/100"
+      },
+      "rule": "locate"
     },
     {
       "id": "s12",
@@ -96,35 +174,68 @@
         "s11",
         "given:order"
       ],
-      "produces": "from left to right: 13 hundredths, 0.17, 0.2, 3 tenths, 34/100, 4/10"
+      "produces": [
+        "13 hundredths",
+        "0.17",
+        "0.2",
+        "3 tenths",
+        "34/100",
+        "4/10"
+      ],
+      "inputs": {
+        "marks": {
+          "13 hundredths": 3,
+          "0.17": 7,
+          "0.2": 10,
+          "3 tenths": 20,
+          "34/100": 24,
+          "4/10": 30
+        },
+        "order": "ascending"
+      },
+      "rule": "read_line"
     },
     {
       "id": "s13",
       "works_on": [
         "given:xs"
       ],
-      "produces": "13 hundredths = 0.13"
+      "produces": "0.13",
+      "inputs": {
+        "x": "13 hundredths"
+      },
+      "rule": "as_decimal"
     },
     {
       "id": "s14",
       "works_on": [
         "given:xs"
       ],
-      "produces": "3 tenths = 0.3"
+      "produces": "0.3",
+      "inputs": {
+        "x": "3 tenths"
+      },
+      "rule": "as_decimal"
     },
     {
       "id": "s15",
       "works_on": [
         "given:xs"
       ],
-      "produces": "34/100 = 0.34"
+      "produces": "0.34",
+      "inputs": {
+        "x": "34/100"
+      }
     },
     {
       "id": "s16",
       "works_on": [
         "given:xs"
       ],
-      "produces": "4/10 = 0.4"
+      "produces": "0.4",
+      "inputs": {
+        "x": "4/10"
+      }
     },
     {
       "id": "s17",
@@ -135,7 +246,25 @@
         "s15",
         "s16"
       ],
-      "produces": "0.13, 0.17, 0.2, 0.3, 0.34, 0.4"
+      "produces": [
+        "0.13",
+        "0.17",
+        "0.2",
+        "0.3",
+        "0.34",
+        "0.4"
+      ],
+      "inputs": {
+        "x": [
+          "13 hundredths",
+          "0.17",
+          "0.2",
+          "3 tenths",
+          "34/100",
+          "4/10"
+        ]
+      },
+      "rule": "as_decimal"
     }
   ],
   "answer": [

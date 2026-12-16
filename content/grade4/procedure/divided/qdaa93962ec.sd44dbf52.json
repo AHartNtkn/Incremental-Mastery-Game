@@ -8,28 +8,52 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 3,106 = 3 × 6 ones + 3 × 0 tens + 3 × 1 hundred + 3 × 3 thousands"
+   "produces": [
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     100
+    ],
+    [
+     3,
+     3000
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 3106
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 6 ones = 18 ones"
+   "produces": 18
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "18 ones = 1 ten 8 ones: 8 ones written, 1 ten regrouped"
+   "produces": {
+    "10": 1,
+    "1": 8
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 0 tens = 0 tens"
+   "produces": 0
   },
   {
    "id": "s4",
@@ -37,21 +61,29 @@
     "s3",
     "s2"
    ],
-   "produces": "0 tens + 1 ten = 1 ten"
+   "produces": 10
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 hundred = 3 hundreds"
+   "produces": 300,
+   "inputs": {
+    "a": 3,
+    "b": 100
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 3 thousands = 9 thousands"
+   "produces": 9000,
+   "inputs": {
+    "a": 3,
+    "b": 3000
+   }
   },
   {
    "id": "s7",
@@ -61,7 +93,15 @@
     "s4",
     "s2"
    ],
-   "produces": "9 thousands 3 hundreds 1 ten 8 ones = 9,318"
+   "produces": 9318,
+   "inputs": {
+    "counts": {
+     "1000": 9,
+     "100": 3,
+     "10": 1,
+     "1": 8
+    }
+   }
   }
  ],
  "answer": [

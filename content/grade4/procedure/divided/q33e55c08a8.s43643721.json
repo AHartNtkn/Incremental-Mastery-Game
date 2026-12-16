@@ -1,51 +1,80 @@
 {
-  "problem": "q33e55c08a8",
-  "solution": "s43643721",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "1,000 mL − 420 mL = 580 mL: 420 mL + 580 mL = 1,000 mL = 1 L",
-      "answers": "q09b83c9aab"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "585 mL = 580 mL + 5 mL"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "32 L 420 mL + 580 mL = 32 L + 1 L = 33 L",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:xs"
-      ],
-      "produces": "33 L + 13 L = 46 L",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s2"
-      ],
-      "produces": "46 L + 5 mL = 46 L 5 mL"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q33e55c08a8",
+ "solution": "s43643721",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 580,
+   "answers": "q09b83c9aab",
+   "inputs": {
+    "a": 1000,
+    "b": 420
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": [
+    580,
+    5
+   ],
+   "inputs": {
+    "count": 585,
+    "need": 580
+   },
+   "rule": "split"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": "33 L",
+   "answers": "q226afab773",
+   "inputs": {
+    "a": "32 L 420 mL",
+    "b": 580
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:xs"
+   ],
+   "produces": 46,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 33,
+    "b": 13
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s2"
+   ],
+   "produces": "46 L 5 mL",
+   "inputs": {
+    "units": [
+     "L",
+     "mL"
+    ],
+    "larger": 46,
+    "smaller": 5
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

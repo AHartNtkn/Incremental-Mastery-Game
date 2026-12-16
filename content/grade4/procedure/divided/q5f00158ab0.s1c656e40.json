@@ -7,7 +7,14 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "8 L 600 mL + 400 mL = 9 L (600 mL + 400 mL = 1,000 mL = 1 L)"
+      "produces": [
+        "400 mL",
+        "9 L"
+      ],
+      "inputs": {
+        "start": "8 L 600 mL"
+      },
+      "rule": "to_next"
     },
     {
       "id": "s2",
@@ -15,7 +22,15 @@
         "s1",
         "given:a"
       ],
-      "produces": "9 L + 215 mL = 9 L 215 mL"
+      "produces": [
+        "215 mL",
+        "9 L 215 mL"
+      ],
+      "inputs": {
+        "start": "9 L",
+        "target": "12 L 215 mL"
+      },
+      "rule": "jump"
     },
     {
       "id": "s3",
@@ -23,7 +38,15 @@
         "s2",
         "given:a"
       ],
-      "produces": "9 L 215 mL + 3 L = 12 L 215 mL (12 − 9 = 3)"
+      "produces": [
+        "3 L",
+        "12 L 215 mL"
+      ],
+      "inputs": {
+        "start": "9 L 215 mL",
+        "target": "12 L 215 mL"
+      },
+      "rule": "jump"
     },
     {
       "id": "s4",
@@ -33,6 +56,10 @@
         "s3"
       ],
       "produces": "400 mL + 215 mL = 615 mL; with the 3 L: 3 L 615 mL",
+      "inputs": {
+        "a": 400,
+        "b": 215
+      },
       "answers": "q226afab773"
     }
   ],

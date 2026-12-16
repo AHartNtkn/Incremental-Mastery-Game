@@ -8,21 +8,38 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 42 = 3 × 2 ones + 3 × 4 tens"
+   "produces": [
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     40
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 42
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 ones = 6 ones"
+   "produces": 6
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 4 tens = 12 tens"
+   "produces": 120,
+   "inputs": {
+    "a": 3,
+    "b": 40
+   }
   },
   {
    "id": "s3",
@@ -30,7 +47,7 @@
     "s2",
     "s1"
    ],
-   "produces": "12 tens 6 ones = 126: 3 × 42 = 126"
+   "produces": 126
   }
  ],
  "answer": [

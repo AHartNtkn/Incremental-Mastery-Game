@@ -1,50 +1,77 @@
 {
-  "problem": "q48e0db8b5d",
-  "solution": "sae852673",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:y"
-      ],
-      "produces": "6 1/4 − 3 3/4 = ? ⇔ 3 3/4 + ? = 6 1/4"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 3/4 + 1/4 = 4"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:x"
-      ],
-      "produces": "4 + 2 = 6"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:x"
-      ],
-      "produces": "6 + 1/4 = 6 1/4"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "produces": "1/4 + 2 + 1/4 = 2 2/4: 6 1/4 − 3 3/4 = 2 2/4"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q48e0db8b5d",
+ "solution": "sae852673",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:y"
+   ],
+   "produces": [
+    "3 3/4",
+    "6 1/4"
+   ],
+   "inputs": {
+    "x": "6 1/4",
+    "y": "3 3/4"
+   },
+   "rule": "set_up"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 4,
+   "inputs": {
+    "xs": [
+     "3 3/4",
+     "1/4"
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:x"
+   ],
+   "produces": 6
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:x"
+   ],
+   "produces": "6 1/4",
+   "inputs": {
+    "xs": [
+     6,
+     "1/4"
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "produces": "2 2/4",
+   "inputs": {
+    "xs": [
+     "1/4",
+     2,
+     "1/4"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

@@ -1,45 +1,61 @@
 {
-  "problem": "q9dc77b10c3",
-  "solution": "sff69462b",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:terms"
-      ],
-      "produces": "898,756 − 798,756 = 100,000: the numbers decrease by 100,000 each step"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:terms",
-        "s1"
-      ],
-      "produces": "the 1st term: 898,756 + 100,000 = 998,756",
-      "answers": "q0f37c33b70"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:terms",
-        "s1"
-      ],
-      "produces": "the 4th term: 798,756 − 100,000 = 698,756",
-      "answers": "q2a9b407cae"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s1"
-      ],
-      "produces": "the 5th term: 698,756 − 100,000 = 598,756",
-      "answers": "q2a9b407cae"
-    }
-  ],
-  "answer": [
-    "s2",
+ "problem": "q9dc77b10c3",
+ "solution": "sff69462b",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:terms"
+   ],
+   "produces": 100000,
+   "inputs": {
+    "a": 898756,
+    "b": 798756
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:terms",
+    "s1"
+   ],
+   "produces": 998756,
+   "inputs": {
+    "n": 898756,
+    "d": 100000
+   },
+   "answers": "q0f37c33b70"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:terms",
+    "s1"
+   ],
+   "produces": 698756,
+   "inputs": {
+    "n": 798756,
+    "d": 100000
+   },
+   "answers": "q2a9b407cae"
+  },
+  {
+   "id": "s4",
+   "works_on": [
     "s3",
-    "s4"
-  ]
+    "s1"
+   ],
+   "produces": 598756,
+   "inputs": {
+    "n": 698756,
+    "d": 100000
+   },
+   "answers": "q2a9b407cae"
+  }
+ ],
+ "answer": [
+  "s2",
+  "s3",
+  "s4"
+ ]
 }

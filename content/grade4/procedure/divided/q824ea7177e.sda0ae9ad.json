@@ -7,8 +7,15 @@
       "works_on": [
         "given:part"
       ],
-      "produces": "4 dimes 14 pennies = 40¢ + 14¢ = 54¢: the part is 3 dollars 54 cents",
-      "answers": "q80d56e5f24"
+      "produces": 354,
+      "answers": "q80d56e5f24",
+      "inputs": {
+        "coins": {
+          "dollar": 3,
+          "dime": 4,
+          "penny": 14
+        }
+      }
     },
     {
       "id": "s2",
@@ -16,8 +23,12 @@
         "s1",
         "given:whole"
       ],
-      "produces": "54 cents − 13 cents = 41 cents: 54 cents = 13 cents + 41 cents",
-      "answers": "qd78f219998"
+      "produces": 41,
+      "answers": "qd78f219998",
+      "inputs": {
+        "a": 54,
+        "b": 13
+      }
     },
     {
       "id": "s3",
@@ -26,14 +37,23 @@
         "s1",
         "s2"
       ],
-      "produces": "7 dollars 13 cents − 3 dollars 13 cents = 4 dollars"
+      "produces": 4,
+      "inputs": {
+        "a": "7 dollars 13 cents",
+        "b": "3 dollars 13 cents"
+      },
+      "rule": "subtract"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "4 dollars = 3 dollars 100 cents"
+      "produces": "3 dollars 100 cents",
+      "inputs": {
+        "a": 4
+      },
+      "rule": "rename"
     },
     {
       "id": "s5",
@@ -41,15 +61,24 @@
         "s4",
         "s2"
       ],
-      "produces": "100 cents − 41 cents = 59 cents: 3 dollars 100 cents − 41 cents = 3 dollars 59 cents",
-      "answers": "q09b83c9aab"
+      "produces": 59,
+      "answers": "q09b83c9aab",
+      "inputs": {
+        "a": 100,
+        "b": 41
+      }
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "3 dollars 59 cents = $3.59"
+      "produces": "$3.59",
+      "inputs": {
+        "dollars": 3,
+        "cents": 59
+      },
+      "rule": "write"
     }
   ],
   "answer": [

@@ -8,7 +8,11 @@
         "given:a",
         "given:b"
       ],
-      "produces": "38 min − 15 min = 23 min: 38 min = 15 min + 23 min",
+      "produces": 23,
+      "inputs": {
+        "a": 38,
+        "b": 15
+      },
       "answers": "qd78f219998"
     },
     {
@@ -17,7 +21,12 @@
         "given:a",
         "s1"
       ],
-      "produces": "7 h 15 min − 15 min = 7 h"
+      "produces": "7 h",
+      "inputs": {
+        "x": "7 h 15 min",
+        "y": "15 min"
+      },
+      "rule": "subtract"
     },
     {
       "id": "s3",
@@ -26,6 +35,10 @@
         "s1"
       ],
       "produces": "60 min − 23 min = 37 min: 7 h − 23 min = 6 h 37 min",
+      "inputs": {
+        "a": 60,
+        "b": 23
+      },
       "answers": "q05a340fd0a"
     }
   ],

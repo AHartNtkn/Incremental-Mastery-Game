@@ -1,55 +1,86 @@
 {
-  "problem": "q8e38a4cbed",
-  "solution": "s9357b7dc",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:k"
-      ],
-      "produces": "1 unit + 7 units = 8 units, each unit $5.07"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "$5.07 = 5 dollars 7 cents"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "5 dollars 7 cents = 500 cents + 7 cents = 507 cents",
-      "answers": "qdbbbc19629"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "507 cents × 8 = 4,056 cents",
-      "answers": "q0f47081263"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "4,056 cents = 40 dollars 56 cents (40 groups of 100 cents, 56 cents left)",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "40 dollars 56 cents = $40.56: the two amounts together"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q8e38a4cbed",
+ "solution": "s9357b7dc",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:k"
+   ],
+   "produces": 8,
+   "inputs": {
+    "k": 7
+   },
+   "rule": "count"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": "5 dollars 7 cents",
+   "inputs": {
+    "amount": "$5.07"
+   },
+   "rule": "money"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 507,
+   "inputs": {
+    "q": "5 dollars 7 cents",
+    "to": "cents"
+   },
+   "answers": "qdbbbc19629"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": 4056,
+   "inputs": {
+    "a": 507,
+    "b": 8
+   },
+   "answers": "q0f47081263"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": [
+    40,
+    56
+   ],
+   "inputs": {
+    "q": 4056,
+    "unit": "cent",
+    "to": "dollar"
+   },
+   "answers": "qe2b3cd02ae"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5"
+   ],
+   "produces": "$40.56",
+   "inputs": {
+    "amount": [
+     40,
+     56
+    ]
+   },
+   "rule": "money"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

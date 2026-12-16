@@ -8,21 +8,42 @@
         "given:start",
         "given:end"
       ],
-      "produces": "12 to 9 is 3 quarter turns"
+      "produces": "3/4",
+      "inputs": {
+        "start": "12:00",
+        "end": "9:00"
+      },
+      "rule": "turn"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "3 quarter turns = 90° + 90° + 90°"
+      "produces": [
+        90,
+        90,
+        90
+      ],
+      "inputs": {
+        "turn": "3/4"
+      },
+      "rule": "quarters"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "90° + 90° + 90° = 270°"
+      "produces": 270,
+      "inputs": {
+        "xs": [
+          90,
+          90,
+          90
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

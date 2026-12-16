@@ -8,42 +8,72 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 605 = 4 × 5 ones + 4 × 0 tens + 4 × 6 hundreds"
+   "produces": [
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     600
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 605
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 5 ones = 20 ones"
+   "produces": 20
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 0 tens = 0 tens"
+   "produces": 0
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 6 hundreds = 24 hundreds"
+   "produces": 2400,
+   "inputs": {
+    "a": 4,
+    "b": 600
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "s1"
    ],
-   "produces": "20 ones = 2 tens"
+   "produces": {
+    "10": 2
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s3"
    ],
-   "produces": "24 hundreds = 2 thousands 4 hundreds"
+   "produces": {
+    "1000": 2,
+    "100": 4
+   },
+   "inputs": {
+    "c": 24,
+    "u": "hundreds"
+   }
   },
   {
    "id": "s6",
@@ -52,7 +82,15 @@
     "s2",
     "s4"
    ],
-   "produces": "2 thousands 4 hundreds 2 tens 0 ones = 2,420: 4 × 605 = 2,420"
+   "produces": 2420,
+   "inputs": {
+    "counts": {
+     "1000": 2,
+     "100": 4,
+     "10": 2,
+     "1": 0
+    }
+   }
   }
  ],
  "answer": [

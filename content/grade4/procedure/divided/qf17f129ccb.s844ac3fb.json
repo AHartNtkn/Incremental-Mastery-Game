@@ -1,49 +1,80 @@
 {
-  "problem": "qf17f129ccb",
-  "solution": "s844ac3fb",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:y"
-      ],
-      "produces": "8 5/12 − 3 11/12 = (8 5/12 − 3) − 11/12"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "8 − 3 = 5: 8 5/12 − 3 = 5 5/12"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "5/12 < 11/12: 5 5/12 = 4 + 5/12 + 1"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s1"
-      ],
-      "produces": "1 − 11/12 = 12/12 − 11/12 = 1/12",
-      "answers": "q76e559b943"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3",
-        "s4"
-      ],
-      "produces": "4 + 5/12 + 1/12 = 4 6/12: 8 5/12 − 3 11/12 = 4 6/12"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "qf17f129ccb",
+ "solution": "s844ac3fb",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:y"
+   ],
+   "produces": [
+    "8 5/12",
+    3,
+    "11/12"
+   ],
+   "inputs": {
+    "x": "8 5/12",
+    "y": "3 11/12"
+   },
+   "rule": "split_subtrahend"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "5 5/12",
+   "inputs": {
+    "x": "8 5/12",
+    "y": 3
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": [
+    4,
+    "5/12",
+    1
+   ],
+   "inputs": {
+    "x": "5 5/12"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s1"
+   ],
+   "produces": "1/12",
+   "answers": "q76e559b943",
+   "inputs": {
+    "x": 1,
+    "y": "11/12"
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3",
+    "s4"
+   ],
+   "produces": "4 6/12",
+   "inputs": {
+    "xs": [
+     4,
+     "5/12",
+     "1/12"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

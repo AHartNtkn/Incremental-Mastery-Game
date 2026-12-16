@@ -1,31 +1,48 @@
 {
-  "problem": "q80f7570add",
-  "solution": "s238d827e",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "619 thousands: six hundred nineteen thousand"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "the last 3 places, 493: four hundred ninety-three"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "six hundred nineteen thousand, four hundred ninety-three"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q80f7570add",
+ "solution": "s238d827e",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": "six hundred nineteen thousand",
+   "inputs": {
+    "count": 619,
+    "unit": 1000
+   },
+   "rule": "period"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": "four hundred ninety-three",
+   "inputs": {
+    "count": 493,
+    "unit": 1
+   },
+   "rule": "period"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "six hundred nineteen thousand, four hundred ninety-three",
+   "inputs": {
+    "periods": [
+     "six hundred nineteen thousand",
+     "four hundred ninety-three"
+    ]
+   },
+   "rule": "join"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

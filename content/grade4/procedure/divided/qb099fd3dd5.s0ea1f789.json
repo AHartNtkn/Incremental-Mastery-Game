@@ -7,7 +7,14 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "1,500 + 500 = 2,000 (15 hundreds + 5 hundreds = 20 hundreds)"
+      "produces": [
+        "500 g",
+        "2 kg"
+      ],
+      "inputs": {
+        "start": "1,500 g"
+      },
+      "rule": "to_next"
     },
     {
       "id": "s2",
@@ -15,7 +22,11 @@
         "s1",
         "given:a"
       ],
-      "produces": "3,715 − 2,000 = 1,715: 2,000 + 1,715 = 3,715",
+      "produces": 1715,
+      "inputs": {
+        "a": 3715,
+        "b": 2000
+      },
       "answers": "qd78f219998"
     },
     {
@@ -24,7 +35,11 @@
         "s1",
         "s2"
       ],
-      "produces": "500 + 1,715 = 2,215: 2,215 g",
+      "produces": 2215,
+      "inputs": {
+        "a": 500,
+        "b": 1715
+      },
       "answers": "q138dfb551a"
     }
   ],

@@ -7,14 +7,26 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "3 4/5 = 3 + 4/5"
+      "produces": [
+        3,
+        "4/5"
+      ],
+      "inputs": {
+        "xs": [
+          "3 4/5"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "3 = 15/5 (counting by 5/5: 5/5, 10/5, 15/5)"
+      "produces": "15/5",
+      "inputs": {
+        "w": 3,
+        "d": 5
+      }
     },
     {
       "id": "s3",
@@ -22,8 +34,12 @@
         "s1",
         "s2"
       ],
-      "produces": "15/5 + 4/5 = 19/5 (15 + 4 = 19)",
-      "answers": "q226afab773"
+      "produces": "19/5",
+      "answers": "q226afab773",
+      "inputs": {
+        "a": "15/5",
+        "b": "4/5"
+      }
     }
   ],
   "answer": [

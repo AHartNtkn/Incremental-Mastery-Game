@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "5 ft = 4 ft 12 in (1 ft = 12 in)"
+      "produces": "4 ft 12 in",
+      "inputs": {
+        "amount": "5 ft"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "4 ft 12 in − 8 in = 4 ft 4 in (12 − 8 = 4)"
+      "produces": "4 ft 4 in",
+      "inputs": {
+        "x": "4 ft 12 in",
+        "y": "8 in"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

@@ -1,31 +1,47 @@
 {
-  "problem": "q845fe7975e",
-  "solution": "s5c9d99bc",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:amount"
-      ],
-      "produces": "10 min = 2 × 5 min"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "in 5 min the minute hand turns 30°"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "2 × 30° = 60°"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q845fe7975e",
+ "solution": "s5c9d99bc",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:amount"
+   ],
+   "produces": [
+    2,
+    5
+   ],
+   "inputs": {
+    "amount": 10
+   },
+   "rule": "as_multiple"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 30,
+   "inputs": {
+    "span": 5
+   },
+   "rule": "known_turn"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": 60,
+   "inputs": {
+    "k": 2,
+    "turn": 30
+   },
+   "rule": "scale_up"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

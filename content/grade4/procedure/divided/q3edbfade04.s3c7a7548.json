@@ -7,7 +7,12 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "4 km = 4 × 1,000 m = 4,000 m"
+      "produces": 4000,
+      "inputs": {
+        "q": 4,
+        "unit": "km",
+        "to": "m"
+      }
     },
     {
       "id": "s2",
@@ -15,14 +20,24 @@
         "s1",
         "given:xs"
       ],
-      "produces": "4 km 75 m = 4,000 m + 75 m = 4,075 m (0 hundreds)"
+      "produces": 4075,
+      "inputs": {
+        "a": 4000,
+        "b": 75
+      },
+      "rule": "join"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "4,075 m = 4,075 × 100 cm = 407,500 cm",
+      "produces": 407500,
+      "inputs": {
+        "q": 4075,
+        "unit": "m",
+        "to": "cm"
+      },
       "answers": "q320d05691d"
     },
     {
@@ -30,7 +45,12 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "4,705 m = 4,705 × 100 cm = 470,500 cm",
+      "produces": 470500,
+      "inputs": {
+        "q": 4705,
+        "unit": "m",
+        "to": "cm"
+      },
       "answers": "q320d05691d"
     },
     {
@@ -39,14 +59,24 @@
         "s1",
         "given:xs"
       ],
-      "produces": "4 km 750 m = 4,000 m + 750 m = 4,750 m"
+      "produces": 4750,
+      "inputs": {
+        "a": 4000,
+        "b": 750
+      },
+      "rule": "join"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "4,750 m = 4,750 × 100 cm = 475,000 cm",
+      "produces": 475000,
+      "inputs": {
+        "q": 4750,
+        "unit": "m",
+        "to": "cm"
+      },
       "answers": "q320d05691d"
     },
     {
@@ -54,7 +84,12 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "4,057 m = 4,057 × 100 cm = 405,700 cm",
+      "produces": 405700,
+      "inputs": {
+        "q": 4057,
+        "unit": "m",
+        "to": "cm"
+      },
       "answers": "q320d05691d"
     },
     {
@@ -63,7 +98,12 @@
         "s7",
         "given:xs"
       ],
-      "produces": "4,057 m 90 cm = 405,700 cm + 90 cm = 405,790 cm"
+      "produces": 405790,
+      "inputs": {
+        "a": 405700,
+        "b": 90
+      },
+      "rule": "join"
     },
     {
       "id": "s9",
@@ -74,7 +114,25 @@
         "s6",
         "s8"
       ],
-      "produces": "475,000 cm > 470,500 cm > 470,450 cm > 407,500 cm = 407,500 cm > 405,790 cm: descending 4 km 750 m, 4,705 m, 470,450 cm, 4 km 75 m = 407,500 cm, 4,057 m 90 cm",
+      "produces": [
+        "4 km 750 m",
+        "4,705 m",
+        "470,450 cm",
+        "4 km 75 m",
+        "407,500 cm",
+        "4,057 m 90 cm"
+      ],
+      "inputs": {
+        "ns": [
+          407500,
+          470450,
+          470500,
+          475000,
+          407500,
+          405790
+        ],
+        "order": "descending"
+      },
       "answers": "qe50727d255"
     }
   ],

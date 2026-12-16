@@ -1,34 +1,51 @@
 {
-  "problem": "q1d553546cc",
-  "solution": "s90b2c083",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "5 km = 5,000 m",
-      "answers": "q0670be18ca"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:xs"
-      ],
-      "produces": "5,000 m + 2,500 m = 7,500 m",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "7,500 m = 7 km 500 m",
-      "answers": "qf51efd329c"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q1d553546cc",
+ "solution": "s90b2c083",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 5000,
+   "answers": "q0670be18ca",
+   "inputs": {
+    "q": 5,
+    "unit": "km",
+    "to": "m"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:xs"
+   ],
+   "produces": 7500,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 5000,
+    "b": 2500
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    7,
+    500
+   ],
+   "answers": "qf51efd329c",
+   "inputs": {
+    "q": 7500,
+    "unit": "m",
+    "to": "km"
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

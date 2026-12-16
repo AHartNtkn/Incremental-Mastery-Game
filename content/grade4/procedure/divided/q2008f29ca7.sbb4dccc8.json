@@ -7,8 +7,14 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "2 quarters = 25¢ + 25¢ = 50¢: 4 dollars 50 cents",
-      "answers": "q80d56e5f24"
+      "produces": 450,
+      "answers": "q80d56e5f24",
+      "inputs": {
+        "coins": {
+          "dollar": 4,
+          "quarter": 2
+        }
+      }
     },
     {
       "id": "s2",
@@ -16,7 +22,14 @@
         "given:a",
         "s1"
       ],
-      "produces": "2 dollars + 4 dollars = 6 dollars"
+      "produces": 6,
+      "inputs": {
+        "amounts": [
+          2,
+          4
+        ]
+      },
+      "rule": "add"
     },
     {
       "id": "s3",
@@ -24,8 +37,12 @@
         "given:a",
         "s1"
       ],
-      "produces": "17 cents + 50 cents = 67 cents",
-      "answers": "q226afab773"
+      "produces": 67,
+      "answers": "q226afab773",
+      "inputs": {
+        "a": 17,
+        "b": 50
+      }
     },
     {
       "id": "s4",
@@ -33,7 +50,12 @@
         "s2",
         "s3"
       ],
-      "produces": "6 dollars 67 cents = $6.67"
+      "produces": "$6.67",
+      "inputs": {
+        "dollars": 6,
+        "cents": 67
+      },
+      "rule": "write"
     }
   ],
   "answer": [

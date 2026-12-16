@@ -1,31 +1,36 @@
 {
-  "problem": "qca6bcfdb99",
-  "solution": "sc051f227",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "1 pt + 3 pt = 4 pt"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4 pt = 2 qt"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s2"
-      ],
-      "produces": "1 qt + 2 qt = 3 qt"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qca6bcfdb99",
+ "solution": "sc051f227",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 4
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 2,
+   "inputs": {
+    "q": 4,
+    "unit": "pt",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s2"
+   ],
+   "produces": 3
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

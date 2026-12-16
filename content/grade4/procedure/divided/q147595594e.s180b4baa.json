@@ -1,72 +1,120 @@
 {
-  "problem": "q147595594e",
-  "solution": "s180b4baa",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "2 c = 1 pt"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "1 gal 1 qt = 10 pt",
-      "answers": "q73c4d77dfd"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "3 qt = 6 pt",
-      "answers": "qa57a72efef"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:xs",
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "produces": "5 pt + 1 pt + 10 pt + 6 pt = 22 pt",
-      "answers": "q3ded58876c"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "22 pt = 16 pt + 6 pt"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "16 pt = 2 gal (1 gal = 8 pt)"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "6 pt = 3 qt (1 qt = 2 pt)"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s6",
-        "s7"
-      ],
-      "produces": "22 pt = 2 gal 3 qt"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "q147595594e",
+ "solution": "s180b4baa",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 1,
+   "inputs": {
+    "q": 2,
+    "unit": "c",
+    "to": "pt"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 10,
+   "answers": "q73c4d77dfd",
+   "inputs": {
+    "q": "1 gal 1 qt",
+    "to": "pt"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 6,
+   "answers": "qa57a72efef",
+   "inputs": {
+    "q": 3,
+    "unit": "qt",
+    "to": "pt"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:xs",
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "produces": 22,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     5,
+     1,
+     10,
+     6
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": [
+    16,
+    6
+   ],
+   "inputs": {
+    "count": 22
+   },
+   "rule": "split"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5"
+   ],
+   "produces": 2,
+   "inputs": {
+    "q": 16,
+    "unit": "pt",
+    "to": "gal"
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s5"
+   ],
+   "produces": 3,
+   "inputs": {
+    "q": 6,
+    "unit": "pt",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s6",
+    "s7"
+   ],
+   "produces": "2 gal 3 qt",
+   "inputs": {
+    "units": [
+     "gal",
+     "qt"
+    ],
+    "larger": 2,
+    "smaller": 3
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

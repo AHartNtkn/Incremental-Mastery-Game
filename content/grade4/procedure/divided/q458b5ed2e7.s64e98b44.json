@@ -7,7 +7,15 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "3,500 mL = 3 L 500 mL",
+      "produces": [
+        3,
+        500
+      ],
+      "inputs": {
+        "q": 3500,
+        "unit": "mL",
+        "to": "L"
+      },
       "answers": "qec2166636c"
     },
     {
@@ -16,7 +24,33 @@
         "s1",
         "given:xs"
       ],
-      "produces": "1 L 600 mL < 3 L 95 mL < 3 L 500 mL: least to greatest 1 L 600 mL, 3 L 95 mL, 3,500 mL"
+      "produces": [
+        "1 L 600 mL",
+        "3 L 95 mL",
+        "3,500 mL"
+      ],
+      "inputs": {
+        "xs": [
+          "3,500 mL",
+          "3 L 95 mL",
+          "1 L 600 mL"
+        ],
+        "values": [
+          [
+            3,
+            500
+          ],
+          [
+            3,
+            95
+          ],
+          [
+            1,
+            600
+          ]
+        ]
+      },
+      "rule": "ascending"
     }
   ],
   "answer": [

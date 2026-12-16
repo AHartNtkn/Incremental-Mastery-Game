@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "9 gal 1 pt = 8 gal 9 pt (1 gal = 8 pt; 8 pt + 1 pt = 9 pt)"
+      "produces": "8 gal 9 pt",
+      "inputs": {
+        "amount": "9 gal 1 pt"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "8 gal 9 pt − 2 pt = 8 gal 7 pt (9 − 2 = 7)"
+      "produces": "8 gal 7 pt",
+      "inputs": {
+        "x": "8 gal 9 pt",
+        "y": "2 pt"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

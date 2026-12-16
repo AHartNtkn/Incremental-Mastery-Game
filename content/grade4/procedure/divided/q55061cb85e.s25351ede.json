@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "25 lb 2 oz = 24 lb 18 oz (1 lb = 16 oz; 16 oz + 2 oz = 18 oz)"
+      "produces": "24 lb 18 oz",
+      "inputs": {
+        "amount": "25 lb 2 oz"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -16,6 +20,10 @@
         "given:b"
       ],
       "produces": "18 oz − 14 oz = 4 oz: 24 lb 18 oz − 14 oz = 24 lb 4 oz",
+      "inputs": {
+        "a": 18,
+        "b": 14
+      },
       "answers": "qd78f219998"
     }
   ],

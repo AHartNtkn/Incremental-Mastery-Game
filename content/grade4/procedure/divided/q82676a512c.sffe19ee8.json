@@ -7,14 +7,22 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "4 3/8 = 4 + 3/8"
+      "produces": [
+        4,
+        "3/8"
+      ],
+      "inputs": {
+        "xs": [
+          "4 3/8"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "4 = 32/8"
+      "produces": "32/8"
     },
     {
       "id": "s3",
@@ -22,8 +30,12 @@
         "s1",
         "s2"
       ],
-      "produces": "32/8 + 3/8 = 35/8 (32 + 3 = 35)",
-      "answers": "q226afab773"
+      "produces": "35/8",
+      "answers": "q226afab773",
+      "inputs": {
+        "a": "32/8",
+        "b": "3/8"
+      }
     }
   ],
   "answer": [

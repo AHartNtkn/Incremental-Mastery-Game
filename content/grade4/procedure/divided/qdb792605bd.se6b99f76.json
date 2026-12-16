@@ -1,24 +1,112 @@
 {
-  "problem": "qdb792605bd",
-  "solution": "se6b99f76",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
+ "problem": "qdb792605bd",
+ "solution": "se6b99f76",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    "ZA",
+    "FW"
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       67.0,
+       100.8
       ],
-      "produces": "ZA ∥ FW"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure"
+      [
+       104.4,
+       46.8
       ],
-      "produces": "ZF ∥ AW"
+      [
+       39.6,
+       0.0
+      ],
+      [
+       0.0,
+       54.7
+      ]
+     ],
+     "points": {
+      "A": [
+       67.0,
+       100.8
+      ],
+      "W": [
+       104.4,
+       46.8
+      ],
+      "F": [
+       39.6,
+       0.0
+      ],
+      "Z": [
+       0.0,
+       54.7
+      ]
+     }
     }
-  ],
-  "answer": [
-    "s1",
-    "s2"
-  ]
+   },
+   "rule": "pair"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    "ZF",
+    "AW"
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       67.0,
+       100.8
+      ],
+      [
+       104.4,
+       46.8
+      ],
+      [
+       39.6,
+       0.0
+      ],
+      [
+       0.0,
+       54.7
+      ]
+     ],
+     "points": {
+      "A": [
+       67.0,
+       100.8
+      ],
+      "W": [
+       104.4,
+       46.8
+      ],
+      "F": [
+       39.6,
+       0.0
+      ],
+      "Z": [
+       0.0,
+       54.7
+      ]
+     }
+    }
+   },
+   "rule": "pair"
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2"
+ ]
 }

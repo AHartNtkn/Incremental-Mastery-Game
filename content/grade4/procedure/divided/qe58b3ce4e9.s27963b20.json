@@ -1,51 +1,92 @@
 {
-  "problem": "qe58b3ce4e9",
-  "solution": "s27963b20",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:terms"
-      ],
-      "produces": "744,369 − 743,369 = 1,000: the numbers decrease by 1,000 each step"
+ "problem": "qe58b3ce4e9",
+ "solution": "s27963b20",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:terms"
+   ],
+   "produces": 1000,
+   "inputs": {
+    "a": 744369,
+    "b": 743369
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:terms",
+    "s1"
+   ],
+   "produces": 742369,
+   "inputs": {
+    "n": 743369,
+    "d": 1000
+   },
+   "answers": "q2a9b407cae"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:terms",
+    "s1"
+   ],
+   "produces": 740369,
+   "inputs": {
+    "n": 741369,
+    "d": 1000
+   },
+   "answers": "q2a9b407cae"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": {
+    "100000": 7,
+    "10000": 3,
+    "1000": 10,
+    "100": 3,
+    "10": 6,
+    "1": 9
+   },
+   "inputs": {
+    "counts": {
+     "100000": 7,
+     "10000": 4,
+     "1000": 0,
+     "100": 3,
+     "10": 6,
+     "1": 9
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:terms",
-        "s1"
-      ],
-      "produces": "the 3rd term: 743,369 − 1,000 = 742,369",
-      "answers": "q2a9b407cae"
+    "u": "thousands"
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s1"
+   ],
+   "produces": 739369,
+   "inputs": {
+    "counts": {
+     "100000": 7,
+     "10000": 3,
+     "1000": 10,
+     "100": 3,
+     "10": 6,
+     "1": 9
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:terms",
-        "s1"
-      ],
-      "produces": "the 5th term: 741,369 − 1,000 = 740,369",
-      "answers": "q2a9b407cae"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "740,369: 4 ten thousands 0 thousands = 3 ten thousands 10 thousands"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s1"
-      ],
-      "produces": "the 6th term: 10 thousands − 1 thousand = 9 thousands: 739,369"
-    }
-  ],
-  "answer": [
-    "s2",
-    "s3",
-    "s5"
-  ]
+    "d": 1000
+   }
+  }
+ ],
+ "answer": [
+  "s2",
+  "s3",
+  "s5"
+ ]
 }

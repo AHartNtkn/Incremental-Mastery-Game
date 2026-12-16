@@ -7,7 +7,11 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "1,000 m − 140 m = 860 m: 3 km 140 m + 860 m = 4 km",
+      "produces": 860,
+      "inputs": {
+        "a": 1000,
+        "b": 140
+      },
       "answers": "qcc9af931c2"
     },
     {
@@ -16,7 +20,10 @@
         "s1",
         "given:a"
       ],
-      "produces": "4 km + 6 km = 10 km"
+      "produces": [
+        "6 km",
+        "10 km"
+      ]
     },
     {
       "id": "s3",
@@ -24,7 +31,14 @@
         "s1",
         "s2"
       ],
-      "produces": "860 m + 6 km = 6 km 860 m"
+      "produces": "6 km 860 m",
+      "inputs": {
+        "xs": [
+          "860 m",
+          "6 km"
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

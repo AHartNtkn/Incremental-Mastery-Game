@@ -7,7 +7,16 @@
       "works_on": [
         "given:n"
       ],
-      "produces": "481,036 = 4 hundred thousands 8 ten thousands 1 thousand 3 tens 6 ones"
+      "produces": [
+        400000,
+        80000,
+        1000,
+        30,
+        6
+      ],
+      "inputs": {
+        "n": 481036
+      }
     },
     {
       "id": "s2",
@@ -15,7 +24,11 @@
         "s1",
         "given:d"
       ],
-      "produces": "4 hundred thousands − 1 hundred thousand = 3 hundred thousands"
+      "produces": 300000,
+      "inputs": {
+        "a": 400000,
+        "b": 100000
+      }
     },
     {
       "id": "s3",
@@ -23,7 +36,16 @@
         "s2",
         "s1"
       ],
-      "produces": "3 hundred thousands 8 ten thousands 1 thousand 3 tens 6 ones = 381,036"
+      "produces": 381036,
+      "inputs": {
+        "counts": {
+          "100000": 3,
+          "10000": 8,
+          "1000": 1,
+          "10": 3,
+          "1": 6
+        }
+      }
     }
   ],
   "answer": [

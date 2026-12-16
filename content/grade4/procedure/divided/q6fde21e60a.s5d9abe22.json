@@ -7,14 +7,47 @@
       "works_on": [
         "given:data"
       ],
-      "produces": "greatest 6 5/8, least 5 6/8: the line runs from 5 to 7"
+      "produces": [
+        5,
+        7
+      ],
+      "inputs": {
+        "data": [
+          "6 1/4",
+          "5 7/8",
+          "6 1/2",
+          "6 1/4",
+          "6 2/8",
+          "5 7/8",
+          "6 1/8",
+          "6 5/8",
+          "5 6/8",
+          "6 1/8"
+        ]
+      },
+      "rule": "ends"
     },
     {
       "id": "s2",
       "works_on": [
         "given:data"
       ],
-      "produces": "the smallest unit in the data is 1/8"
+      "produces": "1/8",
+      "inputs": {
+        "data": [
+          "6 1/4",
+          "5 7/8",
+          "6 1/2",
+          "6 1/4",
+          "6 2/8",
+          "5 7/8",
+          "6 1/8",
+          "6 5/8",
+          "5 6/8",
+          "6 1/8"
+        ]
+      },
+      "rule": "unit"
     },
     {
       "id": "s3",
@@ -22,14 +55,30 @@
         "s1",
         "s2"
       ],
-      "produces": "a number line from 5 to 7 with a mark every 1/8, 5, 6 and 7 labelled; key: X = 1"
+      "produces": {
+        "from": 5,
+        "to": 7,
+        "every": "1/8"
+      },
+      "inputs": {
+        "ends": [
+          5,
+          7
+        ],
+        "unit": "1/8"
+      },
+      "rule": "line"
     },
     {
       "id": "s4",
       "works_on": [
         "given:data"
       ],
-      "produces": "1/4 = 2/8: 6 1/4 = 6 2/8",
+      "produces": "6 2/8",
+      "inputs": {
+        "x": "6 1/4",
+        "d": 8
+      },
       "answers": "q4091a87a06"
     },
     {
@@ -37,7 +86,11 @@
       "works_on": [
         "given:data"
       ],
-      "produces": "1/2 = 4/8: 6 1/2 = 6 4/8",
+      "produces": "6 4/8",
+      "inputs": {
+        "x": "6 1/2",
+        "d": 8
+      },
       "answers": "q4091a87a06"
     },
     {
@@ -48,7 +101,39 @@
         "s4",
         "s5"
       ],
-      "produces": "an X above each amount: one at 5 6/8, two at 5 7/8, two at 6 1/8, three at 6 2/8, one at 6 4/8, one at 6 5/8"
+      "produces": {
+        "from": 5,
+        "to": 7,
+        "every": "1/8",
+        "marks": {
+          "5 6/8": 1,
+          "5 7/8": 2,
+          "6 1/8": 2,
+          "6 2/8": 3,
+          "6 4/8": 1,
+          "6 5/8": 1
+        }
+      },
+      "inputs": {
+        "line": {
+          "from": 5,
+          "to": 7,
+          "every": "1/8"
+        },
+        "data": [
+          "6 1/4",
+          "5 7/8",
+          "6 1/2",
+          "6 1/4",
+          "6 2/8",
+          "5 7/8",
+          "6 1/8",
+          "6 5/8",
+          "5 6/8",
+          "6 1/8"
+        ]
+      },
+      "rule": "plot"
     }
   ],
   "answer": [

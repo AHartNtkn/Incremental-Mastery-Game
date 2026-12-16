@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "5 qt = 4 qt 4 c (1 qt = 4 c)"
+      "produces": "4 qt 4 c",
+      "inputs": {
+        "amount": "5 qt"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "4 qt 4 c − 3 c = 4 qt 1 c (4 − 3 = 1)"
+      "produces": "4 qt 1 c",
+      "inputs": {
+        "x": "4 qt 4 c",
+        "y": "3 c"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

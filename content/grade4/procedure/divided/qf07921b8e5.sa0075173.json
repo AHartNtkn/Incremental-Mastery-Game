@@ -1,34 +1,46 @@
 {
-  "problem": "qf07921b8e5",
-  "solution": "sa0075173",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "3 km 469 m = 3,469 m",
-      "answers": "qec5cf35a03"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "4 km 301 m = 4,301 m",
-      "answers": "qec5cf35a03"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "3,469 m + 4,301 m = 7,770 m",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qf07921b8e5",
+ "solution": "sa0075173",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 3469,
+   "answers": "qec5cf35a03",
+   "inputs": {
+    "q": "3 km 469 m",
+    "to": "m"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 4301,
+   "answers": "qec5cf35a03",
+   "inputs": {
+    "q": "4 km 301 m",
+    "to": "m"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 7770,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 3469,
+    "b": 4301
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

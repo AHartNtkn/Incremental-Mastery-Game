@@ -1,39 +1,67 @@
 {
-  "problem": "q4aab9d83fb",
-  "solution": "s95b8127f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:terms"
-      ],
-      "produces": "the 2nd term, 4, is even"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:terms"
-      ],
-      "produces": "the 4th term is 4 + 6 = 10, even"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "every second term adds 3 + 3 = 6, which is even, and even + even is even: every even-numbered term is even"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:n"
-      ],
-      "produces": "10 is even: the 10th term is even"
+ "problem": "q4aab9d83fb",
+ "solution": "s95b8127f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:terms"
+   ],
+   "produces": "even",
+   "inputs": {
+    "x": 4
+   },
+   "rule": "parity"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:terms"
+   ],
+   "produces": 10,
+   "inputs": {
+    "terms": [
+     1,
+     4,
+     7
+    ],
+    "position": 4
+   },
+   "rule": "term_at"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": {
+    "even": "even"
+   },
+   "inputs": {
+    "parity": "even",
+    "add": 6,
+    "position": 2
+   },
+   "rule": "alternate"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:n"
+   ],
+   "produces": "even",
+   "inputs": {
+    "n": 10,
+    "parities": {
+     "even": "even"
     }
-  ],
-  "answer": [
-    "s4"
-  ]
+   },
+   "rule": "by_position"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

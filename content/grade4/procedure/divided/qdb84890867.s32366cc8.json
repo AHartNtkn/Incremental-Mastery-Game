@@ -1,48 +1,72 @@
 {
-  "problem": "qdb84890867",
-  "solution": "s32366cc8",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "5 lb + 1 lb = 6 lb: 5 lb 12 oz + 1 lb = 6 lb 12 oz"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:xs"
-      ],
-      "produces": "6 lb + 2 lb = 8 lb"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "12 oz + 14 oz = 26 oz",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "26 oz = 1 lb 10 oz",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s4"
-      ],
-      "produces": "B = 8 lb + 1 lb 10 oz = 9 lb 10 oz"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "qdb84890867",
+ "solution": "s32366cc8",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 6
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:xs"
+   ],
+   "produces": 8
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 26,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 12,
+    "b": 14
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": [
+    1,
+    10
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 26,
+    "unit": "oz",
+    "to": "lb"
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s4"
+   ],
+   "produces": "9 lb 10 oz",
+   "inputs": {
+    "units": [
+     "lb",
+     "oz"
+    ],
+    "larger": [
+     8,
+     1
+    ],
+    "smaller": 10
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

@@ -7,7 +7,14 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "2 m 65 cm = 1 m 65 cm + 1 m"
+      "produces": [
+        "1 m 65 cm",
+        "1 m"
+      ],
+      "inputs": {
+        "amount": "2 m 65 cm"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +22,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "1 m − 87 cm = 100 cm − 87 cm = 13 cm",
+      "produces": 13,
+      "inputs": {
+        "a": 100,
+        "b": 87
+      },
       "answers": "q09b83c9aab"
     },
     {
@@ -25,6 +36,10 @@
         "s2"
       ],
       "produces": "1 m 65 cm + 13 cm = 1 m 78 cm (65 + 13 = 78)",
+      "inputs": {
+        "a": 65,
+        "b": 13
+      },
       "answers": "q226afab773"
     }
   ],

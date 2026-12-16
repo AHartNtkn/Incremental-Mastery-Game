@@ -1,72 +1,115 @@
 {
-  "problem": "q5e22fd49c4",
-  "solution": "sedd933b6",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "537 = 500 + 37"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "723 = 700 + 23"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "500 + 700: 5 hundreds + 7 hundreds = 12 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "12 hundreds = 1 thousand 2 hundreds = 1,200: 500 g + 700 g = 1,200 g"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "37 g + 23 g = 60 g",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s4",
-        "s5"
-      ],
-      "produces": "1,200 g + 60 g = 1,260 g: 537 g + 723 g = 1,260 g"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "1,260 g = 1 kg 260 g",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "given:xs",
-        "s7"
-      ],
-      "produces": "25 kg + 5 kg + 1 kg + 260 g = 31 kg 260 g",
-      "answers": "q3ded58876c"
+ "problem": "q5e22fd49c4",
+ "solution": "sedd933b6",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": [
+    500,
+    37
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": [
+    700,
+    23
+   ]
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": {
+    "100": 12
+   },
+   "inputs": {
+    "a": 500,
+    "b": 700
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 1200,
+   "inputs": {
+    "a": {
+     "100": 12
     }
-  ],
-  "answer": [
-    "s8"
-  ]
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 60,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 37,
+    "b": 23
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s4",
+    "s5"
+   ],
+   "produces": 1260,
+   "inputs": {
+    "a": 1200,
+    "b": 60
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": [
+    1,
+    260
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 1260,
+    "unit": "g",
+    "to": "kg"
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "given:xs",
+    "s7"
+   ],
+   "produces": "31 kg 260 g",
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     25,
+     5,
+     [
+      1,
+      260
+     ]
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

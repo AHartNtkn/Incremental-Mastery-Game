@@ -8,28 +8,49 @@
         "given:k",
         "given:a"
       ],
-      "produces": "4 × 1 5/8 = (4 × 1) + (4 × 5/8)"
+      "produces": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          "5/8"
+        ]
+      ],
+      "inputs": {
+        "k": 4,
+        "a": "1 5/8"
+      },
+      "rule": "distribute"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "4 × 1 = 4"
+      "produces": 4
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "4 × 5/8 = 20/8"
+      "produces": "20/8",
+      "inputs": {
+        "k": 4,
+        "x": "5/8"
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "20/8 = 2 4/8",
+      "produces": "2 4/8",
+      "inputs": {
+        "x": "20/8"
+      },
       "answers": "q5f06f39c86"
     },
     {
@@ -38,14 +59,23 @@
         "s2",
         "s4"
       ],
-      "produces": "4 + 2 4/8 = 6 4/8"
+      "produces": "6 4/8",
+      "inputs": {
+        "xs": [
+          4,
+          "2 4/8"
+        ]
+      }
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "4/8 = 1/2: 6 4/8 = 6 1/2",
+      "produces": "6 1/2",
+      "inputs": {
+        "x": "6 4/8"
+      },
       "answers": "qe2869d0270"
     },
     {
@@ -54,7 +84,23 @@
         "s6",
         "given:table"
       ],
-      "produces": "C = 6 1/2: C"
+      "produces": "C",
+      "inputs": {
+        "table": {
+          "A": "6 1/4",
+          "B": "5 7/8",
+          "C": "6 1/2",
+          "D": "6 1/4",
+          "E": "6 2/8",
+          "F": "5 7/8",
+          "G": "6 1/8",
+          "H": "6 5/8",
+          "I": "5 6/8",
+          "J": "6 1/8"
+        },
+        "target": "6 1/2"
+      },
+      "rule": "find"
     }
   ],
   "answer": [

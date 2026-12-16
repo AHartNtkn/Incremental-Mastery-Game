@@ -8,35 +8,67 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 431 = 3 × 1 one + 3 × 3 tens + 3 × 4 hundreds"
+   "produces": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     30
+    ],
+    [
+     3,
+     400
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 431
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 one = 3 ones"
+   "produces": 3
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 3 tens = 9 tens"
+   "produces": 90,
+   "inputs": {
+    "a": 3,
+    "b": 30
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 4 hundreds = 12 hundreds"
+   "produces": 1200,
+   "inputs": {
+    "a": 3,
+    "b": 400
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "s3"
    ],
-   "produces": "12 hundreds = 1 thousand 2 hundreds"
+   "produces": {
+    "1000": 1,
+    "100": 2
+   },
+   "inputs": {
+    "c": 12,
+    "u": "hundreds"
+   }
   },
   {
    "id": "s5",
@@ -45,7 +77,15 @@
     "s2",
     "s1"
    ],
-   "produces": "1 thousand 2 hundreds 9 tens 3 ones = 1,293"
+   "produces": 1293,
+   "inputs": {
+    "counts": {
+     "1000": 1,
+     "100": 2,
+     "10": 9,
+     "1": 3
+    }
+   }
   }
  ],
  "answer": [

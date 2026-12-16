@@ -7,7 +7,15 @@
       "works_on": [
         "given:n"
       ],
-      "produces": "25,130 = 2 ten thousands 5 thousands 1 hundred 3 tens"
+      "produces": [
+        20000,
+        5000,
+        100,
+        30
+      ],
+      "inputs": {
+        "n": 25130
+      }
     },
     {
       "id": "s2",
@@ -15,7 +23,21 @@
         "s1",
         "given:d"
       ],
-      "produces": "2 ten thousands 5 thousands 1 hundred 3 tens − 1 ten thousand = 1 ten thousand 5 thousands 1 hundred 3 tens"
+      "produces": [
+        10000,
+        5000,
+        100,
+        30
+      ],
+      "inputs": {
+        "terms": [
+          20000,
+          5000,
+          100,
+          30
+        ],
+        "d": 10000
+      }
     }
   ],
   "answer": [

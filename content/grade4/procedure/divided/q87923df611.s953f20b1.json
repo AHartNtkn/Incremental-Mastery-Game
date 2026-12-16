@@ -1,43 +1,66 @@
 {
-  "problem": "q87923df611",
-  "solution": "s953f20b1",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "24 lb 8 oz + 9 lb = 33 lb 8 oz",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:xs"
-      ],
-      "produces": "33 lb 8 oz + 13 oz = 33 lb 21 oz",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "21 oz = 1 lb 5 oz",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "33 lb 21 oz = 33 lb + 1 lb 5 oz = 34 lb 5 oz",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q87923df611",
+ "solution": "s953f20b1",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 33,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 24,
+    "b": 9
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:xs"
+   ],
+   "produces": 21,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 8,
+    "b": 13
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    1,
+    5
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 21,
+    "unit": "oz",
+    "to": "lb"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "34 lb 5 oz",
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 33,
+    "b": [
+     1,
+     5
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

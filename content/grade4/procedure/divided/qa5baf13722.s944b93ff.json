@@ -1,49 +1,66 @@
 {
-  "problem": "qa5baf13722",
-  "solution": "s944b93ff",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "60 s − 46 s = 14 s: 46 s + 14 s = 60 s = 1 min",
-      "answers": "q05a340fd0a"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "34 s − 14 s = 20 s: 34 s = 20 s + 14 s",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "3 min + 7 min = 10 min"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s1"
-      ],
-      "produces": "10 + 1 = 11: 10 min + 1 min = 11 min"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s2"
-      ],
-      "produces": "11 min + 20 s = 11 min 20 s"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "qa5baf13722",
+ "solution": "s944b93ff",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 14,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 60,
+    "b": 46
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": 20,
+   "answers": "qd78f219998",
+   "inputs": {
+    "a": 34,
+    "b": 14
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 10
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s1"
+   ],
+   "produces": 11
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s2"
+   ],
+   "produces": "11 min 20 s",
+   "inputs": {
+    "units": [
+     "min",
+     "s"
+    ],
+    "larger": 11,
+    "smaller": 20
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

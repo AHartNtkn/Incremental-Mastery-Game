@@ -1,25 +1,43 @@
 {
-  "problem": "qdcc0ba7802",
-  "solution": "s7c26cc38",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "2 km 305 m = 2,305 m",
-      "answers": "qec5cf35a03"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:line"
-      ],
-      "produces": "2,305 m is 5 m past 2,300 m: just after the 2,300 m mark"
+ "problem": "qdcc0ba7802",
+ "solution": "s7c26cc38",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": 2305,
+   "inputs": {
+    "q": "2 km 305 m",
+    "to": "m"
+   },
+   "answers": "qec5cf35a03"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:line"
+   ],
+   "produces": "2,305 m",
+   "inputs": {
+    "x": "2,305 m",
+    "line": {
+     "ticks": 5,
+     "labels": {
+      "0": "2,300 m",
+      "1": "2,350 m",
+      "2": "2,400 m",
+      "3": "2,450 m",
+      "4": "2,500 m"
+     }
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "point"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

@@ -7,28 +7,40 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "7 34/100 = 7.34"
+      "produces": "7.34",
+      "inputs": {
+        "x": "7 34/100"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:xs"
       ],
-      "produces": "7 4/10 = 7.4"
+      "produces": "7.4",
+      "inputs": {
+        "x": "7 4/10"
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "given:xs"
       ],
-      "produces": "7 3/10 = 7.3"
+      "produces": "7.3",
+      "inputs": {
+        "x": "7 3/10"
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "given:xs"
       ],
-      "produces": "750/100 = 7.5",
+      "produces": "7.5",
+      "inputs": {
+        "x": "750/100"
+      },
       "answers": "qeeeb28cc73"
     },
     {
@@ -41,7 +53,25 @@
         "given:xs",
         "given:order"
       ],
-      "produces": "75 > 7.5 > 7.4 > 7.34 > 7.3 > 7.2",
+      "produces": [
+        "75",
+        "7.5",
+        "7.4",
+        "7.34",
+        "7.3",
+        "7.2"
+      ],
+      "inputs": {
+        "xs": [
+          "7.34",
+          "7.4",
+          "7.3",
+          "7.5",
+          "75",
+          "7.2"
+        ],
+        "order": "descending"
+      },
       "answers": "q108651d82e"
     }
   ],

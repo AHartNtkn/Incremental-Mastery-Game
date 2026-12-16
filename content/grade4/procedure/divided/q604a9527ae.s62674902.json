@@ -7,28 +7,50 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "4 dimes = 4/10 dollar"
+      "produces": "4/10",
+      "inputs": {
+        "coins": {
+          "dime": 4
+        }
+      },
+      "rule": "as_amount"
     },
     {
       "id": "s2",
       "works_on": [
         "given:a"
       ],
-      "produces": "1 penny = 1/100 dollar"
+      "produces": "1/100",
+      "inputs": {
+        "coins": {
+          "penny": 1
+        }
+      },
+      "rule": "as_amount"
     },
     {
       "id": "s3",
       "works_on": [
         "given:b"
       ],
-      "produces": "77 pennies = 77/100 dollar"
+      "produces": "77/100",
+      "inputs": {
+        "coins": {
+          "penny": 77
+        }
+      },
+      "rule": "as_amount"
     },
     {
       "id": "s4",
       "works_on": [
         "s1"
       ],
-      "produces": "4/10 = 40/100"
+      "produces": "40/100",
+      "inputs": {
+        "x": "4/10",
+        "k": 10
+      }
     },
     {
       "id": "s5",
@@ -37,16 +59,26 @@
         "s2",
         "s3"
       ],
-      "produces": "40/100 + 1/100 + 77/100 = 118/100 dollars (40 + 1 + 77 = 118)",
-      "answers": "q3ded58876c"
+      "produces": "118/100",
+      "answers": "q3ded58876c",
+      "inputs": {
+        "ns": [
+          "40/100",
+          "1/100",
+          "77/100"
+        ]
+      }
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "118/100 = 1 18/100 dollars",
-      "answers": "q086694866d"
+      "produces": "1 18/100",
+      "answers": "q086694866d",
+      "inputs": {
+        "x": "118/100"
+      }
     }
   ],
   "answer": [

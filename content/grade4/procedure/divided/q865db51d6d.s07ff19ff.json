@@ -8,21 +8,46 @@
     "given:a",
     "given:b"
    ],
-   "produces": "53 × 63 = 3 ones × 3 ones + 3 ones × 6 tens + 5 tens × 3 ones + 5 tens × 6 tens"
+   "produces": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     60
+    ],
+    [
+     50,
+     3
+    ],
+    [
+     50,
+     60
+    ]
+   ],
+   "inputs": {
+    "a": 53,
+    "b": 63
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 ones × 3 ones = 9 ones"
+   "produces": 9
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 ones × 6 tens = 18 tens"
+   "produces": 180,
+   "inputs": {
+    "a": 3,
+    "b": 60
+   }
   },
   {
    "id": "s3",
@@ -30,28 +55,39 @@
     "s2",
     "s1"
    ],
-   "produces": "18 tens 9 ones = 189"
+   "produces": 189
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "5 tens × 3 ones = 15 tens"
+   "produces": 150,
+   "inputs": {
+    "a": 50,
+    "b": 3
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "15 tens = 1 hundred 5 tens: 5 tens written, 1 hundred regrouped"
+   "produces": {
+    "100": 1,
+    "10": 5
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "5 tens × 6 tens = 30 hundreds"
+   "produces": 3000,
+   "inputs": {
+    "a": 50,
+    "b": 60
+   }
   },
   {
    "id": "s7",
@@ -59,7 +95,11 @@
     "s6",
     "s5"
    ],
-   "produces": "30 hundreds + 1 hundred = 31 hundreds"
+   "produces": 3100,
+   "inputs": {
+    "a": 3000,
+    "b": 100
+   }
   },
   {
    "id": "s8",
@@ -67,7 +107,13 @@
     "s7",
     "s5"
    ],
-   "produces": "31 hundreds 5 tens = 3,150"
+   "produces": 3150,
+   "inputs": {
+    "counts": {
+     "100": 31,
+     "10": 5
+    }
+   }
   },
   {
    "id": "s9",
@@ -75,8 +121,12 @@
     "s3",
     "s8"
    ],
-   "produces": "189 + 3,150 = 3,339: 53 × 63 = 3,339",
-   "answers": "q138dfb551a"
+   "produces": 3339,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 189,
+    "b": 3150
+   }
   }
  ],
  "answer": [

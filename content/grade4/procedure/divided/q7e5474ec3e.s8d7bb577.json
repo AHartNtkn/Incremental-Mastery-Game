@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "22 min 48 s = 21 min 108 s (1 min = 60 s; 60 s + 48 s = 108 s)"
+      "produces": "21 min 108 s",
+      "inputs": {
+        "amount": "22 min 48 s"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "21 min − 5 min = 16 min",
+      "produces": 16,
+      "inputs": {
+        "a": 21,
+        "b": 5
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -24,7 +32,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "108 s − 58 s = 50 s",
+      "produces": 50,
+      "inputs": {
+        "a": 108,
+        "b": 58
+      },
       "answers": "q05a340fd0a"
     }
   ],

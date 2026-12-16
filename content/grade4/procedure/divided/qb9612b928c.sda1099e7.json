@@ -8,28 +8,52 @@
     "given:a",
     "given:b"
    ],
-   "produces": "6 × 392 = 6 × 2 ones + 6 × 9 tens + 6 × 3 hundreds"
+   "produces": [
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     90
+    ],
+    [
+     6,
+     300
+    ]
+   ],
+   "inputs": {
+    "a": 6,
+    "b": 392
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 2 ones = 12 ones"
+   "produces": 12
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "12 ones = 1 ten 2 ones: 2 ones written, 1 ten regrouped"
+   "produces": {
+    "10": 1,
+    "1": 2
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 9 tens = 54 tens"
+   "produces": 540,
+   "inputs": {
+    "a": 6,
+    "b": 90
+   }
   },
   {
    "id": "s4",
@@ -37,22 +61,33 @@
     "s3",
     "s2"
    ],
-   "produces": "54 tens + 1 tens = 55 tens",
-   "answers": "q226afab773"
+   "produces": 550,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 540,
+    "b": 10
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "55 tens = 5 hundreds 5 tens: 5 tens written, 5 hundreds regrouped"
+   "produces": {
+    "100": 5,
+    "10": 5
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 3 hundreds = 18 hundreds"
+   "produces": 1800,
+   "inputs": {
+    "a": 6,
+    "b": 300
+   }
   },
   {
    "id": "s7",
@@ -60,8 +95,12 @@
     "s6",
     "s5"
    ],
-   "produces": "18 hundreds + 5 hundreds = 23 hundreds",
-   "answers": "q138dfb551a"
+   "produces": 2300,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 1800,
+    "b": 500
+   }
   },
   {
    "id": "s8",
@@ -70,7 +109,14 @@
     "s5",
     "s2"
    ],
-   "produces": "23 hundreds 5 tens 2 ones = 2,352"
+   "produces": 2352,
+   "inputs": {
+    "counts": {
+     "100": 23,
+     "10": 5,
+     "1": 2
+    }
+   }
   }
  ],
  "answer": [

@@ -1,55 +1,333 @@
 {
-  "problem": "qa050bde23d",
-  "solution": "sccfa1fe7",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
+ "problem": "qa050bde23d",
+ "solution": "sccfa1fe7",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     [
+      30.2,
+      92.2
+     ],
+     [
+      0.0,
+      57.6
+     ]
+    ],
+    [
+     [
+      30.2,
+      92.2
+     ],
+     [
+      64.8,
+      57.6
+     ]
+    ]
+   ],
+   "inputs": {
+    "before": [
+     0.0,
+     57.6
+    ],
+    "corner": [
+     30.2,
+     92.2
+    ],
+    "after": [
+     64.8,
+     57.6
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": false,
+   "inputs": {
+    "before": [
+     30.2,
+     92.2
+    ],
+    "corner": [
+     64.8,
+     57.6
+    ],
+    "after": [
+     64.8,
+     0.0
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     [
+      64.8,
+      0.0
+     ],
+     [
+      64.8,
+      57.6
+     ]
+    ],
+    [
+     [
+      64.8,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   ],
+   "inputs": {
+    "before": [
+     64.8,
+     57.6
+    ],
+    "corner": [
+     64.8,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      64.8,
+      0.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      57.6
+     ]
+    ]
+   ],
+   "inputs": {
+    "before": [
+     64.8,
+     0.0
+    ],
+    "corner": [
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     57.6
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": false,
+   "inputs": {
+    "before": [
+     0.0,
+     0.0
+    ],
+    "corner": [
+     0.0,
+     57.6
+    ],
+    "after": [
+     30.2,
+     92.2
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ],
+   "produces": [
+    [
+     [
+      [
+       30.2,
+       92.2
       ],
-      "produces": "angle at U = 90°: YU ⊥ UV"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure"
+      [
+       0.0,
+       57.6
+      ]
+     ],
+     [
+      [
+       30.2,
+       92.2
       ],
-      "produces": "angle at V > 90°: not a right angle"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:figure"
+      [
+       64.8,
+       57.6
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       64.8,
+       0.0
       ],
-      "produces": "angle at W = 90°: VW ⊥ WX"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:figure"
+      [
+       64.8,
+       57.6
+      ]
+     ],
+     [
+      [
+       64.8,
+       0.0
       ],
-      "produces": "angle at X = 90°: WX ⊥ XY"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:figure"
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       0.0,
+       0.0
       ],
-      "produces": "angle at Y > 90°: not a right angle"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5"
+      [
+       64.8,
+       0.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       0.0
       ],
-      "produces": "right angles at U, W and X only: YU ⊥ UV, VW ⊥ WX, WX ⊥ XY"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+      [
+       0.0,
+       57.6
+      ]
+     ]
+    ]
+   ],
+   "inputs": {
+    "corners": [
+     [
+      [
+       [
+        30.2,
+        92.2
+       ],
+       [
+        0.0,
+        57.6
+       ]
+      ],
+      [
+       [
+        30.2,
+        92.2
+       ],
+       [
+        64.8,
+        57.6
+       ]
+      ]
+     ],
+     false,
+     [
+      [
+       [
+        64.8,
+        0.0
+       ],
+       [
+        64.8,
+        57.6
+       ]
+      ],
+      [
+       [
+        64.8,
+        0.0
+       ],
+       [
+        0.0,
+        0.0
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        64.8,
+        0.0
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        57.6
+       ]
+      ]
+     ],
+     false
+    ]
+   },
+   "rule": "gather"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

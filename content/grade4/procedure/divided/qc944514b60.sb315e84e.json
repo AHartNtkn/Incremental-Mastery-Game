@@ -7,14 +7,26 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "89 pennies = 89¢ = $0.89"
+      "produces": "$0.89",
+      "inputs": {
+        "coins": {
+          "penny": 89
+        }
+      },
+      "rule": "as_amount"
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "5 dimes = 50¢ = $0.50"
+      "produces": "$0.50",
+      "inputs": {
+        "coins": {
+          "dime": 5
+        }
+      },
+      "rule": "as_amount"
     },
     {
       "id": "s3",
@@ -22,8 +34,14 @@
         "s1",
         "s2"
       ],
-      "produces": "$0.89 + $0.50 = $1.39",
-      "answers": "q017fb669ab"
+      "produces": "$1.39",
+      "answers": "q017fb669ab",
+      "inputs": {
+        "xs": [
+          "$0.89",
+          "$0.50"
+        ]
+      }
     }
   ],
   "answer": [

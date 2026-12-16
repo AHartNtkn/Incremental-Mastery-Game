@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "12 L 215 mL = 12,215 mL",
+      "produces": 12215,
+      "inputs": {
+        "q": "12 L 215 mL",
+        "to": "mL"
+      },
       "answers": "qdbbbc19629"
     },
     {
@@ -15,7 +19,11 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "8 L 600 mL = 8,600 mL",
+      "produces": 8600,
+      "inputs": {
+        "q": "8 L 600 mL",
+        "to": "mL"
+      },
       "answers": "qdbbbc19629"
     },
     {
@@ -24,7 +32,11 @@
         "s1",
         "s2"
       ],
-      "produces": "12,215 mL − 8,600 mL = 3,615 mL",
+      "produces": 3615,
+      "inputs": {
+        "a": 12215,
+        "b": 8600
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -32,7 +44,11 @@
       "works_on": [
         "s3"
       ],
-      "produces": "3,615 mL = 3 L 615 mL"
+      "produces": "3 L 615 mL",
+      "inputs": {
+        "amount": "3,615 mL"
+      },
+      "rule": "regroup"
     }
   ],
   "answer": [

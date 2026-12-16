@@ -1,62 +1,195 @@
 {
-  "problem": "q2c4851a5cb",
-  "solution": "s442340fe",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:shape",
-        "given:facts"
+ "problem": "q2c4851a5cb",
+ "solution": "s442340fe",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:shape",
+    "given:facts"
+   ],
+   "produces": {
+    "equal_sides": true
+   },
+   "inputs": {
+    "shape": {
+     "polygons": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        20,
+        0
+       ],
+       [
+        10,
+        17.3
+       ]
       ],
-      "produces": "each of the 4 sides is a side of an equilateral triangle: all 4 sides are equal"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:shape",
-        "given:facts"
-      ],
-      "produces": "each of the 2 acute angles is an angle of an equilateral triangle: the 2 acute angles are equal"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:shape",
-        "given:facts"
-      ],
-      "produces": "each of the 2 obtuse angles is 2 of those angles together: the 2 obtuse angles are equal"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:shape"
-      ],
-      "produces": "4 straight sides: a quadrilateral"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:shape",
-        "s4"
-      ],
-      "produces": "2 pairs of parallel sides: a parallelogram, and so a trapezoid"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "produces": "a parallelogram with 4 equal sides and no right angles: a rhombus"
+      [
+       [
+        20,
+        0
+       ],
+       [
+        30,
+        17.3
+       ],
+       [
+        10,
+        17.3
+       ]
+      ]
+     ]
     }
-  ],
-  "answer": [
+   },
+   "rule": "attribute"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:shape",
+    "given:facts"
+   ],
+   "produces": {
+    "equal_acute_angles": true
+   },
+   "inputs": {
+    "shape": {
+     "polygons": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        20,
+        0
+       ],
+       [
+        10,
+        17.3
+       ]
+      ],
+      [
+       [
+        20,
+        0
+       ],
+       [
+        30,
+        17.3
+       ],
+       [
+        10,
+        17.3
+       ]
+      ]
+     ]
+    }
+   },
+   "rule": "attribute"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:shape",
+    "given:facts"
+   ],
+   "produces": {
+    "equal_obtuse_angles": true
+   },
+   "inputs": {
+    "shape": {
+     "polygons": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        20,
+        0
+       ],
+       [
+        10,
+        17.3
+       ]
+      ],
+      [
+       [
+        20,
+        0
+       ],
+       [
+        30,
+        17.3
+       ],
+       [
+        10,
+        17.3
+       ]
+      ]
+     ]
+    }
+   },
+   "rule": "attribute"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:shape"
+   ],
+   "produces": "quadrilateral",
+   "inputs": {
+    "attributes": {
+     "sides": 4
+    }
+   },
+   "rule": "name"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:shape",
+    "s4"
+   ],
+   "produces": "parallelogram",
+   "inputs": {
+    "attributes": {
+     "sides": 4,
+     "parallel_pairs": 2
+    }
+   },
+   "rule": "name"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
     "s1",
     "s2",
-    "s3",
-    "s5",
-    "s6"
-  ]
+    "s3"
+   ],
+   "produces": "rhombus",
+   "inputs": {
+    "attributes": {
+     "sides": 4,
+     "parallel_pairs": 2,
+     "equal_sides": true,
+     "right_angles": 0
+    }
+   },
+   "rule": "name"
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2",
+  "s3",
+  "s5",
+  "s6"
+ ]
 }

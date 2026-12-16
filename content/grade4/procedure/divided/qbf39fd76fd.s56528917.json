@@ -7,7 +7,10 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "5 m 20 cm = 4 m 120 cm"
+      "produces": "4 m 120 cm",
+      "inputs": {
+        "x": "5 m 20 cm"
+      }
     },
     {
       "id": "s2",
@@ -15,7 +18,11 @@
         "s1",
         "given:ds"
       ],
-      "produces": "120 cm − 77 cm = 43 cm",
+      "produces": 43,
+      "inputs": {
+        "a": 120,
+        "b": 77
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -25,14 +32,17 @@
         "given:ds",
         "s2"
       ],
-      "produces": "4 m − 1 m = 3 m: 4 m 120 cm − 1 m 77 cm = 3 m 43 cm"
+      "produces": "3 m 43 cm"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "3 m 43 cm = 2 m 143 cm"
+      "produces": "2 m 143 cm",
+      "inputs": {
+        "x": "3 m 43 cm"
+      }
     },
     {
       "id": "s5",
@@ -40,7 +50,11 @@
         "s4",
         "given:ds"
       ],
-      "produces": "143 cm − 58 cm = 85 cm",
+      "produces": 85,
+      "inputs": {
+        "a": 143,
+        "b": 58
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -50,7 +64,7 @@
         "given:ds",
         "s5"
       ],
-      "produces": "2 m − 1 m = 1 m: 2 m 143 cm − 1 m 58 cm = 1 m 85 cm"
+      "produces": "1 m 85 cm"
     }
   ],
   "answer": [

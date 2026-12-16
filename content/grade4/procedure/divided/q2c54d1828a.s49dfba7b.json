@@ -1,24 +1,112 @@
 {
-  "problem": "q2c54d1828a",
-  "solution": "s49dfba7b",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
+ "problem": "q2c54d1828a",
+ "solution": "s49dfba7b",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    "AB",
+    "CD"
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       54.0
       ],
-      "produces": "AB ∥ CD"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure"
+      [
+       91.5,
+       54.0
       ],
-      "produces": "AC ∥ BD"
+      [
+       91.5,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "points": {
+      "A": [
+       0.0,
+       54.0
+      ],
+      "B": [
+       91.5,
+       54.0
+      ],
+      "D": [
+       91.5,
+       0.0
+      ],
+      "C": [
+       0.0,
+       0.0
+      ]
+     }
     }
-  ],
-  "answer": [
-    "s1",
-    "s2"
-  ]
+   },
+   "rule": "pair"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    "AC",
+    "BD"
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       54.0
+      ],
+      [
+       91.5,
+       54.0
+      ],
+      [
+       91.5,
+       0.0
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ],
+     "points": {
+      "A": [
+       0.0,
+       54.0
+      ],
+      "B": [
+       91.5,
+       54.0
+      ],
+      "D": [
+       91.5,
+       0.0
+      ],
+      "C": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   },
+   "rule": "pair"
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2"
+ ]
 }

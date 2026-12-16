@@ -1,33 +1,41 @@
 {
-  "problem": "qb82b4467b5",
-  "solution": "sf8a06d88",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:r1"
-      ],
-      "produces": "P1 = 2 × (4 + 8) = 2 × 12 = 24",
-      "answers": "q19e79711af"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:r2"
-      ],
-      "produces": "P2 = 2 × (5 + 5) = 2 × 10 = 20",
-      "answers": "q01790eb5fc"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "24 > 20: the first rectangle's perimeter is greater"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qb82b4467b5",
+ "solution": "sf8a06d88",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:r1"
+   ],
+   "produces": 24,
+   "inputs": {
+    "l": 8,
+    "w": 4
+   },
+   "answers": "q19e79711af"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:r2"
+   ],
+   "produces": 20,
+   "inputs": {
+    "l": 5,
+    "w": 5
+   },
+   "answers": "q01790eb5fc"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": ">"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

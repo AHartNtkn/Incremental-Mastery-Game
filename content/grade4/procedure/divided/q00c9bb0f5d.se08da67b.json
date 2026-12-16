@@ -1,64 +1,101 @@
 {
-  "problem": "q00c9bb0f5d",
-  "solution": "se08da67b",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:y"
-      ],
-      "produces": "3/12 < 7/12: 100 3/12 = 99 3/12 + 1"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "46 7/12 = 46 + 7/12"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "1 = 12/12"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "1 − 7/12 = 12/12 − 7/12 = 5/12"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "99 3/12 − 46 = (99 − 46) + 3/12 = 53 3/12",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s4"
-      ],
-      "produces": "3/12 + 5/12 = 8/12"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s5",
-        "s6"
-      ],
-      "produces": "53 3/12 + 5/12 = 53 + 8/12 = 53 8/12: 100 3/12 − 46 7/12 = 53 8/12"
-    }
-  ],
-  "answer": [
-    "s7"
-  ]
+ "problem": "q00c9bb0f5d",
+ "solution": "se08da67b",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:y"
+   ],
+   "produces": [
+    "99 3/12",
+    1
+   ],
+   "inputs": {
+    "x": "100 3/12"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": [
+    46,
+    "7/12"
+   ],
+   "inputs": {
+    "xs": [
+     "46 7/12"
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "12/12",
+   "inputs": {
+    "w": 1,
+    "d": 12
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "5/12",
+   "inputs": {
+    "x": "12/12",
+    "y": "7/12"
+   },
+   "rule": "take_from_whole"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "53 3/12",
+   "answers": "qd78f219998",
+   "inputs": {
+    "a": "99 3/12",
+    "b": 46
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "s4"
+   ],
+   "produces": "8/12",
+   "inputs": {
+    "xs": [
+     "3/12",
+     "5/12"
+    ]
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s5",
+    "s6"
+   ],
+   "produces": "53 8/12",
+   "inputs": {
+    "x": 53,
+    "y": "8/12"
+   }
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

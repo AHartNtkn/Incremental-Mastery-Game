@@ -8,28 +8,52 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 425 = 4 × 5 ones + 4 × 2 tens + 4 × 4 hundreds"
+   "produces": [
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     4,
+     400
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 425
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 5 ones = 20 ones"
+   "produces": 20
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "20 ones = 2 tens 0 ones"
+   "produces": {
+    "10": 2,
+    "1": 0
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 2 tens = 8 tens"
+   "produces": 80,
+   "inputs": {
+    "a": 4,
+    "b": 20
+   }
   },
   {
    "id": "s4",
@@ -37,21 +61,28 @@
     "s3",
     "s2"
    ],
-   "produces": "8 tens + 2 tens = 10 tens"
+   "produces": 100
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "10 tens = 1 hundred 0 tens"
+   "produces": {
+    "100": 1,
+    "10": 0
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 4 hundreds = 16 hundreds"
+   "produces": 1600,
+   "inputs": {
+    "a": 4,
+    "b": 400
+   }
   },
   {
    "id": "s7",
@@ -59,8 +90,12 @@
     "s6",
     "s5"
    ],
-   "produces": "16 hundreds + 1 hundred = 17 hundreds",
-   "answers": "q226afab773"
+   "produces": 1700,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 1600,
+    "b": 100
+   }
   },
   {
    "id": "s8",
@@ -69,7 +104,14 @@
     "s5",
     "s2"
    ],
-   "produces": "17 hundreds 0 tens 0 ones = 1,700: 4 × 425 = 1,700"
+   "produces": 1700,
+   "inputs": {
+    "counts": {
+     "100": 17,
+     "10": 0,
+     "1": 0
+    }
+   }
   }
  ],
  "answer": [

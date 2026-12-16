@@ -1,26 +1,34 @@
 {
-  "problem": "q3750951311",
-  "solution": "sb7b8ce1f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "100 L 99 mL = 100,099 mL",
-      "answers": "qdbbbc19629"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:xs"
-      ],
-      "produces": "100,099 mL + 2,999 mL = 103,098 mL",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q3750951311",
+ "solution": "sb7b8ce1f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 100099,
+   "answers": "qdbbbc19629",
+   "inputs": {
+    "q": "100 L 99 mL",
+    "to": "mL"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:xs"
+   ],
+   "produces": 103098,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 100099,
+    "b": 2999
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

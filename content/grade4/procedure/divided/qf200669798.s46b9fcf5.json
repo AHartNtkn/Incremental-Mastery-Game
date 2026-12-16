@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "3 min = 2 min 60 s (1 min = 60 s)"
+      "produces": "2 min 60 s",
+      "inputs": {
+        "amount": "3 min"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -16,6 +20,10 @@
         "given:b"
       ],
       "produces": "60 s − 45 s = 15 s: 2 min 60 s − 45 s = 2 min 15 s",
+      "inputs": {
+        "a": 60,
+        "b": 45
+      },
       "answers": "q05a340fd0a"
     }
   ],

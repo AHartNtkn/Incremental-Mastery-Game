@@ -8,35 +8,63 @@
     "given:a",
     "given:b"
    ],
-   "produces": "6 × 431 = 6 × 1 one + 6 × 3 tens + 6 × 4 hundreds"
+   "produces": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     30
+    ],
+    [
+     6,
+     400
+    ]
+   ],
+   "inputs": {
+    "a": 6,
+    "b": 431
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 1 one = 6 ones"
+   "produces": 6
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 3 tens = 18 tens"
+   "produces": 180,
+   "inputs": {
+    "a": 6,
+    "b": 30
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "18 tens = 1 hundred 8 tens"
+   "produces": {
+    "100": 1,
+    "10": 8
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 4 hundreds = 24 hundreds"
+   "produces": 2400,
+   "inputs": {
+    "a": 6,
+    "b": 400
+   }
   },
   {
    "id": "s5",
@@ -44,8 +72,12 @@
     "s4",
     "s3"
    ],
-   "produces": "24 hundreds + 1 hundred = 25 hundreds",
-   "answers": "q226afab773"
+   "produces": 2500,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 2400,
+    "b": 100
+   }
   },
   {
    "id": "s6",
@@ -54,7 +86,14 @@
     "s3",
     "s1"
    ],
-   "produces": "25 hundreds 8 tens 6 ones = 2,586: 6 × 431 = 2,586"
+   "produces": 2586,
+   "inputs": {
+    "counts": {
+     "100": 25,
+     "10": 8,
+     "1": 6
+    }
+   }
   }
  ],
  "answer": [

@@ -7,7 +7,14 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "5 ft 9 in + 3 in = 6 ft (9 in + 3 in = 12 in = 1 ft)"
+      "produces": [
+        "3 in",
+        "6 ft"
+      ],
+      "inputs": {
+        "start": "5 ft 9 in"
+      },
+      "rule": "to_next"
     },
     {
       "id": "s2",
@@ -15,7 +22,14 @@
         "given:a",
         "s1"
       ],
-      "produces": "7 ft 4 in + 3 in = 7 ft 7 in"
+      "produces": "7 ft 7 in",
+      "inputs": {
+        "xs": [
+          "7 ft 4 in",
+          "3 in"
+        ]
+      },
+      "rule": "add"
     },
     {
       "id": "s3",
@@ -23,7 +37,12 @@
         "s2",
         "s1"
       ],
-      "produces": "7 ft 4 in − 5 ft 9 in = 7 ft 7 in − 6 ft = 1 ft 7 in"
+      "produces": "1 ft 7 in",
+      "inputs": {
+        "x": "7 ft 7 in",
+        "y": "6 ft"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

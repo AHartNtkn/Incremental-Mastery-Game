@@ -1,51 +1,76 @@
 {
-  "problem": "q7dc7c8f805",
-  "solution": "s1ff66dd0",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:y"
-      ],
-      "produces": "5 1/100 − 2 97/100 = ? ⇔ 2 97/100 + ? = 5 1/100"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "97 hundredths + 3 hundredths = 100 hundredths = 1: 2 97/100 + 3/100 = 3",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:x"
-      ],
-      "produces": "3 + 2 = 5"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:x"
-      ],
-      "produces": "5 + 1/100 = 5 1/100"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "produces": "3/100 + 2 + 1/100 = 2 4/100: 5 1/100 − 2 97/100 = 2 4/100"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q7dc7c8f805",
+ "solution": "s1ff66dd0",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:y"
+   ],
+   "produces": [
+    "2 97/100",
+    "5 1/100"
+   ],
+   "inputs": {
+    "x": "5 1/100",
+    "y": "2 97/100"
+   },
+   "rule": "set_up"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 3,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": "2 97/100",
+    "b": "3/100"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:x"
+   ],
+   "produces": 5
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:x"
+   ],
+   "produces": "5 1/100",
+   "inputs": {
+    "xs": [
+     5,
+     "1/100"
+    ]
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "produces": "2 4/100",
+   "inputs": {
+    "xs": [
+     "3/100",
+     2,
+     "1/100"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

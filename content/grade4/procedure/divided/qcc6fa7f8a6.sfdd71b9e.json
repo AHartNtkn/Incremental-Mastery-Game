@@ -7,7 +7,10 @@
    "works_on": [
     "given:b"
    ],
-   "produces": "22 = 2 tens 2 ones"
+   "produces": {
+    "10": 2,
+    "1": 2
+   }
   },
   {
    "id": "split",
@@ -15,21 +18,45 @@
     "given:a",
     "s1"
    ],
-   "produces": "40 × 22 = 2 tens × 4 tens + 2 ones × 4 tens"
+   "produces": [
+    [
+     20,
+     40
+    ],
+    [
+     2,
+     40
+    ]
+   ],
+   "inputs": {
+    "a": 40,
+    "b": {
+     "10": 2,
+     "1": 2
+    }
+   }
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 4 tens = 8 hundreds"
+   "produces": 800,
+   "inputs": {
+    "a": 20,
+    "b": 40
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "2 ones × 4 tens = 8 tens"
+   "produces": 80,
+   "inputs": {
+    "a": 2,
+    "b": 40
+   }
   },
   {
    "id": "s4",
@@ -37,7 +64,7 @@
     "s2",
     "s3"
    ],
-   "produces": "8 hundreds 8 tens = 880"
+   "produces": 880
   }
  ],
  "answer": [

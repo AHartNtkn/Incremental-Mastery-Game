@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "6 lb 7 oz = 5 lb 23 oz (1 lb = 16 oz; 16 oz + 7 oz = 23 oz)"
+      "produces": "5 lb 23 oz",
+      "inputs": {
+        "amount": "6 lb 7 oz"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -16,6 +20,10 @@
         "given:b"
       ],
       "produces": "23 oz − 12 oz = 11 oz: 5 lb 23 oz − 12 oz = 5 lb 11 oz",
+      "inputs": {
+        "a": 23,
+        "b": 12
+      },
       "answers": "qd78f219998"
     }
   ],

@@ -1,27 +1,35 @@
 {
-  "problem": "qb035103c35",
-  "solution": "s0c76f361",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:k"
-      ],
-      "produces": "second amount = 7 × 2,507 = 17,549",
-      "answers": "q0f47081263"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "both amounts together = 17,549 + 2,507 = 20,056",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qb035103c35",
+ "solution": "s0c76f361",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:k"
+   ],
+   "produces": 17549,
+   "inputs": {
+    "a": 7,
+    "b": 2507
+   },
+   "answers": "q0f47081263"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a",
+    "s1"
+   ],
+   "produces": 20056,
+   "inputs": {
+    "a": 17549,
+    "b": 2507
+   },
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

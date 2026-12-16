@@ -1,63 +1,151 @@
 {
-  "problem": "q5255e5f60b",
-  "solution": "sa6f8f480",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
-      ],
-      "produces": "side lengths: bottom 30 ft, height 8 ft, notch 10 ft wide and 4 ft deep, top pieces 10 ft and 10 ft; 10 ft + 10 ft + 10 ft = 30 ft, the bottom"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure",
-        "s1"
-      ],
-      "produces": "cut into rectangles 8 ft by 10 ft, 4 ft by 10 ft under the notch (8 ft − 4 ft = 4 ft) and 8 ft by 10 ft"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "A = (8 × 10) + (4 × 10) + (8 × 10)"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "8 × 10 = 80"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "4 × 10 = 40"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "8 × 10 = 80"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s4",
-        "s5",
-        "s6"
-      ],
-      "produces": "80 + 40 + 80 = 200: A = 200 ft²",
-      "answers": "q3ded58876c"
+ "problem": "q5255e5f60b",
+ "solution": "sa6f8f480",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": {
+    "bottom": "30 ft",
+    "height": "8 ft",
+    "notch_width": "10 ft",
+    "notch_depth": "4 ft",
+    "top": [
+     "10 ft",
+     "10 ft"
+    ]
+   },
+   "inputs": {
+    "figure": "a rectangle with a rectangular notch cut into the middle of one long side"
+   },
+   "rule": "lengths"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure",
+    "s1"
+   ],
+   "produces": [
+    [
+     8,
+     10
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "inputs": {
+    "lengths": {
+     "bottom": "30 ft",
+     "height": "8 ft",
+     "notch_width": "10 ft",
+     "notch_depth": "4 ft",
+     "top": [
+      "10 ft",
+      "10 ft"
+     ]
     }
-  ],
-  "answer": [
-    "s1",
-    "s7"
-  ]
+   },
+   "rule": "cut"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    [
+     8,
+     10
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "inputs": {
+    "rectangles": [
+     [
+      8,
+      10
+     ],
+     [
+      4,
+      10
+     ],
+     [
+      8,
+      10
+     ]
+    ]
+   },
+   "rule": "expression"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 80,
+   "inputs": {
+    "a": 10,
+    "b": 8
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 40,
+   "inputs": {
+    "a": 10,
+    "b": 4
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 80,
+   "inputs": {
+    "a": 10,
+    "b": 8
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "produces": 200,
+   "inputs": {
+    "ns": [
+     80,
+     40,
+     80
+    ]
+   },
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s1",
+  "s7"
+ ]
 }

@@ -7,14 +7,26 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "2 4/5 = 2 + 4/5"
+      "produces": [
+        2,
+        "4/5"
+      ],
+      "inputs": {
+        "xs": [
+          "2 4/5"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "2 = 10/5"
+      "produces": "10/5",
+      "inputs": {
+        "w": 2,
+        "d": 5
+      }
     },
     {
       "id": "s3",
@@ -22,7 +34,13 @@
         "s1",
         "s2"
       ],
-      "produces": "10 + 4 = 14: 10/5 + 4/5 = 14/5"
+      "produces": "14/5",
+      "inputs": {
+        "xs": [
+          "10/5",
+          "4/5"
+        ]
+      }
     }
   ],
   "answer": [

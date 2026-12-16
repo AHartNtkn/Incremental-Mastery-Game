@@ -7,16 +7,30 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "(3 × 10¢) + 17¢ = 47¢: 5 dollars 47 cents",
-      "answers": "q80d56e5f24"
+      "produces": 547,
+      "answers": "q80d56e5f24",
+      "inputs": {
+        "coins": {
+          "dollar": 5,
+          "dime": 3,
+          "penny": 17
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "(3 × 25¢) + 20¢ = 95¢: 4 dollars 95 cents",
-      "answers": "q80d56e5f24"
+      "produces": 495,
+      "answers": "q80d56e5f24",
+      "inputs": {
+        "coins": {
+          "dollar": 4,
+          "quarter": 3,
+          "dime": 2
+        }
+      }
     },
     {
       "id": "s3",
@@ -24,7 +38,14 @@
         "s1",
         "s2"
       ],
-      "produces": "5 dollars + 4 dollars = 9 dollars"
+      "produces": 9,
+      "inputs": {
+        "amounts": [
+          5,
+          4
+        ]
+      },
+      "rule": "add"
     },
     {
       "id": "s4",
@@ -32,16 +53,28 @@
         "s1",
         "s2"
       ],
-      "produces": "47 cents + 95 cents = 142 cents",
-      "answers": "q138dfb551a"
+      "produces": 142,
+      "answers": "q138dfb551a",
+      "inputs": {
+        "a": 47,
+        "b": 95
+      }
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "142 cents = 1 dollar 42 cents",
-      "answers": "qe2b3cd02ae"
+      "produces": [
+        1,
+        42
+      ],
+      "answers": "qe2b3cd02ae",
+      "inputs": {
+        "q": 142,
+        "unit": "cents",
+        "to": "dollars"
+      }
     },
     {
       "id": "s6",
@@ -49,7 +82,17 @@
         "s3",
         "s5"
       ],
-      "produces": "9 dollars + 1 dollar 42 cents = 10 dollars 42 cents = $10.42"
+      "produces": "$10.42",
+      "inputs": {
+        "amounts": [
+          9,
+          [
+            1,
+            42
+          ]
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "3 h 7 min = 2 h 67 min (1 h = 60 min; 60 min + 7 min = 67 min)"
+      "produces": "2 h 67 min",
+      "inputs": {
+        "amount": "3 h 7 min"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -16,6 +20,10 @@
         "given:b"
       ],
       "produces": "67 min − 42 min = 25 min: 2 h 67 min − 42 min = 2 h 25 min",
+      "inputs": {
+        "a": 67,
+        "b": 42
+      },
       "answers": "qd78f219998"
     }
   ],

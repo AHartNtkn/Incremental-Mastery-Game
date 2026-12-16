@@ -1,26 +1,35 @@
 {
-  "problem": "q98ca9e3833",
-  "solution": "s72469e7b",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "3 lb = 48 oz",
-      "answers": "q264991454b"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "48 oz = 2 × 24 oz: 2 times as much",
-      "answers": "q16bbda9f40"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q98ca9e3833",
+ "solution": "s72469e7b",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": 48,
+   "inputs": {
+    "q": 3,
+    "unit": "lb",
+    "to": "oz"
+   },
+   "answers": "q264991454b"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": 2,
+   "inputs": {
+    "a": 48,
+    "b": 24
+   },
+   "answers": "q16bbda9f40"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

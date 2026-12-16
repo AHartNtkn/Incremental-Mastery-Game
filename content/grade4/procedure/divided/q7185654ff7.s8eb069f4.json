@@ -1,32 +1,52 @@
 {
-  "problem": "q7185654ff7",
-  "solution": "s8eb069f4",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "8 in + 7 in = 15 in: 9 ft 8 in + 7 in = 9 ft 15 in"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "15 in = 1 ft 3 in",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s2"
-      ],
-      "produces": "9 ft + 1 ft 3 in = 10 ft 3 in"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q7185654ff7",
+ "solution": "s8eb069f4",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 15
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    1,
+    3
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 15,
+    "unit": "in",
+    "to": "ft"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s2"
+   ],
+   "produces": "10 ft 3 in",
+   "inputs": {
+    "units": [
+     "ft",
+     "in"
+    ],
+    "larger": [
+     9,
+     1
+    ],
+    "smaller": 3
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

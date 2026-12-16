@@ -1,40 +1,50 @@
 {
-  "problem": "qbf07fce6a2",
-  "solution": "s35e92fa3",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "6 9/10 = 6 90/100",
-      "answers": "qf7b9c8f502"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "6 + 1 = 7"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "90/100 + 10/100 = 100/100 = 1"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "7 + 1 = 8"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qbf07fce6a2",
+ "solution": "s35e92fa3",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": "6 90/100",
+   "inputs": {
+    "x": "6 9/10",
+    "d": 100
+   },
+   "answers": "qf7b9c8f502"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 7
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": "100/100",
+   "inputs": {
+    "xs": [
+     "90/100",
+     "10/100"
+    ]
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 8
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

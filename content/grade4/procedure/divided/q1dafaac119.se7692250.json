@@ -7,14 +7,22 @@
       "works_on": [
         "given:coins"
       ],
-      "produces": "10 dimes make 1 dollar: 1 dime = 1/10 dollar"
+      "produces": "1/10",
+      "inputs": {
+        "coin": "dime"
+      },
+      "rule": "coin_fraction"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "1/10 dollar = $0.10"
+      "produces": "$0.10",
+      "inputs": {
+        "x": "1/10"
+      },
+      "rule": "as_decimal"
     }
   ],
   "answer": [

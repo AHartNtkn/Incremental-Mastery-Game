@@ -7,14 +7,22 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "3 1/4 = 3 + 1/4"
+      "produces": [
+        3,
+        "1/4"
+      ],
+      "inputs": {
+        "xs": [
+          "3 1/4"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "3 = 12/4"
+      "produces": "12/4"
     },
     {
       "id": "s3",
@@ -22,8 +30,12 @@
         "s1",
         "s2"
       ],
-      "produces": "12/4 + 1/4 = 13/4 (12 + 1 = 13)",
-      "answers": "q226afab773"
+      "produces": "13/4",
+      "answers": "q226afab773",
+      "inputs": {
+        "a": "12/4",
+        "b": "1/4"
+      }
     }
   ],
   "answer": [

@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "5 lb 9 oz = 4 lb 25 oz (1 lb = 16 oz; 16 oz + 9 oz = 25 oz)"
+      "produces": "4 lb 25 oz",
+      "inputs": {
+        "amount": "5 lb 9 oz"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,7 @@
         "s1",
         "given:b"
       ],
-      "produces": "4 lb − 2 lb = 2 lb"
+      "produces": 2
     },
     {
       "id": "s3",
@@ -23,7 +27,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "25 oz − 14 oz = 11 oz",
+      "produces": 11,
+      "inputs": {
+        "a": 25,
+        "b": 14
+      },
       "answers": "qd78f219998"
     }
   ],

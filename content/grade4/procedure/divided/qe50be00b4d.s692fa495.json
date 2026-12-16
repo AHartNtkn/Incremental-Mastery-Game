@@ -8,14 +8,28 @@
         "given:k",
         "given:x"
       ],
-      "produces": "120 × 3/8 = (120 × 3)/8"
+      "produces": [
+        [
+          120,
+          3
+        ],
+        8
+      ],
+      "inputs": {
+        "k": 120,
+        "x": "3/8"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "120 × 3 = 360: (120 × 3)/8 = 360/8",
+      "produces": 360,
+      "inputs": {
+        "a": 120,
+        "b": 3
+      },
       "answers": "q286dc7af2c"
     },
     {
@@ -23,7 +37,11 @@
       "works_on": [
         "s2"
       ],
-      "produces": "360/8 = 360 ÷ 8 = 45",
+      "produces": 45,
+      "inputs": {
+        "a": 360,
+        "b": 8
+      },
       "answers": "q1921188561"
     }
   ],

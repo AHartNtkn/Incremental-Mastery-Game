@@ -1,33 +1,37 @@
 {
-  "problem": "qf86760374a",
-  "solution": "s1c9266fb",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "16 oz − 15 oz = 1 oz: 15 oz + 1 oz = 16 oz = 1 lb, so 15 oz = 1 lb − 1 oz",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "4 lb + 1 lb = 5 lb: 4 lb 11 oz + 1 lb = 5 lb 11 oz"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "11 − 1 = 10: 5 lb 11 oz − 1 oz = 5 lb 10 oz"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qf86760374a",
+ "solution": "s1c9266fb",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 1,
+   "answers": "qd78f219998",
+   "inputs": {
+    "a": 16,
+    "b": 15
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": 5
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": "5 lb 10 oz"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

@@ -1,25 +1,37 @@
 {
-  "problem": "q3e84d97737",
-  "solution": "s439b6d1f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:k"
-      ],
-      "produces": "1 unit + 6 units = 7 units: together = 7 × 6,047"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "7 × 6,047 = 42,329: together = 42,329",
-      "answers": "q0f47081263"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q3e84d97737",
+ "solution": "s439b6d1f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:k"
+   ],
+   "produces": [
+    7,
+    6047
+   ],
+   "inputs": {
+    "a": 6047,
+    "k": 6
+   },
+   "rule": "setup"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 42329,
+   "inputs": {
+    "a": 7,
+    "b": 6047
+   },
+   "answers": "q0f47081263"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

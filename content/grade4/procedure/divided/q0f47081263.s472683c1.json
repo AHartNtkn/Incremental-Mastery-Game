@@ -8,28 +8,52 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 4,309 = 4 × 9 ones + 4 × 0 tens + 4 × 3 hundreds + 4 × 4 thousands"
+   "produces": [
+    [
+     4,
+     9
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     300
+    ],
+    [
+     4,
+     4000
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 4309
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 9 ones = 36 ones"
+   "produces": 36
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "36 ones = 3 tens 6 ones"
+   "produces": {
+    "10": 3,
+    "1": 6
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 0 tens = 0 tens"
+   "produces": 0
   },
   {
    "id": "s4",
@@ -37,28 +61,43 @@
     "s3",
     "s2"
    ],
-   "produces": "0 tens + 3 tens = 3 tens"
+   "produces": 30
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 3 hundreds = 12 hundreds"
+   "produces": 1200,
+   "inputs": {
+    "a": 4,
+    "b": 300
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "s5"
    ],
-   "produces": "12 hundreds = 1 thousand 2 hundreds"
+   "produces": {
+    "1000": 1,
+    "100": 2
+   },
+   "inputs": {
+    "c": 12,
+    "u": "hundreds"
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 4 thousands = 16 thousands"
+   "produces": 16000,
+   "inputs": {
+    "a": 4,
+    "b": 4000
+   }
   },
   {
    "id": "s8",
@@ -66,8 +105,12 @@
     "s7",
     "s6"
    ],
-   "produces": "16 thousands + 1 thousand = 17 thousands",
-   "answers": "q226afab773"
+   "produces": 17000,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 16000,
+    "b": 1000
+   }
   },
   {
    "id": "s9",
@@ -77,7 +120,15 @@
     "s4",
     "s2"
    ],
-   "produces": "17 thousands 2 hundreds 3 tens 6 ones = 17,236: 4 × 4,309 = 17,236"
+   "produces": 17236,
+   "inputs": {
+    "counts": {
+     "1000": 17,
+     "100": 2,
+     "10": 3,
+     "1": 6
+    }
+   }
   }
  ],
  "answer": [

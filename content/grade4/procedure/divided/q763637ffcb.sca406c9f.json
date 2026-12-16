@@ -1,41 +1,60 @@
 {
-  "problem": "q763637ffcb",
-  "solution": "sca406c9f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "3 days + 9 days = 12 days"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "12 h + 20 h = 32 h",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "32 h = 1 day 8 h",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "12 days 32 h = 12 days + 1 day 8 h = 13 days 8 h",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q763637ffcb",
+ "solution": "sca406c9f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 12
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 32,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 12,
+    "b": 20
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    1,
+    8
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 32,
+    "unit": "h",
+    "to": "day"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "13 day 8 h",
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 12,
+    "b": [
+     1,
+     8
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

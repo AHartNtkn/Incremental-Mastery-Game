@@ -1,41 +1,69 @@
 {
-  "problem": "qf86760374a",
-  "solution": "sda560690",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "16 oz − 11 oz = 5 oz: 11 oz + 5 oz = 16 oz = 1 lb",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "15 − 5 = 10: 15 oz = 5 oz + 10 oz"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "4 lb 11 oz + 5 oz = 4 lb + 1 lb = 5 lb"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "5 lb + 10 oz = 5 lb 10 oz"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qf86760374a",
+ "solution": "sda560690",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 5,
+   "answers": "qd78f219998",
+   "inputs": {
+    "a": 16,
+    "b": 11
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": "5 lb",
+   "inputs": {
+    "units": [
+     "lb",
+     "oz"
+    ],
+    "larger": 4,
+    "smaller": [
+     11,
+     5
+    ]
+   },
+   "rule": "add"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "5 lb 10 oz",
+   "inputs": {
+    "units": [
+     "lb",
+     "oz"
+    ],
+    "larger": 5,
+    "smaller": 10
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

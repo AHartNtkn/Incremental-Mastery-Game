@@ -1,48 +1,87 @@
 {
-  "problem": "q5255e5f60b",
-  "solution": "sa8b87064",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
-      ],
-      "produces": "side lengths: bottom 15 m, height 4 m, notch 5 m wide and 2 m deep, top pieces 5 m and 5 m; 5 m + 5 m + 5 m = 15 m, the bottom"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure",
-        "s1"
-      ],
-      "produces": "A = (15 × 4) − (2 × 5): the whole rectangle less the notch"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "15 × 4 = 60",
-      "answers": "q0be491d1aa"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "2 × 5 = 10"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3",
-        "s4"
-      ],
-      "produces": "60 − 10 = 50: A = 50 m²"
+ "problem": "q5255e5f60b",
+ "solution": "sa8b87064",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": {
+    "bottom": "15 m",
+    "height": "4 m",
+    "notch_width": "5 m",
+    "notch_depth": "2 m",
+    "top": [
+     "5 m",
+     "5 m"
+    ]
+   },
+   "inputs": {
+    "figure": "a rectangle with a rectangular notch cut into the middle of one long side"
+   },
+   "rule": "lengths"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure",
+    "s1"
+   ],
+   "produces": [
+    [
+     15,
+     4
+    ],
+    [
+     2,
+     5
+    ]
+   ],
+   "inputs": {
+    "lengths": {
+     "bottom": "15 m",
+     "height": "4 m",
+     "notch_width": "5 m",
+     "notch_depth": "2 m",
+     "top": [
+      "5 m",
+      "5 m"
+     ]
     }
-  ],
-  "answer": [
-    "s1",
-    "s5"
-  ]
+   },
+   "rule": "whole_less_notch"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 60,
+   "inputs": {
+    "a": 15,
+    "b": 4
+   },
+   "answers": "q0be491d1aa"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 10
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3",
+    "s4"
+   ],
+   "produces": 50
+  }
+ ],
+ "answer": [
+  "s1",
+  "s5"
+ ]
 }

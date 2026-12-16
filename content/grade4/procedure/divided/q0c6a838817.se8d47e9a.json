@@ -1,38 +1,186 @@
 {
-  "problem": "q0c6a838817",
-  "solution": "se8d47e9a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
+ "problem": "q0c6a838817",
+ "solution": "se8d47e9a",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0,
+       6
       ],
-      "produces": "AB goes 3 columns across and 1 row up; DC goes 3 columns across and 1 row up"
+      [
+       3,
+       7
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "points": {
+      "A": [
+       0,
+       6
+      ],
+      "B": [
+       3,
+       7
+      ],
+      "C": [
+       5,
+       1
+      ],
+      "D": [
+       2,
+       0
+      ]
+     }
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure"
+    "sides": [
+     "AB",
+     "DC"
+    ]
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     2,
+     -6
+    ],
+    [
+     2,
+     -6
+    ]
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0,
+       6
       ],
-      "produces": "AD goes 6 rows down and 2 columns across; BC goes 6 rows down and 2 columns across"
+      [
+       3,
+       7
+      ],
+      [
+       5,
+       1
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "points": {
+      "A": [
+       0,
+       6
+      ],
+      "B": [
+       3,
+       7
+      ],
+      "C": [
+       5,
+       1
+      ],
+      "D": [
+       2,
+       0
+      ]
+     }
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "AB ∥ DC"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "AD ∥ BC"
-    }
-  ],
-  "answer": [
-    "s3",
-    "s4"
-  ]
+    "sides": [
+     "AD",
+     "BC"
+    ]
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    "AB",
+    "DC"
+   ],
+   "inputs": {
+    "sides": [
+     "AB",
+     "DC"
+    ],
+    "shifts": [
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   "rule": "compare"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    "AD",
+    "BC"
+   ],
+   "inputs": {
+    "sides": [
+     "AD",
+     "BC"
+    ],
+    "shifts": [
+     [
+      2,
+      -6
+     ],
+     [
+      2,
+      -6
+     ]
+    ]
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s3",
+  "s4"
+ ]
 }

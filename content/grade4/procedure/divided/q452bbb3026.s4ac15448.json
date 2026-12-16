@@ -1,57 +1,88 @@
 {
-  "problem": "q452bbb3026",
-  "solution": "s4ac15448",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "1 km + 4 km = 5 km"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "734 = 730 + 4"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:xs"
-      ],
-      "produces": "4 m + 396 m = 400 m",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "730 m + 400 m = 1,130 m: 734 m + 396 m = 1,130 m",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "1,130 m = 1 km 130 m",
-      "answers": "qf51efd329c"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s5"
-      ],
-      "produces": "5 km + 1 km 130 m = 6 km 130 m"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q452bbb3026",
+ "solution": "s4ac15448",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 5
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": [
+    730,
+    4
+   ]
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:xs"
+   ],
+   "produces": 400,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 4,
+    "b": 396
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 1130,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 730,
+    "b": 400
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": [
+    1,
+    130
+   ],
+   "answers": "qf51efd329c",
+   "inputs": {
+    "q": 1130,
+    "unit": "m",
+    "to": "km"
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s1",
+    "s5"
+   ],
+   "produces": "6 km 130 m",
+   "inputs": {
+    "units": [
+     "km",
+     "m"
+    ],
+    "larger": [
+     5,
+     1
+    ],
+    "smaller": 130
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

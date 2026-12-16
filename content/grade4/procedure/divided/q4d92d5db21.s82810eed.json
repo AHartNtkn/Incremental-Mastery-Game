@@ -7,7 +7,12 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "16 gal = 64 qt",
+      "produces": 64,
+      "inputs": {
+        "q": 16,
+        "unit": "gal",
+        "to": "qt"
+      },
       "answers": "q074af05e71"
     },
     {
@@ -16,7 +21,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "64 qt > 44 qt: 16 gal is greater"
+      "produces": ">",
+      "inputs": {
+        "a": 64,
+        "b": 44
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

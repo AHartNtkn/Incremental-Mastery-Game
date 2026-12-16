@@ -8,7 +8,65 @@
         "given:figure",
         "given:lines"
       ],
-      "produces": "a line drawn perpendicular to WX, crossing both WX and YZ"
+      "produces": [
+        [
+          60,
+          0
+        ],
+        [
+          60,
+          51.8
+        ]
+      ],
+      "inputs": {
+        "figure": {
+          "segments": [
+            [
+              [
+                0.0,
+                51.8
+              ],
+              [
+                123.8,
+                51.8
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                122.4,
+                0.0
+              ]
+            ]
+          ],
+          "points": {
+            "W": [
+              0.0,
+              51.8
+            ],
+            "X": [
+              123.8,
+              51.8
+            ],
+            "Y": [
+              0.0,
+              0.0
+            ],
+            "Z": [
+              122.4,
+              0.0
+            ]
+          }
+        },
+        "lines": [
+          "WX",
+          "YZ"
+        ]
+      },
+      "rule": "perpendicular"
     },
     {
       "id": "s2",
@@ -16,7 +74,30 @@
         "s1",
         "given:figure"
       ],
-      "produces": "YZ is also perpendicular to that line: WX and YZ are parallel"
+      "produces": "parallel",
+      "inputs": {
+        "line": [
+          [
+            60,
+            0
+          ],
+          [
+            60,
+            51.8
+          ]
+        ],
+        "segment": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            122.4,
+            0.0
+          ]
+        ]
+      },
+      "rule": "test"
     }
   ],
   "answer": [

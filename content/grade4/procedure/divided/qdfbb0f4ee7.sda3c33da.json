@@ -1,40 +1,55 @@
 {
-  "problem": "qdfbb0f4ee7",
-  "solution": "sda3c33da",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "10 + 3 = 13: 10 gal + 3 gal = 13 gal"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "3 qt + 3 qt = 6 qt"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "6 qt = 1 gal 2 qt",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "13 gal 6 qt = 13 gal + 1 gal 2 qt = 14 gal 2 qt",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qdfbb0f4ee7",
+ "solution": "sda3c33da",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 13
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 6
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    1,
+    2
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 6,
+    "unit": "qt",
+    "to": "gal"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "14 gal 2 qt",
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 13,
+    "b": [
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

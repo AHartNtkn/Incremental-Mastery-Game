@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "4 h = 3 h 60 min (1 h = 60 min)"
+      "produces": "3 h 60 min",
+      "inputs": {
+        "amount": "4 h"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -16,6 +20,10 @@
         "given:b"
       ],
       "produces": "60 min − 12 min = 48 min: 3 h 60 min − 12 min = 3 h 48 min",
+      "inputs": {
+        "a": 60,
+        "b": 12
+      },
       "answers": "q05a340fd0a"
     }
   ],

@@ -8,28 +8,56 @@
     "given:a",
     "given:b"
    ],
-   "produces": "45 × 58 = 5 × 8 ones + 5 × 5 tens + 4 tens × 8 + 4 tens × 5 tens"
+   "produces": [
+    [
+     5,
+     8
+    ],
+    [
+     5,
+     50
+    ],
+    [
+     40,
+     8
+    ],
+    [
+     40,
+     50
+    ]
+   ],
+   "inputs": {
+    "a": 45,
+    "b": 58
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 8 ones = 40 ones"
+   "produces": 40
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "40 ones = 4 tens 0 ones: 0 ones written, 4 tens regrouped"
+   "produces": {
+    "10": 4,
+    "1": 0
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 5 tens = 25 tens"
+   "produces": 250,
+   "inputs": {
+    "a": 5,
+    "b": 50
+   }
   },
   {
    "id": "s4",
@@ -37,8 +65,12 @@
     "s3",
     "s2"
    ],
-   "produces": "25 tens + 4 tens = 29 tens",
-   "answers": "q226afab773"
+   "produces": 290,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 250,
+    "b": 40
+   }
   },
   {
    "id": "s5",
@@ -46,35 +78,48 @@
     "s4",
     "s2"
    ],
-   "produces": "29 tens 0 ones = 290: 5 × 58 = 290"
+   "produces": 290
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 8 = 32 tens"
+   "produces": 320,
+   "inputs": {
+    "a": 40,
+    "b": 8
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "32 tens = 320"
+   "produces": 320
   },
   {
    "id": "s8",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 5 tens = 20 hundreds"
+   "produces": 2000,
+   "inputs": {
+    "a": 40,
+    "b": 50
+   }
   },
   {
    "id": "s9",
    "works_on": [
     "s8"
    ],
-   "produces": "20 hundreds = 2,000"
+   "produces": 2000,
+   "inputs": {
+    "counts": {
+     "100": 20
+    }
+   }
   },
   {
    "id": "s10",
@@ -82,7 +127,11 @@
     "s7",
     "s9"
    ],
-   "produces": "320 + 2,000 = 2,320: 40 × 58 = 2,320"
+   "produces": 2320,
+   "inputs": {
+    "a": 320,
+    "b": 2000
+   }
   },
   {
    "id": "s11",
@@ -90,8 +139,12 @@
     "s5",
     "s10"
    ],
-   "produces": "290 + 2,320 = 2,610: 45 × 58 = 2,610",
-   "answers": "q138dfb551a"
+   "produces": 2610,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 290,
+    "b": 2320
+   }
   }
  ],
  "answer": [

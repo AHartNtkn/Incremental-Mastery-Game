@@ -1,34 +1,53 @@
 {
-  "problem": "q6f93abfab3",
-  "solution": "se62f274d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n",
-        "given:d"
-      ],
-      "produces": "9 thousands + 1 thousand = 10 thousands = 1 ten thousand 0 thousands"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:n",
-        "s1"
-      ],
-      "produces": "1 ten thousand + 1 ten thousand = 2 ten thousands"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:n",
-        "s1",
-        "s2"
-      ],
-      "produces": "2 ten thousands 0 thousands 1 hundred 1 ten 2 ones = 20,112"
+ "problem": "q6f93abfab3",
+ "solution": "se62f274d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n",
+    "given:d"
+   ],
+   "produces": {
+    "10000": 1
+   },
+   "inputs": {
+    "c": 10,
+    "u": "thousands"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:n",
+    "s1"
+   ],
+   "produces": 20000,
+   "inputs": {
+    "a": 10000,
+    "b": 10000
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:n",
+    "s1",
+    "s2"
+   ],
+   "produces": 20112,
+   "inputs": {
+    "counts": {
+     "10000": 2,
+     "1000": 0,
+     "100": 1,
+     "10": 1,
+     "1": 2
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

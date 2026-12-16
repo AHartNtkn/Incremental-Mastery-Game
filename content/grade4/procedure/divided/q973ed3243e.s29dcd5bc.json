@@ -1,25 +1,39 @@
 {
-  "problem": "q973ed3243e",
-  "solution": "s29dcd5bc",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n",
-        "given:d"
-      ],
-      "produces": "0 ten thousands + 1 ten thousand = 1 ten thousand"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:n",
-        "s1"
-      ],
-      "produces": "6 hundred thousands 1 ten thousand 5 thousands 4 hundreds 7 tens 2 ones = 615,472"
+ "problem": "q973ed3243e",
+ "solution": "s29dcd5bc",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n",
+    "given:d"
+   ],
+   "produces": 10000,
+   "inputs": {
+    "a": 0,
+    "b": 10000
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:n",
+    "s1"
+   ],
+   "produces": 615472,
+   "inputs": {
+    "counts": {
+     "100000": 6,
+     "10000": 1,
+     "1000": 5,
+     "100": 4,
+     "10": 7,
+     "1": 2
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

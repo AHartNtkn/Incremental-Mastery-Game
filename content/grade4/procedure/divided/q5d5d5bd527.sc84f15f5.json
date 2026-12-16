@@ -1,35 +1,92 @@
 {
-  "problem": "q5d5d5bd527",
-  "solution": "sc84f15f5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:shape",
-        "given:facts"
+ "problem": "q5d5d5bd527",
+ "solution": "sc84f15f5",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:shape",
+    "given:facts"
+   ],
+   "produces": {
+    "equal_sides": true
+   },
+   "inputs": {
+    "shape": {
+     "polygon": [
+      [
+       0,
+       0
       ],
-      "produces": "sides measured: all 4 the same length"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:shape",
-        "given:facts"
+      [
+       2,
+       5
       ],
-      "produces": "opposite sides parallel: 2 pairs of parallel sides"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
+      [
+       7,
+       7
       ],
-      "produces": "4 equal sides, 2 pairs of parallel sides: a rhombus"
+      [
+       5,
+       2
+      ]
+     ]
     }
-  ],
-  "answer": [
+   },
+   "rule": "attribute"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:shape",
+    "given:facts"
+   ],
+   "produces": {
+    "parallel_pairs": 2
+   },
+   "inputs": {
+    "shape": {
+     "polygon": [
+      [
+       0,
+       0
+      ],
+      [
+       2,
+       5
+      ],
+      [
+       7,
+       7
+      ],
+      [
+       5,
+       2
+      ]
+     ]
+    }
+   },
+   "rule": "attribute"
+  },
+  {
+   "id": "s3",
+   "works_on": [
     "s1",
-    "s2",
-    "s3"
-  ]
+    "s2"
+   ],
+   "produces": "rhombus",
+   "inputs": {
+    "attributes": {
+     "equal_sides": true,
+     "parallel_pairs": 2
+    }
+   },
+   "rule": "name"
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2",
+  "s3"
+ ]
 }

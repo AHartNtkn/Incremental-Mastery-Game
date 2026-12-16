@@ -1,32 +1,67 @@
 {
-  "problem": "q25454159ad",
-  "solution": "s522f4f8f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:line"
-      ],
-      "produces": "0 kg to 4 kg cut into 4 equal parts: marks at 0, 1 kg, 2 kg, 3 kg and 4 kg"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "2,900 g = 2 kg 900 g",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 kg 900 g is 100 g less than 3 kg: just before the 3 kg mark"
+ "problem": "q25454159ad",
+ "solution": "s522f4f8f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:line"
+   ],
+   "produces": [
+    "0 kg",
+    "1 kg",
+    "2 kg",
+    "3 kg",
+    "4 kg"
+   ],
+   "inputs": {
+    "line": {
+     "ticks": 5,
+     "labels": {
+      "0": "0 kg",
+      "4": "4 kg"
+     }
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   },
+   "rule": "marks"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    2,
+    900
+   ],
+   "inputs": {
+    "q": 2900,
+    "unit": "g",
+    "to": "kg"
+   },
+   "answers": "qe2b3cd02ae"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "2 kg 900 g",
+   "inputs": {
+    "x": "2 kg 900 g",
+    "marks": [
+     "0 kg",
+     "1 kg",
+     "2 kg",
+     "3 kg",
+     "4 kg"
+    ]
+   },
+   "rule": "point"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

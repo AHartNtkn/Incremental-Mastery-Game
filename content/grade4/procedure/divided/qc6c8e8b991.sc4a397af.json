@@ -7,28 +7,46 @@
       "works_on": [
         "given:coins"
       ],
-      "produces": "4 quarters make 1 dollar: 1 quarter = 1/4 dollar"
+      "produces": "1/4",
+      "inputs": {
+        "coin": "quarter"
+      },
+      "rule": "coin_fraction"
     },
     {
       "id": "s2",
       "works_on": [
         "given:coins"
       ],
-      "produces": "1 quarter = 25¢"
+      "produces": 25,
+      "inputs": {
+        "coins": {
+          "quarter": 1
+        }
+      },
+      "rule": "cents"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "25¢ = 25/100 dollar"
+      "produces": "25/100",
+      "inputs": {
+        "cents": 25
+      },
+      "rule": "cents_fraction"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "25/100 dollar = $0.25"
+      "produces": "$0.25",
+      "inputs": {
+        "x": "25/100"
+      },
+      "rule": "as_decimal"
     }
   ],
   "answer": [

@@ -7,7 +7,14 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "6 qt 3 c + 1 c = 7 qt (3 c + 1 c = 4 c = 1 qt)"
+      "produces": [
+        "1 c",
+        "7 qt"
+      ],
+      "inputs": {
+        "start": "6 qt 3 c"
+      },
+      "rule": "to_next"
     },
     {
       "id": "s2",
@@ -15,7 +22,15 @@
         "s1",
         "given:a"
       ],
-      "produces": "7 qt + 1 qt 1 c = 8 qt 1 c"
+      "produces": [
+        "1 qt 1 c",
+        "8 qt 1 c"
+      ],
+      "inputs": {
+        "start": "7 qt",
+        "target": "8 qt 1 c"
+      },
+      "rule": "jump"
     },
     {
       "id": "s3",
@@ -23,7 +38,14 @@
         "s1",
         "s2"
       ],
-      "produces": "1 c + 1 qt 1 c = 1 qt 2 c"
+      "produces": "1 qt 2 c",
+      "inputs": {
+        "xs": [
+          "1 c",
+          "1 qt 1 c"
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

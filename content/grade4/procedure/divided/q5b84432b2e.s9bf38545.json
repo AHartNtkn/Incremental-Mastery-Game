@@ -8,28 +8,48 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 61 = 3 × 1 one + 3 × 6 tens"
+   "produces": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     60
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 61
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 one = 3 ones"
+   "produces": 3
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 6 tens = 18 tens"
+   "produces": 180,
+   "inputs": {
+    "a": 3,
+    "b": 60
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "18 tens = 1 hundred 8 tens"
+   "produces": {
+    "100": 1,
+    "10": 8
+   }
   },
   {
    "id": "s4",
@@ -37,7 +57,7 @@
     "s3",
     "s1"
    ],
-   "produces": "1 hundred 8 tens 3 ones = 183: 3 × 61 = 183"
+   "produces": 183
   }
  ],
  "answer": [

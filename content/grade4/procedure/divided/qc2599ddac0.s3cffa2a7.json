@@ -8,21 +8,39 @@
         "given:x",
         "given:y"
       ],
-      "produces": "4 1/5 − 2 4/5 = (4 1/5 − 2) − 4/5"
+      "produces": [
+        "4 1/5",
+        2,
+        "4/5"
+      ],
+      "inputs": {
+        "x": "4 1/5",
+        "y": "2 4/5"
+      },
+      "rule": "split"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "4 1/5 − 2 = 2 1/5"
+      "produces": "2 1/5",
+      "inputs": {
+        "x": "4 1/5",
+        "y": 2
+      },
+      "rule": "subtract"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "2 1/5 = 1 6/5"
+      "produces": "1 6/5",
+      "inputs": {
+        "x": "2 1/5",
+        "d": 5
+      }
     },
     {
       "id": "s4",
@@ -30,7 +48,12 @@
         "s1",
         "s3"
       ],
-      "produces": "1 6/5 − 4/5 = 1 2/5"
+      "produces": "1 2/5",
+      "inputs": {
+        "x": "1 6/5",
+        "y": "4/5"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

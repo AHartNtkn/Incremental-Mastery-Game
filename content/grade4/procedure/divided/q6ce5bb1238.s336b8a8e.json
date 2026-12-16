@@ -1,40 +1,69 @@
 {
-  "problem": "q6ce5bb1238",
-  "solution": "s336b8a8e",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "6 tens − 4 tens = 2 tens = 20: 40 s + 20 s = 60 s = 1 min"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "27 s = 20 s + 7 s"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s1",
-        "s2"
-      ],
-      "produces": "5 min 40 s + 20 s = 5 min + 1 min = 6 min"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2"
-      ],
-      "produces": "6 min + 7 s = 6 min 7 s"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q6ce5bb1238",
+ "solution": "s336b8a8e",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 20
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": [
+    20,
+    7
+   ],
+   "inputs": {
+    "count": 27,
+    "need": 20
+   },
+   "rule": "split"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s1",
+    "s2"
+   ],
+   "produces": "6 min",
+   "inputs": {
+    "units": [
+     "min",
+     "s"
+    ],
+    "larger": 5,
+    "smaller": [
+     40,
+     20
+    ]
+   },
+   "rule": "add"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2"
+   ],
+   "produces": "6 min 7 s",
+   "inputs": {
+    "units": [
+     "min",
+     "s"
+    ],
+    "larger": 6,
+    "smaller": 7
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

@@ -1,78 +1,114 @@
 {
-  "problem": "q452bbb3026",
-  "solution": "sc1f37068",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "734 = 700 + 34"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "396 = 300 + 96"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "700 + 300: 7 hundreds + 3 hundreds = 10 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "10 hundreds = 1 thousand = 1,000: 700 m + 300 m = 1,000 m"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "34 m + 96 m = 130 m",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s4",
-        "s5"
-      ],
-      "produces": "1,000 m + 130 m = 1,130 m: 734 m + 396 m = 1,130 m"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "1,130 m = 1 km 130 m",
-      "answers": "qf51efd329c"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "1 km + 4 km = 5 km"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s8",
-        "s7"
-      ],
-      "produces": "5 km + 1 km 130 m = 6 km 130 m"
-    }
-  ],
-  "answer": [
-    "s9"
-  ]
+ "problem": "q452bbb3026",
+ "solution": "sc1f37068",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": [
+    700,
+    34
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": [
+    300,
+    96
+   ]
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": {
+    "100": 10
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 1000
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 130,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 34,
+    "b": 96
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s4",
+    "s5"
+   ],
+   "produces": 1130,
+   "inputs": {
+    "a": 1000,
+    "b": 130
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": [
+    1,
+    130
+   ],
+   "answers": "qf51efd329c",
+   "inputs": {
+    "q": 1130,
+    "unit": "m",
+    "to": "km"
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 5
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s8",
+    "s7"
+   ],
+   "produces": "6 km 130 m",
+   "inputs": {
+    "units": [
+     "km",
+     "m"
+    ],
+    "larger": [
+     5,
+     1
+    ],
+    "smaller": 130
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s9"
+ ]
 }

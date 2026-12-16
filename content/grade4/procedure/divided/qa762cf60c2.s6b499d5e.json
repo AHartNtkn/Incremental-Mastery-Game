@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "4 kg 125 g = 3 kg 1,125 g (1 kg = 1,000 g; 1,000 g + 125 g = 1,125 g)"
+      "produces": "3 kg 1,125 g",
+      "inputs": {
+        "amount": "4 kg 125 g"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,14 +19,26 @@
         "s1",
         "given:b"
       ],
-      "produces": "3 kg 1,125 g − 3 kg 250 g = 1,125 g − 250 g (3 kg − 3 kg = 0)"
+      "produces": [
+        "1,125 g",
+        "250 g"
+      ],
+      "inputs": {
+        "x": "3 kg 1,125 g",
+        "y": "3 kg 250 g"
+      },
+      "rule": "larger_first"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "1,125 g − 250 g = 875 g",
+      "produces": 875,
+      "inputs": {
+        "a": 1125,
+        "b": 250
+      },
       "answers": "q05a340fd0a"
     }
   ],

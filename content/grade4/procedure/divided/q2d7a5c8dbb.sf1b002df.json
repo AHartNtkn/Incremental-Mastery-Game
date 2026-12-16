@@ -8,35 +8,63 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 251 = 3 × 1 one + 3 × 5 tens + 3 × 2 hundreds"
+   "produces": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     50
+    ],
+    [
+     3,
+     200
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 251
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 one = 3 ones"
+   "produces": 3
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 5 tens = 15 tens"
+   "produces": 150,
+   "inputs": {
+    "a": 3,
+    "b": 50
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "15 tens = 1 hundred 5 tens"
+   "produces": {
+    "100": 1,
+    "10": 5
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 hundreds = 6 hundreds"
+   "produces": 600,
+   "inputs": {
+    "a": 3,
+    "b": 200
+   }
   },
   {
    "id": "s5",
@@ -44,7 +72,7 @@
     "s4",
     "s3"
    ],
-   "produces": "6 hundreds + 1 hundred = 7 hundreds"
+   "produces": 700
   },
   {
    "id": "s6",
@@ -53,7 +81,7 @@
     "s3",
     "s1"
    ],
-   "produces": "7 hundreds 5 tens 3 ones = 753: 3 × 251 = 753"
+   "produces": 753
   }
  ],
  "answer": [

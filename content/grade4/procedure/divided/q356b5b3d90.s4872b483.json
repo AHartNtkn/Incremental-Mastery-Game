@@ -7,7 +7,12 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "1 km = 1,000 m > 100 m"
+      "produces": ">",
+      "inputs": {
+        "a": "1 km",
+        "b": "100 m"
+      },
+      "rule": "compare"
     },
     {
       "id": "s2",
@@ -15,7 +20,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "10 km > 1 km > 100 m: 10 km is longer"
+      "produces": "<",
+      "inputs": {
+        "rel": ">",
+        "b": "10 km"
+      },
+      "rule": "chain"
     }
   ],
   "answer": [

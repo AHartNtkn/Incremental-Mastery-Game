@@ -7,14 +7,30 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "2 5/8 = 2 + 5/8"
+      "produces": [
+        2,
+        "5/8"
+      ],
+      "inputs": {
+        "xs": [
+          "2 5/8"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:xs"
       ],
-      "produces": "3 5/8 = 3 + 5/8"
+      "produces": [
+        3,
+        "5/8"
+      ],
+      "inputs": {
+        "xs": [
+          "3 5/8"
+        ]
+      }
     },
     {
       "id": "s3",
@@ -22,7 +38,7 @@
         "s1",
         "s2"
       ],
-      "produces": "2 + 3 = 5"
+      "produces": 5
     },
     {
       "id": "s4",
@@ -30,14 +46,26 @@
         "s1",
         "s2"
       ],
-      "produces": "5/8 + 5/8 = 10/8"
+      "produces": "10/8",
+      "inputs": {
+        "xs": [
+          "5/8",
+          "5/8"
+        ]
+      }
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "10/8 = 8/8 + 2/8"
+      "produces": [
+        "8/8",
+        "2/8"
+      ],
+      "inputs": {
+        "x": "10/8"
+      }
     },
     {
       "id": "s6",
@@ -45,7 +73,14 @@
         "s3",
         "s5"
       ],
-      "produces": "5 + 8/8 = 5 + 1 = 6"
+      "produces": 6,
+      "inputs": {
+        "xs": [
+          5,
+          "8/8"
+        ]
+      },
+      "rule": "combine"
     },
     {
       "id": "s7",
@@ -53,7 +88,13 @@
         "s6",
         "s5"
       ],
-      "produces": "6 + 2/8 = 6 2/8"
+      "produces": "6 2/8",
+      "inputs": {
+        "xs": [
+          6,
+          "2/8"
+        ]
+      }
     }
   ],
   "answer": [

@@ -8,28 +8,48 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 405 = 4 × 5 ones + 4 × 0 tens + 4 × 4 hundreds"
+   "produces": [
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     400
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 405
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 5 ones = 20 ones"
+   "produces": 20
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "20 ones = 2 tens 0 ones"
+   "produces": {
+    "10": 2,
+    "1": 0
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 0 tens = 0 tens"
+   "produces": 0
   },
   {
    "id": "s4",
@@ -37,14 +57,18 @@
     "s3",
     "s2"
    ],
-   "produces": "0 tens + 2 tens = 2 tens"
+   "produces": 20
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 4 hundreds = 16 hundreds"
+   "produces": 1600,
+   "inputs": {
+    "a": 4,
+    "b": 400
+   }
   },
   {
    "id": "s6",
@@ -53,7 +77,14 @@
     "s4",
     "s2"
    ],
-   "produces": "16 hundreds 2 tens 0 ones = 1,620: 4 × 405 = 1,620"
+   "produces": 1620,
+   "inputs": {
+    "counts": {
+     "100": 16,
+     "10": 2,
+     "1": 0
+    }
+   }
   }
  ],
  "answer": [

@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "25 min 8 s = 24 min 68 s (1 min = 60 s; 60 s + 8 s = 68 s)"
+      "produces": "24 min 68 s",
+      "inputs": {
+        "amount": "25 min 8 s"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "24 min − 12 min = 12 min",
+      "produces": 12,
+      "inputs": {
+        "a": 24,
+        "b": 12
+      },
       "answers": "qd78f219998"
     },
     {
@@ -24,7 +32,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "68 s − 46 s = 22 s",
+      "produces": 22,
+      "inputs": {
+        "a": 68,
+        "b": 46
+      },
       "answers": "qd78f219998"
     }
   ],

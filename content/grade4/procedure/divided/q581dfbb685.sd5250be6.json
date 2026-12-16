@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "32 kg 205 g = 31 kg 1,205 g (1 kg = 1,000 g; 1,000 g + 205 g = 1,205 g)"
+      "produces": "31 kg 1,205 g",
+      "inputs": {
+        "amount": "32 kg 205 g"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "31 kg − 5 kg = 26 kg",
+      "produces": 26,
+      "inputs": {
+        "a": 31,
+        "b": 5
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -24,7 +32,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "1,205 g − 316 g = 889 g",
+      "produces": 889,
+      "inputs": {
+        "a": 1205,
+        "b": 316
+      },
       "answers": "q5593b60055"
     }
   ],

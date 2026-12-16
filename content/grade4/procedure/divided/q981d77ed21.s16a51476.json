@@ -7,7 +7,12 @@
       "works_on": [
         "given:A"
       ],
-      "produces": "22 3/4 lb = 352 oz + 12 oz = 364 oz",
+      "produces": 364,
+      "inputs": {
+        "q": "22 3/4",
+        "unit": "lb",
+        "to": "oz"
+      },
       "answers": "q764e7a91ce"
     },
     {
@@ -16,7 +21,14 @@
         "s1",
         "given:s"
       ],
-      "produces": "364 oz ÷ 5 oz = 72 R 4 oz",
+      "produces": [
+        72,
+        4
+      ],
+      "inputs": {
+        "a": 364,
+        "b": 5
+      },
       "answers": "q462eb713cb"
     },
     {
@@ -24,7 +36,13 @@
       "works_on": [
         "s2"
       ],
-      "produces": "72 whole pieces of 5 oz, with 4 oz left over: 72 pieces"
+      "produces": 72,
+      "inputs": {
+        "division": [
+          72,
+          4
+        ]
+      }
     }
   ],
   "answer": [

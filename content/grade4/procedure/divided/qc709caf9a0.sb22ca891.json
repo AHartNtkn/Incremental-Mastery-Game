@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "12 lb = 11 lb 16 oz (1 lb = 16 oz)"
+      "produces": "11 lb 16 oz",
+      "inputs": {
+        "amount": "12 lb"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -16,6 +20,10 @@
         "given:b"
       ],
       "produces": "16 oz − 4 oz = 12 oz: 11 lb 16 oz − 4 oz = 11 lb 12 oz",
+      "inputs": {
+        "a": 16,
+        "b": 4
+      },
       "answers": "qd78f219998"
     }
   ],

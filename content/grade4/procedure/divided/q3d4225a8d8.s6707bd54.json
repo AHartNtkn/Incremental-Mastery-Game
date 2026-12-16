@@ -7,7 +7,12 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "4 lb = 64 oz",
+      "produces": 64,
+      "inputs": {
+        "q": 4,
+        "unit": "lb",
+        "to": "oz"
+      },
       "answers": "q6774129456"
     },
     {
@@ -16,7 +21,15 @@
         "given:a",
         "s1"
       ],
-      "produces": "68 oz > 64 oz: 68 oz < 4 lb is false"
+      "produces": [
+        false,
+        ">"
+      ],
+      "inputs": {
+        "a": 68,
+        "b": 64,
+        "rel": "<"
+      }
     }
   ],
   "answer": [

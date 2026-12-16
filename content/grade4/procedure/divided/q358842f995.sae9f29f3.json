@@ -8,7 +8,7 @@
         "given:x",
         "given:y"
       ],
-      "produces": "1 − 1 = 0"
+      "produces": 0
     },
     {
       "id": "s2",
@@ -16,7 +16,11 @@
         "given:x",
         "given:y"
       ],
-      "produces": "9/12 − 4/12 = 5/12"
+      "produces": "5/12",
+      "inputs": {
+        "x": "9/12",
+        "y": "4/12"
+      }
     },
     {
       "id": "s3",
@@ -24,7 +28,13 @@
         "s1",
         "s2"
       ],
-      "produces": "0 + 5/12 = 5/12"
+      "produces": "5/12",
+      "inputs": {
+        "xs": [
+          0,
+          "5/12"
+        ]
+      }
     }
   ],
   "answer": [

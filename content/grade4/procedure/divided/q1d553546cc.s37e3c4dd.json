@@ -1,25 +1,45 @@
 {
-  "problem": "q1d553546cc",
-  "solution": "s37e3c4dd",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "2,500 m = 2 km 500 m",
-      "answers": "qf51efd329c"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "5 km + 2 km 500 m = 7 km 500 m"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q1d553546cc",
+ "solution": "s37e3c4dd",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": [
+    2,
+    500
+   ],
+   "answers": "qf51efd329c",
+   "inputs": {
+    "q": 2500,
+    "unit": "m",
+    "to": "km"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": "7 km 500 m",
+   "inputs": {
+    "units": [
+     "km",
+     "m"
+    ],
+    "larger": [
+     5,
+     2
+    ],
+    "smaller": 500
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

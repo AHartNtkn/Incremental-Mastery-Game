@@ -1,34 +1,48 @@
 {
-  "problem": "qa39ef1b967",
-  "solution": "s21d8e6b2",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:whole",
-        "given:part"
-      ],
-      "produces": "the third whole: 1 = 10/10; 10/10 − 5/10 = 5/10 not in the part",
-      "answers": "q0b4865edfe"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:whole",
-        "given:part"
-      ],
-      "produces": "the wholes after the third: 5 − 3 = 2 not in the part"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 + 5/10 = 2 5/10"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qa39ef1b967",
+ "solution": "s21d8e6b2",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:whole",
+    "given:part"
+   ],
+   "produces": "5/10",
+   "inputs": {
+    "a": "5/10",
+    "s": 1
+   },
+   "answers": "q0b4865edfe"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:whole",
+    "given:part"
+   ],
+   "produces": 2,
+   "inputs": {
+    "whole": 5,
+    "part": "2 5/10"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "2 5/10",
+   "inputs": {
+    "xs": [
+     2,
+     "5/10"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

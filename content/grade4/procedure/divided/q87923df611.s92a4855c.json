@@ -1,34 +1,42 @@
 {
-  "problem": "q87923df611",
-  "solution": "s92a4855c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "16 oz − 13 oz = 3 oz: 9 lb 13 oz + 3 oz = 9 lb 16 oz = 10 lb, so 9 lb 13 oz = 10 lb − 3 oz",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "24 lb 8 oz + 10 lb = 34 lb 8 oz",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "8 oz − 3 oz = 5 oz: 34 lb 8 oz − 3 oz = 34 lb 5 oz"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q87923df611",
+ "solution": "s92a4855c",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 3,
+   "answers": "qd78f219998",
+   "inputs": {
+    "a": 16,
+    "b": 13
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": 34,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 24,
+    "b": 10
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": "34 lb 5 oz"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

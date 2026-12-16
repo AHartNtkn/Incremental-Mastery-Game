@@ -1,39 +1,157 @@
 {
-  "problem": "q8d293b3b9b",
-  "solution": "sd870de52",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
+ "problem": "q8d293b3b9b",
+ "solution": "sd870de52",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     [
+      0.0,
+      76.4
+     ],
+     [
+      15.8,
+      0.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      76.4
+     ],
+     [
+      79.2,
+      93.6
+     ]
+    ]
+   ],
+   "inputs": {
+    "before": [
+     15.8,
+     0.0
+    ],
+    "corner": [
+     0.0,
+     76.4
+    ],
+    "after": [
+     79.2,
+     93.6
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": false,
+   "inputs": {
+    "before": [
+     0.0,
+     76.4
+    ],
+    "corner": [
+     79.2,
+     93.6
+    ],
+    "after": [
+     15.8,
+     0.0
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": false,
+   "inputs": {
+    "before": [
+     79.2,
+     93.6
+    ],
+    "corner": [
+     15.8,
+     0.0
+    ],
+    "after": [
+     0.0,
+     76.4
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "produces": [
+    [
+     [
+      [
+       0.0,
+       76.4
       ],
-      "produces": "angle at E = 90°: GE ⊥ EF"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure"
+      [
+       15.8,
+       0.0
+      ]
+     ],
+     [
+      [
+       0.0,
+       76.4
       ],
-      "produces": "angle at F < 90°: not a right angle"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:figure"
+      [
+       79.2,
+       93.6
+      ]
+     ]
+    ]
+   ],
+   "inputs": {
+    "corners": [
+     [
+      [
+       [
+        0.0,
+        76.4
+       ],
+       [
+        15.8,
+        0.0
+       ]
       ],
-      "produces": "angle at G < 90°: not a right angle"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "produces": "one right angle, at E: GE ⊥ EF is the only pair of perpendicular sides"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+      [
+       [
+        0.0,
+        76.4
+       ],
+       [
+        79.2,
+        93.6
+       ]
+      ]
+     ],
+     false,
+     false
+    ]
+   },
+   "rule": "gather"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

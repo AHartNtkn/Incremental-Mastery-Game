@@ -1,40 +1,58 @@
 {
-  "problem": "qb19a2bf4ee",
-  "solution": "sbe6400cb",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:y",
-        "given:x"
-      ],
-      "produces": "4/5 = 3/5 + 1/5"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": "9 3/5 − 3/5 = 9"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "9 = 8 5/5"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s1"
-      ],
-      "produces": "8 5/5 − 1/5 = 8 4/5"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qb19a2bf4ee",
+ "solution": "sbe6400cb",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:y",
+    "given:x"
+   ],
+   "produces": [
+    "3/5",
+    "1/5"
+   ],
+   "inputs": {
+    "x": "4/5"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": 9,
+   "inputs": {
+    "x": "9 3/5",
+    "y": "3/5"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "8 5/5",
+   "inputs": {
+    "x": 9,
+    "d": 5
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s1"
+   ],
+   "produces": "8 4/5",
+   "inputs": {
+    "x": "8 5/5",
+    "y": "1/5"
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

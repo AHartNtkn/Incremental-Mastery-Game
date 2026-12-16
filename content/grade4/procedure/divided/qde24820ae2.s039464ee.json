@@ -7,14 +7,20 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "12 3/10 = 12.3"
+      "produces": "12.3",
+      "inputs": {
+        "x": "12 3/10"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:xs"
       ],
-      "produces": "134/100 = 1.34",
+      "produces": "1.34",
+      "inputs": {
+        "x": "134/100"
+      },
       "answers": "qeeeb28cc73"
     },
     {
@@ -22,7 +28,10 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "12 20/100 = 12.2"
+      "produces": "12.2",
+      "inputs": {
+        "x": "12 20/100"
+      }
     },
     {
       "id": "s4",
@@ -33,7 +42,23 @@
         "given:xs",
         "given:order"
       ],
-      "produces": "13.2 > 13.02 > 12.3 > 12.2 > 1.34",
+      "produces": [
+        "13.2",
+        "13.02",
+        "12.3",
+        "12.2",
+        "1.34"
+      ],
+      "inputs": {
+        "xs": [
+          "12.3",
+          "13.2",
+          "1.34",
+          "13.02",
+          "12.2"
+        ],
+        "order": "descending"
+      },
       "answers": "q108651d82e"
     }
   ],

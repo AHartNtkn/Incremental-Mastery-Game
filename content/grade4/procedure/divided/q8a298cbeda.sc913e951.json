@@ -8,28 +8,48 @@
     "given:a",
     "given:b"
    ],
-   "produces": "6 × 42 = 6 × 2 ones + 6 × 4 tens"
+   "produces": [
+    [
+     6,
+     2
+    ],
+    [
+     6,
+     40
+    ]
+   ],
+   "inputs": {
+    "a": 6,
+    "b": 42
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 2 ones = 12 ones"
+   "produces": 12
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "12 ones = 1 ten 2 ones: 2 ones written, 1 ten regrouped"
+   "produces": {
+    "10": 1,
+    "1": 2
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 4 tens = 24 tens"
+   "produces": 240,
+   "inputs": {
+    "a": 6,
+    "b": 40
+   }
   },
   {
    "id": "s4",
@@ -37,8 +57,12 @@
     "s3",
     "s2"
    ],
-   "produces": "24 tens + 1 tens = 25 tens",
-   "answers": "q226afab773"
+   "produces": 250,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 240,
+    "b": 10
+   }
   },
   {
    "id": "s5",
@@ -46,7 +70,7 @@
     "s4",
     "s2"
    ],
-   "produces": "25 tens 2 ones = 252"
+   "produces": 252
   }
  ],
  "answer": [

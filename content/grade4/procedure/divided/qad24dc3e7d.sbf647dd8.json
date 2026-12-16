@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "125 lb 2 oz = 124 lb 18 oz (1 lb = 16 oz; 16 oz + 2 oz = 18 oz)"
+      "produces": "124 lb 18 oz",
+      "inputs": {
+        "amount": "125 lb 2 oz"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "124 lb − 12 lb = 112 lb",
+      "produces": 112,
+      "inputs": {
+        "a": 124,
+        "b": 12
+      },
       "answers": "qd78f219998"
     },
     {
@@ -24,7 +32,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "18 oz − 3 oz = 15 oz",
+      "produces": 15,
+      "inputs": {
+        "a": 18,
+        "b": 3
+      },
       "answers": "qd78f219998"
     }
   ],

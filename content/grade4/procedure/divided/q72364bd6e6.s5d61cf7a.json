@@ -1,32 +1,52 @@
 {
-  "problem": "q72364bd6e6",
-  "solution": "s5d61cf7a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "3 qt + 3 qt = 6 qt"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "6 qt = 1 gal 2 qt",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s2"
-      ],
-      "produces": "6 gal + 1 gal 2 qt = 7 gal 2 qt"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q72364bd6e6",
+ "solution": "s5d61cf7a",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 6
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    1,
+    2
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 6,
+    "unit": "qt",
+    "to": "gal"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s2"
+   ],
+   "produces": "7 gal 2 qt",
+   "inputs": {
+    "units": [
+     "gal",
+     "qt"
+    ],
+    "larger": [
+     6,
+     1
+    ],
+    "smaller": 2
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

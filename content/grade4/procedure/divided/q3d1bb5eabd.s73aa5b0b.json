@@ -1,33 +1,49 @@
 {
-  "problem": "q3d1bb5eabd",
-  "solution": "s73aa5b0b",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:each"
-      ],
-      "produces": "7/8 + 5/8 = 12/8"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:each"
-      ],
-      "produces": "12/8 + 3/8 = 15/8"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:n"
-      ],
-      "produces": "5 × 15/8 = 75/8 = 9 3/8",
-      "answers": "q8dbc56c8af"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q3d1bb5eabd",
+ "solution": "s73aa5b0b",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:each"
+   ],
+   "produces": "12/8",
+   "inputs": {
+    "xs": [
+     "7/8",
+     "5/8"
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:each"
+   ],
+   "produces": "15/8",
+   "inputs": {
+    "xs": [
+     "12/8",
+     "3/8"
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:n"
+   ],
+   "produces": "9 3/8",
+   "inputs": {
+    "k": 5,
+    "x": "15/8"
+   },
+   "answers": "q8dbc56c8af"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

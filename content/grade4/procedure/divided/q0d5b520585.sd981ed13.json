@@ -1,40 +1,55 @@
 {
-  "problem": "q0d5b520585",
-  "solution": "sd981ed13",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "30 + 9 = 39: 30 lb + 9 lb = 39 lb"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "9 oz + 9 oz = 18 oz"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "18 oz = 1 lb 2 oz",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "39 lb + 1 lb 2 oz = 40 lb 2 oz",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q0d5b520585",
+ "solution": "sd981ed13",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 39
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 18
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    1,
+    2
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 18,
+    "unit": "oz",
+    "to": "lb"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "40 lb 2 oz",
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 39,
+    "b": [
+     1,
+     2
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

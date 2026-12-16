@@ -8,28 +8,56 @@
     "given:a",
     "given:b"
    ],
-   "produces": "6 × 3,817 = 6 × 7 ones + 6 × 1 ten + 6 × 8 hundreds + 6 × 3 thousands"
+   "produces": [
+    [
+     6,
+     7
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     6,
+     800
+    ],
+    [
+     6,
+     3000
+    ]
+   ],
+   "inputs": {
+    "a": 6,
+    "b": 3817
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 7 ones = 42 ones"
+   "produces": 42
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "42 ones = 4 tens 2 ones: 2 ones written, 4 tens regrouped"
+   "produces": {
+    "10": 4,
+    "1": 2
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 1 ten = 6 tens"
+   "produces": 60,
+   "inputs": {
+    "a": 6,
+    "b": 10
+   }
   },
   {
    "id": "s4",
@@ -37,21 +65,28 @@
     "s3",
     "s2"
    ],
-   "produces": "6 tens + 4 tens = 10 tens"
+   "produces": 100
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "10 tens = 1 hundred 0 tens: 0 tens written, 1 hundred regrouped"
+   "produces": {
+    "100": 1,
+    "10": 0
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 8 hundreds = 48 hundreds"
+   "produces": 4800,
+   "inputs": {
+    "a": 6,
+    "b": 800
+   }
   },
   {
    "id": "s7",
@@ -59,22 +94,37 @@
     "s6",
     "s5"
    ],
-   "produces": "48 hundreds + 1 hundreds = 49 hundreds",
-   "answers": "q226afab773"
+   "produces": 4900,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 4800,
+    "b": 100
+   }
   },
   {
    "id": "s8",
    "works_on": [
     "s7"
    ],
-   "produces": "49 hundreds = 4 thousands 9 hundreds: 9 hundreds written, 4 thousands regrouped"
+   "produces": {
+    "1000": 4,
+    "100": 9
+   },
+   "inputs": {
+    "c": 49,
+    "u": "hundreds"
+   }
   },
   {
    "id": "s9",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 3 thousands = 18 thousands"
+   "produces": 18000,
+   "inputs": {
+    "a": 6,
+    "b": 3000
+   }
   },
   {
    "id": "s10",
@@ -82,8 +132,12 @@
     "s9",
     "s8"
    ],
-   "produces": "18 thousands + 4 thousands = 22 thousands",
-   "answers": "q138dfb551a"
+   "produces": 22000,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 18000,
+    "b": 4000
+   }
   },
   {
    "id": "s11",
@@ -93,7 +147,15 @@
     "s5",
     "s2"
    ],
-   "produces": "22 thousands 9 hundreds 0 tens 2 ones = 22,902"
+   "produces": 22902,
+   "inputs": {
+    "counts": {
+     "1000": 22,
+     "100": 9,
+     "10": 0,
+     "1": 2
+    }
+   }
   }
  ],
  "answer": [

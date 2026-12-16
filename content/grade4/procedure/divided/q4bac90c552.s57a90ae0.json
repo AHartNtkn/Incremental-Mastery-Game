@@ -7,7 +7,12 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "17 h = 1,020 min",
+      "produces": 1020,
+      "inputs": {
+        "q": 17,
+        "unit": "h",
+        "to": "min"
+      },
       "answers": "q9567f9a287"
     },
     {
@@ -16,7 +21,15 @@
         "given:a",
         "s1"
       ],
-      "produces": "920 min < 1,020 min: 920 min > 17 h is false"
+      "produces": [
+        false,
+        "<"
+      ],
+      "inputs": {
+        "a": 920,
+        "b": 1020,
+        "rel": ">"
+      }
     }
   ],
   "answer": [

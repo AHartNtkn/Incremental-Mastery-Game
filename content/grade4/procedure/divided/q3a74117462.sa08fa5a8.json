@@ -8,28 +8,48 @@
     "given:a",
     "given:b"
    ],
-   "produces": "9 × 304 = 9 × 4 ones + 9 × 0 tens + 9 × 3 hundreds"
+   "produces": [
+    [
+     9,
+     4
+    ],
+    [
+     9,
+     0
+    ],
+    [
+     9,
+     300
+    ]
+   ],
+   "inputs": {
+    "a": 9,
+    "b": 304
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "9 × 4 ones = 36 ones"
+   "produces": 36
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "36 ones = 3 tens 6 ones"
+   "produces": {
+    "10": 3,
+    "1": 6
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "9 × 0 tens = 0 tens"
+   "produces": 0
   },
   {
    "id": "s4",
@@ -37,14 +57,18 @@
     "s3",
     "s2"
    ],
-   "produces": "0 tens + 3 tens = 3 tens"
+   "produces": 30
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "9 × 3 hundreds = 27 hundreds"
+   "produces": 2700,
+   "inputs": {
+    "a": 9,
+    "b": 300
+   }
   },
   {
    "id": "s6",
@@ -53,7 +77,14 @@
     "s4",
     "s2"
    ],
-   "produces": "27 hundreds 3 tens 6 ones = 2,736: 9 × 304 = 2,736"
+   "produces": 2736,
+   "inputs": {
+    "counts": {
+     "100": 27,
+     "10": 3,
+     "1": 6
+    }
+   }
   }
  ],
  "answer": [

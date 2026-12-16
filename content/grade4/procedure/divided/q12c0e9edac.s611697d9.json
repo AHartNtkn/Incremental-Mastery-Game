@@ -8,28 +8,56 @@
     "given:a",
     "given:b"
    ],
-   "produces": "84 × 73 = 4 ones × 3 ones + 4 ones × 7 tens + 8 tens × 3 ones + 8 tens × 7 tens"
+   "produces": [
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     70
+    ],
+    [
+     80,
+     3
+    ],
+    [
+     80,
+     70
+    ]
+   ],
+   "inputs": {
+    "a": 84,
+    "b": 73
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 ones × 3 ones = 12 ones"
+   "produces": 12
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "12 ones = 1 ten 2 ones"
+   "produces": {
+    "10": 1,
+    "1": 2
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 ones × 7 tens = 28 tens"
+   "produces": 280,
+   "inputs": {
+    "a": 4,
+    "b": 70
+   }
   },
   {
    "id": "s4",
@@ -37,8 +65,12 @@
     "s3",
     "s2"
    ],
-   "produces": "28 tens + 1 ten = 29 tens",
-   "answers": "q226afab773"
+   "produces": 290,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 280,
+    "b": 10
+   }
   },
   {
    "id": "s5",
@@ -46,28 +78,39 @@
     "s4",
     "s2"
    ],
-   "produces": "29 tens 2 ones = 292: 4 × 73 = 292"
+   "produces": 292
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "8 tens × 3 ones = 24 tens"
+   "produces": 240,
+   "inputs": {
+    "a": 80,
+    "b": 3
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "24 tens = 2 hundreds 4 tens"
+   "produces": {
+    "100": 2,
+    "10": 4
+   }
   },
   {
    "id": "s8",
    "works_on": [
     "split"
    ],
-   "produces": "8 tens × 7 tens = 56 hundreds"
+   "produces": 5600,
+   "inputs": {
+    "a": 80,
+    "b": 70
+   }
   },
   {
    "id": "s9",
@@ -75,8 +118,12 @@
     "s8",
     "s7"
    ],
-   "produces": "56 hundreds + 2 hundreds = 58 hundreds",
-   "answers": "q226afab773"
+   "produces": 5800,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 5600,
+    "b": 200
+   }
   },
   {
    "id": "s10",
@@ -84,7 +131,13 @@
     "s9",
     "s7"
    ],
-   "produces": "58 hundreds 4 tens = 5,840: 80 × 73 = 5,840"
+   "produces": 5840,
+   "inputs": {
+    "counts": {
+     "100": 58,
+     "10": 4
+    }
+   }
   },
   {
    "id": "s11",
@@ -92,8 +145,12 @@
     "s5",
     "s10"
    ],
-   "produces": "292 + 5,840 = 6,132: 84 × 73 = 6,132",
-   "answers": "q138dfb551a"
+   "produces": 6132,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 292,
+    "b": 5840
+   }
   }
  ],
  "answer": [

@@ -1,39 +1,57 @@
 {
-  "problem": "q6c7018c891",
-  "solution": "s84c92fd6",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "38/10 = 30/10 + 8/10 = 3 8/10",
-      "answers": "q086694866d"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "0.38 is 38 hundredths, less than 1"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 8/10 is greater than 1"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "0.38 < 1 < 38/10: 0.38 < 38/10"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q6c7018c891",
+ "solution": "s84c92fd6",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": "3 8/10",
+   "inputs": {
+    "x": "38/10"
+   },
+   "answers": "q086694866d"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x": "0.38",
+    "y": 1
+   },
+   "rule": "compare"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": ">",
+   "inputs": {
+    "x": "3 8/10",
+    "y": 1
+   },
+   "rule": "compare"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x_vs": "<",
+    "y_vs": ">"
+   },
+   "rule": "chain"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

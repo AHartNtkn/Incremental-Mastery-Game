@@ -1,24 +1,44 @@
 {
-  "problem": "q3d45ce4ec3",
-  "solution": "sf32e9a79",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "factors of 12: 1, 2, 3, 4, 6, 12",
-      "answers": "qdb03e00467"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "12 has 6 factors, more than two: composite"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q3d45ce4ec3",
+ "solution": "sf32e9a79",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    12
+   ],
+   "inputs": {
+    "n": 12
+   },
+   "answers": "qdb03e00467"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "composite",
+   "inputs": {
+    "factors": [
+     1,
+     2,
+     3,
+     4,
+     6,
+     12
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

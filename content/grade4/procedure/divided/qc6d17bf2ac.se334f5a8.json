@@ -8,28 +8,52 @@
     "given:a",
     "given:b"
    ],
-   "produces": "5 × 316 = 5 × 6 ones + 5 × 1 ten + 5 × 3 hundreds"
+   "produces": [
+    [
+     5,
+     6
+    ],
+    [
+     5,
+     10
+    ],
+    [
+     5,
+     300
+    ]
+   ],
+   "inputs": {
+    "a": 5,
+    "b": 316
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 6 ones = 30 ones"
+   "produces": 30
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "30 ones = 3 tens 0 ones: 0 ones written, 3 tens regrouped"
+   "produces": {
+    "10": 3,
+    "1": 0
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 1 ten = 5 tens"
+   "produces": 50,
+   "inputs": {
+    "a": 5,
+    "b": 10
+   }
   },
   {
    "id": "s4",
@@ -37,21 +61,32 @@
     "s3",
     "s2"
    ],
-   "produces": "5 tens + 3 tens = 8 tens"
+   "produces": 80
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 3 hundreds = 15 hundreds"
+   "produces": 1500,
+   "inputs": {
+    "a": 5,
+    "b": 300
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "s5"
    ],
-   "produces": "15 hundreds = 1 thousand 5 hundreds"
+   "produces": {
+    "1000": 1,
+    "100": 5
+   },
+   "inputs": {
+    "c": 15,
+    "u": "hundreds"
+   }
   },
   {
    "id": "s7",
@@ -60,7 +95,15 @@
     "s4",
     "s2"
    ],
-   "produces": "1 thousand 5 hundreds 8 tens 0 ones = 1,580"
+   "produces": 1580,
+   "inputs": {
+    "counts": {
+     "1000": 1,
+     "100": 5,
+     "10": 8,
+     "1": 0
+    }
+   }
   }
  ],
  "answer": [

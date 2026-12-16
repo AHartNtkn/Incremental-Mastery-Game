@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "5 gal = 4 gal 4 qt (1 gal = 4 qt)"
+      "produces": "4 gal 4 qt",
+      "inputs": {
+        "amount": "5 gal"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "4 gal 4 qt − 1 qt = 4 gal 3 qt (4 − 1 = 3)"
+      "produces": "4 gal 3 qt",
+      "inputs": {
+        "x": "4 gal 4 qt",
+        "y": "1 qt"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "24 lb 9 oz = 23 lb 25 oz (1 lb = 16 oz; 16 oz + 9 oz = 25 oz)"
+      "produces": "23 lb 25 oz",
+      "inputs": {
+        "amount": "24 lb 9 oz"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "23 lb − 3 lb = 20 lb",
+      "produces": 20,
+      "inputs": {
+        "a": 23,
+        "b": 3
+      },
       "answers": "qd78f219998"
     },
     {
@@ -24,7 +32,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "25 oz − 11 oz = 14 oz",
+      "produces": 14,
+      "inputs": {
+        "a": 25,
+        "b": 11
+      },
       "answers": "qd78f219998"
     }
   ],

@@ -8,28 +8,52 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 223 = 4 × 3 ones + 4 × 2 tens + 4 × 2 hundreds"
+   "produces": [
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     4,
+     200
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 223
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 3 ones = 12 ones"
+   "produces": 12
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "12 ones = 1 ten 2 ones"
+   "produces": {
+    "10": 1,
+    "1": 2
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 2 tens = 8 tens"
+   "produces": 80,
+   "inputs": {
+    "a": 4,
+    "b": 20
+   }
   },
   {
    "id": "s4",
@@ -37,14 +61,18 @@
     "s3",
     "s2"
    ],
-   "produces": "8 tens + 1 ten = 9 tens"
+   "produces": 90
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 2 hundreds = 8 hundreds"
+   "produces": 800,
+   "inputs": {
+    "a": 4,
+    "b": 200
+   }
   },
   {
    "id": "s6",
@@ -53,7 +81,7 @@
     "s4",
     "s2"
    ],
-   "produces": "8 hundreds 9 tens 2 ones = 892: 4 × 223 = 892"
+   "produces": 892
   }
  ],
  "answer": [

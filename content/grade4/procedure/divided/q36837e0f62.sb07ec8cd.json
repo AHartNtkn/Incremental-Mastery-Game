@@ -1,40 +1,64 @@
 {
-  "problem": "q36837e0f62",
-  "solution": "sb07ec8cd",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "2 m + 3 m = 5 m"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "80 cm + 87 cm = 167 cm",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "167 cm = 1 m 67 cm",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "5 m + 1 m 67 cm = 6 m 67 cm"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q36837e0f62",
+ "solution": "sb07ec8cd",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 5
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 167,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 80,
+    "b": 87
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    1,
+    67
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 167,
+    "unit": "cm",
+    "to": "m"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "6 m 67 cm",
+   "inputs": {
+    "units": [
+     "m",
+     "cm"
+    ],
+    "larger": [
+     5,
+     1
+    ],
+    "smaller": 67
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

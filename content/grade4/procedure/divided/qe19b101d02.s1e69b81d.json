@@ -8,7 +8,15 @@
         "given:b",
         "given:a"
       ],
-      "produces": "12 oz = 7 oz + 5 oz"
+      "produces": [
+        "7 oz",
+        "5 oz"
+      ],
+      "inputs": {
+        "amount": "12 oz",
+        "part": "7 oz"
+      },
+      "rule": "split"
     },
     {
       "id": "s2",
@@ -16,7 +24,12 @@
         "given:a",
         "s1"
       ],
-      "produces": "6 lb 7 oz − 7 oz = 6 lb"
+      "produces": "6 lb",
+      "inputs": {
+        "x": "6 lb 7 oz",
+        "y": "7 oz"
+      },
+      "rule": "subtract"
     },
     {
       "id": "s3",
@@ -25,6 +38,10 @@
         "s1"
       ],
       "produces": "16 oz − 5 oz = 11 oz: 6 lb − 5 oz = 5 lb 11 oz",
+      "inputs": {
+        "a": 16,
+        "b": 5
+      },
       "answers": "qd78f219998"
     }
   ],

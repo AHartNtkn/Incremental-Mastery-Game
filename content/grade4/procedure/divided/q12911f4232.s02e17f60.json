@@ -8,14 +8,23 @@
         "given:start",
         "given:end"
       ],
-      "produces": "12 to 3 is 1/4 of a full turn"
+      "produces": "1/4",
+      "inputs": {
+        "start": "12:00",
+        "end": "3:00"
+      },
+      "rule": "turn"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "1/4 turn = 90°"
+      "produces": 90,
+      "inputs": {
+        "turn": "1/4"
+      },
+      "rule": "quarters"
     }
   ],
   "answer": [

@@ -7,16 +7,30 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "2 dimes 7 pennies = 20¢ + 7¢ = 27¢: 1 dollar 27 cents",
-      "answers": "q80d56e5f24"
+      "produces": 127,
+      "answers": "q80d56e5f24",
+      "inputs": {
+        "coins": {
+          "dollar": 1,
+          "dime": 2,
+          "penny": 7
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "3 quarters 9 pennies = 75¢ + 9¢ = 84¢: 2 dollars 84 cents",
-      "answers": "q80d56e5f24"
+      "produces": 284,
+      "answers": "q80d56e5f24",
+      "inputs": {
+        "coins": {
+          "dollar": 2,
+          "quarter": 3,
+          "penny": 9
+        }
+      }
     },
     {
       "id": "s3",
@@ -24,7 +38,14 @@
         "s1",
         "s2"
       ],
-      "produces": "1 dollar + 2 dollars = 3 dollars"
+      "produces": 3,
+      "inputs": {
+        "amounts": [
+          1,
+          2
+        ]
+      },
+      "rule": "add"
     },
     {
       "id": "s4",
@@ -32,16 +53,28 @@
         "s1",
         "s2"
       ],
-      "produces": "27 cents + 84 cents = 111 cents",
-      "answers": "q138dfb551a"
+      "produces": 111,
+      "answers": "q138dfb551a",
+      "inputs": {
+        "a": 27,
+        "b": 84
+      }
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "111 cents = 1 dollar 11 cents",
-      "answers": "qe2b3cd02ae"
+      "produces": [
+        1,
+        11
+      ],
+      "answers": "qe2b3cd02ae",
+      "inputs": {
+        "q": 111,
+        "unit": "cents",
+        "to": "dollars"
+      }
     },
     {
       "id": "s6",
@@ -49,7 +82,17 @@
         "s3",
         "s5"
       ],
-      "produces": "3 dollars + 1 dollar 11 cents = 4 dollars 11 cents = $4.11"
+      "produces": "$4.11",
+      "inputs": {
+        "amounts": [
+          3,
+          [
+            1,
+            11
+          ]
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

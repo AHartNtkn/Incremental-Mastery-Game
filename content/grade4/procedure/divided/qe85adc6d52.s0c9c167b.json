@@ -8,28 +8,56 @@
     "given:a",
     "given:b"
    ],
-   "produces": "46 × 63 = 6 ones × 3 ones + 6 ones × 6 tens + 4 tens × 3 ones + 4 tens × 6 tens"
+   "produces": [
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     60
+    ],
+    [
+     40,
+     3
+    ],
+    [
+     40,
+     60
+    ]
+   ],
+   "inputs": {
+    "a": 46,
+    "b": 63
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "6 ones × 3 ones = 18 ones"
+   "produces": 18
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "18 ones = 1 ten 8 ones: 8 ones written, 1 ten regrouped"
+   "produces": {
+    "10": 1,
+    "1": 8
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "6 ones × 6 tens = 36 tens"
+   "produces": 360,
+   "inputs": {
+    "a": 6,
+    "b": 60
+   }
   },
   {
    "id": "s4",
@@ -37,8 +65,12 @@
     "s3",
     "s2"
    ],
-   "produces": "36 tens + 1 tens = 37 tens",
-   "answers": "q226afab773"
+   "produces": 370,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 360,
+    "b": 10
+   }
   },
   {
    "id": "s5",
@@ -46,28 +78,39 @@
     "s4",
     "s2"
    ],
-   "produces": "37 tens 8 ones = 378: 6 × 63 = 378"
+   "produces": 378
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 3 ones = 12 tens"
+   "produces": 120,
+   "inputs": {
+    "a": 40,
+    "b": 3
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "12 tens = 1 hundred 2 tens: 2 tens written, 1 hundred regrouped"
+   "produces": {
+    "100": 1,
+    "10": 2
+   }
   },
   {
    "id": "s8",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 6 tens = 24 hundreds"
+   "produces": 2400,
+   "inputs": {
+    "a": 40,
+    "b": 60
+   }
   },
   {
    "id": "s9",
@@ -75,8 +118,12 @@
     "s8",
     "s7"
    ],
-   "produces": "24 hundreds + 1 hundreds = 25 hundreds",
-   "answers": "q226afab773"
+   "produces": 2500,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 2400,
+    "b": 100
+   }
   },
   {
    "id": "s10",
@@ -84,7 +131,13 @@
     "s9",
     "s7"
    ],
-   "produces": "25 hundreds 2 tens = 2,520: 40 × 63 = 2,520"
+   "produces": 2520,
+   "inputs": {
+    "counts": {
+     "100": 25,
+     "10": 2
+    }
+   }
   },
   {
    "id": "s11",
@@ -92,8 +145,12 @@
     "s5",
     "s10"
    ],
-   "produces": "378 + 2,520 = 2,898: 46 × 63 = 2,898",
-   "answers": "q226afab773"
+   "produces": 2898,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 378,
+    "b": 2520
+   }
   }
  ],
  "answer": [

@@ -7,7 +7,12 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "2 gal = 8 qt",
+      "produces": 8,
+      "inputs": {
+        "q": 2,
+        "unit": "gal",
+        "to": "qt"
+      },
       "answers": "q074af05e71"
     },
     {
@@ -16,7 +21,12 @@
         "s1",
         "given:a"
       ],
-      "produces": "8 qt > 3 qt: 2 gal is more than 3 qt"
+      "produces": "<",
+      "inputs": {
+        "a": 3,
+        "b": 8
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

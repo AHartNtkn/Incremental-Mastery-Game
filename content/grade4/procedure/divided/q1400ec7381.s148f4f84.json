@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "34 ft 4 in = 33 ft 16 in (1 ft = 12 in; 12 in + 4 in = 16 in)"
+      "produces": "33 ft 16 in",
+      "inputs": {
+        "amount": "34 ft 4 in"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "33 ft 16 in − 8 in = 33 ft 8 in (16 − 8 = 8)"
+      "produces": "33 ft 8 in",
+      "inputs": {
+        "x": "33 ft 16 in",
+        "y": "8 in"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

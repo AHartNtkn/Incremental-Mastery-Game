@@ -1,41 +1,57 @@
 {
-  "problem": "qe3589b291f",
-  "solution": "scdca171a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:r1"
-      ],
-      "produces": "P1 = 2 × (8 + 5) = 2 × 13 = 26",
-      "answers": "q01790eb5fc"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:r2"
-      ],
-      "produces": "P2 = 2 × (10 + 4) = 2 × 14 = 28",
-      "answers": "q01790eb5fc"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "28 − 26 = 2",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "P2 − P1 = 2, not 0: the perimeters differ; the second is 2 greater"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qe3589b291f",
+ "solution": "scdca171a",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:r1"
+   ],
+   "produces": 26,
+   "inputs": {
+    "l": 8,
+    "w": 5
+   },
+   "answers": "q01790eb5fc"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:r2"
+   ],
+   "produces": 28,
+   "inputs": {
+    "l": 10,
+    "w": 4
+   },
+   "answers": "q01790eb5fc"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": 2,
+   "inputs": {
+    "a": 28,
+    "b": 26
+   },
+   "answers": "qd78f219998"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": "<",
+   "inputs": {
+    "d": 2
+   },
+   "rule": "by_difference"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

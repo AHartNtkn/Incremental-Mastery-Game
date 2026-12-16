@@ -1,26 +1,37 @@
 {
-  "problem": "qe12d6d20ca",
-  "solution": "s837abe58",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:amounts"
-      ],
-      "produces": "409 + 288 + 379 = 1,076: one needs 1,076",
-      "answers": "qa22fd14e48"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:n"
-      ],
-      "produces": "1,076 × 8 = 8,608: all 8 need 8,608",
-      "answers": "q132e5421a0"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qe12d6d20ca",
+ "solution": "s837abe58",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:amounts"
+   ],
+   "produces": 1076,
+   "inputs": {
+    "ns": [
+     409,
+     288,
+     379
+    ]
+   },
+   "answers": "qa22fd14e48"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:n"
+   ],
+   "produces": 8608,
+   "inputs": {
+    "a": 1076,
+    "b": 8
+   },
+   "answers": "q132e5421a0"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

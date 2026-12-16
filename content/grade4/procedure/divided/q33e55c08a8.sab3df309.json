@@ -1,42 +1,62 @@
 {
-  "problem": "q33e55c08a8",
-  "solution": "sab3df309",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "32 L 420 mL = 32,420 mL",
-      "answers": "qdbbbc19629"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "13 L 585 mL = 13,585 mL",
-      "answers": "qdbbbc19629"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "32,420 mL + 13,585 mL = 46,005 mL",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "46,005 mL = 46 L 5 mL",
-      "answers": "qec2166636c"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q33e55c08a8",
+ "solution": "sab3df309",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 32420,
+   "answers": "qdbbbc19629",
+   "inputs": {
+    "q": "32 L 420 mL",
+    "to": "mL"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 13585,
+   "answers": "qdbbbc19629",
+   "inputs": {
+    "q": "13 L 585 mL",
+    "to": "mL"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 46005,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 32420,
+    "b": 13585
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": [
+    46,
+    5
+   ],
+   "answers": "qec2166636c",
+   "inputs": {
+    "q": 46005,
+    "unit": "mL",
+    "to": "L"
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

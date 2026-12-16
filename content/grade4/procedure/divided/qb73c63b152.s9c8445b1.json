@@ -8,14 +8,45 @@
         "given:x",
         "given:units"
       ],
-      "produces": "one 120° corner, two 60° corners, one 90° corner and one 30° corner placed around a point fill it"
+      "produces": {
+        "120": 1,
+        "60": 2,
+        "90": 1,
+        "30": 1
+      },
+      "inputs": {
+        "x": 360,
+        "units": [
+          30,
+          60,
+          90,
+          120,
+          150
+        ]
+      },
+      "rule": "combine"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "120° + 60° + 90° + 30° + 60° = 360°"
+      "produces": [
+        120,
+        60,
+        90,
+        30,
+        60
+      ],
+      "inputs": {
+        "counts": {
+          "120": 1,
+          "60": 2,
+          "90": 1,
+          "30": 1
+        }
+      },
+      "rule": "addends"
     }
   ],
   "answer": [

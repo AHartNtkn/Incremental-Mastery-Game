@@ -7,24 +7,42 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "2 dimes 7 pennies = 20¢ + 7¢ = 27¢: 1 dollar 27 cents",
-      "answers": "q80d56e5f24"
+      "produces": 127,
+      "answers": "q80d56e5f24",
+      "inputs": {
+        "coins": {
+          "dollar": 1,
+          "dime": 2,
+          "penny": 7
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "3 quarters 9 pennies = 75¢ + 9¢ = 84¢: 2 dollars 84 cents",
-      "answers": "q80d56e5f24"
+      "produces": 284,
+      "answers": "q80d56e5f24",
+      "inputs": {
+        "coins": {
+          "dollar": 2,
+          "quarter": 3,
+          "penny": 9
+        }
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "100 cents − 84 cents = 16 cents: 84 cents + 16 cents = 100 cents",
-      "answers": "q09b83c9aab"
+      "produces": 16,
+      "answers": "q09b83c9aab",
+      "inputs": {
+        "a": 100,
+        "b": 84
+      }
     },
     {
       "id": "s4",
@@ -32,8 +50,12 @@
         "s1",
         "s3"
       ],
-      "produces": "27 cents − 16 cents = 11 cents: 27 cents = 11 cents + 16 cents",
-      "answers": "qd78f219998"
+      "produces": 11,
+      "answers": "qd78f219998",
+      "inputs": {
+        "a": 27,
+        "b": 16
+      }
     },
     {
       "id": "s5",
@@ -42,7 +64,14 @@
         "s3",
         "s4"
       ],
-      "produces": "2 dollars 84 cents + 16 cents = 2 dollars 100 cents = 3 dollars"
+      "produces": 3,
+      "inputs": {
+        "amounts": [
+          "2 dollars 84 cents",
+          "16 cents"
+        ]
+      },
+      "rule": "add"
     },
     {
       "id": "s6",
@@ -51,14 +80,26 @@
         "s4",
         "s5"
       ],
-      "produces": "1 dollar 11 cents + 3 dollars = 4 dollars 11 cents"
+      "produces": "4 dollars 11 cents",
+      "inputs": {
+        "amounts": [
+          "1 dollar 11 cents",
+          3
+        ]
+      },
+      "rule": "add"
     },
     {
       "id": "s7",
       "works_on": [
         "s6"
       ],
-      "produces": "4 dollars 11 cents = $4.11"
+      "produces": "$4.11",
+      "inputs": {
+        "dollars": 4,
+        "cents": 11
+      },
+      "rule": "write"
     }
   ],
   "answer": [

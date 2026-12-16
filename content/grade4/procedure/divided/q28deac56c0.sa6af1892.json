@@ -8,28 +8,56 @@
     "given:a",
     "given:b"
    ],
-   "produces": "29 × 62 = 9 ones × 2 ones + 9 ones × 6 tens + 2 tens × 2 ones + 2 tens × 6 tens"
+   "produces": [
+    [
+     9,
+     2
+    ],
+    [
+     9,
+     60
+    ],
+    [
+     20,
+     2
+    ],
+    [
+     20,
+     60
+    ]
+   ],
+   "inputs": {
+    "a": 29,
+    "b": 62
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "9 ones × 2 ones = 18 ones"
+   "produces": 18
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "18 ones = 1 ten 8 ones"
+   "produces": {
+    "10": 1,
+    "1": 8
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "9 ones × 6 tens = 54 tens"
+   "produces": 540,
+   "inputs": {
+    "a": 9,
+    "b": 60
+   }
   },
   {
    "id": "s4",
@@ -37,8 +65,12 @@
     "s3",
     "s2"
    ],
-   "produces": "54 tens + 1 ten = 55 tens",
-   "answers": "q226afab773"
+   "produces": 550,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 540,
+    "b": 10
+   }
   },
   {
    "id": "s5",
@@ -46,21 +78,29 @@
     "s4",
     "s2"
    ],
-   "produces": "55 tens 8 ones = 558: 9 × 62 = 558"
+   "produces": 558
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 2 ones = 4 tens = 40"
+   "produces": 40,
+   "inputs": {
+    "a": 20,
+    "b": 2
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 6 tens = 12 hundreds"
+   "produces": 1200,
+   "inputs": {
+    "a": 20,
+    "b": 60
+   }
   },
   {
    "id": "s8",
@@ -68,7 +108,13 @@
     "s7",
     "s6"
    ],
-   "produces": "12 hundreds 4 tens = 1,240: 20 × 62 = 1,240"
+   "produces": 1240,
+   "inputs": {
+    "counts": {
+     "100": 12,
+     "10": 4
+    }
+   }
   },
   {
    "id": "s9",
@@ -76,8 +122,12 @@
     "s5",
     "s8"
    ],
-   "produces": "558 + 1,240 = 1,798: 29 × 62 = 1,798",
-   "answers": "q226afab773"
+   "produces": 1798,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 558,
+    "b": 1240
+   }
   }
  ],
  "answer": [

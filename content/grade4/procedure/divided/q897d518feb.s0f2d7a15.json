@@ -8,28 +8,56 @@
     "given:a",
     "given:b"
    ],
-   "produces": "55 × 82 = 5 ones × 2 ones + 5 ones × 8 tens + 5 tens × 2 ones + 5 tens × 8 tens"
+   "produces": [
+    [
+     5,
+     2
+    ],
+    [
+     5,
+     80
+    ],
+    [
+     50,
+     2
+    ],
+    [
+     50,
+     80
+    ]
+   ],
+   "inputs": {
+    "a": 55,
+    "b": 82
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "5 ones × 2 ones = 10 ones"
+   "produces": 10
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "10 ones = 1 ten 0 ones: 0 ones written, 1 ten regrouped"
+   "produces": {
+    "10": 1,
+    "1": 0
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "5 ones × 8 tens = 40 tens"
+   "produces": 400,
+   "inputs": {
+    "a": 5,
+    "b": 80
+   }
   },
   {
    "id": "s4",
@@ -37,7 +65,7 @@
     "s3",
     "s2"
    ],
-   "produces": "40 tens + 1 ten = 41 tens"
+   "produces": 410
   },
   {
    "id": "s5",
@@ -45,28 +73,39 @@
     "s4",
     "s2"
    ],
-   "produces": "41 tens 0 ones = 410"
+   "produces": 410
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "5 tens × 2 ones = 10 tens"
+   "produces": 100,
+   "inputs": {
+    "a": 50,
+    "b": 2
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "10 tens = 1 hundred 0 tens: 0 tens written, 1 hundred regrouped"
+   "produces": {
+    "100": 1,
+    "10": 0
+   }
   },
   {
    "id": "s8",
    "works_on": [
     "split"
    ],
-   "produces": "5 tens × 8 tens = 40 hundreds"
+   "produces": 4000,
+   "inputs": {
+    "a": 50,
+    "b": 80
+   }
   },
   {
    "id": "s9",
@@ -74,7 +113,11 @@
     "s8",
     "s7"
    ],
-   "produces": "40 hundreds + 1 hundred = 41 hundreds"
+   "produces": 4100,
+   "inputs": {
+    "a": 4000,
+    "b": 100
+   }
   },
   {
    "id": "s10",
@@ -82,7 +125,13 @@
     "s9",
     "s7"
    ],
-   "produces": "41 hundreds 0 tens = 4,100"
+   "produces": 4100,
+   "inputs": {
+    "counts": {
+     "100": 41,
+     "10": 0
+    }
+   }
   },
   {
    "id": "s11",
@@ -90,8 +139,12 @@
     "s5",
     "s10"
    ],
-   "produces": "410 + 4,100 = 4,510: 55 × 82 = 4,510",
-   "answers": "q226afab773"
+   "produces": 4510,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 410,
+    "b": 4100
+   }
   }
  ],
  "answer": [

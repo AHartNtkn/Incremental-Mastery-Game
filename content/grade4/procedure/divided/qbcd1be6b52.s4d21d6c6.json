@@ -7,7 +7,11 @@
       "works_on": [
         "given:coins"
       ],
-      "produces": "100 pennies make 1 dollar: 1¢ = 1/100 dollar"
+      "produces": "1/100",
+      "inputs": {
+        "coin": "penny"
+      },
+      "rule": "coin_fraction"
     },
     {
       "id": "s2",
@@ -15,14 +19,23 @@
         "s1",
         "given:coins"
       ],
-      "produces": "7 pennies = 7¢ = 7/100 dollar"
+      "produces": "7/100",
+      "inputs": {
+        "unit": "1/100",
+        "count": 7
+      },
+      "rule": "count_times"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "7/100 dollar = $0.07"
+      "produces": "$0.07",
+      "inputs": {
+        "x": "7/100"
+      },
+      "rule": "as_decimal"
     }
   ],
   "answer": [

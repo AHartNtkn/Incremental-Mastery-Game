@@ -1,33 +1,57 @@
 {
-  "problem": "q9fe6716545",
-  "solution": "s6bfcf34e",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "70 cm + 87 cm = 157 cm: 2 m 70 cm + 87 cm = 2 m + 157 cm",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "157 cm = 1 m 57 cm",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s2"
-      ],
-      "produces": "2 m + 1 m 57 cm = 3 m 57 cm"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q9fe6716545",
+ "solution": "s6bfcf34e",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 157,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 70,
+    "b": 87
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    1,
+    57
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 157,
+    "unit": "cm",
+    "to": "m"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s2"
+   ],
+   "produces": "3 m 57 cm",
+   "inputs": {
+    "units": [
+     "m",
+     "cm"
+    ],
+    "larger": [
+     2,
+     1
+    ],
+    "smaller": 57
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

@@ -1,52 +1,83 @@
 {
-  "problem": "q4a89e9cfd3",
-  "solution": "sfc63f0de",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "57,481 g = 57 kg 481 g",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "5 kg + 57 kg = 62 kg",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "658 g + 481 g = 1,139 g",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "1,139 g = 1 kg 139 g",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s4"
-      ],
-      "produces": "62 kg + 1 kg 139 g = 63 kg 139 g",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q4a89e9cfd3",
+ "solution": "sfc63f0de",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": [
+    57,
+    481
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 57481,
+    "unit": "g",
+    "to": "kg"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": 62,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 5,
+    "b": 57
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": 1139,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 658,
+    "b": 481
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": [
+    1,
+    139
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 1139,
+    "unit": "g",
+    "to": "kg"
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s4"
+   ],
+   "produces": "63 kg 139 g",
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 62,
+    "b": [
+     1,
+     139
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

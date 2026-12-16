@@ -7,7 +7,12 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "10 km = 10,000 m",
+      "produces": 10000,
+      "inputs": {
+        "q": 10,
+        "unit": "km",
+        "to": "m"
+      },
       "answers": "q0670be18ca"
     },
     {
@@ -15,7 +20,11 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "3 km 140 m = 3,140 m",
+      "produces": 3140,
+      "inputs": {
+        "q": "3 km 140 m",
+        "to": "m"
+      },
       "answers": "qdbbbc19629"
     },
     {
@@ -24,7 +33,11 @@
         "s1",
         "s2"
       ],
-      "produces": "10,000 m − 3,140 m = 6,860 m",
+      "produces": 6860,
+      "inputs": {
+        "a": 10000,
+        "b": 3140
+      },
       "answers": "q09b83c9aab"
     }
   ],

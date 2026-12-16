@@ -7,14 +7,24 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "280 m + 20 m = 300 m (28 tens + 2 tens = 30 tens)"
+      "produces": [
+        "20 m",
+        "300 m"
+      ]
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "300 m + 700 m = 1,000 m = 1 km"
+      "produces": [
+        "700 m",
+        "1 km"
+      ],
+      "inputs": {
+        "start": "300 m"
+      },
+      "rule": "to_next"
     },
     {
       "id": "s3",
@@ -22,7 +32,10 @@
         "s2",
         "given:a"
       ],
-      "produces": "1 km + 3 km = 4 km"
+      "produces": [
+        "3 km",
+        "4 km"
+      ]
     },
     {
       "id": "s4",
@@ -31,7 +44,15 @@
         "s2",
         "s3"
       ],
-      "produces": "20 m + 700 m + 3 km = 3 km 720 m"
+      "produces": "3 km 720 m",
+      "inputs": {
+        "xs": [
+          "20 m",
+          "700 m",
+          "3 km"
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

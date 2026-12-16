@@ -1,25 +1,34 @@
 {
-  "problem": "q0869391e3b",
-  "solution": "sd060e5db",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "4 c = 1 qt"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "16 qt + 1 qt = 17 qt, so 16 qt 2 c + 4 c = 17 qt 2 c",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q0869391e3b",
+ "solution": "sd060e5db",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 1,
+   "inputs": {
+    "q": 4,
+    "unit": "c",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": "17 qt 2 c",
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 16,
+    "b": 1
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

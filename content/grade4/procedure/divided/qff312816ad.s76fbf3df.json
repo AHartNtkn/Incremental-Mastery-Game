@@ -8,14 +8,29 @@
         "given:a",
         "given:b"
       ],
-      "produces": "5 lb 9 oz − 2 lb = 3 lb 9 oz"
+      "produces": [
+        "3 lb 9 oz",
+        "14 oz"
+      ],
+      "inputs": {
+        "x": "5 lb 9 oz",
+        "y": "2 lb 14 oz"
+      },
+      "rule": "larger_first"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "3 lb 9 oz = 2 lb 9 oz + 16 oz (1 lb = 16 oz)"
+      "produces": [
+        "2 lb 9 oz",
+        "16 oz"
+      ],
+      "inputs": {
+        "amount": "3 lb 9 oz"
+      },
+      "rule": "rename"
     },
     {
       "id": "s3",
@@ -23,7 +38,11 @@
         "s2",
         "given:b"
       ],
-      "produces": "16 oz − 14 oz = 2 oz",
+      "produces": 2,
+      "inputs": {
+        "a": 16,
+        "b": 14
+      },
       "answers": "qd78f219998"
     },
     {
@@ -32,7 +51,14 @@
         "s2",
         "s3"
       ],
-      "produces": "2 lb 9 oz + 2 oz = 2 lb 11 oz (9 + 2 = 11)"
+      "produces": "2 lb 11 oz",
+      "inputs": {
+        "xs": [
+          "2 lb 9 oz",
+          "2 oz"
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

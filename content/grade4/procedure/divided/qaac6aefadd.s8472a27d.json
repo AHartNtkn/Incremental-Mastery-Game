@@ -8,7 +8,11 @@
         "given:x",
         "given:y"
       ],
-      "produces": "10 = 9 10/10"
+      "produces": "9 10/10",
+      "inputs": {
+        "x": "10",
+        "d": 10
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,12 @@
         "s1",
         "given:y"
       ],
-      "produces": "9 10/10 − 4/10 = 9 6/10"
+      "produces": "9 6/10",
+      "inputs": {
+        "x": "9 10/10",
+        "y": "4/10"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

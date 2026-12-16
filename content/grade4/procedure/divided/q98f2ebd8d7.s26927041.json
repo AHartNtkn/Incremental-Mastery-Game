@@ -7,7 +7,10 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "18/10 = 1.8",
+      "produces": "1.8",
+      "inputs": {
+        "x": "18/10"
+      },
       "answers": "q42be2b1d1b"
     },
     {
@@ -15,21 +18,30 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "18/100 = 0.18"
+      "produces": "0.18",
+      "inputs": {
+        "x": "18/100"
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "given:xs"
       ],
-      "produces": "1 81/100 = 1.81"
+      "produces": "1.81",
+      "inputs": {
+        "x": "1 81/100"
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "given:xs"
       ],
-      "produces": "190/100 = 1.9",
+      "produces": "1.9",
+      "inputs": {
+        "x": "190/100"
+      },
       "answers": "qeeeb28cc73"
     },
     {
@@ -42,7 +54,25 @@
         "given:xs",
         "given:order"
       ],
-      "produces": "1.9 > 1.82 > 1.81 > 1.8 > 1.08 > 0.18",
+      "produces": [
+        "1.9",
+        "1.82",
+        "1.81",
+        "1.8",
+        "1.08",
+        "0.18"
+      ],
+      "inputs": {
+        "xs": [
+          "1.8",
+          "1.08",
+          "0.18",
+          "1.81",
+          "1.9",
+          "1.82"
+        ],
+        "order": "descending"
+      },
       "answers": "q108651d82e"
     }
   ],

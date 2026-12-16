@@ -1,40 +1,184 @@
 {
-  "problem": "q4172dca900",
-  "solution": "sad6b31bb",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
-      ],
-      "produces": "angle at A = 90°: AZ ⊥ AW"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure"
-      ],
-      "produces": "angle at W = 90°: AW ⊥ WF"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:figure"
-      ],
-      "produces": "angle at F = 90°: WF ⊥ FZ"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:figure"
-      ],
-      "produces": "angle at Z = 90°: FZ ⊥ ZA"
-    }
-  ],
-  "answer": [
-    "s1",
-    "s2",
-    "s3",
-    "s4"
-  ]
+ "problem": "q4172dca900",
+ "solution": "sad6b31bb",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     [
+      67.0,
+      101.5
+     ],
+     [
+      0.0,
+      52.6
+     ]
+    ],
+    [
+     [
+      67.0,
+      101.5
+     ],
+     [
+      105.1,
+      46.8
+     ]
+    ]
+   ],
+   "inputs": {
+    "before": [
+     0.0,
+     52.6
+    ],
+    "corner": [
+     67.0,
+     101.5
+    ],
+    "after": [
+     105.1,
+     46.8
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     [
+      105.1,
+      46.8
+     ],
+     [
+      67.0,
+      101.5
+     ]
+    ],
+    [
+     [
+      105.1,
+      46.8
+     ],
+     [
+      40.3,
+      0.0
+     ]
+    ]
+   ],
+   "inputs": {
+    "before": [
+     67.0,
+     101.5
+    ],
+    "corner": [
+     105.1,
+     46.8
+    ],
+    "after": [
+     40.3,
+     0.0
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     [
+      40.3,
+      0.0
+     ],
+     [
+      105.1,
+      46.8
+     ]
+    ],
+    [
+     [
+      40.3,
+      0.0
+     ],
+     [
+      0.0,
+      52.6
+     ]
+    ]
+   ],
+   "inputs": {
+    "before": [
+     105.1,
+     46.8
+    ],
+    "corner": [
+     40.3,
+     0.0
+    ],
+    "after": [
+     0.0,
+     52.6
+    ]
+   },
+   "rule": "corner"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     [
+      0.0,
+      52.6
+     ],
+     [
+      40.3,
+      0.0
+     ]
+    ],
+    [
+     [
+      0.0,
+      52.6
+     ],
+     [
+      67.0,
+      101.5
+     ]
+    ]
+   ],
+   "inputs": {
+    "before": [
+     40.3,
+     0.0
+    ],
+    "corner": [
+     0.0,
+     52.6
+    ],
+    "after": [
+     67.0,
+     101.5
+    ]
+   },
+   "rule": "corner"
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2",
+  "s3",
+  "s4"
+ ]
 }

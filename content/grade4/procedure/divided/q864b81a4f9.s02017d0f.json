@@ -7,22 +7,36 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "8 dimes = 80¢: 3 dollars 80 cents"
+      "produces": "3 dollars 80 cents",
+      "inputs": {
+        "coins": {
+          "dollar": 3,
+          "dime": 8
+        }
+      },
+      "rule": "as_amount"
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "2 quarters 5 pennies = 50¢ + 5¢ = 55¢: 1 dollar 55 cents",
-      "answers": "q80d56e5f24"
+      "produces": 155,
+      "answers": "q80d56e5f24",
+      "inputs": {
+        "coins": {
+          "dollar": 1,
+          "quarter": 2,
+          "penny": 5
+        }
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "10 tens − 8 tens = 2 tens = 20: 80 cents + 20 cents = 100 cents = 1 dollar"
+      "produces": 20
     },
     {
       "id": "s4",
@@ -30,8 +44,12 @@
         "s2",
         "s3"
       ],
-      "produces": "55 cents − 20 cents = 35 cents: 55 cents = 20 cents + 35 cents",
-      "answers": "qd78f219998"
+      "produces": 35,
+      "answers": "qd78f219998",
+      "inputs": {
+        "a": 55,
+        "b": 20
+      }
     },
     {
       "id": "s5",
@@ -40,7 +58,14 @@
         "s3",
         "s4"
       ],
-      "produces": "3 dollars 80 cents + 20 cents = 3 dollars + 1 dollar = 4 dollars"
+      "produces": 4,
+      "inputs": {
+        "amounts": [
+          "3 dollars 80 cents",
+          "20 cents"
+        ]
+      },
+      "rule": "add"
     },
     {
       "id": "s6",
@@ -49,14 +74,26 @@
         "s2",
         "s4"
       ],
-      "produces": "4 dollars + 1 dollar 35 cents = 5 dollars 35 cents"
+      "produces": "5 dollars 35 cents",
+      "inputs": {
+        "amounts": [
+          4,
+          "1 dollar 35 cents"
+        ]
+      },
+      "rule": "add"
     },
     {
       "id": "s7",
       "works_on": [
         "s6"
       ],
-      "produces": "5 dollars 35 cents = $5.35"
+      "produces": "$5.35",
+      "inputs": {
+        "dollars": 5,
+        "cents": 35
+      },
+      "rule": "write"
     }
   ],
   "answer": [

@@ -8,28 +8,48 @@
     "given:a",
     "given:b"
    ],
-   "produces": "7 × 86 = 7 × 6 ones + 7 × 8 tens"
+   "produces": [
+    [
+     7,
+     6
+    ],
+    [
+     7,
+     80
+    ]
+   ],
+   "inputs": {
+    "a": 7,
+    "b": 86
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 6 ones = 42 ones"
+   "produces": 42
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "42 ones = 4 tens 2 ones: 2 ones written, 4 tens regrouped"
+   "produces": {
+    "10": 4,
+    "1": 2
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 8 tens = 56 tens"
+   "produces": 560,
+   "inputs": {
+    "a": 7,
+    "b": 80
+   }
   },
   {
    "id": "s4",
@@ -37,15 +57,22 @@
     "s3",
     "s2"
    ],
-   "produces": "56 tens + 4 tens = 60 tens",
-   "answers": "q138dfb551a"
+   "produces": 600,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 560,
+    "b": 40
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "60 tens = 6 hundreds 0 tens"
+   "produces": {
+    "100": 6,
+    "10": 0
+   }
   },
   {
    "id": "s6",
@@ -53,7 +80,7 @@
     "s5",
     "s2"
    ],
-   "produces": "6 hundreds 0 tens 2 ones = 602"
+   "produces": 602
   }
  ],
  "answer": [

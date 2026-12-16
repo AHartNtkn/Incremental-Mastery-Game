@@ -1,25 +1,45 @@
 {
-  "problem": "qc100a219ac",
-  "solution": "sd3a07a70",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "8,200 g = 8 kg 200 g",
-      "answers": "qe2b3cd02ae"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "8 kg + 8 kg 200 g = 16 kg 200 g"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qc100a219ac",
+ "solution": "sd3a07a70",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": [
+    8,
+    200
+   ],
+   "answers": "qe2b3cd02ae",
+   "inputs": {
+    "q": 8200,
+    "unit": "g",
+    "to": "kg"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": "16 kg 200 g",
+   "inputs": {
+    "units": [
+     "kg",
+     "g"
+    ],
+    "larger": [
+     8,
+     8
+    ],
+    "smaller": 200
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

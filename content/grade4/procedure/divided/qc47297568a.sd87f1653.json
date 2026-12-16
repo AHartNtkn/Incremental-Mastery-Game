@@ -8,7 +8,11 @@
         "given:b",
         "given:a"
       ],
-      "produces": "87 cm − 65 cm = 22 cm: 87 cm = 65 cm + 22 cm",
+      "produces": 22,
+      "inputs": {
+        "a": 87,
+        "b": 65
+      },
       "answers": "qd78f219998"
     },
     {
@@ -17,7 +21,12 @@
         "given:a",
         "s1"
       ],
-      "produces": "2 m 65 cm − 65 cm = 2 m"
+      "produces": "2 m",
+      "inputs": {
+        "x": "2 m 65 cm",
+        "y": "65 cm"
+      },
+      "rule": "subtract"
     },
     {
       "id": "s3",
@@ -26,6 +35,10 @@
         "s1"
       ],
       "produces": "2 m − 22 cm = 1 m + (100 cm − 22 cm) = 1 m 78 cm",
+      "inputs": {
+        "a": 100,
+        "b": 22
+      },
       "answers": "q09b83c9aab"
     }
   ],

@@ -8,28 +8,48 @@
     "given:a",
     "given:b"
    ],
-   "produces": "8 × 209 = 8 × 9 ones + 8 × 0 tens + 8 × 2 hundreds"
+   "produces": [
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     8,
+     200
+    ]
+   ],
+   "inputs": {
+    "a": 8,
+    "b": 209
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "8 × 9 ones = 72 ones"
+   "produces": 72
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "72 ones = 7 tens 2 ones"
+   "produces": {
+    "10": 7,
+    "1": 2
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "8 × 0 tens = 0 tens"
+   "produces": 0
   },
   {
    "id": "s4",
@@ -37,14 +57,18 @@
     "s3",
     "s2"
    ],
-   "produces": "0 tens + 7 tens = 7 tens"
+   "produces": 70
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "8 × 2 hundreds = 16 hundreds"
+   "produces": 1600,
+   "inputs": {
+    "a": 8,
+    "b": 200
+   }
   },
   {
    "id": "s6",
@@ -53,7 +77,14 @@
     "s4",
     "s2"
    ],
-   "produces": "16 hundreds 7 tens 2 ones = 1,672: 8 × 209 = 1,672"
+   "produces": 1672,
+   "inputs": {
+    "counts": {
+     "100": 16,
+     "10": 7,
+     "1": 2
+    }
+   }
   }
  ],
  "answer": [

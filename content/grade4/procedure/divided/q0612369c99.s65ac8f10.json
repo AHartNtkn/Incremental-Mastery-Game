@@ -7,7 +7,12 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "2 L = 2,000 mL",
+      "produces": 2000,
+      "inputs": {
+        "q": 2,
+        "unit": "L",
+        "to": "mL"
+      },
       "answers": "q5de7a8abca"
     },
     {
@@ -16,7 +21,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "2,000 mL < 20,000 mL: 20,000 mL is more"
+      "produces": "<",
+      "inputs": {
+        "a": 2000,
+        "b": 20000
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

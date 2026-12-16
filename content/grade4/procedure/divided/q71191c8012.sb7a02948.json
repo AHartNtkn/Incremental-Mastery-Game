@@ -1,48 +1,72 @@
 {
-  "problem": "q71191c8012",
-  "solution": "sb7a02948",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:y"
-      ],
-      "produces": "4/12 < 9/12: 10 4/12 = 9 4/12 + 1"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "1 = 12/12"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:y"
-      ],
-      "produces": "1 − 9/12 = 12/12 − 9/12 = 3/12"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "4/12 + 3/12 = 7/12 < 12/12: nothing to regroup"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s4"
-      ],
-      "produces": "9 4/12 + 3/12 = 9 + 7/12 = 9 7/12: 10 4/12 − 9/12 = 9 7/12"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q71191c8012",
+ "solution": "sb7a02948",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:y"
+   ],
+   "produces": [
+    "9 4/12",
+    1
+   ],
+   "inputs": {
+    "x": "10 4/12"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "12/12",
+   "inputs": {
+    "w": 1,
+    "d": 12
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:y"
+   ],
+   "produces": "3/12",
+   "inputs": {
+    "x": "12/12",
+    "y": "9/12"
+   },
+   "rule": "take_from_whole"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "7/12",
+   "inputs": {
+    "x": "4/12",
+    "y": "3/12"
+   },
+   "rule": "add_parts"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s4"
+   ],
+   "produces": "9 7/12",
+   "inputs": {
+    "x": 9,
+    "y": "7/12"
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

@@ -7,22 +7,36 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "9 dimes = 90¢: 9 dollars 90 cents"
+      "produces": "9 dollars 90 cents",
+      "inputs": {
+        "coins": {
+          "dollar": 9,
+          "dime": 9
+        }
+      },
+      "rule": "as_amount"
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "3 quarters 16 pennies = 75¢ + 16¢ = 91¢: 4 dollars 91 cents",
-      "answers": "q80d56e5f24"
+      "produces": 491,
+      "answers": "q80d56e5f24",
+      "inputs": {
+        "coins": {
+          "dollar": 4,
+          "quarter": 3,
+          "penny": 16
+        }
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "10 tens − 9 tens = 1 ten = 10: 90 cents + 10 cents = 100 cents = 1 dollar"
+      "produces": 10
     },
     {
       "id": "s4",
@@ -30,8 +44,12 @@
         "s2",
         "s3"
       ],
-      "produces": "91 cents − 10 cents = 81 cents: 91 cents = 10 cents + 81 cents",
-      "answers": "qd78f219998"
+      "produces": 81,
+      "answers": "qd78f219998",
+      "inputs": {
+        "a": 91,
+        "b": 10
+      }
     },
     {
       "id": "s5",
@@ -40,7 +58,14 @@
         "s3",
         "s4"
       ],
-      "produces": "9 dollars 90 cents + 10 cents = 9 dollars + 1 dollar = 10 dollars"
+      "produces": 10,
+      "inputs": {
+        "amounts": [
+          "9 dollars 90 cents",
+          "10 cents"
+        ]
+      },
+      "rule": "add"
     },
     {
       "id": "s6",
@@ -48,7 +73,7 @@
         "s5",
         "s2"
       ],
-      "produces": "10 + 4 = 14: 10 dollars + 4 dollars 81 cents = 14 dollars 81 cents"
+      "produces": "14 dollars 81 cents"
     },
     {
       "id": "s7",
@@ -56,7 +81,12 @@
         "s6",
         "s4"
       ],
-      "produces": "14 dollars 81 cents = $14.81"
+      "produces": "$14.81",
+      "inputs": {
+        "dollars": 14,
+        "cents": 81
+      },
+      "rule": "write"
     }
   ],
   "answer": [

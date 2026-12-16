@@ -8,7 +8,11 @@
         "given:x",
         "given:y"
       ],
-      "produces": "6 = 5 8/8"
+      "produces": "5 8/8",
+      "inputs": {
+        "x": "6",
+        "d": 8
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,12 @@
         "s1",
         "given:y"
       ],
-      "produces": "5 8/8 − 5/8 = 5 3/8"
+      "produces": "5 3/8",
+      "inputs": {
+        "x": "5 8/8",
+        "y": "5/8"
+      },
+      "rule": "subtract"
     }
   ],
   "answer": [

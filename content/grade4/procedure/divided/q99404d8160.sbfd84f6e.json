@@ -8,28 +8,56 @@
     "given:a",
     "given:b"
    ],
-   "produces": "46 × 39 = 6 × 9 ones + 6 × 3 tens + 4 tens × 9 + 4 tens × 3 tens"
+   "produces": [
+    [
+     6,
+     9
+    ],
+    [
+     6,
+     30
+    ],
+    [
+     40,
+     9
+    ],
+    [
+     40,
+     30
+    ]
+   ],
+   "inputs": {
+    "a": 46,
+    "b": 39
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 9 ones = 54 ones"
+   "produces": 54
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "54 ones = 5 tens 4 ones: 4 ones written, 5 tens regrouped"
+   "produces": {
+    "10": 5,
+    "1": 4
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 3 tens = 18 tens"
+   "produces": 180,
+   "inputs": {
+    "a": 6,
+    "b": 30
+   }
   },
   {
    "id": "s4",
@@ -37,8 +65,12 @@
     "s3",
     "s2"
    ],
-   "produces": "18 tens + 5 tens = 23 tens",
-   "answers": "q138dfb551a"
+   "produces": 230,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 180,
+    "b": 50
+   }
   },
   {
    "id": "s5",
@@ -46,35 +78,48 @@
     "s4",
     "s2"
    ],
-   "produces": "23 tens 4 ones = 234: 6 × 39 = 234"
+   "produces": 234
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 9 = 36 tens"
+   "produces": 360,
+   "inputs": {
+    "a": 40,
+    "b": 9
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "36 tens = 360"
+   "produces": 360
   },
   {
    "id": "s8",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 3 tens = 12 hundreds"
+   "produces": 1200,
+   "inputs": {
+    "a": 40,
+    "b": 30
+   }
   },
   {
    "id": "s9",
    "works_on": [
     "s8"
    ],
-   "produces": "12 hundreds = 1,200"
+   "produces": 1200,
+   "inputs": {
+    "counts": {
+     "100": 12
+    }
+   }
   },
   {
    "id": "s10",
@@ -82,8 +127,12 @@
     "s7",
     "s9"
    ],
-   "produces": "360 + 1,200 = 1,560: 40 × 39 = 1,560",
-   "answers": "q226afab773"
+   "produces": 1560,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 360,
+    "b": 1200
+   }
   },
   {
    "id": "s11",
@@ -91,8 +140,12 @@
     "s5",
     "s10"
    ],
-   "produces": "234 + 1,560 = 1,794: 46 × 39 = 1,794",
-   "answers": "q226afab773"
+   "produces": 1794,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 234,
+    "b": 1560
+   }
   }
  ],
  "answer": [

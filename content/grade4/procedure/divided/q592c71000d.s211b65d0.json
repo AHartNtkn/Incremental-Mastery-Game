@@ -8,21 +8,38 @@
     "given:a",
     "given:b"
    ],
-   "produces": "50 × 31 = 5 tens × 3 tens + 5 tens × 1 one"
+   "produces": [
+    [
+     50,
+     30
+    ],
+    [
+     50,
+     1
+    ]
+   ],
+   "inputs": {
+    "a": 50,
+    "b": 31
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "5 tens × 3 tens = 15 hundreds"
+   "produces": 1500,
+   "inputs": {
+    "a": 50,
+    "b": 30
+   }
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "5 tens × 1 one = 5 tens"
+   "produces": 50
   },
   {
    "id": "s3",
@@ -30,7 +47,13 @@
     "s1",
     "s2"
    ],
-   "produces": "15 hundreds 5 tens = 1,550: 50 × 31 = 1,550"
+   "produces": 1550,
+   "inputs": {
+    "counts": {
+     "100": 15,
+     "10": 5
+    }
+   }
   }
  ],
  "answer": [

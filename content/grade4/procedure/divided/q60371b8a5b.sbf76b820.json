@@ -7,7 +7,13 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "3/5 = 2/5 + 1/5 (3 3/5 needs 2/5 to make 4)"
+      "produces": [
+        "2/5",
+        "1/5"
+      ],
+      "inputs": {
+        "x": "3/5"
+      }
     },
     {
       "id": "s2",
@@ -15,7 +21,13 @@
         "given:xs",
         "s1"
       ],
-      "produces": "3 3/5 + 2/5 = 4"
+      "produces": 4,
+      "inputs": {
+        "xs": [
+          "3 3/5",
+          "2/5"
+        ]
+      }
     },
     {
       "id": "s3",
@@ -23,7 +35,13 @@
         "s2",
         "s1"
       ],
-      "produces": "4 + 1/5 = 4 1/5"
+      "produces": "4 1/5",
+      "inputs": {
+        "xs": [
+          4,
+          "1/5"
+        ]
+      }
     }
   ],
   "answer": [

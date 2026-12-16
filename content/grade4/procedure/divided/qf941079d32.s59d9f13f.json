@@ -7,14 +7,24 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "237 + 3 = 240"
+      "produces": [
+        "3 g",
+        "240 g"
+      ]
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "240 + 60 = 300 (24 tens + 6 tens = 30 tens)"
+      "produces": [
+        "60 g",
+        "300 g"
+      ],
+      "inputs": {
+        "start": "240 g"
+      },
+      "rule": "to_next"
     },
     {
       "id": "s3",
@@ -22,7 +32,14 @@
         "s2",
         "given:a"
       ],
-      "produces": "300 + 700 = 1,000 (1 kg = 1,000 g)"
+      "produces": [
+        "700 g",
+        "1 kg"
+      ],
+      "inputs": {
+        "start": "300 g"
+      },
+      "rule": "to_next"
     },
     {
       "id": "s4",
@@ -31,7 +48,7 @@
         "s2",
         "s3"
       ],
-      "produces": "3 + 60 + 700 = 763: 763 g"
+      "produces": 763
     }
   ],
   "answer": [

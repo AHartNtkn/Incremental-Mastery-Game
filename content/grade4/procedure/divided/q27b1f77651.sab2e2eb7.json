@@ -7,14 +7,22 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "2 1/6 = 2 + 1/6"
+      "produces": [
+        2,
+        "1/6"
+      ],
+      "inputs": {
+        "xs": [
+          "2 1/6"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "2 = 12/6"
+      "produces": "12/6"
     },
     {
       "id": "s3",
@@ -22,8 +30,12 @@
         "s1",
         "s2"
       ],
-      "produces": "12/6 + 1/6 = 13/6 (12 + 1 = 13)",
-      "answers": "q226afab773"
+      "produces": "13/6",
+      "answers": "q226afab773",
+      "inputs": {
+        "a": "12/6",
+        "b": "1/6"
+      }
     }
   ],
   "answer": [

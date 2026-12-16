@@ -7,14 +7,26 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "4 7/9 = 4 + 7/9"
+      "produces": [
+        4,
+        "7/9"
+      ],
+      "inputs": {
+        "xs": [
+          "4 7/9"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "4 = 36/9"
+      "produces": "36/9",
+      "inputs": {
+        "w": 4,
+        "d": 9
+      }
     },
     {
       "id": "s3",
@@ -22,8 +34,12 @@
         "s1",
         "s2"
       ],
-      "produces": "36/9 + 7/9 = 43/9 (36 + 7 = 43)",
-      "answers": "q138dfb551a"
+      "produces": "43/9",
+      "answers": "q138dfb551a",
+      "inputs": {
+        "a": "36/9",
+        "b": "7/9"
+      }
     }
   ],
   "answer": [

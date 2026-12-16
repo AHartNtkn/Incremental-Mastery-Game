@@ -7,7 +7,14 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "6 lb 7 oz = 5 lb 7 oz + 16 oz (1 lb = 16 oz)"
+      "produces": [
+        "5 lb 7 oz",
+        "16 oz"
+      ],
+      "inputs": {
+        "amount": "6 lb 7 oz"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +22,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "16 oz − 12 oz = 4 oz",
+      "produces": 4,
+      "inputs": {
+        "a": 16,
+        "b": 12
+      },
       "answers": "qd78f219998"
     },
     {
@@ -24,7 +35,14 @@
         "s1",
         "s2"
       ],
-      "produces": "5 lb 7 oz + 4 oz = 5 lb 11 oz (7 + 4 = 11)"
+      "produces": "5 lb 11 oz",
+      "inputs": {
+        "xs": [
+          "5 lb 7 oz",
+          "4 oz"
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

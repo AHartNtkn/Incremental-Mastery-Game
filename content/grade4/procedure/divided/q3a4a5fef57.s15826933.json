@@ -1,24 +1,36 @@
 {
-  "problem": "q3a4a5fef57",
-  "solution": "s15826933",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "factors of 7: 1, 7",
-      "answers": "q5d922495ba"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "7 has exactly two factors, 1 and 7: prime"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q3a4a5fef57",
+ "solution": "s15826933",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": [
+    1,
+    7
+   ],
+   "inputs": {
+    "n": 7
+   },
+   "answers": "q5d922495ba"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "prime",
+   "inputs": {
+    "factors": [
+     1,
+     7
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

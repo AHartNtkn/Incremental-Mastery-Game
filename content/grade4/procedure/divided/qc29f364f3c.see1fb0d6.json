@@ -1,25 +1,32 @@
 {
-  "problem": "qc29f364f3c",
-  "solution": "see1fb0d6",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "1 6/8 = 8/8 + 6/8 = 14/8",
-      "answers": "q00418c653d"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:y"
-      ],
-      "produces": "14/8 − 7/8 = 7/8"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qc29f364f3c",
+ "solution": "see1fb0d6",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "14/8",
+   "answers": "q00418c653d",
+   "inputs": {
+    "x": "1 6/8"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:y"
+   ],
+   "produces": "7/8",
+   "inputs": {
+    "x": "14/8",
+    "y": "7/8"
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

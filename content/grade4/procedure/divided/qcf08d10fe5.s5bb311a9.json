@@ -7,7 +7,11 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "14 kg 24 g = 14,024 g",
+      "produces": 14024,
+      "inputs": {
+        "q": "14 kg 24 g",
+        "to": "g"
+      },
       "answers": "qdbbbc19629"
     },
     {
@@ -15,7 +19,11 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "14 kg 205 g = 14,205 g",
+      "produces": 14205,
+      "inputs": {
+        "q": "14 kg 205 g",
+        "to": "g"
+      },
       "answers": "qdbbbc19629"
     },
     {
@@ -25,7 +33,24 @@
         "s2",
         "given:xs"
       ],
-      "produces": "4,720 g < 14,024 g < 14,205 g"
+      "produces": [
+        "4,720 g",
+        "14 kg 24 g",
+        "14 kg 205 g"
+      ],
+      "inputs": {
+        "xs": [
+          "14 kg 24 g",
+          "14 kg 205 g",
+          "4,720 g"
+        ],
+        "values": [
+          14024,
+          14205,
+          4720
+        ]
+      },
+      "rule": "ascending"
     }
   ],
   "answer": [

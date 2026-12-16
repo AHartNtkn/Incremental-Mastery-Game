@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "67 km 230 m = 66 km 1,230 m (1 km = 1,000 m; 1,000 m + 230 m = 1,230 m)"
+      "produces": "66 km 1,230 m",
+      "inputs": {
+        "amount": "67 km 230 m"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -15,7 +19,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "66 km − 11 km = 55 km",
+      "produces": 55,
+      "inputs": {
+        "a": 66,
+        "b": 11
+      },
       "answers": "qd78f219998"
     },
     {
@@ -24,7 +32,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "1,230 m − 879 m = 351 m",
+      "produces": 351,
+      "inputs": {
+        "a": 1230,
+        "b": 879
+      },
       "answers": "q05a340fd0a"
     }
   ],

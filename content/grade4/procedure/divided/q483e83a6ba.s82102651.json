@@ -8,35 +8,67 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 5,280 = 4 × 0 ones + 4 × 8 tens + 4 × 2 hundreds + 4 × 5 thousands"
+   "produces": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     80
+    ],
+    [
+     4,
+     200
+    ],
+    [
+     4,
+     5000
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 5280
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 0 ones = 0 ones"
+   "produces": 0
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 8 tens = 32 tens"
+   "produces": 320,
+   "inputs": {
+    "a": 4,
+    "b": 80
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "32 tens = 3 hundreds 2 tens"
+   "produces": {
+    "100": 3,
+    "10": 2
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 2 hundreds = 8 hundreds"
+   "produces": 800,
+   "inputs": {
+    "a": 4,
+    "b": 200
+   }
   },
   {
    "id": "s5",
@@ -44,21 +76,36 @@
     "s4",
     "s3"
    ],
-   "produces": "8 hundreds + 3 hundreds = 11 hundreds"
+   "produces": 1100,
+   "inputs": {
+    "a": 800,
+    "b": 300
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "s5"
    ],
-   "produces": "11 hundreds = 1 thousand 1 hundred"
+   "produces": {
+    "1000": 1,
+    "100": 1
+   },
+   "inputs": {
+    "c": 11,
+    "u": "hundreds"
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 5 thousands = 20 thousands"
+   "produces": 20000,
+   "inputs": {
+    "a": 4,
+    "b": 5000
+   }
   },
   {
    "id": "s8",
@@ -66,7 +113,11 @@
     "s7",
     "s6"
    ],
-   "produces": "20 thousands + 1 thousand = 21 thousands"
+   "produces": 21000,
+   "inputs": {
+    "a": 20000,
+    "b": 1000
+   }
   },
   {
    "id": "s9",
@@ -76,7 +127,15 @@
     "s3",
     "s1"
    ],
-   "produces": "21 thousands 1 hundred 2 tens 0 ones = 21,120: 4 × 5,280 = 21,120"
+   "produces": 21120,
+   "inputs": {
+    "counts": {
+     "1000": 21,
+     "100": 1,
+     "10": 2,
+     "1": 0
+    }
+   }
   }
  ],
  "answer": [

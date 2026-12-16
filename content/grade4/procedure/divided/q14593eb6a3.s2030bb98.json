@@ -1,32 +1,46 @@
 {
-  "problem": "q14593eb6a3",
-  "solution": "s2030bb98",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "17 tenths = 17/10"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "17/10 = 10/10 + 7/10 = 1 7/10 = 1.7",
-      "answers": "q42be2b1d1b"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:y"
-      ],
-      "produces": "1.7 = 1.7: 17 tenths = 1.7, equal"
+ "problem": "q14593eb6a3",
+ "solution": "s2030bb98",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "17/10",
+   "inputs": {
+    "x": {
+     "0.1": 17
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   },
+   "rule": "rename"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "1.7",
+   "inputs": {
+    "x": "17/10"
+   },
+   "answers": "q42be2b1d1b"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:y"
+   ],
+   "produces": "=",
+   "inputs": {
+    "x": "1.7",
+    "y": "1.7"
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

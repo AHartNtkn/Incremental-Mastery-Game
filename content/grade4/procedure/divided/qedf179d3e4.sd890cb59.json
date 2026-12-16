@@ -8,35 +8,67 @@
     "given:a",
     "given:b"
    ],
-   "produces": "5,131 × 7 = 7 × 1 one + 7 × 3 tens + 7 × 1 hundred + 7 × 5 thousands"
+   "produces": [
+    [
+     7,
+     1
+    ],
+    [
+     7,
+     30
+    ],
+    [
+     7,
+     100
+    ],
+    [
+     7,
+     5000
+    ]
+   ],
+   "inputs": {
+    "a": 5131,
+    "b": 7
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 1 one = 7 ones"
+   "produces": 7
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 3 tens = 21 tens"
+   "produces": 210,
+   "inputs": {
+    "a": 7,
+    "b": 30
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "21 tens = 2 hundreds 1 ten: 1 ten written, 2 hundreds regrouped"
+   "produces": {
+    "100": 2,
+    "10": 1
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 1 hundred = 7 hundreds"
+   "produces": 700,
+   "inputs": {
+    "a": 7,
+    "b": 100
+   }
   },
   {
    "id": "s5",
@@ -44,14 +76,18 @@
     "s4",
     "s3"
    ],
-   "produces": "7 hundreds + 2 hundreds = 9 hundreds"
+   "produces": 900
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 5 thousands = 35 thousands"
+   "produces": 35000,
+   "inputs": {
+    "a": 7,
+    "b": 5000
+   }
   },
   {
    "id": "s7",
@@ -61,7 +97,15 @@
     "s3",
     "s1"
    ],
-   "produces": "35 thousands 9 hundreds 1 ten 7 ones = 35,917"
+   "produces": 35917,
+   "inputs": {
+    "counts": {
+     "1000": 35,
+     "100": 9,
+     "10": 1,
+     "1": 7
+    }
+   }
   }
  ],
  "answer": [

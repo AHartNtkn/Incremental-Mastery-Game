@@ -7,7 +7,12 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "5 kg = 5,000 g",
+      "produces": 5000,
+      "inputs": {
+        "q": 5,
+        "unit": "kg",
+        "to": "g"
+      },
       "answers": "qf05fda6c49"
     },
     {
@@ -16,7 +21,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "5,000 g > 500 g: 5 kg is more"
+      "produces": ">",
+      "inputs": {
+        "a": 5000,
+        "b": 500
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

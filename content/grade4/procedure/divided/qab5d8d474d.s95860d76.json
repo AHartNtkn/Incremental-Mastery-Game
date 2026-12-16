@@ -7,7 +7,11 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "7 h 15 min = 6 h 75 min (1 h = 60 min; 60 min + 15 min = 75 min)"
+      "produces": "6 h 75 min",
+      "inputs": {
+        "amount": "7 h 15 min"
+      },
+      "rule": "rename"
     },
     {
       "id": "s2",
@@ -16,6 +20,10 @@
         "given:b"
       ],
       "produces": "75 min − 38 min = 37 min: 6 h 75 min − 38 min = 6 h 37 min",
+      "inputs": {
+        "a": 75,
+        "b": 38
+      },
       "answers": "q05a340fd0a"
     }
   ],

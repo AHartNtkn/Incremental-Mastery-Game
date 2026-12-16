@@ -1,33 +1,46 @@
 {
-  "problem": "q85de9cc08c",
-  "solution": "sc06e81ac",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:r1"
-      ],
-      "produces": "P1 = 8 + 4 + 8 + 4 = 24",
-      "answers": "qfcb0860eef"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:r2"
-      ],
-      "produces": "P2 = 7 + 5 + 7 + 5 = 24",
-      "answers": "qfcb0860eef"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "24 = 24: the perimeters are equal"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q85de9cc08c",
+ "solution": "sc06e81ac",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:r1"
+   ],
+   "produces": 24,
+   "inputs": {
+    "l": 8,
+    "w": 4
+   },
+   "answers": "qfcb0860eef"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:r2"
+   ],
+   "produces": 24,
+   "inputs": {
+    "l": 5,
+    "w": 7
+   },
+   "answers": "qfcb0860eef"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "=",
+   "inputs": {
+    "x": 24,
+    "y": 24
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

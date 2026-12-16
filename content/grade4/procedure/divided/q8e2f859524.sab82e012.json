@@ -8,28 +8,48 @@
     "given:a",
     "given:b"
    ],
-   "produces": "5 × 18 = 5 × 8 ones + 5 × 1 ten"
+   "produces": [
+    [
+     5,
+     8
+    ],
+    [
+     5,
+     10
+    ]
+   ],
+   "inputs": {
+    "a": 5,
+    "b": 18
+   }
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 8 ones = 40 ones"
+   "produces": 40
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "40 ones = 4 tens 0 ones: 0 ones written, 4 tens regrouped"
+   "produces": {
+    "10": 4,
+    "1": 0
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 1 ten = 5 tens"
+   "produces": 50,
+   "inputs": {
+    "a": 5,
+    "b": 10
+   }
   },
   {
    "id": "s4",
@@ -37,7 +57,7 @@
     "s3",
     "s2"
    ],
-   "produces": "5 tens + 4 tens = 9 tens"
+   "produces": 90
   },
   {
    "id": "s5",
@@ -45,7 +65,7 @@
     "s4",
     "s2"
    ],
-   "produces": "9 tens 0 ones = 90"
+   "produces": 90
   }
  ],
  "answer": [

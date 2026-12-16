@@ -1,43 +1,79 @@
 {
-  "problem": "q42cd625111",
-  "solution": "sf698b31d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "12 in − 11 in = 1 in: 11 in + 1 in = 12 in = 1 ft",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "4 in = 1 in + 3 in"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:xs",
-        "s1",
-        "s2"
-      ],
-      "produces": "3 ft 11 in + 1 in = 3 ft + 1 ft = 4 ft"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:xs",
-        "s2"
-      ],
-      "produces": "4 ft + 4 ft 3 in = 8 ft 3 in"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q42cd625111",
+ "solution": "sf698b31d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 1,
+   "answers": "qd78f219998",
+   "inputs": {
+    "a": 12,
+    "b": 11
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": [
+    1,
+    3
+   ],
+   "inputs": {
+    "count": 4,
+    "need": 1
+   },
+   "rule": "split"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:xs",
+    "s1",
+    "s2"
+   ],
+   "produces": "4 ft",
+   "inputs": {
+    "units": [
+     "ft",
+     "in"
+    ],
+    "larger": 3,
+    "smaller": [
+     11,
+     1
+    ]
+   },
+   "rule": "add"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:xs",
+    "s2"
+   ],
+   "produces": "8 ft 3 in",
+   "inputs": {
+    "units": [
+     "ft",
+     "in"
+    ],
+    "larger": [
+     4,
+     4
+    ],
+    "smaller": 3
+   },
+   "rule": "add"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

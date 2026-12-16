@@ -1,38 +1,54 @@
 {
-  "problem": "q93f84e7706",
-  "solution": "s01bf568f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "27,085 = 20,000 + 7,000 + 80 + 5"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "20,000 + 7,000 = 27 thousands: twenty-seven thousand"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "80 + 5 = 85: eighty-five"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "twenty-seven thousand, eighty-five"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q93f84e7706",
+ "solution": "s01bf568f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": [
+    20000,
+    7000,
+    80,
+    5
+   ],
+   "inputs": {
+    "n": 27085
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 27000,
+   "inputs": {
+    "a": 20000,
+    "b": 7000
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 85
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": "twenty-seven thousand, eighty-five",
+   "inputs": {
+    "thousands": 27000,
+    "ones": 85
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

@@ -1,25 +1,43 @@
 {
-  "problem": "qc9dc40a2cf",
-  "solution": "sd0f58d8f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "2 km 415 m = 2,415 m",
-      "answers": "qec5cf35a03"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:line"
-      ],
-      "produces": "2,400 m < 2,415 m < 2,425 m, halfway to 2,450 m: between the 2,400 m and 2,450 m marks, nearer 2,400 m"
+ "problem": "qc9dc40a2cf",
+ "solution": "sd0f58d8f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": 2415,
+   "inputs": {
+    "q": "2 km 415 m",
+    "to": "m"
+   },
+   "answers": "qec5cf35a03"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:line"
+   ],
+   "produces": "2,415 m",
+   "inputs": {
+    "x": "2,415 m",
+    "line": {
+     "ticks": 5,
+     "labels": {
+      "0": "2,300 m",
+      "1": "2,350 m",
+      "2": "2,400 m",
+      "3": "2,450 m",
+      "4": "2,500 m"
+     }
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "point"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

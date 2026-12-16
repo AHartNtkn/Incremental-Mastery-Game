@@ -7,7 +7,12 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "6 km = 6 × 1,000 m = 6,000 m"
+      "produces": 6000,
+      "inputs": {
+        "q": 6,
+        "unit": "km",
+        "to": "m"
+      }
     },
     {
       "id": "s2",
@@ -15,14 +20,24 @@
         "s1",
         "given:xs"
       ],
-      "produces": "6 km 45 m = 6,000 m + 45 m = 6,045 m (0 hundreds)"
+      "produces": 6045,
+      "inputs": {
+        "a": 6000,
+        "b": 45
+      },
+      "rule": "join"
     },
     {
       "id": "s3",
       "works_on": [
         "given:xs"
       ],
-      "produces": "604,800 cm = 6,048 hundred cm = 6,048 m",
+      "produces": 6048,
+      "inputs": {
+        "q": 604800,
+        "unit": "cm",
+        "to": "m"
+      },
       "answers": "q35b8ac9cac"
     },
     {
@@ -31,7 +46,12 @@
         "s1",
         "given:xs"
       ],
-      "produces": "6 km 408 m = 6,000 m + 408 m = 6,408 m"
+      "produces": 6408,
+      "inputs": {
+        "a": 6000,
+        "b": 408
+      },
+      "rule": "join"
     },
     {
       "id": "s5",
@@ -41,7 +61,23 @@
         "s3",
         "s4"
       ],
-      "produces": "6,450 m > 6,408 m > 6,054 m > 6,048 m > 6,045 m: descending 6,450 m, 6 km 408 m, 6,054 m, 604,800 cm, 6 km 45 m",
+      "produces": [
+        "6,450 m",
+        "6 km 408 m",
+        "6,054 m",
+        "604,800 cm",
+        "6 km 45 m"
+      ],
+      "inputs": {
+        "ns": [
+          6045,
+          6450,
+          6048,
+          6408,
+          6054
+        ],
+        "order": "descending"
+      },
       "answers": "qe50727d255"
     }
   ],
