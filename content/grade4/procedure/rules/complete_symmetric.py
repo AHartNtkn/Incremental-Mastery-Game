@@ -1,4 +1,4 @@
-"""Grade 4: each skill's step rules (P step 3, "Each step's rule"; format and checker in procedure/rules.py).
+"""Grade 4: complete_symmetric's step rules (P step 3, "Each step's rule"; format and checker in procedure/rules.py).
 
 Written by job 3 from the divided solutions. Values are written the way the problems' givens are: a point is
 [x, y], a segment or a line through two points is [[x, y], [x, y]].

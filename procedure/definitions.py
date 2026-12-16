@@ -21,7 +21,7 @@ dag.json:
                     "own" for a step of its own, and which works on which's result; no order beyond that, since
                     steps that don't depend on each other have none. Absent for a skill with no solution of its own
   rules             {rule name: its words}: what each of its own steps does, and "result", what the skill produces
-                    from its givens (P step 3, "Each step's rule"; content/<subject>/procedure/step_rules.py). Only the
+                    from its givens (P step 3, "Each step's rule"; content/<subject>/procedure/rules/). Only the
                     words cross; a move is judged by `procedure/rules.py judge`, which prints only a verdict
   result            the kind of value it produces, in the same words as its givens' kinds, read from the answer steps'
                     values of its collected solutions (P step 2; procedure/tasks.md, "What passes between the two

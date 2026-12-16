@@ -5,7 +5,8 @@ P step 2: a step's result is written as values, the way the problem's givens are
     python3 procedure/rules.py todo content/<subject>                   skills with no rules yet, most steps first
     python3 procedure/rules.py judge content/<subject> <skill> <rule> '<inputs json>' '<result json>'   right / wrong
 
-A subject's rules are in content/<subject>/procedure/step_rules.py, written by job 3 (procedure/tasks.md):
+A subject's rules are in content/<subject>/procedure/rules/<skill>.py, one file per skill, written by job 3
+(procedure/tasks.md), each holding
 
     RULES = {skill id: {rule name: {"words": ..., "run": f, "same": g?}}}
 
@@ -20,7 +21,7 @@ Every skill has a rule named "result": what the skill produces from its givens, 
 givens). A step that uses the skill whole, in some other skill's solution, is checked by it, and so is each of the
 skill's own solutions: its answer steps' values, together, are the result on the problem's givens. Each other rule is
 one kind of the skill's own steps. A step in one of the skill's own solutions uses the skill's one own rule, or the
-rule labels.json `rules` names for it ({"<problem>.<solution>.<step>": rule name}) where the skill has several.
+rule its `rule` field names where the skill has several.
 
 A step a rule applies to records the values it works on as `inputs`: {name: value}, each taken from what its
 `works_on` refers to (procedure/solutions.py). Only what each step works on orders steps; nothing here reads the
@@ -37,13 +38,16 @@ import solutions  # noqa: E402
 
 
 def load(subject):
-    f = pathlib.Path(subject) / "procedure" / "step_rules.py"
-    if not f.exists():
-        return {}
-    spec = importlib.util.spec_from_file_location("step_rules", f)
-    m = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(m)
-    return m.RULES
+    out = {}
+    for f in sorted((pathlib.Path(subject) / "procedure" / "rules").glob("*.py")):
+        spec = importlib.util.spec_from_file_location(f"rules_{f.stem}", f)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        for sk, rs in m.RULES.items():
+            if sk in out:
+                raise ValueError(f"{f.name}: rules for {sk} are already in another file")
+            out[sk] = rs
+    return out
 
 
 def canon(v):
@@ -61,9 +65,9 @@ def verdict(rule, inputs, result):
         return "out"
 
 
-def rule_of(rules, labels, key, sk):
+def rule_of(rules, labels, key, sk, step=None):
     """The name of the rule a step labelled sk uses, in solution key."""
-    named = (labels.get("rules") or {}).get(key)
+    named = (step or {}).get("rule")
     if named:
         return named
     if labels["solutions"][key.rsplit(".", 1)[0]] == sk:
@@ -90,9 +94,9 @@ def check(subject, only=None):
             if sk == "base" or (only and sk not in only) or sk not in rules:
                 continue
             seen[sk] = seen.get(sk, 0) + 1
-            name = rule_of(rules, labels, key, sk)
+            name = rule_of(rules, labels, key, sk, s)
             if name is None or name not in rules[sk]:
-                bad.append((key, f"{sk}: no rule {name!r}" if name else f"{sk} has several own rules; labels.json rules names none for this step"))
+                bad.append((key, f"{sk}: no rule {name!r}" if name else f"{sk} has several own rules; the step's `rule` names none"))
             elif "inputs" not in s:
                 bad.append((key, f"{sk}.{name}: the step records no inputs"))
             else:

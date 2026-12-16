@@ -25,7 +25,7 @@ class Verdict(unittest.TestCase):
 
 class RuleOf(unittest.TestCase):
     R = {"s": {"result": PAIRS, "pair": PAIRS}, "t": {"result": PAIRS, "a": PAIRS, "b": PAIRS}}
-    L = {"solutions": {"p.a": "s", "q.a": "t", "r.a": "u"}, "rules": {"q.a.s2": "b"}}
+    L = {"solutions": {"p.a": "s", "q.a": "t", "r.a": "u"}}
 
     def test_a_step_of_the_skill_s_own_solution_uses_its_one_own_rule(self):
         self.assertEqual(rules.rule_of(self.R, self.L, "p.a.s1", "s"), "pair")
@@ -35,7 +35,7 @@ class RuleOf(unittest.TestCase):
 
     def test_several_own_rules_need_the_step_s_rule_named(self):
         self.assertIsNone(rules.rule_of(self.R, self.L, "q.a.s1", "t"))
-        self.assertEqual(rules.rule_of(self.R, self.L, "q.a.s2", "t"), "b")
+        self.assertEqual(rules.rule_of(self.R, self.L, "q.a.s2", "t", {"rule": "b"}), "b")
 
 
 if __name__ == "__main__":
