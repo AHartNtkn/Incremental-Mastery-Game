@@ -3,7 +3,7 @@ import { allMoves, callResult, draggedPiece, records } from "../framework";
 import { LIBRARY } from "../index";
 import { VERDICT, primeTestByFactors, verdictDrops, type PrimeTestState } from "./prime_test_by_factors";
 import { factors, takeDrops, type FactorsState } from "./factors";
-import { pinDrop, type PairsState } from "./factor_pairs";
+import { layPair, type PairsState } from "./factor_pairs";
 
 const lib = (s: string) => LIBRARY.grade4[s];
 type Own = Extract<PrimeTestState["steps"][number], { kind: "own" }>;
@@ -21,7 +21,7 @@ const inFac = (s: PrimeTestState, f: (p: FactorsState) => FactorsState): PrimeTe
 const inFp = (s: PrimeTestState, f: (p: PairsState) => PairsState): PrimeTestState =>
   inFac(s, (fs) => ({ ...fs, calls: { ...fs.calls, fp: f(fs.calls.fp as PairsState) } }));
 /** The factors component's own drops, made inside this one: list a x b, carry chips. */
-const shelve = (s: PrimeTestState, a: number, b: number): PrimeTestState => inFp(s, (p) => pinDrop(p, a, b));
+const shelve = (s: PrimeTestState, a: number, b: number): PrimeTestState => inFp(s, (p) => layPair(p, a, b));
 const take = (s: PrimeTestState, id: string) => inFac(s, (f) => takeDrops(f).find((c) => c.tile === id)!);
 const ready = (n: number): PrimeTestState => primeTestByFactors.start({ n });
 
@@ -39,7 +39,7 @@ describe("prime_test_by_factors component", () => {
   it("ptf.verdict on a prime: right and wrong are both carried out, and recorded", () => {
     let s = ready(7);
     s = shelve(s, 1, 7);
-    s = take(take(s, "pair-0-0"), "pair-0-1");
+    s = take(take(s, "rod-1"), "q-1");
     expect(callResult(s, factors, "fac")).toEqual([1, 7]);
     const [toComposite, toPrime] = [verdictDrops(s).find((c) => c.verdict === "composite")!, verdictDrops(s).find((c) => c.verdict === "prime")!];
     expect(lastOwn(toPrime)).toMatchObject({ rule: VERDICT, inputs: [7, [1, 7]], result: "prime" });
@@ -55,12 +55,12 @@ describe("prime_test_by_factors component", () => {
     let s = ready(4);
     s = shelve(s, 1, 4);
     s = shelve(s, 2, 2);
-    for (const id of ["pair-0-0", "pair-0-1", "pair-1-0"]) s = take(s, id);
+    for (const id of ["rod-1", "q-1", "rod-2"]) s = take(s, id);
     expect(callResult(s, factors, "fac")).toEqual([1, 4, 2]);
     const right = verdictDrops(s).find((c) => c.verdict === "composite")!;
     expect(verdictRight(lastOwn(right).inputs as never, "composite")).toBe(true);
     // a player who stops with [1, 4] has a short list: "prime" is wrong whatever the number, and it is carried out
-    const short = take(shelve(ready(4), 1, 4), "pair-0-0");
+    const short = take(shelve(ready(4), 1, 4), "rod-1");
     const early = verdictDrops(short).find((c) => c.verdict === "prime")!;
     expect(early.verdict).toBe("prime");
     expect(verdictRight(lastOwn(early).inputs as never, "prime")).toBe(false);
@@ -69,7 +69,7 @@ describe("prime_test_by_factors component", () => {
   it("a whole session on 6: records of the three skills in order; moves are the union; dragged names the piece", () => {
     let s = ready(6);
     for (const [a, b] of [[1, 6], [2, 3]]) s = shelve(s, a, b);
-    for (const id of ["pair-0-0", "pair-0-1", "pair-1-0", "pair-1-1"]) s = take(s, id);
+    for (const id of ["rod-1", "q-1", "rod-2", "q-2"]) s = take(s, id);
     s = verdictDrops(s).find((c) => c.verdict === "composite")!;
     expect(primeTestByFactors.result(s)).toBe("composite");
     const chains = records(s).map((r) => r.chain.join(">") + ":" + r.record.kind);
@@ -83,8 +83,8 @@ describe("prime_test_by_factors component", () => {
     for (const to of all) {
       const p = draggedPiece(primeTestByFactors, mid, to, lib)!;
       if (p.at.length === 0) expect(p.id).toBe("card");
-      else if (p.at.length === 1) expect(["fp.pair-0-0", "fp.pair-0-1"]).toContain(p.id);
-      else expect(["strip-2"]).toContain(p.id);
+      else if (p.at.length === 1) expect(["fp.rod-1", "fp.q-1"]).toContain(p.id);
+      else expect(/^(rod|h)-\d+$/.test(p.id)).toBe(true);
     }
   });
 });

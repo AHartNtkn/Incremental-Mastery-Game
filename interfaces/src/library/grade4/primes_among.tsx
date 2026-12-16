@@ -46,9 +46,9 @@ const KB = 0.9; // the bench: the contained component's scale
 const BENCH = { x: 0, y: 0, k: KB };
 const KM = 0.11; // a put-away test with no verdict, shrunk in its place in the row
 const KMB = 0.001; // a put-away test with a verdict, shrunk to nothing under its grip in the bin
-const KC = 0.9 * KB; // a card, as the contained component draws it on the bench
-const CARD = { w: 130, h: 62 };
-const SLOT = { x: 30 * 0.9 * KB, y: 10 * 0.9 * KB }; // where the test shows its number
+const KC = 0.78 * KB; // a card, as the contained component draws it on the bench
+const CARD = { w: 130, h: 44 };
+const SLOT = { x: 20 * 0.78 * KB, y: 4 * 0.78 * KB }; // where the test shows its number
 const DX = 140;
 const LINE = { x: 24, y: 530 };
 const lineAt = (i: number) => ({ x: LINE.x + i * DX, y: LINE.y });
@@ -144,9 +144,9 @@ const draggable: Draggable<PrimesAmongState> = (props) => {
     // the same chain of transforms as the test's own card has (the frame's, then its own), so it moves across
     els.push(
       <g id={`line-${i}`} transform={`translate(${p.x} ${p.y}) scale(${KB})`}>
-        <g id={`${at(i)}.card`} transform="translate(0 0) scale(0.9)" dragologyZIndex={draggedId === `${at(i)}.card` ? "/1" : false} dragologyOnDrag={drag as never} style={{ cursor: "grab" }}>
+        <g id={`${at(i)}.card`} transform="translate(0 0) scale(0.78)" dragologyZIndex={draggedId === `${at(i)}.card` ? "/1" : false} dragologyOnDrag={drag as never} style={{ cursor: "grab" }}>
           <rect width={CARD.w} height={CARD.h} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
-          <text transform={translate(CARD.w / 2, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{n}</text>
+          <text transform={translate(CARD.w / 2, 33)} textAnchor="middle" fontSize={30} fontFamily="monospace" fill={COL.ink}>{n}</text>
         </g>
       </g>,
     );

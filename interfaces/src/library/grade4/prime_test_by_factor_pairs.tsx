@@ -40,14 +40,14 @@ export const VERDICT = "ptfp.verdict";
 const FP = "fp";
 
 // ---- layout ---------------------------------------------------------------------------------------------
-const K_FP = 0.9; // the contained component's scale
-const CARD = { w: 130, h: 62 };
-const K_CARD = 0.9;
+const K_FP = 0.78; // the contained component's scale
+const CARD = { w: 130, h: 44 };
+const K_CARD = K_FP;
 /** Where the number's card waits: where the contained component would have drawn the number. */
-const HOME = { x: 30 * K_FP, y: 10 * K_FP };
-const BIN = { x: 840, w: 210, h: 140, y: { prime: 110, composite: 270 } as Record<Verdict, number> };
+const HOME = { x: 20 * K_FP, y: 4 * K_FP };
+const BIN = { x: 780, w: 210, h: 140, y: { prime: 110, composite: 290 } as Record<Verdict, number> };
 const cardAt = (v: Verdict | undefined) =>
-  v ? { x: BIN.x + (BIN.w - CARD.w * K_CARD) / 2, y: BIN.y[v] + 46 } : HOME;
+  v ? { x: BIN.x + (BIN.w - CARD.w * K_CARD) / 2, y: BIN.y[v] + 56 } : HOME;
 
 // ---- the start ------------------------------------------------------------------------------------------
 function start(g: Record<string, Value>): PrimeTestPairsState {
@@ -97,7 +97,7 @@ const draggable: Draggable<PrimeTestPairsState> = (props) => {
   els.push(
     <g id="card" transform={`translate(${at.x} ${at.y}) scale(${K_CARD})`} dragologyZIndex={draggedId === "card" ? "/1" : false} dragologyOnDrag={drag as never} style={{ cursor: "grab" }}>
       <rect width={CARD.w} height={CARD.h} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
-      <text transform={translate(CARD.w / 2, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
+      <text transform={translate(CARD.w / 2, 33)} textAnchor="middle" fontSize={30} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
     </g>,
   );
   return <g>{els}</g>;
@@ -111,5 +111,5 @@ export const primeTestByFactorPairs: ComponentDef<PrimeTestPairsState> = {
   dragged,
   result: (s) => s.verdict,
   resultPieces: (s) => (s.verdict ? [{ id: "card", value: s.verdict }, { id: `bin-${s.verdict}`, value: s.verdict }] : []),
-  size: { w: 1070, h: 570 },
+  size: { w: 1000, h: 550 },
 };

@@ -8,8 +8,8 @@ import { primesAmong, type PrimesAmongState } from "./primes_among";
 import { verdictDrops, type PrimeTestPairsState } from "./prime_test_by_factor_pairs";
 
 const lib = (s: string) => LIBRARY.grade4[s];
-/** The drawing without factor_pairs' board numbering (its units, not a given). */
-const unruled = (h: string) => h.replace(/<text id="[^"]*\bn[ab]-\d+"[^>]*>\d+<\/text>/g, "");
+/** The drawing without factor_pairs' rod numbers (its units, not a given). */
+const unruled = (h: string) => h.replace(/<text[^>]*data-rodn="\d+"[^>]*>\d+<\/text>/g, "");
 const ready = (ns: number[]) => primesAmong.start({ xs: ns });
 const open = (s: PrimesAmongState, i: number) => primesAmong.moves(s).find((t) => t.open === i && t.calls[`t${i}`] && !s.calls[`t${i}`])!;
 /** The verdict drop of the test held at t<i>: its card carried to a bin, as the contained component offers it. */
@@ -86,7 +86,7 @@ describe("primes_among component", () => {
     const h1 = html(s1);
     expect(h1.match(/>7</g)?.length).toBe(1);
     expect(h1).toContain('id="t1.card"');
-    expect(h1).toContain('id="t1.fp.strip-1"');
+    expect(h1).toContain('id="t1.fp.rod-1"');
     // a put-away test: its card is placed on the tally, the number still drawn once
     const s2 = open(verdict(s1, 1, "prime"), 2);
     const h2 = html(s2);

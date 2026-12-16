@@ -1,251 +1,215 @@
-// The component of `factor_pairs` (grade 4): every pair of whole numbers whose product is the number, each listed
-// once, found by trying 1, 2, 3, ... and pairing each factor with the number divided by it. Notes 163 (the
+// The component of `factor_pairs` (grade 4): every factor pair of a number, each listed once. Notes 163 (the
 // tests) and 169 (the framework).
 //
-// The picture: the number is a card. Numbers to try arrive one at a time at the gate, as a strip of that many
-// cells with its numeral, always the next whole number (1, 2, 3, ...: nothing about it is chosen or worked out).
-// The player carries the strip to one of two places: the bench, "a factor", or the bin, "not a factor". At the
-// bench its handle waits below it; pulling the handle deals out rows of the strip, k cells wide, ten rows to a
-// block, one row for each step of the pull, and wherever the hand lets go is how many rows were dealt. Nothing
-// on the screen marks where to stop: the number is only a numeral on its card, not a length or a shape to fill,
-// so how many rows make k times as many cells as the number is the player's to work out. When it lets go, the
-// strip and its rows become a pair, k and the rows dealt, in the tray on the right, as two chips with their
-// "x"; the next number then arrives. Nothing stops the player when the squares pass the number: when to stop
-// trying is the player's too.
+// The method (the skill's rules `trial` and `collect`): try each whole number k from 1 up to the last whose square
+// is at most n; where k is a factor, pair it with n divided by it; the pairs found are the result.
 //
-// Own steps, the rules of the skill (skills.json), one drag each:
-//   trial     carry a strip to a bin. inputs [n, k], result true (carried to "a factor") or false (to "not a
-//             factor"). Never base: whether k divides n is not a fact the base list gives (`fact_quotient` takes
-//             a number already known to be b x q), and nothing on the screen tells which bin; while the strip
-//             is held the rest of the screen keeps showing what it showed (`blind`). The player supplies the
-//             verdict by which bin the strip goes to, a finite set: a yes or a no, reached by moving the
-//             number's own piece.
-//   collect   pull the handle of the strip at the bench: k paired with the rows dealt. inputs [n, k, the pairs
-//             found before], result those pairs and [k, q]. The player supplies q, how many rows they deal,
-//             by their own work out of n and k: not by choosing among places for results (a pull has no
-//             numbered places or ticks, and the rows only show what was dealt), and the length of the pull has
-//             no mark at the number. Where k is a factor this is the base's `rectangle_area_relation` ("the other
-//             side as area / side"), and where k <= 9 and q <= 9 `fact_quotient` too (`isBase`); the player
-//             takes the step the same either way, nothing is done for it.
-// The result is the list of pairs, in the order they were made. Its pieces: each pair's two chips
-// (`pair-<i>-0`, `pair-<i>-1`), each in its own place in the tray (`slot-<i>`).
+// The picture: a shelf of ten rods, 1 to 10 (a rod is a column of that many unit squares, its number under it), a
+// bin "not a factor", and a bench "factor". A rod laid on the bench becomes the first column of an array: k rows,
+// with a handle on its right that pulls out more columns, as many as the hand lays. At the left of each array on
+// the bench: "q × k", the two numbers of the pair as they now stand (q the columns laid). The number n is a card;
+// nothing on the screen is n squares long, so nothing shows where a rod's columns would end at n, or whether
+// they would: no ruler, no mark.
+//
+// Own steps, each one drag (what the player supplies in each is what could be wrong):
+//   fp.trial    carry a rod to the bench ("k is a factor") or to the bin ("it is not"). inputs [n, k], result true
+//               or false by where the rod is let go: rule `trial`. The two places are the two ways of sorting a
+//               tried number, the same whatever n and k are, and while the rod is held the rest of the screen keeps
+//               what it was (blind), so nothing says which is right. The player supplies the division: whether
+//               n ÷ k leaves nothing over. They are not places that stand for the step's possible results: the
+//               result is the sorting itself, a finite set of two, reached by working the numbers.
+//   fp.collect  pull the handle of an array on the bench: its columns become as many as the hand lays. inputs [n, k],
+//               result the pair [k, columns laid]: rule `collect`'s pair for k. The player supplies n ÷ k as a
+//               count of columns. There is no ruler or mark along the pull and no place stands for a count: the
+//               columns appear only as the hand lays them, and the readout of the count is hidden while the handle
+//               is held. The unit squares can be counted, and counting what is built is the player's own check.
+// The result is the list of the pairs on the bench, in the order the rods were laid there. Which k to try and when
+// to stop (the last k whose square is at most n) are the player's: ten rods are always there, and every pair of
+// a number up to 100 has a side of at most 10.
+//
+// What the component does by itself, each predictable at a glance and none working anything out: a rod let go on
+// the bench becomes the first column of a new array in the next place down, and one let go in the bin rests in the
+// next place there; a rod leaves its place on the shelf empty; a pulled handle lays whole columns under the hand;
+// the number at the left of an array reads off the columns laid (it hides while the handle is held).
 import type { ReactElement } from "react";
 import type { Draggable } from "dragology";
 import { translate } from "dragology";
 import { begin, blind, own, shows, type ComponentDef, type ComponentState, type Value } from "../framework";
 
-export type Pair = [number, number];
+export type Pair = number[];
+export type Lane = { k: number; q: number };
 export type PairsState = ComponentState & {
   n: number;
-  /** The numbers sent on so far (the last whole number whose strip has been carried to a bin or pulled out). */
-  t: number;
-  /** Whether the next number's strip is at the gate or at the bench, waiting for its rows. */
-  phase: "try" | "deal";
-  /** The pairs made, in order. */
-  pairs: Pair[];
-  /** The numbers carried to "not a factor", in order. */
-  no: number[];
-  /** Only while the handle is held: the rows dealt at the hand (the drop clears it). */
-  rows?: number;
+  /** Rods carried to the bin "not a factor", in the order they were put there. */
+  bin: number[];
+  /** Rods carried to the bench, each with the columns laid, in the order they were put there. */
+  bench: Lane[];
+  /** The id of the piece the last drop moved. */
+  piece?: string;
+  /** In a preview of a drop only: where the piece being dragged would be drawn (the middle of the place it would go to). */
+  g?: { id: string; x: number; y: number };
 };
 
-export const TRIAL = "trial";
-export const COLLECT = "collect";
-const MAXK = 100; // the strips go up to the largest number the skill takes
-const MAXQ = 100; // most rows one pull can deal: the same for every number
+export const TRIAL = "fp.trial";
+export const COLLECT = "fp.collect";
+const RODS = 10; // the rods on the shelf: every pair of a number up to 100 has a side of at most 10
+const MAXQ = 100; // the most columns a handle can lay
 
-/** Whether an own step on these values is the base's (the brief's reading of the base list): a trial never;
- *  a collect whose k is a factor of n (the other side of a rectangle from its area and one side), and also a fact
- *  quotient when k and q are one digit. */
-export function isBase(rule: string, inputs: Value[], result: Value): boolean {
-  if (rule !== COLLECT) return false;
-  const [n, k] = inputs as [number, number];
-  const q = (result as Pair[])[(result as Pair[]).length - 1][1];
-  return k * q === n;
+/** Whether a trial on these values is the base's, read from the base list's words: `fact_quotient` takes n = b × q with
+ *  b from 1 to 9 and q from 0 to 9, and `one_digit_product` takes factors 0 to 9, so whether k (at most 9) divides n
+ *  (at most 81) is read off the one-digit tables. Above that, and for k = 10, it is the player's. The component
+ *  carries both kinds out the same way: nothing before the move tells them apart. */
+export function isBase(rule: string, inputs: number[]): boolean {
+  if (rule !== TRIAL) return false; // a pair is never read off the tables: it is a count the player builds
+  const [n, k] = inputs;
+  return k <= 9 && n <= 81;
 }
 
 // ---- layout ---------------------------------------------------------------------------------------------
-const CARD = { x: 30, y: 10, w: 130, h: 62 };
-const GATE = { x: 30, y: 112 };
-const LAB = { w: 40, h: 26 }; // a numeral's chip
-const BIN = { x: 330, y: 92, w: 250, h: 100 };
-const BENCH = { x: 20, y: 204, w: 560, h: 388 };
-const STRIP_AT_BENCH = { x: 36, y: 246 };
-const TRAY = { x: 600, y: 10, w: 290, h: 580 };
-const GAP = 12;
+const C = 8; // one unit square
+const SHELF = { x: 6, y: 54, w: 500, h: 118 };
+const BIN = { x: 518, y: 54, w: 436, h: 118 };
+const BASE_Y = 150; // the rods stand on this line, on the shelf and in the bin
+const BENCH = { x: 6, y: 182, w: 948, h: 498 };
+const X0 = 132; // where an array starts
+const shelfX = (k: number) => 26 + (k - 1) * 48;
+const binX = (j: number) => BIN.x + 24 + j * 40;
+const slotH = (k: number) => Math.max(C * k, 22) + 6;
+const laneTop = (s: PairsState, i: number) => BENCH.y + 12 + s.bench.slice(0, i).reduce((a, l) => a + slotH(l.k), 0);
 
-const cellG = (k: number) => Math.min(12, 250 / k); // a cell at the gate
-const cellB = (k: number) => Math.max(4, Math.min(14, Math.floor(480 / (3 * k)))); // a cell on the bench
-const rowsPerBlock = 10;
-const blockW = (k: number) => k * cellB(k);
-const perLine = (k: number) => Math.max(1, Math.floor((BENCH.w - 40 + GAP) / (blockW(k) + GAP)));
-const Y0 = STRIP_AT_BENCH.y + 44;
-/** Where row j (from 0) of the dealt rows sits on the bench: its top-left corner. */
-const rowAt = (k: number, j: number) => {
-  const b = Math.floor(j / rowsPerBlock), r = j % rowsPerBlock, L = perLine(k);
-  return { x: STRIP_AT_BENCH.x + (b % L) * (blockW(k) + GAP), y: Y0 + Math.floor(b / L) * (rowsPerBlock * cellB(k) + 18) + r * cellB(k) };
+const place = (s: PairsState, k: number): { zone: "shelf" | "bin" | "bench"; i: number } => {
+  const b = s.bench.findIndex((l) => l.k === k);
+  if (b >= 0) return { zone: "bench", i: b };
+  const j = s.bin.indexOf(k);
+  return j >= 0 ? { zone: "bin", i: j } : { zone: "shelf", i: k - 1 };
 };
-const binAt = (j: number) => ({ x: BIN.x + 10 + (j % 5) * 46, y: BIN.y + 30 + Math.floor(j / 5) * 34 });
-const slotAt = (i: number) => ({ x: TRAY.x + 10 + (i % 2) * 140, y: TRAY.y + 40 + Math.floor(i / 2) * 66 });
 
 // ---- the start ------------------------------------------------------------------------------------------
 function start(g: Record<string, Value>): PairsState {
-  return begin("factor_pairs", { n: g.n as number, t: 0, phase: "try" as const, pairs: [] as Pair[], no: [] as number[] });
+  return begin("factor_pairs", { n: g.n as number, bin: [] as number[], bench: [] as Lane[] });
 }
-
-const current = (s: PairsState) => s.t + 1; // the number whose strip is at the gate or the bench
-/** The number whose strip is at the bench: the one being dealt, or (while the handle is held) the one it is dealt for. */
-const benchK = (s: PairsState): number | undefined => (s.rows !== undefined ? s.t : s.phase === "deal" ? current(s) : undefined);
-const gateK = (s: PairsState): number | undefined => (s.phase === "try" && s.rows === undefined && current(s) <= MAXK ? current(s) : undefined);
 
 // ---- what each drop leads to (every target state is built with `own`) -----------------------------------
-/** The drop of the strip at the gate on a bin: the verdict. */
-export function trialDrop(s: PairsState, factor: boolean): PairsState {
-  const k = current(s);
-  return own(s, TRIAL, [s.n, k], factor, factor ? { phase: "deal" } : { t: k, no: [...s.no, k] });
+/** Rod k carried to the bench (true) or to the bin (false): the trial of k on n. */
+export function carryDrop(s: PairsState, k: number, toBench: boolean): PairsState {
+  const bin = s.bin.filter((x) => x !== k), bench = s.bench.filter((l) => l.k !== k);
+  return own(s, TRIAL, [s.n, k], toBench, toBench ? { bin, bench: [...bench, { k, q: 1 }], piece: `rod-${k}` } : { bin: [...bin, k], bench, piece: `rod-${k}` });
 }
-/** The drop of the handle after `q` rows: the pair [k, q] made. While held, the state shows the rows (`rows`). */
-export function pullDrop(s: PairsState, q: number): PairsState {
-  const k = current(s);
-  return own(s, COLLECT, [s.n, k, s.pairs], [...s.pairs, [k, q]], { t: k, phase: "try", pairs: [...s.pairs, [k, q]], rows: q });
+/** The handle of the array of rod k let go with q columns laid. */
+export function pullDrop(s: PairsState, k: number, q: number): PairsState {
+  return own(s, COLLECT, [s.n, k], [k, q], { bench: s.bench.map((l) => (l.k === k ? { ...l, q } : l)), piece: `h-${k}` });
 }
-export function pullDrops(s: PairsState): PairsState[] {
-  return s.phase === "deal" ? Array.from({ length: MAXQ }, (_, i) => pullDrop(s, i + 1)) : [];
+/** Rod a carried to the bench and its handle pulled to b columns: two drops, for a caller's tests. */
+export const layPair = (s: PairsState, a: number, b: number): PairsState => pullDrop(carryDrop(s, a, true), a, b);
+/** The drops of rod k: to the bench and to the bin, wherever it is, except where it already is. */
+export function rodDrops(s: PairsState, k: number): PairsState[] {
+  const z = place(s, k).zone;
+  return [...(z === "bench" ? [] : [carryDrop(s, k, true)]), ...(z === "bin" ? [] : [carryDrop(s, k, false)])];
 }
-/** A pair that was dropped, as it stands once let go. */
-export const settled = (s: PairsState): PairsState => ({ ...s, rows: undefined });
-/** Test and look helper: the pair k x q made from where the work stands: every number before k carried to
- *  "not a factor", k carried to "a factor", its handle let go after q rows. */
-export const pinDrop = (s: PairsState, k: number, q: number): PairsState => {
-  let c = s;
-  while (current(c) < k && c.phase === "try") c = trialDrop(c, false);
-  if (c.phase === "try") c = trialDrop(c, true);
-  return settled(pullDrop(c, q));
-};
-
+/** The drops of the handle of rod k's array: every count of columns but the one laid. */
+export function handleDrops(s: PairsState, k: number): PairsState[] {
+  const cur = s.bench.find((l) => l.k === k)?.q;
+  const out: PairsState[] = [];
+  for (let q = 1; q <= MAXQ; q++) if (q !== cur) out.push(pullDrop(s, k, q));
+  return out;
+}
 function moves(s: PairsState): PairsState[] {
-  return s.phase === "deal" ? pullDrops(s) : current(s) <= MAXK ? [trialDrop(s, true), trialDrop(s, false)] : [];
+  const rods = Array.from({ length: RODS }, (_, i) => i + 1);
+  return [...rods.flatMap((k) => rodDrops(s, k)), ...s.bench.flatMap((l) => handleDrops(s, l.k))];
 }
-function dragged(to: PairsState): string {
-  const r = to.steps[to.steps.length - 1];
-  if (r.kind !== "own") return "pull";
-  return r.rule === COLLECT ? "pull" : `strip-${(r.inputs as number[])[1]}`;
-}
+const dragged = (to: PairsState): string => to.piece as string;
+
+const pairsOf = (s: PairsState): Pair[] => s.bench.map((l) => [l.k, l.q]);
 
 // ---- drawing --------------------------------------------------------------------------------------------
-const COL = { ink: "#0f172a", muted: "#64748b", line: "#94a3b8", faint: "#cbd5e1", cell: "#dbeafe", cellLine: "#2563eb", row: "#e0ecff", bin: "#f1f5f9", bench: "#fafafa" };
-
-const dividers = (k: number, cs: number, h: number) =>
-  Array.from({ length: k - 1 }, (_, j) => `M ${(j + 1) * cs} 0 V ${h}`).join(" ") || "M 0 0 V 0";
+const COL = { ink: "#0f172a", muted: "#64748b", line: "#94a3b8", faint: "#cbd5e1", zone: "#f8fafc", rod: "#2563eb", cell: "#bfdbfe", grid: "#60a5fa", five: "#1d4ed8" };
 
 const draggable: Draggable<PairsState> = (props) => {
   const { state: s, d, draggedId } = props;
   const z = (id: string) => (draggedId === id ? "/1" : false);
   const els: ReactElement[] = [];
 
-  // the places: the number's card, the bin, the bench, the tray
-  if (shows(s, "n"))
-    els.push(
-      <g id="card" transform={translate(CARD.x, CARD.y)}>
-        <rect width={CARD.w} height={CARD.h} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
-        <text transform={translate(CARD.w / 2, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
-      </g>,
-    );
   els.push(
-    <g id="bin" dragologyZIndex={-1} transform={translate(BIN.x, BIN.y)}>
-      <rect width={BIN.w} height={BIN.h} rx={12} fill={COL.bin} stroke={COL.line} strokeWidth={1.5} />
-      <text transform={translate(12, 20)} fontSize={15} fill={COL.muted}>not a factor</text>
-    </g>,
-    <g id="bench" dragologyZIndex={-1} transform={translate(BENCH.x, BENCH.y)}>
-      <rect width={BENCH.w} height={BENCH.h} rx={12} fill={COL.bench} stroke={COL.line} strokeWidth={1.5} />
-    </g>,
-    <g id="well" dragologyZIndex={-1} transform={translate(STRIP_AT_BENCH.x - 4, STRIP_AT_BENCH.y - 4)}>
-      <rect width={LAB.w + 8} height={LAB.h + 8} rx={8} fill="none" stroke={COL.faint} strokeWidth={1.5} strokeDasharray="6 5" />
-      <text transform={translate(0, -8)} fontSize={15} fill={COL.muted}>a factor</text>
-    </g>,
-    <g id="tray" dragologyZIndex={-1} transform={translate(TRAY.x, TRAY.y)}>
-      <rect width={TRAY.w} height={TRAY.h} rx={12} fill="#ffffff" stroke={COL.line} strokeWidth={1.5} />
-      <text transform={translate(12, 24)} fontSize={15} fill={COL.muted}>pairs</text>
-    </g>,
-    <g id="gate" dragologyZIndex={-1} transform={translate(GATE.x - 8, GATE.y - 6)}>
-      <rect width={LAB.w + 16 + 220} height={LAB.h + 12} rx={8} fill="none" stroke={COL.faint} strokeWidth={1.5} strokeDasharray="6 5" />
+    <defs>
+      <pattern id="cells" width={C} height={C} patternUnits="userSpaceOnUse"><path d={`M ${C} 0 V ${C} H 0`} fill="none" stroke={COL.grid} strokeWidth={1} /></pattern>
+      <pattern id="fives" width={5 * C} height={C} patternUnits="userSpaceOnUse"><path d={`M ${5 * C} 0 V ${C}`} fill="none" stroke={COL.five} strokeWidth={2} /></pattern>
+    </defs>,
+  );
+
+  // the number, unless a caller already shows it
+  if (shows(s, "n")) els.push(
+    <g id="card" transform={translate(20, 4)}>
+      <rect width={130} height={44} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
+      <text transform={translate(65, 33)} textAnchor="middle" fontSize={30} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
     </g>,
   );
 
-  // a strip: its numeral and its k cells, at a place and cell size
-  const strip = (k: number, x: number, y: number, cs: number, drag: (() => unknown) | undefined, hide = false) => (
-    <g id={`strip-${k}`} transform={translate(x, y)} dragologyZIndex={z(`strip-${k}`)} {...(drag ? { dragologyOnDrag: drag as never } : {})} style={{ cursor: drag ? "grab" : "default" }}>
-      <g>
-        <rect width={LAB.w} height={LAB.h} rx={6} fill="#ffffff" stroke={COL.ink} strokeWidth={1.5} />
-        <text transform={translate(LAB.w / 2, 19)} textAnchor="middle" fontSize={16} fontFamily="monospace" fill={COL.ink}>{k}</text>
-      </g>
-      <g transform={`${translate(LAB.w + 8, 1)} scale(${hide ? 0.001 : 1})`}>
-        <rect width={k * cs} height={24} fill={COL.cell} stroke={COL.cellLine} strokeWidth={1.5} />
-        <path d={dividers(k, cs, 24)} stroke={COL.cellLine} strokeWidth={1} fill="none" />
-      </g>
-    </g>
+  // the places a rod is carried to
+  els.push(
+    <g id="shelf" transform={translate(SHELF.x, SHELF.y)}>
+      <rect width={SHELF.w} height={SHELF.h} rx={10} fill={COL.zone} stroke={COL.line} strokeWidth={1.5} />
+    </g>,
+    <g id="bin" transform={translate(BIN.x, BIN.y)}>
+      <rect width={BIN.w} height={BIN.h} rx={10} fill={COL.zone} stroke={COL.line} strokeWidth={1.5} strokeDasharray="7 5" />
+      <text transform={translate(BIN.w - 12, 22)} textAnchor="end" fontSize={16} fill={COL.muted}>not a factor</text>
+    </g>,
+    <g id="bench" transform={translate(BENCH.x, BENCH.y)}>
+      <rect width={BENCH.w} height={BENCH.h} rx={10} fill="#ffffff" stroke={COL.line} strokeWidth={1.5} />
+      <text transform={translate(BENCH.w - 12, BENCH.h - 12)} textAnchor="end" fontSize={16} fill={COL.muted}>factor</text>
+    </g>,
   );
 
-  // the strip at the gate: carried to a bin
-  const g = gateK(s);
-  if (g !== undefined) {
-    const drops = [trialDrop(s, true), trialDrop(s, false)];
-    els.push(strip(g, GATE.x, GATE.y, cellG(g), () => d.closest(drops).with(blind(s)).withFloating().whenFar(s, { gap: 150 })));
-  }
+  // a rod: its column of squares (and its number under it, on the shelf and in the bin; at its left, on the bench)
+  const rod = (k: number): ReactElement => {
+    const p = place(s, k);
+    const h = C * k;
+    const ghosts = rodDrops(s, k).map((t) => ({ ...t, g: { id: `rod-${k}`, ...(t.bin.includes(k) ? { x: BIN.x + BIN.w / 2, y: BIN.y + BIN.h / 2 } : { x: BENCH.x + BENCH.w / 2, y: BENCH.y + BENCH.h / 2 }) } }));
+    const drag = () => d.closest([...ghosts, s]).with(blind(s)).withFloating().whenFar(s, { gap: 300 }).onDrop((t: PairsState) => ({ ...t, g: undefined }));
+    let at: { x: number; y: number };
+    if (s.g?.id === `rod-${k}`) at = { x: s.g.x, y: s.g.y - h / 2 };
+    else if (p.zone === "shelf") at = { x: shelfX(k), y: BASE_Y - h };
+    else if (p.zone === "bin") at = { x: binX(p.i), y: BASE_Y - h };
+    else at = { x: X0, y: laneTop(s, p.i) + (slotH(k) - 8 - h) / 2 };
+    const onBench = p.zone === "bench";
+    return (
+      <g id={`rod-${k}`} transform={translate(at.x, at.y)} dragologyZIndex={z(`rod-${k}`)} dragologyOnDrag={drag as never} style={{ cursor: "grab" }}>
+        <rect transform={translate(onBench ? -56 : -14, -6)} width={onBench ? 56 + C + 4 : 36} height={h + (onBench ? 12 : 30)} rx={4} fill="#ffffff" fillOpacity={0.01} />
+        <rect transform={translate(-54, h / 2 - 15)} width={46} height={30} rx={8} fill="#ffffff" fillOpacity={onBench ? 1 : 0} stroke={COL.ink} strokeOpacity={onBench ? 1 : 0} strokeWidth={2} style={onBench ? undefined : { pointerEvents: "none" }} />
+        <rect width={C} height={h} fill={COL.rod} stroke={COL.five} strokeWidth={1} />
+        <text data-rodn={k} transform={onBench ? translate(-31, h / 2 + 8) : translate(C / 2, h + 18)} textAnchor="middle" fontSize={onBench ? 24 : 17} fontFamily="monospace" fill={COL.ink}>{k}</text>
+      </g>
+    );
+  };
 
-  // the numbers carried to the bin: each strip shrunk to its numeral
-  s.no.forEach((k, j) => {
-    const p = binAt(j);
-    els.push(strip(k, p.x, p.y, cellG(k), undefined, true));
+  // the arrays on the bench: under their rods, with the handle on the right and the count read off at the left
+  s.bench.forEach((l, i) => {
+    const h = C * l.k;
+    const top = laneTop(s, i) + (slotH(l.k) - 8 - h) / 2;
+    const pulling = draggedId === `h-${l.k}`;
+    els.push(
+      <g id={`array-${l.k}`} transform={translate(X0, top)}>
+        <rect width={C * l.q} height={h} fill={COL.cell} />
+        <rect width={C * l.q} height={h} fill="url(#cells)" />
+        <rect width={C * l.q} height={h} fill="url(#fives)" />
+        <rect width={C * l.q} height={h} fill="none" stroke={COL.five} strokeWidth={1.5} />
+      </g>,
+      <g id={`q-${l.k}`} transform={translate(6, top + h / 2 - 15)}>
+        <rect width={46} height={30} rx={8} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
+        <text transform={translate(23, 22)} textAnchor="middle" fontSize={20} fontFamily="monospace" fill={COL.ink}>{pulling ? "…" : l.q}</text>
+      </g>,
+      <g id={`times-${l.k}`} transform={translate(65, top + h / 2 + 7)}>
+        <text textAnchor="middle" fontSize={20} fill={COL.muted}>×</text>
+      </g>,
+    );
+    const drag = () => d.closest([...handleDrops(s, l.k), s]).whenFar(s, { gap: 70 });
+    els.push(
+      <g id={`h-${l.k}`} transform={translate(X0 + C * l.q + 3, top + h / 2 - Math.max(h, 18) / 2)} dragologyZIndex={z(`h-${l.k}`)} dragologyOnDrag={drag as never} style={{ cursor: "ew-resize" }}>
+        <rect width={14} height={Math.max(h, 18)} rx={4} fill="#e2e8f0" stroke={COL.muted} strokeWidth={1.5} />
+        <text transform={translate(7, Math.max(h, 18) / 2 + 5)} textAnchor="middle" fontSize={15} fill={COL.ink}>›</text>
+      </g>,
+    );
   });
-
-  // the strip at the bench, its dealt rows and its handle
-  const b = benchK(s);
-  if (b !== undefined) {
-    const cs = cellB(b);
-    els.push(strip(b, STRIP_AT_BENCH.x, STRIP_AT_BENCH.y, cs, undefined));
-    const q = s.rows ?? 0;
-    for (let j = 0; j < q; j++) {
-      const p = rowAt(b, j);
-      els.push(
-        <g id={`row-${j}`} transform={translate(p.x, p.y)}>
-          <rect width={b * cs} height={cs} fill={COL.row} stroke={COL.cellLine} strokeWidth={1} />
-          <path d={dividers(b, cs, cs)} stroke={COL.cellLine} strokeWidth={0.6} fill="none" />
-        </g>,
-      );
-    }
-    const p = rowAt(b, q);
-    const hw = Math.max(b * cs, 44), hh = Math.max(cs, 18);
-    const drops = pullDrops(s);
-    els.push(
-      <g id="pull" transform={translate(p.x, p.y)} dragologyZIndex={z("pull")}
-        {...(s.rows === undefined ? { dragologyOnDrag: (() => d.closest(drops).withFloating().whenFar(s, { gap: 90 }).onDrop(settled as never)) as never } : {})}
-        style={{ cursor: "grab" }}>
-        <rect width={hw} height={hh} rx={4} fill="#ffffff" fillOpacity={0.9} stroke={COL.cellLine} strokeWidth={1.5} strokeDasharray="5 4" />
-        <text transform={translate(hw / 2, hh / 2 + 5)} textAnchor="middle" fontSize={14} fill={COL.muted}>↓</text>
-      </g>,
-    );
-    if (q > 0)
-      els.push(<text id="rows-count" transform={translate(BENCH.x + BENCH.w - 14, BENCH.y + 24)} textAnchor="end" fontSize={15} fill={COL.muted}>{q} {q === 1 ? "row" : "rows"}</text>);
-  }
-
-  // the pairs made (the one being dealt, while its handle is held, is not in the tray yet)
-  const shown = s.rows !== undefined ? s.pairs.length - 1 : s.pairs.length;
-  for (let i = 0; i < shown; i++) {
-    const p = slotAt(i), [a, c] = s.pairs[i];
-    els.push(
-      <g id={`slot-${i}`} dragologyZIndex={-1} transform={translate(p.x, p.y)}>
-        <rect width={130} height={58} rx={8} fill="#f8fafc" stroke={COL.line} strokeWidth={1.5} />
-        <text transform={translate(65, 36)} textAnchor="middle" fontSize={20} fill={COL.muted}>×</text>
-      </g>,
-      ...[a, c].map((v, j) => (
-        <g id={`pair-${i}-${j}`} transform={translate(p.x + 8 + j * 70, p.y + 9)}>
-          <rect width={48} height={40} rx={7} fill="#ffffff" stroke={COL.ink} strokeWidth={1.5} />
-          <text transform={translate(24, 28)} textAnchor="middle" fontSize={22} fontFamily="monospace" fill={COL.ink}>{v}</text>
-        </g>
-      )),
-    );
-  }
+  for (let k = 1; k <= RODS; k++) els.push(rod(k));
   return <g>{els}</g>;
 };
 
@@ -255,7 +219,7 @@ export const factorPairs: ComponentDef<PairsState> = {
   draggable,
   moves,
   dragged,
-  result: (s) => (s.pairs.length ? s.pairs : undefined),
-  resultPieces: (s) => s.pairs.flatMap((p, i) => p.map((v, j) => ({ id: `pair-${i}-${j}`, value: v }))),
-  size: { w: 900, h: 600 },
+  result: (s) => (s.bench.length ? pairsOf(s) : undefined),
+  resultPieces: (s) => s.bench.flatMap((l) => [{ id: `rod-${l.k}`, value: l.k }, { id: `q-${l.k}`, value: l.q }]),
+  size: { w: 960, h: 690 },
 };

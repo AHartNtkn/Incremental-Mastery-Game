@@ -36,19 +36,21 @@ export const LIST = "fac.list";
 const FP = "fp";
 
 // ---- layout ---------------------------------------------------------------------------------------------
-const K = 0.78; // the contained component's scale
-const EMBED = { x: 0, y: 4, k: K };
-const PANEL_X = 712;
+const K = 0.7; // the contained component's scale
+const EMBED = { x: 0, y: 0, k: K };
+const PANEL_X = 700;
 const TC = 0.8; // a chip's scale in the tray, from its size in `factor_pairs`
-const TRAY = { x: PANEL_X, y: 150, w: 270, h: 300 };
-const slot = (j: number) => ({ x: TRAY.x + 12 + (j % 6) * 42, y: TRAY.y + 40 + Math.floor(j / 6) * 40 });
-const CARD = { x: 30 * K, y: EMBED.y + 10 * K, w: 130, h: 62 }; // drawn at the contained component's scale
+const TRAY = { x: PANEL_X, y: 60, w: 270, h: 420 };
+// a chip's left edge; a rod's own origin is its column, 54 to the right of its box
+const slot = (j: number) => ({ x: TRAY.x + 14 + (j % 4) * 64, y: TRAY.y + 44 + Math.floor(j / 4) * 100 });
+const slotOf = (id: string, j: number) => { const p = slot(j); return /rod-/.test(id) ? { x: p.x + 54 * TC, y: p.y } : p; };
+const CARD = { x: 20 * K, y: EMBED.y + 4 * K, w: 130, h: 44 }; // drawn at the contained component's scale
 
 const pairsOf = (s: FactorsState): Pair[] => (callResult(s, factorPairs, FP) as Pair[] | undefined) ?? [];
-/** A chip in the list of pairs: one side of one pair, by its id in `factor_pairs`. */
+/** A chip in the list of pairs: one side of one pair, by its id in `factor_pairs` (the rod and the count of each array on its bench). */
 type Chip = { id: string; i: number; v: number };
 const chipsOf = (s: FactorsState): Chip[] =>
-  s.calls[FP] ? (factorPairs.resultPieces!(s.calls[FP] as never) ?? []).filter((c) => /^pair-\d+-\d$/.test(c.id)).map((c) => ({ id: c.id, i: Number(c.id.split("-")[1]), v: c.value as number })) : [];
+  s.calls[FP] ? (factorPairs.resultPieces!(s.calls[FP] as never) ?? []).map((c, j) => ({ id: c.id, i: Math.floor(j / 2), v: c.value as number })) : [];
 
 function start(g: Record<string, Value>): FactorsState {
   const s = begin("factors", { n: g.n as number, taken: [] as string[], listed: [] as number[] });
@@ -91,7 +93,7 @@ const draggable: Draggable<FactorsState> = (props) => {
       {drawCall(props, factorPairs, FP, {
         frame: EMBED,
         carry: (id) => (chips.has(id) && !s.taken.includes(id) ? chipSpec(takeDrop(s, chips.get(id)!)) : undefined),
-        place: (id) => { const j = s.taken.indexOf(id); return j >= 0 ? { ...slot(j), k: TC } : undefined; },
+        place: (id) => { const j = s.taken.indexOf(id); return j >= 0 ? { ...slotOf(id, j), k: TC } : undefined; },
       })}
     </g>,
   );
@@ -99,7 +101,7 @@ const draggable: Draggable<FactorsState> = (props) => {
   if (shows(s, "n")) els.push(
     <g id="card" transform={`${translate(CARD.x, CARD.y)} scale(${K})`}>
       <rect width={CARD.w} height={CARD.h} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
-      <text transform={translate(CARD.w / 2, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
+      <text transform={translate(CARD.w / 2, 33)} textAnchor="middle" fontSize={30} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
     </g>,
   );
   return <g>{els}</g>;
@@ -113,5 +115,5 @@ export const factors: ComponentDef<FactorsState> = {
   dragged,
   result: (s) => (s.listed.length ? s.listed : undefined),
   resultPieces: (s) => s.taken.map((id, j) => ({ id: `${FP}.${id}`, value: s.listed[j] })),
-  size: { w: 1000, h: 500 },
+  size: { w: 980, h: 500 },
 };

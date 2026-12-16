@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { allMoves, callResult, draggedPiece, records } from "../framework";
 import { LIBRARY } from "../index";
 import { LIST, factors, takeDrops, type FactorsState } from "./factors";
-import { factorPairs, pinDrop, type PairsState } from "./factor_pairs";
+import { factorPairs, layPair, type PairsState } from "./factor_pairs";
 
 const lib = (s: string) => LIBRARY.grade4[s];
 type Own = Extract<FactorsState["steps"][number], { kind: "own" }>;
@@ -13,7 +13,7 @@ const listRight = ([n, p, v, listed]: [number, [number, number], number, number[
 
 const inner = (s: FactorsState, f: (p: PairsState) => PairsState): FactorsState => ({ ...s, calls: { ...s.calls, fp: f(s.calls.fp as PairsState) } });
 /** List the pair a x b, by the contained component's own drop. */
-const shelve = (s: FactorsState, a: number, b: number): FactorsState => inner(s, (p) => pinDrop(p, a, b));
+const shelve = (s: FactorsState, a: number, b: number): FactorsState => inner(s, (p) => layPair(p, a, b));
 const take = (s: FactorsState, id: string) => takeDrops(s).find((c) => c.tile === id)!;
 
 describe("factors component", () => {
@@ -32,18 +32,18 @@ describe("factors component", () => {
     s = shelve(s, 4, 4);
     expect(callResult(s, factorPairs, "fp")).toEqual([[4, 4]]);
     const t = takeDrops(s);
-    expect(t.map((c) => c.tile)).toEqual(["pair-0-0", "pair-0-1"]); // a square shows two chips
-    const one = take(s, "pair-0-0");
+    expect(t.map((c) => c.tile)).toEqual(["rod-4", "q-4"]); // a square shows two chips
+    const one = take(s, "rod-4");
     expect(lastOwn(one)).toMatchObject({ rule: LIST, inputs: [16, [4, 4], 4, []], result: [4] });
     expect(listRight(lastOwn(one).inputs as never)).toBe(true);
-    const twice = take(one, "pair-0-1");
+    const twice = take(one, "q-4");
     expect(twice.listed).toEqual([4, 4]);
     expect(listRight(lastOwn(twice).inputs as never)).toBe(false);
     expect(takeDrops(twice)).toEqual([]);
     // a pair that is not the number: its tiles are listed as they are
     let w = factors.start({ n: 16 });
     w = shelve(w, 3, 5);
-    const bad = take(w, "pair-0-0");
+    const bad = take(w, "rod-3");
     expect(bad.listed).toEqual([3]);
     expect(listRight(lastOwn(bad).inputs as never)).toBe(false);
   });
@@ -51,7 +51,7 @@ describe("factors component", () => {
   it("a whole session on 12: every factor once, records of both skills in order", () => {
     let s = factors.start({ n: 12 });
     for (const [a, b] of [[1, 12], [2, 6], [3, 4]]) s = shelve(s, a, b);
-    for (const id of ["pair-0-0", "pair-0-1", "pair-1-0", "pair-1-1", "pair-2-0", "pair-2-1"]) s = take(s, id);
+    for (const id of ["rod-1", "q-1", "rod-2", "q-2", "rod-3", "q-3"]) s = take(s, id);
     expect(factors.result(s)).toEqual([1, 12, 2, 6, 3, 4]);
     expect([...(factors.result(s) as number[])].sort((x, y) => x - y)).toEqual([1, 2, 3, 4, 6, 12]);
     const chains = records(s).map((r) => r.chain.join(">") + ":" + r.record.kind);
@@ -69,8 +69,8 @@ describe("factors component", () => {
     expect(factors.moves(s).length).toBe(2);
     for (const to of m) {
       const p = draggedPiece(factors, s, to, lib)!;
-      if (p.at.length === 0) expect(["fp.pair-0-0", "fp.pair-0-1"]).toContain(p.id);
-      else expect(["strip-2"]).toContain(p.id);
+      if (p.at.length === 0) expect(["fp.rod-1", "fp.q-1"]).toContain(p.id);
+      else expect(/^(rod|h)-\d+$/.test(p.id)).toBe(true);
     }
   });
 });

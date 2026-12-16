@@ -40,13 +40,13 @@ const FAC = "fac";
 const K = 0.95; // the contained component's scale
 const EMBED = { x: 0, y: 0, k: K };
 const PX = 980;
-const CARD = { w: 130, h: 62 };
-const HOME = { x: EMBED.x + 0.78 * 30 * K, y: EMBED.y + (4 + 10 * 0.78) * K, k: 0.78 * K }; // where `factors` shows its number
+const CARD = { w: 130, h: 44 };
+const HOME = { x: EMBED.x + 0.7 * 20 * K, y: EMBED.y + 0.7 * 4 * K, k: 0.7 * K }; // where `factors` shows its number
 const BINS: Record<Verdict, { x: number; y: number; w: number; h: number }> = {
   prime: { x: PX, y: 120, w: 210, h: 130 },
   composite: { x: PX, y: 280, w: 210, h: 130 },
 };
-const cardAt = (v: Verdict | undefined) => (v ? { x: BINS[v].x + (BINS[v].w - CARD.w) / 2, y: BINS[v].y + 46, k: 1 } : HOME);
+const cardAt = (v: Verdict | undefined) => (v ? { x: BINS[v].x + (BINS[v].w - CARD.w) / 2, y: BINS[v].y + 56, k: 1 } : HOME);
 
 /** The factors the contained component has in its tray, in its order. */
 const listedOf = (s: PrimeTestState): number[] => (callResult(s, factors, FAC) as number[] | undefined) ?? [];
@@ -90,7 +90,7 @@ const draggable: Draggable<PrimeTestState> = (props) => {
   els.push(
     <g id="card" transform={`translate(${at.x} ${at.y}) scale(${at.k})`} dragologyZIndex={draggedId === "card" ? "/1" : false} dragologyOnDrag={drag as never} style={{ cursor: "grab" }}>
       <rect width={CARD.w} height={CARD.h} rx={10} fill="#ffffff" stroke={COL.ink} strokeWidth={2} />
-      <text transform={translate(CARD.w / 2, 44)} textAnchor="middle" fontSize={36} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
+      <text transform={translate(CARD.w / 2, 33)} textAnchor="middle" fontSize={30} fontFamily="monospace" fill={COL.ink}>{s.n}</text>
     </g>,
   );
   return <g>{els}</g>;
