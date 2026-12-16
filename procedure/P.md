@@ -59,6 +59,8 @@
 3. A step that only decides which step comes next, or what a step works on, is named by what it decides, not by the option picked. It's a step only where at least two options could actually be used at that point and the learner has to pick one.
 4. Reading something already shown on the screen isn't a step.
 
+**Each step's rule.** For each skill, step 3 also writes down exactly what each of the skill's own steps does: given what the step works on, what it produces. The rule is precise enough that anyone who applies it to the same values gets the same result, and it works for any values the skill takes, not only the values in the collected solutions. It must agree with every collected solution step that step 3 says uses the skill. If no single rule agrees with all of them, those steps don't really use one skill, and step 3 sorts them again. This is the rule a component's moves carry out (step 5, rule 1). For example, in paying an amount with as few coins as possible, the skill's step is: add the largest coin that is not more than what is still owed.
+
 **Every skill can be done with pieces.** What a skill takes in and what it produces can each be shown as pieces on the screen, and doing the skill is a move on them that the interfaces' rules allow. The skill graph isn't finished while any skill fails this. When one does, a solution copied the source's presentation, and the fix is in the solutions, not in a special component.
 
 ## Step 4: connecting
