@@ -115825,6 +115825,36 @@
   ]
  },
  {
+  "id": "unit_times_ten-8aa21998",
+  "form": "unit_times_ten",
+  "gives": "a count c of a place-value unit u (ones, tens, hundreds, ...)",
+  "asks": "10 × c u, written as a count of u and as a count of the next larger unit",
+  "givens": {
+   "c": 58,
+   "u": "thousands"
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of unit_times_ten|c:w,u:s for times_ten, round 9",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Find 10 × 58 thousands, written as a count of thousands and as a count of ten thousands.",
+      "10 × 58 thousands is 10 groups of 58 thousands, so the unit stays thousands and the count is 10 × 58.",
+      "58 is 5 tens and 8 ones.",
+      "Multiplying by 10 makes each unit 10 times as large, so each moves one place to the left: 5 tens become 5 hundreds, and 8 ones become 8 tens.",
+      "5 hundreds and 8 tens is 580, so 10 × 58 = 580, and 10 × 58 thousands = 580 thousands.",
+      "Now bundle the thousands: 10 thousands make 1 ten thousand, so 580 thousands make as many ten thousands as 580 has tens.",
+      "580 is 58 tens with no ones left over, so 580 thousands = 58 ten thousands.",
+      "Check: 580 thousands is 580,000, and 58 ten thousands is 580,000 too.",
+      "10 × 58 thousands = 580 thousands = 58 ten thousands."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "unit_times_ten-a264a8ee",
   "form": "unit_times_ten",
   "gives": "a count c of a place-value unit u (ones, tens, hundreds, ...)",

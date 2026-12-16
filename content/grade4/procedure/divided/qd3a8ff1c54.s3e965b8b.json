@@ -1,0 +1,60 @@
+{
+  "problem": "qd3a8ff1c54",
+  "solution": "s3e965b8b",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:c"
+      ],
+      "produces": {
+        "10": 5,
+        "1": 8
+      }
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1"
+      ],
+      "produces": {
+        "100": 5,
+        "10": 8
+      },
+      "inputs": {
+        "x": {
+          "10": 5,
+          "1": 8
+        }
+      },
+      "rule": "shift"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:u",
+        "s2"
+      ],
+      "produces": {
+        "1000": 580
+      }
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "s3"
+      ],
+      "produces": {
+        "10000": 58
+      },
+      "inputs": {
+        "c": 580,
+        "u": "thousands"
+      }
+    }
+  ],
+  "answer": [
+    "s3",
+    "s4"
+  ]
+}
