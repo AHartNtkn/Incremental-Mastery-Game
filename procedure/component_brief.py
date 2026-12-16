@@ -143,12 +143,14 @@ def brief(subject, sid):
             f"- Its entry in `interfaces/src/library/index.ts` under `{subject}`.",
             "- Its `moves(state)`: every state one drop in it leads to, the same target states its drag specs offer, and "
             "`dragged(to)`: the id of the drawn piece whose drop leads to `to` (note 169 §3).",
-            "- A test beside it that starts it on givens of your own, makes a right and a wrong move of each own step, "
-            "and checks each move's record with the judge.",
-            (f"- Check moves with `python3 procedure/rules.py judge content/{subject} {sid} <rule> '<inputs json, by name>' '<result json>'`: "
+            "- A test beside it that starts it on givens of your own and checks with the judge that what the player builds "
+            "agrees with the skill: a finished result against rule `result`, and the work of each own step, whether your moves "
+            "do it in one move, several or as part of a larger one, against that step's rule. The rules say what the skill does, "
+            "not how finely your moves divide it.",
+            (f"- Check with `python3 procedure/rules.py judge content/{subject} {sid} <rule> '<inputs json, by name>' '<result json>'`: "
              "it prints right, wrong or out, and nothing else."
              if d.get("rules") else
-             f"- Check moves with `python3 procedure/component_brief.py {subject} judge <rule> '<inputs json>' '<result json>'`."),
+             f"- Check with `python3 procedure/component_brief.py {subject} judge <rule> '<inputs json>' '<result json>'`."),
             *([f"- See the taught method worked on givens of your own: from `content/{subject}/procedure`, run "
                f"`python3 tools/problems.py solve '<skill id>' '<givens json>'` (run it; don't open the folder's files)."]
               if (ROOT / "content" / subject / "procedure" / "tools" / "problems.py").exists() else []),
