@@ -1,7 +1,7 @@
 # 172. What the skill side has to hand over so a skill can be built
 
-**Status:** open (Claude, 2026-12-15). Proposals go to the project lead one paragraph at a time; this note holds
-the reasoning only and governs nothing.
+**Status:** settled (Claude, 2026-12-16). Parts 1 and 2 of §3 are in P and tasks.md, in the project lead's
+wording; part 3 was dropped (§5). This note holds the reasoning only and governs nothing.
 
 **The question.** The making side builds a skill's component and problems from its definition alone
 (procedure/tasks.md, "What passes between the two groups"). What must the definition carry so that a component
@@ -15,9 +15,9 @@ After the grade 4 graph was rebuilt under the current P, every one of its 327 de
 
 - **No rule for a step.** P step 5, rule 1 says "A move does exactly what the skill's rule does", but no step of
   P writes a skill's rule down. Every maker of the last round had to invent one, and the judge
-  (`component_brief.py judge`) had nothing to check it against. In the kept component, the step the player takes
-  differs from the step the collected solutions take, so it may practise a different method from the skill's own
-  (interfaces/README.md, "The interfaces"), and nothing on the making side can tell.
+  (`component_brief.py judge`) had nothing to check it against, so nothing on the making side could tell whether a
+  component practises the skill's own method (interfaces/README.md, "The interfaces"). (An earlier draft said the
+  kept component's step differs from the solutions'; it doesn't, and that claim was wrong.)
 - **No shape for the result.** Each given's kind is written by code from the problems' forms, but a result is
   only a sentence. Makers chose its structure themselves.
 - **No worked solutions on new givens.** The packager replays each problem's worked solution on the component and
@@ -55,8 +55,8 @@ Writing the problems themselves stays job 5, content work that runs only with th
 
 ## 4. Why this is a step worth adding (AGENTS.md, "Adding a step to the work")
 
-1. **The failure.** Section 1: no component's moves can be checked against the skill's method, one kept
-   component's step differs from the solutions' step, and no problem can be worked or replayed.
+1. **The failure.** Section 1: no component's moves can be checked against the skill's method, and no problem
+   can be worked or replayed.
 2. **Why it can't be prevented another way.** The rule is read from the collected solutions, which the making
    side must never see; no tool on the making side can recover it.
 3. **Why the step catches it, at a lower cost.** A rule is written once per kind of step on the skill side and
@@ -64,3 +64,15 @@ Writing the problems themselves stays job 5, content work that runs only with th
    a rule nobody can check.
 4. **Removal test.** Part 1's labelling check is removed if, over the first 20 skills given rules, it finds no
    step labelled with a skill whose rule doesn't fit it.
+
+## 5. What was settled
+
+- **Part 3 dropped.** Worked solutions belong to problems; skills are read from them, not the other way round. A
+  tool that works a skill's method on new givens is not a step of P.
+- **No step order.** A method is the set of its kinds of step and which works on which one's result; the order a
+  solution lists them in means nothing beyond that. procedure/dag.py compares methods by that shape.
+- **Rules don't fix move size.** A skill's rules say what it does, not how finely a component's moves divide the
+  work (P step 3, "Each step's rule"); the maker brief checks agreement, not step-for-step moves.
+- **Removal test.** Not met: over the grade 4 run (9,329 steps of 391 skills), the rule check found 430 steps
+  that disagree, almost all mislabels or faulty divisions. Their recurring causes became the step 1, 2 and 3
+  sentences added the same day.
