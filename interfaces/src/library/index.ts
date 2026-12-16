@@ -9,10 +9,12 @@ import { factorPairs } from "./grade4/factor_pairs";
 import { primesAmong } from "./grade4/primes_among";
 import { completeSymmetric } from "./grade4/complete_symmetric";
 import { productAB1 } from "./grade4/multiply";
+import { composeUnits } from "./grade4/compose_units";
 
 export const LIBRARY: Record<string, Record<string, AnyDef>> = {
   grade4: {
     "multiply": productAB1,
+    "compose_units": composeUnits,
     "complete_symmetric": completeSymmetric,
     "factor_pairs": factorPairs,
     "factors": factors,
