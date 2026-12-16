@@ -1,36 +1,51 @@
 {
-  "problem": "q3cf6de09c4",
-  "solution": "s42bda14d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:amounts"
-      ],
-      "produces": "B = 242,628 + 376,865 = 619,493",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:amounts",
-        "s1"
-      ],
-      "produces": "C = 619,493 − 496,804 = 122,689",
-      "answers": "q05a340fd0a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:amounts",
-        "s1",
-        "s2"
-      ],
-      "produces": "A + B + C = 242,628 + 619,493 + 122,689 = 984,810",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q3cf6de09c4",
+ "solution": "s42bda14d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:amounts"
+   ],
+   "produces": 619493,
+   "inputs": {
+    "a": 242628,
+    "b": 376865
+   },
+   "answers": "q138dfb551a"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:amounts",
+    "s1"
+   ],
+   "produces": 122689,
+   "inputs": {
+    "a": 619493,
+    "b": 496804
+   },
+   "answers": "q05a340fd0a"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:amounts",
+    "s1",
+    "s2"
+   ],
+   "produces": 984810,
+   "inputs": {
+    "ns": [
+     242628,
+     619493,
+     122689
+    ]
+   },
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

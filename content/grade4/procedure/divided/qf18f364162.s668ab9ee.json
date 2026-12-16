@@ -1,24 +1,40 @@
 {
-  "problem": "qf18f364162",
-  "solution": "s668ab9ee",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 tens × 5 tens = 40 hundreds"
+ "problem": "qf18f364162",
+ "solution": "s668ab9ee",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 40
+   },
+   "inputs": {
+    "a": {
+     "10": 8
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "40 hundreds = 4,000"
+    "b": {
+     "10": 5
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "times"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 4000,
+   "inputs": {
+    "counts": {
+     "100": 40
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

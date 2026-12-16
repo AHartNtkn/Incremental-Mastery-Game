@@ -7,14 +7,26 @@
       "works_on": [
         "given:of"
       ],
-      "produces": "trapezoid: at least one pair of parallel sides"
+      "produces": [
+        "at least 1 pair of parallel sides"
+      ],
+      "inputs": {
+        "kind": "trapezoid"
+      },
+      "rule": "attributes"
     },
     {
       "id": "s2",
       "works_on": [
         "given:shape"
       ],
-      "produces": "parallelogram: two pairs of parallel sides"
+      "produces": [
+        "2 pairs of parallel sides"
+      ],
+      "inputs": {
+        "kind": "parallelogram"
+      },
+      "rule": "attributes"
     },
     {
       "id": "s3",
@@ -22,7 +34,18 @@
         "s1",
         "s2"
       ],
-      "produces": "the second pair of parallel sides makes a parallelogram a special trapezoid"
+      "produces": [
+        "2 pairs of parallel sides"
+      ],
+      "inputs": {
+        "of": [
+          "at least 1 pair of parallel sides"
+        ],
+        "shape": [
+          "2 pairs of parallel sides"
+        ]
+      },
+      "rule": "extra"
     }
   ],
   "answer": [

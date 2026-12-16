@@ -1,57 +1,89 @@
 {
-  "problem": "qc346d3d60a",
-  "solution": "s953d1baa",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:relations"
-      ],
-      "produces": "B + C = B + (B + 2 lb 9 oz) = (2 × B) + 2 lb 9 oz"
+ "problem": "qc346d3d60a",
+ "solution": "s953d1baa",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:relations"
+   ],
+   "produces": "B + C = (2 \u00d7 B) + 2 lb 9 oz",
+   "inputs": {
+    "relations": [
+     "C = B + 2 lb 9 oz"
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:given",
+    "s1"
+   ],
+   "produces": "2 \u00d7 B = (2 \u00d7 10 lb) + (2 \u00d7 4 oz)",
+   "inputs": {
+    "given": {
+     "A": "7 lb 12 oz",
+     "B": "10 lb 4 oz"
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:given",
-        "s1"
-      ],
-      "produces": "2 × (10 lb 4 oz) = 2 × (10 lb + 4 oz) = (2 × 10 lb) + (2 × 4 oz)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "2 × 10 lb = 20 lb"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "2 × 4 oz = 8 oz"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s3",
-        "s4"
-      ],
-      "produces": "B + C = 20 lb 8 oz + 2 lb 9 oz = 22 lb 17 oz; 17 oz = 16 oz + 1 oz: 23 lb 1 oz",
-      "answers": "q0d5b520585"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:given",
-        "s5"
-      ],
-      "produces": "W = 23 lb 1 oz + 7 lb 12 oz = 30 lb 13 oz",
-      "answers": "q0d5b520585"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+    "facts": [
+     "B + C = (2 \u00d7 B) + 2 lb 9 oz"
+    ]
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 20,
+   "inputs": {
+    "a": 2,
+    "b": 10
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "8 oz"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s3",
+    "s4"
+   ],
+   "produces": "23 lb 1 oz",
+   "inputs": {
+    "xs": [
+     "20 lb 8 oz",
+     "2 lb 9 oz"
+    ],
+    "unit": "any"
+   },
+   "answers": "q0d5b520585"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "given:given",
+    "s5"
+   ],
+   "produces": "30 lb 13 oz",
+   "inputs": {
+    "xs": [
+     "23 lb 1 oz",
+     "7 lb 12 oz"
+    ],
+    "unit": "any"
+   },
+   "answers": "q0d5b520585"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

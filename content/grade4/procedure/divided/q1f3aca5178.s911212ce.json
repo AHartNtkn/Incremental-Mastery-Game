@@ -1,42 +1,65 @@
 {
-  "problem": "q1f3aca5178",
-  "solution": "s911212ce",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l"
-      ],
-      "produces": "1 m 50 cm = 150 cm",
-      "answers": "qdbbbc19629"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:w"
-      ],
-      "produces": "P = 2 × (150 cm + 75 cm)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "150 + 75 = 225",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "2 × 225 = 225 + 225 = 450: P = 450 cm",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q1f3aca5178",
+ "solution": "s911212ce",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l"
+   ],
+   "produces": 150,
+   "inputs": {
+    "q": "1 m 50 cm",
+    "to": "cm"
+   },
+   "answers": "qdbbbc19629"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:w"
+   ],
+   "produces": [
+    2,
+    [
+     150,
+     75
+    ]
+   ],
+   "inputs": {
+    "l": 150,
+    "w": "75 cm"
+   },
+   "rule": "formula"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 225,
+   "inputs": {
+    "a": 150,
+    "b": 75
+   },
+   "answers": "q138dfb551a"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 450,
+   "inputs": {
+    "a": 225,
+    "b": 225
+   },
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

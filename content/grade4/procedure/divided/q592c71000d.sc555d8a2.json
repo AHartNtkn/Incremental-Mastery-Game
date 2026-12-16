@@ -1,56 +1,94 @@
 {
-  "problem": "q592c71000d",
-  "solution": "sc555d8a2",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "50 = 5 × 10: 50 × 31 = 5 × (10 × 31)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "10 × 31 = 10 × (3 tens 1 one) = 3 hundreds 1 ten"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "5 × 3 hundreds = 15 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "5 × 1 ten = 5 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "15 hundreds = 1 thousand 5 hundreds"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "s4"
-      ],
-      "produces": "1 thousand 5 hundreds 5 tens = 1,550: 50 × 31 = 1,550"
+ "problem": "q592c71000d",
+ "solution": "sc555d8a2",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    5,
+    [
+     10,
+     31
+    ]
+   ],
+   "inputs": {
+    "n": 1550,
+    "a": 50,
+    "q": 31,
+    "d": 10
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": 310,
+   "inputs": {
+    "a": 10,
+    "b": 31
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 1500,
+   "inputs": {
+    "a": 5,
+    "b": 300
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 50,
+   "inputs": {
+    "a": 5,
+    "b": 10
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3"
+   ],
+   "produces": {
+    "1000": 1,
+    "100": 5
+   },
+   "inputs": {
+    "c": 15,
+    "u": "hundreds"
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "s4"
+   ],
+   "produces": 1550,
+   "inputs": {
+    "counts": {
+     "1000": 1,
+     "100": 5,
+     "10": 5
     }
-  ],
-  "answer": [
-    "s6"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

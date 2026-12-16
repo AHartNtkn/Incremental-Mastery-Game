@@ -1,47 +1,67 @@
 {
-  "problem": "qea881c31b8",
-  "solution": "s240e3467",
-  "steps": [
+ "problem": "qea881c31b8",
+ "solution": "s240e3467",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
     {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "40 = 4 tens: 40 × 20 = 4 tens × 20"
+     "10": 4
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "4 × 2 tens = 8 tens"
+    20
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": {
+    "10": 8
+   },
+   "inputs": {
+    "a": 4,
+    "b": 20
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 80
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": {
+    "10": 80
+   },
+   "inputs": {
+    "a": {
+     "10": 4
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "8 tens = 80: 4 × 20 = 80"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "4 tens × 20 = 80 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "80 tens = 800"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+    "b": 20
+   },
+   "rule": "times"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": 800
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

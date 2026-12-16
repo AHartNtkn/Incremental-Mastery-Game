@@ -1,38 +1,67 @@
 {
-  "problem": "qc0fa476dbd",
-  "solution": "s8bc4406d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 × 200 = 8 × (2 × 100) = (8 × 100) × 2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "8 × 100 = 8 hundreds"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "8 hundreds × 2 = 16 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "16 hundreds = 1,600: 8 × 200 = 1,600"
+ "problem": "qc0fa476dbd",
+ "solution": "s8bc4406d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    [
+     8,
+     100
+    ],
+    2
+   ],
+   "inputs": {
+    "n": 1600,
+    "a": 200,
+    "q": 8,
+    "d": 2
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 800,
+   "inputs": {
+    "a": 8,
+    "b": 100
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": {
+    "100": 16
+   },
+   "inputs": {
+    "k": 2,
+    "units": {
+     "100": 8
     }
-  ],
-  "answer": [
-    "s4"
-  ]
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 1600,
+   "inputs": {
+    "counts": {
+     "100": 16
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

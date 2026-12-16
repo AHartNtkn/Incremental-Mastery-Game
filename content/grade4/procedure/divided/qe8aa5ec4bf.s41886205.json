@@ -1,40 +1,61 @@
 {
-  "problem": "qe8aa5ec4bf",
-  "solution": "s41886205",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:p"
-      ],
-      "produces": "12/8 = 12 × 1/8"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:k"
-      ],
-      "produces": "12 = 3 × 4, so 12 × 1/8 = 3 × (4 × 1/8)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "4 × 1/8 = 4/8"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s2",
-        "given:p"
-      ],
-      "produces": "3 × 4/8 = 12/8, so ? = 4/8"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qe8aa5ec4bf",
+ "solution": "s41886205",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:p"
+   ],
+   "produces": "12 × 1/8",
+   "inputs": {
+    "x": "12/8"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:k"
+   ],
+   "produces": [
+    4,
+    "1/8"
+   ],
+   "inputs": {
+    "k": 3,
+    "p": "12/8"
+   },
+   "rule": "split"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "4/8",
+   "inputs": {
+    "k": 4,
+    "x": "1/8"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s2",
+    "given:p"
+   ],
+   "produces": "4/8",
+   "inputs": {
+    "k": 3,
+    "x": "4/8",
+    "p": "12/8"
+   },
+   "rule": "confirm"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

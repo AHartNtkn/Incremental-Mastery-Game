@@ -1,80 +1,151 @@
 {
-  "problem": "qbb27f7696a",
-  "solution": "s64be4369",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "1,000 = 10 × 10 × 10: 25 × 1,000 = 25 × 10 × 10 × 10"
+ "problem": "qbb27f7696a",
+ "solution": "s64be4369",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    10,
+    10,
+    10
+   ],
+   "inputs": {
+    "b": 1000
+   },
+   "rule": "split_power"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": {
+    "10": 2,
+    "1": 5
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": {
+    "100": 2
+   },
+   "inputs": {
+    "x": {
+     "10": 2
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "25 = 2 tens 5 ones"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": {
+    "10": 5
+   },
+   "inputs": {
+    "x": {
+     "1": 5
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "2 tens × 10 = 2 hundreds"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3",
+    "s1"
+   ],
+   "produces": {
+    "1000": 2
+   },
+   "inputs": {
+    "x": {
+     "100": 2
     },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "5 ones × 10 = 5 tens"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s4",
+    "s1"
+   ],
+   "produces": {
+    "100": 5
+   },
+   "inputs": {
+    "x": {
+     "10": 5
     },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3",
-        "s1"
-      ],
-      "produces": "2 hundreds × 10 = 2 thousands"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s5",
+    "s1"
+   ],
+   "produces": {
+    "10000": 2
+   },
+   "inputs": {
+    "x": {
+     "1000": 2
     },
-    {
-      "id": "s6",
-      "works_on": [
-        "s4",
-        "s1"
-      ],
-      "produces": "5 tens × 10 = 5 hundreds"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s6",
+    "s1"
+   ],
+   "produces": {
+    "1000": 5
+   },
+   "inputs": {
+    "x": {
+     "100": 5
     },
-    {
-      "id": "s7",
-      "works_on": [
-        "s5",
-        "s1"
-      ],
-      "produces": "2 thousands × 10 = 2 ten thousands"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s6",
-        "s1"
-      ],
-      "produces": "5 hundreds × 10 = 5 thousands"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s7",
-        "s8"
-      ],
-      "produces": "2 ten thousands 5 thousands = 25,000"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s7",
+    "s8"
+   ],
+   "produces": 25000,
+   "inputs": {
+    "counts": {
+     "10000": 2,
+     "1000": 5
     }
-  ],
-  "answer": [
-    "s9"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s9"
+ ]
 }

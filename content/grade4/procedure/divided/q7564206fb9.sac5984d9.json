@@ -1,26 +1,34 @@
 {
-  "problem": "q7564206fb9",
-  "solution": "sac5984d9",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:ys"
-      ],
-      "produces": "25,196 + 18,023 = 43,219",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": "62,409 − 43,219 = 19,190",
-      "answers": "q05a340fd0a"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q7564206fb9",
+ "solution": "sac5984d9",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:ys"
+   ],
+   "produces": 43219,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 25196,
+    "b": 18023
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": 19190,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 62409,
+    "b": 43219
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

@@ -1,46 +1,73 @@
 {
-  "problem": "q5bfb29fc7e",
-  "solution": "s91d64689",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "806/100 = 800/100 + 6/100 = (8 × 100/100) + 6/100 = 8 6/100 (806 − 800 = 6)",
-      "answers": "q086694866d"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "8 6/100 = 8 + 6/100"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "6/100 = 0 tenths 6 hundredths (6 < 10)"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "0 tenths 6 hundredths = 0.06: 6/100 = 0.06"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s4"
-      ],
-      "produces": "8 + 0.06 = 8.06: 806/100 = 8.06"
+ "problem": "q5bfb29fc7e",
+ "solution": "s91d64689",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "8 6/100",
+   "inputs": {
+    "x": "806/100"
+   },
+   "answers": "q086694866d"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    8,
+    "6/100"
+   ],
+   "inputs": {
+    "xs": "8 6/100"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": {
+    "0.1": 0,
+    "0.01": 6
+   },
+   "inputs": {
+    "x": "6/100"
+   },
+   "rule": "counts"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": "0.06",
+   "inputs": {
+    "counts": {
+     "0.1": 0,
+     "0.01": 6
     }
-  ],
-  "answer": [
-    "s5"
-  ]
+   },
+   "rule": "write"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s4"
+   ],
+   "produces": "8.06",
+   "inputs": {
+    "w": 8,
+    "x": "0.06"
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

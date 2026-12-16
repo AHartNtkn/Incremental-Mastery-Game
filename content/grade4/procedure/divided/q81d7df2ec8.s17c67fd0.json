@@ -1,31 +1,44 @@
 {
-  "problem": "q81d7df2ec8",
-  "solution": "s17c67fd0",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "the 4 in 45,892 is 4 ten thousands, its largest place: 45,892 has 0 hundred thousands"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "the 4 in 407,892 is 4 hundred thousands"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "hundred thousands: 0 < 4: 45,892 < 407,892"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q81d7df2ec8",
+ "solution": "s17c67fd0",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": 10000,
+   "inputs": {
+    "n": 45892
+   },
+   "rule": "top_place"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": 100000,
+   "inputs": {
+    "n": 407892
+   },
+   "rule": "top_place"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "<",
+   "inputs": {
+    "a": 10000,
+    "b": 100000
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

@@ -1,34 +1,51 @@
 {
-  "problem": "q21f4cd8ffa",
-  "solution": "s7b058442",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:given",
-        "given:relations"
-      ],
-      "produces": "A = B + 17 in, so B = 7 1/6 ft − 17 in"
+ "problem": "q21f4cd8ffa",
+ "solution": "s7b058442",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:given",
+    "given:relations"
+   ],
+   "produces": "B = 7 1/6 ft \u2212 17 in",
+   "inputs": {
+    "given": {
+     "A": "7 1/6 ft"
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "7 1/6 ft = 84 in + 2 in = 86 in",
-      "answers": "q164757f20a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "B = 86 in − 17 in = 69 in",
-      "answers": "q05a340fd0a"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+    "relations": [
+     "A = B + 17 in"
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 86,
+   "inputs": {
+    "q": "7 1/6",
+    "unit": "ft",
+    "to": "in"
+   },
+   "answers": "q164757f20a"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 69,
+   "inputs": {
+    "a": 86,
+    "b": 17
+   },
+   "answers": "q05a340fd0a"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

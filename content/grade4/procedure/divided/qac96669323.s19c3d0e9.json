@@ -1,38 +1,62 @@
 {
-  "problem": "qac96669323",
-  "solution": "s19c3d0e9",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "60 4/100 = 60 + 4/100"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4/100 = 0 tenths 4 hundredths (4 < 10)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "0 tenths 4 hundredths = 0.04: 4/100 = 0.04"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "60 + 0.04 = 60.04: 60 4/100 = 60.04"
+ "problem": "qac96669323",
+ "solution": "s19c3d0e9",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    60,
+    "4/100"
+   ],
+   "inputs": {
+    "xs": "60 4/100"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "0.1": 0,
+    "0.01": 4
+   },
+   "inputs": {
+    "x": "4/100"
+   },
+   "rule": "counts"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "0.04",
+   "inputs": {
+    "counts": {
+     "0.1": 0,
+     "0.01": 4
     }
-  ],
-  "answer": [
-    "s4"
-  ]
+   },
+   "rule": "write"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "60.04",
+   "inputs": {
+    "w": 60,
+    "x": "0.04"
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

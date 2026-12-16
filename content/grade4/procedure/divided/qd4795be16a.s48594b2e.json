@@ -7,14 +7,27 @@
       "works_on": [
         "given:of"
       ],
-      "produces": "rhombus: four equal sides"
+      "produces": [
+        "4 sides the same length"
+      ],
+      "inputs": {
+        "kind": "rhombus"
+      },
+      "rule": "attributes"
     },
     {
       "id": "s2",
       "works_on": [
         "given:shape"
       ],
-      "produces": "square: four equal sides and four right angles"
+      "produces": [
+        "4 sides the same length",
+        "4 right angles"
+      ],
+      "inputs": {
+        "kind": "square"
+      },
+      "rule": "attributes"
     },
     {
       "id": "s3",
@@ -22,7 +35,19 @@
         "s1",
         "s2"
       ],
-      "produces": "four right angles make a square a special rhombus"
+      "produces": [
+        "4 right angles"
+      ],
+      "inputs": {
+        "of": [
+          "4 sides the same length"
+        ],
+        "shape": [
+          "4 sides the same length",
+          "4 right angles"
+        ]
+      },
+      "rule": "extra"
     }
   ],
   "answer": [

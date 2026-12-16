@@ -1,25 +1,37 @@
 {
-  "problem": "q50ea8d1207",
-  "solution": "s96eca930",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "A = 8 × 34"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "34 × 8 = 272: A = 272",
-      "answers": "q4deec19218"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q50ea8d1207",
+ "solution": "s96eca930",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    8,
+    34
+   ],
+   "inputs": {
+    "l": 34,
+    "w": 8
+   },
+   "rule": "factors"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 272,
+   "inputs": {
+    "a": 34,
+    "b": 8
+   },
+   "answers": "q4deec19218"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

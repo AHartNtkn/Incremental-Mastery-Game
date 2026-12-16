@@ -8,42 +8,78 @@
     "given:a",
     "given:b"
    ],
-   "produces": "7 × 1,305 = 7 × 5 + 7 × 3 hundreds + 7 × 1 thousand"
+   "produces": [
+    [
+     7,
+     5
+    ],
+    [
+     7,
+     300
+    ],
+    [
+     7,
+     1000
+    ]
+   ],
+   "inputs": {
+    "a": 7,
+    "b": 1305
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 5 = 35"
+   "produces": 35
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 3 hundreds = 21 hundreds"
+   "produces": 2100,
+   "inputs": {
+    "a": 7,
+    "b": 300
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "21 hundreds = 2,100"
+   "produces": 2100,
+   "inputs": {
+    "counts": {
+     "100": 21
+    }
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 1 thousand = 7 thousands"
+   "produces": 7000,
+   "inputs": {
+    "a": 7,
+    "b": 1000
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "7 thousands = 7,000"
+   "produces": 7000,
+   "inputs": {
+    "counts": {
+     "1000": 7
+    }
+   }
   },
   {
    "id": "s6",
@@ -52,8 +88,15 @@
     "s3",
     "s5"
    ],
-   "produces": "35 + 2,100 + 7,000 = 9,135: 7 × 1,305 = 9,135",
-   "answers": "q3ded58876c"
+   "produces": 9135,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     35,
+     2100,
+     7000
+    ]
+   }
   }
  ],
  "answer": [

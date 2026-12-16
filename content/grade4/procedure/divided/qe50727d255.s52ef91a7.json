@@ -1,27 +1,48 @@
 {
-  "problem": "qe50727d255",
-  "solution": "s52ef91a7",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:ns"
-      ],
-      "produces": "ten thousands: 3, 3, 3; thousands: 2, 2, 2: all equal, so the hundreds are compared",
-      "decides": [
-        "s2"
-      ]
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:ns",
-        "given:order"
-      ],
-      "produces": "hundreds: 6 > 5 > 4: 32,644 > 32,534 > 32,434"
-    }
-  ],
-  "answer": [
+ "problem": "qe50727d255",
+ "solution": "s52ef91a7",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:ns"
+   ],
+   "produces": 100,
+   "inputs": {
+    "ns": [
+     32434,
+     32644,
+     32534
+    ]
+   },
+   "rule": "place",
+   "decides": [
     "s2"
-  ]
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:ns",
+    "given:order"
+   ],
+   "produces": [
+    32644,
+    32534,
+    32434
+   ],
+   "inputs": {
+    "ns": [
+     32434,
+     32644,
+     32534
+    ],
+    "order": "descending"
+   },
+   "rule": "order"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

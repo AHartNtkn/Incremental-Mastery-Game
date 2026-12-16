@@ -7,14 +7,28 @@
       "works_on": [
         "given:p"
       ],
-      "produces": "a square's 4 sides are equal: 0.48 m = 4 × s"
+      "produces": [
+        "0.48 m",
+        4
+      ],
+      "inputs": {
+        "p": "0.48 m"
+      },
+      "rule": "setup"
     },
     {
       "id": "s2",
       "works_on": [
         "given:p"
       ],
-      "produces": "0.48 = 4/10 + 8/100"
+      "produces": [
+        "4/10",
+        "8/100"
+      ],
+      "inputs": {
+        "x": "0.48"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -22,7 +36,16 @@
         "s2",
         "s1"
       ],
-      "produces": "4/10 = 1/10 + 1/10 + 1/10 + 1/10: one of 4 equal parts is 1/10"
+      "produces": [
+        "1/10",
+        "1/10",
+        "1/10",
+        "1/10"
+      ],
+      "inputs": {
+        "x": "4/10",
+        "k": 4
+      }
     },
     {
       "id": "s4",
@@ -30,7 +53,16 @@
         "s2",
         "s1"
       ],
-      "produces": "8/100 = 2/100 + 2/100 + 2/100 + 2/100: one of 4 equal parts is 2/100"
+      "produces": [
+        "2/100",
+        "2/100",
+        "2/100",
+        "2/100"
+      ],
+      "inputs": {
+        "x": "8/100",
+        "k": 4
+      }
     },
     {
       "id": "s5",
@@ -38,7 +70,13 @@
         "s3",
         "s4"
       ],
-      "produces": "s = 1/10 + 2/100 = 10/100 + 2/100 = 12/100 m",
+      "produces": "12/100",
+      "inputs": {
+        "xs": [
+          "1/10",
+          "2/100"
+        ]
+      },
       "answers": "q05276269b5"
     },
     {
@@ -47,7 +85,12 @@
         "s5",
         "given:to"
       ],
-      "produces": "12/100 m = 12 cm",
+      "produces": 12,
+      "inputs": {
+        "q": "12/100",
+        "unit": "m",
+        "to": "cm"
+      },
       "answers": "q55028eb3b0"
     }
   ],

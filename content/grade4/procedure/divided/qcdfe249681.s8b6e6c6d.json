@@ -8,49 +8,91 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 1,407 = 3 × 7 ones + 3 × 0 tens + 3 × 4 hundreds + 3 × 1 thousand"
+   "produces": [
+    [
+     3,
+     7
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     400
+    ],
+    [
+     3,
+     1000
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 1407
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 7 ones = 21 ones"
+   "produces": 21
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "21 ones = 2 tens 1 one = 21"
+   "produces": 21,
+   "inputs": {
+    "counts": {
+     "1": 21
+    }
+   },
+   "rule": "compose"
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 0 tens = 0 tens"
+   "produces": 0
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 4 hundreds = 12 hundreds"
+   "produces": 1200,
+   "inputs": {
+    "a": 3,
+    "b": 400
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "12 hundreds = 1 thousand 2 hundreds = 1,200"
+   "produces": 1200,
+   "inputs": {
+    "counts": {
+     "100": 12
+    }
+   },
+   "rule": "compose"
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 thousand = 3 thousands = 3,000"
+   "produces": 3000,
+   "inputs": {
+    "a": 3,
+    "b": 1000
+   }
   },
   {
    "id": "s7",
@@ -60,8 +102,16 @@
     "s5",
     "s6"
    ],
-   "produces": "21 + 0 + 1,200 + 3,000 = 4,221: 4 thousands 2 hundreds 2 tens 1 one",
-   "answers": "q3ded58876c"
+   "produces": 4221,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     21,
+     0,
+     1200,
+     3000
+    ]
+   }
   }
  ],
  "answer": [

@@ -1,79 +1,136 @@
 {
-  "problem": "q7706039da6",
-  "solution": "s4cb8b633",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "50 × 43 = (5 × 10) × 43"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "(5 × 10) × 43 = 5 × (10 × 43)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "10 × 43 = 430"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "5 × 0 ones = 0 ones"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "5 × 3 tens = 15 tens"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "15 tens = 1 hundred 5 tens: 5 tens written, 1 hundred regrouped"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "5 × 4 hundreds = 20 hundreds"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "s6"
-      ],
-      "produces": "20 hundreds + 1 hundred = 21 hundreds"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s8",
-        "s6",
-        "s4"
-      ],
-      "produces": "21 hundreds 5 tens 0 ones = 2,150"
+ "problem": "q7706039da6",
+ "solution": "s4cb8b633",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    [
+     5,
+     10
+    ],
+    43
+   ],
+   "inputs": {
+    "a": 50,
+    "q": 43,
+    "split": [
+     5,
+     10
+    ]
+   },
+   "rule": "substitute"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    5,
+    [
+     10,
+     43
+    ]
+   ],
+   "inputs": {
+    "product": [
+     [
+      5,
+      10
+     ],
+     43
+    ]
+   },
+   "rule": "regroup"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 430,
+   "inputs": {
+    "a": 10,
+    "b": 43
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 0
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 150,
+   "inputs": {
+    "a": 5,
+    "b": 30
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5"
+   ],
+   "produces": {
+    "100": 1,
+    "10": 5
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 2000,
+   "inputs": {
+    "a": 5,
+    "b": 400
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7",
+    "s6"
+   ],
+   "produces": 2100,
+   "inputs": {
+    "a": 2000,
+    "b": 100
+   }
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s8",
+    "s6",
+    "s4"
+   ],
+   "produces": 2150,
+   "inputs": {
+    "counts": {
+     "100": 21,
+     "10": 5,
+     "1": 0
     }
-  ],
-  "answer": [
-    "s9"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s9"
+ ]
 }

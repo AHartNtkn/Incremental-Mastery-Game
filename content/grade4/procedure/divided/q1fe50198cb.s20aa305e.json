@@ -1,25 +1,38 @@
 {
-  "problem": "q1fe50198cb",
-  "solution": "s20aa305e",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:c",
-        "given:u"
-      ],
-      "produces": "10 × 9 hundreds = 90 hundreds"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "90 hundreds = 9 thousands"
-    }
-  ],
-  "answer": [
-    "s1",
-    "s2"
-  ]
+ "problem": "q1fe50198cb",
+ "solution": "s20aa305e",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:c",
+    "given:u"
+   ],
+   "produces": {
+    "100": 90
+   },
+   "inputs": {
+    "c": 9,
+    "u": "hundreds"
+   },
+   "rule": "count_times"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "1000": 9
+   },
+   "inputs": {
+    "c": 90,
+    "u": "hundreds"
+   }
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2"
+ ]
 }

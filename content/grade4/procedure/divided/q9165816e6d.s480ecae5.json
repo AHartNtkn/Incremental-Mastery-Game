@@ -7,7 +7,85 @@
       "works_on": [
         "given:shape"
       ],
-      "produces": "the three lines of symmetry match each side with the others: all three sides are equal"
+      "produces": [
+        [
+          "0",
+          "1",
+          "2"
+        ]
+      ],
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              70.6,
+              118.0
+            ],
+            [
+              141.2,
+              0.0
+            ]
+          ],
+          "points": {
+            "D": [
+              0.0,
+              0.0
+            ],
+            "E": [
+              70.6,
+              118.0
+            ],
+            "F": [
+              141.2,
+              0.0
+            ]
+          },
+          "lines": [
+            [
+              [
+                70.6,
+                118.0
+              ],
+              [
+                70.6,
+                0.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                105.9,
+                59.0
+              ]
+            ],
+            [
+              [
+                141.2,
+                0.0
+              ],
+              [
+                35.3,
+                59.0
+              ]
+            ]
+          ],
+          "labels": {
+            "0": "?",
+            "1": "?",
+            "2": "?"
+          },
+          "unit": "cm",
+          "symmetry_lines": 3
+        }
+      },
+      "rule": "equal_sides"
     },
     {
       "id": "s2",
@@ -15,7 +93,11 @@
         "given:P",
         "s1"
       ],
-      "produces": "30 cm ÷ 3 = 10 cm: each side is 10 cm"
+      "produces": 10,
+      "inputs": {
+        "a": 30,
+        "b": 3
+      }
     }
   ],
   "answer": [

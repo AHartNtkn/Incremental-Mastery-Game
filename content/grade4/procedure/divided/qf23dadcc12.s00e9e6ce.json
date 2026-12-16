@@ -7,7 +7,10 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "12 = 1 ten 2 ones"
+   "produces": {
+    "10": 1,
+    "1": 2
+   }
   },
   {
    "id": "split",
@@ -15,21 +18,60 @@
     "given:b",
     "s1"
    ],
-   "produces": "12 × 10 = 1 ten × 10 + 2 ones × 10"
+   "produces": [
+    [
+     {
+      "10": 1
+     },
+     10
+    ],
+    [
+     {
+      "1": 2
+     },
+     10
+    ]
+   ],
+   "inputs": {
+    "counts": {
+     "10": 1,
+     "1": 2
+    },
+    "b": 10
+   },
+   "rule": "distribute"
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "1 ten × 10 = 1 hundred"
+   "produces": {
+    "100": 1
+   },
+   "inputs": {
+    "x": {
+     "10": 1
+    },
+    "b": 10
+   },
+   "rule": "shift"
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "2 ones × 10 = 2 tens"
+   "produces": {
+    "10": 2
+   },
+   "inputs": {
+    "x": {
+     "1": 2
+    },
+    "b": 10
+   },
+   "rule": "shift"
   },
   {
    "id": "s4",
@@ -37,7 +79,7 @@
     "s2",
     "s3"
    ],
-   "produces": "1 hundred 2 tens = 120"
+   "produces": 120
   }
  ],
  "answer": [

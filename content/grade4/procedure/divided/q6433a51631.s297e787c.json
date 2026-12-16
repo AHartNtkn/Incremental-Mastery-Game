@@ -1,36 +1,48 @@
 {
-  "problem": "q6433a51631",
-  "solution": "s297e787c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n",
-        "given:u"
-      ],
-      "produces": "2,142 ≈ 2,100 (nearest hundred)",
-      "answers": "q12a18ba886"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:n"
-      ],
-      "produces": "2,100 < 2,142: not enough"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:n",
-        "s1"
-      ],
-      "produces": "2,142 − 2,100 = 42: 42 short",
-      "answers": "qd78f219998"
-    }
-  ],
-  "answer": [
-    "s2",
-    "s3"
-  ]
+ "problem": "q6433a51631",
+ "solution": "s297e787c",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n",
+    "given:u"
+   ],
+   "produces": 2100,
+   "answers": "q12a18ba886",
+   "inputs": {
+    "n": 2142,
+    "u": 100
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:n"
+   ],
+   "produces": "<",
+   "inputs": {
+    "a": 2100,
+    "b": 2142
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:n",
+    "s1"
+   ],
+   "produces": 42,
+   "answers": "qd78f219998",
+   "inputs": {
+    "a": 2142,
+    "b": 2100
+   }
+  }
+ ],
+ "answer": [
+  "s2",
+  "s3"
+ ]
 }

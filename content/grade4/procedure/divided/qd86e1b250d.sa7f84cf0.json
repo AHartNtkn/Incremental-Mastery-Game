@@ -1,42 +1,260 @@
 {
-  "problem": "qd86e1b250d",
-  "solution": "sa7f84cf0",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure",
-        "given:about"
+ "problem": "qd86e1b250d",
+ "solution": "sa7f84cf0",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure",
+    "given:about"
+   ],
+   "produces": "∠D = ∠F",
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       0.0
       ],
-      "produces": "folded on the line of symmetry through E, ∠D lies on ∠F: ∠D = ∠F"
+      [
+       70.6,
+       118.0
+      ],
+      [
+       141.2,
+       0.0
+      ]
+     ],
+     "points": {
+      "D": [
+       0.0,
+       0.0
+      ],
+      "E": [
+       70.6,
+       118.0
+      ],
+      "F": [
+       141.2,
+       0.0
+      ]
+     },
+     "lines": [
+      [
+       [
+        70.6,
+        118.0
+       ],
+       [
+        70.6,
+        0.0
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        105.9,
+        59.0
+       ]
+      ],
+      [
+       [
+        141.2,
+        0.0
+       ],
+       [
+        35.3,
+        59.0
+       ]
+      ]
+     ]
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure",
-        "given:about"
+    "about": [
+     "∠D",
+     "∠E",
+     "∠F"
+    ]
+   },
+   "rule": "pair"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure",
+    "given:about"
+   ],
+   "produces": "∠E = ∠F",
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       0.0
       ],
-      "produces": "folded on the line of symmetry through D, ∠E lies on ∠F: ∠E = ∠F"
+      [
+       70.6,
+       118.0
+      ],
+      [
+       141.2,
+       0.0
+      ]
+     ],
+     "points": {
+      "D": [
+       0.0,
+       0.0
+      ],
+      "E": [
+       70.6,
+       118.0
+      ],
+      "F": [
+       141.2,
+       0.0
+      ]
+     },
+     "lines": [
+      [
+       [
+        70.6,
+        118.0
+       ],
+       [
+        70.6,
+        0.0
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        105.9,
+        59.0
+       ]
+      ],
+      [
+       [
+        141.2,
+        0.0
+       ],
+       [
+        35.3,
+        59.0
+       ]
+      ]
+     ]
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:figure",
-        "given:about"
+    "about": [
+     "∠D",
+     "∠E",
+     "∠F"
+    ]
+   },
+   "rule": "pair"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:figure",
+    "given:about"
+   ],
+   "produces": "∠D = ∠E",
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       0.0
       ],
-      "produces": "folded on the line of symmetry through F, ∠D lies on ∠E: ∠D = ∠E"
+      [
+       70.6,
+       118.0
+      ],
+      [
+       141.2,
+       0.0
+      ]
+     ],
+     "points": {
+      "D": [
+       0.0,
+       0.0
+      ],
+      "E": [
+       70.6,
+       118.0
+      ],
+      "F": [
+       141.2,
+       0.0
+      ]
+     },
+     "lines": [
+      [
+       [
+        70.6,
+        118.0
+       ],
+       [
+        70.6,
+        0.0
+       ]
+      ],
+      [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        105.9,
+        59.0
+       ]
+      ],
+      [
+       [
+        141.2,
+        0.0
+       ],
+       [
+        35.3,
+        59.0
+       ]
+      ]
+     ]
     },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "produces": "∠D = ∠E = ∠F: all three angles of △DEF are equal"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+    "about": [
+     "∠D",
+     "∠E",
+     "∠F"
+    ]
+   },
+   "rule": "pair"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "produces": "∠D = ∠E = ∠F",
+   "inputs": {
+    "equalities": [
+     "∠D = ∠F",
+     "∠E = ∠F",
+     "∠D = ∠E"
+    ]
+   },
+   "rule": "chain"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

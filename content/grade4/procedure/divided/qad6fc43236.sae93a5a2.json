@@ -1,24 +1,40 @@
 {
-  "problem": "qad6fc43236",
-  "solution": "sae93a5a2",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 tens × 2 tens = 14 hundreds"
+ "problem": "qad6fc43236",
+ "solution": "sae93a5a2",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 14
+   },
+   "inputs": {
+    "a": {
+     "10": 7
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "14 hundreds = 1,400"
+    "b": {
+     "10": 2
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "times"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 1400,
+   "inputs": {
+    "counts": {
+     "100": 14
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

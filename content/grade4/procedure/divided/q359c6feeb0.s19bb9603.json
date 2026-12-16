@@ -7,14 +7,20 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "25 = 20 + 5"
+   "produces": [
+    20,
+    5
+   ]
   },
   {
    "id": "s2",
    "works_on": [
     "given:b"
    ],
-   "produces": "32 = 30 + 2"
+   "produces": [
+    30,
+    2
+   ]
   },
   {
    "id": "split",
@@ -22,42 +28,82 @@
     "s1",
     "s2"
    ],
-   "produces": "25 × 32 = 5 × 3 tens + 5 × 2 + 2 tens × 3 tens + 2 tens × 2"
+   "produces": [
+    [
+     5,
+     30
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     20,
+     2
+    ]
+   ],
+   "inputs": {
+    "a": [
+     20,
+     5
+    ],
+    "b": [
+     30,
+     2
+    ]
+   },
+   "rule": "split"
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 3 tens = 15 tens"
+   "produces": 150,
+   "inputs": {
+    "a": 5,
+    "b": 30
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "s3"
    ],
-   "produces": "15 tens = 150"
+   "produces": 150
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 2 = 10"
+   "produces": 10
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 3 tens = 6 hundreds = 600"
+   "produces": 600,
+   "inputs": {
+    "a": 20,
+    "b": 30
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 2 = 4 tens = 40"
+   "produces": 40,
+   "inputs": {
+    "a": 20,
+    "b": 2
+   }
   },
   {
    "id": "s8",
@@ -67,8 +113,16 @@
     "s7",
     "s6"
    ],
-   "produces": "10 + 150 + 40 + 600 = 800: 25 × 32 = 800",
-   "answers": "q3ded58876c"
+   "produces": 800,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     10,
+     150,
+     40,
+     600
+    ]
+   }
   }
  ],
  "answer": [

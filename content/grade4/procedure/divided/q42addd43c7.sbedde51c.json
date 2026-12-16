@@ -1,25 +1,38 @@
 {
-  "problem": "q42addd43c7",
-  "solution": "sbedde51c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:c",
-        "given:u"
-      ],
-      "produces": "10 × 1 hundred thousand = 10 hundred thousands"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10 hundred thousands = 1 million"
-    }
-  ],
-  "answer": [
-    "s1",
-    "s2"
-  ]
+ "problem": "q42addd43c7",
+ "solution": "sbedde51c",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:c",
+    "given:u"
+   ],
+   "produces": {
+    "100000": 10
+   },
+   "inputs": {
+    "c": 1,
+    "u": "hundred thousands"
+   },
+   "rule": "count_times"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "1000000": 1
+   },
+   "inputs": {
+    "c": 10,
+    "u": "hundred thousands"
+   }
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2"
+ ]
 }

@@ -8,42 +8,73 @@
     "given:a",
     "given:b"
    ],
-   "produces": "7 × 534 = 7 × 4 + 7 × 3 tens + 7 × 5 hundreds"
+   "produces": [
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     30
+    ],
+    [
+     7,
+     500
+    ]
+   ],
+   "inputs": {
+    "a": 7,
+    "b": 534
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 4 = 28"
+   "produces": 28
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 3 tens = 21 tens"
+   "produces": 210,
+   "inputs": {
+    "a": 7,
+    "b": 30
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "21 tens = 210"
+   "produces": 210
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 5 hundreds = 35 hundreds"
+   "produces": 3500,
+   "inputs": {
+    "a": 7,
+    "b": 500
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "35 hundreds = 3,500"
+   "produces": 3500,
+   "inputs": {
+    "counts": {
+     "100": 35
+    }
+   }
   },
   {
    "id": "s6",
@@ -52,8 +83,15 @@
     "s3",
     "s5"
    ],
-   "produces": "28 + 210 + 3,500 = 3,738: 7 × 534 = 3,738",
-   "answers": "q3ded58876c"
+   "produces": 3738,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     28,
+     210,
+     3500
+    ]
+   }
   }
  ],
  "answer": [

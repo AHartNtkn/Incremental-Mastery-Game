@@ -1,31 +1,45 @@
 {
-  "problem": "q9ab26ccad8",
-  "solution": "s0bb898e3",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "20 7/100 = 20 + 7/100"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "7/100 = 0 tenths 7 hundredths = 0.07"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "20 + 0.07 = 20.07"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q9ab26ccad8",
+ "solution": "s0bb898e3",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    20,
+    "7/100"
+   ],
+   "inputs": {
+    "xs": "20 7/100"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "0.07",
+   "inputs": {
+    "x": "7/100"
+   },
+   "rule": "decimal"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "20.07",
+   "inputs": {
+    "w": 20,
+    "x": "0.07"
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

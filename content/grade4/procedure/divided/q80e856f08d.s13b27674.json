@@ -7,14 +7,20 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "17 = 10 + 7"
+   "produces": [
+    10,
+    7
+   ]
   },
   {
    "id": "s2",
    "works_on": [
     "given:b"
    ],
-   "produces": "43 = 40 + 3"
+   "produces": [
+    40,
+    3
+   ]
   },
   {
    "id": "split",
@@ -22,56 +28,96 @@
     "s1",
     "s2"
    ],
-   "produces": "17 × 43 = 7 × 4 tens + 7 × 3 + 1 ten × 4 tens + 1 ten × 3"
+   "produces": [
+    [
+     7,
+     40
+    ],
+    [
+     7,
+     3
+    ],
+    [
+     10,
+     40
+    ],
+    [
+     10,
+     3
+    ]
+   ],
+   "inputs": {
+    "a": [
+     10,
+     7
+    ],
+    "b": [
+     40,
+     3
+    ]
+   },
+   "rule": "split"
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 4 tens = 28 tens"
+   "produces": 280,
+   "inputs": {
+    "a": 7,
+    "b": 40
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "s3"
    ],
-   "produces": "28 tens = 280"
+   "produces": 280
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 3 = 21"
+   "produces": 21
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "1 ten × 4 tens = 4 hundreds"
+   "produces": 400,
+   "inputs": {
+    "a": 10,
+    "b": 40
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "4 hundreds = 400"
+   "produces": 400
   },
   {
    "id": "s8",
    "works_on": [
     "split"
    ],
-   "produces": "1 ten × 3 = 3 tens"
+   "produces": 30,
+   "inputs": {
+    "a": 10,
+    "b": 3
+   }
   },
   {
    "id": "s9",
    "works_on": [
     "s8"
    ],
-   "produces": "3 tens = 30"
+   "produces": 30
   },
   {
    "id": "s10",
@@ -81,8 +127,16 @@
     "s9",
     "s7"
    ],
-   "produces": "21 + 280 + 30 + 400 = 731: 17 × 43 = 731",
-   "answers": "q3ded58876c"
+   "produces": 731,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     21,
+     280,
+     30,
+     400
+    ]
+   }
   }
  ],
  "answer": [

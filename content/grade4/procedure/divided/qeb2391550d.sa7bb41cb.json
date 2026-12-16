@@ -1,24 +1,32 @@
 {
-  "problem": "qeb2391550d",
-  "solution": "sa7bb41cb",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "A = 8 m × 4 m"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "8 × 4 = 32: A = 32 square m"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qeb2391550d",
+ "solution": "sa7bb41cb",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    8,
+    4
+   ],
+   "inputs": {
+    "l": 8,
+    "w": 4
+   },
+   "rule": "factors"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 32
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

@@ -8,7 +8,15 @@
         "given:t",
         "given:k"
       ],
-      "produces": "2 groups of 50: 50 + 50 = 100, 2 more than 98"
+      "produces": [
+        50,
+        100
+      ],
+      "inputs": {
+        "t": 98,
+        "k": 2
+      },
+      "rule": "estimate"
     },
     {
       "id": "s2",
@@ -16,7 +24,18 @@
         "s1",
         "given:t"
       ],
-      "produces": "1 less in each group: 49 + 49 = 100 − 2 = 98: 98 is 2 groups of 49, none left over"
+      "produces": [
+        49,
+        0
+      ],
+      "inputs": {
+        "estimate": [
+          50,
+          100
+        ],
+        "t": 98
+      },
+      "rule": "adjust"
     }
   ],
   "answer": [

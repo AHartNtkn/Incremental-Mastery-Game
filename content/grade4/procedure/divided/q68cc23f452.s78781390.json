@@ -7,14 +7,109 @@
       "works_on": [
         "given:shape"
       ],
-      "produces": "the line of symmetry matches the longer unlabelled side with the side of 14: it is 14"
+      "produces": {
+        "1": 14
+      },
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0.0,
+              90.3
+            ],
+            [
+              41.5,
+              90.3
+            ],
+            [
+              41.5,
+              24.1
+            ],
+            [
+              20.8,
+              7.5
+            ],
+            [
+              0.0,
+              24.1
+            ]
+          ],
+          "line": [
+            [
+              20.6,
+              0.0
+            ],
+            [
+              20.6,
+              92.8
+            ]
+          ],
+          "labels": {
+            "0": 8,
+            "1": "?",
+            "2": "?",
+            "3": "?",
+            "4": 14
+          }
+        }
+      },
+      "rule": "mirror_length"
     },
     {
       "id": "s2",
       "works_on": [
         "given:shape"
       ],
-      "produces": "the line of symmetry matches the two shorter unlabelled sides with each other: they are equal"
+      "produces": [
+        [
+          "2",
+          "3"
+        ]
+      ],
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0.0,
+              90.3
+            ],
+            [
+              41.5,
+              90.3
+            ],
+            [
+              41.5,
+              24.1
+            ],
+            [
+              20.8,
+              7.5
+            ],
+            [
+              0.0,
+              24.1
+            ]
+          ],
+          "line": [
+            [
+              20.6,
+              0.0
+            ],
+            [
+              20.6,
+              92.8
+            ]
+          ],
+          "labels": {
+            "0": 8,
+            "1": "?",
+            "2": "?",
+            "3": "?",
+            "4": 14
+          }
+        }
+      },
+      "rule": "equal_sides"
     },
     {
       "id": "s3",
@@ -22,7 +117,14 @@
         "given:shape",
         "s1"
       ],
-      "produces": "8 + 14 + 14 = 36",
+      "produces": 36,
+      "inputs": {
+        "ns": [
+          8,
+          14,
+          14
+        ]
+      },
       "answers": "q3ded58876c"
     },
     {
@@ -31,7 +133,11 @@
         "given:P",
         "s3"
       ],
-      "produces": "48 − 36 = 12: the two shorter sides together",
+      "produces": 12,
+      "inputs": {
+        "a": 48,
+        "b": 36
+      },
       "answers": "qd78f219998"
     },
     {
@@ -40,7 +146,7 @@
         "s4",
         "s2"
       ],
-      "produces": "12 ÷ 2 = 6: each shorter side is 6"
+      "produces": 6
     }
   ],
   "answer": [

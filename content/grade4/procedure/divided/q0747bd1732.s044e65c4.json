@@ -7,7 +7,10 @@
    "works_on": [
     "given:b"
    ],
-   "produces": "73 = 70 + 3"
+   "produces": [
+    70,
+    3
+   ]
   },
   {
    "id": "split",
@@ -15,35 +18,65 @@
     "given:a",
     "s1"
    ],
-   "produces": "60 × 73 = 6 tens × 7 tens + 6 tens × 3"
+   "produces": [
+    [
+     60,
+     70
+    ],
+    [
+     60,
+     3
+    ]
+   ],
+   "inputs": {
+    "a": 60,
+    "b": [
+     70,
+     3
+    ]
+   },
+   "rule": "split"
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "6 tens × 7 tens = 42 hundreds"
+   "produces": 4200,
+   "inputs": {
+    "a": 60,
+    "b": 70
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "42 hundreds = 4,200"
+   "produces": 4200,
+   "inputs": {
+    "counts": {
+     "100": 42
+    }
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "6 tens × 3 = 18 tens"
+   "produces": 180,
+   "inputs": {
+    "a": 60,
+    "b": 3
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "18 tens = 180"
+   "produces": 180
   },
   {
    "id": "s6",
@@ -51,8 +84,12 @@
     "s3",
     "s5"
    ],
-   "produces": "4,200 + 180 = 4,380: 60 × 73 = 4,380",
-   "answers": "q226afab773"
+   "produces": 4380,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 4200,
+    "b": 180
+   }
   }
  ],
  "answer": [

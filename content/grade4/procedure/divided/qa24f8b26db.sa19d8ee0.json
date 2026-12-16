@@ -1,39 +1,64 @@
 {
-  "problem": "qa24f8b26db",
-  "solution": "sa19d8ee0",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "100 = 10 × 10: 3 × 100 = 3 × 10 × 10"
+ "problem": "qa24f8b26db",
+ "solution": "sa19d8ee0",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    10,
+    10
+   ],
+   "inputs": {
+    "b": 100
+   },
+   "rule": "split_power"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "10": 3
+   },
+   "inputs": {
+    "x": {
+     "1": 3
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 ones × 10 = 3 tens"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": {
+    "100": 3
+   },
+   "inputs": {
+    "x": {
+     "10": 3
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "3 tens × 10 = 3 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "3 hundreds = 300"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 300
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

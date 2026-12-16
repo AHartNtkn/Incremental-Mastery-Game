@@ -8,56 +8,86 @@
     "given:a",
     "given:b"
    ],
-   "produces": "46 × 11 = 6 × 1 + 6 × 1 ten + 4 tens × 1 + 4 tens × 1 ten"
+   "produces": [
+    [
+     6,
+     1
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     40,
+     1
+    ],
+    [
+     40,
+     10
+    ]
+   ],
+   "inputs": {
+    "a": 46,
+    "b": 11
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 1 = 6"
+   "produces": 6
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "6 × 1 ten = 6 tens"
+   "produces": 60,
+   "inputs": {
+    "a": 6,
+    "b": 10
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "6 tens = 60"
+   "produces": 60
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 1 = 4 tens"
+   "produces": 40
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "4 tens = 40"
+   "produces": 40
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 1 ten = 4 hundreds"
+   "produces": 400,
+   "inputs": {
+    "a": 40,
+    "b": 10
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "4 hundreds = 400"
+   "produces": 400
   },
   {
    "id": "s8",
@@ -67,8 +97,16 @@
     "s5",
     "s7"
    ],
-   "produces": "6 + 60 + 40 + 400 = 506: 46 × 11 = 506",
-   "answers": "q3ded58876c"
+   "produces": 506,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     6,
+     60,
+     40,
+     400
+    ]
+   }
   }
  ],
  "answer": [

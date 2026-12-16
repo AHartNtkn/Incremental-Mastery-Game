@@ -7,14 +7,27 @@
       "works_on": [
         "given:of"
       ],
-      "produces": "parallelogram: two pairs of parallel sides"
+      "produces": [
+        "2 pairs of parallel sides"
+      ],
+      "inputs": {
+        "kind": "parallelogram"
+      },
+      "rule": "attributes"
     },
     {
       "id": "s2",
       "works_on": [
         "given:shape"
       ],
-      "produces": "rectangle: two pairs of parallel sides and 4 right angles"
+      "produces": [
+        "2 pairs of parallel sides",
+        "4 right angles"
+      ],
+      "inputs": {
+        "kind": "rectangle"
+      },
+      "rule": "attributes"
     },
     {
       "id": "s3",
@@ -22,7 +35,19 @@
         "s1",
         "s2"
       ],
-      "produces": "four right angles make a rectangle a special parallelogram"
+      "produces": [
+        "4 right angles"
+      ],
+      "inputs": {
+        "of": [
+          "2 pairs of parallel sides"
+        ],
+        "shape": [
+          "2 pairs of parallel sides",
+          "4 right angles"
+        ]
+      },
+      "rule": "extra"
     }
   ],
   "answer": [

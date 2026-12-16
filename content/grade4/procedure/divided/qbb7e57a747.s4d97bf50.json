@@ -1,32 +1,48 @@
 {
-  "problem": "qbb7e57a747",
-  "solution": "s4d97bf50",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 60 = 3 × (6 × 10) = (3 × 6) × 10"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 × 6 = 18"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "18 × 10 = 180"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qbb7e57a747",
+ "solution": "s4d97bf50",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    [
+     3,
+     6
+    ],
+    10
+   ],
+   "inputs": {
+    "n": 180,
+    "a": 60,
+    "q": 3,
+    "d": 10
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 18
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 180,
+   "inputs": {
+    "a": 18,
+    "b": 10
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

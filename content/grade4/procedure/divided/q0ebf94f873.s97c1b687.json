@@ -8,35 +8,69 @@
     "given:a",
     "given:b"
    ],
-   "produces": "33 × 12 = 2 × 3 + 2 × 3 tens + 1 ten × 3 + 1 ten × 3 tens"
+   "produces": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     30
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     10,
+     30
+    ]
+   ],
+   "inputs": {
+    "a": 33,
+    "b": 12
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 3 = 6"
+   "produces": 6
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 3 tens = 6 tens = 60"
+   "produces": 60,
+   "inputs": {
+    "a": 2,
+    "b": 30
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "1 ten × 3 = 3 tens = 30"
+   "produces": 30,
+   "inputs": {
+    "a": 10,
+    "b": 3
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "1 ten × 3 tens = 3 hundreds = 300"
+   "produces": 300,
+   "inputs": {
+    "a": 10,
+    "b": 30
+   }
   },
   {
    "id": "s5",
@@ -46,8 +80,16 @@
     "s3",
     "s4"
    ],
-   "produces": "6 + 60 + 30 + 300 = 396: 33 × 12 = 396",
-   "answers": "q3ded58876c"
+   "produces": 396,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     6,
+     60,
+     30,
+     300
+    ]
+   }
   }
  ],
  "answer": [

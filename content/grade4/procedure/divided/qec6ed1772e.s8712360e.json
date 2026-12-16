@@ -1,35 +1,47 @@
 {
-  "problem": "qec6ed1772e",
-  "solution": "s8712360e",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:u"
-      ],
-      "produces": "34,123 ≈ 30,000 (nearest ten thousand)",
-      "answers": "q12a18ba886"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:b",
-        "given:u"
-      ],
-      "produces": "28,310 ≈ 30,000 (nearest ten thousand)",
-      "answers": "q12a18ba886"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "30,000 − 30,000 = 0"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qec6ed1772e",
+ "solution": "s8712360e",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:u"
+   ],
+   "produces": 30000,
+   "answers": "q12a18ba886",
+   "inputs": {
+    "n": 34123,
+    "u": 10000
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:b",
+    "given:u"
+   ],
+   "produces": 30000,
+   "answers": "q12a18ba886",
+   "inputs": {
+    "n": 28310,
+    "u": 10000
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 0,
+   "inputs": {
+    "a": 30000,
+    "b": 30000
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

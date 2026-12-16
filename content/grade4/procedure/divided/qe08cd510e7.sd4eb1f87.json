@@ -1,34 +1,53 @@
 {
-  "problem": "qe08cd510e7",
-  "solution": "sd4eb1f87",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "P = 2 × (6 + 12)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "6 + 12 = 18",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 × 18 = 36: P = 36 m",
-      "answers": "q0be491d1aa"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qe08cd510e7",
+ "solution": "sd4eb1f87",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    2,
+    [
+     6,
+     12
+    ]
+   ],
+   "inputs": {
+    "l": 12,
+    "w": 6
+   },
+   "rule": "formula"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 18,
+   "inputs": {
+    "a": 6,
+    "b": 12
+   },
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 36,
+   "inputs": {
+    "a": 2,
+    "b": 18
+   },
+   "answers": "q0be491d1aa"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

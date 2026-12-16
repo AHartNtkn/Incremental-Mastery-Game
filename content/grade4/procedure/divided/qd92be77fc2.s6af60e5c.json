@@ -1,24 +1,31 @@
 {
-  "problem": "qd92be77fc2",
-  "solution": "s6af60e5c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:q"
-      ],
-      "produces": "2 gal 3 qt + 1 qt = 2 gal 4 qt = 3 gal (4 qt = 1 gal)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:unit"
-      ],
-      "produces": "1 qt = 4 c"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qd92be77fc2",
+ "solution": "s6af60e5c",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:q"
+   ],
+   "produces": "1 qt",
+   "inputs": {
+    "q": "2 gal 3 qt"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:unit"
+   ],
+   "produces": 4,
+   "inputs": {
+    "a": "qt",
+    "b": "c"
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

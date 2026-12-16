@@ -1,39 +1,67 @@
 {
-  "problem": "qa79549fef6",
-  "solution": "s5d455b15",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:expr"
-      ],
-      "produces": "25 4/100 × 4 = (4 × 25) + (4 × 4/100)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4 × 25 = 100",
-      "answers": "q2130dd6c2a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4 × 4/100 = 4 × 4 hundredths = 16 hundredths = 16/100"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "100 + 16/100 = 100 16/100"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qa79549fef6",
+ "solution": "s5d455b15",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:expr"
+   ],
+   "produces": [
+    [
+     4,
+     25
+    ],
+    [
+     4,
+     "4/100"
+    ]
+   ],
+   "inputs": {
+    "expr": "25 4/100 × 4"
+   },
+   "rule": "distribute"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 100,
+   "inputs": {
+    "a": 4,
+    "b": 25
+   },
+   "answers": "q2130dd6c2a"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "16/100",
+   "inputs": {
+    "k": 4,
+    "x": "4/100"
+   },
+   "rule": "frac_times"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": "100 16/100",
+   "inputs": {
+    "xs": [
+     100,
+     "16/100"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

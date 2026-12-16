@@ -8,7 +8,16 @@
         "given:t",
         "given:k"
       ],
-      "produces": "8 ones shared into 2 groups: 4 ones in each"
+      "produces": {
+        "1": 4
+      },
+      "inputs": {
+        "amount": {
+          "1": 8
+        },
+        "k": 2
+      },
+      "rule": "share"
     },
     {
       "id": "s2",
@@ -16,14 +25,29 @@
         "given:t",
         "given:k"
       ],
-      "produces": "9 tens shared into 2 groups: 4 tens in each, 1 ten left"
+      "produces": [
+        {
+          "10": 4
+        },
+        {
+          "10": 1
+        }
+      ],
+      "inputs": {
+        "a": {
+          "10": 9
+        },
+        "b": 2
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "1 ten left = 10 ones"
+      "produces": {
+        "1": 10
+      }
     },
     {
       "id": "s4",
@@ -31,7 +55,16 @@
         "s3",
         "given:k"
       ],
-      "produces": "10 ones shared into 2 groups: 5 ones in each"
+      "produces": {
+        "1": 5
+      },
+      "inputs": {
+        "amount": {
+          "1": 10
+        },
+        "k": 2
+      },
+      "rule": "share"
     },
     {
       "id": "s5",
@@ -39,7 +72,9 @@
         "s1",
         "s4"
       ],
-      "produces": "4 ones + 5 ones = 9 ones"
+      "produces": {
+        "1": 9
+      }
     },
     {
       "id": "s6",
@@ -47,7 +82,18 @@
         "s2",
         "s5"
       ],
-      "produces": "each group: 4 tens 9 ones = 49; none left over"
+      "produces": 49,
+      "inputs": {
+        "parts": [
+          {
+            "10": 4
+          },
+          {
+            "1": 9
+          }
+        ]
+      },
+      "rule": "combine"
     }
   ],
   "answer": [

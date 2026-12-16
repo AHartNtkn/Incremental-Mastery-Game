@@ -8,7 +8,10 @@
         "given:a",
         "given:b"
       ],
-      "produces": "6 ones + 9 ones = 15 ones = 1 ten 5 ones"
+      "produces": {
+        "10": 1,
+        "1": 5
+      }
     },
     {
       "id": "s2",
@@ -16,7 +19,9 @@
         "given:b",
         "s1"
       ],
-      "produces": "7 tens + 1 ten = 8 tens"
+      "produces": {
+        "10": 8
+      }
     },
     {
       "id": "s3",
@@ -24,7 +29,14 @@
         "given:a",
         "given:b"
       ],
-      "produces": "8 hundreds + 6 hundreds = 14 hundreds = 1 thousand 4 hundreds"
+      "produces": {
+        "1000": 1,
+        "100": 4
+      },
+      "inputs": {
+        "c": 14,
+        "u": "hundreds"
+      }
     },
     {
       "id": "s4",
@@ -33,7 +45,14 @@
         "given:b",
         "s3"
       ],
-      "produces": "2 thousands + 1 thousand + 1 thousand = 4 thousands"
+      "produces": 4000,
+      "inputs": {
+        "ns": [
+          2000,
+          1000,
+          1000
+        ]
+      }
     },
     {
       "id": "s5",
@@ -43,7 +62,15 @@
         "s3",
         "s4"
       ],
-      "produces": "4 thousands 4 hundreds 8 tens 5 ones = 4,485"
+      "produces": 4485,
+      "inputs": {
+        "counts": {
+          "1000": 4,
+          "100": 4,
+          "10": 8,
+          "1": 5
+        }
+      }
     }
   ],
   "answer": [

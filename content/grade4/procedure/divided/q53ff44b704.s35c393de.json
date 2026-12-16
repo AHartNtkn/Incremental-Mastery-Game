@@ -1,24 +1,40 @@
 {
-  "problem": "q53ff44b704",
-  "solution": "s35c393de",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "9 tens × 4 tens = 36 hundreds"
+ "problem": "q53ff44b704",
+ "solution": "s35c393de",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 36
+   },
+   "inputs": {
+    "a": {
+     "10": 9
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "36 hundreds = 3,600: 90 × 40 = 3,600"
+    "b": {
+     "10": 4
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "times"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 3600,
+   "inputs": {
+    "counts": {
+     "100": 36
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

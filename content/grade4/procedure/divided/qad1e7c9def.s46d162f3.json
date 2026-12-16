@@ -1,63 +1,121 @@
 {
-  "problem": "qad1e7c9def",
-  "solution": "s46d162f3",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:counts"
-      ],
-      "produces": "9 thousands 10 hundreds 16 tens = 9 thousands 11 hundreds 6 tens = 10 thousands 1 hundred 6 tens = 1 ten thousand 0 thousands 1 hundred 6 tens 0 ones = 10,160",
-      "answers": "q26f1c906ac"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10 × 1 ten thousand = 1 hundred thousand"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10 × 0 thousands = 0 ten thousands"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10 × 1 hundred = 1 thousand"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10 × 6 tens = 6 hundreds"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10 × 0 ones = 0 tens; 0 ones"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6"
-      ],
-      "produces": "1 hundred thousand 0 ten thousands 1 thousand 6 hundreds 0 tens 0 ones = 101,600"
+ "problem": "qad1e7c9def",
+ "solution": "s46d162f3",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:counts"
+   ],
+   "produces": 10160,
+   "inputs": {
+    "counts": {
+     "1000": 9,
+     "100": 10,
+     "10": 16
     }
-  ],
-  "answer": [
-    "s7"
-  ]
+   },
+   "answers": "q26f1c906ac"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "100000": 1
+   },
+   "inputs": {
+    "x": {
+     "10000": 1
+    }
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "10000": 0
+   },
+   "inputs": {
+    "x": {
+     "1000": 0
+    }
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "1000": 1
+   },
+   "inputs": {
+    "x": {
+     "100": 1
+    }
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "100": 6
+   },
+   "inputs": {
+    "x": {
+     "10": 6
+    }
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "10": 0,
+    "1": 0
+   },
+   "inputs": {
+    "x": {
+     "1": 0
+    }
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "produces": 101600,
+   "inputs": {
+    "counts": {
+     "100000": 1,
+     "10000": 0,
+     "1000": 1,
+     "100": 6,
+     "10": 0,
+     "1": 0
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

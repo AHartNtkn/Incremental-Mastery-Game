@@ -8,21 +8,47 @@
     "given:a",
     "given:b"
    ],
-   "produces": "22 × 42 = 2 ones × 2 ones + 2 ones × 4 tens + 2 tens × 2 ones + 2 tens × 4 tens"
+   "produces": [
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     40
+    ],
+    [
+     20,
+     2
+    ],
+    [
+     20,
+     40
+    ]
+   ],
+   "inputs": {
+    "a": 22,
+    "b": 42
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "2 ones × 2 ones = 4 ones"
+   "produces": 4
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "2 ones × 4 tens = 8 tens"
+   "produces": 80,
+   "inputs": {
+    "a": 2,
+    "b": 40
+   }
   },
   {
    "id": "s3",
@@ -30,21 +56,29 @@
     "s2",
     "s1"
    ],
-   "produces": "8 tens 4 ones = 84: 2 × 42 = 84"
+   "produces": 84
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 2 ones = 4 tens"
+   "produces": 40,
+   "inputs": {
+    "a": 20,
+    "b": 2
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 4 tens = 8 hundreds"
+   "produces": 800,
+   "inputs": {
+    "a": 20,
+    "b": 40
+   }
   },
   {
    "id": "s6",
@@ -52,7 +86,7 @@
     "s5",
     "s4"
    ],
-   "produces": "8 hundreds 4 tens = 840: 20 × 42 = 840"
+   "produces": 840
   },
   {
    "id": "s7",
@@ -60,8 +94,12 @@
     "s3",
     "s6"
    ],
-   "produces": "84 + 840 = 924: 22 × 42 = 924",
-   "answers": "q138dfb551a"
+   "produces": 924,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 84,
+    "b": 840
+   }
   }
  ],
  "answer": [

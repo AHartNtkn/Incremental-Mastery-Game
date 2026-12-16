@@ -7,7 +7,15 @@
       "works_on": [
         "given:shape"
       ],
-      "produces": "equilateral triangle: its three angles all have the same measure, and each is acute"
+      "produces": {
+        "acute_angles": 3,
+        "right_angles": 0,
+        "obtuse_angles": 0
+      },
+      "inputs": {
+        "shape": "equilateral triangle"
+      },
+      "rule": "kind_angles"
     },
     {
       "id": "s2",
@@ -15,7 +23,18 @@
         "s1",
         "given:condition"
       ],
-      "produces": "an acute angle is not a right angle, so none of the three is a right angle: no"
+      "produces": false,
+      "inputs": {
+        "kind_angles": {
+          "acute_angles": 3,
+          "right_angles": 0,
+          "obtuse_angles": 0
+        },
+        "condition": {
+          "right_angles": 1
+        }
+      },
+      "rule": "fits"
     }
   ],
   "answer": [

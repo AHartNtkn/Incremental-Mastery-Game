@@ -1,25 +1,37 @@
 {
-  "problem": "q6c355b6106",
-  "solution": "sdc8c3688",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "2 5/8 + 1 7/8 + 3 4/8 = 6 + 16/8 = 6 + 2 = 8",
-      "answers": "q0daeb10a99"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:limit"
-      ],
-      "produces": "8 = 8: the total is equal to the limit"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q6c355b6106",
+ "solution": "sdc8c3688",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 8,
+   "answers": "q0daeb10a99",
+   "inputs": {
+    "xs": [
+     "2 5/8",
+     "1 7/8",
+     "3 4/8"
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:limit"
+   ],
+   "produces": "=",
+   "inputs": {
+    "total": 8,
+    "limit": "8"
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

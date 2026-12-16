@@ -1,35 +1,48 @@
 {
-  "problem": "q076740f660",
-  "solution": "s79d61aa0",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:given"
-      ],
-      "produces": "A = 2 lb = 2 × 16 oz = 32 oz",
-      "answers": "q264991454b"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:relations"
-      ],
-      "produces": "B = 3 × 32 oz = 96 oz",
-      "answers": "qbb84c71324"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:relations"
-      ],
-      "produces": "C = 96 oz − 10 oz = 86 oz",
-      "answers": "qd78f219998"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q076740f660",
+ "solution": "s79d61aa0",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:given"
+   ],
+   "produces": 32,
+   "inputs": {
+    "q": 2,
+    "unit": "lb",
+    "to": "oz"
+   },
+   "answers": "q264991454b"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:relations"
+   ],
+   "produces": 96,
+   "inputs": {
+    "a": 3,
+    "b": 32
+   },
+   "answers": "qbb84c71324"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:relations"
+   ],
+   "produces": 86,
+   "inputs": {
+    "a": 96,
+    "b": 10
+   },
+   "answers": "qd78f219998"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

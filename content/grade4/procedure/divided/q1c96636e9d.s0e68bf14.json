@@ -1,40 +1,73 @@
 {
-  "problem": "q1c96636e9d",
-  "solution": "s0e68bf14",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "5 × 1,000 = 5 × 10 × 10 × 10"
+ "problem": "q1c96636e9d",
+ "solution": "s0e68bf14",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": [
+    10,
+    10,
+    10
+   ],
+   "inputs": {
+    "b": 1000
+   },
+   "rule": "split_power"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a",
+    "s1"
+   ],
+   "produces": {
+    "10": 5
+   },
+   "inputs": {
+    "x": {
+     "1": 5
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "5 ones × 10 = 5 tens"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": {
+    "100": 5
+   },
+   "inputs": {
+    "x": {
+     "10": 5
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "5 tens × 10 = 5 hundreds"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s1"
+   ],
+   "produces": 5000,
+   "inputs": {
+    "x": {
+     "100": 5
     },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s1"
-      ],
-      "produces": "5 hundreds × 10 = 5 thousands = 5,000: 5 × 1,000 = 5,000"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+    "b": 10
+   },
+   "rule": "shift"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

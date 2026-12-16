@@ -1,25 +1,38 @@
 {
-  "problem": "qa7cad2f0bd",
-  "solution": "s14c057d0",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:c",
-        "given:u"
-      ],
-      "produces": "10 × 2 hundreds = 20 hundreds"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "20 hundreds = 2 thousands"
-    }
-  ],
-  "answer": [
-    "s1",
-    "s2"
-  ]
+ "problem": "qa7cad2f0bd",
+ "solution": "s14c057d0",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:c",
+    "given:u"
+   ],
+   "produces": {
+    "100": 20
+   },
+   "inputs": {
+    "c": 2,
+    "u": "hundreds"
+   },
+   "rule": "count_times"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "1000": 2
+   },
+   "inputs": {
+    "c": 20,
+    "u": "hundreds"
+   }
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2"
+ ]
 }

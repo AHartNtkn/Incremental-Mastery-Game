@@ -8,7 +8,20 @@
         "given:end",
         "given:losses"
       ],
-      "produces": "the start was more than the end by what was lost: start = 61 kg 760 g + 2 kg 530 g + 1 kg 855 g + 1 kg 855 g"
+      "produces": [
+        "61 kg 760 g",
+        "2 kg 530 g",
+        "1 kg 855 g",
+        "1 kg 855 g"
+      ],
+      "inputs": {
+        "end": "61 kg 760 g",
+        "losses": [
+          "2 kg 530 g",
+          "1 kg 855 g",
+          "1 kg 855 g"
+        ]
+      }
     },
     {
       "id": "s2",
@@ -16,7 +29,11 @@
         "given:losses",
         "given:unit"
       ],
-      "produces": "2 kg 530 g = 2,530 g",
+      "produces": 2530,
+      "inputs": {
+        "q": "2 kg 530 g",
+        "to": "g"
+      },
       "answers": "qdbbbc19629"
     },
     {
@@ -25,7 +42,11 @@
         "given:losses",
         "given:unit"
       ],
-      "produces": "1 kg 855 g = 1,855 g",
+      "produces": 1855,
+      "inputs": {
+        "q": "1 kg 855 g",
+        "to": "g"
+      },
       "answers": "qdbbbc19629"
     },
     {
@@ -34,7 +55,11 @@
         "given:end",
         "given:unit"
       ],
-      "produces": "61 kg 760 g = 61,760 g",
+      "produces": 61760,
+      "inputs": {
+        "q": "61 kg 760 g",
+        "to": "g"
+      },
       "answers": "qdbbbc19629"
     },
     {
@@ -44,7 +69,14 @@
         "s2",
         "s3"
       ],
-      "produces": "2,530 g + 1,855 g + 1,855 g = 6,240 g",
+      "produces": 6240,
+      "inputs": {
+        "ns": [
+          2530,
+          1855,
+          1855
+        ]
+      },
       "answers": "q3ded58876c"
     },
     {
@@ -54,7 +86,11 @@
         "s4",
         "s5"
       ],
-      "produces": "61,760 g + 6,240 g = 68,000 g",
+      "produces": 68000,
+      "inputs": {
+        "a": 61760,
+        "b": 6240
+      },
       "answers": "q138dfb551a"
     }
   ],

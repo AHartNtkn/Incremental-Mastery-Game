@@ -8,28 +8,51 @@
     "given:a",
     "given:b"
    ],
-   "produces": "8 × 209 = 8 × 9 + 8 × 2 hundreds"
+   "produces": [
+    [
+     8,
+     9
+    ],
+    [
+     8,
+     200
+    ]
+   ],
+   "inputs": {
+    "a": 8,
+    "b": 209
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "8 × 9 = 72"
+   "produces": 72
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "8 × 2 hundreds = 16 hundreds"
+   "produces": 1600,
+   "inputs": {
+    "a": 8,
+    "b": 200
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "16 hundreds = 1,600"
+   "produces": 1600,
+   "inputs": {
+    "counts": {
+     "100": 16
+    }
+   }
   },
   {
    "id": "s4",
@@ -37,7 +60,11 @@
     "s1",
     "s3"
    ],
-   "produces": "1,600 + 72 = 1,672: 8 × 209 = 1,672"
+   "produces": 1672,
+   "inputs": {
+    "a": 1600,
+    "b": 72
+   }
   }
  ],
  "answer": [

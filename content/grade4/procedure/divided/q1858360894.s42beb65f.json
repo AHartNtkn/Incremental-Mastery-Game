@@ -8,42 +8,73 @@
     "given:a",
     "given:b"
    ],
-   "produces": "5 × 237 = 5 × 7 + 5 × 3 tens + 5 × 2 hundreds"
+   "produces": [
+    [
+     5,
+     7
+    ],
+    [
+     5,
+     30
+    ],
+    [
+     5,
+     200
+    ]
+   ],
+   "inputs": {
+    "a": 5,
+    "b": 237
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 7 = 35"
+   "produces": 35
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 3 tens = 15 tens"
+   "produces": 150,
+   "inputs": {
+    "a": 5,
+    "b": 30
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "15 tens = 150"
+   "produces": 150
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 2 hundreds = 10 hundreds"
+   "produces": 1000,
+   "inputs": {
+    "a": 5,
+    "b": 200
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "10 hundreds = 1,000"
+   "produces": 1000,
+   "inputs": {
+    "counts": {
+     "100": 10
+    }
+   }
   },
   {
    "id": "s6",
@@ -52,8 +83,15 @@
     "s3",
     "s5"
    ],
-   "produces": "35 + 150 + 1,000 = 1,185: 5 × 237 = 1,185",
-   "answers": "q3ded58876c"
+   "produces": 1185,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     35,
+     150,
+     1000
+    ]
+   }
   }
  ],
  "answer": [

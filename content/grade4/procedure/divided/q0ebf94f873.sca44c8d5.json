@@ -8,21 +8,43 @@
     "given:a",
     "given:b"
    ],
-   "produces": "33 × 12 = 2 × 3 ones + 2 × 3 tens + 33 × 10"
+   "produces": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     30
+    ],
+    [
+     33,
+     10
+    ]
+   ],
+   "inputs": {
+    "a": 33,
+    "b": 12
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 3 ones = 6 ones"
+   "produces": 6
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 3 tens = 6 tens"
+   "produces": 60,
+   "inputs": {
+    "a": 2,
+    "b": 30
+   }
   },
   {
    "id": "s3",
@@ -30,14 +52,18 @@
     "s1",
     "s2"
    ],
-   "produces": "6 tens 6 ones = 66: 33 × 2 = 66"
+   "produces": 66
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "33 × 10 = 33 tens = 330"
+   "produces": 330,
+   "inputs": {
+    "a": 33,
+    "b": 10
+   }
   },
   {
    "id": "s5",
@@ -45,8 +71,12 @@
     "s3",
     "s4"
    ],
-   "produces": "66 + 330 = 396: 33 × 12 = 396",
-   "answers": "q226afab773"
+   "produces": 396,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 66,
+    "b": 330
+   }
   }
  ],
  "answer": [

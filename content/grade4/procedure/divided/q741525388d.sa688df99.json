@@ -8,28 +8,54 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 224 = 3 × 4 + 3 × 2 tens + 3 × 2 hundreds"
+   "produces": [
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     20
+    ],
+    [
+     3,
+     200
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 224
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 4 = 12"
+   "produces": 12
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 tens = 6 tens = 60"
+   "produces": 60,
+   "inputs": {
+    "a": 3,
+    "b": 20
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 hundreds = 6 hundreds = 600"
+   "produces": 600,
+   "inputs": {
+    "a": 3,
+    "b": 200
+   }
   },
   {
    "id": "s4",
@@ -38,8 +64,15 @@
     "s2",
     "s3"
    ],
-   "produces": "12 + 60 + 600 = 672: 3 × 224 = 672",
-   "answers": "q3ded58876c"
+   "produces": 672,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     12,
+     60,
+     600
+    ]
+   }
   }
  ],
  "answer": [

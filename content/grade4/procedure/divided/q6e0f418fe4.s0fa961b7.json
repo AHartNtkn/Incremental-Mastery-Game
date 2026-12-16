@@ -7,14 +7,20 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "14 = 10 + 4"
+   "produces": [
+    10,
+    4
+   ]
   },
   {
    "id": "s2",
    "works_on": [
     "given:b"
    ],
-   "produces": "22 = 20 + 2"
+   "produces": [
+    20,
+    2
+   ]
   },
   {
    "id": "split",
@@ -22,35 +28,75 @@
     "s1",
     "s2"
    ],
-   "produces": "14 × 22 = 4 × 2 tens + 4 × 2 + 1 ten × 2 tens + 1 ten × 2"
+   "produces": [
+    [
+     4,
+     20
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     10,
+     2
+    ]
+   ],
+   "inputs": {
+    "a": [
+     10,
+     4
+    ],
+    "b": [
+     20,
+     2
+    ]
+   },
+   "rule": "split"
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 2 tens = 8 tens = 80"
+   "produces": 80,
+   "inputs": {
+    "a": 4,
+    "b": 20
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 2 = 8"
+   "produces": 8
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "1 ten × 2 tens = 2 hundreds = 200"
+   "produces": 200,
+   "inputs": {
+    "a": 10,
+    "b": 20
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "1 ten × 2 = 2 tens = 20"
+   "produces": 20,
+   "inputs": {
+    "a": 10,
+    "b": 2
+   }
   },
   {
    "id": "s7",
@@ -60,8 +106,16 @@
     "s6",
     "s5"
    ],
-   "produces": "8 + 80 + 20 + 200 = 308: 14 × 22 = 308",
-   "answers": "q3ded58876c"
+   "produces": 308,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     8,
+     80,
+     20,
+     200
+    ]
+   }
   }
  ],
  "answer": [

@@ -8,14 +8,31 @@
         "given:shape",
         "given:condition"
       ],
-      "produces": "sketch: one side with an obtuse angle at one end and a right angle at the other"
+      "produces": [
+        "obtuse",
+        "right"
+      ],
+      "inputs": {
+        "condition": {
+          "obtuse_angles": 1,
+          "right_angles": 1
+        }
+      },
+      "rule": "sketch"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "the other two sides lean away from each other and never meet, so the three segments can't be joined: no, a triangle can't have both"
+      "produces": false,
+      "inputs": {
+        "ends": [
+          "obtuse",
+          "right"
+        ]
+      },
+      "rule": "closes"
     }
   ],
   "answer": [

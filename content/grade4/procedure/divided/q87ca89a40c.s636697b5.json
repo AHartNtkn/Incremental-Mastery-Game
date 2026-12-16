@@ -8,42 +8,80 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 851 = 3 × 1 one + 3 × 5 tens + 3 × 8 hundreds"
+   "produces": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     50
+    ],
+    [
+     3,
+     800
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 851
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 one = 3 ones"
+   "produces": 3
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 5 tens = 15 tens"
+   "produces": 150,
+   "inputs": {
+    "a": 3,
+    "b": 50
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "15 tens = 1 hundred 5 tens = 150"
+   "produces": 150,
+   "inputs": {
+    "counts": {
+     "10": 15
+    }
+   },
+   "rule": "compose"
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 8 hundreds = 24 hundreds"
+   "produces": 2400,
+   "inputs": {
+    "a": 3,
+    "b": 800
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "24 hundreds = 2 thousands 4 hundreds = 2,400"
+   "produces": 2400,
+   "inputs": {
+    "counts": {
+     "100": 24
+    }
+   },
+   "rule": "compose"
   },
   {
    "id": "s6",
@@ -52,8 +90,15 @@
     "s3",
     "s5"
    ],
-   "produces": "3 + 150 + 2,400 = 2,553: 2 thousands 5 hundreds 5 tens 3 ones",
-   "answers": "q3ded58876c"
+   "produces": 2553,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     3,
+     150,
+     2400
+    ]
+   }
   }
  ],
  "answer": [

@@ -1,38 +1,62 @@
 {
-  "problem": "qe21b57fea6",
-  "solution": "sa19e1c6b",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "40 7/100 = 40 + 7/100"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "7/100 = 0 tenths 7 hundredths (7 < 10)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "0 tenths 7 hundredths = 0.07: 7/100 = 0.07"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "40 + 0.07 = 40.07: 40 7/100 = 40.07"
+ "problem": "qe21b57fea6",
+ "solution": "sa19e1c6b",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    40,
+    "7/100"
+   ],
+   "inputs": {
+    "xs": "40 7/100"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "0.1": 0,
+    "0.01": 7
+   },
+   "inputs": {
+    "x": "7/100"
+   },
+   "rule": "counts"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "0.07",
+   "inputs": {
+    "counts": {
+     "0.1": 0,
+     "0.01": 7
     }
-  ],
-  "answer": [
-    "s4"
-  ]
+   },
+   "rule": "write"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "40.07",
+   "inputs": {
+    "w": 40,
+    "x": "0.07"
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

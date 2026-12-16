@@ -1,24 +1,32 @@
 {
-  "problem": "q3498030836",
-  "solution": "sb353e951",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "A = 9 m × 6 m"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "9 × 6 = 54: A = 54 square m"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q3498030836",
+ "solution": "sb353e951",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    9,
+    6
+   ],
+   "inputs": {
+    "l": 9,
+    "w": 6
+   },
+   "rule": "factors"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 54
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

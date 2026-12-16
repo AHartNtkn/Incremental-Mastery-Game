@@ -1,45 +1,83 @@
 {
-  "problem": "q6839860e8f",
-  "solution": "sfe0c831d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "405/100 = 400/100 + 5/100"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "400/100 = 4"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "5/100 = 0 tenths 5 hundredths"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "405/100 = 4 ones 0 tenths 5 hundredths"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "405/100 = 4.05"
+ "problem": "q6839860e8f",
+ "solution": "sfe0c831d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    "400/100",
+    "5/100"
+   ],
+   "inputs": {
+    "x": "405/100"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 4,
+   "inputs": {
+    "w": "400/100"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "0.1": 0,
+    "0.01": 5
+   },
+   "inputs": {
+    "x": "5/100"
+   },
+   "rule": "counts"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": {
+    "1": 4,
+    "0.1": 0,
+    "0.01": 5
+   },
+   "inputs": {
+    "x": [
+     4,
+     {
+      "0.1": 0,
+      "0.01": 5
+     }
+    ]
+   },
+   "rule": "counts"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "4.05",
+   "inputs": {
+    "counts": {
+     "1": 4,
+     "0.1": 0,
+     "0.01": 5
     }
-  ],
-  "answer": [
-    "s5"
-  ]
+   },
+   "rule": "write"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

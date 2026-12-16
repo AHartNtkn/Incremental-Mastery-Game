@@ -1,24 +1,49 @@
 {
-  "problem": "q4812dfc0f9",
-  "solution": "saafd3543",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:expr"
-      ],
-      "produces": "5 × 2 sixths = (5 × 2) sixths = 10 sixths: a tape of 10 units of 1/6"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:expr"
-      ],
-      "produces": "the 10 units of 1/6 bracketed in 5 groups of 2 sixths, each labelled 2 sixths"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q4812dfc0f9",
+ "solution": "saafd3543",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:expr"
+   ],
+   "produces": [
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6",
+    "1/6"
+   ],
+   "inputs": {
+    "expr": "5 × 2/6"
+   },
+   "rule": "units"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:expr"
+   ],
+   "produces": [
+    "2/6",
+    "2/6",
+    "2/6",
+    "2/6",
+    "2/6"
+   ],
+   "inputs": {
+    "expr": "5 × 2/6"
+   },
+   "rule": "group"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

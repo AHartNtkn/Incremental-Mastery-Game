@@ -8,7 +8,10 @@
         "given:a",
         "given:b"
       ],
-      "produces": "6 ones + 4 ones = 10 ones = 1 ten"
+      "produces": {
+        "10": 1,
+        "1": 0
+      }
     },
     {
       "id": "s2",
@@ -17,7 +20,9 @@
         "given:b",
         "s1"
       ],
-      "produces": "2 tens + 4 tens + 1 ten = 7 tens"
+      "produces": {
+        "10": 7
+      }
     },
     {
       "id": "s3",
@@ -25,7 +30,14 @@
         "given:a",
         "given:b"
       ],
-      "produces": "4 hundreds + 7 hundreds = 11 hundreds = 1 thousand 1 hundred"
+      "produces": {
+        "1000": 1,
+        "100": 1
+      },
+      "inputs": {
+        "c": 11,
+        "u": "hundreds"
+      }
     },
     {
       "id": "s4",
@@ -34,7 +46,14 @@
         "given:b",
         "s3"
       ],
-      "produces": "7 thousands + 8 thousands + 1 thousand = 16 thousands = 1 ten thousand 6 thousands"
+      "produces": {
+        "10000": 1,
+        "1000": 6
+      },
+      "inputs": {
+        "c": 16,
+        "u": "thousands"
+      }
     },
     {
       "id": "s5",
@@ -42,7 +61,11 @@
         "given:b",
         "s4"
       ],
-      "produces": "2 ten thousands + 1 ten thousand = 3 ten thousands"
+      "produces": 30000,
+      "inputs": {
+        "a": 20000,
+        "b": 10000
+      }
     },
     {
       "id": "s6",
@@ -50,7 +73,11 @@
         "given:a",
         "given:b"
       ],
-      "produces": "2 hundred thousands + 1 hundred thousand = 3 hundred thousands"
+      "produces": 300000,
+      "inputs": {
+        "a": 200000,
+        "b": 100000
+      }
     },
     {
       "id": "s7",
@@ -62,7 +89,17 @@
         "s5",
         "s6"
       ],
-      "produces": "3 hundred thousands 3 ten thousands 6 thousands 1 hundred 7 tens = 336,170"
+      "produces": 336170,
+      "inputs": {
+        "counts": {
+          "100000": 3,
+          "10000": 3,
+          "1000": 6,
+          "100": 1,
+          "10": 7,
+          "1": 0
+        }
+      }
     }
   ],
   "answer": [

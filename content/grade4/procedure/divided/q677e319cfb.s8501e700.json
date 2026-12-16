@@ -8,35 +8,61 @@
     "given:a",
     "given:b"
    ],
-   "produces": "7 × 124 = 7 × 4 + 7 × 2 tens + 7 × 1 hundred"
+   "produces": [
+    [
+     7,
+     4
+    ],
+    [
+     7,
+     20
+    ],
+    [
+     7,
+     100
+    ]
+   ],
+   "inputs": {
+    "a": 7,
+    "b": 124
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 4 = 28"
+   "produces": 28
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 2 tens = 14 tens"
+   "produces": 140,
+   "inputs": {
+    "a": 7,
+    "b": 20
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "14 tens = 140"
+   "produces": 140
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "7 × 1 hundred = 7 hundreds = 700"
+   "produces": 700,
+   "inputs": {
+    "a": 7,
+    "b": 100
+   }
   },
   {
    "id": "s5",
@@ -45,8 +71,15 @@
     "s3",
     "s4"
    ],
-   "produces": "28 + 140 + 700 = 868: 7 × 124 = 868",
-   "answers": "q3ded58876c"
+   "produces": 868,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     28,
+     140,
+     700
+    ]
+   }
   }
  ],
  "answer": [

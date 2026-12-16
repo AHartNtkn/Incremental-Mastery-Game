@@ -7,7 +7,15 @@
       "works_on": [
         "given:shape"
       ],
-      "produces": "equilateral triangle: its three angles all have the same measure, and each is acute"
+      "produces": {
+        "acute_angles": 3,
+        "right_angles": 0,
+        "obtuse_angles": 0
+      },
+      "inputs": {
+        "shape": "equilateral triangle"
+      },
+      "rule": "kind_angles"
     },
     {
       "id": "s2",
@@ -15,7 +23,14 @@
         "given:shape",
         "given:condition"
       ],
-      "produces": "opening one angle wider than 90° makes the side across from it longer than the other two: the sides are no longer all equal"
+      "produces": false,
+      "inputs": {
+        "shape": "equilateral triangle",
+        "condition": {
+          "obtuse_angles": 1
+        }
+      },
+      "rule": "fits"
     },
     {
       "id": "s3",
@@ -23,7 +38,16 @@
         "s1",
         "s2"
       ],
-      "produces": "no: an equilateral triangle cannot have an obtuse angle"
+      "produces": false,
+      "inputs": {
+        "kind_angles": {
+          "acute_angles": 3,
+          "right_angles": 0,
+          "obtuse_angles": 0
+        },
+        "fits": false
+      },
+      "rule": "conclude"
     }
   ],
   "answer": [

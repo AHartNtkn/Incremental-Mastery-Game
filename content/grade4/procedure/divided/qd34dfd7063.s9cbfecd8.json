@@ -7,7 +7,10 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "512 = 500 + 12"
+   "produces": [
+    500,
+    12
+   ]
   },
   {
    "id": "split",
@@ -15,35 +18,69 @@
     "given:b",
     "s1"
    ],
-   "produces": "512 × 3 = 5 hundreds × 3 + 2 × 3 + 1 ten × 3"
+   "produces": [
+    [
+     500,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     10,
+     3
+    ]
+   ],
+   "inputs": {
+    "a": [
+     500,
+     12
+    ],
+    "b": 3
+   },
+   "rule": "split"
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "5 hundreds × 3 = 15 hundreds"
+   "produces": 1500,
+   "inputs": {
+    "a": 500,
+    "b": 3
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "15 hundreds = 1,500"
+   "produces": 1500,
+   "inputs": {
+    "counts": {
+     "100": 15
+    }
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 3 = 6"
+   "produces": 6
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "1 ten × 3 = 3 tens"
+   "produces": 30,
+   "inputs": {
+    "a": 10,
+    "b": 3
+   }
   },
   {
    "id": "s6",
@@ -51,7 +88,7 @@
     "s5",
     "s4"
    ],
-   "produces": "3 tens 6 ones = 36: 12 × 3 = 36"
+   "produces": 36
   },
   {
    "id": "s7",
@@ -59,7 +96,11 @@
     "s3",
     "s6"
    ],
-   "produces": "1,500 + 36 = 1,536: 512 × 3 = 1,536"
+   "produces": 1536,
+   "inputs": {
+    "a": 1500,
+    "b": 36
+   }
   }
  ],
  "answer": [

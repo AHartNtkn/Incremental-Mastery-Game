@@ -1,46 +1,72 @@
 {
-  "problem": "q471afb7704",
-  "solution": "sf8e4a2bc",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:expr"
-      ],
-      "produces": "5 × 20 8/10 = (5 × 20) + (5 × 8/10)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "5 × 20 = 100",
-      "answers": "q13e0e44287"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "5 × 8/10 = 5 × 8 tenths = 40 tenths = 40/10"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "40/10 = 40 ÷ 10 = 4"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s4"
-      ],
-      "produces": "100 + 4 = 104"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q471afb7704",
+ "solution": "sf8e4a2bc",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:expr"
+   ],
+   "produces": [
+    [
+     5,
+     20
+    ],
+    [
+     5,
+     "8/10"
+    ]
+   ],
+   "inputs": {
+    "expr": "5 × 20 8/10"
+   },
+   "rule": "distribute"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 100,
+   "inputs": {
+    "a": 5,
+    "b": 20
+   },
+   "answers": "q13e0e44287"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "40/10",
+   "inputs": {
+    "k": 5,
+    "x": "8/10"
+   },
+   "rule": "frac_times"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 4,
+   "inputs": {
+    "x": "40/10"
+   },
+   "rule": "to_whole"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s4"
+   ],
+   "produces": 104
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

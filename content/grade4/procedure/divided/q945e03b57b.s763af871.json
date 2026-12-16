@@ -1,24 +1,83 @@
 {
-  "problem": "q945e03b57b",
-  "solution": "s763af871",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
+ "problem": "q945e03b57b",
+ "solution": "s763af871",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    "BA",
+    "BC"
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       0.0
       ],
-      "produces": "folded on the line of symmetry through B, the two halves match: side BA lies on side BC"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:about"
+      [
+       73.4,
+       52.6
       ],
-      "produces": "∠A lies exactly on ∠C: ∠A and ∠C have the same measure"
+      [
+       146.8,
+       0.0
+      ]
+     ],
+     "lines": [
+      [
+       [
+        73.4,
+        52.6
+       ],
+       [
+        73.4,
+        0.0
+       ]
+      ]
+     ],
+     "points": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       73.4,
+       52.6
+      ],
+      "C": [
+       146.8,
+       0.0
+      ]
+     }
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "fold"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:about"
+   ],
+   "produces": "∠A = ∠C",
+   "inputs": {
+    "sides": [
+     "BA",
+     "BC"
+    ],
+    "about": [
+     "∠A",
+     "∠C"
+    ]
+   },
+   "rule": "angles"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

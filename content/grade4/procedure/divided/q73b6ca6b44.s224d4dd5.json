@@ -1,28 +1,38 @@
 {
-  "problem": "q73b6ca6b44",
-  "solution": "s224d4dd5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "ten thousands: 9 = 9: the thousands are compared",
-      "decides": [
-        "s2"
-      ]
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "thousands: 0 < 3: 90,000 < 93,000"
-    }
-  ],
-  "answer": [
+ "problem": "q73b6ca6b44",
+ "solution": "s224d4dd5",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": 1000,
+   "inputs": {
+    "a": 90000,
+    "b": 93000
+   },
+   "rule": "place",
+   "decides": [
     "s2"
-  ]
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "<",
+   "inputs": {
+    "a": 90000,
+    "b": 93000
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

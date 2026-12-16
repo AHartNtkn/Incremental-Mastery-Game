@@ -1,39 +1,64 @@
 {
-  "problem": "qa0fac7d66e",
-  "solution": "s05412526",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "100 = 10 × 10: 5 × 100 = 5 × 10 × 10"
+ "problem": "qa0fac7d66e",
+ "solution": "s05412526",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    10,
+    10
+   ],
+   "inputs": {
+    "b": 100
+   },
+   "rule": "split_power"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "10": 5
+   },
+   "inputs": {
+    "x": {
+     "1": 5
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "5 ones × 10 = 5 tens"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": {
+    "100": 5
+   },
+   "inputs": {
+    "x": {
+     "10": 5
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "5 tens × 10 = 5 hundreds"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "5 hundreds = 500"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 500
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

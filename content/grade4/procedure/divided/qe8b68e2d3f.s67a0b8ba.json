@@ -1,64 +1,116 @@
 {
-  "problem": "qe8b68e2d3f",
-  "solution": "s67a0b8ba",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "100 = 10 × 10: 18 × 100 = 18 × 10 × 10"
+ "problem": "qe8b68e2d3f",
+ "solution": "s67a0b8ba",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    10,
+    10
+   ],
+   "inputs": {
+    "b": 100
+   },
+   "rule": "split_power"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": {
+    "10": 1,
+    "1": 8
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": {
+    "100": 1
+   },
+   "inputs": {
+    "x": {
+     "10": 1
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "18 = 1 ten 8 ones"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": {
+    "10": 8
+   },
+   "inputs": {
+    "x": {
+     "1": 8
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "1 ten × 10 = 1 hundred"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3",
+    "s1"
+   ],
+   "produces": {
+    "1000": 1
+   },
+   "inputs": {
+    "x": {
+     "100": 1
     },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "8 ones × 10 = 8 tens"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s4",
+    "s1"
+   ],
+   "produces": {
+    "100": 8
+   },
+   "inputs": {
+    "x": {
+     "10": 8
     },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3",
-        "s1"
-      ],
-      "produces": "1 hundred × 10 = 1 thousand"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s4",
-        "s1"
-      ],
-      "produces": "8 tens × 10 = 8 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s5",
-        "s6"
-      ],
-      "produces": "1 thousand 8 hundreds = 1,800"
+    "b": 10
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s5",
+    "s6"
+   ],
+   "produces": 1800,
+   "inputs": {
+    "counts": {
+     "1000": 1,
+     "100": 8
     }
-  ],
-  "answer": [
-    "s7"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

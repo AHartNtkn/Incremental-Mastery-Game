@@ -1,25 +1,37 @@
 {
-  "problem": "q18dd614a87",
-  "solution": "s19c4aedc",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "A = l × w = 87 × 46"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "87 × 46 = (6 × 87) + (40 × 87) = 522 + 3,480 = 4,002: A = 4,002 square units",
-      "answers": "q0e4753b388"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q18dd614a87",
+ "solution": "s19c4aedc",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    87,
+    46
+   ],
+   "inputs": {
+    "l": 87,
+    "w": 46
+   },
+   "rule": "factors"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 4002,
+   "inputs": {
+    "a": 87,
+    "b": 46
+   },
+   "answers": "q0e4753b388"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

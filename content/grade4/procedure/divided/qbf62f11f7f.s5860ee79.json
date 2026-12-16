@@ -1,24 +1,39 @@
 {
-  "problem": "qbf62f11f7f",
-  "solution": "s5860ee79",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n",
-        "given:u"
-      ],
-      "produces": "801,504: the thousands digit is 1 (801 thousands); the digit to its right, the hundreds, is 5"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "5 hundreds ≥ 5 hundreds: the thousands round up, 801 thousands + 1 thousand = 802 thousands; 801,504 rounded to the nearest thousand is 802,000"
+ "problem": "qbf62f11f7f",
+ "solution": "s5860ee79",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n",
+    "given:u"
+   ],
+   "produces": {
+    "1000": 801,
+    "100": 5
+   },
+   "inputs": {
+    "n": 801504,
+    "u": 1000
+   },
+   "rule": "split"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 802000,
+   "inputs": {
+    "counts": {
+     "1000": 801,
+     "100": 5
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "digit_round"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

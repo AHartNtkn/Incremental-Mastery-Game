@@ -1,88 +1,132 @@
 {
-  "problem": "q8242c77dcf",
-  "solution": "sedc48106",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:u"
-      ],
-      "produces": "29,508: hundreds digit 5 ≥ 5: 29,508 rounds up to 29 thousands + 1 thousand"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "29 thousands + 1 thousand = 30 thousands: 29,508 ≈ 30,000",
-      "answers": "qeebd137ecc"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:ds",
-        "given:u"
-      ],
-      "produces": "4,500: hundreds digit 5 ≥ 5: 4,500 ≈ 5,000",
-      "answers": "qbf62f11f7f"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:ds",
-        "given:u"
-      ],
-      "produces": "12,381: hundreds digit 3 < 5: 12,381 ≈ 12,000",
-      "answers": "qbf62f11f7f"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:ds",
-        "given:u"
-      ],
-      "produces": "8,049: hundreds digit 0 < 5: 8,049 ≈ 8,000",
-      "answers": "qbf62f11f7f"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "30,000 + 5,000 = 35,000"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s2",
-        "s4"
-      ],
-      "produces": "30,000 + 12,000 = 42,000",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s2",
-        "s5"
-      ],
-      "produces": "30,000 + 8,000 = 38,000"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s2",
-        "s6",
-        "s7",
-        "s8"
-      ],
-      "produces": "30,000 + 35,000 + 42,000 + 38,000 = 145,000",
-      "answers": "qa22fd14e48"
-    }
-  ],
-  "answer": [
-    "s9"
-  ]
+ "problem": "q8242c77dcf",
+ "solution": "sedc48106",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:u"
+   ],
+   "produces": [
+    29000,
+    1000
+   ],
+   "inputs": {
+    "n": 29508,
+    "u": 1000
+   },
+   "rule": "round_parts"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 30000,
+   "inputs": {
+    "a": 29000,
+    "b": 1000
+   },
+   "answers": "qeebd137ecc"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:ds",
+    "given:u"
+   ],
+   "produces": 5000,
+   "inputs": {
+    "n": 4500,
+    "u": 1000
+   },
+   "answers": "qbf62f11f7f"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:ds",
+    "given:u"
+   ],
+   "produces": 12000,
+   "inputs": {
+    "n": 12381,
+    "u": 1000
+   },
+   "answers": "qbf62f11f7f"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:ds",
+    "given:u"
+   ],
+   "produces": 8000,
+   "inputs": {
+    "n": 8049,
+    "u": 1000
+   },
+   "answers": "qbf62f11f7f"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 35000,
+   "inputs": {
+    "a": 30000,
+    "b": 5000
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s2",
+    "s4"
+   ],
+   "produces": 42000,
+   "inputs": {
+    "a": 30000,
+    "b": 12000
+   },
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s2",
+    "s5"
+   ],
+   "produces": 38000,
+   "inputs": {
+    "a": 30000,
+    "b": 8000
+   }
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s2",
+    "s6",
+    "s7",
+    "s8"
+   ],
+   "produces": 145000,
+   "inputs": {
+    "ns": [
+     30000,
+     35000,
+     42000,
+     38000
+    ]
+   },
+   "answers": "qa22fd14e48"
+  }
+ ],
+ "answer": [
+  "s9"
+ ]
 }

@@ -1,24 +1,40 @@
 {
-  "problem": "q9987665117",
-  "solution": "sbda5a525",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 tens × 3 tens = 21 hundreds"
+ "problem": "q9987665117",
+ "solution": "sbda5a525",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 21
+   },
+   "inputs": {
+    "a": {
+     "10": 7
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "21 hundreds = 2,100"
+    "b": {
+     "10": 3
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "times"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 2100,
+   "inputs": {
+    "counts": {
+     "100": 21
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

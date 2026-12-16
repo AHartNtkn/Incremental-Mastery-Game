@@ -1,26 +1,59 @@
 {
-  "problem": "qba401e5ce6",
-  "solution": "s52b4d8e2",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:angle",
-        "given:placement"
+ "problem": "qba401e5ce6",
+ "solution": "s52b4d8e2",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:angle",
+    "given:placement"
+   ],
+   "produces": false,
+   "inputs": {
+    "angle": {
+     "rays": [
+      [
+       [
+        94.9,
+        0.0
+       ],
+       [
+        255.3,
+        0.0
+       ]
       ],
-      "produces": "the protractor's 0° line does not lie along a ray of the angle (its bottom edge lies along BA)"
+      [
+       [
+        94.9,
+        0.0
+       ],
+       [
+        0.0,
+        113.9
+       ]
+      ]
+     ]
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:reading"
-      ],
-      "produces": "130° is not the angle's measure: the claim is wrong"
-    }
-  ],
-  "answer": [
+    "placement": "center on B; the protractor's bottom edge, not its 0\u00b0 line, along BA"
+   },
+   "rule": "placed"
+  },
+  {
+   "id": "s2",
+   "works_on": [
     "s1",
-    "s2"
-  ]
+    "given:reading"
+   ],
+   "produces": false,
+   "inputs": {
+    "placed": false,
+    "reading": 130
+   },
+   "rule": "claim"
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2"
+ ]
 }

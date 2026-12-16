@@ -1,24 +1,32 @@
 {
-  "problem": "qbb7e57a747",
-  "solution": "sb6e5d83e",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 × 6 tens = 18 tens"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "18 tens = 180"
+ "problem": "qbb7e57a747",
+ "solution": "sb6e5d83e",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "10": 18
+   },
+   "inputs": {
+    "k": 3,
+    "units": {
+     "10": 6
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 180
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

@@ -1,36 +1,51 @@
 {
-  "problem": "q887aaa1d16",
-  "solution": "sce9a575a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:u"
-      ],
-      "produces": "144 ≈ 140",
-      "answers": "qe948c81954"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:ds",
-        "given:u"
-      ],
-      "produces": "49 ≈ 50",
-      "answers": "qe948c81954"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "c ≈ 140 + (140 + 50) = 140 + 140 + 50 = 330",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q887aaa1d16",
+ "solution": "sce9a575a",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:u"
+   ],
+   "produces": 140,
+   "inputs": {
+    "n": 144,
+    "u": 10
+   },
+   "answers": "qe948c81954"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:ds",
+    "given:u"
+   ],
+   "produces": 50,
+   "inputs": {
+    "n": 49,
+    "u": 10
+   },
+   "answers": "qe948c81954"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 330,
+   "inputs": {
+    "ns": [
+     140,
+     140,
+     50
+    ]
+   },
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

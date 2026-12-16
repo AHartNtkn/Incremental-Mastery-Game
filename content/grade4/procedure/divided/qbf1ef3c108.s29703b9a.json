@@ -1,40 +1,56 @@
 {
-  "problem": "qbf1ef3c108",
-  "solution": "s29703b9a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "3/3 = 1; counting by 3 thirds: 3/3, 6/3, 9/3; 9/3 > 7/3, so 6/3 is the most whole ones in 7/3"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": "7/3 = 6/3 + 1/3"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "6/3 = 2"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "2 + 1/3 = 2 1/3"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "qbf1ef3c108",
+ "solution": "s29703b9a",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "6/3",
+   "inputs": {
+    "x": "7/3"
+   },
+   "rule": "most_wholes"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": [
+    "6/3",
+    "1/3"
+   ],
+   "inputs": {
+    "x": "7/3"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 2
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": "2 1/3",
+   "inputs": {
+    "xs": [
+     2,
+     "1/3"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

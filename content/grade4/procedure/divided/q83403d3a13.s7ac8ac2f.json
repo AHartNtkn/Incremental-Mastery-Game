@@ -1,34 +1,53 @@
 {
-  "problem": "q83403d3a13",
-  "solution": "s7ac8ac2f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "P = 2 × (587 + 368)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "587 + 368 = 955",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "P = 2 × 955 = 1,910",
-      "answers": "q1858360894"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q83403d3a13",
+ "solution": "s7ac8ac2f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    2,
+    [
+     587,
+     368
+    ]
+   ],
+   "inputs": {
+    "l": 587,
+    "w": 368
+   },
+   "rule": "formula"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 955,
+   "inputs": {
+    "a": 587,
+    "b": 368
+   },
+   "answers": "q138dfb551a"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 1910,
+   "inputs": {
+    "a": 2,
+    "b": 955
+   },
+   "answers": "q1858360894"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

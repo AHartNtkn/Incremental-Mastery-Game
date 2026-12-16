@@ -1,23 +1,37 @@
 {
-  "problem": "q54f8707f7d",
-  "solution": "se0621183",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "1 22/100 = 1 one 22 hundredths"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "1 one 22 hundredths = 1.22"
+ "problem": "q54f8707f7d",
+ "solution": "se0621183",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": {
+    "1": 1,
+    "0.01": 22
+   },
+   "inputs": {
+    "x": "1 22/100"
+   },
+   "rule": "counts"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "1.22",
+   "inputs": {
+    "counts": {
+     "1": 1,
+     "0.01": 22
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "write"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

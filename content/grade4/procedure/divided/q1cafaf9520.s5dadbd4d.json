@@ -1,25 +1,37 @@
 {
-  "problem": "q1cafaf9520",
-  "solution": "s5dadbd4d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:area",
-        "given:side"
-      ],
-      "produces": "other side = 4,872 ÷ 8"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4,872 ÷ 8 = 609 R 0",
-      "answers": "q836981c244"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q1cafaf9520",
+ "solution": "s5dadbd4d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:area",
+    "given:side"
+   ],
+   "produces": [
+    4872,
+    8
+   ],
+   "inputs": {
+    "area": 4872,
+    "side": 8
+   },
+   "rule": "setup"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 609,
+   "inputs": {
+    "a": 4872,
+    "b": 8
+   },
+   "answers": "q836981c244"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

@@ -7,7 +7,10 @@
       "works_on": [
         "given:ns"
       ],
-      "produces": "7 ones + 5 ones + 2 ones = 14 ones = 1 ten 4 ones"
+      "produces": {
+        "10": 1,
+        "1": 4
+      }
     },
     {
       "id": "s2",
@@ -15,7 +18,10 @@
         "given:ns",
         "s1"
       ],
-      "produces": "2 tens + 7 tens + 5 tens + 1 ten = 15 tens = 1 hundred 5 tens"
+      "produces": {
+        "100": 1,
+        "10": 5
+      }
     },
     {
       "id": "s3",
@@ -23,7 +29,14 @@
         "given:ns",
         "s2"
       ],
-      "produces": "5 hundreds + 2 hundreds + 7 hundreds + 1 hundred = 15 hundreds = 1 thousand 5 hundreds"
+      "produces": {
+        "1000": 1,
+        "100": 5
+      },
+      "inputs": {
+        "c": 15,
+        "u": "hundreds"
+      }
     },
     {
       "id": "s4",
@@ -32,7 +45,15 @@
         "s2",
         "s3"
       ],
-      "produces": "1 thousand 5 hundreds 5 tens 4 ones = 1,554"
+      "produces": 1554,
+      "inputs": {
+        "counts": {
+          "1000": 1,
+          "100": 5,
+          "10": 5,
+          "1": 4
+        }
+      }
     }
   ],
   "answer": [

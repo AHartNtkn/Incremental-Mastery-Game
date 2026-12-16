@@ -8,7 +8,14 @@
         "given:t",
         "given:k"
       ],
-      "produces": "1 thousand < 4: 1 thousand 6 hundreds = 16 hundreds"
+      "produces": 16,
+      "inputs": {
+        "counts": {
+          "1000": 1,
+          "100": 6
+        },
+        "u": "hundreds"
+      }
     },
     {
       "id": "s2",
@@ -16,7 +23,15 @@
         "s1",
         "given:k"
       ],
-      "produces": "16 hundreds ÷ 4: 4 hundreds in the quotient"
+      "produces": {
+        "100": 4
+      },
+      "inputs": {
+        "a": {
+          "100": 16
+        },
+        "b": 4
+      }
     },
     {
       "id": "s3",
@@ -24,7 +39,11 @@
         "s2",
         "given:k"
       ],
-      "produces": "4 hundreds × 4 = 16 hundreds"
+      "produces": 1600,
+      "inputs": {
+        "a": 400,
+        "b": 4
+      }
     },
     {
       "id": "s4",
@@ -32,7 +51,9 @@
         "s1",
         "s3"
       ],
-      "produces": "16 hundreds − 16 hundreds = 0 hundreds left"
+      "produces": {
+        "100": 0
+      }
     },
     {
       "id": "s5",
@@ -40,7 +61,9 @@
         "s4",
         "given:t"
       ],
-      "produces": "0 hundreds and 2 tens = 2 tens"
+      "produces": {
+        "10": 2
+      }
     },
     {
       "id": "s6",
@@ -48,7 +71,15 @@
         "s5",
         "given:k"
       ],
-      "produces": "2 tens ÷ 4: 0 tens in the quotient"
+      "produces": {
+        "10": 0
+      },
+      "inputs": {
+        "a": {
+          "10": 2
+        },
+        "b": 4
+      }
     },
     {
       "id": "s7",
@@ -56,7 +87,9 @@
         "s6",
         "given:k"
       ],
-      "produces": "0 tens × 4 = 0 tens"
+      "produces": {
+        "10": 0
+      }
     },
     {
       "id": "s8",
@@ -64,7 +97,9 @@
         "s5",
         "s7"
       ],
-      "produces": "2 tens − 0 tens = 2 tens left"
+      "produces": {
+        "10": 2
+      }
     },
     {
       "id": "s9",
@@ -72,7 +107,9 @@
         "s8",
         "given:t"
       ],
-      "produces": "2 tens and 4 ones = 24 ones"
+      "produces": {
+        "1": 24
+      }
     },
     {
       "id": "s10",
@@ -80,7 +117,9 @@
         "s9",
         "given:k"
       ],
-      "produces": "24 ones ÷ 4: 6 ones in the quotient"
+      "produces": {
+        "1": 6
+      }
     },
     {
       "id": "s11",
@@ -88,7 +127,9 @@
         "s10",
         "given:k"
       ],
-      "produces": "6 ones × 4 = 24 ones"
+      "produces": {
+        "1": 24
+      }
     },
     {
       "id": "s12",
@@ -96,7 +137,9 @@
         "s9",
         "s11"
       ],
-      "produces": "24 ones − 24 ones = 0 ones left: remainder 0"
+      "produces": {
+        "1": 0
+      }
     },
     {
       "id": "s13",
@@ -106,7 +149,10 @@
         "s10",
         "s12"
       ],
-      "produces": "quotient 4 hundreds 0 tens 6 ones = 406, remainder 0: 406 in each group, none left over"
+      "produces": [
+        406,
+        0
+      ]
     }
   ],
   "answer": [

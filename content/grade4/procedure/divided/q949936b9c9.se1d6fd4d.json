@@ -1,35 +1,47 @@
 {
-  "problem": "q949936b9c9",
-  "solution": "se1d6fd4d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:u"
-      ],
-      "produces": "712,350 ≈ 700,000 (nearest hundred thousand)",
-      "answers": "q181ba4f6e2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:b",
-        "given:u"
-      ],
-      "produces": "342,802 ≈ 300,000 (nearest hundred thousand)",
-      "answers": "q181ba4f6e2"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "7 hundred thousands − 3 hundred thousands = 4 hundred thousands = 400,000"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q949936b9c9",
+ "solution": "se1d6fd4d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:u"
+   ],
+   "produces": 700000,
+   "answers": "q181ba4f6e2",
+   "inputs": {
+    "n": 712350,
+    "u": 100000
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:b",
+    "given:u"
+   ],
+   "produces": 300000,
+   "answers": "q181ba4f6e2",
+   "inputs": {
+    "n": 342802,
+    "u": 100000
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 400000,
+   "inputs": {
+    "a": 700000,
+    "b": 300000
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

@@ -8,28 +8,46 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 34 = 4 × 4 + 4 × 3 tens"
+   "produces": [
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     30
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 34
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 4 = 16"
+   "produces": 16
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 3 tens = 12 tens"
+   "produces": 120,
+   "inputs": {
+    "a": 4,
+    "b": 30
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "12 tens = 120"
+   "produces": 120
   },
   {
    "id": "s4",
@@ -37,8 +55,12 @@
     "s1",
     "s3"
    ],
-   "produces": "16 + 120 = 136: 4 × 34 = 136",
-   "answers": "q226afab773"
+   "produces": 136,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 16,
+    "b": 120
+   }
   }
  ],
  "answer": [

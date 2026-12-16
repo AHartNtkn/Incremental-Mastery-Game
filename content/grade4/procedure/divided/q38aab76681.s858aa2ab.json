@@ -1,25 +1,47 @@
 {
-  "problem": "q38aab76681",
-  "solution": "s858aa2ab",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:k",
-        "given:x",
-        "given:order"
-      ],
-      "produces": "1/2 × 5 = 1/2 + 1/2 + 1/2 + 1/2 + 1/2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "1/2 + 1/2 + 1/2 + 1/2 + 1/2 = 5 halves = 5/2"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q38aab76681",
+ "solution": "s858aa2ab",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:k",
+    "given:x",
+    "given:order"
+   ],
+   "produces": [
+    "1/2",
+    "1/2",
+    "1/2",
+    "1/2",
+    "1/2"
+   ],
+   "inputs": {
+    "k": 5,
+    "x": "1/2",
+    "order": "x × k"
+   },
+   "rule": "repeat"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "5/2",
+   "inputs": {
+    "xs": [
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2",
+     "1/2"
+    ]
+   },
+   "rule": "add_copies"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

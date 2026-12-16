@@ -1,38 +1,56 @@
 {
-  "problem": "q074bd971af",
-  "solution": "s8ec981e8",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "1204/100 = 1200/100 + 4/100"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "1200/100 = 1200 hundredths = 12 ones (1 ten 2 ones)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4/100 = 0 tenths 4 hundredths = 0.04 (4 < 10)"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "12 + 0.04 = 12.04 (tens 1, ones 2, tenths 0, hundredths 4)"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q074bd971af",
+ "solution": "s8ec981e8",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    "1200/100",
+    "4/100"
+   ],
+   "inputs": {
+    "x": "1204/100"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 12,
+   "inputs": {
+    "x": "1200/100"
+   },
+   "rule": "decimal"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "0.04",
+   "inputs": {
+    "x": "4/100"
+   },
+   "rule": "decimal"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": "12.04",
+   "inputs": {
+    "w": 12,
+    "x": "0.04"
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

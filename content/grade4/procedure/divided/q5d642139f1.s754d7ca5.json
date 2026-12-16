@@ -1,24 +1,40 @@
 {
-  "problem": "q5d642139f1",
-  "solution": "s754d7ca5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 tens × 4 tens = 12 hundreds"
+ "problem": "q5d642139f1",
+ "solution": "s754d7ca5",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 12
+   },
+   "inputs": {
+    "a": {
+     "10": 3
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "12 hundreds = 1,200: 30 × 40 = 1,200"
+    "b": {
+     "10": 4
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "times"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 1200,
+   "inputs": {
+    "counts": {
+     "100": 12
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

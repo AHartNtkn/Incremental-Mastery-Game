@@ -8,7 +8,9 @@
         "given:a",
         "given:b"
       ],
-      "produces": "7 ones + 2 ones = 9 ones"
+      "produces": {
+        "1": 9
+      }
     },
     {
       "id": "s2",
@@ -16,7 +18,10 @@
         "given:a",
         "given:b"
       ],
-      "produces": "3 tens + 9 tens = 12 tens = 1 hundred 2 tens"
+      "produces": {
+        "100": 1,
+        "10": 2
+      }
     },
     {
       "id": "s3",
@@ -25,7 +30,10 @@
         "given:b",
         "s2"
       ],
-      "produces": "5 hundreds + 4 hundreds + 1 hundred = 10 hundreds = 1 thousand"
+      "produces": {
+        "1000": 1,
+        "100": 0
+      }
     },
     {
       "id": "s4",
@@ -34,7 +42,14 @@
         "given:b",
         "s3"
       ],
-      "produces": "2 thousands + 7 thousands + 1 thousand = 10 thousands = 1 ten thousand"
+      "produces": {
+        "10000": 1,
+        "1000": 0
+      },
+      "inputs": {
+        "c": 10,
+        "u": "thousands"
+      }
     },
     {
       "id": "s5",
@@ -42,7 +57,11 @@
         "given:a",
         "s4"
       ],
-      "produces": "3 ten thousands + 1 ten thousand = 4 ten thousands"
+      "produces": 40000,
+      "inputs": {
+        "a": 30000,
+        "b": 10000
+      }
     },
     {
       "id": "s6",
@@ -54,7 +73,17 @@
         "s5",
         "given:b"
       ],
-      "produces": "2 hundred thousands 4 ten thousands 2 tens 9 ones = 240,029"
+      "produces": 240029,
+      "inputs": {
+        "counts": {
+          "100000": 2,
+          "10000": 4,
+          "1000": 0,
+          "100": 0,
+          "10": 2,
+          "1": 9
+        }
+      }
     }
   ],
   "answer": [

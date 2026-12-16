@@ -1,24 +1,32 @@
 {
-  "problem": "qfc3d63ab0b",
-  "solution": "sc9556bce",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:A",
-        "given:side"
-      ],
-      "produces": "A = l × w: 20 = l × 5"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4 × 5 = 20: l = 4 m"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qfc3d63ab0b",
+ "solution": "sc9556bce",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:A",
+    "given:side"
+   ],
+   "produces": [
+    20,
+    5
+   ],
+   "inputs": {
+    "area": 20,
+    "side": 5
+   },
+   "rule": "setup"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 4
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

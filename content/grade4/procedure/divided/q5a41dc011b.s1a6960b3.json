@@ -1,33 +1,48 @@
 {
-  "problem": "q5a41dc011b",
-  "solution": "s1a6960b3",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "P = 2 × (8 + 3)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "8 + 3 = 11"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 × 11 = 22: P = 22 cm",
-      "answers": "qbb84c71324"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q5a41dc011b",
+ "solution": "s1a6960b3",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    2,
+    [
+     8,
+     3
+    ]
+   ],
+   "inputs": {
+    "l": 8,
+    "w": 3
+   },
+   "rule": "formula"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 11
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 22,
+   "inputs": {
+    "a": 2,
+    "b": 11
+   },
+   "answers": "qbb84c71324"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

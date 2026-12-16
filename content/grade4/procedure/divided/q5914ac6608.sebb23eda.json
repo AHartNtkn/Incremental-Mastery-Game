@@ -1,72 +1,105 @@
 {
-  "problem": "q5914ac6608",
-  "solution": "sebb23eda",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:k"
-      ],
-      "produces": "9 units − 1 unit = 8 units: difference = 8 × 14 7/12"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "8 × 14 7/12 = 8 × (14 + 7/12) = (8 × 14) + (8 × 7/12)",
-      "answers": "qd95128e5aa"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "8 × 14 = (8 × 10) + (8 × 4) = 80 + 32 = 112",
-      "answers": "q2130dd6c2a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "8 × 7/12 = 8 × 7 twelfths = 56 twelfths = 56/12"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "56/12 = (4 × 12/12) + 8/12 = 4 8/12",
-      "answers": "q1f626bf2bb"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "8/12 = (8 ÷ 4)/(12 ÷ 4) = 2/3: 4 8/12 = 4 2/3",
-      "answers": "q9838e43aa6"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s3",
-        "s6"
-      ],
-      "produces": "112 + 4 = 116"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "s6"
-      ],
-      "produces": "116 + 2/3 = 116 2/3"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "q5914ac6608",
+ "solution": "sebb23eda",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:k"
+   ],
+   "produces": [
+    8,
+    "14 7/12"
+   ],
+   "inputs": {
+    "k": 9,
+    "a": "14 7/12"
+   },
+   "rule": "units_more"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "(8 × 14) + (8 × 7/12)",
+   "inputs": {
+    "expr": "8 × 14 7/12"
+   },
+   "answers": "qd95128e5aa"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 112,
+   "inputs": {
+    "a": 8,
+    "b": 14
+   },
+   "answers": "q2130dd6c2a"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "56/12",
+   "inputs": {
+    "k": 8,
+    "x": "7/12"
+   },
+   "rule": "times_fraction"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": "4 8/12",
+   "inputs": {
+    "x": "56/12"
+   },
+   "answers": "q1f626bf2bb"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5"
+   ],
+   "produces": "4 2/3",
+   "inputs": {
+    "x": "4 8/12",
+    "k": 4
+   },
+   "answers": "q9838e43aa6"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s3",
+    "s6"
+   ],
+   "produces": 116
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7",
+    "s6"
+   ],
+   "produces": "116 2/3",
+   "inputs": {
+    "xs": [
+     116,
+     "2/3"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

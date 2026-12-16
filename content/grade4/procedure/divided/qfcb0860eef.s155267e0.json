@@ -1,25 +1,43 @@
 {
-  "problem": "qfcb0860eef",
-  "solution": "s155267e0",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "P = 3 + 9 + 3 + 9"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 + 9 + 3 + 9 = 24: P = 24 units",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qfcb0860eef",
+ "solution": "s155267e0",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    3,
+    9,
+    3,
+    9
+   ],
+   "inputs": {
+    "l": 9,
+    "w": 3
+   },
+   "rule": "sides"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 24,
+   "inputs": {
+    "ns": [
+     3,
+     9,
+     3,
+     9
+    ]
+   },
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

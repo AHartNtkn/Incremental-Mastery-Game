@@ -1,45 +1,65 @@
 {
-  "problem": "q88f673ead4",
-  "solution": "s894d468a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:given"
-      ],
-      "produces": "A = 6 gal = 6 × 4 qt = 24 qt",
-      "answers": "q0072591da2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:relations"
-      ],
-      "produces": "B = 3 × 24 qt = 72 qt",
-      "answers": "q0be491d1aa"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "given:relations"
-      ],
-      "produces": "C = 24 qt + 2 qt = 26 qt",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "produces": "A + B + C = 24 qt + 72 qt + 26 qt = 122 qt",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q88f673ead4",
+ "solution": "s894d468a",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:given"
+   ],
+   "produces": 24,
+   "inputs": {
+    "q": 6,
+    "unit": "gal",
+    "to": "qt"
+   },
+   "answers": "q0072591da2"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:relations"
+   ],
+   "produces": 72,
+   "inputs": {
+    "a": 3,
+    "b": 24
+   },
+   "answers": "q0be491d1aa"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "given:relations"
+   ],
+   "produces": 26,
+   "inputs": {
+    "a": 24,
+    "b": 2
+   },
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "produces": 122,
+   "inputs": {
+    "ns": [
+     24,
+     72,
+     26
+    ]
+   },
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

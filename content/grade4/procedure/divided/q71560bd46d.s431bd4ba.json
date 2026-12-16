@@ -1,34 +1,53 @@
 {
-  "problem": "q71560bd46d",
-  "solution": "s431bd4ba",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "P = 2 × (166 + 99)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "166 + 99 = 265",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 × 265 = 265 + 265 = 530: P = 530 m",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q71560bd46d",
+ "solution": "s431bd4ba",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    2,
+    [
+     166,
+     99
+    ]
+   ],
+   "inputs": {
+    "l": 166,
+    "w": 99
+   },
+   "rule": "formula"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 265,
+   "inputs": {
+    "a": 166,
+    "b": 99
+   },
+   "answers": "q138dfb551a"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 530,
+   "inputs": {
+    "a": 265,
+    "b": 265
+   },
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

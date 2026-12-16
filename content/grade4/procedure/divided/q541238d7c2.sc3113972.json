@@ -7,7 +7,10 @@
    "works_on": [
     "given:b"
    ],
-   "produces": "34 = 30 + 4"
+   "produces": [
+    30,
+    4
+   ]
   },
   {
    "id": "split",
@@ -15,35 +18,65 @@
     "given:a",
     "s1"
    ],
-   "produces": "90 × 34 = 9 tens × 4 + 9 tens × 3 tens"
+   "produces": [
+    [
+     90,
+     4
+    ],
+    [
+     90,
+     30
+    ]
+   ],
+   "inputs": {
+    "a": 90,
+    "b": [
+     30,
+     4
+    ]
+   },
+   "rule": "split"
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "9 tens × 4 = 36 tens"
+   "produces": 360,
+   "inputs": {
+    "a": 90,
+    "b": 4
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "36 tens = 360"
+   "produces": 360
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "9 tens × 3 tens = 27 hundreds"
+   "produces": 2700,
+   "inputs": {
+    "a": 90,
+    "b": 30
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "27 hundreds = 2,700"
+   "produces": 2700,
+   "inputs": {
+    "counts": {
+     "100": 27
+    }
+   }
   },
   {
    "id": "s6",
@@ -51,8 +84,12 @@
     "s3",
     "s5"
    ],
-   "produces": "360 + 2,700 = 3,060: 90 × 34 = 3,060",
-   "answers": "q138dfb551a"
+   "produces": 3060,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 360,
+    "b": 2700
+   }
   }
  ],
  "answer": [

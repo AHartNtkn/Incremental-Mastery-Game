@@ -1,25 +1,39 @@
 {
-  "problem": "q98ae1169f7",
-  "solution": "sfb940538",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "given:u"
-      ],
-      "produces": "5 thousands + 5 thousands = 10 thousands"
+ "problem": "q98ae1169f7",
+ "solution": "sfb940538",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "given:u"
+   ],
+   "produces": {
+    "1000": 10
+   },
+   "inputs": {
+    "a": {
+     "1000": 5
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10 thousands = 1 ten thousand"
+    "b": {
+     "1000": 5
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "1 ten thousand",
+   "inputs": {
+    "c": 10,
+    "u": "thousands"
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

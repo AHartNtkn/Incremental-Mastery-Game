@@ -1,47 +1,389 @@
 {
-  "problem": "q2ee8d06543",
-  "solution": "s9a53c930",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
+ "problem": "q2ee8d06543",
+ "solution": "s9a53c930",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     60,
+     0
+    ],
+    [
+     60,
+     120
+    ]
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       40,
+       0
       ],
-      "produces": "the vertical line x = 60: the two halves match when folded on it: a line of symmetry"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure"
+      [
+       80,
+       0
       ],
-      "produces": "the horizontal line y = 60: the two halves match when folded on it: a line of symmetry"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:figure"
+      [
+       80,
+       40
       ],
-      "produces": "the diagonal line through (0, 0) and (120, 120): the two halves match when folded on it: a line of symmetry"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:figure"
+      [
+       120,
+       40
       ],
-      "produces": "the diagonal line through (0, 120) and (120, 0): the two halves match when folded on it: a line of symmetry"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
+      [
+       120,
+       80
       ],
-      "produces": "4 lines of symmetry: x = 60, y = 60 and the two diagonals"
+      [
+       80,
+       80
+      ],
+      [
+       80,
+       120
+      ],
+      [
+       40,
+       120
+      ],
+      [
+       40,
+       80
+      ],
+      [
+       0,
+       80
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       40,
+       40
+      ]
+     ]
     }
-  ],
-  "answer": [
-    "s5"
-  ]
+   },
+   "rule": "test"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     0,
+     60
+    ],
+    [
+     120,
+     60
+    ]
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       40,
+       0
+      ],
+      [
+       80,
+       0
+      ],
+      [
+       80,
+       40
+      ],
+      [
+       120,
+       40
+      ],
+      [
+       120,
+       80
+      ],
+      [
+       80,
+       80
+      ],
+      [
+       80,
+       120
+      ],
+      [
+       40,
+       120
+      ],
+      [
+       40,
+       80
+      ],
+      [
+       0,
+       80
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       40,
+       40
+      ]
+     ]
+    }
+   },
+   "rule": "test"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     120,
+     120
+    ]
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       40,
+       0
+      ],
+      [
+       80,
+       0
+      ],
+      [
+       80,
+       40
+      ],
+      [
+       120,
+       40
+      ],
+      [
+       120,
+       80
+      ],
+      [
+       80,
+       80
+      ],
+      [
+       80,
+       120
+      ],
+      [
+       40,
+       120
+      ],
+      [
+       40,
+       80
+      ],
+      [
+       0,
+       80
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       40,
+       40
+      ]
+     ]
+    }
+   },
+   "rule": "test"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     0,
+     120
+    ],
+    [
+     120,
+     0
+    ]
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       40,
+       0
+      ],
+      [
+       80,
+       0
+      ],
+      [
+       80,
+       40
+      ],
+      [
+       120,
+       40
+      ],
+      [
+       120,
+       80
+      ],
+      [
+       80,
+       80
+      ],
+      [
+       80,
+       120
+      ],
+      [
+       40,
+       120
+      ],
+      [
+       40,
+       80
+      ],
+      [
+       0,
+       80
+      ],
+      [
+       0,
+       40
+      ],
+      [
+       40,
+       40
+      ]
+     ]
+    }
+   },
+   "rule": "test"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "produces": [
+    [
+     [
+      60,
+      0
+     ],
+     [
+      60,
+      120
+     ]
+    ],
+    [
+     [
+      0,
+      60
+     ],
+     [
+      120,
+      60
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      120,
+      120
+     ]
+    ],
+    [
+     [
+      0,
+      120
+     ],
+     [
+      120,
+      0
+     ]
+    ]
+   ],
+   "inputs": {
+    "lines": [
+     [
+      [
+       60,
+       0
+      ],
+      [
+       60,
+       120
+      ]
+     ],
+     [
+      [
+       0,
+       60
+      ],
+      [
+       120,
+       60
+      ]
+     ],
+     [
+      [
+       0,
+       0
+      ],
+      [
+       120,
+       120
+      ]
+     ],
+     [
+      [
+       0,
+       120
+      ],
+      [
+       120,
+       0
+      ]
+     ]
+    ]
+   },
+   "rule": "all"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

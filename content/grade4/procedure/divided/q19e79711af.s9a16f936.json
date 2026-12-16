@@ -1,33 +1,48 @@
 {
-  "problem": "q19e79711af",
-  "solution": "s9a16f936",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "P = 2 × (8 m + 4 m)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "8 m + 4 m = 12 m"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "P = 2 × 12 m = 24 m",
-      "answers": "qbb84c71324"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q19e79711af",
+ "solution": "s9a16f936",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    2,
+    [
+     8,
+     4
+    ]
+   ],
+   "inputs": {
+    "l": 8,
+    "w": 4
+   },
+   "rule": "formula"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 12
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 24,
+   "inputs": {
+    "a": 2,
+    "b": 12
+   },
+   "answers": "qbb84c71324"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

@@ -1,25 +1,34 @@
 {
-  "problem": "q3eb23ddf49",
-  "solution": "sb5087497",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:c",
-        "given:u"
-      ],
-      "produces": "10 × 4 tens = 40 tens"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "40 tens = 4 hundreds"
-    }
-  ],
-  "answer": [
-    "s1",
-    "s2"
-  ]
+ "problem": "q3eb23ddf49",
+ "solution": "sb5087497",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:c",
+    "given:u"
+   ],
+   "produces": {
+    "10": 40
+   },
+   "inputs": {
+    "c": 4,
+    "u": "tens"
+   },
+   "rule": "count_times"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "100": 4
+   }
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2"
+ ]
 }

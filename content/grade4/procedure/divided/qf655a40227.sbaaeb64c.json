@@ -1,24 +1,36 @@
 {
-  "problem": "qf655a40227",
-  "solution": "sbaaeb64c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:A",
-        "given:side"
-      ],
-      "produces": "A = l × w: 80 = 8 × w"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "8 × 10 = 80: w = 10"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qf655a40227",
+ "solution": "sbaaeb64c",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:A",
+    "given:side"
+   ],
+   "produces": [
+    80,
+    8
+   ],
+   "inputs": {
+    "area": 80,
+    "side": 8
+   },
+   "rule": "setup"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 10,
+   "inputs": {
+    "a": 8,
+    "b": 10
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

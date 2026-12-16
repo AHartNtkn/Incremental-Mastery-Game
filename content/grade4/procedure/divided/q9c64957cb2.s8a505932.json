@@ -8,14 +8,51 @@
         "given:shape",
         "given:condition"
       ],
-      "produces": "a triangle drawn from three points with three different side lengths and all three angles less than 90°"
+      "produces": [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "inputs": {
+        "shape": "scalene triangle",
+        "condition": {
+          "acute_angles": 3
+        }
+      },
+      "rule": "example"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "it is scalene and has 3 acute angles: yes, such a triangle exists"
+      "produces": true,
+      "inputs": {
+        "example": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "rule": "found"
     }
   ],
   "answer": [

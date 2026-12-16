@@ -1,68 +1,110 @@
 {
-  "problem": "qbe4de85297",
-  "solution": "s3968ce08",
-  "steps": [
+ "problem": "qbe4de85297",
+ "solution": "s3968ce08",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
     {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "50 × 40 = 5 tens × 4 tens"
+     "10": 5
     },
     {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "5 × 4 = 20"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "1 ten × 1 ten = 10 × 10 = 100"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "5 tens × 4 tens = 20 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "20 = 2 tens: 20 hundreds = 2 tens × 10 × 10"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "2 tens × 10 = 2 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "s5"
-      ],
-      "produces": "2 hundreds × 10 = 2 thousands"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7"
-      ],
-      "produces": "2 thousands = 2,000"
+     "10": 4
     }
-  ],
-  "answer": [
-    "s8"
-  ]
+   ],
+   "inputs": {
+    "a": 50,
+    "b": 40
+   },
+   "rule": "rewrite"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 20
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 100,
+   "inputs": {
+    "a": 10,
+    "b": 10
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": {
+    "100": 20
+   },
+   "inputs": {
+    "count": 20,
+    "unit": 100
+   },
+   "rule": "combine"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": [
+    {
+     "10": 2
+    },
+    10,
+    10
+   ]
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5"
+   ],
+   "produces": 200,
+   "inputs": {
+    "a": 20,
+    "b": 10
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6",
+    "s5"
+   ],
+   "produces": 2000,
+   "inputs": {
+    "a": 200,
+    "b": 10
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7"
+   ],
+   "produces": 2000,
+   "inputs": {
+    "counts": {
+     "1000": 2
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

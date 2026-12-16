@@ -7,7 +7,10 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "22 = 2 tens 2 ones"
+   "produces": {
+    "10": 2,
+    "1": 2
+   }
   },
   {
    "id": "split",
@@ -15,21 +18,60 @@
     "given:b",
     "s1"
    ],
-   "produces": "22 × 100 = 2 tens × 100 + 2 ones × 100"
+   "produces": [
+    [
+     {
+      "10": 2
+     },
+     100
+    ],
+    [
+     {
+      "1": 2
+     },
+     100
+    ]
+   ],
+   "inputs": {
+    "counts": {
+     "10": 2,
+     "1": 2
+    },
+    "b": 100
+   },
+   "rule": "distribute"
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "2 tens × 100 = 2 thousands"
+   "produces": {
+    "1000": 2
+   },
+   "inputs": {
+    "x": {
+     "10": 2
+    },
+    "b": 100
+   },
+   "rule": "shift"
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "2 ones × 100 = 2 hundreds"
+   "produces": {
+    "100": 2
+   },
+   "inputs": {
+    "x": {
+     "1": 2
+    },
+    "b": 100
+   },
+   "rule": "shift"
   },
   {
    "id": "s4",
@@ -37,7 +79,13 @@
     "s2",
     "s3"
    ],
-   "produces": "2 thousands 2 hundreds = 2,200: 22 × 100 = 2,200"
+   "produces": 2200,
+   "inputs": {
+    "counts": {
+     "1000": 2,
+     "100": 2
+    }
+   }
   }
  ],
  "answer": [

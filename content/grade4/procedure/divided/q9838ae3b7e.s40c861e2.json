@@ -1,24 +1,32 @@
 {
-  "problem": "q9838ae3b7e",
-  "solution": "s40c861e2",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "A = 3 cm × 8 cm"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 × 8 = 24: A = 24 sq cm"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q9838ae3b7e",
+ "solution": "s40c861e2",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    3,
+    8
+   ],
+   "inputs": {
+    "l": 8,
+    "w": 3
+   },
+   "rule": "factors"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 24
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

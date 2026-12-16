@@ -1,57 +1,84 @@
 {
-  "problem": "qad767dbe4b",
-  "solution": "s9ba922ef",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "1 hundred renamed as 10 tens: 5 hundreds 0 tens = 4 hundreds 10 tens"
+ "problem": "qad767dbe4b",
+ "solution": "s9ba922ef",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": {
+    "100": 4,
+    "10": 10
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1": 0
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": {
+    "10": 3
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": {
+    "100": 0
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": {
+    "1000": 6
+   },
+   "inputs": {
+    "a": {
+     "1000": 6
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "0 ones − 0 ones = 0 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "10 tens − 7 tens = 3 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "4 hundreds − 4 hundreds = 0 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "6 thousands − 0 thousands = 6 thousands"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s2",
-        "s3",
-        "s4",
-        "s5"
-      ],
-      "produces": "6 thousands 0 hundreds 3 tens 0 ones = 6,030"
+    "b": {
+     "1000": 0
     }
-  ],
-  "answer": [
-    "s6"
-  ]
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ],
+   "produces": 6030,
+   "inputs": {
+    "counts": {
+     "1000": 6,
+     "100": 0,
+     "10": 3,
+     "1": 0
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

@@ -7,14 +7,20 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "13 = 10 + 3"
+   "produces": [
+    10,
+    3
+   ]
   },
   {
    "id": "s2",
    "works_on": [
     "given:b"
    ],
-   "produces": "21 = 20 + 1"
+   "produces": [
+    20,
+    1
+   ]
   },
   {
    "id": "split",
@@ -22,35 +28,71 @@
     "s1",
     "s2"
    ],
-   "produces": "13 × 21 = 1 ten × 2 tens + 1 ten × 1 + 3 × 1 + 3 × 2 tens"
+   "produces": [
+    [
+     10,
+     20
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     20
+    ]
+   ],
+   "inputs": {
+    "a": [
+     10,
+     3
+    ],
+    "b": [
+     20,
+     1
+    ]
+   },
+   "rule": "split"
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "1 ten × 2 tens = 2 hundreds = 200"
+   "produces": 200,
+   "inputs": {
+    "a": 10,
+    "b": 20
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "1 ten × 1 = 1 ten = 10"
+   "produces": 10
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 = 3"
+   "produces": 3
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 tens = 6 tens = 60"
+   "produces": 60,
+   "inputs": {
+    "a": 3,
+    "b": 20
+   }
   },
   {
    "id": "s7",
@@ -60,8 +102,16 @@
     "s5",
     "s6"
    ],
-   "produces": "200 + 10 + 3 + 60 = 273: 13 × 21 = 273",
-   "answers": "q3ded58876c"
+   "produces": 273,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     200,
+     10,
+     3,
+     60
+    ]
+   }
   }
  ],
  "answer": [

@@ -1,25 +1,38 @@
 {
-  "problem": "qbc851d14c4",
-  "solution": "s484b2cce",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:c",
-        "given:u"
-      ],
-      "produces": "10 × 2 thousands = 20 thousands"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "20 thousands = 2 ten thousands"
-    }
-  ],
-  "answer": [
-    "s1",
-    "s2"
-  ]
+ "problem": "qbc851d14c4",
+ "solution": "s484b2cce",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:c",
+    "given:u"
+   ],
+   "produces": {
+    "1000": 20
+   },
+   "inputs": {
+    "c": 2,
+    "u": "thousands"
+   },
+   "rule": "count_times"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "10000": 2
+   },
+   "inputs": {
+    "c": 20,
+    "u": "thousands"
+   }
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2"
+ ]
 }

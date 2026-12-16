@@ -1,33 +1,52 @@
 {
-  "problem": "qe1848534e2",
-  "solution": "s9ecb93d4",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n",
-        "given:start"
-      ],
-      "produces": "0 + 1 + ... + 100 = (0 + 100) + (1 + 99) + ... + (49 + 51) + 50: 50 pairs, each 100; 50 has no pair"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "50 × 100 = 5,000",
-      "answers": "q14f2af786c"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "5,000 + 50 = 5,050"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qe1848534e2",
+ "solution": "s9ecb93d4",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n",
+    "given:start"
+   ],
+   "produces": [
+    [
+     50,
+     100
+    ],
+    50
+   ],
+   "inputs": {
+    "n": 100,
+    "start": 0
+   },
+   "rule": "fold_pairs"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 5000,
+   "inputs": {
+    "a": 50,
+    "b": 100
+   },
+   "answers": "q14f2af786c"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 5050,
+   "inputs": {
+    "a": 5000,
+    "b": 50
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

@@ -1,45 +1,64 @@
 {
-  "problem": "q941795cadd",
-  "solution": "s9461f84b",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:ns",
-        "given:u"
-      ],
-      "produces": "12,490 ≈ 10,000 (nearest ten thousand)",
-      "answers": "q3d0b57f04a"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:ns",
-        "given:u"
-      ],
-      "produces": "14,295 ≈ 10,000 (nearest ten thousand)",
-      "answers": "q3d0b57f04a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:ns",
-        "given:u"
-      ],
-      "produces": "11,116 ≈ 10,000 (nearest ten thousand)",
-      "answers": "q3d0b57f04a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "produces": "1 ten thousand + 1 ten thousand + 1 ten thousand = 3 ten thousands = 30,000"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q941795cadd",
+ "solution": "s9461f84b",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:ns",
+    "given:u"
+   ],
+   "produces": 10000,
+   "answers": "q3d0b57f04a",
+   "inputs": {
+    "n": 12490,
+    "u": 10000
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:ns",
+    "given:u"
+   ],
+   "produces": 10000,
+   "answers": "q3d0b57f04a",
+   "inputs": {
+    "n": 14295,
+    "u": 10000
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:ns",
+    "given:u"
+   ],
+   "produces": 10000,
+   "answers": "q3d0b57f04a",
+   "inputs": {
+    "n": 11116,
+    "u": 10000
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "produces": 30000,
+   "inputs": {
+    "ns": [
+     10000,
+     10000,
+     10000
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

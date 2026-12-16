@@ -7,7 +7,13 @@
       "works_on": [
         "given:p"
       ],
-      "produces": "a square's 4 sides are equal: 0.48 m = 4 × s"
+      "produces": [
+        "0.48 m",
+        4
+      ],
+      "inputs": {
+        "p": "0.48 m"
+      }
     },
     {
       "id": "s2",
@@ -15,7 +21,12 @@
         "given:p",
         "given:to"
       ],
-      "produces": "0.48 m = 48 cm",
+      "produces": 48,
+      "inputs": {
+        "q": "0.48",
+        "unit": "m",
+        "to": "cm"
+      },
       "answers": "q55028eb3b0"
     },
     {
@@ -24,7 +35,11 @@
         "s1",
         "s2"
       ],
-      "produces": "48 cm ÷ 4 = 12 cm: s = 12 cm",
+      "produces": 12,
+      "inputs": {
+        "a": 48,
+        "b": 4
+      },
       "answers": "q3385d1e609"
     }
   ],

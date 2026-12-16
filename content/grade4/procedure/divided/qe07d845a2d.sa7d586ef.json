@@ -1,36 +1,51 @@
 {
-  "problem": "qe07d845a2d",
-  "solution": "sa7d586ef",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:amounts"
-      ],
-      "produces": "B = 11,650 − 4,950 = 6,700",
-      "answers": "q05a340fd0a"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:amounts",
-        "s1"
-      ],
-      "produces": "C = 6,700 − 3,500 = 3,200",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:amounts",
-        "s1",
-        "s2"
-      ],
-      "produces": "A + B + C = 11,650 + 6,700 + 3,200 = 21,550",
-      "answers": "q3ded58876c"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qe07d845a2d",
+ "solution": "sa7d586ef",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:amounts"
+   ],
+   "produces": 6700,
+   "inputs": {
+    "a": 11650,
+    "b": 4950
+   },
+   "answers": "q05a340fd0a"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:amounts",
+    "s1"
+   ],
+   "produces": 3200,
+   "inputs": {
+    "a": 6700,
+    "b": 3500
+   },
+   "answers": "qd78f219998"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:amounts",
+    "s1",
+    "s2"
+   ],
+   "produces": 21550,
+   "inputs": {
+    "ns": [
+     11650,
+     6700,
+     3200
+    ]
+   },
+   "answers": "q3ded58876c"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

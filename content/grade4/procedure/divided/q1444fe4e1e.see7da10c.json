@@ -7,7 +7,10 @@
    "works_on": [
     "given:b"
    ],
-   "produces": "34 = 30 + 4"
+   "produces": [
+    30,
+    4
+   ]
   },
   {
    "id": "split",
@@ -15,35 +18,65 @@
     "given:a",
     "s1"
    ],
-   "produces": "60 × 34 = 6 tens × 3 tens + 6 tens × 4"
+   "produces": [
+    [
+     60,
+     30
+    ],
+    [
+     60,
+     4
+    ]
+   ],
+   "inputs": {
+    "a": 60,
+    "b": [
+     30,
+     4
+    ]
+   },
+   "rule": "split"
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "6 tens × 3 tens = 18 hundreds"
+   "produces": 1800,
+   "inputs": {
+    "a": 60,
+    "b": 30
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "18 hundreds = 1,800"
+   "produces": 1800,
+   "inputs": {
+    "counts": {
+     "100": 18
+    }
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "6 tens × 4 = 24 tens"
+   "produces": 240,
+   "inputs": {
+    "a": 60,
+    "b": 4
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "24 tens = 240"
+   "produces": 240
   },
   {
    "id": "s6",
@@ -51,8 +84,12 @@
     "s5",
     "s3"
    ],
-   "produces": "240 + 1,800 = 2,040: 60 × 34 = 2,040",
-   "answers": "q138dfb551a"
+   "produces": 2040,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 240,
+    "b": 1800
+   }
   }
  ],
  "answer": [

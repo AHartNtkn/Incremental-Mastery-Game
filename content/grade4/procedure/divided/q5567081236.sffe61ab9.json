@@ -1,61 +1,93 @@
 {
-  "problem": "q5567081236",
-  "solution": "sffe61ab9",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:b",
-        "given:d1"
-      ],
-      "produces": "12 kg 240 g − 2 kg 180 g = 10 kg 60 g",
-      "answers": "q7647b79470"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "12 kg 240 g = 12,240 g",
-      "answers": "q15361b5cd0"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:d2"
-      ],
-      "produces": "12,240 g + 1,888 g = 14,128 g",
-      "answers": "qcd973fb94a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10 kg 60 g = 10,060 g",
-      "answers": "q15361b5cd0"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "s2",
-        "s3"
-      ],
-      "produces": "10,060 g + 12,240 g + 14,128 g = 36,428 g",
-      "answers": "q3ded58876c"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5"
-      ],
-      "produces": "36,428 g = 36 kg 428 g",
-      "answers": "qe2b3cd02ae"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q5567081236",
+ "solution": "sffe61ab9",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:b",
+    "given:d1"
+   ],
+   "produces": "10 kg 60 g",
+   "inputs": {
+    "a": "12 kg 240 g",
+    "b": "2 kg 180 g",
+    "unit": "mixed"
+   },
+   "answers": "q7647b79470"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": 12240,
+   "inputs": {
+    "q": "12 kg 240 g",
+    "to": "g"
+   },
+   "answers": "q15361b5cd0"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:d2"
+   ],
+   "produces": 14128,
+   "inputs": {
+    "a": 12240,
+    "b": 1888
+   },
+   "answers": "qcd973fb94a"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 10060,
+   "inputs": {
+    "q": "10 kg 60 g",
+    "to": "g"
+   },
+   "answers": "q15361b5cd0"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "s2",
+    "s3"
+   ],
+   "produces": 36428,
+   "inputs": {
+    "ns": [
+     10060,
+     12240,
+     14128
+    ]
+   },
+   "answers": "q3ded58876c"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5"
+   ],
+   "produces": [
+    36,
+    428
+   ],
+   "inputs": {
+    "q": 36428,
+    "unit": "g",
+    "to": "kg"
+   },
+   "answers": "qe2b3cd02ae"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

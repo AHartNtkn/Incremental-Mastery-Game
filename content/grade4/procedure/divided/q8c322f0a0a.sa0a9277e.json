@@ -8,35 +8,62 @@
     "given:a",
     "given:b"
    ],
-   "produces": "40 × 55 = 4 tens × 5 ones + 4 tens × 5 tens"
+   "produces": [
+    [
+     40,
+     5
+    ],
+    [
+     40,
+     50
+    ]
+   ],
+   "inputs": {
+    "a": 40,
+    "b": 55
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 5 ones = 20 tens"
+   "produces": 200,
+   "inputs": {
+    "a": 40,
+    "b": 5
+   }
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "20 tens = 200"
+   "produces": 200
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 tens × 5 tens = 20 hundreds"
+   "produces": 2000,
+   "inputs": {
+    "a": 40,
+    "b": 50
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "s3"
    ],
-   "produces": "20 hundreds = 2,000"
+   "produces": 2000,
+   "inputs": {
+    "counts": {
+     "100": 20
+    }
+   }
   },
   {
    "id": "s5",
@@ -44,7 +71,11 @@
     "s2",
     "s4"
    ],
-   "produces": "200 + 2,000 = 2,200: 40 × 55 = 2,200"
+   "produces": 2200,
+   "inputs": {
+    "a": 200,
+    "b": 2000
+   }
   }
  ],
  "answer": [

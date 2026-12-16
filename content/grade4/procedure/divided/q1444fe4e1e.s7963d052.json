@@ -8,35 +8,62 @@
     "given:a",
     "given:b"
    ],
-   "produces": "60 × 34 = 6 tens × 4 + 6 tens × 3 tens"
+   "produces": [
+    [
+     60,
+     4
+    ],
+    [
+     60,
+     30
+    ]
+   ],
+   "inputs": {
+    "a": 60,
+    "b": 34
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "6 tens × 4 = 24 tens"
+   "produces": 240,
+   "inputs": {
+    "a": 60,
+    "b": 4
+   }
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "24 tens = 240"
+   "produces": 240
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "6 tens × 3 tens = 18 hundreds"
+   "produces": 1800,
+   "inputs": {
+    "a": 60,
+    "b": 30
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "s3"
    ],
-   "produces": "18 hundreds = 1,800"
+   "produces": 1800,
+   "inputs": {
+    "counts": {
+     "100": 18
+    }
+   }
   },
   {
    "id": "s5",
@@ -44,8 +71,12 @@
     "s2",
     "s4"
    ],
-   "produces": "240 + 1,800 = 2,040: 60 × 34 = 2,040",
-   "answers": "q138dfb551a"
+   "produces": 2040,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 240,
+    "b": 1800
+   }
   }
  ],
  "answer": [

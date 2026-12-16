@@ -1,34 +1,55 @@
 {
-  "problem": "q6fb04895a0",
-  "solution": "s712e7325",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 ten thousands + 7 ten thousands = 11 ten thousands = 1 hundred thousand 1 ten thousand"
+ "problem": "q6fb04895a0",
+ "solution": "s712e7325",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": "1 hundred thousand 1 ten thousand",
+   "inputs": {
+    "c": 11,
+    "u": "ten thousands"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:b",
+    "s1"
+   ],
+   "produces": {
+    "100000": 5
+   },
+   "inputs": {
+    "a": {
+     "100000": 4
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:b",
-        "s1"
-      ],
-      "produces": "4 hundred thousands + 1 hundred thousand = 5 hundred thousands"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s1",
-        "s2"
-      ],
-      "produces": "5 hundred thousands 1 ten thousand 1 thousand = 511,000"
+    "b": {
+     "100000": 1
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "s1",
+    "s2"
+   ],
+   "produces": 511000,
+   "inputs": {
+    "counts": {
+     "100000": 5,
+     "10000": 1,
+     "1000": 1
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

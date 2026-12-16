@@ -1,25 +1,37 @@
 {
-  "problem": "qa92f78db04",
-  "solution": "s9c88eedc",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "A = 8 × 30"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "8 × 30 = 240: A = 240",
-      "answers": "q23f4495d68"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qa92f78db04",
+ "solution": "s9c88eedc",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    8,
+    30
+   ],
+   "inputs": {
+    "l": 30,
+    "w": 8
+   },
+   "rule": "factors"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 240,
+   "inputs": {
+    "a": 8,
+    "b": 30
+   },
+   "answers": "q23f4495d68"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

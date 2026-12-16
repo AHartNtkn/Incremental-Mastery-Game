@@ -1,25 +1,33 @@
 {
-  "problem": "q55211da06a",
-  "solution": "s11000104",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:ys"
-      ],
-      "produces": "11/10 − 1/10 = 10/10"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:ys"
-      ],
-      "produces": "10/10 − 4/10 = 6/10"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q55211da06a",
+ "solution": "s11000104",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:ys"
+   ],
+   "produces": "10/10",
+   "inputs": {
+    "x": "11/10",
+    "y": "1/10"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:ys"
+   ],
+   "produces": "6/10",
+   "inputs": {
+    "x": "10/10",
+    "y": "4/10"
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

@@ -8,28 +8,46 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 68 = 3 × 8 + 3 × 6 tens"
+   "produces": [
+    [
+     3,
+     8
+    ],
+    [
+     3,
+     60
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 68
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 8 = 24"
+   "produces": 24
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 6 tens = 18 tens"
+   "produces": 180,
+   "inputs": {
+    "a": 3,
+    "b": 60
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "18 tens = 180"
+   "produces": 180
   },
   {
    "id": "s4",
@@ -37,8 +55,12 @@
     "s1",
     "s3"
    ],
-   "produces": "24 + 180 = 204: 3 × 68 = 204",
-   "answers": "q138dfb551a"
+   "produces": 204,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 24,
+    "b": 180
+   }
   }
  ],
  "answer": [

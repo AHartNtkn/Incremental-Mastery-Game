@@ -1,24 +1,37 @@
 {
-  "problem": "qa8bf020923",
-  "solution": "s043ac4f5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "6 × 4 hundreds = 24 hundreds"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "24 hundreds = 2,400"
+ "problem": "qa8bf020923",
+ "solution": "s043ac4f5",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 24
+   },
+   "inputs": {
+    "k": 6,
+    "units": {
+     "100": 4
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 2400,
+   "inputs": {
+    "counts": {
+     "100": 24
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

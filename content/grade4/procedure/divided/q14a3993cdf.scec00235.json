@@ -8,35 +8,66 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 713 = 3 × 3 + 3 × 1 ten + 3 × 7 hundreds"
+   "produces": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     10
+    ],
+    [
+     3,
+     700
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 713
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 3 = 9"
+   "produces": 9
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 1 ten = 3 tens = 30"
+   "produces": 30,
+   "inputs": {
+    "a": 3,
+    "b": 10
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 7 hundreds = 21 hundreds"
+   "produces": 2100,
+   "inputs": {
+    "a": 3,
+    "b": 700
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "s3"
    ],
-   "produces": "21 hundreds = 2,100"
+   "produces": 2100,
+   "inputs": {
+    "counts": {
+     "100": 21
+    }
+   }
   },
   {
    "id": "s5",
@@ -45,7 +76,14 @@
     "s2",
     "s4"
    ],
-   "produces": "9 + 30 + 2,100 = 2 thousands 1 hundred 3 tens 9 ones = 2,139: 3 × 713 = 2,139"
+   "produces": 2139,
+   "inputs": {
+    "ns": [
+     9,
+     30,
+     2100
+    ]
+   }
   }
  ],
  "answer": [

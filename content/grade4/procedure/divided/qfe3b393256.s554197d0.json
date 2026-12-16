@@ -8,42 +8,78 @@
     "given:a",
     "given:b"
    ],
-   "produces": "2 × 4,036 = 2 × 6 ones + 2 × 3 tens + 2 × 0 hundreds + 2 × 4 thousands"
+   "produces": [
+    [
+     2,
+     6
+    ],
+    [
+     2,
+     30
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     4000
+    ]
+   ],
+   "inputs": {
+    "a": 2,
+    "b": 4036
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 6 ones = 12 ones"
+   "produces": 12
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "12 ones = 1 ten 2 ones = 12"
+   "produces": 12,
+   "inputs": {
+    "counts": {
+     "1": 12
+    }
+   },
+   "rule": "compose"
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 3 tens = 6 tens = 60"
+   "produces": 60,
+   "inputs": {
+    "a": 2,
+    "b": 30
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 0 hundreds = 0 hundreds"
+   "produces": 0
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 4 thousands = 8 thousands = 8,000"
+   "produces": 8000,
+   "inputs": {
+    "a": 2,
+    "b": 4000
+   }
   },
   {
    "id": "s6",
@@ -53,8 +89,16 @@
     "s4",
     "s5"
    ],
-   "produces": "12 + 60 + 0 + 8,000 = 8,072: 8 thousands 0 hundreds 7 tens 2 ones",
-   "answers": "q3ded58876c"
+   "produces": 8072,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     12,
+     60,
+     0,
+     8000
+    ]
+   }
   }
  ],
  "answer": [

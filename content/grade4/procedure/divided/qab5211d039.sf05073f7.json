@@ -1,24 +1,42 @@
 {
-  "problem": "qab5211d039",
-  "solution": "sf05073f7",
-  "steps": [
+ "problem": "qab5211d039",
+ "solution": "sf05073f7",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:b",
+    "given:k"
+   ],
+   "produces": [
     {
-      "id": "s1",
-      "works_on": [
-        "given:b",
-        "given:k"
-      ],
-      "produces": "? × 30 = 90 written in tens: ? × 3 tens = 9 tens"
+     "10": 9
     },
     {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 × 3 tens = 9 tens: ? = 3"
+     "10": 3
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   ],
+   "inputs": {
+    "b": 90,
+    "k": 30
+   },
+   "rule": "setup"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 3,
+   "inputs": {
+    "a": 3,
+    "b": {
+     "10": 3
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

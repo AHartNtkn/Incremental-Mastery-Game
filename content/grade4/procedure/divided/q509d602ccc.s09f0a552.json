@@ -1,54 +1,80 @@
 {
-  "problem": "q509d602ccc",
-  "solution": "s09f0a552",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "34 = 30 + 4: 40 × 34 = (40 × 30) + (40 × 4)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4 tens × 3 tens = 12 hundreds"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "12 hundreds = 1,200"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4 tens × 4 = 16 tens"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "16 tens = 160"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s3",
-        "s5"
-      ],
-      "produces": "1,200 + 160 = 1,360: 40 × 34 = 1,360",
-      "answers": "q226afab773"
+ "problem": "q509d602ccc",
+ "solution": "s09f0a552",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    [
+     40,
+     30
+    ],
+    [
+     40,
+     4
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 1200,
+   "inputs": {
+    "a": 40,
+    "b": 30
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 1200,
+   "inputs": {
+    "counts": {
+     "100": 12
     }
-  ],
-  "answer": [
-    "s6"
-  ]
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 160,
+   "inputs": {
+    "a": 40,
+    "b": 4
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": 160
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s3",
+    "s5"
+   ],
+   "produces": 1360,
+   "answers": "q226afab773",
+   "inputs": {
+    "a": 1200,
+    "b": 160
+   }
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

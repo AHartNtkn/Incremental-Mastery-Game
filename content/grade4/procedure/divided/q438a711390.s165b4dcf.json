@@ -1,23 +1,35 @@
 {
-  "problem": "q438a711390",
-  "solution": "s165b4dcf",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:counts"
-      ],
-      "produces": "1 ten thousand 5 thousands 3 hundreds 9 ones = 15,309"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10 × 15,309 = 153,090"
+ "problem": "q438a711390",
+ "solution": "s165b4dcf",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:counts"
+   ],
+   "produces": 15309,
+   "inputs": {
+    "counts": {
+     "10000": 1,
+     "1000": 5,
+     "100": 3,
+     "1": 9
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 153090,
+   "inputs": {
+    "x": 15309
+   },
+   "rule": "shift"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

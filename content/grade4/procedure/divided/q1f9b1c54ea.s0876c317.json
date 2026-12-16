@@ -1,31 +1,45 @@
 {
-  "problem": "q1f9b1c54ea",
-  "solution": "s0876c317",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "3 2/10 = 3 + 2/10"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "2/10 = 0.2"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "3 + 0.2 = 3.2"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q1f9b1c54ea",
+ "solution": "s0876c317",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    3,
+    "2/10"
+   ],
+   "inputs": {
+    "xs": "3 2/10"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "0.2",
+   "inputs": {
+    "x": "2/10"
+   },
+   "rule": "decimal"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "3.2",
+   "inputs": {
+    "w": 3,
+    "x": "0.2"
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

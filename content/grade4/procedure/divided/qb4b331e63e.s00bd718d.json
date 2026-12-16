@@ -7,14 +7,86 @@
       "works_on": [
         "given:shape"
       ],
-      "produces": "the vertical line of symmetry: each side on its left equals its mirror side on its right"
+      "produces": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ],
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0.0,
+              41.2
+            ],
+            [
+              41.3,
+              82.4
+            ],
+            [
+              82.7,
+              41.2
+            ],
+            [
+              41.3,
+              0.0
+            ]
+          ],
+          "labels": {
+            "0": "?"
+          },
+          "symmetry_lines": 4
+        }
+      },
+      "rule": "equal_sides"
     },
     {
       "id": "s2",
       "works_on": [
         "given:shape"
       ],
-      "produces": "the horizontal line of symmetry: each side above it equals its mirror side below it"
+      "produces": [
+        [
+          "0",
+          "3"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0.0,
+              41.2
+            ],
+            [
+              41.3,
+              82.4
+            ],
+            [
+              82.7,
+              41.2
+            ],
+            [
+              41.3,
+              0.0
+            ]
+          ],
+          "labels": {
+            "0": "?"
+          },
+          "symmetry_lines": 4
+        }
+      },
+      "rule": "equal_sides"
     },
     {
       "id": "s3",
@@ -22,7 +94,37 @@
         "s1",
         "s2"
       ],
-      "produces": "all four sides have the same length"
+      "produces": [
+        [
+          "0",
+          "1",
+          "2",
+          "3"
+        ]
+      ],
+      "inputs": {
+        "a": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "2",
+            "3"
+          ]
+        ],
+        "b": [
+          [
+            "0",
+            "3"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ]
+      },
+      "rule": "join"
     },
     {
       "id": "s4",
@@ -30,7 +132,11 @@
         "given:P",
         "s3"
       ],
-      "produces": "64 ÷ 4 = 16: each side is 16",
+      "produces": 16,
+      "inputs": {
+        "a": 64,
+        "b": 4
+      },
       "answers": "q51b08d5f33"
     }
   ],

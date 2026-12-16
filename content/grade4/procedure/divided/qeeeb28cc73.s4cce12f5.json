@@ -1,30 +1,52 @@
 {
-  "problem": "qeeeb28cc73",
-  "solution": "s4cce12f5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "250/100 = 25 tenths"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "25 tenths = 20 tenths + 5 tenths = 2 ones 5 tenths"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "2 ones 5 tenths = 2.5"
+ "problem": "qeeeb28cc73",
+ "solution": "s4cce12f5",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": {
+    "0.1": 25
+   },
+   "inputs": {
+    "x": "250/100"
+   },
+   "rule": "counts"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "1": 2,
+    "0.1": 5
+   },
+   "inputs": {
+    "x": {
+     "0.1": 25
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   },
+   "rule": "counts"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "2.5",
+   "inputs": {
+    "counts": {
+     "1": 2,
+     "0.1": 5
+    }
+   },
+   "rule": "write"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

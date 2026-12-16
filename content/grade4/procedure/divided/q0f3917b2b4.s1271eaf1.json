@@ -1,24 +1,55 @@
 {
-  "problem": "q0f3917b2b4",
-  "solution": "s1271eaf1",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "a number line from 0 to 1 cut into 10 equal parts, its marks labelled 0.1, 0.2, ..., 0.9, 1.0"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": "8/10 = 8 tenths = 0.8"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q0f3917b2b4",
+ "solution": "s1271eaf1",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    "0.1",
+    "0.2",
+    "0.3",
+    "0.4",
+    "0.5",
+    "0.6",
+    "0.7",
+    "0.8",
+    "0.9",
+    "1.0"
+   ],
+   "inputs": {
+    "x": "8/10"
+   },
+   "rule": "marks"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": "0.8",
+   "inputs": {
+    "x": "8/10",
+    "marks": [
+     "0.1",
+     "0.2",
+     "0.3",
+     "0.4",
+     "0.5",
+     "0.6",
+     "0.7",
+     "0.8",
+     "0.9",
+     "1.0"
+    ]
+   },
+   "rule": "read_mark"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

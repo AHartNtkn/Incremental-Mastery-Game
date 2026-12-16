@@ -1,33 +1,48 @@
 {
-  "problem": "qd332639464",
-  "solution": "se6ca2c37",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:l",
-        "given:w"
-      ],
-      "produces": "P = 2 × (6 + 5)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "6 + 5 = 11"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 × 11 = 22: P = 22 cm",
-      "answers": "qbb84c71324"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qd332639464",
+ "solution": "se6ca2c37",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:l",
+    "given:w"
+   ],
+   "produces": [
+    2,
+    [
+     6,
+     5
+    ]
+   ],
+   "inputs": {
+    "l": 6,
+    "w": 5
+   },
+   "rule": "formula"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 11
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 22,
+   "inputs": {
+    "a": 2,
+    "b": 11
+   },
+   "answers": "qbb84c71324"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

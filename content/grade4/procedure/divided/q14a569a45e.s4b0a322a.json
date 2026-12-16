@@ -8,49 +8,88 @@
     "given:a",
     "given:b"
    ],
-   "produces": "3 × 2,546 = 3 × 6 + 3 × 4 tens + 3 × 5 hundreds + 3 × 2 thousands"
+   "produces": [
+    [
+     3,
+     6
+    ],
+    [
+     3,
+     40
+    ],
+    [
+     3,
+     500
+    ],
+    [
+     3,
+     2000
+    ]
+   ],
+   "inputs": {
+    "a": 3,
+    "b": 2546
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 6 = 18"
+   "produces": 18
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 4 tens = 12 tens"
+   "produces": 120,
+   "inputs": {
+    "a": 3,
+    "b": 40
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "12 tens = 120"
+   "produces": 120
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 5 hundreds = 15 hundreds"
+   "produces": 1500,
+   "inputs": {
+    "a": 3,
+    "b": 500
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "15 hundreds = 1,500"
+   "produces": 1500,
+   "inputs": {
+    "counts": {
+     "100": 15
+    }
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "3 × 2 thousands = 6 thousands = 6,000"
+   "produces": 6000,
+   "inputs": {
+    "a": 3,
+    "b": 2000
+   }
   },
   {
    "id": "s7",
@@ -60,8 +99,16 @@
     "s5",
     "s6"
    ],
-   "produces": "18 + 120 + 1,500 + 6,000 = 7,638: 3 × 2,546 = 7,638",
-   "answers": "q3ded58876c"
+   "produces": 7638,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     18,
+     120,
+     1500,
+     6000
+    ]
+   }
   }
  ],
  "answer": [

@@ -8,42 +8,73 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 371 = 4 × 1 + 4 × 7 tens + 4 × 3 hundreds"
+   "produces": [
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     70
+    ],
+    [
+     4,
+     300
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 371
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 1 = 4"
+   "produces": 4
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 7 tens = 28 tens"
+   "produces": 280,
+   "inputs": {
+    "a": 4,
+    "b": 70
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "28 tens = 280"
+   "produces": 280
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 3 hundreds = 12 hundreds"
+   "produces": 1200,
+   "inputs": {
+    "a": 4,
+    "b": 300
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "12 hundreds = 1,200"
+   "produces": 1200,
+   "inputs": {
+    "counts": {
+     "100": 12
+    }
+   }
   },
   {
    "id": "s6",
@@ -52,8 +83,15 @@
     "s3",
     "s5"
    ],
-   "produces": "4 + 280 + 1,200 = 1,484: 4 × 371 = 1,484",
-   "answers": "q3ded58876c"
+   "produces": 1484,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     4,
+     280,
+     1200
+    ]
+   }
   }
  ],
  "answer": [

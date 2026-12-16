@@ -1,31 +1,45 @@
 {
-  "problem": "qfbe29eb037",
-  "solution": "s2402e57a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "2 47/100 = 2 + 47/100"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "47/100 = 0.47"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2 + 0.47 = 2.47"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qfbe29eb037",
+ "solution": "s2402e57a",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    2,
+    "47/100"
+   ],
+   "inputs": {
+    "xs": "2 47/100"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "0.47",
+   "inputs": {
+    "x": "47/100"
+   },
+   "rule": "decimal"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "2.47",
+   "inputs": {
+    "w": 2,
+    "x": "0.47"
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

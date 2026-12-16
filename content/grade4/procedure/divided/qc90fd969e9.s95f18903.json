@@ -1,25 +1,38 @@
 {
-  "problem": "qc90fd969e9",
-  "solution": "s95f18903",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:c",
-        "given:u"
-      ],
-      "produces": "10 × 3 thousands = 3 ten thousands"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 ten thousands = 30,000"
+ "problem": "qc90fd969e9",
+ "solution": "s95f18903",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:c",
+    "given:u"
+   ],
+   "produces": {
+    "10000": 3
+   },
+   "inputs": {
+    "x": {
+     "1000": 3
     }
-  ],
-  "answer": [
-    "s1",
-    "s2"
-  ]
+   },
+   "rule": "shift"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 30000,
+   "inputs": {
+    "counts": {
+     "10000": 3
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s1",
+  "s2"
+ ]
 }

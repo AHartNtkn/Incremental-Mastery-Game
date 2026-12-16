@@ -1,23 +1,37 @@
 {
-  "problem": "q6b6e22c4be",
-  "solution": "sd614f939",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "25/100 = 25 hundredths = 2 tenths 5 hundredths"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "2 tenths 5 hundredths = 0.25"
+ "problem": "q6b6e22c4be",
+ "solution": "sd614f939",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": {
+    "0.1": 2,
+    "0.01": 5
+   },
+   "inputs": {
+    "x": "25/100"
+   },
+   "rule": "counts"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "0.25",
+   "inputs": {
+    "counts": {
+     "0.1": 2,
+     "0.01": 5
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "write"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

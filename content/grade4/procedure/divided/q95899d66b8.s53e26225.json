@@ -1,58 +1,85 @@
 {
-  "problem": "q95899d66b8",
-  "solution": "s53e26225",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": "1 hundred renamed as 10 tens: 4 hundreds 6 tens = 3 hundreds 16 tens"
+ "problem": "q95899d66b8",
+ "solution": "s53e26225",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": {
+    "100": 3,
+    "10": 16
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1": 0
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": {
+    "10": 9
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": {
+    "100": 0
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1000": 1
+   },
+   "inputs": {
+    "a": {
+     "1000": 2
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "0 ones − 0 ones = 0 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "16 tens − 7 tens = 9 tens"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "3 hundreds − 3 hundreds = 0 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 thousands − 1 thousand = 1 thousand"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s2",
-        "s3",
-        "s4",
-        "s5"
-      ],
-      "produces": "1 thousand 0 hundreds 9 tens 0 ones = 1,090"
+    "b": {
+     "1000": 1
     }
-  ],
-  "answer": [
-    "s6"
-  ]
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ],
+   "produces": 1090,
+   "inputs": {
+    "counts": {
+     "1000": 1,
+     "100": 0,
+     "10": 9,
+     "1": 0
+    }
+   }
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

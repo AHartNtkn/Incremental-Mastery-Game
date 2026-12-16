@@ -7,21 +7,38 @@
       "works_on": [
         "given:p"
       ],
-      "produces": "P = 4 × s, so s = P ÷ 4"
+      "produces": [
+        "5 yd 1 ft 4 in",
+        4
+      ],
+      "inputs": {
+        "p": "5 yd 1 ft 4 in"
+      },
+      "rule": "setup"
     },
     {
       "id": "s2",
       "works_on": [
         "given:p"
       ],
-      "produces": "5 yd = 5 × 3 ft = 15 ft"
+      "produces": 15,
+      "inputs": {
+        "q": 5,
+        "unit": "yd",
+        "to": "ft"
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "15 ft = 15 × 12 in = 180 in",
+      "produces": 180,
+      "inputs": {
+        "q": 15,
+        "unit": "ft",
+        "to": "in"
+      },
       "answers": "q4c22f43ee2"
     },
     {
@@ -30,7 +47,11 @@
         "given:p",
         "given:to"
       ],
-      "produces": "1 ft = 12 in"
+      "produces": 12,
+      "inputs": {
+        "a": "ft",
+        "b": "in"
+      }
     },
     {
       "id": "s5",
@@ -39,7 +60,14 @@
         "s4",
         "given:p"
       ],
-      "produces": "P = 180 in + 12 in + 4 in = 196 in",
+      "produces": 196,
+      "inputs": {
+        "ns": [
+          180,
+          12,
+          4
+        ]
+      },
       "answers": "q3ded58876c"
     },
     {
@@ -48,7 +76,11 @@
         "s1",
         "s5"
       ],
-      "produces": "s = 196 in ÷ 4 = 49 in",
+      "produces": 49,
+      "inputs": {
+        "a": 196,
+        "b": 4
+      },
       "answers": "q011747c9ce"
     }
   ],

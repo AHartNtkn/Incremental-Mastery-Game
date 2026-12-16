@@ -7,14 +7,20 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "35 = 30 + 5"
+   "produces": [
+    30,
+    5
+   ]
   },
   {
    "id": "s2",
    "works_on": [
     "given:b"
    ],
-   "produces": "42 = 40 + 2"
+   "produces": [
+    40,
+    2
+   ]
   },
   {
    "id": "split",
@@ -22,56 +28,101 @@
     "s1",
     "s2"
    ],
-   "produces": "35 × 42 = 5 × 4 tens + 5 × 2 + 3 tens × 4 tens + 3 tens × 2"
+   "produces": [
+    [
+     5,
+     40
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     30,
+     40
+    ],
+    [
+     30,
+     2
+    ]
+   ],
+   "inputs": {
+    "a": [
+     30,
+     5
+    ],
+    "b": [
+     40,
+     2
+    ]
+   },
+   "rule": "split"
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 4 tens = 20 tens"
+   "produces": 200,
+   "inputs": {
+    "a": 5,
+    "b": 40
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "s3"
    ],
-   "produces": "20 tens = 200"
+   "produces": 200
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "5 × 2 = 10"
+   "produces": 10
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "3 tens × 4 tens = 12 hundreds"
+   "produces": 1200,
+   "inputs": {
+    "a": 30,
+    "b": 40
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "12 hundreds = 1,200"
+   "produces": 1200,
+   "inputs": {
+    "counts": {
+     "100": 12
+    }
+   }
   },
   {
    "id": "s8",
    "works_on": [
     "split"
    ],
-   "produces": "3 tens × 2 = 6 tens"
+   "produces": 60,
+   "inputs": {
+    "a": 30,
+    "b": 2
+   }
   },
   {
    "id": "s9",
    "works_on": [
     "s8"
    ],
-   "produces": "6 tens = 60"
+   "produces": 60
   },
   {
    "id": "s10",
@@ -81,8 +132,16 @@
     "s9",
     "s7"
    ],
-   "produces": "10 + 200 + 60 + 1,200 = 1,470: 35 × 42 = 1,470",
-   "answers": "q3ded58876c"
+   "produces": 1470,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     10,
+     200,
+     60,
+     1200
+    ]
+   }
   }
  ],
  "answer": [

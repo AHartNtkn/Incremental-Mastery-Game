@@ -1,23 +1,34 @@
 {
-  "problem": "q439c44645e",
-  "solution": "s48d44e74",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:counts"
-      ],
-      "produces": "2 thousands 4 hundreds 6 tens = 2,000 + 400 + 60 = 2,460"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "2,460 × 10 = 24,600: each digit moves one place to the left"
+ "problem": "q439c44645e",
+ "solution": "s48d44e74",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:counts"
+   ],
+   "produces": 2460,
+   "inputs": {
+    "counts": {
+     "1000": 2,
+     "100": 4,
+     "10": 6
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 24600,
+   "inputs": {
+    "x": 2460
+   },
+   "rule": "shift"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

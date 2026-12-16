@@ -8,7 +8,31 @@
         "given:shapes",
         "given:of"
       ],
-      "produces": "A: none of its angles is 90°: not a rectangle"
+      "produces": false,
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              18
+            ],
+            [
+              38,
+              36
+            ],
+            [
+              76,
+              18
+            ],
+            [
+              38,
+              0
+            ]
+          ]
+        },
+        "of": "rectangle"
+      },
+      "rule": "test"
     },
     {
       "id": "s2",
@@ -16,7 +40,31 @@
         "given:shapes",
         "given:of"
       ],
-      "produces": "B: none of its angles is 90°: not a rectangle"
+      "produces": false,
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              22,
+              36
+            ],
+            [
+              83,
+              36
+            ],
+            [
+              61,
+              0
+            ]
+          ]
+        },
+        "of": "rectangle"
+      },
+      "rule": "test"
     },
     {
       "id": "s3",
@@ -24,7 +72,31 @@
         "given:shapes",
         "given:of"
       ],
-      "produces": "C: 4 angles of 90°: a rectangle"
+      "produces": true,
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              36
+            ],
+            [
+              39,
+              36
+            ],
+            [
+              39,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "of": "rectangle"
+      },
+      "rule": "test"
     },
     {
       "id": "s4",
@@ -32,7 +104,31 @@
         "given:shapes",
         "given:of"
       ],
-      "produces": "D: 2 angles of 90°, the other 2 not: not a rectangle"
+      "produces": false,
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              36
+            ],
+            [
+              35,
+              36
+            ],
+            [
+              69,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "of": "rectangle"
+      },
+      "rule": "test"
     },
     {
       "id": "s5",
@@ -40,7 +136,31 @@
         "given:shapes",
         "given:of"
       ],
-      "produces": "E: 4 angles of 90°: a rectangle"
+      "produces": true,
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              36
+            ],
+            [
+              58,
+              36
+            ],
+            [
+              58,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "of": "rectangle"
+      },
+      "rule": "test"
     },
     {
       "id": "s6",
@@ -51,7 +171,20 @@
         "s4",
         "s5"
       ],
-      "produces": "the rectangles are C and E"
+      "produces": [
+        "C",
+        "E"
+      ],
+      "inputs": {
+        "tests": {
+          "A": false,
+          "B": false,
+          "C": true,
+          "D": false,
+          "E": true
+        }
+      },
+      "rule": "collect"
     }
   ],
   "answer": [

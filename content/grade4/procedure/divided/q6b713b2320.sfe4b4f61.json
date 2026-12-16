@@ -8,28 +8,54 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 223 = 4 × 3 + 4 × 2 tens + 4 × 2 hundreds"
+   "produces": [
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     20
+    ],
+    [
+     4,
+     200
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 223
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 3 = 12"
+   "produces": 12
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 2 tens = 8 tens = 80"
+   "produces": 80,
+   "inputs": {
+    "a": 4,
+    "b": 20
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 2 hundreds = 8 hundreds = 800"
+   "produces": 800,
+   "inputs": {
+    "a": 4,
+    "b": 200
+   }
   },
   {
    "id": "s4",
@@ -38,8 +64,15 @@
     "s2",
     "s3"
    ],
-   "produces": "12 + 80 + 800 = 892: 4 × 223 = 892",
-   "answers": "q3ded58876c"
+   "produces": 892,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     12,
+     80,
+     800
+    ]
+   }
   }
  ],
  "answer": [

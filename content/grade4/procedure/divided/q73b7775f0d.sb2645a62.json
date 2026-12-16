@@ -1,42 +1,65 @@
 {
-  "problem": "q73b7775f0d",
-  "solution": "sb2645a62",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:amounts"
-      ],
-      "produces": "C + D = (10,345 + 2,000) + (10,345 − 2,000) = 10,345 + 10,345"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:amounts",
-        "s1"
-      ],
-      "produces": "A + C + D = 10,345 + 10,345 + 10,345 = 31,035",
-      "answers": "q3ded58876c"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:amounts"
-      ],
-      "produces": "B = 10,345 − 1,096 = 9,249",
-      "answers": "q05a340fd0a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "A + B + C + D = 31,035 + 9,249 = 40,284",
-      "answers": "q138dfb551a"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q73b7775f0d",
+ "solution": "sb2645a62",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:amounts"
+   ],
+   "produces": [
+    10345,
+    10345
+   ],
+   "inputs": {
+    "base": 10345,
+    "up": 2000,
+    "down": -2000
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:amounts",
+    "s1"
+   ],
+   "produces": 31035,
+   "inputs": {
+    "ns": [
+     10345,
+     10345,
+     10345
+    ]
+   },
+   "answers": "q3ded58876c"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:amounts"
+   ],
+   "produces": 9249,
+   "inputs": {
+    "a": 10345,
+    "b": 1096
+   },
+   "answers": "q05a340fd0a"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 40284,
+   "inputs": {
+    "a": 31035,
+    "b": 9249
+   },
+   "answers": "q138dfb551a"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

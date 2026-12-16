@@ -1,25 +1,71 @@
 {
-  "problem": "qf415f42d92",
-  "solution": "s58c52855",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:unit",
-        "given:k"
-      ],
-      "produces": "the unit triangle, circle, triangle, square repeated three times, positions numbered 1 to 12"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:item"
-      ],
-      "produces": "circles at positions 2, 6, 10"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qf415f42d92",
+ "solution": "s58c52855",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:unit",
+    "given:k"
+   ],
+   "produces": [
+    "triangle",
+    "circle",
+    "triangle",
+    "square",
+    "triangle",
+    "circle",
+    "triangle",
+    "square",
+    "triangle",
+    "circle",
+    "triangle",
+    "square"
+   ],
+   "inputs": {
+    "unit": [
+     "triangle",
+     "circle",
+     "triangle",
+     "square"
+    ],
+    "k": 3
+   },
+   "rule": "write_out"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:item"
+   ],
+   "produces": [
+    2,
+    6,
+    10
+   ],
+   "inputs": {
+    "pattern": [
+     "triangle",
+     "circle",
+     "triangle",
+     "square",
+     "triangle",
+     "circle",
+     "triangle",
+     "square",
+     "triangle",
+     "circle",
+     "triangle",
+     "square"
+    ],
+    "item": "circle",
+    "k": 3
+   },
+   "rule": "find"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

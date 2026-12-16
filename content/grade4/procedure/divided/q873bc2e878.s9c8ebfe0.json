@@ -1,39 +1,60 @@
 {
-  "problem": "q873bc2e878",
-  "solution": "s9c8ebfe0",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:A",
-        "given:k"
-      ],
-      "produces": "the rectangle's area × 9 = 90 sq ft"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "the rectangle's area = 90 ÷ 9 = 10 sq ft"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:side"
-      ],
-      "produces": "A = l × w: 10 = l × 2"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "5 × 2 = 10: l = 5 ft"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q873bc2e878",
+ "solution": "s9c8ebfe0",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:A",
+    "given:k"
+   ],
+   "produces": [
+    90,
+    9
+   ],
+   "inputs": {
+    "A": 90,
+    "k": 9
+   },
+   "rule": "area_setup"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 10,
+   "inputs": {
+    "A": 90,
+    "k": 9
+   },
+   "rule": "area"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:side"
+   ],
+   "produces": [
+    10,
+    2
+   ],
+   "inputs": {
+    "area": 10,
+    "side": 2
+   },
+   "rule": "side_setup"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 5
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

@@ -7,7 +7,15 @@
    "works_on": [
     "given:b"
    ],
-   "produces": "5,342 = 5,000 + 300 + 40 + 2"
+   "produces": [
+    5000,
+    300,
+    40,
+    2
+   ],
+   "inputs": {
+    "n": 5342
+   }
   },
   {
    "id": "split",
@@ -15,56 +23,105 @@
     "given:a",
     "s1"
    ],
-   "produces": "4 × 5,342 = 4 × 5 thousands + 4 × 3 hundreds + 4 × 4 tens + 4 × 2"
+   "produces": [
+    [
+     4,
+     5000
+    ],
+    [
+     4,
+     300
+    ],
+    [
+     4,
+     40
+    ],
+    [
+     4,
+     2
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": [
+     5000,
+     300,
+     40,
+     2
+    ]
+   },
+   "rule": "split"
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 5 thousands = 20 thousands"
+   "produces": 20000,
+   "inputs": {
+    "a": 4,
+    "b": 5000
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "s2"
    ],
-   "produces": "20 thousands = 20,000"
+   "produces": 20000,
+   "inputs": {
+    "counts": {
+     "1000": 20
+    }
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 3 hundreds = 12 hundreds"
+   "produces": 1200,
+   "inputs": {
+    "a": 4,
+    "b": 300
+   }
   },
   {
    "id": "s5",
    "works_on": [
     "s4"
    ],
-   "produces": "12 hundreds = 1,200"
+   "produces": 1200,
+   "inputs": {
+    "counts": {
+     "100": 12
+    }
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 4 tens = 16 tens"
+   "produces": 160,
+   "inputs": {
+    "a": 4,
+    "b": 40
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "16 tens = 160"
+   "produces": 160
   },
   {
    "id": "s8",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 2 = 8"
+   "produces": 8
   },
   {
    "id": "s9",
@@ -74,8 +131,16 @@
     "s7",
     "s8"
    ],
-   "produces": "20,000 + 1,200 + 160 + 8 = 21,368: 4 × 5,342 = 21,368",
-   "answers": "q3ded58876c"
+   "produces": 21368,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     20000,
+     1200,
+     160,
+     8
+    ]
+   }
   }
  ],
  "answer": [

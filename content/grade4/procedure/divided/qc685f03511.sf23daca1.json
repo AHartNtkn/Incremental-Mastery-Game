@@ -1,73 +1,149 @@
 {
-  "problem": "qc685f03511",
-  "solution": "sf23daca1",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:cuts"
-      ],
-      "produces": "the 7 cm × 2 cm and 4 cm × 2 cm rectangles side by side (7 cm + 4 cm = 11 cm) under the 9 cm × 6 cm rectangle: an 11 cm × (6 cm + 2 cm = 8 cm) block less an (11 cm − 9 cm = 2 cm) × 6 cm gap"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "F = (11 cm × 8 cm) − (2 cm × 6 cm)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "11 × 8 = 88",
-      "answers": "qbb84c71324"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "2 × 6 = 12"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3",
-        "s4"
-      ],
-      "produces": "88 − 12 = 76: the smaller rectangles cover 76 cm²",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:l",
-        "given:w",
-        "s5"
-      ],
-      "produces": "A = (15 cm × 26 cm) − 76 cm²"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6"
-      ],
-      "produces": "15 × 26 = 390",
-      "answers": "q01bc589874"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s6",
-        "s7"
-      ],
-      "produces": "390 − 76 = 314: A = 314 cm²",
-      "answers": "q05a340fd0a"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "qc685f03511",
+ "solution": "sf23daca1",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:cuts"
+   ],
+   "produces": {
+    "whole": [
+     11,
+     8
+    ],
+    "gap": [
+     2,
+     6
+    ]
+   },
+   "inputs": {
+    "cuts": [
+     [
+      "9 cm",
+      "6 cm"
+     ],
+     [
+      "7 cm",
+      "2 cm"
+     ],
+     [
+      "4 cm",
+      "2 cm"
+     ]
+    ]
+   },
+   "rule": "pack"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    [
+     11,
+     8
+    ],
+    [
+     2,
+     6
+    ]
+   ],
+   "inputs": {
+    "whole": [
+     11,
+     8
+    ],
+    "cut": [
+     2,
+     6
+    ]
+   },
+   "rule": "less"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 88,
+   "inputs": {
+    "a": 11,
+    "b": 8
+   },
+   "answers": "qbb84c71324"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 12
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3",
+    "s4"
+   ],
+   "produces": 76,
+   "inputs": {
+    "a": 88,
+    "b": 12
+   },
+   "answers": "qd78f219998"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "given:l",
+    "given:w",
+    "s5"
+   ],
+   "produces": [
+    [
+     15,
+     26
+    ],
+    76
+   ],
+   "inputs": {
+    "whole": [
+     "26 cm",
+     "15 cm"
+    ],
+    "cut": 76
+   },
+   "rule": "less"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6"
+   ],
+   "produces": 390,
+   "inputs": {
+    "a": 15,
+    "b": 26
+   },
+   "answers": "q01bc589874"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s6",
+    "s7"
+   ],
+   "produces": 314,
+   "inputs": {
+    "a": 390,
+    "b": 76
+   },
+   "answers": "q05a340fd0a"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

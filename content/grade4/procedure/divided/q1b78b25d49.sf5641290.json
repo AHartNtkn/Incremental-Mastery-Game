@@ -1,33 +1,52 @@
 {
-  "problem": "q1b78b25d49",
-  "solution": "sf5641290",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n",
-        "given:u"
-      ],
-      "produces": "399,499 is between 399,000 and 400,000, the multiples of 1,000 next to it"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "halfway between 399,000 and 400,000 is 399,500"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:n",
-        "s1",
-        "s2"
-      ],
-      "produces": "399,499 < 399,500: nearer 399,000; 399,499 rounded to the nearest thousand is 399,000"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q1b78b25d49",
+ "solution": "sf5641290",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n",
+    "given:u"
+   ],
+   "produces": [
+    399000,
+    400000
+   ],
+   "inputs": {
+    "n": 399499,
+    "u": 1000
+   },
+   "rule": "bracket"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 399500,
+   "inputs": {
+    "bounds": [
+     399000,
+     400000
+    ]
+   },
+   "rule": "halfway"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:n",
+    "s1",
+    "s2"
+   ],
+   "produces": 399000,
+   "inputs": {
+    "a": 399499,
+    "b": 399500
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

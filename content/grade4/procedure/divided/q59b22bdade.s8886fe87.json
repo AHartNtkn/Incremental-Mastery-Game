@@ -8,35 +8,66 @@
     "given:a",
     "given:b"
    ],
-   "produces": "4 × 316 = 4 × 3 hundreds + 4 × 1 ten + 4 × 6"
+   "produces": [
+    [
+     4,
+     300
+    ],
+    [
+     4,
+     10
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "inputs": {
+    "a": 4,
+    "b": 316
+   },
+   "rule": "split"
   },
   {
    "id": "s1",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 3 hundreds = 12 hundreds"
+   "produces": 1200,
+   "inputs": {
+    "a": 4,
+    "b": 300
+   }
   },
   {
    "id": "s2",
    "works_on": [
     "s1"
    ],
-   "produces": "12 hundreds = 1,200"
+   "produces": 1200,
+   "inputs": {
+    "counts": {
+     "100": 12
+    }
+   }
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 1 ten = 4 tens = 40"
+   "produces": 40,
+   "inputs": {
+    "a": 4,
+    "b": 10
+   }
   },
   {
    "id": "s4",
    "works_on": [
     "split"
    ],
-   "produces": "4 × 6 = 24"
+   "produces": 24
   },
   {
    "id": "s5",
@@ -45,8 +76,15 @@
     "s3",
     "s4"
    ],
-   "produces": "1,200 + 40 + 24 = 1,264: 4 × 316 = 1,264",
-   "answers": "q3ded58876c"
+   "produces": 1264,
+   "answers": "q3ded58876c",
+   "inputs": {
+    "ns": [
+     1200,
+     40,
+     24
+    ]
+   }
   }
  ],
  "answer": [

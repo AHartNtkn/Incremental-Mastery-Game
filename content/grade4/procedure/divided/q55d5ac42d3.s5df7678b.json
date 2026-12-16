@@ -7,7 +7,10 @@
    "works_on": [
     "given:a"
    ],
-   "produces": "32 = 30 + 2"
+   "produces": [
+    30,
+    2
+   ]
   },
   {
    "id": "split",
@@ -15,21 +18,50 @@
     "given:b",
     "s1"
    ],
-   "produces": "32 × 43 = 2 × 3 ones + 2 × 4 tens + 3 tens × 3 ones + 3 tens × 4 tens"
+   "produces": [
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     40
+    ],
+    [
+     30,
+     3
+    ],
+    [
+     30,
+     40
+    ]
+   ],
+   "inputs": {
+    "a": [
+     30,
+     2
+    ],
+    "b": 43
+   },
+   "rule": "split"
   },
   {
    "id": "s2",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 3 ones = 6 ones"
+   "produces": 6
   },
   {
    "id": "s3",
    "works_on": [
     "split"
    ],
-   "produces": "2 × 4 tens = 8 tens"
+   "produces": 80,
+   "inputs": {
+    "a": 2,
+    "b": 40
+   }
   },
   {
    "id": "s4",
@@ -37,28 +69,41 @@
     "s2",
     "s3"
    ],
-   "produces": "8 tens 6 ones = 86: 2 × 43 = 86"
+   "produces": 86
   },
   {
    "id": "s5",
    "works_on": [
     "split"
    ],
-   "produces": "3 tens × 3 ones = 9 tens = 90"
+   "produces": 90,
+   "inputs": {
+    "a": 30,
+    "b": 3
+   }
   },
   {
    "id": "s6",
    "works_on": [
     "split"
    ],
-   "produces": "3 tens × 4 tens = 12 hundreds"
+   "produces": 1200,
+   "inputs": {
+    "a": 30,
+    "b": 40
+   }
   },
   {
    "id": "s7",
    "works_on": [
     "s6"
    ],
-   "produces": "12 hundreds = 1,200"
+   "produces": 1200,
+   "inputs": {
+    "counts": {
+     "100": 12
+    }
+   }
   },
   {
    "id": "s8",
@@ -66,7 +111,11 @@
     "s5",
     "s7"
    ],
-   "produces": "1,200 + 90 = 1,290: 30 × 43 = 1,290"
+   "produces": 1290,
+   "inputs": {
+    "a": 1200,
+    "b": 90
+   }
   },
   {
    "id": "s9",
@@ -74,8 +123,12 @@
     "s4",
     "s8"
    ],
-   "produces": "86 + 1,290 = 1,376: 32 × 43 = 1,376",
-   "answers": "q138dfb551a"
+   "produces": 1376,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 86,
+    "b": 1290
+   }
   }
  ],
  "answer": [

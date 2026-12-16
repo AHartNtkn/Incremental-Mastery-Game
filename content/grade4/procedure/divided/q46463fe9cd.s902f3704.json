@@ -1,31 +1,46 @@
 {
-  "problem": "q46463fe9cd",
-  "solution": "s902f3704",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "17/10 = 10/10 + 7/10"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10/10 = 1"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "1 + 7/10 = 1 7/10"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q46463fe9cd",
+ "solution": "s902f3704",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": [
+    "10/10",
+    "7/10"
+   ],
+   "inputs": {
+    "x": "17/10"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 1,
+   "inputs": {
+    "w": "10/10"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "1 7/10",
+   "inputs": {
+    "xs": [
+     1,
+     "7/10"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }
