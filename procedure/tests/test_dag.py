@@ -206,6 +206,16 @@ class Combinations(unittest.TestCase):
         self.assertEqual(n["sum3"]["prereqs"], ["add", "mul"])
         self.assertEqual(n["sum3"]["problems"], 2)
 
+    def test_steps_listed_in_another_order_are_no_decision(self):
+        s = Subject()
+        add_problem(s, "p1"); add_problem(s, "p2")
+        for p in ("m1", "m2"):
+            s.problem(p, "mul", [("base", ["given:x"]), ("mul", ["s0"])])
+        s.problem("q1", "sum3", [("add", ["given:x"]), ("mul", ["given:y"]), ("base", ["s0", "s1"])])
+        s.problem("q2", "sum3", [("mul", ["given:y"]), ("add", ["given:x"]), ("base", ["s0", "s1"])])
+        s.labels["forms"] = {"q1": "F", "q2": "F"}
+        self.assertNotIn("sum3", s.nodes())
+
     def test_a_next_skill_that_differs_only_between_forms_is_no_decision(self):
         s = Subject()
         add_problem(s, "p1"); add_problem(s, "p2")
@@ -238,9 +248,27 @@ class StepsThatRecurTogether(unittest.TestCase):
     def test_a_group_with_a_step_giving_an_answer_of_its_own_is_not_one_step(self):
         s = self.subject()
         for p in ("t1", "t2"):
+            s.problem(p, "twice", [("add", ["given:x"]), ("mul", ["s0"]), ("twice", ["s1"])])
+            s.divided[f"{p}.a"]["answer"] = ["s0", "s2"]
+        self.assertEqual(s.nodes()["twice"]["prereqs"], ["add", "mul"])
+
+    def test_a_step_listed_inside_a_group_but_not_feeding_it_is_no_part_of_it(self):
+        s = self.subject()
+        for p in ("t1", "t2"):
             s.problem(p, "twice", [("add", ["given:x"]), ("add", ["given:y"]), ("mul", ["s0"]), ("twice", ["s2"])])
             s.divided[f"{p}.a"]["answer"] = ["s1", "s3"]
-        self.assertEqual(s.nodes()["twice"]["prereqs"], ["add", "mul"])
+        self.assertEqual(s.nodes()["twice"]["prereqs"], ["sum3"])
+
+    def test_the_order_steps_are_listed_in_changes_nothing(self):
+        s = self.subject()
+        for p in ("t1", "t2"):
+            s.problem(p, "twice", [("add", ["given:x"]), ("mul", ["given:y"]), ("twice", ["s0", "s1"])])
+        a = s.build()[0]
+        for p in ("t1", "t2"):
+            st = s.divided[f"{p}.a"]["steps"]
+            st[0]["works_on"], st[1]["works_on"] = ["given:y"], ["given:x"]
+            s.labels["steps"][f"{p}.a.s0"], s.labels["steps"][f"{p}.a.s1"] = "mul", "add"
+        self.assertEqual(s.build()[0], a)
 
     def test_a_group_that_is_the_whole_method_is_not_one_step(self):
         s = self.subject()

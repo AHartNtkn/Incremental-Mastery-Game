@@ -17,7 +17,8 @@ domain/collect/collected.json   (P step 1; written by job 1, read by jobs 2 and 
 divided/<problem>.<solution>.json   (P step 2; written by job 2)
     One worked solution divided into its steps:
       problem, solution   the ids above
-      steps      [{id, works_on, produces, decides?, answers?}], in order
+      steps      [{id, works_on, produces, decides?, answers?}], each after the steps it works on; the list's
+                 order means nothing beyond that, since steps that don't depend on each other have no order
                    works_on   what the step works on: "given:<name>" for what the problem gives, or the id of
                               an earlier step
                    produces   what it produces, as values, figures and relations, never the source's words

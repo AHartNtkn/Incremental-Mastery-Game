@@ -16,8 +16,9 @@
 // example's script. A problem the component can't replay, or whose end state isn't the worked answer, is
 // listed and left out.
 //
-// The script has one entry per worked step, in order: the drops it takes, and a last entry for the drop that
-// states the answer where the steps don't.
+// The script has one entry per worked step, in the order the solution lists them, which is one order the steps
+// can be taken in (each after the steps it works on), not an order the player must keep: the drops it takes, and
+// a last entry for the drop that states the answer where the steps don't.
 //
 // Whether a step is the player's or the base's is decided step by step, from its values (P, "Where the graph
 // starts"): a worked step tagged `base` is still the player's to take, by a drop like any other (interfaces/README.md,

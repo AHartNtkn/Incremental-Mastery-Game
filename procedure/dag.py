@@ -34,7 +34,7 @@ Job 3 labels each solution with the skill its method is, and each step with the 
   belongs to that skill.
 - When a combination is its own skill. A skill whose solutions have no step of their own is made only of other
   skills. It is a skill when which skill comes next differs between its solutions of one form; when every solution
-  of each form uses the same skills in the same order it is practice of them, not a skill, and a step using it uses what all its
+  of each form has the same shape it is practice of them, not a skill, and a step using it uses what all its
   solutions use.
 - A skill isn't one problem's quirk. A skill only one collected problem needs is a skill only where the
   material teaches it in its own right (lookup "own_right", or "own_right_method" for one of several methods of a
@@ -48,7 +48,6 @@ problems, listed on the node as `extras`, and adds no edge. A use of a result se
 method with the fewest skills before it. Edges implied by others are not drawn, and skills that come before each
 other are refused with the problems behind each edge.
 """
-import difflib
 import graphlib
 import json
 import pathlib
@@ -80,6 +79,31 @@ def own_steps(d, labels, key, standalone):
         else:
             uses.append(lab)
     return own, uses
+
+
+def shape(d, kind_of):
+    """A solution's shape: the kinds of its steps, and which kind works on which kind's result. kind_of(step id) is
+    the step's kind, or None for a step that passes on what it works on (a base step, or one left out). Only what
+    each step works on counts, never the order the solution lists its steps in: steps that don't depend on each
+    other have no order between them. A step working on a step of its own kind adds nothing, so repeats of a step
+    are one."""
+    steps = {s["id"]: s for s in d["steps"]}
+    memo = {}
+
+    def kinds_into(x):
+        """The kinds whose results reach input x (a step id or a given), through steps that pass theirs on."""
+        if x not in steps:
+            return frozenset()
+        if x not in memo:
+            memo[x] = frozenset()  # a step never works on itself; this only guards malformed input
+            k = kind_of(x)
+            memo[x] = frozenset({k}) if k is not None else frozenset().union(
+                *[kinds_into(w) for w in steps[x].get("works_on") or []])
+        return memo[x]
+    kinds = {kind_of(x) for x in steps} - {None}
+    uses = {(a, kind_of(x)) for x in steps if kind_of(x) is not None
+            for w in steps[x].get("works_on") or [] for a in kinds_into(w) if a != kind_of(x)}
+    return tuple(sorted(kinds)), tuple(sorted(uses))
 
 
 def cycles(prereqs):
@@ -145,21 +169,13 @@ def build(collected, divided, labels, answers, base, collapse=True):
     split = {k: own_steps(divided[k], labels, k, standalone) for k in divided}
 
     # steps that recur together and do what a listed skill does are one step of that skill (P step 3, "Steps that
-    # recur together"): a run of steps, each working on the one before, whose skills in order are the steps another
-    # skill's method takes (method_steps below, from its own solutions, made only of other skills)
-    def collapsed(k):
-        """[(step id, question)] of a solution's steps that use other skills, repeats run together."""
-        out = []
-        for s in divided[k]["steps"]:
-            lab = labels["steps"][f"{k}.{s['id']}"]
-            if lab == "base" or s["id"] in split[k][0]:
-                continue
-            q = question(lab)
-            if out and out[-1][1] == q:
-                out[-1] = (out[-1][0] + [s["id"]], q)
-            else:
-                out.append(([s["id"]], q))
-        return out
+    # recur together"): a group of steps whose shape is the shape of another skill's method (from its own
+    # solutions, made only of other skills)
+    def kind_used(k):
+        """A solution's step -> the question of the skill it uses, None for base and for its own steps."""
+        own = split[k][0]
+        return lambda x: (None if labels["steps"][f"{k}.{x}"] == "base" or x in own
+                          else question(labels["steps"][f"{k}.{x}"]))
     by_skill = {}
     for k, sk in labels["solutions"].items():
         by_skill.setdefault(sk, []).append(k)
@@ -168,15 +184,15 @@ def build(collected, divided, labels, answers, base, collapse=True):
         if all(not split[k][0] for k in ks):
             counts, per_form = {}, {}
             for k in ks:
-                t = tuple(q for _, q in collapsed(k))
+                t = shape(divided[k], kind_used(k))
                 counts[t] = counts.get(t, 0) + 1
                 per_form.setdefault((labels.get("forms") or {}).get(k.split(".")[0]), set()).add(t)
             if not any(len(v) > 1 for v in per_form.values()):
                 continue  # practice of the skills it uses, no skill to be one step of (P "When a combination ...")
             t = max(counts, key=lambda x: (counts[x], x))
-            if len(t) >= 2 and not is_base(sk):
+            if len(t[0]) >= 2 and not is_base(sk):
                 known.setdefault(t, sk)
-    # a run is one step of S only where S doesn't itself rest on the solution's skill: the graph built without
+    # a group is one step of S only where S doesn't itself rest on the solution's skill: the graph built without
     # these groups says which skills come before which
     after = {}
     if collapse and known:
@@ -189,32 +205,36 @@ def build(collected, divided, labels, answers, base, collapse=True):
                 if x not in seen:
                     seen.add(x); todo.extend(pre.get(x, ()))
             after[n["id"]] = seen
-    grouped = {}  # solution key -> [(skill, step ids)] for each run that is one step of a listed skill
+    grouped = {}  # solution key -> [(skill, step ids)] for each group that is one step of a listed skill
     for k in (divided if collapse else ()):
-        run, sk = collapsed(k), labels["solutions"][k]
+        sk, kind = labels["solutions"][k], kind_used(k)
         feeds = {s["id"]: set(s.get("works_on") or []) for s in divided[k]["steps"]}
-        i = 0
-        while i < len(run):
-            for t, s2 in sorted(known.items(), key=lambda x: -len(x[0])):
-                n = len(t)
-                if (s2 in (sk, question(sk)) or question(sk) in t or tuple(q for _, q in run[i:i + n]) != t
-                        or sk in after.get(s2, ()) or any(m in after.get(s2, ()) for m in multi.get(question(sk), ()))):
+        cand = [x for x in feeds if kind(x) is not None]
+        raw = {x for x in feeds if labels["steps"][f"{k}.{x}"] == "base"}
+        outside_use = lambda y, inside: y in divided[k]["answer"] or any(y in feeds[z] for z in feeds if z not in inside)
+        taken = set()
+        for t, s2 in sorted(known.items(), key=lambda x: (-len(x[0][0]), x[0])):
+            if (s2 in (sk, question(sk)) or question(sk) in t[0] or sk in after.get(s2, ())
+                    or any(m in after.get(s2, ()) for m in multi.get(question(sk), ()))):
+                continue
+            for v in cand:
+                if v in taken or kind(v) not in t[0]:
                     continue
-                inside = {x for ids, _ in run[i:i + n] for x in ids}
-                if n == len(run) and not split[k][0]:
+                # v and everything that went into it among the steps that use skills of S's method
+                inside, todo = set(), [v]
+                while todo:
+                    x = todo.pop()
+                    if x not in inside and x in cand and x not in taken and kind(x) in t[0]:
+                        inside.add(x); todo.extend(feeds[x])
+                if shape(divided[k], lambda x: kind(x) if x in inside else None) != t:
+                    continue
+                if inside == set(cand) and not split[k][0]:
                     continue  # the whole method: the same method as s2 (P "Different methods and different questions"), not a group
-                last = set(run[i + n - 1][0])
-                if any(not any(y in feeds[z] for z in feeds if z not in inside) and y not in last
-                       and not any(y in feeds[z] for z in inside) for y in inside - last):
-                    continue  # a step besides the last gives an answer of its own: the group gives more than s2 does
-                raw = {s["id"] for s in divided[k]["steps"] if labels["steps"][f"{k}.{s['id']}"] == "base"}
-                if (all(feeds[run[j + 1][0][0]] & set(run[j][0]) for j in range(i, i + n - 1))
-                        and all(x.startswith("given:") or x in raw or x in inside
-                                for x in set().union(*(feeds[y] for y in inside)))):
-                    grouped.setdefault(k, []).append((s2, [x for ids, _ in run[i:i + n] for x in ids]))
-                    i += n - 1
-                    break
-            i += 1
+                if any(outside_use(y, inside) for y in inside - {v}):
+                    continue  # a step besides the last gives a result of its own: the group gives more than s2 does
+                if all(x.startswith("given:") or x in raw or x in inside for y in inside for x in feeds[y]):
+                    grouped.setdefault(k, []).append((s2, sorted(inside)))
+                    taken |= inside
     for k, gs in grouped.items():
         own, uses = split[k]
         drop = {x for _, ids in gs for x in ids}
@@ -235,18 +255,8 @@ def build(collected, divided, labels, answers, base, collapse=True):
     quirks = {sk for sk, ps in lookup.problems_using(labels).items()
               if len(ps) == 1 and False in (yes("own_right", sk), yes("own_right_method", sk))}
 
-    def sequence(k):
-        """The skills a solution's steps use, in the order its steps take them, each by its question."""
-        sk = labels["solutions"][k]
-        out = []
-        for s in divided[k]["steps"]:
-            lab = labels["steps"][f"{k}.{s['id']}"]
-            if s["id"] not in split[k][0] and lab != "base":
-                out.append(question(lab))
-        return tuple(out)
-
-    # made only of other skills: no solution has a step of its own. Practice when the solutions of each form use the
-    # same skills in the same order; a skill when which skill comes next differs among problems of one form
+    # made only of other skills: no solution has a step of its own. Practice when the solutions of each form have the
+    # same shape; a skill when which skill comes next differs among problems of one form
     made_of_others = {g for g, ks in groups.items() if ks and all(not split[k][0] for k in ks)}
     forms = labels.get("forms") or {}
 
@@ -254,7 +264,7 @@ def build(collected, divided, labels, answers, base, collapse=True):
         """Whether which skill comes next differs among its problems of one form (labels.json forms)."""
         by_form = {}
         for k in groups[g]:
-            by_form.setdefault(forms.get(k.split(".")[0]), set()).add(sequence(k))
+            by_form.setdefault(forms.get(k.split(".")[0]), set()).add(shape(divided[k], kind_used(k)))
         return any(len(s) > 1 for s in by_form.values())
     combos = {g for g in made_of_others if not decides(g)}
     decided = made_of_others - combos
@@ -296,46 +306,53 @@ def build(collected, divided, labels, answers, base, collapse=True):
     versions = {}  # "version:<skill>:<i>" -> the skills that do one step of the skill's method, each in some forms
 
     def versions_of(g, byform, common):
-        """The steps of g's method that every form takes, each form by a skill no other form uses for it: lined up
-        by the order the skills come in each form's solutions."""
+        """The steps of g's method that every form takes, each form by a skill no other form uses for it: matched
+        up by the shape of each form's solutions, so a step of one form is the step of another that takes its place
+        in the same shape."""
         if len(byform) < 2:
             return []
-        seqs = {}
+        shapes = {}
         for k in own_sols[g]:
             f = forms.get(k.split(".")[0], k.split(".")[0])
-            t = tuple(question(u) for u in split[k][1])
-            seqs.setdefault(f, {}).setdefault(t, 0)
-            seqs[f][t] += 1
-        # each form's solution lined up with the shortest usual solution of any form, by the solution of that form
-        # whose steps line up with it most
-        usual = {f: max(c, key=lambda t: (c[t], t)) for f, c in seqs.items()}
-        fs = sorted(usual, key=lambda f: (len(usual[f]) == 0, len(usual[f]), f))
+            in_group = {x: s2 for s2, ids in grouped.get(k, []) for x in ids}
+            kind = kind_used(k)
+            t = shape(divided[k], lambda x: in_group.get(x) or kind(x))
+            shapes.setdefault(f, {}).setdefault(t, 0)
+            shapes[f][t] += 1
+        # each form's shape matched with the smallest usual shape of any form, by the shape of that form that
+        # matches it most
+        usual = {f: max(c, key=lambda t: (c[t], t)) for f, c in shapes.items()}
+        fs = sorted(usual, key=lambda f: (len(usual[f][0]) == 0, len(usual[f][0]), f))
         ref = usual[fs[0]]
 
-        def line_up(t):
-            """ref's step -> (the skills of t at that step, whether they line up one for one)"""
-            m = {}
-            for op, i1, i2, j1, j2 in difflib.SequenceMatcher(a=ref, b=t, autojunk=False).get_opcodes():
-                if op == "equal" or (op == "replace" and i2 - i1 == j2 - j1):
-                    m.update({i1 + d: ({t[j1 + d]}, True) for d in range(i2 - i1)})
-                elif op == "replace" and i2 - i1 == 1:
-                    m[i1] = (set(t[j1:j2]), False)  # one step of ref done in several here: one of them is it
+        def match(t):
+            """ref's step -> (the skills of t in its place, whether one skill takes it): the skills both have
+            match themselves; where ref has one skill t lacks, t's skills ref lacks take its place if putting
+            that skill in for them gives ref's shape (several of them: one step of ref done in several here)"""
+            m = {x: ({x}, True) for x in set(ref[0]) & set(t[0])}
+            missing, extra = set(ref[0]) - set(t[0]), set(t[0]) - set(ref[0])
+            if len(missing) == 1 and extra:
+                (x,) = missing
+                put = lambda y: x if y in extra else y
+                uses = tuple(sorted({(put(a), put(b)) for a, b in t[1] if put(a) != put(b)}))
+                if uses == ref[1]:
+                    m[x] = (extra, len(extra) == 1)
             return m
-        at = {j: {fs[0]: ({ref[j]}, True)} for j in range(len(ref))}
+        at = {x: {fs[0]: ({x}, True)} for x in ref[0]}
         for f in fs[1:]:
-            best = max(seqs[f], key=lambda t: (sum(2 if ok else 1 for _, ok in line_up(t).values()), seqs[f][t], t))
-            for j, v in line_up(best).items():
-                at[j][f] = v
+            best = max(shapes[f], key=lambda t: (sum(2 if ok else 1 for _, ok in match(t).values()), shapes[f][t], t))
+            for x, v in match(best).items():
+                at[x][f] = v
         out = []
-        for j in range(len(ref)):
-            vs = at[j]
+        for x in ref[0]:
+            vs = at[x]
             every = set().union(*[v for v, _ in vs.values()])
             if (len(vs) == len(fs) and len(every) > 1 and not every & common
                     and all(v <= byform.get(f, set()) for f, (v, _) in vs.items())
                     and not any(v == g or is_base(v) for v in every)):
-                # the version picked is one that lines up one for one; a form that does the step in several
+                # the version picked is one that takes the step alone; a form that does the step in several
                 # skills shows it takes the step, not which of them is it
-                out.append({x for v, ok in vs.values() if ok for x in v})
+                out.append({y for v, ok in vs.values() if ok for y in v})
         return out
     prereqs, extras, own_rules, requests = {}, {}, {}, []
     settled = {(labels["solutions"][k], forms.get(k.split(".")[0])) for k in labels.get("hard_problems") or []}
@@ -463,22 +480,18 @@ def build(collected, divided, labels, answers, base, collapse=True):
 
     def method_steps(g):
         """The steps a skill's method takes, which tell it apart from other methods that take in and produce the
-        same things (P step 3, naming item 1): the skills its solutions' steps use, in order, each by its question, "own" for a step of its own, repeats run together;
-        the order most of its solutions take."""
+        same things (P step 3, naming item 1): the shape most of its solutions have, the skills its steps use each
+        by its question and "own" for a step of its own, with which works on which. No order: only what each step
+        works on."""
         if not own_sols.get(g):
             return None
-        seqs = {}
+        shapes = {}
         for k in own_sols[g]:
-            out = []
-            for s in divided[k]["steps"]:
-                lab = labels["steps"][f"{k}.{s['id']}"]
-                if lab == "base":
-                    continue
-                x = "own" if s["id"] in split[k][0] else question(lab)
-                if not out or out[-1] != x:
-                    out.append(x)
-            seqs[tuple(out)] = seqs.get(tuple(out), 0) + 1
-        return list(max(seqs, key=lambda t: (seqs[t], t)))
+            own, kind = split[k][0], kind_used(k)
+            t = shape(divided[k], lambda x: "own" if x in own else kind(x))
+            shapes[t] = shapes.get(t, 0) + 1
+        kinds, uses = max(shapes, key=lambda t: (shapes[t], t))
+        return {"steps": list(kinds), "uses": [list(u) for u in uses]}
 
     out_nodes = []
     for g in order:
@@ -490,7 +503,7 @@ def build(collected, divided, labels, answers, base, collapse=True):
                           "problems": len({k.split(".")[0] for k in nodes[g]})})
     problems = {g: sorted({k.split(".")[0] for k in nodes[g]}) for g in nodes}
     notes = [f"{len(quirks)} one-problem skills not taught in their own right, left out",
-             f"{len(combos)} methods made of other skills always in the same order, practice of them",
+             f"{len(combos)} methods made of other skills always in the same shape, practice of them",
              f"{len(decided)} methods made of other skills whose next skill differs between problems, skills of their own",
              f"{len(requests)} forms whose collected problems don't show whether they need a skill every other form uses: "
              "a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"]
