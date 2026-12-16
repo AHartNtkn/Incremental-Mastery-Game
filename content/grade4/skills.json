@@ -110,9 +110,12 @@
    "givens": {
     "claim": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "true if the property holds for every such number, false if not; when false, also any one whole number of that kind (and in the range) for which it fails",
    "sampled": [
@@ -126,9 +129,12 @@
    "givens": {
     "points": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every segment whose endpoints are two of the points, each listed once (segment PQ and segment QP are the same), in any order",
    "sampled": [
@@ -143,9 +149,12 @@
    "givens": {
     "angle": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); rays: a list, each item a list, each item a list, each item a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "its kind: acute, right, obtuse or straight",
    "sampled": [
@@ -175,10 +184,18 @@
    "givens": {
     "corners": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the measure of the angle they fill",
    "sampled": [
@@ -197,9 +214,12 @@
    "givens": {
     "d": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "its measure in degrees",
    "sampled": [
@@ -224,9 +244,12 @@
     "n": "a whole number (only in some problems), every number in it at most 1,000",
     "whole": "a whole number (only in some problems), every number in it at most 1,000"
    },
-   "method_steps": [
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the measure in degrees of one unknown part (all unknown parts are equal)",
    "sampled": [
@@ -266,11 +289,22 @@
    "givens": {
     "d": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own",
-    "product",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ],
+     [
+      "product",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the fraction of a full turn it is (a full turn is 360°); any fraction equal to it counts",
    "sampled": [
@@ -286,9 +320,12 @@
    "givens": {
     "parts": "a list, each item a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "sum"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the measure of that angle",
    "sampled": [
@@ -303,9 +340,12 @@
    "givens": {
     "d": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the whole number of angles of that size that exactly fill the 360° around a point, or that no whole number does",
    "sampled": [
@@ -319,8 +359,8 @@
     "sum"
    ],
    "extras": [
-    "divide_bracket",
-    "unit_add_sub"
+    "difference_add_up",
+    "divide_bracket"
    ],
    "givens": {
     "areas": "a list, each item a whole number, every number in it at most 10,000",
@@ -328,10 +368,13 @@
     "lengths": "a list, each item a whole number or nothing, every number in it at most 10,000",
     "side": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "own",
-    "div_fact_remainder"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder",
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the length of each part along the other side, and that whole side",
    "sampled": [
@@ -355,9 +398,12 @@
     "model": "a record of columns: a whole number; shaded: a whole number, every number in it at most 10",
     "r": "a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "equiv_scale"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction",
    "sampled": [
@@ -384,12 +430,28 @@
     "model": "a record of columns: a whole number; shaded: a whole number, every number in it at most 10",
     "r": "a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "equiv_scale",
-    "frac_add_like",
-    "whole_times_frac"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale",
+     "frac_add_like",
+     "own",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "own",
+      "equiv_scale"
+     ],
+     [
+      "own",
+      "frac_add_like"
+     ],
+     [
+      "own",
+      "whole_times_frac"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "sampled": [
@@ -406,9 +468,12 @@
    "givens": {
     "x": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the fraction as its numerator times the unit fraction of its denominator",
    "sampled": [
@@ -436,12 +501,23 @@
    "givens": {
     "x": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "frac_vs_benchmark",
-    "frac_sub_like",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_sub_like",
+     "frac_vs_benchmark",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_sub_like",
+      "own"
+     ],
+     [
+      "frac_vs_benchmark",
+      "frac_sub_like"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
    "sampled": [
@@ -474,15 +550,55 @@
     "w": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "width": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "sum",
-    "own",
-    "times_ten",
-    "sum",
-    "own",
-    "product",
-    "base:add_sub_within_1000"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "factor_regroup",
+     "own",
+     "product",
+     "sum",
+     "times_ten",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "factor_regroup",
+      "product"
+     ],
+     [
+      "factor_regroup",
+      "times_ten"
+     ],
+     [
+      "factor_regroup",
+      "unit_times_digit"
+     ],
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "product",
+      "sum"
+     ],
+     [
+      "sum",
+      "factor_regroup"
+     ],
+     [
+      "sum",
+      "own"
+     ],
+     [
+      "times_ten",
+      "sum"
+     ],
+     [
+      "unit_times_digit",
+      "times_ten"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the area of the border left showing",
    "sampled": [
@@ -509,15 +625,45 @@
     "w": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "width": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "mixed_add",
-    "own",
-    "whole_times_mixed",
-    "product",
-    "whole_times_mixed",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "own",
+     "product",
+     "sum",
+     "whole_times_mixed"
+    ],
+    "uses": [
+     [
+      "mixed_add",
+      "own"
+     ],
+     [
+      "own",
+      "mixed_add"
+     ],
+     [
+      "own",
+      "product"
+     ],
+     [
+      "own",
+      "whole_times_mixed"
+     ],
+     [
+      "product",
+      "sum"
+     ],
+     [
+      "whole_times_mixed",
+      "product"
+     ],
+     [
+      "whole_times_mixed",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the area of the border left showing, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "sampled": [
@@ -896,9 +1042,12 @@
    "givens": {
     "claim": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "true or false, with the reason",
    "sampled": [
@@ -919,13 +1068,36 @@
    "givens": {
     "t": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "product",
-    "own",
-    "unit_times_digit",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "product",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "product",
+      "own"
+     ],
+     [
+      "unit_times_digit",
+      "difference"
+     ],
+     [
+      "unit_times_digit",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the smaller angle between the hour and minute hands",
    "sampled": [
@@ -941,10 +1113,13 @@
    "givens": {
     "coins": "a record of dime: a whole number; penny: a whole number; quarter: a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "what they are worth in cents",
    "sampled": [
@@ -963,12 +1138,32 @@
     "a": "a list, each item a list, each item a fraction or a whole number, every number in it at most 100",
     "b": "a list, each item a list, each item a fraction or a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "whole_times_frac",
-    "to_mixed",
-    "frac_compare",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_compare",
+     "own",
+     "to_mixed",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "frac_compare",
+      "own"
+     ],
+     [
+      "to_mixed",
+      "frac_compare"
+     ],
+     [
+      "to_mixed",
+      "own"
+     ],
+     [
+      "whole_times_frac",
+      "to_mixed"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which collection has the greater total size, or that the totals are equal",
    "sampled": [
@@ -984,10 +1179,18 @@
    "givens": {
     "pairs": "a list, each item a list, each item a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "unit_times_digit",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the total size",
    "sampled": [
@@ -1006,11 +1209,23 @@
     "limit": "a whole number, every number in it at most 100",
     "pairs": "a list, each item a list, each item a fraction or a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "whole_times_frac",
-    "to_mixed",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_mixed",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "to_mixed",
+      "own"
+     ],
+     [
+      "whole_times_frac",
+      "to_mixed"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether its total size exceeds the limit",
    "sampled": [
@@ -1027,10 +1242,18 @@
     "candidates": "a list, each item a whole number, every number in it at most 1,000",
     "ns": "a list, each item a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "divides_test",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divides_test",
+     "own"
+    ],
+    "uses": [
+     [
+      "divides_test",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
    "sampled": [
@@ -1050,9 +1273,12 @@
     "a": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000",
     "b": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how much the larger exceeds the smaller",
    "sampled": [
@@ -1077,9 +1303,12 @@
    "givens": {
     "half": "a record of line: a list, each item a list, each item a whole number; path: a list, each item a list, each item a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); polygon: a list, each item a list, each item a whole number (only in some problems), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the whole figure: the given half together with its mirror image across the line, so that folding along the line puts each half exactly on the other",
    "sampled": [
@@ -1096,9 +1325,12 @@
     "c": "a whole number, every number in it at most 10,000",
     "u": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the same amount as a count of the next larger unit and fewer than ten of the first",
    "sampled": [
@@ -1122,9 +1354,12 @@
     "paper": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "shape": "a record of equal_sides: a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a whole number (only in some problems); obtuse_angles: a whole number (only in some problems); parallel_pairs: a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a whole number (only in some problems); right_angles: a whole number (only in some problems); sides: a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "a drawing of a shape that has every one of the attributes, and the most specific name that fits every shape with those attributes",
    "sampled": [
@@ -1152,12 +1387,32 @@
     "b": "a whole number, every number in it at most 1,000",
     "k": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "product",
-    "divide",
-    "own",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own",
+     "product",
+     "sum"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ],
+     [
+      "divide",
+      "sum"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "product",
+      "divide"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the least number of containers that holds every item",
    "sampled": [
@@ -1176,11 +1431,23 @@
     "counts": "a list, each item a whole number, every number in it at most 10",
     "small": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
-   "method_steps": [
-    "unit_ratio",
-    "own",
-    "convert"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "own",
+      "convert"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a table with one row for each given amount, in the order given, showing the amount in the larger unit and the same amount in the smaller unit; and the rule: multiply by how many of the smaller unit make one of the larger",
    "sampled": [
@@ -1202,13 +1469,28 @@
     "counts": "a list, each item a whole number, every number in it at most 100",
     "small": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "unit_ratio",
-    "own",
-    "product",
-    "convert",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own",
+     "product",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "own",
+      "convert"
+     ],
+     [
+      "own",
+      "product"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a table with one row for each given amount, in the order given, showing the amount in the larger unit and the same amount in the smaller unit; and the rule: multiply by how many of the smaller unit make one of the larger, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "sampled": [
@@ -1243,10 +1525,18 @@
     "to": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "unit_ratio",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the amount in the smaller unit",
    "sampled": [
@@ -1327,11 +1617,23 @@
     "to": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "unit_ratio",
-    "own",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the amount in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
    "sampled": [
@@ -1377,10 +1679,18 @@
     "to": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100,000",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100,000"
    },
-   "method_steps": [
-    "convert",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether the proposed value is right; if not, the right value in that unit",
    "sampled": [
@@ -1400,10 +1710,18 @@
     "q": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "to": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "convert",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "sum"
+    ],
+    "uses": [
+     [
+      "convert",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the amount in the smaller unit alone",
    "sampled": [
@@ -1433,12 +1751,28 @@
     "q": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "to": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "unit_ratio",
-    "own",
-    "product",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product",
+     "sum",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ],
+     [
+      "product",
+      "sum"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the amount in the smaller unit alone, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "sampled": [
@@ -1457,10 +1791,18 @@
     "to": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "unit_ratio",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the amount as whole larger units with the remainder in the smaller unit",
    "sampled": [
@@ -1480,10 +1822,18 @@
     "to": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "unit_ratio",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the amount in the larger unit",
    "sampled": [
@@ -1506,12 +1856,31 @@
     "to": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1"
    },
-   "method_steps": [
-    "own",
-    "unit_ratio",
-    "divide",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ],
+     [
+      "own",
+      "divide"
+     ],
+     [
+      "unit_ratio",
+      "divide"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
@@ -1528,10 +1897,18 @@
     "corner": "a whole number, every number in it at most 100",
     "shape": "a record of polygon: a list, each item a list, each item a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "angle_missing_part"
-   ],
+   "method_steps": {
+    "steps": [
+     "angle_missing_part",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "angle_missing_part"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the measure of that corner",
    "sampled": [
@@ -1553,10 +1930,18 @@
     "money": "a whole number, every number in it at most 1,000",
     "price": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "divide",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the most items the money pays for",
    "sampled": [
@@ -1574,10 +1959,18 @@
     "k": "a whole number, every number in it at most 100",
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "multiples_upto",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "how many of its multiples are at most the limit",
    "sampled": [
@@ -1593,10 +1986,18 @@
    "givens": {
     "shape": "a record of polygon: a list, each item a list, each item a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "perpendicular_pairs",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "perpendicular_pairs"
+    ],
+    "uses": [
+     [
+      "perpendicular_pairs",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the number of pairs of its sides that are perpendicular, each pair counted once",
    "sampled": [
@@ -1613,9 +2014,12 @@
     "counts": "a record keyed by labels or numbers, each value a whole number, every number in it at most 1,000,000",
     "u": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many of the smaller unit the amount is",
    "sampled": [
@@ -1643,10 +2047,18 @@
     "counts": "a record keyed by labels or numbers, each value a whole number, every number in it at most 100",
     "u": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "times_ten"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "own",
+      "times_ten"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "how many of the smaller unit the amount is, by a method that also finds their product",
    "sampled": [
@@ -1666,12 +2078,27 @@
    "givens": {
     "data": "a list, each item a fraction or a mixed number or a list, each item a mixed number, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "equiv_with_denominator",
-    "own",
-    "mixed_sub"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "mixed_sub",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "own"
+     ],
+     [
+      "own",
+      "equiv_with_denominator"
+     ],
+     [
+      "own",
+      "mixed_sub"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the largest minus the smallest",
    "sampled": [
@@ -1691,11 +2118,18 @@
    "givens": {
     "plot": "a record keyed by labels or numbers, each value a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "frac_add_like",
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "mixed_notation"
+    ],
+    "uses": [
+     [
+      "mixed_add",
+      "mixed_notation"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their sum",
    "sampled": [
@@ -1713,9 +2147,12 @@
     "x": "a decimal, every number in it at most 100",
     "y": "a decimal, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "which decimal is greater, or that they are equal",
    "sampled": [
@@ -1747,9 +2184,12 @@
     "x": "a decimal, every number in it at most 100",
     "y": "a decimal, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "yes if they are the same number, no if not",
    "sampled": [
@@ -1769,9 +2209,12 @@
     "counts": "a record keyed by labels or numbers, each value a whole number (only in some problems), every number in it at most 1,000",
     "x": "a decimal (only in some problems), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the number as a sum with one term for each nonzero digit, each term the digit times its place value; place values below 1 may be written as fractions (1/10, 1/100) or decimals (0.1, 0.01), as the problem asks",
    "sampled": [
@@ -1803,10 +2246,18 @@
    "givens": {
     "counts": "a record keyed by labels or numbers, each value a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own",
-    "to_decimal"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "own",
+      "to_decimal"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the number they make, written as a decimal (or as a mixed number with tenths or hundredths where the problem asks for that)",
    "sampled": [
@@ -1844,11 +2295,12 @@
     "order": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "xs": "a list, each item a decimal, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "dec_compare",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every one of the decimals, each listed once, in that order; decimals equal in value may stand in either order",
    "sampled": [
@@ -1867,10 +2319,18 @@
    "givens": {
     "xs": "a list, each item a decimal or a fraction or a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own",
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "mixed_add"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the total, written as a decimal or as a whole or mixed number with tenths or hundredths; any of these equal to it counts",
    "sampled": [
@@ -1893,11 +2353,23 @@
    "givens": {
     "xs": "a list, each item a decimal or a list, each item a decimal or a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "decimal_to_fraction",
-    "mixed_add",
-    "to_decimal"
-   ],
+   "method_steps": {
+    "steps": [
+     "decimal_to_fraction",
+     "mixed_add",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "decimal_to_fraction",
+      "mixed_add"
+     ],
+     [
+      "mixed_add",
+      "to_decimal"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the total, found by writing the decimals as fractions in tenths or hundredths and adding those",
    "sampled": [
@@ -1931,10 +2403,12 @@
     "u": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "x": "a decimal, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own",
-    "counts_units_in"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many of that unit the decimal is",
    "sampled": [
@@ -1951,11 +2425,22 @@
    "givens": {
     "x": "a decimal, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "decimal_to_fraction",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "decimal_to_fraction",
+     "own"
+    ],
+    "uses": [
+     [
+      "decimal_to_fraction",
+      "own"
+     ],
+     [
+      "own",
+      "decimal_to_fraction"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the decimal in words: the whole part in words, then \"and\", then the digits after the point read as a whole number followed by \"tenths\" or \"hundredths\" (no \"and\" when the whole part is 0)",
    "sampled": [
@@ -1971,11 +2456,22 @@
    "givens": {
     "x": "a decimal, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "counts_units_in",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "counts_units_in",
+     "own"
+    ],
+    "uses": [
+     [
+      "counts_units_in",
+      "own"
+     ],
+     [
+      "own",
+      "counts_units_in"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the same number as a fraction with denominator 10 for a decimal to tenths and 100 for one to hundredths, not simplified (a whole part, if any, written as a mixed number)",
    "sampled": [
@@ -2000,11 +2496,23 @@
     "s": "a whole number (only in some problems), every number in it at most 1,000,000",
     "t": "a whole number (only in some problems), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "counts_units_in",
-    "unit_add_sub",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "counts_units_in",
+     "from_unit_counts",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "counts_units_in",
+      "unit_add_sub"
+     ],
+     [
+      "unit_add_sub",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "sampled": [
@@ -2061,10 +2569,18 @@
     "a": "a whole number, every number in it at most 100,000",
     "b": "a whole number, every number in it at most 100,000"
    },
-   "method_steps": [
-    "own",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a − b, found as the number that added to b gives a, digit by digit from the ones with carrying",
    "sampled": [
@@ -2082,10 +2598,18 @@
     "a": "a whole number, every number in it at most 100,000",
     "b": "a whole number, every number in it at most 100,000"
    },
-   "method_steps": [
-    "unit_add_sub",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "sum",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a − b, found by counting up from b to a in jumps to round numbers and adding the jumps",
    "sampled": [
@@ -2101,9 +2625,12 @@
     "n": "a decimal, every number in it at most 1,000",
     "places": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "which of the two places gives that digit the larger value",
    "sampled": [
@@ -2121,10 +2648,18 @@
     "g": "a whole number, every number in it at most 1,000,000",
     "n": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "own",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "what the digit in that place is worth, as a number (the digit times the place value)",
    "sampled": [
@@ -2143,9 +2678,12 @@
     "b": "a whole number, every number in it at most 1,000,000",
     "g": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many times its value in one is its value in the other",
    "sampled": [
@@ -2169,9 +2707,12 @@
     "u": "a whole number, every number in it at most 100,000",
     "which": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "a number built from the digits that rounds to the target at that unit",
    "sampled": [
@@ -2190,10 +2731,18 @@
    "givens": {
     "expr": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "mixed_notation",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_notation",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_notation",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the product as the whole number times the whole part plus the whole number times the fraction part",
    "sampled": [
@@ -2220,9 +2769,12 @@
     "t": "a whole number (only in some problems), every number in it at most 100,000",
     "x": "a whole number (only in some problems), every number in it at most 100,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
    "sampled": [
@@ -2298,9 +2850,12 @@
     "counts": "a record keyed by labels or numbers, each value a whole number (only in some problems), every number in it at most 1,000,000",
     "u": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
    "sampled": [
@@ -2329,11 +2884,22 @@
     "t": "a whole number (only in some problems), every number in it at most 10,000",
     "x": "a whole number (only in some problems), every number in it at most 10,000"
    },
-   "method_steps": [
-    "div_fact_remainder",
-    "times_ten",
-    "div_fact_remainder"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "div_fact_remainder",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "div_fact_remainder"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
@@ -2455,9 +3021,12 @@
     "a": "a whole number, every number in it at most 10,000",
     "b": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
    "sampled": [
@@ -2469,11 +3038,11 @@
   },
   "divide_bracket_by_div_fact_remainder": {
    "contains": [
+    "difference_add_up",
     "div_fact_remainder"
    ],
    "extras": [
     "counts_units_in",
-    "difference_add_up",
     "expanded",
     "product",
     "times_ten",
@@ -2483,14 +3052,18 @@
     "a": "a whole number, every number in it at most 10,000",
     "b": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "product",
-    "own",
-    "difference",
-    "div_fact_remainder",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder",
+     "expanded"
+    ],
+    "uses": [
+     [
+      "expanded",
+      "div_fact_remainder"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between, by a method that also finds the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
    "sampled": [
@@ -2512,9 +3085,12 @@
     "a": "a whole number, every number in it at most 10,000",
     "b": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "div_fact_remainder"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the quotient and remainder, by splitting a into parts that are easy multiples of b, dividing each part and adding the quotients",
    "sampled": [
@@ -2544,13 +3120,31 @@
     "a": "a whole number, every number in it at most 10,000",
     "b": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "unit_times_digit",
-    "base:add_sub_within_1000",
-    "own",
-    "base:add_sub_within_1000",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "base:add_sub_within_1000",
+     "own",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "base:add_sub_within_1000",
+      "own"
+     ],
+     [
+      "own",
+      "base:add_sub_within_1000"
+     ],
+     [
+      "unit_times_digit",
+      "base:add_sub_within_1000"
+     ],
+     [
+      "unit_times_digit",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a ÷ b, as R ÷ b less (R − a) ÷ b",
    "sampled": [
@@ -2574,10 +3168,18 @@
     "a": "a whole number, every number in it at most 10,000",
     "b": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "unit_times_digit",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "product",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "unit_times_digit",
+      "product"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the quotient and remainder, by taking away multiples of b (b times multiples of ten, then smaller) until less than b is left, and adding the multiples used",
    "sampled": [
@@ -2601,9 +3203,12 @@
     "k": "a whole number, every number in it at most 100,000",
     "n": "a whole number, every number in it at most 100,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "whether the first is a factor of the second",
    "sampled": [
@@ -2637,12 +3242,28 @@
     "k": "a whole number, every number in it at most 1,000",
     "n": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "unit_times_digit",
-    "sum",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "sum",
+      "difference"
+     ],
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether the first is a factor of the second, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "sampled": [
@@ -2661,11 +3282,22 @@
     "k": "a whole number, every number in it at most 100",
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "factor_regroup",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_regroup",
+     "own"
+    ],
+    "uses": [
+     [
+      "factor_regroup",
+      "own"
+     ],
+     [
+      "own",
+      "factor_regroup"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether the first is a factor of the second, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
    "sampled": [
@@ -2682,10 +3314,18 @@
     "k": "a whole number, every number in it at most 100",
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "multiples_upto",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether the first is a factor of the second, by a method that also finds every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "sampled": [
@@ -2700,9 +3340,12 @@
    "givens": {
     "d": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "a second ray from its endpoint that makes an angle of that size",
    "sampled": [
@@ -2721,9 +3364,12 @@
     "figure": "text (an amount with its unit, a time, a name or a statement, as written)",
     "points": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the figure drawn through them and its name in symbols",
    "sampled": [
@@ -2740,9 +3386,12 @@
    "givens": {
     "line": "a record of lines: a list, each item a list, each item a list, each item a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "any line parallel to it (a line that never meets it however far both are drawn), drawn on the same page",
    "sampled": [
@@ -2756,9 +3405,12 @@
    "givens": {
     "line": "a record of lines: a list, each item a list, each item a list, each item a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the line through that point that makes a right angle with the given line",
    "sampled": [
@@ -2777,12 +3429,27 @@
     "each": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "n": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "product",
-    "convert",
-    "product",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "convert",
+      "own"
+     ],
+     [
+      "product",
+      "convert"
+     ],
+     [
+      "product",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether the amount covers all of them",
    "sampled": [
@@ -2798,9 +3465,12 @@
     "eq": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "k": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "whether the equation says one of its numbers is that many times another",
    "sampled": [
@@ -2817,9 +3487,12 @@
    "givens": {
     "eq": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "whether it holds; if not, the value that the right-hand side must have for it to hold, in any form equal to that value",
    "sampled": [
@@ -2840,9 +3513,12 @@
    "givens": {
     "x": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "equiv_scale"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "any fraction equal to x other than x itself",
    "sampled": [
@@ -2868,10 +3544,18 @@
    "givens": {
     "statement": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "equiv_scale",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_scale",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether it holds; if not, a fraction equal to the left-hand side with the right-hand side's denominator, or with its numerator where no fraction with that denominator is equal",
    "sampled": [
@@ -2893,10 +3577,18 @@
     "p": "a whole number, every number in it at most 10",
     "x": "a fraction, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "equiv_scale"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "equiv_scale"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the equal fraction got by cutting it into that many pieces",
    "sampled": [
@@ -2914,10 +3606,18 @@
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "equiv_with_denominator",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the one fraction that is not equal to the others, and the reason: its value written with the others' common denominator, or the others' value written with its denominator",
    "sampled": [
@@ -2934,9 +3634,12 @@
     "k": "a whole number (only in some problems), every number in it at most 100",
     "x": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the equal fraction with both divided by that number",
    "sampled": [
@@ -2970,10 +3673,18 @@
    "givens": {
     "x": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "common_factor_among",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "common_factor_among",
+     "own"
+    ],
+    "uses": [
+     [
+      "common_factor_among",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the equal fraction with both divided by that number, by a method that also finds every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
    "sampled": [
@@ -2990,9 +3701,12 @@
     "k": "a whole number, every number in it at most 100",
     "x": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the equal fraction with numerator and denominator both multiplied by that number",
    "sampled": [
@@ -3020,10 +3734,18 @@
     "x": "a fraction, every number in it at most 100",
     "y": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "equiv_with_denominator",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether they are equal",
    "sampled": [
@@ -3052,9 +3774,12 @@
     "x": "a fraction or a mixed number, every number in it at most 10,000",
     "y": "a fraction (only in some problems), every number in it at most 10,000"
    },
-   "method_steps": [
-    "equiv_scale"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it",
    "sampled": [
@@ -3095,13 +3820,23 @@
     "d": "a whole number, every number in it at most 100",
     "x": "a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "mixed_notation",
-    "div_ten",
-    "own",
-    "equiv_reduce",
-    "mixed_notation"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_ten",
+     "equiv_scale",
+     "mixed_notation"
+    ],
+    "uses": [
+     [
+      "div_ten",
+      "equiv_scale"
+     ],
+     [
+      "equiv_scale",
+      "mixed_notation"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
    "sampled": [
@@ -3121,13 +3856,23 @@
     "d": "a whole number, every number in it at most 100",
     "x": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "div_ten",
-    "whole_as_fraction",
-    "equiv_scale",
-    "frac_add_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale",
+     "frac_add_like",
+     "frac_decompose"
+    ],
+    "uses": [
+     [
+      "equiv_scale",
+      "frac_add_like"
+     ],
+     [
+      "frac_decompose",
+      "frac_add_like"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "sampled": [
@@ -3144,10 +3889,18 @@
    "givens": {
     "n": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "from_unit_counts",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "from_unit_counts",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the number as a sum with one term for each nonzero digit, each term the digit's value (such as 4,000 + 300 + 5), largest place first",
    "sampled": [
@@ -3175,10 +3928,18 @@
     "x": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000",
     "y": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000"
    },
-   "method_steps": [
-    "whole_times_frac",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "whole_times_frac",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether they have the same value: yes or no, and if no, which is greater",
    "sampled": [
@@ -3205,10 +3966,18 @@
    "givens": {
     "xs": "a list, each item a fraction or a list, each item a fraction or a mixed number or a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "frac_add_like",
-    "frac_sub_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "frac_sub_like"
+    ],
+    "uses": [
+     [
+      "frac_add_like",
+      "frac_sub_like"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the two addition equations and the two subtraction equations the three numbers make, each listed once, in any order",
    "sampled": [
@@ -3229,9 +3998,12 @@
    "givens": {
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every factor pair of the number, each listed once: a factor pair is two whole numbers whose product is the number; order within a pair doesn't count (a × b and b × a are one pair); a number times itself is one pair; the pairs may be listed in any order",
    "sampled": [
@@ -3247,10 +4019,18 @@
    "givens": {
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "divides_test",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divides_test",
+     "own"
+    ],
+    "uses": [
+     [
+      "divides_test",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every factor pair of the number, each listed once: a factor pair is two whole numbers whose product is the number; order within a pair doesn't count (a × b and b × a are one pair); a number times itself is one pair; the pairs may be listed in any order, by a method that also finds whether the first is a factor of the second",
    "sampled": [
@@ -3265,11 +4045,11 @@
   },
   "factor_regroup": {
    "contains": [
-    "times_ten"
+    "divide_bracket"
    ],
    "extras": [
-    "divide_bracket",
-    "product"
+    "product",
+    "times_ten"
    ],
    "givens": {
     "a": "a whole number or nothing, every number in it at most 10,000",
@@ -3277,9 +4057,12 @@
     "n": "a whole number, every number in it at most 10,000",
     "q": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the number regrouped as a product of three factors, showing more of its factors",
    "sampled": [
@@ -3306,10 +4089,18 @@
    "givens": {
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "factor_pairs",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_pairs",
+     "own"
+    ],
+    "uses": [
+     [
+      "factor_pairs",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every whole number that divides it with no remainder, 1 and itself included, each listed once, in any order",
    "sampled": [
@@ -3341,11 +4132,27 @@
     "find": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "known": "a record keyed by labels or numbers, each value a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own",
-    "sum",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "difference"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the measure of a named angle at that point",
    "sampled": [
@@ -3369,9 +4176,12 @@
     "claim": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "figure": "a record of equal: a list, each item a list, each item a whole number (only in some problems); labels: a record keyed by labels or numbers, each value a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number; right: a list, each item a whole number (only in some problems); unit: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "true or false, with the reason",
    "sampled": [
@@ -3396,10 +4206,18 @@
     "a": "a record of difference: a list, each item a record of units: a record keyed by labels or numbers, each value a whole number (only in some problems); expanded: a list, each item a whole number (only in some problems); units: a record keyed by labels or numbers, each value a whole number (only in some problems), every number in it at most 1,000,000",
     "b": "a record of standard: a whole number (only in some problems); sum: a list, each item a record of units: a record keyed by labels or numbers, each value a whole number (only in some problems); units: a record keyed by labels or numbers, each value a whole number (only in some problems); words: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "from_unit_counts",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "from_unit_counts",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, or that they are equal",
    "sampled": [
@@ -3426,9 +4244,12 @@
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "sampled": [
@@ -3469,11 +4290,23 @@
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "whole_times_frac",
-    "to_mixed"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_mixed",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "own",
+      "whole_times_frac"
+     ],
+     [
+      "whole_times_frac",
+      "to_mixed"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), by a method that also finds their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "sampled": [
@@ -3494,10 +4327,18 @@
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "equiv_with_denominator",
-    "frac_add_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "frac_add_like"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "frac_add_like"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their sum in hundredths, the tenths first renamed as hundredths",
    "sampled": [
@@ -3524,12 +4365,28 @@
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "equiv_with_denominator",
-    "sum",
-    "to_mixed",
-    "to_decimal"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "sum",
+     "to_decimal",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "sum"
+     ],
+     [
+      "sum",
+      "to_mixed"
+     ],
+     [
+      "to_mixed",
+      "to_decimal"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those",
    "sampled": [
@@ -3557,10 +4414,18 @@
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "equiv_with_denominator",
-    "frac_add_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "frac_add_like"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "frac_add_like"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their sum, in any form equal to it",
    "sampled": [
@@ -3613,13 +4478,23 @@
     "ways": "a whole number, every number in it at most 10",
     "x": "a fraction, every number in it at most 10"
    },
-   "method_steps": [
-    "as_whole_times_unit",
-    "own",
-    "whole_times_frac",
-    "own",
-    "whole_times_frac"
-   ],
+   "method_steps": {
+    "steps": [
+     "as_whole_times_unit",
+     "own",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "as_whole_times_unit",
+      "own"
+     ],
+     [
+      "own",
+      "whole_times_frac"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every way to write it as a whole number k times a fraction m/d with its denominator d, where k × m is its numerator and both k and m are at least 2; each way listed once (k × m/d and m × k/d are two ways when k and m differ), in any order, by a method that also finds their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "sampled": [
@@ -3642,10 +4517,18 @@
     "x": "a fraction or a mixed number or a whole number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "to_mixed",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "to_mixed",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, or that they are equal, by writing both as mixed numbers and comparing the whole parts, then the fractional parts",
    "sampled": [
@@ -3686,11 +4569,27 @@
     "x": "a fraction or a mixed number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "to_mixed",
-    "frac_vs_benchmark",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_vs_benchmark",
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "frac_vs_benchmark",
+      "own"
+     ],
+     [
+      "to_mixed",
+      "frac_vs_benchmark"
+     ],
+     [
+      "to_mixed",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, or that they are equal, by writing both as mixed numbers and comparing the whole parts, then the fractional parts, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "sampled": [
@@ -3717,9 +4616,12 @@
     "x": "a fraction or a mixed number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "which is greater, by comparing each with the benchmark",
    "sampled": [
@@ -3754,10 +4656,18 @@
     "x": "a fraction, every number in it at most 10",
     "y": "a fraction, every number in it at most 10"
    },
-   "method_steps": [
-    "benchmark_nearest",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "benchmark_nearest",
+     "own"
+    ],
+    "uses": [
+     [
+      "benchmark_nearest",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
    "sampled": [
@@ -3779,10 +4689,18 @@
     "x": "a fraction or a mixed number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "frac_vs_benchmark",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_vs_benchmark",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_vs_benchmark",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "sampled": [
@@ -3831,10 +4749,18 @@
     "x": "a fraction or a mixed number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "common_denominator_pair",
-    "frac_compare"
-   ],
+   "method_steps": {
+    "steps": [
+     "common_denominator_pair",
+     "frac_compare"
+    ],
+    "uses": [
+     [
+      "common_denominator_pair",
+      "frac_compare"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, or that they are equal, by renaming them with a common denominator and comparing numerators",
    "sampled": [
@@ -3899,11 +4825,27 @@
     "x": "a fraction or a mixed number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "equiv_scale",
-    "own",
-    "frac_compare"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale",
+     "frac_compare",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_scale",
+      "frac_compare"
+     ],
+     [
+      "equiv_scale",
+      "own"
+     ],
+     [
+      "own",
+      "frac_compare"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, or that they are equal, by renaming them with a common numerator and comparing the sizes of the units",
    "sampled": [
@@ -3927,12 +4869,18 @@
     "x": "a fraction or a mixed number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "mixed_sub",
-    "own",
-    "frac_compare",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_sub",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_sub",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, or that they are equal, by renaming them with a common numerator and comparing the sizes of the units, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "sampled": [
@@ -3954,12 +4902,36 @@
     "x": "a fraction, every number in it at most 100",
     "y": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "to_mixed",
-    "frac_sub_like",
-    "frac_compare",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_compare",
+     "frac_sub_like",
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "frac_compare",
+      "own"
+     ],
+     [
+      "frac_sub_like",
+      "frac_compare"
+     ],
+     [
+      "frac_sub_like",
+      "own"
+     ],
+     [
+      "to_mixed",
+      "frac_sub_like"
+     ],
+     [
+      "to_mixed",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, or that they are equal, by comparing how far each is from 1",
    "sampled": [
@@ -3979,10 +4951,18 @@
     "x": "a mixed number, every number in it at most 100",
     "y": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "nl_locate",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "nl_locate",
+     "own"
+    ],
+    "uses": [
+     [
+      "nl_locate",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, or that they are equal, by placing both on a number line",
    "sampled": [
@@ -3997,9 +4977,12 @@
     "x": "a fraction, every number in it at most 100",
     "y": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
    "sampled": [
@@ -4029,9 +5012,12 @@
     "m": "a whole number (only in some problems), every number in it at most 10,000",
     "x": "a fraction or a mixed number or a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "it written as a sum of two or more fractions with its denominator (a whole number may stand for a whole), whose values add to it; any such sum the problem allows counts",
    "sampled": [
@@ -4070,11 +5056,18 @@
     "m": "a whole number, every number in it at most 10",
     "x": "a fraction, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "frac_add_like",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "frac_add_like"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "it written as a sum of two or more fractions with its denominator (a whole number may stand for a whole), whose values add to it; any such sum the problem allows counts, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "sampled": [
@@ -4091,15 +5084,19 @@
     "benchmark_nearest",
     "difference_add_up",
     "frac_sub_like",
-    "mixed_notation"
+    "mixed_notation",
+    "to_mixed"
    ],
    "givens": {
     "x": "a fraction or a mixed number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the difference of the two numbers after each is rounded to the nearest whole or half (a number exactly between rounds up), in any form equal to it",
    "sampled": [
@@ -4143,10 +5140,12 @@
     "x": "a fraction or a mixed number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the sum of the two numbers after each is rounded to the nearest whole or half (a number exactly between rounds up), in any form equal to it",
    "sampled": [
@@ -4179,9 +5178,12 @@
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the largest of the fractions, as it is written in the problem",
    "sampled": [
@@ -4211,9 +5213,12 @@
     "a": "a fraction or a mixed number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "s": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the unknown addend, in any form equal to it",
    "sampled": [
@@ -4237,9 +5242,12 @@
     "d": "a whole number, every number in it at most 100",
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "a picture of wholes of one size, each cut into as many equal parts as the denominator, with exactly as many parts shaded as the numerator",
    "sampled": [
@@ -4255,9 +5263,12 @@
    "givens": {
     "model": "a record of parts: a whole number; shaded: a whole number; wholes: a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the fraction shaded, the denominator being the number of equal parts in one whole and the numerator the number of shaded parts (more than one whole may be shaded)",
    "sampled": [
@@ -4272,9 +5283,12 @@
     "x": "a fraction, every number in it at most 10",
     "y": "a fraction, every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how the smaller fraction of one whole can be more than the larger fraction of another",
    "sampled": [
@@ -4290,11 +5304,18 @@
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "frac_decompose",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every one of the fractions, each listed once, from least to greatest; fractions equal in value may stand in either order",
    "sampled": [
@@ -4311,10 +5332,18 @@
    "givens": {
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "frac_add_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "frac_add_like"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the sum of every fraction with that denominator from 0 up to 1 (0 and 1 included), in any form equal to it",
    "sampled": [
@@ -4339,9 +5368,12 @@
     "x": "a fraction, every number in it at most 100",
     "y": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "x − y as a fraction with that denominator",
    "sampled": [
@@ -4378,9 +5410,12 @@
     "b": "a fraction or a mixed number or a whole number, every number in it at most 100",
     "x": "a fraction or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "frac_compare"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_compare"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "whether the fraction is less than, equal to, or greater than it",
    "sampled": [
@@ -4404,10 +5439,18 @@
    "givens": {
     "terms": "a list, each item a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "own",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the number written with digits",
    "sampled": [
@@ -4421,9 +5464,12 @@
    "givens": {
     "counts": "a record keyed by labels or numbers, each value a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the number written with digits",
    "sampled": [
@@ -4443,12 +5489,27 @@
    "givens": {
     "counts": "a record keyed by labels or numbers, each value a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "compose_units",
-    "sum",
-    "compose_units",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "from_unit_counts",
+     "sum"
+    ],
+    "uses": [
+     [
+      "compose_units",
+      "from_unit_counts"
+     ],
+     [
+      "compose_units",
+      "sum"
+     ],
+     [
+      "sum",
+      "compose_units"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the number they make, written with digits",
    "sampled": [
@@ -4471,12 +5532,27 @@
     "size": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "product",
-    "convert_to_mixed",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert_to_mixed",
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "convert_to_mixed",
+      "own"
+     ],
+     [
+      "own",
+      "product"
+     ],
+     [
+      "product",
+      "convert_to_mixed"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "how many complete groups the combined amount makes",
    "sampled": [
@@ -4491,9 +5567,12 @@
     "which": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100,000",
     "xs": "a list, each item a decimal or a list, each item a decimal or a fraction or a mixed number or a list, each item a decimal or a mixed number or a list, each item a whole number, every number in it at most 100,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the greatest (or least) of the numbers, as written in the problem",
    "sampled": [
@@ -4515,10 +5594,18 @@
     "k": "a whole number, every number in it at most 100",
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "multiples_upto",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "its largest multiple below the bound",
    "sampled": [
@@ -4542,10 +5629,18 @@
     "n": "a whole number, every number in it at most 10,000",
     "t": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
    },
-   "method_steps": [
-    "divide",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "product"
+    ],
+    "uses": [
+     [
+      "divide",
+      "product"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the total of that many groups",
    "sampled": [
@@ -4572,13 +5667,41 @@
     "k": "a whole number, every number in it at most 10,000",
     "x": "a fraction or a mixed number or a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
    },
-   "method_steps": [
-    "own",
-    "whole_times_frac",
-    "to_mixed",
-    "sum",
-    "mixed_notation"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_notation",
+     "own",
+     "sum",
+     "to_mixed",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "whole_times_frac"
+     ],
+     [
+      "sum",
+      "mixed_notation"
+     ],
+     [
+      "to_mixed",
+      "mixed_notation"
+     ],
+     [
+      "to_mixed",
+      "sum"
+     ],
+     [
+      "whole_times_frac",
+      "to_mixed"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the total, in any form equal to it",
    "sampled": [
@@ -4614,10 +5737,18 @@
     "k": "a whole number, every number in it at most 10",
     "x": "a fraction, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "frac_add_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "frac_add_like"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the total, in any form equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "sampled": [
@@ -4631,9 +5762,12 @@
    "givens": {
     "shape": "a record of lines: a list, each item a list, each item a list, each item a whole number (only in some problems); segments: a list, each item a list, each item a list, each item a whole number (only in some problems), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "whether any two of its sides are perpendicular",
    "sampled": [
@@ -4651,9 +5785,12 @@
     "end": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "start": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many degrees the hour hand turns from one to the other",
    "sampled": [
@@ -4673,11 +5810,23 @@
     "A": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "s": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "convert",
-    "divide",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert",
+      "divide"
+     ],
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "how many pieces make the total, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
@@ -4695,9 +5844,12 @@
     "label": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10",
     "table": "a record keyed by labels or numbers, each value a fraction or a mixed number, every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every name whose amount differs from that one by exactly that much in that direction, each listed once, or that there is none",
    "sampled": [
@@ -4716,9 +5868,12 @@
     "d": "a whole number, every number in it at most 1,000,000",
     "n": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the number that much smaller",
    "sampled": [
@@ -4740,11 +5895,18 @@
    "givens": {
     "data": "a list, each item a fraction or a mixed number or a list, each item a mixed number, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "equiv_with_denominator",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a number line covering every measurement, marked at the scale of the data, with one mark above a value for each time it occurs",
    "sampled": [
@@ -4760,9 +5922,12 @@
     "figure": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number; segments: a list, each item a list, each item a list, each item a whole number, every number in it at most 1,000",
     "lines": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "whether the two are parallel, perpendicular or neither",
    "sampled": [
@@ -4780,9 +5945,12 @@
     "units": "a list, each item a whole number, every number in it at most 1,000",
     "x": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many of each unit make the amount exactly (for every way, each different set of counts listed once, in any order)",
    "sampled": [
@@ -4799,10 +5967,18 @@
     "a": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000",
     "b": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "convert",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which amount is greater, or that they are equal",
    "sampled": [
@@ -4829,9 +6005,12 @@
     "a": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000",
     "b": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
    },
-   "method_steps": [
-    "unit_ratio"
-   ],
+   "method_steps": {
+    "steps": [
+     "unit_ratio"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "a − b in the smaller unit",
    "sampled": [
@@ -4859,11 +6038,18 @@
     "a": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "b": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "convert",
-    "sum",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "sum"
+    ],
+    "uses": [
+     [
+      "convert",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a − b in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
    "sampled": [
@@ -4875,12 +6061,11 @@
   },
   "measure_order": {
    "contains": [
-    "convert",
+    "convert_to_mixed",
     "whole_order"
    ],
    "extras": [
     "convert_compound",
-    "convert_to_mixed",
     "convert_up",
     "expanded"
    ],
@@ -4889,12 +6074,18 @@
     "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000",
     "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "expanded",
-    "convert",
-    "convert_to_mixed",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert_to_mixed",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert_to_mixed",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every one of the amounts, each listed once and as written in the problem, in that order; amounts equal in size may stand in either order",
    "sampled": [
@@ -4916,10 +6107,18 @@
     "b": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000",
     "rel": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
    },
-   "method_steps": [
-    "convert",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether the relation holds, and the reason",
    "sampled": [
@@ -4937,9 +6136,12 @@
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000",
     "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
    },
-   "method_steps": [
-    "convert"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "their total in that unit",
    "sampled": [
@@ -4971,11 +6173,12 @@
     "a": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "b": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "convert",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many times the second the first is",
    "sampled": [
@@ -4991,9 +6194,12 @@
     "amount": "a whole number, every number in it at most 100",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many degrees the minute hand turns over it",
    "sampled": [
@@ -5009,9 +6215,12 @@
     "a": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000",
     "b": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "for each digit 0 to 9, which number is greater, or that they are equal",
    "sampled": [
@@ -5029,9 +6238,12 @@
     "a": "a whole number, every number in it at most 100",
     "p": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the unknown factor",
    "sampled": [
@@ -5058,9 +6270,12 @@
     "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000",
     "whole": "a mixed number or a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "mixed_difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_difference"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the other part",
    "sampled": [
@@ -5102,10 +6317,18 @@
     "part": "a fraction or a mixed number, every number in it at most 100",
     "whole": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "frac_missing_addend",
-    "to_decimal"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_missing_addend",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "frac_missing_addend",
+      "to_decimal"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the other part, by a method that also finds the unknown addend, in any form equal to it",
    "sampled": [
@@ -5132,9 +6355,12 @@
    "givens": {
     "xs": "a list, each item a fraction or a mixed number or a list, each item a mixed number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
    "sampled": [
@@ -5180,11 +6406,27 @@
    "givens": {
     "xs": "a list, each item a fraction or a mixed number or a list, each item a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "frac_decompose",
-    "mixed_add",
-    "mixed_notation"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "mixed_add",
+     "mixed_notation"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "mixed_add"
+     ],
+     [
+      "frac_decompose",
+      "mixed_notation"
+     ],
+     [
+      "mixed_add",
+      "mixed_notation"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their sum, by splitting off from one addend the fraction that completes the next whole of another",
    "sampled": [
@@ -5226,10 +6468,18 @@
     "b": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
    },
-   "method_steps": [
-    "own",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "difference"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the larger minus the smaller",
    "sampled": [
@@ -5291,9 +6541,12 @@
    "givens": {
     "xs": "a list, each item a fraction or a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
    "sampled": [
@@ -5306,10 +6559,10 @@
   },
   "mixed_order": {
    "contains": [
+    "dec_compare",
     "to_decimal"
    ],
    "extras": [
-    "dec_compare",
     "dec_order",
     "decimal_to_fraction",
     "equiv_scale",
@@ -5319,10 +6572,18 @@
     "order": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "xs": "a list, each item a decimal or a fraction or a mixed number or a list, each item a decimal or a fraction or a mixed number or a whole number or a list, each item a decimal or a fraction or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "to_decimal",
-    "dec_order"
-   ],
+   "method_steps": {
+    "steps": [
+     "dec_order",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "to_decimal",
+      "dec_order"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every one of the numbers, each listed once and as written in the problem, in that order; numbers equal in value may stand in either order",
    "sampled": [
@@ -5369,10 +6630,18 @@
     "x": "a fraction or a mixed number or a whole number, every number in it at most 100",
     "y": "a fraction or a mixed number or a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "mixed_rename",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_rename",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_rename",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "sampled": [
@@ -5444,12 +6713,27 @@
     "x": "a mixed number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "frac_decompose",
-    "mixed_sub",
-    "mixed_rename",
-    "mixed_sub"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "mixed_rename",
+     "mixed_sub"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "mixed_sub"
+     ],
+     [
+      "mixed_rename",
+      "mixed_sub"
+     ],
+     [
+      "mixed_sub",
+      "mixed_rename"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "x − y, by taking away y in parts: first down to a whole number, then the rest from that whole",
    "sampled": [
@@ -5483,12 +6767,27 @@
     "x": "a mixed number or a whole number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "mixed_add",
-    "mixed_notation",
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "mixed_notation",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_add",
+      "mixed_notation"
+     ],
+     [
+      "mixed_notation",
+      "mixed_add"
+     ],
+     [
+      "own",
+      "mixed_add"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their difference, found as what must be added to the subtrahend to reach the minuend, counting up through wholes",
    "sampled": [
@@ -5517,11 +6816,27 @@
     "x": "a mixed number, every number in it at most 100",
     "y": "a fraction or a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "frac_decompose",
-    "take_away",
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "mixed_add",
+     "take_away"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "mixed_add"
+     ],
+     [
+      "frac_decompose",
+      "take_away"
+     ],
+     [
+      "take_away",
+      "mixed_add"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "x − y, by taking y's fractional part from one whole of x and adding what is left of that whole to the rest",
    "sampled": [
@@ -5562,10 +6877,18 @@
     "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000",
     "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000"
    },
-   "method_steps": [
-    "convert_to_mixed",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert_to_mixed",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert_to_mixed",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their total",
    "sampled": [
@@ -5632,10 +6955,18 @@
    "givens": {
     "x": "a mixed number, every number in it at most 100"
    },
-   "method_steps": [
-    "mixed_notation",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_notation",
+     "sum"
+    ],
+    "uses": [
+     [
+      "mixed_notation",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the same number as a single fraction over its denominator",
    "sampled": [
@@ -5674,10 +7005,18 @@
    "givens": {
     "model": "a record of parts: a whole number; shaded: a whole number; wholes: a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "to_decimal"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "own",
+      "to_decimal"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the shaded amount as a decimal",
    "sampled": [
@@ -5694,9 +7033,12 @@
    "givens": {
     "coins": "a record of dime: a whole number (only in some problems); penny: a whole number (only in some problems); quarter: a whole number (only in some problems), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "what they are worth as a fraction of a dollar (cents over 100, not simplified) and as dollars written with a decimal point and two places",
    "sampled": [
@@ -5718,12 +7060,32 @@
     "part": "a record of dime: a whole number; dollar: a whole number; penny: a whole number, every number in it at most 100",
     "whole": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "coins_value_cents",
-    "difference",
-    "sum",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "coins_value_cents",
+     "difference",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "coins_value_cents",
+      "difference"
+     ],
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "difference",
+      "sum"
+     ],
+     [
+      "sum",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the difference, in dollars written with a decimal point and two places",
    "sampled": [
@@ -5742,18 +7104,50 @@
     "amounts": "a list, each item a record of dime: a whole number; dollar: a whole number; penny: a whole number or a record of dime: a whole number; penny: a whole number or a record of dollar: a whole number; penny: a whole number, every number in it at most 100",
     "price": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "coins_value_cents",
-    "own",
-    "counts_units_in",
-    "difference",
-    "own",
-    "difference",
-    "convert_compound",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "coins_value_cents",
+     "convert_to_mixed",
+     "counts_units_in",
+     "difference",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "coins_value_cents",
+      "own"
+     ],
+     [
+      "coins_value_cents",
+      "sum"
+     ],
+     [
+      "convert_to_mixed",
+      "own"
+     ],
+     [
+      "counts_units_in",
+      "difference"
+     ],
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "convert_to_mixed"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether together they cover the price; if not, how much more is needed, in dollars written with a decimal point and two places",
    "sampled": [
@@ -5777,12 +7171,31 @@
     "a": "a record of dime: a whole number (only in some problems); dollar: a whole number (only in some problems); penny: a whole number (only in some problems), every number in it at most 100",
     "b": "a record of dime: a whole number (only in some problems); dollar: a whole number (only in some problems); penny: a whole number (only in some problems); quarter: a whole number (only in some problems), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "coins_value_cents",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "coins_value_cents",
+     "difference",
+     "own"
+    ],
+    "uses": [
+     [
+      "coins_value_cents",
+      "difference"
+     ],
+     [
+      "coins_value_cents",
+      "own"
+     ],
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "own",
+      "difference"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts",
    "sampled": [
@@ -5807,12 +7220,27 @@
     "a": "a record of dime: a whole number; dollar: a whole number; penny: a whole number, every number in it at most 100",
     "b": "a record of dime: a whole number (only in some problems); dollar: a whole number; penny: a whole number (only in some problems); quarter: a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "coins_value_cents",
-    "own",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "coins_value_cents",
+     "difference",
+     "own"
+    ],
+    "uses": [
+     [
+      "coins_value_cents",
+      "difference"
+     ],
+     [
+      "coins_value_cents",
+      "own"
+     ],
+     [
+      "difference",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "sampled": [
@@ -5830,10 +7258,18 @@
     "d": "a whole number, every number in it at most 1,000,000",
     "n": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "unit_add_sub",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the number that much larger",
    "sampled": [
@@ -5862,10 +7298,18 @@
     "b": "a whole number, every number in it at most 100",
     "v": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "multiples_upto",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which multiple it is: what the number must be multiplied by to give it",
    "sampled": [
@@ -5881,10 +7325,18 @@
    "givens": {
     "k": "a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "multiples_upto",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order",
    "sampled": [
@@ -5901,9 +7353,12 @@
     "k": "a whole number, every number in it at most 1,000",
     "n": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "sampled": [
@@ -5918,9 +7373,12 @@
     "facts": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "shape": "a record of polygon: a list, each item a list, each item a whole number (only in some problems); polygons: a list, each item a list, each item a list, each item a whole number (only in some problems), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the most specific name that fits it (for example square rather than rectangle where all its sides are equal), and the attributes that show it",
    "sampled": [
@@ -5936,9 +7394,12 @@
     "polygon": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10",
     "vertices": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the name of each side (by its two corner letters, in either order) and of each angle (by three letters with its corner in the middle, or by its corner letter)",
    "sampled": [
@@ -5953,9 +7414,12 @@
     "lines": "a list, each item a whole number, every number in it at most 10",
     "x": "a fraction, every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every line on which the unit fraction can be marked by cutting each of its parts into the same number of equal smaller parts",
    "sampled": [
@@ -5978,10 +7442,18 @@
     "line": "a record of from: a whole number (only in some problems); labels: a record keyed by labels or numbers, each value a whole number or a record keyed by labels or numbers, each value text (an amount with its unit, a time, a name or a statement, as written) (only in some problems); parts: a whole number (only in some problems); ticks: a whole number (only in some problems); to: a whole number (only in some problems), every number in it at most 1,000,000",
     "x": "a decimal or a fraction or a mixed number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "to_mixed",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "to_decimal",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the point on the line where the number falls, or between which two marks it falls",
    "sampled": [
@@ -6012,11 +7484,12 @@
     "w": "a whole number, every number in it at most 100",
     "xs": "a list, each item a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "equiv_with_denominator",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "each fraction marked at its place on the line, on the correct side of the half-way mark",
    "sampled": [
@@ -6035,11 +7508,23 @@
     "w": "a whole number, every number in it at most 100",
     "xs": "a list, each item a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "to_mixed",
-    "frac_vs_benchmark",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_vs_benchmark",
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "to_mixed",
+      "frac_vs_benchmark"
+     ],
+     [
+      "to_mixed",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "each fraction marked at its place on the line, on the correct side of the half-way mark, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "sampled": [
@@ -6056,10 +7541,18 @@
    "givens": {
     "line": "a record of labels: a record keyed by labels or numbers, each value a whole number; point: a whole number; ticks: a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "whole_times_frac"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "own",
+      "whole_times_frac"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the number at the point, in any form equal to it",
    "sampled": [
@@ -6081,10 +7574,18 @@
     "x": "a decimal or a record keyed by labels or numbers, each value a whole number, every number in it at most 100",
     "y": "a decimal or a fraction or a mixed number or a record keyed by labels or numbers, each value a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "to_decimal",
-    "dec_compare"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_tenths_hundredths",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_add_tenths_hundredths",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which number is greater, or that they are equal",
    "sampled": [
@@ -6108,9 +7609,12 @@
    "givens": {
     "n": "a whole number, every number in it at most 1,000,000,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the number in words, each period (millions, thousands, ones) read as a whole number followed by its name, without \"and\"",
    "sampled": [
@@ -6130,10 +7634,18 @@
    "givens": {
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "factor_pairs",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_pairs",
+     "own"
+    ],
+    "uses": [
+     [
+      "factor_pairs",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every ordered pair of whole numbers with that product, each listed once: a × b and b × a are two pairs when a and b differ, and a × a is one pair; in any order",
    "sampled": [
@@ -6150,10 +7662,18 @@
     "amount": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "size": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "divide",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
@@ -6170,10 +7690,18 @@
     "k": "a whole number, every number in it at most 10,000",
     "n": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "divide",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "how many spaces are left empty in the least number of packages that hold them all (0 if they fill the packages exactly)",
    "sampled": [
@@ -6187,9 +7715,12 @@
    "givens": {
     "figure": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every pair of its sides that are parallel, each pair listed once (in either order), or that none are",
    "sampled": [
@@ -6216,10 +7747,18 @@
     "a": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000",
     "d": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "difference",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "sum"
+    ],
+    "uses": [
+     [
+      "difference",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the two amounts together",
    "sampled": [
@@ -6243,10 +7782,18 @@
     "a": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000",
     "k": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "own",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the two amounts together",
    "sampled": [
@@ -6274,14 +7821,37 @@
     "a": "a mixed number, every number in it at most 100",
     "k": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "whole_times_frac",
-    "product",
-    "to_mixed",
-    "mixed_add",
-    "equiv_reduce"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "own",
+     "product",
+     "to_mixed",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ],
+     [
+      "own",
+      "whole_times_frac"
+     ],
+     [
+      "product",
+      "mixed_add"
+     ],
+     [
+      "to_mixed",
+      "mixed_add"
+     ],
+     [
+      "whole_times_frac",
+      "to_mixed"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added; and their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "sampled": [
@@ -6298,10 +7868,18 @@
     "step": "a whole number, every number in it at most 100",
     "v": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether the number is a term of the pattern; if it is, its position (the first term is position 1)",
    "sampled": [
@@ -6319,12 +7897,32 @@
    "givens": {
     "terms": "a list, each item a whole number or nothing, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "difference",
-    "less_by",
-    "counts_units_in",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "counts_units_in",
+     "difference",
+     "less_by",
+     "own"
+    ],
+    "uses": [
+     [
+      "counts_units_in",
+      "own"
+     ],
+     [
+      "difference",
+      "less_by"
+     ],
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "less_by",
+      "counts_units_in"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the missing terms, each at its place",
    "sampled": [
@@ -6342,10 +7940,18 @@
    "givens": {
     "terms": "a list, each item a whole number or nothing, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "own",
-    "more_by"
-   ],
+   "method_steps": {
+    "steps": [
+     "more_by",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "more_by"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the missing terms, each at its place, by a method that also finds the number that much larger",
    "sampled": [
@@ -6363,10 +7969,18 @@
    "givens": {
     "terms": "a list, each item a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "unit_add_sub",
-    "less_by"
-   ],
+   "method_steps": {
+    "steps": [
+     "less_by",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "less_by"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the term that comes next",
    "sampled": [
@@ -6382,9 +7996,12 @@
     "start": "a whole number, every number in it at most 100",
     "step": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the term at that position (the first term is position 1)",
    "sampled": [
@@ -6401,10 +8018,22 @@
     "n": "a whole number, every number in it at most 100",
     "terms": "a list, each item a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "pattern_terms",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether the term at that position (the first term is position 1) is even or odd",
    "sampled": [
@@ -6422,10 +8051,18 @@
     "start": "a whole number, every number in it at most 100",
     "step": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "sum",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "sum",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "that many terms of the pattern, starting with the first, in order",
    "sampled": [
@@ -6453,10 +8090,18 @@
     "each": "a list, each item a fraction (only in some problems), every number in it at most 10,000",
     "n": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "sum",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "product",
+     "sum"
+    ],
+    "uses": [
+     [
+      "sum",
+      "product"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the total for all n",
    "sampled": [
@@ -6481,10 +8126,18 @@
     "shape": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000",
     "side": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
    },
-   "method_steps": [
-    "own",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the perimeter",
    "sampled": [
@@ -6504,9 +8157,12 @@
     "r1": "a list, each item a whole number, every number in it at most 100",
     "r2": "a list, each item a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "rect_perimeter"
-   ],
+   "method_steps": {
+    "steps": [
+     "rect_perimeter"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "which perimeter is greater, or that they are equal",
    "sampled": [
@@ -6522,9 +8178,12 @@
    "givens": {
     "figure": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "each right angle of the figure, named by its corner, with the two sides that meet there, or that there are none",
    "sampled": [
@@ -6542,9 +8201,12 @@
    "givens": {
     "n": "a whole number, every number in it at most 1,000,000,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the number with a comma before each group of three digits, counting from the ones",
    "sampled": [
@@ -6560,10 +8222,18 @@
    "givens": {
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "product",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "product",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether it is prime or composite",
    "sampled": [
@@ -6580,10 +8250,18 @@
    "givens": {
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "factor_pairs",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_pairs",
+     "own"
+    ],
+    "uses": [
+     [
+      "factor_pairs",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether it is prime or composite, by a method that also finds every factor pair of the number, each listed once: a factor pair is two whole numbers whose product is the number; order within a pair doesn't count (a × b and b × a are one pair); a number times itself is one pair; the pairs may be listed in any order",
    "sampled": [
@@ -6605,10 +8283,18 @@
    "givens": {
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "factors",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factors",
+     "own"
+    ],
+    "uses": [
+     [
+      "factors",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether it is prime or composite, by a method that also finds every whole number that divides it with no remainder, 1 and itself included, each listed once, in any order",
    "sampled": [
@@ -6635,10 +8321,18 @@
    "givens": {
     "xs": "a list, each item a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "prime_test",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "prime_test"
+    ],
+    "uses": [
+     [
+      "prime_test",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every one of them that is prime, each listed once, in any order, or that none is",
    "sampled": [
@@ -6654,23 +8348,22 @@
    "givens": {
     "n": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "multiples_upto",
-    "own",
-    "multiples_upto",
-    "own",
-    "multiples_upto",
-    "own",
-    "multiples_upto",
-    "own",
-    "multiples_upto",
-    "own",
-    "greatest_multiple_below",
-    "own",
-    "greatest_multiple_below",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ],
+     [
+      "own",
+      "multiples_upto"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every prime number from 2 up to and including the limit, each listed once, in any order",
    "sampled": [
@@ -6689,10 +8382,18 @@
     "b": "a whole number, every number in it at most 100,000",
     "x": "a whole number (only in some problems), every number in it at most 100,000"
    },
-   "method_steps": [
-    "own",
-    "unit_times_digit"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "own",
+      "unit_times_digit"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "sampled": [
@@ -6778,14 +8479,37 @@
    "givens": {
     "expr": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "mixed_to_fraction",
-    "own",
-    "unit_times_digit",
-    "own",
-    "as_whole_times_unit",
-    "to_mixed"
-   ],
+   "method_steps": {
+    "steps": [
+     "as_whole_times_unit",
+     "mixed_to_fraction",
+     "own",
+     "to_mixed",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "mixed_to_fraction",
+      "own"
+     ],
+     [
+      "own",
+      "as_whole_times_unit"
+     ],
+     [
+      "own",
+      "to_mixed"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the product as a whole number times a unit fraction, and its value",
    "sampled": [
@@ -6804,11 +8528,27 @@
     "a": "a whole number, every number in it at most 100",
     "b": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "factor_regroup",
-    "unit_times_digit",
-    "times_ten"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_regroup",
+     "times_ten",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "factor_regroup",
+      "times_ten"
+     ],
+     [
+      "factor_regroup",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "times_ten"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors",
    "sampled": [
@@ -6836,12 +8576,36 @@
     "a": "a whole number, every number in it at most 10,000",
     "b": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "own",
-    "unit_times_digit",
-    "unit_times_unit",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own",
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "from_unit_counts",
+      "sum"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "from_unit_counts"
+     ],
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
    "sampled": [
@@ -6919,9 +8683,12 @@
     "a": "a whole number, every number in it at most 100",
     "b": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many times the second the first is",
    "sampled": [
@@ -6938,10 +8705,18 @@
     "a": "a whole number, every number in it at most 100,000",
     "b": "a whole number, every number in it at most 100,000"
    },
-   "method_steps": [
-    "times_ten",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "times_ten",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "how many times the second the first is, by a method that also finds their product",
    "sampled": [
@@ -6960,11 +8735,27 @@
     "l": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "w": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "product",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "product",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the area not covered by them",
    "sampled": [
@@ -6986,9 +8777,12 @@
     "l": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "w": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "its area",
    "sampled": [
@@ -7029,12 +8823,27 @@
    "givens": {
     "rects": "a list, each item a list, each item a whole number or a list, each item a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own",
-    "unit_times_digit",
-    "own",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their combined area",
    "sampled": [
@@ -7060,10 +8869,18 @@
     "l": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "w": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "its perimeter",
    "sampled": [
@@ -7100,12 +8917,18 @@
     "r1": "a list, each item a whole number, every number in it at most 100",
     "r2": "a list, each item a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "rect_perimeter",
-    "own",
-    "rect_perimeter",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "rect_perimeter"
+    ],
+    "uses": [
+     [
+      "rect_perimeter",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the length and width of any rectangle whose perimeter equals the first rectangle's and whose area is less than the second's",
    "sampled": [
@@ -7125,9 +8948,12 @@
     "area": "a whole number (only in some problems), every number in it at most 10,000",
     "side": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the other side",
    "sampled": [
@@ -7159,12 +8985,27 @@
     "P": "a whole number, every number in it at most 1,000",
     "l": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own",
-    "sum",
-    "own",
-    "divide"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "divide"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "its width, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
@@ -7183,11 +9024,23 @@
     "A": "a whole number, every number in it at most 100",
     "P": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "factor_pairs",
-    "rect_perimeter",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_pairs",
+     "own",
+     "rect_perimeter"
+    ],
+    "uses": [
+     [
+      "factor_pairs",
+      "rect_perimeter"
+     ],
+     [
+      "rect_perimeter",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "its length and width, the two whole numbers whose product is the area and whose sum is half the perimeter (in either order)",
    "sampled": [
@@ -7205,11 +9058,36 @@
     "sides": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "product",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "its area",
    "sampled": [
@@ -7226,10 +9104,18 @@
    "givens": {
     "amounts": "a record keyed by labels or numbers, each value a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "difference",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "sum"
+    ],
+    "uses": [
+     [
+      "difference",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the total of them all",
    "sampled": [
@@ -7261,10 +9147,12 @@
     "relations": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "convert"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_sum"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the value of the expression in that unit",
    "sampled": [
@@ -7301,11 +9189,22 @@
     "n": "a whole number, every number in it at most 100",
     "unit": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "div_fact_remainder",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder",
+     "own"
+    ],
+    "uses": [
+     [
+      "div_fact_remainder",
+      "own"
+     ],
+     [
+      "own",
+      "div_fact_remainder"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the item at that position (the first item is position 1)",
    "sampled": [
@@ -7321,9 +9220,12 @@
     "k": "a whole number, every number in it at most 100",
     "unit": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every position where that item appears, up to the limit or for the count given (the first item is position 1), each listed once, in increasing order",
    "sampled": [
@@ -7339,9 +9241,12 @@
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the sum written as the number of addends times the addend, or the addend times the number of addends",
    "sampled": [
@@ -7359,10 +9264,18 @@
     "n": "a whole number, every number in it at most 1,000,000",
     "u": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "own",
-    "whole_compare"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "whole_compare"
+    ],
+    "uses": [
+     [
+      "own",
+      "whole_compare"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the multiple of that unit nearest the number; a number exactly half-way between two multiples rounds to the larger",
    "sampled": [
@@ -7413,10 +9326,18 @@
     "t": "a whole number, every number in it at most 100,000",
     "u": "a whole number, every number in it at most 100,000"
    },
-   "method_steps": [
-    "round",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "round"
+    ],
+    "uses": [
+     [
+      "round",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "every one of the numbers that rounds to the target at that unit (half-way rounds up), each listed once, in any order",
    "sampled": [
@@ -7432,9 +9353,12 @@
     "u": "a whole number, every number in it at most 100,000",
     "which": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the greatest (or least) whole number that rounds to it at that unit, half-way numbers rounding up",
    "sampled": [
@@ -7455,10 +9379,18 @@
     "b": "a whole number, every number in it at most 1,000,000",
     "u": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "round",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "round"
+    ],
+    "uses": [
+     [
+      "round",
+      "difference"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a − b with each first rounded to the nearest u (half-way rounds up)",
    "sampled": [
@@ -7483,10 +9415,18 @@
     "ns": "a list, each item a whole number, every number in it at most 1,000,000",
     "u": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "round",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "round",
+     "sum"
+    ],
+    "uses": [
+     [
+      "round",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the sum of the numbers, each first rounded to the nearest u (half-way rounds up)",
    "sampled": [
@@ -7505,9 +9445,12 @@
    "givens": {
     "x": "a decimal, every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how that can be",
    "sampled": [
@@ -7522,9 +9465,12 @@
     "wholes": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10",
     "x": "a fraction, every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "whether that fraction of each is the same amount",
    "sampled": [
@@ -7541,9 +9487,12 @@
     "x": "a fraction, every number in it at most 100",
     "y": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "equiv_reduce"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_reduce"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "that unit fraction, written with numerator 1",
    "sampled": [
@@ -7560,9 +9509,12 @@
     "condition": "a record of acute_angles: a whole number (only in some problems); obtuse_angles: a whole number (only in some problems); right_angles: a whole number (only in some problems), every number in it at most 100",
     "shape": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "whether some shape of that kind meets the condition",
    "sampled": [
@@ -7581,9 +9533,12 @@
     "of": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "shapes": "a record keyed by labels or numbers, each value a record of polygon: a list, each item a list, each item a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every one of the shapes that is of that kind, each listed once, in any order, or that none is",
    "sampled": [
@@ -7601,9 +9556,12 @@
     "k": "a whole number, every number in it at most 10,000",
     "t": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "divide"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the whole-number size of each group and what is left over, less than the number of groups",
    "sampled": [
@@ -7637,11 +9595,18 @@
     "P": "a whole number, every number in it at most 1,000",
     "shape": "a record of labels: a record keyed by labels or numbers, each value a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a record keyed by labels or numbers, each value text (an amount with its unit, a time, a name or a statement, as written); line: a list, each item a list, each item a whole number (only in some problems); lines: a list, each item a list, each item a list, each item a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); polygon: a list, each item a list, each item a whole number; symmetry_lines: a whole number (only in some problems); unit: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own",
-    "sum",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "divide"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the lengths of the sides not given",
    "sampled": [
@@ -7657,9 +9622,12 @@
    "givens": {
     "shape": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon_names: text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "a pair of its sides, named by their corner letters, and whether they are parallel, perpendicular or neither",
    "sampled": [
@@ -7674,9 +9642,12 @@
     "of": "text (an amount with its unit, a time, a name or a statement, as written)",
     "shape": "text (an amount with its unit, a time, a name or a statement, as written)"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "what the first kind has that makes it a special case of the second",
    "sampled": [
@@ -7698,12 +9669,28 @@
     "p": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10",
     "to": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "frac_decompose",
-    "frac_add_tenths_hundredths",
-    "convert"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "frac_add_tenths_hundredths",
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_add_tenths_hundredths",
+      "convert"
+     ],
+     [
+      "frac_decompose",
+      "frac_add_tenths_hundredths"
+     ],
+     [
+      "own",
+      "frac_decompose"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the length of a side",
    "sampled": [
@@ -7724,10 +9711,18 @@
     "p": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 10,000",
     "to": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 10,000"
    },
-   "method_steps": [
-    "own",
-    "divide"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "divide"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the length of a side, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "sampled": [
@@ -7744,10 +9739,18 @@
    "givens": {
     "P": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "missing_factor"
-   ],
+   "method_steps": {
+    "steps": [
+     "missing_factor",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "missing_factor"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the length of a side, by a method that also finds the unknown factor",
    "sampled": [
@@ -7768,11 +9771,27 @@
     "ns": "a list, each item a whole number (only in some problems), every number in it at most 1,000,000",
     "others": "a list, each item a whole number or an empty list (only in some problems), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "compose_units",
-    "unit_add_sub",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "from_unit_counts",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "compose_units",
+      "from_unit_counts"
+     ],
+     [
+      "compose_units",
+      "unit_add_sub"
+     ],
+     [
+      "unit_add_sub",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
    "sampled": [
@@ -7815,10 +9834,18 @@
     "b": "a whole number, every number in it at most 10,000",
     "k": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "unit_times_digit",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "k times as much as a and b together",
    "sampled": [
@@ -7839,10 +9866,18 @@
     "limit": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "xs": "a list, each item a mixed number or a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "mixed_add",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_add",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "whether their total is below, at or above the limit",
    "sampled": [
@@ -7863,13 +9898,24 @@
     "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "ys": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "mixed_sum",
-    "product",
-    "mixed_sum",
-    "mixed_difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_difference",
+     "mixed_sum",
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "mixed_sum",
+      "mixed_difference"
+     ],
+     [
+      "product",
+      "mixed_sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which list adds up to less and by how much, or that the totals are equal",
    "sampled": [
@@ -7883,9 +9929,12 @@
    "givens": {
     "figure": "a record of polygon: a list, each item a list, each item a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every line of symmetry, each drawn once, or that it has none",
    "sampled": [
@@ -7899,9 +9948,12 @@
    "givens": {
     "shape": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many lines of symmetry every shape of that kind has, and where they lie",
    "sampled": [
@@ -7918,9 +9970,12 @@
     "about": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "figure": "a record of lines: a list, each item a list, each item a list, each item a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "what the symmetry shows about those angles, and the reason",
    "sampled": [
@@ -7931,26 +9986,34 @@
   },
   "take_away_many": {
    "contains": [
-    "difference_add_up",
-    "sum"
+    "frac_sub_like"
    ],
    "extras": [
     "convert",
     "convert_compound",
+    "difference_add_up",
     "frac_add_like",
-    "frac_sub_like",
     "mixed_difference",
     "mixed_sum",
-    "mixed_to_fraction"
+    "mixed_to_fraction",
+    "sum"
    ],
    "givens": {
     "x": "a fraction or a mixed number or a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000",
     "ys": "a list, each item a fraction or a list, each item a whole number or a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "sum",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "sum"
+    ],
+    "uses": [
+     [
+      "sum",
+      "difference"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "what remains, or if the amounts removed are more than the start, how far short it falls; in any form equal to it",
    "sampled": [
@@ -7983,11 +10046,27 @@
     "x": "a whole number, every number in it at most 1,000,000",
     "ys": "a list, each item a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "own",
-    "sum",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "difference"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "an estimate of what remains: every amount first rounded to that unit (half-way rounds up), then the rounded amounts taken from the rounded start",
    "sampled": [
@@ -8006,10 +10085,18 @@
    "givens": {
     "tape": "a record of shaded: a whole number; whole: a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "frac_decompose",
-    "as_whole_times_unit"
-   ],
+   "method_steps": {
+    "steps": [
+     "as_whole_times_unit",
+     "frac_decompose"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "as_whole_times_unit"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the shaded part as a sum of unit fractions and as a whole number times a unit fraction",
    "sampled": [
@@ -8029,10 +10116,18 @@
    "givens": {
     "tape": "a record of groups: a list, each item a whole number; whole: a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "frac_decompose",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the total as a sum, each bracket written as a whole number times the unit fraction",
    "sampled": [
@@ -8049,10 +10144,18 @@
    "givens": {
     "tape": "a record of groups: a list, each item a whole number; whole: a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "frac_decompose"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "frac_decompose"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets",
    "sampled": [
@@ -8071,11 +10174,23 @@
    "givens": {
     "tape": "a record of groups: a list, each item a whole number; whole: a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "frac_add_like",
-    "own",
-    "frac_decompose"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_add_like",
+      "frac_decompose"
+     ],
+     [
+      "own",
+      "frac_decompose"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "sampled": [
@@ -8093,9 +10208,12 @@
     "d": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "t": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the time that much earlier",
    "sampled": [
@@ -8117,6 +10235,10 @@
    "givens": {
     "a": "a fraction or a mixed number or a whole number, every number in it at most 100,000",
     "k": "a whole number, every number in it at most 100,000"
+   },
+   "method_steps": {
+    "steps": [],
+    "uses": []
    },
    "own_steps": [],
    "produces": "the amount that many times as large",
@@ -8155,6 +10277,10 @@
     "a": "a whole number, every number in it at most 100",
     "b": "a whole number, every number in it at most 100"
    },
+   "method_steps": {
+    "steps": [],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many times the first the second is",
    "sampled": [
@@ -8183,9 +10309,12 @@
     "k": "a whole number, every number in it at most 100,000",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000"
    },
-   "method_steps": [
-    "div_fact_remainder"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the unknown amount, in any form equal to it",
    "sampled": [
@@ -8213,10 +10342,18 @@
     "d": "a whole number, every number in it at most 10,000",
     "k": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "product",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "product"
+    ],
+    "uses": [
+     [
+      "product",
+      "difference"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "that many times the first amount, less the second",
    "sampled": [
@@ -8232,9 +10369,12 @@
     "a": "a whole number, every number in it at most 10",
     "k": "a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "a picture comparing the amount with that many times it",
    "sampled": [
@@ -8258,10 +10398,18 @@
     "a": "a mixed number or a whole number, every number in it at most 100",
     "k": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "whole_times_mixed",
-    "mixed_sub"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "whole_times_mixed"
+    ],
+    "uses": [
+     [
+      "own",
+      "whole_times_mixed"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "how much more than the amount that many times it is",
    "sampled": [
@@ -8282,12 +10430,27 @@
     "k": "a whole number, every number in it at most 100",
     "p": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "as_whole_times_unit",
-    "own",
-    "whole_times_frac",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "as_whole_times_unit",
+     "own",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "as_whole_times_unit",
+      "own"
+     ],
+     [
+      "own",
+      "whole_times_frac"
+     ],
+     [
+      "whole_times_frac",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the unknown fraction, in any form equal to it",
    "sampled": [
@@ -8301,9 +10464,12 @@
    "givens": {
     "expr": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "a picture of that many groups of the amount",
    "sampled": [
@@ -8330,9 +10496,12 @@
     "counts": "a record keyed by labels or numbers, each value a whole number (only in some problems), every number in it at most 100,000",
     "u": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "their product",
    "sampled": [
@@ -8381,9 +10550,12 @@
    "givens": {
     "x": "a fraction or a mixed number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "the same number written as a decimal, with two places for hundredths and one for tenths",
    "sampled": [
@@ -8411,11 +10583,27 @@
    "givens": {
     "x": "a fraction or a mixed number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "mixed_notation",
-    "own",
-    "dec_notation"
-   ],
+   "method_steps": {
+    "steps": [
+     "dec_notation",
+     "mixed_notation",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_notation",
+      "dec_notation"
+     ],
+     [
+      "mixed_notation",
+      "own"
+     ],
+     [
+      "own",
+      "dec_notation"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the same number written as a decimal, with two places for hundredths and one for tenths, by a method that also finds their sum written as one decimal",
    "sampled": [
@@ -8445,10 +10633,18 @@
    "givens": {
     "x": "a fraction, every number in it at most 100,000"
    },
-   "method_steps": [
-    "frac_decompose",
-    "mixed_notation"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "mixed_notation"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "mixed_notation"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the same number as a whole number and a fraction less than 1 with the same denominator",
    "sampled": [
@@ -8481,6 +10677,7 @@
     "sum"
    ],
    "extras": [
+    "from_unit_counts",
     "round"
    ],
    "givens": {
@@ -8489,10 +10686,18 @@
     "others": "a list, each item a whole number or an empty list, every number in it at most 1,000,000",
     "u": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "round",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "round",
+     "sum"
+    ],
+    "uses": [
+     [
+      "round",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "an estimate of the total: each given number first rounded to that unit (half-way rounds up), then the total worked out from the rounded numbers",
    "sampled": [
@@ -8512,9 +10717,12 @@
    "givens": {
     "f": "a fraction, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "that turn in degrees",
    "sampled": [
@@ -8532,11 +10740,27 @@
     "fold": "a whole number, every number in it at most 10",
     "sides": "a list, each item a whole number, every number in it at most 10"
    },
-   "method_steps": [
-    "own",
-    "times_ten",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "times_ten"
+     ],
+     [
+      "times_ten",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the perimeter of the whole shape",
    "sampled": [
@@ -8557,10 +10781,18 @@
     "b": "a whole number, every number in it at most 10",
     "u": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
-   "method_steps": [
-    "unit_add_sub",
-    "compose_units"
-   ],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "compose_units"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "a u + b u, as a count of the largest place-value unit possible and a count (less than ten) of the next smaller one where needed",
    "sampled": [
@@ -8582,10 +10814,18 @@
     "a": "a whole number, every number in it at most 1,000,000",
     "b": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "own",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their sum or difference, as a count of that unit and as a number",
    "sampled": [
@@ -8608,9 +10848,12 @@
     "b": "a whole number, every number in it at most 10",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "their difference as a count of that unit",
    "sampled": [
@@ -8629,9 +10872,12 @@
     "b": "a whole number, every number in it at most 10",
     "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "their sum as a count of that unit",
    "sampled": [
@@ -8647,9 +10893,12 @@
     "a": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
     "b": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "how many of the smaller make one of the larger",
    "sampled": [
@@ -8671,9 +10920,12 @@
     "a": "a whole number, every number in it at most 10,000",
     "b": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "k × c of that unit, as a count of the unit and as a number",
    "sampled": [
@@ -8712,10 +10964,18 @@
     "a": "a whole number, every number in it at most 10,000",
     "b": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "factor_regroup",
-    "times_ten"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_regroup",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "factor_regroup",
+      "times_ten"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "k × c of that unit, as a count of the unit and as a number, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
    "sampled": [
@@ -8741,10 +11001,18 @@
     "a": "a whole number, every number in it at most 100",
     "b": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
    "sampled": [
@@ -8774,11 +11042,27 @@
     "n": "a whole number, every number in it at most 10,000",
     "u": "a whole number, every number in it at most 10,000"
    },
-   "method_steps": [
-    "expanded",
-    "own",
-    "unit_add_sub"
-   ],
+   "method_steps": {
+    "steps": [
+     "expanded",
+     "own",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "expanded",
+      "own"
+     ],
+     [
+      "expanded",
+      "unit_add_sub"
+     ],
+     [
+      "own",
+      "unit_add_sub"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "how many of that unit are in the number",
    "sampled": [
@@ -8796,12 +11080,32 @@
     "k": "a whole number, every number in it at most 1,000",
     "u": "a whole number, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own",
-    "compose_units",
-    "from_unit_counts",
-    "unit_add_sub"
-   ],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "from_unit_counts",
+     "own",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "compose_units",
+      "from_unit_counts"
+     ],
+     [
+      "from_unit_counts",
+      "unit_add_sub"
+     ],
+     [
+      "own",
+      "compose_units"
+     ],
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "what that many of the unit is worth",
    "sampled": [
@@ -8816,9 +11120,12 @@
     "a": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "b": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "which number is greater whatever the unknown digits are, or that it depends on the digits",
    "sampled": [
@@ -8847,10 +11154,18 @@
     "a": "a whole number, every number in it at most 1,000,000",
     "b": "a whole number, every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "expanded",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "expanded",
+     "own"
+    ],
+    "uses": [
+     [
+      "expanded",
+      "own"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "which is greater, or that they are equal",
    "sampled": [
@@ -8873,9 +11188,12 @@
     "ns": "a list, each item a whole number, every number in it at most 1,000,000",
     "order": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "every one of the numbers, each listed once, in that order; equal numbers may stand in either order",
    "sampled": [
@@ -8892,11 +11210,27 @@
     "n": "a whole number, every number in it at most 100",
     "start": "a whole number, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "times_ten",
-    "unit_add_sub"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "times_ten",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "own",
+      "times_ten"
+     ],
+     [
+      "own",
+      "unit_add_sub"
+     ],
+     [
+      "times_ten",
+      "unit_add_sub"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the sum of all whole numbers from the start up to it",
    "sampled": [
@@ -8920,9 +11254,12 @@
     "order": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000",
     "x": "a fraction, every number in it at most 1,000"
    },
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "own_steps": [],
    "produces": "their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "sampled": [
@@ -8966,10 +11303,18 @@
     "k": "a whole number, every number in it at most 100",
     "x": "a fraction, every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "to_mixed"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "own",
+      "to_mixed"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their product as a whole number, or as a mixed number with the given fraction's denominator whose fraction is less than 1",
    "sampled": [
@@ -9003,11 +11348,27 @@
     "expr": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100",
     "k": "a whole number (only in some problems), every number in it at most 100"
    },
-   "method_steps": [
-    "own",
-    "to_mixed",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "to_mixed"
+     ],
+     [
+      "to_mixed",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "their product, in any form equal to it",
    "sampled": [
@@ -9042,10 +11403,18 @@
    "givens": {
     "words": "text (an amount with its unit, a time, a name or a statement, as written)"
    },
-   "method_steps": [
-    "own",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ]
+    ]
+   },
    "own_steps": [],
    "produces": "the number written with digits",
    "sampled": [

@@ -111,9 +111,12 @@
    "produces": "true if the property holds for every such number, false if not; when false, also any one whole number of that kind (and in the range) for which it fails",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -123,9 +126,12 @@
    "produces": "every segment whose endpoints are two of the points, each listed once (segment PQ and segment QP are the same), in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -135,9 +141,12 @@
    "produces": "its kind: acute, right, obtuse or straight",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 15
   },
   {
@@ -147,9 +156,12 @@
    "produces": "the whole number of angles of that size that exactly fill the 360° around a point, or that no whole number does",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -166,9 +178,12 @@
     "product",
     "whole_as_fraction"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 24
   },
   {
@@ -184,9 +199,12 @@
     "mixed_to_fraction",
     "whole_as_fraction"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 22
   },
   {
@@ -196,9 +214,12 @@
    "produces": "true or false, with the reason",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 5
   },
   {
@@ -214,9 +235,12 @@
     "mixed_notation",
     "whole_as_fraction"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 19
   },
   {
@@ -226,9 +250,12 @@
    "produces": "the whole figure: the given half together with its mirror image across the line, so that folding along the line puts each half exactly on the other",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 3
   },
   {
@@ -238,9 +265,12 @@
    "produces": "the same amount as a count of the next larger unit and fewer than ten of the first",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 10
   },
   {
@@ -250,9 +280,12 @@
    "produces": "a drawing of a shape that has every one of the attributes, and the most specific name that fits every shape with those attributes",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 10
   },
   {
@@ -262,9 +295,12 @@
    "produces": "how many of the smaller make one of the larger",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 6
   },
   {
@@ -274,9 +310,12 @@
    "produces": "every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -286,9 +325,12 @@
    "produces": "each right angle of the figure, named by its corner, with the two sides that meet there, or that there are none",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 5
   },
   {
@@ -300,9 +342,12 @@
    "extras": [
     "sum"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 12
   },
   {
@@ -312,11 +357,18 @@
    "produces": "their sum",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "frac_add_like",
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "mixed_notation"
+    ],
+    "uses": [
+     [
+      "mixed_add",
+      "mixed_notation"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -328,9 +380,12 @@
    "extras": [
     "to_decimal"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 15
   },
   {
@@ -350,9 +405,12 @@
    "produces": "the number written with digits",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -362,9 +420,12 @@
    "produces": "which of the two places gives that digit the larger value",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -374,9 +435,12 @@
    "produces": "w + f written as the mixed number w f (or the mixed number written as the sum of its whole and fractional parts)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 4
   },
   {
@@ -386,9 +450,12 @@
    "produces": "a second ray from its endpoint that makes an angle of that size",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 5
   },
   {
@@ -398,9 +465,12 @@
    "produces": "the figure drawn through them and its name in symbols",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 4
   },
   {
@@ -410,9 +480,12 @@
    "produces": "any line parallel to it (a line that never meets it however far both are drawn), drawn on the same page",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -422,9 +495,12 @@
    "produces": "the line through that point that makes a right angle with the given line",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -434,9 +510,12 @@
    "produces": "whether the equation says one of its numbers is that many times another",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -446,9 +525,12 @@
    "produces": "the equal fraction with both divided by that number",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 21
   },
   {
@@ -468,9 +550,12 @@
    "produces": "every factor pair of the number, each listed once: a factor pair is two whole numbers whose product is the number; order within a pair doesn't count (a × b and b × a are one pair); a number times itself is one pair; the pairs may be listed in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -480,9 +565,12 @@
    "produces": "true or false, with the reason",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 3
   },
   {
@@ -495,9 +583,12 @@
     "frac_decompose",
     "whole_as_fraction"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 9
   },
   {
@@ -507,9 +598,12 @@
    "produces": "which is greater, or that they are equal: by the counts of the same unit, or by the size of the units when the counts are equal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 8
   },
   {
@@ -527,10 +621,18 @@
     "to_decimal",
     "to_mixed"
    ],
-   "method_steps": [
-    "to_mixed",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "to_decimal",
+      "own"
+     ]
+    ]
+   },
    "problems": 15
   },
   {
@@ -540,9 +642,12 @@
    "produces": "a picture of wholes of one size, each cut into as many equal parts as the denominator, with exactly as many parts shaded as the numerator",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 3
   },
   {
@@ -552,9 +657,12 @@
    "produces": "the fraction shaded, the denominator being the number of equal parts in one whole and the numerator the number of shaded parts (more than one whole may be shaded)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -564,9 +672,12 @@
    "produces": "how the smaller fraction of one whole can be more than the larger fraction of another",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -576,9 +687,12 @@
    "produces": "the greatest (or least) of the numbers, as written in the problem",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 6
   },
   {
@@ -595,13 +709,41 @@
     "to_mixed",
     "whole_times_frac"
    ],
-   "method_steps": [
-    "own",
-    "whole_times_frac",
-    "to_mixed",
-    "sum",
-    "mixed_notation"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_notation",
+     "own",
+     "sum",
+     "to_mixed",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "whole_times_frac"
+     ],
+     [
+      "sum",
+      "mixed_notation"
+     ],
+     [
+      "to_mixed",
+      "mixed_notation"
+     ],
+     [
+      "to_mixed",
+      "sum"
+     ],
+     [
+      "whole_times_frac",
+      "to_mixed"
+     ]
+    ]
+   },
    "problems": 20
   },
   {
@@ -611,9 +753,12 @@
    "produces": "whether any two of its sides are perpendicular",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 4
   },
   {
@@ -623,9 +768,12 @@
    "produces": "how many degrees the hour hand turns from one to the other",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 3
   },
   {
@@ -635,9 +783,12 @@
    "produces": "every name whose amount differs from that one by exactly that much in that direction, each listed once, or that there is none",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -647,9 +798,12 @@
    "produces": "whether the two are parallel, perpendicular or neither",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 4
   },
   {
@@ -659,9 +813,12 @@
    "produces": "how many of each unit make the amount exactly (for every way, each different set of counts listed once, in any order)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -671,9 +828,12 @@
    "produces": "every one of the numbers, each listed once, in that order; equal numbers may stand in either order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -683,9 +843,12 @@
    "produces": "how many degrees the minute hand turns over it",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -695,9 +858,12 @@
    "produces": "for each digit 0 to 9, which number is greater, or that they are equal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 4
   },
   {
@@ -707,9 +873,12 @@
    "produces": "the unknown factor",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -732,9 +901,12 @@
     "coins_value_cents",
     "to_mixed"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 5
   },
   {
@@ -744,9 +916,12 @@
    "produces": "the most specific name that fits it (for example square rather than rectangle where all its sides are equal), and the attributes that show it",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -756,9 +931,12 @@
    "produces": "the name of each side (by its two corner letters, in either order) and of each angle (by three letters with its corner in the middle, or by its corner letter)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -768,9 +946,12 @@
    "produces": "every line on which the unit fraction can be marked by cutting each of its parts into the same number of equal smaller parts",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -780,9 +961,12 @@
    "produces": "every pair of its sides that are parallel, each pair listed once (in either order), or that none are",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 6
   },
   {
@@ -792,10 +976,18 @@
    "produces": "whether the number is a term of the pattern; if it is, its position (the first term is position 1)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -805,9 +997,12 @@
    "produces": "the term at that position (the first term is position 1)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 3
   },
   {
@@ -817,10 +1012,22 @@
    "produces": "whether the term at that position (the first term is position 1) is even or odd",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "pattern_terms",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -830,9 +1037,12 @@
    "produces": "the number with a comma before each group of three digits, counting from the ones",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -842,9 +1052,12 @@
    "produces": "how many times the second the first is",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -854,9 +1067,12 @@
    "produces": "every position where that item appears, up to the limit or for the count given (the first item is position 1), each listed once, in increasing order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 3
   },
   {
@@ -866,9 +1082,12 @@
    "produces": "the sum written as the number of addends times the addend, or the addend times the number of addends",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -878,9 +1097,12 @@
    "produces": "the greatest (or least) whole number that rounds to it at that unit, half-way numbers rounding up",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -890,9 +1112,12 @@
    "produces": "how that can be",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -902,9 +1127,12 @@
    "produces": "whether that fraction of each is the same amount",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -914,9 +1142,12 @@
    "produces": "whether some shape of that kind meets the condition",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 5
   },
   {
@@ -926,9 +1157,12 @@
    "produces": "every one of the shapes that is of that kind, each listed once, in any order, or that none is",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -938,9 +1172,12 @@
    "produces": "a pair of its sides, named by their corner letters, and whether they are parallel, perpendicular or neither",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -950,9 +1187,12 @@
    "produces": "what the first kind has that makes it a special case of the second",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 4
   },
   {
@@ -962,9 +1202,12 @@
    "produces": "every line of symmetry, each drawn once, or that it has none",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -974,9 +1217,12 @@
    "produces": "how many lines of symmetry every shape of that kind has, and where they lie",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 3
   },
   {
@@ -986,9 +1232,12 @@
    "produces": "what the symmetry shows about those angles, and the reason",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -998,9 +1247,12 @@
    "produces": "a picture comparing the amount with that many times it",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -1010,9 +1262,12 @@
    "produces": "a picture of that many groups of the amount",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 5
   },
   {
@@ -1022,9 +1277,12 @@
    "produces": "that turn in degrees",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -1034,9 +1292,12 @@
    "produces": "their difference as a count of that unit",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 4
   },
   {
@@ -1046,9 +1307,12 @@
    "produces": "their sum as a count of that unit",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -1058,9 +1322,12 @@
    "produces": "which number is greater whatever the unknown digits are, or that it depends on the digits",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 1
   },
   {
@@ -1072,10 +1339,18 @@
    "produces": "the number at the point, in any form equal to it",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "whole_times_frac"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "own",
+      "whole_times_frac"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1087,9 +1362,12 @@
    "produces": "the fraction as its numerator times the unit fraction of its denominator",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 11
   },
   {
@@ -1101,11 +1379,18 @@
    "produces": "every one of the fractions, each listed once, from least to greatest; fractions equal in value may stand in either order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "frac_decompose",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1117,10 +1402,18 @@
    "produces": "the total as a sum, each bracket written as a whole number times the unit fraction",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "frac_decompose",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -1136,10 +1429,18 @@
     "unit_add_sub",
     "whole_times_frac"
    ],
-   "method_steps": [
-    "whole_times_frac",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "whole_times_frac",
+      "own"
+     ]
+    ]
+   },
    "problems": 4
   },
   {
@@ -1154,9 +1455,12 @@
     "equiv_reduce",
     "whole_times_frac"
    ],
-   "method_steps": [
-    "frac_compare"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_compare"
+    ],
+    "uses": []
+   },
    "problems": 9
   },
   {
@@ -1170,10 +1474,18 @@
    "extras": [
     "to_decimal"
    ],
-   "method_steps": [
-    "own",
-    "to_decimal"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "own",
+      "to_decimal"
+     ]
+    ]
+   },
    "problems": 10
   },
   {
@@ -1190,10 +1502,18 @@
     "times_ten",
     "unit_times_digit"
    ],
-   "method_steps": [
-    "unit_ratio",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "problems": 58
   },
   {
@@ -1205,10 +1525,18 @@
    "produces": "the amount in the larger unit",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "unit_ratio",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "problems": 5
   },
   {
@@ -1220,10 +1548,18 @@
    "produces": "how many of its multiples are at most the limit",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "multiples_upto",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1235,10 +1571,18 @@
    "produces": "whether the first is a factor of the second, by a method that also finds every multiple of it from the number itself up to and including the limit, each listed once, in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "multiples_upto",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -1250,10 +1594,18 @@
    "produces": "its largest multiple below the bound",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "multiples_upto",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1265,10 +1617,18 @@
    "produces": "which multiple it is: what the number must be multiplied by to give it",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "multiples_upto",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1280,10 +1640,18 @@
    "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "multiples_upto",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -1295,23 +1663,22 @@
    "produces": "every prime number from 2 up to and including the limit, each listed once, in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "multiples_upto",
-    "own",
-    "multiples_upto",
-    "own",
-    "multiples_upto",
-    "own",
-    "multiples_upto",
-    "own",
-    "multiples_upto",
-    "own",
-    "greatest_multiple_below",
-    "own",
-    "greatest_multiple_below",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "multiples_upto",
+     "own"
+    ],
+    "uses": [
+     [
+      "multiples_upto",
+      "own"
+     ],
+     [
+      "own",
+      "multiples_upto"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1323,10 +1690,18 @@
    "produces": "the number of pairs of its sides that are perpendicular, each pair counted once",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "perpendicular_pairs",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "perpendicular_pairs"
+    ],
+    "uses": [
+     [
+      "perpendicular_pairs",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1338,10 +1713,12 @@
    "produces": "how many of that unit the decimal is",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "counts_units_in"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -1353,11 +1730,22 @@
    "produces": "the same number as a fraction with denominator 10 for a decimal to tenths and 100 for one to hundredths, not simplified (a whole part, if any, written as a mixed number)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "counts_units_in",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "counts_units_in",
+     "own"
+    ],
+    "uses": [
+     [
+      "counts_units_in",
+      "own"
+     ],
+     [
+      "own",
+      "counts_units_in"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1374,9 +1762,12 @@
     "from_unit_counts_regroup",
     "times_ten"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 8
   },
   {
@@ -1388,9 +1779,12 @@
    "produces": "the number in words, each period (millions, thousands, ones) read as a whole number followed by its name, without \"and\"",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 5
   },
   {
@@ -1402,10 +1796,18 @@
    "produces": "a − b, found as the number that added to b gives a, digit by digit from the ones with carrying",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -1417,10 +1819,18 @@
    "produces": "what the digit in that place is worth, as a number (the digit times the place value)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -1435,9 +1845,12 @@
     "round_preimage_extreme",
     "whole_compare"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 4
   },
   {
@@ -1449,10 +1862,18 @@
    "produces": "the number as a sum with one term for each nonzero digit, each term the digit's value (such as 4,000 + 300 + 5), largest place first",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "from_unit_counts",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "from_unit_counts",
+      "own"
+     ]
+    ]
+   },
    "problems": 6
   },
   {
@@ -1470,10 +1891,18 @@
     "from_unit_counts_regroup",
     "sum"
    ],
-   "method_steps": [
-    "from_unit_counts",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "from_unit_counts",
+      "own"
+     ]
+    ]
+   },
    "problems": 12
   },
   {
@@ -1485,10 +1914,18 @@
    "produces": "the number written with digits",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1504,12 +1941,27 @@
     "sum",
     "unit_add_sub"
    ],
-   "method_steps": [
-    "compose_units",
-    "sum",
-    "compose_units",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "from_unit_counts",
+     "sum"
+    ],
+    "uses": [
+     [
+      "compose_units",
+      "from_unit_counts"
+     ],
+     [
+      "compose_units",
+      "sum"
+     ],
+     [
+      "sum",
+      "compose_units"
+     ]
+    ]
+   },
    "problems": 6
   },
   {
@@ -1524,9 +1976,12 @@
     "compose_units",
     "from_unit_counts_regroup"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 33
   },
   {
@@ -1538,9 +1993,12 @@
    "produces": "k × c of that unit, as a count of the unit and as a number",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 23
   },
   {
@@ -1552,10 +2010,18 @@
    "produces": "the product as the whole number times the whole part plus the whole number times the fraction part",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "mixed_notation",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_notation",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_notation",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1571,11 +2037,27 @@
     "frac_decompose",
     "to_mixed"
    ],
-   "method_steps": [
-    "mixed_notation",
-    "own",
-    "dec_notation"
-   ],
+   "method_steps": {
+    "steps": [
+     "dec_notation",
+     "mixed_notation",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_notation",
+      "dec_notation"
+     ],
+     [
+      "mixed_notation",
+      "own"
+     ],
+     [
+      "own",
+      "dec_notation"
+     ]
+    ]
+   },
    "problems": 13
   },
   {
@@ -1587,9 +2069,12 @@
    "produces": "that unit fraction, written with numerator 1",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "equiv_reduce"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_reduce"
+    ],
+    "uses": []
+   },
    "problems": 3
   },
   {
@@ -1603,10 +2088,18 @@
    "produces": "the same number as a whole number and a fraction less than 1 with the same denominator",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "frac_decompose",
-    "mixed_notation"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "mixed_notation"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "mixed_notation"
+     ]
+    ]
+   },
    "problems": 21
   },
   {
@@ -1618,10 +2111,18 @@
    "produces": "every whole number that divides it with no remainder, 1 and itself included, each listed once, in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "factor_pairs",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_pairs",
+     "own"
+    ],
+    "uses": [
+     [
+      "factor_pairs",
+      "own"
+     ]
+    ]
+   },
    "problems": 13
   },
   {
@@ -1633,10 +2134,18 @@
    "produces": "every ordered pair of whole numbers with that product, each listed once: a × b and b × a are two pairs when a and b differ, and a × a is one pair; in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "factor_pairs",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_pairs",
+     "own"
+    ],
+    "uses": [
+     [
+      "factor_pairs",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1648,32 +2157,19 @@
    "produces": "whether it is prime or composite, by a method that also finds every factor pair of the number, each listed once: a factor pair is two whole numbers whose product is the number; order within a pair doesn't count (a × b and b × a are one pair); a number times itself is one pair; the pairs may be listed in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "factor_pairs",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_pairs",
+     "own"
+    ],
+    "uses": [
+     [
+      "factor_pairs",
+      "own"
+     ]
+    ]
+   },
    "problems": 7
-  },
-  {
-   "id": "mixed_order",
-   "prereqs": [
-    "to_decimal"
-   ],
-   "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down",
-   "produces": "every one of the numbers, each listed once and as written in the problem, in that order; numbers equal in value may stand in either order",
-   "own_steps": [],
-   "extras": [
-    "dec_compare",
-    "dec_order",
-    "decimal_to_fraction",
-    "equiv_scale",
-    "to_mixed"
-   ],
-   "method_steps": [
-    "to_decimal",
-    "dec_order"
-   ],
-   "problems": 8
   },
   {
    "id": "model_decimal",
@@ -1684,10 +2180,18 @@
    "produces": "the shaded amount as a decimal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "to_decimal"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "own",
+      "to_decimal"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1704,10 +2208,18 @@
     "frac_add_tenths_hundredths",
     "to_mixed"
    ],
-   "method_steps": [
-    "to_decimal",
-    "dec_compare"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_tenths_hundredths",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_add_tenths_hundredths",
+      "own"
+     ]
+    ]
+   },
    "problems": 9
   },
   {
@@ -1719,10 +2231,18 @@
    "produces": "which is greater, or that they are equal, by placing both on a number line",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "nl_locate",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "nl_locate",
+     "own"
+    ],
+    "uses": [
+     [
+      "nl_locate",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1734,10 +2254,18 @@
    "produces": "the length of a side, by a method that also finds the unknown factor",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "missing_factor"
-   ],
+   "method_steps": {
+    "steps": [
+     "missing_factor",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "missing_factor"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1750,13 +2278,23 @@
    "produces": "every way to write it as a whole number k times a fraction m/d with its denominator d, where k × m is its numerator and both k and m are at least 2; each way listed once (k × m/d and m × k/d are two ways when k and m differ), in any order, by a method that also finds their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "as_whole_times_unit",
-    "own",
-    "whole_times_frac",
-    "own",
-    "whole_times_frac"
-   ],
+   "method_steps": {
+    "steps": [
+     "as_whole_times_unit",
+     "own",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "as_whole_times_unit",
+      "own"
+     ],
+     [
+      "own",
+      "whole_times_frac"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1768,10 +2306,18 @@
    "produces": "the shaded part as a sum of unit fractions and as a whole number times a unit fraction",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "frac_decompose",
-    "as_whole_times_unit"
-   ],
+   "method_steps": {
+    "steps": [
+     "as_whole_times_unit",
+     "frac_decompose"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "as_whole_times_unit"
+     ]
+    ]
+   },
    "problems": 5
   },
   {
@@ -1784,12 +2330,27 @@
    "produces": "the unknown fraction, in any form equal to it",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "as_whole_times_unit",
-    "own",
-    "whole_times_frac",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "as_whole_times_unit",
+     "own",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "as_whole_times_unit",
+      "own"
+     ],
+     [
+      "own",
+      "whole_times_frac"
+     ],
+     [
+      "whole_times_frac",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1804,10 +2365,18 @@
     "equiv_reduce",
     "frac_compare_same_part"
    ],
-   "method_steps": [
-    "frac_vs_benchmark",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_vs_benchmark",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_vs_benchmark",
+      "own"
+     ]
+    ]
+   },
    "problems": 28
   },
   {
@@ -1819,11 +2388,23 @@
    "produces": "a table with one row for each given amount, in the order given, showing the amount in the larger unit and the same amount in the smaller unit; and the rule: multiply by how many of the smaller unit make one of the larger",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "unit_ratio",
-    "own",
-    "convert"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "own",
+      "convert"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "problems": 4
   },
   {
@@ -1835,10 +2416,18 @@
    "produces": "whether the proposed value is right; if not, the right value in that unit",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "convert",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert",
+      "own"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -1850,34 +2439,19 @@
    "produces": "the amount as whole larger units with the remainder in the smaller unit",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "unit_ratio",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "problems": 3
-  },
-  {
-   "id": "measure_order",
-   "prereqs": [
-    "convert",
-    "whole_order"
-   ],
-   "takes": "amounts of one kind in various units, and whether to go up or down",
-   "produces": "every one of the amounts, each listed once and as written in the problem, in that order; amounts equal in size may stand in either order",
-   "own_steps": [],
-   "extras": [
-    "convert_compound",
-    "convert_to_mixed",
-    "convert_up",
-    "expanded"
-   ],
-   "method_steps": [
-    "expanded",
-    "convert",
-    "convert_to_mixed",
-    "own"
-   ],
-   "problems": 5
   },
   {
    "id": "measure_relation_true",
@@ -1888,10 +2462,18 @@
    "produces": "whether the relation holds, and the reason",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "convert",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -1903,11 +2485,12 @@
    "produces": "how many times the second the first is",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "convert",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -1919,10 +2502,18 @@
    "produces": "every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "divides_test",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divides_test",
+     "own"
+    ],
+    "uses": [
+     [
+      "divides_test",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1934,10 +2525,18 @@
    "produces": "every factor pair of the number, each listed once: a factor pair is two whole numbers whose product is the number; order within a pair doesn't count (a × b and b × a are one pair); a number times itself is one pair; the pairs may be listed in any order, by a method that also finds whether the first is a factor of the second",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "divides_test",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divides_test",
+     "own"
+    ],
+    "uses": [
+     [
+      "divides_test",
+      "own"
+     ]
+    ]
+   },
    "problems": 6
   },
   {
@@ -1949,11 +2548,22 @@
    "produces": "the decimal in words: the whole part in words, then \"and\", then the digits after the point read as a whole number followed by \"tenths\" or \"hundredths\" (no \"and\" when the whole part is 0)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "decimal_to_fraction",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "decimal_to_fraction",
+     "own"
+    ],
+    "uses": [
+     [
+      "decimal_to_fraction",
+      "own"
+     ],
+     [
+      "own",
+      "decimal_to_fraction"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -1968,9 +2578,12 @@
     "frac_sub_like",
     "mixed_difference"
    ],
-   "method_steps": [
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference"
+    ],
+    "uses": []
+   },
    "problems": 12
   },
   {
@@ -1984,11 +2597,27 @@
    "extras": [
     "sum"
    ],
-   "method_steps": [
-    "own",
-    "sum",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "difference"
+     ]
+    ]
+   },
    "problems": 10
   },
   {
@@ -2008,9 +2637,12 @@
     "mixed_sub_count_up",
     "to_decimal"
    ],
-   "method_steps": [
-    "mixed_difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_difference"
+    ],
+    "uses": []
+   },
    "problems": 22
   },
   {
@@ -2022,11 +2654,36 @@
    "produces": "its area",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "product",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2038,9 +2695,12 @@
    "produces": "how many times its value in one is its value in the other",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -2055,10 +2715,18 @@
     "compose_units",
     "counts_units_in"
    ],
-   "method_steps": [
-    "own",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "problems": 8
   },
   {
@@ -2070,10 +2738,18 @@
    "produces": "which is greater, or that they are equal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "expanded",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "expanded",
+     "own"
+    ],
+    "uses": [
+     [
+      "expanded",
+      "own"
+     ]
+    ]
+   },
    "problems": 9
   },
   {
@@ -2085,10 +2761,18 @@
    "produces": "how many of the smaller unit the amount is, by a method that also finds their product",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "times_ten"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "own",
+      "times_ten"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2106,9 +2790,12 @@
     "from_unit_counts",
     "unit_times_digit"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 54
   },
   {
@@ -2123,9 +2810,12 @@
    "extras": [
     "product"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 3
   },
   {
@@ -2137,27 +2827,13 @@
    "produces": "the equal fraction with numerator and denominator both multiplied by that number",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 13
-  },
-  {
-   "id": "factor_regroup",
-   "prereqs": [
-    "times_ten"
-   ],
-   "takes": "a whole number written as a product, and a factor of one of its factors",
-   "produces": "the number regrouped as a product of three factors, showing more of its factors",
-   "own_steps": [],
-   "extras": [
-    "divide_bracket",
-    "product"
-   ],
-   "method_steps": [
-    "own"
-   ],
-   "problems": 12
   },
   {
    "id": "ratio_of_by_times_ten",
@@ -2168,10 +2844,18 @@
    "produces": "how many times the second the first is, by a method that also finds their product",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "times_ten",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "times_ten",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2184,13 +2868,31 @@
    "produces": "a ÷ b, as R ÷ b less (R − a) ÷ b",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "unit_times_digit",
-    "base:add_sub_within_1000",
-    "own",
-    "base:add_sub_within_1000",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "base:add_sub_within_1000",
+     "own",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "base:add_sub_within_1000",
+      "own"
+     ],
+     [
+      "own",
+      "base:add_sub_within_1000"
+     ],
+     [
+      "unit_times_digit",
+      "base:add_sub_within_1000"
+     ],
+     [
+      "unit_times_digit",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -2208,10 +2910,18 @@
     "product",
     "sum"
    ],
-   "method_steps": [
-    "unit_times_digit",
-    "product"
-   ],
+   "method_steps": {
+    "steps": [
+     "product",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "unit_times_digit",
+      "product"
+     ]
+    ]
+   },
    "problems": 8
   },
   {
@@ -2223,7 +2933,10 @@
    "produces": "how many times the first the second is",
    "own_steps": [],
    "extras": [],
-   "method_steps": [],
+   "method_steps": {
+    "steps": [],
+    "uses": []
+   },
    "problems": 6
   },
   {
@@ -2236,10 +2949,18 @@
    "produces": "their product as a count of the unit their product makes (tens times tens make hundreds), and as a number",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "problems": 14
   },
   {
@@ -2253,12 +2974,32 @@
    "produces": "which collection has the greater total size, or that the totals are equal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "whole_times_frac",
-    "to_mixed",
-    "frac_compare",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_compare",
+     "own",
+     "to_mixed",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "frac_compare",
+      "own"
+     ],
+     [
+      "to_mixed",
+      "frac_compare"
+     ],
+     [
+      "to_mixed",
+      "own"
+     ],
+     [
+      "whole_times_frac",
+      "to_mixed"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2271,11 +3012,23 @@
    "produces": "whether its total size exceeds the limit",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "whole_times_frac",
-    "to_mixed",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_mixed",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "to_mixed",
+      "own"
+     ],
+     [
+      "whole_times_frac",
+      "to_mixed"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2287,9 +3040,12 @@
    "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 25
   },
   {
@@ -2302,11 +3058,23 @@
    "produces": "their sum as a fraction with that denominator (adding the counts of the unit fraction), by a method that also finds their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "whole_times_frac",
-    "to_mixed"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_mixed",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "own",
+      "whole_times_frac"
+     ],
+     [
+      "whole_times_frac",
+      "to_mixed"
+     ]
+    ]
+   },
    "problems": 4
   },
   {
@@ -2324,10 +3092,18 @@
     "frac_compare_same_part",
     "mixed_rename"
    ],
-   "method_steps": [
-    "to_mixed",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "to_mixed",
+      "own"
+     ]
+    ]
+   },
    "problems": 21
   },
   {
@@ -2343,11 +3119,27 @@
     "equiv_reduce",
     "equiv_scale"
    ],
-   "method_steps": [
-    "to_mixed",
-    "frac_vs_benchmark",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_vs_benchmark",
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "frac_vs_benchmark",
+      "own"
+     ],
+     [
+      "to_mixed",
+      "frac_vs_benchmark"
+     ],
+     [
+      "to_mixed",
+      "own"
+     ]
+    ]
+   },
    "problems": 7
   },
   {
@@ -2360,9 +3152,12 @@
    "produces": "x − y as a fraction with that denominator",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 18
   },
   {
@@ -2375,11 +3170,23 @@
    "produces": "each fraction marked at its place on the line, on the correct side of the half-way mark, by a method that also finds whether the fraction is less than, equal to, or greater than it",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "to_mixed",
-    "frac_vs_benchmark",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_vs_benchmark",
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "to_mixed",
+      "frac_vs_benchmark"
+     ],
+     [
+      "to_mixed",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -2391,10 +3198,18 @@
    "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "frac_decompose"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "frac_decompose"
+     ]
+    ]
+   },
    "problems": 4
   },
   {
@@ -2406,10 +3221,18 @@
    "produces": "whether it is prime or composite, by a method that also finds every whole number that divides it with no remainder, 1 and itself included, each listed once, in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "factors",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factors",
+     "own"
+    ],
+    "uses": [
+     [
+      "factors",
+      "own"
+     ]
+    ]
+   },
    "problems": 12
   },
   {
@@ -2421,10 +3244,18 @@
    "produces": "every one of them that is prime, each listed once, in any order, or that none is",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "prime_test",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "prime_test"
+    ],
+    "uses": [
+     [
+      "prime_test",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2436,11 +3267,47 @@
    "produces": "which amount is greater, or that they are equal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "convert",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert",
+      "own"
+     ]
+    ]
+   },
    "problems": 10
+  },
+  {
+   "id": "measure_order",
+   "prereqs": [
+    "convert_to_mixed",
+    "whole_order"
+   ],
+   "takes": "amounts of one kind in various units, and whether to go up or down",
+   "produces": "every one of the amounts, each listed once and as written in the problem, in that order; amounts equal in size may stand in either order",
+   "own_steps": [],
+   "extras": [
+    "convert_compound",
+    "convert_up",
+    "expanded"
+   ],
+   "method_steps": {
+    "steps": [
+     "convert_to_mixed",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert_to_mixed",
+      "own"
+     ]
+    ]
+   },
+   "problems": 5
   },
   {
    "id": "equiv_reduce_by_common_factor_among",
@@ -2451,10 +3318,18 @@
    "produces": "the equal fraction with both divided by that number, by a method that also finds every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "common_factor_among",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "common_factor_among",
+     "own"
+    ],
+    "uses": [
+     [
+      "common_factor_among",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2481,11 +3356,23 @@
    "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "counts_units_in",
-    "unit_add_sub",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "counts_units_in",
+     "from_unit_counts",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "counts_units_in",
+      "unit_add_sub"
+     ],
+     [
+      "unit_add_sub",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "problems": 41
   },
   {
@@ -2498,9 +3385,12 @@
    "produces": "the number that much smaller",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference"
+    ],
+    "uses": []
+   },
    "problems": 7
   },
   {
@@ -2513,11 +3403,27 @@
    "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "compose_units",
-    "unit_add_sub",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "from_unit_counts",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "compose_units",
+      "from_unit_counts"
+     ],
+     [
+      "compose_units",
+      "unit_add_sub"
+     ],
+     [
+      "unit_add_sub",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "problems": 26
   },
   {
@@ -2530,10 +3436,18 @@
    "produces": "a u + b u, as a count of the largest place-value unit possible and a count (less than ten) of the next smaller one where needed",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "unit_add_sub",
-    "compose_units"
-   ],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "compose_units"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -2545,11 +3459,27 @@
    "produces": "how many of that unit are in the number",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "expanded",
-    "own",
-    "unit_add_sub"
-   ],
+   "method_steps": {
+    "steps": [
+     "expanded",
+     "own",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "expanded",
+      "own"
+     ],
+     [
+      "expanded",
+      "unit_add_sub"
+     ],
+     [
+      "own",
+      "unit_add_sub"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2562,12 +3492,32 @@
    "produces": "what that many of the unit is worth",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "compose_units",
-    "from_unit_counts",
-    "unit_add_sub"
-   ],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "from_unit_counts",
+     "own",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "compose_units",
+      "from_unit_counts"
+     ],
+     [
+      "from_unit_counts",
+      "unit_add_sub"
+     ],
+     [
+      "own",
+      "compose_units"
+     ],
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2579,10 +3529,18 @@
    "produces": "the multiple of that unit nearest the number; a number exactly half-way between two multiples rounds to the larger",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "whole_compare"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "whole_compare"
+    ],
+    "uses": [
+     [
+      "own",
+      "whole_compare"
+     ]
+    ]
+   },
    "problems": 34
   },
   {
@@ -2596,16 +3554,28 @@
    "produces": "the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "div_fact_remainder",
-    "times_ten",
-    "div_fact_remainder"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "div_fact_remainder",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "div_fact_remainder"
+     ]
+    ]
+   },
    "problems": 103
   },
   {
    "id": "divide_bracket_by_div_fact_remainder",
    "prereqs": [
+    "difference_add_up",
     "div_fact_remainder"
    ],
    "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
@@ -2613,20 +3583,23 @@
    "own_steps": [],
    "extras": [
     "counts_units_in",
-    "difference_add_up",
     "expanded",
     "product",
     "times_ten",
     "unit_times_digit"
    ],
-   "method_steps": [
-    "product",
-    "own",
-    "difference",
-    "div_fact_remainder",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder",
+     "expanded"
+    ],
+    "uses": [
+     [
+      "expanded",
+      "div_fact_remainder"
+     ]
+    ]
+   },
    "problems": 4
   },
   {
@@ -2640,9 +3613,12 @@
    "produces": "the quotient and remainder, by splitting a into parts that are easy multiples of b, dividing each part and adding the quotients",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "div_fact_remainder"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder"
+    ],
+    "uses": []
+   },
    "problems": 13
   },
   {
@@ -2654,11 +3630,22 @@
    "produces": "the item at that position (the first item is position 1)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "div_fact_remainder",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder",
+     "own"
+    ],
+    "uses": [
+     [
+      "div_fact_remainder",
+      "own"
+     ],
+     [
+      "own",
+      "div_fact_remainder"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2674,11 +3661,18 @@
     "divide_bracket",
     "sum"
    ],
-   "method_steps": [
-    "own",
-    "sum",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "divide"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -2693,9 +3687,12 @@
     "difference_add_up",
     "sum"
    ],
-   "method_steps": [
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference"
+    ],
+    "uses": []
+   },
    "problems": 25
   },
   {
@@ -2708,12 +3705,31 @@
    "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "unit_ratio",
-    "divide",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ],
+     [
+      "own",
+      "divide"
+     ],
+     [
+      "unit_ratio",
+      "divide"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2725,10 +3741,18 @@
    "produces": "the most items the money pays for",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "divide",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -2740,10 +3764,33 @@
    "produces": "whether the first is a factor of the second",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 17
+  },
+  {
+   "id": "factor_regroup",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "a whole number written as a product, and a factor of one of its factors",
+   "produces": "the number regrouped as a product of three factors, showing more of its factors",
+   "own_steps": [],
+   "extras": [
+    "product",
+    "times_ten"
+   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 12
   },
   {
    "id": "how_many_fit_by_divide",
@@ -2755,11 +3802,23 @@
    "produces": "how many pieces make the total, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "convert",
-    "divide",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert",
+      "divide"
+     ],
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -2771,10 +3830,18 @@
    "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "divide",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2786,10 +3853,18 @@
    "produces": "how many spaces are left empty in the least number of packages that hold them all (0 if they fill the packages exactly)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "divide",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -2803,9 +3878,12 @@
    "extras": [
     "times_ten"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 15
   },
   {
@@ -2818,9 +3896,12 @@
    "produces": "the whole-number size of each group and what is left over, less than the number of groups",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "divide"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide"
+    ],
+    "uses": []
+   },
    "problems": 14
   },
   {
@@ -2834,10 +3915,18 @@
    "extras": [
     "convert"
    ],
-   "method_steps": [
-    "own",
-    "divide"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "divide"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -2855,9 +3944,12 @@
     "div_ten",
     "unit_times_digit"
    ],
-   "method_steps": [
-    "div_fact_remainder"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder"
+    ],
+    "uses": []
+   },
    "problems": 10
   },
   {
@@ -2883,9 +3975,12 @@
    "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "equiv_scale"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale"
+    ],
+    "uses": []
+   },
    "problems": 9
   },
   {
@@ -2898,9 +3993,12 @@
    "produces": "yes if they are the same number, no if not",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 4
   },
   {
@@ -2913,9 +4011,12 @@
    "produces": "any fraction equal to x other than x itself",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "equiv_scale"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale"
+    ],
+    "uses": []
+   },
    "problems": 11
   },
   {
@@ -2927,10 +4028,18 @@
    "produces": "whether it holds; if not, a fraction equal to the left-hand side with the right-hand side's denominator, or with its numerator where no fraction with that denominator is equal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "equiv_scale",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_scale",
+      "own"
+     ]
+    ]
+   },
    "problems": 6
   },
   {
@@ -2942,10 +4051,18 @@
    "produces": "the equal fraction got by cutting it into that many pieces",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "equiv_scale"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "equiv_scale"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -2964,9 +4081,12 @@
     "mixed_to_fraction",
     "unit_ratio"
    ],
-   "method_steps": [
-    "equiv_scale"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale"
+    ],
+    "uses": []
+   },
    "problems": 22
   },
   {
@@ -2981,13 +4101,23 @@
    "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it, by a method that also finds the quotient, each digit moved to the place 10, 100 or 1,000 times as small",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "mixed_notation",
-    "div_ten",
-    "own",
-    "equiv_reduce",
-    "mixed_notation"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_ten",
+     "equiv_scale",
+     "mixed_notation"
+    ],
+    "uses": [
+     [
+      "div_ten",
+      "equiv_scale"
+     ],
+     [
+      "equiv_scale",
+      "mixed_notation"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -3000,43 +4130,28 @@
    "produces": "which is greater, or that they are equal, by renaming them with a common numerator and comparing the sizes of the units",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "equiv_scale",
-    "own",
-    "frac_compare"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale",
+     "frac_compare",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_scale",
+      "frac_compare"
+     ],
+     [
+      "equiv_scale",
+      "own"
+     ],
+     [
+      "own",
+      "frac_compare"
+     ]
+    ]
+   },
    "problems": 7
-  },
-  {
-   "id": "divides_test_by_factor_regroup",
-   "prereqs": [
-    "factor_regroup"
-   ],
-   "takes": "two whole numbers, the first 1 or more",
-   "produces": "whether the first is a factor of the second, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "factor_regroup",
-    "own"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "unit_times_digit_by_factor_regroup",
-   "prereqs": [
-    "factor_regroup"
-   ],
-   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)",
-   "produces": "k × c of that unit, as a count of the unit and as a number, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "factor_regroup",
-    "times_ten"
-   ],
-   "problems": 9
   },
   {
    "id": "area_rows_equiv_by_frac_add_like_whole_times_frac",
@@ -3049,12 +4164,28 @@
    "produces": "the shaded part as a fraction of the smaller pieces, as a sum of unit fractions, and as a whole number times a unit fraction, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction); and their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "equiv_scale",
-    "frac_add_like",
-    "whole_times_frac"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale",
+     "frac_add_like",
+     "own",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "own",
+      "equiv_scale"
+     ],
+     [
+      "own",
+      "frac_add_like"
+     ],
+     [
+      "own",
+      "whole_times_frac"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -3067,9 +4198,12 @@
    "produces": "whether it holds; if not, the value that the right-hand side must have for it to hold, in any form equal to that value",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 5
   },
   {
@@ -3083,13 +4217,23 @@
    "produces": "the equal fraction with exactly that denominator, or that no fraction with that denominator is equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "div_ten",
-    "whole_as_fraction",
-    "equiv_scale",
-    "frac_add_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_scale",
+     "frac_add_like",
+     "frac_decompose"
+    ],
+    "uses": [
+     [
+      "equiv_scale",
+      "frac_add_like"
+     ],
+     [
+      "frac_decompose",
+      "frac_add_like"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -3101,11 +4245,18 @@
    "produces": "it written as a sum of two or more fractions with its denominator (a whole number may stand for a whole), whose values add to it; any such sum the problem allows counts, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "frac_add_like",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "frac_add_like"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -3119,9 +4270,12 @@
    "extras": [
     "mixed_add"
    ],
-   "method_steps": [
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add"
+    ],
+    "uses": []
+   },
    "problems": 10
   },
   {
@@ -3134,10 +4288,18 @@
    "produces": "the sum of every fraction with that denominator from 0 up to 1 (0 and 1 included), in any form equal to it",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "frac_add_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "frac_add_like"
+     ]
+    ]
+   },
    "problems": 8
   },
   {
@@ -3149,10 +4311,18 @@
    "produces": "the total, in any form equal to it, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "frac_add_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "frac_add_like"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -3169,12 +4339,27 @@
     "mixed_to_fraction",
     "sum"
    ],
-   "method_steps": [
-    "own",
-    "mixed_add",
-    "mixed_notation",
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "mixed_notation",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_add",
+      "mixed_notation"
+     ],
+     [
+      "mixed_notation",
+      "mixed_add"
+     ],
+     [
+      "own",
+      "mixed_add"
+     ]
+    ]
+   },
    "problems": 8
   },
   {
@@ -3186,11 +4371,23 @@
    "produces": "the fraction in each bracket, and an equation writing the total as the sum of the brackets, by a method that also finds their sum as a fraction with that denominator (adding the counts of the unit fraction)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "frac_add_like",
-    "own",
-    "frac_decompose"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_add_like",
+      "frac_decompose"
+     ],
+     [
+      "own",
+      "frac_decompose"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -3213,11 +4410,51 @@
     "unit_add_sub",
     "whole_as_fraction"
    ],
-   "method_steps": [
-    "mixed_rename",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_rename",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_rename",
+      "own"
+     ]
+    ]
+   },
    "problems": 55
+  },
+  {
+   "id": "take_away_many",
+   "prereqs": [
+    "frac_sub_like"
+   ],
+   "takes": "a starting amount and several amounts removed from it",
+   "produces": "what remains, or if the amounts removed are more than the start, how far short it falls; in any form equal to it",
+   "own_steps": [],
+   "extras": [
+    "convert",
+    "convert_compound",
+    "difference_add_up",
+    "frac_add_like",
+    "mixed_difference",
+    "mixed_sum",
+    "mixed_to_fraction",
+    "sum"
+   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "sum"
+    ],
+    "uses": [
+     [
+      "sum",
+      "difference"
+     ]
+    ]
+   },
+   "problems": 15
   },
   {
    "id": "choose:prime_test|n:w",
@@ -3242,12 +4479,32 @@
    "produces": "the missing terms, each at its place",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "difference",
-    "less_by",
-    "counts_units_in",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "counts_units_in",
+     "difference",
+     "less_by",
+     "own"
+    ],
+    "uses": [
+     [
+      "counts_units_in",
+      "own"
+     ],
+     [
+      "difference",
+      "less_by"
+     ],
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "less_by",
+      "counts_units_in"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -3259,10 +4516,18 @@
    "produces": "the term that comes next",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "unit_add_sub",
-    "less_by"
-   ],
+   "method_steps": {
+    "steps": [
+     "less_by",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "less_by"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -3274,10 +4539,18 @@
    "produces": "the measure of the angle they fill",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ]
+    ]
+   },
    "problems": 4
   },
   {
@@ -3289,9 +4562,12 @@
    "produces": "its measure in degrees",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 4
   },
   {
@@ -3303,9 +4579,12 @@
    "produces": "the measure of that angle",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "sum"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -3318,13 +4597,16 @@
    "produces": "the length of each part along the other side, and that whole side",
    "own_steps": [],
    "extras": [
-    "divide_bracket",
-    "unit_add_sub"
+    "difference_add_up",
+    "divide_bracket"
    ],
-   "method_steps": [
-    "own",
-    "div_fact_remainder"
-   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder",
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 8
   },
   {
@@ -3337,10 +4619,18 @@
    "produces": "the amount in the smaller unit alone",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "convert",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "sum"
+    ],
+    "uses": [
+     [
+      "convert",
+      "sum"
+     ]
+    ]
+   },
    "problems": 13
   },
   {
@@ -3352,10 +4642,18 @@
    "produces": "a − b, found by counting up from b to a in jumps to round numbers and adding the jumps",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "unit_add_sub",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "sum",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "sum"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -3375,10 +4673,18 @@
     "mixed_to_fraction",
     "to_mixed"
    ],
-   "method_steps": [
-    "frac_add_like",
-    "frac_sub_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "frac_sub_like"
+    ],
+    "uses": [
+     [
+      "frac_add_like",
+      "frac_sub_like"
+     ]
+    ]
+   },
    "problems": 8
   },
   {
@@ -3392,11 +4698,18 @@
    "produces": "a − b in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "convert",
-    "sum",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "sum"
+    ],
+    "uses": [
+     [
+      "convert",
+      "sum"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -3410,10 +4723,18 @@
    "produces": "the same number as a single fraction over its denominator",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "mixed_notation",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_notation",
+     "sum"
+    ],
+    "uses": [
+     [
+      "mixed_notation",
+      "sum"
+     ]
+    ]
+   },
    "problems": 24
   },
   {
@@ -3425,10 +4746,18 @@
    "produces": "the number that much larger",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "unit_add_sub",
-    "from_unit_counts"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "from_unit_counts"
+     ]
+    ]
+   },
    "problems": 13
   },
   {
@@ -3445,10 +4774,18 @@
     "difference_add_up",
     "unit_add_sub"
    ],
-   "method_steps": [
-    "difference",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "sum"
+    ],
+    "uses": [
+     [
+      "difference",
+      "sum"
+     ]
+    ]
+   },
    "problems": 4
   },
   {
@@ -3460,10 +4797,18 @@
    "produces": "that many terms of the pattern, starting with the first, in order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "sum",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "sum",
+      "own"
+     ]
+    ]
+   },
    "problems": 6
   },
   {
@@ -3476,29 +4821,19 @@
    "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "unit_times_digit"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "own",
+      "unit_times_digit"
+     ]
+    ]
+   },
    "problems": 70
-  },
-  {
-   "id": "product_by_regrouping",
-   "prereqs": [
-    "factor_regroup",
-    "sum",
-    "unit_times_digit"
-   ],
-   "takes": "whole numbers a and b, one a multiple of 10",
-   "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "factor_regroup",
-    "unit_times_digit",
-    "times_ten"
-   ],
-   "problems": 10
   },
   {
    "id": "product_partial",
@@ -3511,12 +4846,36 @@
    "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "unit_times_digit",
-    "unit_times_unit",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own",
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "from_unit_counts",
+      "sum"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "from_unit_counts"
+     ],
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
    "problems": 64
   },
   {
@@ -3529,12 +4888,27 @@
    "produces": "its width, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "sum",
-    "own",
-    "divide"
-   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "divide"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -3547,35 +4921,19 @@
    "produces": "the total of them all",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "difference",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "sum"
+    ],
+    "uses": [
+     [
+      "difference",
+      "sum"
+     ]
+    ]
+   },
    "problems": 6
-  },
-  {
-   "id": "take_away_many",
-   "prereqs": [
-    "difference_add_up",
-    "sum"
-   ],
-   "takes": "a starting amount and several amounts removed from it",
-   "produces": "what remains, or if the amounts removed are more than the start, how far short it falls; in any form equal to it",
-   "own_steps": [],
-   "extras": [
-    "convert",
-    "convert_compound",
-    "frac_add_like",
-    "frac_sub_like",
-    "mixed_difference",
-    "mixed_sum",
-    "mixed_to_fraction"
-   ],
-   "method_steps": [
-    "sum",
-    "difference"
-   ],
-   "problems": 15
   },
   {
    "id": "take_away_many_estimate",
@@ -3587,11 +4945,27 @@
    "produces": "an estimate of what remains: every amount first rounded to that unit (half-way rounds up), then the rounded amounts taken from the rounded start",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "sum",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "difference"
+     ]
+    ]
+   },
    "problems": 4
   },
   {
@@ -3603,12 +4977,21 @@
    "produces": "an estimate of the total: each given number first rounded to that unit (half-way rounds up), then the total worked out from the rounded numbers",
    "own_steps": [],
    "extras": [
+    "from_unit_counts",
     "round"
    ],
-   "method_steps": [
-    "round",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "round",
+     "sum"
+    ],
+    "uses": [
+     [
+      "round",
+      "sum"
+     ]
+    ]
+   },
    "problems": 7
   },
   {
@@ -3621,11 +5004,27 @@
    "produces": "the perimeter of the whole shape",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "times_ten",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "times_ten"
+     ],
+     [
+      "times_ten",
+      "sum"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -3637,10 +5036,18 @@
    "produces": "the number written with digits",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -3652,10 +5059,18 @@
    "produces": "every one of the numbers that rounds to the target at that unit (half-way rounds up), each listed once, in any order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "round",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "round"
+    ],
+    "uses": [
+     [
+      "round",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -3669,10 +5084,18 @@
    "produces": "a − b with each first rounded to the nearest u (half-way rounds up)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "round",
-    "difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "round"
+    ],
+    "uses": [
+     [
+      "round",
+      "difference"
+     ]
+    ]
+   },
    "problems": 8
   },
   {
@@ -3685,10 +5108,18 @@
    "produces": "the sum of the numbers, each first rounded to the nearest u (half-way rounds up)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "round",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "round",
+     "sum"
+    ],
+    "uses": [
+     [
+      "round",
+      "sum"
+     ]
+    ]
+   },
    "problems": 6
   },
   {
@@ -3715,11 +5146,103 @@
    "produces": "the measure of that corner",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "angle_missing_part"
-   ],
+   "method_steps": {
+    "steps": [
+     "angle_missing_part",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "angle_missing_part"
+     ]
+    ]
+   },
    "problems": 6
+  },
+  {
+   "id": "divides_test_by_factor_regroup",
+   "prereqs": [
+    "factor_regroup"
+   ],
+   "takes": "two whole numbers, the first 1 or more",
+   "produces": "whether the first is a factor of the second, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "factor_regroup",
+     "own"
+    ],
+    "uses": [
+     [
+      "factor_regroup",
+      "own"
+     ],
+     [
+      "own",
+      "factor_regroup"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "product_by_regrouping",
+   "prereqs": [
+    "factor_regroup",
+    "sum",
+    "unit_times_digit"
+   ],
+   "takes": "whole numbers a and b, one a multiple of 10",
+   "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "factor_regroup",
+     "times_ten",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "factor_regroup",
+      "times_ten"
+     ],
+     [
+      "factor_regroup",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "times_ten"
+     ]
+    ]
+   },
+   "problems": 10
+  },
+  {
+   "id": "unit_times_digit_by_factor_regroup",
+   "prereqs": [
+    "factor_regroup"
+   ],
+   "takes": "a one-digit whole number k and a count c (1 to 9) of a place-value unit (tens, hundreds, thousands, ...)",
+   "produces": "k × c of that unit, as a count of the unit and as a number, by a method that also finds the number regrouped as a product of three factors, showing more of its factors",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "factor_regroup",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "factor_regroup",
+      "times_ten"
+     ]
+    ]
+   },
+   "problems": 9
   },
   {
    "id": "choose:square_side_from_perimeter|p:s,to:s",
@@ -3744,9 +5267,12 @@
    "produces": "which decimal is greater, or that they are equal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 15
   },
   {
@@ -3758,10 +5284,18 @@
    "produces": "the one fraction that is not equal to the others, and the reason: its value written with the others' common denominator, or the others' value written with its denominator",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "equiv_with_denominator",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "own"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -3773,10 +5307,18 @@
    "produces": "whether they are equal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "equiv_with_denominator",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "own"
+     ]
+    ]
+   },
    "problems": 5
   },
   {
@@ -3790,10 +5332,18 @@
    "produces": "their sum in hundredths, the tenths first renamed as hundredths",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "equiv_with_denominator",
-    "frac_add_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "frac_add_like"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "frac_add_like"
+     ]
+    ]
+   },
    "problems": 10
   },
   {
@@ -3806,10 +5356,18 @@
    "produces": "their sum, in any form equal to it",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "equiv_with_denominator",
-    "frac_add_like"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "frac_add_like"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "frac_add_like"
+     ]
+    ]
+   },
    "problems": 36
   },
   {
@@ -3826,10 +5384,18 @@
     "mixed_to_fraction",
     "multiples_upto"
    ],
-   "method_steps": [
-    "common_denominator_pair",
-    "frac_compare"
-   ],
+   "method_steps": {
+    "steps": [
+     "common_denominator_pair",
+     "frac_compare"
+    ],
+    "uses": [
+     [
+      "common_denominator_pair",
+      "frac_compare"
+     ]
+    ]
+   },
    "problems": 48
   },
   {
@@ -3843,12 +5409,36 @@
    "produces": "which is greater, or that they are equal, by comparing how far each is from 1",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "to_mixed",
-    "frac_sub_like",
-    "frac_compare",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_compare",
+     "frac_sub_like",
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "frac_compare",
+      "own"
+     ],
+     [
+      "frac_sub_like",
+      "frac_compare"
+     ],
+     [
+      "frac_sub_like",
+      "own"
+     ],
+     [
+      "to_mixed",
+      "frac_sub_like"
+     ],
+     [
+      "to_mixed",
+      "own"
+     ]
+    ]
+   },
    "problems": 4
   },
   {
@@ -3860,9 +5450,12 @@
    "produces": "the largest of the fractions, as it is written in the problem",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 12
   },
   {
@@ -3874,11 +5467,18 @@
    "produces": "a number line covering every measurement, marked at the scale of the data, with one mark above a value for each time it occurs",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "equiv_with_denominator",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -3894,9 +5494,12 @@
    "extras": [
     "frac_add_unlike"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 26
   },
   {
@@ -3908,11 +5511,12 @@
    "produces": "each fraction marked at its place on the line, on the correct side of the half-way mark",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "equiv_with_denominator",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -3940,10 +5544,18 @@
     "to_decimal",
     "to_mixed"
    ],
-   "method_steps": [
-    "frac_missing_addend",
-    "to_decimal"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_missing_addend",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "frac_missing_addend",
+      "to_decimal"
+     ]
+    ]
+   },
    "problems": 8
   },
   {
@@ -3957,12 +5569,23 @@
    "produces": "which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "frac_vs_benchmark",
-    "frac_sub_like",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_sub_like",
+     "frac_vs_benchmark",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_sub_like",
+      "own"
+     ],
+     [
+      "frac_vs_benchmark",
+      "frac_sub_like"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -3978,12 +5601,27 @@
     "equiv_with_denominator",
     "greatest_least"
    ],
-   "method_steps": [
-    "own",
-    "equiv_with_denominator",
-    "own",
-    "mixed_sub"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "mixed_sub",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "own"
+     ],
+     [
+      "own",
+      "equiv_with_denominator"
+     ],
+     [
+      "own",
+      "mixed_sub"
+     ]
+    ]
+   },
    "problems": 7
   },
   {
@@ -3996,12 +5634,18 @@
    "produces": "which is greater, or that they are equal, by renaming them with a common numerator and comparing the sizes of the units, by a method that also finds their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "mixed_sub",
-    "own",
-    "frac_compare",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_sub",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_sub",
+      "own"
+     ]
+    ]
+   },
    "problems": 4
   },
   {
@@ -4017,11 +5661,15 @@
     "benchmark_nearest",
     "difference_add_up",
     "frac_sub_like",
-    "mixed_notation"
+    "mixed_notation",
+    "to_mixed"
    ],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 13
   },
   {
@@ -4034,12 +5682,27 @@
    "produces": "x − y, by taking away y in parts: first down to a whole number, then the rest from that whole",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "frac_decompose",
-    "mixed_sub",
-    "mixed_rename",
-    "mixed_sub"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "mixed_rename",
+     "mixed_sub"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "mixed_sub"
+     ],
+     [
+      "mixed_rename",
+      "mixed_sub"
+     ],
+     [
+      "mixed_sub",
+      "mixed_rename"
+     ]
+    ]
+   },
    "problems": 13
   },
   {
@@ -4049,589 +5712,6 @@
     "mixed_sub_count_up"
    ],
    "takes": "a problem of form take_away_many|x:whole,ys:[frac] that more than one of the methods before this skill solves",
-   "produces": "a method among those that solves it (where several of them do, any of those counts)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
-   "id": "measure_difference",
-   "prereqs": [
-    "convert_compound",
-    "difference_add_up"
-   ],
-   "takes": "amounts a and b of the same kind in different units",
-   "produces": "a − b in the smaller unit",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "unit_ratio"
-   ],
-   "problems": 10
-  },
-  {
-   "id": "mixed_difference",
-   "prereqs": [
-    "convert_compound",
-    "difference_add_up"
-   ],
-   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
-   "produces": "the larger minus the smaller",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "difference"
-   ],
-   "problems": 49
-  },
-  {
-   "id": "mixed_sum",
-   "prereqs": [
-    "convert_compound",
-    "convert_to_mixed",
-    "difference_add_up"
-   ],
-   "takes": "amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
-   "produces": "their total",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "convert_to_mixed",
-    "own"
-   ],
-   "problems": 50
-  },
-  {
-   "id": "product_as_unit_times",
-   "prereqs": [
-    "mixed_to_fraction",
-    "unit_times_digit"
-   ],
-   "takes": "a whole number times a fraction or mixed number",
-   "produces": "the product as a whole number times a unit fraction, and its value",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "mixed_to_fraction",
-    "own",
-    "unit_times_digit",
-    "own",
-    "as_whole_times_unit",
-    "to_mixed"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "pattern_fill_by_more_by",
-   "prereqs": [
-    "counts_units_in",
-    "less_by",
-    "more_by"
-   ],
-   "takes": "a pattern that changes by a fixed amount each step, with some terms missing",
-   "produces": "the missing terms, each at its place, by a method that also finds the number that much larger",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "more_by"
-   ],
-   "problems": 3
-  },
-  {
-   "id": "angle_turn_fraction",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "an angle in degrees",
-   "produces": "the fraction of a full turn it is (a full turn is 360°); any fraction equal to it counts",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "product",
-    "own"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "clock_angle",
-   "prereqs": [
-    "difference_add_up",
-    "product"
-   ],
-   "takes": "a time of day",
-   "produces": "the smaller angle between the hour and minute hands",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "product",
-    "own",
-    "unit_times_digit",
-    "difference",
-    "own"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "coins_value_cents",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "numbers of pennies, dimes and quarters",
-   "produces": "what they are worth in cents",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "product"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "collections_total",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "a list of (count, size) pairs",
-   "produces": "the total size",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "unit_times_digit",
-    "sum"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "containers_needed",
-   "prereqs": [
-    "divide_bracket",
-    "product"
-   ],
-   "takes": "a number of items given as a product, and how many one container holds",
-   "produces": "the least number of containers that holds every item",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "product",
-    "divide",
-    "own",
-    "sum"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "conversion_table_by_product",
-   "prereqs": [
-    "convert",
-    "product"
-   ],
-   "takes": "two units of one kind and some amounts in the larger",
-   "produces": "a table with one row for each given amount, in the order given, showing the amount in the larger unit and the same amount in the smaller unit; and the rule: multiply by how many of the smaller unit make one of the larger, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "unit_ratio",
-    "own",
-    "product",
-    "convert",
-    "product"
-   ],
-   "problems": 11
-  },
-  {
-   "id": "convert_by_sum",
-   "prereqs": [
-    "product",
-    "unit_ratio"
-   ],
-   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind",
-   "produces": "the amount in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-   "own_steps": [],
-   "extras": [
-    "div_fact_remainder",
-    "equiv_with_denominator",
-    "times_as_many",
-    "times_ten"
-   ],
-   "method_steps": [
-    "unit_ratio",
-    "own",
-    "sum"
-   ],
-   "problems": 28
-  },
-  {
-   "id": "convert_compound_by_product",
-   "prereqs": [
-    "convert",
-    "product"
-   ],
-   "takes": "an amount written in two units of one kind",
-   "produces": "the amount in the smaller unit alone, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "unit_ratio",
-    "own",
-    "product",
-    "sum"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "enough_for",
-   "prereqs": [
-    "convert",
-    "product"
-   ],
-   "takes": "an amount, a number of recipients, and how much each needs, perhaps in a different unit",
-   "produces": "whether the amount covers all of them",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "product",
-    "convert",
-    "product",
-    "own"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "full_groups_of_total",
-   "prereqs": [
-    "convert_to_mixed",
-    "product"
-   ],
-   "takes": "amounts to combine and a group size",
-   "produces": "how many complete groups the combined amount makes",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "product",
-    "convert_to_mixed",
-    "own"
-   ],
-   "problems": 1
-  },
-  {
-   "id": "groups_rescale",
-   "prereqs": [
-    "divide_bracket",
-    "product"
-   ],
-   "takes": "the total of some number of equal groups, and another number of groups",
-   "produces": "the total of that many groups",
-   "own_steps": [],
-   "extras": [
-    "convert_compound",
-    "convert_to_mixed",
-    "div_fact_remainder",
-    "unit_times_digit"
-   ],
-   "method_steps": [
-    "divide",
-    "product"
-   ],
-   "problems": 6
-  },
-  {
-   "id": "part_plus_times",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "an amount and a whole number; a second amount is that many times the first",
-   "produces": "the two amounts together",
-   "own_steps": [],
-   "extras": [
-    "convert_compound",
-    "convert_to_mixed",
-    "sum"
-   ],
-   "method_steps": [
-    "own",
-    "product"
-   ],
-   "problems": 10
-  },
-  {
-   "id": "per_each_total",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "a count n and the amounts each one costs or needs (two or more)",
-   "produces": "the total for all n",
-   "own_steps": [],
-   "extras": [
-    "equiv_with_denominator",
-    "frac_add_like",
-    "to_mixed",
-    "whole_times_frac"
-   ],
-   "method_steps": [
-    "sum",
-    "product"
-   ],
-   "problems": 5
-  },
-  {
-   "id": "perimeter_of_kind",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "a named kind of shape and the length of one side",
-   "produces": "the perimeter",
-   "own_steps": [],
-   "extras": [
-    "convert_to_mixed",
-    "sum",
-    "times_ten"
-   ],
-   "method_steps": [
-    "own",
-    "product"
-   ],
-   "problems": 4
-  },
-  {
-   "id": "prime_test",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "a whole number greater than 1",
-   "produces": "whether it is prime or composite",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "product",
-    "own"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "rect_area_less_rects",
-   "prereqs": [
-    "difference_add_up",
-    "product"
-   ],
-   "takes": "a rectangle and smaller rectangles inside it that do not overlap",
-   "produces": "the area not covered by them",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "product",
-    "sum"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "rect_area_lw",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "the length and width of a rectangle, perhaps in different units",
-   "produces": "its area",
-   "own_steps": [],
-   "extras": [
-    "convert_compound",
-    "times_ten",
-    "unit_times_digit"
-   ],
-   "method_steps": [
-    "own"
-   ],
-   "problems": 22
-  },
-  {
-   "id": "rect_areas_sum",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "the lengths and widths of several rectangles",
-   "produces": "their combined area",
-   "own_steps": [],
-   "extras": [
-    "convert",
-    "convert_compound",
-    "unit_times_digit"
-   ],
-   "method_steps": [
-    "own",
-    "unit_times_digit",
-    "own",
-    "sum"
-   ],
-   "problems": 5
-  },
-  {
-   "id": "rect_perimeter",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "the length and width of a rectangle",
-   "produces": "its perimeter",
-   "own_steps": [],
-   "extras": [
-    "convert_compound",
-    "convert_to_mixed",
-    "mixed_sum",
-    "unit_times_digit"
-   ],
-   "method_steps": [
-    "own",
-    "product"
-   ],
-   "problems": 21
-  },
-  {
-   "id": "sum_then_times",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "amounts a and b and a whole number k",
-   "produces": "k times as much as a and b together",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "unit_times_digit",
-    "sum"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "times_as_many",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "an amount and a whole number",
-   "produces": "the amount that many times as large",
-   "own_steps": [],
-   "extras": [
-    "mixed_add",
-    "times_ten",
-    "unit_times_digit",
-    "whole_times_frac_mixed"
-   ],
-   "method_steps": [],
-   "problems": 22
-  },
-  {
-   "id": "times_as_many_less",
-   "prereqs": [
-    "difference_add_up",
-    "product"
-   ],
-   "takes": "an amount, a whole number and a second amount",
-   "produces": "that many times the first amount, less the second",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "product",
-    "difference"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "times_as_many_more_than",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "an amount and a whole number",
-   "produces": "how much more than the amount that many times it is",
-   "own_steps": [],
-   "extras": [
-    "difference_add_up",
-    "distribute_over_mixed",
-    "equiv_reduce",
-    "mixed_notation",
-    "to_mixed",
-    "whole_times_mixed"
-   ],
-   "method_steps": [
-    "whole_times_mixed",
-    "mixed_sub"
-   ],
-   "problems": 4
-  },
-  {
-   "id": "whole_run_sum",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "a whole number, and whether to start from 0 or 1",
-   "produces": "the sum of all whole numbers from the start up to it",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "times_ten",
-    "unit_add_sub"
-   ],
-   "problems": 2
-  },
-  {
-   "id": "whole_times_frac_mixed",
-   "prereqs": [
-    "div_fact_remainder",
-    "divide_bracket",
-    "product",
-    "to_mixed",
-    "whole_times_frac"
-   ],
-   "takes": "a whole number and a fraction",
-   "produces": "their product as a whole number, or as a mixed number with the given fraction's denominator whose fraction is less than 1",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "to_mixed"
-   ],
-   "problems": 15
-  },
-  {
-   "id": "whole_times_mixed",
-   "prereqs": [
-    "product",
-    "to_mixed",
-    "whole_times_frac"
-   ],
-   "takes": "a whole number and a mixed number",
-   "produces": "their product, in any form equal to it",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": [
-    "own",
-    "to_mixed",
-    "sum"
-   ],
-   "problems": 20
-  },
-  {
-   "id": "choose:product|a:w,b:w",
-   "prereqs": [
-    "product",
-    "product_by_regrouping",
-    "product_partial",
-    "unit_times_digit_by_factor_regroup"
-   ],
-   "takes": "a problem of form product|a:w,b:w that more than one of the methods before this skill solves",
-   "produces": "a method among those that solves it (where several of them do, any of those counts)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
-   "id": "choose:rect_side_from_perimeter|P:w,l:w",
-   "prereqs": [
-    "rect_side_from_perimeter_by_divide"
-   ],
-   "takes": "a problem of form rect_side_from_perimeter|P:w,l:w that more than one of the methods before this skill solves",
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "own_steps": [],
    "extras": [],
@@ -4652,6 +5732,926 @@
    "problems": 0
   },
   {
+   "id": "measure_difference",
+   "prereqs": [
+    "convert_compound",
+    "difference_add_up"
+   ],
+   "takes": "amounts a and b of the same kind in different units",
+   "produces": "a − b in the smaller unit",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "unit_ratio"
+    ],
+    "uses": []
+   },
+   "problems": 10
+  },
+  {
+   "id": "mixed_difference",
+   "prereqs": [
+    "convert_compound",
+    "difference_add_up"
+   ],
+   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
+   "produces": "the larger minus the smaller",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "difference"
+     ]
+    ]
+   },
+   "problems": 49
+  },
+  {
+   "id": "mixed_sum",
+   "prereqs": [
+    "convert_compound",
+    "convert_to_mixed",
+    "difference_add_up"
+   ],
+   "takes": "amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
+   "produces": "their total",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "convert_to_mixed",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert_to_mixed",
+      "own"
+     ]
+    ]
+   },
+   "problems": 50
+  },
+  {
+   "id": "product_as_unit_times",
+   "prereqs": [
+    "mixed_to_fraction",
+    "unit_times_digit"
+   ],
+   "takes": "a whole number times a fraction or mixed number",
+   "produces": "the product as a whole number times a unit fraction, and its value",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "as_whole_times_unit",
+     "mixed_to_fraction",
+     "own",
+     "to_mixed",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "mixed_to_fraction",
+      "own"
+     ],
+     [
+      "own",
+      "as_whole_times_unit"
+     ],
+     [
+      "own",
+      "to_mixed"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "pattern_fill_by_more_by",
+   "prereqs": [
+    "counts_units_in",
+    "less_by",
+    "more_by"
+   ],
+   "takes": "a pattern that changes by a fixed amount each step, with some terms missing",
+   "produces": "the missing terms, each at its place, by a method that also finds the number that much larger",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "more_by",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "more_by"
+     ]
+    ]
+   },
+   "problems": 3
+  },
+  {
+   "id": "angle_turn_fraction",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "an angle in degrees",
+   "produces": "the fraction of a full turn it is (a full turn is 360°); any fraction equal to it counts",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ],
+     [
+      "product",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "clock_angle",
+   "prereqs": [
+    "difference_add_up",
+    "product"
+   ],
+   "takes": "a time of day",
+   "produces": "the smaller angle between the hour and minute hands",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "product",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "product",
+      "own"
+     ],
+     [
+      "unit_times_digit",
+      "difference"
+     ],
+     [
+      "unit_times_digit",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "coins_value_cents",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "numbers of pennies, dimes and quarters",
+   "produces": "what they are worth in cents",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": []
+   },
+   "problems": 1
+  },
+  {
+   "id": "collections_total",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "a list of (count, size) pairs",
+   "produces": "the total size",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "containers_needed",
+   "prereqs": [
+    "divide_bracket",
+    "product"
+   ],
+   "takes": "a number of items given as a product, and how many one container holds",
+   "produces": "the least number of containers that holds every item",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own",
+     "product",
+     "sum"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ],
+     [
+      "divide",
+      "sum"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "product",
+      "divide"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "conversion_table_by_product",
+   "prereqs": [
+    "convert",
+    "product"
+   ],
+   "takes": "two units of one kind and some amounts in the larger",
+   "produces": "a table with one row for each given amount, in the order given, showing the amount in the larger unit and the same amount in the smaller unit; and the rule: multiply by how many of the smaller unit make one of the larger, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own",
+     "product",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "own",
+      "convert"
+     ],
+     [
+      "own",
+      "product"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
+   "problems": 11
+  },
+  {
+   "id": "convert_by_sum",
+   "prereqs": [
+    "product",
+    "unit_ratio"
+   ],
+   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind",
+   "produces": "the amount in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+   "own_steps": [],
+   "extras": [
+    "div_fact_remainder",
+    "equiv_with_denominator",
+    "times_as_many",
+    "times_ten"
+   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
+   "problems": 28
+  },
+  {
+   "id": "convert_compound_by_product",
+   "prereqs": [
+    "convert",
+    "product"
+   ],
+   "takes": "an amount written in two units of one kind",
+   "produces": "the amount in the smaller unit alone, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product",
+     "sum",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ],
+     [
+      "product",
+      "sum"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "enough_for",
+   "prereqs": [
+    "convert",
+    "product"
+   ],
+   "takes": "an amount, a number of recipients, and how much each needs, perhaps in a different unit",
+   "produces": "whether the amount covers all of them",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "convert",
+      "own"
+     ],
+     [
+      "product",
+      "convert"
+     ],
+     [
+      "product",
+      "own"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "full_groups_of_total",
+   "prereqs": [
+    "convert_to_mixed",
+    "product"
+   ],
+   "takes": "amounts to combine and a group size",
+   "produces": "how many complete groups the combined amount makes",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "convert_to_mixed",
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "convert_to_mixed",
+      "own"
+     ],
+     [
+      "own",
+      "product"
+     ],
+     [
+      "product",
+      "convert_to_mixed"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "groups_rescale",
+   "prereqs": [
+    "divide_bracket",
+    "product"
+   ],
+   "takes": "the total of some number of equal groups, and another number of groups",
+   "produces": "the total of that many groups",
+   "own_steps": [],
+   "extras": [
+    "convert_compound",
+    "convert_to_mixed",
+    "div_fact_remainder",
+    "unit_times_digit"
+   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "product"
+    ],
+    "uses": [
+     [
+      "divide",
+      "product"
+     ]
+    ]
+   },
+   "problems": 6
+  },
+  {
+   "id": "part_plus_times",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "an amount and a whole number; a second amount is that many times the first",
+   "produces": "the two amounts together",
+   "own_steps": [],
+   "extras": [
+    "convert_compound",
+    "convert_to_mixed",
+    "sum"
+   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ]
+    ]
+   },
+   "problems": 10
+  },
+  {
+   "id": "per_each_total",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "a count n and the amounts each one costs or needs (two or more)",
+   "produces": "the total for all n",
+   "own_steps": [],
+   "extras": [
+    "equiv_with_denominator",
+    "frac_add_like",
+    "to_mixed",
+    "whole_times_frac"
+   ],
+   "method_steps": {
+    "steps": [
+     "product",
+     "sum"
+    ],
+    "uses": [
+     [
+      "sum",
+      "product"
+     ]
+    ]
+   },
+   "problems": 5
+  },
+  {
+   "id": "perimeter_of_kind",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "a named kind of shape and the length of one side",
+   "produces": "the perimeter",
+   "own_steps": [],
+   "extras": [
+    "convert_to_mixed",
+    "sum",
+    "times_ten"
+   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ]
+    ]
+   },
+   "problems": 4
+  },
+  {
+   "id": "prime_test",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "a whole number greater than 1",
+   "produces": "whether it is prime or composite",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "product",
+      "own"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "rect_area_less_rects",
+   "prereqs": [
+    "difference_add_up",
+    "product"
+   ],
+   "takes": "a rectangle and smaller rectangles inside it that do not overlap",
+   "produces": "the area not covered by them",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "product",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "rect_area_lw",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "the length and width of a rectangle, perhaps in different units",
+   "produces": "its area",
+   "own_steps": [],
+   "extras": [
+    "convert_compound",
+    "times_ten",
+    "unit_times_digit"
+   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 22
+  },
+  {
+   "id": "rect_areas_sum",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "the lengths and widths of several rectangles",
+   "produces": "their combined area",
+   "own_steps": [],
+   "extras": [
+    "convert",
+    "convert_compound",
+    "unit_times_digit"
+   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 5
+  },
+  {
+   "id": "rect_perimeter",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "the length and width of a rectangle",
+   "produces": "its perimeter",
+   "own_steps": [],
+   "extras": [
+    "convert_compound",
+    "convert_to_mixed",
+    "mixed_sum",
+    "unit_times_digit"
+   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ]
+    ]
+   },
+   "problems": 21
+  },
+  {
+   "id": "sum_then_times",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "amounts a and b and a whole number k",
+   "produces": "k times as much as a and b together",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "times_as_many",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "an amount and a whole number",
+   "produces": "the amount that many times as large",
+   "own_steps": [],
+   "extras": [
+    "mixed_add",
+    "times_ten",
+    "unit_times_digit",
+    "whole_times_frac_mixed"
+   ],
+   "method_steps": {
+    "steps": [],
+    "uses": []
+   },
+   "problems": 22
+  },
+  {
+   "id": "times_as_many_less",
+   "prereqs": [
+    "difference_add_up",
+    "product"
+   ],
+   "takes": "an amount, a whole number and a second amount",
+   "produces": "that many times the first amount, less the second",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "product"
+    ],
+    "uses": [
+     [
+      "product",
+      "difference"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "times_as_many_more_than",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "an amount and a whole number",
+   "produces": "how much more than the amount that many times it is",
+   "own_steps": [],
+   "extras": [
+    "difference_add_up",
+    "distribute_over_mixed",
+    "equiv_reduce",
+    "mixed_notation",
+    "to_mixed",
+    "whole_times_mixed"
+   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "whole_times_mixed"
+    ],
+    "uses": [
+     [
+      "own",
+      "whole_times_mixed"
+     ]
+    ]
+   },
+   "problems": 4
+  },
+  {
+   "id": "whole_run_sum",
+   "prereqs": [
+    "product"
+   ],
+   "takes": "a whole number, and whether to start from 0 or 1",
+   "produces": "the sum of all whole numbers from the start up to it",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "times_ten",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "own",
+      "times_ten"
+     ],
+     [
+      "own",
+      "unit_add_sub"
+     ],
+     [
+      "times_ten",
+      "unit_add_sub"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "whole_times_frac_mixed",
+   "prereqs": [
+    "div_fact_remainder",
+    "divide_bracket",
+    "product",
+    "to_mixed",
+    "whole_times_frac"
+   ],
+   "takes": "a whole number and a fraction",
+   "produces": "their product as a whole number, or as a mixed number with the given fraction's denominator whose fraction is less than 1",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "own",
+      "to_mixed"
+     ]
+    ]
+   },
+   "problems": 15
+  },
+  {
+   "id": "whole_times_mixed",
+   "prereqs": [
+    "product",
+    "to_mixed",
+    "whole_times_frac"
+   ],
+   "takes": "a whole number and a mixed number",
+   "produces": "their product, in any form equal to it",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "to_mixed"
+     ],
+     [
+      "to_mixed",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 20
+  },
+  {
+   "id": "choose:rect_side_from_perimeter|P:w,l:w",
+   "prereqs": [
+    "rect_side_from_perimeter_by_divide"
+   ],
+   "takes": "a problem of form rect_side_from_perimeter|P:w,l:w that more than one of the methods before this skill solves",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
+  },
+  {
+   "id": "choose:product|a:w,b:w",
+   "prereqs": [
+    "product",
+    "product_by_regrouping",
+    "product_partial",
+    "unit_times_digit_by_factor_regroup"
+   ],
+   "takes": "a problem of form product|a:w,b:w that more than one of the methods before this skill solves",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
+  },
+  {
    "id": "dec_order",
    "prereqs": [
     "dec_compare"
@@ -4660,12 +6660,42 @@
    "produces": "every one of the decimals, each listed once, in that order; decimals equal in value may stand in either order",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "dec_compare",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
+  },
+  {
+   "id": "mixed_order",
+   "prereqs": [
+    "dec_compare",
+    "to_decimal"
+   ],
+   "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down",
+   "produces": "every one of the numbers, each listed once and as written in the problem, in that order; numbers equal in value may stand in either order",
+   "own_steps": [],
+   "extras": [
+    "dec_order",
+    "decimal_to_fraction",
+    "equiv_scale",
+    "to_mixed"
+   ],
+   "method_steps": {
+    "steps": [
+     "dec_order",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "to_decimal",
+      "dec_order"
+     ]
+    ]
+   },
+   "problems": 8
   },
   {
    "id": "square_side_from_perimeter",
@@ -4678,12 +6708,28 @@
    "produces": "the length of a side",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "frac_decompose",
-    "frac_add_tenths_hundredths",
-    "convert"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "frac_add_tenths_hundredths",
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_add_tenths_hundredths",
+      "convert"
+     ],
+     [
+      "frac_decompose",
+      "frac_add_tenths_hundredths"
+     ],
+     [
+      "own",
+      "frac_decompose"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -4697,12 +6743,28 @@
    "produces": "their sum in hundredths, the tenths first renamed as hundredths, found by writing the fractions as decimals and working with those",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "equiv_with_denominator",
-    "sum",
-    "to_mixed",
-    "to_decimal"
-   ],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "sum",
+     "to_decimal",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "sum"
+     ],
+     [
+      "sum",
+      "to_mixed"
+     ],
+     [
+      "to_mixed",
+      "to_decimal"
+     ]
+    ]
+   },
    "problems": 12
   },
   {
@@ -4747,15 +6809,45 @@
    "produces": "the area of the border left showing, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "mixed_add",
-    "own",
-    "whole_times_mixed",
-    "product",
-    "whole_times_mixed",
-    "sum"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "own",
+     "product",
+     "sum",
+     "whole_times_mixed"
+    ],
+    "uses": [
+     [
+      "mixed_add",
+      "own"
+     ],
+     [
+      "own",
+      "mixed_add"
+     ],
+     [
+      "own",
+      "product"
+     ],
+     [
+      "own",
+      "whole_times_mixed"
+     ],
+     [
+      "product",
+      "sum"
+     ],
+     [
+      "whole_times_mixed",
+      "product"
+     ],
+     [
+      "whole_times_mixed",
+      "sum"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -4769,10 +6861,18 @@
    "extras": [
     "to_decimal"
    ],
-   "method_steps": [
-    "own",
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "mixed_add"
+     ]
+    ]
+   },
    "problems": 5
   },
   {
@@ -4787,11 +6887,23 @@
    "extras": [
     "to_decimal"
    ],
-   "method_steps": [
-    "decimal_to_fraction",
-    "mixed_add",
-    "to_decimal"
-   ],
+   "method_steps": {
+    "steps": [
+     "decimal_to_fraction",
+     "mixed_add",
+     "to_decimal"
+    ],
+    "uses": [
+     [
+      "decimal_to_fraction",
+      "mixed_add"
+     ],
+     [
+      "mixed_add",
+      "to_decimal"
+     ]
+    ]
+   },
    "problems": 18
   },
   {
@@ -4808,11 +6920,27 @@
     "frac_sub_like",
     "sum"
    ],
-   "method_steps": [
-    "frac_decompose",
-    "mixed_add",
-    "mixed_notation"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "mixed_add",
+     "mixed_notation"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "mixed_add"
+     ],
+     [
+      "frac_decompose",
+      "mixed_notation"
+     ],
+     [
+      "mixed_add",
+      "mixed_notation"
+     ]
+    ]
+   },
    "problems": 24
   },
   {
@@ -4829,11 +6957,27 @@
     "frac_add_like",
     "mixed_notation"
    ],
-   "method_steps": [
-    "frac_decompose",
-    "take_away",
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "frac_decompose",
+     "mixed_add",
+     "take_away"
+    ],
+    "uses": [
+     [
+      "frac_decompose",
+      "mixed_add"
+     ],
+     [
+      "frac_decompose",
+      "take_away"
+     ],
+     [
+      "take_away",
+      "mixed_add"
+     ]
+    ]
+   },
    "problems": 21
   },
   {
@@ -4847,14 +6991,37 @@
    "produces": "the two amounts together, by a method that also finds a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added; and their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "whole_times_frac",
-    "product",
-    "to_mixed",
-    "mixed_add",
-    "equiv_reduce"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "own",
+     "product",
+     "to_mixed",
+     "whole_times_frac"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ],
+     [
+      "own",
+      "whole_times_frac"
+     ],
+     [
+      "product",
+      "mixed_add"
+     ],
+     [
+      "to_mixed",
+      "mixed_add"
+     ],
+     [
+      "whole_times_frac",
+      "to_mixed"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -4869,10 +7036,18 @@
     "convert_to_mixed",
     "sum"
    ],
-   "method_steps": [
-    "mixed_add",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_add",
+     "own"
+    ],
+    "uses": [
+     [
+      "mixed_add",
+      "own"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -4910,10 +7085,18 @@
    "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "benchmark_nearest",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "benchmark_nearest",
+     "own"
+    ],
+    "uses": [
+     [
+      "benchmark_nearest",
+      "own"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -4940,10 +7123,12 @@
     "to_mixed",
     "whole_as_fraction"
    ],
-   "method_steps": [
-    "own",
-    "mixed_add"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 18
   },
   {
@@ -4971,9 +7156,12 @@
    "produces": "the time that much earlier",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
    "problems": 2
   },
   {
@@ -4985,9 +7173,12 @@
    "produces": "their total in that unit",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "convert"
-   ],
+   "method_steps": {
+    "steps": [
+     "convert"
+    ],
+    "uses": []
+   },
    "problems": 16
   },
   {
@@ -5007,10 +7198,12 @@
     "product",
     "sum"
    ],
-   "method_steps": [
-    "own",
-    "convert"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_sum"
+    ],
+    "uses": []
+   },
    "problems": 21
   },
   {
@@ -5024,13 +7217,24 @@
    "produces": "which list adds up to less and by how much, or that the totals are equal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "mixed_sum",
-    "product",
-    "mixed_sum",
-    "mixed_difference"
-   ],
+   "method_steps": {
+    "steps": [
+     "mixed_difference",
+     "mixed_sum",
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "mixed_sum",
+      "mixed_difference"
+     ],
+     [
+      "product",
+      "mixed_sum"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -5043,12 +7247,32 @@
    "produces": "the difference, in dollars written with a decimal point and two places",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "coins_value_cents",
-    "difference",
-    "sum",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "coins_value_cents",
+     "difference",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "coins_value_cents",
+      "difference"
+     ],
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "difference",
+      "sum"
+     ],
+     [
+      "sum",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -5062,18 +7286,50 @@
    "produces": "whether together they cover the price; if not, how much more is needed, in dollars written with a decimal point and two places",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "own",
-    "coins_value_cents",
-    "own",
-    "counts_units_in",
-    "difference",
-    "own",
-    "difference",
-    "convert_compound",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "coins_value_cents",
+     "convert_to_mixed",
+     "counts_units_in",
+     "difference",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "coins_value_cents",
+      "own"
+     ],
+     [
+      "coins_value_cents",
+      "sum"
+     ],
+     [
+      "convert_to_mixed",
+      "own"
+     ],
+     [
+      "counts_units_in",
+      "difference"
+     ],
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "convert_to_mixed"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -5086,12 +7342,27 @@
    "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "coins_value_cents",
-    "own",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "coins_value_cents",
+     "difference",
+     "own"
+    ],
+    "uses": [
+     [
+      "coins_value_cents",
+      "difference"
+     ],
+     [
+      "coins_value_cents",
+      "own"
+     ],
+     [
+      "difference",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -5104,12 +7375,28 @@
    "produces": "whether the first is a factor of the second, by a method that also finds a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "unit_times_digit",
-    "sum",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "sum",
+      "difference"
+     ],
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
    "problems": 3
   },
   {
@@ -5147,9 +7434,12 @@
    "produces": "which perimeter is greater, or that they are equal",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "rect_perimeter"
-   ],
+   "method_steps": {
+    "steps": [
+     "rect_perimeter"
+    ],
+    "uses": []
+   },
    "problems": 3
   },
   {
@@ -5161,12 +7451,18 @@
    "produces": "the length and width of any rectangle whose perimeter equals the first rectangle's and whose area is less than the second's",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "rect_perimeter",
-    "own",
-    "rect_perimeter",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "rect_perimeter"
+    ],
+    "uses": [
+     [
+      "rect_perimeter",
+      "own"
+     ]
+    ]
+   },
    "problems": 1
   },
   {
@@ -5179,11 +7475,23 @@
    "produces": "its length and width, the two whole numbers whose product is the area and whose sum is half the perimeter (in either order)",
    "own_steps": [],
    "extras": [],
-   "method_steps": [
-    "factor_pairs",
-    "rect_perimeter",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "factor_pairs",
+     "own",
+     "rect_perimeter"
+    ],
+    "uses": [
+     [
+      "factor_pairs",
+      "rect_perimeter"
+     ],
+     [
+      "rect_perimeter",
+      "own"
+     ]
+    ]
+   },
    "problems": 2
   },
   {
@@ -5208,15 +7516,55 @@
     "unit_times_digit",
     "whole_times_frac"
    ],
-   "method_steps": [
-    "sum",
-    "own",
-    "times_ten",
-    "sum",
-    "own",
-    "product",
-    "base:add_sub_within_1000"
-   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "factor_regroup",
+     "own",
+     "product",
+     "sum",
+     "times_ten",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "factor_regroup",
+      "product"
+     ],
+     [
+      "factor_regroup",
+      "times_ten"
+     ],
+     [
+      "factor_regroup",
+      "unit_times_digit"
+     ],
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "product",
+      "sum"
+     ],
+     [
+      "sum",
+      "factor_regroup"
+     ],
+     [
+      "sum",
+      "own"
+     ],
+     [
+      "times_ten",
+      "sum"
+     ],
+     [
+      "unit_times_digit",
+      "times_ten"
+     ]
+    ]
+   },
    "problems": 7
   },
   {
@@ -5248,12 +7596,31 @@
     "sum",
     "to_mixed"
    ],
-   "method_steps": [
-    "own",
-    "coins_value_cents",
-    "difference",
-    "own"
-   ],
+   "method_steps": {
+    "steps": [
+     "coins_value_cents",
+     "difference",
+     "own"
+    ],
+    "uses": [
+     [
+      "coins_value_cents",
+      "difference"
+     ],
+     [
+      "coins_value_cents",
+      "own"
+     ],
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "own",
+      "difference"
+     ]
+    ]
+   },
    "problems": 8
   },
   {
@@ -5332,8 +7699,8 @@
  ],
  "notes": [
   "123 one-problem skills not taught in their own right, left out",
-  "58 methods made of other skills always in the same order, practice of them",
-  "22 methods made of other skills whose next skill differs between problems, skills of their own",
+  "59 methods made of other skills always in the same shape, practice of them",
+  "21 methods made of other skills whose next skill differs between problems, skills of their own",
   "0 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
  ],
  "subject": "grade4"
