@@ -159,6 +159,16 @@ def brief(subject, sid):
             "- In your report, for each own step: the drag or drags that do it, what the player supplies in them, and why that is not "
             "chosen from places, cells or options that stand for the step's possible results (note 163 §2). A row of place "
             "columns to drop on for a step whose result is a place is such a set.",
+            # The self-check (added 2026-12-16). 1. The failure: in two rounds, four of six factor_pairs makers drew n tiles
+            # that poured into rows by themselves, which does the division for the player, though interfaces/README.md
+            # ("The interfaces") rules it out; makers read the rule but never tested their own design against it. 2. Only the
+            # maker sees its design before it is built; a playtest finds it only after the work is done. 3. It is one list
+            # written before building. 4. Remove it when two rounds of makers built without it break the rule no more often.
+            "- Before you build, list every change your design makes on screen by itself (anything that moves, fills, counts, "
+            "joins, snaps or appears without the player's hand putting it there), and for each, say how a player who has not "
+            "yet worked out this skill's steps could predict it at a glance. Anything they couldn't, such as pieces that settle "
+            "into rows and so show a quotient, a remainder or whether something divides, does that working out for them "
+            "(interfaces/README.md, \"The interfaces\"): change the design so the player does it. Put the list in your report.",
             # Posing the problems on the component (added 2026-12-09). 1. The failure: multiply's component,
             # handed back, worked out its own step pv.term itself, so a guesser passed every posing; nothing showed it until
             # packaging. 2. It can't be prevented at the source: whether a drop leaves the player a choice depends on the
