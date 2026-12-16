@@ -8,14 +8,43 @@
         "given:shape",
         "given:corner"
       ],
-      "produces": "3 copies of the obtuse corner fit around one point without gaps or overlaps: 3 equal corners make a full turn"
+      "produces": 3,
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1.5,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ]
+        },
+        "corner": 1
+      },
+      "rule": "count_copies"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "a full turn is 360°: 360° ÷ 3 = 120°: the corner measures 120°",
+      "produces": 120,
+      "inputs": {
+        "whole": 360,
+        "known": [],
+        "n": 3
+      },
       "answers": "q2fc51805a4"
     }
   ],

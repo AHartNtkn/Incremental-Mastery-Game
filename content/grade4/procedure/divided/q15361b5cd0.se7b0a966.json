@@ -7,7 +7,14 @@
       "works_on": [
         "given:q"
       ],
-      "produces": "13 qt = 10 qt + 3 qt"
+      "produces": [
+        10,
+        3
+      ],
+      "inputs": {
+        "count": 13
+      },
+      "rule": "split"
     },
     {
       "id": "s2",
@@ -15,7 +22,12 @@
         "s1",
         "given:to"
       ],
-      "produces": "10 qt = 20 pt",
+      "produces": 20,
+      "inputs": {
+        "q": 10,
+        "unit": "qt",
+        "to": "pt"
+      },
       "answers": "q0072591da2"
     },
     {
@@ -24,7 +36,12 @@
         "s1",
         "given:to"
       ],
-      "produces": "3 qt = 6 pt",
+      "produces": 6,
+      "inputs": {
+        "q": 3,
+        "unit": "qt",
+        "to": "pt"
+      },
       "answers": "qa57a72efef"
     },
     {
@@ -33,7 +50,12 @@
         "s2",
         "s3"
       ],
-      "produces": "13 qt = 20 pt + 6 pt = 2 tens 6 ones pt = 26 pt"
+      "produces": 26,
+      "inputs": {
+        "a": 20,
+        "b": 6
+      },
+      "rule": "add"
     },
     {
       "id": "s5",
@@ -41,7 +63,11 @@
         "s4",
         "given:q"
       ],
-      "produces": "13 qt 1 pt = 26 pt + 1 pt = 27 pt",
+      "produces": 27,
+      "inputs": {
+        "a": 26,
+        "b": 1
+      },
       "answers": "q226afab773"
     }
   ],

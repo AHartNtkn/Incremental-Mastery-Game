@@ -8,7 +8,7 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 h = 60 min"
+      "produces": 60
     },
     {
       "id": "s2",
@@ -16,8 +16,12 @@
         "given:q",
         "s1"
       ],
-      "produces": "1/4 = 15/60",
-      "answers": "q073368d8d4"
+      "produces": "15/60",
+      "answers": "q073368d8d4",
+      "inputs": {
+        "x": "1/4",
+        "d": 60
+      }
     },
     {
       "id": "s3",
@@ -25,7 +29,12 @@
         "s2",
         "s1"
       ],
-      "produces": "15/60 h = 15 of the 60 minutes in 1 h = 15 min"
+      "produces": 15,
+      "inputs": {
+        "q": "15/60",
+        "ratio": 60
+      },
+      "rule": "part"
     }
   ],
   "answer": [

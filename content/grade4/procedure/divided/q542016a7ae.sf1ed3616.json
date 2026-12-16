@@ -1,34 +1,46 @@
 {
-  "problem": "q542016a7ae",
-  "solution": "sf1ed3616",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:pairs"
-      ],
-      "produces": "52 × 9 = 468",
-      "answers": "q4deec19218"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:pairs"
-      ],
-      "produces": "104 × 6 = 624",
-      "answers": "q164b082003"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "s1"
-      ],
-      "produces": "624 + 468 = 1,092",
-      "answers": "q4a756be4b2"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q542016a7ae",
+ "solution": "sf1ed3616",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:pairs"
+   ],
+   "produces": 468,
+   "inputs": {
+    "a": 52,
+    "b": 9
+   },
+   "answers": "q4deec19218"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:pairs"
+   ],
+   "produces": 624,
+   "inputs": {
+    "a": 104,
+    "b": 6
+   },
+   "answers": "q164b082003"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "s1"
+   ],
+   "produces": 1092,
+   "inputs": {
+    "a": 624,
+    "b": 468
+   },
+   "answers": "q4a756be4b2"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

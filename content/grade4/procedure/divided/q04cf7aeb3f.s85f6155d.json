@@ -8,14 +8,27 @@
         "given:x",
         "given:y"
       ],
-      "produces": "0.65 = 6 tenths 5 hundredths = 65 hundredths; 0.7 = 7 tenths = 70 hundredths"
+      "produces": [
+        "65/100",
+        "70/100"
+      ],
+      "inputs": {
+        "x": "0.65",
+        "y": "0.7"
+      },
+      "rule": "hundredths"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "65 hundredths < 70 hundredths (6 tenths < 7 tenths): 0.65 < 0.7"
+      "produces": "0.7",
+      "inputs": {
+        "x": "65/100",
+        "y": "70/100"
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

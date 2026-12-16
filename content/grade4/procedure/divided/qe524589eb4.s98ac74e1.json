@@ -7,21 +7,56 @@
       "works_on": [
         "given:angle"
       ],
-      "produces": "the angle measures 30°"
+      "produces": 30,
+      "inputs": {
+        "angle": {
+          "rays": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                86.6,
+                50.0
+              ]
+            ]
+          ]
+        }
+      },
+      "rule": "measure"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "30° < 90°"
+      "produces": "<",
+      "inputs": {
+        "measure": 30
+      },
+      "rule": "compare_measure"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "acute"
+      "produces": "acute",
+      "inputs": {
+        "relation": "<"
+      },
+      "rule": "classify"
     }
   ],
   "answer": [

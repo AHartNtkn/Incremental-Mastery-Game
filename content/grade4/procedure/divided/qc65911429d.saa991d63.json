@@ -8,7 +8,24 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "other side = (80 ÷ 4) + (16 ÷ 4)"
+      "produces": [
+        [
+          80,
+          4
+        ],
+        [
+          16,
+          4
+        ]
+      ],
+      "inputs": {
+        "side": 4,
+        "areas": [
+          80,
+          16
+        ]
+      },
+      "rule": "split"
     },
     {
       "id": "s2",
@@ -16,7 +33,14 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "80 ÷ 4 = 20"
+      "produces": [
+        20,
+        0
+      ],
+      "inputs": {
+        "a": 80,
+        "b": 4
+      }
     },
     {
       "id": "s3",
@@ -24,7 +48,7 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "16 ÷ 4 = 4"
+      "produces": 4
     },
     {
       "id": "s4",
@@ -33,7 +57,7 @@
         "s2",
         "s3"
       ],
-      "produces": "20 + 4 = 24"
+      "produces": 24
     }
   ],
   "answer": [

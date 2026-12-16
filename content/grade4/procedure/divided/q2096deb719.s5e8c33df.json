@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 km = 1,000 m"
+      "produces": 1000,
+      "inputs": {
+        "a": "km",
+        "b": "m"
+      }
     },
     {
       "id": "s2",
@@ -16,15 +20,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "70 km = 70 × 1,000 m"
+      "produces": [
+        70,
+        1000
+      ],
+      "inputs": {
+        "q": 70,
+        "of": 1,
+        "worth": 1000
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "70 × 1,000 m = 70,000 m",
-      "answers": "qbb27f7696a"
+      "produces": 70000,
+      "answers": "qbb27f7696a",
+      "inputs": {
+        "a": 70,
+        "b": 1000
+      }
     }
   ],
   "answer": [

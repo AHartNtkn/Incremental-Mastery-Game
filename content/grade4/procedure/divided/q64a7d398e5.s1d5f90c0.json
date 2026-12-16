@@ -7,14 +7,45 @@
       "works_on": [
         "given:angle"
       ],
-      "produces": "right angle template on the vertex along one ray: the other ray falls inside it: the angle < a right angle"
+      "produces": "<",
+      "inputs": {
+        "angle": {
+          "rays": [
+            [
+              [
+                103.5,
+                73.8
+              ],
+              [
+                0.0,
+                174.6
+              ]
+            ],
+            [
+              [
+                103.5,
+                73.8
+              ],
+              [
+                15.3,
+                0.0
+              ]
+            ]
+          ]
+        }
+      },
+      "rule": "compare_right"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "acute"
+      "produces": "acute",
+      "inputs": {
+        "relation": "<"
+      },
+      "rule": "classify"
     }
   ],
   "answer": [

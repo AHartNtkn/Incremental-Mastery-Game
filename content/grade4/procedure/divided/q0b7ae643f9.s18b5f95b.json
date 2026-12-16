@@ -8,7 +8,34 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "other side = (400 ÷ 4) + (400 ÷ 4) + (80 ÷ 4) + (12 ÷ 4)"
+      "produces": [
+        [
+          400,
+          4
+        ],
+        [
+          400,
+          4
+        ],
+        [
+          80,
+          4
+        ],
+        [
+          12,
+          4
+        ]
+      ],
+      "inputs": {
+        "side": 4,
+        "areas": [
+          400,
+          400,
+          80,
+          12
+        ]
+      },
+      "rule": "split"
     },
     {
       "id": "s2",
@@ -16,7 +43,14 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "400 ÷ 4 = 100"
+      "produces": [
+        100,
+        0
+      ],
+      "inputs": {
+        "a": 400,
+        "b": 4
+      }
     },
     {
       "id": "s3",
@@ -24,7 +58,14 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "80 ÷ 4 = 20"
+      "produces": [
+        20,
+        0
+      ],
+      "inputs": {
+        "a": 80,
+        "b": 4
+      }
     },
     {
       "id": "s4",
@@ -32,7 +73,7 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "12 ÷ 4 = 3"
+      "produces": 3
     },
     {
       "id": "s5",
@@ -40,7 +81,7 @@
         "s1",
         "s2"
       ],
-      "produces": "100 + 100 = 200"
+      "produces": 200
     },
     {
       "id": "s6",
@@ -50,7 +91,7 @@
         "s3",
         "s4"
       ],
-      "produces": "200 + 20 + 3 = 223"
+      "produces": 223
     }
   ],
   "answer": [

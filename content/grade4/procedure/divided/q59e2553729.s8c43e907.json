@@ -8,7 +8,14 @@
         "given:money",
         "given:price"
       ],
-      "produces": "170 ÷ 9 = 18 R8",
+      "produces": [
+        18,
+        8
+      ],
+      "inputs": {
+        "a": 170,
+        "b": 9
+      },
       "answers": "q2ac08e836c"
     },
     {
@@ -17,7 +24,15 @@
         "s1",
         "given:price"
       ],
-      "produces": "the 8 left is less than 9, not enough for one more: 18 items"
+      "produces": 18,
+      "inputs": {
+        "division": [
+          18,
+          8
+        ],
+        "price": 9
+      },
+      "rule": "from_quotient"
     }
   ],
   "answer": [

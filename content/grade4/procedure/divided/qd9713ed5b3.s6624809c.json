@@ -8,14 +8,21 @@
         "given:big",
         "given:small"
       ],
-      "produces": "1 qt = 2 pt"
+      "produces": 2,
+      "inputs": {
+        "a": "qt",
+        "b": "pt"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "rule: number of pt = number of qt × 2"
+      "produces": 2,
+      "inputs": {
+        "ratio": 2
+      }
     },
     {
       "id": "s3",
@@ -23,7 +30,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "2 qt = 2 × 2 pt = 4 pt"
+      "produces": 4,
+      "inputs": {
+        "q": 2,
+        "unit": "qt",
+        "to": "pt"
+      }
     },
     {
       "id": "s4",
@@ -31,7 +43,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "6 qt = 6 × 2 pt = 12 pt"
+      "produces": 12,
+      "inputs": {
+        "q": 6,
+        "unit": "qt",
+        "to": "pt"
+      }
     },
     {
       "id": "s5",
@@ -39,7 +56,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "10 qt = 10 × 2 pt = 20 pt"
+      "produces": 20,
+      "inputs": {
+        "q": 10,
+        "unit": "qt",
+        "to": "pt"
+      }
     },
     {
       "id": "s6",
@@ -47,8 +69,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "16 qt = 16 × 2 pt = 32 pt",
-      "answers": "q0be491d1aa"
+      "produces": 32,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 16,
+        "b": 2
+      }
     }
   ],
   "answer": [

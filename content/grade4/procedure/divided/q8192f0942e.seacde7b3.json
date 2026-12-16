@@ -1,43 +1,63 @@
 {
-  "problem": "q8192f0942e",
-  "solution": "seacde7b3",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "127 × 3 = 381",
-      "answers": "q132e5421a0"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:k"
-      ],
-      "produces": "381 ÷ 8 = 47 r 5",
-      "answers": "q2ac08e836c"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "47 full containers hold 376; the 5 left over need 1 more container"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "47 + 1 = 48 containers",
-      "answers": "q226afab773"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q8192f0942e",
+ "solution": "seacde7b3",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": 381,
+   "inputs": {
+    "a": 127,
+    "b": 3
+   },
+   "answers": "q132e5421a0"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:k"
+   ],
+   "produces": [
+    47,
+    5
+   ],
+   "inputs": {
+    "a": 381,
+    "b": 8
+   },
+   "answers": "q2ac08e836c"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 1,
+   "inputs": {
+    "q": 47,
+    "r": 5
+   },
+   "rule": "extra"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 48,
+   "inputs": {
+    "a": 47,
+    "b": 1
+   },
+   "answers": "q226afab773"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

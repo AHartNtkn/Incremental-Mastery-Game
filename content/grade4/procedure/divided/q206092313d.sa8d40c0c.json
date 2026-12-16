@@ -8,8 +8,13 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 gal = 4 qt = 4 × 4 c = 16 c",
-      "answers": "q453e3bc988"
+      "produces": 16,
+      "answers": "q453e3bc988",
+      "inputs": {
+        "a": "gal",
+        "b": "c"
+      },
+      "rule": "result"
     },
     {
       "id": "s2",
@@ -17,15 +22,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "5 gal = 5 × 16 c"
+      "produces": [
+        5,
+        16
+      ],
+      "inputs": {
+        "q": 5,
+        "of": 1,
+        "worth": 16
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "5 × 16 c = 80 c",
-      "answers": "q0be491d1aa"
+      "produces": 80,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 5,
+        "b": 16
+      }
     }
   ],
   "answer": [

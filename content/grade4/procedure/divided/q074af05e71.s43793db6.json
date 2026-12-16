@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 gal = 4 qt"
+      "produces": 4,
+      "inputs": {
+        "a": "gal",
+        "b": "qt"
+      }
     },
     {
       "id": "s2",
@@ -16,15 +20,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "13 gal = 13 × 4 qt"
+      "produces": [
+        13,
+        4
+      ],
+      "inputs": {
+        "q": 13,
+        "of": 1,
+        "worth": 4
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "13 × 4 qt = 52 qt",
-      "answers": "q0be491d1aa"
+      "produces": 52,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 13,
+        "b": 4
+      }
     }
   ],
   "answer": [

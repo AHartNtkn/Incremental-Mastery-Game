@@ -7,14 +7,45 @@
       "works_on": [
         "given:angle"
       ],
-      "produces": "the angle > a right angle"
+      "produces": ">",
+      "inputs": {
+        "angle": {
+          "rays": [
+            [
+              [
+                44.6,
+                46.8
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ],
+            [
+              [
+                44.6,
+                46.8
+              ],
+              [
+                107.2,
+                33.2
+              ]
+            ]
+          ]
+        }
+      },
+      "rule": "compare_right"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "obtuse"
+      "produces": "obtuse",
+      "inputs": {
+        "relation": ">"
+      },
+      "rule": "classify"
     }
   ],
   "answer": [

@@ -8,7 +8,10 @@
         "given:counts",
         "given:u"
       ],
-      "produces": "1 one = 100 hundredths: 2 ones = 100 hundredths + 100 hundredths"
+      "produces": [
+        100,
+        100
+      ]
     },
     {
       "id": "s2",
@@ -16,7 +19,15 @@
         "s1",
         "given:counts"
       ],
-      "produces": "100 hundredths + 100 hundredths + 40 hundredths = 240 hundredths"
+      "produces": 240,
+      "inputs": {
+        "regrouped": [
+          100,
+          100
+        ],
+        "count": 40
+      },
+      "rule": "add"
     }
   ],
   "answer": [

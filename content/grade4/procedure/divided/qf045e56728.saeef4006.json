@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 yd = 3 ft"
+      "produces": 3,
+      "inputs": {
+        "a": "yd",
+        "b": "ft"
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,12 @@
         "given:q",
         "s1"
       ],
-      "produces": "1 yd = 3 equal parts of 1 ft, and 1/3 + 1/3 + 1/3 = 1, so 1/3 yd = 1 ft"
+      "produces": 1,
+      "inputs": {
+        "q": "1/3",
+        "ratio": 3
+      },
+      "rule": "part"
     }
   ],
   "answer": [

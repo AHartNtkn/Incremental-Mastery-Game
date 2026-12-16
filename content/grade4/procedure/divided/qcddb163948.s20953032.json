@@ -7,7 +7,21 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "1 thousand renamed as 9 hundreds, 9 tens, 10 ones: 4 thousands 0 hundreds 0 tens 6 ones = 3 thousands 9 hundreds 9 tens 16 ones"
+      "produces": {
+        "1000": 3,
+        "100": 9,
+        "10": 9,
+        "1": 16
+      },
+      "inputs": {
+        "counts": {
+          "1000": 4,
+          "100": 0,
+          "10": 0,
+          "1": 6
+        },
+        "u": "ones"
+      }
     },
     {
       "id": "s2",
@@ -15,7 +29,7 @@
         "s1",
         "given:b"
       ],
-      "produces": "16 ones − 7 ones = 9 ones"
+      "produces": 9
     },
     {
       "id": "s3",
@@ -23,7 +37,7 @@
         "s1",
         "given:b"
       ],
-      "produces": "9 tens − 1 ten = 8 tens"
+      "produces": 80
     },
     {
       "id": "s4",
@@ -31,7 +45,7 @@
         "s1",
         "given:b"
       ],
-      "produces": "9 hundreds − 1 hundred = 8 hundreds"
+      "produces": 800
     },
     {
       "id": "s5",
@@ -39,7 +53,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "3 thousands − 1 thousand = 2 thousands"
+      "produces": 2000,
+      "inputs": {
+        "a": 3000,
+        "b": 1000
+      }
     },
     {
       "id": "s6",
@@ -47,7 +65,11 @@
         "given:a",
         "given:b"
       ],
-      "produces": "2 ten thousands − 2 ten thousands = 0 ten thousands"
+      "produces": 0,
+      "inputs": {
+        "a": 20000,
+        "b": 20000
+      }
     },
     {
       "id": "s7",
@@ -55,7 +77,11 @@
         "given:a",
         "given:b"
       ],
-      "produces": "1 hundred thousand − 1 hundred thousand = 0 hundred thousands"
+      "produces": 0,
+      "inputs": {
+        "a": 100000,
+        "b": 100000
+      }
     },
     {
       "id": "s8",
@@ -67,7 +93,15 @@
         "s6",
         "s7"
       ],
-      "produces": "2 thousands 8 hundreds 8 tens 9 ones = 2,889"
+      "produces": 2889,
+      "inputs": {
+        "counts": {
+          "1000": 2,
+          "100": 8,
+          "10": 8,
+          "1": 9
+        }
+      }
     }
   ],
   "answer": [

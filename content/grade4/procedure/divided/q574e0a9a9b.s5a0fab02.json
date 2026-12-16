@@ -1,23 +1,33 @@
 {
-  "problem": "q574e0a9a9b",
-  "solution": "s5a0fab02",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:counts"
-      ],
-      "produces": "45 thousands 9 hundreds = 45,000 + 900 = 45,900"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "45,900 ÷ 10 = 4,590: each digit moves one place to the right"
+ "problem": "q574e0a9a9b",
+ "solution": "s5a0fab02",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:counts"
+   ],
+   "produces": 45900,
+   "inputs": {
+    "counts": {
+     "1000": 45,
+     "100": 9
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 4590,
+   "inputs": {
+    "n": 45900
+   },
+   "rule": "number"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

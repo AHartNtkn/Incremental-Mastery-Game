@@ -8,14 +8,25 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 gal = 4 qt"
+      "produces": 4,
+      "inputs": {
+        "a": "gal",
+        "b": "qt"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "4 1/2 gal = 4 gal + 1/2 gal"
+      "produces": [
+        4,
+        "1/2"
+      ],
+      "inputs": {
+        "q": "4 1/2"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +34,22 @@
         "s2",
         "s1"
       ],
-      "produces": "4 gal = 4 × 4 qt"
+      "produces": [
+        4,
+        4
+      ],
+      "inputs": {
+        "count": 4,
+        "ratio": 4
+      },
+      "rule": "times"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "4 × 4 qt = 16 qt"
+      "produces": 16
     },
     {
       "id": "s5",
@@ -38,14 +57,22 @@
         "s2",
         "s1"
       ],
-      "produces": "1/2 gal = 4 qt ÷ 2"
+      "produces": [
+        4,
+        2
+      ],
+      "inputs": {
+        "fraction": "1/2",
+        "ratio": 4
+      },
+      "rule": "share"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "4 qt ÷ 2 = 2 qt"
+      "produces": 2
     },
     {
       "id": "s7",
@@ -54,7 +81,11 @@
         "s6",
         "s2"
       ],
-      "produces": "4 1/2 gal = 16 qt + 2 qt = 18 qt",
+      "produces": 18,
+      "inputs": {
+        "a": 16,
+        "b": 2
+      },
       "answers": "q226afab773"
     }
   ],

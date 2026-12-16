@@ -8,31 +8,74 @@
         "given:areas",
         "given:side"
       ],
-      "produces": "each part's other side = its area ÷ 7: 4,200 ÷ 7, 630 ÷ 7, 84 ÷ 7"
+      "produces": [
+        [
+          4200,
+          7
+        ],
+        [
+          630,
+          7
+        ],
+        [
+          84,
+          7
+        ]
+      ],
+      "inputs": {
+        "side": 7,
+        "areas": [
+          4200,
+          630,
+          84
+        ]
+      },
+      "rule": "split"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "4,200 ÷ 7 = 42 hundreds ÷ 7 = 6 hundreds = 600",
-      "answers": "q02ca736857"
+      "produces": [
+        600,
+        0
+      ],
+      "answers": "q02ca736857",
+      "inputs": {
+        "a": 4200,
+        "b": 7
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "630 ÷ 7 = 63 tens ÷ 7 = 9 tens = 90",
-      "answers": "q0cb916e086"
+      "produces": [
+        90,
+        0
+      ],
+      "answers": "q0cb916e086",
+      "inputs": {
+        "a": 630,
+        "b": 7
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s1"
       ],
-      "produces": "84 ÷ 7 = 12",
-      "answers": "q027a0c3d24"
+      "produces": [
+        12,
+        0
+      ],
+      "answers": "q027a0c3d24",
+      "inputs": {
+        "a": 84,
+        "b": 7
+      }
     },
     {
       "id": "s5",
@@ -40,7 +83,7 @@
         "given:left",
         "given:side"
       ],
-      "produces": "5 < 7: the area 5 left over makes no part (remainder 5)"
+      "produces": 5
     },
     {
       "id": "s6",
@@ -50,15 +93,34 @@
         "s4",
         "s5"
       ],
-      "produces": "whole other side = 600 + 90 + 12"
+      "produces": [
+        600,
+        90,
+        12
+      ],
+      "inputs": {
+        "lengths": [
+          600,
+          90,
+          12
+        ]
+      },
+      "rule": "gather"
     },
     {
       "id": "s7",
       "works_on": [
         "s6"
       ],
-      "produces": "600 + 90 + 12 = 702",
-      "answers": "q3ded58876c"
+      "produces": 702,
+      "answers": "q3ded58876c",
+      "inputs": {
+        "ns": [
+          600,
+          90,
+          12
+        ]
+      }
     }
   ],
   "answer": [

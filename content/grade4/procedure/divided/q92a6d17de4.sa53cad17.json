@@ -7,7 +7,28 @@
       "works_on": [
         "given:points"
       ],
-      "produces": "pairs of A, B, C: AB, BC, CA"
+      "produces": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "B",
+          "C"
+        ],
+        [
+          "C",
+          "A"
+        ]
+      ],
+      "inputs": {
+        "points": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "rule": "pairs"
     },
     {
       "id": "s2",
@@ -15,7 +36,17 @@
         "given:points",
         "s1"
       ],
-      "produces": "segment AB"
+      "produces": [
+        "A",
+        "B"
+      ],
+      "inputs": {
+        "pair": [
+          "A",
+          "B"
+        ]
+      },
+      "rule": "draw"
     },
     {
       "id": "s3",
@@ -23,7 +54,17 @@
         "given:points",
         "s1"
       ],
-      "produces": "segment BC"
+      "produces": [
+        "B",
+        "C"
+      ],
+      "inputs": {
+        "pair": [
+          "B",
+          "C"
+        ]
+      },
+      "rule": "draw"
     },
     {
       "id": "s4",
@@ -31,7 +72,17 @@
         "given:points",
         "s1"
       ],
-      "produces": "segment CA"
+      "produces": [
+        "C",
+        "A"
+      ],
+      "inputs": {
+        "pair": [
+          "C",
+          "A"
+        ]
+      },
+      "rule": "draw"
     }
   ],
   "answer": [

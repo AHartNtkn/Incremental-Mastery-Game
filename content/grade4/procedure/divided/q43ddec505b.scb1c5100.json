@@ -8,14 +8,21 @@
         "given:big",
         "given:small"
       ],
-      "produces": "1 yd = 36 in"
+      "produces": 36,
+      "inputs": {
+        "a": "yd",
+        "b": "in"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "rule: number of in = number of yd × 36"
+      "produces": 36,
+      "inputs": {
+        "ratio": 36
+      }
     },
     {
       "id": "s3",
@@ -23,8 +30,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "2 yd = 2 × 36 in = 72 in",
-      "answers": "q655f5ecae4"
+      "produces": 72,
+      "answers": "q655f5ecae4",
+      "inputs": {
+        "a": 2,
+        "b": 36
+      }
     },
     {
       "id": "s4",
@@ -32,8 +43,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "3 yd = 3 × 36 in = 108 in",
-      "answers": "q0be491d1aa"
+      "produces": 108,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 3,
+        "b": 36
+      }
     },
     {
       "id": "s5",
@@ -41,8 +56,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "4 yd = 4 × 36 in = 144 in",
-      "answers": "q0be491d1aa"
+      "produces": 144,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 4,
+        "b": 36
+      }
     },
     {
       "id": "s6",
@@ -50,8 +69,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "5 yd = 5 × 36 in = 180 in",
-      "answers": "q0be491d1aa"
+      "produces": 180,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 5,
+        "b": 36
+      }
     },
     {
       "id": "s7",
@@ -59,7 +82,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "10 yd = 10 × 36 in = 360 in"
+      "produces": 360,
+      "inputs": {
+        "q": 10,
+        "unit": "yd",
+        "to": "in"
+      }
     }
   ],
   "answer": [

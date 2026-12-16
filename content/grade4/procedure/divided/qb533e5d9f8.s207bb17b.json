@@ -8,7 +8,17 @@
         "given:model",
         "given:r"
       ],
-      "produces": "the 5 columns cut by 2 lines across into 3 rows: 15 equal parts, 6 of them shaded"
+      "produces": {
+        "parts": 15,
+        "shaded": 6
+      },
+      "inputs": {
+        "model": {
+          "columns": 5,
+          "shaded": 2
+        },
+        "r": 3
+      }
     },
     {
       "id": "s2",
@@ -16,7 +26,11 @@
         "given:model",
         "s1"
       ],
-      "produces": "2/5 = 6/15"
+      "produces": "6/15",
+      "inputs": {
+        "x": "2/5",
+        "k": 3
+      }
     }
   ],
   "answer": [

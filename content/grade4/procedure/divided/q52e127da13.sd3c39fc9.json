@@ -7,21 +7,62 @@
       "works_on": [
         "given:data"
       ],
-      "produces": "whole parts 3, 0, 2, 4, 0, 3, 0, 0, 3, 1: greatest 4, only in 4 1/8: greatest 4 1/8"
+      "produces": [
+        "4 1/8"
+      ],
+      "inputs": {
+        "data": [
+          "3 7/8",
+          "1/2",
+          "2 3/4",
+          "4 1/8",
+          "5/8",
+          "3 3/4",
+          "3/8",
+          "2/4",
+          "3 1/2",
+          "1 5/8"
+        ]
+      },
+      "rule": "greatest_whole"
     },
     {
       "id": "s2",
       "works_on": [
         "given:data"
       ],
-      "produces": "whole part 0 (less than 1): 1/2, 5/8, 3/8, 2/4; every other measurement is at least 1"
+      "produces": [
+        "1/2",
+        "5/8",
+        "3/8",
+        "2/4"
+      ],
+      "inputs": {
+        "data": [
+          "3 7/8",
+          "1/2",
+          "2 3/4",
+          "4 1/8",
+          "5/8",
+          "3 3/4",
+          "3/8",
+          "2/4",
+          "3 1/2",
+          "1 5/8"
+        ]
+      },
+      "rule": "least_whole"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "1/2 = (1 × 4)/(2 × 4) = 4/8",
+      "produces": "4/8",
+      "inputs": {
+        "x": "1/2",
+        "d": 8
+      },
       "answers": "q0f84847311"
     },
     {
@@ -29,7 +70,11 @@
       "works_on": [
         "s2"
       ],
-      "produces": "2/4 = (2 × 2)/(4 × 2) = 4/8",
+      "produces": "4/8",
+      "inputs": {
+        "x": "2/4",
+        "d": 8
+      },
       "answers": "q0f84847311"
     },
     {
@@ -39,7 +84,16 @@
         "s3",
         "s4"
       ],
-      "produces": "4/8, 5/8, 3/8, 4/8: 3 < 4 < 5: least 3/8"
+      "produces": "3/8",
+      "inputs": {
+        "candidates": [
+          "1/2",
+          "5/8",
+          "3/8",
+          "2/4"
+        ]
+      },
+      "rule": "least_of"
     },
     {
       "id": "s6",
@@ -47,7 +101,11 @@
         "s1",
         "s5"
       ],
-      "produces": "4 1/8 − 3/8 = 3 9/8 − 3/8 = 3 6/8 (1/8 < 3/8: 4 1/8 = 3 + 8/8 + 1/8 = 3 9/8; 9/8 − 3/8 = 6/8; 3 − 0 = 3): range 3 6/8",
+      "produces": "3 6/8",
+      "inputs": {
+        "x": "4 1/8",
+        "y": "3/8"
+      },
       "answers": "q2346f675b1"
     }
   ],

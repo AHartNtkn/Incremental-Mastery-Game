@@ -7,22 +7,41 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "0.47 = 4 tenths 7 hundredths"
+      "produces": {
+        "0.1": 4,
+        "0.01": 7
+      },
+      "inputs": {
+        "x": "0.47"
+      },
+      "rule": "places"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "4 tenths = 40 hundredths; 40 hundredths + 7 hundredths = 47 hundredths",
-      "answers": "q27968ba4d3"
+      "produces": 47,
+      "answers": "q27968ba4d3",
+      "inputs": {
+        "counts": {
+          "0.1": 4,
+          "0.01": 7
+        },
+        "u": "hundredths"
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "47 hundredths = 47/100: 0.47 = 47/100"
+      "produces": "47/100",
+      "inputs": {
+        "n": 47,
+        "u": "hundredths"
+      },
+      "rule": "fraction"
     }
   ],
   "answer": [

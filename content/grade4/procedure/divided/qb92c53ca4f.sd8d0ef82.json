@@ -8,14 +8,21 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 h = 60 min"
+      "produces": 60
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "3 1/2 h = 3 h + 1/2 h"
+      "produces": [
+        3,
+        "1/2"
+      ],
+      "inputs": {
+        "q": "3 1/2"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +30,26 @@
         "s2",
         "s1"
       ],
-      "produces": "3 h = 3 × 60 min"
+      "produces": [
+        3,
+        60
+      ],
+      "inputs": {
+        "count": 3,
+        "ratio": 60
+      },
+      "rule": "times"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "3 × 60 min = 3 × 6 tens min = 18 tens min = 180 min",
+      "produces": 180,
+      "inputs": {
+        "a": 3,
+        "b": 60
+      },
       "answers": "qbb7e57a747"
     },
     {
@@ -39,14 +58,27 @@
         "s2",
         "s1"
       ],
-      "produces": "1/2 h = 60 min ÷ 2"
+      "produces": [
+        60,
+        2
+      ],
+      "inputs": {
+        "fraction": "1/2",
+        "ratio": 60
+      },
+      "rule": "share"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "60 min ÷ 2 = 6 tens min ÷ 2 = 3 tens min = 30 min"
+      "produces": 30,
+      "inputs": {
+        "dividend": 60,
+        "divisor": 2
+      },
+      "rule": "divide"
     },
     {
       "id": "s7",
@@ -55,7 +87,11 @@
         "s6",
         "s2"
       ],
-      "produces": "3 1/2 h = 180 min + 30 min = 210 min",
+      "produces": 210,
+      "inputs": {
+        "a": 180,
+        "b": 30
+      },
       "answers": "q138dfb551a"
     }
   ],

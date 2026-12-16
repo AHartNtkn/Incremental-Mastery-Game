@@ -7,7 +7,12 @@
       "works_on": [
         "given:l"
       ],
-      "produces": "6 ft = 6 × 12 in = 72 in",
+      "produces": 72,
+      "inputs": {
+        "q": 6,
+        "unit": "ft",
+        "to": "in"
+      },
       "answers": "q6c213d7194"
     },
     {
@@ -15,7 +20,12 @@
       "works_on": [
         "given:width"
       ],
-      "produces": "3/4 ft: 12 in ÷ 4 = 3 in, so 1/4 ft = 3 in; 3 × 3 in = 9 in, so 3/4 ft = 9 in",
+      "produces": 9,
+      "inputs": {
+        "q": "3/4",
+        "unit": "ft",
+        "to": "in"
+      },
       "answers": "qd13c0aca83"
     },
     {
@@ -23,7 +33,11 @@
       "works_on": [
         "given:cuts"
       ],
-      "produces": "1 ft 9 in = 12 in + 9 in = 21 in: the first cut is 21 in by 9 in",
+      "produces": 21,
+      "inputs": {
+        "q": "1 ft 9 in",
+        "to": "in"
+      },
       "answers": "q73c4d77dfd"
     },
     {
@@ -31,7 +45,12 @@
       "works_on": [
         "given:cuts"
       ],
-      "produces": "1/2 ft = 12 in ÷ 2 = 6 in: the second cut is 8 in by 6 in",
+      "produces": 6,
+      "inputs": {
+        "q": "1/2",
+        "unit": "ft",
+        "to": "in"
+      },
       "answers": "q5108bb79cf"
     },
     {
@@ -40,14 +59,26 @@
         "s1",
         "s2"
       ],
-      "produces": "outer length = 9 in + 72 in + 9 in"
+      "produces": "9 + 72 + 9",
+      "inputs": {
+        "side": 72,
+        "width": 9
+      },
+      "rule": "outer_side"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "9 + 72 + 9 = 90: outer length 90 in",
+      "produces": 90,
+      "inputs": {
+        "ns": [
+          9,
+          72,
+          9
+        ]
+      },
       "answers": "q3ded58876c"
     },
     {
@@ -56,14 +87,26 @@
         "given:w",
         "s2"
       ],
-      "produces": "outer width = 9 in + 27 in + 9 in"
+      "produces": "9 + 27 + 9",
+      "inputs": {
+        "side": "27 in",
+        "width": 9
+      },
+      "rule": "outer_side"
     },
     {
       "id": "s8",
       "works_on": [
         "s7"
       ],
-      "produces": "9 + 27 + 9 = 45: outer width 45 in",
+      "produces": 45,
+      "inputs": {
+        "ns": [
+          9,
+          27,
+          9
+        ]
+      },
       "answers": "q3ded58876c"
     },
     {
@@ -72,7 +115,11 @@
         "s6",
         "s8"
       ],
-      "produces": "outer area = 90 in × 45 in = (90 × 40) + (90 × 5) = 3,600 + 450 = 4,050 in²",
+      "produces": 4050,
+      "inputs": {
+        "l": 90,
+        "w": 45
+      },
       "answers": "q18dd614a87"
     },
     {
@@ -81,7 +128,11 @@
         "s1",
         "given:w"
       ],
-      "produces": "inner area = 72 in × 27 in = (72 × 20) + (72 × 7) = 1,440 + 504 = 1,944 in²",
+      "produces": 1944,
+      "inputs": {
+        "l": 72,
+        "w": 27
+      },
       "answers": "q18dd614a87"
     },
     {
@@ -90,14 +141,23 @@
         "s9",
         "s10"
       ],
-      "produces": "whole border = 4,050 in² − 1,944 in²"
+      "produces": "4050 − 1944",
+      "inputs": {
+        "whole": 4050,
+        "part": 1944
+      },
+      "rule": "take_away"
     },
     {
       "id": "s12",
       "works_on": [
         "s11"
       ],
-      "produces": "4,050 − 1,944 = 2,106: whole border 2,106 in²",
+      "produces": 2106,
+      "inputs": {
+        "a": 4050,
+        "b": 1944
+      },
       "answers": "q3243567020"
     },
     {
@@ -105,7 +165,11 @@
       "works_on": [
         "s3"
       ],
-      "produces": "first cut area = 21 in × 9 in = (20 × 9) + (1 × 9) = 180 + 9 = 189 in²",
+      "produces": 189,
+      "inputs": {
+        "l": 21,
+        "w": 9
+      },
       "answers": "q18dd614a87"
     },
     {
@@ -114,7 +178,11 @@
         "given:cuts",
         "s4"
       ],
-      "produces": "second cut area = 8 in × 6 in = 48 in²",
+      "produces": 48,
+      "inputs": {
+        "l": 8,
+        "w": 6
+      },
       "answers": "q16a004d0c9"
     },
     {
@@ -123,14 +191,23 @@
         "s12",
         "s13"
       ],
-      "produces": "border left after the first cut = 2,106 in² − 189 in²"
+      "produces": "2106 − 189",
+      "inputs": {
+        "whole": 2106,
+        "part": 189
+      },
+      "rule": "take_away"
     },
     {
       "id": "s16",
       "works_on": [
         "s15"
       ],
-      "produces": "2,106 − 189 = 1,917: 1,917 in²",
+      "produces": 1917,
+      "inputs": {
+        "a": 2106,
+        "b": 189
+      },
       "answers": "q5593b60055"
     },
     {
@@ -139,14 +216,23 @@
         "s16",
         "s14"
       ],
-      "produces": "border left after the second cut = 1,917 in² − 48 in²"
+      "produces": "1917 − 48",
+      "inputs": {
+        "whole": 1917,
+        "part": 48
+      },
+      "rule": "take_away"
     },
     {
       "id": "s18",
       "works_on": [
         "s17"
       ],
-      "produces": "1,917 − 48 = 1,869: A = 1,869 in²",
+      "produces": 1869,
+      "inputs": {
+        "a": 1917,
+        "b": 48
+      },
       "answers": "qaab8fe5d2b"
     }
   ],

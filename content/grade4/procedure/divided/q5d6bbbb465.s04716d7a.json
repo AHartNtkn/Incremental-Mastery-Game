@@ -8,7 +8,11 @@
         "given:money",
         "given:price"
       ],
-      "produces": "110 − 9 = 101",
+      "produces": 101,
+      "inputs": {
+        "a": 110,
+        "b": 9
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -17,7 +21,11 @@
         "s1",
         "given:price"
       ],
-      "produces": "101 − 9 = 92",
+      "produces": 92,
+      "inputs": {
+        "a": 101,
+        "b": 9
+      },
       "answers": "q09b83c9aab"
     },
     {
@@ -26,7 +34,11 @@
         "s2",
         "given:price"
       ],
-      "produces": "92 − 9 = 83",
+      "produces": 83,
+      "inputs": {
+        "a": 92,
+        "b": 9
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -35,7 +47,11 @@
         "s3",
         "given:price"
       ],
-      "produces": "83 − 9 = 74",
+      "produces": 74,
+      "inputs": {
+        "a": 83,
+        "b": 9
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -44,7 +60,11 @@
         "s4",
         "given:price"
       ],
-      "produces": "74 − 9 = 65",
+      "produces": 65,
+      "inputs": {
+        "a": 74,
+        "b": 9
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -53,7 +73,11 @@
         "s5",
         "given:price"
       ],
-      "produces": "65 − 9 = 56",
+      "produces": 56,
+      "inputs": {
+        "a": 65,
+        "b": 9
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -62,7 +86,11 @@
         "s6",
         "given:price"
       ],
-      "produces": "56 − 9 = 47",
+      "produces": 47,
+      "inputs": {
+        "a": 56,
+        "b": 9
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -71,7 +99,11 @@
         "s7",
         "given:price"
       ],
-      "produces": "47 − 9 = 38",
+      "produces": 38,
+      "inputs": {
+        "a": 47,
+        "b": 9
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -80,7 +112,11 @@
         "s8",
         "given:price"
       ],
-      "produces": "38 − 9 = 29",
+      "produces": 29,
+      "inputs": {
+        "a": 38,
+        "b": 9
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -89,7 +125,7 @@
         "s9",
         "given:price"
       ],
-      "produces": "29 − 9 = 20"
+      "produces": 20
     },
     {
       "id": "s11",
@@ -97,7 +133,11 @@
         "s10",
         "given:price"
       ],
-      "produces": "20 − 9 = 11",
+      "produces": 11,
+      "inputs": {
+        "a": 20,
+        "b": 9
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -106,7 +146,7 @@
         "s11",
         "given:price"
       ],
-      "produces": "11 − 9 = 2"
+      "produces": 2
     },
     {
       "id": "s13",
@@ -125,7 +165,25 @@
         "s12",
         "given:price"
       ],
-      "produces": "9 taken away 12 times, 2 left, less than 9: 12 items"
+      "produces": 12,
+      "inputs": {
+        "rests": [
+          101,
+          92,
+          83,
+          74,
+          65,
+          56,
+          47,
+          38,
+          29,
+          20,
+          11,
+          2
+        ],
+        "price": 9
+      },
+      "rule": "count_takeaways"
     }
   ],
   "answer": [

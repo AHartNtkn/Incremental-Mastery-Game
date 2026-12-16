@@ -7,14 +7,27 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "0.3 m = 3/10 m; 1.45 m = 1 45/100 m"
+      "produces": [
+        "3/10 m",
+        "1 45/100 m"
+      ],
+      "inputs": {
+        "x": "0.3 m",
+        "y": "1.45 m"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "3/10 m = 30/100 m; 30/100 m + 1 45/100 m = 1 75/100 m",
+      "produces": "1 75/100 m",
+      "inputs": {
+        "xs": [
+          "3/10 m",
+          "1 45/100 m"
+        ]
+      },
       "answers": "q2ac1adbd7b"
     }
   ],

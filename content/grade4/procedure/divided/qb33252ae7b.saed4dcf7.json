@@ -8,14 +8,21 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 h = 60 min"
+      "produces": 60
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "2 1/4 h = 2 h + 1/4 h"
+      "produces": [
+        2,
+        "1/4"
+      ],
+      "inputs": {
+        "q": "2 1/4"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +30,26 @@
         "s2",
         "s1"
       ],
-      "produces": "2 h = 2 × 60 min"
+      "produces": [
+        2,
+        60
+      ],
+      "inputs": {
+        "count": 2,
+        "ratio": 60
+      },
+      "rule": "times"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "2 × 60 min = 2 × 6 tens min = 12 tens min = 120 min",
+      "produces": 120,
+      "inputs": {
+        "a": 2,
+        "b": 60
+      },
       "answers": "q23f4495d68"
     },
     {
@@ -39,14 +58,26 @@
         "s2",
         "s1"
       ],
-      "produces": "1/4 h = 60 min ÷ 4"
+      "produces": [
+        60,
+        4
+      ],
+      "inputs": {
+        "fraction": "1/4",
+        "ratio": 60
+      },
+      "rule": "share"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "60 min ÷ 4 = 15 min",
+      "produces": 15,
+      "inputs": {
+        "a": 60,
+        "b": 4
+      },
       "answers": "qf697f8b5ca"
     },
     {
@@ -56,7 +87,11 @@
         "s6",
         "s2"
       ],
-      "produces": "2 1/4 h = 120 min + 15 min = 135 min",
+      "produces": 135,
+      "inputs": {
+        "a": 120,
+        "b": 15
+      },
       "answers": "q226afab773"
     }
   ],

@@ -1,65 +1,138 @@
 {
-  "problem": "q476d5ca2e2",
-  "solution": "sd342e2b3",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:t",
-        "given:u"
-      ],
-      "produces": "least whole number that rounds to 5,000 at the nearest hundred: 4,950",
-      "answers": "qe4e88aa878"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:digits"
-      ],
-      "produces": "thousands digit 4 (the least numbers that round to 5,000 are from 4,950 to 4,999; 4 is a given digit)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "given:digits",
-        "s2"
-      ],
-      "produces": "hundreds digit 9 (49 hundreds; 9 is a given digit)"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "given:digits",
-        "s2",
-        "s3"
-      ],
-      "produces": "tens digit 5 or more from the unused 6, 0, 5, 2: the least is 5"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:digits",
-        "s2",
-        "s3",
-        "s4"
-      ],
-      "produces": "ones digit: the least of the unused 6, 0, 2 is 0"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s2",
-        "s3",
-        "s4",
-        "s5"
-      ],
-      "produces": "4 thousands 9 hundreds 5 tens 0 ones = 4,950"
+ "problem": "q476d5ca2e2",
+ "solution": "sd342e2b3",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:t",
+    "given:u"
+   ],
+   "produces": 4950,
+   "answers": "qe4e88aa878",
+   "inputs": {
+    "t": 5000,
+    "u": 100,
+    "which": "least"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:digits"
+   ],
+   "produces": 4,
+   "inputs": {
+    "low": 4950,
+    "digits": [
+     6,
+     0,
+     9,
+     5,
+     2,
+     4
+    ],
+    "placed": []
+   },
+   "rule": "next_digit"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "given:digits",
+    "s2"
+   ],
+   "produces": 9,
+   "inputs": {
+    "low": 4950,
+    "digits": [
+     6,
+     0,
+     9,
+     5,
+     2,
+     4
+    ],
+    "placed": [
+     4
+    ]
+   },
+   "rule": "next_digit"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "given:digits",
+    "s2",
+    "s3"
+   ],
+   "produces": 5,
+   "inputs": {
+    "low": 4950,
+    "digits": [
+     6,
+     0,
+     9,
+     5,
+     2,
+     4
+    ],
+    "placed": [
+     4,
+     9
+    ]
+   },
+   "rule": "next_digit"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:digits",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "produces": 0,
+   "inputs": {
+    "digits": [
+     6,
+     0,
+     9,
+     5,
+     2,
+     4
+    ],
+    "placed": [
+     4,
+     9,
+     5
+    ]
+   },
+   "rule": "next_digit"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ],
+   "produces": 4950,
+   "inputs": {
+    "counts": {
+     "1000": 4,
+     "100": 9,
+     "10": 5,
+     "1": 0
     }
-  ],
-  "answer": [
-    "s6"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

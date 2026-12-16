@@ -8,14 +8,25 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 yd = 3 ft"
+      "produces": 3,
+      "inputs": {
+        "a": "yd",
+        "b": "ft"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "2 2/3 yd = 2 yd + 2/3 yd"
+      "produces": [
+        2,
+        "2/3"
+      ],
+      "inputs": {
+        "q": "2 2/3"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +34,23 @@
         "s2",
         "s1"
       ],
-      "produces": "2 yd = 2 × 3 ft"
+      "produces": [
+        2,
+        3
+      ],
+      "inputs": {
+        "q": 2,
+        "of": 1,
+        "worth": 3
+      },
+      "rule": "multiple"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "2 × 3 ft = 6 ft"
+      "produces": 6
     },
     {
       "id": "s5",
@@ -38,7 +58,12 @@
         "s2",
         "s1"
       ],
-      "produces": "2/3 yd = 2 of the 3 ft in 1 yd = 2 ft"
+      "produces": 2,
+      "inputs": {
+        "q": "2/3",
+        "ratio": 3
+      },
+      "rule": "part"
     },
     {
       "id": "s6",
@@ -47,7 +72,12 @@
         "s5",
         "s2"
       ],
-      "produces": "2 2/3 yd = 6 ft + 2 ft = 8 ft"
+      "produces": 8,
+      "inputs": {
+        "a": 6,
+        "b": 2
+      },
+      "rule": "sum"
     }
   ],
   "answer": [

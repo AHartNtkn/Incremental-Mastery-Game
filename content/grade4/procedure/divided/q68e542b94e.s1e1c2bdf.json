@@ -7,14 +7,45 @@
       "works_on": [
         "given:angle"
       ],
-      "produces": "the angle < a right angle"
+      "produces": "<",
+      "inputs": {
+        "angle": {
+          "rays": [
+            [
+              [
+                0.0,
+                40.4
+              ],
+              [
+                41.8,
+                83.6
+              ]
+            ],
+            [
+              [
+                0.0,
+                40.4
+              ],
+              [
+                50.4,
+                0.0
+              ]
+            ]
+          ]
+        }
+      },
+      "rule": "compare_right"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "acute"
+      "produces": "acute",
+      "inputs": {
+        "relation": "<"
+      },
+      "rule": "classify"
     }
   ],
   "answer": [

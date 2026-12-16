@@ -1,68 +1,97 @@
 {
-  "problem": "qa9e9de38a5",
-  "solution": "s6806e276",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 × 1,000 = 8,000 > 4,056: 0 thousands in the quotient"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 × 500 = 4,000 ≤ 4,056 < 4,800 = 8 × 600: 500 in the quotient"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s2"
-      ],
-      "produces": "4,056 − 4,000 = 56 left"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:b"
-      ],
-      "produces": "8 × 10 = 80 > 56: 0 tens in the quotient"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3",
-        "given:b"
-      ],
-      "produces": "8 × 7 = 56 ≤ 56: 7 in the quotient"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s3",
-        "s5"
-      ],
-      "produces": "56 − 56 = 0 left: remainder 0"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s1",
-        "s2",
-        "s4",
-        "s5",
-        "s6"
-      ],
-      "produces": "quotient 500 + 7 = 507: 4,056 ÷ 8 = 507"
-    }
-  ],
-  "answer": [
-    "s7"
-  ]
+ "problem": "qa9e9de38a5",
+ "solution": "s6806e276",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": 8000,
+   "inputs": {
+    "a": 8,
+    "b": 1000
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": 500,
+   "inputs": {
+    "a": 4056,
+    "b": 8
+   },
+   "rule": "bracket"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "s2"
+   ],
+   "produces": 56,
+   "inputs": {
+    "a": 4056,
+    "b": 4000
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:b"
+   ],
+   "produces": 80,
+   "inputs": {
+    "a": 8,
+    "b": 10
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3",
+    "given:b"
+   ],
+   "produces": 7,
+   "inputs": {
+    "a": 56,
+    "b": 8
+   },
+   "rule": "bracket"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s3",
+    "s5"
+   ],
+   "produces": 0
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s1",
+    "s2",
+    "s4",
+    "s5",
+    "s6"
+   ],
+   "produces": 507,
+   "inputs": {
+    "parts": [
+     500,
+     7
+    ]
+   },
+   "rule": "combine"
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

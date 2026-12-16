@@ -8,14 +8,25 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 min = 60 s"
+      "produces": 60,
+      "inputs": {
+        "a": "min",
+        "b": "s"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "16 min = 10 min + 6 min"
+      "produces": [
+        10,
+        6
+      ],
+      "inputs": {
+        "q": 16
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +34,26 @@
         "s2",
         "s1"
       ],
-      "produces": "10 min = 10 × 60 s"
+      "produces": [
+        10,
+        60
+      ],
+      "inputs": {
+        "count": 10,
+        "ratio": 60
+      },
+      "rule": "times"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "10 × 60 s = 600 s",
+      "produces": 600,
+      "inputs": {
+        "a": 60,
+        "b": 10
+      },
       "answers": "qe8a17bbed5"
     },
     {
@@ -39,14 +62,26 @@
         "s2",
         "s1"
       ],
-      "produces": "6 min = 6 × 60 s"
+      "produces": [
+        6,
+        60
+      ],
+      "inputs": {
+        "count": 6,
+        "ratio": 60
+      },
+      "rule": "times"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "6 × 60 s = 6 × 6 tens s = 36 tens s = 360 s",
+      "produces": 360,
+      "inputs": {
+        "a": 6,
+        "b": 60
+      },
       "answers": "q69c2287fb0"
     },
     {
@@ -56,7 +91,11 @@
         "s6",
         "s2"
       ],
-      "produces": "16 min = 600 s + 360 s = 960 s",
+      "produces": 960,
+      "inputs": {
+        "a": 600,
+        "b": 360
+      },
       "answers": "q226afab773"
     }
   ],

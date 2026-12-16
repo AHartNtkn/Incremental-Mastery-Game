@@ -7,14 +7,24 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "4 qt = 8 pt"
+      "produces": 8,
+      "inputs": {
+        "q": 4,
+        "unit": "qt",
+        "to": "pt"
+      },
+      "rule": "result"
     },
     {
       "id": "s2",
       "works_on": [
         "given:a"
       ],
-      "produces": "1 gal = 4 qt"
+      "produces": 4,
+      "inputs": {
+        "a": "gal",
+        "b": "qt"
+      }
     },
     {
       "id": "s3",
@@ -22,7 +32,13 @@
         "s1",
         "s2"
       ],
-      "produces": "1 gal = 4 qt = 8 pt"
+      "produces": 8,
+      "inputs": {
+        "ratio": 4,
+        "n": 4,
+        "worth": 8
+      },
+      "rule": "via"
     }
   ],
   "answer": [

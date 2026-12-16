@@ -7,7 +7,10 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "1 hundred renamed as 10 tens: 6 hundreds 2 tens = 5 hundreds 12 tens"
+      "produces": {
+        "100": 5,
+        "10": 12
+      }
     },
     {
       "id": "s2",
@@ -15,7 +18,7 @@
         "given:a",
         "given:b"
       ],
-      "produces": "5 ones − 5 ones = 0 ones"
+      "produces": 0
     },
     {
       "id": "s3",
@@ -23,7 +26,7 @@
         "s1",
         "given:b"
       ],
-      "produces": "12 tens − 3 tens = 9 tens"
+      "produces": 90
     },
     {
       "id": "s4",
@@ -31,14 +34,18 @@
         "s1",
         "given:b"
       ],
-      "produces": "5 hundreds − 4 hundreds = 1 hundred"
+      "produces": 100
     },
     {
       "id": "s5",
       "works_on": [
         "given:a"
       ],
-      "produces": "4 thousands − 0 thousands = 4 thousands"
+      "produces": 4000,
+      "inputs": {
+        "a": 4000,
+        "b": 0
+      }
     },
     {
       "id": "s6",
@@ -48,7 +55,15 @@
         "s4",
         "s5"
       ],
-      "produces": "4 thousands 1 hundred 9 tens 0 ones = 4,190"
+      "produces": 4190,
+      "inputs": {
+        "counts": {
+          "1000": 4,
+          "100": 1,
+          "10": 9,
+          "1": 0
+        }
+      }
     }
   ],
   "answer": [

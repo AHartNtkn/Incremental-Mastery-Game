@@ -8,7 +8,12 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 dollar = 100 cents"
+      "produces": 100,
+      "inputs": {
+        "a": "dollar",
+        "b": "cent"
+      },
+      "rule": "result"
     },
     {
       "id": "s2",
@@ -16,8 +21,12 @@
         "given:q",
         "s1"
       ],
-      "produces": "1/4 = (1 × 25)/(4 × 25) = 25/100",
-      "answers": "q0f84847311"
+      "produces": "25/100",
+      "answers": "q0f84847311",
+      "inputs": {
+        "x": "1/4",
+        "d": 100
+      }
     },
     {
       "id": "s3",
@@ -25,7 +34,12 @@
         "s2",
         "s1"
       ],
-      "produces": "25/100 dollar = 25 of the 100 cents in 1 dollar = 25 cents"
+      "produces": 25,
+      "inputs": {
+        "q": "25/100",
+        "ratio": 100
+      },
+      "rule": "part"
     }
   ],
   "answer": [

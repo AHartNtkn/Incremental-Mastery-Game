@@ -1,24 +1,37 @@
 {
-  "problem": "q3c7737cf31",
-  "solution": "se6c53c50",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "6 thousands ÷ 2 = 3 thousands"
+ "problem": "q3c7737cf31",
+ "solution": "se6c53c50",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1000": 3
+   },
+   "inputs": {
+    "c": {
+     "1000": 6
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 thousands = 3,000"
+    "b": 2
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 3000,
+   "inputs": {
+    "counts": {
+     "1000": 3
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

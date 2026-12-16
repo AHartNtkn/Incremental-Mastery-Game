@@ -7,14 +7,27 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "1 ten thousand renamed as 10 thousands: 5 ten thousands 0 thousands = 4 ten thousands 10 thousands"
+      "produces": {
+        "10000": 4,
+        "1000": 10
+      },
+      "inputs": {
+        "counts": {
+          "10000": 5,
+          "1000": 0
+        },
+        "u": "thousands"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:a"
       ],
-      "produces": "1 hundred renamed as 10 tens: 4 hundreds 0 tens = 3 hundreds 10 tens"
+      "produces": {
+        "100": 3,
+        "10": 10
+      }
     },
     {
       "id": "s3",
@@ -22,7 +35,10 @@
         "given:a",
         "s2"
       ],
-      "produces": "1 ten renamed as 10 ones: 10 tens 0 ones = 9 tens 10 ones"
+      "produces": {
+        "10": 9,
+        "1": 10
+      }
     },
     {
       "id": "s4",
@@ -30,7 +46,7 @@
         "s3",
         "given:b"
       ],
-      "produces": "10 ones − 9 ones = 1 one"
+      "produces": 1
     },
     {
       "id": "s5",
@@ -38,7 +54,7 @@
         "s3",
         "given:b"
       ],
-      "produces": "9 tens − 8 tens = 1 ten"
+      "produces": 10
     },
     {
       "id": "s6",
@@ -46,7 +62,7 @@
         "s2",
         "given:b"
       ],
-      "produces": "3 hundreds − 3 hundreds = 0 hundreds"
+      "produces": 0
     },
     {
       "id": "s7",
@@ -54,14 +70,22 @@
         "s1",
         "given:b"
       ],
-      "produces": "10 thousands − 1 thousand = 9 thousands"
+      "produces": 9000,
+      "inputs": {
+        "a": 10000,
+        "b": 1000
+      }
     },
     {
       "id": "s8",
       "works_on": [
         "s1"
       ],
-      "produces": "4 ten thousands − 0 ten thousands = 4 ten thousands"
+      "produces": 40000,
+      "inputs": {
+        "a": 40000,
+        "b": 0
+      }
     },
     {
       "id": "s9",
@@ -72,7 +96,16 @@
         "s7",
         "s8"
       ],
-      "produces": "4 ten thousands 9 thousands 0 hundreds 1 ten 1 one = 49,011"
+      "produces": 49011,
+      "inputs": {
+        "counts": {
+          "10000": 4,
+          "1000": 9,
+          "100": 0,
+          "10": 1,
+          "1": 1
+        }
+      }
     }
   ],
   "answer": [

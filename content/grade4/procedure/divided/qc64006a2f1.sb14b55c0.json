@@ -7,7 +7,14 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "21 tenths = 2 ones 1 tenth",
+      "produces": {
+        "1": 2,
+        "0.1": 1
+      },
+      "inputs": {
+        "c": 21,
+        "u": "tenths"
+      },
       "answers": "q0305fb1a30"
     },
     {
@@ -15,7 +22,14 @@
       "works_on": [
         "s1"
       ],
-      "produces": "2 ones 1 tenth = 2.1"
+      "produces": "2.1",
+      "inputs": {
+        "counts": {
+          "1": 2,
+          "0.1": 1
+        }
+      },
+      "rule": "decimal"
     }
   ],
   "answer": [

@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 kg = 1,000 g"
+      "produces": 1000,
+      "inputs": {
+        "a": "kg",
+        "b": "g"
+      }
     },
     {
       "id": "s2",
@@ -16,14 +20,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "5 kg = 5 × 1,000 g"
+      "produces": [
+        5,
+        1000
+      ],
+      "inputs": {
+        "q": 5,
+        "of": 1,
+        "worth": 1000
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "5 × 1,000 g = 5 thousand g = 5,000 g"
+      "produces": 5000,
+      "inputs": {
+        "a": 5,
+        "b": 1000
+      },
+      "rule": "times"
     }
   ],
   "answer": [

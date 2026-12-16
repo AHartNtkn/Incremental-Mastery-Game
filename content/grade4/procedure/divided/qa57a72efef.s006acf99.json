@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 qt = 2 pt"
+      "produces": 2,
+      "inputs": {
+        "a": "qt",
+        "b": "pt"
+      }
     },
     {
       "id": "s2",
@@ -16,14 +20,23 @@
         "given:q",
         "s1"
       ],
-      "produces": "3 qt = 3 × 2 pt"
+      "produces": [
+        3,
+        2
+      ],
+      "inputs": {
+        "q": 3,
+        "of": 1,
+        "worth": 2
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "3 × 2 pt = 6 pt"
+      "produces": 6
     }
   ],
   "answer": [

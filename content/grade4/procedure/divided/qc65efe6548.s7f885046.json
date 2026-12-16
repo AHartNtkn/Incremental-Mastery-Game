@@ -7,14 +7,32 @@
       "works_on": [
         "given:d"
       ],
-      "produces": "right angle templates laid corner to corner around a point without overlapping: two perpendicular lines through it"
+      "produces": [
+        90,
+        90,
+        90,
+        90
+      ],
+      "inputs": {
+        "d": 90
+      },
+      "rule": "fill"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "4 right angles fill the full turn"
+      "produces": 4,
+      "inputs": {
+        "angles": [
+          90,
+          90,
+          90,
+          90
+        ]
+      },
+      "rule": "count"
     }
   ],
   "answer": [

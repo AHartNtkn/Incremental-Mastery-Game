@@ -8,7 +8,11 @@
         "given:x",
         "given:xs"
       ],
-      "produces": "0.1: 1 tenth < 4 tenths: 0.1 < 0.46"
+      "produces": "0.46",
+      "inputs": {
+        "x": "0.1",
+        "y": "0.46"
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,11 @@
         "given:x",
         "given:xs"
       ],
-      "produces": "0.65: 6 tenths > 4 tenths: 0.65 > 0.46"
+      "produces": "0.65",
+      "inputs": {
+        "x": "0.65",
+        "y": "0.46"
+      }
     },
     {
       "id": "s3",
@@ -24,7 +32,11 @@
         "given:x",
         "given:xs"
       ],
-      "produces": "0.7: 7 tenths > 4 tenths: 0.7 > 0.46"
+      "produces": "0.7",
+      "inputs": {
+        "x": "0.7",
+        "y": "0.46"
+      }
     },
     {
       "id": "s4",
@@ -33,7 +45,18 @@
         "s2",
         "s3"
       ],
-      "produces": "greater than 0.46: 0.65 and 0.7"
+      "produces": [
+        "0.65",
+        "0.7"
+      ],
+      "inputs": {
+        "x": "0.46",
+        "greater": [
+          "0.46",
+          "0.65",
+          "0.7"
+        ]
+      }
     }
   ],
   "answer": [

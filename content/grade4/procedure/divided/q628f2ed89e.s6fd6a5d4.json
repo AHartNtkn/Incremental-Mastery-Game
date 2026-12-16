@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 km = 1,000 m"
+      "produces": 1000,
+      "inputs": {
+        "a": "km",
+        "b": "m"
+      }
     },
     {
       "id": "s2",
@@ -16,14 +20,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "3 km = 3 × 1,000 m"
+      "produces": [
+        3,
+        1000
+      ],
+      "inputs": {
+        "q": 3,
+        "of": 1,
+        "worth": 1000
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "3 × 1,000 m = 3 thousand m = 3,000 m"
+      "produces": 3000,
+      "inputs": {
+        "a": 3,
+        "b": 1000
+      },
+      "rule": "times"
     }
   ],
   "answer": [

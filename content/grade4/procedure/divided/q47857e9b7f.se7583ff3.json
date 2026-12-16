@@ -7,14 +7,56 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "7 tens 4 ones 7 tenths = (7 × 10) + (4 × 1) + (7 × 1/10)"
+      "produces": [
+        [
+          7,
+          10
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          7,
+          "1/10"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "10": 7,
+          "1": 4,
+          "0.1": 7
+        }
+      },
+      "rule": "with_fractions"
     },
     {
       "id": "s2",
       "works_on": [
         "given:counts"
       ],
-      "produces": "7 tens 4 ones 7 tenths = (7 × 10) + (4 × 1) + (7 × 0.1)"
+      "produces": [
+        [
+          7,
+          10
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          7,
+          "0.1"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "10": 7,
+          "1": 4,
+          "0.1": 7
+        }
+      },
+      "rule": "with_decimals"
     }
   ],
   "answer": [

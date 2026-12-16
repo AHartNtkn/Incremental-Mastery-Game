@@ -7,7 +7,17 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "1 thousand renamed as 10 hundreds: 2 thousands 3 hundreds = 1 thousand 13 hundreds"
+      "produces": {
+        "1000": 1,
+        "100": 13
+      },
+      "inputs": {
+        "counts": {
+          "1000": 2,
+          "100": 3
+        },
+        "u": "hundreds"
+      }
     },
     {
       "id": "s2",
@@ -15,7 +25,17 @@
         "given:a",
         "s1"
       ],
-      "produces": "1 ten thousand renamed as 10 thousands: 2 ten thousands 1 thousand = 1 ten thousand 11 thousands"
+      "produces": {
+        "10000": 1,
+        "1000": 11
+      },
+      "inputs": {
+        "counts": {
+          "10000": 2,
+          "1000": 1
+        },
+        "u": "thousands"
+      }
     },
     {
       "id": "s3",
@@ -23,7 +43,7 @@
         "given:a",
         "given:b"
       ],
-      "produces": "7 ones − 5 ones = 2 ones"
+      "produces": 2
     },
     {
       "id": "s4",
@@ -31,7 +51,7 @@
         "given:a",
         "given:b"
       ],
-      "produces": "9 tens − 4 tens = 5 tens"
+      "produces": 50
     },
     {
       "id": "s5",
@@ -39,7 +59,11 @@
         "s1",
         "given:b"
       ],
-      "produces": "13 hundreds − 7 hundreds = 6 hundreds"
+      "produces": 600,
+      "inputs": {
+        "a": 1300,
+        "b": 700
+      }
     },
     {
       "id": "s6",
@@ -47,14 +71,22 @@
         "s2",
         "given:b"
       ],
-      "produces": "11 thousands − 3 thousands = 8 thousands"
+      "produces": 8000,
+      "inputs": {
+        "a": 11000,
+        "b": 3000
+      }
     },
     {
       "id": "s7",
       "works_on": [
         "s2"
       ],
-      "produces": "1 ten thousand − 0 ten thousands = 1 ten thousand"
+      "produces": 10000,
+      "inputs": {
+        "a": 10000,
+        "b": 0
+      }
     },
     {
       "id": "s8",
@@ -65,7 +97,16 @@
         "s6",
         "s7"
       ],
-      "produces": "1 ten thousand 8 thousands 6 hundreds 5 tens 2 ones = 18,652"
+      "produces": 18652,
+      "inputs": {
+        "counts": {
+          "10000": 1,
+          "1000": 8,
+          "100": 6,
+          "10": 5,
+          "1": 2
+        }
+      }
     }
   ],
   "answer": [

@@ -8,7 +8,7 @@
         "given:p",
         "given:n"
       ],
-      "produces": "cost of the first count: 9 × 4 = 36"
+      "produces": 36
     },
     {
       "id": "s2",
@@ -16,7 +16,7 @@
         "given:k",
         "given:n"
       ],
-      "produces": "second count: 5 × 4 = 20"
+      "produces": 20
     },
     {
       "id": "s3",
@@ -24,7 +24,11 @@
         "given:p",
         "s2"
       ],
-      "produces": "cost of the second count: 9 × 20 = 180",
+      "produces": 180,
+      "inputs": {
+        "a": 9,
+        "b": 20
+      },
       "answers": "q23f4495d68"
     },
     {
@@ -33,7 +37,11 @@
         "s3",
         "s1"
       ],
-      "produces": "180 + 36 = 216",
+      "produces": 216,
+      "inputs": {
+        "a": 180,
+        "b": 36
+      },
       "answers": "q138dfb551a"
     }
   ],

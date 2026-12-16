@@ -1,34 +1,46 @@
 {
-  "problem": "qfce4cf70ce",
-  "solution": "s0719b074",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 ones ÷ 3: 2 ones in the quotient"
+ "problem": "qfce4cf70ce",
+ "solution": "s0719b074",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1": 2
+   },
+   "inputs": {
+    "c": {
+     "1": 8
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "2 ones × 3 = 6 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s2"
-      ],
-      "produces": "8 ones − 6 ones = 2 ones left: remainder 2"
-    }
-  ],
-  "answer": [
+    "b": 3
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
     "s1",
-    "s3"
-  ]
+    "given:b"
+   ],
+   "produces": {
+    "1": 6
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "s2"
+   ],
+   "produces": {
+    "1": 2
+   }
+  }
+ ],
+ "answer": [
+  "s1",
+  "s3"
+ ]
 }

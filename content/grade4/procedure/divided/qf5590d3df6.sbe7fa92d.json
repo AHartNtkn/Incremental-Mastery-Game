@@ -7,23 +7,36 @@
       "works_on": [
         "given:claim"
       ],
-      "produces": "28 ÷ 2 = 14, 0 left: 2 is a factor of 28",
-      "answers": "q977d2a09aa"
+      "produces": true,
+      "answers": "q977d2a09aa",
+      "inputs": {
+        "k": 2,
+        "n": 28
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:claim"
       ],
-      "produces": "28 ÷ 4 = 7, 0 left: 4 is a factor of 28"
+      "produces": true,
+      "inputs": {
+        "k": 4,
+        "n": 28
+      },
+      "rule": "factor_test"
     },
     {
       "id": "s3",
       "works_on": [
         "given:claim"
       ],
-      "produces": "28 ÷ 8 = 3 R4: 8 × 3 = 24, 28 − 24 = 4 left: 8 is not a factor of 28",
-      "answers": "qf28a735f31"
+      "produces": false,
+      "answers": "qf28a735f31",
+      "inputs": {
+        "k": 8,
+        "n": 28
+      }
     },
     {
       "id": "s4",
@@ -33,7 +46,21 @@
         "s2",
         "s3"
       ],
-      "produces": "28 has factors 2 and 4 but not 8: the claim is false; 28 shows it false"
+      "produces": [
+        false,
+        28
+      ],
+      "inputs": {
+        "n": 28,
+        "assumed": [
+          true,
+          true
+        ],
+        "concluded": [
+          false
+        ]
+      },
+      "rule": "conclude"
     }
   ],
   "answer": [

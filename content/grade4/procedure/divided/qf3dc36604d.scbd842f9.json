@@ -8,14 +8,21 @@
         "given:big",
         "given:small"
       ],
-      "produces": "1 yd = 3 ft"
+      "produces": 3,
+      "inputs": {
+        "a": "yd",
+        "b": "ft"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "rule: number of ft = number of yd × 3"
+      "produces": 3,
+      "inputs": {
+        "ratio": 3
+      }
     },
     {
       "id": "s3",
@@ -23,7 +30,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "2 yd = 2 × 3 ft = 6 ft"
+      "produces": 6,
+      "inputs": {
+        "q": 2,
+        "unit": "yd",
+        "to": "ft"
+      }
     },
     {
       "id": "s4",
@@ -31,7 +43,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "4 yd = 4 × 3 ft = 12 ft"
+      "produces": 12,
+      "inputs": {
+        "q": 4,
+        "unit": "yd",
+        "to": "ft"
+      }
     },
     {
       "id": "s5",
@@ -39,7 +56,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "10 yd = 10 × 3 ft = 30 ft"
+      "produces": 30,
+      "inputs": {
+        "q": 10,
+        "unit": "yd",
+        "to": "ft"
+      }
     },
     {
       "id": "s6",
@@ -47,8 +69,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "14 yd = 14 × 3 ft = 42 ft",
-      "answers": "q0be491d1aa"
+      "produces": 42,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 14,
+        "b": 3
+      }
     }
   ],
   "answer": [

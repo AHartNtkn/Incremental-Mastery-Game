@@ -8,14 +8,17 @@
         "given:big",
         "given:small"
       ],
-      "produces": "1 h = 60 min"
+      "produces": 60
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "rule: number of min = number of h × 60"
+      "produces": 60,
+      "inputs": {
+        "ratio": 60
+      }
     },
     {
       "id": "s3",
@@ -23,7 +26,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "3 h = 3 × 60 min = 180 min"
+      "produces": 180,
+      "inputs": {
+        "q": 3,
+        "unit": "h",
+        "to": "min"
+      }
     },
     {
       "id": "s4",
@@ -31,7 +39,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "7 h = 7 × 60 min = 420 min"
+      "produces": 420,
+      "inputs": {
+        "q": 7,
+        "unit": "h",
+        "to": "min"
+      }
     },
     {
       "id": "s5",
@@ -39,7 +52,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "10 h = 10 × 60 min = 600 min"
+      "produces": 600,
+      "inputs": {
+        "q": 10,
+        "unit": "h",
+        "to": "min"
+      }
     },
     {
       "id": "s6",
@@ -47,8 +65,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "14 h = 14 × 60 min = 840 min",
-      "answers": "q0747bd1732"
+      "produces": 840,
+      "answers": "q0747bd1732",
+      "inputs": {
+        "a": 14,
+        "b": 60
+      }
     }
   ],
   "answer": [

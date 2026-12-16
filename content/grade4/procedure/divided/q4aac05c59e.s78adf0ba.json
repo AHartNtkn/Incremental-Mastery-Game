@@ -1,53 +1,186 @@
 {
-  "problem": "q4aac05c59e",
-  "solution": "s78adf0ba",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:paper",
-        "given:shape"
-      ],
-      "produces": "segment AB along a grid line"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:paper"
-      ],
-      "produces": "segment DC along a grid line parallel to AB"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "segment BC joining an end of AB to an end of DC"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "given:shape"
-      ],
-      "produces": "segment AD joining the other ends, not parallel to BC: quadrilateral ABCD"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s4",
-        "given:shape"
-      ],
-      "produces": "4 sides, only 1 pair of parallel sides: a trapezoid"
+ "problem": "q4aac05c59e",
+ "solution": "s78adf0ba",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:paper",
+    "given:shape"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "inputs": {
+    "paper": "square grid",
+    "shape": {
+     "sides": 4,
+     "parallel_pairs": 1
     }
-  ],
-  "answer": [
+   },
+   "rule": "first"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:paper"
+   ],
+   "produces": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "inputs": {
+    "side": [
+     [
+      0,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ],
+    "paper": "square grid"
+   },
+   "rule": "parallel"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": [
+    [
+     4,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "inputs": {
+    "first": [
+     [
+      0,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ],
+    "second": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "rule": "join"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
+    "given:shape"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "inputs": {
+    "first": [
+     [
+      0,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ],
+    "second": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "third": [
+     [
+      4,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "shape": {
+     "sides": 4,
+     "parallel_pairs": 1
+    }
+   },
+   "rule": "close"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
     "s4",
-    "s5"
-  ]
+    "given:shape"
+   ],
+   "produces": "trapezoid",
+   "inputs": {
+    "shape": {
+     "sides": 4,
+     "parallel_pairs": 1
+    }
+   },
+   "rule": "name"
+  }
+ ],
+ "answer": [
+  "s4",
+  "s5"
+ ]
 }

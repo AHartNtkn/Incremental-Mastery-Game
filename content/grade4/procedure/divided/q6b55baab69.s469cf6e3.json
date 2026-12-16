@@ -7,7 +7,11 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "10.03 lies 3 hundredths past 10.0"
+      "produces": "10.03",
+      "inputs": {
+        "x": "10.03"
+      },
+      "rule": "locate"
     },
     {
       "id": "s2",
@@ -15,7 +19,12 @@
         "s1",
         "given:y"
       ],
-      "produces": "10.3 = 10.30 lies 30 hundredths past 10.0, right of 10.03: 10.03 < 10.3"
+      "produces": "10.3",
+      "inputs": {
+        "x": "10.03",
+        "y": "10.3"
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

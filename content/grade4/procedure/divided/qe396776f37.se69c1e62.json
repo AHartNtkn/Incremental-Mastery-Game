@@ -1,24 +1,32 @@
 {
-  "problem": "qe396776f37",
-  "solution": "se69c1e62",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "6 hundreds ÷ 2 = 3 hundreds"
+ "problem": "qe396776f37",
+ "solution": "se69c1e62",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 3
+   },
+   "inputs": {
+    "c": {
+     "100": 6
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 hundreds = 300"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+    "b": 2
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 300
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

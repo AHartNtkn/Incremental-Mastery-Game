@@ -8,7 +8,14 @@
         "given:l",
         "given:width"
       ],
-      "produces": "5 + 15 + 5 = 25",
+      "produces": 25,
+      "inputs": {
+        "ns": [
+          5,
+          15,
+          5
+        ]
+      },
       "answers": "qa22fd14e48"
     },
     {
@@ -17,7 +24,14 @@
         "given:w",
         "given:width"
       ],
-      "produces": "5 + 10 + 5 = 20",
+      "produces": 20,
+      "inputs": {
+        "ns": [
+          5,
+          10,
+          5
+        ]
+      },
       "answers": "qa22fd14e48"
     },
     {
@@ -27,21 +41,38 @@
         "given:w",
         "given:cuts"
       ],
-      "produces": "F = (3 × 5) + (10 × 15)"
+      "produces": "(3 × 5) + (10 × 15)",
+      "inputs": {
+        "inner": [
+          "15 cm",
+          "10 cm"
+        ],
+        "cuts": [
+          [
+            "3 cm",
+            "5 cm"
+          ]
+        ]
+      },
+      "rule": "cover"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "3 × 5 = 15"
+      "produces": 15
     },
     {
       "id": "s5",
       "works_on": [
         "s3"
       ],
-      "produces": "10 × 15 = 150",
+      "produces": 150,
+      "inputs": {
+        "a": 10,
+        "b": 15
+      },
       "answers": "qe8a17bbed5"
     },
     {
@@ -50,7 +81,11 @@
         "s4",
         "s5"
       ],
-      "produces": "15 + 150 = 165: the inner and small rectangles cover 165 cm²",
+      "produces": 165,
+      "inputs": {
+        "a": 15,
+        "b": 150
+      },
       "answers": "q384539a241"
     },
     {
@@ -60,14 +95,26 @@
         "s2",
         "s6"
       ],
-      "produces": "A = (25 × 20) − 165"
+      "produces": "(25 × 20) − 165",
+      "inputs": {
+        "whole": [
+          25,
+          20
+        ],
+        "part": 165
+      },
+      "rule": "take_away"
     },
     {
       "id": "s8",
       "works_on": [
         "s7"
       ],
-      "produces": "25 × 20 = 500",
+      "produces": 500,
+      "inputs": {
+        "a": 25,
+        "b": 20
+      },
       "answers": "q0747bd1732"
     },
     {
@@ -76,7 +123,11 @@
         "s7",
         "s8"
       ],
-      "produces": "500 − 165 = 335: A = 335 cm²",
+      "produces": 335,
+      "inputs": {
+        "a": 500,
+        "b": 165
+      },
       "answers": "qcc9af931c2"
     }
   ],

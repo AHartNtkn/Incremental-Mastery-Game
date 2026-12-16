@@ -8,14 +8,25 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 day = 24 h"
+      "produces": 24,
+      "inputs": {
+        "a": "day",
+        "b": "h"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "14 days = 10 days + 4 days"
+      "produces": [
+        10,
+        4
+      ],
+      "inputs": {
+        "q": 14
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +34,26 @@
         "s2",
         "s1"
       ],
-      "produces": "10 days = 10 × 24 h"
+      "produces": [
+        10,
+        24
+      ],
+      "inputs": {
+        "count": 10,
+        "ratio": 24
+      },
+      "rule": "times"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "10 × 24 h = 240 h",
+      "produces": 240,
+      "inputs": {
+        "a": 24,
+        "k": 10
+      },
       "answers": "q3536c012b3"
     },
     {
@@ -39,14 +62,26 @@
         "s2",
         "s1"
       ],
-      "produces": "4 days = 4 × 24 h"
+      "produces": [
+        4,
+        24
+      ],
+      "inputs": {
+        "count": 4,
+        "ratio": 24
+      },
+      "rule": "times"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "4 × 24 h = 96 h",
+      "produces": 96,
+      "inputs": {
+        "a": 4,
+        "b": 24
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -56,7 +91,11 @@
         "s6",
         "s2"
       ],
-      "produces": "14 days = 240 h + 96 h = 336 h",
+      "produces": 336,
+      "inputs": {
+        "a": 240,
+        "b": 96
+      },
       "answers": "q138dfb551a"
     }
   ],

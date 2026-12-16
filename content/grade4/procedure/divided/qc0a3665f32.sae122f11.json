@@ -1,32 +1,49 @@
 {
-  "problem": "qc0a3665f32",
-  "solution": "sae122f11",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 thousands, fewer than 5: 4 thousands and 0 hundreds = 40 hundreds"
+ "problem": "qc0a3665f32",
+ "solution": "sae122f11",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 40
+   },
+   "inputs": {
+    "counts": {
+     "1000": 4,
+     "100": 0
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "40 hundreds ÷ 5 = 8 hundreds"
+    "u": "hundreds"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": {
+    "100": 8
+   },
+   "inputs": {
+    "c": {
+     "100": 40
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "8 hundreds = 800"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+    "b": 5
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 800
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

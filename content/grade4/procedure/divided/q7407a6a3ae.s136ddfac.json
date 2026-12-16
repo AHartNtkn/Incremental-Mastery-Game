@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,12 @@
         "given:q",
         "s1"
       ],
-      "produces": "1/16 lb = 1 of the 16 equal parts of 1 lb = 1 oz"
+      "produces": 1,
+      "inputs": {
+        "q": "1/16",
+        "ratio": 16
+      },
+      "rule": "part"
     }
   ],
   "answer": [

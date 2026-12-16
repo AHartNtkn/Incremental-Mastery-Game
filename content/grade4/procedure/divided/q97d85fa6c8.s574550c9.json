@@ -1,106 +1,158 @@
 {
-  "problem": "q97d85fa6c8",
-  "solution": "s574550c9",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:big",
-        "given:small"
-      ],
-      "produces": "1 gal = 4 qt"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "rule: number of qt = number of gal × 4"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:counts"
-      ],
-      "produces": "2 gal = 2 × 4 qt = 8 qt"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "given:counts"
-      ],
-      "produces": "3 gal = 3 × 4 qt = 12 qt"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "given:counts"
-      ],
-      "produces": "4 gal = 4 × 4 qt = 16 qt"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s2",
-        "given:counts"
-      ],
-      "produces": "5 gal = 5 × 4 qt = 20 qt"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s2",
-        "given:counts"
-      ],
-      "produces": "6 gal = 6 × 4 qt = 24 qt"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s2",
-        "given:counts"
-      ],
-      "produces": "7 gal = 7 × 4 qt = 28 qt"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s2",
-        "given:counts"
-      ],
-      "produces": "8 gal = 8 × 4 qt = 32 qt"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s2",
-        "given:counts"
-      ],
-      "produces": "9 gal = 9 × 4 qt = 36 qt"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s2",
-        "given:counts"
-      ],
-      "produces": "10 gal = 10 × 4 qt = 40 qt"
-    }
-  ],
-  "answer": [
+ "problem": "q97d85fa6c8",
+ "solution": "s574550c9",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:big",
+    "given:small"
+   ],
+   "produces": 4,
+   "inputs": {
+    "a": "gal",
+    "b": "qt"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "× 4",
+   "inputs": {
+    "ratio": 4
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
     "s2",
-    "s1",
-    "s3",
-    "s4",
-    "s5",
-    "s6",
-    "s7",
-    "s8",
-    "s9",
-    "s10",
-    "s11"
-  ]
+    "given:counts"
+   ],
+   "produces": "8 qt",
+   "inputs": {
+    "q": 2,
+    "unit": "gal",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "given:counts"
+   ],
+   "produces": "12 qt",
+   "inputs": {
+    "q": 3,
+    "unit": "gal",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "given:counts"
+   ],
+   "produces": "16 qt",
+   "inputs": {
+    "q": 4,
+    "unit": "gal",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s2",
+    "given:counts"
+   ],
+   "produces": "20 qt",
+   "inputs": {
+    "q": 5,
+    "unit": "gal",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s2",
+    "given:counts"
+   ],
+   "produces": "24 qt",
+   "inputs": {
+    "q": 6,
+    "unit": "gal",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s2",
+    "given:counts"
+   ],
+   "produces": "28 qt",
+   "inputs": {
+    "q": 7,
+    "unit": "gal",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s2",
+    "given:counts"
+   ],
+   "produces": "32 qt",
+   "inputs": {
+    "q": 8,
+    "unit": "gal",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s2",
+    "given:counts"
+   ],
+   "produces": "36 qt",
+   "inputs": {
+    "q": 9,
+    "unit": "gal",
+    "to": "qt"
+   }
+  },
+  {
+   "id": "s11",
+   "works_on": [
+    "s2",
+    "given:counts"
+   ],
+   "produces": "40 qt",
+   "inputs": {
+    "q": 10,
+    "unit": "gal",
+    "to": "qt"
+   }
+  }
+ ],
+ "answer": [
+  "s2",
+  "s1",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "s9",
+  "s10",
+  "s11"
+ ]
 }

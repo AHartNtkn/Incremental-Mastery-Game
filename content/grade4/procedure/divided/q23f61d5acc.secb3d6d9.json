@@ -1,34 +1,46 @@
 {
-  "problem": "q23f61d5acc",
-  "solution": "secb3d6d9",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "5 ones ÷ 2: 2 ones in the quotient"
+ "problem": "q23f61d5acc",
+ "solution": "secb3d6d9",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1": 2
+   },
+   "inputs": {
+    "c": {
+     "1": 5
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "2 ones × 2 = 4 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s2"
-      ],
-      "produces": "5 ones − 4 ones = 1 one left: remainder 1"
-    }
-  ],
-  "answer": [
+    "b": 2
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
     "s1",
-    "s3"
-  ]
+    "given:b"
+   ],
+   "produces": {
+    "1": 4
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "s2"
+   ],
+   "produces": {
+    "1": 1
+   }
+  }
+ ],
+ "answer": [
+  "s1",
+  "s3"
+ ]
 }

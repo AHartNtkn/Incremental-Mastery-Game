@@ -1,24 +1,32 @@
 {
-  "problem": "qf47e212b46",
-  "solution": "sc39767e9",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "9 tens ÷ 3 = 3 tens"
+ "problem": "qf47e212b46",
+ "solution": "sc39767e9",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "10": 3
+   },
+   "inputs": {
+    "c": {
+     "10": 9
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 tens = 30"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+    "b": 3
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 30
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

@@ -8,7 +8,11 @@
         "given:q",
         "given:to"
       ],
-      "produces": "1 km = 1,000 m"
+      "produces": 1000,
+      "inputs": {
+        "a": "km",
+        "b": "m"
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,12 @@
         "s1",
         "given:q"
       ],
-      "produces": "1 km 500 m = 1,000 m + 500 m = 1 thousand 5 hundreds m = 1,500 m"
+      "produces": 1500,
+      "inputs": {
+        "a": 1000,
+        "b": 500
+      },
+      "rule": "add"
     }
   ],
   "answer": [

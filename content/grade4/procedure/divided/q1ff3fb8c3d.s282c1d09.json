@@ -7,7 +7,11 @@
       "works_on": [
         "given:l"
       ],
-      "produces": "2 ft 5 in = (2 × 12 in) + 5 in = 24 in + 5 in = 29 in",
+      "produces": 29,
+      "inputs": {
+        "q": "2 ft 5 in",
+        "to": "in"
+      },
       "answers": "q15361b5cd0"
     },
     {
@@ -15,7 +19,11 @@
       "works_on": [
         "given:w"
       ],
-      "produces": "1 ft 2 in = 12 in + 2 in = 14 in",
+      "produces": 14,
+      "inputs": {
+        "q": "1 ft 2 in",
+        "to": "in"
+      },
       "answers": "q15361b5cd0"
     },
     {
@@ -23,7 +31,13 @@
       "works_on": [
         "given:width"
       ],
-      "produces": "5 1/2 in + 5 1/2 in = (5 + 5) + (1/2 + 1/2) = 10 + 2/2 = 10 + 1 = 11 in",
+      "produces": 11,
+      "inputs": {
+        "xs": [
+          "5 1/2",
+          "5 1/2"
+        ]
+      },
       "answers": "q37b53502df"
     },
     {
@@ -32,7 +46,11 @@
         "s1",
         "s3"
       ],
-      "produces": "outside length = 29 in + 11 in = 40 in",
+      "produces": 40,
+      "inputs": {
+        "a": 29,
+        "b": 11
+      },
       "answers": "qeebd137ecc"
     },
     {
@@ -41,7 +59,11 @@
         "s2",
         "s3"
       ],
-      "produces": "outside width = 14 in + 11 in = 25 in",
+      "produces": 25,
+      "inputs": {
+        "a": 14,
+        "b": 11
+      },
       "answers": "q226afab773"
     },
     {
@@ -52,14 +74,29 @@
         "s1",
         "s2"
       ],
-      "produces": "border area = (40 in × 25 in) − (29 in × 14 in)"
+      "produces": "(40 × 25) − (29 × 14)",
+      "inputs": {
+        "whole": [
+          40,
+          25
+        ],
+        "part": [
+          29,
+          14
+        ]
+      },
+      "rule": "take_away"
     },
     {
       "id": "s7",
       "works_on": [
         "s6"
       ],
-      "produces": "40 × 25 = 4 tens × 25 = 100 tens = 1,000: the outside area is 1,000 in²",
+      "produces": 1000,
+      "inputs": {
+        "a": 40,
+        "b": 25
+      },
       "answers": "q592c71000d"
     },
     {
@@ -67,7 +104,11 @@
       "works_on": [
         "s6"
       ],
-      "produces": "29 × 14 = (29 × 10) + (29 × 4) = 290 + (80 + 36) = 290 + 116 = 406: the inside area is 406 in²",
+      "produces": 406,
+      "inputs": {
+        "a": 29,
+        "b": 14
+      },
       "answers": "q0e4753b388"
     },
     {
@@ -77,7 +118,11 @@
         "s7",
         "s8"
       ],
-      "produces": "1,000 − 406 = 594: the border is 594 in²",
+      "produces": 594,
+      "inputs": {
+        "a": 1000,
+        "b": 406
+      },
       "answers": "qcc9af931c2"
     },
     {
@@ -86,7 +131,12 @@
         "s9",
         "given:cuts"
       ],
-      "produces": "no rectangles laid on the border: 594 in² left uncovered"
+      "produces": 594,
+      "inputs": {
+        "border": 594,
+        "cuts": []
+      },
+      "rule": "left"
     }
   ],
   "answer": [

@@ -8,14 +8,25 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "5 1/2 lb = 5 lb + 1/2 lb"
+      "produces": [
+        5,
+        "1/2"
+      ],
+      "inputs": {
+        "q": "5 1/2"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,15 +34,28 @@
         "s2",
         "s1"
       ],
-      "produces": "5 lb = 5 × 16 oz"
+      "produces": [
+        5,
+        16
+      ],
+      "inputs": {
+        "q": 5,
+        "of": 1,
+        "worth": 16
+      },
+      "rule": "multiple"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "5 × 16 oz = 80 oz",
-      "answers": "q0be491d1aa"
+      "produces": 80,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 5,
+        "b": 16
+      }
     },
     {
       "id": "s5",
@@ -39,14 +63,23 @@
         "s2",
         "s1"
       ],
-      "produces": "1/2 lb = 16 oz ÷ 2"
+      "produces": [
+        16,
+        2
+      ],
+      "inputs": {
+        "q": "1/2",
+        "of": 1,
+        "worth": 16
+      },
+      "rule": "share"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "16 oz ÷ 2 = 8 oz"
+      "produces": 8
     },
     {
       "id": "s7",
@@ -55,7 +88,12 @@
         "s6",
         "s2"
       ],
-      "produces": "5 1/2 lb = 80 oz + 8 oz = 8 tens 8 ones oz = 88 oz"
+      "produces": 88,
+      "inputs": {
+        "a": 80,
+        "b": 8
+      },
+      "rule": "sum"
     }
   ],
   "answer": [

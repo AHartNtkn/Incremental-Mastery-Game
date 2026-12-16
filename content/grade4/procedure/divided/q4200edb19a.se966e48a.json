@@ -8,14 +8,26 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "2 1/2 lb = 1 lb + 1 lb + 1/2 lb"
+      "produces": [
+        1,
+        1,
+        "1/2"
+      ],
+      "inputs": {
+        "q": "2 1/2"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +35,22 @@
         "s2",
         "s1"
       ],
-      "produces": "1/2 lb = 16 oz ÷ 2"
+      "produces": [
+        16,
+        2
+      ],
+      "inputs": {
+        "fraction": "1/2",
+        "ratio": 16
+      },
+      "rule": "share"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "16 oz ÷ 2 = 8 oz"
+      "produces": 8
     },
     {
       "id": "s5",
@@ -39,7 +59,14 @@
         "s4",
         "s2"
       ],
-      "produces": "2 1/2 lb = 16 oz + 16 oz + 8 oz = 40 oz",
+      "produces": 40,
+      "inputs": {
+        "ns": [
+          16,
+          16,
+          8
+        ]
+      },
       "answers": "q3ded58876c"
     }
   ],

@@ -8,7 +8,24 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "other side = (40 ÷ 4) + (32 ÷ 4)"
+      "produces": [
+        [
+          40,
+          4
+        ],
+        [
+          32,
+          4
+        ]
+      ],
+      "inputs": {
+        "side": 4,
+        "areas": [
+          40,
+          32
+        ]
+      },
+      "rule": "split"
     },
     {
       "id": "s2",
@@ -16,7 +33,14 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "40 ÷ 4 = 10"
+      "produces": [
+        10,
+        0
+      ],
+      "inputs": {
+        "a": 40,
+        "b": 4
+      }
     },
     {
       "id": "s3",
@@ -24,7 +48,7 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "32 ÷ 4 = 8"
+      "produces": 8
     },
     {
       "id": "s4",
@@ -33,7 +57,7 @@
         "s2",
         "s3"
       ],
-      "produces": "10 + 8 = 18"
+      "produces": 18
     }
   ],
   "answer": [

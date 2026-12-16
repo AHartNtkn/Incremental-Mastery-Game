@@ -8,14 +8,25 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 ft = 12 in"
+      "produces": 12,
+      "inputs": {
+        "a": "ft",
+        "b": "in"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "6 1/4 ft = 6 ft + 1/4 ft"
+      "produces": [
+        6,
+        "1/4"
+      ],
+      "inputs": {
+        "q": "6 1/4"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +34,26 @@
         "s2",
         "s1"
       ],
-      "produces": "6 ft = 6 × 12 in"
+      "produces": [
+        6,
+        12
+      ],
+      "inputs": {
+        "count": 6,
+        "ratio": 12
+      },
+      "rule": "times"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "6 × 12 in = 72 in",
+      "produces": 72,
+      "inputs": {
+        "a": 6,
+        "b": 12
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -39,14 +62,22 @@
         "s2",
         "s1"
       ],
-      "produces": "1/4 ft = 12 in ÷ 4"
+      "produces": [
+        12,
+        4
+      ],
+      "inputs": {
+        "fraction": "1/4",
+        "ratio": 12
+      },
+      "rule": "share"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "12 in ÷ 4 = 3 in"
+      "produces": 3
     },
     {
       "id": "s7",
@@ -55,7 +86,11 @@
         "s6",
         "s2"
       ],
-      "produces": "6 1/4 ft = 72 in + 3 in = 75 in",
+      "produces": 75,
+      "inputs": {
+        "a": 72,
+        "b": 3
+      },
       "answers": "q226afab773"
     }
   ],

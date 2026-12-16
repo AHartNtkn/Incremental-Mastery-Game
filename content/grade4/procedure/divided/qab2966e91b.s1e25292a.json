@@ -9,15 +9,31 @@
         "given:known",
         "given:n"
       ],
-      "produces": "no parts measured: each of the 8 parts = 360° ÷ 8"
+      "produces": [
+        360,
+        8
+      ],
+      "inputs": {
+        "whole": 360,
+        "known": [],
+        "n": 8
+      },
+      "rule": "setup"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "360 ÷ 8 = 45: each unknown part measures 45°",
-      "answers": "q011747c9ce"
+      "produces": [
+        45,
+        0
+      ],
+      "answers": "q011747c9ce",
+      "inputs": {
+        "a": 360,
+        "b": 8
+      }
     }
   ],
   "answer": [

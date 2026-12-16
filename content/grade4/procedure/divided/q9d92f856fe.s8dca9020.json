@@ -7,21 +7,71 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "21.4 = 2 tens 1 one 4 tenths"
+      "produces": {
+        "10": 2,
+        "1": 1,
+        "0.1": 4
+      },
+      "inputs": {
+        "x": "21.4"
+      },
+      "rule": "places"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "(2 × 10) + (1 × 1) + (4 × 1/10)"
+      "produces": [
+        [
+          2,
+          10
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          "1/10"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "10": 2,
+          "1": 1,
+          "0.1": 4
+        }
+      },
+      "rule": "with_fractions"
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "(2 × 10) + (1 × 1) + (4 × 0.1)"
+      "produces": [
+        [
+          2,
+          10
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          "0.1"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "10": 2,
+          "1": 1,
+          "0.1": 4
+        }
+      },
+      "rule": "with_decimals"
     }
   ],
   "answer": [

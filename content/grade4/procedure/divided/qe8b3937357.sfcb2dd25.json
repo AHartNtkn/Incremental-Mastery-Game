@@ -7,21 +7,77 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "620.80 = 6 hundreds 2 tens 0 ones 8 tenths 0 hundredths"
+      "produces": {
+        "100": 6,
+        "10": 2,
+        "1": 0,
+        "0.1": 8,
+        "0.01": 0
+      },
+      "inputs": {
+        "x": "620.80"
+      },
+      "rule": "places"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "(6 × 100) + (2 × 10) + (8 × 1/10)"
+      "produces": [
+        [
+          6,
+          100
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          8,
+          "1/10"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "100": 6,
+          "10": 2,
+          "1": 0,
+          "0.1": 8,
+          "0.01": 0
+        }
+      },
+      "rule": "with_fractions"
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "(6 × 100) + (2 × 10) + (8 × 0.1)"
+      "produces": [
+        [
+          6,
+          100
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          8,
+          "0.1"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "100": 6,
+          "10": 2,
+          "1": 0,
+          "0.1": 8,
+          "0.01": 0
+        }
+      },
+      "rule": "with_decimals"
     }
   ],
   "answer": [

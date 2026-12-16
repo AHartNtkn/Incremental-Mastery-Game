@@ -1,34 +1,67 @@
 {
-  "problem": "q5f0d44658d",
-  "solution": "sc070fcb1",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:digits",
-        "given:choose",
-        "given:t"
-      ],
-      "produces": "9,687, made of 4 of the digits"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:t",
-        "given:u"
-      ],
-      "produces": "the whole numbers that round to 9,700 at the nearest hundred: more than 9,649 and less than 9,750"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "9,649 < 9,687 < 9,750, so 9,687 rounds to 9,700: 9,687"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q5f0d44658d",
+ "solution": "sc070fcb1",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:digits",
+    "given:choose",
+    "given:t"
+   ],
+   "produces": 9687,
+   "inputs": {
+    "digits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "choose": 4,
+    "t": 9700
+   },
+   "rule": "pick_number"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:t",
+    "given:u"
+   ],
+   "produces": [
+    9650,
+    9749
+   ],
+   "inputs": {
+    "t": 9700,
+    "u": 100
+   },
+   "rule": "range"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 9687,
+   "inputs": {
+    "n": 9687,
+    "range": [
+     9650,
+     9749
+    ]
+   },
+   "rule": "keep"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

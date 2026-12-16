@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 ft = 12 in"
+      "produces": 12,
+      "inputs": {
+        "a": "ft",
+        "b": "in"
+      }
     },
     {
       "id": "s2",
@@ -16,14 +20,23 @@
         "given:q",
         "s1"
       ],
-      "produces": "1/2 ft = 12 in ÷ 2"
+      "produces": [
+        12,
+        2
+      ],
+      "inputs": {
+        "q": "1/2",
+        "of": 1,
+        "worth": 12
+      },
+      "rule": "share"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "12 in ÷ 2 = 6 in"
+      "produces": 6
     }
   ],
   "answer": [

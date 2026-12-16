@@ -1,33 +1,61 @@
 {
-  "problem": "q888479cade",
-  "solution": "s4764cfdb",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:t",
-        "given:u"
-      ],
-      "produces": "the whole numbers that round to 3,500 at the nearest hundred: 3,450 to 3,549"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:digits"
-      ],
-      "produces": "made of 5, 9, 3, 4 and from 3,450 to 3,549: 3,459 and 3,549"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:which"
-      ],
-      "produces": "3,459 < 3,549: the least is 3,459"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q888479cade",
+ "solution": "s4764cfdb",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:t",
+    "given:u"
+   ],
+   "produces": [
+    3450,
+    3549
+   ],
+   "inputs": {
+    "t": 3500,
+    "u": 100
+   },
+   "rule": "range"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:digits"
+   ],
+   "produces": [
+    3459,
+    3549
+   ],
+   "inputs": {
+    "range": [
+     3450,
+     3549
+    ],
+    "digits": [
+     5,
+     9,
+     3,
+     4
+    ]
+   },
+   "rule": "all_in_range"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:which"
+   ],
+   "produces": 3459,
+   "inputs": {
+    "a": 3459,
+    "b": 3549
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

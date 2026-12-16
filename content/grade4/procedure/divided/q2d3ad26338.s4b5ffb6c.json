@@ -1,31 +1,56 @@
 {
-  "problem": "q2d3ad26338",
-  "solution": "s4b5ffb6c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:claim"
-      ],
-      "produces": "equilateral triangle: all three sides the same length"
+ "problem": "q2d3ad26338",
+ "solution": "s4b5ffb6c",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:claim"
+   ],
+   "produces": {
+    "sides": 3,
+    "equal_sides": 3
+   },
+   "inputs": {
+    "kind": "equilateral triangle"
+   },
+   "rule": "define"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:claim"
+   ],
+   "produces": {
+    "sides": 3,
+    "equal_sides": 0
+   },
+   "inputs": {
+    "kind": "scalene triangle"
+   },
+   "rule": "define"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": false,
+   "inputs": {
+    "a": {
+     "sides": 3,
+     "equal_sides": 3
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:claim"
-      ],
-      "produces": "scalene triangle: all three sides different lengths"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "the sides cannot be all the same and all different: false"
+    "b": {
+     "sides": 3,
+     "equal_sides": 0
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   },
+   "rule": "both"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

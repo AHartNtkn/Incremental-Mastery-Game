@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 ft = 12 in"
+      "produces": 12,
+      "inputs": {
+        "a": "ft",
+        "b": "in"
+      }
     },
     {
       "id": "s2",
@@ -16,8 +20,12 @@
         "given:q",
         "s1"
       ],
-      "produces": "1/4 = 3/12",
-      "answers": "q073368d8d4"
+      "produces": "3/12",
+      "answers": "q073368d8d4",
+      "inputs": {
+        "x": "1/4",
+        "d": 12
+      }
     },
     {
       "id": "s3",
@@ -25,7 +33,12 @@
         "s2",
         "s1"
       ],
-      "produces": "3/12 ft = 3 of the 12 inches in 1 ft = 3 in"
+      "produces": 3,
+      "inputs": {
+        "q": "3/12",
+        "ratio": 12
+      },
+      "rule": "part"
     }
   ],
   "answer": [

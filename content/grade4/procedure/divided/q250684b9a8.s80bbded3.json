@@ -1,140 +1,207 @@
 {
-  "problem": "q250684b9a8",
-  "solution": "s80bbded3",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "9 thousands ÷ 3: 3 thousands in the quotient"
+ "problem": "q250684b9a8",
+ "solution": "s80bbded3",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1000": 3
+   },
+   "inputs": {
+    "a": {
+     "1000": 9
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "3 thousands × 3 = 9 thousands"
+    "b": 3
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": 9000,
+   "inputs": {
+    "a": 3000,
+    "b": 3
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "s2"
+   ],
+   "produces": {
+    "1000": 0
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:a"
+   ],
+   "produces": {
+    "100": 0
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "given:b"
+   ],
+   "produces": {
+    "100": 0
+   },
+   "inputs": {
+    "a": {
+     "100": 0
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s2"
-      ],
-      "produces": "9 thousands − 9 thousands = 0 thousands left"
+    "b": 3
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "given:b"
+   ],
+   "produces": {
+    "100": 0
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s4",
+    "s6"
+   ],
+   "produces": {
+    "100": 0
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7",
+    "given:a"
+   ],
+   "produces": {
+    "10": 0
+   }
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s8",
+    "given:b"
+   ],
+   "produces": {
+    "10": 0
+   },
+   "inputs": {
+    "a": {
+     "10": 0
     },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:a"
-      ],
-      "produces": "0 thousands and 0 hundreds = 0 hundreds"
+    "b": 3
+   }
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s9",
+    "given:b"
+   ],
+   "produces": {
+    "10": 0
+   }
+  },
+  {
+   "id": "s11",
+   "works_on": [
+    "s8",
+    "s10"
+   ],
+   "produces": {
+    "10": 0
+   }
+  },
+  {
+   "id": "s12",
+   "works_on": [
+    "s11",
+    "given:a"
+   ],
+   "produces": {
+    "1": 8
+   }
+  },
+  {
+   "id": "s13",
+   "works_on": [
+    "s12",
+    "given:b"
+   ],
+   "produces": {
+    "1": 2
+   },
+   "inputs": {
+    "a": {
+     "1": 8
     },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "given:b"
-      ],
-      "produces": "0 hundreds ÷ 3: 0 hundreds in the quotient"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "given:b"
-      ],
-      "produces": "0 hundreds × 3 = 0 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s4",
-        "s6"
-      ],
-      "produces": "0 hundreds − 0 hundreds = 0 hundreds left"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "given:a"
-      ],
-      "produces": "0 hundreds and 0 tens = 0 tens"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s8",
-        "given:b"
-      ],
-      "produces": "0 tens ÷ 3: 0 tens in the quotient"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s9",
-        "given:b"
-      ],
-      "produces": "0 tens × 3 = 0 tens"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s8",
-        "s10"
-      ],
-      "produces": "0 tens − 0 tens = 0 tens left"
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "s11",
-        "given:a"
-      ],
-      "produces": "0 tens and 8 ones = 8 ones"
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "s12",
-        "given:b"
-      ],
-      "produces": "8 ones ÷ 3: 2 ones in the quotient"
-    },
-    {
-      "id": "s14",
-      "works_on": [
-        "s13",
-        "given:b"
-      ],
-      "produces": "2 ones × 3 = 6 ones"
-    },
-    {
-      "id": "s15",
-      "works_on": [
-        "s12",
-        "s14"
-      ],
-      "produces": "8 ones − 6 ones = 2 ones left: remainder 2"
-    },
-    {
-      "id": "s16",
-      "works_on": [
-        "s1",
-        "s5",
-        "s9",
-        "s13",
-        "s15"
-      ],
-      "produces": "quotient 3 thousands 0 hundreds 0 tens 2 ones = 3,002, remainder 2"
+    "b": 3
+   }
+  },
+  {
+   "id": "s14",
+   "works_on": [
+    "s13",
+    "given:b"
+   ],
+   "produces": {
+    "1": 6
+   }
+  },
+  {
+   "id": "s15",
+   "works_on": [
+    "s12",
+    "s14"
+   ],
+   "produces": {
+    "1": 2
+   }
+  },
+  {
+   "id": "s16",
+   "works_on": [
+    "s1",
+    "s5",
+    "s9",
+    "s13",
+    "s15"
+   ],
+   "produces": [
+    3002,
+    2
+   ],
+   "inputs": {
+    "counts": {
+     "1000": 3,
+     "100": 0,
+     "10": 0,
+     "1": 2
     }
-  ],
-  "answer": [
-    "s16"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s16"
+ ]
 }

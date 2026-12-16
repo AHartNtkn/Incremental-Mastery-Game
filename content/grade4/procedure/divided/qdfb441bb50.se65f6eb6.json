@@ -7,7 +7,14 @@
       "works_on": [
         "given:known"
       ],
-      "produces": "100° + 80° = 180°"
+      "produces": 180,
+      "inputs": {
+        "known": [
+          100,
+          80
+        ]
+      },
+      "rule": "known_total"
     },
     {
       "id": "s2",
@@ -15,8 +22,12 @@
         "given:whole",
         "s1"
       ],
-      "produces": "360° − 180° = 180°: x° = 180°",
-      "answers": "q8d88cb0c74"
+      "produces": 180,
+      "answers": "q8d88cb0c74",
+      "inputs": {
+        "a": 360,
+        "b": 180
+      }
     }
   ],
   "answer": [

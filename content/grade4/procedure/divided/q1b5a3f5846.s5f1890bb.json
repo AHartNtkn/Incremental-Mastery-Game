@@ -8,14 +8,25 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 ft = 12 in"
+      "produces": 12,
+      "inputs": {
+        "a": "ft",
+        "b": "in"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "5 3/4 ft = 5 ft + 3/4 ft"
+      "produces": [
+        5,
+        "3/4"
+      ],
+      "inputs": {
+        "q": "5 3/4"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,15 +34,28 @@
         "s2",
         "s1"
       ],
-      "produces": "5 ft = 5 × 12 in"
+      "produces": [
+        5,
+        12
+      ],
+      "inputs": {
+        "q": 5,
+        "of": 1,
+        "worth": 12
+      },
+      "rule": "multiple"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "5 × 12 in = 60 in",
-      "answers": "q0be491d1aa"
+      "produces": 60,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 5,
+        "b": 12
+      }
     },
     {
       "id": "s5",
@@ -39,8 +63,12 @@
         "s2",
         "s1"
       ],
-      "produces": "3/4 = 9/12",
-      "answers": "q85e311d690"
+      "produces": "9/12",
+      "answers": "q85e311d690",
+      "inputs": {
+        "x": "3/4",
+        "d": 12
+      }
     },
     {
       "id": "s6",
@@ -48,7 +76,12 @@
         "s5",
         "s1"
       ],
-      "produces": "9/12 ft = 9 of the 12 inches in 1 ft = 9 in"
+      "produces": 9,
+      "inputs": {
+        "q": "9/12",
+        "ratio": 12
+      },
+      "rule": "part"
     },
     {
       "id": "s7",
@@ -57,7 +90,12 @@
         "s6",
         "s2"
       ],
-      "produces": "5 3/4 ft = 60 in + 9 in = 6 tens 9 ones in = 69 in"
+      "produces": 69,
+      "inputs": {
+        "a": 60,
+        "b": 9
+      },
+      "rule": "sum"
     }
   ],
   "answer": [

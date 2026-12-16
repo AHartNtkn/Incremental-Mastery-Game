@@ -1,43 +1,91 @@
 {
-  "problem": "q43dce69eb3",
-  "solution": "s21474e80",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:paper",
-        "given:shape"
-      ],
-      "produces": "a 90° angle at C: rays CA and CB"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:shape"
-      ],
-      "produces": "sides CA and CB marked at different lengths, measured with the ruler"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "segment AB joining the free ends: triangle ABC"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "given:shape"
-      ],
-      "produces": "1 right angle, 3 different side lengths: a right scalene triangle"
+ "problem": "q43dce69eb3",
+ "solution": "s21474e80",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:paper",
+    "given:shape"
+   ],
+   "produces": 90,
+   "inputs": {
+    "paper": "plain",
+    "shape": {
+     "sides": 3,
+     "right_angles": 1,
+     "equal_sides": 0
     }
-  ],
-  "answer": [
+   },
+   "rule": "angle"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:shape"
+   ],
+   "produces": {
+    "angle": 90,
+    "marks": [
+     3,
+     4
+    ]
+   },
+   "inputs": {
+    "angle": 90,
+    "shape": {
+     "sides": 3,
+     "right_angles": 1,
+     "equal_sides": 0
+    }
+   },
+   "rule": "legs"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": {
+    "angle": 90,
+    "sides": [
+     3,
+     4
+    ]
+   },
+   "inputs": {
+    "marked": {
+     "angle": 90,
+     "marks": [
+      3,
+      4
+     ]
+    }
+   },
+   "rule": "join_ends"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
     "s3",
-    "s4"
-  ]
+    "given:shape"
+   ],
+   "produces": "right scalene triangle",
+   "inputs": {
+    "shape": {
+     "sides": 3,
+     "right_angles": 1,
+     "equal_sides": 0
+    }
+   },
+   "rule": "name"
+  }
+ ],
+ "answer": [
+  "s3",
+  "s4"
+ ]
 }

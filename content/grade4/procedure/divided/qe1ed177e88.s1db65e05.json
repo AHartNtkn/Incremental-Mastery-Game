@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 gal = 4 qt"
+      "produces": 4,
+      "inputs": {
+        "a": "gal",
+        "b": "qt"
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,12 @@
         "given:q",
         "s1"
       ],
-      "produces": "3/4 gal = 3 of the 4 qt in 1 gal = 3 qt"
+      "produces": 3,
+      "inputs": {
+        "q": "3/4",
+        "ratio": 4
+      },
+      "rule": "part"
     }
   ],
   "answer": [

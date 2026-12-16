@@ -1,32 +1,43 @@
 {
-  "problem": "qad237cc3be",
-  "solution": "sbbd8de07",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:pairs"
-      ],
-      "produces": "13 × 1/6 = 13/6"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "13/6 = 12/6 + 1/6 = (2 × 6/6) + 1/6 = 2 1/6",
-      "answers": "q086694866d"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:limit"
-      ],
-      "produces": "2 1/6 > 2: yes, the total is more than 2"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qad237cc3be",
+ "solution": "sbbd8de07",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:pairs"
+   ],
+   "produces": "13/6",
+   "inputs": {
+    "k": 13,
+    "x": "1/6"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "2 1/6",
+   "inputs": {
+    "x": "13/6"
+   },
+   "answers": "q086694866d"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:limit"
+   ],
+   "produces": true,
+   "inputs": {
+    "total": "2 1/6",
+    "limit": "2"
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

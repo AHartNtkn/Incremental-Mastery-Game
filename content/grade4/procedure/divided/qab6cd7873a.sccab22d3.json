@@ -7,21 +7,32 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "0.24 = 24/100"
+      "produces": "24/100",
+      "inputs": {
+        "x": "0.24"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "20/100 < 24/100 < 30/100: 0.24 lies between 0.2 and 0.3"
+      "produces": "0.24",
+      "inputs": {
+        "x": "24/100"
+      },
+      "rule": "locate"
     },
     {
       "id": "s3",
       "works_on": [
         "given:y"
       ],
-      "produces": "0.08 = 8/100 lies between 0 and 0.1"
+      "produces": "0.08",
+      "inputs": {
+        "x": "0.08"
+      },
+      "rule": "locate"
     },
     {
       "id": "s4",
@@ -29,7 +40,12 @@
         "s2",
         "s3"
       ],
-      "produces": "0.24 lies right of 0.08: 0.24 > 0.08"
+      "produces": "0.24",
+      "inputs": {
+        "x": "0.24",
+        "y": "0.08"
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

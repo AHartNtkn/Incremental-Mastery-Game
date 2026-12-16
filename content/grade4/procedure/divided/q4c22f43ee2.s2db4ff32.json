@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 day = 24 h"
+      "produces": 24,
+      "inputs": {
+        "a": "day",
+        "b": "h"
+      }
     },
     {
       "id": "s2",
@@ -16,15 +20,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "14 days = 14 × 24 h"
+      "produces": [
+        14,
+        24
+      ],
+      "inputs": {
+        "q": 14,
+        "of": 1,
+        "worth": 24
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "14 × 24 h = 336 h",
-      "answers": "q01bc589874"
+      "produces": 336,
+      "answers": "q01bc589874",
+      "inputs": {
+        "a": 14,
+        "b": 24
+      }
     }
   ],
   "answer": [

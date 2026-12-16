@@ -7,7 +7,14 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "207 tenths = 20 ones 7 tenths",
+      "produces": {
+        "1": 20,
+        "0.1": 7
+      },
+      "inputs": {
+        "c": 207,
+        "u": "tenths"
+      },
       "answers": "q0305fb1a30"
     },
     {
@@ -15,7 +22,14 @@
       "works_on": [
         "s1"
       ],
-      "produces": "20 ones = 2 tens 0 ones",
+      "produces": {
+        "10": 2,
+        "1": 0
+      },
+      "inputs": {
+        "c": 20,
+        "u": "ones"
+      },
       "answers": "qc47b948f58"
     },
     {
@@ -24,7 +38,15 @@
         "s1",
         "s2"
       ],
-      "produces": "2 tens 0 ones 7 tenths = 20.7"
+      "produces": "20.7",
+      "inputs": {
+        "counts": {
+          "10": 2,
+          "1": 0,
+          "0.1": 7
+        }
+      },
+      "rule": "decimal"
     }
   ],
   "answer": [

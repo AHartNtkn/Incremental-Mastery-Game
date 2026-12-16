@@ -1,26 +1,48 @@
 {
-  "problem": "q5f0d44658d",
-  "solution": "s3495b007",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:digits",
-        "given:choose",
-        "given:t"
-      ],
-      "produces": "9,687, made of 4 of the digits"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:u"
-      ],
-      "produces": "tens digit 8 ≥ 5, so 9,687 rounds up to 9,700 at the nearest hundred: 9,687"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q5f0d44658d",
+ "solution": "s3495b007",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:digits",
+    "given:choose",
+    "given:t"
+   ],
+   "produces": 9687,
+   "inputs": {
+    "digits": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "choose": 4,
+    "t": 9700
+   },
+   "rule": "pick_number"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:u"
+   ],
+   "produces": 9687,
+   "inputs": {
+    "n": 9687,
+    "u": 100
+   },
+   "rule": "keep"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

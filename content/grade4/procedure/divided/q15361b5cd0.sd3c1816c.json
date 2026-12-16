@@ -8,7 +8,11 @@
         "given:q",
         "given:to"
       ],
-      "produces": "1 qt = 2 pt"
+      "produces": 2,
+      "inputs": {
+        "a": "qt",
+        "b": "pt"
+      }
     },
     {
       "id": "s2",
@@ -16,14 +20,25 @@
         "given:q",
         "s1"
       ],
-      "produces": "13 qt = 13 × 2 pt"
+      "produces": [
+        13,
+        2
+      ],
+      "inputs": {
+        "q": "13 qt 1 pt",
+        "ratio": 2
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "13 × 2 pt = 26 pt",
+      "produces": 26,
+      "inputs": {
+        "a": 13,
+        "b": 2
+      },
       "answers": "qbb84c71324"
     },
     {
@@ -32,7 +47,11 @@
         "s3",
         "given:q"
       ],
-      "produces": "13 qt 1 pt = 26 pt + 1 pt = 27 pt",
+      "produces": 27,
+      "inputs": {
+        "a": 26,
+        "b": 1
+      },
       "answers": "q226afab773"
     }
   ],

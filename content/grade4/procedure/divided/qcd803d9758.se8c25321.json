@@ -1,77 +1,110 @@
 {
-  "problem": "qcd803d9758",
-  "solution": "se8c25321",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 × 100 = 700 ≤ 741"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s1"
-      ],
-      "produces": "7 × 200 = 1,400 > 741: 100 ≤ quotient < 200"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s2"
-      ],
-      "produces": "7 × 110 = 770 > 741: 100 ≤ quotient < 110 (0 tens)",
-      "answers": "q286dc7af2c"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s3"
-      ],
-      "produces": "7 × 105 = 735 ≤ 741",
-      "answers": "q132e5421a0"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s3"
-      ],
-      "produces": "7 × 106 = 742 > 741",
-      "answers": "q132e5421a0"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "s4",
-        "s5"
-      ],
-      "produces": "735 ≤ 741 < 742: quotient 105"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s4",
-        "s6"
-      ],
-      "produces": "741 − 735 = 6 < 7: remainder 6 (741 ÷ 7 = 105 R6)",
-      "answers": "q05a340fd0a"
-    }
-  ],
-  "answer": [
-    "s6",
-    "s7"
-  ]
+ "problem": "qcd803d9758",
+ "solution": "se8c25321",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": 700,
+   "inputs": {
+    "a": 7,
+    "b": 100
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s1"
+   ],
+   "produces": [
+    100,
+    200
+   ],
+   "inputs": {
+    "a": 741,
+    "b": 7
+   },
+   "rule": "bracket"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s2"
+   ],
+   "produces": 770,
+   "answers": "q286dc7af2c",
+   "inputs": {
+    "a": 7,
+    "b": 110
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s3"
+   ],
+   "produces": 735,
+   "answers": "q132e5421a0",
+   "inputs": {
+    "a": 7,
+    "b": 105
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s3"
+   ],
+   "produces": 742,
+   "answers": "q132e5421a0",
+   "inputs": {
+    "a": 7,
+    "b": 106
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "given:a",
+    "s4",
+    "s5"
+   ],
+   "produces": 105,
+   "inputs": {
+    "a": 741,
+    "b": 7
+   },
+   "rule": "bracket"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s4",
+    "s6"
+   ],
+   "produces": 6,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 741,
+    "b": 735
+   }
+  }
+ ],
+ "answer": [
+  "s6",
+  "s7"
+ ]
 }

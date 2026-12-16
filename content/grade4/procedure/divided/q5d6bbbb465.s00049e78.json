@@ -7,7 +7,11 @@
       "works_on": [
         "given:price"
       ],
-      "produces": "9 × 12 = 108",
+      "produces": 108,
+      "inputs": {
+        "a": 9,
+        "b": 12
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -15,7 +19,11 @@
       "works_on": [
         "given:price"
       ],
-      "produces": "9 × 13 = 117",
+      "produces": 117,
+      "inputs": {
+        "a": 9,
+        "b": 13
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -25,7 +33,21 @@
         "s2",
         "given:money"
       ],
-      "produces": "108 ≤ 110 < 117: 12 items"
+      "produces": 12,
+      "inputs": {
+        "tries": [
+          [
+            12,
+            108
+          ],
+          [
+            13,
+            117
+          ]
+        ],
+        "money": 110
+      },
+      "rule": "between"
     }
   ],
   "answer": [

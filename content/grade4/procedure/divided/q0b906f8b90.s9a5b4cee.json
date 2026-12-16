@@ -7,14 +7,22 @@
       "works_on": [
         "given:corners"
       ],
-      "produces": "a regular hexagon's corner: 120°"
+      "produces": 120,
+      "inputs": {
+        "shape": "regular hexagon"
+      },
+      "rule": "corner"
     },
     {
       "id": "s2",
       "works_on": [
         "given:corners"
       ],
-      "produces": "a square's corner: 90°"
+      "produces": 90,
+      "inputs": {
+        "shape": "square"
+      },
+      "rule": "corner"
     },
     {
       "id": "s3",
@@ -22,8 +30,12 @@
         "s1",
         "s2"
       ],
-      "produces": "120° + 90° = 210°",
-      "answers": "q4a756be4b2"
+      "produces": 210,
+      "answers": "q4a756be4b2",
+      "inputs": {
+        "a": 120,
+        "b": 90
+      }
     }
   ],
   "answer": [

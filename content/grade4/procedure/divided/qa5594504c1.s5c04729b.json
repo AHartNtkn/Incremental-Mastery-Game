@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 min = 60 s"
+      "produces": 60,
+      "inputs": {
+        "a": "min",
+        "b": "s"
+      }
     },
     {
       "id": "s2",
@@ -16,15 +20,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "16 min = 16 × 60 s"
+      "produces": [
+        16,
+        60
+      ],
+      "inputs": {
+        "q": 16,
+        "of": 1,
+        "worth": 60
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "16 × 60 s = 960 s",
-      "answers": "q0747bd1732"
+      "produces": 960,
+      "answers": "q0747bd1732",
+      "inputs": {
+        "a": 16,
+        "b": 60
+      }
     }
   ],
   "answer": [

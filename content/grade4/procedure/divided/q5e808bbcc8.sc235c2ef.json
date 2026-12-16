@@ -5,7 +5,23 @@
     {
       "id": "s1",
       "works_on": [],
-      "produces": "an angle of 60° drawn with a straightedge and protractor",
+      "produces": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0.5,
+          0.866
+        ]
+      ],
+      "inputs": {
+        "d": 60
+      },
       "answers": "q7d0d7253da"
     },
     {
@@ -15,7 +31,41 @@
         "given:corner",
         "s1"
       ],
-      "produces": "the corner laid on the drawn 60° angle matches it exactly: the corner measures 60°"
+      "produces": 60,
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ]
+        },
+        "corner": 0,
+        "angle": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            0.866
+          ]
+        ]
+      },
+      "rule": "match"
     }
   ],
   "answer": [

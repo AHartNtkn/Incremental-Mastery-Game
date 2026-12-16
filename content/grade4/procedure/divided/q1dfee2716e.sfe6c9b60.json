@@ -7,7 +7,11 @@
       "works_on": [
         "given:areas"
       ],
-      "produces": "7,000 + 350 = 7,350"
+      "produces": 7350,
+      "inputs": {
+        "a": 7000,
+        "b": 350
+      }
     },
     {
       "id": "s2",
@@ -15,8 +19,12 @@
         "s1",
         "given:areas"
       ],
-      "produces": "7,350 + 140 = 7,490",
-      "answers": "q226afab773"
+      "produces": 7490,
+      "answers": "q226afab773",
+      "inputs": {
+        "a": 7350,
+        "b": 140
+      }
     },
     {
       "id": "s3",
@@ -24,8 +32,12 @@
         "s2",
         "given:areas"
       ],
-      "produces": "7,490 + 42 = 7,532",
-      "answers": "q138dfb551a"
+      "produces": 7532,
+      "answers": "q138dfb551a",
+      "inputs": {
+        "a": 7490,
+        "b": 42
+      }
     },
     {
       "id": "s4",
@@ -33,7 +45,11 @@
         "s3",
         "given:left"
       ],
-      "produces": "7,532 + 5 = 7,537: the whole area is 7,537"
+      "produces": 7537,
+      "inputs": {
+        "a": 7532,
+        "b": 5
+      }
     },
     {
       "id": "s5",
@@ -41,7 +57,12 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "7,000 ÷ 7 = 1,000 (7 thousands ÷ 7 = 1 thousand)"
+      "produces": 1000,
+      "inputs": {
+        "area": 7000,
+        "side": 7
+      },
+      "rule": "part"
     },
     {
       "id": "s6",
@@ -49,7 +70,12 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "350 ÷ 7 = 50 (35 tens ÷ 7 = 5 tens)"
+      "produces": 50,
+      "inputs": {
+        "area": 350,
+        "side": 7
+      },
+      "rule": "part"
     },
     {
       "id": "s7",
@@ -57,7 +83,12 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "140 ÷ 7 = 20 (14 tens ÷ 7 = 2 tens)"
+      "produces": 20,
+      "inputs": {
+        "area": 140,
+        "side": 7
+      },
+      "rule": "part"
     },
     {
       "id": "s8",
@@ -65,7 +96,7 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "42 ÷ 7 = 6"
+      "produces": 6
     },
     {
       "id": "s9",
@@ -73,7 +104,7 @@
         "given:left",
         "given:side"
       ],
-      "produces": "5 < 7: the 5 left over is the remainder"
+      "produces": 5
     },
     {
       "id": "s10",
@@ -83,14 +114,36 @@
         "s7",
         "s8"
       ],
-      "produces": "whole other side = (7,000 ÷ 7) + (350 ÷ 7) + (140 ÷ 7) + (42 ÷ 7) = 1,000 + 50 + 20 + 6"
+      "produces": [
+        1000,
+        50,
+        20,
+        6
+      ],
+      "inputs": {
+        "lengths": [
+          1000,
+          50,
+          20,
+          6
+        ]
+      },
+      "rule": "gather"
     },
     {
       "id": "s11",
       "works_on": [
         "s10"
       ],
-      "produces": "1,000 + 50 + 20 + 6 = 1,076"
+      "produces": 1076,
+      "inputs": {
+        "ns": [
+          1000,
+          50,
+          20,
+          6
+        ]
+      }
     },
     {
       "id": "s12",
@@ -99,7 +152,15 @@
         "s11",
         "s9"
       ],
-      "produces": "7,537 ÷ 7 = 1,076 R 5"
+      "produces": [
+        1076,
+        5
+      ],
+      "inputs": {
+        "length": 1076,
+        "left": 5
+      },
+      "rule": "whole"
     }
   ],
   "answer": [

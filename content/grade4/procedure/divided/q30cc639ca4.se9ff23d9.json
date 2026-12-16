@@ -1,54 +1,183 @@
 {
-  "problem": "q30cc639ca4",
-  "solution": "se9ff23d9",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:paper",
-        "given:shape"
-      ],
-      "produces": "segment AB along a line of the triangular grid"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:paper"
-      ],
-      "produces": "segment DC along a grid line parallel to AB"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "segment BC joining grid points, perpendicular to AB and DC (not along a grid line)"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "produces": "segment AD joining grid points, perpendicular to AB and DC: quadrilateral ABCD"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "given:shape"
-      ],
-      "produces": "4 sides, 4 right angles: a rectangle"
+ "problem": "q30cc639ca4",
+ "solution": "se9ff23d9",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:paper",
+    "given:shape"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "inputs": {
+    "paper": "triangular grid",
+    "shape": {
+     "sides": 4,
+     "right_angles": 4
     }
-  ],
-  "answer": [
+   },
+   "rule": "first"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:paper"
+   ],
+   "produces": [
+    [
+     -1,
+     2
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "inputs": {
+    "side": [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "paper": "triangular grid"
+   },
+   "rule": "parallel"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   "inputs": {
+    "first": [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "second": [
+     [
+      -1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "rule": "join"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     -1,
+     2
+    ]
+   ],
+   "inputs": {
+    "first": [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "second": [
+     [
+      -1,
+      2
+     ],
+     [
+      2,
+      2
+     ]
+    ],
+    "third": [
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      2
+     ]
+    ]
+   },
+   "rule": "close"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
     "s4",
-    "s5"
-  ]
+    "given:shape"
+   ],
+   "produces": "rectangle",
+   "inputs": {
+    "shape": {
+     "sides": 4,
+     "right_angles": 4
+    }
+   },
+   "rule": "name"
+  }
+ ],
+ "answer": [
+  "s4",
+  "s5"
+ ]
 }

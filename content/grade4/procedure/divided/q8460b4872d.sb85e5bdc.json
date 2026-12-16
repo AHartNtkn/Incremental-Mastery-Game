@@ -1,61 +1,214 @@
 {
-  "problem": "q8460b4872d",
-  "solution": "sb85e5bdc",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:paper",
-        "given:shape"
-      ],
-      "produces": "a horizontal segment, line 1"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "segment line 2, parallel to line 1 (drawn with the right angle template and ruler)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "segment line 3, perpendicular to line 1, crossing lines 1 and 2"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3"
-      ],
-      "produces": "segment line 4, perpendicular to line 1, crossing lines 1 and 2: a quadrilateral with sides on lines 1 to 4"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3",
-        "s4"
-      ],
-      "produces": "lines 3 and 4 both perpendicular to line 1: line 3 ∥ line 4"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "given:shape"
-      ],
-      "produces": "2 pairs of parallel sides, 4 right angles: a rectangle"
+ "problem": "q8460b4872d",
+ "solution": "sb85e5bdc",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:paper",
+    "given:shape"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "inputs": {
+    "paper": "plain",
+    "shape": {
+     "sides": 4,
+     "parallel_pairs": 2,
+     "right_angles": 4
     }
-  ],
-  "answer": [
+   },
+   "rule": "first"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    [
+     0,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "inputs": {
+    "side": [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   },
+   "rule": "parallel"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "inputs": {
+    "first": [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "second": [
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "rule": "join"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     5,
+     0
+    ],
+    [
+     5,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "inputs": {
+    "first": [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "second": [
+     [
+      0,
+      3
+     ],
+     [
+      5,
+      3
+     ]
+    ],
+    "third": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "rule": "close"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3",
+    "s4"
+   ],
+   "produces": true,
+   "inputs": {
+    "a": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "b": [
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      3
+     ]
+    ]
+   },
+   "rule": "parallel_test"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s2",
+    "s3",
     "s4",
-    "s6"
-  ]
+    "s5",
+    "given:shape"
+   ],
+   "produces": "rectangle",
+   "inputs": {
+    "shape": {
+     "sides": 4,
+     "parallel_pairs": 2,
+     "right_angles": 4
+    }
+   },
+   "rule": "name"
+  }
+ ],
+ "answer": [
+  "s4",
+  "s6"
+ ]
 }

@@ -7,24 +7,36 @@
       "works_on": [
         "given:d"
       ],
-      "produces": "∠QRS is more than a straight angle",
+      "produces": ">",
       "decides": [
         "s2"
-      ]
+      ],
+      "inputs": {
+        "d": 230
+      },
+      "rule": "vs_straight"
     },
     {
       "id": "s2",
       "works_on": [
         "given:d"
       ],
-      "produces": "ray RQ extended past R: ∠QRS = 180° + the angle between the extension and RS"
+      "produces": 180,
+      "inputs": {
+        "d": 230
+      },
+      "rule": "extend"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "the angle between the extension and RS measures 50°"
+      "produces": 50,
+      "inputs": {
+        "d": 230
+      },
+      "rule": "past_straight"
     },
     {
       "id": "s4",
@@ -32,8 +44,12 @@
         "s2",
         "s3"
       ],
-      "produces": "180° + 50° = 230°: ∠QRS = 230°",
-      "answers": "q4a756be4b2"
+      "produces": 230,
+      "answers": "q4a756be4b2",
+      "inputs": {
+        "a": 180,
+        "b": 50
+      }
     }
   ],
   "answer": [

@@ -8,7 +8,12 @@
         "given:q",
         "given:to"
       ],
-      "produces": "3 days = 72 h",
+      "produces": 72,
+      "inputs": {
+        "q": 3,
+        "unit": "day",
+        "to": "h"
+      },
       "answers": "q074af05e71"
     },
     {
@@ -16,7 +21,11 @@
       "works_on": [
         "given:q"
       ],
-      "produces": "1 week = 7 days"
+      "produces": 7,
+      "inputs": {
+        "a": "week",
+        "b": "day"
+      }
     },
     {
       "id": "s3",
@@ -24,7 +33,12 @@
         "s2",
         "given:to"
       ],
-      "produces": "7 days = 168 h: 1 week = 168 h",
+      "produces": 168,
+      "inputs": {
+        "q": 7,
+        "unit": "day",
+        "to": "h"
+      },
       "answers": "q074af05e71"
     },
     {
@@ -33,14 +47,25 @@
         "given:q",
         "s3"
       ],
-      "produces": "4 weeks = 4 × 168 h"
+      "produces": [
+        4,
+        168
+      ],
+      "inputs": {
+        "q": "4 week 3 day",
+        "ratio": 168
+      }
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "4 × 168 h = 672 h",
+      "produces": 672,
+      "inputs": {
+        "a": 4,
+        "b": 168
+      },
       "answers": "q132e5421a0"
     },
     {
@@ -49,7 +74,11 @@
         "s5",
         "s1"
       ],
-      "produces": "4 weeks 3 days = 672 h + 72 h = 744 h",
+      "produces": 744,
+      "inputs": {
+        "a": 672,
+        "b": 72
+      },
       "answers": "q138dfb551a"
     }
   ],

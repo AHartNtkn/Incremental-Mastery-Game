@@ -8,14 +8,35 @@
         "given:x",
         "given:y"
       ],
-      "produces": "0.6 = 6 tenths; 0.60 = 60 hundredths"
+      "produces": [
+        {
+          "0.01": 60
+        },
+        {
+          "0.1": 6
+        }
+      ],
+      "inputs": {
+        "x": "0.60",
+        "y": "0.6"
+      },
+      "rule": "units"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "6 tenths = 60 hundredths: 0.6 = 0.60, equal"
+      "produces": true,
+      "inputs": {
+        "x": {
+          "0.01": 60
+        },
+        "y": {
+          "0.1": 6
+        }
+      },
+      "rule": "equal"
     }
   ],
   "answer": [

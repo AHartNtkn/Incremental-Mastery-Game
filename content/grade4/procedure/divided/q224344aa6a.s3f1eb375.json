@@ -8,14 +8,27 @@
         "given:x",
         "given:y"
       ],
-      "produces": "0.02 = 2 hundredths; 0.22 = 22 hundredths"
+      "produces": [
+        "2/100",
+        "22/100"
+      ],
+      "inputs": {
+        "x": "0.02",
+        "y": "0.22"
+      },
+      "rule": "hundredths"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "2 hundredths < 22 hundredths: 0.02 < 0.22"
+      "produces": "0.22",
+      "inputs": {
+        "x": "2/100",
+        "y": "22/100"
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

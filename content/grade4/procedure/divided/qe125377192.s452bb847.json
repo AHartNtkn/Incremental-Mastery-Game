@@ -8,14 +8,21 @@
         "given:big",
         "given:small"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "rule: number of oz = number of lb × 16"
+      "produces": 16,
+      "inputs": {
+        "ratio": 16
+      }
     },
     {
       "id": "s3",
@@ -23,8 +30,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "3 lb = 3 × 16 oz = 48 oz",
-      "answers": "q0be491d1aa"
+      "produces": 48,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 3,
+        "b": 16
+      }
     },
     {
       "id": "s4",
@@ -32,8 +43,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "7 lb = 7 × 16 oz = 112 oz",
-      "answers": "q0be491d1aa"
+      "produces": 112,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 7,
+        "b": 16
+      }
     },
     {
       "id": "s5",
@@ -41,7 +56,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "10 lb = 10 × 16 oz = 160 oz"
+      "produces": 160,
+      "inputs": {
+        "q": 10,
+        "unit": "lb",
+        "to": "oz"
+      }
     },
     {
       "id": "s6",
@@ -49,8 +69,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "17 lb = 17 × 16 oz = 272 oz",
-      "answers": "q01bc589874"
+      "produces": 272,
+      "answers": "q01bc589874",
+      "inputs": {
+        "a": 17,
+        "b": 16
+      }
     }
   ],
   "answer": [

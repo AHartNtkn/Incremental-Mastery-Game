@@ -8,7 +8,16 @@
         "given:counts",
         "given:u"
       ],
-      "produces": "each whole = 10 tenths: 2 ones = 10 tenths + 10 tenths"
+      "produces": [
+        10,
+        10
+      ],
+      "inputs": {
+        "count": 2,
+        "place": "1",
+        "u": "tenths"
+      },
+      "rule": "regroup"
     },
     {
       "id": "s2",
@@ -16,7 +25,15 @@
         "s1",
         "given:counts"
       ],
-      "produces": "10 tenths + 10 tenths + 4 tenths = 24 tenths"
+      "produces": 24,
+      "inputs": {
+        "regrouped": [
+          10,
+          10
+        ],
+        "count": 4
+      },
+      "rule": "add"
     }
   ],
   "answer": [

@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 ft = 12 in"
+      "produces": 12,
+      "inputs": {
+        "a": "ft",
+        "b": "in"
+      }
     },
     {
       "id": "s2",
@@ -16,14 +20,42 @@
         "given:q",
         "s1"
       ],
-      "produces": "9 ft = 9 × 12 in = 12 in + 12 in + 12 in + 12 in + 12 in + 12 in + 12 in + 12 in + 12 in"
+      "produces": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "inputs": {
+        "count": 9,
+        "ratio": 12
+      },
+      "rule": "repeat"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 = 108: 9 ft = 108 in",
+      "produces": 108,
+      "inputs": {
+        "ns": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ]
+      },
       "answers": "qa22fd14e48"
     }
   ],

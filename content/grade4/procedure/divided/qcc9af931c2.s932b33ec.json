@@ -7,7 +7,21 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "1 thousand renamed as 9 hundreds, 9 tens, 10 ones: 1 thousand 0 hundreds 0 tens 0 ones = 0 thousands 9 hundreds 9 tens 10 ones"
+      "produces": {
+        "1000": 0,
+        "100": 9,
+        "10": 9,
+        "1": 10
+      },
+      "inputs": {
+        "counts": {
+          "1000": 1,
+          "100": 0,
+          "10": 0,
+          "1": 0
+        },
+        "u": "ones"
+      }
     },
     {
       "id": "s2",
@@ -15,7 +29,7 @@
         "s1",
         "given:b"
       ],
-      "produces": "10 ones − 8 ones = 2 ones"
+      "produces": 2
     },
     {
       "id": "s3",
@@ -23,7 +37,7 @@
         "s1",
         "given:b"
       ],
-      "produces": "9 tens − 2 tens = 7 tens"
+      "produces": 70
     },
     {
       "id": "s4",
@@ -31,7 +45,7 @@
         "s1",
         "given:b"
       ],
-      "produces": "9 hundreds − 5 hundreds = 4 hundreds"
+      "produces": 400
     },
     {
       "id": "s5",
@@ -40,7 +54,7 @@
         "s3",
         "s4"
       ],
-      "produces": "4 hundreds 7 tens 2 ones = 472"
+      "produces": 472
     }
   ],
   "answer": [

@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 m = 100 cm"
+      "produces": 100,
+      "inputs": {
+        "a": "m",
+        "b": "cm"
+      }
     },
     {
       "id": "s2",
@@ -16,14 +20,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "3 m = 3 × 100 cm"
+      "produces": [
+        3,
+        100
+      ],
+      "inputs": {
+        "q": 3,
+        "of": 1,
+        "worth": 100
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "3 × 100 cm = 3 hundred cm = 300 cm"
+      "produces": 300,
+      "inputs": {
+        "a": 3,
+        "b": 100
+      },
+      "rule": "times"
     }
   ],
   "answer": [

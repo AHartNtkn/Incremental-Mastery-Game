@@ -7,7 +7,14 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "3.6 = 3 ones 6 tenths"
+      "produces": {
+        "1": 3,
+        "0.1": 6
+      },
+      "inputs": {
+        "x": "3.6"
+      },
+      "rule": "places"
     },
     {
       "id": "s2",
@@ -15,8 +22,15 @@
         "s1",
         "given:u"
       ],
-      "produces": "3 ones = 30 tenths; 30 tenths + 6 tenths = 36 tenths = 36/10",
-      "answers": "qcd838385ab"
+      "produces": 36,
+      "answers": "qcd838385ab",
+      "inputs": {
+        "counts": {
+          "1": 3,
+          "0.1": 6
+        },
+        "u": "tenths"
+      }
     }
   ],
   "answer": [

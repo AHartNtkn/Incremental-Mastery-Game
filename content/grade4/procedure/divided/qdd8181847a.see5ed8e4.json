@@ -8,14 +8,27 @@
         "given:x",
         "given:y"
       ],
-      "produces": "0.15 = 15 hundredths (1 tenth 5 hundredths); 0.51 = 51 hundredths (5 tenths 1 hundredth)"
+      "produces": [
+        "15/100",
+        "51/100"
+      ],
+      "inputs": {
+        "x": "0.15",
+        "y": "0.51"
+      },
+      "rule": "hundredths"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "15 hundredths < 51 hundredths: 0.15 < 0.51"
+      "produces": "0.51",
+      "inputs": {
+        "x": "15/100",
+        "y": "51/100"
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

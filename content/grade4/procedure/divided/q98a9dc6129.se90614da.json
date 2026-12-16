@@ -1,43 +1,100 @@
 {
-  "problem": "q98a9dc6129",
-  "solution": "se90614da",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:paper",
-        "given:shape"
-      ],
-      "produces": "a 100° angle at C, drawn with the protractor: rays CA and CB (100° > 90°)"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:shape"
-      ],
-      "produces": "sides CA and CB each marked 2 in long with the ruler"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "segment AB joining the free ends: triangle ABC"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "given:shape"
-      ],
-      "produces": "1 angle of 100°, more than 90°, and 2 sides of 2 in: an obtuse isosceles triangle"
+ "problem": "q98a9dc6129",
+ "solution": "se90614da",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:paper",
+    "given:shape"
+   ],
+   "produces": 100,
+   "inputs": {
+    "paper": "plain",
+    "shape": {
+     "sides": 3,
+     "obtuse_angles": 1,
+     "equal_sides": [
+      ">=",
+      2
+     ]
     }
-  ],
-  "answer": [
+   },
+   "rule": "angle"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:shape"
+   ],
+   "produces": {
+    "angle": 100,
+    "marks": [
+     2,
+     2
+    ]
+   },
+   "inputs": {
+    "angle": 100,
+    "shape": {
+     "sides": 3,
+     "obtuse_angles": 1,
+     "equal_sides": [
+      ">=",
+      2
+     ]
+    }
+   },
+   "rule": "legs"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": {
+    "angle": 100,
+    "sides": [
+     2,
+     2
+    ]
+   },
+   "inputs": {
+    "marked": {
+     "angle": 100,
+     "marks": [
+      2,
+      2
+     ]
+    }
+   },
+   "rule": "join_ends"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s2",
     "s3",
-    "s4"
-  ]
+    "given:shape"
+   ],
+   "produces": "obtuse isosceles triangle",
+   "inputs": {
+    "shape": {
+     "sides": 3,
+     "obtuse_angles": 1,
+     "equal_sides": [
+      ">=",
+      2
+     ]
+    }
+   },
+   "rule": "name"
+  }
+ ],
+ "answer": [
+  "s3",
+  "s4"
+ ]
 }

@@ -8,14 +8,47 @@
         "given:shape",
         "given:corner"
       ],
-      "produces": "two corners of the equilateral triangle (60° each) fill the rhombus's obtuse corner exactly: corner = 60° + 60°"
+      "produces": [
+        60,
+        60
+      ],
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1.5,
+              0.9
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ]
+        },
+        "corner": 1
+      },
+      "rule": "fill"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "60° + 60° = 120°: the corner measures 120°",
+      "produces": 120,
+      "inputs": {
+        "parts": [
+          60,
+          60
+        ]
+      },
       "answers": "q73c1dab9b6"
     }
   ],

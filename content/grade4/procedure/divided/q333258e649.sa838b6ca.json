@@ -7,14 +7,24 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "2 pt = 4 c"
+      "produces": 4,
+      "inputs": {
+        "q": 2,
+        "unit": "pt",
+        "to": "c"
+      },
+      "rule": "result"
     },
     {
       "id": "s2",
       "works_on": [
         "given:a"
       ],
-      "produces": "1 qt = 2 pt"
+      "produces": 2,
+      "inputs": {
+        "a": "qt",
+        "b": "pt"
+      }
     },
     {
       "id": "s3",
@@ -22,7 +32,13 @@
         "s1",
         "s2"
       ],
-      "produces": "1 qt = 2 pt = 4 c: 1 qt is 4 times 1 c"
+      "produces": 4,
+      "inputs": {
+        "ratio": 2,
+        "n": 2,
+        "worth": 4
+      },
+      "rule": "via"
     }
   ],
   "answer": [

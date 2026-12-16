@@ -8,7 +8,14 @@
         "given:l",
         "given:width"
       ],
-      "produces": "the border and the 12 ft square make a larger square of side 3 1/2 + 12 + 3 1/2 = 19: 19 ft",
+      "produces": 19,
+      "inputs": {
+        "xs": [
+          "3 1/2",
+          12,
+          "3 1/2"
+        ]
+      },
       "answers": "q0daeb10a99"
     },
     {
@@ -17,14 +24,29 @@
         "given:l",
         "s1"
       ],
-      "produces": "A = (19 × 19) − (12 × 12)"
+      "produces": "(19 × 19) − (12 × 12)",
+      "inputs": {
+        "whole": [
+          19,
+          19
+        ],
+        "part": [
+          "12 ft",
+          "12 ft"
+        ]
+      },
+      "rule": "take_away"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "19 × 19 = 361",
+      "produces": 361,
+      "inputs": {
+        "a": 19,
+        "b": 19
+      },
       "answers": "q01bc589874"
     },
     {
@@ -32,7 +54,11 @@
       "works_on": [
         "s2"
       ],
-      "produces": "12 × 12 = 144",
+      "produces": 144,
+      "inputs": {
+        "a": 12,
+        "b": 12
+      },
       "answers": "q01bc589874"
     },
     {
@@ -41,7 +67,11 @@
         "s3",
         "s4"
       ],
-      "produces": "361 − 144 = 217: A = 217 ft²",
+      "produces": 217,
+      "inputs": {
+        "a": 361,
+        "b": 144
+      },
       "answers": "q8d88cb0c74"
     }
   ],

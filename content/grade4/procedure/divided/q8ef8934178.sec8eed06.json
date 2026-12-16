@@ -1,41 +1,56 @@
 {
-  "problem": "q8ef8934178",
-  "solution": "sec8eed06",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "5 thousands < 7: 5,600 = 56 hundreds"
+ "problem": "q8ef8934178",
+ "solution": "sec8eed06",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 56
+   },
+   "inputs": {
+    "n": 5600
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": {
+    "100": 8
+   },
+   "inputs": {
+    "a": {
+     "100": 56
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "8 × 7 = 56 ≤ 56 < 63 = 9 × 7: 56 hundreds ÷ 7 = 8 hundreds"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "56 hundreds − 56 hundreds = 0 hundreds left"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "8 hundreds = 800: 5,600 ÷ 7 = 800"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+    "b": 7
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": {
+    "100": 0
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 800
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

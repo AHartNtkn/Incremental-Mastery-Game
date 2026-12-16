@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 kg = 1,000 g"
+      "produces": 1000,
+      "inputs": {
+        "a": "kg",
+        "b": "g"
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,15 @@
         "given:q",
         "s1"
       ],
-      "produces": "3,000 g = 3 thousand g = 3 × 1,000 g"
+      "produces": [
+        3,
+        1000
+      ],
+      "inputs": {
+        "q": 3000,
+        "ratio": 1000
+      },
+      "rule": "groups"
     },
     {
       "id": "s3",
@@ -24,7 +36,15 @@
         "s2",
         "s1"
       ],
-      "produces": "3 × 1,000 g = 3 × 1 kg = 3 kg"
+      "produces": 3,
+      "inputs": {
+        "groups": [
+          3,
+          1000
+        ],
+        "ratio": 1000
+      },
+      "rule": "rename"
     }
   ],
   "answer": [

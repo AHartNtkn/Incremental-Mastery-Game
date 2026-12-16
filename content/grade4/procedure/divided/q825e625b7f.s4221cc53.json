@@ -8,21 +8,34 @@
         "given:x",
         "given:y"
       ],
-      "produces": "0.5 = 5/10; 0.50 = 50/100"
+      "produces": [
+        "5/10",
+        "50/100"
+      ],
+      "inputs": {
+        "x": [
+          "0.5",
+          "0.50"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "5 tenths = 50 hundredths: 5/10 = 50/100"
+      "produces": "50/100",
+      "inputs": {
+        "x": "5/10",
+        "k": 10
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "0.5 = 5/10 = 50/100 = 0.50: equal"
+      "produces": true
     }
   ],
   "answer": [

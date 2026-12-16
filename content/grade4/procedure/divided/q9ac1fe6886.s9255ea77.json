@@ -8,14 +8,25 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "15 lb = 10 lb + 5 lb"
+      "produces": [
+        10,
+        5
+      ],
+      "inputs": {
+        "q": 15
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +34,26 @@
         "s2",
         "s1"
       ],
-      "produces": "10 lb = 10 × 16 oz"
+      "produces": [
+        10,
+        16
+      ],
+      "inputs": {
+        "count": 10,
+        "ratio": 16
+      },
+      "rule": "times"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "10 × 16 oz = 160 oz",
+      "produces": 160,
+      "inputs": {
+        "a": 16,
+        "b": 10
+      },
       "answers": "qe8a17bbed5"
     },
     {
@@ -39,14 +62,26 @@
         "s2",
         "s1"
       ],
-      "produces": "5 lb = 5 × 16 oz"
+      "produces": [
+        5,
+        16
+      ],
+      "inputs": {
+        "count": 5,
+        "ratio": 16
+      },
+      "rule": "times"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "5 × 16 oz = 80 oz",
+      "produces": 80,
+      "inputs": {
+        "a": 5,
+        "b": 16
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -56,7 +91,11 @@
         "s6",
         "s2"
       ],
-      "produces": "15 lb = 160 oz + 80 oz = 240 oz",
+      "produces": 240,
+      "inputs": {
+        "a": 160,
+        "b": 80
+      },
       "answers": "q138dfb551a"
     }
   ],

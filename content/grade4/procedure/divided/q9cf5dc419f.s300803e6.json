@@ -1,50 +1,85 @@
 {
-  "problem": "q9cf5dc419f",
-  "solution": "s300803e6",
-  "steps": [
+ "problem": "q9cf5dc419f",
+ "solution": "s300803e6",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
     {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "4 hundreds shared into 3 groups: 1 hundred in each group, 1 hundred left"
+     "100": 1
     },
     {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:a"
-      ],
-      "produces": "1 hundred and 8 tens = 18 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:b"
-      ],
-      "produces": "18 tens shared into 3 groups: 6 tens in each group, 0 tens left"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 ones shared into 3 groups: 1 one in each group, 0 ones left"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s3",
-        "s4"
-      ],
-      "produces": "each group: 1 hundred 6 tens 1 one = 161"
+     "100": 1
     }
-  ],
-  "answer": [
-    "s5"
-  ]
+   ],
+   "inputs": {
+    "a": {
+     "100": 4
+    },
+    "b": 3
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:a"
+   ],
+   "produces": {
+    "10": 18
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:b"
+   ],
+   "produces": [
+    {
+     "10": 6
+    },
+    {
+     "10": 0
+    }
+   ],
+   "inputs": {
+    "a": {
+     "10": 18
+    },
+    "b": 3
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    {
+     "1": 1
+    },
+    {
+     "1": 0
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s3",
+    "s4"
+   ],
+   "produces": 161
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

@@ -16,8 +16,15 @@
       "works_on": [
         "given:known"
       ],
-      "produces": "97 + 128 + 63 = 288: the known parts make 288°",
-      "answers": "q3ded58876c"
+      "produces": 288,
+      "answers": "q3ded58876c",
+      "inputs": {
+        "ns": [
+          97,
+          128,
+          63
+        ]
+      }
     },
     {
       "id": "s3",
@@ -26,8 +33,12 @@
         "s2",
         "given:whole"
       ],
-      "produces": "360 − 288 = 72: the 4 equal parts make 72°",
-      "answers": "qaab8fe5d2b"
+      "produces": 72,
+      "answers": "qaab8fe5d2b",
+      "inputs": {
+        "a": 360,
+        "b": 288
+      }
     },
     {
       "id": "s4",
@@ -35,8 +46,15 @@
         "s3",
         "given:n"
       ],
-      "produces": "72 ÷ 4 = 18: each unknown part is 18°",
-      "answers": "q00e511d685"
+      "produces": [
+        18,
+        0
+      ],
+      "answers": "q00e511d685",
+      "inputs": {
+        "a": 72,
+        "b": 4
+      }
     }
   ],
   "answer": [

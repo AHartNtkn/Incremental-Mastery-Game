@@ -7,7 +7,11 @@
       "works_on": [
         "given:data"
       ],
-      "produces": "3/4 = (3 × 2)/(4 × 2) = 6/8",
+      "produces": "6/8",
+      "inputs": {
+        "x": "3/4",
+        "d": 8
+      },
       "answers": "q0f84847311"
     },
     {
@@ -15,7 +19,11 @@
       "works_on": [
         "given:data"
       ],
-      "produces": "3 1/2 = 3 4/8 (1/2 = (1 × 4)/(2 × 4) = 4/8)",
+      "produces": "3 4/8",
+      "inputs": {
+        "x": "3 1/2",
+        "d": 8
+      },
       "answers": "q0f84847311"
     },
     {
@@ -23,7 +31,11 @@
       "works_on": [
         "given:data"
       ],
-      "produces": "4 1/4 = 4 2/8 (1/4 = (1 × 2)/(4 × 2) = 2/8)",
+      "produces": "4 2/8",
+      "inputs": {
+        "x": "4 1/4",
+        "d": 8
+      },
       "answers": "q0f84847311"
     },
     {
@@ -31,7 +43,11 @@
       "works_on": [
         "given:data"
       ],
-      "produces": "1 1/2 = 1 4/8 (1/2 = (1 × 4)/(2 × 4) = 4/8)",
+      "produces": "1 4/8",
+      "inputs": {
+        "x": "1 1/2",
+        "d": 8
+      },
       "answers": "q0f84847311"
     },
     {
@@ -43,14 +59,33 @@
         "s3",
         "s4"
       ],
-      "produces": "whole parts 2, 0, 4, 3, 0, 4, 2, 3, 4, 1: greatest 4: 4 1/8, 4 2/8 (4 1/4) and 4 2/8"
+      "produces": [
+        "4 1/8",
+        "4 1/4",
+        "4 2/8"
+      ],
+      "inputs": {
+        "data": [
+          "2 3/8",
+          "3/4",
+          "4 1/8",
+          "3 1/2",
+          "7/8",
+          "4 1/4",
+          "2 6/8",
+          "3 7/8",
+          "4 2/8",
+          "1 1/2"
+        ]
+      },
+      "rule": "greatest_whole"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "2/8 > 1/8: the greatest is 4 2/8"
+      "produces": "4 2/8"
     },
     {
       "id": "s7",
@@ -61,14 +96,32 @@
         "s3",
         "s4"
       ],
-      "produces": "whole parts: only 6/8 (3/4) and 7/8 have 0 wholes"
+      "produces": [
+        "3/4",
+        "7/8"
+      ],
+      "inputs": {
+        "data": [
+          "2 3/8",
+          "3/4",
+          "4 1/8",
+          "3 1/2",
+          "7/8",
+          "4 1/4",
+          "2 6/8",
+          "3 7/8",
+          "4 2/8",
+          "1 1/2"
+        ]
+      },
+      "rule": "least_whole"
     },
     {
       "id": "s8",
       "works_on": [
         "s7"
       ],
-      "produces": "6/8 < 7/8: the least is 6/8"
+      "produces": "6/8"
     },
     {
       "id": "s9",
@@ -76,14 +129,26 @@
         "s6",
         "s8"
       ],
-      "produces": "range = 4 2/8 − 6/8"
+      "produces": [
+        "4 2/8",
+        "6/8"
+      ],
+      "inputs": {
+        "greatest": "4 2/8",
+        "least": "6/8"
+      },
+      "rule": "setup"
     },
     {
       "id": "s10",
       "works_on": [
         "s9"
       ],
-      "produces": "4 2/8 − 6/8 = 3 10/8 − 6/8 = 3 4/8 (4 2/8 = 3 + 1 2/8 = 3 + 10/8; 10/8 − 6/8 = 4/8; 3 − 0 = 3)",
+      "produces": "3 4/8",
+      "inputs": {
+        "x": "4 2/8",
+        "y": "6/8"
+      },
       "answers": "q2346f675b1"
     },
     {
@@ -91,7 +156,10 @@
       "works_on": [
         "s10"
       ],
-      "produces": "4/8 = (4 ÷ 4)/(8 ÷ 4) = 1/2: range 3 4/8 = 3 1/2",
+      "produces": "3 1/2",
+      "inputs": {
+        "x": "3 4/8"
+      },
       "answers": "q0e0cb2e55e"
     }
   ],

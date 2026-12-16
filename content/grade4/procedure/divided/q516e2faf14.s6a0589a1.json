@@ -1,24 +1,32 @@
 {
-  "problem": "q516e2faf14",
-  "solution": "s6a0589a1",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "8 hundreds ÷ 2 = 4 hundreds"
+ "problem": "q516e2faf14",
+ "solution": "s6a0589a1",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 4
+   },
+   "inputs": {
+    "c": {
+     "100": 8
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4 hundreds = 400"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+    "b": 2
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 400
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

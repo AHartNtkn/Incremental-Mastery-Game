@@ -1,115 +1,169 @@
 {
-  "problem": "q47b041ff87",
-  "solution": "seeb2c66c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 thousands < 3: 2 thousands and 2 hundreds = 22 hundreds"
+ "problem": "q47b041ff87",
+ "solution": "seeb2c66c",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": 22,
+   "inputs": {
+    "counts": {
+     "1000": 2,
+     "100": 2
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "22 hundreds ÷ 3: 7 hundreds in the quotient"
+    "u": "hundreds"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": {
+    "100": 7
+   },
+   "inputs": {
+    "a": {
+     "100": 22
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:b"
-      ],
-      "produces": "7 hundreds × 3 = 21 hundreds"
+    "b": 3
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:b"
+   ],
+   "produces": 2100,
+   "inputs": {
+    "a": 700,
+    "b": 3
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": {
+    "100": 1
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "given:a"
+   ],
+   "produces": {
+    "10": 15
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "given:b"
+   ],
+   "produces": {
+    "10": 5
+   },
+   "inputs": {
+    "a": {
+     "10": 15
     },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "22 hundreds − 21 hundreds = 1 hundred left"
+    "b": 3
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6",
+    "given:b"
+   ],
+   "produces": 150,
+   "inputs": {
+    "a": 50,
+    "b": 3
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s5",
+    "s7"
+   ],
+   "produces": {
+    "10": 0
+   }
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s8",
+    "given:a"
+   ],
+   "produces": {
+    "1": 4
+   }
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s9",
+    "given:b"
+   ],
+   "produces": {
+    "1": 1
+   },
+   "inputs": {
+    "a": {
+     "1": 4
     },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "given:a"
-      ],
-      "produces": "1 hundred and 5 tens = 15 tens"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "given:b"
-      ],
-      "produces": "15 tens ÷ 3: 5 tens in the quotient"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "given:b"
-      ],
-      "produces": "5 tens × 3 = 15 tens"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s5",
-        "s7"
-      ],
-      "produces": "15 tens − 15 tens = 0 tens left"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s8",
-        "given:a"
-      ],
-      "produces": "0 tens and 4 ones = 4 ones"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s9",
-        "given:b"
-      ],
-      "produces": "4 ones ÷ 3: 1 one in the quotient"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s10",
-        "given:b"
-      ],
-      "produces": "1 one × 3 = 3 ones"
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "s9",
-        "s11"
-      ],
-      "produces": "4 ones − 3 ones = 1 one left: remainder 1"
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "s2",
-        "s6",
-        "s10",
-        "s12"
-      ],
-      "produces": "quotient 7 hundreds 5 tens 1 one = 751, remainder 1"
-    }
-  ],
-  "answer": [
-    "s13"
-  ]
+    "b": 3
+   }
+  },
+  {
+   "id": "s11",
+   "works_on": [
+    "s10",
+    "given:b"
+   ],
+   "produces": {
+    "1": 3
+   }
+  },
+  {
+   "id": "s12",
+   "works_on": [
+    "s9",
+    "s11"
+   ],
+   "produces": {
+    "1": 1
+   }
+  },
+  {
+   "id": "s13",
+   "works_on": [
+    "s2",
+    "s6",
+    "s10",
+    "s12"
+   ],
+   "produces": [
+    751,
+    1
+   ]
+  }
+ ],
+ "answer": [
+  "s13"
+ ]
 }

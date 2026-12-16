@@ -1,24 +1,32 @@
 {
-  "problem": "q74f0bc5aa4",
-  "solution": "s2073e9dc",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "9 hundreds ÷ 3 = 3 hundreds"
+ "problem": "q74f0bc5aa4",
+ "solution": "s2073e9dc",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 3
+   },
+   "inputs": {
+    "c": {
+     "100": 9
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 hundreds = 300"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+    "b": 3
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 300
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

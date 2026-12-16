@@ -8,14 +8,21 @@
         "given:big",
         "given:small"
       ],
-      "produces": "1 gal = 4 qt"
+      "produces": 4,
+      "inputs": {
+        "a": "gal",
+        "b": "qt"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "rule: number of qt = number of gal × 4"
+      "produces": 4,
+      "inputs": {
+        "ratio": 4
+      }
     },
     {
       "id": "s3",
@@ -23,7 +30,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "3 gal = 3 × 4 qt = 12 qt"
+      "produces": 12,
+      "inputs": {
+        "q": 3,
+        "unit": "gal",
+        "to": "qt"
+      }
     },
     {
       "id": "s4",
@@ -31,7 +43,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "5 gal = 5 × 4 qt = 20 qt"
+      "produces": 20,
+      "inputs": {
+        "q": 5,
+        "unit": "gal",
+        "to": "qt"
+      }
     },
     {
       "id": "s5",
@@ -39,7 +56,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "10 gal = 10 × 4 qt = 40 qt"
+      "produces": 40,
+      "inputs": {
+        "q": 10,
+        "unit": "gal",
+        "to": "qt"
+      }
     },
     {
       "id": "s6",
@@ -47,8 +69,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "13 gal = 13 × 4 qt = 52 qt",
-      "answers": "q0be491d1aa"
+      "produces": 52,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 13,
+        "b": 4
+      }
     }
   ],
   "answer": [

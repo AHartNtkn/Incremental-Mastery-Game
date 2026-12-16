@@ -7,24 +7,36 @@
       "works_on": [
         "given:d"
       ],
-      "produces": "∠QRS is more than a straight angle",
+      "produces": ">",
       "decides": [
         "s3"
-      ]
+      ],
+      "inputs": {
+        "d": 230
+      },
+      "rule": "vs_straight"
     },
     {
       "id": "s2",
       "works_on": [
         "given:d"
       ],
-      "produces": "∠QRS + the other angle at R = 360° (a full turn)"
+      "produces": 360,
+      "inputs": {
+        "d": 230
+      },
+      "rule": "full_turn"
     },
     {
       "id": "s3",
       "works_on": [
         "given:d"
       ],
-      "produces": "the other angle at R measures 130°"
+      "produces": 130,
+      "inputs": {
+        "d": 230
+      },
+      "rule": "other_side"
     },
     {
       "id": "s4",
@@ -32,8 +44,12 @@
         "s2",
         "s3"
       ],
-      "produces": "360° − 130° = 230°: ∠QRS = 230°",
-      "answers": "qd78f219998"
+      "produces": 230,
+      "answers": "qd78f219998",
+      "inputs": {
+        "a": 360,
+        "b": 130
+      }
     }
   ],
   "answer": [

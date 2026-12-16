@@ -1,34 +1,46 @@
 {
-  "problem": "qf73cee2f57",
-  "solution": "sf7523e05",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "6 ones ÷ 4: 1 one in the quotient"
+ "problem": "qf73cee2f57",
+ "solution": "sf7523e05",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1": 1
+   },
+   "inputs": {
+    "c": {
+     "1": 6
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "1 one × 4 = 4 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s2"
-      ],
-      "produces": "6 ones − 4 ones = 2 ones left: remainder 2"
-    }
-  ],
-  "answer": [
+    "b": 4
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
     "s1",
-    "s3"
-  ]
+    "given:b"
+   ],
+   "produces": {
+    "1": 4
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "s2"
+   ],
+   "produces": {
+    "1": 2
+   }
+  }
+ ],
+ "answer": [
+  "s1",
+  "s3"
+ ]
 }

@@ -7,21 +7,69 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "800.08 = 8 hundreds 0 tens 0 ones 0 tenths 8 hundredths"
+      "produces": {
+        "100": 8,
+        "10": 0,
+        "1": 0,
+        "0.1": 0,
+        "0.01": 8
+      },
+      "inputs": {
+        "x": "800.08"
+      },
+      "rule": "places"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "(8 × 100) + (8 × 1/100)"
+      "produces": [
+        [
+          8,
+          100
+        ],
+        [
+          8,
+          "1/100"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "100": 8,
+          "10": 0,
+          "1": 0,
+          "0.1": 0,
+          "0.01": 8
+        }
+      },
+      "rule": "with_fractions"
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "(8 × 100) + (8 × 0.01)"
+      "produces": [
+        [
+          8,
+          100
+        ],
+        [
+          8,
+          "0.01"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "100": 8,
+          "10": 0,
+          "1": 0,
+          "0.1": 0,
+          "0.01": 8
+        }
+      },
+      "rule": "with_decimals"
     }
   ],
   "answer": [

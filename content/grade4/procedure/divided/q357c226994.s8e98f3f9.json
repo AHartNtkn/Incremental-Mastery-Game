@@ -8,7 +8,24 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "other side = (600 ÷ 3) + (72 ÷ 3)"
+      "produces": [
+        [
+          600,
+          3
+        ],
+        [
+          72,
+          3
+        ]
+      ],
+      "inputs": {
+        "side": 3,
+        "areas": [
+          600,
+          72
+        ]
+      },
+      "rule": "split"
     },
     {
       "id": "s2",
@@ -16,7 +33,14 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "600 ÷ 3 = 200"
+      "produces": [
+        200,
+        0
+      ],
+      "inputs": {
+        "a": 600,
+        "b": 3
+      }
     },
     {
       "id": "s3",
@@ -24,8 +48,15 @@
         "given:side",
         "given:areas"
       ],
-      "produces": "72 ÷ 3 = 24",
-      "answers": "q2ad94da113"
+      "produces": [
+        24,
+        0
+      ],
+      "answers": "q2ad94da113",
+      "inputs": {
+        "a": 72,
+        "b": 3
+      }
     },
     {
       "id": "s4",
@@ -34,7 +65,7 @@
         "s2",
         "s3"
       ],
-      "produces": "200 + 24 = 224"
+      "produces": 224
     }
   ],
   "answer": [

@@ -7,21 +7,74 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "38.09 = 3 tens 8 ones 0 tenths 9 hundredths"
+      "produces": {
+        "10": 3,
+        "1": 8,
+        "0.1": 0,
+        "0.01": 9
+      },
+      "inputs": {
+        "x": "38.09"
+      },
+      "rule": "places"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "(3 × 10) + (8 × 1) + (9 × 1/100)"
+      "produces": [
+        [
+          3,
+          10
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          "1/100"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "10": 3,
+          "1": 8,
+          "0.1": 0,
+          "0.01": 9
+        }
+      },
+      "rule": "with_fractions"
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "(3 × 10) + (8 × 1) + (9 × 0.01)"
+      "produces": [
+        [
+          3,
+          10
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          9,
+          "0.01"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "10": 3,
+          "1": 8,
+          "0.1": 0,
+          "0.01": 9
+        }
+      },
+      "rule": "with_decimals"
     }
   ],
   "answer": [

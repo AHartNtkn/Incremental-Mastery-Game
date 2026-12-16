@@ -7,14 +7,162 @@
       "works_on": [
         "given:rect"
       ],
-      "produces": "both diagonals cut the rectangle into 4 triangles meeting at its centre: 2 alike on the long sides, 2 alike on the short sides"
+      "produces": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            2.5,
+            1.5
+          ]
+        ],
+        [
+          [
+            5,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2.5,
+            1.5
+          ]
+        ],
+        [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            2.5,
+            1.5
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2.5,
+            1.5
+          ]
+        ]
+      ],
+      "inputs": {
+        "rect": {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "segments": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            [
+              [
+                0,
+                3
+              ],
+              [
+                5,
+                0
+              ]
+            ]
+          ]
+        }
+      },
+      "rule": "pieces"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "a long-side triangle cut in half along the line through the centre parallel to the short sides: 2 right triangles"
+      "produces": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            2.5,
+            0
+          ],
+          [
+            2.5,
+            1.5
+          ]
+        ],
+        [
+          [
+            2.5,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            2.5,
+            1.5
+          ]
+        ]
+      ],
+      "inputs": {
+        "triangle": [
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            2.5,
+            1.5
+          ]
+        ]
+      },
+      "rule": "halve"
     },
     {
       "id": "s3",
@@ -22,7 +170,54 @@
         "s1",
         "s2"
       ],
-      "produces": "the 2 halves put side by side make a triangle that exactly covers a short-side triangle: a long-side triangle and a short-side triangle have equal area"
+      "produces": true,
+      "inputs": {
+        "halves": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              2.5,
+              0
+            ],
+            [
+              2.5,
+              1.5
+            ]
+          ],
+          [
+            [
+              2.5,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              2.5,
+              1.5
+            ]
+          ]
+        ],
+        "triangle": [
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            2.5,
+            1.5
+          ]
+        ]
+      },
+      "rule": "cover"
     },
     {
       "id": "s4",
@@ -30,7 +225,69 @@
         "s1",
         "s3"
       ],
-      "produces": "all 4 triangles have equal area: each is 1/4 of the rectangle; yes, they are fourths"
+      "produces": true,
+      "inputs": {
+        "pieces": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              2.5,
+              1.5
+            ]
+          ],
+          [
+            [
+              5,
+              3
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2.5,
+              1.5
+            ]
+          ],
+          [
+            [
+              5,
+              0
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              2.5,
+              1.5
+            ]
+          ],
+          [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2.5,
+              1.5
+            ]
+          ]
+        ],
+        "covers": true
+      },
+      "rule": "conclude"
     }
   ],
   "answer": [

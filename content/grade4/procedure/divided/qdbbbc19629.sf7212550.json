@@ -8,7 +8,11 @@
         "given:q",
         "given:to"
       ],
-      "produces": "1 kg = 1,000 g"
+      "produces": 1000,
+      "inputs": {
+        "a": "kg",
+        "b": "g"
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,12 @@
         "s1",
         "given:q"
       ],
-      "produces": "1 kg 500 g = 1,000 g + 500 g = 1 thousand 5 hundreds g = 1,500 g"
+      "produces": 1500,
+      "inputs": {
+        "a": 1000,
+        "b": 500
+      },
+      "rule": "add"
     }
   ],
   "answer": [

@@ -1,74 +1,105 @@
 {
-  "problem": "q4772405820",
-  "solution": "s50bfbe46",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "6 tens ÷ 5: 1 ten in the quotient"
+ "problem": "q4772405820",
+ "solution": "s50bfbe46",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "10": 1
+   },
+   "inputs": {
+    "a": {
+     "10": 6
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "1 ten × 5 = 5 tens"
+    "b": 5
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": 50,
+   "inputs": {
+    "a": 10,
+    "b": 5
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "s2"
+   ],
+   "produces": {
+    "10": 1
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:a"
+   ],
+   "produces": {
+    "1": 16
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "given:b"
+   ],
+   "produces": {
+    "1": 3
+   },
+   "inputs": {
+    "a": {
+     "1": 16
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s2"
-      ],
-      "produces": "6 tens − 5 tens = 1 ten left"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:a"
-      ],
-      "produces": "1 ten and 6 ones = 16 ones"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "given:b"
-      ],
-      "produces": "16 ones ÷ 5: 3 ones in the quotient"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "given:b"
-      ],
-      "produces": "3 ones × 5 = 15 ones"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s4",
-        "s6"
-      ],
-      "produces": "16 ones − 15 ones = 1 one left: remainder 1"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s1",
-        "s5",
-        "s7"
-      ],
-      "produces": "quotient 1 ten 3 ones = 13, remainder 1"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+    "b": 5
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "given:b"
+   ],
+   "produces": {
+    "1": 15
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s4",
+    "s6"
+   ],
+   "produces": {
+    "1": 1
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s1",
+    "s5",
+    "s7"
+   ],
+   "produces": [
+    13,
+    1
+   ]
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

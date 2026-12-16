@@ -7,14 +7,22 @@
       "works_on": [
         "given:corners"
       ],
-      "produces": "an equilateral triangle's corner: 60°"
+      "produces": 60,
+      "inputs": {
+        "shape": "equilateral triangle"
+      },
+      "rule": "corner"
     },
     {
       "id": "s2",
       "works_on": [
         "given:corners"
       ],
-      "produces": "a square's corner: 90°"
+      "produces": 90,
+      "inputs": {
+        "shape": "square"
+      },
+      "rule": "corner"
     },
     {
       "id": "s3",
@@ -22,7 +30,14 @@
         "s1",
         "s2"
       ],
-      "produces": "60° + 90° = 150°"
+      "produces": 150,
+      "inputs": {
+        "parts": [
+          60,
+          90
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

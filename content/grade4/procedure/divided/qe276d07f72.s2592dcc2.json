@@ -7,14 +7,28 @@
       "works_on": [
         "given:d"
       ],
-      "produces": "pattern block corners of 30° and 30° fill the angle"
+      "produces": [
+        30,
+        30
+      ],
+      "inputs": {
+        "d": 60
+      },
+      "rule": "fill"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "30° + 30° = 60°"
+      "produces": 60,
+      "inputs": {
+        "parts": [
+          30,
+          30
+        ]
+      },
+      "rule": "add"
     }
   ],
   "answer": [

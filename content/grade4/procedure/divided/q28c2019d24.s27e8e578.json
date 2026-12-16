@@ -8,21 +8,34 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 ft = 12 in"
+      "produces": 12,
+      "inputs": {
+        "a": "ft",
+        "b": "in"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "1/2 ft = 12 in ÷ 2"
+      "produces": [
+        12,
+        2
+      ],
+      "inputs": {
+        "q": "1/2",
+        "of": 1,
+        "worth": 12
+      },
+      "rule": "share"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "12 in ÷ 2 = 6 in"
+      "produces": 6
     },
     {
       "id": "s4",
@@ -30,14 +43,23 @@
         "given:q",
         "s3"
       ],
-      "produces": "1/4 ft = half of 1/2 ft = 6 in ÷ 2"
+      "produces": [
+        6,
+        2
+      ],
+      "inputs": {
+        "q": "1/4",
+        "of": "1/2",
+        "worth": 6
+      },
+      "rule": "share"
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "6 in ÷ 2 = 3 in"
+      "produces": 3
     }
   ],
   "answer": [

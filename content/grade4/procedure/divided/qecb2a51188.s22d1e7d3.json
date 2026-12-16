@@ -7,7 +7,11 @@
       "works_on": [
         "given:l"
       ],
-      "produces": "4 ft 10 in = (4 × 12 in) + 10 in = 48 in + 10 in = 58 in",
+      "produces": 58,
+      "inputs": {
+        "q": "4 ft 10 in",
+        "to": "in"
+      },
       "answers": "q15361b5cd0"
     },
     {
@@ -15,14 +19,24 @@
       "works_on": [
         "given:width"
       ],
-      "produces": "each side of the outer rectangle = the inner side + 5 1/2 in + 5 1/2 in"
+      "produces": "5 1/2 + 5 1/2",
+      "inputs": {
+        "width": "5 1/2 in"
+      },
+      "rule": "both_ends"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "5 1/2 + 5 1/2 = (5 + 5) + (1/2 + 1/2) = 10 + 2/2 = 10 + 1 = 11: 11 in",
+      "produces": 11,
+      "inputs": {
+        "xs": [
+          "5 1/2",
+          "5 1/2"
+        ]
+      },
       "answers": "q37b53502df"
     },
     {
@@ -32,7 +46,11 @@
         "s2",
         "s3"
       ],
-      "produces": "outer length = 58 in + 11 in = 69 in",
+      "produces": 69,
+      "inputs": {
+        "a": 58,
+        "b": 11
+      },
       "answers": "q226afab773"
     },
     {
@@ -42,7 +60,11 @@
         "s2",
         "s3"
       ],
-      "produces": "outer width = 47 in + 11 in = 58 in",
+      "produces": 58,
+      "inputs": {
+        "a": 47,
+        "b": 11
+      },
       "answers": "q226afab773"
     },
     {
@@ -51,7 +73,11 @@
         "s4",
         "s5"
       ],
-      "produces": "outer area = 69 in × 58 in = (69 × 8) + (69 × 50) = 552 + 3,450 = 4,002 in²",
+      "produces": 4002,
+      "inputs": {
+        "l": 69,
+        "w": 58
+      },
       "answers": "q18dd614a87"
     },
     {
@@ -60,7 +86,11 @@
         "s1",
         "given:w"
       ],
-      "produces": "inner area = 58 in × 47 in = (58 × 7) + (58 × 40) = 406 + 2,320 = 2,726 in²",
+      "produces": 2726,
+      "inputs": {
+        "l": 58,
+        "w": 47
+      },
       "answers": "q18dd614a87"
     },
     {
@@ -69,14 +99,23 @@
         "s6",
         "s7"
       ],
-      "produces": "A = 4,002 in² − 2,726 in²"
+      "produces": "4002 − 2726",
+      "inputs": {
+        "whole": 4002,
+        "part": 2726
+      },
+      "rule": "take_away"
     },
     {
       "id": "s9",
       "works_on": [
         "s8"
       ],
-      "produces": "4,002 − 2,726 = 1,276: A = 1,276 in²",
+      "produces": 1276,
+      "inputs": {
+        "a": 4002,
+        "b": 2726
+      },
       "answers": "qcc9af931c2"
     }
   ],

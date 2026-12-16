@@ -8,7 +8,14 @@
         "given:w",
         "given:width"
       ],
-      "produces": "5 + 10 + 5 = 20",
+      "produces": 20,
+      "inputs": {
+        "ns": [
+          5,
+          10,
+          5
+        ]
+      },
       "answers": "qa22fd14e48"
     },
     {
@@ -18,14 +25,18 @@
         "given:width",
         "s1"
       ],
-      "produces": "the border cut into two 20 cm by 5 cm rectangles and two 5 cm by 15 cm rectangles: C = 2 × (20 × 5) + 2 × (5 × 15)"
+      "produces": "2 × (20 × 5) + 2 × (5 × 15)"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "20 × 5 = 100",
+      "produces": 100,
+      "inputs": {
+        "a": 20,
+        "b": 5
+      },
       "answers": "q23f4495d68"
     },
     {
@@ -33,7 +44,11 @@
       "works_on": [
         "s2"
       ],
-      "produces": "5 × 15 = 75",
+      "produces": 75,
+      "inputs": {
+        "a": 5,
+        "b": 15
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -42,7 +57,11 @@
         "s2",
         "s3"
       ],
-      "produces": "2 × 100 = 200"
+      "produces": 200,
+      "inputs": {
+        "a": 2,
+        "b": 100
+      }
     },
     {
       "id": "s6",
@@ -50,7 +69,11 @@
         "s2",
         "s4"
       ],
-      "produces": "2 × 75 = 150",
+      "produces": 150,
+      "inputs": {
+        "a": 2,
+        "b": 75
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -59,7 +82,11 @@
         "s5",
         "s6"
       ],
-      "produces": "200 + 150 = 350: C = 350 cm²",
+      "produces": 350,
+      "inputs": {
+        "a": 200,
+        "b": 150
+      },
       "answers": "q384539a241"
     },
     {
@@ -68,14 +95,22 @@
         "s7",
         "given:cuts"
       ],
-      "produces": "A = 350 − (3 × 5)"
+      "produces": "350 − (3 × 5)",
+      "inputs": {
+        "whole": 350,
+        "part": [
+          "3 cm",
+          "5 cm"
+        ]
+      },
+      "rule": "take_away"
     },
     {
       "id": "s9",
       "works_on": [
         "s8"
       ],
-      "produces": "3 × 5 = 15"
+      "produces": 15
     },
     {
       "id": "s10",
@@ -83,7 +118,11 @@
         "s8",
         "s9"
       ],
-      "produces": "350 − 15 = 335: A = 335 cm²",
+      "produces": 335,
+      "inputs": {
+        "a": 350,
+        "b": 15
+      },
       "answers": "q8d88cb0c74"
     }
   ],

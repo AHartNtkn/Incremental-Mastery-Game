@@ -7,7 +7,11 @@
       "works_on": [
         "given:l"
       ],
-      "produces": "2 ft 3 in = (2 × 12 in) + 3 in = 24 in + 3 in = 27 in",
+      "produces": 27,
+      "inputs": {
+        "q": "2 ft 3 in",
+        "to": "in"
+      },
       "answers": "q15361b5cd0"
     },
     {
@@ -15,7 +19,11 @@
       "works_on": [
         "given:w"
       ],
-      "produces": "1 ft 5 in = 12 in + 5 in = 17 in",
+      "produces": 17,
+      "inputs": {
+        "q": "1 ft 5 in",
+        "to": "in"
+      },
       "answers": "q15361b5cd0"
     },
     {
@@ -23,7 +31,13 @@
       "works_on": [
         "given:width"
       ],
-      "produces": "2 1/2 in + 2 1/2 in = (2 + 2) + (1/2 + 1/2) = 4 + 1 = 5 in",
+      "produces": 5,
+      "inputs": {
+        "xs": [
+          "2 1/2",
+          "2 1/2"
+        ]
+      },
       "answers": "q37b53502df"
     },
     {
@@ -32,7 +46,11 @@
         "s1",
         "s3"
       ],
-      "produces": "outside length = 27 in + 5 in = 32 in",
+      "produces": 32,
+      "inputs": {
+        "a": 27,
+        "b": 5
+      },
       "answers": "qeebd137ecc"
     },
     {
@@ -42,28 +60,80 @@
         "s2",
         "given:width"
       ],
-      "produces": "the border cut into 4 rectangles: two 2 1/2 in by 32 in (top and bottom, corners included) and two 2 1/2 in by 17 in (the sides)"
+      "produces": [
+        [
+          "2 1/2",
+          32
+        ],
+        [
+          "2 1/2",
+          32
+        ],
+        [
+          "2 1/2",
+          17
+        ],
+        [
+          "2 1/2",
+          17
+        ]
+      ],
+      "inputs": {
+        "width": "2 1/2 in",
+        "other": 17,
+        "outer": 32
+      },
+      "rule": "strips"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "border area = 2 × (2 1/2 × 32) + 2 × (2 1/2 × 17)"
+      "produces": "2 × (2 1/2 × 32) + 2 × (2 1/2 × 17)",
+      "inputs": {
+        "strips": [
+          [
+            "2 1/2",
+            32
+          ],
+          [
+            "2 1/2",
+            32
+          ],
+          [
+            "2 1/2",
+            17
+          ],
+          [
+            "2 1/2",
+            17
+          ]
+        ]
+      },
+      "rule": "strips_area"
     },
     {
       "id": "s7",
       "works_on": [
         "s6"
       ],
-      "produces": "2 1/2 × 32 = (2 × 32) + (1/2 × 32)"
+      "produces": "(2 × 32) + (1/2 × 32)",
+      "inputs": {
+        "a": "2 1/2",
+        "k": 32
+      }
     },
     {
       "id": "s8",
       "works_on": [
         "s7"
       ],
-      "produces": "2 × 32 = 64",
+      "produces": 64,
+      "inputs": {
+        "a": 2,
+        "b": 32
+      },
       "answers": "q286dc7af2c"
     },
     {
@@ -71,14 +141,22 @@
       "works_on": [
         "s7"
       ],
-      "produces": "1/2 × 32 = 32/2"
+      "produces": "32/2",
+      "inputs": {
+        "k": 32,
+        "x": "1/2"
+      }
     },
     {
       "id": "s10",
       "works_on": [
         "s9"
       ],
-      "produces": "32/2 = 32 ÷ 2 = 16",
+      "produces": 16,
+      "inputs": {
+        "a": 32,
+        "b": 2
+      },
       "answers": "q00e511d685"
     },
     {
@@ -87,7 +165,11 @@
         "s8",
         "s10"
       ],
-      "produces": "64 + 16 = 80: one long piece is 80 in²",
+      "produces": 80,
+      "inputs": {
+        "a": 64,
+        "b": 16
+      },
       "answers": "qeebd137ecc"
     },
     {
@@ -95,14 +177,22 @@
       "works_on": [
         "s6"
       ],
-      "produces": "2 1/2 × 17 = (2 × 17) + (1/2 × 17)"
+      "produces": "(2 × 17) + (1/2 × 17)",
+      "inputs": {
+        "a": "2 1/2",
+        "k": 17
+      }
     },
     {
       "id": "s13",
       "works_on": [
         "s12"
       ],
-      "produces": "2 × 17 = 34",
+      "produces": 34,
+      "inputs": {
+        "a": 2,
+        "b": 17
+      },
       "answers": "q655f5ecae4"
     },
     {
@@ -110,14 +200,21 @@
       "works_on": [
         "s12"
       ],
-      "produces": "1/2 × 17 = 17/2"
+      "produces": "17/2",
+      "inputs": {
+        "k": 17,
+        "x": "1/2"
+      }
     },
     {
       "id": "s15",
       "works_on": [
         "s14"
       ],
-      "produces": "17/2 = 16/2 + 1/2 = 8 1/2",
+      "produces": "8 1/2",
+      "inputs": {
+        "x": "17/2"
+      },
       "answers": "q086694866d"
     },
     {
@@ -126,7 +223,11 @@
         "s13",
         "s15"
       ],
-      "produces": "34 + 8 = 42",
+      "produces": 42,
+      "inputs": {
+        "a": 34,
+        "b": 8
+      },
       "answers": "qeebd137ecc"
     },
     {
@@ -135,7 +236,13 @@
         "s16",
         "s15"
       ],
-      "produces": "42 + 1/2 = 42 1/2: one short piece is 42 1/2 in²"
+      "produces": "42 1/2",
+      "inputs": {
+        "xs": [
+          42,
+          "1/2"
+        ]
+      }
     },
     {
       "id": "s18",
@@ -143,7 +250,11 @@
         "s6",
         "s11"
       ],
-      "produces": "2 × 80 = 160: two long pieces are 160 in²",
+      "produces": 160,
+      "inputs": {
+        "a": 2,
+        "b": 80
+      },
       "answers": "q23f4495d68"
     },
     {
@@ -152,7 +263,10 @@
         "s6",
         "s17"
       ],
-      "produces": "2 × 42 1/2 = (2 × 42) + (2 × 1/2) = 84 + 2/2 = 84 + 1 = 85: two short pieces are 85 in²",
+      "produces": 85,
+      "inputs": {
+        "expr": "2 × 42 1/2"
+      },
       "answers": "q0f9e18a606"
     },
     {
@@ -161,7 +275,11 @@
         "s18",
         "s19"
       ],
-      "produces": "160 + 85 = 245: the border is 245 in²",
+      "produces": 245,
+      "inputs": {
+        "a": 160,
+        "b": 85
+      },
       "answers": "q56da6bb9cf"
     },
     {
@@ -170,7 +288,12 @@
         "s20",
         "given:cuts"
       ],
-      "produces": "no rectangles laid on the border: 245 in² left uncovered"
+      "produces": 245,
+      "inputs": {
+        "border": 245,
+        "cuts": []
+      },
+      "rule": "left"
     }
   ],
   "answer": [

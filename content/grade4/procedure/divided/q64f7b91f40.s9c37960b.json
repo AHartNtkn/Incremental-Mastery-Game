@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 ft = 12 in"
+      "produces": 12,
+      "inputs": {
+        "a": "ft",
+        "b": "in"
+      }
     },
     {
       "id": "s2",
@@ -16,15 +20,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "20 ft = 20 × 12 in"
+      "produces": [
+        20,
+        12
+      ],
+      "inputs": {
+        "q": 20,
+        "of": 1,
+        "worth": 12
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "20 × 12 in = 2 tens × 12 in = 24 tens in = 240 in",
-      "answers": "q318a3f40aa"
+      "produces": 240,
+      "answers": "q318a3f40aa",
+      "inputs": {
+        "a": 20,
+        "b": 12
+      }
     }
   ],
   "answer": [

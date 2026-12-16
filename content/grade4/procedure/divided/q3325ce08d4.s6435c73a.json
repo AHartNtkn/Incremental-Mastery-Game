@@ -7,14 +7,59 @@
       "works_on": [
         "given:angle"
       ],
-      "produces": "X, Y and Z lie on one line"
+      "produces": true,
+      "inputs": {
+        "angle": {
+          "rays": [
+            [
+              [
+                50,
+                0
+              ],
+              [
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                50,
+                0
+              ],
+              [
+                100,
+                0
+              ]
+            ]
+          ],
+          "points": {
+            "X": [
+              0,
+              0
+            ],
+            "Y": [
+              50,
+              0
+            ],
+            "Z": [
+              100,
+              0
+            ]
+          }
+        }
+      },
+      "rule": "line_test"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "∠XYZ is a straight angle"
+      "produces": "straight",
+      "inputs": {
+        "straight": true
+      },
+      "rule": "classify"
     }
   ],
   "answer": [

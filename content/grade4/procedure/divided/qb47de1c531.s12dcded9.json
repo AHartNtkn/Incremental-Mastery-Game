@@ -7,21 +7,35 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "0.08 = 0 tenths 8 hundredths: the last digit is in the hundredths place"
+      "produces": {
+        "0.1": 0,
+        "0.01": 8
+      },
+      "inputs": {
+        "x": "0.08"
+      },
+      "rule": "places"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "0.08 = 8/100"
+      "produces": "8/100",
+      "inputs": {
+        "x": "0.08"
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "8/100 in words: eight hundredths"
+      "produces": "eight hundredths",
+      "inputs": {
+        "f": "8/100"
+      },
+      "rule": "words"
     }
   ],
   "answer": [

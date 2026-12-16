@@ -8,14 +8,21 @@
         "given:big",
         "given:small"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "rule: number of oz = number of lb × 16"
+      "produces": 16,
+      "inputs": {
+        "ratio": 16
+      }
     },
     {
       "id": "s3",
@@ -23,8 +30,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "2 lb = 2 × 16 oz = 32 oz",
-      "answers": "q0be491d1aa"
+      "produces": 32,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 2,
+        "b": 16
+      }
     },
     {
       "id": "s4",
@@ -32,8 +43,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "3 lb = 3 × 16 oz = 48 oz",
-      "answers": "q0be491d1aa"
+      "produces": 48,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 3,
+        "b": 16
+      }
     },
     {
       "id": "s5",
@@ -41,8 +56,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "4 lb = 4 × 16 oz = 64 oz",
-      "answers": "q0be491d1aa"
+      "produces": 64,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 4,
+        "b": 16
+      }
     },
     {
       "id": "s6",
@@ -50,8 +69,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "5 lb = 5 × 16 oz = 80 oz",
-      "answers": "q0be491d1aa"
+      "produces": 80,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 5,
+        "b": 16
+      }
     },
     {
       "id": "s7",
@@ -59,8 +82,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "6 lb = 6 × 16 oz = 96 oz",
-      "answers": "q0be491d1aa"
+      "produces": 96,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 6,
+        "b": 16
+      }
     },
     {
       "id": "s8",
@@ -68,8 +95,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "7 lb = 7 × 16 oz = 112 oz",
-      "answers": "q0be491d1aa"
+      "produces": 112,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 7,
+        "b": 16
+      }
     },
     {
       "id": "s9",
@@ -77,8 +108,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "8 lb = 8 × 16 oz = 128 oz",
-      "answers": "q0be491d1aa"
+      "produces": 128,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 8,
+        "b": 16
+      }
     },
     {
       "id": "s10",
@@ -86,8 +121,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "9 lb = 9 × 16 oz = 144 oz",
-      "answers": "q0be491d1aa"
+      "produces": 144,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 9,
+        "b": 16
+      }
     },
     {
       "id": "s11",
@@ -95,7 +134,12 @@
         "s2",
         "given:counts"
       ],
-      "produces": "10 lb = 10 × 16 oz = 160 oz"
+      "produces": 160,
+      "inputs": {
+        "q": 10,
+        "unit": "lb",
+        "to": "oz"
+      }
     }
   ],
   "answer": [

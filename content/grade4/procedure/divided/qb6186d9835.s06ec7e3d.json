@@ -1,60 +1,222 @@
 {
-  "problem": "qb6186d9835",
-  "solution": "s06ec7e3d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:paper",
-        "given:shape"
-      ],
-      "produces": "a horizontal segment, line 1"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "segment line 2, parallel to line 1 (drawn with the right angle template and ruler)"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "segment line 3, perpendicular to line 1, meeting lines 1 and 2 at A and D"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "s1",
-        "s2"
-      ],
-      "produces": "AD measured; B on line 1 and C on line 2 marked at that length from A and D"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s4"
-      ],
-      "produces": "segment line 4 through B and C, perpendicular to line 1: quadrilateral ABCD"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s3",
-        "s4",
-        "s5",
-        "given:shape"
-      ],
-      "produces": "4 right angles, 4 equal sides: a square"
+ "problem": "qb6186d9835",
+ "solution": "s06ec7e3d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:paper",
+    "given:shape"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     6,
+     0
+    ]
+   ],
+   "inputs": {
+    "paper": "plain",
+    "shape": {
+     "sides": 4,
+     "right_angles": 4,
+     "equal_sides": 4
     }
-  ],
-  "answer": [
+   },
+   "rule": "first"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    [
+     0,
+     3
+    ],
+    [
+     6,
+     3
+    ]
+   ],
+   "inputs": {
+    "side": [
+     [
+      0,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   },
+   "rule": "parallel"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "inputs": {
+    "first": [
+     [
+      0,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "second": [
+     [
+      0,
+      3
+     ],
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   "rule": "join"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "s1",
+    "s2"
+   ],
+   "produces": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "inputs": {
+    "third": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "first": [
+     [
+      0,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "second": [
+     [
+      0,
+      3
+     ],
+     [
+      6,
+      3
+     ]
+    ]
+   },
+   "rule": "mark"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s4"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     0,
+     3
+    ]
+   ],
+   "inputs": {
+    "first": [
+     [
+      0,
+      0
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "marks": [
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   },
+   "rule": "close"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s3",
+    "s4",
     "s5",
-    "s6"
-  ]
+    "given:shape"
+   ],
+   "produces": "square",
+   "inputs": {
+    "shape": {
+     "sides": 4,
+     "right_angles": 4,
+     "equal_sides": 4
+    }
+   },
+   "rule": "name"
+  }
+ ],
+ "answer": [
+  "s5",
+  "s6"
+ ]
 }

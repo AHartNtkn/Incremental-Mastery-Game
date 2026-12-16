@@ -8,21 +8,29 @@
         "given:a",
         "given:b"
       ],
-      "produces": "8 × 9 = (8 × 10) − (8 × 1)"
+      "produces": "(8 × 10) − (8 × 1)",
+      "inputs": {
+        "a": 8,
+        "b": 9
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "8 × 10 = 80"
+      "produces": 80,
+      "inputs": {
+        "a": 8,
+        "b": 10
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "8 × 1 = 8"
+      "produces": 8
     },
     {
       "id": "s4",
@@ -30,7 +38,11 @@
         "s2",
         "s3"
       ],
-      "produces": "80 − 8 = 72",
+      "produces": 72,
+      "inputs": {
+        "a": 80,
+        "b": 8
+      },
       "answers": "q05a340fd0a"
     }
   ],

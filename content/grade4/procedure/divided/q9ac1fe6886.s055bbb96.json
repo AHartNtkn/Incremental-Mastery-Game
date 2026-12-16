@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
@@ -16,15 +20,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "15 lb = 15 × 16 oz"
+      "produces": [
+        15,
+        16
+      ],
+      "inputs": {
+        "q": 15,
+        "of": 1,
+        "worth": 16
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "15 × 16 oz = 240 oz",
-      "answers": "q01bc589874"
+      "produces": 240,
+      "answers": "q01bc589874",
+      "inputs": {
+        "a": 15,
+        "b": 16
+      }
     }
   ],
   "answer": [

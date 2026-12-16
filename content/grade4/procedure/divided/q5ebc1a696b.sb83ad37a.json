@@ -8,7 +8,12 @@
         "given:q",
         "given:to"
       ],
-      "produces": "5 lb = 80 oz",
+      "produces": 80,
+      "inputs": {
+        "q": 5,
+        "unit": "lb",
+        "to": "oz"
+      },
       "answers": "q074af05e71"
     },
     {
@@ -17,7 +22,12 @@
         "s1",
         "given:q"
       ],
-      "produces": "5 lb 4 oz = 80 oz + 4 oz = 8 tens 4 ones oz = 84 oz"
+      "produces": 84,
+      "inputs": {
+        "a": 80,
+        "b": 4
+      },
+      "rule": "add"
     }
   ],
   "answer": [

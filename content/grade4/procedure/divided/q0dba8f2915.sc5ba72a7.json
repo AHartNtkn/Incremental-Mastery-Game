@@ -1,62 +1,108 @@
 {
-  "problem": "q0dba8f2915",
-  "solution": "sc5ba72a7",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:b",
-        "given:a"
-      ],
-      "produces": "ones: 2 ones + 8 ones = 10 ones = 1 ten 0 ones: missing ones digit 8, 1 ten carried"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b",
-        "given:a"
-      ],
-      "produces": "tens: 7 tens + 1 ten + 2 tens = 10 tens = 1 hundred 0 tens: missing tens digit 2, 1 hundred carried"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:b",
-        "given:a"
-      ],
-      "produces": "hundreds: 4 hundreds + 1 hundred + 5 hundreds = 10 hundreds = 1 thousand 0 hundreds: missing hundreds digit 5, 1 thousand carried"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:a"
-      ],
-      "produces": "thousands: 0 thousands + 1 thousand + 9 thousands = 10 thousands = 1 ten thousand 0 thousands: missing thousands digit 9, 1 ten thousand carried"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "given:a"
-      ],
-      "produces": "ten thousands: 1 ten thousand + 1 ten thousand = 2 ten thousands: missing ten thousands digit 1"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5"
-      ],
-      "produces": "1 ten thousand 9 thousands 5 hundreds 2 tens 8 ones = 19,528: 472 + 19,528 = 20,000"
+ "problem": "q0dba8f2915",
+ "solution": "sc5ba72a7",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:b",
+    "given:a"
+   ],
+   "produces": [
+    8,
+    1
+   ],
+   "inputs": {
+    "digit": 2,
+    "target": 0
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b",
+    "given:a"
+   ],
+   "produces": [
+    2,
+    1
+   ],
+   "inputs": {
+    "digit": 7,
+    "carry": 1,
+    "target": 0
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:b",
+    "given:a"
+   ],
+   "produces": [
+    5,
+    1
+   ],
+   "inputs": {
+    "digit": 4,
+    "carry": 1,
+    "target": 0
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:a"
+   ],
+   "produces": [
+    9,
+    1
+   ],
+   "inputs": {
+    "carry": 1,
+    "target": 0
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "given:a"
+   ],
+   "produces": [
+    1,
+    0
+   ],
+   "inputs": {
+    "carry": 1,
+    "target": 2
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ],
+   "produces": 19528,
+   "inputs": {
+    "counts": {
+     "10000": 1,
+     "1000": 9,
+     "100": 5,
+     "10": 2,
+     "1": 8
     }
-  ],
-  "answer": [
-    "s6"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

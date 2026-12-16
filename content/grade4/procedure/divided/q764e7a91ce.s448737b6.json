@@ -8,14 +8,25 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "5 3/4 lb = 5 lb + 3/4 lb"
+      "produces": [
+        5,
+        "3/4"
+      ],
+      "inputs": {
+        "q": "5 3/4"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,7 +34,11 @@
         "s2",
         "s1"
       ],
-      "produces": "3/4 = 12/16",
+      "produces": "12/16",
+      "inputs": {
+        "x": "3/4",
+        "d": 16
+      },
       "answers": "q073368d8d4"
     },
     {
@@ -32,7 +47,12 @@
         "s3",
         "s1"
       ],
-      "produces": "12/16 lb = 12 of the 16 ounces in 1 lb = 12 oz"
+      "produces": 12,
+      "inputs": {
+        "fraction": "12/16",
+        "ratio": 16
+      },
+      "rule": "fraction_part"
     },
     {
       "id": "s5",
@@ -40,14 +60,26 @@
         "s2",
         "s1"
       ],
-      "produces": "5 lb = 5 × 16 oz"
+      "produces": [
+        5,
+        16
+      ],
+      "inputs": {
+        "count": 5,
+        "ratio": 16
+      },
+      "rule": "times"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "5 × 16 oz = 80 oz",
+      "produces": 80,
+      "inputs": {
+        "a": 5,
+        "b": 16
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -57,7 +89,11 @@
         "s4",
         "s2"
       ],
-      "produces": "5 3/4 lb = 80 oz + 12 oz = 92 oz",
+      "produces": 92,
+      "inputs": {
+        "a": 80,
+        "b": 12
+      },
       "answers": "q226afab773"
     }
   ],

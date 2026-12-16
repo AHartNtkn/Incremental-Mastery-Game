@@ -8,14 +8,26 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "15 lb = 3 × 5 lb"
+      "produces": [
+        3,
+        5
+      ],
+      "inputs": {
+        "q": 15,
+        "of": 5
+      },
+      "rule": "regroup"
     },
     {
       "id": "s3",
@@ -23,15 +35,28 @@
         "s2",
         "s1"
       ],
-      "produces": "5 lb = 5 × 16 oz"
+      "produces": [
+        5,
+        16
+      ],
+      "inputs": {
+        "q": 5,
+        "of": 1,
+        "worth": 16
+      },
+      "rule": "multiple"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "5 × 16 oz = 80 oz",
-      "answers": "q0be491d1aa"
+      "produces": 80,
+      "answers": "q0be491d1aa",
+      "inputs": {
+        "a": 5,
+        "b": 16
+      }
     },
     {
       "id": "s5",
@@ -39,15 +64,28 @@
         "s2",
         "s4"
       ],
-      "produces": "15 lb = 3 × 80 oz"
+      "produces": [
+        3,
+        80
+      ],
+      "inputs": {
+        "q": 15,
+        "of": 5,
+        "worth": 80
+      },
+      "rule": "multiple"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "3 × 80 oz = 3 × 8 tens oz = 24 tens oz = 240 oz",
-      "answers": "q23f4495d68"
+      "produces": 240,
+      "answers": "q23f4495d68",
+      "inputs": {
+        "a": 3,
+        "b": 80
+      }
     }
   ],
   "answer": [

@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 km = 1,000 m"
+      "produces": 1000,
+      "inputs": {
+        "a": "km",
+        "b": "m"
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,15 @@
         "given:q",
         "s1"
       ],
-      "produces": "2,000 m = 2 thousand m = 2 × 1,000 m"
+      "produces": [
+        2,
+        1000
+      ],
+      "inputs": {
+        "q": 2000,
+        "ratio": 1000
+      },
+      "rule": "groups"
     },
     {
       "id": "s3",
@@ -24,7 +36,15 @@
         "s2",
         "s1"
       ],
-      "produces": "2 × 1,000 m = 2 × 1 km = 2 km"
+      "produces": 2,
+      "inputs": {
+        "groups": [
+          2,
+          1000
+        ],
+        "ratio": 1000
+      },
+      "rule": "rename"
     }
   ],
   "answer": [

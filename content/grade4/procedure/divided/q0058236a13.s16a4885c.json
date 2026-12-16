@@ -7,14 +7,22 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "4.50 = 4.5: it lies at the mark 4.5"
+      "produces": "4.5",
+      "inputs": {
+        "x": "4.50"
+      },
+      "rule": "locate"
     },
     {
       "id": "s2",
       "works_on": [
         "given:y"
       ],
-      "produces": "4.38 lies 8 hundredths past 4.3, 2 hundredths before 4.4"
+      "produces": "4.38",
+      "inputs": {
+        "x": "4.38"
+      },
+      "rule": "locate"
     },
     {
       "id": "s3",
@@ -22,7 +30,12 @@
         "s1",
         "s2"
       ],
-      "produces": "4.38 lies left of 4.5: 4.50 > 4.38"
+      "produces": "4.50",
+      "inputs": {
+        "x": "4.5",
+        "y": "4.38"
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

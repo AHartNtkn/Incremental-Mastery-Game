@@ -7,7 +7,11 @@
       "works_on": [
         "given:to"
       ],
-      "produces": "1 day = 24 h"
+      "produces": 24,
+      "inputs": {
+        "a": "day",
+        "b": "h"
+      }
     },
     {
       "id": "s2",
@@ -15,7 +19,11 @@
         "s1",
         "given:q"
       ],
-      "produces": "24 h − 14 h = 10 h",
+      "produces": 10,
+      "inputs": {
+        "a": 24,
+        "b": 14
+      },
       "answers": "qd78f219998"
     },
     {
@@ -25,7 +33,13 @@
         "s2",
         "s1"
       ],
-      "produces": "12 days 14 h + 10 h = 12 days 24 h = 13 days"
+      "produces": 13,
+      "inputs": {
+        "q": "12 day 14 h",
+        "more": 10,
+        "ratio": 24
+      },
+      "rule": "complete"
     },
     {
       "id": "s4",
@@ -33,7 +47,12 @@
         "s3",
         "given:to"
       ],
-      "produces": "13 days = 13 × 24 h = 312 h",
+      "produces": 312,
+      "inputs": {
+        "q": 13,
+        "unit": "day",
+        "to": "h"
+      },
       "answers": "q4c22f43ee2"
     },
     {
@@ -42,7 +61,11 @@
         "s4",
         "s3"
       ],
-      "produces": "12 days 14 h = 312 h − 10 h = 302 h",
+      "produces": 302,
+      "inputs": {
+        "a": 312,
+        "b": 10
+      },
       "answers": "qd78f219998"
     }
   ],

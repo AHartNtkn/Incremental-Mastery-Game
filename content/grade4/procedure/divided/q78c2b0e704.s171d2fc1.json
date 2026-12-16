@@ -7,21 +7,77 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "301.07 = 3 hundreds 0 tens 1 one 0 tenths 7 hundredths"
+      "produces": {
+        "100": 3,
+        "10": 0,
+        "1": 1,
+        "0.1": 0,
+        "0.01": 7
+      },
+      "inputs": {
+        "x": "301.07"
+      },
+      "rule": "places"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "(3 × 100) + (1 × 1) + (7 × 1/100)"
+      "produces": [
+        [
+          3,
+          100
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          7,
+          "1/100"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "100": 3,
+          "10": 0,
+          "1": 1,
+          "0.1": 0,
+          "0.01": 7
+        }
+      },
+      "rule": "with_fractions"
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "(3 × 100) + (1 × 1) + (7 × 0.01)"
+      "produces": [
+        [
+          3,
+          100
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          7,
+          "0.01"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "100": 3,
+          "10": 0,
+          "1": 1,
+          "0.1": 0,
+          "0.01": 7
+        }
+      },
+      "rule": "with_decimals"
     }
   ],
   "answer": [

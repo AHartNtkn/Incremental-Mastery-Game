@@ -8,14 +8,43 @@
         "given:shape",
         "given:corner"
       ],
-      "produces": "4 copies of the corner fit around one point, corners together: 4 equal corners make a full turn (4 quarter turns)"
+      "produces": 4,
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "corner": 0
+      },
+      "rule": "count_copies"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "a full turn is 360°: 360° ÷ 4 = 90°: the corner measures 90°",
+      "produces": 90,
+      "inputs": {
+        "whole": 360,
+        "known": [],
+        "n": 4
+      },
       "answers": "q2fc51805a4"
     }
   ],

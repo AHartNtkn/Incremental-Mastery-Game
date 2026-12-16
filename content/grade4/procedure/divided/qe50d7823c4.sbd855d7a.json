@@ -8,14 +8,21 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 h = 60 min"
+      "produces": 60
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "1 1/4 h = 1 h + 1/4 h"
+      "produces": [
+        1,
+        "1/4"
+      ],
+      "inputs": {
+        "q": "1 1/4"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +30,26 @@
         "s2",
         "s1"
       ],
-      "produces": "1/4 h = 60 min ÷ 4"
+      "produces": [
+        60,
+        4
+      ],
+      "inputs": {
+        "fraction": "1/4",
+        "ratio": 60
+      },
+      "rule": "share"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "60 min ÷ 4 = 15 min",
+      "produces": 15,
+      "inputs": {
+        "a": 60,
+        "b": 4
+      },
       "answers": "qf697f8b5ca"
     },
     {
@@ -40,7 +59,11 @@
         "s4",
         "s2"
       ],
-      "produces": "1 1/4 h = 60 min + 15 min = 75 min",
+      "produces": 75,
+      "inputs": {
+        "a": 60,
+        "b": 15
+      },
       "answers": "q226afab773"
     }
   ],

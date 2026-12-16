@@ -7,7 +7,12 @@
       "works_on": [
         "given:cuts"
       ],
-      "produces": "2 ft = 2 × 12 in = 24 in",
+      "produces": 24,
+      "inputs": {
+        "q": 2,
+        "unit": "ft",
+        "to": "in"
+      },
       "answers": "q64f7b91f40"
     },
     {
@@ -16,7 +21,11 @@
         "given:cuts",
         "s1"
       ],
-      "produces": "30 in − 24 in = 6 in, so 30 in = 24 in + 6 in",
+      "produces": 6,
+      "inputs": {
+        "a": 30,
+        "b": 24
+      },
       "answers": "q268bc81dd7"
     },
     {
@@ -24,14 +33,22 @@
       "works_on": [
         "s2"
       ],
-      "produces": "6 in = 6/12 ft"
+      "produces": "6/12",
+      "inputs": {
+        "q": 6,
+        "unit": "in",
+        "to": "ft"
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "6/12 = (6 ÷ 6)/(12 ÷ 6) = 1/2: 6 in = 1/2 ft",
+      "produces": "1/2",
+      "inputs": {
+        "x": "6/12"
+      },
       "answers": "q61ee8b279f"
     },
     {
@@ -41,7 +58,11 @@
         "s2",
         "s4"
       ],
-      "produces": "30 in = 2 ft + 1/2 ft = 2 1/2 ft: the first small rectangle is 2 1/2 ft by 2 ft"
+      "produces": "2 1/2",
+      "inputs": {
+        "whole": 2,
+        "part": "1/2"
+      }
     },
     {
       "id": "s6",
@@ -49,14 +70,25 @@
         "given:l",
         "given:width"
       ],
-      "produces": "outer length = 19 ft + 2 1/2 ft + 2 1/2 ft"
+      "produces": "19 + 2 1/2 + 2 1/2",
+      "inputs": {
+        "side": "19 ft",
+        "width": "2 1/2 ft"
+      },
+      "rule": "outer_side"
     },
     {
       "id": "s7",
       "works_on": [
         "s6"
       ],
-      "produces": "2 1/2 + 2 1/2 = (2 + 2) + (1/2 + 1/2) = 4 + 2/2 = 4 + 1 = 5",
+      "produces": 5,
+      "inputs": {
+        "xs": [
+          "2 1/2",
+          "2 1/2"
+        ]
+      },
       "answers": "q37b53502df"
     },
     {
@@ -65,7 +97,11 @@
         "s6",
         "s7"
       ],
-      "produces": "19 + 5 = 24: outer length 24 ft",
+      "produces": 24,
+      "inputs": {
+        "a": 19,
+        "b": 5
+      },
       "answers": "qeebd137ecc"
     },
     {
@@ -74,7 +110,12 @@
         "given:w",
         "given:width"
       ],
-      "produces": "outer width = 12 ft + 2 1/2 ft + 2 1/2 ft"
+      "produces": "12 + 2 1/2 + 2 1/2",
+      "inputs": {
+        "side": "12 ft",
+        "width": "2 1/2 ft"
+      },
+      "rule": "outer_side"
     },
     {
       "id": "s10",
@@ -82,7 +123,11 @@
         "s9",
         "s7"
       ],
-      "produces": "12 + 5 = 17: outer width 17 ft",
+      "produces": 17,
+      "inputs": {
+        "a": 12,
+        "b": 5
+      },
       "answers": "q226afab773"
     },
     {
@@ -91,7 +136,11 @@
         "given:l",
         "given:w"
       ],
-      "produces": "inner area = 19 ft × 12 ft = (19 × 10) + (19 × 2) = 190 + 38 = 228 ft²",
+      "produces": 228,
+      "inputs": {
+        "l": 19,
+        "w": 12
+      },
       "answers": "q18dd614a87"
     },
     {
@@ -99,14 +148,22 @@
       "works_on": [
         "s5"
       ],
-      "produces": "first small area = 2 1/2 ft × 2 ft"
+      "produces": "2 1/2 × 2",
+      "inputs": {
+        "l": "2 1/2",
+        "w": "2 ft"
+      },
+      "rule": "area_of"
     },
     {
       "id": "s13",
       "works_on": [
         "s12"
       ],
-      "produces": "2 1/2 × 2 = (2 × 2) + (1/2 × 2) = 4 + 2/2 = 4 + 1 = 5: 5 ft²",
+      "produces": 5,
+      "inputs": {
+        "expr": "2 1/2 × 2"
+      },
       "answers": "q471afb7704"
     },
     {
@@ -114,7 +171,11 @@
       "works_on": [
         "given:cuts"
       ],
-      "produces": "second small area = 3 ft × 2 ft = 6 ft²",
+      "produces": 6,
+      "inputs": {
+        "l": 3,
+        "w": 2
+      },
       "answers": "q16a004d0c9"
     },
     {
@@ -124,14 +185,26 @@
         "s13",
         "s14"
       ],
-      "produces": "covered area F = 228 ft² + 5 ft² + 6 ft²"
+      "produces": "228 + 5 + 6",
+      "inputs": {
+        "inner": 228,
+        "cuts": [
+          5,
+          6
+        ]
+      },
+      "rule": "cover"
     },
     {
       "id": "s16",
       "works_on": [
         "s15"
       ],
-      "produces": "228 + 5 = 233",
+      "produces": 233,
+      "inputs": {
+        "a": 228,
+        "b": 5
+      },
       "answers": "qeebd137ecc"
     },
     {
@@ -140,7 +213,11 @@
         "s15",
         "s16"
       ],
-      "produces": "233 + 6 = 239: F = 239 ft²",
+      "produces": 239,
+      "inputs": {
+        "a": 233,
+        "b": 6
+      },
       "answers": "q226afab773"
     },
     {
@@ -149,7 +226,11 @@
         "s8",
         "s10"
       ],
-      "produces": "whole area = 24 ft × 17 ft = (24 × 10) + (24 × 7) = 240 + 168 = 408 ft²",
+      "produces": 408,
+      "inputs": {
+        "l": 24,
+        "w": 17
+      },
       "answers": "q18dd614a87"
     },
     {
@@ -158,14 +239,23 @@
         "s18",
         "s17"
       ],
-      "produces": "A = 408 ft² − 239 ft²"
+      "produces": "408 − 239",
+      "inputs": {
+        "whole": 408,
+        "part": 239
+      },
+      "rule": "take_away"
     },
     {
       "id": "s20",
       "works_on": [
         "s19"
       ],
-      "produces": "408 − 239 = 169: A = 169 ft²",
+      "produces": 169,
+      "inputs": {
+        "a": 408,
+        "b": 239
+      },
       "answers": "q5593b60055"
     }
   ],

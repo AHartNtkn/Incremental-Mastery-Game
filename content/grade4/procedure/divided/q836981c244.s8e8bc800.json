@@ -1,123 +1,198 @@
 {
-  "problem": "q836981c244",
-  "solution": "s8e8bc800",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "6 thousands ÷ 7: 0 thousands in the quotient (7 > 6)"
+ "problem": "q836981c244",
+ "solution": "s8e8bc800",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1000": 0
+   },
+   "inputs": {
+    "counts": {
+     "1000": 6
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:a"
-      ],
-      "produces": "6 thousands and 3 hundreds = 60 hundreds + 3 hundreds = 63 hundreds"
+    "b": 7
+   },
+   "rule": "quotient_digit"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:a"
+   ],
+   "produces": {
+    "100": 63
+   },
+   "inputs": {
+    "left": {
+     "1000": 6
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:b"
-      ],
-      "produces": "63 hundreds ÷ 7: 9 hundreds in the quotient"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:b"
-      ],
-      "produces": "9 hundreds × 7 = 63 hundreds"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s4"
-      ],
-      "produces": "63 hundreds − 63 hundreds = 0 hundreds left"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "given:a"
-      ],
-      "produces": "0 hundreds and 4 tens = 4 tens"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "given:b"
-      ],
-      "produces": "4 tens ÷ 7: 0 tens in the quotient (7 > 4)"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "given:b"
-      ],
-      "produces": "0 tens × 7 = 0 tens"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s6",
-        "s8"
-      ],
-      "produces": "4 tens − 0 tens = 4 tens left"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s9",
-        "given:a"
-      ],
-      "produces": "4 tens and 0 ones = 40 ones"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s10",
-        "given:b"
-      ],
-      "produces": "40 ones ÷ 7: 5 ones in the quotient"
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "s11",
-        "given:b"
-      ],
-      "produces": "5 ones × 7 = 35 ones"
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "s10",
-        "s12"
-      ],
-      "produces": "40 ones − 35 ones = 5 ones left; 5 < 7: remainder 5"
-    },
-    {
-      "id": "s14",
-      "works_on": [
-        "s3",
-        "s7",
-        "s11",
-        "s13"
-      ],
-      "produces": "quotient 9 hundreds 0 tens 5 ones = 905, remainder 5"
+    "next": {
+     "100": 3
     }
-  ],
-  "answer": [
-    "s14"
-  ]
+   },
+   "rule": "regroup"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:b"
+   ],
+   "produces": {
+    "100": 9
+   },
+   "inputs": {
+    "a": {
+     "100": 63
+    },
+    "b": 7
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:b"
+   ],
+   "produces": 6300,
+   "inputs": {
+    "a": 900,
+    "b": 7
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s4"
+   ],
+   "produces": {
+    "100": 0
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "given:a"
+   ],
+   "produces": {
+    "10": 4
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6",
+    "given:b"
+   ],
+   "produces": {
+    "10": 0
+   },
+   "inputs": {
+    "counts": {
+     "10": 4
+    },
+    "b": 7
+   },
+   "rule": "quotient_digit"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7",
+    "given:b"
+   ],
+   "produces": {
+    "10": 0
+   }
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s6",
+    "s8"
+   ],
+   "produces": {
+    "10": 4
+   }
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s9",
+    "given:a"
+   ],
+   "produces": {
+    "1": 40
+   }
+  },
+  {
+   "id": "s11",
+   "works_on": [
+    "s10",
+    "given:b"
+   ],
+   "produces": {
+    "1": 5
+   },
+   "inputs": {
+    "a": {
+     "1": 40
+    },
+    "b": 7
+   }
+  },
+  {
+   "id": "s12",
+   "works_on": [
+    "s11",
+    "given:b"
+   ],
+   "produces": {
+    "1": 35
+   }
+  },
+  {
+   "id": "s13",
+   "works_on": [
+    "s10",
+    "s12"
+   ],
+   "produces": {
+    "1": 5
+   },
+   "inputs": {
+    "amount": {
+     "1": 40
+    },
+    "used": {
+     "1": 35
+    }
+   },
+   "rule": "left"
+  },
+  {
+   "id": "s14",
+   "works_on": [
+    "s3",
+    "s7",
+    "s11",
+    "s13"
+   ],
+   "produces": [
+    905,
+    5
+   ]
+  }
+ ],
+ "answer": [
+  "s14"
+ ]
 }

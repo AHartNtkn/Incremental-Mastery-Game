@@ -8,21 +8,34 @@
         "given:x",
         "given:y"
       ],
-      "produces": "1.7 = 17/10; 1.70 = 170/100"
+      "produces": [
+        "17/10",
+        "170/100"
+      ],
+      "inputs": {
+        "x": [
+          "1.7",
+          "1.70"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "17 tenths = 170 hundredths: 17/10 = 170/100"
+      "produces": "170/100",
+      "inputs": {
+        "x": "17/10",
+        "k": 10
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "1.7 = 17/10 = 170/100 = 1.70: equal"
+      "produces": true
     }
   ],
   "answer": [

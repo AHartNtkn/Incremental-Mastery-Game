@@ -8,21 +8,35 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 h = 60 min"
+      "produces": 60
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "1/2 h = 60 min ÷ 2"
+      "produces": [
+        60,
+        2
+      ],
+      "inputs": {
+        "q": "1/2",
+        "of": 1,
+        "worth": 60
+      },
+      "rule": "share"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "60 min ÷ 2 = 6 tens min ÷ 2 = 3 tens min = 30 min"
+      "produces": 30,
+      "inputs": {
+        "a": 60,
+        "b": 2
+      },
+      "rule": "divide"
     },
     {
       "id": "s4",
@@ -30,15 +44,28 @@
         "given:q",
         "s3"
       ],
-      "produces": "1/4 h = half of 1/2 h = 30 min ÷ 2"
+      "produces": [
+        30,
+        2
+      ],
+      "inputs": {
+        "q": "1/4",
+        "of": "1/2",
+        "worth": 30
+      },
+      "rule": "share"
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "30 min ÷ 2 = 15 min",
-      "answers": "qa86bb6676c"
+      "produces": 15,
+      "answers": "qa86bb6676c",
+      "inputs": {
+        "a": 30,
+        "b": 2
+      }
     }
   ],
   "answer": [

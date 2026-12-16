@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
@@ -16,8 +20,12 @@
         "given:q",
         "s1"
       ],
-      "produces": "1/8 = 2/16",
-      "answers": "q073368d8d4"
+      "produces": "2/16",
+      "answers": "q073368d8d4",
+      "inputs": {
+        "x": "1/8",
+        "d": 16
+      }
     },
     {
       "id": "s3",
@@ -25,7 +33,12 @@
         "s2",
         "s1"
       ],
-      "produces": "2/16 lb = 2 of the 16 ounces in 1 lb = 2 oz"
+      "produces": 2,
+      "inputs": {
+        "q": "2/16",
+        "ratio": 16
+      },
+      "rule": "part"
     }
   ],
   "answer": [

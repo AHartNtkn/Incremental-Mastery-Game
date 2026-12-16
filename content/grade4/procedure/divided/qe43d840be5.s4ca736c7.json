@@ -8,7 +8,11 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 lb = 16 oz"
+      "produces": 16,
+      "inputs": {
+        "a": "lb",
+        "b": "oz"
+      }
     },
     {
       "id": "s2",
@@ -16,14 +20,23 @@
         "given:q",
         "s1"
       ],
-      "produces": "1/2 lb = 16 oz ÷ 2"
+      "produces": [
+        16,
+        2
+      ],
+      "inputs": {
+        "q": "1/2",
+        "of": 1,
+        "worth": 16
+      },
+      "rule": "share"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "16 oz ÷ 2 = 8 oz"
+      "produces": 8
     }
   ],
   "answer": [

@@ -1,23 +1,43 @@
 {
-  "problem": "qda951d4741",
-  "solution": "sfb9155ce",
-  "steps": [
+ "problem": "qda951d4741",
+ "solution": "sfb9155ce",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:claim"
+   ],
+   "produces": [
     {
-      "id": "s1",
-      "works_on": [
-        "given:claim"
-      ],
-      "produces": "a triangle has 3 sides, and every two of them meet at a vertex"
+     "sides": 3
     },
     {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "sides that meet are not parallel: a triangle has no parallel sides: true"
+     "parallel_pairs": 0
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   ],
+   "inputs": {
+    "claim": "a triangle cannot have parallel sides"
+   },
+   "rule": "restate"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": true,
+   "inputs": {
+    "a": {
+     "sides": 3
+    },
+    "b": {
+     "parallel_pairs": 0
+    }
+   },
+   "rule": "every"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

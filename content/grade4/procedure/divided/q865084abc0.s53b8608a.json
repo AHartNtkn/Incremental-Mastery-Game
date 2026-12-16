@@ -1,32 +1,49 @@
 {
-  "problem": "q865084abc0",
-  "solution": "s53b8608a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "2 thousands, fewer than 4: 2 thousands and 8 hundreds = 28 hundreds"
+ "problem": "q865084abc0",
+ "solution": "s53b8608a",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "100": 28
+   },
+   "inputs": {
+    "counts": {
+     "1000": 2,
+     "100": 8
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "28 hundreds ÷ 4 = 7 hundreds"
+    "u": "hundreds"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": {
+    "100": 7
+   },
+   "inputs": {
+    "c": {
+     "100": 28
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "7 hundreds = 700"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+    "b": 4
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 700
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

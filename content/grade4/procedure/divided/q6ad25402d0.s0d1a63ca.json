@@ -1,24 +1,35 @@
 {
-  "problem": "q6ad25402d0",
-  "solution": "s0d1a63ca",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n",
-        "given:g"
-      ],
-      "produces": "the 4 in 14,800 is in the thousands place"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "4 thousands = 4,000"
+ "problem": "q6ad25402d0",
+ "solution": "s0d1a63ca",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n",
+    "given:g"
+   ],
+   "produces": {
+    "1000": 4
+   },
+   "inputs": {
+    "n": 14800,
+    "g": 4
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 4000,
+   "inputs": {
+    "counts": {
+     "1000": 4
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

@@ -1,24 +1,39 @@
 {
-  "problem": "qa27eaaf16b",
-  "solution": "s04feb387",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:c",
-        "given:u"
-      ],
-      "produces": "16 hundredths = 10 hundredths + 6 hundredths"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "10 hundredths = 1 tenth (1/10 = 10/100): 16 hundredths = 1 tenth 6 hundredths"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qa27eaaf16b",
+ "solution": "s04feb387",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:c",
+    "given:u"
+   ],
+   "produces": {
+    "groups": 1,
+    "left": 6,
+    "unit": "hundredths"
+   },
+   "inputs": {
+    "c": 16,
+    "u": "hundredths"
+   },
+   "rule": "group"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "1 tenth 6 hundredths",
+   "inputs": {
+    "groups": 1,
+    "left": 6,
+    "unit": "hundredths"
+   },
+   "rule": "trade"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

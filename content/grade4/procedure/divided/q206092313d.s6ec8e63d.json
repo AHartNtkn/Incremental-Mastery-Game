@@ -7,7 +7,11 @@
       "works_on": [
         "given:unit"
       ],
-      "produces": "1 gal = 4 qt"
+      "produces": 4,
+      "inputs": {
+        "a": "gal",
+        "b": "qt"
+      }
     },
     {
       "id": "s2",
@@ -15,21 +19,34 @@
         "given:q",
         "s1"
       ],
-      "produces": "5 gal = 5 × 4 qt"
+      "produces": [
+        5,
+        4
+      ],
+      "inputs": {
+        "q": 5,
+        "of": 1,
+        "worth": 4
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "5 × 4 qt = 20 qt"
+      "produces": 20
     },
     {
       "id": "s4",
       "works_on": [
         "given:to"
       ],
-      "produces": "1 qt = 4 c"
+      "produces": 4,
+      "inputs": {
+        "a": "qt",
+        "b": "c"
+      }
     },
     {
       "id": "s5",
@@ -37,14 +54,28 @@
         "s3",
         "s4"
       ],
-      "produces": "20 qt = 20 × 4 c"
+      "produces": [
+        20,
+        4
+      ],
+      "inputs": {
+        "q": 20,
+        "of": 1,
+        "worth": 4
+      },
+      "rule": "multiple"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "20 × 4 c = 2 tens × 4 c = 8 tens c = 80 c"
+      "produces": 80,
+      "inputs": {
+        "a": 20,
+        "b": 4
+      },
+      "rule": "times"
     }
   ],
   "answer": [

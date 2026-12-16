@@ -7,14 +7,24 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "1 one 15 hundredths = 1 15/100"
+      "produces": "1 15/100",
+      "inputs": {
+        "counts": {
+          "1": 1,
+          "0.01": 15
+        }
+      },
+      "rule": "mixed"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "1 15/100 = 1.15 (1 one, 1 tenth, 5 hundredths)",
+      "produces": "1.15",
+      "inputs": {
+        "x": "1 15/100"
+      },
       "answers": "qe160933dc8"
     }
   ],

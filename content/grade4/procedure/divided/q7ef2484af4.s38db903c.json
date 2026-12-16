@@ -7,14 +7,45 @@
       "works_on": [
         "given:angle"
       ],
-      "produces": "the angle measures 90°"
+      "produces": 90,
+      "inputs": {
+        "angle": {
+          "rays": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                100,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0
+              ],
+              [
+                0.0,
+                100.0
+              ]
+            ]
+          ]
+        }
+      },
+      "rule": "measure"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "right"
+      "produces": "right",
+      "inputs": {
+        "measure": 90
+      },
+      "rule": "classify"
     }
   ],
   "answer": [

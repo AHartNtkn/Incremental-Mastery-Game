@@ -7,14 +7,36 @@
       "works_on": [
         "given:data"
       ],
-      "produces": "whole parts 6, 7, 4, 5, 7, 4, 6, 7, 4, 5, 7, 4: greatest 7: 7 1/8, 7 1/4, 7 2/8, 7 1/8"
+      "produces": [
+        "7 1/8",
+        "7 1/4",
+        "7 2/8",
+        "7 1/8"
+      ],
+      "inputs": {
+        "data": [
+          "6 7/8",
+          "7 1/8",
+          "4 3/4",
+          "5 1/8",
+          "7 1/4",
+          "4 7/8",
+          "6 1/2",
+          "7 2/8",
+          "4 5/8",
+          "5 3/8",
+          "7 1/8",
+          "4 6/8"
+        ]
+      },
+      "rule": "greatest_whole"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "1/4 = 2/8"
+      "produces": "2/8"
     },
     {
       "id": "s3",
@@ -22,21 +44,52 @@
         "s1",
         "s2"
       ],
-      "produces": "fraction parts 1/8, 2/8, 2/8, 1/8: greatest 2/8: largest 7 2/8 = 7 1/4"
+      "produces": "7 2/8",
+      "inputs": {
+        "candidates": [
+          "7 1/8",
+          "7 1/4",
+          "7 2/8",
+          "7 1/8"
+        ]
+      },
+      "rule": "greatest_of"
     },
     {
       "id": "s4",
       "works_on": [
         "given:data"
       ],
-      "produces": "whole parts: least 4: 4 3/4, 4 7/8, 4 5/8, 4 6/8"
+      "produces": [
+        "4 3/4",
+        "4 7/8",
+        "4 5/8",
+        "4 6/8"
+      ],
+      "inputs": {
+        "data": [
+          "6 7/8",
+          "7 1/8",
+          "4 3/4",
+          "5 1/8",
+          "7 1/4",
+          "4 7/8",
+          "6 1/2",
+          "7 2/8",
+          "4 5/8",
+          "5 3/8",
+          "7 1/8",
+          "4 6/8"
+        ]
+      },
+      "rule": "least_whole"
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "3/4 = 6/8"
+      "produces": "6/8"
     },
     {
       "id": "s6",
@@ -44,7 +97,16 @@
         "s4",
         "s5"
       ],
-      "produces": "fraction parts 6/8, 7/8, 5/8, 6/8: least 5/8: smallest 4 5/8"
+      "produces": "4 5/8",
+      "inputs": {
+        "candidates": [
+          "4 3/4",
+          "4 7/8",
+          "4 5/8",
+          "4 6/8"
+        ]
+      },
+      "rule": "least_of"
     },
     {
       "id": "s7",
@@ -52,14 +114,26 @@
         "s3",
         "s6"
       ],
-      "produces": "range = 7 2/8 − 4 5/8"
+      "produces": [
+        "7 2/8",
+        "4 5/8"
+      ],
+      "inputs": {
+        "greatest": "7 2/8",
+        "least": "4 5/8"
+      },
+      "rule": "setup"
     },
     {
       "id": "s8",
       "works_on": [
         "s7"
       ],
-      "produces": "7 2/8 − 4 5/8 = 6 10/8 − 4 5/8 = 2 5/8",
+      "produces": "2 5/8",
+      "inputs": {
+        "x": "7 2/8",
+        "y": "4 5/8"
+      },
       "answers": "q28146691a4"
     }
   ],

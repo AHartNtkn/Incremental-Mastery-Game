@@ -7,14 +7,56 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "3 tens 2 ones 5 tenths = (3 × 10) + (2 × 1) + (5 × 1/10)"
+      "produces": [
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          "1/10"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "10": 3,
+          "1": 2,
+          "0.1": 5
+        }
+      },
+      "rule": "with_fractions"
     },
     {
       "id": "s2",
       "works_on": [
         "given:counts"
       ],
-      "produces": "3 tens 2 ones 5 tenths = (3 × 10) + (2 × 1) + (5 × 0.1)"
+      "produces": [
+        [
+          3,
+          10
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          "0.1"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "10": 3,
+          "1": 2,
+          "0.1": 5
+        }
+      },
+      "rule": "with_decimals"
     }
   ],
   "answer": [

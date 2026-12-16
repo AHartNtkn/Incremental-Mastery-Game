@@ -8,7 +8,27 @@
         "given:shape",
         "given:corner"
       ],
-      "produces": "6 copies of the corner fit around one point without gaps or overlaps: together they make a full turn"
+      "produces": 6,
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ]
+        },
+        "corner": 0
+      },
+      "rule": "count_copies"
     },
     {
       "id": "s2",
@@ -16,7 +36,27 @@
         "given:shape",
         "given:corner"
       ],
-      "produces": "the copies stacked: their corners match exactly, so the 6 angles are equal"
+      "produces": true,
+      "inputs": {
+        "shape": {
+          "polygon": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0.5,
+              0.9
+            ]
+          ]
+        },
+        "corner": 0
+      },
+      "rule": "copies_equal"
     },
     {
       "id": "s3",
@@ -24,7 +64,12 @@
         "s1",
         "s2"
       ],
-      "produces": "a full turn is 360°: 360° ÷ 6 = 60°: the corner measures 60°",
+      "produces": 60,
+      "inputs": {
+        "whole": 360,
+        "known": [],
+        "n": 6
+      },
       "answers": "q2fc51805a4"
     }
   ],

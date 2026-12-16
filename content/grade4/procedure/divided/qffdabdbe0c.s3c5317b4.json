@@ -7,8 +7,20 @@
       "works_on": [
         "given:claim"
       ],
-      "produces": "primes less than 20: 2, 3, 5, 7, 11, 13, 17, 19",
-      "answers": "q1a7f18e421"
+      "produces": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19
+      ],
+      "answers": "q1a7f18e421",
+      "inputs": {
+        "n": 19
+      }
     },
     {
       "id": "s2",
@@ -16,7 +28,23 @@
         "given:claim",
         "s1"
       ],
-      "produces": "2 is prime and 2 is even: the claim is false; 2 shows it false"
+      "produces": [
+        false,
+        2
+      ],
+      "inputs": {
+        "numbers": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19
+        ],
+        "property": "odd"
+      }
     }
   ],
   "answer": [

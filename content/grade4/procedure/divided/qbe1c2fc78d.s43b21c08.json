@@ -8,14 +8,25 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 gal = 4 qt"
+      "produces": 4,
+      "inputs": {
+        "a": "gal",
+        "b": "qt"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:q"
       ],
-      "produces": "6 3/4 gal = 6 gal + 3/4 gal"
+      "produces": [
+        6,
+        "3/4"
+      ],
+      "inputs": {
+        "q": "6 3/4"
+      },
+      "rule": "split"
     },
     {
       "id": "s3",
@@ -23,14 +34,22 @@
         "s2",
         "s1"
       ],
-      "produces": "6 gal = 6 × 4 qt"
+      "produces": [
+        6,
+        4
+      ],
+      "inputs": {
+        "count": 6,
+        "ratio": 4
+      },
+      "rule": "times"
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "6 × 4 qt = 24 qt"
+      "produces": 24
     },
     {
       "id": "s5",
@@ -38,7 +57,12 @@
         "s2",
         "s1"
       ],
-      "produces": "3/4 gal = 3 of the 4 qt in 1 gal = 3 qt"
+      "produces": 3,
+      "inputs": {
+        "fraction": "3/4",
+        "ratio": 4
+      },
+      "rule": "fraction_part"
     },
     {
       "id": "s6",
@@ -47,7 +71,11 @@
         "s5",
         "s2"
       ],
-      "produces": "6 3/4 gal = 24 qt + 3 qt = 27 qt",
+      "produces": 27,
+      "inputs": {
+        "a": 24,
+        "b": 3
+      },
       "answers": "q226afab773"
     }
   ],

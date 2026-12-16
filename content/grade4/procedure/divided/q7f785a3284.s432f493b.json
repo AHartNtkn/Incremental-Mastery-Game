@@ -1,31 +1,51 @@
 {
-  "problem": "q7f785a3284",
-  "solution": "s432f493b",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:counts"
-      ],
-      "produces": "4 ten thousands ÷ 10 = 4 thousands"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:counts"
-      ],
-      "produces": "3 tens ÷ 10 = 3 ones"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "4 thousands 3 ones = 4,003"
+ "problem": "q7f785a3284",
+ "solution": "s432f493b",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:counts"
+   ],
+   "produces": {
+    "1000": 4
+   },
+   "inputs": {
+    "c": 4,
+    "u": "ten thousands"
+   },
+   "rule": "move"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:counts"
+   ],
+   "produces": {
+    "1": 3
+   },
+   "inputs": {
+    "c": 3,
+    "u": "tens"
+   },
+   "rule": "move"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 4003,
+   "inputs": {
+    "counts": {
+     "1000": 4,
+     "1": 3
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

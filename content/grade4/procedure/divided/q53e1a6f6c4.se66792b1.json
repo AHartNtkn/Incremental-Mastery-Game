@@ -7,7 +7,14 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "28 tenths = 2 ones 8 tenths",
+      "produces": {
+        "1": 2,
+        "0.1": 8
+      },
+      "inputs": {
+        "c": 28,
+        "u": "tenths"
+      },
       "answers": "q0305fb1a30"
     },
     {
@@ -15,7 +22,14 @@
       "works_on": [
         "s1"
       ],
-      "produces": "2 ones 8 tenths = 2.8"
+      "produces": "2.8",
+      "inputs": {
+        "counts": {
+          "1": 2,
+          "0.1": 8
+        }
+      },
+      "rule": "decimal"
     }
   ],
   "answer": [

@@ -8,7 +8,25 @@
         "given:price",
         "given:money"
       ],
-      "produces": "multiples of 9 to past 110: 9, 18, 27, 36, 45, 54, 63, 72, 81, 90, 99, 108, 117",
+      "produces": [
+        9,
+        18,
+        27,
+        36,
+        45,
+        54,
+        63,
+        72,
+        81,
+        90,
+        99,
+        108,
+        117
+      ],
+      "inputs": {
+        "k": 9,
+        "n": 110
+      },
       "answers": "q5a236e2e36"
     },
     {
@@ -17,7 +35,26 @@
         "s1",
         "given:money"
       ],
-      "produces": "108 ≤ 110 < 117, and 108 is the 12th multiple of 9: 12 items"
+      "produces": 12,
+      "inputs": {
+        "multiples": [
+          9,
+          18,
+          27,
+          36,
+          45,
+          54,
+          63,
+          72,
+          81,
+          90,
+          99,
+          108,
+          117
+        ],
+        "money": 110
+      },
+      "rule": "count_multiples"
     }
   ],
   "answer": [

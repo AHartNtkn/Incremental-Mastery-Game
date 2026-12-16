@@ -8,29 +8,54 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 ft = 12 in"
+      "produces": 12,
+      "inputs": {
+        "a": "ft",
+        "b": "in"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "10 ft = 10 × 12 in"
+      "produces": [
+        10,
+        12
+      ],
+      "inputs": {
+        "q": 10,
+        "of": 1,
+        "worth": 12
+      },
+      "rule": "multiple"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "10 × 12 in = 120 in",
-      "answers": "qf23dadcc12"
+      "produces": 120,
+      "answers": "qf23dadcc12",
+      "inputs": {
+        "a": 12,
+        "b": 10
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "given:q"
       ],
-      "produces": "20 ft = 2 × 10 ft"
+      "produces": [
+        2,
+        10
+      ],
+      "inputs": {
+        "q": 20,
+        "of": 10
+      },
+      "rule": "regroup"
     },
     {
       "id": "s5",
@@ -38,15 +63,28 @@
         "s4",
         "s3"
       ],
-      "produces": "20 ft = 2 × 120 in"
+      "produces": [
+        2,
+        120
+      ],
+      "inputs": {
+        "q": 20,
+        "of": 10,
+        "worth": 120
+      },
+      "rule": "multiple"
     },
     {
       "id": "s6",
       "works_on": [
         "s5"
       ],
-      "produces": "2 × 120 in = 240 in",
-      "answers": "q286dc7af2c"
+      "produces": 240,
+      "answers": "q286dc7af2c",
+      "inputs": {
+        "a": 2,
+        "b": 120
+      }
     }
   ],
   "answer": [

@@ -1,140 +1,207 @@
 {
-  "problem": "q18c8460028",
-  "solution": "s328717dd",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "9 thousands ÷ 4: 2 thousands in the quotient"
+ "problem": "q18c8460028",
+ "solution": "s328717dd",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "1000": 2
+   },
+   "inputs": {
+    "a": {
+     "1000": 9
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "2 thousands × 4 = 8 thousands"
+    "b": 4
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": 8000,
+   "inputs": {
+    "a": 2000,
+    "b": 4
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "s2"
+   ],
+   "produces": {
+    "1000": 1
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:a"
+   ],
+   "produces": 19,
+   "inputs": {
+    "counts": {
+     "1000": 1,
+     "100": 9
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s2"
-      ],
-      "produces": "9 thousands − 8 thousands = 1 thousand left"
+    "u": "hundreds"
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "given:b"
+   ],
+   "produces": {
+    "100": 4
+   },
+   "inputs": {
+    "a": {
+     "100": 19
     },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:a"
-      ],
-      "produces": "1 thousand and 9 hundreds = 19 hundreds"
+    "b": 4
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "given:b"
+   ],
+   "produces": 1600,
+   "inputs": {
+    "a": 400,
+    "b": 4
+   }
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s4",
+    "s6"
+   ],
+   "produces": {
+    "100": 3
+   }
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s7",
+    "given:a"
+   ],
+   "produces": {
+    "10": 35
+   }
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "s8",
+    "given:b"
+   ],
+   "produces": {
+    "10": 8
+   },
+   "inputs": {
+    "a": {
+     "10": 35
     },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "given:b"
-      ],
-      "produces": "19 hundreds ÷ 4: 4 hundreds in the quotient"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "given:b"
-      ],
-      "produces": "4 hundreds × 4 = 16 hundreds"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s4",
-        "s6"
-      ],
-      "produces": "19 hundreds − 16 hundreds = 3 hundreds left"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s7",
-        "given:a"
-      ],
-      "produces": "3 hundreds and 5 tens = 35 tens"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "s8",
-        "given:b"
-      ],
-      "produces": "35 tens ÷ 4: 8 tens in the quotient"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "s9",
-        "given:b"
-      ],
-      "produces": "8 tens × 4 = 32 tens"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s8",
-        "s10"
-      ],
-      "produces": "35 tens − 32 tens = 3 tens left"
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "s11",
-        "given:a"
-      ],
-      "produces": "3 tens and 6 ones = 36 ones"
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "s12",
-        "given:b"
-      ],
-      "produces": "36 ones ÷ 4: 9 ones in the quotient"
-    },
-    {
-      "id": "s14",
-      "works_on": [
-        "s13",
-        "given:b"
-      ],
-      "produces": "9 ones × 4 = 36 ones"
-    },
-    {
-      "id": "s15",
-      "works_on": [
-        "s12",
-        "s14"
-      ],
-      "produces": "36 ones − 36 ones = 0 ones left"
-    },
-    {
-      "id": "s16",
-      "works_on": [
-        "s1",
-        "s5",
-        "s9",
-        "s13",
-        "s15"
-      ],
-      "produces": "quotient 2 thousands 4 hundreds 8 tens 9 ones = 2,489, remainder 0"
+    "b": 4
+   }
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "s9",
+    "given:b"
+   ],
+   "produces": 320,
+   "inputs": {
+    "a": 80,
+    "b": 4
+   }
+  },
+  {
+   "id": "s11",
+   "works_on": [
+    "s8",
+    "s10"
+   ],
+   "produces": {
+    "10": 3
+   }
+  },
+  {
+   "id": "s12",
+   "works_on": [
+    "s11",
+    "given:a"
+   ],
+   "produces": {
+    "1": 36
+   }
+  },
+  {
+   "id": "s13",
+   "works_on": [
+    "s12",
+    "given:b"
+   ],
+   "produces": {
+    "1": 9
+   }
+  },
+  {
+   "id": "s14",
+   "works_on": [
+    "s13",
+    "given:b"
+   ],
+   "produces": {
+    "1": 36
+   }
+  },
+  {
+   "id": "s15",
+   "works_on": [
+    "s12",
+    "s14"
+   ],
+   "produces": {
+    "1": 0
+   }
+  },
+  {
+   "id": "s16",
+   "works_on": [
+    "s1",
+    "s5",
+    "s9",
+    "s13",
+    "s15"
+   ],
+   "produces": 2489,
+   "inputs": {
+    "counts": {
+     "1000": 2,
+     "100": 4,
+     "10": 8,
+     "1": 9
     }
-  ],
-  "answer": [
-    "s16"
-  ]
+   }
+  }
+ ],
+ "answer": [
+  "s16"
+ ]
 }

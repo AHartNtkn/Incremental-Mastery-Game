@@ -8,7 +8,14 @@
         "given:money",
         "given:price"
       ],
-      "produces": "110 ÷ 9 = 12 R2",
+      "produces": [
+        12,
+        2
+      ],
+      "inputs": {
+        "a": 110,
+        "b": 9
+      },
       "answers": "q2ac08e836c"
     },
     {
@@ -17,7 +24,15 @@
         "s1",
         "given:price"
       ],
-      "produces": "the 2 left is less than 9, not enough for one more: 12 items"
+      "produces": 12,
+      "inputs": {
+        "division": [
+          12,
+          2
+        ],
+        "price": 9
+      },
+      "rule": "from_quotient"
     }
   ],
   "answer": [

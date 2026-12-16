@@ -7,14 +7,45 @@
       "works_on": [
         "given:angle"
       ],
-      "produces": "right angle template on the vertex along one ray: the other ray falls outside it: the angle > a right angle"
+      "produces": ">",
+      "inputs": {
+        "angle": {
+          "rays": [
+            [
+              [
+                89.1,
+                55.8
+              ],
+              [
+                33.3,
+                175.5
+              ]
+            ],
+            [
+              [
+                89.1,
+                55.8
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          ]
+        }
+      },
+      "rule": "compare_right"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "obtuse"
+      "produces": "obtuse",
+      "inputs": {
+        "relation": ">"
+      },
+      "rule": "classify"
     }
   ],
   "answer": [

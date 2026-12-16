@@ -7,14 +7,45 @@
       "works_on": [
         "given:angle"
       ],
-      "produces": "the angle = a right angle"
+      "produces": "=",
+      "inputs": {
+        "angle": {
+          "rays": [
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                67.0
+              ]
+            ],
+            [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                69.8,
+                0.0
+              ]
+            ]
+          ]
+        }
+      },
+      "rule": "compare_right"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "right"
+      "produces": "right",
+      "inputs": {
+        "relation": "="
+      },
+      "rule": "classify"
     }
   ],
   "answer": [

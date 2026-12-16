@@ -7,7 +7,14 @@
       "works_on": [
         "given:q"
       ],
-      "produces": "12 lb = 10 lb + 2 lb"
+      "produces": [
+        10,
+        2
+      ],
+      "inputs": {
+        "count": 12
+      },
+      "rule": "split"
     },
     {
       "id": "s2",
@@ -15,7 +22,12 @@
         "s1",
         "given:to"
       ],
-      "produces": "10 lb = 160 oz",
+      "produces": 160,
+      "inputs": {
+        "q": 10,
+        "unit": "lb",
+        "to": "oz"
+      },
       "answers": "q9ac1fe6886"
     },
     {
@@ -24,7 +36,12 @@
         "s1",
         "given:to"
       ],
-      "produces": "2 lb = 32 oz",
+      "produces": 32,
+      "inputs": {
+        "q": 2,
+        "unit": "lb",
+        "to": "oz"
+      },
       "answers": "q264991454b"
     },
     {
@@ -33,7 +50,11 @@
         "s2",
         "s3"
       ],
-      "produces": "160 oz + 32 oz = 192 oz: 12 lb = 192 oz",
+      "produces": 192,
+      "inputs": {
+        "a": 160,
+        "b": 32
+      },
       "answers": "q226afab773"
     },
     {
@@ -42,7 +63,11 @@
         "s4",
         "given:q"
       ],
-      "produces": "12 lb 10 oz = 192 oz + 10 oz = 202 oz",
+      "produces": 202,
+      "inputs": {
+        "a": 192,
+        "b": 10
+      },
       "answers": "q138dfb551a"
     }
   ],

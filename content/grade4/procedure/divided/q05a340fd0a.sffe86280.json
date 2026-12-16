@@ -7,7 +7,10 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "1 ten renamed as 10 ones: 2 tens 1 one = 1 ten 11 ones"
+      "produces": {
+        "10": 1,
+        "1": 11
+      }
     },
     {
       "id": "s2",
@@ -15,7 +18,10 @@
         "given:a",
         "s1"
       ],
-      "produces": "1 hundred renamed as 10 tens: 4 hundreds 1 ten = 3 hundreds 11 tens"
+      "produces": {
+        "100": 3,
+        "10": 11
+      }
     },
     {
       "id": "s3",
@@ -23,7 +29,17 @@
         "given:a",
         "s2"
       ],
-      "produces": "1 thousand renamed as 10 hundreds: 3 thousands 3 hundreds = 2 thousands 13 hundreds"
+      "produces": {
+        "1000": 2,
+        "100": 13
+      },
+      "inputs": {
+        "counts": {
+          "1000": 3,
+          "100": 3
+        },
+        "u": "hundreds"
+      }
     },
     {
       "id": "s4",
@@ -31,7 +47,17 @@
         "given:a",
         "s3"
       ],
-      "produces": "1 ten thousand renamed as 10 thousands: 5 ten thousands 2 thousands = 4 ten thousands 12 thousands"
+      "produces": {
+        "10000": 4,
+        "1000": 12
+      },
+      "inputs": {
+        "counts": {
+          "10000": 5,
+          "1000": 2
+        },
+        "u": "thousands"
+      }
     },
     {
       "id": "s5",
@@ -39,7 +65,17 @@
         "given:a",
         "s4"
       ],
-      "produces": "1 hundred thousand renamed as 10 ten thousands: 2 hundred thousands 4 ten thousands = 1 hundred thousand 14 ten thousands"
+      "produces": {
+        "100000": 1,
+        "10000": 14
+      },
+      "inputs": {
+        "counts": {
+          "100000": 2,
+          "10000": 4
+        },
+        "u": "ten thousands"
+      }
     },
     {
       "id": "s6",
@@ -47,7 +83,7 @@
         "s1",
         "given:b"
       ],
-      "produces": "11 ones − 2 ones = 9 ones"
+      "produces": 9
     },
     {
       "id": "s7",
@@ -55,7 +91,7 @@
         "s2",
         "given:b"
       ],
-      "produces": "11 tens − 3 tens = 8 tens"
+      "produces": 80
     },
     {
       "id": "s8",
@@ -63,7 +99,11 @@
         "s3",
         "given:b"
       ],
-      "produces": "13 hundreds − 8 hundreds = 5 hundreds"
+      "produces": 500,
+      "inputs": {
+        "a": 1300,
+        "b": 800
+      }
     },
     {
       "id": "s9",
@@ -71,7 +111,11 @@
         "s4",
         "given:b"
       ],
-      "produces": "12 thousands − 5 thousands = 7 thousands"
+      "produces": 7000,
+      "inputs": {
+        "a": 12000,
+        "b": 5000
+      }
     },
     {
       "id": "s10",
@@ -79,14 +123,22 @@
         "s5",
         "given:b"
       ],
-      "produces": "14 ten thousands − 7 ten thousands = 7 ten thousands"
+      "produces": 70000,
+      "inputs": {
+        "a": 140000,
+        "b": 70000
+      }
     },
     {
       "id": "s11",
       "works_on": [
         "s5"
       ],
-      "produces": "1 hundred thousand − 0 hundred thousands = 1 hundred thousand"
+      "produces": 100000,
+      "inputs": {
+        "a": 100000,
+        "b": 0
+      }
     },
     {
       "id": "s12",
@@ -98,7 +150,17 @@
         "s10",
         "s11"
       ],
-      "produces": "1 hundred thousand 7 ten thousands 7 thousands 5 hundreds 8 tens 9 ones = 177,589"
+      "produces": 177589,
+      "inputs": {
+        "counts": {
+          "100000": 1,
+          "10000": 7,
+          "1000": 7,
+          "100": 5,
+          "10": 8,
+          "1": 9
+        }
+      }
     }
   ],
   "answer": [

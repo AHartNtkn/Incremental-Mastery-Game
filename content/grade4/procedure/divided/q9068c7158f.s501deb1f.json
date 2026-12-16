@@ -1,31 +1,62 @@
 {
-  "problem": "q9068c7158f",
-  "solution": "s501deb1f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:claim"
-      ],
-      "produces": "isosceles triangle: at least two sides the same length"
+ "problem": "q9068c7158f",
+ "solution": "s501deb1f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:claim"
+   ],
+   "produces": {
+    "sides": 3,
+    "equal_sides": [
+     ">=",
+     2
+    ]
+   },
+   "inputs": {
+    "kind": "isosceles triangle"
+   },
+   "rule": "define"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:claim"
+   ],
+   "produces": {
+    "sides": 3,
+    "equal_sides": 3
+   },
+   "inputs": {
+    "kind": "equilateral triangle"
+   },
+   "rule": "define"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": true,
+   "inputs": {
+    "a": {
+     "sides": 3,
+     "equal_sides": [
+      ">=",
+      2
+     ]
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:claim"
-      ],
-      "produces": "equilateral triangle: three sides the same length"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "three equal sides include two equal sides: every equilateral triangle is isosceles: true"
+    "b": {
+     "sides": 3,
+     "equal_sides": 3
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   },
+   "rule": "both"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

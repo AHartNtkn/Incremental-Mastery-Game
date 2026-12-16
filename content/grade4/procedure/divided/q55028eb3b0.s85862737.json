@@ -8,21 +8,39 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 m = 100 cm"
+      "produces": 100,
+      "inputs": {
+        "a": "m",
+        "b": "cm"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "1/10 m = 100 cm ÷ 10"
+      "produces": [
+        100,
+        10
+      ],
+      "inputs": {
+        "q": "1/10",
+        "of": 1,
+        "worth": 100
+      },
+      "rule": "share"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "100 cm ÷ 10 = 1 hundred cm ÷ 10 = 1 ten cm = 10 cm"
+      "produces": 10,
+      "inputs": {
+        "a": 100,
+        "b": 10
+      },
+      "rule": "divide"
     },
     {
       "id": "s4",
@@ -30,14 +48,28 @@
         "given:q",
         "s3"
       ],
-      "produces": "8/10 m = 8 × 10 cm"
+      "produces": [
+        8,
+        10
+      ],
+      "inputs": {
+        "q": "8/10",
+        "of": "1/10",
+        "worth": 10
+      },
+      "rule": "multiple"
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "8 × 10 cm = 8 tens cm = 80 cm"
+      "produces": 80,
+      "inputs": {
+        "a": 8,
+        "b": 10
+      },
+      "rule": "times"
     }
   ],
   "answer": [

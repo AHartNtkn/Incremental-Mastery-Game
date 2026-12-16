@@ -7,14 +7,51 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "4 tens 2 ones 6 tenths = (4 × 10) + (2 × 1) + (6 × 1/10)"
+      "produces": [
+        [
+          4,
+          10
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          "1/10"
+        ]
+      ],
+      "inputs": {
+        "counts": {
+          "10": 4,
+          "1": 2,
+          "0.1": 6
+        }
+      },
+      "rule": "with_fractions"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "1/10 = 0.1: (4 × 10) + (2 × 1) + (6 × 0.1)"
+      "produces": [
+        [
+          4,
+          10
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          "0.1"
+        ]
+      ],
+      "inputs": {
+        "x": "1/10"
+      }
     }
   ],
   "answer": [

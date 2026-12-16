@@ -7,7 +7,18 @@
       "works_on": [
         "given:claim"
       ],
-      "produces": "8 = 2 × 4"
+      "produces": [
+        2,
+        4
+      ],
+      "inputs": {
+        "n": 8,
+        "factors": [
+          2,
+          4
+        ]
+      },
+      "rule": "product"
     },
     {
       "id": "s2",
@@ -15,7 +26,17 @@
         "given:claim",
         "s1"
       ],
-      "produces": "n with factor 8: n = 8 × k = (2 × 4) × k = 2 × (4 × k) = 4 × (2 × k), so 2 and 4 are factors of n: the claim is true"
+      "produces": [
+        true
+      ],
+      "inputs": {
+        "n": 8,
+        "factors": [
+          2,
+          4
+        ]
+      },
+      "rule": "conclude"
     }
   ],
   "answer": [

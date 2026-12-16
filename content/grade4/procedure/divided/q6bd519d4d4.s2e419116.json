@@ -8,7 +8,7 @@
         "given:unit",
         "given:to"
       ],
-      "produces": "1 h = 60 min"
+      "produces": 60
     },
     {
       "id": "s2",
@@ -16,15 +16,28 @@
         "given:q",
         "s1"
       ],
-      "produces": "1/4 h = 60 min ÷ 4"
+      "produces": [
+        60,
+        4
+      ],
+      "inputs": {
+        "q": "1/4",
+        "of": 1,
+        "worth": 60
+      },
+      "rule": "share"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "60 min ÷ 4 = 15 min",
-      "answers": "qf697f8b5ca"
+      "produces": 15,
+      "answers": "qf697f8b5ca",
+      "inputs": {
+        "a": 60,
+        "b": 4
+      }
     }
   ],
   "answer": [
