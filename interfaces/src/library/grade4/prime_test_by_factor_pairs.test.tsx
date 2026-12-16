@@ -87,7 +87,7 @@ describe("prime_test_by_factor_pairs component", () => {
       const h = html(st);
       expect(h.match(/>12</g)?.length).toBe(1);
       expect(h).toContain('id="card"');
-      expect(h).toContain('id="fp.ha"');
+      expect(h).toContain('id="fp.strip-1"');
       expect(h).toContain('id="bin-prime"');
       expect(h).toContain('id="bin-composite"');
     }

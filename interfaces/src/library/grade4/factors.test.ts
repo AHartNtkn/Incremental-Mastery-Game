@@ -70,7 +70,7 @@ describe("factors component", () => {
     for (const to of m) {
       const p = draggedPiece(factors, s, to, lib)!;
       if (p.at.length === 0) expect(["fp.pair-0-0", "fp.pair-0-1"]).toContain(p.id);
-      else expect(["ha", "hb", "pair-0"]).toContain(p.id);
+      else expect(["strip-2"]).toContain(p.id);
     }
   });
 });

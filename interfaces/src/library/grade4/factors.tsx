@@ -39,7 +39,7 @@ const FP = "fp";
 const K = 0.78; // the contained component's scale
 const EMBED = { x: 0, y: 4, k: K };
 const PANEL_X = 712;
-const TC = 1.25; // a chip's scale in the tray, from its size in `factor_pairs`
+const TC = 0.8; // a chip's scale in the tray, from its size in `factor_pairs`
 const TRAY = { x: PANEL_X, y: 150, w: 270, h: 300 };
 const slot = (j: number) => ({ x: TRAY.x + 12 + (j % 6) * 42, y: TRAY.y + 40 + Math.floor(j / 6) * 40 });
 const CARD = { x: 30 * K, y: EMBED.y + 10 * K, w: 130, h: 62 }; // drawn at the contained component's scale
