@@ -1,0 +1,33 @@
+{
+  "problem": "qcbc86755a6",
+  "solution": "sff832e20",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:n"
+      ],
+      "produces": 2,
+      "inputs": {
+        "n": 72
+      },
+      "rule": "ones_digit"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "s1",
+        "given:k"
+      ],
+      "produces": true,
+      "inputs": {
+        "digit": 2,
+        "k": 2
+      },
+      "rule": "by_ones_digit"
+    }
+  ],
+  "answer": [
+    "s2"
+  ]
+}

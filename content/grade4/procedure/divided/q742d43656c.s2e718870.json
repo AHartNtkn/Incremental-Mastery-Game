@@ -1,0 +1,168 @@
+{
+  "problem": "q742d43656c",
+  "solution": "s2e718870",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:sides",
+        "given:turns"
+      ],
+      "produces": [
+        [
+          20,
+          5
+        ],
+        [
+          20,
+          5
+        ],
+        [
+          "?",
+          "?"
+        ]
+      ],
+      "inputs": {
+        "sides": [
+          "20 ft",
+          "5 ft",
+          "12 ft",
+          "?",
+          "12 ft",
+          "5 ft",
+          "20 ft",
+          "15 ft"
+        ],
+        "turns": [
+          "right",
+          "right",
+          "left",
+          "left",
+          "right",
+          "right",
+          "right",
+          "right"
+        ]
+      },
+      "rule": "cut"
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:sides",
+        "given:turns",
+        "s1"
+      ],
+      "produces": 8,
+      "inputs": {
+        "a": 20,
+        "b": 12
+      },
+      "answers": "q05a340fd0a"
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:sides",
+        "given:turns",
+        "s1"
+      ],
+      "produces": 10
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:sides",
+        "given:turns",
+        "s3"
+      ],
+      "produces": 5,
+      "inputs": {
+        "whole": 10,
+        "part": 5
+      },
+      "rule": "rest"
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "produces": [
+        [
+          5,
+          20
+        ],
+        [
+          5,
+          20
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "inputs": {
+        "pieces": [
+          [
+            20,
+            5
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            "?",
+            "?"
+          ]
+        ],
+        "fill": [
+          8,
+          5
+        ]
+      },
+      "rule": "setup"
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s5"
+      ],
+      "produces": 100,
+      "inputs": {
+        "a": 5,
+        "b": 20
+      }
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "s5"
+      ],
+      "produces": 40
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "produces": 240,
+      "inputs": {
+        "ns": [
+          100,
+          100,
+          40
+        ]
+      },
+      "answers": "q3ded58876c"
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

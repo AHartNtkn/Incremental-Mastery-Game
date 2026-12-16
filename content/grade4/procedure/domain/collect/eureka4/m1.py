@@ -227,7 +227,7 @@ W("M1 L3 PS 3b", "from_unit_counts", kind="solved", counts={10000: 24, 1000: 11}
     "10 of the thousands circled, arrow to 1 more dot in the ten thousands column; 1 thousand left",
     "2 groups of 10 ten thousands circled, arrows to 2 dots in the hundred thousands column; 5 ten thousands left",
     "251,000"])
-W("M1 L3 PS 4a", "unit_times_ten", kind="solved", c=3, u="thousands", solution=[
+W("M1 L3 PS 4a", "units_times_ten", kind="solved", counts={1000: 3}, solution=[
     "chart: 3 dots in the thousands column, ×10 arrow to 3 dots in the ten thousands column",
     "10 × 3 thousands = 30,000"])
 W("M1 L3 PS 4b", "units_times_ten", kind="solved", counts={10000: 3, 1000: 2}, solution=[

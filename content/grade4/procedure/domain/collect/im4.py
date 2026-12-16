@@ -1024,9 +1024,12 @@ for n in [136850, 191530, 70500]:
 S("U4 L15 A3 191530 to 1000", [
     "191,530 is between 191,000 and 192,000, and 30 more than the halfway point between them",
     "nearest multiple of 1,000: 192,000"])
-S("U4 L15 A3 70500 to 1000", [
-    "70,500 is exactly halfway between 70,000 and 71,000",
-    "no single nearest multiple of 1,000"])
+# U4 L15 A3 70500 to 1000 stays an exercise: the synthesis notes that 70,500 is exactly halfway between 70,000 and
+# 71,000 and says it has no single nearest multiple of 1,000, so it gives no rounded value. IM4 states no rule for
+# the halfway case anywhere else; EM4 teaches rounding the halfway number up as a rule (M1 L7 CD P2 14500) and the
+# MCAS released solutions rely on it. Declining to round at halfway is this one problem's claim, not a skill the
+# material teaches in its own right (P "A skill isn't one problem's quirk"); left out, the page solves nothing here
+# in full (P step 1).
 for i, (a, s) in enumerate([(421, 500), (421, 1000), (6421, 7000), (6421, 10000)]):
     P(f"U4 L16 WU {i+1}", "missing_addend", a=a, s=s)
 P("U4 L16 WU synth 421", "round", "solved", n=421, u=100, solution=[
@@ -1769,7 +1772,7 @@ ROOM = ["204 in", "4 yd", "3 yd", "3 ft", "8 ft", "180 in"]
 P("U6 L22 A2 a", "polygon_perimeter", sides=ROOM, unit="ft")
 P("U6 L22 A2 a2", "convert", q=64, unit="ft", to="in", note="64 ft is the perimeter found in part a")
 P("U6 L22 A2 b", "measure_compare", a="1,200 in", b="768 in", note="768 in is the perimeter found in part a")
-P("U6 L22 A2 c", "rectilinear_area", sides=ROOM, unit="ft²")
+P("U6 L22 A2 c", "rectilinear_area", sides=ROOM, unit="ft²", turns=["left", "left", "right", "left", "left", "left"])
 for i, (l, r) in enumerate([("50,000 − 999", "49,001"), ("4,799", "5,000 − 311"), ("3,005", "4,000 − 1,995"), ("2,000 − 1,234", "1,876")]):
     P(f"U6 L23 WU {i+1}", "expr_compare", left=l, right=r)
 P("U6 L23 A1 a", "expr_value", expr="2 × (157 + 134 + 162 + 275)")

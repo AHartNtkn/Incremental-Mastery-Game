@@ -6917,45 +6917,6 @@
   ]
  },
  {
-  "id": "q22a1484953",
-  "form": "angle_classify_drawn",
-  "gives_what": "a drawn angle (two rays from one point)",
-  "asks": "whether it is acute, right, obtuse or straight",
-  "gives": {
-   "angle": {
-    "rays": [
-     [
-      [
-       48.2,
-       57.6
-      ],
-      [
-       0.0,
-       23.0
-      ]
-     ],
-     [
-      [
-       48.2,
-       57.6
-      ],
-      [
-       91.4,
-       0.0
-      ]
-     ]
-    ]
-   }
-  },
-  "solutions": [
-   {
-    "id": "s370879f5",
-    "ours": false,
-    "text": "compared with a right angle: equal to\nright"
-   }
-  ]
- },
- {
   "id": "q22d4fedac3",
   "form": "unit_ratio",
   "gives_what": "two units of the same kind",
@@ -22712,6 +22673,45 @@
   ]
  },
  {
+  "id": "q700e8ad0fd",
+  "form": "angle_classify_drawn",
+  "gives_what": "a drawn angle (two rays from one point)",
+  "asks": "whether it is acute, right, obtuse or straight",
+  "gives": {
+   "angle": {
+    "rays": [
+     [
+      [
+       46.1,
+       57.6
+      ],
+      [
+       0.0,
+       23.0
+      ]
+     ],
+     [
+      [
+       46.1,
+       57.6
+      ],
+      [
+       89.3,
+       0.0
+      ]
+     ]
+    ]
+   }
+  },
+  "solutions": [
+   {
+    "id": "s370879f5",
+    "ours": false,
+    "text": "compared with a right angle: equal to\nright"
+   }
+  ]
+ },
+ {
   "id": "q70302dc226",
   "form": "sum",
   "gives_what": "a, b",
@@ -23437,6 +23437,52 @@
     "id": "sfcfb0009",
     "ours": false,
     "text": "standard algorithm: 224 × 3; the regrouped 1 ten written on the line, crossed out once added; 672"
+   }
+  ]
+ },
+ {
+  "id": "q742d43656c",
+  "form": "rectilinear_area",
+  "gives_what": "a polygon whose sides meet at right angles: its side lengths in order around it, given or implied, and the turn at the end of each side going around (left or right), as its picture shows",
+  "asks": "its area",
+  "gives": {
+   "sides": [
+    "20 ft",
+    "5 ft",
+    "12 ft",
+    "?",
+    "12 ft",
+    "5 ft",
+    "20 ft",
+    "15 ft"
+   ],
+   "unit": "ft²",
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "left",
+    "right",
+    "right",
+    "right",
+    "right"
+   ]
+  },
+  "solutions": [
+   {
+    "id": "s2e718870",
+    "ours": false,
+    "text": "cut across: a 5 ft by 20 ft rectangle at top and at bottom, and an 8 ft wide piece between them, 5 ft tall\nA = (5 × 20) + (5 × 20) + (5 × 8)\n= 100 + 100 + 40\n= 240: 240 ft²"
+   },
+   {
+    "id": "s5bbb2d3e",
+    "ours": false,
+    "text": "the whole 20 ft by 15 ft rectangle, less the 12 ft by 5 ft gap\nA = (15 × 20) − (5 × 12)\n= 300 − 60\n= 240: 240 ft²"
+   },
+   {
+    "id": "s733b3537",
+    "ours": false,
+    "text": "cut down: an 8 ft by 15 ft rectangle, and two 12 ft by 5 ft arms\nA = (8 × 15) + (12 × 5) + (12 × 5)\n= 120 + 60 + 60\n= 240: 240 ft²"
    }
   ]
  },
@@ -25502,42 +25548,6 @@
   ]
  },
  {
-  "id": "q809569e8e9",
-  "form": "rectilinear_area",
-  "gives_what": "a polygon whose sides meet at right angles, with its side lengths given or implied",
-  "asks": "its area",
-  "gives": {
-   "sides": [
-    "20 ft",
-    "5 ft",
-    "12 ft",
-    "?",
-    "12 ft",
-    "5 ft",
-    "20 ft",
-    "15 ft"
-   ],
-   "unit": "ft²"
-  },
-  "solutions": [
-   {
-    "id": "s2e718870",
-    "ours": false,
-    "text": "cut across: a 5 ft by 20 ft rectangle at top and at bottom, and an 8 ft wide piece between them, 5 ft tall\nA = (5 × 20) + (5 × 20) + (5 × 8)\n= 100 + 100 + 40\n= 240: 240 ft²"
-   },
-   {
-    "id": "s5bbb2d3e",
-    "ours": false,
-    "text": "the whole 20 ft by 15 ft rectangle, less the 12 ft by 5 ft gap\nA = (15 × 20) − (5 × 12)\n= 300 − 60\n= 240: 240 ft²"
-   },
-   {
-    "id": "s733b3537",
-    "ours": false,
-    "text": "cut down: an 8 ft by 15 ft rectangle, and two 12 ft by 5 ft arms\nA = (8 × 15) + (12 × 5) + (12 × 5)\n= 120 + 60 + 60\n= 240: 240 ft²"
-   }
-  ]
- },
- {
   "id": "q80cc343893",
   "form": "frac_estimate_sum",
   "gives_what": "fractions or mixed numbers x and y",
@@ -26344,6 +26354,24 @@
     "id": "sfc035c94",
     "ours": false,
     "text": "number bond: 5 split into 4 and 4/4\n5 − 3/4 = 4 1/4"
+   }
+  ]
+ },
+ {
+  "id": "q84590ab27d",
+  "form": "units_times_ten",
+  "gives_what": "a number given as counts of place-value units (such as 3 hundreds 2 tens)",
+  "asks": "10 × the number",
+  "gives": {
+   "counts": {
+    "1000": 3
+   }
+  },
+  "solutions": [
+   {
+    "id": "s95f18903",
+    "ours": false,
+    "text": "chart: 3 dots in the thousands column, ×10 arrow to 3 dots in the ten thousands column\n10 × 3 thousands = 30,000"
    }
   ]
  },
@@ -32463,6 +32491,23 @@
     "id": "s9abbef1a",
     "ours": false,
     "text": "area model in 5 columns, 2 shaded; a line across makes tenths\n2/5 = 4/10\n1/5 + 1/5 = (1/10 + 1/10) + (1/10 + 1/10) = 4/10\n(1/10 + 1/10) + (1/10 + 1/10) = (2 × 1/10) + (2 × 1/10) = 4/10\n2/5 = 4 × 1/10 = 4/10"
+   }
+  ]
+ },
+ {
+  "id": "qa1fbf6592f",
+  "form": "divides_test",
+  "gives_what": "whole numbers k and n",
+  "asks": "whether k is a factor of n (n is a multiple of k)",
+  "gives": {
+   "k": 3,
+   "n": 72
+  },
+  "solutions": [
+   {
+    "id": "sc7cc80be",
+    "ours": false,
+    "text": "long division 72 ÷ 3: 2 written, 6 subtracted; 12; 4 written, 12 subtracted, 0 left; 24; check 24 × 3 = 72\nso 3 is a factor"
    }
   ]
  },
@@ -39072,11 +39117,6 @@
     "id": "sf2faf7d0",
     "ours": false,
     "text": "6 × 12 = 72\n72 = 6 × 12 = (2 × 3) × 12 = 2 × (3 × 12) = 2 × 36 = 72\n2 and 3 are factors of 72 because 6 is"
-   },
-   {
-    "id": "sf9bca894",
-    "ours": false,
-    "text": "72 is even, so 2 is a factor\nlong division 72 ÷ 3: 2 written, 6 subtracted; 12; 4 written, 12 subtracted, 0 left; 24; check 24 × 3 = 72; so 3 is a factor\n2 and 3 are both factors of 72"
    }
   ]
  },
@@ -40325,23 +40365,6 @@
   ]
  },
  {
-  "id": "qc90fd969e9",
-  "form": "unit_times_ten",
-  "gives_what": "a count c of a place-value unit u (ones, tens, hundreds, ...)",
-  "asks": "10 × c u, written as a count of u and as a count of the next larger unit",
-  "gives": {
-   "c": 3,
-   "u": "thousands"
-  },
-  "solutions": [
-   {
-    "id": "s95f18903",
-    "ours": false,
-    "text": "chart: 3 dots in the thousands column, ×10 arrow to 3 dots in the ten thousands column\n10 × 3 thousands = 30,000"
-   }
-  ]
- },
- {
   "id": "qc92e97462b",
   "form": "equiv_any",
   "gives_what": "a fraction x",
@@ -40984,6 +41007,23 @@
     "id": "s877f515a",
     "ours": false,
     "text": "chart: 15 written across the hundred thousands and ten thousands columns as 1 and 5, zeros in the thousands, hundreds, tens and ones\n150 written across the hundred thousands, ten thousands and thousands columns as 1, 5 and 0, zeros in the hundreds, tens and ones\n15 ten thousands = 150,000\n150 thousands = 150,000\nthey are equal"
+   }
+  ]
+ },
+ {
+  "id": "qcbc86755a6",
+  "form": "divides_test",
+  "gives_what": "whole numbers k and n",
+  "asks": "whether k is a factor of n (n is a multiple of k)",
+  "gives": {
+   "k": 2,
+   "n": 72
+  },
+  "solutions": [
+   {
+    "id": "sff832e20",
+    "ours": false,
+    "text": "72 is even, so 2 is a factor"
    }
   ]
  },
@@ -50061,6 +50101,27 @@
   ]
  },
  {
+  "id": "qf8d25d1b49",
+  "form": "sum_many",
+  "gives_what": "a list of whole numbers",
+  "asks": "their sum",
+  "gives": {
+   "ns": [
+    71386,
+    2975,
+    53069,
+    604
+   ]
+  },
+  "solutions": [
+   {
+    "id": "sc180c924",
+    "ours": true,
+    "text": "Find 71,386 + 2,975 + 53,069 + 604.\nWrite the four numbers in a column, lining up the places from the right: ones under ones, tens under tens, and so on. 2,975 has no ten thousands, and 604 has no thousands or ten thousands, so those places are empty for them.\nOnes: 6 + 5 + 9 + 4 = 24 ones.\n24 ones is 2 tens and 4 ones: write 4 in the ones place and regroup 2 tens.\nTens: 8 + 7 + 6 + 0 + 2 regrouped tens = 23 tens.\n23 tens is 2 hundreds and 3 tens: write 3 in the tens place and regroup 2 hundreds.\nHundreds: 3 + 9 + 0 + 6 + 2 regrouped hundreds = 20 hundreds.\n20 hundreds is 2 thousands and 0 hundreds: write 0 in the hundreds place and regroup 2 thousands.\nThousands: only 71,386, 2,975 and 53,069 have thousands. 1 thousand + 2 thousands = 3 thousands; 3 thousands + 3 thousands = 6 thousands; 6 thousands + 2 regrouped thousands = 8 thousands.\n8 thousands is fewer than 10, so nothing is regrouped: write 8 in the thousands place.\nTen thousands: only 71,386 and 53,069 have ten thousands, and nothing was regrouped into this place: 7 + 5 = 12 ten thousands.\n12 ten thousands is 1 hundred thousand and 2 ten thousands: write 2 in the ten thousands place, and write the regrouped 1 in the hundred thousands place, a new place that none of the numbers has.\nThe sum has 1 hundred thousand, 2 ten thousands, 8 thousands, 0 hundreds, 3 tens and 4 ones.\n71,386 + 2,975 + 53,069 + 604 = 128,034."
+   }
+  ]
+ },
+ {
   "id": "qf8ea52adf1",
   "form": "frac_sum",
   "gives_what": "fractions, mixed numbers or whole numbers (two or more)",
@@ -50598,23 +50659,6 @@
     "id": "s10897d6a",
     "ours": false,
     "text": "1/8 + 7/8 = 8/8\n3 + 8/8 = 4\n7/8\nnumber line from 3 to 4 in eighths: from 3 1/8 a jump of 7/8 to 4"
-   }
-  ]
- },
- {
-  "id": "qfa999afadb",
-  "form": "round",
-  "gives_what": "a whole number n and a unit u (10, 100, 1,000, ...)",
-  "asks": "the multiple of u nearest n (n rounded to the nearest u)",
-  "gives": {
-   "n": 70500,
-   "u": 1000
-  },
-  "solutions": [
-   {
-    "id": "s38985a9d",
-    "ours": false,
-    "text": "70,500 is exactly halfway between 70,000 and 71,000\nno single nearest multiple of 1,000"
    }
   ]
  },

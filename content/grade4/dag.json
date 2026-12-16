@@ -1615,6 +1615,26 @@
    "problems": 10
   },
   {
+   "id": "times_ten",
+   "prereqs": [
+    "compose_units"
+   ],
+   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000",
+   "produces": "their product",
+   "own_steps": [],
+   "extras": [
+    "from_unit_counts",
+    "from_unit_counts_regroup"
+   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 33
+  },
+  {
    "id": "convert",
    "prereqs": [
     "unit_ratio"
@@ -2095,52 +2115,6 @@
    "produces": "the multiple of that unit nearest the number; a number exactly half-way between two multiples rounds to the larger",
    "own_steps": [],
    "extras": [],
-   "method_steps": {
-    "steps": [
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 34
-  },
-  {
-   "id": "sum",
-   "prereqs": [
-    "compose_units",
-    "from_unit_counts"
-   ],
-   "takes": "two or more whole numbers whose sum is more than 1,000",
-   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-   "own_steps": [],
-   "extras": [
-    "unit_add_sub"
-   ],
-   "method_steps": {
-    "steps": [
-     "compose_units",
-     "from_unit_counts"
-    ],
-    "uses": [
-     [
-      "compose_units",
-      "from_unit_counts"
-     ]
-    ]
-   },
-   "problems": 26
-  },
-  {
-   "id": "times_ten",
-   "prereqs": [
-    "from_unit_counts"
-   ],
-   "takes": "a whole number, or a count of a place-value unit, and 10, 100 or 1,000",
-   "produces": "their product",
-   "own_steps": [],
-   "extras": [
-    "compose_units",
-    "from_unit_counts_regroup"
-   ],
    "method_steps": {
     "steps": [
      "own"
@@ -2671,6 +2645,75 @@
    "problems": 28
   },
   {
+   "id": "counts_units_in_by_times_ten",
+   "prereqs": [
+    "times_ten"
+   ],
+   "takes": "an amount written as counts of place-value units, and a smaller place-value unit",
+   "produces": "how many of the smaller unit the amount is, by a method that also finds their product",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "own",
+      "times_ten"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "div_fact_remainder",
+   "prereqs": [
+    "times_ten"
+   ],
+   "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b",
+   "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
+   "own_steps": [],
+   "extras": [
+    "counts_units_in",
+    "difference_add_up",
+    "from_unit_counts",
+    "unit_times_digit",
+    "units_in"
+   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 54
+  },
+  {
+   "id": "ratio_of_by_times_ten",
+   "prereqs": [
+    "times_ten"
+   ],
+   "takes": "two whole numbers, the first a multiple of the second",
+   "produces": "how many times the second the first is, by a method that also finds their product",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "times_ten",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
    "id": "conversion_table",
    "prereqs": [
     "convert"
@@ -2908,6 +2951,26 @@
    "problems": 12
   },
   {
+   "id": "divide_bracket",
+   "prereqs": [
+    "difference_add_up",
+    "times_ten"
+   ],
+   "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
+   "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
+   "own_steps": [],
+   "extras": [
+    "product"
+   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 3
+  },
+  {
    "id": "figure_angle",
    "prereqs": [
     "difference_add_up"
@@ -3123,332 +3186,6 @@
     ]
    },
    "problems": 1
-  },
-  {
-   "id": "angle_from_corners",
-   "prereqs": [
-    "sum"
-   ],
-   "takes": "corners of shapes whose angles are known, fitted together at one point",
-   "produces": "the measure of the angle they fill",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "sum"
-    ],
-    "uses": [
-     [
-      "own",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 4
-  },
-  {
-   "id": "angle_measure_drawn",
-   "prereqs": [
-    "sum"
-   ],
-   "takes": "a drawn angle, with a protractor to hand",
-   "produces": "its measure in degrees",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 4
-  },
-  {
-   "id": "angle_whole_from_parts",
-   "prereqs": [
-    "sum"
-   ],
-   "takes": "the measures of adjacent angles that together make one angle",
-   "produces": "the measure of that angle",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "sum"
-    ],
-    "uses": []
-   },
-   "problems": 2
-  },
-  {
-   "id": "convert_compound",
-   "prereqs": [
-    "convert",
-    "sum"
-   ],
-   "takes": "an amount written in two units of one kind",
-   "produces": "the amount in the smaller unit alone",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "convert",
-     "sum"
-    ],
-    "uses": [
-     [
-      "convert",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 13
-  },
-  {
-   "id": "measure_difference_by_sum",
-   "prereqs": [
-    "convert",
-    "difference_add_up",
-    "sum"
-   ],
-   "takes": "amounts a and b of the same kind in different units",
-   "produces": "a − b in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "convert",
-     "sum"
-    ],
-    "uses": [
-     [
-      "convert",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 3
-  },
-  {
-   "id": "part_plus_less",
-   "prereqs": [
-    "sum"
-   ],
-   "takes": "an amount and a difference; a second amount is the first less the difference",
-   "produces": "the two amounts together",
-   "own_steps": [],
-   "extras": [
-    "convert_compound",
-    "convert_to_mixed",
-    "difference_add_up",
-    "unit_add_sub"
-   ],
-   "method_steps": {
-    "steps": [
-     "difference",
-     "sum"
-    ],
-    "uses": [
-     [
-      "difference",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 4
-  },
-  {
-   "id": "pattern_terms",
-   "prereqs": [
-    "sum"
-   ],
-   "takes": "the first term of a pattern that grows by a fixed amount, that amount, and how many terms",
-   "produces": "that many terms of the pattern, starting with the first, in order",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "sum"
-    ],
-    "uses": [
-     [
-      "sum",
-      "own"
-     ]
-    ]
-   },
-   "problems": 6
-  },
-  {
-   "id": "relation_total",
-   "prereqs": [
-    "difference_add_up",
-    "sum"
-   ],
-   "takes": "named amounts, each given outright or as another named amount plus or minus some amount",
-   "produces": "the total of them all",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "difference",
-     "sum"
-    ],
-    "uses": [
-     [
-      "difference",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 6
-  },
-  {
-   "id": "words_number",
-   "prereqs": [
-    "sum"
-   ],
-   "takes": "a whole number written in words",
-   "produces": "the number written with digits",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "sum"
-    ],
-    "uses": [
-     [
-      "own",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
-   "id": "counts_units_in_by_times_ten",
-   "prereqs": [
-    "times_ten"
-   ],
-   "takes": "an amount written as counts of place-value units, and a smaller place-value unit",
-   "produces": "how many of the smaller unit the amount is, by a method that also finds their product",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "times_ten"
-    ],
-    "uses": [
-     [
-      "own",
-      "times_ten"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
-   "id": "div_fact_remainder",
-   "prereqs": [
-    "times_ten"
-   ],
-   "takes": "a count c of one place-value unit (ones, tens, hundreds, ...) and a one-digit divisor b, c less than 10 × b",
-   "produces": "the greatest count q of that unit with q × b at most c, and what is left (c − q × b of the unit)",
-   "own_steps": [],
-   "extras": [
-    "counts_units_in",
-    "difference_add_up",
-    "from_unit_counts",
-    "unit_times_digit",
-    "units_in"
-   ],
-   "method_steps": {
-    "steps": [
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 54
-  },
-  {
-   "id": "divide_bracket",
-   "prereqs": [
-    "difference_add_up",
-    "times_ten"
-   ],
-   "takes": "a whole number a and a one-digit divisor b, the quotient at least 10",
-   "produces": "the quotient and remainder, by finding the consecutive multiples of b that a lies between",
-   "own_steps": [],
-   "extras": [
-    "product"
-   ],
-   "method_steps": {
-    "steps": [
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 3
-  },
-  {
-   "id": "ratio_of_by_times_ten",
-   "prereqs": [
-    "times_ten"
-   ],
-   "takes": "two whole numbers, the first a multiple of the second",
-   "produces": "how many times the second the first is, by a method that also finds their product",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "times_ten"
-    ],
-    "uses": [
-     [
-      "times_ten",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
-   "id": "unfolded_perimeter",
-   "prereqs": [
-    "sum",
-    "times_ten"
-   ],
-   "takes": "the sides of a triangle that is half of a shape folded along one of those sides",
-   "produces": "the perimeter of the whole shape",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "sum",
-     "times_ten"
-    ],
-    "uses": [
-     [
-      "own",
-      "sum"
-     ],
-     [
-      "own",
-      "times_ten"
-     ],
-     [
-      "times_ten",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 3
   },
   {
    "id": "divide_nearby_multiple",
@@ -4133,164 +3870,6 @@
    "problems": 1
   },
   {
-   "id": "equiv_reduce_by_common_factor_among",
-   "prereqs": [
-    "common_factor_among"
-   ],
-   "takes": "a fraction and a number that divides both its numerator and denominator",
-   "produces": "the equal fraction with both divided by that number, by a method that also finds every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "common_factor_among",
-     "own"
-    ],
-    "uses": [
-     [
-      "common_factor_among",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
-   "id": "choose:digit_value_ratio|a:w,b:w,g:w",
-   "prereqs": [
-    "digit_value_ratio",
-    "times_as_many_find_k"
-   ],
-   "takes": "a problem of form digit_value_ratio|a:w,b:w,g:w that more than one of the methods before this skill solves",
-   "produces": "a method among those that solves it (where several of them do, any of those counts)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
-   "id": "unit_add_sub",
-   "prereqs": [
-    "units_in"
-   ],
-   "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000",
-   "produces": "their sum or difference, as a count of that unit and as a number",
-   "own_steps": [
-    "decompose_unit"
-   ],
-   "extras": [
-    "compose_units"
-   ],
-   "method_steps": {
-    "steps": [
-     "from_unit_counts",
-     "own"
-    ],
-    "uses": [
-     [
-      "own",
-      "from_unit_counts"
-     ]
-    ]
-   },
-   "problems": 8
-  },
-  {
-   "id": "closer_to",
-   "prereqs": [
-    "difference_add_up",
-    "whole_compare"
-   ],
-   "takes": "a whole number n and two numbers a < n < b",
-   "produces": "which of a and b is nearer n",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "difference",
-     "own",
-     "whole_compare"
-    ],
-    "uses": [
-     [
-      "difference",
-      "whole_compare"
-     ],
-     [
-      "whole_compare",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
-   "id": "measure_difference",
-   "prereqs": [
-    "convert_compound",
-    "difference_add_up"
-   ],
-   "takes": "amounts a and b of the same kind in different units",
-   "produces": "a − b in the smaller unit",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "unit_ratio"
-    ],
-    "uses": []
-   },
-   "problems": 10
-  },
-  {
-   "id": "mixed_sum",
-   "prereqs": [
-    "convert_compound",
-    "convert_to_mixed",
-    "convert_up",
-    "difference_add_up"
-   ],
-   "takes": "amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
-   "produces": "their total",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "convert_to_mixed",
-     "own"
-    ],
-    "uses": [
-     [
-      "convert_to_mixed",
-      "own"
-     ]
-    ]
-   },
-   "problems": 50
-  },
-  {
-   "id": "area_model_divide",
-   "prereqs": [
-    "div_fact_remainder",
-    "sum"
-   ],
-   "takes": "a rectangle of known width whose area is cut into parts of known areas, perhaps with a remainder",
-   "produces": "the length of each part along the other side, and that whole side",
-   "own_steps": [],
-   "extras": [
-    "divide_bracket",
-    "unit_add_sub"
-   ],
-   "method_steps": {
-    "steps": [
-     "div_fact_remainder",
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 8
-  },
-  {
    "id": "divide",
    "prereqs": [
     "counts_units_in",
@@ -4423,6 +4002,29 @@
    "problems": 3
   },
   {
+   "id": "equiv_reduce_by_common_factor_among",
+   "prereqs": [
+    "common_factor_among"
+   ],
+   "takes": "a fraction and a number that divides both its numerator and denominator",
+   "produces": "the equal fraction with both divided by that number, by a method that also finds every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "common_factor_among",
+     "own"
+    ],
+    "uses": [
+     [
+      "common_factor_among",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
    "id": "angle_missing_part",
    "prereqs": [
     "divide_bracket"
@@ -4519,7 +4121,7 @@
     ],
     "uses": []
    },
-   "problems": 17
+   "problems": 19
   },
   {
    "id": "factor_regroup",
@@ -4634,39 +4236,6 @@
    "problems": 15
   },
   {
-   "id": "rect_side_from_perimeter_by_divide",
-   "prereqs": [
-    "divide_bracket",
-    "sum"
-   ],
-   "takes": "the perimeter of a rectangle and its length",
-   "produces": "its width, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "divide",
-     "own",
-     "sum"
-    ],
-    "uses": [
-     [
-      "own",
-      "divide"
-     ],
-     [
-      "own",
-      "sum"
-     ],
-     [
-      "sum",
-      "own"
-     ]
-    ]
-   },
-   "problems": 2
-  },
-  {
    "id": "share_equally",
    "prereqs": [
     "div_fact_remainder",
@@ -4771,6 +4340,75 @@
    "extras": [],
    "method_steps": null,
    "problems": 0
+  },
+  {
+   "id": "choose:digit_value_ratio|a:w,b:w,g:w",
+   "prereqs": [
+    "digit_value_ratio",
+    "times_as_many_find_k"
+   ],
+   "takes": "a problem of form digit_value_ratio|a:w,b:w,g:w that more than one of the methods before this skill solves",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
+  },
+  {
+   "id": "unit_add_sub",
+   "prereqs": [
+    "units_in"
+   ],
+   "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000",
+   "produces": "their sum or difference, as a count of that unit and as a number",
+   "own_steps": [
+    "decompose_unit"
+   ],
+   "extras": [
+    "compose_units"
+   ],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
+   "problems": 8
+  },
+  {
+   "id": "closer_to",
+   "prereqs": [
+    "difference_add_up",
+    "whole_compare"
+   ],
+   "takes": "a whole number n and two numbers a < n < b",
+   "produces": "which of a and b is nearer n",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "whole_compare"
+    ],
+    "uses": [
+     [
+      "difference",
+      "whole_compare"
+     ],
+     [
+      "whole_compare",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
   },
   {
    "id": "dec_order",
@@ -4928,31 +4566,6 @@
    "problems": 2
   },
   {
-   "id": "frac_add_tenths_hundredths",
-   "prereqs": [
-    "equiv_with_denominator",
-    "frac_add_like",
-    "sum"
-   ],
-   "takes": "fractions with denominators 10 and 100",
-   "produces": "their sum in hundredths, the tenths first renamed as hundredths",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "equiv_with_denominator",
-     "frac_add_like"
-    ],
-    "uses": [
-     [
-      "equiv_with_denominator",
-      "frac_add_like"
-     ]
-    ]
-   },
-   "problems": 10
-  },
-  {
    "id": "frac_add_unlike",
    "prereqs": [
     "equiv_with_denominator",
@@ -5049,51 +4662,6 @@
     ]
    },
    "problems": 1
-  },
-  {
-   "id": "mixed_add",
-   "prereqs": [
-    "equiv_with_denominator",
-    "frac_add_like",
-    "sum"
-   ],
-   "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)",
-   "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
-   "own_steps": [],
-   "extras": [
-    "frac_add_unlike"
-   ],
-   "method_steps": {
-    "steps": [
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 26
-  },
-  {
-   "id": "mixed_to_fraction",
-   "prereqs": [
-    "frac_add_like",
-    "sum"
-   ],
-   "takes": "a mixed number",
-   "produces": "the same number as a single fraction over its denominator",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "mixed_notation",
-     "sum"
-    ],
-    "uses": [
-     [
-      "mixed_notation",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 24
   },
   {
    "id": "tape_sentence_by_frac_add_like",
@@ -5360,390 +4928,6 @@
    "problems": 0
   },
   {
-   "id": "difference",
-   "prereqs": [
-    "from_expanded",
-    "unit_add_sub"
-   ],
-   "takes": "whole numbers a and b, a more than 1,000 and b at most a",
-   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
-   "own_steps": [
-    "decompose_unit"
-   ],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "from_unit_counts",
-     "own",
-     "unit_add_sub"
-    ],
-    "uses": [
-     [
-      "own",
-      "unit_add_sub"
-     ],
-     [
-      "unit_add_sub",
-      "from_unit_counts"
-     ]
-    ]
-   },
-   "problems": 41
-  },
-  {
-   "id": "less_by",
-   "prereqs": [
-    "difference_add_up",
-    "unit_add_sub"
-   ],
-   "takes": "a whole number and an amount",
-   "produces": "the number that much smaller",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "difference"
-    ],
-    "uses": []
-   },
-   "problems": 7
-  },
-  {
-   "id": "measure_sum",
-   "prereqs": [
-    "convert_compound",
-    "convert_up",
-    "unit_add_sub"
-   ],
-   "takes": "amounts of one kind in various units, and the unit wanted",
-   "produces": "their total in that unit",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "convert_up"
-    ],
-    "uses": []
-   },
-   "problems": 16
-  },
-  {
-   "id": "mixed_difference",
-   "prereqs": [
-    "convert_compound",
-    "difference_add_up",
-    "unit_add_sub"
-   ],
-   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
-   "produces": "the larger minus the smaller",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 49
-  },
-  {
-   "id": "more_by",
-   "prereqs": [
-    "sum",
-    "unit_add_sub"
-   ],
-   "takes": "a whole number and an amount",
-   "produces": "the number that much larger",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "from_unit_counts",
-     "unit_add_sub"
-    ],
-    "uses": [
-     [
-      "unit_add_sub",
-      "from_unit_counts"
-     ]
-    ]
-   },
-   "problems": 13
-  },
-  {
-   "id": "product",
-   "prereqs": [
-    "sum",
-    "unit_add_sub",
-    "unit_times_unit"
-   ],
-   "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten",
-   "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "unit_times_digit"
-    ],
-    "uses": [
-     [
-      "own",
-      "unit_times_digit"
-     ]
-    ]
-   },
-   "problems": 70
-  },
-  {
-   "id": "product_partial",
-   "prereqs": [
-    "from_expanded",
-    "sum",
-    "unit_add_sub",
-    "unit_times_unit"
-   ],
-   "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten",
-   "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "from_unit_counts",
-     "own",
-     "sum",
-     "unit_times_digit"
-    ],
-    "uses": [
-     [
-      "from_unit_counts",
-      "sum"
-     ],
-     [
-      "own",
-      "sum"
-     ],
-     [
-      "own",
-      "unit_times_digit"
-     ],
-     [
-      "unit_times_digit",
-      "from_unit_counts"
-     ],
-     [
-      "unit_times_digit",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 64
-  },
-  {
-   "id": "rounded_difference",
-   "prereqs": [
-    "difference_add_up",
-    "round",
-    "unit_add_sub"
-   ],
-   "takes": "whole numbers a ≥ b and a unit u",
-   "produces": "a − b with each first rounded to the nearest u (half-way rounds up)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "difference",
-     "round"
-    ],
-    "uses": [
-     [
-      "round",
-      "difference"
-     ]
-    ]
-   },
-   "problems": 8
-  },
-  {
-   "id": "rounded_sum",
-   "prereqs": [
-    "round",
-    "sum",
-    "unit_add_sub"
-   ],
-   "takes": "whole numbers and a unit u",
-   "produces": "the sum of the numbers, each first rounded to the nearest u (half-way rounds up)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "round",
-     "sum"
-    ],
-    "uses": [
-     [
-      "round",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 6
-  },
-  {
-   "id": "take_away_many_estimate",
-   "prereqs": [
-    "difference_add_up",
-    "sum",
-    "unit_add_sub"
-   ],
-   "takes": "a starting amount, several amounts removed from it, and a place-value unit",
-   "produces": "an estimate of what remains: every amount first rounded to that unit (half-way rounds up), then the rounded amounts taken from the rounded start",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "difference",
-     "own",
-     "sum"
-    ],
-    "uses": [
-     [
-      "own",
-      "difference"
-     ],
-     [
-      "own",
-      "sum"
-     ],
-     [
-      "sum",
-      "difference"
-     ]
-    ]
-   },
-   "problems": 4
-  },
-  {
-   "id": "total_with_mores_estimate",
-   "prereqs": [
-    "sum",
-    "unit_add_sub"
-   ],
-   "takes": "a base amount, several amounts each that much more than it by a given difference, other amounts, and a place-value unit",
-   "produces": "an estimate of the total: each given number first rounded to that unit (half-way rounds up), then the total worked out from the rounded numbers",
-   "own_steps": [],
-   "extras": [
-    "from_unit_counts",
-    "round"
-   ],
-   "method_steps": {
-    "steps": [
-     "round",
-     "sum"
-    ],
-    "uses": [
-     [
-      "round",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 7
-  },
-  {
-   "id": "unit_add_bundle",
-   "prereqs": [
-    "compose_units",
-    "unit_add_sub"
-   ],
-   "takes": "counts a and b of the same place-value unit u",
-   "produces": "a u + b u, as a count of the largest place-value unit possible and a count (less than ten) of the next smaller one where needed",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "compose_units",
-     "unit_add_sub"
-    ],
-    "uses": [
-     [
-      "unit_add_sub",
-      "compose_units"
-     ]
-    ]
-   },
-   "problems": 3
-  },
-  {
-   "id": "units_value",
-   "prereqs": [
-    "compose_units",
-    "unit_add_sub"
-   ],
-   "takes": "a count and a place-value unit of ten or more",
-   "produces": "what that many of the unit is worth",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "compose_units",
-     "from_unit_counts",
-     "own",
-     "unit_add_sub"
-    ],
-    "uses": [
-     [
-      "compose_units",
-      "from_unit_counts"
-     ],
-     [
-      "from_unit_counts",
-      "unit_add_sub"
-     ],
-     [
-      "own",
-      "compose_units"
-     ],
-     [
-      "own",
-      "from_unit_counts"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
-   "id": "relations_find",
-   "prereqs": [
-    "mixed_sum"
-   ],
-   "takes": "named amounts, some given and others defined from them by adding, subtracting or multiplying, an expression in the names, and the unit for the answer",
-   "produces": "the value of the expression in that unit",
-   "own_steps": [],
-   "extras": [
-    "convert",
-    "convert_compound",
-    "convert_to_mixed",
-    "difference_add_up",
-    "mixed_difference",
-    "product",
-    "sum"
-   ],
-   "method_steps": {
-    "steps": [
-     "mixed_sum",
-     "own"
-    ],
-    "uses": [
-     [
-      "own",
-      "mixed_sum"
-     ]
-    ]
-   },
-   "problems": 21
-  },
-  {
    "id": "choose:quotient|a:w,b:w",
    "prereqs": [
     "divide_bracket",
@@ -5809,41 +4993,6 @@
    "problems": 1
   },
   {
-   "id": "product_by_regrouping",
-   "prereqs": [
-    "factor_regroup",
-    "sum",
-    "unit_add_sub",
-    "unit_times_digit"
-   ],
-   "takes": "whole numbers a and b, one a multiple of 10",
-   "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "factor_regroup",
-     "times_ten",
-     "unit_times_digit"
-    ],
-    "uses": [
-     [
-      "factor_regroup",
-      "times_ten"
-     ],
-     [
-      "factor_regroup",
-      "unit_times_digit"
-     ],
-     [
-      "unit_times_digit",
-      "times_ten"
-     ]
-    ]
-   },
-   "problems": 10
-  },
-  {
    "id": "unit_times_digit_by_factor_regroup",
    "prereqs": [
     "factor_regroup"
@@ -5867,18 +5016,6 @@
    "problems": 9
   },
   {
-   "id": "choose:rect_side_from_perimeter|P:w,l:w",
-   "prereqs": [
-    "rect_side_from_perimeter_by_divide"
-   ],
-   "takes": "a problem of form rect_side_from_perimeter|P:w,l:w that more than one of the methods before this skill solves",
-   "produces": "a method among those that solves it (where several of them do, any of those counts)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
    "id": "choose:square_side_from_perimeter|p:s,to:s",
    "prereqs": [
     "square_side_from_perimeter_by_divide",
@@ -5892,39 +5029,397 @@
    "problems": 0
   },
   {
-   "id": "square_side_from_perimeter",
+   "id": "difference",
+   "prereqs": [
+    "from_expanded",
+    "unit_add_sub"
+   ],
+   "takes": "whole numbers a and b, a more than 1,000 and b at most a",
+   "produces": "a − b, by subtracting the counts of each place-value unit, renaming one of a larger unit as ten of the next smaller where a count is too small",
+   "own_steps": [
+    "decompose_unit"
+   ],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "own",
+      "unit_add_sub"
+     ],
+     [
+      "unit_add_sub",
+      "from_unit_counts"
+     ]
+    ]
+   },
+   "problems": 41
+  },
+  {
+   "id": "less_by",
+   "prereqs": [
+    "difference_add_up",
+    "unit_add_sub"
+   ],
+   "takes": "a whole number and an amount",
+   "produces": "the number that much smaller",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "difference"
+    ],
+    "uses": []
+   },
+   "problems": 7
+  },
+  {
+   "id": "rounded_difference",
+   "prereqs": [
+    "difference_add_up",
+    "round",
+    "unit_add_sub"
+   ],
+   "takes": "whole numbers a ≥ b and a unit u",
+   "produces": "a − b with each first rounded to the nearest u (half-way rounds up)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "round"
+    ],
+    "uses": [
+     [
+      "round",
+      "difference"
+     ]
+    ]
+   },
+   "problems": 8
+  },
+  {
+   "id": "sum",
+   "prereqs": [
+    "compose_units",
+    "unit_add_sub"
+   ],
+   "takes": "two or more whole numbers whose sum is more than 1,000",
+   "produces": "their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "from_unit_counts"
+    ],
+    "uses": [
+     [
+      "compose_units",
+      "from_unit_counts"
+     ]
+    ]
+   },
+   "problems": 27
+  },
+  {
+   "id": "unit_add_bundle",
+   "prereqs": [
+    "compose_units",
+    "unit_add_sub"
+   ],
+   "takes": "counts a and b of the same place-value unit u",
+   "produces": "a u + b u, as a count of the largest place-value unit possible and a count (less than ten) of the next smaller one where needed",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "compose_units"
+     ]
+    ]
+   },
+   "problems": 3
+  },
+  {
+   "id": "units_value",
+   "prereqs": [
+    "compose_units",
+    "unit_add_sub"
+   ],
+   "takes": "a count and a place-value unit of ten or more",
+   "produces": "what that many of the unit is worth",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "compose_units",
+     "from_unit_counts",
+     "own",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "compose_units",
+      "from_unit_counts"
+     ],
+     [
+      "from_unit_counts",
+      "unit_add_sub"
+     ],
+     [
+      "own",
+      "compose_units"
+     ],
+     [
+      "own",
+      "from_unit_counts"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "choose:frac_as_sums|d:w,m:w,x:frac",
+   "prereqs": [
+    "frac_decompose_by_frac_add_like"
+   ],
+   "takes": "a problem of form frac_as_sums|d:w,m:w,x:frac that more than one of the methods before this skill solves",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
+  },
+  {
+   "id": "frac_compare_benchmark_by_benchmark_nearest",
+   "prereqs": [
+    "benchmark_nearest"
+   ],
+   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "benchmark_nearest",
+     "own"
+    ],
+    "uses": [
+     [
+      "benchmark_nearest",
+      "own"
+     ]
+    ]
+   },
+   "problems": 3
+  },
+  {
+   "id": "choose:take_away_many|x:frac,ys:[frac]",
+   "prereqs": [
+    "frac_add_like",
+    "take_away_many"
+   ],
+   "takes": "a problem of form take_away_many|x:frac,ys:[frac] that more than one of the methods before this skill solves",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
+  },
+  {
+   "id": "pattern_fill",
+   "prereqs": [
+    "less_by"
+   ],
+   "takes": "a pattern that changes by a fixed amount each step, with some terms missing",
+   "produces": "the missing terms, each at its place",
+   "own_steps": [
+    "decompose_unit"
+   ],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "less_by",
+     "own"
+    ],
+    "uses": [
+     [
+      "difference",
+      "less_by"
+     ],
+     [
+      "difference",
+      "own"
+     ],
+     [
+      "less_by",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "pattern_next_from_terms",
+   "prereqs": [
+    "less_by"
+   ],
+   "takes": "the first terms of a pattern made by one rule",
+   "produces": "the term that comes next",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "less_by",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "less_by"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "angle_from_corners",
+   "prereqs": [
+    "sum"
+   ],
+   "takes": "corners of shapes whose angles are known, fitted together at one point",
+   "produces": "the measure of the angle they fill",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 4
+  },
+  {
+   "id": "angle_measure_drawn",
+   "prereqs": [
+    "sum"
+   ],
+   "takes": "a drawn angle, with a protractor to hand",
+   "produces": "its measure in degrees",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 4
+  },
+  {
+   "id": "angle_whole_from_parts",
+   "prereqs": [
+    "sum"
+   ],
+   "takes": "the measures of adjacent angles that together make one angle",
+   "produces": "the measure of that angle",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "sum"
+    ],
+    "uses": []
+   },
+   "problems": 2
+  },
+  {
+   "id": "area_model_divide",
+   "prereqs": [
+    "div_fact_remainder",
+    "sum"
+   ],
+   "takes": "a rectangle of known width whose area is cut into parts of known areas, perhaps with a remainder",
+   "produces": "the length of each part along the other side, and that whole side",
+   "own_steps": [],
+   "extras": [
+    "divide_bracket",
+    "unit_add_sub"
+   ],
+   "method_steps": {
+    "steps": [
+     "div_fact_remainder",
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 8
+  },
+  {
+   "id": "convert_compound",
    "prereqs": [
     "convert",
-    "divide_bracket",
-    "frac_add_tenths_hundredths"
+    "sum"
    ],
-   "takes": "the perimeter of a square",
-   "produces": "the length of a side",
+   "takes": "an amount written in two units of one kind",
+   "produces": "the amount in the smaller unit alone",
    "own_steps": [],
    "extras": [],
    "method_steps": {
     "steps": [
      "convert",
-     "frac_add_tenths_hundredths",
-     "frac_decompose",
-     "own"
+     "sum"
     ],
     "uses": [
      [
-      "frac_add_tenths_hundredths",
-      "convert"
-     ],
-     [
-      "frac_decompose",
-      "frac_add_tenths_hundredths"
-     ],
-     [
-      "own",
-      "frac_decompose"
+      "convert",
+      "sum"
      ]
     ]
    },
-   "problems": 2
+   "problems": 13
+  },
+  {
+   "id": "frac_add_tenths_hundredths",
+   "prereqs": [
+    "equiv_with_denominator",
+    "frac_add_like",
+    "sum"
+   ],
+   "takes": "fractions with denominators 10 and 100",
+   "produces": "their sum in hundredths, the tenths first renamed as hundredths",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "frac_add_like"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "frac_add_like"
+     ]
+    ]
+   },
+   "problems": 10
   },
   {
    "id": "frac_add_tenths_hundredths_as_decimals",
@@ -5962,16 +5457,579 @@
    "problems": 12
   },
   {
-   "id": "choose:frac_as_sums|d:w,m:w,x:frac",
+   "id": "measure_difference_by_sum",
    "prereqs": [
-    "frac_decompose_by_frac_add_like"
+    "convert",
+    "difference_add_up",
+    "sum"
    ],
-   "takes": "a problem of form frac_as_sums|d:w,m:w,x:frac that more than one of the methods before this skill solves",
+   "takes": "amounts a and b of the same kind in different units",
+   "produces": "a − b in the smaller unit, by a method that also finds their sum, by adding the counts of each place-value unit and regrouping ten of a unit as one of the next",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "sum"
+    ],
+    "uses": [
+     [
+      "convert",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 3
+  },
+  {
+   "id": "mixed_add",
+   "prereqs": [
+    "equiv_with_denominator",
+    "frac_add_like",
+    "sum"
+   ],
+   "takes": "two or more numbers, at least one a mixed number, the fractional parts with one denominator (or tenths and hundredths)",
+   "produces": "their sum as a mixed number: the whole parts added, the fractional parts added, and a fractional sum of 1 or more regrouped into the whole",
+   "own_steps": [],
+   "extras": [
+    "frac_add_unlike"
+   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 26
+  },
+  {
+   "id": "mixed_to_fraction",
+   "prereqs": [
+    "frac_add_like",
+    "sum"
+   ],
+   "takes": "a mixed number",
+   "produces": "the same number as a single fraction over its denominator",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "mixed_notation",
+     "sum"
+    ],
+    "uses": [
+     [
+      "mixed_notation",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 24
+  },
+  {
+   "id": "more_by",
+   "prereqs": [
+    "sum"
+   ],
+   "takes": "a whole number and an amount",
+   "produces": "the number that much larger",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "unit_add_sub"
+    ],
+    "uses": [
+     [
+      "unit_add_sub",
+      "from_unit_counts"
+     ]
+    ]
+   },
+   "problems": 13
+  },
+  {
+   "id": "part_plus_less",
+   "prereqs": [
+    "sum"
+   ],
+   "takes": "an amount and a difference; a second amount is the first less the difference",
+   "produces": "the two amounts together",
+   "own_steps": [],
+   "extras": [
+    "convert_compound",
+    "convert_to_mixed",
+    "difference_add_up",
+    "unit_add_sub"
+   ],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "sum"
+    ],
+    "uses": [
+     [
+      "difference",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 4
+  },
+  {
+   "id": "pattern_terms",
+   "prereqs": [
+    "sum"
+   ],
+   "takes": "the first term of a pattern that grows by a fixed amount, that amount, and how many terms",
+   "produces": "that many terms of the pattern, starting with the first, in order",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "sum",
+      "own"
+     ]
+    ]
+   },
+   "problems": 6
+  },
+  {
+   "id": "product",
+   "prereqs": [
+    "sum",
+    "unit_times_unit"
+   ],
+   "takes": "whole numbers a and b, one with at least two digits and neither a single digit times a power of ten",
+   "produces": "a × b by the standard algorithm: each digit of one factor times the other factor place by place, regrouping into the next place as it goes, the rows added",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "own",
+      "unit_times_digit"
+     ]
+    ]
+   },
+   "problems": 70
+  },
+  {
+   "id": "product_by_regrouping",
+   "prereqs": [
+    "factor_regroup",
+    "sum",
+    "unit_times_digit"
+   ],
+   "takes": "whole numbers a and b, one a multiple of 10",
+   "produces": "a × b, by writing the multiple of 10 as a factor times a power of ten and regrouping the factors",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "factor_regroup",
+     "times_ten",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "factor_regroup",
+      "times_ten"
+     ],
+     [
+      "factor_regroup",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "times_ten"
+     ]
+    ]
+   },
+   "problems": 10
+  },
+  {
+   "id": "product_partial",
+   "prereqs": [
+    "from_expanded",
+    "sum",
+    "unit_times_unit"
+   ],
+   "takes": "two whole numbers, at least one with two or more digits, neither a single digit times a power of ten",
+   "produces": "their product, found by multiplying each place-value part of one by each place-value part of the other and adding",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "from_unit_counts",
+     "own",
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "from_unit_counts",
+      "sum"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "unit_times_digit"
+     ],
+     [
+      "unit_times_digit",
+      "from_unit_counts"
+     ],
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 64
+  },
+  {
+   "id": "rect_side_from_perimeter_by_divide",
+   "prereqs": [
+    "divide_bracket",
+    "sum"
+   ],
+   "takes": "the perimeter of a rectangle and its length",
+   "produces": "its width, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "divide"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "own"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "relation_total",
+   "prereqs": [
+    "difference_add_up",
+    "sum"
+   ],
+   "takes": "named amounts, each given outright or as another named amount plus or minus some amount",
+   "produces": "the total of them all",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "sum"
+    ],
+    "uses": [
+     [
+      "difference",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 6
+  },
+  {
+   "id": "rounded_sum",
+   "prereqs": [
+    "round",
+    "sum"
+   ],
+   "takes": "whole numbers and a unit u",
+   "produces": "the sum of the numbers, each first rounded to the nearest u (half-way rounds up)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "round",
+     "sum"
+    ],
+    "uses": [
+     [
+      "round",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 6
+  },
+  {
+   "id": "take_away_many_estimate",
+   "prereqs": [
+    "difference_add_up",
+    "sum"
+   ],
+   "takes": "a starting amount, several amounts removed from it, and a place-value unit",
+   "produces": "an estimate of what remains: every amount first rounded to that unit (half-way rounds up), then the rounded amounts taken from the rounded start",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "difference",
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "difference"
+     ],
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "sum",
+      "difference"
+     ]
+    ]
+   },
+   "problems": 4
+  },
+  {
+   "id": "total_with_mores_estimate",
+   "prereqs": [
+    "sum"
+   ],
+   "takes": "a base amount, several amounts each that much more than it by a given difference, other amounts, and a place-value unit",
+   "produces": "an estimate of the total: each given number first rounded to that unit (half-way rounds up), then the total worked out from the rounded numbers",
+   "own_steps": [],
+   "extras": [
+    "from_unit_counts",
+    "round"
+   ],
+   "method_steps": {
+    "steps": [
+     "round",
+     "sum"
+    ],
+    "uses": [
+     [
+      "round",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 7
+  },
+  {
+   "id": "unfolded_perimeter",
+   "prereqs": [
+    "sum",
+    "times_ten"
+   ],
+   "takes": "the sides of a triangle that is half of a shape folded along one of those sides",
+   "produces": "the perimeter of the whole shape",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum",
+     "times_ten"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ],
+     [
+      "own",
+      "times_ten"
+     ],
+     [
+      "times_ten",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 3
+  },
+  {
+   "id": "words_number",
+   "prereqs": [
+    "sum"
+   ],
+   "takes": "a whole number written in words",
+   "produces": "the number written with digits",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "sum"
+    ],
+    "uses": [
+     [
+      "own",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "choose:frac_compare|x:frac,y:frac",
+   "prereqs": [
+    "frac_compare_as_mixed",
+    "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_benchmark_by_benchmark_nearest",
+    "frac_compare_benchmark_by_frac_vs_benchmark",
+    "frac_compare_common_denominator",
+    "frac_compare_common_numerator",
+    "frac_compare_common_numerator_by_mixed_sub",
+    "frac_compare_distance_to_one"
+   ],
+   "takes": "a problem of form frac_compare|x:frac,y:frac that more than one of the methods before this skill solves",
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "own_steps": [],
    "extras": [],
    "method_steps": null,
    "problems": 0
+  },
+  {
+   "id": "measure_difference",
+   "prereqs": [
+    "convert_compound",
+    "difference_add_up"
+   ],
+   "takes": "amounts a and b of the same kind in different units",
+   "produces": "a − b in the smaller unit",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "unit_ratio"
+    ],
+    "uses": []
+   },
+   "problems": 10
+  },
+  {
+   "id": "measure_sum",
+   "prereqs": [
+    "convert_compound",
+    "convert_up"
+   ],
+   "takes": "amounts of one kind in various units, and the unit wanted",
+   "produces": "their total in that unit",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "convert_up"
+    ],
+    "uses": []
+   },
+   "problems": 16
+  },
+  {
+   "id": "mixed_difference",
+   "prereqs": [
+    "convert_compound",
+    "difference_add_up"
+   ],
+   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
+   "produces": "the larger minus the smaller",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 49
+  },
+  {
+   "id": "mixed_sum",
+   "prereqs": [
+    "convert_compound",
+    "convert_to_mixed",
+    "convert_up",
+    "difference_add_up"
+   ],
+   "takes": "amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
+   "produces": "their total",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "convert_to_mixed",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert_to_mixed",
+      "own"
+     ]
+    ]
+   },
+   "problems": 50
+  },
+  {
+   "id": "square_side_from_perimeter",
+   "prereqs": [
+    "convert",
+    "divide_bracket",
+    "frac_add_tenths_hundredths"
+   ],
+   "takes": "the perimeter of a square",
+   "produces": "the length of a side",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "frac_add_tenths_hundredths",
+     "frac_decompose",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_add_tenths_hundredths",
+      "convert"
+     ],
+     [
+      "frac_decompose",
+      "frac_add_tenths_hundredths"
+     ],
+     [
+      "own",
+      "frac_decompose"
+     ]
+    ]
+   },
+   "problems": 2
   },
   {
    "id": "dec_sum",
@@ -6026,6 +6084,37 @@
       "to_decimal"
      ]
     ]
+   },
+   "problems": 18
+  },
+  {
+   "id": "frac_estimate_sum",
+   "prereqs": [
+    "benchmark_nearest",
+    "mixed_add"
+   ],
+   "takes": "two fractions or mixed numbers",
+   "produces": "the sum of the two numbers after each is rounded to the nearest whole or half (a number exactly between rounds up), in any form equal to it",
+   "own_steps": [],
+   "extras": [
+    "difference_add_up",
+    "equiv_reduce",
+    "equiv_scale",
+    "frac_add_like",
+    "frac_decompose",
+    "frac_sub_like",
+    "frac_vs_benchmark",
+    "mixed_sub_count_up",
+    "product",
+    "sum",
+    "to_mixed",
+    "whole_as_fraction"
+   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
    },
    "problems": 18
   },
@@ -6166,130 +6255,6 @@
      [
       "unit_times_digit",
       "own"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
-   "id": "frac_compare_benchmark_by_benchmark_nearest",
-   "prereqs": [
-    "benchmark_nearest"
-   ],
-   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
-   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "benchmark_nearest",
-     "own"
-    ],
-    "uses": [
-     [
-      "benchmark_nearest",
-      "own"
-     ]
-    ]
-   },
-   "problems": 3
-  },
-  {
-   "id": "frac_estimate_sum",
-   "prereqs": [
-    "benchmark_nearest",
-    "mixed_add"
-   ],
-   "takes": "two fractions or mixed numbers",
-   "produces": "the sum of the two numbers after each is rounded to the nearest whole or half (a number exactly between rounds up), in any form equal to it",
-   "own_steps": [],
-   "extras": [
-    "difference_add_up",
-    "equiv_reduce",
-    "equiv_scale",
-    "frac_add_like",
-    "frac_decompose",
-    "frac_sub_like",
-    "frac_vs_benchmark",
-    "mixed_sub_count_up",
-    "product",
-    "sum",
-    "to_mixed",
-    "whole_as_fraction"
-   ],
-   "method_steps": {
-    "steps": [
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 18
-  },
-  {
-   "id": "choose:take_away_many|x:frac,ys:[frac]",
-   "prereqs": [
-    "frac_add_like",
-    "take_away_many"
-   ],
-   "takes": "a problem of form take_away_many|x:frac,ys:[frac] that more than one of the methods before this skill solves",
-   "produces": "a method among those that solves it (where several of them do, any of those counts)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
-   "id": "pattern_fill",
-   "prereqs": [
-    "less_by"
-   ],
-   "takes": "a pattern that changes by a fixed amount each step, with some terms missing",
-   "produces": "the missing terms, each at its place",
-   "own_steps": [
-    "decompose_unit"
-   ],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "difference",
-     "less_by",
-     "own"
-    ],
-    "uses": [
-     [
-      "difference",
-      "less_by"
-     ],
-     [
-      "difference",
-      "own"
-     ],
-     [
-      "less_by",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
-   "id": "pattern_next_from_terms",
-   "prereqs": [
-    "less_by"
-   ],
-   "takes": "the first terms of a pattern made by one rule",
-   "produces": "the term that comes next",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "less_by",
-     "unit_add_sub"
-    ],
-    "uses": [
-     [
-      "unit_add_sub",
-      "less_by"
      ]
     ]
    },
@@ -7009,59 +6974,6 @@
    "problems": 2
   },
   {
-   "id": "sums_compare",
-   "prereqs": [
-    "measure_compare",
-    "mixed_difference",
-    "mixed_sum",
-    "product"
-   ],
-   "takes": "two lists of amounts",
-   "produces": "which list adds up to less and by how much, or that the totals are equal",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "measure_compare",
-     "mixed_difference",
-     "mixed_sum",
-     "own",
-     "product"
-    ],
-    "uses": [
-     [
-      "mixed_sum",
-      "measure_compare"
-     ],
-     [
-      "mixed_sum",
-      "mixed_difference"
-     ],
-     [
-      "own",
-      "measure_compare"
-     ],
-     [
-      "own",
-      "mixed_difference"
-     ],
-     [
-      "own",
-      "mixed_sum"
-     ],
-     [
-      "own",
-      "product"
-     ],
-     [
-      "product",
-      "mixed_sum"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
    "id": "times_as_many",
    "prereqs": [
     "product"
@@ -7217,6 +7129,102 @@
    "problems": 0
   },
   {
+   "id": "choose:rect_side_from_perimeter|P:w,l:w",
+   "prereqs": [
+    "rect_side_from_perimeter_by_divide"
+   ],
+   "takes": "a problem of form rect_side_from_perimeter|P:w,l:w that more than one of the methods before this skill solves",
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": null,
+   "problems": 0
+  },
+  {
+   "id": "relations_find",
+   "prereqs": [
+    "mixed_sum"
+   ],
+   "takes": "named amounts, some given and others defined from them by adding, subtracting or multiplying, an expression in the names, and the unit for the answer",
+   "produces": "the value of the expression in that unit",
+   "own_steps": [],
+   "extras": [
+    "convert",
+    "convert_compound",
+    "convert_to_mixed",
+    "difference_add_up",
+    "mixed_difference",
+    "product",
+    "sum"
+   ],
+   "method_steps": {
+    "steps": [
+     "mixed_sum",
+     "own"
+    ],
+    "uses": [
+     [
+      "own",
+      "mixed_sum"
+     ]
+    ]
+   },
+   "problems": 21
+  },
+  {
+   "id": "sums_compare",
+   "prereqs": [
+    "measure_compare",
+    "mixed_difference",
+    "mixed_sum",
+    "product"
+   ],
+   "takes": "two lists of amounts",
+   "produces": "which list adds up to less and by how much, or that the totals are equal",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "measure_compare",
+     "mixed_difference",
+     "mixed_sum",
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "mixed_sum",
+      "measure_compare"
+     ],
+     [
+      "mixed_sum",
+      "mixed_difference"
+     ],
+     [
+      "own",
+      "measure_compare"
+     ],
+     [
+      "own",
+      "mixed_difference"
+     ],
+     [
+      "own",
+      "mixed_sum"
+     ],
+     [
+      "own",
+      "product"
+     ],
+     [
+      "product",
+      "mixed_sum"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
    "id": "money_sum",
    "prereqs": [
     "dec_sum"
@@ -7307,25 +7315,6 @@
     "mixed_to_fraction"
    ],
    "takes": "a problem of form frac_difference|x:mixed,y:mixed that more than one of the methods before this skill solves",
-   "produces": "a method among those that solves it (where several of them do, any of those counts)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": null,
-   "problems": 0
-  },
-  {
-   "id": "choose:frac_compare|x:frac,y:frac",
-   "prereqs": [
-    "frac_compare_as_mixed",
-    "frac_compare_as_mixed_by_frac_vs_benchmark",
-    "frac_compare_benchmark_by_benchmark_nearest",
-    "frac_compare_benchmark_by_frac_vs_benchmark",
-    "frac_compare_common_denominator",
-    "frac_compare_common_numerator",
-    "frac_compare_common_numerator_by_mixed_sub",
-    "frac_compare_distance_to_one"
-   ],
-   "takes": "a problem of form frac_compare|x:frac,y:frac that more than one of the methods before this skill solves",
    "produces": "a method among those that solves it (where several of them do, any of those counts)",
    "own_steps": [],
    "extras": [],

@@ -235,7 +235,7 @@ form("common_factor_among", "whole numbers and a list of candidates", "the candi
 form("rect_side_from_area", "a rectangle's area and one side length", "the other side length")
 form("rect_area_lw", "a rectangle's length and width (maybe in different units)", "its area")
 form("polygon_perimeter", "a polygon whose sides meet at right angles, with its side lengths given or implied, maybe in different units", "its perimeter in a given unit")
-form("rectilinear_area", "a polygon whose sides meet at right angles, with its side lengths given or implied", "its area")
+form("rectilinear_area", "a polygon whose sides meet at right angles: its side lengths in order around it, given or implied, and the turn at the end of each side going around (left or right), as its picture shows", "its area")
 form("budget_left", "a budget and a cost given as count × price", "whether the budget covers the cost, and what is left over or short")
 form("equal_parts_with_rest", "a total, a count k of equal parts and a rest: k equal parts and the rest make the total", "the size of each part")
 form("estimate_quotient", "whole numbers a and b", "about how many times as many a is as b")

@@ -179,7 +179,6 @@
     "result": "the angle's kind: acute if less than a right angle, right if equal to one, obtuse if greater than a right angle and less than a straight angle, straight if its rays make one line"
    },
    "sampled": [
-    "16855b2c0ab7428d4b7bf55b3a7346cc22b159445866ddc28e9dbb6604ccb546",
     "25962f80431e2fd5aa767f2a199c377d88d33222b2bf3bf0b77aef857dae654f",
     "2907f74aa3952ce24d1cfde7fc9d275c8dba74de63d58b0a54f1240f5014a7a4",
     "2933823e1530af6f641a7c743177eab80e208d21509bfaedde62d46dbb5dc744",
@@ -190,6 +189,7 @@
     "8947ff905c6358c2588465829289682140befd3732c65943f74cf9505b59786f",
     "8fad76c6c722b910c12aee1c52d34d725529fa8c8d189435b774a8e86e9f2f80",
     "9606649722a8af96b44c2f8444ed82e47dd37bd851a0507d4394157fd5359bee",
+    "ac29f4ad29990922f0bac82e1214bb6a3c4cf486729aaf3eda39f61f466c6799",
     "b67fb28512bfd7ba4f8731d5a018816ee0d3ed47e8269c255f69f9b0f58f85b9",
     "d940e32d2c38794ec766541cd8f8a18625807a9555b7dab656f68e18da917b1f",
     "e73313286dd4e2f8633dc4dc362b9c89e257a93f8ca27796b28e3cff125e1f8a",
@@ -3724,9 +3724,11 @@
     "8375b224a5d8ad3dc2bb755fd5a07cb5d2a2618de71c8a80d6be16667209cea1",
     "861d805ccf88cbc185b186238a06799765863ebe0ff2b3eb0062c5d1c2bcdc6e",
     "9fe400ee8987abc37228953373ab61aba5f688a662780ae24ac0a2469b467935",
+    "b98c48fc37fe522cbe3a87236db9278c429a6370075a7cf2fcaeb6b9667f8ea6",
     "c1bcaabdc850035a5fd58242bfeab8d0486e0220962b917a80494512caeed696",
     "d58d9e7773004c520b472c1c4296f306a3150aaedbfcf8a75ddfc3e41f027d2f",
     "d59338595e18e2ea8d9a5e09306241e70893db19b199119672ca90f3f0781ff7",
+    "e3400f7afb0b50ec5d9fa09bd773adda0daa6fdccc3750d3e2bad37c8f2afdab",
     "f840eea0e610da916e3020cdd07adc428793e2a56c8a56248a787ad8dd776cd6"
    ],
    "takes": "two whole numbers, the first 1 or more; every number in what it takes is at most 100,000"
@@ -7144,8 +7146,7 @@
   "measure_sum": {
    "contains": [
     "convert_compound",
-    "convert_up",
-    "unit_add_sub"
+    "convert_up"
    ],
    "extras": [],
    "givens": {
@@ -7529,8 +7530,7 @@
   "mixed_difference": {
    "contains": [
     "convert_compound",
-    "difference_add_up",
-    "unit_add_sub"
+    "difference_add_up"
    ],
    "extras": [],
    "givens": {
@@ -8423,8 +8423,7 @@
   },
   "more_by": {
    "contains": [
-    "sum",
-    "unit_add_sub"
+    "sum"
    ],
    "extras": [],
    "givens": {
@@ -9767,7 +9766,6 @@
   "product": {
    "contains": [
     "sum",
-    "unit_add_sub",
     "unit_times_unit"
    ],
    "extras": [],
@@ -9927,7 +9925,6 @@
    "contains": [
     "factor_regroup",
     "sum",
-    "unit_add_sub",
     "unit_times_digit"
    ],
    "extras": [],
@@ -9980,7 +9977,6 @@
    "contains": [
     "from_expanded",
     "sum",
-    "unit_add_sub",
     "unit_times_unit"
    ],
    "extras": [],
@@ -10583,7 +10579,7 @@
     "setup": "the cut, and the lengths found for its '?'s in order: each rectangle's two lengths, the pairs to multiply (to add up, or for a rectangle around the figure, the first less the others)"
    },
    "sampled": [
-    "05b74625cfa1467d930e5e43aff6d8717ae50a88dab6c6e9ed0f140db123d1af"
+    "c8276b0e77f067f62fa9091fbec4629a465f778dd6f137440614e1644395ebfe"
    ],
    "takes": "a polygon whose corners are all right angles, with enough side lengths known; every number in what it takes is at most 100"
   },
@@ -10797,7 +10793,7 @@
    },
    "own_steps": [],
    "produces": "the multiple of that unit nearest the number; a number exactly half-way between two multiples rounds to the larger",
-   "result": "a list, each item a whole number or a whole number",
+   "result": "a whole number",
    "rules": {
     "bracket": "the two multiples of the unit next to the number: the greatest multiple not more than it, and one unit more",
     "digit_round": "the count of the unit, one more if the next smaller place's digit is 5 or more, times the unit",
@@ -10814,7 +10810,6 @@
     "13bf910b37302ab53f34f98dbaecc88315fe664c4603d22a765771410f03f8a0",
     "1481532d676c9da50f3f95aa23e38b15e5badb84b516c28dbc14acf3c2a26a0c",
     "23d4a08ae6764a09367ad705be85a0fa88f5a381d7070dcf617c676cd0ef7415",
-    "28760816d41daafcef638738645d472f899dbb1153728d2746fdc8b37a407c30",
     "2ab778af59a1e07df07aefc5008c4f6d63ae5f7143b3e0cea4a7e27c7ac1050a",
     "3849dabc91f418f653de10c6cf6196834c73ef05ae5de00f28a9cd90cd57b219",
     "3de116f49048d0d6af49ebc83f1451dc9a25560a96cf894f95fa1b6e701c3e72",
@@ -10952,8 +10947,7 @@
   "rounded_sum": {
    "contains": [
     "round",
-    "sum",
-    "unit_add_sub"
+    "sum"
    ],
    "extras": [],
    "givens": {
@@ -11388,11 +11382,9 @@
   "sum": {
    "contains": [
     "compose_units",
-    "from_unit_counts"
-   ],
-   "extras": [
     "unit_add_sub"
    ],
+   "extras": [],
    "givens": {
     "a": "a whole number (only in some problems), every number in it at most 1,000,000",
     "b": "a whole number (only in some problems), every number in it at most 1,000,000",
@@ -11425,6 +11417,7 @@
     "0f6f24981c03b510fda3e0a2a62e5801b3d49740f12e7737dfcd525471d7bd9d",
     "1d88db0063a3c7e649090e6e8bd082c83ec5b208ce11561564550678a8322c15",
     "3555a174690db1bf3f2b03f8936f7ccf61776a44ced6d4d7a70e27ecd76e8e58",
+    "3cad51bf100722153f7f531f78a80c2d282a7c9103c87c42147aac366abfcd87",
     "3e9bf84bff6a06f5dea7547dd5a0e8501d70f1a90861d1cfbdbb4cba5df4c03e",
     "4523ca80cb046b96238d3d65d8fe6a39c4aa8fbf8796daf5e9b6c1a6661880ca",
     "4cba2da08109c1926d785b4c48f3265a02a7a5e6f683a02687179293bbeb16ca",
@@ -11724,8 +11717,7 @@
   "take_away_many_estimate": {
    "contains": [
     "difference_add_up",
-    "sum",
-    "unit_add_sub"
+    "sum"
    ],
    "extras": [],
    "givens": {
@@ -12243,10 +12235,10 @@
   },
   "times_ten": {
    "contains": [
-    "from_unit_counts"
+    "compose_units"
    ],
    "extras": [
-    "compose_units",
+    "from_unit_counts",
     "from_unit_counts_regroup"
    ],
    "givens": {
@@ -12264,7 +12256,7 @@
    },
    "own_steps": [],
    "produces": "their product",
-   "result": "a list, each item a record keyed by labels or numbers, each value a whole number or a list, each item a record keyed by labels or numbers, each value a whole number or a whole number or a whole number",
+   "result": "a list, each item a record keyed by labels or numbers, each value a whole number or a whole number",
    "rules": {
     "count_times": "10 times a count of one place-value unit, as a count of the same unit: the count times 10",
     "distribute": "a number written as counts of units, times 10, 100 or 1,000, set up as one multiplication for each unit: each unit's count paired with the factor, in any order",
@@ -12281,6 +12273,7 @@
     "30eb925b50bbdffef9df90e3f7260560fd0caadcc50f1b478ecec0d10e88fca0",
     "34db1b5e0c2f2a2b94e259dcc3bf4df6f5484bdd3ef63d15e6adac711c7701db",
     "42106d3fe61b4647aeb4ae61815a08485bc884c5b315aab67d0d819d8032e746",
+    "4ba3af3c60e87a64542940997b271190e93af90dad5f2dd40fb9dd7d77ea5c16",
     "4db48599c0589a82aeb3369f3036f9d9623bd8a6d4413823643c46a0f62fe4d3",
     "51f802a4f3e648be9b8f27016ab51b2ba341d70c1827967ae0f8af6dcea09b34",
     "5405de2888a568f3e7e85a2740bad878cb8491e4d730563b36d28c2b35ea41a8",
@@ -12301,7 +12294,6 @@
     "a909d5a9fcb74ab14449e56bad48ffdacab84129d48838085ba023f91ff5790e",
     "abde13f7a20b347a2fddf3d481500fed20a5aa654550c58878bcefd724b3b7ad",
     "ae82877bcbcc281596e13e801aa550a0e9152d0a5433b82ac352703911bc8ae6",
-    "af9932334cbff2ba9c2efa2d74f61f285c9b9fa2f1956ae68cea929f66f2fcc0",
     "b2d23391a6c807601de3ec0ef3f87c378ab8fdb668e084f7cab7f2bb262aa0da",
     "b3c1b020648d99dfd15b1731be342fec2747e754d6c501341161683531f3a6e3",
     "c70d2398bddf99f17d22b46d57cc72ba8a848d942da9754d345f61c2f78b7bad",
@@ -12465,8 +12457,7 @@
   },
   "total_with_mores_estimate": {
    "contains": [
-    "sum",
-    "unit_add_sub"
+    "sum"
    ],
    "extras": [
     "from_unit_counts",

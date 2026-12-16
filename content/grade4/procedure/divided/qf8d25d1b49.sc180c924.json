@@ -1,0 +1,116 @@
+{
+  "problem": "qf8d25d1b49",
+  "solution": "sc180c924",
+  "steps": [
+    {
+      "id": "s1",
+      "works_on": [
+        "given:ns"
+      ],
+      "produces": {
+        "10": 2,
+        "1": 4
+      }
+    },
+    {
+      "id": "s2",
+      "works_on": [
+        "given:ns",
+        "s1"
+      ],
+      "produces": {
+        "100": 2,
+        "10": 3
+      }
+    },
+    {
+      "id": "s3",
+      "works_on": [
+        "given:ns",
+        "s2"
+      ],
+      "produces": {
+        "1000": 2,
+        "100": 0
+      },
+      "inputs": {
+        "c": 20,
+        "u": "hundreds"
+      }
+    },
+    {
+      "id": "s4",
+      "works_on": [
+        "given:ns"
+      ],
+      "produces": 3000,
+      "inputs": {
+        "a": 1000,
+        "b": 2000
+      }
+    },
+    {
+      "id": "s5",
+      "works_on": [
+        "given:ns",
+        "s4"
+      ],
+      "produces": 6000,
+      "inputs": {
+        "a": 3000,
+        "b": 3000
+      }
+    },
+    {
+      "id": "s6",
+      "works_on": [
+        "s3",
+        "s5"
+      ],
+      "produces": 8000,
+      "inputs": {
+        "a": 6000,
+        "b": 2000
+      }
+    },
+    {
+      "id": "s7",
+      "works_on": [
+        "given:ns",
+        "s6"
+      ],
+      "produces": {
+        "100000": 1,
+        "10000": 2
+      },
+      "inputs": {
+        "c": 12,
+        "u": "ten thousands"
+      }
+    },
+    {
+      "id": "s8",
+      "works_on": [
+        "s1",
+        "s2",
+        "s3",
+        "s6",
+        "s7"
+      ],
+      "produces": 128034,
+      "inputs": {
+        "counts": {
+          "100000": 1,
+          "10000": 2,
+          "1000": 8,
+          "100": 0,
+          "10": 3,
+          "1": 4
+        }
+      }
+    }
+  ],
+  "answer": [
+    "s8"
+  ]
+}

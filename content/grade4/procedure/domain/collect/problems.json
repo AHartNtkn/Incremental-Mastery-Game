@@ -329,6 +329,51 @@
   ]
  },
  {
+  "id": "angle_classify_drawn-0e9b8e73",
+  "form": "angle_classify_drawn",
+  "gives": "a drawn angle (two rays from one point)",
+  "asks": "whether it is acute, right, obtuse or straight",
+  "givens": {
+   "angle": {
+    "rays": [
+     [
+      [
+       46.1,
+       57.6
+      ],
+      [
+       0.0,
+       23.0
+      ]
+     ],
+     [
+      [
+       46.1,
+       57.6
+      ],
+      [
+       89.3,
+       0.0
+      ]
+     ]
+    ]
+   }
+  },
+  "found": [
+   {
+    "source": "EM4",
+    "ref": "M4 L2 PS 1f",
+    "kind": "solved",
+    "solutions": [
+     [
+      "compared with a right angle: equal to",
+      "right"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "angle_classify_drawn-0ff6a17c",
   "form": "angle_classify_drawn",
   "gives": "a drawn angle (two rays from one point)",
@@ -641,51 +686,6 @@
       "measured with a protractor: 147°",
       "147° is greater than a right angle and less than 180°",
       "obtuse"
-     ]
-    ]
-   }
-  ]
- },
- {
-  "id": "angle_classify_drawn-71c5c10c",
-  "form": "angle_classify_drawn",
-  "gives": "a drawn angle (two rays from one point)",
-  "asks": "whether it is acute, right, obtuse or straight",
-  "givens": {
-   "angle": {
-    "rays": [
-     [
-      [
-       48.2,
-       57.6
-      ],
-      [
-       0.0,
-       23.0
-      ]
-     ],
-     [
-      [
-       48.2,
-       57.6
-      ],
-      [
-       91.4,
-       0.0
-      ]
-     ]
-    ]
-   }
-  },
-  "found": [
-   {
-    "source": "EM4",
-    "ref": "M4 L2 PS 1f",
-    "kind": "solved",
-    "solutions": [
-     [
-      "compared with a right angle: equal to",
-      "right"
      ]
     ]
    }
@@ -21848,6 +21848,28 @@
   ]
  },
  {
+  "id": "divides_test-79b83592",
+  "form": "divides_test",
+  "gives": "whole numbers k and n",
+  "asks": "whether k is a factor of n (n is a multiple of k)",
+  "givens": {
+   "k": 2,
+   "n": 72
+  },
+  "found": [
+   {
+    "source": "EM4",
+    "ref": "M3 L23 CD P3 2 of 72",
+    "kind": "worked",
+    "solutions": [
+     [
+      "72 is even, so 2 is a factor"
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "divides_test-7cbdfce7",
   "form": "divides_test",
   "gives": "whole numbers k and n",
@@ -22129,6 +22151,29 @@
     "solutions": [
      [
       "84 is even, and 2 is a factor of every even number: yes"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "divides_test-fdd11823",
+  "form": "divides_test",
+  "gives": "whole numbers k and n",
+  "asks": "whether k is a factor of n (n is a multiple of k)",
+  "givens": {
+   "k": 3,
+   "n": 72
+  },
+  "found": [
+   {
+    "source": "EM4",
+    "ref": "M3 L23 CD P3 3 of 72",
+    "kind": "worked",
+    "solutions": [
+     [
+      "long division 72 ÷ 3: 2 written, 6 subtracted; 12; 4 written, 12 subtracted, 0 left; 24; check 24 × 3 = 72",
+      "so 3 is a factor"
      ]
     ]
    }
@@ -30439,11 +30484,6 @@
       "6 × 12 = 72",
       "72 = 6 × 12 = (2 × 3) × 12 = 2 × (3 × 12) = 2 × 36 = 72",
       "2 and 3 are factors of 72 because 6 is"
-     ],
-     [
-      "72 is even, so 2 is a factor",
-      "long division 72 ÷ 3: 2 written, 6 subtracted; 12; 4 written, 12 subtracted, 0 left; 24; check 24 × 3 = 72; so 3 is a factor",
-      "2 and 3 are both factors of 72"
      ]
     ]
    }
@@ -92325,9 +92365,9 @@
   ]
  },
  {
-  "id": "rectilinear_area-12a59990",
+  "id": "rectilinear_area-079d22f2",
   "form": "rectilinear_area",
-  "gives": "a polygon whose sides meet at right angles, with its side lengths given or implied",
+  "gives": "a polygon whose sides meet at right angles: its side lengths in order around it, given or implied, and the turn at the end of each side going around (left or right), as its picture shows",
   "asks": "its area",
   "givens": {
    "sides": [
@@ -92340,7 +92380,17 @@
     "20 ft",
     "15 ft"
    ],
-   "unit": "ft²"
+   "unit": "ft²",
+   "turns": [
+    "right",
+    "right",
+    "left",
+    "left",
+    "right",
+    "right",
+    "right",
+    "right"
+   ]
   },
   "found": [
    {
@@ -92388,9 +92438,9 @@
   ]
  },
  {
-  "id": "rectilinear_area-a0a7ae05",
+  "id": "rectilinear_area-9b7a29ad",
   "form": "rectilinear_area",
-  "gives": "a polygon whose sides meet at right angles, with its side lengths given or implied",
+  "gives": "a polygon whose sides meet at right angles: its side lengths in order around it, given or implied, and the turn at the end of each side going around (left or right), as its picture shows",
   "asks": "its area",
   "givens": {
    "sides": [
@@ -92401,7 +92451,15 @@
     "8 ft",
     "180 in"
    ],
-   "unit": "ft²"
+   "unit": "ft²",
+   "turns": [
+    "left",
+    "left",
+    "right",
+    "left",
+    "left",
+    "left"
+   ]
   },
   "found": [
    {
@@ -95353,13 +95411,7 @@
    {
     "source": "IM4",
     "ref": "U4 L15 A3 70500 to 1000",
-    "kind": "solved",
-    "solutions": [
-     [
-      "70,500 is exactly halfway between 70,000 and 71,000",
-      "no single nearest multiple of 1,000"
-     ]
-    ]
+    "kind": "exercise"
    }
   ]
  },
@@ -105515,6 +105567,45 @@
   ]
  },
  {
+  "id": "sum_many-a52c6721",
+  "form": "sum_many",
+  "gives": "a list of whole numbers",
+  "asks": "their sum",
+  "givens": {
+   "ns": [
+    71386,
+    2975,
+    53069,
+    604
+   ]
+  },
+  "found": [
+   {
+    "source": "ours",
+    "ref": "hard problem of sum_many|ns:[w] for sum, round 8",
+    "kind": "ours",
+    "solutions": [
+     [
+      "Find 71,386 + 2,975 + 53,069 + 604.",
+      "Write the four numbers in a column, lining up the places from the right: ones under ones, tens under tens, and so on. 2,975 has no ten thousands, and 604 has no thousands or ten thousands, so those places are empty for them.",
+      "Ones: 6 + 5 + 9 + 4 = 24 ones.",
+      "24 ones is 2 tens and 4 ones: write 4 in the ones place and regroup 2 tens.",
+      "Tens: 8 + 7 + 6 + 0 + 2 regrouped tens = 23 tens.",
+      "23 tens is 2 hundreds and 3 tens: write 3 in the tens place and regroup 2 hundreds.",
+      "Hundreds: 3 + 9 + 0 + 6 + 2 regrouped hundreds = 20 hundreds.",
+      "20 hundreds is 2 thousands and 0 hundreds: write 0 in the hundreds place and regroup 2 thousands.",
+      "Thousands: only 71,386, 2,975 and 53,069 have thousands. 1 thousand + 2 thousands = 3 thousands; 3 thousands + 3 thousands = 6 thousands; 6 thousands + 2 regrouped thousands = 8 thousands.",
+      "8 thousands is fewer than 10, so nothing is regrouped: write 8 in the thousands place.",
+      "Ten thousands: only 71,386 and 53,069 have ten thousands, and nothing was regrouped into this place: 7 + 5 = 12 ten thousands.",
+      "12 ten thousands is 1 hundred thousand and 2 ten thousands: write 2 in the ten thousands place, and write the regrouped 1 in the hundred thousands place, a new place that none of the numbers has.",
+      "The sum has 1 hundred thousand, 2 ten thousands, 8 thousands, 0 hundreds, 3 tens and 4 ones.",
+      "71,386 + 2,975 + 53,069 + 604 = 128,034."
+     ]
+    ]
+   }
+  ]
+ },
+ {
   "id": "sum_many-a5e4cc0a",
   "form": "sum_many",
   "gives": "a list of whole numbers",
@@ -115564,29 +115655,6 @@
   ]
  },
  {
-  "id": "unit_times_ten-1844c324",
-  "form": "unit_times_ten",
-  "gives": "a count c of a place-value unit u (ones, tens, hundreds, ...)",
-  "asks": "10 × c u, written as a count of u and as a count of the next larger unit",
-  "givens": {
-   "c": 3,
-   "u": "thousands"
-  },
-  "found": [
-   {
-    "source": "EM4",
-    "ref": "M1 L3 PS 4a",
-    "kind": "solved",
-    "solutions": [
-     [
-      "chart: 3 dots in the thousands column, ×10 arrow to 3 dots in the ten thousands column",
-      "10 × 3 thousands = 30,000"
-     ]
-    ]
-   }
-  ]
- },
- {
   "id": "unit_times_ten-2ceea062",
   "form": "unit_times_ten",
   "gives": "a count c of a place-value unit u (ones, tens, hundreds, ...)",
@@ -116466,6 +116534,30 @@
       "10 × 5 hundreds 3 tens = 5 thousands 3 hundreds",
       "with digits: 10 × 5 hundreds = 5 thousands, 10 × 3 tens = 3 hundreds",
       "5,300"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "id": "units_times_ten-371bafb0",
+  "form": "units_times_ten",
+  "gives": "a number given as counts of place-value units (such as 3 hundreds 2 tens)",
+  "asks": "10 × the number",
+  "givens": {
+   "counts": {
+    "1000": 3
+   }
+  },
+  "found": [
+   {
+    "source": "EM4",
+    "ref": "M1 L3 PS 4a",
+    "kind": "solved",
+    "solutions": [
+     [
+      "chart: 3 dots in the thousands column, ×10 arrow to 3 dots in the ten thousands column",
+      "10 × 3 thousands = 30,000"
      ]
     ]
    }

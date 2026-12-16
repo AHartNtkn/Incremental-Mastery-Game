@@ -487,13 +487,15 @@ W("M3 L23 CD P2 42", "factor_regroup", n=42, a=6, q=7, d=3, solution=[
     "= 2 × 21",
     "= 42"])
 W("M3 L23 CD P3", "factor_regroup", n=72, a=6, q=12, d=3, solution=[
-    ["6 × 12 = 72",
-     "72 = 6 × 12 = (2 × 3) × 12 = 2 × (3 × 12) = 2 × 36 = 72",
-     "2 and 3 are factors of 72 because 6 is"],
-    ["72 is even, so 2 is a factor",
-     "long division 72 ÷ 3: 2 written, 6 subtracted; 12; 4 written, 12 subtracted, 0 left; 24; check 24 × 3 = 72; so 3 is a factor",
-     "2 and 3 are both factors of 72"],
-])
+    "6 × 12 = 72",
+    "72 = 6 × 12 = (2 × 3) × 12 = 2 × (3 × 12) = 2 × 36 = 72",
+    "2 and 3 are factors of 72 because 6 is"])
+# The lesson's second way tests 2 and 3 as factors of 72 one at a time, without regrouping: two divides_test problems.
+W("M3 L23 CD P3 2 of 72", "divides_test", k=2, n=72, solution=[
+    "72 is even, so 2 is a factor"])
+W("M3 L23 CD P3 3 of 72", "divides_test", k=3, n=72, solution=[
+    "long division 72 ÷ 3: 2 written, 6 subtracted; 12; 4 written, 12 subtracted, 0 left; 24; check 24 × 3 = 72",
+    "so 3 is a factor"])
 W("M3 L23 PS 1a", "divides_test", kind="solved", k=2, n=84, solution=[
     "84 is even, and 2 is a factor of every even number: yes"])
 W("M3 L23 PS 1b", "divides_test", kind="solved", k=2, n=83, solution=[

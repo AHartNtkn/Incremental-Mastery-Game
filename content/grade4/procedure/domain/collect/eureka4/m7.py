@@ -1281,6 +1281,7 @@ W("M7 L15 CD P2 B", "rect_area_less_rects", **L15_P2, solution=[
     "= 99 + 15",
     "= 114: 114 ft²"])
 L15_P3 = dict(sides=["20 ft", "5 ft", "12 ft", "?", "12 ft", "5 ft", "20 ft", "15 ft"], unit="ft²",
+              turns=["right", "right", "left", "left", "right", "right", "right", "right"],
               note="sides in order around the figure: a 20 ft by 15 ft rectangle with a 12 ft by 5 ft notch cut into the "
                    "middle of its right side; the notch's inner side is not labelled")
 W("M7 L15 CD P3 A", "rectilinear_area", **L15_P3, solution=[
