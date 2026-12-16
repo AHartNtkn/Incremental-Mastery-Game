@@ -7,7 +7,11 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "112 ones = 1 hundred 1 ten 2 ones"
+      "produces": {
+        "100": 1,
+        "10": 1,
+        "1": 2
+      }
     },
     {
       "id": "s2",
@@ -15,7 +19,16 @@
         "given:counts",
         "s1"
       ],
-      "produces": "3 thousands 1 hundred 1 ten 2 ones = 3,000 + 100 + 10 + 2 = 3,112"
+      "produces": 3112,
+      "inputs": {
+        "counts": {
+          "1000": 3,
+          "100": 1,
+          "10": 1,
+          "1": 2
+        }
+      },
+      "rule": "value"
     }
   ],
   "answer": [

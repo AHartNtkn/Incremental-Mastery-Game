@@ -1,33 +1,47 @@
 {
-  "problem": "qac09d60416",
-  "solution": "s5cd34b41",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "3/5 > 1/2",
-      "answers": "q824b724ab0"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "4/10 < 1/2",
-      "answers": "q9737457aac"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "4/10 < 1/2 < 3/5, so 3/5 > 4/10"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qac09d60416",
+ "solution": "s5cd34b41",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": ">",
+   "answers": "q824b724ab0",
+   "inputs": {
+    "x": "3/5",
+    "b": "1/2"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": "<",
+   "answers": "q9737457aac",
+   "inputs": {
+    "x": "4/10",
+    "b": "1/2"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": ">",
+   "inputs": {
+    "x_vs": ">",
+    "y_vs": "<",
+    "b": "1/2"
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

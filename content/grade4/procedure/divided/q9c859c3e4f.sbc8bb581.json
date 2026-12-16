@@ -7,8 +7,16 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "9 hundred thousands 8 thousands 9 hundreds 3 tens = 908,930",
-      "answers": "q961b9d8ef8"
+      "produces": 908930,
+      "answers": "q961b9d8ef8",
+      "inputs": {
+        "counts": {
+          "100000": 9,
+          "1000": 8,
+          "100": 9,
+          "10": 3
+        }
+      }
     },
     {
       "id": "s2",
@@ -16,7 +24,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "908,930 and 908,930 have the same digit in every place: 9 hundred thousands 8 thousands 9 hundreds 3 tens = 908,930"
+      "produces": "=",
+      "inputs": {
+        "a": 908930,
+        "b": 908930
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

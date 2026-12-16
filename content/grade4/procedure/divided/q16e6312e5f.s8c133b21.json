@@ -7,35 +7,45 @@
       "works_on": [
         "given:n"
       ],
-      "produces": "2 ten thousands = 20,000"
+      "produces": 20000,
+      "inputs": {
+        "counts": {
+          "10000": 2
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:n"
       ],
-      "produces": "7 thousands = 7,000"
+      "produces": 7000,
+      "inputs": {
+        "counts": {
+          "1000": 7
+        }
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "given:n"
       ],
-      "produces": "0 hundreds = 0: no term"
+      "produces": 0
     },
     {
       "id": "s4",
       "works_on": [
         "given:n"
       ],
-      "produces": "8 tens = 80"
+      "produces": 80
     },
     {
       "id": "s5",
       "works_on": [
         "given:n"
       ],
-      "produces": "5 ones = 5"
+      "produces": 5
     },
     {
       "id": "s6",
@@ -46,7 +56,21 @@
         "s4",
         "s5"
       ],
-      "produces": "27,085 = 20,000 + 7,000 + 80 + 5"
+      "produces": [
+        20000,
+        7000,
+        80,
+        5
+      ],
+      "inputs": {
+        "terms": [
+          20000,
+          7000,
+          0,
+          80,
+          5
+        ]
+      }
     }
   ],
   "answer": [

@@ -7,7 +7,15 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "ten thousands: 3, 3, 3; thousands: 2, 2, 2: all equal, so the hundreds are compared",
+      "produces": "hundreds",
+      "inputs": {
+        "xs": [
+          32434,
+          32644,
+          32534
+        ]
+      },
+      "rule": "place",
       "decides": [
         "s2"
       ]
@@ -18,7 +26,16 @@
         "given:xs",
         "given:which"
       ],
-      "produces": "hundreds: 4 < 5 < 6: 32,434 < 32,534 < 32,644; the least is 32,434"
+      "produces": 32434,
+      "inputs": {
+        "xs": [
+          32434,
+          32644,
+          32534
+        ],
+        "which": "least"
+      },
+      "rule": "pick"
     }
   ],
   "answer": [

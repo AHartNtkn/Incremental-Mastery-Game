@@ -1,34 +1,64 @@
 {
-  "problem": "qbcb5f22e99",
-  "solution": "s5b3a1530",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure",
-        "given:known"
-      ],
-      "produces": "Y, O, Z lie on a line: ∠ZOU + ∠UOW + ∠WOY = 180°: 54° + 90° + k° = 180°"
+ "problem": "qbcb5f22e99",
+ "solution": "s5b3a1530",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure",
+    "given:known"
+   ],
+   "produces": [
+    180,
+    54,
+    90
+   ],
+   "inputs": {
+    "figure": {
+     "lines": [
+      "WX",
+      "YZ"
+     ],
+     "rays": [
+      "OU"
+     ],
+     "meet": "O",
+     "right": "∠UOW"
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "54 + 90 = 144",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "180 − 144 = 36: k° = 36°, ∠WOY = 36°",
-      "answers": "q05a340fd0a"
+    "known": {
+     "∠XOZ": 36,
+     "∠UOZ": 54
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   },
+   "rule": "straight"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 144,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 54,
+    "b": 90
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 36,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 180,
+    "b": 144
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

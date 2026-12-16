@@ -7,14 +7,75 @@
       "works_on": [
         "given:n"
       ],
-      "produces": "0/25 to 25/25: 25 + 1 = 26 fractions"
+      "produces": 26,
+      "inputs": {
+        "n": 25
+      },
+      "rule": "count_terms"
     },
     {
       "id": "s2",
       "works_on": [
         "given:n"
       ],
-      "produces": "k/25 + (25 − k)/25 = 25/25 = 1: each fraction pairs with another to make 1 (25 is odd, so none is its own partner)"
+      "produces": [
+        [
+          "0/25",
+          "25/25"
+        ],
+        [
+          "1/25",
+          "24/25"
+        ],
+        [
+          "2/25",
+          "23/25"
+        ],
+        [
+          "3/25",
+          "22/25"
+        ],
+        [
+          "4/25",
+          "21/25"
+        ],
+        [
+          "5/25",
+          "20/25"
+        ],
+        [
+          "6/25",
+          "19/25"
+        ],
+        [
+          "7/25",
+          "18/25"
+        ],
+        [
+          "8/25",
+          "17/25"
+        ],
+        [
+          "9/25",
+          "16/25"
+        ],
+        [
+          "10/25",
+          "15/25"
+        ],
+        [
+          "11/25",
+          "14/25"
+        ],
+        [
+          "12/25",
+          "13/25"
+        ]
+      ],
+      "inputs": {
+        "n": 25
+      },
+      "rule": "pair"
     },
     {
       "id": "s3",
@@ -22,15 +83,22 @@
         "s1",
         "s2"
       ],
-      "produces": "26 ÷ 2 = 13 pairs",
-      "answers": "q009be762db"
+      "produces": [
+        13,
+        0
+      ],
+      "answers": "q009be762db",
+      "inputs": {
+        "a": 26,
+        "b": 2
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "13 pairs, each 1: 13 × 1 = 13"
+      "produces": 13
     }
   ],
   "answer": [

@@ -1,34 +1,47 @@
 {
-  "problem": "q7041805354",
-  "solution": "s38f3bfc1",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:amount"
-      ],
-      "produces": "1 gal = 16 c: 4 gal = 64 c",
-      "answers": "qa740a08b1d"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:n",
-        "given:each"
-      ],
-      "produces": "needed: 26 × 2 c = 52 c",
-      "answers": "q655f5ecae4"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "64 c > 52 c: enough"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q7041805354",
+ "solution": "s38f3bfc1",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:amount"
+   ],
+   "produces": 64,
+   "inputs": {
+    "q": 4,
+    "unit": "gal",
+    "to": "c"
+   },
+   "answers": "qa740a08b1d"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:n",
+    "given:each"
+   ],
+   "produces": 52,
+   "inputs": {
+    "a": 26,
+    "b": 2
+   },
+   "answers": "q655f5ecae4"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": true,
+   "inputs": {
+    "have": 64,
+    "need": 52
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

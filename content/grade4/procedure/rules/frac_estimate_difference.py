@@ -1,0 +1,106 @@
+"""Grade 4: frac_estimate_difference's step rules (P step 3, "Each step's rule"; format and checker in procedure/rules.py).
+
+Written by job 3 from the divided solutions. A fraction is written "n/d", a mixed number "w n/d", a whole number as
+a number. An estimate or a rounded number may be written in any form equal to it ("64/8" and 8 are the same).
+"""
+import math
+import re
+from fractions import Fraction as _F
+
+
+def _q(v):
+    """A whole number, fraction "n/d", mixed number "w n/d", or a sum of them "a + b", as an exact number."""
+    if isinstance(v, bool):
+        raise ValueError(v)
+    if isinstance(v, int):
+        return _F(v)
+    total = _F(0)
+    for t in str(v).split("+"):
+        s = t.strip()
+        m = re.fullmatch(r"(\d+)(?:\s+(\d+)/(\d+))?", s) or re.fullmatch(r"()(\d+)/(\d+)", s)
+        if not m:
+            raise ValueError(v)
+        w, n, d = m.groups()
+        if n is None:
+            total += int(w)
+            continue
+        if int(d) == 0:
+            raise ValueError(v)
+        total += (int(w) if w else 0) + _F(int(n), int(d))
+    return total
+
+
+def _fmt(q):
+    """An exact number as a whole number, a fraction "n/d" below 1, or a mixed number "w n/d", in lowest terms."""
+    w, r = divmod(q, 1)
+    w = int(w)
+    if r == 0:
+        return w
+    return f"{r.numerator}/{r.denominator}" if w == 0 else f"{w} {r.numerator}/{r.denominator}"
+
+
+def _round_half(x):
+    """x to the nearest whole or half; a number exactly between two of them goes to the greater."""
+    return _F(math.floor(2 * _q(x) + _F(1, 2)), 2)
+
+
+def _value(v):
+    """A number in a form in which equal numbers are equal."""
+    return str(_q(v))
+
+
+def _round_whole(x):
+    return math.floor(_q(x) + _F(1, 2))
+
+
+def _rename(n):
+    """A whole number with one of its wholes written as two halves, ready to take a half from."""
+    q = _q(n)
+    if q.denominator != 1 or q < 1:
+        raise ValueError(n)
+    return f"{int(q) - 1} 2/2"
+
+
+def _halfway(x):
+    """The point halfway between the whole or half just below x and the one just above it."""
+    q = _q(x)
+    low = _F(math.floor(2 * q), 2)
+    if low == q:
+        raise ValueError("x is itself a whole or a half")
+    return _fmt(low + _F(1, 4))
+
+
+RULES = {
+    "frac_estimate_difference": {
+        "result": {
+            "words": "each number rounded to the nearest whole or half (a number exactly between two of them rounds "
+                     "up), and the second rounded number taken from the first",
+            "run": lambda x, y: _fmt(_round_half(x) - _round_half(y)),
+            "same": _value,
+        },
+        "round": {
+            "words": "the number rounded to the nearest whole or half: its fraction part below a quarter rounds "
+                     "down to the whole, from a quarter up to below three quarters rounds to the half, from three "
+                     "quarters up rounds up to the next whole",
+            "run": lambda x: _fmt(_round_half(x)),
+            "same": _value,
+        },
+        "round_whole": {
+            "words": "the number rounded to the nearest whole: its fraction part below a half rounds down, from a "
+                     "half up rounds up",
+            "run": _round_whole,
+            "same": _value,
+        },
+        "rename": {
+            "words": "a whole number written as one whole fewer and that whole as two halves, so that a half can "
+                     "be taken from it",
+            "run": _rename,
+        },
+        "halfway": {
+            "words": "the point halfway between the whole or half just below the number and the whole or half just "
+                     "above it",
+            "run": _halfway,
+            "same": _value,
+        },
+    },
+}

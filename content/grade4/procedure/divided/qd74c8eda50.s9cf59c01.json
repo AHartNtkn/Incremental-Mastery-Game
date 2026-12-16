@@ -7,23 +7,40 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "9/10 + 9/10 + 9/10 = 3 × 9/10"
+      "produces": [
+        3,
+        "9/10"
+      ],
+      "inputs": {
+        "xs": [
+          "9/10",
+          "9/10",
+          "9/10"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "3 × 9/10 = (3 × 9)/10 = 27/10",
-      "answers": "q3d45e0ac16"
+      "produces": "27/10",
+      "answers": "q3d45e0ac16",
+      "inputs": {
+        "k": 3,
+        "x": "9/10"
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "27/10 = 2 7/10",
-      "answers": "q086694866d"
+      "produces": "2 7/10",
+      "answers": "q086694866d",
+      "inputs": {
+        "x": "27/10"
+      }
     }
   ],
   "answer": [

@@ -8,7 +8,11 @@
         "given:a",
         "given:limit"
       ],
-      "produces": "1 − 0.3 = 0.7 (10 tenths − 3 tenths = 7 tenths): 0.3 + 0.7 = 1, so at most 0.7 more fits"
+      "produces": "0.7",
+      "inputs": {
+        "x": 1,
+        "y": "0.3"
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,11 @@
         "s1",
         "given:xs"
       ],
-      "produces": "0.8 > 0.7: 0.3 + 0.8 goes over 1"
+      "produces": "0.8",
+      "inputs": {
+        "x": "0.8",
+        "y": "0.7"
+      }
     },
     {
       "id": "s3",
@@ -24,7 +32,12 @@
         "s1",
         "given:xs"
       ],
-      "produces": "0.63 < 0.70 (6 tenths < 7 tenths): 0.3 + 0.63 stays under 1"
+      "produces": true,
+      "inputs": {
+        "x": "0.63",
+        "room": "0.7"
+      },
+      "rule": "fits"
     },
     {
       "id": "s4",
@@ -32,7 +45,20 @@
         "s2",
         "s3"
       ],
-      "produces": "the amounts that fit: 0.63"
+      "produces": [
+        "0.63"
+      ],
+      "inputs": {
+        "amounts": [
+          "0.8",
+          "0.63"
+        ],
+        "fits": [
+          false,
+          true
+        ]
+      },
+      "rule": "collect"
     }
   ],
   "answer": [

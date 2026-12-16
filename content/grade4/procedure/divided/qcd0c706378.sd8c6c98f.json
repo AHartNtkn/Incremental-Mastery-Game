@@ -8,14 +8,33 @@
         "given:t",
         "given:n"
       ],
-      "produces": "7 units = 5,642: 1 unit = 5,642 ÷ 7"
+      "produces": [
+        5642,
+        7
+      ],
+      "inputs": {
+        "t": 5642,
+        "n": 7
+      },
+      "rule": "share"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "5 thousands < 7: 0 thousands in the quotient; 5 thousands 6 hundreds = 56 hundreds"
+      "produces": {
+        "100": 56
+      },
+      "inputs": {
+        "left": {
+          "1000": 5
+        },
+        "next": {
+          "100": 6
+        }
+      },
+      "rule": "regroup"
     },
     {
       "id": "s3",
@@ -23,7 +42,15 @@
         "s2",
         "given:n"
       ],
-      "produces": "56 hundreds ÷ 7: 8 hundreds in the quotient"
+      "produces": {
+        "100": 8
+      },
+      "inputs": {
+        "a": {
+          "100": 56
+        },
+        "b": 7
+      }
     },
     {
       "id": "s4",
@@ -31,7 +58,11 @@
         "s3",
         "given:n"
       ],
-      "produces": "8 hundreds × 7 = 56 hundreds"
+      "produces": 5600,
+      "inputs": {
+        "a": 800,
+        "b": 7
+      }
     },
     {
       "id": "s5",
@@ -39,7 +70,9 @@
         "s2",
         "s4"
       ],
-      "produces": "56 hundreds − 56 hundreds = 0 hundreds left"
+      "produces": {
+        "100": 0
+      }
     },
     {
       "id": "s6",
@@ -47,7 +80,9 @@
         "s5",
         "s1"
       ],
-      "produces": "0 hundreds and 4 tens = 4 tens"
+      "produces": {
+        "10": 4
+      }
     },
     {
       "id": "s7",
@@ -55,7 +90,16 @@
         "s6",
         "given:n"
       ],
-      "produces": "4 tens ÷ 7: 4 < 7: 0 tens in the quotient"
+      "produces": {
+        "10": 0
+      },
+      "inputs": {
+        "counts": {
+          "10": 4
+        },
+        "b": 7
+      },
+      "rule": "quotient_digit"
     },
     {
       "id": "s8",
@@ -63,7 +107,9 @@
         "s7",
         "given:n"
       ],
-      "produces": "0 tens × 7 = 0 tens"
+      "produces": {
+        "10": 0
+      }
     },
     {
       "id": "s9",
@@ -71,7 +117,9 @@
         "s6",
         "s8"
       ],
-      "produces": "4 tens − 0 tens = 4 tens left"
+      "produces": {
+        "10": 4
+      }
     },
     {
       "id": "s10",
@@ -79,7 +127,9 @@
         "s9",
         "s1"
       ],
-      "produces": "4 tens and 2 ones = 42 ones"
+      "produces": {
+        "1": 42
+      }
     },
     {
       "id": "s11",
@@ -87,7 +137,9 @@
         "s10",
         "given:n"
       ],
-      "produces": "42 ones ÷ 7: 6 ones in the quotient"
+      "produces": {
+        "1": 6
+      }
     },
     {
       "id": "s12",
@@ -95,7 +147,9 @@
         "s11",
         "given:n"
       ],
-      "produces": "6 ones × 7 = 42 ones"
+      "produces": {
+        "1": 42
+      }
     },
     {
       "id": "s13",
@@ -103,7 +157,18 @@
         "s10",
         "s12"
       ],
-      "produces": "42 ones − 42 ones = 0 left: no remainder"
+      "produces": {
+        "1": 0
+      },
+      "inputs": {
+        "amount": {
+          "1": 42
+        },
+        "used": {
+          "1": 42
+        }
+      },
+      "rule": "left"
     },
     {
       "id": "s14",
@@ -113,7 +178,7 @@
         "s11",
         "s13"
       ],
-      "produces": "quotient 8 hundreds 0 tens 6 ones = 806: 1 unit = 806"
+      "produces": 806
     },
     {
       "id": "s15",
@@ -121,14 +186,26 @@
         "s14",
         "given:m"
       ],
-      "produces": "9 units = 806 × 9"
+      "produces": [
+        806,
+        9
+      ],
+      "inputs": {
+        "size": 806,
+        "m": 9
+      },
+      "rule": "scale"
     },
     {
       "id": "s16",
       "works_on": [
         "s15"
       ],
-      "produces": "806 × 9 = 7,254",
+      "produces": 7254,
+      "inputs": {
+        "a": 806,
+        "b": 9
+      },
       "answers": "q164b082003"
     }
   ],

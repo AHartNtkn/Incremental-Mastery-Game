@@ -1,33 +1,62 @@
 {
-  "problem": "q70a63f9163",
-  "solution": "s267428c7",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:points"
-      ],
-      "produces": "point D marked, not on the segment or the line already drawn"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:points",
-        "given:figure"
-      ],
-      "produces": "a ray from endpoint B through D and on past it, arrow at the end past D"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "named ray BD (one-way arrow over BD), B first since the ray starts at B"
+ "problem": "q70a63f9163",
+ "solution": "s267428c7",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:points"
+   ],
+   "produces": [
+    "D"
+   ],
+   "inputs": {
+    "points": [
+     "B",
+     "D"
+    ]
+   },
+   "rule": "mark"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:points",
+    "given:figure"
+   ],
+   "produces": {
+    "rays": [
+     "BD"
+    ]
+   },
+   "inputs": {
+    "figure": "ray",
+    "points": [
+     "B",
+     "D"
+    ]
+   },
+   "rule": "draw"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "→BD",
+   "inputs": {
+    "drawn": {
+     "rays": [
+      "BD"
+     ]
     }
-  ],
-  "answer": [
-    "s2",
-    "s3"
-  ]
+   },
+   "rule": "name"
+  }
+ ],
+ "answer": [
+  "s2",
+  "s3"
+ ]
 }

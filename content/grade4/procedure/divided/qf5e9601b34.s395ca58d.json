@@ -1,33 +1,47 @@
 {
-  "problem": "qf5e9601b34",
-  "solution": "s395ca58d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:eq"
-      ],
-      "produces": "11 + 1/3 = 11 1/3"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:eq"
-      ],
-      "produces": "11/3 ≠ 11 1/3: false"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:eq"
-      ],
-      "produces": "a right side that makes it true: 11/3 = 11 × 1/3"
-    }
-  ],
-  "answer": [
+ "problem": "qf5e9601b34",
+ "solution": "s395ca58d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:eq"
+   ],
+   "produces": "11 1/3",
+   "inputs": {
+    "xs": [
+     11,
+     "1/3"
+    ]
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:eq"
+   ],
+   "produces": false,
+   "inputs": {
+    "left": "11/3",
+    "right": "11 1/3"
+   },
+   "rule": "compare"
+  },
+  {
+   "id": "s3",
+   "works_on": [
     "s2",
-    "s3"
-  ]
+    "given:eq"
+   ],
+   "produces": "11 × 1/3",
+   "inputs": {
+    "x": "11/3"
+   }
+  }
+ ],
+ "answer": [
+  "s2",
+  "s3"
+ ]
 }

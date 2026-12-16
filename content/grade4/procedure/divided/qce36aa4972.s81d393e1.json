@@ -7,8 +7,12 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "2/10 = 20/100",
-      "answers": "q56273609b3"
+      "produces": "20/100",
+      "answers": "q56273609b3",
+      "inputs": {
+        "x": "2/10",
+        "d": 100
+      }
     },
     {
       "id": "s2",
@@ -16,15 +20,24 @@
         "given:xs",
         "s1"
       ],
-      "produces": "20/100 + 8/100 = 28/100"
+      "produces": "28/100",
+      "inputs": {
+        "xs": [
+          "20/100",
+          "8/100"
+        ]
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "28/100 = 0.28",
-      "answers": "q6b6e22c4be"
+      "produces": "0.28",
+      "answers": "q6b6e22c4be",
+      "inputs": {
+        "x": "28/100"
+      }
     }
   ],
   "answer": [

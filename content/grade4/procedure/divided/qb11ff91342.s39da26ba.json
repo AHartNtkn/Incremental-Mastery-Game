@@ -1,199 +1,335 @@
 {
-  "problem": "qb11ff91342",
-  "solution": "s39da26ba",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "3 thousands < 7: no thousands of 7s; start with hundreds of 7s",
-      "decides": [
-        "s2",
-        "s3",
-        "s4",
-        "s5",
-        "s6",
-        "s7"
-      ]
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "7 × 100 = 700 < 3,548"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s2"
-      ],
-      "produces": "7 × 200 = 1,400 < 3,548"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s3"
-      ],
-      "produces": "7 × 300 = 2,100 < 3,548"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s4"
-      ],
-      "produces": "7 × 400 = 2,800 < 3,548"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s5"
-      ],
-      "produces": "7 × 500 = 3,500 < 3,548"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s6"
-      ],
-      "produces": "7 × 600 = 4,200 > 3,548"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s6",
-        "s7"
-      ],
-      "produces": "7 × 500 = 3,500 < 3,548 < 4,200 = 7 × 600: the quotient is 500 and something"
-    },
-    {
-      "id": "s9",
-      "works_on": [
-        "given:b"
-      ],
-      "produces": "7 × 10 = 70"
-    },
-    {
-      "id": "s10",
-      "works_on": [
-        "given:a",
-        "s6",
-        "s8",
-        "s9"
-      ],
-      "produces": "7 × 510 = 3,500 + 70 = 3,570 > 3,548"
-    },
-    {
-      "id": "s11",
-      "works_on": [
-        "s6",
-        "s10"
-      ],
-      "produces": "3,500 < 3,548 < 3,570: the quotient is from 500 to 509, tens digit 0"
-    },
-    {
-      "id": "s12",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s6",
-        "s11"
-      ],
-      "produces": "7 × 501 = 3,500 + 7 = 3,507 < 3,548"
-    },
-    {
-      "id": "s13",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s12"
-      ],
-      "produces": "7 × 502 = 3,507 + 7 = 3,514 < 3,548",
-      "answers": "qeebd137ecc"
-    },
-    {
-      "id": "s14",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s13"
-      ],
-      "produces": "7 × 503 = 3,514 + 7 = 3,521 < 3,548",
-      "answers": "qeebd137ecc"
-    },
-    {
-      "id": "s15",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s14"
-      ],
-      "produces": "7 × 504 = 3,521 + 7 = 3,528 < 3,548",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s16",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s15"
-      ],
-      "produces": "7 × 505 = 3,528 + 7 = 3,535 < 3,548",
-      "answers": "qeebd137ecc"
-    },
-    {
-      "id": "s17",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s16"
-      ],
-      "produces": "7 × 506 = 3,535 + 7 = 3,542 < 3,548",
-      "answers": "qeebd137ecc"
-    },
-    {
-      "id": "s18",
-      "works_on": [
-        "given:a",
-        "given:b",
-        "s17"
-      ],
-      "produces": "7 × 507 = 3,542 + 7 = 3,549 > 3,548",
-      "answers": "q226afab773"
-    },
-    {
-      "id": "s19",
-      "works_on": [
-        "s17",
-        "s18"
-      ],
-      "produces": "7 × 506 = 3,542 < 3,548 < 3,549 = 7 × 507: the quotient is 506"
-    },
-    {
-      "id": "s20",
-      "works_on": [
-        "given:a",
-        "s17"
-      ],
-      "produces": "remainder = 3,548 − 3,542 = 6",
-      "answers": "qd78f219998"
-    }
-  ],
-  "answer": [
-    "s19",
-    "s20"
-  ]
+ "problem": "qb11ff91342",
+ "solution": "s39da26ba",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": 100,
+   "inputs": {
+    "a": 3548,
+    "b": 7
+   },
+   "rule": "start_unit",
+   "decides": [
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6",
+    "s7"
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": 700,
+   "inputs": {
+    "a": 7,
+    "b": 100
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s2"
+   ],
+   "produces": [
+    200,
+    1400,
+    "<"
+   ],
+   "inputs": {
+    "b": 7,
+    "left": 3548
+   },
+   "rule": "try"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s3"
+   ],
+   "produces": [
+    300,
+    2100,
+    "<"
+   ],
+   "inputs": {
+    "b": 7,
+    "left": 3548
+   },
+   "rule": "try"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s4"
+   ],
+   "produces": [
+    400,
+    2800,
+    "<"
+   ],
+   "inputs": {
+    "b": 7,
+    "left": 3548
+   },
+   "rule": "try"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s5"
+   ],
+   "produces": [
+    500,
+    3500,
+    "<"
+   ],
+   "inputs": {
+    "b": 7,
+    "left": 3548
+   },
+   "rule": "try"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s6"
+   ],
+   "produces": [
+    600,
+    4200,
+    ">"
+   ],
+   "inputs": {
+    "b": 7,
+    "left": 3548
+   },
+   "rule": "try"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s6",
+    "s7"
+   ],
+   "produces": 500,
+   "inputs": {
+    "fits": [
+     500,
+     3500,
+     "<"
+    ],
+    "over": [
+     600,
+     4200,
+     ">"
+    ]
+   },
+   "rule": "bracket"
+  },
+  {
+   "id": "s9",
+   "works_on": [
+    "given:b"
+   ],
+   "produces": 70,
+   "inputs": {
+    "a": 7,
+    "b": 10
+   }
+  },
+  {
+   "id": "s10",
+   "works_on": [
+    "given:a",
+    "s6",
+    "s8",
+    "s9"
+   ],
+   "produces": [
+    510,
+    3570,
+    ">"
+   ],
+   "inputs": {
+    "b": 7,
+    "left": 3548
+   },
+   "rule": "try"
+  },
+  {
+   "id": "s11",
+   "works_on": [
+    "s6",
+    "s10"
+   ],
+   "produces": 500,
+   "inputs": {
+    "fits": [
+     500,
+     3500,
+     "<"
+    ],
+    "over": [
+     510,
+     3570,
+     ">"
+    ]
+   },
+   "rule": "bracket"
+  },
+  {
+   "id": "s12",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s6",
+    "s11"
+   ],
+   "produces": [
+    501,
+    3507,
+    "<"
+   ],
+   "inputs": {
+    "b": 7,
+    "left": 3548
+   },
+   "rule": "try"
+  },
+  {
+   "id": "s13",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s12"
+   ],
+   "produces": 3514,
+   "inputs": {
+    "a": 3507,
+    "b": 7
+   },
+   "answers": "qeebd137ecc"
+  },
+  {
+   "id": "s14",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s13"
+   ],
+   "produces": 3521,
+   "inputs": {
+    "a": 3514,
+    "b": 7
+   },
+   "answers": "qeebd137ecc"
+  },
+  {
+   "id": "s15",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s14"
+   ],
+   "produces": 3528,
+   "inputs": {
+    "a": 3521,
+    "b": 7
+   },
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s16",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s15"
+   ],
+   "produces": 3535,
+   "inputs": {
+    "a": 3528,
+    "b": 7
+   },
+   "answers": "qeebd137ecc"
+  },
+  {
+   "id": "s17",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s16"
+   ],
+   "produces": 3542,
+   "inputs": {
+    "a": 3535,
+    "b": 7
+   },
+   "answers": "qeebd137ecc"
+  },
+  {
+   "id": "s18",
+   "works_on": [
+    "given:a",
+    "given:b",
+    "s17"
+   ],
+   "produces": 3549,
+   "inputs": {
+    "a": 3542,
+    "b": 7
+   },
+   "answers": "q226afab773"
+  },
+  {
+   "id": "s19",
+   "works_on": [
+    "s17",
+    "s18"
+   ],
+   "produces": 506,
+   "inputs": {
+    "fits": 3542,
+    "over": 3549,
+    "b": 7
+   },
+   "rule": "bracket"
+  },
+  {
+   "id": "s20",
+   "works_on": [
+    "given:a",
+    "s17"
+   ],
+   "produces": 6,
+   "inputs": {
+    "a": 3548,
+    "b": 3542
+   },
+   "answers": "qd78f219998"
+  }
+ ],
+ "answer": [
+  "s19",
+  "s20"
+ ]
 }

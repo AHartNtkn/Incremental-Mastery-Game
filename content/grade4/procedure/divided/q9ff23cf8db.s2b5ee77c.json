@@ -1,25 +1,46 @@
 {
-  "problem": "q9ff23cf8db",
-  "solution": "s2b5ee77c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure",
-        "given:known"
-      ],
-      "produces": "A, O, B lie on a line: ∠DOA + ∠DOB = 180°: 160° + y° = 180°"
+ "problem": "q9ff23cf8db",
+ "solution": "s2b5ee77c",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure",
+    "given:known"
+   ],
+   "produces": [
+    180,
+    160
+   ],
+   "inputs": {
+    "figure": {
+     "lines": [
+      "AB",
+      "CD"
+     ],
+     "meet": "O"
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "180 − 160 = 20: y° = 20°, ∠DOB = 20°",
-      "answers": "qd78f219998"
+    "known": {
+     "∠DOA": 160,
+     "∠AOC": 20
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "straight"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 20,
+   "answers": "qd78f219998",
+   "inputs": {
+    "a": 180,
+    "b": 160
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

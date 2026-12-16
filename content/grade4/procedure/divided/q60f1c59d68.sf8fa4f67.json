@@ -1,56 +1,113 @@
 {
-  "problem": "q60f1c59d68",
-  "solution": "sf8fa4f67",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "1 × 24 = 24: 1 and 24 are a factor pair"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "24 ÷ 2 = 12: 2 × 12 = 24: 2 and 12 are a factor pair",
-      "answers": "q0dd014eee8"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "24 ÷ 3 = 8: 3 × 8 = 24: 3 and 8 are a factor pair"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "24 ÷ 4 = 6: 4 × 6 = 24: 4 and 6 are a factor pair"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "24 ÷ 5 = 4 r 4: 5 is not a factor of 24"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s1",
-        "s2",
-        "s3",
-        "s4",
-        "s5"
-      ],
-      "produces": "6 is 4's partner, and no factor lies between 4 and 6: the factor pairs of 24 are 1 × 24, 2 × 12, 3 × 8, 4 × 6"
+ "problem": "q60f1c59d68",
+ "solution": "sf8fa4f67",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": [
+    1,
+    24
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": true,
+   "answers": "q0dd014eee8",
+   "inputs": {
+    "k": 2,
+    "n": 24
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": [
+    3,
+    8
+   ]
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": [
+    4,
+    6
+   ]
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": false,
+   "inputs": {
+    "k": 5,
+    "n": 24
+   },
+   "rule": "trial"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5"
+   ],
+   "produces": [
+    [
+     1,
+     24
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     3,
+     8
+    ],
+    [
+     4,
+     6
+    ]
+   ],
+   "inputs": {
+    "n": 24,
+    "pairs": [
+     [
+      1,
+      24
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      4,
+      6
+     ]
+    ],
+    "tested": {
+     "2": true,
+     "5": false
     }
-  ],
-  "answer": [
-    "s6"
-  ]
+   },
+   "rule": "collect"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

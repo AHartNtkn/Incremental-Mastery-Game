@@ -7,7 +7,13 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "1/8 + 7/8 = 8/8"
+      "produces": "8/8",
+      "inputs": {
+        "xs": [
+          "1/8",
+          "7/8"
+        ]
+      }
     },
     {
       "id": "s2",
@@ -16,7 +22,12 @@
         "s1",
         "given:s"
       ],
-      "produces": "3 1/8 + 7/8 = 3 + 8/8 = 4: ? = 7/8"
+      "produces": "7/8",
+      "inputs": {
+        "a": "3 1/8",
+        "s": "4"
+      },
+      "rule": "missing_count"
     }
   ],
   "answer": [

@@ -1,41 +1,89 @@
 {
-  "problem": "q29cdf271d3",
-  "solution": "s2a62f03f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure",
-        "given:known"
-      ],
-      "produces": "C, D, E lie on a line: ∠ADC + ∠ADE = 180°: 124° + ∠ADE = 180°"
+ "problem": "q29cdf271d3",
+ "solution": "s2a62f03f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure",
+    "given:known"
+   ],
+   "produces": [
+    180,
+    124
+   ],
+   "inputs": {
+    "figure": {
+     "lines": [
+      "AB",
+      "CE"
+     ],
+     "meet": "D",
+     "rays": [
+      "DF"
+     ]
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "180 − 124 = 56: ∠ADE = 56°",
-      "answers": "q05a340fd0a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:figure",
-        "s2"
-      ],
-      "produces": "A, D, B lie on a line: ∠ADE + ∠EDB = 180°: 56° + ∠EDB = 180°"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "180 − 56 = 124: ∠EDB = 124°",
-      "answers": "q05a340fd0a"
+    "known": {
+     "∠ADC": 124,
+     "∠ADF": 47,
+     "∠FDE": 103
     }
-  ],
-  "answer": [
-    "s4"
-  ]
+   },
+   "rule": "straight"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 56,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 180,
+    "b": 124
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:figure",
+    "s2"
+   ],
+   "produces": [
+    180,
+    56
+   ],
+   "inputs": {
+    "figure": {
+     "lines": [
+      "AB",
+      "CE"
+     ],
+     "meet": "D",
+     "rays": [
+      "DF"
+     ]
+    },
+    "known": {
+     "∠ADE": 56
+    }
+   },
+   "rule": "straight"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 124,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 180,
+    "b": 56
+   }
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

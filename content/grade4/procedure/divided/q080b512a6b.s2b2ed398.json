@@ -1,24 +1,54 @@
 {
-  "problem": "q080b512a6b",
-  "solution": "s2b2ed398",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "factor pairs of 15: 1 × 15, 3 × 5",
-      "answers": "q1b45b21220"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "the factors of 15 are the numbers in its factor pairs: 1, 3, 5, 15"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q080b512a6b",
+ "solution": "s2b2ed398",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": [
+    [
+     1,
+     15
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "answers": "q1b45b21220",
+   "inputs": {
+    "n": 15
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    1,
+    3,
+    5,
+    15
+   ],
+   "inputs": {
+    "pairs": [
+     [
+      1,
+      15
+     ],
+     [
+      3,
+      5
+     ]
+    ]
+   },
+   "rule": "from_pairs"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

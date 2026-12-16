@@ -7,7 +7,14 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "11 thousands = 1 ten thousand 1 thousand",
+      "produces": {
+        "10000": 1,
+        "1000": 1
+      },
+      "inputs": {
+        "c": 11,
+        "u": "thousands"
+      },
       "answers": "q0305fb1a30"
     },
     {
@@ -16,14 +23,25 @@
         "given:counts",
         "s1"
       ],
-      "produces": "24 ten thousands + 1 ten thousand = 25 ten thousands"
+      "produces": 250000,
+      "inputs": {
+        "a": 240000,
+        "b": 10000
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "25 ten thousands = 2 hundred thousands 5 ten thousands",
+      "produces": {
+        "100000": 2,
+        "10000": 5
+      },
+      "inputs": {
+        "c": 25,
+        "u": "ten thousands"
+      },
       "answers": "q0305fb1a30"
     },
     {
@@ -32,7 +50,14 @@
         "s1",
         "s3"
       ],
-      "produces": "2 hundred thousands 5 ten thousands 1 thousand = 251,000"
+      "produces": 251000,
+      "inputs": {
+        "counts": {
+          "100000": 2,
+          "10000": 5,
+          "1000": 1
+        }
+      }
     }
   ],
   "answer": [

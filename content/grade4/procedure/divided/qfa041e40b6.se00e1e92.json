@@ -1,25 +1,49 @@
 {
-  "problem": "qfa041e40b6",
-  "solution": "se00e1e92",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure",
-        "given:known"
-      ],
-      "produces": "Y, O, Z lie on a line: ∠XOZ + ∠YOX = 180°: 36° + n° = 180°"
+ "problem": "qfa041e40b6",
+ "solution": "se00e1e92",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure",
+    "given:known"
+   ],
+   "produces": [
+    180,
+    36
+   ],
+   "inputs": {
+    "figure": {
+     "lines": [
+      "WX",
+      "YZ"
+     ],
+     "rays": [
+      "OU"
+     ],
+     "meet": "O",
+     "right": "∠UOW"
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "180 − 36 = 144: n° = 144°, ∠YOX = 144°",
-      "answers": "q05a340fd0a"
+    "known": {
+     "∠XOZ": 36
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "straight"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 144,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 180,
+    "b": 36
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

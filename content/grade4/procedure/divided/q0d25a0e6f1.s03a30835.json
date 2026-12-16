@@ -8,7 +8,12 @@
         "given:x",
         "given:d"
       ],
-      "produces": "100 ÷ 10 = 10 (1 hundred ÷ 10 = 1 ten): denominator 100 ÷ 10 = denominator 10"
+      "produces": 10,
+      "inputs": {
+        "x": "250/100",
+        "d": 10
+      },
+      "rule": "factor"
     },
     {
       "id": "s2",
@@ -16,7 +21,12 @@
         "given:x",
         "s1"
       ],
-      "produces": "250 has 0 ones, so 250 ÷ 10 is a whole number: a fraction with denominator 10 equal to 250/100 exists",
+      "produces": true,
+      "inputs": {
+        "n": 250,
+        "k": 10
+      },
+      "rule": "divides",
       "decides": [
         "s3",
         "s4",
@@ -29,14 +39,25 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "250 = 2 hundreds 5 tens 0 ones"
+      "produces": {
+        "100": 2,
+        "10": 5,
+        "1": 0
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "2 hundreds 5 tens 0 ones ÷ 10 = 2 tens 5 ones 0 tenths",
+      "produces": 25,
+      "inputs": {
+        "counts": {
+          "100": 2,
+          "10": 5,
+          "1": 0
+        }
+      },
       "answers": "q7f785a3284"
     },
     {
@@ -44,7 +65,7 @@
       "works_on": [
         "s4"
       ],
-      "produces": "2 tens 5 ones = 25: 250 ÷ 10 = 25"
+      "produces": 25
     },
     {
       "id": "s6",
@@ -53,7 +74,12 @@
         "s1",
         "s5"
       ],
-      "produces": "250/100 = (250 ÷ 10)/(100 ÷ 10) = 25/10"
+      "produces": "25/10",
+      "inputs": {
+        "n": 25,
+        "d": 10
+      },
+      "rule": "assemble"
     }
   ],
   "answer": [

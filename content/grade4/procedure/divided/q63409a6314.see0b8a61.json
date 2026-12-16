@@ -1,49 +1,74 @@
 {
-  "problem": "q63409a6314",
-  "solution": "see0b8a61",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "2/5 < 1/2",
-      "answers": "q39fde61795"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:x"
-      ],
-      "produces": "both have 5 ones and 2/5 < 1/2: 5 2/5 < 5 1/2"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "1/2 = 4/8 and 5/8 > 4/8: 5/8 > 1/2",
-      "answers": "q6451da8404"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3",
-        "given:y"
-      ],
-      "produces": "both have 5 ones and 5/8 > 1/2: 5 5/8 > 5 1/2"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s4"
-      ],
-      "produces": "5 2/5 < 5 1/2 < 5 5/8: 5 2/5 < 5 5/8"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q63409a6314",
+ "solution": "see0b8a61",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "<",
+   "answers": "q39fde61795",
+   "inputs": {
+    "x": "2/5",
+    "b": "1/2"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:x"
+   ],
+   "produces": "5 2/5 < 5 1/2",
+   "inputs": {
+    "part_vs": "<",
+    "x": "5 2/5",
+    "b": "1/2"
+   },
+   "rule": "lift"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": ">",
+   "answers": "q6451da8404",
+   "inputs": {
+    "x": "5/8",
+    "b": "1/2"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3",
+    "given:y"
+   ],
+   "produces": "5 5/8 > 5 1/2",
+   "inputs": {
+    "part_vs": ">",
+    "x": "5 5/8",
+    "b": "1/2"
+   },
+   "rule": "lift"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s4"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x_vs": "5 2/5 < 5 1/2",
+    "y_vs": "5 5/8 > 5 1/2"
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

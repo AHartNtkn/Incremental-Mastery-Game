@@ -1,25 +1,33 @@
 {
-  "problem": "qf234822cfe",
-  "solution": "s86fe4d9a",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "2/3 = (2 × 4)/(3 × 4) = 8/12",
-      "answers": "q12073ed340"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": "5/12 < 8/12, so 5/12 < 2/3"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qf234822cfe",
+ "solution": "s86fe4d9a",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": "8/12",
+   "inputs": {
+    "x": "2/3",
+    "k": 4
+   },
+   "answers": "q12073ed340"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x": "5/12",
+    "y": "8/12"
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

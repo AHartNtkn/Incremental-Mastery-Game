@@ -1,31 +1,44 @@
 {
-  "problem": "q7e188079ab",
-  "solution": "s48008298",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "7/8 < 8/8 = 1: 7/8 < 1"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "6/4 > 4/4 = 1: 6/4 > 1"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "7/8 < 1 < 6/4: 7/8 < 6/4"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q7e188079ab",
+ "solution": "s48008298",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "7/8 < 1",
+   "inputs": {
+    "x": "7/8"
+   },
+   "rule": "vs"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": "6/4 > 1",
+   "inputs": {
+    "x": "6/4"
+   },
+   "rule": "vs"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x_vs": "7/8 < 1",
+    "y_vs": "6/4 > 1"
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

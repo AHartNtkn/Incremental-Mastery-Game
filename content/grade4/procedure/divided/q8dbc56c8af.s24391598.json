@@ -8,14 +8,28 @@
         "given:k",
         "given:x"
       ],
-      "produces": "14 × 3/4 = (14 × 3)/4"
+      "produces": [
+        [
+          14,
+          3
+        ],
+        4
+      ],
+      "inputs": {
+        "k": 14,
+        "x": "3/4"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "14 × 3 = 42: (14 × 3)/4 = 42/4",
+      "produces": "42/4",
+      "inputs": {
+        "a": 14,
+        "b": 3
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -23,7 +37,10 @@
       "works_on": [
         "s2"
       ],
-      "produces": "42/4 = 10 2/4",
+      "produces": "10 2/4",
+      "inputs": {
+        "x": "42/4"
+      },
       "answers": "q1f626bf2bb"
     }
   ],

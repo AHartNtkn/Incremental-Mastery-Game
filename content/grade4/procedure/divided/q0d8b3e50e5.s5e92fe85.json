@@ -7,16 +7,30 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "5 ten thousands 9 hundreds 9 ones = 50,909",
-      "answers": "q961b9d8ef8"
+      "produces": 50909,
+      "answers": "q961b9d8ef8",
+      "inputs": {
+        "counts": {
+          "10000": 5,
+          "100": 9,
+          "1": 9
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "6 ten thousands 5 hundreds 9 ones = 60,509",
-      "answers": "q961b9d8ef8"
+      "produces": 60509,
+      "answers": "q961b9d8ef8",
+      "inputs": {
+        "counts": {
+          "10000": 6,
+          "100": 5,
+          "1": 9
+        }
+      }
     },
     {
       "id": "s3",
@@ -24,7 +38,12 @@
         "s1",
         "s2"
       ],
-      "produces": "50,909 < 60,509 (5 ten thousands < 6 ten thousands): 9 hundreds 5 ten thousands 9 ones < 6 ten thousands 5 hundreds 9 ones"
+      "produces": "<",
+      "inputs": {
+        "a": 50909,
+        "b": 60509
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

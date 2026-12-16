@@ -8,7 +8,12 @@
         "given:x",
         "given:d"
       ],
-      "produces": "100 ÷ 10 = 10: each tenth is 10 hundredths"
+      "produces": 10,
+      "inputs": {
+        "counts": {
+          "100": 1
+        }
+      }
     },
     {
       "id": "s2",
@@ -16,7 +21,11 @@
         "given:x",
         "s1"
       ],
-      "produces": "7/10 = (7 × 10)/(10 × 10) = 70/100",
+      "produces": "70/100",
+      "inputs": {
+        "x": "7/10",
+        "k": 10
+      },
       "answers": "q0081cfbcb1"
     },
     {
@@ -25,7 +34,13 @@
         "given:x",
         "s2"
       ],
-      "produces": "1 7/10 = 1 + 70/100 = 1 70/100"
+      "produces": "1 70/100",
+      "inputs": {
+        "xs": [
+          1,
+          "70/100"
+        ]
+      }
     }
   ],
   "answer": [

@@ -1,73 +1,93 @@
 {
-  "problem": "qe30babf055",
-  "solution": "s35ccb69c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:y"
-      ],
-      "produces": "both whole parts are 6: 6 < 6 5/12 < 7 and 6 < 6 3/5 < 7; benchmark halfway between 6 and 7: 6 1/2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "5 + 5 = 10"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:x",
-        "s1",
-        "s2"
-      ],
-      "produces": "10 < 12, so 5 twelfths is less than half of 12 twelfths: 5/12 < 1/2"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "6 5/12 < 6 1/2"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "3 + 3 = 6"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:y",
-        "s1",
-        "s5"
-      ],
-      "produces": "6 > 5, so 3 fifths is more than half of 5 fifths: 3/5 > 1/2"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s1",
-        "s6"
-      ],
-      "produces": "6 3/5 > 6 1/2"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s4",
-        "s7"
-      ],
-      "produces": "6 5/12 < 6 1/2 < 6 3/5: 6 3/5 is greater"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "qe30babf055",
+ "solution": "s35ccb69c",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:y"
+   ],
+   "produces": "6 1/2",
+   "inputs": {
+    "x": "6 5/12",
+    "y": "6 3/5"
+   },
+   "rule": "benchmark"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": 10
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:x",
+    "s1",
+    "s2"
+   ],
+   "produces": "5/12 < 1/2"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": "6 5/12 < 6 1/2",
+   "inputs": {
+    "part_vs": "5/12 < 1/2",
+    "benchmark": "6 1/2"
+   },
+   "rule": "lift"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": 6
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "given:y",
+    "s1",
+    "s5"
+   ],
+   "produces": "3/5 > 1/2"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s1",
+    "s6"
+   ],
+   "produces": "6 3/5 > 6 1/2",
+   "inputs": {
+    "part_vs": "3/5 > 1/2",
+    "benchmark": "6 1/2"
+   },
+   "rule": "lift"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s4",
+    "s7"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x_vs": "6 5/12 < 6 1/2",
+    "y_vs": "6 3/5 > 6 1/2"
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

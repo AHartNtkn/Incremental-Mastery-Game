@@ -1,26 +1,32 @@
 {
-  "problem": "q52e6a9c036",
-  "solution": "s4a3276ff",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:k"
-      ],
-      "produces": "1 × 2 = 2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "given:k",
-        "s1"
-      ],
-      "produces": "5 × 2 = 10: 1/5 = 2/10"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q52e6a9c036",
+ "solution": "s4a3276ff",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:k"
+   ],
+   "produces": 2
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "given:k",
+    "s1"
+   ],
+   "produces": "2/10",
+   "inputs": {
+    "x": "1/5",
+    "k": 2,
+    "scaled": 2
+   },
+   "rule": "finish"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

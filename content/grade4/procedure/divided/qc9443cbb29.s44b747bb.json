@@ -8,7 +8,12 @@
         "given:a",
         "given:s"
       ],
-      "produces": "9 = 9 + 0/12: the fractional parts must add to 1 whole = 12/12"
+      "produces": "12/12",
+      "inputs": {
+        "a": "4 7/12",
+        "s": "9"
+      },
+      "rule": "parts_target"
     },
     {
       "id": "s2",
@@ -16,7 +21,13 @@
         "s1",
         "given:a"
       ],
-      "produces": "7/12 + 5/12 = 12/12 (7 + 5 = 12)"
+      "produces": "5/12",
+      "inputs": {
+        "xs": [
+          "7/12",
+          "5/12"
+        ]
+      }
     },
     {
       "id": "s3",
@@ -24,7 +35,11 @@
         "s2",
         "given:a"
       ],
-      "produces": "12/12 = 1: 4 7/12 + 5/12 = 4 + 1 = 5"
+      "produces": 5,
+      "inputs": {
+        "w": "12/12",
+        "d": 12
+      }
     },
     {
       "id": "s4",
@@ -32,7 +47,7 @@
         "s3",
         "given:s"
       ],
-      "produces": "5 + 4 = 9: the unknown addend has 4 wholes"
+      "produces": 4
     },
     {
       "id": "s5",
@@ -40,7 +55,12 @@
         "s2",
         "s4"
       ],
-      "produces": "? = 4 + 5/12 = 4 5/12"
+      "produces": "4 5/12",
+      "inputs": {
+        "w": 4,
+        "f": "5/12"
+      },
+      "rule": "join"
     }
   ],
   "answer": [

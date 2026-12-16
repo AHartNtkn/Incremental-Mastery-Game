@@ -1,24 +1,33 @@
 {
-  "problem": "qf7cd56137e",
-  "solution": "sc1ee4540",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "ones digit of 92 is 2: 92 is even"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:k"
-      ],
-      "produces": "2 is a factor of every even number: 2 is a factor of 92: yes"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qf7cd56137e",
+ "solution": "sc1ee4540",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": 2,
+   "inputs": {
+    "n": 92
+   },
+   "rule": "ones_digit"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:k"
+   ],
+   "produces": true,
+   "inputs": {
+    "digit": 2,
+    "k": 2
+   },
+   "rule": "by_ones_digit"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

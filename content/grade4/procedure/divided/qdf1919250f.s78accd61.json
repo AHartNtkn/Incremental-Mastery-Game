@@ -8,21 +8,42 @@
         "given:k",
         "given:x"
       ],
-      "produces": "6 × 9/10 = (6 × 9)/10"
+      "produces": [
+        [
+          6,
+          9
+        ],
+        10
+      ],
+      "inputs": {
+        "k": 6,
+        "x": "9/10"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "(6 × 9)/10 = 54/10"
+      "produces": "54/10",
+      "inputs": {
+        "factors": [
+          6,
+          9
+        ],
+        "of": 10
+      },
+      "rule": "compute"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "54/10 = 5 4/10",
+      "produces": "5 4/10",
+      "inputs": {
+        "x": "54/10"
+      },
       "answers": "q086694866d"
     }
   ],

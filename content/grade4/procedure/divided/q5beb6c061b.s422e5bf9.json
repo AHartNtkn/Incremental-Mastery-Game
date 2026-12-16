@@ -7,7 +7,15 @@
       "works_on": [
         "given:d"
       ],
-      "produces": "a strip (1 whole) cut into 4 equal parts, each 1/4"
+      "produces": {
+        "wholes": 1,
+        "parts": 4,
+        "shaded": 0
+      },
+      "inputs": {
+        "d": 4
+      },
+      "rule": "cut"
     },
     {
       "id": "s2",
@@ -15,7 +23,20 @@
         "s1",
         "given:n"
       ],
-      "produces": "3 of the 4 parts shaded: 3/4"
+      "produces": {
+        "wholes": 1,
+        "parts": 4,
+        "shaded": 3
+      },
+      "inputs": {
+        "model": {
+          "wholes": 1,
+          "parts": 4,
+          "shaded": 0
+        },
+        "n": 3
+      },
+      "rule": "shade"
     }
   ],
   "answer": [

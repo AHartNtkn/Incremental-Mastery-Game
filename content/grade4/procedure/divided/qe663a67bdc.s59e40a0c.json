@@ -7,14 +7,19 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "4 thousands = 4,000"
+      "produces": 4000,
+      "inputs": {
+        "counts": {
+          "1000": 4
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:counts"
       ],
-      "produces": "30 tens = 300"
+      "produces": 300
     },
     {
       "id": "s3",
@@ -22,7 +27,11 @@
         "s1",
         "s2"
       ],
-      "produces": "4,000 + 300 = 4 thousands 3 hundreds 0 tens 0 ones = 4,300"
+      "produces": 4300,
+      "inputs": {
+        "a": 4000,
+        "b": 300
+      }
     }
   ],
   "answer": [

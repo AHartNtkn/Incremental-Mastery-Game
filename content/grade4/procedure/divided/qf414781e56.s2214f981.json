@@ -8,28 +8,46 @@
         "given:k",
         "given:x"
       ],
-      "produces": "8 × 1 3/4 = (8 × 1) + (8 × 3/4)"
+      "produces": [
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          "3/4"
+        ]
+      ],
+      "inputs": {
+        "k": 8,
+        "x": "1 3/4"
+      },
+      "rule": "distribute"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "8 × 1 = 8"
+      "produces": 8
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "8 × 3/4 = 24/4"
+      "produces": "24/4",
+      "inputs": {
+        "k": 8,
+        "x": "3/4"
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "24/4 = 6"
+      "produces": 6
     },
     {
       "id": "s5",
@@ -37,7 +55,7 @@
         "s2",
         "s4"
       ],
-      "produces": "8 + 6 = 14"
+      "produces": 14
     }
   ],
   "answer": [

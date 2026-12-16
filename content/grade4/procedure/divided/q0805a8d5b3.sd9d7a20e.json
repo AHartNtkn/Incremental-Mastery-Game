@@ -7,7 +7,11 @@
       "works_on": [
         "given:left"
       ],
-      "produces": "43 thousands + 2 thousands = 45 thousands"
+      "produces": 45000,
+      "inputs": {
+        "a": 43000,
+        "b": 2000
+      }
     },
     {
       "id": "s2",
@@ -16,7 +20,12 @@
         "given:right",
         "s1"
       ],
-      "produces": "975 + 140 is less than 2 thousands: 43,975 + 2,140 < 47 thousands < 65 thousands ≤ 65,375: not equal"
+      "produces": "<",
+      "inputs": {
+        "left": "43,975 + 2,140",
+        "right": "65,375"
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

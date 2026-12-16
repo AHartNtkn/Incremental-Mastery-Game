@@ -8,21 +8,42 @@
         "given:k",
         "given:x"
       ],
-      "produces": "7 × 5/8 = (7 × 5)/8"
+      "produces": [
+        [
+          7,
+          5
+        ],
+        8
+      ],
+      "inputs": {
+        "k": 7,
+        "x": "5/8"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "(7 × 5)/8 = 35/8"
+      "produces": "35/8",
+      "inputs": {
+        "factors": [
+          7,
+          5
+        ],
+        "of": 8
+      },
+      "rule": "compute"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "35/8 = 4 3/8",
+      "produces": "4 3/8",
+      "inputs": {
+        "x": "35/8"
+      },
       "answers": "q1f626bf2bb"
     }
   ],

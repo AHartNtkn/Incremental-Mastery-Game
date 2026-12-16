@@ -1,33 +1,44 @@
 {
-  "problem": "qb361cf8dd9",
-  "solution": "s13872abc",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "3 7/10 = 30/10 + 7/10 = 37/10",
-      "answers": "q00418c653d"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "18/5 = (18 × 2)/(5 × 2) = 36/10",
-      "answers": "q0081cfbcb1"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "37/10 > 36/10, so 3 7/10 > 18/5"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qb361cf8dd9",
+ "solution": "s13872abc",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "37/10",
+   "inputs": {
+    "x": "3 7/10"
+   },
+   "answers": "q00418c653d"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": "36/10",
+   "inputs": {
+    "x": "18/5",
+    "k": 2
+   },
+   "answers": "q0081cfbcb1"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": ">",
+   "inputs": {
+    "x": "37/10",
+    "y": "36/10"
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

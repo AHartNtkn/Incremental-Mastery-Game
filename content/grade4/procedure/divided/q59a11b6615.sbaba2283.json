@@ -7,7 +7,15 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "6 is the greatest: 6 is the whole, 17/12 and 4 7/12 its parts",
+      "produces": 6,
+      "inputs": {
+        "xs": [
+          "17/12",
+          "4 7/12",
+          "6"
+        ]
+      },
+      "rule": "whole",
       "decides": [
         "s2",
         "s6",
@@ -20,7 +28,11 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "17 + 7 = 24",
+      "produces": 24,
+      "inputs": {
+        "a": 17,
+        "b": 7
+      },
       "answers": "q138dfb551a"
     },
     {
@@ -29,14 +41,23 @@
         "given:xs",
         "s2"
       ],
-      "produces": "17/12 + 7/12 = 24/12"
+      "produces": "24/12",
+      "inputs": {
+        "xs": [
+          "17/12",
+          "7/12"
+        ]
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "24/12 = 12/12 + 12/12 = 2",
+      "produces": 2,
+      "inputs": {
+        "x": "24/12"
+      },
       "answers": "q086694866d"
     },
     {
@@ -45,14 +66,24 @@
         "given:xs",
         "s4"
       ],
-      "produces": "17/12 + 4 7/12 = 4 + 24/12 = 4 + 2 = 6"
+      "produces": "17/12 + 4 7/12 = 6",
+      "inputs": {
+        "a": "17/12",
+        "b": "4 7/12",
+        "made": 2
+      },
+      "rule": "add"
     },
     {
       "id": "s6",
       "works_on": [
         "given:xs"
       ],
-      "produces": "7 + 17 = 24",
+      "produces": 24,
+      "inputs": {
+        "a": 7,
+        "b": 17
+      },
       "answers": "q138dfb551a"
     },
     {
@@ -61,7 +92,13 @@
         "given:xs",
         "s6"
       ],
-      "produces": "7/12 + 17/12 = 24/12"
+      "produces": "24/12",
+      "inputs": {
+        "xs": [
+          "7/12",
+          "17/12"
+        ]
+      }
     },
     {
       "id": "s8",
@@ -70,14 +107,25 @@
         "s7",
         "s4"
       ],
-      "produces": "4 7/12 + 17/12 = 4 + 24/12 = 4 + 2 = 6"
+      "produces": "4 7/12 + 17/12 = 6",
+      "inputs": {
+        "a": "4 7/12",
+        "b": "17/12",
+        "made": 2
+      },
+      "rule": "add"
     },
     {
       "id": "s9",
       "works_on": [
         "given:xs"
       ],
-      "produces": "17/12 > 12/12: 6 = 4 + 12/12 + 12/12 = 4 24/12"
+      "produces": "4 24/12",
+      "inputs": {
+        "whole": 6,
+        "take": "17/12"
+      },
+      "rule": "rename"
     },
     {
       "id": "s10",
@@ -85,7 +133,11 @@
         "s9",
         "given:xs"
       ],
-      "produces": "24 − 17 = 7",
+      "produces": 7,
+      "inputs": {
+        "a": 24,
+        "b": 17
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -94,7 +146,11 @@
         "s9",
         "s10"
       ],
-      "produces": "24/12 − 17/12 = 7/12"
+      "produces": "7/12",
+      "inputs": {
+        "x": "24/12",
+        "y": "17/12"
+      }
     },
     {
       "id": "s12",
@@ -102,14 +158,24 @@
         "s9",
         "s11"
       ],
-      "produces": "6 − 17/12 = 4 + 7/12 = 4 7/12"
+      "produces": "4 7/12",
+      "inputs": {
+        "w": 4,
+        "x": "7/12"
+      },
+      "rule": "combine"
     },
     {
       "id": "s13",
       "works_on": [
         "given:xs"
       ],
-      "produces": "6 = 5 + 12/12 = 5 12/12"
+      "produces": "5 12/12",
+      "inputs": {
+        "whole": 6,
+        "take": "4 7/12"
+      },
+      "rule": "rename"
     },
     {
       "id": "s14",
@@ -117,7 +183,11 @@
         "s13",
         "given:xs"
       ],
-      "produces": "12/12 − 7/12 = 5/12"
+      "produces": "5/12",
+      "inputs": {
+        "x": "12/12",
+        "y": "7/12"
+      }
     },
     {
       "id": "s15",
@@ -125,7 +195,7 @@
         "s13",
         "given:xs"
       ],
-      "produces": "5 − 4 = 1"
+      "produces": 1
     },
     {
       "id": "s16",
@@ -133,14 +203,22 @@
         "s14",
         "s15"
       ],
-      "produces": "6 − 4 7/12 = 1 + 5/12 = 1 5/12"
+      "produces": "1 5/12",
+      "inputs": {
+        "w": 1,
+        "x": "5/12"
+      },
+      "rule": "combine"
     },
     {
       "id": "s17",
       "works_on": [
         "s16"
       ],
-      "produces": "1 5/12 = 12/12 + 5/12 = 17/12: 6 − 4 7/12 = 17/12",
+      "produces": "17/12",
+      "inputs": {
+        "x": "1 5/12"
+      },
       "answers": "q00418c653d"
     }
   ],

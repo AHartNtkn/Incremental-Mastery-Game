@@ -1,25 +1,49 @@
 {
-  "problem": "qe7227a5e07",
-  "solution": "s11c39561",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure",
-        "given:known"
-      ],
-      "produces": "A, D, B lie on a line: ∠ADC + ∠BDC = 180°: 58° + n° = 180°"
+ "problem": "qe7227a5e07",
+ "solution": "s11c39561",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure",
+    "given:known"
+   ],
+   "produces": [
+    180,
+    58
+   ],
+   "inputs": {
+    "figure": {
+     "lines": [
+      "AB",
+      "CE"
+     ],
+     "rays": [
+      "DF"
+     ],
+     "meet": "D"
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "180 − 58 = 122: n° = 122°, ∠BDC = 122°",
-      "answers": "q05a340fd0a"
+    "known": {
+     "∠ADC": 58,
+     "∠FDE": 75
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "straight"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 122,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 180,
+    "b": 58
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

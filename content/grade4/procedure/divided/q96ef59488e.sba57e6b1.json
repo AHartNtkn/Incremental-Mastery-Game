@@ -7,7 +7,14 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "11 hundreds = 1 thousand 1 hundred",
+      "produces": {
+        "1000": 1,
+        "100": 1
+      },
+      "inputs": {
+        "c": 11,
+        "u": "hundreds"
+      },
       "answers": "q0305fb1a30"
     },
     {
@@ -16,7 +23,11 @@
         "given:counts",
         "s1"
       ],
-      "produces": "4 thousands + 1 thousand = 5 thousands"
+      "produces": 5000,
+      "inputs": {
+        "a": 4000,
+        "b": 1000
+      }
     },
     {
       "id": "s3",
@@ -24,7 +35,13 @@
         "s1",
         "s2"
       ],
-      "produces": "5 thousands 1 hundred = 5,100"
+      "produces": 5100,
+      "inputs": {
+        "counts": {
+          "1000": 5,
+          "100": 1
+        }
+      }
     }
   ],
   "answer": [

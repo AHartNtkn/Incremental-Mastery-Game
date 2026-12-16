@@ -8,21 +8,39 @@
         "given:k",
         "given:x"
       ],
-      "produces": "6 × 1 h 17 min = (6 × 1 h) + (6 × 17 min)"
+      "produces": [
+        [
+          6,
+          "1 h"
+        ],
+        [
+          6,
+          "17 min"
+        ]
+      ],
+      "inputs": {
+        "k": 6,
+        "x": "1 h 17 min"
+      },
+      "rule": "distribute"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "6 × 1 h = 6 h"
+      "produces": "6 h"
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "6 × 17 min = 102 min",
+      "produces": "102 min",
+      "inputs": {
+        "a": 6,
+        "b": "17 min"
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -30,14 +48,26 @@
       "works_on": [
         "s3"
       ],
-      "produces": "102 min = 60 min + 42 min"
+      "produces": [
+        "60 min",
+        "42 min"
+      ],
+      "inputs": {
+        "amount": "102 min"
+      },
+      "rule": "split"
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "60 min = 1 h"
+      "produces": 1,
+      "inputs": {
+        "q": 60,
+        "unit": "min",
+        "to": "h"
+      }
     },
     {
       "id": "s6",
@@ -46,14 +76,26 @@
         "s5",
         "s4"
       ],
-      "produces": "6 h + 1 h + 42 min = 7 h 42 min"
+      "produces": "7 h 42 min",
+      "inputs": {
+        "xs": [
+          "6 h",
+          "1 h",
+          "42 min"
+        ]
+      },
+      "rule": "join"
     },
     {
       "id": "s7",
       "works_on": [
         "given:s"
       ],
-      "produces": "1 h = 60 min = 20 × 3 min: 20 pieces in 1 h"
+      "produces": 20,
+      "inputs": {
+        "s": "3 min"
+      },
+      "rule": "per_larger"
     },
     {
       "id": "s8",
@@ -61,7 +103,11 @@
         "s6",
         "s7"
       ],
-      "produces": "7 × 20 = 140: 140 pieces in 7 h",
+      "produces": 140,
+      "inputs": {
+        "a": 7,
+        "b": 20
+      },
       "answers": "q23f4495d68"
     },
     {
@@ -70,7 +116,11 @@
         "s6",
         "given:s"
       ],
-      "produces": "42 min ÷ 3 min = 14 pieces",
+      "produces": 14,
+      "inputs": {
+        "a": 42,
+        "b": 3
+      },
       "answers": "qcb1ee1e4fd"
     },
     {
@@ -79,7 +129,11 @@
         "s8",
         "s9"
       ],
-      "produces": "140 + 14 = 154",
+      "produces": 154,
+      "inputs": {
+        "a": 140,
+        "b": 14
+      },
       "answers": "q226afab773"
     }
   ],

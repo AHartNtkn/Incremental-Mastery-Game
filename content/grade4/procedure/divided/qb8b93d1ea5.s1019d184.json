@@ -1,40 +1,59 @@
 {
-  "problem": "qb8b93d1ea5",
-  "solution": "s1019d184",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "5 tens ÷ 2: 2 tens in each of 2 groups"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "2 tens × 2 = 4 tens"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:a",
-        "s2"
-      ],
-      "produces": "5 tens − 4 tens = 1 ten left"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "the 1 ten left cannot be shared equally into 2 groups as tens: it has to be changed for 10 ones: yes"
+ "problem": "qb8b93d1ea5",
+ "solution": "s1019d184",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": {
+    "10": 2
+   },
+   "inputs": {
+    "a": 56,
+    "b": 2
+   },
+   "rule": "share_tens"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": 40,
+   "inputs": {
+    "a": 20,
+    "b": 2
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:a",
+    "s2"
+   ],
+   "produces": {
+    "10": 1
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": true,
+   "inputs": {
+    "left": {
+     "10": 1
     }
-  ],
-  "answer": [
-    "s4"
-  ]
+   },
+   "rule": "left_over"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

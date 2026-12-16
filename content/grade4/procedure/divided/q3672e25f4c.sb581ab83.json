@@ -7,14 +7,24 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "234 thousands = 234,000"
+      "produces": 234000,
+      "inputs": {
+        "counts": {
+          "1000": 234
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:a"
       ],
-      "produces": "7 ten thousands = 70,000"
+      "produces": 70000,
+      "inputs": {
+        "counts": {
+          "10000": 7
+        }
+      }
     },
     {
       "id": "s3",
@@ -22,8 +32,12 @@
         "s1",
         "s2"
       ],
-      "produces": "234,000 + 70,000 = 304,000",
-      "answers": "q138dfb551a"
+      "produces": 304000,
+      "answers": "q138dfb551a",
+      "inputs": {
+        "a": 234000,
+        "b": 70000
+      }
     },
     {
       "id": "s4",
@@ -31,7 +45,12 @@
         "s3",
         "given:b"
       ],
-      "produces": "304,000 > 241,000 (3 hundred thousands > 2 hundred thousands): 234 thousands + 7 ten thousands > 241,000"
+      "produces": ">",
+      "inputs": {
+        "a": 304000,
+        "b": 241000
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

@@ -1,25 +1,34 @@
 {
-  "problem": "q233624eb42",
-  "solution": "sdf5cb65d",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "2 is a common factor of 2 and 8: groups of 2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": "2/8 = (2 ÷ 2)/(8 ÷ 2) = 1/4",
-      "answers": "q38f4f05e47"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q233624eb42",
+ "solution": "sdf5cb65d",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": 2,
+   "inputs": {
+    "x": "2/8"
+   },
+   "rule": "common_factor"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": "1/4",
+   "inputs": {
+    "x": "2/8",
+    "k": 2
+   },
+   "rule": "result",
+   "answers": "q38f4f05e47"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

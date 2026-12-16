@@ -8,7 +8,14 @@
         "given:start",
         "given:gain"
       ],
-      "produces": "6 L 775 mL + 1 L 118 mL = 7 L 893 mL",
+      "produces": "7 L 893 mL",
+      "inputs": {
+        "unit": "mixed",
+        "xs": [
+          "6 L 775 mL",
+          "1 L 118 mL"
+        ]
+      },
       "answers": "q9b9e61a8d2"
     },
     {
@@ -17,7 +24,11 @@
         "s1",
         "given:loss"
       ],
-      "produces": "893 mL − 125 mL = 768 mL",
+      "produces": 768,
+      "inputs": {
+        "a": 893,
+        "b": 125
+      },
       "answers": "q268bc81dd7"
     },
     {
@@ -26,7 +37,7 @@
         "s1",
         "given:loss"
       ],
-      "produces": "7 L − 2 L = 5 L"
+      "produces": "5 L"
     },
     {
       "id": "s4",
@@ -34,7 +45,11 @@
         "s2",
         "s3"
       ],
-      "produces": "5 L 768 mL = 5,768 mL",
+      "produces": 5768,
+      "inputs": {
+        "q": "5 L 768 mL",
+        "to": "mL"
+      },
       "answers": "qdbbbc19629"
     },
     {
@@ -43,7 +58,11 @@
         "s4",
         "given:end"
       ],
-      "produces": "5,768 mL − 1,769 mL = 3,999 mL",
+      "produces": 3999,
+      "inputs": {
+        "a": 5768,
+        "b": 1769
+      },
       "answers": "q05a340fd0a"
     }
   ],

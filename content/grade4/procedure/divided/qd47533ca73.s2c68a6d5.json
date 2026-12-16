@@ -7,14 +7,24 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "5/12 + 7/12 = 12/12 (12 − 5 = 7): the fraction part of ? is 7/12"
+      "produces": "7/12",
+      "inputs": {
+        "xs": [
+          "5/12",
+          "7/12"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "12/12 = 1: 1 whole to add to the whole parts"
+      "produces": 1,
+      "inputs": {
+        "w": "12/12",
+        "d": 12
+      }
     },
     {
       "id": "s3",
@@ -22,7 +32,13 @@
         "given:s",
         "s2"
       ],
-      "produces": "0 + ? + 1 = 6: 6 − 1 = 5, the whole part of ? is 5"
+      "produces": 5,
+      "inputs": {
+        "s": "6",
+        "a": "5/12",
+        "carry": 1
+      },
+      "rule": "whole_part"
     },
     {
       "id": "s4",
@@ -30,7 +46,12 @@
         "s1",
         "s3"
       ],
-      "produces": "? = 5 + 7/12 = 5 7/12"
+      "produces": "5 7/12",
+      "inputs": {
+        "w": 5,
+        "f": "7/12"
+      },
+      "rule": "join"
     }
   ],
   "answer": [

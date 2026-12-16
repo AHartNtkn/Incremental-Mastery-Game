@@ -7,7 +7,15 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "denominators 3, 4 and 12: 12 is a multiple of 3 and of 4, so twelfths are a common unit"
+      "produces": 12,
+      "inputs": {
+        "xs": [
+          "2/3",
+          "2/4",
+          "7/12"
+        ]
+      },
+      "rule": "common_denominator"
     },
     {
       "id": "s2",
@@ -15,8 +23,12 @@
         "given:xs",
         "s1"
       ],
-      "produces": "2/4 = (2 × 3)/(4 × 3) = 6/12",
-      "answers": "q0f84847311"
+      "produces": "6/12",
+      "answers": "q0f84847311",
+      "inputs": {
+        "x": "2/4",
+        "d": 12
+      }
     },
     {
       "id": "s3",
@@ -24,8 +36,12 @@
         "given:xs",
         "s1"
       ],
-      "produces": "2/3 = (2 × 4)/(3 × 4) = 8/12",
-      "answers": "q0f84847311"
+      "produces": "8/12",
+      "answers": "q0f84847311",
+      "inputs": {
+        "x": "2/3",
+        "d": 12
+      }
     },
     {
       "id": "s4",
@@ -34,14 +50,31 @@
         "s3",
         "given:xs"
       ],
-      "produces": "8/12 > 7/12 > 6/12 (8 > 7 > 6 twelfths)"
+      "produces": "8/12",
+      "inputs": {
+        "xs": [
+          "6/12",
+          "8/12",
+          "7/12"
+        ]
+      },
+      "rule": "greatest_like"
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "2/3 = 8/12 is the greatest"
+      "produces": "2/3",
+      "inputs": {
+        "x": "8/12",
+        "xs": [
+          "2/3",
+          "2/4",
+          "7/12"
+        ]
+      },
+      "rule": "as_written"
     }
   ],
   "answer": [

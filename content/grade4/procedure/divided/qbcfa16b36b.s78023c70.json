@@ -1,25 +1,69 @@
 {
-  "problem": "qbcfa16b36b",
-  "solution": "s78023c70",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure",
-        "given:claim"
+ "problem": "qbcfa16b36b",
+ "solution": "s78023c70",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure",
+    "given:claim"
+   ],
+   "produces": "1 cm",
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       0.0
       ],
-      "produces": "an equilateral △ABC has AB = BC = CA; AB = AC = 1 cm, so BC = 1 cm"
+      [
+       49.7,
+       77.7
+      ],
+      [
+       99.4,
+       0.0
+      ]
+     ],
+     "points": {
+      "A": [
+       0.0,
+       0.0
+      ],
+      "B": [
+       49.7,
+       77.7
+      ],
+      "C": [
+       99.4,
+       0.0
+      ]
+     },
+     "labels": {
+      "0": 1,
+      "2": 1
+     },
+     "unit": "cm"
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:claim"
-      ],
-      "produces": "BC = 1 cm, not 2 cm: the statement is false"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+    "claim": "if △ABC is equilateral, BC must be 2 cm"
+   },
+   "rule": "length_if"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:claim"
+   ],
+   "produces": false,
+   "inputs": {
+    "length": "1 cm",
+    "claim": "if △ABC is equilateral, BC must be 2 cm"
+   },
+   "rule": "compare_length"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

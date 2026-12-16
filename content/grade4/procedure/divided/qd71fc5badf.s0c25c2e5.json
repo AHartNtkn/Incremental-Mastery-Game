@@ -1,31 +1,50 @@
 {
-  "problem": "qd71fc5badf",
-  "solution": "s0c25c2e5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:k"
-      ],
-      "produces": "counting by fives, every number ends in 5 or 0"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:n"
-      ],
-      "produces": "ones digit of 54 is 4, not 0 or 5"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "54 is not a multiple of 5: 5 is not a factor of 54"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qd71fc5badf",
+ "solution": "s0c25c2e5",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:k"
+   ],
+   "produces": [
+    0,
+    5
+   ],
+   "inputs": {
+    "k": 5
+   },
+   "rule": "multiple_ones_digits"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:n"
+   ],
+   "produces": 4,
+   "inputs": {
+    "n": 54
+   },
+   "rule": "ones_digit"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": false,
+   "inputs": {
+    "digits": [
+     0,
+     5
+    ],
+    "digit": 4
+   },
+   "rule": "digit_among"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

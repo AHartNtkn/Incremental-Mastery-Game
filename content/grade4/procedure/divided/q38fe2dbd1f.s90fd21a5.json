@@ -1,24 +1,41 @@
 {
-  "problem": "q38fe2dbd1f",
-  "solution": "s90fd21a5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "6 + 2 = 8 equal parts in the next model"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "3 + 1 = 4 parts shaded: the next model is cut into 8 equal parts with 4 shaded: 4/8"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q38fe2dbd1f",
+ "solution": "s90fd21a5",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": 8,
+   "inputs": {
+    "xs": [
+     "1/2",
+     "2/4",
+     "3/6"
+    ]
+   },
+   "rule": "parts"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": "4/8",
+   "inputs": {
+    "xs": [
+     "1/2",
+     "2/4",
+     "3/6"
+    ],
+    "parts": 8
+   },
+   "rule": "shaded"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

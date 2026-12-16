@@ -7,42 +7,57 @@
       "works_on": [
         "given:n"
       ],
-      "produces": "2 hundred thousands = 200,000"
+      "produces": 200000,
+      "inputs": {
+        "counts": {
+          "100000": 2
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:n"
       ],
-      "produces": "7 ten thousands = 70,000"
+      "produces": 70000,
+      "inputs": {
+        "counts": {
+          "10000": 7
+        }
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "given:n"
       ],
-      "produces": "0 thousands = 0: no term"
+      "produces": 0,
+      "inputs": {
+        "counts": {
+          "1000": 0
+        }
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "given:n"
       ],
-      "produces": "8 hundreds = 800"
+      "produces": 800
     },
     {
       "id": "s5",
       "works_on": [
         "given:n"
       ],
-      "produces": "5 tens = 50"
+      "produces": 50
     },
     {
       "id": "s6",
       "works_on": [
         "given:n"
       ],
-      "produces": "0 ones = 0: no term"
+      "produces": 0
     },
     {
       "id": "s7",
@@ -54,7 +69,22 @@
         "s5",
         "s6"
       ],
-      "produces": "270,850 = 200,000 + 70,000 + 800 + 50"
+      "produces": [
+        200000,
+        70000,
+        800,
+        50
+      ],
+      "inputs": {
+        "terms": [
+          200000,
+          70000,
+          0,
+          800,
+          50,
+          0
+        ]
+      }
     }
   ],
   "answer": [

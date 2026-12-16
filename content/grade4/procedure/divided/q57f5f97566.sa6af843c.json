@@ -1,50 +1,102 @@
 {
-  "problem": "q57f5f97566",
-  "solution": "sa6af843c",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure",
-        "given:known"
-      ],
-      "produces": "Q, R, S lie on a line: ∠QRV + ∠VRT + ∠TRS = 180°: 48° + 74° + ∠TRS = 180°"
+ "problem": "q57f5f97566",
+ "solution": "sa6af843c",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure",
+    "given:known"
+   ],
+   "produces": [
+    180,
+    48,
+    74
+   ],
+   "inputs": {
+    "figure": {
+     "lines": [
+      "QS",
+      "PT"
+     ],
+     "rays": [
+      "RV"
+     ],
+     "meet": "R"
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "48 + 74 = 122",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "180 − 122 = 58: ∠TRS = 58°",
-      "answers": "q05a340fd0a"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:figure",
-        "s3"
-      ],
-      "produces": "P, R, T lie on a line: ∠TRS + ∠PRS = 180°: 58° + ∠PRS = 180°"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4"
-      ],
-      "produces": "180 − 58 = 122: ∠PRS = 122°",
-      "answers": "q05a340fd0a"
+    "known": {
+     "∠QRV": 48,
+     "∠VRT": 74
     }
-  ],
-  "answer": [
-    "s5"
-  ]
+   },
+   "rule": "straight"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 122,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 48,
+    "b": 74
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 58,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 180,
+    "b": 122
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:figure",
+    "s3"
+   ],
+   "produces": [
+    180,
+    58
+   ],
+   "inputs": {
+    "figure": {
+     "lines": [
+      "QS",
+      "PT"
+     ],
+     "rays": [
+      "RV"
+     ],
+     "meet": "R"
+    },
+    "known": {
+     "∠TRS": 58
+    }
+   },
+   "rule": "straight"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4"
+   ],
+   "produces": 122,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 180,
+    "b": 58
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

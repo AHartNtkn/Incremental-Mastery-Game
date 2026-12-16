@@ -8,14 +8,33 @@
         "given:k",
         "given:x"
       ],
-      "produces": "4 × (3 cm) = (4 × 3) cm"
+      "produces": [
+        [
+          4,
+          3
+        ],
+        "cm"
+      ],
+      "inputs": {
+        "k": 4,
+        "x": "3 cm"
+      },
+      "rule": "setup"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "(4 × 3) cm = 12 cm"
+      "produces": "12 cm",
+      "inputs": {
+        "factors": [
+          4,
+          3
+        ],
+        "of": "cm"
+      },
+      "rule": "compute"
     }
   ],
   "answer": [

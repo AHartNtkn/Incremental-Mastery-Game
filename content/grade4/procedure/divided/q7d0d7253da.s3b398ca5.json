@@ -1,39 +1,131 @@
 {
-  "problem": "q7d0d7253da",
-  "solution": "s3b398ca5",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:d"
-      ],
-      "produces": "a ray drawn from endpoint B"
+ "problem": "q7d0d7253da",
+ "solution": "s3b398ca5",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:d"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     0
+    ]
+   ],
+   "inputs": {
+    "d": 133
+   },
+   "rule": "first_ray"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "center": [
+     0,
+     0
+    ],
+    "zero": [
+     100,
+     0
+    ]
+   },
+   "inputs": {
+    "ray": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      0
+     ]
+    ]
+   },
+   "rule": "place"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:d"
+   ],
+   "produces": [
+    -68.2,
+    73.1
+   ],
+   "inputs": {
+    "protractor": {
+     "center": [
+      0,
+      0
+     ],
+     "zero": [
+      100,
+      0
+     ]
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
+    "d": 133
+   },
+   "rule": "mark"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": {
+    "rays": [
+     [
+      [
+       0,
+       0
       ],
-      "produces": "the protractor's notch on B, the ray along its 0° line"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:d"
+      [
+       100,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0
       ],
-      "produces": "133 is between 130 and 140: counting the tick marks up from 130 (131, 132, 133), a mark made directly above the 133° tick"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "a ray drawn from B through the mark: a 133° angle with the first ray"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+      [
+       -68.2,
+       73.1
+      ]
+     ]
+    ]
+   },
+   "inputs": {
+    "ray": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      0
+     ]
+    ],
+    "mark": [
+     -68.2,
+     73.1
+    ]
+   },
+   "rule": "through_mark"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

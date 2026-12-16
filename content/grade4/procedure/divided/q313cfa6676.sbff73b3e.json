@@ -7,8 +7,14 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "200 thousands 4 hundreds = 200,400",
-      "answers": "q1634ba0571"
+      "produces": 200400,
+      "answers": "q1634ba0571",
+      "inputs": {
+        "counts": {
+          "1000": 200,
+          "100": 4
+        }
+      }
     },
     {
       "id": "s2",
@@ -16,7 +22,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "200,400 < 204,000 (same hundred thousands and ten thousands; 0 thousands < 4 thousands): 200 thousands 4 hundreds < 204,000"
+      "produces": "<",
+      "inputs": {
+        "a": 200400,
+        "b": 204000
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

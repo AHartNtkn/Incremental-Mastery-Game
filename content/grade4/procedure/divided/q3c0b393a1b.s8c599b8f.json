@@ -1,23 +1,72 @@
 {
-  "problem": "q3c0b393a1b",
-  "solution": "s8c599b8f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:d"
+ "problem": "q3c0b393a1b",
+ "solution": "s8c599b8f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:d"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     0
+    ]
+   ],
+   "inputs": {
+    "d": 90
+   },
+   "rule": "first_ray"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "rays": [
+     [
+      [
+       0,
+       0
       ],
-      "produces": "a ray BA drawn with a straightedge"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
+      [
+       100,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0
       ],
-      "produces": "the right angle template's corner at B, one side along ray BA: ray BC drawn along its other side: ∠ABC = 90°"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+      [
+       0,
+       100
+      ]
+     ]
+    ]
+   },
+   "inputs": {
+    "ray": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      0
+     ]
+    ]
+   },
+   "rule": "right_template"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

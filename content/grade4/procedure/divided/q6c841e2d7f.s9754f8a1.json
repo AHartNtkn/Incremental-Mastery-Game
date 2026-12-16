@@ -7,7 +7,14 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "305 tens = 30 hundreds 5 tens (305 ÷ 10 = 30 R 5)",
+      "produces": {
+        "100": 30,
+        "10": 5
+      },
+      "inputs": {
+        "c": 305,
+        "u": "tens"
+      },
       "answers": "q0305fb1a30"
     },
     {
@@ -15,7 +22,14 @@
       "works_on": [
         "s1"
       ],
-      "produces": "30 hundreds = 3 thousands 0 hundreds (30 ÷ 10 = 3 R 0)",
+      "produces": {
+        "1000": 3,
+        "100": 0
+      },
+      "inputs": {
+        "c": 30,
+        "u": "hundreds"
+      },
       "answers": "qc47b948f58"
     },
     {
@@ -24,7 +38,11 @@
         "given:counts",
         "s2"
       ],
-      "produces": "17 thousands + 3 thousands = 20 thousands",
+      "produces": 20000,
+      "inputs": {
+        "a": 17000,
+        "b": 3000
+      },
       "answers": "qeebd137ecc"
     },
     {
@@ -32,7 +50,14 @@
       "works_on": [
         "s3"
       ],
-      "produces": "20 thousands = 2 ten thousands 0 thousands (20 ÷ 10 = 2 R 0)",
+      "produces": {
+        "10000": 2,
+        "1000": 0
+      },
+      "inputs": {
+        "c": 20,
+        "u": "thousands"
+      },
       "answers": "qc47b948f58"
     },
     {
@@ -42,7 +67,15 @@
         "s2",
         "s4"
       ],
-      "produces": "2 ten thousands 0 thousands 0 hundreds 5 tens 0 ones = 20,050"
+      "produces": 20050,
+      "inputs": {
+        "counts": {
+          "10000": 2,
+          "1000": 0,
+          "100": 0,
+          "10": 5
+        }
+      }
     }
   ],
   "answer": [

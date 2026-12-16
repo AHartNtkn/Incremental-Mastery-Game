@@ -7,7 +7,12 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "1 hundred thousand = 100,000"
+      "produces": 100000,
+      "inputs": {
+        "counts": {
+          "100000": 1
+        }
+      }
     },
     {
       "id": "s2",
@@ -15,7 +20,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "100,000 > 10,000 (1 hundred thousand > 0 hundred thousands): 1 hundred thousand > 10,000"
+      "produces": ">",
+      "inputs": {
+        "a": 100000,
+        "b": 10000
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

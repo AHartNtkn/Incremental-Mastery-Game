@@ -1,23 +1,67 @@
 {
-  "problem": "qede5c91b03",
-  "solution": "s15ab65a1",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:line"
-      ],
-      "produces": "the right angle template with one edge along line AB, its corner at the point on it"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "a line drawn along the template's other edge through the point: perpendicular to AB, making two right angles with it"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qede5c91b03",
+ "solution": "s15ab65a1",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:line"
+   ],
+   "produces": [
+    [
+     20,
+     15
+    ],
+    [
+     40,
+     30
+    ]
+   ],
+   "inputs": {
+    "line": [
+     [
+      0,
+      0
+     ],
+     [
+      40,
+      30
+     ]
+    ]
+   },
+   "rule": "place"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    [
+     20,
+     15
+    ],
+    [
+     14,
+     23
+    ]
+   ],
+   "inputs": {
+    "side": [
+     [
+      20,
+      15
+     ],
+     [
+      40,
+      30
+     ]
+    ]
+   },
+   "rule": "draw"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

@@ -7,14 +7,22 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "5 × 2/3 = 10/3: 5 brackets of 2 thirds end at 10 thirds"
+      "produces": "10/3",
+      "inputs": {
+        "k": 5,
+        "x": "2/3"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:y"
       ],
-      "produces": "10 × 1/3 = 10/3: 10 jumps of 1 third end at 10 thirds"
+      "produces": "10/3",
+      "inputs": {
+        "k": 10,
+        "x": "1/3"
+      }
     },
     {
       "id": "s3",
@@ -22,7 +30,12 @@
         "s1",
         "s2"
       ],
-      "produces": "10/3 = 10/3: equal"
+      "produces": "=",
+      "inputs": {
+        "left": "10/3",
+        "right": "10/3"
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

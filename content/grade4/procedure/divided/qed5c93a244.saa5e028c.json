@@ -7,14 +7,24 @@
       "works_on": [
         "given:b"
       ],
-      "produces": "4 hundred thousands = 400,000"
+      "produces": 400000,
+      "inputs": {
+        "counts": {
+          "100000": 4
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "6 hundred thousands = 600,000"
+      "produces": 600000,
+      "inputs": {
+        "counts": {
+          "100000": 6
+        }
+      }
     },
     {
       "id": "s3",
@@ -22,15 +32,24 @@
         "s1",
         "s2"
       ],
-      "produces": "400,000 + 600,000 = 1,000,000",
-      "answers": "q138dfb551a"
+      "produces": 1000000,
+      "answers": "q138dfb551a",
+      "inputs": {
+        "a": 400000,
+        "b": 600000
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "given:a"
       ],
-      "produces": "1 million = 1,000,000"
+      "produces": 1000000,
+      "inputs": {
+        "counts": {
+          "1000000": 1
+        }
+      }
     },
     {
       "id": "s5",
@@ -38,7 +57,12 @@
         "s3",
         "s4"
       ],
-      "produces": "1,000,000 = 1,000,000: 1 million = 4 hundred thousands + 6 hundred thousands"
+      "produces": "=",
+      "inputs": {
+        "a": 1000000,
+        "b": 1000000
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

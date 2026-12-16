@@ -1,47 +1,65 @@
 {
-  "problem": "q7f6c372e82",
-  "solution": "s51f1ab2f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "15/4 = (3 × 4/4) + 3/4 = 3 + 3/4 = 3 3/4",
-      "answers": "q4d08d0b5b4"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "22/7 = (3 × 7/7) + 1/7 = 3 + 1/7 = 3 1/7",
-      "answers": "q086694866d"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "3 3/4 ≈ 3 1/2 (to the nearest half)"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "3 1/7 ≈ 3 (to the nearest half)"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3",
-        "s4"
-      ],
-      "produces": "3 1/2 − 3 = 1/2: x − y ≈ 1/2"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "q7f6c372e82",
+ "solution": "s51f1ab2f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "3 3/4",
+   "inputs": {
+    "x": "15/4"
+   },
+   "answers": "q4d08d0b5b4"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": "3 1/7",
+   "inputs": {
+    "x": "22/7"
+   },
+   "answers": "q086694866d"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "3 1/2",
+   "inputs": {
+    "x": "3 3/4"
+   },
+   "rule": "round"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2"
+   ],
+   "produces": 3,
+   "inputs": {
+    "x": "3 1/7"
+   },
+   "rule": "round"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3",
+    "s4"
+   ],
+   "produces": "1/2",
+   "inputs": {
+    "x": "3 1/2",
+    "y": 3
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

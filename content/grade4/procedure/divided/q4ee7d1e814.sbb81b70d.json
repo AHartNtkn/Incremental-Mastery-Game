@@ -7,14 +7,24 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "709 thousands = 709,000"
+      "produces": 709000,
+      "inputs": {
+        "counts": {
+          "1000": 709
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:a"
       ],
-      "produces": "1 hundred thousand = 100,000"
+      "produces": 100000,
+      "inputs": {
+        "counts": {
+          "100000": 1
+        }
+      }
     },
     {
       "id": "s3",
@@ -22,15 +32,24 @@
         "s1",
         "s2"
       ],
-      "produces": "709,000 − 100,000 = 609,000",
-      "answers": "qd78f219998"
+      "produces": 609000,
+      "answers": "qd78f219998",
+      "inputs": {
+        "a": 709000,
+        "b": 100000
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "given:b"
       ],
-      "produces": "708 thousands = 708,000"
+      "produces": 708000,
+      "inputs": {
+        "counts": {
+          "1000": 708
+        }
+      }
     },
     {
       "id": "s5",
@@ -38,7 +57,12 @@
         "s3",
         "s4"
       ],
-      "produces": "609,000 < 708,000 (6 hundred thousands < 7 hundred thousands): 709 thousands − 1 hundred thousand < 708 thousands"
+      "produces": "<",
+      "inputs": {
+        "a": 609000,
+        "b": 708000
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

@@ -1,25 +1,34 @@
 {
-  "problem": "qc969b99266",
-  "solution": "sb5b061bc",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "2 is a common factor of 2 and 12: groups of 2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": "2/12 = (2 ÷ 2)/(12 ÷ 2) = 1/6",
-      "answers": "q38f4f05e47"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qc969b99266",
+ "solution": "sb5b061bc",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": 2,
+   "inputs": {
+    "x": "2/12"
+   },
+   "rule": "common_factor"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": "1/6",
+   "inputs": {
+    "x": "2/12",
+    "k": 2
+   },
+   "rule": "result",
+   "answers": "q38f4f05e47"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

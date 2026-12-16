@@ -1,23 +1,33 @@
 {
-  "problem": "q84db2e9b1f",
-  "solution": "s2be49127",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:eq"
-      ],
-      "produces": "13/6 − 5/6 = 13 sixths − 5 sixths = (13 − 5) sixths = (13 − 5)/6"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "both sides are equal: true"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q84db2e9b1f",
+ "solution": "s2be49127",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:eq"
+   ],
+   "produces": "(13 − 5)/6",
+   "inputs": {
+    "side": "13/6 − 5/6",
+    "other": "(13 − 5)/6"
+   },
+   "rule": "rewrite_side"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": true,
+   "inputs": {
+    "left": "(13 − 5)/6",
+    "right": "(13 − 5)/6"
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

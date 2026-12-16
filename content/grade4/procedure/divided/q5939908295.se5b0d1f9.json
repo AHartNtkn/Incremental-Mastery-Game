@@ -7,16 +7,29 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "7 hundreds + 4 thousands + 27 ones = 4,727",
-      "answers": "q1634ba0571"
+      "produces": 4727,
+      "answers": "q1634ba0571",
+      "inputs": {
+        "counts": {
+          "100": 7,
+          "1000": 4,
+          "1": 27
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "6 thousands + 4 hundreds = 6,400",
-      "answers": "q961b9d8ef8"
+      "produces": 6400,
+      "answers": "q961b9d8ef8",
+      "inputs": {
+        "counts": {
+          "1000": 6,
+          "100": 4
+        }
+      }
     },
     {
       "id": "s3",
@@ -24,7 +37,12 @@
         "s1",
         "s2"
       ],
-      "produces": "4,727 < 6,400 (4 thousands < 6 thousands): 7 hundreds + 4 thousands + 27 ones < 6 thousands + 4 hundreds"
+      "produces": "<",
+      "inputs": {
+        "a": 4727,
+        "b": 6400
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

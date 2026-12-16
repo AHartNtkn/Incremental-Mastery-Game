@@ -1,70 +1,94 @@
 {
-  "problem": "qc7df3627e2",
-  "solution": "scbbfd7ff",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n",
-        "given:k"
-      ],
-      "produces": "160 ÷ 8 = 20",
-      "answers": "q0cb916e086"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:n",
-        "s1"
-      ],
-      "produces": "267 − 160 = 107",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:k"
-      ],
-      "produces": "80 ÷ 8 = 10",
-      "answers": "qcc41caf15c"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "107 − 80 = 27",
-      "answers": "q8d88cb0c74"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s4",
-        "given:k"
-      ],
-      "produces": "24 ÷ 8 = 3"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s4",
-        "s5"
-      ],
-      "produces": "27 − 24 = 3",
-      "answers": "qd78f219998"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "given:k"
-      ],
-      "produces": "3 left, less than 8: 267 is not a multiple of 8"
-    }
-  ],
-  "answer": [
-    "s7"
-  ]
+ "problem": "qc7df3627e2",
+ "solution": "scbbfd7ff",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n",
+    "given:k"
+   ],
+   "produces": 20,
+   "inputs": {
+    "a": 160,
+    "b": 8
+   },
+   "answers": "q0cb916e086"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:n",
+    "s1"
+   ],
+   "produces": 107,
+   "inputs": {
+    "a": 267,
+    "b": 160
+   },
+   "answers": "qd78f219998"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:k"
+   ],
+   "produces": 10,
+   "inputs": {
+    "a": 80,
+    "b": 8
+   },
+   "answers": "qcc41caf15c"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": 27,
+   "inputs": {
+    "a": 107,
+    "b": 80
+   },
+   "answers": "q8d88cb0c74"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s4",
+    "given:k"
+   ],
+   "produces": 3
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s4",
+    "s5"
+   ],
+   "produces": 3,
+   "inputs": {
+    "a": 27,
+    "b": 24
+   },
+   "answers": "qd78f219998"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s6",
+    "given:k"
+   ],
+   "produces": false,
+   "inputs": {
+    "left": 3,
+    "k": 8
+   }
+  }
+ ],
+ "answer": [
+  "s7"
+ ]
 }

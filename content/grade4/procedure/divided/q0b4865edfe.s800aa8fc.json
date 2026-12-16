@@ -7,7 +7,12 @@
       "works_on": [
         "given:s"
       ],
-      "produces": "1 = 4 fourths"
+      "produces": "4/4",
+      "inputs": {
+        "w": "1",
+        "d": 4
+      },
+      "rule": "whole_as_units"
     },
     {
       "id": "s2",
@@ -15,7 +20,12 @@
         "given:a",
         "s1"
       ],
-      "produces": "1 fourth + 3 fourths = 4 fourths: ? = 3/4"
+      "produces": "3/4",
+      "inputs": {
+        "a": "1/4",
+        "s": "4/4"
+      },
+      "rule": "missing_count"
     }
   ],
   "answer": [

@@ -1,33 +1,66 @@
 {
-  "problem": "qfdf9e84c55",
-  "solution": "scd9055d7",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:points"
-      ],
-      "produces": "point E marked, not in line with B and D"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:points",
-        "given:figure"
-      ],
-      "produces": "ray BE drawn from B through E: rays BD and BE share the endpoint B and make an angle"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "named ∠DBE or ∠EBD, the shared endpoint B in the middle"
+ "problem": "qfdf9e84c55",
+ "solution": "scd9055d7",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:points"
+   ],
+   "produces": [
+    "E"
+   ],
+   "inputs": {
+    "points": [
+     "D",
+     "B",
+     "E"
+    ]
+   },
+   "rule": "mark"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:points",
+    "given:figure"
+   ],
+   "produces": {
+    "rays": [
+     "BD",
+     "BE"
+    ]
+   },
+   "inputs": {
+    "figure": "angle",
+    "points": [
+     "D",
+     "B",
+     "E"
+    ]
+   },
+   "rule": "draw"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "∠DBE",
+   "inputs": {
+    "drawn": {
+     "rays": [
+      "BD",
+      "BE"
+     ]
     }
-  ],
-  "answer": [
-    "s2",
-    "s3"
-  ]
+   },
+   "rule": "name"
+  }
+ ],
+ "answer": [
+  "s2",
+  "s3"
+ ]
 }

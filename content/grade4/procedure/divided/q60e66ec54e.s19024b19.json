@@ -7,7 +7,20 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "ones: 2 3/10, 2.14 and 2 19/100 have 2 ones, 1 1/10 has 1 one: 1 1/10 is less than each of them",
+      "produces": [
+        "2 3/10",
+        "2.14",
+        "2 19/100"
+      ],
+      "inputs": {
+        "xs": [
+          "2 3/10",
+          "2.14",
+          "2 19/100",
+          "1 1/10"
+        ]
+      },
+      "rule": "set_aside",
       "decides": [
         "s2"
       ]
@@ -18,7 +31,16 @@
         "given:xs",
         "given:which"
       ],
-      "produces": "tenths of 2 3/10, 2.14 and 2 19/100: 3, 1, 1: 2 3/10 is greater than 2.14 and 2 19/100; the greatest is 2 3/10"
+      "produces": "2 3/10",
+      "inputs": {
+        "xs": [
+          "2 3/10",
+          "2.14",
+          "2 19/100"
+        ],
+        "which": "greatest"
+      },
+      "rule": "pick"
     }
   ],
   "answer": [

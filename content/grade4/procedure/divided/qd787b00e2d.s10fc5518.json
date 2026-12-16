@@ -8,7 +8,12 @@
         "given:x",
         "given:d"
       ],
-      "produces": "100 ÷ 10 = 10"
+      "produces": 10,
+      "inputs": {
+        "counts": {
+          "100": 1
+        }
+      }
     },
     {
       "id": "s2",
@@ -16,7 +21,11 @@
         "given:x",
         "s1"
       ],
-      "produces": "50/100 = (50 ÷ 10)/(100 ÷ 10) = 5/10",
+      "produces": "5/10",
+      "inputs": {
+        "x": "50/100",
+        "k": 10
+      },
       "answers": "q38f4f05e47"
     }
   ],

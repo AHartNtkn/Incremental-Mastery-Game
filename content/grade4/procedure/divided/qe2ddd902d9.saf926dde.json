@@ -7,8 +7,16 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "700,000 + 30,000 + 20 + 8 = 730,028",
-      "answers": "qb07bad7fa5"
+      "produces": 730028,
+      "answers": "qb07bad7fa5",
+      "inputs": {
+        "terms": [
+          700000,
+          30000,
+          20,
+          8
+        ]
+      }
     },
     {
       "id": "s2",
@@ -16,7 +24,12 @@
         "s1",
         "given:b"
       ],
-      "produces": "730,028 < 735,008 (same hundred thousands and ten thousands; 0 thousands < 5 thousands): 700,000 + 30,000 + 20 + 8 < 735,008"
+      "produces": "<",
+      "inputs": {
+        "a": 730028,
+        "b": 735008
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

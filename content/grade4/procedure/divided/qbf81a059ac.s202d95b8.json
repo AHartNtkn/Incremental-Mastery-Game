@@ -1,80 +1,131 @@
 {
-  "problem": "qbf81a059ac",
-  "solution": "s202d95b8",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:b"
-      ],
-      "produces": "1,000 in the quotient: 7 × 1,000 = 7,000, not more than 7,405"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:a",
-        "s1"
-      ],
-      "produces": "7,405 − 7,000 = 405"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:b"
-      ],
-      "produces": "0 hundreds in the quotient: 7 × 100 = 700, more than 405"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "given:b"
-      ],
-      "produces": "50 in the quotient: 7 × 50 = 350, not more than 405 (7 × 60 = 420 is more)",
-      "answers": "q23f4495d68"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s2",
-        "s4"
-      ],
-      "produces": "405 − 350 = 55",
-      "answers": "q8d88cb0c74"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s5",
-        "given:b"
-      ],
-      "produces": "7 in the quotient: 7 × 7 = 49, not more than 55 (7 × 8 = 56 is more)"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s5",
-        "s6"
-      ],
-      "produces": "55 − 49 = 6",
-      "answers": "q268bc81dd7"
-    },
-    {
-      "id": "s8",
-      "works_on": [
-        "s1",
-        "s3",
-        "s4",
-        "s6",
-        "s7",
-        "given:b"
-      ],
-      "produces": "quotient 1,000 + 0 hundreds + 50 + 7 = 1,057; 6 < 7, so remainder 6"
-    }
-  ],
-  "answer": [
-    "s8"
-  ]
+ "problem": "qbf81a059ac",
+ "solution": "s202d95b8",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:b"
+   ],
+   "produces": [
+    1000,
+    7000,
+    "<"
+   ],
+   "inputs": {
+    "b": 7,
+    "left": 7405
+   },
+   "rule": "try"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:a",
+    "s1"
+   ],
+   "produces": 405,
+   "inputs": {
+    "a": 7405,
+    "b": 7000
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:b"
+   ],
+   "produces": 700,
+   "inputs": {
+    "a": 7,
+    "b": 100
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "given:b"
+   ],
+   "produces": 350,
+   "inputs": {
+    "a": 7,
+    "b": 50
+   },
+   "answers": "q23f4495d68"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s2",
+    "s4"
+   ],
+   "produces": 55,
+   "inputs": {
+    "a": 405,
+    "b": 350
+   },
+   "answers": "q8d88cb0c74"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s5",
+    "given:b"
+   ],
+   "produces": [
+    7,
+    49,
+    "<"
+   ],
+   "inputs": {
+    "b": 7,
+    "left": 55
+   },
+   "rule": "try"
+  },
+  {
+   "id": "s7",
+   "works_on": [
+    "s5",
+    "s6"
+   ],
+   "produces": 6,
+   "inputs": {
+    "a": 55,
+    "b": 49
+   },
+   "answers": "q268bc81dd7"
+  },
+  {
+   "id": "s8",
+   "works_on": [
+    "s1",
+    "s3",
+    "s4",
+    "s6",
+    "s7",
+    "given:b"
+   ],
+   "produces": [
+    1057,
+    6
+   ],
+   "inputs": {
+    "counts": [
+     1000,
+     50,
+     7
+    ],
+    "left": 6,
+    "b": 7
+   },
+   "rule": "finish"
+  }
+ ],
+ "answer": [
+  "s8"
+ ]
 }

@@ -7,7 +7,11 @@
       "works_on": [
         "given:left"
       ],
-      "produces": "12 × 1/12 = 12/12 = 1"
+      "produces": "12/12",
+      "inputs": {
+        "k": 12,
+        "x": "1/12"
+      }
     },
     {
       "id": "s2",
@@ -15,7 +19,11 @@
         "given:right",
         "given:left"
       ],
-      "produces": "10 × 12 = 120",
+      "produces": 120,
+      "inputs": {
+        "a": 10,
+        "b": 12
+      },
       "answers": "qf23dadcc12"
     },
     {
@@ -24,7 +32,12 @@
         "s1",
         "s2"
       ],
-      "produces": "10 = 10 × (12 × 1/12) = 120 × 1/12"
+      "produces": "120 × 1/12",
+      "inputs": {
+        "n": 120,
+        "one": "12/12"
+      },
+      "rule": "as_units"
     },
     {
       "id": "s4",
@@ -32,7 +45,12 @@
         "given:left",
         "s3"
       ],
-      "produces": "60 ≠ 120: 60 × 1/12 ≠ 120 × 1/12 = 10: not equal"
+      "produces": "<",
+      "inputs": {
+        "left": "60 × 1/12",
+        "right": "120 × 1/12"
+      },
+      "rule": "compare_counts"
     }
   ],
   "answer": [

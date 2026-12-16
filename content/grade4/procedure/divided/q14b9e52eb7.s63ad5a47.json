@@ -7,7 +7,20 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "ones: 1.64, 1 6/10 and 1.06 have 1 one, 94/100 has 0 ones: 94/100 is less than each of them",
+      "produces": [
+        "1.64",
+        "1 6/10",
+        "1.06"
+      ],
+      "inputs": {
+        "xs": [
+          "1.64",
+          "1 6/10",
+          "94/100",
+          "1.06"
+        ]
+      },
+      "rule": "set_aside",
       "decides": [
         "s2"
       ]
@@ -17,7 +30,18 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "tenths of 1.64, 1 6/10 and 1.06: 6, 6, 0: 1.06 is less than 1.64 and 1 6/10",
+      "produces": [
+        "1.64",
+        "1 6/10"
+      ],
+      "inputs": {
+        "xs": [
+          "1.64",
+          "1 6/10",
+          "1.06"
+        ]
+      },
+      "rule": "set_aside",
       "decides": [
         "s3"
       ]
@@ -28,7 +52,15 @@
         "given:xs",
         "given:which"
       ],
-      "produces": "hundredths of 1.64 and 1 6/10: 4 > 0: 1.64 > 1 6/10; the greatest is 1.64"
+      "produces": "1.64",
+      "inputs": {
+        "xs": [
+          "1.64",
+          "1 6/10"
+        ],
+        "which": "greatest"
+      },
+      "rule": "pick"
     }
   ],
   "answer": [

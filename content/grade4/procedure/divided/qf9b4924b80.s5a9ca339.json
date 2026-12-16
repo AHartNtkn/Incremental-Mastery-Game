@@ -7,7 +7,18 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "all have 2 ones; tenths: 2.08 has 0, 2.25 has 2, 2.8 has 8: 2.08 is less than 2.25 and 2.8",
+      "produces": [
+        "2.8",
+        "2.25"
+      ],
+      "inputs": {
+        "xs": [
+          "2.8",
+          "2.08",
+          "2.25"
+        ]
+      },
+      "rule": "set_aside",
       "decides": [
         "s2"
       ]
@@ -18,7 +29,15 @@
         "given:xs",
         "given:which"
       ],
-      "produces": "8 tenths > 2 tenths: 2.8 > 2.25; the greatest is 2.8"
+      "produces": "2.8",
+      "inputs": {
+        "xs": [
+          "2.8",
+          "2.25"
+        ],
+        "which": "greatest"
+      },
+      "rule": "pick"
     }
   ],
   "answer": [

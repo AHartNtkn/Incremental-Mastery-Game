@@ -1,66 +1,101 @@
 {
-  "problem": "qf4e40f8f49",
-  "solution": "s337cb839",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:eq"
-      ],
-      "produces": "3 3/4 = 15/4",
-      "answers": "q00418c653d"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:eq"
-      ],
-      "produces": "5 × 15/4 = (5 × 15) × 1/4 = 75 × 1/4 = 75/4",
-      "answers": "q3ce471496d"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "75 ÷ 4 = 18 R3",
-      "answers": "q0437c6a846"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": "75/4 = (18 × 4/4) + 3/4 = 18 3/4"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "given:eq"
-      ],
-      "produces": "15 + 3/4 = 15 3/4"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "s4",
-        "s5"
-      ],
-      "produces": "18 3/4 ≠ 15 3/4: false"
-    },
-    {
-      "id": "s7",
-      "works_on": [
-        "s6",
-        "given:eq"
-      ],
-      "produces": "a right side that makes it true: 5 × 3 3/4 = 5 × (3 + 3/4)"
-    }
-  ],
-  "answer": [
+ "problem": "qf4e40f8f49",
+ "solution": "s337cb839",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:eq"
+   ],
+   "produces": "15/4",
+   "inputs": {
+    "x": "3 3/4"
+   },
+   "answers": "q00418c653d"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:eq"
+   ],
+   "produces": "75/4",
+   "inputs": {
+    "k": 5,
+    "x": "15/4"
+   },
+   "answers": "q3ce471496d"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    18,
+    3
+   ],
+   "inputs": {
+    "a": 75,
+    "b": 4
+   },
+   "answers": "q0437c6a846"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": "18 3/4",
+   "inputs": {
+    "quotient": 18,
+    "remainder": 3,
+    "denominator": 4
+   },
+   "rule": "to_mixed"
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "given:eq"
+   ],
+   "produces": "15 3/4",
+   "inputs": {
+    "xs": [
+     15,
+     "3/4"
+    ]
+   }
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "s4",
+    "s5"
+   ],
+   "produces": false,
+   "inputs": {
+    "left": "18 3/4",
+    "right": "15 3/4"
+   },
+   "rule": "compare"
+  },
+  {
+   "id": "s7",
+   "works_on": [
     "s6",
-    "s7"
-  ]
+    "given:eq"
+   ],
+   "produces": "5 × (3 + 3/4)",
+   "inputs": {
+    "left": "5 × 3 3/4"
+   },
+   "rule": "fix"
+  }
+ ],
+ "answer": [
+  "s6",
+  "s7"
+ ]
 }

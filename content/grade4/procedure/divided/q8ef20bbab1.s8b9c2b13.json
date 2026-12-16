@@ -1,65 +1,98 @@
 {
-  "problem": "q8ef20bbab1",
-  "solution": "s8b9c2b13",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:y"
-      ],
-      "produces": "wholes: 6 = 6: the fraction parts 7/15 and 5/9 are compared",
-      "decides": [
-        "s2"
-      ]
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "given:y"
-      ],
-      "produces": "7/15 and 5/9: denominators 15 and 9 differ: each is compared with 1/2",
-      "decides": [
-        "s3",
-        "s4"
-      ]
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "7/15 = 14/30 and 1/2 = 15/30; 14/30 < 15/30: 7/15 < 1/2",
-      "answers": "q225cfc3786"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "5/9 = 10/18 and 1/2 = 9/18; 10/18 > 9/18: 5/9 > 1/2",
-      "answers": "q225cfc3786"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3",
-        "s4"
-      ],
-      "produces": "7/15 < 1/2 < 5/9: 7/15 < 5/9"
-    },
-    {
-      "id": "s6",
-      "works_on": [
-        "given:x",
-        "given:y",
-        "s5"
-      ],
-      "produces": "6 7/15 < 6 5/9: 6 5/9 is greater"
-    }
-  ],
-  "answer": [
-    "s6"
-  ]
+ "problem": "q8ef20bbab1",
+ "solution": "s8b9c2b13",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:y"
+   ],
+   "produces": [
+    6,
+    6
+   ],
+   "decides": [
+    "s2"
+   ],
+   "inputs": {
+    "x": "6 7/15",
+    "y": "6 5/9"
+   },
+   "rule": "wholes"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "given:y"
+   ],
+   "produces": "1/2",
+   "decides": [
+    "s3",
+    "s4"
+   ],
+   "inputs": {
+    "x": "7/15",
+    "y": "5/9"
+   },
+   "rule": "benchmark"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "<",
+   "answers": "q225cfc3786",
+   "inputs": {
+    "x": "7/15",
+    "b": "1/2"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": ">",
+   "answers": "q225cfc3786",
+   "inputs": {
+    "x": "5/9",
+    "b": "1/2"
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s3",
+    "s4"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x_vs": "<",
+    "y_vs": ">",
+    "b": "1/2"
+   },
+   "rule": "compare"
+  },
+  {
+   "id": "s6",
+   "works_on": [
+    "given:x",
+    "given:y",
+    "s5"
+   ],
+   "produces": "<",
+   "inputs": {
+    "parts": "<",
+    "x": "6 7/15",
+    "y": "6 5/9"
+   },
+   "rule": "by_parts"
+  }
+ ],
+ "answer": [
+  "s6"
+ ]
 }

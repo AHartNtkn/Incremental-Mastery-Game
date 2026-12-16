@@ -8,7 +8,12 @@
         "given:x",
         "given:d"
       ],
-      "produces": "1000 = 100 × 10: the denominator is divided by 10, so the numerator is divided by 10 too"
+      "produces": 10,
+      "inputs": {
+        "x": "3050/1000",
+        "d": 100
+      },
+      "rule": "factor"
     },
     {
       "id": "s2",
@@ -16,7 +21,12 @@
         "given:x",
         "s1"
       ],
-      "produces": "1000 ÷ 10 = 1 thousand ÷ 10 = 1 hundred = 100"
+      "produces": 100,
+      "inputs": {
+        "counts": {
+          "1000": 1
+        }
+      }
     },
     {
       "id": "s3",
@@ -24,7 +34,12 @@
         "given:x",
         "s1"
       ],
-      "produces": "3050 has ones digit 0: 3050 ÷ 10 is a whole number",
+      "produces": true,
+      "inputs": {
+        "n": 3050,
+        "k": 10
+      },
+      "rule": "divides",
       "decides": [
         "s4",
         "s5",
@@ -39,35 +54,67 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "3050 = 3 thousands 0 hundreds 5 tens 0 ones"
+      "produces": {
+        "1000": 3,
+        "100": 0,
+        "10": 5,
+        "1": 0
+      },
+      "inputs": {
+        "n": 3050
+      }
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "3 thousands ÷ 10 = 3 hundreds"
+      "produces": {
+        "100": 3
+      },
+      "inputs": {
+        "c": 3,
+        "u": "thousands"
+      }
     },
     {
       "id": "s6",
       "works_on": [
         "s4"
       ],
-      "produces": "0 hundreds ÷ 10 = 0 tens"
+      "produces": {
+        "10": 0
+      },
+      "inputs": {
+        "c": 0,
+        "u": "hundreds"
+      }
     },
     {
       "id": "s7",
       "works_on": [
         "s4"
       ],
-      "produces": "5 tens ÷ 10 = 5 ones"
+      "produces": {
+        "1": 5
+      },
+      "inputs": {
+        "c": 5,
+        "u": "tens"
+      }
     },
     {
       "id": "s8",
       "works_on": [
         "s4"
       ],
-      "produces": "0 ones ÷ 10: the digit moved below the ones place is 0, so nothing is lost"
+      "produces": {
+        "0.1": 0
+      },
+      "inputs": {
+        "c": 0,
+        "u": "ones"
+      }
     },
     {
       "id": "s9",
@@ -77,7 +124,15 @@
         "s7",
         "s8"
       ],
-      "produces": "3050 ÷ 10 = 3 hundreds 0 tens 5 ones = 305"
+      "produces": 305,
+      "inputs": {
+        "counts": {
+          "100": 3,
+          "10": 0,
+          "1": 5,
+          "0.1": 0
+        }
+      }
     },
     {
       "id": "s10",
@@ -85,7 +140,12 @@
         "s2",
         "s9"
       ],
-      "produces": "3050/1000 = (3050 ÷ 10)/(1000 ÷ 10) = 305/100"
+      "produces": "305/100",
+      "inputs": {
+        "n": 305,
+        "d": 100
+      },
+      "rule": "assemble"
     }
   ],
   "answer": [

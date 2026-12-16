@@ -1,37 +1,125 @@
 {
-  "problem": "q81b9359d0f",
-  "solution": "s0f2c1eb4",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:line"
-      ],
-      "produces": "the right angle template with one side along line XY"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "a straightedge along the template's side that crosses XY: the straightedge perpendicular to XY"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "the template slid along the straightedge, its side staying at a right angle to the straightedge"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "line ST drawn along the template's side: ST ∥ XY"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+ "problem": "q81b9359d0f",
+ "solution": "s0f2c1eb4",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:line"
+   ],
+   "produces": [
+    [
+     30,
+     0
+    ],
+    [
+     50,
+     0
+    ]
+   ],
+   "inputs": {
+    "line": [
+     [
+      0,
+      0
+     ],
+     [
+      60,
+      0
+     ]
+    ]
+   },
+   "rule": "place"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": [
+    [
+     30,
+     0
+    ],
+    [
+     30,
+     40
+    ]
+   ],
+   "inputs": {
+    "side": [
+     [
+      30,
+      0
+     ],
+     [
+      50,
+      0
+     ]
+    ]
+   },
+   "rule": "straightedge"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    [
+     30,
+     20
+    ],
+    [
+     50,
+     20
+    ]
+   ],
+   "inputs": {
+    "straightedge": [
+     [
+      30,
+      0
+     ],
+     [
+      30,
+      40
+     ]
+    ]
+   },
+   "rule": "slide"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": [
+    [
+     0,
+     20
+    ],
+    [
+     60,
+     20
+    ]
+   ],
+   "inputs": {
+    "side": [
+     [
+      30,
+      20
+     ],
+     [
+      50,
+      20
+     ]
+    ]
+   },
+   "rule": "draw"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

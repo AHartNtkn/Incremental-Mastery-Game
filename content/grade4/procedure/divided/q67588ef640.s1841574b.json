@@ -1,24 +1,122 @@
 {
-  "problem": "q67588ef640",
-  "solution": "s1841574b",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
+ "problem": "q67588ef640",
+ "solution": "s1841574b",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": [
+    [
+     51.1,
+     50.4
+    ],
+    [
+     51.45,
+     0
+    ]
+   ],
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       0.0
       ],
-      "produces": "HI = IJ: the line from I to the middle of HJ is a line of symmetry of △HIJ"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:claim"
+      [
+       51.1,
+       50.4
       ],
-      "produces": "folded along that line, ∠IHJ lies exactly on ∠IJH: a = b, so the statement is true"
+      [
+       102.9,
+       0.0
+      ]
+     ],
+     "points": {
+      "H": [
+       0.0,
+       0.0
+      ],
+      "I": [
+       51.1,
+       50.4
+      ],
+      "J": [
+       102.9,
+       0.0
+      ]
+     },
+     "equal": [
+      [
+       0,
+       1
+      ]
+     ]
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "symmetry"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:claim"
+   ],
+   "produces": true,
+   "inputs": {
+    "line": [
+     [
+      51.1,
+      50.4
+     ],
+     [
+      51.45,
+      0
+     ]
+    ],
+    "claim": "∠IHJ and ∠IJH, marked a° and b°, are equal: a = b",
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       51.1,
+       50.4
+      ],
+      [
+       102.9,
+       0.0
+      ]
+     ],
+     "points": {
+      "H": [
+       0.0,
+       0.0
+      ],
+      "I": [
+       51.1,
+       50.4
+      ],
+      "J": [
+       102.9,
+       0.0
+      ]
+     },
+     "equal": [
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   },
+   "rule": "fold"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

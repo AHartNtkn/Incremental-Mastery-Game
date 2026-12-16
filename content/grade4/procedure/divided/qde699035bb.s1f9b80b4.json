@@ -1,25 +1,36 @@
 {
-  "problem": "qde699035bb",
-  "solution": "s1f9b80b4",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:y"
-      ],
-      "produces": "4/3 = (4 × 10)/(3 × 10) = 40/30 and 7/5 = (7 × 6)/(5 × 6) = 42/30",
-      "answers": "q915ef7f177"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "42/30 > 40/30, so 7/5 > 4/3"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qde699035bb",
+ "solution": "s1f9b80b4",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:y"
+   ],
+   "produces": [
+    "40/30",
+    "42/30"
+   ],
+   "inputs": {
+    "x": "4/3",
+    "y": "7/5"
+   },
+   "answers": "q915ef7f177"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x": "40/30",
+    "y": "42/30"
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

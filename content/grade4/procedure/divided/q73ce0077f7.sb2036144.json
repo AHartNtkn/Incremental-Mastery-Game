@@ -8,7 +8,16 @@
         "given:n",
         "given:d"
       ],
-      "produces": "8 fourths = 2 × 4 fourths: 2 wholes needed; two strips, each 1 whole cut into 4 equal parts"
+      "produces": {
+        "wholes": 2,
+        "parts": 4,
+        "shaded": 0
+      },
+      "inputs": {
+        "n": 8,
+        "d": 4
+      },
+      "rule": "cut"
     },
     {
       "id": "s2",
@@ -16,7 +25,20 @@
         "s1",
         "given:n"
       ],
-      "produces": "fourths shaded and counted 1/4, 2/4, ..., 8/4: all 8 fourths of the two strips shaded"
+      "produces": {
+        "wholes": 2,
+        "parts": 4,
+        "shaded": 8
+      },
+      "inputs": {
+        "model": {
+          "wholes": 2,
+          "parts": 4,
+          "shaded": 0
+        },
+        "n": 8
+      },
+      "rule": "shade"
     }
   ],
   "answer": [

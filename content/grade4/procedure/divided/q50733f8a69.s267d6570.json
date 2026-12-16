@@ -7,14 +7,20 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "2/10 = 0.2"
+      "produces": "0.2",
+      "inputs": {
+        "x": "2/10"
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:xs"
       ],
-      "produces": "8/10 = 0.8"
+      "produces": "0.8",
+      "inputs": {
+        "x": "8/10"
+      }
     },
     {
       "id": "s3",
@@ -22,7 +28,13 @@
         "s1",
         "s2"
       ],
-      "produces": "0.2 + 0.8 = 1.0 = 1 (2 tenths + 8 tenths = 10 tenths)"
+      "produces": 1,
+      "inputs": {
+        "xs": [
+          "0.2",
+          "0.8"
+        ]
+      }
     }
   ],
   "answer": [

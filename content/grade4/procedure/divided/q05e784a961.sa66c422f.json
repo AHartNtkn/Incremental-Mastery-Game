@@ -1,25 +1,35 @@
 {
-  "problem": "q05e784a961",
-  "solution": "sa66c422f",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:xs"
-      ],
-      "produces": "3/5 = 6/10 (each fifth cut into 2 tenths)",
-      "answers": "q0f84847311"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:xs",
-        "s1"
-      ],
-      "produces": "3/10 + 6/10 = 9/10"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q05e784a961",
+ "solution": "sa66c422f",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:xs"
+   ],
+   "produces": "6/10",
+   "answers": "q0f84847311",
+   "inputs": {
+    "x": "3/5",
+    "d": 10
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:xs",
+    "s1"
+   ],
+   "produces": "9/10",
+   "inputs": {
+    "xs": [
+     "3/10",
+     "6/10"
+    ]
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

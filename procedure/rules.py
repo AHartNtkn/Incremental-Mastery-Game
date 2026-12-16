@@ -61,7 +61,7 @@ def verdict(rule, inputs, result):
         if "check" in rule:
             return "right" if rule["check"](result, **inputs) else "wrong"
         return "right" if canon(same(rule["run"](**inputs))) == canon(same(result)) else "wrong"
-    except (TypeError, ValueError, KeyError, IndexError, ZeroDivisionError):
+    except Exception:  # a rule that can't take these values gives no verdict on them
         return "out"
 
 

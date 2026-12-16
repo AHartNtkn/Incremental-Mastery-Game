@@ -1,32 +1,124 @@
 {
-  "problem": "q87c5300234",
-  "solution": "s168d10e7",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure"
+ "problem": "q87c5300234",
+ "solution": "s168d10e7",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": "right triangle",
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       50.4
       ],
-      "produces": "∠EGF is a right angle: △EFG is a right triangle"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:figure"
+      [
+       110.9,
+       50.4
       ],
-      "produces": "EG = FG: △EFG has two sides of the same length, so it is isosceles"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2",
-        "given:claim"
+      [
+       51.8,
+       0.0
+      ]
+     ],
+     "points": {
+      "E": [
+       0.0,
+       50.4
       ],
-      "produces": "△EFG is right and isosceles: the statement is true"
+      "F": [
+       110.9,
+       50.4
+      ],
+      "G": [
+       51.8,
+       0.0
+      ]
+     },
+     "equal": [
+      [
+       1,
+       2
+      ]
+     ],
+     "right": [
+      2
+     ]
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   },
+   "rule": "kind"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:figure"
+   ],
+   "produces": "isosceles triangle",
+   "inputs": {
+    "figure": {
+     "polygon": [
+      [
+       0.0,
+       50.4
+      ],
+      [
+       110.9,
+       50.4
+      ],
+      [
+       51.8,
+       0.0
+      ]
+     ],
+     "points": {
+      "E": [
+       0.0,
+       50.4
+      ],
+      "F": [
+       110.9,
+       50.4
+      ],
+      "G": [
+       51.8,
+       0.0
+      ]
+     },
+     "equal": [
+      [
+       1,
+       2
+      ]
+     ],
+     "right": [
+      2
+     ]
+    }
+   },
+   "rule": "kind"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2",
+    "given:claim"
+   ],
+   "produces": true,
+   "inputs": {
+    "kinds": [
+     "right triangle",
+     "isosceles triangle"
+    ],
+    "claim": "△EFG is both a right triangle and an isosceles triangle"
+   },
+   "rule": "all_kinds"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

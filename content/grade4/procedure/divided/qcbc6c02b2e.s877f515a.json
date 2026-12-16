@@ -7,14 +7,24 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "15 ten thousands = 150,000"
+      "produces": 150000,
+      "inputs": {
+        "counts": {
+          "10000": 15
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "150 thousands = 150,000"
+      "produces": 150000,
+      "inputs": {
+        "counts": {
+          "1000": 150
+        }
+      }
     },
     {
       "id": "s3",
@@ -22,7 +32,13 @@
         "s1",
         "s2"
       ],
-      "produces": "150,000 = 150,000: 15 ten thousands = 150 thousands"
+      "produces": "=",
+      "inputs": {
+        "counts": {
+          "10000": 15
+        },
+        "u": 1000
+      }
     }
   ],
   "answer": [

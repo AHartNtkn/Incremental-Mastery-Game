@@ -7,14 +7,29 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "54 cm + 54 cm + 54 cm = 3 × 54 cm"
+      "produces": [
+        3,
+        "54 cm"
+      ],
+      "inputs": {
+        "xs": [
+          "54 cm",
+          "54 cm",
+          "54 cm"
+        ]
+      },
+      "rule": "as_product"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "3 × 54 cm = (3 × 54) cm = 162 cm",
+      "produces": "162 cm",
+      "inputs": {
+        "a": 3,
+        "b": "54 cm"
+      },
       "answers": "q0be491d1aa"
     },
     {
@@ -22,7 +37,15 @@
       "works_on": [
         "s2"
       ],
-      "produces": "162 cm = 1 m 62 cm",
+      "produces": [
+        1,
+        62
+      ],
+      "inputs": {
+        "q": 162,
+        "unit": "cm",
+        "to": "m"
+      },
       "answers": "qe2b3cd02ae"
     },
     {
@@ -31,7 +54,15 @@
         "s3",
         "given:size"
       ],
-      "produces": "1 m 62 cm: 1 full group of 1 m (62 cm < 1 m)"
+      "produces": 1,
+      "inputs": {
+        "amount": [
+          1,
+          62
+        ],
+        "size": "1 m"
+      },
+      "rule": "full_groups"
     }
   ],
   "answer": [

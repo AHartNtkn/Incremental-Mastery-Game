@@ -1,25 +1,34 @@
 {
-  "problem": "qecbace66ac",
-  "solution": "sa38b9a41",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "2 is a common factor of 6 and 8: groups of 2"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": "6/8 = (6 ÷ 2)/(8 ÷ 2) = 3/4",
-      "answers": "q38f4f05e47"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qecbace66ac",
+ "solution": "sa38b9a41",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": 2,
+   "inputs": {
+    "x": "6/8"
+   },
+   "rule": "common_factor"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": "3/4",
+   "inputs": {
+    "x": "6/8",
+    "k": 2
+   },
+   "rule": "result",
+   "answers": "q38f4f05e47"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

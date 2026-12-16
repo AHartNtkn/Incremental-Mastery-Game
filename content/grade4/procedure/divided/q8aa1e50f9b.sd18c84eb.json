@@ -7,7 +7,11 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "19 + 12 = 31",
+      "produces": 31,
+      "inputs": {
+        "a": 19,
+        "b": 12
+      },
       "answers": "q138dfb551a"
     },
     {
@@ -16,14 +20,24 @@
         "given:xs",
         "s1"
       ],
-      "produces": "19/12 + 12/12 = 31/12"
+      "produces": "19/12 + 12/12 = 31/12",
+      "inputs": {
+        "xs": [
+          "19/12",
+          "12/12"
+        ]
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "given:xs"
       ],
-      "produces": "12 + 19 = 31",
+      "produces": 31,
+      "inputs": {
+        "a": 12,
+        "b": 19
+      },
       "answers": "q138dfb551a"
     },
     {
@@ -32,14 +46,24 @@
         "given:xs",
         "s3"
       ],
-      "produces": "12/12 + 19/12 = 31/12"
+      "produces": "12/12 + 19/12 = 31/12",
+      "inputs": {
+        "xs": [
+          "12/12",
+          "19/12"
+        ]
+      }
     },
     {
       "id": "s5",
       "works_on": [
         "given:xs"
       ],
-      "produces": "31 − 12 = 19",
+      "produces": 19,
+      "inputs": {
+        "a": 31,
+        "b": 12
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -48,14 +72,22 @@
         "given:xs",
         "s5"
       ],
-      "produces": "31/12 − 12/12 = 19/12"
+      "produces": "31/12 − 12/12 = 19/12",
+      "inputs": {
+        "x": "31/12",
+        "y": "12/12"
+      }
     },
     {
       "id": "s7",
       "works_on": [
         "given:xs"
       ],
-      "produces": "31 − 19 = 12",
+      "produces": 12,
+      "inputs": {
+        "a": 31,
+        "b": 19
+      },
       "answers": "q05a340fd0a"
     },
     {
@@ -64,7 +96,11 @@
         "given:xs",
         "s7"
       ],
-      "produces": "31/12 − 19/12 = 12/12"
+      "produces": "31/12 − 19/12 = 12/12",
+      "inputs": {
+        "x": "31/12",
+        "y": "19/12"
+      }
     }
   ],
   "answer": [

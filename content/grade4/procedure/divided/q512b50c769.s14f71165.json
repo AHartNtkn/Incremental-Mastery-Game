@@ -8,28 +8,49 @@
         "given:k",
         "given:x"
       ],
-      "produces": "3 × 2 5/10 = (3 × 2) + (3 × 5/10)"
+      "produces": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          "5/10"
+        ]
+      ],
+      "inputs": {
+        "k": 3,
+        "x": "2 5/10"
+      },
+      "rule": "distribute"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "3 × 2 = 6"
+      "produces": 6
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "3 × 5/10 = 15/10"
+      "produces": "15/10",
+      "inputs": {
+        "k": 3,
+        "x": "5/10"
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "15/10 = 1 5/10",
+      "produces": "1 5/10",
+      "inputs": {
+        "x": "15/10"
+      },
       "answers": "q086694866d"
     },
     {
@@ -38,7 +59,13 @@
         "s2",
         "s4"
       ],
-      "produces": "6 + 1 5/10 = 7 5/10"
+      "produces": "7 5/10",
+      "inputs": {
+        "xs": [
+          6,
+          "1 5/10"
+        ]
+      }
     }
   ],
   "answer": [

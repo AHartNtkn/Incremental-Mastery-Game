@@ -7,7 +7,10 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "3 7/10 = 37/10",
+      "produces": "37/10",
+      "inputs": {
+        "x": "3 7/10"
+      },
       "answers": "q00418c653d"
     },
     {
@@ -16,14 +19,28 @@
         "given:k",
         "s1"
       ],
-      "produces": "9 × 37/10 = (9 × 37)/10"
+      "produces": [
+        [
+          9,
+          37
+        ],
+        10
+      ],
+      "inputs": {
+        "k": 9,
+        "x": "37/10"
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "9 × 37 = 333: (9 × 37)/10 = 333/10",
+      "produces": "333/10",
+      "inputs": {
+        "a": 9,
+        "b": 37
+      },
       "answers": "q0be491d1aa"
     }
   ],

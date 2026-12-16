@@ -1,34 +1,64 @@
 {
-  "problem": "q64a1519406",
-  "solution": "sc77f0191",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure",
-        "given:known"
-      ],
-      "produces": "A, D, B lie on a line: ∠ADF + ∠FDE + ∠EDB = 180°: 47° + 75° + ∠EDB = 180°"
+ "problem": "q64a1519406",
+ "solution": "sc77f0191",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure",
+    "given:known"
+   ],
+   "produces": [
+    180,
+    47,
+    75
+   ],
+   "inputs": {
+    "figure": {
+     "lines": [
+      "AB",
+      "CE"
+     ],
+     "rays": [
+      "DF"
+     ],
+     "meet": "D"
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "75 + 47 = 122",
-      "answers": "q138dfb551a"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "180 − 122 = 58: ∠EDB = 58°",
-      "answers": "q05a340fd0a"
+    "known": {
+     "∠ADC": 58,
+     "∠FDE": 75,
+     "∠ADF": 47
     }
-  ],
-  "answer": [
-    "s3"
-  ]
+   },
+   "rule": "straight"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 122,
+   "answers": "q138dfb551a",
+   "inputs": {
+    "a": 75,
+    "b": 47
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": 58,
+   "answers": "q05a340fd0a",
+   "inputs": {
+    "a": 180,
+    "b": 122
+   }
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

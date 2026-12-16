@@ -1,33 +1,47 @@
 {
-  "problem": "q615cbbf60a",
-  "solution": "s7ed30915",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "1/2 lies between 2/5 and 3/5: 2/5 < 1/2",
-      "answers": "q39fde61795"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "5/10 = 1/2 and 6/10 > 5/10: 6/10 > 1/2",
-      "answers": "q6451da8404"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "2/5 < 1/2 < 6/10: 2/5 < 6/10"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q615cbbf60a",
+ "solution": "s7ed30915",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "<",
+   "answers": "q39fde61795",
+   "inputs": {
+    "x": "2/5",
+    "b": "1/2"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": ">",
+   "answers": "q6451da8404",
+   "inputs": {
+    "x": "6/10",
+    "b": "1/2"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x_vs": "<",
+    "y_vs": ">",
+    "b": "1/2"
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

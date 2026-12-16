@@ -7,7 +7,13 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "3 70/100 = 3 + 70/100"
+      "produces": [
+        3,
+        "70/100"
+      ],
+      "inputs": {
+        "x": "3 70/100"
+      }
     },
     {
       "id": "s2",
@@ -15,7 +21,12 @@
         "s1",
         "given:d"
       ],
-      "produces": "100 ÷ 10 = 10: the denominator is divided by 10, so the numerator is divided by 10 too"
+      "produces": 10,
+      "inputs": {
+        "counts": {
+          "100": 1
+        }
+      }
     },
     {
       "id": "s3",
@@ -23,7 +34,11 @@
         "s1",
         "s2"
       ],
-      "produces": "70 has ones digit 0: 70 ÷ 10 is a whole number",
+      "produces": true,
+      "inputs": {
+        "n": 70,
+        "k": 10
+      },
       "decides": [
         "s4"
       ]
@@ -34,7 +49,11 @@
         "s1",
         "s2"
       ],
-      "produces": "70/100 = (70 ÷ 10)/(100 ÷ 10) = 7/10",
+      "produces": "7/10",
+      "inputs": {
+        "x": "70/100",
+        "k": 10
+      },
       "answers": "q38f4f05e47"
     },
     {
@@ -43,7 +62,13 @@
         "s1",
         "s4"
       ],
-      "produces": "3 + 7/10 = 3 7/10: 3 70/100 = 3 7/10"
+      "produces": "3 7/10",
+      "inputs": {
+        "xs": [
+          3,
+          "7/10"
+        ]
+      }
     }
   ],
   "answer": [

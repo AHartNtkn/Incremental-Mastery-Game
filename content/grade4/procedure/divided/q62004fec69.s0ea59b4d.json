@@ -7,14 +7,27 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "4/8 = 2/8 + 2/8"
+      "produces": [
+        "2/8",
+        "2/8"
+      ],
+      "inputs": {
+        "x": "4/8",
+        "d": 8
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:xs"
       ],
-      "produces": "1/8 + 5/8 = 6/8"
+      "produces": "6/8",
+      "inputs": {
+        "xs": [
+          "1/8",
+          "5/8"
+        ]
+      }
     },
     {
       "id": "s3",
@@ -22,7 +35,13 @@
         "s2",
         "s1"
       ],
-      "produces": "6/8 + 2/8 = 8/8 = 1"
+      "produces": 1,
+      "inputs": {
+        "xs": [
+          "6/8",
+          "2/8"
+        ]
+      }
     },
     {
       "id": "s4",
@@ -30,15 +49,24 @@
         "s3",
         "s1"
       ],
-      "produces": "1 + 2/8 = 1 2/8"
+      "produces": "1 2/8",
+      "inputs": {
+        "xs": [
+          1,
+          "2/8"
+        ]
+      }
     },
     {
       "id": "s5",
       "works_on": [
         "s4"
       ],
-      "produces": "1 2/8 = 1 1/4 (2/8 = 1/4)",
-      "answers": "q233624eb42"
+      "produces": "1 1/4",
+      "answers": "q233624eb42",
+      "inputs": {
+        "x": "1 2/8"
+      }
     }
   ],
   "answer": [

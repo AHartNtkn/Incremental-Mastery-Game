@@ -1,25 +1,34 @@
 {
-  "problem": "q88394b1d72",
-  "solution": "s717ff036",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "3 is a common factor of 3 and 6: groups of 3"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": "3/6 = (3 ÷ 3)/(6 ÷ 3) = 1/2",
-      "answers": "q38f4f05e47"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q88394b1d72",
+ "solution": "s717ff036",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": 3,
+   "inputs": {
+    "x": "3/6"
+   },
+   "rule": "common_factor"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": "1/2",
+   "inputs": {
+    "x": "3/6",
+    "k": 3
+   },
+   "rule": "result",
+   "answers": "q38f4f05e47"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

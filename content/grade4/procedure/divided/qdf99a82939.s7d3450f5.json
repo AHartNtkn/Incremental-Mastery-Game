@@ -7,7 +7,11 @@
       "works_on": [
         "given:t"
       ],
-      "produces": "77 lb 4 oz = (77 × 16 oz) + 4 oz = (770 oz + 462 oz) + 4 oz = 1,232 oz + 4 oz = 1,236 oz",
+      "produces": 1236,
+      "inputs": {
+        "q": "77 lb 4 oz",
+        "to": "oz"
+      },
       "answers": "q265346d3be"
     },
     {
@@ -16,14 +20,26 @@
         "s1",
         "given:n"
       ],
-      "produces": "1 unit = 1,236 oz ÷ 6"
+      "produces": [
+        1236,
+        6
+      ],
+      "inputs": {
+        "t": 1236,
+        "n": 6
+      },
+      "rule": "share"
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "1,236 ÷ 6 = 206: 1 unit = 206 oz",
+      "produces": 206,
+      "inputs": {
+        "a": 1236,
+        "b": 6
+      },
       "answers": "qa9e9de38a5"
     },
     {
@@ -32,7 +48,11 @@
         "s3",
         "given:m"
       ],
-      "produces": "7 units = 206 oz × 7 = 1,442 oz",
+      "produces": 1442,
+      "inputs": {
+        "a": 206,
+        "b": 7
+      },
       "answers": "q164b082003"
     },
     {
@@ -40,7 +60,15 @@
       "works_on": [
         "s4"
       ],
-      "produces": "1,442 oz = 90 lb 2 oz (16 × 90 = 1,440, 16 × 91 = 1,456 is more; 1,442 − 1,440 = 2)",
+      "produces": [
+        90,
+        2
+      ],
+      "inputs": {
+        "q": 1442,
+        "unit": "oz",
+        "to": "lb"
+      },
       "answers": "qe2b3cd02ae"
     }
   ],

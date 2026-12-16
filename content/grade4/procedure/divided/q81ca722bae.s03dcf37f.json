@@ -7,14 +7,20 @@
       "works_on": [
         "given:left"
       ],
-      "produces": "1/2 + 4/2 = 5/2"
+      "produces": "5/2",
+      "inputs": {
+        "xs": [
+          "1/2",
+          "4/2"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:right"
       ],
-      "produces": "2 = 4/2"
+      "produces": "4/2"
     },
     {
       "id": "s3",
@@ -22,7 +28,12 @@
         "s1",
         "s2"
       ],
-      "produces": "5/2 ≠ 4/2: 1/2 + 4/2 ≠ 2: not equal"
+      "produces": ">",
+      "inputs": {
+        "left": "5/2",
+        "right": "4/2"
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

@@ -1,26 +1,39 @@
 {
-  "problem": "qdb2da386b0",
-  "solution": "sb5a33173",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "2/5 = (2 × 2)/(5 × 2) = 4/10",
-      "answers": "q0081cfbcb1"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "given:y",
-        "s1"
-      ],
-      "produces": "same whole 3; 4/10 < 6/10, so 3 2/5 < 3 6/10"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qdb2da386b0",
+ "solution": "sb5a33173",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "4/10",
+   "inputs": {
+    "x": "2/5",
+    "k": 2
+   },
+   "answers": "q0081cfbcb1"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "given:y",
+    "s1"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x": "3 2/5",
+    "y": "3 6/10",
+    "parts": [
+     "4/10",
+     "6/10"
+    ]
+   },
+   "rule": "same_whole_parts"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

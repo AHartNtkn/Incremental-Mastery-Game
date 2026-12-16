@@ -1,31 +1,44 @@
 {
-  "problem": "q644d57ba91",
-  "solution": "sa64d7e94",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "13/12 > 12/12 = 1: 13/12 > 1"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "9/10 < 10/10 = 1: 9/10 < 1"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "9/10 < 1 < 13/12: 13/12 > 9/10"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "q644d57ba91",
+ "solution": "sa64d7e94",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "13/12 > 1",
+   "inputs": {
+    "x": "13/12"
+   },
+   "rule": "vs"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": "9/10 < 1",
+   "inputs": {
+    "x": "9/10"
+   },
+   "rule": "vs"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": ">",
+   "inputs": {
+    "x_vs": "13/12 > 1",
+    "y_vs": "9/10 < 1"
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

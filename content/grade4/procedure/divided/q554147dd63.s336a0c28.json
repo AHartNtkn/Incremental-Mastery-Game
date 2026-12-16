@@ -1,25 +1,46 @@
 {
-  "problem": "q554147dd63",
-  "solution": "s336a0c28",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:figure",
-        "given:known"
-      ],
-      "produces": "A, O, B lie on a line: ∠AOC + ∠COB = 180°: 20° + x° = 180°"
+ "problem": "q554147dd63",
+ "solution": "s336a0c28",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:figure",
+    "given:known"
+   ],
+   "produces": [
+    180,
+    20
+   ],
+   "inputs": {
+    "figure": {
+     "lines": [
+      "AB",
+      "CD"
+     ],
+     "meet": "O"
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "180 − 20 = 160: x° = 160°, ∠COB = 160°",
-      "answers": "qd78f219998"
+    "known": {
+     "∠DOA": 160,
+     "∠AOC": 20
     }
-  ],
-  "answer": [
-    "s2"
-  ]
+   },
+   "rule": "straight"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": 160,
+   "answers": "qd78f219998",
+   "inputs": {
+    "a": 180,
+    "b": 20
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

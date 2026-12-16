@@ -7,22 +7,42 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "500,000 + 80,000 + 9,000 + 100 = 589,100",
-      "answers": "qb07bad7fa5"
+      "produces": 589100,
+      "answers": "qb07bad7fa5",
+      "inputs": {
+        "terms": [
+          500000,
+          80000,
+          9000,
+          100
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:b"
       ],
-      "produces": "five hundred eight thousand = 508 thousands"
+      "produces": {
+        "1000": 508
+      },
+      "inputs": {
+        "words": "five hundred eight thousand"
+      },
+      "rule": "read_group"
     },
     {
       "id": "s3",
       "works_on": [
         "given:b"
       ],
-      "produces": "nine hundred one = 901"
+      "produces": {
+        "1": 901
+      },
+      "inputs": {
+        "words": "nine hundred one"
+      },
+      "rule": "read_group"
     },
     {
       "id": "s4",
@@ -30,7 +50,18 @@
         "s2",
         "s3"
       ],
-      "produces": "508 thousands and 901 = 508,901"
+      "produces": 508901,
+      "inputs": {
+        "groups": [
+          {
+            "1000": 508
+          },
+          {
+            "1": 901
+          }
+        ]
+      },
+      "rule": "join_groups"
     },
     {
       "id": "s5",
@@ -38,7 +69,12 @@
         "s1",
         "s4"
       ],
-      "produces": "589,100 > 508,901 (same hundred thousands; 8 ten thousands > 0 ten thousands): 500,000 + 80,000 + 9,000 + 100 > five hundred eight thousand, nine hundred one"
+      "produces": ">",
+      "inputs": {
+        "a": 589100,
+        "b": 508901
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

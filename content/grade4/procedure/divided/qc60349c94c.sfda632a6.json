@@ -1,39 +1,131 @@
 {
-  "problem": "qc60349c94c",
-  "solution": "sfda632a6",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:d"
-      ],
-      "produces": "a ray drawn from endpoint A"
+ "problem": "qc60349c94c",
+ "solution": "sfda632a6",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:d"
+   ],
+   "produces": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     0
+    ]
+   ],
+   "inputs": {
+    "d": 80
+   },
+   "rule": "first_ray"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": {
+    "center": [
+     0,
+     0
+    ],
+    "zero": [
+     100,
+     0
+    ]
+   },
+   "inputs": {
+    "ray": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      0
+     ]
+    ]
+   },
+   "rule": "place"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2",
+    "given:d"
+   ],
+   "produces": [
+    17.4,
+    98.5
+   ],
+   "inputs": {
+    "protractor": {
+     "center": [
+      0,
+      0
+     ],
+     "zero": [
+      100,
+      0
+     ]
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
+    "d": 80
+   },
+   "rule": "mark"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": {
+    "rays": [
+     [
+      [
+       0,
+       0
       ],
-      "produces": "the protractor's center over A, the ray along its 0° line"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2",
-        "given:d"
+      [
+       100,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0
       ],
-      "produces": "a point marked at the 80° tick of the protractor"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "a ray drawn from A through the point: an 80° angle with the first ray"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+      [
+       17.4,
+       98.5
+      ]
+     ]
+    ]
+   },
+   "inputs": {
+    "ray": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      0
+     ]
+    ],
+    "mark": [
+     17.4,
+     98.5
+    ]
+   },
+   "rule": "through_mark"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

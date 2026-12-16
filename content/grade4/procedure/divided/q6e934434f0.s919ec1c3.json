@@ -1,25 +1,39 @@
 {
-  "problem": "q6e934434f0",
-  "solution": "s919ec1c3",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:n",
-        "given:k"
-      ],
-      "produces": "84 ÷ 6 = 14 by long division, 0 left",
-      "answers": "q027a0c3d24"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1"
-      ],
-      "produces": "remainder 0: 84 = 6 × 14, so 6 is a factor of 84: yes"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q6e934434f0",
+ "solution": "s919ec1c3",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:n",
+    "given:k"
+   ],
+   "produces": [
+    14,
+    0
+   ],
+   "inputs": {
+    "a": 84,
+    "b": 6
+   },
+   "answers": "q027a0c3d24"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1"
+   ],
+   "produces": true,
+   "inputs": {
+    "division": [
+     14,
+     0
+    ]
+   },
+   "rule": "from_quotient"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

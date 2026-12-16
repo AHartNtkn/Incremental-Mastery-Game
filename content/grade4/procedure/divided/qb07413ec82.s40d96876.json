@@ -1,50 +1,71 @@
 {
-  "problem": "qb07413ec82",
-  "solution": "s40d96876",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "11/10 − 1 = 11/10 − 10/10 = 1/10",
-      "answers": "q5b0ec5596b"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "7/5 − 1 = 7/5 − 5/5 = 2/5",
-      "answers": "q5b0ec5596b"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "2/5 = 4/10",
-      "answers": "qa1e782a477"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s1",
-        "s3"
-      ],
-      "produces": "1/10 < 4/10"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s1",
-        "s2",
-        "s4"
-      ],
-      "produces": "11/10 is 1/10 more than 1 and 7/5 is 2/5 = 4/10 more than 1; 1/10 < 4/10, so 7/5 > 11/10"
-    }
-  ],
-  "answer": [
-    "s5"
-  ]
+ "problem": "qb07413ec82",
+ "solution": "s40d96876",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": "1/10",
+   "inputs": {
+    "x": "11/10",
+    "y": "1"
+   },
+   "answers": "q5b0ec5596b"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "2/5",
+   "inputs": {
+    "x": "7/5",
+    "y": "1"
+   },
+   "answers": "q5b0ec5596b"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": "4/10",
+   "inputs": {
+    "x": "2/5",
+    "d": 10
+   },
+   "answers": "qa1e782a477"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s1",
+    "s3"
+   ],
+   "produces": ">",
+   "inputs": {
+    "x": "4/10",
+    "y": "1/10"
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
+    "s1",
+    "s2",
+    "s4"
+   ],
+   "produces": ">",
+   "inputs": {
+    "x": "7/5",
+    "y": "11/10",
+    "parts": ">"
+   }
+  }
+ ],
+ "answer": [
+  "s5"
+ ]
 }

@@ -1,51 +1,103 @@
 {
-  "problem": "qc3e5d06842",
-  "solution": "sf2faf7d0",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a",
-        "given:d"
-      ],
-      "produces": "6 ÷ 3 = 2: 6 = 2 × 3"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:n",
-        "given:a",
-        "given:q",
-        "s1"
-      ],
-      "produces": "72 = 6 × 12 = (2 × 3) × 12"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s2"
-      ],
-      "produces": "(2 × 3) × 12 = 2 × (3 × 12)"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s3"
-      ],
-      "produces": "3 × 12 = 36",
-      "answers": "qbb84c71324"
-    },
-    {
-      "id": "s5",
-      "works_on": [
-        "s3",
-        "s4"
-      ],
-      "produces": "72 = 2 × 36, and 36 = 3 × 12: 2 and 3 are factors of 72"
-    }
-  ],
-  "answer": [
+ "problem": "qc3e5d06842",
+ "solution": "sf2faf7d0",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a",
+    "given:d"
+   ],
+   "produces": [
+    2,
+    3
+   ]
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:n",
+    "given:a",
+    "given:q",
+    "s1"
+   ],
+   "produces": [
+    [
+     2,
+     3
+    ],
+    12
+   ],
+   "inputs": {
+    "a": 6,
+    "q": 12,
+    "split": [
+     2,
+     3
+    ]
+   },
+   "rule": "substitute"
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s2"
+   ],
+   "produces": [
+    2,
+    [
+     3,
+     12
+    ]
+   ],
+   "inputs": {
+    "product": [
+     [
+      2,
+      3
+     ],
+     12
+    ]
+   },
+   "rule": "regroup"
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s3"
+   ],
+   "produces": 36,
+   "answers": "qbb84c71324",
+   "inputs": {
+    "a": 3,
+    "b": 12
+   }
+  },
+  {
+   "id": "s5",
+   "works_on": [
     "s3",
-    "s5"
-  ]
+    "s4"
+   ],
+   "produces": [
+    2,
+    3
+   ],
+   "inputs": {
+    "product": [
+     2,
+     [
+      3,
+      12
+     ]
+    ],
+    "inner": 36
+   },
+   "rule": "shown"
+  }
+ ],
+ "answer": [
+  "s3",
+  "s5"
+ ]
 }

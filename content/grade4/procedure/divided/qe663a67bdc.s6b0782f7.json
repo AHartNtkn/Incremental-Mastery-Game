@@ -7,14 +7,26 @@
       "works_on": [
         "given:counts"
       ],
-      "produces": "4 thousands = 4 × 1,000 = 4,000"
+      "produces": 4000,
+      "inputs": {
+        "counts": {
+          "1000": 4
+        }
+      },
+      "rule": "value"
     },
     {
       "id": "s2",
       "works_on": [
         "given:counts"
       ],
-      "produces": "30 tens = 30 × 10 = 300"
+      "produces": 300,
+      "inputs": {
+        "counts": {
+          "10": 30
+        }
+      },
+      "rule": "value"
     },
     {
       "id": "s3",
@@ -22,7 +34,11 @@
         "s1",
         "s2"
       ],
-      "produces": "4,000 + 300 = 4,300"
+      "produces": 4300,
+      "inputs": {
+        "a": 4000,
+        "b": 300
+      }
     }
   ],
   "answer": [

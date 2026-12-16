@@ -7,7 +7,17 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "26 > 11 > 7 > 4 > 2: 26 is the greatest numerator"
+      "produces": 26,
+      "inputs": {
+        "xs": [
+          "2/5",
+          "4/5",
+          "7/5",
+          "11/5",
+          "26/5"
+        ]
+      },
+      "rule": "greatest_numerator"
     },
     {
       "id": "s2",
@@ -15,7 +25,12 @@
         "s1",
         "given:xs"
       ],
-      "produces": "all in the same unit 1/5: 26/5 is the greatest"
+      "produces": "26/5",
+      "inputs": {
+        "numerator": 26,
+        "unit": "1/5"
+      },
+      "rule": "count_of_unit"
     }
   ],
   "answer": [

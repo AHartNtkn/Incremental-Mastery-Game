@@ -7,14 +7,27 @@
       "works_on": [
         "given:model"
       ],
-      "produces": "2 wholes fully shaded: 12/12 + 12/12 = 2"
+      "produces": "24/12",
+      "inputs": {
+        "xs": [
+          "12/12",
+          "12/12"
+        ]
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:model"
       ],
-      "produces": "the third whole: 5 of its 12 parts shaded: 5/12"
+      "produces": "5/12",
+      "inputs": {
+        "model": {
+          "wholes": 3,
+          "parts": 12,
+          "shaded": 29
+        }
+      }
     },
     {
       "id": "s3",
@@ -22,7 +35,13 @@
         "s1",
         "s2"
       ],
-      "produces": "2 + 5/12 = 2 5/12"
+      "produces": "2 5/12",
+      "inputs": {
+        "xs": [
+          2,
+          "5/12"
+        ]
+      }
     }
   ],
   "answer": [

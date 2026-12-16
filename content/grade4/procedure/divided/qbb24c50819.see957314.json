@@ -8,28 +8,49 @@
         "given:k",
         "given:x"
       ],
-      "produces": "9 × 3 7/10 = (9 × 3) + (9 × 7/10)"
+      "produces": [
+        [
+          9,
+          3
+        ],
+        [
+          9,
+          "7/10"
+        ]
+      ],
+      "inputs": {
+        "k": 9,
+        "x": "3 7/10"
+      },
+      "rule": "distribute"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "9 × 3 = 27"
+      "produces": 27
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "9 × 7/10 = 63/10"
+      "produces": "63/10",
+      "inputs": {
+        "k": 9,
+        "x": "7/10"
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "63/10 = 6 + 3/10",
+      "produces": "6 3/10",
+      "inputs": {
+        "x": "63/10"
+      },
       "answers": "q5bed4ca0de"
     },
     {
@@ -38,7 +59,11 @@
         "s2",
         "s4"
       ],
-      "produces": "27 + 6 = 33",
+      "produces": 33,
+      "inputs": {
+        "a": 27,
+        "b": 6
+      },
       "answers": "q138dfb551a"
     },
     {
@@ -47,7 +72,13 @@
         "s5",
         "s4"
       ],
-      "produces": "33 + 3/10 = 33 3/10"
+      "produces": "33 3/10",
+      "inputs": {
+        "xs": [
+          33,
+          "3/10"
+        ]
+      }
     }
   ],
   "answer": [

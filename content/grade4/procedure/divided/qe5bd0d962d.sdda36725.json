@@ -8,28 +8,49 @@
         "given:k",
         "given:x"
       ],
-      "produces": "6 × 3 3/4 = (6 × 3) + (6 × 3/4)"
+      "produces": [
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          "3/4"
+        ]
+      ],
+      "inputs": {
+        "k": 6,
+        "x": "3 3/4"
+      },
+      "rule": "distribute"
     },
     {
       "id": "s2",
       "works_on": [
         "s1"
       ],
-      "produces": "6 × 3 = 18"
+      "produces": 18
     },
     {
       "id": "s3",
       "works_on": [
         "s1"
       ],
-      "produces": "6 × 3/4 = 18/4"
+      "produces": "18/4",
+      "inputs": {
+        "k": 6,
+        "x": "3/4"
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "18/4 = 16/4 + 2/4 = 4 2/4",
+      "produces": "4 2/4",
+      "inputs": {
+        "x": "18/4"
+      },
       "answers": "q2c299ae70c"
     },
     {
@@ -38,7 +59,11 @@
         "s2",
         "s4"
       ],
-      "produces": "18 + 4 = 22",
+      "produces": 22,
+      "inputs": {
+        "a": 18,
+        "b": 4
+      },
       "answers": "q138dfb551a"
     },
     {
@@ -47,7 +72,13 @@
         "s5",
         "s4"
       ],
-      "produces": "22 + 2/4 = 22 2/4"
+      "produces": "22 2/4",
+      "inputs": {
+        "xs": [
+          22,
+          "2/4"
+        ]
+      }
     }
   ],
   "answer": [

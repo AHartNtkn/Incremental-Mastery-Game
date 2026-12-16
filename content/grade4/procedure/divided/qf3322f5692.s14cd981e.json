@@ -8,7 +8,12 @@
         "given:x",
         "given:d"
       ],
-      "produces": "8 × 1 = 8 and 8 × 2 = 16, and 12 > 8: 12 is neither a whole-number multiple of 8 nor 8 divided by a whole number",
+      "produces": false,
+      "inputs": {
+        "x": "10/8",
+        "d": 12
+      },
+      "rule": "direct",
       "decides": [
         "s2"
       ]
@@ -18,7 +23,10 @@
       "works_on": [
         "given:x"
       ],
-      "produces": "10 and 8 are both even: 10/8 = (10 ÷ 2)/(8 ÷ 2) = 5/4; 5 and 4 have no common factor but 1",
+      "produces": "5/4",
+      "inputs": {
+        "x": "10/8"
+      },
       "answers": "q2bcd7b9b0b"
     },
     {
@@ -27,7 +35,7 @@
         "s2",
         "given:d"
       ],
-      "produces": "4 × 3 = 12: 12 is a multiple of 4"
+      "produces": 3
     },
     {
       "id": "s4",
@@ -35,7 +43,11 @@
         "s2",
         "s3"
       ],
-      "produces": "5/4 = (5 × 3)/(4 × 3) = 15/12: 10/8 = 15/12",
+      "produces": "15/12",
+      "inputs": {
+        "x": "5/4",
+        "k": 3
+      },
       "answers": "q0081cfbcb1"
     }
   ],

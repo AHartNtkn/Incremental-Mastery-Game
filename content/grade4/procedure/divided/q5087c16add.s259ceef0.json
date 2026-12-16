@@ -7,14 +7,24 @@
       "works_on": [
         "given:a"
       ],
-      "produces": "4 hundred thousands = 400,000"
+      "produces": 400000,
+      "inputs": {
+        "counts": {
+          "100000": 4
+        }
+      }
     },
     {
       "id": "s2",
       "works_on": [
         "given:a"
       ],
-      "produces": "2 thousands = 2,000"
+      "produces": 2000,
+      "inputs": {
+        "counts": {
+          "1000": 2
+        }
+      }
     },
     {
       "id": "s3",
@@ -22,8 +32,12 @@
         "s1",
         "s2"
       ],
-      "produces": "400,000 − 2,000 = 398,000",
-      "answers": "q09b83c9aab"
+      "produces": 398000,
+      "answers": "q09b83c9aab",
+      "inputs": {
+        "a": 400000,
+        "b": 2000
+      }
     },
     {
       "id": "s4",
@@ -31,7 +45,12 @@
         "s3",
         "given:b"
       ],
-      "produces": "398,000 > 200,000 (3 hundred thousands > 2 hundred thousands): 4 hundred thousands − 2 thousands > 200,000"
+      "produces": ">",
+      "inputs": {
+        "a": 398000,
+        "b": 200000
+      },
+      "rule": "compare"
     }
   ],
   "answer": [

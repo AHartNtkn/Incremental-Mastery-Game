@@ -1,26 +1,32 @@
 {
-  "problem": "qf9633a96df",
-  "solution": "sfa0f532e",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x",
-        "given:k"
-      ],
-      "produces": "1 × 5 = 5"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "given:k",
-        "s1"
-      ],
-      "produces": "5 × 5 = 25: 1/5 = 5/25"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qf9633a96df",
+ "solution": "sfa0f532e",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x",
+    "given:k"
+   ],
+   "produces": 5
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "given:k",
+    "s1"
+   ],
+   "produces": "5/25",
+   "inputs": {
+    "x": "1/5",
+    "k": 5,
+    "scaled": 5
+   },
+   "rule": "finish"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

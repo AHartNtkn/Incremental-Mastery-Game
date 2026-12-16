@@ -7,8 +7,12 @@
       "works_on": [
         "given:xs"
       ],
-      "produces": "6/10 = 60/100",
-      "answers": "q56273609b3"
+      "produces": "60/100",
+      "answers": "q56273609b3",
+      "inputs": {
+        "x": "6/10",
+        "d": 100
+      }
     },
     {
       "id": "s2",
@@ -16,24 +20,34 @@
         "given:xs",
         "s1"
       ],
-      "produces": "60/100 + 57/100 = 117/100",
-      "answers": "q138dfb551a"
+      "produces": "117/100",
+      "answers": "q138dfb551a",
+      "inputs": {
+        "a": "60/100",
+        "b": "57/100"
+      }
     },
     {
       "id": "s3",
       "works_on": [
         "s2"
       ],
-      "produces": "117/100 = 100/100 + 17/100 = 1 17/100",
-      "answers": "q31e0c62575"
+      "produces": "1 17/100",
+      "answers": "q31e0c62575",
+      "inputs": {
+        "x": "117/100"
+      }
     },
     {
       "id": "s4",
       "works_on": [
         "s3"
       ],
-      "produces": "1 17/100 = 1.17",
-      "answers": "q54f8707f7d"
+      "produces": "1.17",
+      "answers": "q54f8707f7d",
+      "inputs": {
+        "x": "1 17/100"
+      }
     }
   ],
   "answer": [

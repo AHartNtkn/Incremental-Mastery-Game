@@ -8,8 +8,12 @@
         "given:x",
         "given:b"
       ],
-      "produces": "1/2 = 3/6",
-      "answers": "q073368d8d4"
+      "produces": "3/6",
+      "answers": "q073368d8d4",
+      "inputs": {
+        "x": "1/2",
+        "d": 6
+      }
     },
     {
       "id": "s2",
@@ -17,8 +21,12 @@
         "given:x",
         "s1"
       ],
-      "produces": "1/6 < 1/5: 3/6 < 3/5",
-      "answers": "q0e914da40d"
+      "produces": ">",
+      "answers": "q0e914da40d",
+      "inputs": {
+        "x": "3/5",
+        "y": "3/6"
+      }
     },
     {
       "id": "s3",
@@ -26,7 +34,11 @@
         "s1",
         "s2"
       ],
-      "produces": "3/5 > 3/6 = 1/2: 3/5 > 1/2"
+      "produces": ">",
+      "inputs": {
+        "x": "3/5",
+        "b": "3/6"
+      }
     }
   ],
   "answer": [

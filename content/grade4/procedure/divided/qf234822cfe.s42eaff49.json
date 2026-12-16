@@ -1,33 +1,47 @@
 {
-  "problem": "qf234822cfe",
-  "solution": "s42eaff49",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": "5/12 < 1/2",
-      "answers": "q6451da8404"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "2/3 > 1/2",
-      "answers": "q225cfc3786"
-    },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "s2"
-      ],
-      "produces": "5/12 < 1/2 < 2/3, so 5/12 < 2/3"
-    }
-  ],
-  "answer": [
-    "s3"
-  ]
+ "problem": "qf234822cfe",
+ "solution": "s42eaff49",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": "<",
+   "answers": "q6451da8404",
+   "inputs": {
+    "x": "5/12",
+    "b": "1/2"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": ">",
+   "answers": "q225cfc3786",
+   "inputs": {
+    "x": "2/3",
+    "b": "1/2"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "s2"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x_vs": "<",
+    "y_vs": ">",
+    "b": "1/2"
+   },
+   "rule": "compare"
+  }
+ ],
+ "answer": [
+  "s3"
+ ]
 }

@@ -1,25 +1,33 @@
 {
-  "problem": "qa883f90183",
-  "solution": "sa5f7cfd8",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:y"
-      ],
-      "produces": "5/6 = 10/12",
-      "answers": "qb40a63f992"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "given:x",
-        "s1"
-      ],
-      "produces": "7/12 < 10/12, so 7/12 < 5/6"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "qa883f90183",
+ "solution": "sa5f7cfd8",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:y"
+   ],
+   "produces": "10/12",
+   "inputs": {
+    "x": "5/6",
+    "d": 12
+   },
+   "answers": "qb40a63f992"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "given:x",
+    "s1"
+   ],
+   "produces": "<",
+   "inputs": {
+    "x": "7/12",
+    "y": "10/12"
+   }
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }
