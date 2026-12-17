@@ -50,6 +50,10 @@ labels.json   (P step 3; written by job 3)
       hard_problems  ["<problem>.<solution>"]: solutions of ours that step 1 wrote as hard problems step 4 asked
                  for (P step 1, "Hard problems step 4 asks for"); a form of a skill with one settles what that form
                  needs, so step 4 asks for no other
+      result_steps  {"<problem>.<solution>": [step ids]}: where a solution goes on past its skill's result (doing more
+                 with it, such as writing it another way), the steps that give the skill's result; elsewhere the
+                 solution's answer steps give it. Only those steps and the steps they work on belong to the skill
+                 (P step 4, "Only the steps from B's inputs to B's result belong to B")
       forms      {problem id: form id}: problems of one form ("Problems that differ only in what they give")
       solvable   {problem id: [skill ids]}: every skill whose method can solve the problem, where that is more
                  than its collected solutions show (for "Choosing between them is a skill of its own only where
@@ -172,6 +176,14 @@ def check_labels(labels, collected, divided):
         for c in [sk, *(x for p in pairs for x in p)]:
             if c not in skills:
                 out.append(f"exclusive_cases: {c} is not a listed skill")
+    for k, ids in (labels.get("result_steps") or {}).items():
+        if k not in divided:
+            out.append(f"result_steps: {k} is no divided solution")
+            continue
+        have = {s["id"] for s in divided[k]["steps"]}
+        for x in ids:
+            if x not in have:
+                out.append(f"result_steps: {k}.{x} is not a step")
     for pid in labels.get("forms") or {}:
         if pid not in collected:
             out.append(f"forms: {pid} is not collected")
@@ -193,3 +205,28 @@ def main(argv):
 
 if __name__ == "__main__":
     main(sys.argv[1:])
+
+
+def result_steps(labels, key, d):
+    """The steps that give a solution's skill's result: labels.json result_steps where job 3 names them, else the
+    solution's answer steps."""
+    return list((labels.get("result_steps") or {}).get(key) or d["answer"])
+
+
+def skill_part(labels, key, d):
+    """The ids of the steps that belong to the solution's skill: those that give its result and every step they
+    work on (P step 4, "Only the steps from B's inputs to B's result belong to B")."""
+    feeds = {s["id"]: [w for w in s.get("works_on") or []] for s in d["steps"]}
+    keep, todo = set(), result_steps(labels, key, d)
+    while True:
+        while todo:
+            x = todo.pop()
+            if x in feeds and x not in keep:
+                keep.add(x)
+                todo.extend(feeds[x])
+        # a step that only decides what comes next has no result a later step works on: it belongs to the skill
+        # where what it decides on is the skill's (P step 3, "Which steps are skills")
+        todo = [s["id"] for s in d["steps"] if s.get("decides") and s["id"] not in keep
+                and all(w not in feeds or w in keep for w in feeds[s["id"]])]
+        if not todo:
+            return keep

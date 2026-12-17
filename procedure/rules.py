@@ -3,6 +3,7 @@ P step 2: a step's result is written as values, the way the problem's givens are
 
     python3 procedure/rules.py check content/<subject> [skill ...]     every step of those skills (default: all)
     python3 procedure/rules.py todo content/<subject>                   skills with no rules yet, most steps first
+    python3 procedure/rules.py past content/<subject>                   solutions that may go on past their skill's result
     python3 procedure/rules.py judge content/<subject> <skill> <rule> '<inputs json>' '<result json>'   right / wrong
 
 A subject's rules are in content/<subject>/procedure/rules/<skill>.py, one file per skill, written by job 3
@@ -19,7 +20,8 @@ A subject's rules are in content/<subject>/procedure/rules/<skill>.py, one file 
 
 Every skill has a rule named "result": what the skill produces from its givens, by name (the definition's
 givens). A step that uses the skill whole, in some other skill's solution, is checked by it, and so is each of the
-skill's own solutions: its answer steps' values, together, are the result on the problem's givens. Each other rule is
+skill's own solutions: its result steps' values (labels.json result_steps, else its answer steps), together, are
+the result on the problem's givens. Each other rule is
 one kind of the skill's own steps. A step in one of the skill's own solutions uses the skill's one own rule, or the
 rule its `rule` field names where the skill has several.
 
@@ -106,12 +108,38 @@ def check(subject, only=None):
         sk = labels["solutions"][k]
         if sk in rules and (not only or sk in only):
             res = rules[sk].get("result")
-            ans = [vals[a] for a in d["answer"]]
+            ans = [vals[a] for a in solutions.result_steps(labels, k, d)]
             if res is None:
                 bad.append((k, f"{sk}: no rule 'result'"))
             elif verdict(res, gives[d["problem"]], ans if len(ans) > 1 else ans[0]) != "right":
-                bad.append((k, f"{sk}.result: the answer steps' values aren't the result on the problem's givens"))
+                bad.append((k, f"{sk}.result: the result steps' values aren't the result on the problem's givens"))
     return bad, seen
+
+
+def past(subject):
+    """Solutions that may go on past their skill's result, for job 3 to settle in labels.json result_steps: those
+    with no result_steps whose answer is labelled with another skill than the solution's and where an earlier step,
+    which the answer works on, already gives a value the skill's rule `result` accepts on the problem's givens.
+    [(solution key, [candidate step ids], answer labels)]."""
+    subject = pathlib.Path(subject)
+    rules = load(subject)
+    collected, divided, labels = solutions.read(subject)
+    named = labels.get("result_steps") or {}
+    out = []
+    for k, d in sorted(divided.items()):
+        sk = labels["solutions"].get(k)
+        res = rules.get(sk, {}).get("result")
+        if k in named or res is None:
+            continue
+        labs = {s["id"]: labels["steps"][f"{k}.{s['id']}"] for s in d["steps"]}
+        if all(labs[a] in (sk, "base") for a in d["answer"]):
+            continue
+        gives = collected[d["problem"]].get("gives") or {}
+        before = set().union(*[solutions.skill_part(labels, k, {**d, "answer": [a]}) for a in d["answer"]]) - set(d["answer"])
+        hits = [s["id"] for s in d["steps"] if s["id"] in before and verdict(res, gives, s["produces"]) == "right"]
+        if hits:
+            out.append((k, hits, [labs[a] for a in d["answer"]]))
+    return out
 
 
 def todo(subject):
@@ -131,6 +159,12 @@ def main(argv):
             print(f"{w}: {m}")
         print(f"{sum(seen.values())} steps of {len(seen)} skills checked; {len(bad)} disagree")
         sys.exit(1 if bad else 0)
+    if len(argv) == 2 and argv[0] == "past":
+        p = past(argv[1])
+        for k, hits, ans in p:
+            print(f"{k}: answer by {', '.join(ans)}; the skill's result already at {', '.join(hits)}")
+        print(f"{len(p)} solutions may go on past their skill's result (labels.json result_steps)", file=sys.stderr)
+        return
     if len(argv) == 2 and argv[0] == "todo":
         t = todo(argv[1])
         print("\n".join(f"{sk} {c}" for sk, c in t))

@@ -43,7 +43,9 @@ Job 3 labels each solution with the skill its method is, and each step with the 
 and then step 4: skill A comes before skill B when B's method requires A: for every form of B's problems
 (labels.json forms), some problem of that form needs A, since one hard problem covers every variation of a form. A
 problem needs A when every solution of it by B's method uses A, starting from what it gives (a step that answers another problem is one use of that problem's
-skill, never what made B's inputs in a larger problem). A use only problems of some forms need is an extra of those
+skill, never what made B's inputs in a larger problem). Only the steps that give B's result (labels.json
+result_steps, else the answer) and the steps they work on count: what a solution goes on to do with B's result is
+another skill used after B. A use only problems of some forms need is an extra of those
 problems, listed on the node as `extras`, and adds no edge. A use of a result several methods produce needs the
 method with the fewest skills before it. Edges implied by others are not drawn, and skills that come before each
 other are refused with the problems behind each edge.
@@ -68,9 +70,12 @@ class DagError(Exception):
 def own_steps(d, labels, key, standalone):
     """{step id: label} of a solution's own steps, and [labels] of the skills its other steps use."""
     sk = labels["solutions"][key]
+    part = solutions.skill_part(labels, key, d)  # P step 4: only the steps from B's inputs to B's result
     read = {w for s in d["steps"] for w in s.get("works_on") or []}
     own, uses = {}, []
     for s in d["steps"]:
+        if s["id"] not in part:
+            continue
         lab = labels["steps"][f"{key}.{s['id']}"]
         if lab == "base":
             continue
