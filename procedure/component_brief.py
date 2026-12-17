@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """What one component maker is given (procedure/tasks.md job 4; note 169), and the judge it checks moves with.
 
-    python3 procedure/component_brief.py <subject> brief <skill id> [k]      # maker k's brief, as markdown
+    python3 procedure/component_brief.py <subject> design <skill id> <k>     # designer k's brief: a short design, no code
+    python3 procedure/component_brief.py <subject> brief <skill id>          # the builder's brief, for the chosen design
     python3 procedure/component_brief.py <subject> judge <rule> <inputs> <result>   # right / wrong / out
     python3 procedure/component_brief.py <subject> sorts <value>             # the sorts a value is in
     python3 procedure/component_brief.py <subject> base <rule> <inputs> <result>    # the base entry a step on these values is, or own (once content/<subject>/procedure/tools/base_map.py exists)
@@ -115,7 +116,9 @@ def brief(subject, sid):
         sys.exit(f"{subject} has no skill {sid!r}")
     d, have = defs[sid], library_index(subject)
     out = [f"# Build the component of one {subject} skill: `{sid}`", "",
-           "Your whole job is this one component (procedure/tasks.md job 4). Read these first, and build to them:", ""]
+           "Your whole job is this one component (procedure/tasks.md job 4), built to the design the orchestrator chose, "
+           "which your task names. Where building it shows the design breaks a rule, keep the rule and report it "
+           "(interfaces/README.md, \"When a rule seems to stand in the way\"). Read these first, and build to them:", ""]
     out += [f"- `{p}`: " + "; ".join(f"\"{t}\"" if not t.startswith(("§", "every")) else t for t in ts) for p, ts in GOVERNING]
     out += ["", "Never open: " + "; ".join(x.replace("<subject>", subject) for x in NEVER) + ".", "",
             "## The skill", "", definition(subject, sid, d, names, P), ""]
@@ -272,17 +275,46 @@ STARTS = [
 
 
 def start_section(k):
-    return ("\n## Your starting point\n\nYou are one of several makers building this skill's component independently; each "
-            "is playtested and the best is kept (procedure/tasks.md job 4). Start your designs from " + STARTS[k % len(STARTS)]
-            + ". It is where you start, not a limit: if the best design you find leaves it behind, build that.\n")
+    return ("\n## Your starting point\n\nYou are one of several makers each writing a design for this skill's component "
+            "independently (procedure/tasks.md job 4). Start your designs from " + STARTS[k % len(STARTS)]
+            + ". It is where you start, not a limit: if the best design you find leaves it behind, write that.\n")
+
+
+def design_brief(subject, sid, k):
+    """Designer k's brief (procedure/tasks.md job 4): everything the builder reads about the skill, and a short design
+    to write instead of code. The orchestrator drops designs that break a rule on paper and has the best built."""
+    b = brief(subject, sid)
+    head = b.split("## What you hand back")[0]
+    skills, _, _ = load(subject)
+    takes = skills["skills"][sid].get("takes", "")
+    return head + "\n".join([
+        "## What you hand back", "",
+        "A short design, in words and at most a rough sketch: no code, and nothing built or run. Write several designs first "
+        "(interfaces/README.md, \"Several designs first\"), and hand back the best, with a line on each one you dropped and why. "
+        "The design says:", "",
+        "1. What the pieces are and what the hands do, for each of the skill's own steps (and each base step the player takes), "
+        "including any linked views.",
+        f"2. A walk through it at the largest values the skill takes ({takes}): how many drags the whole skill takes there, how "
+        "large on screen the smallest piece the player must grab or aim at is, and how the player reads what they have made.",
+        "3. Everything the design changes on screen by itself (anything that moves, fills, counts, joins, snaps or appears "
+        "without the player's hand putting it there), and how a player who hasn't worked out the skill's steps could predict "
+        "each one at a glance. That a real object would do the same is no reason. Showing what the player's own move has "
+        "produced so far, and a layout that is the same for every problem, are allowed (interfaces/README.md, \"The interfaces\").",
+        "4. For each own step, why a player who can't do it would leave a wrong result, other than by a slip of the hand (note 163 "
+        "test 2); and how a player without the skill could try to skip the work or guess, and what that leaves them with.",
+        "5. Which rule, if any, the best design you found would have broken, and what you chose instead (interfaces/README.md, "
+        "\"When a rule seems to stand in the way\").", "",
+    ]) + start_section(k)
 
 
 def main(argv):
     if len(argv) < 2:
         sys.exit(__doc__)
     subject, cmd, rest = argv[0], argv[1], argv[2:]
-    if cmd == "brief" and len(rest) in (1, 2):
-        print(brief(subject, rest[0]) + (start_section(int(rest[1])) if len(rest) == 2 else ""))
+    if cmd == "brief" and len(rest) == 1:
+        print(brief(subject, rest[0]))
+    elif cmd == "design" and len(rest) == 2:
+        print(design_brief(subject, rest[0], int(rest[1])))
     elif cmd == "judge" and len(rest) == 3:
         _, _, P = load(subject)
         print(construct.judge(P, rest[0], json.loads(rest[1]), json.loads(rest[2])))
