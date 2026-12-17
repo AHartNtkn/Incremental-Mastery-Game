@@ -273,7 +273,7 @@
   },
   "angle_missing_part": {
    "contains": [
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [
     "difference_add_up",
@@ -425,7 +425,7 @@
     "sum"
    ],
    "extras": [
-    "divide_bracket",
+    "divide_nearby_multiple",
     "unit_add_sub"
    ],
    "givens": {
@@ -501,8 +501,7 @@
   "area_rows_equiv_by_frac_add_like_whole_times_frac": {
    "contains": [
     "equiv_scale",
-    "frac_add_like",
-    "whole_times_frac"
+    "frac_add_like_by_whole_times_frac"
    ],
    "extras": [],
    "givens": {
@@ -582,9 +581,8 @@
   },
   "benchmark_nearest": {
    "contains": [
-    "frac_sub_like",
     "frac_vs_benchmark",
-    "mixed_sub_count_up"
+    "mixed_sub"
    ],
    "extras": [],
    "givens": {
@@ -830,6 +828,7 @@
   },
   "choose:frac_as_sums|d:w,m:w,x:frac": {
    "contains": [
+    "frac_decompose",
     "frac_decompose_by_frac_add_like"
    ],
    "extras": [],
@@ -919,8 +918,8 @@
   },
   "choose:frac_difference|x:mixed,y:frac": {
    "contains": [
-    "frac_sub_like",
     "mixed_sub_count_down",
+    "mixed_sub_count_up",
     "mixed_sub_from_one",
     "mixed_to_fraction"
    ],
@@ -936,8 +935,8 @@
   },
   "choose:frac_difference|x:mixed,y:mixed": {
    "contains": [
-    "frac_sub_like",
     "mixed_sub_count_down",
+    "mixed_sub_count_up",
     "mixed_sub_from_one",
     "mixed_to_fraction"
    ],
@@ -979,7 +978,6 @@
   },
   "choose:groups_total|k:w,x:mixed": {
    "contains": [
-    "divide_bracket",
     "groups_total",
     "whole_times_frac"
    ],
@@ -996,7 +994,7 @@
   "choose:missing_part|part:frac,whole:whole": {
    "contains": [
     "missing_part_by_frac_missing_addend",
-    "mixed_sub_count_up"
+    "mixed_sub"
    ],
    "extras": [],
    "givens": {
@@ -1056,7 +1054,6 @@
   },
   "choose:quotient|a:w,b:w": {
    "contains": [
-    "divide_bracket",
     "divide_by_parts",
     "divide_nearby_multiple",
     "divide_partial_quotients"
@@ -1073,6 +1070,7 @@
   },
   "choose:rect_side_from_perimeter|P:w,l:w": {
    "contains": [
+    "difference_add_up",
     "rect_side_from_perimeter_by_divide"
    ],
    "extras": [],
@@ -1102,7 +1100,7 @@
   },
   "choose:take_away_many|x:frac,ys:[frac]": {
    "contains": [
-    "frac_add_like",
+    "frac_add_like_by_whole_times_frac",
     "take_away_many"
    ],
    "extras": [],
@@ -1117,9 +1115,9 @@
   },
   "choose:take_away_many|x:whole,ys:[frac]": {
    "contains": [
-    "frac_add_like",
+    "frac_add_like_by_whole_times_frac",
     "frac_missing_addend",
-    "mixed_sub_count_up"
+    "mixed_sub"
    ],
    "extras": [],
    "givens": {
@@ -1597,7 +1595,7 @@
   },
   "containers_needed": {
    "contains": [
-    "divide_bracket",
+    "divide_nearby_multiple",
     "product"
    ],
    "extras": [],
@@ -2141,7 +2139,7 @@
   },
   "convert_up_by_divide": {
    "contains": [
-    "divide_bracket",
+    "divide_nearby_multiple",
     "unit_ratio"
    ],
    "extras": [],
@@ -2231,7 +2229,7 @@
   },
   "count_affordable": {
    "contains": [
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [],
    "givens": {
@@ -2405,10 +2403,9 @@
   },
   "data_range": {
    "contains": [
-    "mixed_sub_count_up"
+    "mixed_sub"
    ],
    "extras": [
-    "equiv_reduce",
     "equiv_with_denominator",
     "greatest_least"
    ],
@@ -2701,9 +2698,7 @@
    "contains": [
     "mixed_add"
    ],
-   "extras": [
-    "to_decimal"
-   ],
+   "extras": [],
    "givens": {
     "xs": "a list, each item a decimal or a fraction or a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
@@ -2740,9 +2735,7 @@
     "decimal_to_fraction",
     "mixed_add"
    ],
-   "extras": [
-    "to_decimal"
-   ],
+   "extras": [],
    "givens": {
     "xs": "a list, each item a decimal or a list, each item a decimal or a fraction, every number in it at most 100"
    },
@@ -3186,7 +3179,6 @@
    "extras": [
     "counts_units_in",
     "difference_add_up",
-    "from_unit_counts",
     "unit_times_digit",
     "units_in"
    ],
@@ -3312,6 +3304,7 @@
    "contains": [
     "counts_units_in",
     "div_fact_remainder",
+    "from_unit_counts",
     "unit_times_digit"
    ],
    "extras": [],
@@ -3674,7 +3667,7 @@
   },
   "divides_test": {
    "contains": [
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [],
    "givens": {
@@ -4029,7 +4022,8 @@
   "equation_true_fix": {
    "contains": [
     "as_whole_times_unit",
-    "frac_add_like"
+    "frac_add_like_by_whole_times_frac",
+    "mixed_notation"
    ],
    "extras": [],
    "givens": {
@@ -4459,7 +4453,9 @@
    "contains": [
     "div_ten",
     "equiv_scale",
-    "frac_add_like"
+    "frac_add_like_by_whole_times_frac",
+    "frac_decompose",
+    "whole_as_fraction"
    ],
    "extras": [],
    "givens": {
@@ -4538,7 +4534,7 @@
     "frac_compare_benchmark"
    ],
    "extras": [
-    "frac_add_like",
+    "frac_add_like_by_whole_times_frac",
     "times_ten",
     "unit_add_sub",
     "whole_times_frac"
@@ -4580,7 +4576,7 @@
   },
   "fact_family": {
    "contains": [
-    "frac_add_like",
+    "frac_add_like_by_whole_times_frac",
     "frac_sub_like"
    ],
    "extras": [
@@ -4686,7 +4682,7 @@
   },
   "factor_regroup": {
    "contains": [
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [
     "product",
@@ -4918,7 +4914,9 @@
   },
   "frac_add_like": {
    "contains": [
-    "to_mixed"
+    "frac_decompose",
+    "mixed_notation",
+    "whole_as_fraction"
    ],
    "extras": [],
    "givens": {
@@ -4967,7 +4965,6 @@
   },
   "frac_add_like_by_whole_times_frac": {
    "contains": [
-    "to_mixed",
     "whole_times_frac"
    ],
    "extras": [],
@@ -5009,7 +5006,7 @@
   "frac_add_tenths_hundredths": {
    "contains": [
     "equiv_with_denominator",
-    "frac_add_like",
+    "frac_add_like_by_whole_times_frac",
     "sum"
    ],
    "extras": [],
@@ -5052,7 +5049,8 @@
    "contains": [
     "frac_add_unlike",
     "sum",
-    "to_decimal"
+    "to_decimal",
+    "to_mixed"
    ],
    "extras": [],
    "givens": {
@@ -5106,7 +5104,7 @@
   "frac_add_unlike": {
    "contains": [
     "equiv_with_denominator",
-    "frac_add_like"
+    "frac_add_like_by_whole_times_frac"
    ],
    "extras": [],
    "givens": {
@@ -5626,7 +5624,7 @@
   "frac_compare_common_numerator_by_mixed_sub": {
    "contains": [
     "frac_compare_same_part",
-    "mixed_sub_count_up"
+    "mixed_sub"
    ],
    "extras": [],
    "givens": {
@@ -5666,7 +5664,8 @@
    "contains": [
     "equiv_with_denominator",
     "frac_compare_same_part",
-    "frac_sub_like"
+    "frac_sub_like",
+    "to_mixed"
    ],
    "extras": [],
    "givens": {
@@ -5793,7 +5792,7 @@
    "contains": [],
    "extras": [
     "equiv_scale",
-    "frac_add_like",
+    "frac_add_like_by_whole_times_frac",
     "mixed_notation"
    ],
    "givens": {
@@ -5844,7 +5843,7 @@
   },
   "frac_decompose_by_frac_add_like": {
    "contains": [
-    "frac_add_like"
+    "frac_add_like_by_whole_times_frac"
    ],
    "extras": [],
    "givens": {
@@ -5884,7 +5883,7 @@
   "frac_estimate_difference": {
    "contains": [
     "frac_compare_benchmark",
-    "mixed_sub_count_up"
+    "mixed_sub"
    ],
    "extras": [
     "benchmark_nearest",
@@ -5940,11 +5939,11 @@
     "difference_add_up",
     "equiv_reduce",
     "equiv_scale",
-    "frac_add_like",
+    "frac_add_like_by_whole_times_frac",
     "frac_decompose",
     "frac_sub_like",
     "frac_vs_benchmark",
-    "mixed_sub_count_up",
+    "mixed_sub",
     "product",
     "sum",
     "to_mixed",
@@ -6039,7 +6038,7 @@
     "whole_as_fraction"
    ],
    "extras": [
-    "frac_add_like"
+    "frac_add_like_by_whole_times_frac"
    ],
    "givens": {
     "a": "a fraction or a mixed number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
@@ -6190,7 +6189,8 @@
   "frac_run_sum": {
    "contains": [
     "equiv_reduce",
-    "frac_add_like"
+    "frac_add_like_by_whole_times_frac",
+    "mixed_notation"
    ],
    "extras": [],
    "givens": {
@@ -6233,9 +6233,7 @@
    "takes": "a denominator; every number in what it takes is at most 100"
   },
   "frac_sub_like": {
-   "contains": [
-    "to_mixed"
-   ],
+   "contains": [],
    "extras": [],
    "givens": {
     "x": "a fraction, every number in it at most 100",
@@ -6525,12 +6523,11 @@
   },
   "groups_rescale": {
    "contains": [
-    "divide_bracket",
+    "divide_nearby_multiple",
     "product"
    ],
    "extras": [
-    "convert_compound",
-    "convert_to_mixed"
+    "convert_compound"
    ],
    "givens": {
     "m": "a whole number, every number in it at most 10,000",
@@ -6657,7 +6654,7 @@
   },
   "groups_total_by_frac_add_like": {
    "contains": [
-    "frac_add_like"
+    "frac_add_like_by_whole_times_frac"
    ],
    "extras": [],
    "givens": {
@@ -6746,7 +6743,7 @@
   "how_many_fit_by_divide": {
    "contains": [
     "convert",
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [],
    "givens": {
@@ -7292,16 +7289,15 @@
    "takes": "a multiplication equation in whole numbers with one factor unknown; every number in what it takes is at most 100"
   },
   "missing_part": {
-   "contains": [
-    "difference_add_up"
-   ],
+   "contains": [],
    "extras": [
     "decimal_to_fraction",
+    "difference_add_up",
     "frac_missing_addend",
     "measure_difference_by_sum",
     "mixed_difference",
     "mixed_rename",
-    "mixed_sub_count_up",
+    "mixed_sub",
     "to_decimal"
    ],
    "givens": {
@@ -7394,8 +7390,9 @@
   "mixed_add": {
    "contains": [
     "equiv_with_denominator",
-    "frac_add_like",
-    "sum"
+    "frac_add_like_by_whole_times_frac",
+    "sum",
+    "to_mixed"
    ],
    "extras": [
     "frac_add_unlike"
@@ -7453,7 +7450,6 @@
     "mixed_add"
    ],
    "extras": [
-    "equiv_reduce",
     "frac_add_unlike",
     "frac_sub_like",
     "sum"
@@ -7706,7 +7702,7 @@
    ],
    "extras": [
     "difference_add_up",
-    "frac_add_like",
+    "frac_add_like_by_whole_times_frac",
     "frac_decompose",
     "mixed_add",
     "mixed_notation",
@@ -7802,7 +7798,7 @@
    "contains": [
     "frac_decompose",
     "mixed_rename",
-    "mixed_sub_count_up"
+    "mixed_sub"
    ],
    "extras": [],
    "givens": {
@@ -7915,7 +7911,7 @@
    ],
    "extras": [
     "frac_sub_like",
-    "mixed_sub_count_up"
+    "mixed_sub"
    ],
    "givens": {
     "x": "a mixed number, every number in it at most 100",
@@ -8067,8 +8063,10 @@
   },
   "mixed_to_fraction": {
    "contains": [
-    "frac_add_like",
-    "sum"
+    "frac_add_like_by_whole_times_frac",
+    "mixed_notation",
+    "sum",
+    "whole_as_fraction"
    ],
    "extras": [],
    "givens": {
@@ -8307,16 +8305,14 @@
    "takes": "several sums of money given as dollars and coins, and a price; every number in what it takes is at most 100"
   },
   "money_sum": {
-   "contains": [
-    "dec_sum"
-   ],
+   "contains": [],
    "extras": [
     "coins_value_cents",
     "convert_to_mixed",
+    "dec_sum",
     "difference_add_up",
     "equiv_scale",
-    "sum",
-    "to_mixed"
+    "sum"
    ],
    "givens": {
     "a": "a record of dime: a whole number; dollar: a whole number; penny: a whole number, every number in it at most 100",
@@ -8900,7 +8896,7 @@
   },
   "packages_for_amount_by_divide": {
    "contains": [
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [],
    "givens": {
@@ -8933,7 +8929,7 @@
   },
   "packages_spare": {
    "contains": [
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [],
    "givens": {
@@ -9001,7 +8997,6 @@
    ],
    "extras": [
     "convert_compound",
-    "convert_to_mixed",
     "difference_add_up",
     "unit_add_sub"
    ],
@@ -9094,8 +9089,7 @@
   "part_plus_times_by_product_whole_times_frac": {
    "contains": [
     "mixed_add",
-    "product",
-    "whole_times_frac"
+    "product"
    ],
    "extras": [],
    "givens": {
@@ -9402,8 +9396,7 @@
    ],
    "extras": [
     "equiv_with_denominator",
-    "frac_add_like",
-    "to_mixed",
+    "frac_add_like_by_whole_times_frac",
     "whole_times_frac"
    ],
    "givens": {
@@ -9862,6 +9855,7 @@
    "contains": [
     "as_whole_times_unit",
     "mixed_to_fraction",
+    "to_mixed",
     "unit_times_digit"
    ],
    "extras": [],
@@ -9915,8 +9909,7 @@
   "product_by_regrouping": {
    "contains": [
     "factor_regroup",
-    "sum",
-    "unit_times_digit"
+    "sum"
    ],
    "extras": [],
    "givens": {
@@ -10392,7 +10385,7 @@
   },
   "rect_side_from_area": {
    "contains": [
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [],
    "givens": {
@@ -10437,7 +10430,7 @@
   },
   "rect_side_from_perimeter_by_divide": {
    "contains": [
-    "divide_bracket",
+    "divide_nearby_multiple",
     "sum"
    ],
    "extras": [],
@@ -11119,7 +11112,7 @@
   "share_equally": {
    "contains": [
     "div_fact_remainder",
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [],
    "givens": {
@@ -11168,7 +11161,7 @@
    ],
    "extras": [
     "difference_add_up",
-    "divide_bracket",
+    "divide_nearby_multiple",
     "sum"
    ],
    "givens": {
@@ -11258,8 +11251,9 @@
   "square_side_from_perimeter": {
    "contains": [
     "convert",
-    "divide_bracket",
-    "frac_add_tenths_hundredths"
+    "divide_nearby_multiple",
+    "frac_add_tenths_hundredths",
+    "frac_decompose"
    ],
    "extras": [],
    "givens": {
@@ -11305,7 +11299,7 @@
   },
   "square_side_from_perimeter_by_divide": {
    "contains": [
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [
     "convert"
@@ -11657,7 +11651,7 @@
     "convert",
     "convert_compound",
     "difference_add_up",
-    "frac_add_like",
+    "frac_add_like_by_whole_times_frac",
     "mixed_difference",
     "mixed_sum",
     "mixed_to_fraction",
@@ -11861,7 +11855,8 @@
   },
   "tape_sentence_by_frac_add_like": {
    "contains": [
-    "frac_add_like"
+    "frac_add_like_by_whole_times_frac",
+    "frac_decompose"
    ],
    "extras": [],
    "givens": {
@@ -12004,7 +11999,7 @@
   },
   "times_as_many_find_small": {
    "contains": [
-    "divide_bracket"
+    "divide_nearby_multiple"
    ],
    "extras": [
     "convert",
@@ -12225,10 +12220,9 @@
    "takes": "a multiplication of a whole number by an amount; every number in what it takes is at most 10"
   },
   "times_ten": {
-   "contains": [
-    "compose_units"
-   ],
+   "contains": [],
    "extras": [
+    "compose_units",
     "from_unit_counts",
     "from_unit_counts_regroup"
    ],
@@ -12729,9 +12723,7 @@
    "takes": "two units measuring the same kind of thing; every number in what it takes is at most 100"
   },
   "unit_times_digit": {
-   "contains": [
-    "from_unit_counts"
-   ],
+   "contains": [],
    "extras": [],
    "givens": {
     "a": "a whole number, every number in it at most 10,000",
@@ -13109,7 +13101,6 @@
    "contains": [],
    "extras": [
     "as_whole_times_unit",
-    "equiv_reduce",
     "mixed_notation",
     "product",
     "whole_as_fraction"
@@ -13171,9 +13162,8 @@
   "whole_times_frac_mixed": {
    "contains": [
     "div_fact_remainder",
-    "divide_bracket",
+    "divide_nearby_multiple",
     "to_mixed",
-    "unit_times_digit",
     "whole_times_frac"
    ],
    "extras": [],
