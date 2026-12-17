@@ -61,7 +61,24 @@ def signature(P, rule):
     return f"role {pr.get('role')}, " + (f"{arity} input{'s' if arity != 1 else ''}" if arity is not None else "any number of inputs")
 
 
-def definition(sid, d, names, P):
+def rule_inputs(subject, sid):
+    """Each of sid's rules: the names of the inputs the judge takes, read from the rule's signature."""
+    import inspect
+    try:
+        import rules as R
+        rs = R.load(str(ROOT / "content" / subject))
+    except Exception:
+        return {}
+    out = {}
+    for r, rule in rs.get(sid, {}).items():
+        f = rule.get("check") or rule.get("run")
+        ps = list(inspect.signature(f).parameters.values())[1 if "check" in rule else 0:]
+        out[r] = [q.name for q in ps if q.kind in (q.POSITIONAL_OR_KEYWORD, q.KEYWORD_ONLY)]
+    return out
+
+
+
+def definition(subject, sid, d, names, P):
     takes = (d["takes"] if isinstance(d["takes"], str) else ", ".join(d["takes"])) if "takes" in d else ("the givens of the skill it chooses to use" if sid.startswith("choose:") else "(none listed)")
     lines = [f"- takes: {takes} (the picture stays readable and usable for every one of these, the largest included: interfaces/README.md, \"Components work on any values\")"]
     for g, k in (d.get("givens") or {}).items():
@@ -77,8 +94,13 @@ def definition(sid, d, names, P):
         lines.append(f"- some of its problems also use (extras): {', '.join(f'`{x}`' for x in d["extras"])}")
     if d.get("result"):
         lines.append(f"- its result is {d['result']}")
+    # Each rule's input names (added 2026-12-16). 1. The failure: in a round of eight makers on four skills, every
+    # maker had to guess the judge's input names by probing it or reading its error messages. 2. The names are only in
+    # the rules' code, which makers never open. 3. One lookup per rule. 4. Remove when the definitions state them.
+    ins = rule_inputs(subject, sid)
     for r, w in (d.get("rules") or {}).items():
-        lines.append(f"- rule `{r}`: {w}" if r != "result" else f"- what it produces from its givens (rule `result`): {w}")
+        names_ = f" (judge inputs by name: {', '.join(f'`{n}`' for n in ins[r])})" if ins.get(r) else ""
+        lines.append(f"- rule `{r}`: {w}{names_}" if r != "result" else f"- what it produces from its givens (rule `result`): {w}{names_}")
     for r in d.get("own_steps", []):
         lines.append(f"- own step `{r}`: \"{names['types'].get(r, '(no words yet)')}\"; {signature(P, r)}")
     if sid.startswith("choose:"):
@@ -96,7 +118,7 @@ def brief(subject, sid):
            "Your whole job is this one component (procedure/tasks.md job 4). Read these first, and build to them:", ""]
     out += [f"- `{p}`: " + "; ".join(f"\"{t}\"" if not t.startswith(("§", "every")) else t for t in ts) for p, ts in GOVERNING]
     out += ["", "Never open: " + "; ".join(x.replace("<subject>", subject) for x in NEVER) + ".", "",
-            "## The skill", "", definition(sid, d, names, P), ""]
+            "## The skill", "", definition(subject, sid, d, names, P), ""]
     used = d["contains"] + [c for c in d.get("extras", []) if c not in d["contains"]]
     if used:
         out += ["## The skills it contains, and those some of its problems also use", "",
@@ -113,7 +135,7 @@ def brief(subject, sid):
                 "result is read from theirs.", ""]
         for c in used:
             out += [f"### `{c}`" + ("" if c in have else " (no component yet: report this, don't build it)"), "",
-                    definition(c, defs[c], names, P), ""]
+                    definition(subject, c, defs[c], names, P), ""]
     users = [k for k, v in defs.items() if sid in v["contains"] or sid in v.get("extras", [])]
     if users:
         out += ["## The skills that use it", "",
@@ -166,9 +188,18 @@ def brief(subject, sid):
             # written before building. 4. Remove it when two rounds of makers built without it break the rule no more often.
             "- Before you build, list every change your design makes on screen by itself (anything that moves, fills, counts, "
             "joins, snaps or appears without the player's hand putting it there), and for each, say how a player who has not "
-            "yet worked out this skill's steps could predict it at a glance. Anything they couldn't, such as pieces that settle "
+            "yet worked out this skill's steps could predict it at a glance, a base step's result included (the player still takes "
+            "base steps). Anything they couldn't, such as pieces that settle "
             "into rows and so show a quotient, a remainder or whether something divides, does that working out for them "
             "(interfaces/README.md, \"The interfaces\"): change the design so the player does it. Put the list in your report.",
+            # Steps of several drops (added 2026-12-16). 1. The failure: in a round of eight makers, four bent their
+            # designs to make each step one drop because the packager doesn't replay `part` drops yet: number pads close
+            # to typing, a clock whose geared hands did the borrow, tools that turned themselves. 2. Makers read the
+            # packager's limit as a rule; only the brief tells them it is not. 3. One sentence. 4. Remove once the
+            # packager replays steps of several drops.
+            "- A step may take several drops (framework.ts `part` for each drop before the one that finishes it). The "
+            "packager doesn't replay those yet; that is the library keeper's to fix, so never squeeze a step into one drop, "
+            "or let the screen finish it, to suit the packager: build the design the step needs and say so in your report.",
             # Posing the problems on the component (added 2026-12-09). 1. The failure: multiply's component,
             # handed back, worked out its own step pv.term itself, so a guesser passed every posing; nothing showed it until
             # packaging. 2. It can't be prevented at the source: whether a drop leaves the player a choice depends on the
