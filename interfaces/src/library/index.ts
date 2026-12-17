@@ -6,7 +6,6 @@ import { factors } from "./grade4/factors";
 import { primeTestByFactors } from "./grade4/prime_test_by_factors";
 import { primeTestByFactorPairs } from "./grade4/prime_test_by_factor_pairs";
 import { factorPairs } from "./grade4/factor_pairs";
-import { primesAmong } from "./grade4/primes_among";
 import { completeSymmetric } from "./grade4/complete_symmetric";
 import { equivScale } from "./grade4/equiv_scale";
 import { drawAngle } from "./grade4/draw_angle";
@@ -24,7 +23,6 @@ export const LIBRARY: Record<string, Record<string, AnyDef>> = {
     "factors": factors,
     "prime_test_by_factors": primeTestByFactors,
     "prime_test_by_factor_pairs": primeTestByFactorPairs,
-    "primes_among": primesAmong,
     "equiv_scale": equivScale,
     "time_before": timeBefore,
   },
