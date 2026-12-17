@@ -185,14 +185,20 @@ def brief(subject, sid):
             # ("The interfaces") rules it out; makers read the rule but never tested their own design against it. 2. Only the
             # maker sees its design before it is built; a playtest finds it only after the work is done. 3. It is one list
             # written before building. (2026-12-17: two of four time makers defended a clock that borrowed the hour or flipped
-            # a.m./p.m. by itself as "how a real clock works"; the sentence on real objects answers that.) 4. Remove it when two rounds of makers built without it break the rule no more often.
+            # a.m./p.m. by itself as "how a real clock works"; the sentence on real objects answers that. 2026-12-17: makers then
+            # hid the count a drag had reached and put unit blocks in alphabetical order; the last two sentences answer that.) 4. Remove it when two rounds of makers built without it break the rule no more often.
             "- Before you build, list every change your design makes on screen by itself (anything that moves, fills, counts, "
             "joins, snaps or appears without the player's hand putting it there), and for each, say how a player who has not "
             "yet worked out this skill's steps could predict it at a glance, a base step's result included (the player still takes "
             "base steps). That a real object would do the same, as a clock's hands are geared together, is no reason: what "
             "counts is whether the player could tell the outcome without working it out. Anything they couldn't, such as pieces that settle "
             "into rows and so show a quotient, a remainder or whether something divides, does that working out for them "
-            "(interfaces/README.md, \"The interfaces\"): change the design so the player does it. Put the list in your report.",
+            "(interfaces/README.md, \"The interfaces\"): change the design so the player does it. Put the list in your report. "
+            "Two things the rule doesn't take away: showing what the player's own move has produced so far, such as how "
+            "many columns their drag has reached, is pieces showing what the learner's moves produced (interfaces/README.md, "
+            "\"The interfaces\"), never the interface doing a step; and a layout that is the same for every problem, such as "
+            "units in place-value order, isn't chosen by the answer (P step 5 rule 2). Hiding either makes the design "
+            "harder to use and protects nothing.",
             # Steps of several drops (added 2026-12-16). 1. The failure: in a round of eight makers, four bent their
             # designs to make each step one drop because the packager doesn't replay `part` drops yet: number pads close
             # to typing, a clock whose geared hands did the borrow, tools that turned themselves. 2. Makers read the
