@@ -185,11 +185,13 @@ def brief(subject, sid):
             # that poured into rows by themselves, which does the division for the player, though interfaces/README.md
             # ("The interfaces") rules it out; makers read the rule but never tested their own design against it. 2. Only the
             # maker sees its design before it is built; a playtest finds it only after the work is done. 3. It is one list
-            # written before building. 4. Remove it when two rounds of makers built without it break the rule no more often.
+            # written before building. (2026-12-17: two of four time makers defended a clock that borrowed the hour or flipped
+            # a.m./p.m. by itself as "how a real clock works"; the sentence on real objects answers that.) 4. Remove it when two rounds of makers built without it break the rule no more often.
             "- Before you build, list every change your design makes on screen by itself (anything that moves, fills, counts, "
             "joins, snaps or appears without the player's hand putting it there), and for each, say how a player who has not "
             "yet worked out this skill's steps could predict it at a glance, a base step's result included (the player still takes "
-            "base steps). Anything they couldn't, such as pieces that settle "
+            "base steps). That a real object would do the same, as a clock's hands are geared together, is no reason: what "
+            "counts is whether the player could tell the outcome without working it out. Anything they couldn't, such as pieces that settle "
             "into rows and so show a quotient, a remainder or whether something divides, does that working out for them "
             "(interfaces/README.md, \"The interfaces\"): change the design so the player does it. Put the list in your report.",
             # Steps of several drops (added 2026-12-16). 1. The failure: in a round of eight makers, four bent their
