@@ -8,6 +8,9 @@ The names alone don't fix the order of the rays around the point (a drawing does
 every arrangement of the rays that the measures known allow: each line's two rays are opposite, and each known angle
 is the angle between its two rays one way or the other round. A rule is right on a result some such arrangement
 gives.
+
+The opposite-angle helper below is used by figure_angle_opposite.py, the method that finds the angle across the
+point from a known one in one step.
 """
 import itertools as _it
 
@@ -117,11 +120,6 @@ RULES = {
             "words": "the angles that turn in order from one end of a line through the point to its other end, on one "
                      "side of it, add up to 180°: 180 and the measures of all but one of those angles, which are known",
             "check": _straight_check,
-        },
-        "opposite": {
-            "words": "the measure of the angle across the point from a known angle between two crossing lines: it "
-                     "equals the known angle",
-            "check": _opposite_check,
         },
     },
 }

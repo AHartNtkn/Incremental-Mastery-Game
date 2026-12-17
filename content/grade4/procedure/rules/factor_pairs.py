@@ -22,10 +22,6 @@ def _same_pairs(ps):
     return sorted({tuple(sorted(p)) for p in ps})
 
 
-def _trial(k, n):
-    return _whole(n) % _whole(k) == 0
-
-
 def _collect(n, pairs, tested):
     """Every factor pair, once every number up to the one whose square passes n has been tried: the pairs found, and
     each tried number that divides n with its partner n ÷ it."""
@@ -42,10 +38,6 @@ RULES = {
             "words": "every factor pair of n: each pair of whole numbers whose product is n, once",
             "run": _pairs,
             "same": _same_pairs,
-        },
-        "trial": {
-            "words": "whether k is a factor of n: true if n ÷ k leaves no remainder, false if it leaves one",
-            "run": _trial,
         },
         "collect": {
             "words": "once every whole number from 1 up to the last one whose square is at most n has been tried: "

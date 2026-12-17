@@ -1,1 +1,345 @@
-[]
+[
+ {
+  "skill": "convert_unit_fraction",
+  "form": "convert|q:frac,to:s,unit:s",
+  "takes": "an amount in one unit with a fraction part (a fraction or mixed number) and a smaller unit of the same kind",
+  "produces": "the amount in the smaller unit, the fraction found as one of its equal parts in the smaller unit (how many make one of the larger, divided by its denominator) and then its numerator times that part",
+  "method_steps": {
+   "steps": [
+    "own",
+    "product",
+    "sum",
+    "unit_ratio"
+   ],
+   "uses": [
+    [
+     "own",
+     "product"
+    ],
+    [
+     "own",
+     "sum"
+    ],
+    [
+     "product",
+     "sum"
+    ],
+    [
+     "unit_ratio",
+     "own"
+    ]
+   ]
+  },
+  "example": [
+   12,
+   [
+    12,
+    2
+   ],
+   6
+  ]
+ },
+ {
+  "skill": "dec_from_unit_counts",
+  "form": "from_unit_counts|counts:{0.01:w,1:w}",
+  "takes": "counts of place-value units, some of them tenths or hundredths",
+  "produces": "the number they make, written as a decimal, each count's digit put in its place",
+  "method_steps": {
+   "steps": [
+    "compose_units",
+    "own"
+   ],
+   "uses": [
+    [
+     "compose_units",
+     "own"
+    ]
+   ]
+  },
+  "example": [
+   "3.08"
+  ]
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[dec]",
+  "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers, with tenths or hundredths",
+  "produces": "their total, found by writing each decimal as a fraction or mixed number in tenths or hundredths and adding those; any number equal to it counts, as a fraction, mixed number or decimal",
+  "method_steps": {
+   "steps": [
+    "decimal_to_fraction",
+    "mixed_add",
+    "to_decimal"
+   ],
+   "uses": [
+    [
+     "decimal_to_fraction",
+     "mixed_add"
+    ],
+    [
+     "mixed_add",
+     "to_decimal"
+    ]
+   ]
+  },
+  "example": [
+   [
+    "6 62/100",
+    "2 98/100"
+   ],
+   "9 60/100",
+   "9.6"
+  ]
+ },
+ {
+  "skill": "expr_compare",
+  "form": "expr_compare|left:s,right:frac",
+  "takes": "two expressions built from sums, differences and products of whole numbers and fractions",
+  "produces": "whether they have the same value: yes or no, and if no, which is greater",
+  "method_steps": {
+   "steps": [
+    "own",
+    "whole_times_frac"
+   ],
+   "uses": [
+    [
+     "whole_times_frac",
+     "own"
+    ]
+   ]
+  },
+  "example": [
+   [
+    "18/24",
+    "4/24"
+   ],
+   12,
+   "22/24",
+   ">"
+  ]
+ },
+ {
+  "skill": "expr_compare",
+  "form": "expr_compare|x:s,y:s",
+  "takes": "two expressions built from sums, differences and products of whole numbers and fractions",
+  "produces": "whether they have the same value: yes or no, and if no, which is greater",
+  "method_steps": {
+   "steps": [
+    "own",
+    "whole_times_frac"
+   ],
+   "uses": [
+    [
+     "whole_times_frac",
+     "own"
+    ]
+   ]
+  },
+  "example": [
+   40,
+   "="
+  ]
+ },
+ {
+  "skill": "figure_angle",
+  "form": "figure_angle|figure:{lines:[s],meet:s},find:s,known:{∠AOC:w,∠DOA:w}",
+  "takes": "rays and lines meeting at one point, some angles there measured or marked right",
+  "produces": "the measure of a named angle at that point, from angles that together fill one side of a line through it (180°)",
+  "method_steps": {
+   "steps": [
+    "difference",
+    "own",
+    "sum"
+   ],
+   "uses": [
+    [
+     "own",
+     "difference"
+    ],
+    [
+     "own",
+     "sum"
+    ],
+    [
+     "sum",
+     "difference"
+    ]
+   ]
+  },
+  "example": [
+   [
+    180,
+    20
+   ],
+   160
+  ]
+ },
+ {
+  "skill": "frac_compare_common_denominator",
+  "form": "frac_compare|x:frac,y:frac",
+  "takes": "two fractions or mixed numbers with different denominators and different numerators (a mixed number written as a fraction)",
+  "produces": "which is greater, or that they are equal, by renaming them with a common denominator and comparing numerators",
+  "method_steps": {
+   "steps": [
+    "equiv_with_denominator",
+    "frac_compare"
+   ],
+   "uses": [
+    [
+     "equiv_with_denominator",
+     "frac_compare"
+    ]
+   ]
+  },
+  "example": [
+   "9/12",
+   "<"
+  ]
+ },
+ {
+  "skill": "mixed_sub",
+  "form": "frac_difference|x:frac,y:whole",
+  "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, at least one of them not a fraction",
+  "produces": "their difference: the whole parts subtracted and the fractional parts subtracted, renaming 1 of the minuend's wholes as a fraction where its fractional part is too small",
+  "method_steps": {
+   "steps": [
+    "mixed_rename",
+    "own"
+   ],
+   "uses": [
+    [
+     "mixed_rename",
+     "own"
+    ]
+   ]
+  },
+  "example": [
+   "2 2/3",
+   "1 2/3"
+  ]
+ },
+ {
+  "skill": "money_sum",
+  "form": "money_sum|a:{penny:w},b:{dime:w}",
+  "takes": "two sums of money, each as dollars and coins",
+  "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts: the dollars added and the cents added (or the amounts written in dollars and added), every 100 cents renamed as a dollar",
+  "method_steps": {
+   "steps": [
+    "coins_value_cents",
+    "convert_to_mixed",
+    "own",
+    "sum"
+   ],
+   "uses": [
+    [
+     "coins_value_cents",
+     "own"
+    ],
+    [
+     "coins_value_cents",
+     "sum"
+    ],
+    [
+     "convert_to_mixed",
+     "own"
+    ],
+    [
+     "sum",
+     "convert_to_mixed"
+    ]
+   ]
+  },
+  "example": [
+   "$0.89",
+   "$0.50",
+   "$1.39"
+  ]
+ },
+ {
+  "skill": "part_plus_times_second_then_add",
+  "form": "part_plus_times|a:mixed,k:w",
+  "takes": "an amount and a whole number; a second amount is that many times the first",
+  "produces": "the two amounts together, by finding the second amount (that many times the first) and adding the first to it",
+  "method_steps": {
+   "steps": [
+    "product",
+    "sum"
+   ],
+   "uses": [
+    [
+     "product",
+     "sum"
+    ]
+   ]
+  },
+  "example": [
+   "4 7/8",
+   "6 4/8"
+  ]
+ },
+ {
+  "skill": "side_from_perimeter_attributes",
+  "form": "side_from_perimeter_attributes|P:w,shape:{labels:{0:s},polygon:[[w]],symmetry_lines:w}",
+  "takes": "a shape's perimeter, some side lengths, and facts about equal sides, parallel sides or symmetry",
+  "produces": "the lengths of the sides not given",
+  "method_steps": {
+   "steps": [
+    "divide",
+    "own"
+   ],
+   "uses": [
+    [
+     "own",
+     "divide"
+    ]
+   ]
+  },
+  "example": [
+   [
+    [
+     "0",
+     "1"
+    ],
+    [
+     "2",
+     "3"
+    ]
+   ],
+   [
+    [
+     "0",
+     "3"
+    ],
+    [
+     "1",
+     "2"
+    ]
+   ],
+   [
+    [
+     "0",
+     "1",
+     "2",
+     "3"
+    ]
+   ],
+   16
+  ]
+ },
+ {
+  "skill": "whole_times_frac",
+  "form": "whole_times_frac_mixed|k:w,x:frac",
+  "takes": "a whole number and a fraction",
+  "produces": "their product as a fraction with the given fraction's denominator (numerator the whole number times its numerator)",
+  "method_steps": {
+   "steps": [
+    "own"
+   ],
+   "uses": []
+  },
+  "example": [
+   "18/8",
+   "2 2/8"
+  ]
+ }
+]

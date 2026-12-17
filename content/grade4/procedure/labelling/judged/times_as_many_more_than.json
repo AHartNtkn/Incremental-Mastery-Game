@@ -1,0 +1,44 @@
+{
+ "question": "times_as_many_more_than",
+ "skills": {
+  "times_as_many_more_than": {
+   "takes": "an amount and a whole number",
+   "produces": "how much more than the amount that many times it is, found as that many times the amount less the amount"
+  },
+  "times_as_many_more_than_units": {
+   "takes": "an amount and a whole number",
+   "produces": "how much more than the amount that many times it is, found as one less than that many times the amount"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q192feeed65.s92a1edf9",
+   "method": "times_as_many_more_than",
+   "why": "Multiplies the amount by k, then takes the amount away: the method's steps."
+  },
+  {
+   "solution": "q7742fd72b6.s346a69cb",
+   "method": "times_as_many_more_than",
+   "why": "Sets up k times the amount, multiplies, then takes the amount away: the method's steps."
+  },
+  {
+   "solution": "q92692391e1.sa45e6736",
+   "method": "times_as_many_more_than",
+   "why": "Multiplies the mixed number by k, then takes it away: the method's steps with product and difference done by the mixed-number skills."
+  },
+  {
+   "solution": "q92692391e1.s3d6e31be",
+   "method": "times_as_many_more_than_units",
+   "why": "Takes the k − 1 units that are more and multiplies once: on the same values the times-then-less method multiplies by k and subtracts, so another method."
+  },
+  {
+   "solution": "q5914ac6608.sebb23eda",
+   "method": "times_as_many_more_than_units",
+   "why": "Takes the k − 1 units that are more and multiplies once, the multiplication done by distributing over the mixed number: the units method.",
+   "relabel": {
+    "s4": "whole_times_frac"
+   }
+  }
+ ],
+ "wording_gaps": []
+}

@@ -1,0 +1,24 @@
+{
+ "question": "left_after_groups",
+ "skills": {
+  "left_after_groups": {
+   "takes": "a start amount and k equal groups of size x taken from it",
+   "produces": "how much is left: the start amount less k times x, in any form equal to it"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q6a9a737ebc.s06049c62",
+   "method": "left_after_groups",
+   "why": "finds the k groups' total (whole times fraction, renamed as a mixed number) and takes it from the start; the take is done whole part first (own split step), then the fraction by mixed_sub"
+  },
+  {
+   "solution": "q6a9a737ebc.sa9b0fb3c",
+   "method": "left_after_groups",
+   "why": "finds the k groups' total and takes it from the start; the take is done by renaming the start as a fraction and subtracting like fractions, another way of doing the same subtraction, so the same method"
+  }
+ ],
+ "wording_gaps": [
+  "Step 3, \"Steps that recur together\": a group that does what a listed skill does \"is labelled as one step of that skill\". In q6a9a737ebc.s06049c62 the steps s3 (split), s4 (base) and s5 (mixed_sub) together take 2 1/4 from 4, which mixed_sub does in one step; the division can't be changed here, so s3 keeps an own rule of left_after_groups. P doesn't say how to label an inner step of a group that should have been one step (job 2 could merge s3-s5 into one mixed_sub step)."
+ ]
+}

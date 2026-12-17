@@ -4,6 +4,8 @@ Written by job 3 from the divided solutions. Values are written the way the prob
 numbers; decimals, fractions and mixed numbers as strings ("4.50", "7/12", "4 4/10"), with a unit after the number
 where the problem gives one ("3 kg"); counts of place-value units as a record {unit: count} keyed "100", "10", "1",
 "0.1", "0.01"; true/false as booleans.
+
+dec_compare is the method that compares the digits place by place; dec_compare_number_line and dec_compare_hundredths are the other methods.
 """
 import re
 from fractions import Fraction as _F
@@ -151,24 +153,14 @@ RULES = {
             "run": _greater,
             "same": _same_num,
         },
-        "locate": {
-            "words": "the point where the number lies on a number line marked in tenths and hundredths, named by the "
-                     "decimal at that point",
-            "run": lambda x: _dec(_val(x)),
-            "same": _same_num,
-        },
-        "hundredths": {
-            "words": "the number written as a count of hundredths, a fraction over 100; for two numbers, each of them "
-                     "so, in the same order",
-            "run": lambda x, y=None: _hundredths(x) if y is None else [_hundredths(x), _hundredths(y)],
-        },
         "place_to_compare": {
             "words": "the largest place (hundreds, tens, ones, tenths, hundredths) in which the two numbers' digits "
                      "differ, the place whose digits decide which is greater; \"none\" if no place differs",
             "run": _first_difference,
         },
         "compare": {
-            "words": "the greater of the two numbers, or \"equal\" when they are the same number",
+            "words": "the greater of the two decimals by their digits from the largest place down: the one with the greater digit in "
+                     "the largest place where they differ, or \"equal\" when no place differs",
             "run": _greater,
             "same": _same_num,
         },

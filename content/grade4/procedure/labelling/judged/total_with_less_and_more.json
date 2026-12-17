@@ -1,0 +1,26 @@
+{
+ "question": "total_with_less_and_more",
+ "skills": {
+  "total_with_less_and_more": {
+   "takes": "an amount b, an amount d1 and an amount d2: a second amount is d1 less than b, a third is d2 more than b",
+   "produces": "the three amounts together, found as three times b less the difference of d1 and d2, in two units"
+  },
+  "total_with_less_and_more_each_amount": {
+   "takes": "an amount b, an amount d1 and an amount d2: a second amount is d1 less than b, a third is d2 more than b",
+   "produces": "the three amounts together, found by working out the second amount and the third each on its own and adding all three, in two units"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q5567081236.sa21351f9",
+   "method": "total_with_less_and_more",
+   "why": "Regroups the total as three times b less (d1 minus d2) and works those two out: the method its own regroup, split and join steps define; its answer is the method result in two units."
+  },
+  {
+   "solution": "q5567081236.sffe61ab9",
+   "method": "total_with_less_and_more_each_amount",
+   "why": "Finds b less d1 and b plus d2 each on its own and adds the three: on the same values the regrouping method takes different steps (no three times b, no d1 minus d2), so another method. Working in grams and converting back is its sum done another way, so the two-unit answer is its result."
+  }
+ ],
+ "wording_gaps": []
+}

@@ -1,0 +1,44 @@
+{
+ "question": "money_as_dollars",
+ "skills": {
+  "money_as_dollars": {
+   "takes": "numbers of pennies, dimes and quarters",
+   "produces": "what they are worth as a fraction of a dollar (their cents over 100, or an equal fraction) and as dollars written with a decimal point and two places, by finding their cents and writing them over 100"
+  },
+  "money_as_dollars_unit_fraction": {
+   "takes": "a number of coins of one kind: pennies, dimes or quarters",
+   "produces": "what they are worth as a fraction of a dollar and as dollars written with a decimal point and two places, by taking the fraction of a dollar one coin is and multiplying it by how many coins there are"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q1dafaac119.se7692250",
+   "method": "money_as_dollars_unit_fraction",
+   "why": "takes the fraction of a dollar one coin is (times the count where there is more than one), where money_as_dollars finds the coins' cents and writes them over 100: different steps on the same values"
+  },
+  {
+   "solution": "q592e9b615e.s44801e74",
+   "method": "money_as_dollars",
+   "why": "finds the coins' cents, writes them over 100, then as dollars with a decimal point (renaming as a mixed number first is another skill on the way)"
+  },
+  {
+   "solution": "q994b44f8c1.s52d038df",
+   "method": "money_as_dollars",
+   "why": "finds the coins' cents, writes them over 100, then as dollars with a decimal point (renaming as a mixed number first is another skill on the way)"
+  },
+  {
+   "solution": "qbcd1be6b52.s4d21d6c6",
+   "method": "money_as_dollars_unit_fraction",
+   "why": "takes the fraction of a dollar one coin is (times the count where there is more than one), where money_as_dollars finds the coins' cents and writes them over 100: different steps on the same values"
+  },
+  {
+   "solution": "qc6c8e8b991.sc4a397af",
+   "method": "money_as_dollars",
+   "relabel": {
+    "s2": "coins_value_cents"
+   },
+   "why": "finds the coins' cents, writes them over 100 and as a decimal; the one-coin fraction it also gives is an equal fraction of the answer; the cents step is what coins_value_cents does"
+  }
+ ],
+ "wording_gaps": []
+}

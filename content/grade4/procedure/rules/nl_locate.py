@@ -92,12 +92,18 @@ def _mark_values(marks=None, line=None):
     return [_val(m) for m in (marks if marks is not None else _marks(line))]
 
 
-def _point(x, marks=None, line=None):
-    """The point where x falls: x itself, which must lie on the line, between its first and last marks."""
+def _point(x, marks=None, line=None, half=None):
+    """The point where x falls: x itself, which must lie on the line, between its first and last marks; where
+    half, x's fraction part against one half ("<", "=" or ">"), has been worked out, x must be on that side of the
+    half-way point between the wholes it lies between."""
     kind, q = _val(x)
     ms = _mark_values(marks, line)
     if any(k != kind for k, _ in ms) or not ms[0][1] <= q <= ms[-1][1]:
         raise ValueError((x, marks, line))
+    if half is not None:
+        frac = q - (q.numerator // q.denominator)
+        if half != {-1: "<", 0: "=", 1: ">"}[(frac > _F(1, 2)) - (frac < _F(1, 2))]:
+            raise ValueError((x, half))
     return x
 
 
@@ -148,7 +154,8 @@ RULES = {
         },
         "point": {
             "words": "the point where the number falls among the marks: the number's own place, after the last mark "
-                     "not past it and before the next",
+                     "not past it and before the next (and, where its fraction part has been compared with one half, "
+                     "before, at or after half-way between the wholes it lies between, as that comparison gives)",
             "run": _point,
             "same": _same_num,
         },

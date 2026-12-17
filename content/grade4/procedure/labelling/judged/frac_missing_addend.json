@@ -1,0 +1,77 @@
+{
+ "question": "frac_missing_addend",
+ "skills": {
+  "frac_missing_addend_count_up": {
+   "takes": "an addition equation in fractions or mixed numbers with one addend unknown",
+   "produces": "the unknown addend, in any form equal to it, by counting up from the known addend to the sum in the known addend's unit fraction"
+  },
+  "frac_missing_addend_parts": {
+   "takes": "an addition equation in fractions or mixed numbers with one addend unknown",
+   "produces": "the unknown addend, in any form equal to it, by finding its fractional part (what the addends' fractional parts must make, less the known one) and the whole that carries, then its whole part from the whole parts, and joining the two"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q013ca11739.sff737544",
+   "method": "frac_missing_addend_count_up",
+   "why": "counts up from the known addend to the sum in its unit fraction (a whole sum first written in that unit where needed)"
+  },
+  {
+   "solution": "q01643eb65a.s9b6eed65",
+   "method": "frac_missing_addend_count_up",
+   "why": "counts up from the known addend to the sum in its unit fraction (a whole sum first written in that unit where needed)"
+  },
+  {
+   "solution": "q0b4865edfe.s800aa8fc",
+   "method": "frac_missing_addend_count_up",
+   "why": "counts up from the known addend to the sum in its unit fraction (a whole sum first written in that unit where needed)"
+  },
+  {
+   "solution": "q6af0000bd8.sf1630a69",
+   "method": "frac_missing_addend_count_up",
+   "why": "counts up from the known addend to the sum in its unit fraction (a whole sum first written in that unit where needed)"
+  },
+  {
+   "solution": "q81a6c5cc3a.s6d811a24",
+   "method": "frac_missing_addend_count_up",
+   "why": "counts up from the known addend to the sum in its unit fraction (a whole sum first written in that unit where needed)"
+  },
+  {
+   "solution": "qa0f33a6d2a.s2e0b05cf",
+   "method": "frac_missing_addend_count_up",
+   "why": "counts up from the known addend to the sum in its unit fraction (a whole sum first written in that unit where needed)"
+  },
+  {
+   "solution": "qa0f33a6d2a.s2f86ee9b",
+   "method": "frac_missing_addend_count_up",
+   "why": "counts up from a to s by adding unit fractions one at a time and counting them: the count-up step done by a group of steps"
+  },
+  {
+   "solution": "qa51cbb8d9e.s496503e8",
+   "method": "frac_missing_addend_count_up",
+   "why": "counts up from the known addend to the sum in its unit fraction (a whole sum first written in that unit where needed)"
+  },
+  {
+   "solution": "qc9443cbb29.s44b747bb",
+   "method": "frac_missing_addend_parts",
+   "why": "splits into fractional and whole parts (target for the parts, carry, whole part, join) where counting up would take the addend in one step; the missing fractional part is found by counting up",
+   "relabel": {
+    "s2": "frac_missing_addend_count_up"
+   }
+  },
+  {
+   "solution": "qd47533ca73.s2c68a6d5",
+   "method": "frac_missing_addend_parts",
+   "why": "splits into fractional and whole parts (target for the parts, carry, whole part, join) where counting up would take the addend in one step; the missing fractional part is found by counting up",
+   "relabel": {
+    "s1": "frac_missing_addend_count_up"
+   }
+  },
+  {
+   "solution": "qfa7d10323b.s10897d6a",
+   "method": "frac_missing_addend_count_up",
+   "why": "counts up from a to s in eighths (the completing part found first by adding like fractions)"
+  }
+ ],
+ "wording_gaps": []
+}

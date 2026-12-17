@@ -1,0 +1,48 @@
+{
+ "question": "groups_rescale",
+ "skills": {
+  "groups_rescale_times_as_many": {
+   "takes": "the total of some number of equal groups, and another number of groups that is a whole number of times as many",
+   "produces": "the total of that many groups, by finding how many times as many groups there are and taking the total that many times"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0ad7a99447.se68482b6",
+   "method": "groups_rescale",
+   "why": "Same steps as the method: the total divided by the number of groups for one group's size, then that size times the new number of groups."
+  },
+  {
+   "solution": "qa51269c3b7.s17f5c5f2",
+   "method": "groups_rescale_times_as_many",
+   "why": "Finds how many times the old number of groups the new one is and scales the total by it, never finding one group's size: different steps on the same values.",
+   "relabel": {
+    "s1": "ratio_of"
+   }
+  },
+  {
+   "solution": "qb393cdc7c5.sc4d17a2e",
+   "method": "groups_rescale",
+   "why": "Same steps as the method: the total divided by the number of groups for one group's size, then that size times the new number of groups."
+  },
+  {
+   "solution": "qcd0c706378.sd8c6c98f",
+   "method": "groups_rescale",
+   "why": "Same steps as the method: the total divided by the number of groups for one group's size, then that size times the new number of groups."
+  },
+  {
+   "solution": "qcebeaa2ac8.s93aaaeb4",
+   "method": "groups_rescale",
+   "why": "Same steps as the method: the total divided by the number of groups for one group's size, then that size times the new number of groups."
+  },
+  {
+   "solution": "qdf99a82939.s7d3450f5",
+   "method": "groups_rescale",
+   "why": "Same method; the total in ounces (s4) is the result, and writing it in pounds and ounces (s5) is a rewrite after it.",
+   "result_steps": [
+    "s4"
+   ]
+  }
+ ],
+ "wording_gaps": []
+}

@@ -140,6 +140,12 @@ def _claim_check(result, claim):
     return n >= lo and (hi is None or n <= hi) and kind(n) and not prop(n)
 
 
+def _takes(claim):
+    """A claim that every number with one factor has some other factors, with no range."""
+    t = " ".join(claim.lower().split())
+    return _re.fullmatch(r"every (?:whole )?numbers? with factor " + _NUM + r" has factors? .+", t) is not None
+
+
 def _sub_product(f, factors):
     """Whether f is the product of some of the factors (each used at most once)."""
     def go(i, left):
@@ -165,6 +171,7 @@ RULES = {
                      "it does; otherwise [false, n] with n any one number of that kind, in the range, without the "
                      "property",
             "check": _claim_check,
+            "takes": _takes,
         },
         "product": {
             "words": "the factor every such number has, written as a product of whole numbers greater than 1, so "

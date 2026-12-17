@@ -51,10 +51,6 @@ RULES = {
             "run": _from_pairs,
             "same": _same_set,
         },
-        "trial": {
-            "words": "whether k is a factor of n: true if n ÷ k leaves no remainder, false if it leaves one",
-            "run": lambda k, n: _whole(n) % _whole(k) == 0,
-        },
         "rest": {
             "words": "once every whole number up to the last one whose square is at most the number is either in a "
                      "factor pair found or has been tried: the factors that are in no pair found (none, since each "

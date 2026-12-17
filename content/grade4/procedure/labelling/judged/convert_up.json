@@ -1,0 +1,66 @@
+{
+ "question": "convert_up",
+ "skills": {
+  "convert_up": {
+   "takes": "an amount in one unit and a larger unit of the same kind",
+   "produces": "the amount in the larger unit: the amount over how many of the smaller unit make one of the larger, as a fraction of the larger unit (a whole number where it is one)"
+  },
+  "convert_up_groups": {
+   "takes": "an amount in one unit and a larger unit of the same kind",
+   "produces": "the amount as whole larger units and what is left: the amount, in a smaller unit both are counted in, made into groups each one larger unit in size, the groups counted as larger units and what is left named in the smaller unit"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q35b8ac9cac.se6df0173",
+   "method": "convert_up_groups",
+   "relabel": {
+    "s2": "convert_up_groups",
+    "s3": "convert_up_groups"
+   },
+   "why": "makes groups of the smaller unit, each one larger unit, and renames them as larger units, where convert_up writes the amount over the ratio as one fraction: different steps on the same values, so another method"
+  },
+  {
+   "solution": "q39d0ed930b.s3dd00d87",
+   "method": "convert_up",
+   "result_steps": [
+    "s2"
+   ],
+   "relabel": {
+    "s3": "to_decimal"
+   },
+   "why": "the amount over the ratio as a fraction of the larger unit; s3 writes that fraction as a decimal, which is to_decimal used after the method"
+  },
+  {
+   "solution": "q4420b6289b.s593397df",
+   "method": "convert_up_groups",
+   "relabel": {
+    "s2": "convert_up_groups",
+    "s3": "convert_up_groups"
+   },
+   "why": "makes groups of the smaller unit, each one larger unit, and renames them as larger units, where convert_up writes the amount over the ratio as one fraction: different steps on the same values, so another method"
+  },
+  {
+   "solution": "q6d3edcb009.s233cfbba",
+   "method": "convert_up",
+   "why": "the amount over the ratio as a fraction of the larger unit"
+  },
+  {
+   "solution": "q7ae932bf8f.scf4a8d71",
+   "method": "convert_up",
+   "why": "the amount over the ratio as a fraction of the larger unit"
+  },
+  {
+   "solution": "q8382d44f46.sfc894f96",
+   "method": "convert_up_groups",
+   "relabel": {
+    "s1": "convert_up_groups",
+    "s4": "convert_up_groups"
+   },
+   "why": "restates the amount in a smaller unit both units are counted in (what these values call for), divides by the larger unit's size and names quotient and remainder: the groups method with divide doing the grouping, so merged from convert_up_by_divide"
+  }
+ ],
+ "wording_gaps": [
+  "\"A solution that takes different steps on values the nearest method handles with its own steps is another method\": the groups route cannot handle an amount less than one larger unit except as 0 and a remainder, which answers in another form; judged that the fraction route handles every value, so on whole multiples the groups solutions take different steps and are another method (convert_up_groups), and the quotient-and-remainder solution is that method with divide doing the grouping."
+ ]
+}

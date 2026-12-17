@@ -95,14 +95,6 @@ def _split(n, side):
     return [[_n(n), f"{_out(q)} {u}"] for q, u in ps]
 
 
-def _add(a, b):
-    ta, ua = _amount(a)
-    tb, ub = _amount(b)
-    units = sorted(set(ua) | set(ub), key=lambda u: -_SIZE[u][0])
-    if bool(ua) != bool(ub):
-        raise ValueError("a length with units and one without")
-    return _write(ta + tb, units)
-
 
 RULES = {
     "perimeter_of_kind": {
@@ -130,12 +122,6 @@ RULES = {
             "words": "n times an amount in two units, set up as n times each unit's part: [[n, the larger unit's "
                      "part], [n, the smaller unit's part]]",
             "run": _split,
-        },
-        "add": {
-            "words": "two lengths added, written in the larger unit and the smaller, the smaller less than one of "
-                     "the larger",
-            "run": _add,
-            "same": _same,
         },
     },
 }

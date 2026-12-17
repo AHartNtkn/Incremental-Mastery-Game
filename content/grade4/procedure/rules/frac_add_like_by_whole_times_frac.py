@@ -32,6 +32,15 @@ def _as_times(xs):
     return [len(xs), xs[0]]
 
 
+def _takes(xs):
+    try:
+        _as_times(xs)
+        _den(xs[0])
+        return True
+    except ValueError:
+        return False
+
+
 def _sum(xs):
     dens = {_den(x) for x in xs}
     if len(dens) != 1:
@@ -43,9 +52,10 @@ def _sum(xs):
 RULES = {
     "frac_add_like_by_whole_times_frac": {
         "result": {
-            "words": "the sum of fractions that share a denominator, the numerators added over that denominator; any "
-                     "number equal to it counts (a mixed number, a whole number)",
+            "words": "the sum of one fraction added to itself two or more times: how many times it is added times its "
+                     "numerator, over its denominator; any number equal to it counts (a mixed number, a whole number)",
             "run": _sum,
+            "takes": _takes,
             "same": lambda v: str(_value(v)),
         },
         "as_times": {

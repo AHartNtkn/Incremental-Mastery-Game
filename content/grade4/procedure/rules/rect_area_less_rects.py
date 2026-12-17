@@ -216,23 +216,12 @@ RULES = {
             "run": lambda whole, cut: [whole, cut],
             "same": lambda v: [_same_part(p) for p in v],
         },
-        "add": {
-            "words": "an area as a sum of rectangles' areas, set up: each rectangle's [length, width], the products to "
-                     "add",
-            "run": lambda pieces: [list(p) for p in pieces],
-            "same": lambda v: _bag(_bag(_drop(x) for x in p) for p in v),
-        },
         "pack": {
             "words": "the rectangles inside put together so that they fill a larger rectangle (a block) but for a "
                      "rectangular gap: {\"whole\": the block's two sides, \"gap\": the gap's two sides}, each side a "
                      "length, or for the block the lengths laid end to end that make it, or for the gap [a length, "
                      "the part of it the rectangles cover]",
             "check": _pack_check,
-        },
-        "split_rest": {
-            "words": "the part of the rectangle the ones inside leave uncovered, cut into rectangles: each [side, "
-                     "side], a side being a length or [a length, the part of it taken off]",
-            "check": _split_check,
         },
     },
 }

@@ -107,26 +107,5 @@ RULES = {
                      "known; any unused digit where no range is known); null where no unused digit can go there",
             "check": _next_digit,
         },
-        "pick_number": {
-            "words": "a number made of the given count of the digits, each used at most once, not starting with 0",
-            "check": lambda result, digits, choose, t: isinstance(result, int) and _made_of(result, digits, choose),
-        },
-        "all_in_range": {
-            "words": "every number made of the digits that lies in the range",
-            "run": lambda range, digits, choose=None: [n for n in _irange(range[0], range[1])
-                                                       if _made_of(n, digits, choose)],
-            "same": sorted,
-        },
-        "pick": {
-            "words": "of the numbers found, the least where which is \"least\", the greatest where it is \"greatest\", "
-                     "as comparing them shows",
-            "run": lambda ns, which: (min if which == "least" else max)(ns) if which in ("least", "greatest")
-            else (_ for _ in ()).throw(ValueError(which)),
-        },
-        "keep": {
-            "words": "the number, kept as the answer once it is seen to lie in the range of numbers that round to "
-                     "the target; null if it doesn't",
-            "run": _keep,
-        },
     },
 }

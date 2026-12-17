@@ -1,0 +1,57 @@
+{
+ "question": "expr_compare",
+ "skills": {
+  "expr_compare_bound": {
+   "takes": "a sum of positive numbers and a number, where one addend alone is at least that number",
+   "produces": "that the sum is greater, seen by comparing that one addend with the number, without working out the sum"
+  },
+  "expr_compare_estimate": {
+   "takes": "a sum of whole numbers and a whole number, far enough apart that cutting each addend down to one place settles which is greater",
+   "produces": "which is greater, found by adding the addends cut down to one place and comparing that rough sum with the number"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q2b9c95fa07.sb345d88e",
+   "method": "expr_compare",
+   "why": "works out the value of each side (as far as the comparison needs) with the skills its expressions call for and compares the values: expr_compare's route, kept (the final comparison is the fraction comparison question's step)"
+  },
+  {
+   "solution": "q76f27c364e.sd46b2780",
+   "method": "expr_compare",
+   "why": "works out the value of each side (as far as the comparison needs) with the skills its expressions call for and compares the values: expr_compare's route, kept; it stops once both sides read the same, a comparison of the two expressions"
+  },
+  {
+   "solution": "q81ca722bae.s03dcf37f",
+   "method": "expr_compare",
+   "why": "works out the value of each side (as far as the comparison needs) with the skills its expressions call for and compares the values: expr_compare's route, kept; writing the whole number in the sum's unit is how its values compare"
+  },
+  {
+   "solution": "q9830ad9e1c.sa3614b8a",
+   "method": "expr_compare",
+   "why": "works out the value of each side (as far as the comparison needs) with the skills its expressions call for and compares the values: expr_compare's route, kept"
+  },
+  {
+   "solution": "q1cea22715b.se242d613",
+   "method": "expr_compare",
+   "relabel": {
+    "s3": "base",
+    "s4": "expr_compare"
+   },
+   "why": "the product is already a count of twelfths (its value in another notation); the whole number is written in twelfths and the two compared, the steps expr_compare takes on these values, as in q81ca722bae; the old *_by_times_ten_whole_times_frac split only named skills it used, so merged: s3 only writes the count over the unit (base, as there), s4 is expr_compare's compare (inputs renamed to its rule)"
+  },
+  {
+   "solution": "q2b9c95fa07.s12d70978",
+   "method": "expr_compare_bound",
+   "why": "on the same problem expr_compare adds the two fractions (q2b9c95fa07.sb345d88e); this solution never forms the sum, it compares one addend with the other side and concludes from that: different steps on values expr_compare handles, so a new method"
+  },
+  {
+   "solution": "q0805a8d5b3.sd9d7a20e",
+   "method": "expr_compare_estimate",
+   "why": "expr_compare would add the two numbers exactly; this solution adds them cut down to thousands and compares that rough sum (a different value, not the same result another way): a new method; s2's inputs renamed to its own rule"
+  }
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way, whether by another method of that skill, by another skill that produces the same result from the same values ... does not make a different method\": whether working a side out only roughly (an estimate or a bound that settles the comparison) counts as doing the evaluating skill another way is not said; judged a new method because the step's result differs, though the question's answer is the same"
+ ]
+}

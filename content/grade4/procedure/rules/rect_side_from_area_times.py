@@ -30,10 +30,6 @@ RULES = {
                      "factor of area × k = A), in that order",
             "run": lambda A, k: [A, k],
         },
-        "area": {
-            "words": "the rectangle's area: A divided by k",
-            "run": lambda A, k: _out(_F(A) / k),
-        },
         "side_setup": {
             "words": "the rectangle's area and its given side, the two numbers to divide to find the other side (or "
                      "the product and the known factor of area = side × other side), in that order",

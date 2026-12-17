@@ -2,7 +2,8 @@
 
 Written by job 3 from the divided solutions. An amount is a whole number (a count of ones), or a count of one
 place-value unit written the way the problems' givens write counts of units, as a record {unit's value: count} such as
-{"100": 5} for 5 hundreds ("5 hundreds" is read too); a bracket is [lower, upper].
+{"100": 5} for 5 hundreds ("5 hundreds" is read too); a bracket is [lower, upper]. A trial is [count, count ×
+divisor, how that product compares with a]: "<", "=" or ">".
 """
 import re as _re
 
@@ -61,6 +62,56 @@ def _bracket_check(result, a, b):
     return b * q <= a < b * (q + p)
 
 
+def _cmp(x, y):
+    return "<" if x < y else "=" if x == y else ">"
+
+
+def _whole(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _try(result, b, left):
+    """Any count may be tried; the trial is right when its product and comparison are."""
+    if not (isinstance(result, list) and len(result) == 3):
+        return False
+    count, product, c = result
+    return _whole(count) and count > 0 and product == count * b and c == _cmp(product, left)
+
+
+def _count(trial, b):
+    """The count of a trial, written as a trial or as its product alone (then the divisor gives the count)."""
+    if isinstance(trial, list):
+        return trial[0]
+    if b is None or trial % b:
+        raise ValueError("a product alone needs the divisor")
+    return trial // b
+
+
+def _power_of_ten(n):
+    while n > 1 and n % 10 == 0:
+        n //= 10
+    return n == 1
+
+
+def _bracket(fits, over, b=None):
+    lo, hi = _count(fits, b), _count(over, b)
+    if isinstance(fits, list) and fits[2] == ">" or isinstance(over, list) and over[2] != ">":
+        raise ValueError("the first trial must fit and the second must not")
+    if hi <= lo or not _power_of_ten(hi - lo):
+        raise ValueError("not two trials one unit apart")
+    return lo
+
+
+def _start_unit(a, b):
+    if b > a:
+        raise ValueError("less than one divisor in the number")
+    u = 1
+    while b * u * 10 <= a:
+        u *= 10
+    return u
+
+
+
 def _qr(v):
     """A quotient alone, or [quotient, remainder]; a quotient alone has nothing left."""
     return [_amount(x) for x in v] if isinstance(v, list) else [_amount(v), 0]
@@ -73,16 +124,27 @@ RULES = {
             "run": lambda a, b: [a // b, a % b],
             "same": _qr,
         },
-        "bracket": {
+        "round_down": {
             "words": "the quotient of a ÷ b rounded down to some place (ones, tens, hundreds, ...): the multiple q of "
                      "that place value p with b × q at most a and b × (q + p) more than a, so that a lies between "
                      "those two multiples of b; written as q, as a count of that place, or as the bracket [q, q + p]",
             "check": _bracket_check,
         },
-        "combine": {
-            "words": "the quotient: the sum of the parts of the quotient found place by place",
-            "run": lambda parts: sum(_amount(p) for p in parts),
-            "same": _amount,
+        "try": {
+            "words": "a trial: a count of the divisor (any count), the divisor times that count, and how that product "
+                     "compares with the number being divided (\"<\", \"=\" or \">\")",
+            "check": _try,
+        },
+        "bracket": {
+            "words": "the part of the quotient found so far, from two trials one unit of counting apart (by hundreds, "
+                     "tens or ones), the smaller fitting and the larger not: the smaller trial's count (from a product "
+                     "alone, the product divided by the divisor)",
+            "run": _bracket,
+        },
+        "start_unit": {
+            "words": "the unit to count the divisor in first: the greatest of 1, 10, 100, 1,000 and so on whose "
+                     "product with the divisor is not more than the number",
+            "run": _start_unit,
         },
     },
 }

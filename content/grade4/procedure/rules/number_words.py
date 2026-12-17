@@ -2,7 +2,8 @@
 
 Written by job 3 from the divided solutions. A number's name is a string of words ("six hundred eight million, four
 hundred thirty thousand, three hundred twenty-five"); a period is its count (0 to 999) and its unit's value (1,
-1000, 1000000, ...), or a record {unit's value: count}.
+1000, 1000000, ...), or a record {unit's value: count}, or the whole number the period comes to (27000 for twenty-seven
+thousand).
 """
 
 _ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen " \
@@ -46,6 +47,8 @@ def _join(periods):
         if isinstance(p, dict):
             (u, c), = p.items()
             p = _period(c, u)
+        elif isinstance(p, int):
+            p = _words(p)
         out.append(p)
     return ", ".join(out)
 
@@ -63,7 +66,8 @@ RULES = {
             "run": _period,
         },
         "join": {
-            "words": "the periods' words put together, largest period first, separated by commas",
+            "words": "the periods' words put together, largest period first, separated by commas (a period given as the "
+                     "number it comes to is read first, as its count followed by its name)",
             "run": _join,
         },
     },

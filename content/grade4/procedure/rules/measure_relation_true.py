@@ -109,17 +109,25 @@ def _result(a, rel, b):
     return _verdict(x, y, rel)
 
 
+def _answer_ok(result, v):
+    """[holds, relation] as worked out; where the relation holds, true alone also gives it (the reason is the relation
+    the problem names)."""
+    return result == v or (v[0] and result is True)
+
+
 RULES = {
     "measure_relation_true": {
         "result": {
             "words": "whether the first amount stands in the relation to the second, both written in one unit, and "
-                     "as the reason the relation that does hold between them: [true or false, <, = or >]",
-            "run": _result,
+                     "as the reason the relation that does hold between them: [true or false, <, = or >]; where it "
+                     "holds, true alone (the reason being the relation named)",
+            "check": lambda result, a, rel, b: _answer_ok(result, _result(a, rel, b)),
         },
         "test": {
             "words": "two amounts as numbers of one unit, and a relation: whether the first stands in that relation "
-                     "to the second, and the relation that does hold: [true or false, <, = or >]",
-            "run": lambda a, b, rel: _verdict(_val(a), _val(b), rel),
+                     "to the second, and the relation that does hold: [true or false, <, = or >]; where it holds, "
+                     "true alone (the reason being the relation named)",
+            "check": lambda result, a, b, rel: _answer_ok(result, _verdict(_val(a), _val(b), rel)),
         },
     },
 }

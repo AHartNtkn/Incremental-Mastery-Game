@@ -110,23 +110,6 @@ RULES = {
                      "rounds to either",
             "check": _round_check,
         },
-        "round_whole": {
-            "words": "the number rounded to the nearest whole: its fraction part below a half rounds down, from a "
-                     "half up rounds up",
-            "run": _round_whole,
-            "same": _value,
-        },
-        "unit": {
-            "words": "whether to estimate with halves or wholes, from the numbers and the numbers rounded to the "
-                     "nearest whole: halves where rounding to wholes moved one number up and the other down (so the "
-                     "estimate moves away from the difference), wholes otherwise",
-            "run": _unit,
-        },
-        "rename": {
-            "words": "a whole number written as one whole fewer and that whole as two halves, so that a half can "
-                     "be taken from it",
-            "run": _rename,
-        },
         "halfway": {
             "words": "the point halfway between the whole or half just below the number and the whole or half just "
                      "above it",

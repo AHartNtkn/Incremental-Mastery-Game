@@ -31,10 +31,10 @@
    ],
    "produces": ">",
    "inputs": {
-    "a": "4 1/7",
+    "x": "4 1/7",
     "b": 4
    },
-   "rule": "compare"
+   "rule": "vs"
   },
   {
    "id": "s4",
@@ -43,10 +43,10 @@
    ],
    "produces": "<",
    "inputs": {
-    "a": "3 7/8",
+    "x": "3 7/8",
     "b": 4
    },
-   "rule": "compare"
+   "rule": "vs"
   },
   {
    "id": "s5",
@@ -56,10 +56,11 @@
    ],
    "produces": ">",
    "inputs": {
-    "first": ">",
-    "second": "<"
+    "x_vs": ">",
+    "y_vs": "<",
+    "b": 4
    },
-   "rule": "through"
+   "rule": "compare"
   }
  ],
  "answer": [

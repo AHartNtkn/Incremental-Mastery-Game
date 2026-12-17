@@ -1,0 +1,71 @@
+{
+ "question": "money_sum",
+ "skills": {
+  "money_sum": {
+   "takes": "two sums of money, each as dollars and coins",
+   "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts: the dollars added and the cents added (or the amounts written in dollars and added), every 100 cents renamed as a dollar"
+  },
+  "money_sum_make_dollar": {
+   "takes": "two sums of money, each as dollars and coins, whose cents together make at least one dollar",
+   "produces": "their total in dollars, written with a decimal point and two places, or as a mixed number of dollars over 100; either counts: part of one amount's cents taken to make the other amount up to a whole dollar, and what is left added to that"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q17bb56cebb.s10452c9d",
+   "method": "money_sum",
+   "why": "adds the dollars and the cents (or the amounts written in dollars), renaming 100 cents as a dollar; the additions done by other skills are the same method"
+  },
+  {
+   "solution": "q2008f29ca7.sbb4dccc8",
+   "method": "money_sum",
+   "why": "adds the dollars and the cents (or the amounts written in dollars), renaming 100 cents as a dollar; the additions done by other skills are the same method"
+  },
+  {
+   "solution": "q3b11a2b1fd.sd27f183f",
+   "method": "money_sum_make_dollar",
+   "why": "takes from one amount's cents what makes the other up to a whole dollar, then adds what is left, where money_sum adds the cents and renames 100 as a dollar: different steps on the same values"
+  },
+  {
+   "solution": "q45d7d21808.sb8bc5b7e",
+   "method": "money_sum_make_dollar",
+   "why": "takes from one amount's cents what makes the other up to a whole dollar, then adds what is left, where money_sum adds the cents and renames 100 as a dollar: different steps on the same values"
+  },
+  {
+   "solution": "q45d7d21808.sbb02e376",
+   "method": "money_sum",
+   "why": "adds the dollars and the cents (or the amounts written in dollars), renaming 100 cents as a dollar; the additions done by other skills are the same method"
+  },
+  {
+   "solution": "q604a9527ae.s62674902",
+   "method": "money_sum",
+   "why": "adds the dollars and the cents (or the amounts written in dollars), renaming 100 cents as a dollar; the additions done by other skills are the same method"
+  },
+  {
+   "solution": "q864b81a4f9.s02017d0f",
+   "method": "money_sum_make_dollar",
+   "why": "takes from one amount's cents what makes the other up to a whole dollar, then adds what is left, where money_sum adds the cents and renames 100 as a dollar: different steps on the same values"
+  },
+  {
+   "solution": "qc944514b60.sb315e84e",
+   "method": "money_sum",
+   "why": "adds the dollars and the cents (or the amounts written in dollars), renaming 100 cents as a dollar; the additions done by other skills are the same method"
+  },
+  {
+   "solution": "qc944514b60.se3950b86",
+   "method": "money_sum",
+   "why": "writes each amount as hundredths of a dollar, adds them and renames 100 hundredths as a dollar: the cents added and renamed, the same steps as money_sum (the money_sum_by_sum id was made by splitting on the addition skill)"
+  },
+  {
+   "solution": "qe128bf286a.s5eb466c4",
+   "method": "money_sum_make_dollar",
+   "why": "takes from one amount's cents what makes the other up to a whole dollar, then adds what is left, where money_sum adds the cents and renames 100 as a dollar: different steps on the same values"
+  },
+  {
+   "solution": "qe128bf286a.sde960d62",
+   "method": "money_sum",
+   "why": "adds the dollars and the cents (or the amounts written in dollars), renaming 100 cents as a dollar; the additions done by other skills are the same method"
+  }
+ ],
+ "wording_gaps": []
+}

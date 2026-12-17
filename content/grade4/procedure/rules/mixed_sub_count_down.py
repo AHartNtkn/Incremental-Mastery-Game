@@ -78,6 +78,12 @@ def _split_subtrahend(x, y):
     return [x, w, _fraction(_val(y) - w, d)]
 
 
+def _takes(x, y, **_):
+    """x is a mixed number (a whole part and a fractional part) whose fractional part is less than y's."""
+    fx, fy = _val(x) - int(_val(x)), _val(y) - int(_val(y))
+    return int(_val(x)) > 0 and 0 < fx < fy
+
+
 RULES = {
     "mixed_sub_count_down": {
         "result": {
@@ -86,6 +92,7 @@ RULES = {
                      "number; any number equal to it counts",
             "run": _difference,
             "same": _value,
+            "takes": _takes,
         },
         "split_subtrahend": {
             "words": "x minus a mixed number y written as two takings-away, first the whole part of y and then its "

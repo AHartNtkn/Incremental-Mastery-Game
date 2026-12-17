@@ -108,6 +108,11 @@ def _rewrite(result, side, other):
         (_single(result) or str(result).strip() == str(other).strip())
 
 
+def _fix(result, left):
+    """A right-hand side that makes the equation hold: written otherwise than the left side, equal to it."""
+    return _value(result) == _value(left) and str(result).strip() != str(left).strip()
+
+
 RULES = {
     "equation_true_fix": {
         "result": {
@@ -124,6 +129,11 @@ RULES = {
         "compare": {
             "words": "with the two sides in forms that can be compared: true if they have the same value, false if not",
             "run": _compare,
+        },
+        "fix": {
+            "words": "a right-hand side that makes the equation hold: the left-hand side written another way with the "
+                     "same value (a mixed number in it written as its whole part plus its fraction part)",
+            "check": _fix,
         },
     },
 }

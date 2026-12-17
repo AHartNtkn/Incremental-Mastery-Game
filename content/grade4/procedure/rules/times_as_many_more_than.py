@@ -2,8 +2,9 @@
 procedure/rules.py).
 
 Written by job 3 from the divided solutions. Numbers are written the way the givens write them: whole numbers as
-numbers, fractions "7/12", mixed numbers "14 7/12". A step that sets up a multiplication gives the list of the
-numbers it multiplies.
+numbers, fractions "7/12", mixed numbers "14 7/12". A step that sets up the multiplication gives the list of the
+numbers it multiplies. This method multiplies the amount by k and takes the amount away;
+times_as_many_more_than_units finds the k − 1 units that are more and multiplies once.
 """
 from fractions import Fraction as _F
 
@@ -47,24 +48,14 @@ def _same_value(v):
 RULES = {
     "times_as_many_more_than": {
         "result": {
-            "words": "how much more k times the amount is than the amount: k − 1 times the amount, in any form "
-                     "equal to it",
+            "words": "how much more k times the amount is than the amount: k times the amount, less the amount, in "
+                     "any form equal to it",
             "run": lambda a, k: _write((k - 1) * _val(a)),
             "same": _same_value,
-        },
-        "units_more": {
-            "words": "the amount as 1 unit and k times it as k units: the k − 1 units that are more, and, where the "
-                     "amount is taken in, the multiplication to do, [k − 1, the amount]",
-            "run": lambda k, a=None: k - 1 if a is None else [k - 1, a],
         },
         "times_then_less": {
             "words": "k times the amount, less the amount: the multiplication to do first, [k, the amount]",
             "run": lambda a, k: [k, a],
-        },
-        "times_fraction": {
-            "words": "a whole number times a fraction: the whole number times the count of the unit fraction, as "
-                     "that many of the unit fraction (a fraction with the same denominator)",
-            "run": lambda k, x: f"{k * int(x.split('/')[0])}/{x.split('/')[1]}",
         },
     },
 }

@@ -1,0 +1,36 @@
+{
+ "question": "multiple_ones_digits",
+ "skills": {
+  "multiple_ones_digits_cycle": {
+   "takes": "a whole number, 1 or more",
+   "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order, by taking the ones digits of its multiples in order up to the first that comes round again and showing, by a multiple ending in 0, that they repeat from there"
+  },
+  "multiple_ones_digits": {
+   "takes": "a whole number, 1 or more",
+   "produces": "every digit that is the ones digit of some multiple of it, each listed once, in any order, by listing its multiples far enough and taking the ones digit of each"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q2c3b301c3b.s2ed36d42",
+   "method": "multiple_ones_digits",
+   "why": "lists the multiples (multiples_upto) and takes the ones digit of each, each digit once: the method's steps"
+  },
+  {
+   "solution": "q65a0a6d1de.se78e2393",
+   "method": "multiple_ones_digits_cycle",
+   "why": "was multiple_ones_digits_by_product: takes the ones digits only up to the first that comes round again and shows by a multiple ending in 0 (a product) that they then repeat, where the listing method takes the ones digit of every listed multiple: different steps on the same values, so another method"
+  },
+  {
+   "solution": "qb6cd95ccff.s62285b6f",
+   "method": "multiple_ones_digits",
+   "why": "lists the multiples (multiples_upto) and takes the ones digit of each, each digit once: the method's steps"
+  },
+  {
+   "solution": "qbb7f6f92a1.s6aaf6fb2",
+   "method": "multiple_ones_digits",
+   "why": "lists the multiples (multiples_upto) and takes the ones digit of each, each digit once: the method's steps"
+  }
+ ],
+ "wording_gaps": []
+}

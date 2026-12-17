@@ -92,6 +92,10 @@ def _below_one(x):
     return f"{d}/{d} − {d - n}/{d}"
 
 
+def _by_shortfall(shortfalls):
+    return [_frac(1 - _val(s), _den(s)) for s in sorted(shortfalls, key=_val, reverse=True)]
+
+
 RULES = {
     "frac_order": {
         "result": {
@@ -111,6 +115,13 @@ RULES = {
             "words": "the fractions from least to greatest, by where each lies on the number line; fractions equal "
                      "in value may stand in either order",
             "check": _in_order,
+        },
+        "by_shortfall": {
+            "words": "the fractions that are short of 1 by these amounts, from least to greatest: the more a "
+                     "fraction is short of 1, the less it is, so the shortfalls go from greatest to least, each "
+                     "fraction being 1 minus its shortfall, in the shortfall's unit fraction",
+            "run": _by_shortfall,
+            "same": lambda v: [_value(x) for x in v],
         },
     },
 }

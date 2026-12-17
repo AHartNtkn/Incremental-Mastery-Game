@@ -1,0 +1,647 @@
+{
+ "question": "mixed_sub",
+ "skills": {
+  "mixed_sub_shift": {
+   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator, the subtrahend with a fractional part",
+   "produces": "their difference, by adding to both what makes the subtrahend a whole number and then taking that whole number away"
+  },
+  "mixed_sub_count_down": {
+   "takes": "a mixed number x and a fraction or mixed number y with one denominator, x's fractional part less than y's",
+   "produces": "x − y, by taking away y in parts: first down to a whole number, then the rest from that whole"
+  },
+  "mixed_sub_improper": {
+   "takes": "a minuend and a subtrahend, each a whole number, fraction or mixed number with one denominator",
+   "produces": "their difference, each written as a fraction and the numerators subtracted"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q00c9bb0f5d.se08da67b",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there; s4 is a subtraction of like fractions, frac_sub_like, not an own rule",
+   "relabel": {
+    "s4": "frac_sub_like"
+   }
+  },
+  {
+   "solution": "q05e6bc349b.s922cc90b",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q063b81d1e8.s24ebf00e",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q06e78e0840.sa6eba756",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q06e78e0840.sdaf7ba04",
+   "method": "mixed_sub_improper",
+   "why": "writes the whole subtrahend as a fraction and takes away numerators from a minuend written as a fraction, where mixed_sub first writes the minuend as a mixed number and takes the whole away from its whole part; s1 is whole_as_fraction, not the base",
+   "relabel": {
+    "s1": "whole_as_fraction"
+   }
+  },
+  {
+   "solution": "q06e78e0840.seda3fc49",
+   "method": "mixed_sub_improper",
+   "why": "writes the whole subtrahend as a fraction and takes away numerators from a minuend written as a fraction, where mixed_sub first writes the minuend as a mixed number and takes the whole away from its whole part; s1 is whole_as_fraction, not the base",
+   "relabel": {
+    "s1": "whole_as_fraction"
+   }
+  },
+  {
+   "solution": "q0c46470b41.sc4780372",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q0c46470b41.se3c4529d",
+   "method": "mixed_sub_shift",
+   "why": "adds to both numbers what makes the subtrahend a whole number, then takes that whole away; mixed_sub on the same values renames and subtracts fraction parts; s3 uses mixed_sub whole",
+   "relabel": {
+    "s3": "mixed_sub"
+   }
+  },
+  {
+   "solution": "q18efebcf12.sccc638db",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "q20e1d83883.s4bcaffa8",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "q20e1d83883.s6c20a520",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q2303b602ce.sf498b953",
+   "method": "mixed_sub_count_up",
+   "why": "counts up from the subtrahend through the next whole to the minuend and adds the jumps"
+  },
+  {
+   "solution": "q2346f675b1.s0c8b7e81",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q271458c505.s2d8f3312",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q28146691a4.s7be77c0e",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q2d4d85e30c.s28b7de3d",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q358842f995.sae9f29f3",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q3d6807d47c.s391619f2",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q3df9cca2b1.sdc5f58bd",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q3f11a10935.sc70e05e4",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "q3f11a10935.sfb4a7981",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own; was count_up, but it never counts through a whole: the missing addend is found as target minus start, which is frac_sub_like, and the set-up only restates the problem (base)",
+   "relabel": {
+    "s2": "base",
+    "s3": "frac_sub_like"
+   }
+  },
+  {
+   "solution": "q3f11a10935.sfeee1b93",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q3ffe5f3084.s1e6f881f",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q41b33e9ab6.sfd7cd194",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "q440e4dba22.s90340045",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "q48e0db8b5d.sae852673",
+   "method": "mixed_sub_count_up",
+   "why": "counts up from the subtrahend through the next whole to the minuend and adds the jumps"
+  },
+  {
+   "solution": "q4ba1e432a0.s51f032db",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q4edc77b776.s7a5f0224",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "q4f13e69624.s0f87314a",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own; was count_up, but it never counts through a whole: the missing addend is found as target minus start, which is frac_sub_like, and the set-up only restates the problem (base)",
+   "relabel": {
+    "s1": "base",
+    "s3": "frac_sub_like"
+   }
+  },
+  {
+   "solution": "q4ffd63c0e9.s6417c89f",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q50435429b5.s83581273",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q54e847615a.s65046f27",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q5536a3f4f4.se0614f15",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "q57a5cdec60.s26499f29",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q5b0ec5596b.s141bd76b",
+   "method": "mixed_sub_improper",
+   "why": "writes the whole subtrahend as a fraction and takes away numerators from a minuend written as a fraction, where mixed_sub first writes the minuend as a mixed number and takes the whole away from its whole part; s1 is whole_as_fraction, not the base",
+   "relabel": {
+    "s1": "whole_as_fraction"
+   }
+  },
+  {
+   "solution": "q5b0ec5596b.s15c196dc",
+   "method": "mixed_sub_improper",
+   "why": "writes the whole subtrahend as a fraction and takes away numerators from a minuend written as a fraction, where mixed_sub first writes the minuend as a mixed number and takes the whole away from its whole part; s1 is whole_as_fraction, not the base",
+   "relabel": {
+    "s1": "whole_as_fraction"
+   }
+  },
+  {
+   "solution": "q62476ca2de.s6a6ecd56",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q62476ca2de.s9177391b",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "q635d29f998.s06012752",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "q635d29f998.s3d34f5ef",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q68cdb6ba52.sc1fbe8a7",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q710aae46c8.saaf0fb31",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "q71191c8012.sb7a02948",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there; s3 and s4 are frac_sub_like and frac_add_like, not own rules",
+   "relabel": {
+    "s3": "frac_sub_like",
+    "s4": "frac_add_like"
+   }
+  },
+  {
+   "solution": "q73e766eb4c.sa5473ef3",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q7a19821647.s5090b347",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "q7a19821647.sb580f9c9",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "q7dc7c8f805.s1ff66dd0",
+   "method": "mixed_sub_count_up",
+   "why": "counts up from the subtrahend through the next whole to the minuend and adds the jumps"
+  },
+  {
+   "solution": "q842544ff03.sfc035c94",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q8c3326c06a.s41335ea7",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q8f7ff54c47.se3d4cd7d",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "q9118614943.sa5f2db3f",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q9118614943.sd4b25d70",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q9134d1277a.sb491f5c3",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q9137aaec61.s6d3e6ca3",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q961632ec2f.se5b3f09c",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q962e2ad829.s9b6b39fb",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q9d3a2ca16e.sbfb23bbb",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "q9ebcb65942.s313778ab",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "q9f636f23b1.s618fb1ae",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qa581a2775f.s9e8a216c",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qa87113178b.s0143e644",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "qa87113178b.sc66a68cb",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "qa8ffd9f415.s84577e74",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "qa8ffd9f415.sd10de926",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "qa8ffd9f415.sf86da131",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qa9169439ca.sbc0565ad",
+   "method": "mixed_sub_count_up",
+   "why": "counts up from the subtrahend through the next whole to the minuend and adds the jumps"
+  },
+  {
+   "solution": "qaa8436cd6c.se0b9dc1a",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qaac6aefadd.s8472a27d",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qafb9bb87fc.sc8865f3d",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "qb19a2bf4ee.sbe6400cb",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "qb1bf717c6a.se0c203ce",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qb2440c14a3.sdcc6facd",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qb28656d012.s73164393",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qb8dde9e00a.se20f8342",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method); s2 takes a fraction from a mixed number part by part, mixed_sub's own subtract step, not frac_sub_like",
+   "relabel": {
+    "s2": "mixed_sub"
+   }
+  },
+  {
+   "solution": "qb98497e830.sf76ea63b",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qba39e9a54c.s951f5b18",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method); s2 takes a fraction from a mixed number part by part, mixed_sub's own subtract step, not frac_sub_like",
+   "relabel": {
+    "s2": "mixed_sub"
+   }
+  },
+  {
+   "solution": "qbd451dd63e.see81d3bb",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qc223620d5f.sc39efa19",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qc2599ddac0.s3cffa2a7",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qc2599ddac0.s87603763",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "qc29f364f3c.se1e2214e",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qc29f364f3c.see1fb0d6",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "qc3731a5138.s251b60e2",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qc5a5f7bcb8.sc97764a1",
+   "method": "mixed_sub_count_up",
+   "why": "counts up from the subtrahend through the next whole to the minuend and adds the jumps"
+  },
+  {
+   "solution": "qc650cf15c3.s7a2ff480",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qc691983f9b.s1eb09142",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qc695716514.s45ea425b",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qc6edaa5e99.s1978982c",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "qc6edaa5e99.s1eb3c43f",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qc7f0d1a48f.s97113b54",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own; s1 writes 1 as a fraction, which is whole_as_fraction, not the base",
+   "relabel": {
+    "s1": "whole_as_fraction"
+   }
+  },
+  {
+   "solution": "qcc3e7ed587.s261f7059",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qcfd7d27bbe.sd8251b85",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qd62f798293.s441ae0ab",
+   "method": "mixed_sub_count_up",
+   "why": "counts up from the subtrahend through the next whole to the minuend and adds the jumps"
+  },
+  {
+   "solution": "qd81d3e009e.s5d07c313",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qd963802344.s47eb046f",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qe0a726f2af.s30565842",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own; s1 writes 1 as a fraction, which is whole_as_fraction, not the base",
+   "relabel": {
+    "s1": "whole_as_fraction"
+   }
+  },
+  {
+   "solution": "qe0a726f2af.sc81fe0a4",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own; s1 writes 1 as a fraction, which is whole_as_fraction, not the base",
+   "relabel": {
+    "s1": "whole_as_fraction"
+   }
+  },
+  {
+   "solution": "qe26e5dfbc9.s389e38b3",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qe26e5dfbc9.sd0dfda73",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "qe3229d138a.sfbb68803",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qe7bdd9071b.sb1076948",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "qe9993ba19c.sca984ee5",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qeb4ccc3816.sa3dcc6e0",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qf01d5c69bc.s00f36efa",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method); s2 takes a fraction from a mixed number part by part, mixed_sub's own subtract step, not frac_sub_like",
+   "relabel": {
+    "s2": "mixed_sub"
+   }
+  },
+  {
+   "solution": "qf17f129ccb.s844ac3fb",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qf34a5a16a1.s23d46b81",
+   "method": "mixed_sub_shift",
+   "why": "adds to both numbers what makes the subtrahend a whole number, then takes that whole away; mixed_sub on the same values renames and subtracts fraction parts; s1 adds to a mixed number, mixed_add; s3 uses mixed_sub whole",
+   "relabel": {
+    "s1": "mixed_add",
+    "s3": "mixed_sub"
+   }
+  },
+  {
+   "solution": "qf34a5a16a1.sa06c35cc",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  },
+  {
+   "solution": "qf34a5a16a1.sd35ec2a0",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qf4e42469aa.saaf09314",
+   "method": "mixed_sub",
+   "why": "minuend's whole part is 1 (or the minuend is 1): renaming that whole as a fraction and taking away the fractions is exactly what mixed_sub takes on these values, so by 'A new method must differ from the nearest one' it gets no method of its own"
+  },
+  {
+   "solution": "qfa05dfb56e.sdf19043f",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "qfa14c7c370.sfe93c244",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there; s1 uses mixed_sub whole to take the subtrahend's whole part",
+   "relabel": {
+    "s1": "mixed_sub"
+   }
+  },
+  {
+   "solution": "qfe81115405.s4c854cd8",
+   "method": "mixed_sub_count_down",
+   "why": "takes the subtrahend's fraction away in two parts, first down to a whole number, then the rest from a renamed whole; mixed_sub renames first and subtracts once"
+  },
+  {
+   "solution": "qfe81115405.s913ef354",
+   "method": "mixed_sub_from_one",
+   "why": "takes the subtrahend's fraction from one whole split off the minuend and adds what is left of that whole to the rest, where mixed_sub renames the whole into the minuend's fraction part and subtracts there"
+  },
+  {
+   "solution": "qfe81115405.sbbb5b14a",
+   "method": "mixed_sub",
+   "why": "takes the whole parts and fraction parts apart, renaming one of the minuend's wholes as a fraction where its fraction part is too small (other skills doing a step, a split of the subtrahend, or a minuend first written as a mixed number do not change the method)"
+  }
+ ],
+ "wording_gaps": [
+  "\"A solution gets a method of its own only if the nearest existing method, used on the same problem, would take different steps. If the nearest method would take the same steps, the solution uses that method\": when two existing methods (here mixed_sub and mixed_sub_improper, on a minuend whose whole part is 1 or a minuend of 1) both take exactly the solution's steps, P does not say which is nearest. Judged: the solution uses the method that is already the nearest for the other problems of its form (mixed_sub, which handles whole/mixed minus fraction throughout), since mixed_sub_improper gets a method of its own only where the minuend is written as a fraction. Proposed sentence for P: 'Where several methods would take the same steps on a problem, its solutions use the one that the other problems of its form use.'"
+ ]
+}

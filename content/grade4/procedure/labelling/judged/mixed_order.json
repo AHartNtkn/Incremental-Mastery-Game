@@ -1,0 +1,64 @@
+{
+ "question": "mixed_order",
+ "skills": {
+  "mixed_order": {
+   "takes": "several numbers, some decimals and some fractions or mixed numbers, and whether to go up or down",
+   "produces": "every one of the numbers, each listed once, in that order, each in any form of its value, by writing them all in one notation and ordering them; numbers equal in value may stand in either order"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q98f2ebd8d7.s26927041",
+   "method": "mixed_order",
+   "why": "writes every number as a decimal and orders the decimals; nothing after the result"
+  },
+  {
+   "solution": "q9fe233a557.s2dcd409c",
+   "method": "mixed_order",
+   "why": "writes every number as a decimal and orders the decimals; nothing after the result"
+  },
+  {
+   "solution": "qde24820ae2.s039464ee",
+   "method": "mixed_order",
+   "why": "writes every number as a decimal and orders the decimals; nothing after the result"
+  },
+  {
+   "solution": "q6e8a06e329.sb25a1c9b",
+   "method": "mixed_order",
+   "why": "writes every number as a decimal and orders the decimals; nothing after the result"
+  },
+  {
+   "solution": "qfcf999cde6.s14cc4ca4",
+   "method": "mixed_order",
+   "result_steps": [
+    "s6"
+   ],
+   "why": "writes every number as a decimal and orders them; s7 writing the ordered list back in the given forms is a rewrite after the result"
+  },
+  {
+   "solution": "q5cfd164c51.s914e9027",
+   "method": "mixed_order",
+   "why": "writes every number in one notation (mixed numbers in hundredths rather than decimals, the same values) and orders them: the rewriting done by other skills keeps the method"
+  },
+  {
+   "solution": "q68722f74aa.sdc8403eb",
+   "method": "mixed_order",
+   "result_steps": [
+    "s13"
+   ],
+   "why": "writes every number as a two-place decimal and orders them, the ordering done by own steps (grouping by ones, then tenths, comparing) that together do what ordering decimals does; s14 writing the list back in the given forms is a rewrite after the result"
+  },
+  {
+   "solution": "qa444763f59.s74d3aa40",
+   "method": "mixed_order",
+   "result_steps": [
+    "s12"
+   ],
+   "why": "writes every number in one notation (hundredths) and orders them, the ordering done by placing them on a number line, a group that does what ordering does; s13-s17 write the ordered numbers as decimals after the result"
+  }
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way, whether by another method of that skill, by another skill that produces the same result from the same values, ...\" Rewriting every number as a decimal and rewriting every number as hundredths (a fraction or a count) give the same values in different notations. Read 'the same result' as the same value, so the choice of common notation keeps the method; if it means the same written result, these solutions take different steps and the fraction and number-line routes are other methods. Proposed fix: say whether 'the same result' means the same value or the same written form.",
+  "P step 4 (\"anything a solution goes on to do with B's result, such as writing it another way, ... is another skill used after B\"): writing the ordered list back in the given forms (as_given) and writing number words such as '13 hundredths' as decimals (as_decimal; to_decimal takes only fractions) are done by no listed skill, so those steps keep mixed_order's own labels though they lie after its result steps. P doesn't say how to label a rewrite after a method that no listed skill does."
+ ]
+}

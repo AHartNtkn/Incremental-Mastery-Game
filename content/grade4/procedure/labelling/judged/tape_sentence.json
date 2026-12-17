@@ -1,0 +1,42 @@
+{
+ "question": "tape_sentence",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "q53cc3b318c.s73fc1bd9",
+   "method": "tape_sentence",
+   "why": "finds each bracket's fraction by adding its unit fractions and the equation's total by adding the brackets' fractions (frac_add_like): other skills giving the same results from the same values, so the method of tape_sentence; tape_sentence_by_frac_add_like was split on frac_add_like and is merged into tape_sentence"
+  },
+  {
+   "solution": "q5e8c6eb03b.sc969c0a4",
+   "method": "tape_sentence",
+   "why": "writes each bracket's fraction (its parts over the parts making 1) and the equation of the total as the sum of the brackets"
+  },
+  {
+   "solution": "q64f5ff550a.sc91b442d",
+   "method": "tape_sentence",
+   "why": "writes each bracket's fraction (its parts over the parts making 1) and the equation of the total as the sum of the brackets"
+  },
+  {
+   "solution": "q6be3437657.s22cbedc7",
+   "method": "tape_sentence",
+   "why": "one bracket's fraction by adding unit fractions (frac_add_like), the other by its parts over the parts making 1, then the whole written as the sum of the brackets (frac_decompose): the steps of tape_sentence; tape_sentence_by_frac_add_like is merged into it and its own step becomes tape_sentence's rule bracket",
+   "relabel": {
+    "s2": "tape_sentence"
+   }
+  },
+  {
+   "solution": "q959c2f73ff.s768c9b6d",
+   "method": "tape_sentence",
+   "why": "writes each bracket's fraction (its parts over the parts making 1) and the equation of the total as the sum of the brackets"
+  },
+  {
+   "solution": "qe0c74714ef.sa0a6dabf",
+   "method": "tape_sentence",
+   "why": "writes each bracket's fraction (its parts over the parts making 1) and the equation of the total as the sum of the brackets; the total, more than 1, is found from the parts and written as a mixed number before it is decomposed, what its values call for under the method"
+  }
+ ],
+ "wording_gaps": [
+  "The equation is given by some solutions as its terms (frac_decompose of the total) and by one as its total (frac_add_like of the brackets); 'by another skill that gives the same result from the same values' was read as covering both, since both write the same equation from the same brackets, though one works from the total to the terms and the other from the terms to the total"
+ ]
+}

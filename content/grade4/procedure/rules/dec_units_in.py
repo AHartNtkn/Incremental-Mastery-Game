@@ -65,11 +65,6 @@ RULES = {
             "run": lambda x: _places(x),
             "same": lambda v: {k: c for k, c in v.items() if c},
         },
-        "rename": {
-            "words": "a count of one place's unit as the same amount counted in the smaller unit u: the count times "
-                     "how many of u make one of that place's unit",
-            "run": lambda counts, u: _how_many(sum((_F(k) * c for k, c in counts.items()), _F(0)), u),
-        },
         "total": {
             "words": "the counts of the same unit added together, as a count of that unit",
             "run": _sum_counts,

@@ -1,7 +1,7 @@
 """Grade 4: convert_up's step rules (P step 3, "Each step's rule"; format and checker in procedure/rules.py).
 
 Written by job 3 from the divided solutions. Amounts are numbers in the units the problem names: a whole number, a
-fraction "3/12", a mixed number "2 1/4" or a decimal "0.01" as written.
+fraction "3/12" or a mixed number "2 1/4" as written.
 """
 from fractions import Fraction as _F
 
@@ -72,28 +72,6 @@ def _larger(q, unit, to):
     return _num(_F(q) / r)
 
 
-def _groups(q, ratio):
-    if q % ratio:
-        raise ValueError("not a whole number of groups")
-    return [q // ratio, ratio]
-
-
-def _rename(groups, ratio):
-    n, size = groups
-    if size != ratio:
-        raise ValueError("groups of another size")
-    return n
-
-
-def _decimal(fraction):
-    f = str(fraction).split("/")
-    n, d = int(f[0]), int(f[1])
-    places = len(str(d)) - 1
-    if d != 10 ** places or places == 0:
-        raise ValueError("not tenths, hundredths or thousandths")
-    return f"{n // d}.{n % d:0{places}d}"
-
-
 RULES = {
     "convert_up": {
         "result": {
@@ -102,25 +80,12 @@ RULES = {
             "run": _larger,
             "same": _form,
         },
-        "groups": {
-            "words": "an amount that is a whole number of larger units, written as [how many groups, the size of "
-                     "one group], each group being as many of the smaller unit as make one larger",
-            "run": _groups,
-        },
-        "rename": {
-            "words": "groups of the smaller unit, each one larger unit in size, renamed as that many larger units",
-            "run": _rename,
-        },
         "as_part": {
             "words": "the amount as a fraction of one larger unit: the amount over how many of the smaller unit make "
                      "one larger (that many of the equal parts the larger unit is cut into), in any form of that "
                      "number",
             "run": lambda q, ratio: _num(_F(q, ratio)),
             "same": _form,
-        },
-        "decimal": {
-            "words": "a fraction in tenths, hundredths or thousandths written as a decimal with that many places",
-            "run": _decimal,
         },
     },
 }

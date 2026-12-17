@@ -1,0 +1,24 @@
+{
+ "question": "sum_then_times",
+ "skills": {
+  "sum_then_times_each": {
+   "takes": "amounts a and b and a whole number k",
+   "produces": "k times as much as a and b together, found by multiplying each of a and b by k and adding the two products"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q7812a3f31d.se6a2c01d",
+   "method": "sum_then_times",
+   "why": "adds a and b, then multiplies the sum by k"
+  },
+  {
+   "solution": "qb2e032fe79.sf5e1e8a5",
+   "method": "sum_then_times_each",
+   "why": "multiplies each of a and b by k and adds the two products; on the same values the nearest method adds a and b first and multiplies once, so these are different steps on values that method handles with its own: another method (A new method must differ from the nearest one)"
+  }
+ ],
+ "wording_gaps": [
+  "qb2e032fe79.sf5e1e8a5 is the only solution taking the multiply-each route; 'Decide by what the steps do on the values, never by how many solutions take a route' makes it a method of its own, though P does not say whether a route seen once with values (3 and 30) that invite it is instead 'A skill isn't one problem's quirk'"
+ ]
+}

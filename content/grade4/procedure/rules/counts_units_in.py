@@ -65,6 +65,20 @@ def _total(v):
     return _of(sum(_one(x)[1] for x in parts), units.pop())
 
 
+def _per_unit(place, u):
+    t = _place(place) / _PLACES[u]
+    if t <= 1:
+        raise ValueError("not a larger place")
+    return _whole(t)
+
+
+def _count(v):
+    """A count of the unit, written as a record or as the bare number (the unit is the one the problem names)."""
+    if isinstance(v, dict) and len(v) == 1:
+        return next(iter(v.values()))
+    return v
+
+
 def _add(regrouped, count):
     r, c = _total(regrouped), _total(count)
     (ur, nr), = r.items()
@@ -80,6 +94,7 @@ RULES = {
             "words": "how many of the smaller unit the amount is: each place's count times how many of the smaller "
                      "unit make one of that place, added",
             "run": _in_units,
+            "same": _count,
         },
         "regroup": {
             "words": "one larger place's count as a count of the smaller unit: the count times how many of the "
@@ -92,6 +107,10 @@ RULES = {
             "words": "the regrouped count (or its parts) added to the count the amount already has of the smaller "
                      "unit, as a count of that unit",
             "run": _add,
+        },
+        "per_unit": {
+            "words": "how many of the smaller unit make one of a larger place (to be multiplied by that place's count)",
+            "run": _per_unit,
         },
     },
 }

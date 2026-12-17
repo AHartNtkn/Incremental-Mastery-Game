@@ -121,8 +121,8 @@ def _result(result, figure):
 RULES = {
     "notched_rect_design_area": {
         "result": {
-            "words": "side lengths for the figure that fit together, and its area: the whole rectangle's area less "
-                     "the notch's, or the areas of rectangles it is cut into, added",
+            "words": "side lengths for the figure that fit together, and its area: "
+                     "the areas of rectangles it is cut into, added",
             "check": _result,
         },
         "lengths": {
@@ -140,12 +140,6 @@ RULES = {
             "words": "the area as a calculation: the product of each rectangle's two sides, added",
             "run": lambda rectangles: rectangles,
             "same": _same_rects,
-        },
-        "whole_less_notch": {
-            "words": "the area as a calculation: the whole rectangle's sides' product (bottom times height) less "
-                     "the notch's (its depth times its width)",
-            "run": _whole_less_notch,
-            "same": _same_ordered,
         },
         "distribute": {
             "words": "a whole number times a mixed number, set up as the whole number times the mixed number's "

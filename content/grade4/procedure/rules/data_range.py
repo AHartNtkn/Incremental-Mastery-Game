@@ -3,7 +3,8 @@
 Written by job 3 from the divided solutions. Measurements are fractions "5/8" and mixed numbers "4 1/8" as written
 (whole numbers as numbers). Where a step picks measurements out of the data, it writes them as the data does; equal
 numbers written differently ("4 1/4" and "4 2/8") are the same answer, and a list of picked measurements is in any
-order.
+order. The step that only sets the greatest and least side by side for the subtraction is labelled gather, and the
+subtraction itself is mixed_sub's; neither has a rule here.
 """
 from fractions import Fraction as _F
 
@@ -80,11 +81,6 @@ RULES = {
             "words": "the least of the measurements picked out, as the data writes it",
             "run": lambda candidates: min(candidates, key=_value),
             "same": _form,
-        },
-        "setup": {
-            "words": "the subtraction that gives the range: [the greatest measurement, the least measurement]",
-            "run": lambda greatest, least: [greatest, least],
-            "same": lambda v: [_form(x) for x in v],
         },
     },
 }

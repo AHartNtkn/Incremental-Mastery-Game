@@ -37,6 +37,13 @@ def _take(counts, d):
     return sum(int(u) * _whole(c) for u, c in counts.items()) - d
 
 
+def _rate(first, later, steps):
+    q, r = divmod(_whole(later) - _whole(first), _whole(steps))
+    if r or steps <= 0:
+        raise ValueError("not a whole number each step")
+    return q
+
+
 RULES = {
     "pattern_fill": {
         "result": {
@@ -49,6 +56,11 @@ RULES = {
             "words": "a number written as counts of place-value units, with enough of the units of the amount each "
                      "term changes by: that amount taken from that place's count, the number that is left",
             "run": _take,
+        },
+        "rate": {
+            "words": "how much the pattern changes each step, from two given terms and the number of steps from the "
+                     "first to the later: the later less the first, divided by the number of steps",
+            "run": _rate,
         },
     },
 }

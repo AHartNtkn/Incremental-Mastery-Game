@@ -37,9 +37,5 @@ RULES = {
             "run": _unit_fraction,
             "same": _same,
         },
-        "agree": {
-            "words": "the unit fraction that the two fractions, each written in its largest units, both are",
-            "run": lambda first, second: _unit_fraction(first, second),
-        },
     },
 }

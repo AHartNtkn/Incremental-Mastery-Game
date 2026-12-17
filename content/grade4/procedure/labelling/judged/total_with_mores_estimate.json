@@ -1,0 +1,63 @@
+{
+ "question": "total_with_mores_estimate",
+ "skills": {
+  "total_with_mores_estimate": {
+   "takes": "a base amount, several amounts each that much more than it by a given difference, other amounts, and a place-value unit",
+   "produces": "an estimate of the total: each given number first rounded to that unit (half-way rounds up), then the rounded base, each rounded base plus its rounded difference, and the rounded other amounts added"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q1154ff9c00.scfe028c3",
+   "method": "total_with_mores_estimate",
+   "why": "Rounds each given, then adds the rounded base with the larger amounts it fixes; adding base, base and difference in one sum is the adding done another way, not other steps."
+  },
+  {
+   "solution": "q7d31e3c4a6.s2cc767e1",
+   "method": "total_with_mores_estimate",
+   "why": "Rounds each given, then adds the rounded base with the larger amounts it fixes; adding base, base and difference in one sum is the adding done another way, not other steps."
+  },
+  {
+   "solution": "q887aaa1d16.sce9a575a",
+   "method": "total_with_mores_estimate",
+   "why": "Rounds each given, then adds the rounded base with the larger amounts it fixes; adding base, base and difference in one sum is the adding done another way, not other steps."
+  },
+  {
+   "solution": "qee89f68a7e.s4279b485",
+   "method": "total_with_mores_estimate",
+   "why": "Rounds each given, then adds the rounded base with the larger amounts it fixes; adding base, base and difference in one sum is the adding done another way, not other steps."
+  },
+  {
+   "solution": "q2fb993cb8e.s1be4bf1f",
+   "method": "total_with_mores_estimate",
+   "relabel": {
+    "s3": "unit_add_sub"
+   },
+   "why": "Rounds, finds the larger amount, adds. The larger amount is rounded base plus rounded difference, an addition of counts of one unit: labelled with that skill, not an own rule."
+  },
+  {
+   "solution": "q681408c19e.sccaf96f9",
+   "method": "total_with_mores_estimate",
+   "relabel": {
+    "s1": "round",
+    "s2": "round",
+    "s3": "round",
+    "s6": "round",
+    "s7": "unit_add_sub",
+    "s8": "unit_add_sub"
+   },
+   "why": "Same method with other amounts too. Its rounding steps do what round does and its larger-amount steps add counts of one unit, so they take those skills, not own rules."
+  },
+  {
+   "solution": "q8242c77dcf.sedc48106",
+   "method": "total_with_mores_estimate",
+   "why": "Same method on three differences; rounding the base as the round-down plus one unit, then adding, is rounding done by a group of steps."
+  },
+  {
+   "solution": "q99b79e975c.s0d12c713",
+   "method": "total_with_mores_estimate",
+   "why": "Rounds each given and adds base, base plus difference and the other amount in one sum: the same steps as the method; the _by_round id was split on round alone, so merged."
+  }
+ ],
+ "wording_gaps": []
+}

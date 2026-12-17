@@ -110,14 +110,6 @@ def _compare(a, b):
     return _sign(_val(a), _val(b))
 
 
-def _chain(rel, b):
-    """rel: one of b's unit against the first amount."""
-    (n, _), = _parts(b)
-    if rel == "<" or n < 1:
-        raise ValueError("nothing follows")
-    return "=" if rel == "=" and n == 1 else "<"
-
-
 RULES = {
     "measure_compare": {
         "result": {
@@ -129,18 +121,6 @@ RULES = {
                      "counts of the same larger and smaller unit, compared larger unit first): the first against the "
                      "second, <, = or >",
             "run": _compare,
-        },
-        "chain": {
-            "words": "how one of the second amount's unit compares with the first amount, and the second amount, a "
-                     "count of that unit of at least 1: the first amount against the second, = where one of the unit "
-                     "equals the first amount and the count is 1, < where one of the unit is greater than the first "
-                     "amount or equals it and the count is more than 1",
-            "run": _chain,
-        },
-        "same_count": {
-            "words": "how one of the first amount's unit compares with one of the second's, the two amounts being the "
-                     "same count of their units: the amounts compare the same way",
-            "run": lambda rel: {"<": "<", "=": "=", ">": ">"}[rel],
         },
     },
 }

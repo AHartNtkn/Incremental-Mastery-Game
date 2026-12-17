@@ -38,9 +38,5 @@ RULES = {
                      "polygon's, with n sides, is (n − 2) straight angles shared among its n corners",
             "run": _corner,
         },
-        "add": {
-            "words": "the measures of the corners added together",
-            "run": lambda parts: sum(parts),
-        },
     },
 }

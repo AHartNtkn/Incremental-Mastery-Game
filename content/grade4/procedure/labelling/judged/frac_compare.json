@@ -1,0 +1,923 @@
+{
+ "question": "frac_compare",
+ "skills": {
+  "frac_compare_distance": {
+   "takes": "two fractions or mixed numbers",
+   "produces": "which is greater, or that they are equal, by how far each is from one benchmark (a whole number, or a whole number and a half) on the same side of both: below it, the one farther from it is less; above it, the one farther past it is greater"
+  },
+  "frac_compare_benchmark": {
+   "takes": "two fractions or mixed numbers with a benchmark (a whole number, or a whole number and a half) between them or equal to both, or two fractions between 0 and 1 nearest different ones of 0, 1/2 and 1",
+   "produces": "which is greater, or that they are equal, by placing each against a benchmark"
+  },
+  "frac_compare_as_mixed": {
+   "takes": "two fractions or mixed numbers, at least one of them 1 or more",
+   "produces": "which is greater, or that they are equal, by their whole parts (each fraction greater than 1 written as a mixed number), and where those are equal by their fractional parts"
+  },
+  "frac_compare_common_denominator": {
+   "takes": "two fractions or mixed numbers with different denominators and different numerators (a mixed number written as a fraction)",
+   "produces": "which is greater, or that they are equal, by renaming them with a common denominator and comparing numerators"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q00438acbf9.s58b243a7",
+   "method": "frac_compare_benchmark",
+   "why": "y is the benchmark 1/2 itself, so only x is placed against it"
+  },
+  {
+   "solution": "q059632700b.s7f9df7e1",
+   "method": "frac_compare_benchmark",
+   "why": "y is the benchmark 1/2 itself, so only x is placed against it"
+  },
+  {
+   "solution": "q078d41e3f3.sed3c1be5",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q07c96e9872.sd6bb3cbf",
+   "method": "frac_compare_benchmark",
+   "relabel": {
+    "s3": "frac_compare_benchmark"
+   },
+   "why": "places each against 1/2 and concludes; the concluding step was mislabelled with the same-part method"
+  },
+  {
+   "solution": "q093aad304d.sa62c0c69",
+   "method": "frac_compare_benchmark",
+   "why": "places 7/5 below and 16/10 above 1 1/2 and concludes from the sides"
+  },
+  {
+   "solution": "q0996668c25.scdfd0393",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (by one numerator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q0ad653eb32.s39236993",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q0c2b8d91ab.s1df19c9b",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q0e74debdf2.s31593da2",
+   "method": "frac_compare_benchmark",
+   "relabel": {
+    "s3": "frac_compare_benchmark"
+   },
+   "why": "places 8/12 below 1 and 8/4 at 2 and concludes; the concluding step was mislabelled with the same-part method"
+  },
+  {
+   "solution": "q0e914da40d.s12d4f8bb",
+   "method": "frac_compare_same_part",
+   "why": "same denominator or same numerator: compares the counts or the unit sizes directly"
+  },
+  {
+   "solution": "q0ed867f4fd.sc45b2784",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q0ed88ac303.sd9c6c1ab",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q10944e234e.s4aaa7ef4",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s3": "frac_compare_benchmark"
+   },
+   "why": "mixed numbers with one whole part: compares the fractional parts against 1/2 (benchmark method), then concludes by parts"
+  },
+  {
+   "solution": "q11b8d77ddd.s1df6efa7",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q11e6395428.s8025272f",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s1": "frac_compare_common_numerator"
+   },
+   "why": "mixed numbers with one whole part: compares the fractional parts (by one numerator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q11e6395428.sa7eacf5b",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s3": "frac_compare_benchmark"
+   },
+   "why": "mixed numbers with one whole part: compares the fractional parts against 1/2 (benchmark method), then concludes by parts"
+  },
+  {
+   "solution": "q13ebf515f0.s947f2450",
+   "method": "frac_compare_number_line",
+   "why": "places both on one number line"
+  },
+  {
+   "solution": "q1419e9361a.sd13f9760",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s6": "frac_compare_distance"
+   },
+   "why": "writes both as mixed numbers with one whole part, compares the fractional parts by their distances from 1, concludes by parts"
+  },
+  {
+   "solution": "q1565551a76.sd123609d",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q15d88306a8.s7e700b76",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q15f4f5eb8e.s2fa79c80",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q1b8a0b7b8c.s4cc2896f",
+   "method": "frac_compare_benchmark",
+   "why": "y is the benchmark 1/2 itself, so only x is placed against it"
+  },
+  {
+   "solution": "q211850f05f.s19a67443",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q26404bb0e2.s36332316",
+   "method": "frac_compare_distance",
+   "why": "finds how far each is past 1 and compares the distances"
+  },
+  {
+   "solution": "q28b6ee2f18.sce9c306f",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q29a67b0ac7.s9a379f4f",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q2e79651fa4.s70145c7e",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q2f8a85c9d4.se41f1b57",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "q31acecfa62.sdfeec1ee",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q323d291aa7.s5ec86932",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s5": "frac_compare_benchmark"
+   },
+   "why": "mixed numbers with one whole part: compares the fractional parts against 1/2 (benchmark method), then concludes by parts"
+  },
+  {
+   "solution": "q345a573860.saff49c31",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q35afcd1f43.sddedd1eb",
+   "method": "frac_compare_benchmark",
+   "why": "places each fraction by the nearest of 0, 1/2 and 1 and concludes from the places: benchmark_nearest is another skill doing the placing step"
+  },
+  {
+   "solution": "q3b50163e64.sab766bf9",
+   "method": "frac_compare_distance",
+   "why": "finds how far each is past 1 and compares the distances"
+  },
+  {
+   "solution": "q3bcddca88b.scd21a885",
+   "method": "frac_compare_benchmark",
+   "why": "places each fraction by the nearest of 0, 1/2 and 1 and concludes from the places: benchmark_nearest is another skill doing the placing step"
+  },
+  {
+   "solution": "q3e4715e7a6.sd7af0fa8",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s3": "frac_compare_benchmark"
+   },
+   "why": "mixed numbers with one whole part: compares the fractional parts against 1/2 (benchmark method), then concludes by parts"
+  },
+  {
+   "solution": "q4116cd0617.s25113625",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q4123827a31.sac4cd402",
+   "method": "frac_compare_same_part",
+   "why": "same denominator or same numerator: compares the counts or the unit sizes directly"
+  },
+  {
+   "solution": "q46d677bddc.s40d68b5a",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s6": "frac_compare_distance"
+   },
+   "why": "writes both as mixed numbers with one whole part, compares the fractional parts by their distances from 1, concludes by parts"
+  },
+  {
+   "solution": "q4b00205098.s3dcf61a5",
+   "method": "frac_compare_same_part",
+   "why": "same denominator or same numerator: compares the counts or the unit sizes directly"
+  },
+  {
+   "solution": "q4b9ea26a53.s42fb7b4c",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "q4d3b114bee.s73c86250",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q502a1c157b.s65782ce6",
+   "method": "frac_compare_distance",
+   "why": "finds how far each is past 1 and compares the distances"
+  },
+  {
+   "solution": "q5135a1a451.sf770436b",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "q51d2889005.sd00e7c87",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q52cd9cdca3.s3839400b",
+   "method": "frac_compare_benchmark",
+   "why": "compares each number with the whole number 4 between them (via its mixed number) and concludes from the sides; it never compares the whole parts with each other"
+  },
+  {
+   "solution": "q558213cd02.s8762eeae",
+   "method": "frac_compare_distance",
+   "why": "both below 1/2: finds how far each is below it, compares, the nearer is greater"
+  },
+  {
+   "solution": "q56a4b26f5a.sdc7e07ce",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s5": "frac_compare_benchmark"
+   },
+   "why": "whole parts equal; fractional parts compared against 1/2 (benchmark method), then concluded by parts"
+  },
+  {
+   "solution": "q5764aee792.s8f3c18e1",
+   "method": "frac_compare_same_part",
+   "why": "same denominator or same numerator: compares the counts or the unit sizes directly"
+  },
+  {
+   "solution": "q57a2cee4ee.s34122809",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q5a06e1dd6a.sa3056139",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q5b36ad1a28.s42657b6e",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q5b36ad1a28.se708adf1",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q5b8c02b444.s8cfb72f1",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q5c1f3ba0b8.se481c1d0",
+   "method": "frac_compare_same_part",
+   "why": "same denominator or same numerator: compares the counts or the unit sizes directly"
+  },
+  {
+   "solution": "q5cc543cd15.sd1b8b73e",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator; finding it by multiplying is another way of doing that part, not another method"
+  },
+  {
+   "solution": "q612389ba87.s4a045adc",
+   "method": "frac_compare_benchmark",
+   "relabel": {
+    "s3": "frac_compare_benchmark"
+   },
+   "why": "places each against 1/2 and concludes; the concluding step was mislabelled with the same-part method"
+  },
+  {
+   "solution": "q615cbbf60a.s7ed30915",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q62c6bd278e.sdabcbc24",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q63409a6314.see0b8a61",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against its whole part and a half and concludes from the sides"
+  },
+  {
+   "solution": "q644d57ba91.sa64d7e94",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q66173f96d3.s0a168fb2",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q661842b99c.sae68fd32",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q67d52cf203.s79640655",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "q67e8f13271.s7725297b",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against its whole part and a half and concludes from the sides"
+  },
+  {
+   "solution": "q6d53d22d85.sb27ecbf8",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q6e2fa911bc.se0fc9875",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q6e3644c967.s06353f50",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s1": "frac_compare_common_numerator"
+   },
+   "why": "mixed numbers with one whole part: compares the fractional parts (by one numerator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q6e3644c967.s9d4e469b",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s1": "frac_compare_common_denominator"
+   },
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q7604ce6065.s9c0e2ad2",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q781ff01a3b.sf8139d91",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "q78410c77ee.sdbda13f3",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q7902ab3b9b.sec3e560a",
+   "method": "frac_compare_distance",
+   "why": "finds how far each is below 1 and compares the gaps, reversed"
+  },
+  {
+   "solution": "q792627c769.s2d7a759e",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q7aca352690.s23024cf9",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q7e188079ab.s48008298",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q82066c5f9a.sa771c534",
+   "method": "frac_compare_benchmark",
+   "why": "places each fraction by the nearest of 0, 1/2 and 1 and concludes from the places: benchmark_nearest is another skill doing the placing step"
+  },
+  {
+   "solution": "q8547b27b66.sedfe9257",
+   "method": "frac_compare_as_mixed",
+   "why": "whole parts differ: compares them"
+  },
+  {
+   "solution": "q85b7cc3608.sd22d13b6",
+   "method": "frac_compare_distance",
+   "why": "both are below 1 1/2; compares how far each is below it"
+  },
+  {
+   "solution": "q860846884a.s887be4f9",
+   "method": "frac_compare_common_denominator",
+   "why": "renames both to sixths and compares the numerators; no benchmark is used"
+  },
+  {
+   "solution": "q88151e6668.sb80a49e8",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q8d43947303.s3256e90a",
+   "method": "frac_compare_same_part",
+   "why": "same denominator or same numerator: compares the counts or the unit sizes directly"
+  },
+  {
+   "solution": "q8dcb7e2807.sb5fb6789",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "q8e76fd8339.s974a8393",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q8ef20bbab1.s8b9c2b13",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s2": "frac_compare_benchmark",
+    "s5": "frac_compare_benchmark"
+   },
+   "why": "mixed numbers with one whole part: compares the fractional parts against 1/2 (benchmark method), then concludes by parts"
+  },
+  {
+   "solution": "q9112953d0d.s77ab29c4",
+   "method": "frac_compare_as_mixed",
+   "why": "whole parts equal: compares the fractional parts renamed in like units"
+  },
+  {
+   "solution": "q91cae29564.sc22ab43f",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "q92244c35bb.s2e779dcc",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q938471d75a.s4246466f",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q9480223c58.s221395da",
+   "method": "frac_compare_benchmark",
+   "why": "concludes from each fractional part against 1/2 with one whole part, i.e. each number against 2 1/2"
+  },
+  {
+   "solution": "q9658fe4696.sea8b9fce",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q970fd3403f.sc173a9c5",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "q973c61ef15.s30c6e963",
+   "method": "frac_compare_same_part",
+   "why": "same denominator or same numerator: compares the counts or the unit sizes directly"
+  },
+  {
+   "solution": "q973c61ef15.s31708343",
+   "method": "frac_compare_distance",
+   "why": "finds how far each is past 1/2 and compares the distances"
+  },
+  {
+   "solution": "q97d89478d5.sf9ddf85c",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "q9a3385ac50.s7de3ee75",
+   "method": "frac_compare_common_numerator",
+   "relabel": {
+    "s2": "frac_compare_same_part"
+   },
+   "why": "renames to one numerator and compares the unit sizes"
+  },
+  {
+   "solution": "q9a3504d27c.sa77514b2",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "q9b4c762d28.s588aecbe",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "q9b4c762d28.se3665a1c",
+   "method": "frac_compare_distance",
+   "relabel": {
+    "s3": "frac_compare_same_part"
+   },
+   "why": "finds how far each is below the next whole number and compares the gaps, reversed; the gap comparison by unit sizes is the same-part method"
+  },
+  {
+   "solution": "q9c9c183f96.s9f72d46a",
+   "method": "frac_compare_distance",
+   "relabel": {
+    "s3": "frac_compare_same_part"
+   },
+   "why": "finds how far each is below the next whole number and compares the gaps, reversed; the gap comparison by unit sizes is the same-part method"
+  },
+  {
+   "solution": "q9e6d09111a.s6dc995f1",
+   "method": "frac_compare_common_numerator",
+   "relabel": {
+    "s2": "frac_compare_same_part"
+   },
+   "why": "renames to one numerator and compares the unit sizes"
+  },
+  {
+   "solution": "qa38589bcca.s62a10f81",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "qa38b1ff135.s2a197273",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qa6a5cde003.se94aa449",
+   "method": "base:compare_same_part",
+   "why": "same numerator, denominators within the base entry: the base compares them"
+  },
+  {
+   "solution": "qa7c4798caa.s24771240",
+   "method": "frac_compare_common_numerator",
+   "relabel": {
+    "s2": "frac_compare_same_part"
+   },
+   "why": "renames to one numerator and compares the unit sizes"
+  },
+  {
+   "solution": "qa7c4798caa.s4b68081a",
+   "method": "frac_compare_distance",
+   "relabel": {
+    "s3": "frac_compare_same_part"
+   },
+   "why": "finds how far each is below 1 and compares the gaps (same numerator), reversed"
+  },
+  {
+   "solution": "qa82611fb95.s3b2496aa",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "qa84de5fe2b.s9ed5bf36",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qa883f90183.sa5f7cfd8",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qa91a6234e9.sb5a4de03",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qa9c5178ac9.s6fcda883",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qaa9674c5fa.sf77f843a",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qac09d60416.s0ae766c6",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "qac09d60416.s5cd34b41",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "qae76e7d490.s4433024c",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qae76e7d490.s7906f628",
+   "method": "frac_compare_distance",
+   "why": "finds how far each is below 1/2 and compares the gaps, reversed"
+  },
+  {
+   "solution": "qae76e7d490.sf25b6a25",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qb07413ec82.s40d96876",
+   "method": "frac_compare_as_mixed",
+   "why": "takes the whole one out of each, compares the fractional parts by renaming, and concludes by parts; mixed_sub finds the parts as to_mixed would"
+  },
+  {
+   "solution": "qb361cf8dd9.s13872abc",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qb361cf8dd9.s531dc4d7",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qb568b83bc2.s3e28afba",
+   "method": "frac_compare_benchmark",
+   "why": "x is the benchmark 1/2 itself; the one step places the other number against it"
+  },
+  {
+   "solution": "qb69ffe6fc6.s9f9ce10c",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qbbf4ba9c2a.s40c4550e",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "qbcbad4b2a0.s3bf0cee9",
+   "method": "frac_compare_as_mixed",
+   "relabel": {
+    "s5": "frac_compare_benchmark"
+   },
+   "why": "whole parts equal; fractional parts compared against 1/2 (benchmark method), then concluded by parts"
+  },
+  {
+   "solution": "qbcbad4b2a0.s8b897be6",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "qbcfd365184.s38425a6a",
+   "method": "frac_compare_distance",
+   "relabel": {
+    "s3": "frac_compare_same_part"
+   },
+   "why": "finds how far each is below the next whole number and compares the gaps, reversed; the gap comparison by unit sizes is the same-part method"
+  },
+  {
+   "solution": "qbd508b4af6.s513ea382",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qbe22f00b9e.s4b99dd21",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qc06f63cb40.s27192a4e",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qc455959140.s0a8368c3",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qc4ccab6deb.s1c1bca75",
+   "method": "frac_compare_distance",
+   "relabel": {
+    "s3": "frac_compare_same_part"
+   },
+   "why": "finds how far each is below 1 and compares the gaps, reversed"
+  },
+  {
+   "solution": "qc4ccab6deb.s41a83ac3",
+   "method": "frac_compare_common_numerator",
+   "relabel": {
+    "s2": "frac_compare_same_part"
+   },
+   "why": "renames to one numerator and compares the unit sizes"
+  },
+  {
+   "solution": "qc5248f0321.sffade6a7",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qc615a4d071.s4d22e81b",
+   "method": "frac_compare_distance",
+   "relabel": {
+    "s3": "frac_compare_same_part"
+   },
+   "why": "finds how far each is below the next whole number and compares the gaps, reversed; the gap comparison by unit sizes is the same-part method"
+  },
+  {
+   "solution": "qcef2a06bef.s6427ee29",
+   "method": "frac_compare_benchmark",
+   "why": "y equals the whole number 4; x is placed against it"
+  },
+  {
+   "solution": "qd1d95a68bf.s3958f486",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qd1d95a68bf.sebe5484a",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qd4df1c75ce.s11cd52dd",
+   "method": "frac_compare_benchmark",
+   "why": "concludes from each fractional part against 1/2 with one whole part, i.e. each number against 3 1/2"
+  },
+  {
+   "solution": "qd79d40aa7a.s878fd539",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "qd79d40aa7a.sd490bfdd",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qdb2da386b0.sb5a33173",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "qdbe9ee501a.sa164b9cd",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "qdbee880c5c.s09bae7a6",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qdbee880c5c.s6f6bab79",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qdd28cdcaa4.s04dddb98",
+   "method": "base:compare_same_part",
+   "why": "same numerator, denominators within the base entry: the base compares them"
+  },
+  {
+   "solution": "qde699035bb.s1f9b80b4",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qde699035bb.s8b87a86d",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qdf6dd855cd.sf438992f",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qe19dada2c8.se8c8b783",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qe30babf055.s35ccb69c",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against its whole part and a half and concludes from the sides"
+  },
+  {
+   "solution": "qe69162ceae.s178f5233",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qe7b2078e5a.sf8024ff5",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "qe8409d69c2.s2677a2ac",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qe8409d69c2.sb3ec51cb",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qea861475d9.s2b7cd527",
+   "method": "frac_compare_as_mixed",
+   "why": "mixed numbers with one whole part: compares the fractional parts (renamed to one denominator) and concludes by parts, the by-parts step of this method"
+  },
+  {
+   "solution": "qebe23ed323.s5268f8bf",
+   "method": "frac_compare_benchmark",
+   "why": "concludes from each fractional part against 1/2 with one whole part, i.e. each number against 3 1/2"
+  },
+  {
+   "solution": "qf0ab120d33.s55479476",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qf234822cfe.s42eaff49",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  },
+  {
+   "solution": "qf234822cfe.s86fe4d9a",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qf31f226627.s50898e69",
+   "method": "frac_compare_common_denominator",
+   "why": "renames to one denominator (by whatever renaming or way of finding the denominator) and compares the numerators"
+  },
+  {
+   "solution": "qfa2bcc940d.sa144f29a",
+   "method": "frac_compare_benchmark",
+   "why": "x equals the whole number 2; y is placed against it"
+  },
+  {
+   "solution": "qfb04817abd.s752fd749",
+   "method": "frac_compare_same_part",
+   "why": "same denominator or same numerator: compares the counts or the unit sizes directly"
+  },
+  {
+   "solution": "qfb0f997bae.s793d973f",
+   "method": "frac_compare_benchmark",
+   "why": "concludes from each fractional part against 1/2 with one whole part, i.e. each number against 1 1/2"
+  },
+  {
+   "solution": "qfc33f239ac.s6142bd32",
+   "method": "frac_compare_as_mixed",
+   "why": "compares the whole parts, then (where equal) the fractional parts, which it compares by another method of the question"
+  },
+  {
+   "solution": "qfe2ad583f4.sf5e4e0e3",
+   "method": "frac_compare_benchmark",
+   "why": "places each number against a benchmark (a whole number, a whole number and a half, or the places 0, 1/2, 1 give) and concludes from the sides"
+  }
+ ],
+ "wording_gaps": [
+  "\"Two solutions use the same method when they take the same steps, a step being identified by what it works on and what it produces\": on two numbers past the same whole number, 'how far each is past it' and 'the fractional part of each' are the same values, so a solution that splits 11/8 into [1, 3/8] and compares the distances takes the steps of both the distance method and the by-parts (mixed number) method. P gives no tie-break between two existing methods whose steps coincide on some values. Judged by what the step records (a benchmark and a distance: the distance method). Proposed fix, in 'A new method must differ from the nearest one': 'Where the steps of a solution are the steps of two existing methods on its values, it uses the method whose steps it records, and the two remain separate methods if they take different steps on other values.'",
+  "\"Doing one of the other skills a method uses a different way ... does not make a different method\" does not say what happens when a method's concluding step merges the work of another method of the same question with its own: some mixed-number solutions compare the fractional parts against 1/2 and then conclude by the whole parts in two steps (judged by-parts), others conclude in one step from each part's side of 1/2 and the shared whole part (judged benchmark, each number against its whole part and a half). The two judgments follow the steps as divided; the division itself is for job 2 to make uniform (see hand-back). Proposed fix, in step 2's 'One step, however it is written': 'Concluding a comparison of two numbers from a comparison of their parts is a step of its own, after the step that compares the parts.'"
+ ]
+}

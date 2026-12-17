@@ -1,0 +1,27 @@
+{
+ "question": "measure_relation_true",
+ "skills": {
+  "measure_relation_true": {
+   "takes": "two amounts of one kind in their own units, and a relation (<, > or =)",
+   "produces": "whether the relation holds, and the reason (the relation that does hold), once both are written in one unit"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q3d4225a8d8.s6707bd54",
+   "method": "measure_relation_true",
+   "why": "writes the larger-unit amount in the other's unit (convert) and tests the relation on the two numbers"
+  },
+  {
+   "solution": "q4bac90c552.s57a90ae0",
+   "method": "measure_relation_true",
+   "why": "writes the larger-unit amount in the other's unit (convert) and tests the relation on the two numbers"
+  },
+  {
+   "solution": "qc82c0f7f7f.s5f21325c",
+   "method": "measure_relation_true",
+   "why": "writes the two-unit amount in the other's unit by convert then sum, a group of steps doing what convert_compound does, and tests the relation; the _by_sum split was on that, the same method"
+  }
+ ],
+ "wording_gaps": []
+}

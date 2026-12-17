@@ -4,6 +4,9 @@ Written by job 3 from the divided solutions. Values are written the way the prob
 numbers; decimals, fractions and mixed numbers as strings ("4.50", "7/12", "4 4/10"), with a unit after the number
 where the problem gives one ("3 kg"); counts of place-value units as a record {unit: count} keyed "100", "10", "1",
 "0.1", "0.01"; true/false as booleans.
+
+dec_from_unit_counts writes the decimal straight from the counts, each digit in its place (a count of ten or more
+first composed into larger units by compose_units); dec_from_unit_counts_via_mixed is the other method.
 """
 import re
 from fractions import Fraction as _F
@@ -128,11 +131,6 @@ RULES = {
             "words": "the number the counts of place-value units make, written as a decimal",
             "run": lambda counts: _dec(_record_value(counts)),
             "same": _same_decimal,
-        },
-        "mixed": {
-            "words": "the number the counts make, written as a whole number and a fraction whose denominator is the "
-                     "smallest unit counted (10 for tenths, 100 for hundredths)",
-            "run": _as_mixed,
         },
         "decimal": {
             "words": "the number the counts make, written as a decimal: each count's digits in its place, a 0 in any "

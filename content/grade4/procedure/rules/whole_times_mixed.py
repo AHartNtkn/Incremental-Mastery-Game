@@ -86,24 +86,6 @@ def _canon_sum(v):
     return sorted(sorted(str(x) for x in p) for p in v)
 
 
-def _times(k, x):
-    m = re.fullmatch(r"\s*(\d+)/(\d+)\s*", str(x))
-    if not m:
-        raise ValueError(x)
-    return f"{_whole(k) * int(m[1])}/{m[2]}"
-
-
-def _to_whole(x):
-    q = _value(x)
-    if q.denominator != 1 or "/" not in str(x):
-        raise ValueError(x)
-    return q.numerator
-
-
-def _add(xs):
-    return _written(sum((_value(x) for x in xs), _F(0)))
-
-
 def _by_value(v):
     q = _value(v)
     return [q.numerator, q.denominator]
@@ -121,22 +103,6 @@ RULES = {
                      "whole part, plus the whole number times its fraction part",
             "run": _distribute,
             "same": _canon_sum,
-        },
-        "frac_times": {
-            "words": "the whole number times the fraction, as a fraction with the fraction's denominator: numerator "
-                     "the whole number times the fraction's numerator",
-            "run": _times,
-        },
-        "to_whole": {
-            "words": "a fraction whose numerator is a multiple of its denominator, as the whole number it is: the "
-                     "numerator divided by the denominator",
-            "run": _to_whole,
-        },
-        "add": {
-            "words": "a whole number and a mixed number added: the whole numbers added, the fraction kept; any form "
-                     "equal to the sum",
-            "run": _add,
-            "same": _by_value,
         },
     },
 }

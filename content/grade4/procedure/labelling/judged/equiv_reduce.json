@@ -1,0 +1,133 @@
+{
+ "question": "equiv_reduce",
+ "skills": {
+  "equiv_reduce": {
+   "takes": "a fraction, and either a number that divides both its numerator and denominator or none",
+   "produces": "the equal fraction with numerator and denominator both divided by that number; where no number is given, by a common factor found from the fraction (by their greatest common factor where the largest units are asked for)"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0e0cb2e55e.sa9a27204",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q1ed941e273.sc6ed1fc8",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q23319d8da4.sc5d2f7c9",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q233624eb42.sdf5cb65d",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q237323d3d1.s7c44101b",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q2bcd7b9b0b.sa3510d76",
+   "method": "equiv_reduce",
+   "why": "s1-s4 together find a common factor of the fraction's numbers (here the greatest), what the method's own factor step does; then divides by it and checks it is in the largest units: equiv_reduce's steps"
+  },
+  {
+   "solution": "q38f4f05e47.sc9d4491e",
+   "method": "equiv_reduce",
+   "why": "divides numerator and denominator by the given number: equiv_reduce, kept"
+  },
+  {
+   "solution": "q3ee2f1d40f.s6e2bda43",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q506acceeed.s91514cdd",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q5a758cc851.s77510062",
+   "method": "equiv_reduce",
+   "why": "divides numerator and denominator by the given number: equiv_reduce, kept"
+  },
+  {
+   "solution": "q61ee8b279f.safee0e8b",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q7644de33b6.s3b084e0d",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q7f16287caa.sce0818ec",
+   "method": "equiv_reduce",
+   "why": "divides numerator and denominator by the given number: equiv_reduce, kept"
+  },
+  {
+   "solution": "q88394b1d72.s717ff036",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q927be5e0c0.se2e31620",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q9838e43aa6.s940fba7c",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q9838e43aa6.sf1894545",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "q9fb9a97fde.sfd16314a",
+   "method": "equiv_reduce",
+   "why": "finds the common factor by testing candidates (common_factor_among), another skill giving the factor from the same values, then divides both numbers by it: the same steps as equiv_reduce",
+   "relabel": {
+    "s2": "equiv_reduce"
+   }
+  },
+  {
+   "solution": "qa66b540351.sef5fd36b",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "qc969b99266.sb5b061bc",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "qe2869d0270.s5d059679",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "qe76c7bdbdb.sbc8f9e3c",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  },
+  {
+   "solution": "qecbace66ac.sa38b9a41",
+   "method": "equiv_reduce",
+   "why": "finds a common factor of numerator and denominator and divides both by it: equiv_reduce, kept"
+  }
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way ... by a group of steps that together do what that skill does, does not make a different method\": q2bcd7b9b0b.sa3510d76 finds the greatest common factor by a group of steps (reduce by 2, find 2 again, multiply), but finding the factor is an own step of equiv_reduce (rules common_factor/gcf), not another listed skill, so the sentence only covers it by analogy; judged the same method.",
+  "\"Problems that ask different questions, or write what they give in different ways, belong to one skill when the same method answers them all\": the forms that give only the fraction add a factor-finding step that the form giving k lacks (a given removed, not written differently); P does not say whether that is the same method answering a different question or another method. Kept as one method, with the definition reworded to take both."
+ ]
+}

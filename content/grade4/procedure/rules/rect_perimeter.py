@@ -171,10 +171,6 @@ def _half(l, w):
     return _int(a + b)
 
 
-def _add_larger(larger, mixed):
-    return [_int(_num(larger) + _num(mixed[0])), _int(_num(mixed[1]))]
-
-
 RULES = {
     "rect_perimeter": {
         "result": {
@@ -206,11 +202,6 @@ RULES = {
             "words": "half the way around, doubled, set up: [2, half the way around]",
             "run": lambda half: [2, half],
             "same": lambda v: _bag(_drop(x) for x in v),
-        },
-        "add_larger": {
-            "words": "a count of the larger unit added to an amount written as [count of the larger unit, count of "
-                     "the smaller unit]: [the two counts of the larger unit added, the count of the smaller unit]",
-            "run": _add_larger,
         },
     },
 }

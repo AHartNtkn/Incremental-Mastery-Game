@@ -1,0 +1,78 @@
+{
+ "question": "frac_greatest",
+ "skills": {
+  "frac_greatest_same_part": {
+   "takes": "several fractions, one of which has both the greatest numerator and the least denominator of the list (as when all share one denominator or one numerator)",
+   "produces": "the largest of the fractions, as it is written in the problem, read from the fractions as written: the greatest count of one unit, or the largest unit for one count"
+  },
+  "frac_greatest_common_denominator": {
+   "takes": "several fractions",
+   "produces": "the largest of the fractions, as it is written in the problem, by renaming them with a common denominator and taking the one with the greatest numerator"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q3db8316072.s262d7f4a",
+   "method": "frac_greatest_common_denominator",
+   "why": "no shared denominator or numerator: finds a common denominator, renames, takes the greatest numerator and reads it back as listed; the same-part method cannot take these values"
+  },
+  {
+   "solution": "q8caa37014d.s44343c47",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  },
+  {
+   "solution": "qc1bd961dda.s13c7beb7",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  },
+  {
+   "solution": "qc9a6dc2dd1.s9402c962",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  },
+  {
+   "solution": "qcb2f1b86ef.sfeca0a50",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  },
+  {
+   "solution": "qcbb9ab8d91.s26e38fd1",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  },
+  {
+   "solution": "qcc78753463.sa12909a5",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  },
+  {
+   "solution": "qe33552f768.se3ae1ea4",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  },
+  {
+   "solution": "qe77afe0c4e.sc245d0db",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  },
+  {
+   "solution": "qf1a4278152.sac2ae2fa",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  },
+  {
+   "solution": "qf4539b285b.sc5d5ad2c",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  },
+  {
+   "solution": "qf97589a900.sb4e590ba",
+   "method": "frac_greatest_same_part",
+   "why": "reads the greatest straight from the fractions as written (greatest count of one unit, or largest unit for one count; the grid list needs both), no renaming"
+  }
+ ],
+ "wording_gaps": [
+  "\"A problem whose answer is fixed by the results of one skill on several inputs, such as ... finding the greatest ... belongs to that skill\": these solutions never compare fractions two at a time; one step reads the greatest numerator or least denominator across the whole list, so there are no per-input comparison results to gather and no step to label gather. P does not say whether a list-wide step that does the comparing for all inputs at once makes the problem a skill of its own or is frac_compare (same-part / common-denominator) used on several inputs. Kept as frac_greatest's own methods, split the way frac_compare splits; if P means the latter, these solutions belong to frac_compare_same_part and frac_compare_common_denominator, whose rules (another question's) would need list-wide forms."
+ ]
+}

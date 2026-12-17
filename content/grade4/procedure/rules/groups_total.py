@@ -122,11 +122,6 @@ def _compute(factors, of):
     raise ValueError(of)
 
 
-def _count_parts(k, x):
-    a, b = _frac(x)
-    return f"{_k(k) * a}/{b}"
-
-
 def _unit_fraction_setup(k, x):
     a, b = _frac(x)
     return [_k(k), a, f"1/{b}"]
@@ -168,10 +163,6 @@ RULES = {
             "words": "a multiplication set up with a unit or a denominator kept: the product of the two factors, "
                      "with that unit, or over that denominator",
             "run": _compute,
-        },
-        "count_parts": {
-            "words": "k times a fraction a/b, counted as k times a parts of size 1/b: (k × a)/b",
-            "run": _count_parts,
         },
         "unit_fraction_setup": {
             "words": "k times a fraction a/b, set up as k times a times the unit fraction 1/b: [k, a, 1/b]",

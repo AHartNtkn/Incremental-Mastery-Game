@@ -1,7 +1,8 @@
 """Grade 4: how_many_fit's step rules (P step 3, "Each step's rule"; format and checker in procedure/rules.py).
 
 Written by job 3 from the divided solutions. The total and the size of one piece are amounts written with their
-units, as the problems' givens write them ("5 L", "22 3/4 lb"); a count of pieces is a whole number.
+units, as the problems' givens write them ("5 L", "22 3/4 lb"); a count of pieces is a whole number; a division's
+result is [quotient, remainder], the way the divide skill gives it.
 """
 import re as _re
 from fractions import Fraction as _F
@@ -96,6 +97,13 @@ def _fit(A, s):
     return int(a // b)
 
 
+def _whole_pieces(division):
+    q, r = division if isinstance(division, list) else (division, 0)
+    if not (isinstance(q, int) and isinstance(r, int)) or r < 0:
+        raise ValueError("not a quotient and a remainder")
+    return q
+
+
 RULES = {
     "how_many_fit": {
         "result": {
@@ -103,6 +111,11 @@ RULES = {
                      "piece, both in one unit, the whole-number quotient (what is left over, less than one piece, "
                      "makes no piece)",
             "run": _fit,
+        },
+        "whole_pieces": {
+            "words": "the total divided by the size of one piece, as a quotient and a remainder: the quotient is the "
+                     "number of whole pieces, and the remainder is left over",
+            "run": _whole_pieces,
         },
     },
 }

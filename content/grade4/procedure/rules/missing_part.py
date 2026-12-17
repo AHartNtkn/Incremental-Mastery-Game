@@ -1,8 +1,9 @@
 """Grade 4: missing_part's step rules (P step 3, "Each step's rule"; format and checker in procedure/rules.py).
 
 Written by job 3 from the divided solutions. Values are written the way the problems' givens are: a whole number as a
-number, a fraction "3/4", a mixed number "1 2/10", a decimal "0.4", an amount with its units "2 L 170 mL". Every step
-of the skill's solutions uses another skill whole, so the skill has only its result.
+number, a fraction "3/4", a mixed number "1 2/10", a decimal "0.4", an amount with its units "2 L 170 mL". The method's
+step that subtracts is done by another skill whole (or, in solutions that count up, by a group of steps, one of them
+the skill's own whole_rest); writing the result in a unit asked for, or as a decimal, is a skill used after it.
 """
 import re as _re
 from fractions import Fraction as _F
@@ -91,9 +92,8 @@ def _is_amount(v):
 
 def _check(result, whole, part, unit=None):
     """The other part, whole minus part, in any form equal to it: a number, fraction, mixed number or decimal; or an
-    amount written with units of the whole's kind (in the unit given, where one is). A plain number for an amount is a
-    count of the unit given, else of the smallest unit the whole and part are written in. Several forms of it, listed
-    together, are each checked."""
+    amount written with units of the whole's kind. A plain number for an amount is a count of the unit given, else of
+    the smallest unit the whole and part are written in. Several forms of it, listed together, are each checked."""
     if isinstance(result, list):
         return bool(result) and all(_check(r, whole, part, unit) for r in result)
     if not (_is_amount(whole) or _is_amount(part)):
@@ -104,20 +104,31 @@ def _check(result, whole, part, unit=None):
     if kw != kp:
         raise ValueError("not amounts of one kind")
     if _is_amount(result):
-        if unit is not None and set(_units_of(result)) != {unit}:
-            return False
         kr, r = _amount(result)
         return kr == kw and r == w - p
     count_unit = unit or min(_units_of(whole) + _units_of(part), key=lambda u: _unit(u)[1])
     return _val(result) * _unit(count_unit)[1] == w - p
 
 
+def _rest(whole, part):
+    """The whole ones of the whole that come after the one the part ends in."""
+    w, p = _val(whole), _val(part)
+    if w.denominator != 1 or p.denominator == 1 or not 0 < p < w:
+        raise ValueError("not a whole number and a part of it that ends inside one of its ones")
+    return _out(w - (p.numerator // p.denominator + 1))
+
+
 RULES = {
     "missing_part": {
         "result": {
-            "words": "the other part: the whole minus the known part, in any form equal to it (an amount in the unit "
-                     "given, where one is)",
+            "words": "the other part: the whole minus the known part, in any form equal to it (a plain number for "
+                     "an amount counts the unit given, else the smallest unit the whole and part are written in)",
             "check": _check,
+        },
+        "whole_rest": {
+            "words": "a whole number and a part of it whose last one is only partly filled: how many whole ones of "
+                     "the whole come after that one, the whole minus the part's whole number minus 1",
+            "run": _rest,
         },
     },
 }

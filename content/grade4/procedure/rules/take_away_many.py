@@ -5,7 +5,8 @@ numbers as numbers, fractions "7/12", mixed numbers "1 1/5", amounts with units 
 right amount is right: "6/10" and "3/5" alike. A plain number, where the givens have units, counts the smallest unit
 they are written in (the solutions that rename everything into that unit write it so).
 
-The skill's own step adds up amounts that are still to be taken away, so they can be taken away at once.
+The method adds up the amounts removed into one amount, then takes that from the start at once. Adding the amounts
+removed and the subtraction use other skills whole, so the method has no own steps: only its result.
 """
 from fractions import Fraction as _F
 
@@ -90,27 +91,6 @@ def _left(result, x, ys):
     return kind == sizes[0][1] and got == want
 
 
-def _join(ys):
-    """The amounts still to take away, added: a number where they are numbers (a fraction over their shared
-    denominator, a whole number where it is one); an amount where they have units, in the units they use, the
-    smaller part less than one of the larger."""
-    sizes = [_amount(y) for y in ys]
-    kinds = {k for _, k in sizes}
-    if len(kinds) != 1:
-        raise ValueError("amounts of different kinds")
-    total, kind = sum(s for s, _ in sizes), kinds.pop()
-    if kind is None:
-        return int(total) if total.denominator == 1 else f"{total.numerator}/{total.denominator}"
-    out, rest = [], total
-    for u in _units_of(ys):
-        n, rest = divmod(rest, _SIZE[kind][u])
-        if n:
-            out.append(f"{int(n):,} {u}")
-    return " ".join(out) or f"0 {_units_of(ys)[-1]}"
-
-
-def _same_size(v):
-    return str(_amount(v))
 
 
 RULES = {
@@ -118,13 +98,6 @@ RULES = {
         "result": {
             "words": "what remains of the starting amount x after every amount in ys is taken away, or, where they come to more than x, how far short x falls; in any form equal to it",
             "check": _left,
-        },
-        "join": {
-            "words": "amounts that are still to be taken away, added together into one amount to take away at once "
-                     "(amounts with units added unit by unit, every whole larger unit the smaller counts make renamed "
-                     "as one of the larger)",
-            "run": _join,
-            "same": _same_size,
         },
     },
 }

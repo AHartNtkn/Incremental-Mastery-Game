@@ -2,7 +2,8 @@
 
 Written by job 3 from the divided solutions. The givens are n, the last number, and start, 0 or 1. A pair of numbers
 is [first, last]; a product still to be worked out is the list of its factors ([5, 11] is 5 × 11), and a product
-still to be halved is [[factors], 2].
+still to be halved is [[factors], 2]. Where the halving is a division, its result may be
+[quotient, remainder], the remainder 0.
 """
 
 
@@ -31,13 +32,11 @@ def _reverse_pairs(n, start):
     return [[s, n], n - s + 1]
 
 
-def _fold_pairs(n, start):
-    """The run's numbers paired from the two ends inwards: how many pairs, what each pair adds to, and the middle
-    number left without a pair (0 when every number has one)."""
-    n, s = _w(n), _start(start)
-    count = n - s + 1
-    left = (s + n) // 2 if count % 2 else 0
-    return [[count // 2, s + n], left]
+def _same(v):
+    """A division's [quotient, remainder] with remainder 0 is the quotient."""
+    if isinstance(v, list) and len(v) == 2 and v[1] == 0:
+        return v[0]
+    return v
 
 
 def _over_two(pairs, each):
@@ -63,17 +62,12 @@ RULES = {
         "result": {
             "words": "the sum of all whole numbers from the start up to n",
             "run": _sum,
+            "same": _same,
         },
         "reverse_pairs": {
             "words": "the run written forwards and, under it, backwards: each column is a pair, the first number and "
                      "the last; there are as many pairs as numbers in the run",
             "run": _reverse_pairs,
-        },
-        "fold_pairs": {
-            "words": "the run's numbers paired from the two ends inwards (first with last, second with second-last, "
-                     "...): how many pairs and what each adds to, and the middle number left without a pair (0 when "
-                     "every number has one)",
-            "run": _fold_pairs,
         },
         "over_two": {
             "words": "twice the run's sum is the number of pairs times what each pair adds to, so the run's sum is "

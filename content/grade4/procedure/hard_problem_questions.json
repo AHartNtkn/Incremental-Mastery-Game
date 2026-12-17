@@ -1,1 +1,92 @@
-[]
+[
+ {
+  "skill": "convert_unit_fraction",
+  "form": "convert|q:frac,to:s,unit:s",
+  "uses": "product"
+ },
+ {
+  "skill": "convert_unit_fraction",
+  "form": "convert|q:frac,to:s,unit:s",
+  "uses": "sum"
+ },
+ {
+  "skill": "convert_unit_fraction",
+  "form": "convert|q:frac,to:s,unit:s",
+  "uses": "unit_times_digit"
+ },
+ {
+  "skill": "dec_from_unit_counts",
+  "form": "from_unit_counts|counts:{0.01:w,1:w}",
+  "uses": "compose_units"
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[dec]",
+  "uses": "equiv_with_denominator"
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[dec]",
+  "uses": "sum"
+ },
+ {
+  "skill": "dec_sum",
+  "form": "dec_sum|xs:[dec]",
+  "uses": "to_mixed"
+ },
+ {
+  "skill": "expr_compare",
+  "form": "expr_compare|left:s,right:frac",
+  "uses": "times_ten"
+ },
+ {
+  "skill": "expr_compare",
+  "form": "expr_compare|left:s,right:frac",
+  "uses": "whole_times_frac"
+ },
+ {
+  "skill": "expr_compare",
+  "form": "expr_compare|x:s,y:s",
+  "uses": "frac_add_like"
+ },
+ {
+  "skill": "figure_angle",
+  "form": "figure_angle|figure:{lines:[s],meet:s},find:s,known:{∠AOC:w,∠DOA:w}",
+  "uses": "sum"
+ },
+ {
+  "skill": "frac_compare_common_denominator",
+  "form": "frac_compare|x:frac,y:frac",
+  "uses": "mixed_to_fraction"
+ },
+ {
+  "skill": "frac_compare_common_denominator",
+  "form": "frac_compare|x:frac,y:frac",
+  "uses": "multiples_upto"
+ },
+ {
+  "skill": "mixed_sub",
+  "form": "frac_difference|x:frac,y:whole",
+  "uses": "frac_sub_like"
+ },
+ {
+  "skill": "money_sum",
+  "form": "money_sum|a:{penny:w},b:{dime:w}",
+  "uses": "sum"
+ },
+ {
+  "skill": "part_plus_times_second_then_add",
+  "form": "part_plus_times|a:mixed,k:w",
+  "uses": "product"
+ },
+ {
+  "skill": "side_from_perimeter_attributes",
+  "form": "side_from_perimeter_attributes|P:w,shape:{labels:{0:s},polygon:[[w]],symmetry_lines:w}",
+  "uses": "div_fact_remainder"
+ },
+ {
+  "skill": "whole_times_frac",
+  "form": "whole_times_frac_mixed|k:w,x:frac",
+  "uses": "as_whole_times_unit"
+ }
+]

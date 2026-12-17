@@ -51,12 +51,18 @@ def _same_count(x, y, units):
     return units
 
 
+def _takes(x, y):
+    (a, d), (b, e) = _parts(x), _parts(y)
+    return a == b or d == e
+
+
 RULES = {
     "frac_compare_same_part": {
         "result": {
             "words": "which of the two fractions is greater, or that they are equal: with the same unit, the one "
                      "with more of it; with the same count, the one whose unit is larger",
             "run": _result,
+            "takes": _takes,
         },
         "same_unit": {
             "words": "two fractions with the same denominator compare as their numerators: more of the same unit "

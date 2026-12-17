@@ -1,0 +1,71 @@
+{
+ "question": "border_area",
+ "skills": {
+  "border_area": {
+   "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
+   "produces": "the area of the border left showing, found as the area of the rectangle with its border less the rectangle's area and less each rectangle laid on the border"
+  },
+  "border_area_strips": {
+   "takes": "a rectangle, a border of given width around it, and any rectangles laid on the border",
+   "produces": "the area of the border left showing, found by cutting the border into four strips as wide as the border, adding their areas, and taking away each rectangle laid on the border"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q3d87ed7848.s64cf0e43",
+   "method": "border_area",
+   "why": "takes the area of the rectangle from the area of the rectangle with its border around it (and the area of each rectangle laid on the border)"
+  },
+  {
+   "solution": "q4ef5b8e663.s23c9e34c",
+   "method": "border_area",
+   "why": "takes the area of the rectangle from the area of the rectangle with its border around it (and the area of each rectangle laid on the border)"
+  },
+  {
+   "solution": "q9de9d14a9c.s22b215cf",
+   "method": "border_area",
+   "why": "takes the area of the rectangle from the area of the rectangle with its border around it (and the area of each rectangle laid on the border); adds the covered areas first, then takes them away together"
+  },
+  {
+   "solution": "qa483842869.s536e8854",
+   "method": "border_area_strips",
+   "why": "cuts the border into four strips as wide as the border, adds their areas, and takes away each rectangle laid on the border"
+  },
+  {
+   "solution": "qe01270967f.sf3358836",
+   "method": "border_area_strips",
+   "why": "cuts the border into four strips as wide as the border, adds their areas, and takes away each rectangle laid on the border"
+  },
+  {
+   "solution": "qebf56f26bb.s3fa349c2",
+   "method": "border_area_strips",
+   "why": "cuts the border into four strips as wide as the border, adds their areas, and takes away each rectangle laid on the border"
+  },
+  {
+   "solution": "qebf56f26bb.s5d23e0f2",
+   "method": "border_area",
+   "why": "takes the area of the rectangle from the area of the rectangle with its border around it (and the area of each rectangle laid on the border)"
+  },
+  {
+   "solution": "qecb2a51188.s22d1e7d3",
+   "method": "border_area",
+   "why": "takes the area of the rectangle from the area of the rectangle with its border around it (and the area of each rectangle laid on the border)"
+  },
+  {
+   "solution": "q1ff3fb8c3d.s282c1d09",
+   "method": "border_area",
+   "why": "takes the area of the rectangle from the area of the rectangle with its border around it (and the area of each rectangle laid on the border); border_area_by_product was split on which multiplication skill finds the areas, which is the same method"
+  },
+  {
+   "solution": "qaf25aa2d2a.sc79f2667",
+   "method": "border_area_strips",
+   "why": "cuts the border into four strips as wide as the border, adds their areas, and takes away each rectangle laid on the border; border_area_by_product was split on the multiplication skill, not a method; on the same values it takes other steps than the outer-minus-inner route"
+  },
+  {
+   "solution": "qaf25aa2d2a.secf20c64",
+   "method": "border_area",
+   "why": "takes the area of the rectangle from the area of the rectangle with its border around it (and the area of each rectangle laid on the border); border_area_by_product was split on the multiplication skill, not a method"
+  }
+ ],
+ "wording_gaps": []
+}

@@ -102,15 +102,6 @@ RULES = {
             "words": "the fraction of a dollar one coin of a kind is: one over how many of them make a dollar",
             "run": lambda coin: _frac(_F(_CENTS[coin], 100)),
         },
-        "count_times": {
-            "words": "the fraction of a dollar some coins of one kind are: their count times the fraction of a "
-                     "dollar one of them is, over the same denominator",
-            "run": _count_times,
-        },
-        "cents": {
-            "words": "the cents the coins are worth together: each kind's count times the cents one is worth, added",
-            "run": lambda coins: _whole_cents(coins),
-        },
         "cents_fraction": {
             "words": "a number of cents as a fraction of a dollar: the cents over 100, not simplified",
             "run": lambda cents: f"{cents}/100",

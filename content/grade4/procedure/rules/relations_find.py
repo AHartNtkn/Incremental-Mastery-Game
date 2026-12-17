@@ -246,6 +246,14 @@ def _relate(result, relations=None, given=None, facts=None, amounts=None, **know
     return _follows(result, _eqs(relations, given, facts, known))
 
 
+def _find(result, **kw):
+    """relations_find's own step: an amount found, for a name, for the expression or for an amount written another
+    way: the right side holds amounts only, no names; and it follows as _relate says."""
+    if not isinstance(result, str) or result.count("=") != 1 or _form(result.split("=")[1]).coef:
+        return False
+    return _relate(result, **kw)
+
+
 def _value(given, relations, find):
     rows = _system(_eqs(relations, given))
     rest = _reduce(rows, _form(find))
@@ -321,12 +329,12 @@ RULES = {
                      "smaller part less than one of the larger; any unit: in one unit, or in two that way)",
             "check": _answer_ok,
         },
-        "relate": {
-            "words": "the asked-for expression or a named amount written another way, as a statement \"left = "
-                     "right\": what it is in terms of other names (the relations put in for the names they define), "
-                     "or with amounts already known put in for names, or worked out to one amount; it must follow "
-                     "from the relations, the given amounts and what earlier steps found",
-            "check": _relate,
+        "find": {
+            "words": "the amount of a defined name, or of the asked-for expression, or an amount already found written "
+                     "in other units, as a statement \"left = right\" whose right side holds amounts only (the given "
+                     "amounts and amounts already found put in for names, worked out or not); it must follow from the "
+                     "relations, the given amounts and what earlier steps found",
+            "check": _find,
         },
     },
 }

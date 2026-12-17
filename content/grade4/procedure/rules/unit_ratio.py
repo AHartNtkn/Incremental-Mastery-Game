@@ -1,8 +1,8 @@
 """Grade 4: unit_ratio's step rules (P step 3, "Each step's rule"; format and checker in procedure/rules.py).
 
 Written by job 3 from the divided solutions. A unit is given by its symbol or name ("yd", "pt"); how many of one
-unit make another is a whole number. A step that measures a unit in a third, common unit uses the skill whole on
-those two units; the skill's own step compares two such measures.
+unit make another is a whole number. The method recalls the fact in one step; measuring both units in a third
+unit and comparing is another method (unit_ratio_common_unit).
 """
 
 _FAMILIES = [  # each unit's size in the smallest unit of its kind
@@ -47,24 +47,11 @@ def _ratio(a, b):
         raise ValueError("not a whole number of the smaller")
     return big // small
 
-def _compare(a, b):
-    """How many times the smaller measure the larger is."""
-    big, small = max(a, b), min(a, b)
-    if small <= 0 or big % small:
-        raise ValueError("not a whole number of times")
-    return big // small
-
-
 RULES = {
     "unit_ratio": {
         "result": {
             "words": "how many of the smaller unit make one of the larger",
             "run": _ratio,
-        },
-        "compare": {
-            "words": "the two units each measured in one common unit: how many of the smaller make one of the "
-                     "larger, the larger's measure divided by the smaller's",
-            "run": _compare,
         },
     },
 }

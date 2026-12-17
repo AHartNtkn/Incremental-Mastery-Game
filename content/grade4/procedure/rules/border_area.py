@@ -256,20 +256,6 @@ RULES = {
             "run": lambda l, w: f"{_bare(l)} × {_bare(w)}",
             **_expr,
         },
-        "strips": {
-            "words": "the border cut into four rectangles, each as wide as the border: two as long as the outside "
-                     "of the bordered rectangle along one side (that side plus the border's width at each end, or "
-                     "that length where it is already found), and two as long as the other side",
-            "run": _strips,
-            "same": _same_rects,
-        },
-        "strips_area": {
-            "words": "the border's area from the rectangles it is cut into: the sum of their areas, each a length "
-                     "times a width, equal rectangles counted together (a side still written as a sum replaced by "
-                     "its value where that is found)",
-            "run": _strips_area,
-            **_expr,
-        },
         "in_larger": {
             "words": "a count of a smaller unit written as a fraction of a larger unit of the same kind: the count "
                      "over how many of the smaller unit make one of the larger",

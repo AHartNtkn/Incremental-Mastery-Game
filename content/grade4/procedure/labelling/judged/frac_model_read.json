@@ -1,0 +1,22 @@
+{
+ "question": "frac_model_read",
+ "skills": {
+  "frac_model_read_wholes_and_part": {
+   "takes": "a picture of wholes cut into equal parts, more than one whole's worth of parts shaded",
+   "produces": "the amount shaded as a mixed number with the parts of one whole as its denominator, found by counting the fully shaded wholes, reading the partly shaded whole as a fraction and joining the two"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q4c9f812219.s99e3a230",
+   "method": "frac_model_read",
+   "why": "counts the shaded parts over the parts in one whole; nothing after the result"
+  },
+  {
+   "solution": "qbe1bbf79ed.s9d42c733",
+   "method": "frac_model_read_wholes_and_part",
+   "why": "counts the full wholes and reads the partly shaded whole on its own, then joins them; on the same picture frac_model_read counts every shaded part instead, so these are different steps (renamed from the split-made frac_model_read_by_frac_add_like); the mixed number is the method's own result, not a rewrite after it"
+  }
+ ],
+ "wording_gaps": []
+}

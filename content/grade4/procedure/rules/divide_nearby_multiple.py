@@ -26,6 +26,16 @@ def _read(factored, n):
     return n
 
 
+def _takes(a, b):
+    """a is a multiple of b a little below a round multiple R of b (b times a one-digit number times a power of ten,
+    the power that of a's leading place): R − a less than one unit of the place below a's leading place."""
+    if a % b or a < 10:
+        return False
+    p = 10 ** (len(str(a)) - 1)
+    R = -(-a // (b * p)) * b * p
+    return 0 < R - a < p // 10
+
+
 def _result(a, b):
     if a % b:
         raise ValueError("b does not divide a")
@@ -37,6 +47,7 @@ RULES = {
         "result": {
             "words": "a ÷ b",
             "run": _result,
+            "takes": _takes,
             "same": lambda v: v[0] if isinstance(v, list) and len(v) == 2 and v[1] == 0 else v,
         },
         "split": {

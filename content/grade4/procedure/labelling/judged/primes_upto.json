@@ -1,0 +1,11 @@
+{
+ "question": "primes_upto",
+ "skills": {},
+ "decisions": [
+  {"solution": "q1a7f18e421.sde1f0f67", "method": "primes_upto", "why": "the sieve: sets 1 aside, takes the next number not crossed off as a prime and crosses off its multiples (multiples_upto), up to 7, then reads the primes off the chart; the read-off works out the numbers left, not a gather"},
+  {"solution": "q1a7f18e421.sed8f7f0c", "method": "primes_upto", "why": "the same sieve steps on the same limit; it goes on to the primes after 7 and checks their multiples are already crossed off (rule already), more of the method's own steps, not different ones, so a variation of primes_upto"}
+ ],
+ "wording_gaps": [
+  "\"A solution whose extra steps are what its values call for under the method is a variation of that method\" (JUDGE.md, after P 'Problems that differ only in what they give'): the second solution takes extra steps on the same limit that the values do not call for (checking primes past 7 whose multiples are already crossed off); P covers extra steps called for by values, not redundant ones on the same values. Judged a variation, since the steps are the method's own kinds (next, already) on the same chart. Proposed fix: 'Steps a solution takes that the method allows but the values don't need, which change no later result, are still the method's.'"
+ ]
+}

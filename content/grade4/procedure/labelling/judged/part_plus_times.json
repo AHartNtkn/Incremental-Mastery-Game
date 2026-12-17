@@ -1,0 +1,29 @@
+{
+ "question": "part_plus_times",
+ "skills": {
+  "part_plus_times_second_then_add": {
+   "takes": "an amount and a whole number; a second amount is that many times the first",
+   "produces": "the two amounts together, by finding the second amount (that many times the first) and adding the first to it"
+  }
+ },
+ "decisions": [
+  {"solution": "q1eaf1873be.s51934547", "method": "part_plus_times", "why": "counts k + 1 copies of the first amount and multiplies"},
+  {"solution": "q3e84d97737.s439b6d1f", "method": "part_plus_times", "why": "counts k + 1 copies and multiplies"},
+  {"solution": "q4ec122eaa0.s3231e861", "method": "part_plus_times", "why": "counts k + 1 copies and multiplies"},
+  {"solution": "qd7d4d90bbf.sfaea3ea9", "method": "part_plus_times", "why": "counts k + 1 copies and multiplies"},
+  {"solution": "q950a016d63.sf8db6e87", "method": "part_plus_times", "relabel": {"s2": "unit_times_digit"}, "why": "counts k + 1 copies and multiplies; s2 multiplies a digit by a count of hundreds, what unit_times_digit does, so it is labelled with it"},
+  {"solution": "q6674648786.s5a84db95", "method": "part_plus_times", "result_steps": ["s3"], "why": "counts copies and multiplies the amount in cents; s4 writes the cents as dollars afterwards"},
+  {"solution": "q6674648786.s12cd9a1f", "method": "part_plus_times", "result_steps": ["s5"], "why": "counts copies and multiplies, the multiplication done by rounding up to ten cents and taking back (a group doing the multiplication); s6 writes the cents as dollars afterwards"},
+  {"solution": "q8e38a4cbed.s9357b7dc", "method": "part_plus_times", "result_steps": ["s4"], "why": "counts copies and multiplies in cents; s5 and s6 write the cents as dollars afterwards"},
+  {"solution": "q4b3b0538ae.s8353a38e", "method": "part_plus_times", "why": "counts k + 1 copies and multiplies the mixed number (groups_total, another skill doing the multiplication); the by_groups_total split is merged away"},
+  {"solution": "q9de6740fb9.sb1bfd50f", "method": "part_plus_times", "why": "counts k + 1 copies and multiplies the mixed number part by part; the by_product_whole_times_frac split is merged away"},
+  {"solution": "qe43f4d4a29.sf0bf5707", "method": "part_plus_times", "result_steps": ["s7"], "why": "counts k + 1 copies and multiplies the mixed number part by part; s8 reduces the fraction afterwards, a rewrite"},
+  {"solution": "q13e854bada.sd1c53e3e", "method": "part_plus_times_second_then_add", "why": "multiplies for the second amount, then adds the first: on the same values the copies method multiplies k + 1 times the first and adds nothing, so the steps differ"},
+  {"solution": "q1eaf1873be.sc6a0f83a", "method": "part_plus_times_second_then_add", "why": "finds the second amount, adds the first"},
+  {"solution": "qb035103c35.s0c76f361", "method": "part_plus_times_second_then_add", "why": "finds the second amount, adds the first"},
+  {"solution": "qf66dd83747.s6baccc12", "method": "part_plus_times_second_then_add", "why": "finds the second amount, adds the first (each set up first)"},
+  {"solution": "q6674648786.sc48024a6", "method": "part_plus_times_second_then_add", "result_steps": ["s4"], "why": "finds the second amount in cents, writes it in dollars and cents and adds the first (mixed_sum); s5 writes the total with $ afterwards"},
+  {"solution": "q4b3b0538ae.s9487fb37", "method": "part_plus_times_second_then_add", "why": "finds the second amount (groups_total) and adds the first (mixed_add)"}
+ ],
+ "wording_gaps": []
+}

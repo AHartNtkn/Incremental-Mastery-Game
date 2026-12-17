@@ -38,14 +38,6 @@ RULES = {
             "words": "the division each part needs: [the part's area, the known side] for each part, in order",
             "run": lambda side, areas: [[a, side] for a in areas],
         },
-        "part": {
-            "words": "a part's length along the other side: its area divided by the known side",
-            "run": _part,
-        },
-        "gather": {
-            "words": "the parts' lengths, listed to be added into the whole other side",
-            "run": lambda lengths: list(lengths),
-        },
         "whole": {
             "words": "the whole area divided by the known side: [the whole other side's length, the area left over]",
             "run": lambda length, left: [length, left],

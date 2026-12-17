@@ -1,0 +1,35 @@
+{
+ "question": "enough_for",
+ "skills": {
+  "enough_for_shares": {
+   "takes": "an amount, a number of recipients, and how much each needs, perhaps in a different unit",
+   "produces": "whether the amount covers all of them, by finding how many recipients it serves at what each needs and comparing that with the number of recipients"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q7041805354.s38f3bfc1",
+   "method": "enough_for",
+   "why": "puts the amount in the unit of what each needs, multiplies the number of recipients by what each needs, and compares the two amounts"
+  },
+  {
+   "solution": "qfca697a3ca.s2f7939f3",
+   "method": "enough_for",
+   "why": "puts the amount in the unit of what each needs, multiplies the number of recipients by what each needs, and compares the two amounts"
+  },
+  {
+   "solution": "qfca697a3ca.see979d5d",
+   "method": "enough_for",
+   "why": "puts the amount in the unit of what each needs, multiplies the number of recipients by what each needs, and compares the two amounts"
+  },
+  {
+   "solution": "qfca697a3ca.s8b017580",
+   "method": "enough_for_shares",
+   "relabel": {
+    "s5": "enough_for_shares"
+   },
+   "why": "divides the amount by what each needs and compares the number it serves with the number of recipients: on the same values enough_for multiplies the recipients by what each needs and compares amounts, so these are other steps; the final comparison is the method's own step"
+  }
+ ],
+ "wording_gaps": []
+}

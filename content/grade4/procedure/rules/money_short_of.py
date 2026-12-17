@@ -95,12 +95,6 @@ RULES = {
             "run": lambda amounts: _amount(sum(_whole_cents(a) for a in amounts)),
             "same": _cents_same,
         },
-        "subtract": {
-            "words": "one amount of money less another: the number of dollars where it comes out whole, else the "
-                     "dollars and cents left; any way of writing the same amount counts",
-            "run": lambda a, b: _amount(_whole_cents(a) - _whole_cents(b)),
-            "same": _cents_same,
-        },
         "verdict": {
             "words": "from the cents still needed once the amounts are taken from the price: [true] if none are; "
                      "else [false, those cents in dollars written with a decimal point and two places]",

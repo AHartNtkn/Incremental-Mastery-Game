@@ -162,5 +162,9 @@ RULES = {
                      "same order",
             "run": lambda x, y=None: _as_fraction(x) if y is None else [_as_fraction(x), _as_fraction(y)],
         },
+        "to_hundredths": {
+            "words": "the decimal written to hundredths: a decimal to tenths with a 0 added in the hundredths place",
+            "run": lambda x: _dec(_val(x), 2),
+        },
     },
 }

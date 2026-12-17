@@ -90,11 +90,6 @@ RULES = {
                      "[[n, the numerator], the denominator]",
             "run": _times_setup,
         },
-        "distribute": {
-            "words": "n times the amounts for one, set up as n times each amount, to be added afterwards: [[n, the "
-                     "first amount], [n, the second amount], ...]",
-            "run": lambda n, each: [[_n(n), x] for x in each],
-        },
         "over": {
             "words": "a numerator worked out by a calculation set up over a denominator, written back over it: "
                      "the fraction numerator/denominator",

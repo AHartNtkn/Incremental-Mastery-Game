@@ -78,16 +78,10 @@ def _split_subtrahend(x, y):
     return [x, w, _fraction(_val(y) - w, d)]
 
 
-
-def _take_from_whole(x, y):
-    d = _den(y)
-    if d is None or _val(x).denominator != 1 or _val(y) > _val(x):
-        raise ValueError("not a whole number and a fraction no more than it")
-    return _fraction(_val(x) - _val(y), d)
-
-
-def _add_parts(x, y):
-    return _fraction(_val(x) + _val(y), _one_den(x, y))
+def _takes(x, y, **_):
+    """x is a mixed number (a whole part and a fractional part) whose fractional part is less than y's."""
+    fx, fy = _val(x) - int(_val(x)), _val(y) - int(_val(y))
+    return int(_val(x)) > 0 and 0 < fx < fy
 
 
 RULES = {
@@ -98,6 +92,7 @@ RULES = {
                      "number; any number equal to it counts",
             "run": _difference,
             "same": _value,
+            "takes": _takes,
         },
         "split_subtrahend": {
             "words": "x minus a mixed number y written as two takings-away, first the whole part of y and then its "
@@ -105,18 +100,6 @@ RULES = {
                      "denominator)",
             "run": _split_subtrahend,
             "same": lambda v: [_value(t) for t in v],
-        },
-        "take_from_whole": {
-            "words": "what is left of a whole after a fraction is taken from it: the whole written as a fraction with "
-                     "the fraction's denominator, minus the fraction's numerator, over that denominator",
-            "run": _take_from_whole,
-            "same": _value,
-        },
-        "add_parts": {
-            "words": "the fractional part of what is left of the minuend plus what is left of the whole: the two "
-                     "numerators added, over their shared denominator",
-            "run": _add_parts,
-            "same": _value,
         },
     },
 }

@@ -1,0 +1,75 @@
+{
+ "question": "unit_add_sub",
+ "skills": {
+  "unit_add_sub": {
+   "takes": "counts of one place-value unit (or whole numbers that are all multiples of one power of ten), the counts and their sum or difference at most 1,000, the value above 1,000",
+   "produces": "their sum or difference, as a count of that unit"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q95899d66b8.s53e26225",
+   "method": "difference",
+   "why": "Subtracts place by place with renaming, the counts of each unit taken separately: exactly the steps of the difference method (same form, a over 1,000), not reading both as counts of one unit; its counts-of-one-unit steps use unit_add_sub whole.",
+   "relabel": {
+    "s5": "unit_add_sub"
+   }
+  },
+  {
+   "solution": "qad767dbe4b.s9ba922ef",
+   "method": "difference",
+   "why": "Subtracts place by place with renaming, the counts of each unit taken separately: exactly the steps of the difference method (same form, a over 1,000), not reading both as counts of one unit; its counts-of-one-unit steps use unit_add_sub whole.",
+   "relabel": {
+    "s5": "unit_add_sub"
+   }
+  },
+  {
+   "solution": "qc7a41ec436.sc9cafe11",
+   "method": "difference",
+   "why": "Subtracts place by place with renaming, the counts of each unit taken separately: exactly the steps of the difference method (same form, a over 1,000), not reading both as counts of one unit; its counts-of-one-unit steps use unit_add_sub whole.",
+   "relabel": {
+    "s5": "unit_add_sub",
+    "s6": "unit_add_sub",
+    "s7": "unit_add_sub"
+   }
+  },
+  {
+   "solution": "qd47d2e00f5.sdd21d461",
+   "method": "difference",
+   "why": "Subtracts place by place with renaming, the counts of each unit taken separately: exactly the steps of the difference method (same form, a over 1,000), not reading both as counts of one unit; its counts-of-one-unit steps use unit_add_sub whole.",
+   "relabel": {
+    "s5": "unit_add_sub"
+   }
+  },
+  {
+   "solution": "q8b0f90752a.s777bf74f",
+   "method": "sum",
+   "why": "Adds place by place, regrouping ten as one of the next: exactly the steps of the sum method (same form, sum over 1,000), not reading both as counts of one unit; its counts-of-one-unit steps use unit_add_sub whole."
+  },
+  {
+   "solution": "q6fb04895a0.s712e7325",
+   "method": "sum",
+   "why": "Adds place by place, regrouping ten as one of the next: exactly the steps of the sum method (same form, sum over 1,000), not reading both as counts of one unit; its counts-of-one-unit steps use unit_add_sub whole.",
+   "relabel": {
+    "s2": "unit_add_sub"
+   }
+  },
+  {
+   "solution": "q044522a0a0.sa71b9c23",
+   "method": "unit_add_sub",
+   "result_steps": [
+    "s6"
+   ],
+   "why": "Reads both as counts of thousands and adds the counts: the method. Its result is the count of thousands; writing it as a number after is another skill used after the method."
+  },
+  {
+   "solution": "q04815288e2.sf3ed8855",
+   "method": "unit_add_sub",
+   "result_steps": [
+    "s8"
+   ],
+   "why": "Reads both as counts of thousands and subtracts the counts: the method. Its result is the count of thousands; writing it as a number after is another skill used after the method."
+  }
+ ],
+ "wording_gaps": []
+}

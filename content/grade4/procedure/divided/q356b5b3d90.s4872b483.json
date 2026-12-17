@@ -1,34 +1,33 @@
 {
-  "problem": "q356b5b3d90",
-  "solution": "s4872b483",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:a"
-      ],
-      "produces": ">",
-      "inputs": {
-        "a": "1 km",
-        "b": "100 m"
-      },
-      "rule": "compare"
-    },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:b"
-      ],
-      "produces": "<",
-      "inputs": {
-        "rel": ">",
-        "b": "10 km"
-      },
-      "rule": "chain"
-    }
-  ],
-  "answer": [
-    "s2"
-  ]
+ "problem": "q356b5b3d90",
+ "solution": "s4872b483",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:a"
+   ],
+   "produces": ">",
+   "inputs": {
+    "a": "1 km",
+    "b": "100 m"
+   }
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:b"
+   ],
+   "produces": "<",
+   "inputs": {
+    "rel": ">",
+    "b": "10 km"
+   },
+   "rule": "chain"
+  }
+ ],
+ "answer": [
+  "s2"
+ ]
 }

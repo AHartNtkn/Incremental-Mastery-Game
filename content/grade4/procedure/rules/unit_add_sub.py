@@ -34,25 +34,12 @@ def _result_check(result, a, b):
     return v >= 0 and v in (_val(a) + _val(b), _val(a) - _val(b))
 
 
-def _counts_check(result, a, b):
-    """The counts of one unit added, or the second taken from the first, as a count of that unit."""
-    (ua, ca), (ub, cb), (ur, cr) = _one_unit(a), _one_unit(b), _one_unit(result)
-    if not ua == ub == ur:
-        return False
-    return cr in (ca + cb, ca - cb)
-
-
 RULES = {
     "unit_add_sub": {
         "result": {
             "words": "a + b (or a - b): both read as counts of the same place-value unit, the counts added (or the "
-                     "second taken from the first), and that many of the unit written as a number",
+                     "second taken from the first), as a count of that unit (the same value as a number)",
             "check": _result_check,
-        },
-        "counts": {
-            "words": "two counts of the same place-value unit: their sum (or the second taken from the first), as a "
-                     "count of that unit",
-            "check": _counts_check,
         },
     },
 }

@@ -2,8 +2,9 @@
 
 Written by job 3 from the divided solutions. A whole number is a number; a count of place-value units is a record
 keyed by each unit's value, {"100": 3, "10": 2}; a unit named in words ("ten thousands") is the unit the givens name.
-A step that splits 10, 100 or 1,000 into tens, or a number into its units each to be multiplied, gives the list of
-what the later multiplications work on.
+A step that splits a number into its units, each to be multiplied, gives the list of what the later multiplications
+work on. The method's result is the product as a value; writing it afterwards as a number or in other units is
+another skill used after the method (P step 4).
 """
 import json as _json
 
@@ -55,10 +56,18 @@ def _shift(x, b=10):
     return _value(x) * b
 
 
+def _amount(v):
+    """The number a result stands for. A list whose items all stand for one number is that number written several
+    ways; any other list is the result in parts (one per unit), and stands for their sum."""
+    if isinstance(v, list):
+        xs = [_amount(x) for x in v]
+        return xs[0] if xs and all(x == xs[0] for x in xs) else sum(xs)
+    return _value(v)
+
+
 def _result(a=None, b=None, c=None, u=None, counts=None):
     if c is not None and u is not None:
-        p = _place(u)
-        return [{p: 10 * c}, {str(int(p) * 10): c}]
+        return 10 * c * int(_place(u))
     if counts is not None:
         return 10 * _value(counts)
     if 10 in (a, b) or 100 in (a, b) or 1000 in (a, b) or 10000 in (a, b):
@@ -66,22 +75,14 @@ def _result(a=None, b=None, c=None, u=None, counts=None):
     raise ValueError("neither factor is 10, 100, 1,000 or 10,000")
 
 
-def _same_result(v):
-    """A pair of counts (a count written two ways) is kept as written; a single amount is the number it is."""
-    if isinstance(v, list):
-        return [{str(int(p)): n for p, n in r.items()} if _is_counts(r) else r for r in v]
-    return _value(v)
-
-
 RULES = {
     "times_ten": {
         "result": {
-            "words": "a whole number times 10, 100, 1,000 or 10,000: each of its units moved to the place that "
-                     "many times as large; counts of units times 10: the number they make, times 10, written with "
-                     "digits; a count of one unit times 10: written both as ten times that count of the same unit and "
-                     "as that count of the next larger unit",
+            "words": "a whole number, or counts of place-value units, times 10, 100, 1,000 or 10,000 (10 where none "
+                     "is named): the number they make, that many times as large, written with digits or as counts "
+                     "of units, whole or in parts one per unit, or written more than one way",
             "run": _result,
-            "same": _same_result,
+            "same": _amount,
         },
         "count_times": {
             "words": "10 times a count of one place-value unit, as a count of the same unit: the count times 10",
@@ -93,10 +94,6 @@ RULES = {
                      "digits",
             "run": _shift,
             "same": _value,
-        },
-        "split_power": {
-            "words": "10, 100 or 1,000 written as a product of tens: one 10 for each zero",
-            "run": lambda b: [10] * _power(b),
         },
         "distribute": {
             "words": "a number written as counts of units, times 10, 100 or 1,000, set up as one multiplication for "

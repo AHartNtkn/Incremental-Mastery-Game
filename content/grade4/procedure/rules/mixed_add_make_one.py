@@ -57,6 +57,12 @@ def _same(v):
     return str(_value(v))
 
 
+def _takes(xs):
+    """Whether the addends' fraction parts together make at least one whole, so one can complete a whole of another."""
+    xs = _flat(xs)
+    return sum((_value(x) - int(_value(x)) for x in xs), _F(0)) >= 1
+
+
 def _wholes_first(xs):
     """The first addend with every other addend's whole number added on, then the others' fractions."""
     xs = _flat(xs)
@@ -76,11 +82,11 @@ RULES = {
                      "they make counted as one more whole; written in any form equal to it",
             "run": _sum,
             "same": _same,
+            "takes": _takes,
         },
         "combine": {
-            "words": "a whole number and fractions added (fractions that make exactly one whole counted as one "
-                     "more whole, a fraction below one written beside the whole number): their sum, as a whole "
-                     "or a mixed number",
+            "words": "a whole number, a whole made from fractions, and the fraction left over: the whole numbers "
+                     "added, with the fraction left over written beside them as a mixed number",
             "run": _sum,
             "same": _same,
         },

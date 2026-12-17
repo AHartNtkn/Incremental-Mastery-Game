@@ -130,11 +130,6 @@ RULES = {
             "run": _result,
             "same": _same,
         },
-        "large_sum": {
-            "words": "the counts of the larger unit in the two amounts, added, as an amount of that unit",
-            "run": lambda a, b: _largest(a, b, 1),
-            "same": _same,
-        },
         "large_difference": {
             "words": "the count of the larger unit in b taken from that in a, as an amount of that unit",
             "run": lambda a, b: _largest(a, b, -1),
@@ -144,16 +139,6 @@ RULES = {
             "words": "an amount of the smaller unit written as a count of the larger unit and a count of the smaller "
                      "unit, the smaller count less than one of the larger",
             "run": _to_large,
-            "same": _same,
-        },
-        "jump": {
-            "words": "counting up from the amount reached to the target: how much is added to get there",
-            "run": _jump,
-            "same": _same,
-        },
-        "add_jumps": {
-            "words": "the jumps counted up, added: the whole distance counted up",
-            "run": _add,
             "same": _same,
         },
     },

@@ -67,40 +67,26 @@ def _parts(q):
     return [(_q(w[i]), w[i + 1]) for i in range(0, len(w), 2)]
 
 
-def _place_parts(count):
-    """A whole number as the values of its nonzero digits, largest place first: 13 -> [10, 3]."""
-    if isinstance(count, bool) or not isinstance(count, int) or count <= 0:
-        raise ValueError(count)
-    s = str(count)
-    return [int(d) * 10 ** (len(s) - 1 - i) for i, d in enumerate(s) if d != "0"]
+def _factors(q, ratio):
+    """The larger unit's count in q, and how many of the smaller unit make one of it."""
+    return [_num(_parts(q)[0][0]), _num(_q(ratio))]
 
 
-def _complete(q, more, ratio):
-    (big, bu), (small, su) = _parts(q)
-    whole, left = divmod(small + _q(more), _q(ratio))
-    return _num(big + whole) if left == 0 else f"{_num(big + whole)} {bu} {_num(left)} {su}"
+def _in(q, to):
+    return _num(sum(n * _ratio(u, to) for n, u in _parts(q)))
 
 
 RULES = {
     "convert_compound": {
         "result": {
             "words": "the amount in the smaller unit alone: each of its parts in that unit, added",
-            "run": lambda q, to: _num(sum(n * _ratio(u, to) for n, u in _parts(q))),
+            "run": _in,
         },
-        "split": {
-            "words": "the count of the larger unit broken by place value: the value of each of its nonzero digits",
-            "run": _place_parts,
-            "same": lambda v: sorted(v),
-        },
-        "add": {
-            "words": "two amounts in the smaller unit added: their sum, in that unit",
-            "run": lambda a, b: _num(_q(a) + _q(b)),
-        },
-        "complete": {
-            "words": "the amount with more of the smaller unit added to its smaller part, written again in the "
-                     "larger unit: a number of the larger unit where the smaller part makes whole ones, else the "
-                     "larger and smaller parts",
-            "run": _complete,
+        "factors": {
+            "words": "the multiplication that turns the larger unit's count into the smaller unit: the larger unit's "
+                     "count and how many of the smaller unit make one of the larger, as two factors in either order",
+            "run": _factors,
+            "same": sorted,
         },
     },
 }

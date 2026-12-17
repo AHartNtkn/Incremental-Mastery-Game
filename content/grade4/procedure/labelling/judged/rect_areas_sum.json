@@ -1,0 +1,45 @@
+{
+ "question": "rect_areas_sum",
+ "skills": {
+  "rect_areas_sum_whole_less_gap": {
+   "takes": "the lengths and widths of two rectangles",
+   "produces": "their combined area, as the area of the larger rectangle they fill side by side less the area of the gap they leave"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q00b43a6067.s50d4c1ab",
+   "method": "rect_areas_sum",
+   "why": "finds each rectangle's area (length times width) and adds them: the method's steps"
+  },
+  {
+   "solution": "q2d83efabb3.se79833f2",
+   "method": "rect_areas_sum_whole_less_gap",
+   "why": "lays the two rectangles side by side into a larger rectangle with a gap and takes the gap's area from the whole's: different steps on values the sum-of-areas method handles with its own steps, so another method"
+  },
+  {
+   "solution": "q2d83efabb3.sf9684bc0",
+   "method": "rect_areas_sum",
+   "why": "sets up all the products in one step, then multiplies and adds: the same steps as setting up each product apart"
+  },
+  {
+   "solution": "q46df28f9b6.s01f1bf50",
+   "method": "rect_areas_sum",
+   "why": "finds each rectangle's area (length times width) and adds them: the method's steps"
+  },
+  {
+   "solution": "q94c9e03b81.sd908c066",
+   "method": "rect_areas_sum",
+   "why": "finds each rectangle's area (length times width) and adds them: the method's steps"
+  },
+  {
+   "solution": "qb5567f810d.s1b1a76ee",
+   "method": "rect_areas_sum",
+   "why": "converts mixed units to inches first, then each area and their sum: extra steps its values call for under the method"
+  }
+ ],
+ "wording_gaps": [
+  "\"When a combination is its own skill\": \"If every problem uses the same skills in the same order, the method is just practice.\" rect_areas_sum's sum-of-areas method is rect_area_lw on each rectangle then sum, always in that order, with nothing to decide; P's gathering sentence says adding the areas \"works out something more\", so it is not gather. Which sentence wins is not said; kept as a method.",
+  "\"If it does what a listed skill does, the group is labelled as one step of that skill.\" In rect_areas_sum's solutions each rectangle's set-up-and-multiply pair does what rect_area_lw does, but steps can't be merged here, so the set-up stays an own factors rule of rect_areas_sum (a copy of rect_area_lw's) and the multiply keeps its product/base label; job 2 could divide each pair as one step answering a rect_area_lw problem."
+ ]
+}

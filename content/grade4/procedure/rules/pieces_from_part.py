@@ -27,13 +27,6 @@ def _amount(v):
     return sum(_F(int(q.replace(",", ""))) * _SIZE[u][0] for q, u in found), kinds.pop()
 
 
-def _fit(q, s):
-    tq, kq = _amount(q)
-    ts, ks = _amount(s)
-    if kq != ks or ts == 0 or (tq / ts).denominator != 1:
-        raise ValueError("the pieces don't fit a whole number of times")
-    return int(tq / ts)
-
 
 def _result(p, k, s):
     if isinstance(k, bool) or not isinstance(k, int) or k < 1:
@@ -51,10 +44,6 @@ RULES = {
             "words": "how many pieces of size s make the whole amount: the whole is k times the part p, and the "
                      "count is the whole divided by s, with both in one unit",
             "run": _result,
-        },
-        "fit": {
-            "words": "how many pieces of size s make an amount: the amount divided by s, with both in one unit",
-            "run": _fit,
         },
     },
 }

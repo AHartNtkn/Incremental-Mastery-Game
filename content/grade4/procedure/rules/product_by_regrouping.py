@@ -15,12 +15,18 @@ def _product(a, b):
     return a * b
 
 
+def _takes(a, b):
+    """One factor is a multiple of ten."""
+    return any(_is_whole(x) and x and x % 10 == 0 for x in (a, b))
+
+
 RULES = {
     "product_by_regrouping": {
         "result": {
             "words": "a times b, found by writing the multiple of ten as a factor times a power of ten and regrouping "
                      "the factors",
             "run": _product,
+            "takes": lambda a, b: _takes(a, b),
         },
     },
 }

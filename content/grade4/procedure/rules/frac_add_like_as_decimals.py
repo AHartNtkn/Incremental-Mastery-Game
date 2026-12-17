@@ -38,6 +38,13 @@ def _den(v):
     return int(v.strip().rsplit("/", 1)[1])
 
 
+def _takes(xs):
+    try:
+        return len(xs) >= 2 and len({_den(x) for x in xs}) == 1 and _den(xs[0]) in (10, 100)
+    except ValueError:
+        return False
+
+
 def _sum(xs):
     if len({_den(x) for x in xs}) != 1:
         raise ValueError("the denominators differ")
@@ -50,6 +57,7 @@ RULES = {
             "words": "the sum of fractions that share a denominator of 10 or 100, written as a decimal; any number "
                      "equal to it counts",
             "run": _sum,
+            "takes": _takes,
             "same": lambda v: str(_value(v)),
         },
     },

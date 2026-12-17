@@ -20,23 +20,12 @@ def _total(amounts):
     return sum(value(n) for n in amounts)
 
 
-def _cancel(base, up, down):
-    if up != -down:
-        raise ValueError("the amount added and the amount taken away are not the same")
-    return [base, base]
-
-
 RULES = {
     "relation_total": {
         "result": {
             "words": "the total of all the amounts: each amount defined from another is that amount plus (or minus) "
                      "its difference, found once the amount it is defined from is known; then all of them added",
             "run": _total,
-        },
-        "cancel": {
-            "words": "two amounts made from the same amount, one by adding some amount to it and the other by taking "
-                     "the same amount away: together they make that amount twice, the two values to add",
-            "run": _cancel,
         },
     },
 }

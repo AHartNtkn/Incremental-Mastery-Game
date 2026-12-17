@@ -34,17 +34,6 @@ def _place(a, b):
     return p
 
 
-def _top_place(n):
-    """The value of the number's largest place."""
-    n = _num(n)
-    if n == 0:
-        raise ValueError(n)
-    p = 1
-    while p * 10 <= n:
-        p *= 10
-    return p
-
-
 RULES = {
     "whole_compare": {
         "result": {
@@ -55,10 +44,6 @@ RULES = {
             "words": "the place to compare: going from the largest place down, the first place where the two numbers' "
                      "digits differ (a number with no digit at a place has 0 there)",
             "run": _place,
-        },
-        "top_place": {
-            "words": "the number's largest place: the place of its first digit",
-            "run": _top_place,
         },
         "compare": {
             "words": "which is greater (a against b), or that they are equal: decided by the digits at the largest "

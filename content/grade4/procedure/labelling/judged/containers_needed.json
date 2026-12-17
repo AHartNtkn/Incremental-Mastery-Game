@@ -1,0 +1,31 @@
+{
+ "question": "containers_needed",
+ "skills": {
+  "containers_needed": {
+   "takes": "a number of items given as a product, and how many one container holds",
+   "produces": "the least number of containers that holds every item, found by dividing with a remainder and adding a container for any left over"
+  },
+  "containers_needed_multiples": {
+   "takes": "a number of items given as a product, and how many one container holds",
+   "produces": "the least number of containers that holds every item, found by listing the multiples of a container's size up to the first that is at least the number of items and counting its place"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0201720476.sba7f7c38",
+   "method": "containers_needed",
+   "why": "divides the number of items by what one container holds and adds one container for any left over"
+  },
+  {
+   "solution": "q0201720476.sc0fbee11",
+   "method": "containers_needed_multiples",
+   "why": "lists the container size's multiples until one reaches the number of items and counts its place; on the same values dividing with a remainder takes other steps"
+  },
+  {
+   "solution": "q8192f0942e.seacde7b3",
+   "method": "containers_needed",
+   "why": "divides the number of items by what one container holds and adds one container for any left over"
+  }
+ ],
+ "wording_gaps": []
+}

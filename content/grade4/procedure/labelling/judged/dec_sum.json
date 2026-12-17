@@ -1,0 +1,278 @@
+{
+ "question": "dec_sum",
+ "skills": {
+  "dec_sum": {
+   "takes": "numbers to add, one or more written as decimals and the rest as decimals, fractions or mixed numbers, with tenths or hundredths",
+   "produces": "their total, found by writing each decimal as a fraction or mixed number in tenths or hundredths and adding those; any number equal to it counts, as a fraction, mixed number or decimal"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q017fb669ab.s80744c23",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "relabel": {
+    "s3": "to_decimal"
+   },
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method; steps s3 do what to_decimal does and are labelled with it"
+  },
+  {
+   "solution": "q021b569519.s3a6524a2",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q2302705fc6.s7668b269",
+   "method": "dec_sum",
+   "result_steps": [
+    "s8"
+   ],
+   "relabel": {
+    "s1": "decimal_to_fraction",
+    "s2": "decimal_to_fraction"
+   },
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; the adding is done by a group of steps (rename tenths as hundredths, add the wholes and the numerators apart, regroup) that together do what mixed_add does, which keeps the method; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method; steps s1, s2 do what decimal_to_fraction does and are labelled with it"
+  },
+  {
+   "solution": "q242848992a.s32c65b70",
+   "method": "dec_sum",
+   "result_steps": [
+    "s3"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method; renaming the tenths decimal to hundredths before writing it as a fraction is the renaming mixed_add would do, a variation, kept as the method's own step"
+  },
+  {
+   "solution": "q242848992a.s5e8111d8",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q242848992a.sc8e1779c",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q2f55f0c69b.s6ec1ee4a",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q4b207eb12e.sd27d961d",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "relabel": {
+    "s3": "to_decimal"
+   },
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method; steps s3 do what to_decimal does and are labelled with it"
+  },
+  {
+   "solution": "q4c90246f69.s9368d599",
+   "method": "dec_sum",
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; the adding is done by a group of steps (rename tenths as hundredths, add the wholes and the numerators apart, regroup) that together do what mixed_add does, which keeps the method; the decimal-to-fraction steps here keep a unit, which decimal_to_fraction's rule does not, so they stay on the method's own rule as_fraction until that rule keeps units"
+  },
+  {
+   "solution": "q4ee38bde51.s02757e38",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q4ee38bde51.s6d3e95cf",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q4ee38bde51.s9ffdb99c",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q4fe40fe6d8.sc1450cce",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q5d64bc58f4.sa050e490",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q81081f9160.s4717b594",
+   "method": "dec_sum",
+   "result_steps": [
+    "s3"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q81081f9160.s6b80d436",
+   "method": "dec_sum",
+   "result_steps": [
+    "s3"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q9155aea2be.sd2bbbb96",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q9495204fdb.s003b49e7",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q9495204fdb.s51840048",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q9495204fdb.s96859a9a",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "q9495204fdb.sd894bb60",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "qa31052c6d9.s8b57b195",
+   "method": "dec_sum",
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; the adding is done by a group of steps (rename tenths as hundredths, add the wholes and the numerators apart, regroup) that together do what mixed_add does, which keeps the method; the decimal-to-fraction steps here keep a unit, which decimal_to_fraction's rule does not, so they stay on the method's own rule as_fraction until that rule keeps units"
+  },
+  {
+   "solution": "qb4c6ff6ec0.s90714635",
+   "method": "dec_sum",
+   "result_steps": [
+    "s9"
+   ],
+   "relabel": {
+    "s1": "decimal_to_fraction",
+    "s2": "decimal_to_fraction"
+   },
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; the adding is done by a group of steps (rename tenths as hundredths, add the wholes and the numerators apart, regroup) that together do what mixed_add does, which keeps the method; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method; steps s1, s2 do what decimal_to_fraction does and are labelled with it"
+  },
+  {
+   "solution": "qbc4a14e298.scef9cfa8",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; the fractions are added by frac_add_tenths_hundredths, another skill giving the same sum from the same values, which keeps the method; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "qc1f4f9f359.s2e26e716",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "qca2657ae7a.s424c5091",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "qd57d42a6c1.sd6796220",
+   "method": "dec_sum",
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does"
+  },
+  {
+   "solution": "qd72f063af4.s26455e18",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "qdf2fb8dacb.s9d847d72",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "qeb737acda8.sbf5f413a",
+   "method": "dec_sum",
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; the adding is done by a group of steps (rename tenths as hundredths, add the wholes and the numerators apart, regroup) that together do what mixed_add does, which keeps the method; the decimal-to-fraction steps here keep a unit, which decimal_to_fraction's rule does not, so they stay on the method's own rule as_fraction until that rule keeps units"
+  },
+  {
+   "solution": "qec16b6040c.sc43f7a03",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; the fractions are added by frac_add_tenths_hundredths, another skill giving the same sum from the same values, which keeps the method; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "qf075b4f1ed.s1d4033d4",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  },
+  {
+   "solution": "qfe4ab347bb.s5488753c",
+   "method": "dec_sum",
+   "result_steps": [
+    "s2"
+   ],
+   "why": "writes the decimals as fractions in tenths or hundredths and adds those, as every solution of the question does; any number equal to the total counts, so writing it afterwards as a decimal (or simplified) is a rewrite after the method"
+  }
+ ],
+ "wording_gaps": []
+}

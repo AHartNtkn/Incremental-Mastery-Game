@@ -1,0 +1,33 @@
+{
+ "question": "sum_vs",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "q0213928961.s0d5fa1fc",
+   "method": "sum_vs",
+   "why": "totals the amounts and compares the total with the limit; how the amounts are totalled (mixed_add, adding each unit and renaming minutes as hours) is another skill done its own way"
+  },
+  {
+   "solution": "q5ee8d6a61d.s1250a46c",
+   "method": "sum_vs",
+   "why": "totals the amounts and compares the total with the limit; how the amounts are totalled (mixed_add, adding each unit and renaming minutes as hours) is another skill done its own way"
+  },
+  {
+   "solution": "q6c355b6106.sdc8c3688",
+   "method": "sum_vs",
+   "why": "totals the amounts and compares the total with the limit; how the amounts are totalled (mixed_add, adding each unit and renaming minutes as hours) is another skill done its own way"
+  },
+  {
+   "solution": "qfd0cb374ad.s79fa004c",
+   "method": "sum_vs",
+   "why": "totals the amounts and compares the total with the limit, as sum_vs does; it totals by topping one amount's minutes up to a whole hour with minutes from the others (difference, then adding the hours), a group of steps that together do what adding the amounts unit by unit does, which keeps the method; sum_vs_by_difference was split on difference and is merged into sum_vs, its top-up step becoming sum_vs's rule total",
+   "relabel": {
+    "s5": "sum_vs",
+    "s6": "sum_vs"
+   }
+  }
+ ],
+ "wording_gaps": [
+  "The amounts in time units are totalled by groups of steps (adding minutes, renaming 60 min as 1 h, or topping up to an hour) that no single listed skill covers; 'by a group of steps that together do what that skill does' was read with the skill being the total of amounts in two units, though no listed skill takes that exactly"
+ ]
+}

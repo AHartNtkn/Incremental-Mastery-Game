@@ -1,0 +1,34 @@
+{
+ "question": "tape_as_whole_times_unit",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "q291e55dc03.sf398c64c",
+   "method": "tape_as_whole_times_unit",
+   "why": "writes the shaded part as a sum of unit fractions (frac_decompose) and as the count times the unit fraction (as_whole_times_unit)"
+  },
+  {
+   "solution": "q3f560f8e06.se4a9a56b",
+   "method": "tape_as_whole_times_unit",
+   "why": "writes the shaded part as a sum of unit fractions (frac_decompose) and as the count times the unit fraction (as_whole_times_unit)"
+  },
+  {
+   "solution": "q6781618804.sddeb4a62",
+   "method": "tape_as_whole_times_unit",
+   "why": "writes the shaded part as a sum of unit fractions (frac_decompose) and as the count times the unit fraction (as_whole_times_unit)"
+  },
+  {
+   "solution": "q8c8d70ae46.sfa2b3ef6",
+   "method": "tape_as_whole_times_unit",
+   "why": "writes the shaded part as a sum of unit fractions (frac_decompose) and as the count times the unit fraction (as_whole_times_unit)"
+  },
+  {
+   "solution": "qc02abe88b2.s3732b335",
+   "method": "tape_as_whole_times_unit",
+   "why": "writes the shaded part as a sum of unit fractions (frac_decompose) and as the count times the unit fraction (as_whole_times_unit); it first writes the unit fraction and the shaded fraction as steps of their own where the other solutions read the shaded fraction off the tape, which is the same steps made explicit, a variation of the method; those two steps keep the method's own rules unit and shaded"
+  }
+ ],
+ "wording_gaps": [
+  "qc02abe88b2.s3732b335 s1+s2 find the shaded fraction from the tape, what frac_model_read does ('If it does what a listed skill does, the group is labelled as one step of that skill'), but they are two steps and frac_model_read's rule takes a model record, not the tape; left as the method's own steps rather than invent inputs; the other four solutions take the same fraction with no step at all ('Reading something already shown on the screen isn't a step'), so whether reading the fraction is a step is a job 2 question"
+ ]
+}

@@ -30,11 +30,6 @@ def _key(u):
     return str(_num(u))
 
 
-def _share(amount, k):
-    u, c = _one(amount)
-    return {_key(u): c // k}
-
-
 def _change_check(result, amount):
     """The same value in one smaller unit, a whole count of it."""
     u, _ = _one(amount)
@@ -77,11 +72,6 @@ RULES = {
                      "the greatest that the groups can all have, and what is left over, less than the number of groups",
             "run": lambda t, k: [t // k, t % k],
             "same": _pair,
-        },
-        "share": {
-            "words": "an amount of one unit dealt out equally into the groups: how many of that unit each group gets, "
-                     "the greatest count that every group can have",
-            "run": _share,
         },
         "change": {
             "words": "an amount of one unit changed for the same value in a smaller unit, a whole count of it",

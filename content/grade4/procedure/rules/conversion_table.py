@@ -2,8 +2,8 @@
 
 Written by job 3 from the divided solutions. A unit is named as the problems write it ("min", "qt"); an amount in the
 smaller unit is a string, a number and the unit ("120 s"); the rule is written "× r", r how many of the smaller unit
-make one of the larger. The table is its rule, then the amount in the smaller unit for each given count, in the order
-given.
+make one of the larger, or as r alone; a row may also be the number alone, the unit left off. The table is its rule,
+then the amount in the smaller unit for each given count, in the order given.
 """
 from fractions import Fraction as _F
 
@@ -92,6 +92,11 @@ def _ratio(big, small):
     return _num(_F(b) / s)
 
 
+def _rule(v):
+    """The rule, written "× r" or as r alone, as the number it multiplies by."""
+    return _k(str(v).replace("×", "").strip())
+
+
 def _row(v):
     """An amount in the smaller unit as its number, the unit left off (the table's column says it)."""
     return _k(v if not isinstance(v, str) else v.split()[0])
@@ -104,12 +109,13 @@ RULES = {
                      "count of the larger unit times that, in the smaller unit, in the order given",
             "run": lambda big, small, counts: [f"× {_ratio(big, small)}"]
                                               + [f"{_num(n * _q(_ratio(big, small)))} {small}" for n in counts],
-            "same": lambda v: [v[0]] + [_row(x) for x in v[1:]],
+            "same": lambda v: [_rule(v[0])] + [_row(x) for x in v[1:]],
         },
         "rule": {
             "words": "the rule that turns a count of the larger unit into the smaller: multiply by how many of the "
                      "smaller unit make one of the larger",
             "run": lambda ratio: f"× {ratio}",
+            "same": _rule,
         },
     },
 }

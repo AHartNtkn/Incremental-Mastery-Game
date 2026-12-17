@@ -1,0 +1,46 @@
+{
+ "question": "rect_side_from_perimeter",
+ "skills": {
+  "rect_side_from_perimeter": {
+   "takes": "the perimeter of a rectangle and its length",
+   "produces": "its width, by taking the two lengths from the perimeter and halving what is left"
+  },
+  "rect_side_from_perimeter_half_first": {
+   "takes": "the perimeter of a rectangle and its length",
+   "produces": "its width, by halving the perimeter (one length and one width together) and taking the length from that"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q18ba561096.s3d9579be",
+   "method": "rect_side_from_perimeter_half_first",
+   "relabel": {
+    "s2": "missing_part"
+   },
+   "why": "halves the perimeter first and takes the length from the half, where the nearest method takes two lengths from the perimeter and halves the rest: different steps on the same values; s2 does what missing_part does"
+  },
+  {
+   "solution": "q18ba561096.s44f63336",
+   "method": "rect_side_from_perimeter",
+   "why": "puts the two lengths together (base fact, sum or multiplication), takes them from the perimeter and halves the rest; the _by_ split was on which skill doubles or halves, which is the same method"
+  },
+  {
+   "solution": "q28527a1eed.scd007ee1",
+   "method": "rect_side_from_perimeter",
+   "why": "puts the two lengths together (base fact, sum or multiplication), takes them from the perimeter and halves the rest; the _by_ split was on which skill doubles or halves, which is the same method; s3 does what missing_part does, s4 (halving tens) what div_fact_remainder does",
+   "relabel": {
+    "s3": "missing_part",
+    "s4": "div_fact_remainder"
+   }
+  },
+  {
+   "solution": "q50051aca70.s545478e2",
+   "method": "rect_side_from_perimeter",
+   "why": "puts the two lengths together (base fact, sum or multiplication), takes them from the perimeter and halves the rest; the _by_ split was on which skill doubles or halves, which is the same method; s3 does what missing_part does",
+   "relabel": {
+    "s3": "missing_part"
+   }
+  }
+ ],
+ "wording_gaps": []
+}

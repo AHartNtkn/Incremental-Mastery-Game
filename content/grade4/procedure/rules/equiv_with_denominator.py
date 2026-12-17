@@ -3,7 +3,8 @@ procedure/rules.py).
 
 Written by job 3 from the divided solutions. A fraction is written "n/d" and a mixed number "w n/d", as the problems
 write them, with an amount's unit after it where it has one ("8/10 m"); "no fraction with that denominator is equal to
-it" is null. A yes/no is true/false.
+it" is null. A yes/no is true/false. A whole number and a fraction that make an amount together are the
+list [whole, fraction].
 """
 import re
 from fractions import Fraction as _F
@@ -91,6 +92,16 @@ def _assemble(n, d):
     return f"{n}/{d}"
 
 
+def _split(x):
+    w, n, d, unit = _parts(x)
+    if unit:
+        raise ValueError("an amount with a unit")
+    whole, rest = w + n // d, n % d
+    if whole == 0 or rest == 0:
+        raise ValueError("not a whole number and a fraction")
+    return [whole, f"{rest}/{d}"]
+
+
 RULES = {
     "equiv_with_denominator": {
         "result": {
@@ -124,6 +135,11 @@ RULES = {
         "assemble": {
             "words": "the new numerator and the new denominator: the fraction they make",
             "run": _assemble,
+        },
+        "split": {
+            "words": "a fraction greater than 1 that is not a whole number: the whole number its whole units make and "
+                     "the fraction of the same unit left over, in that order",
+            "run": _split,
         },
     },
 }

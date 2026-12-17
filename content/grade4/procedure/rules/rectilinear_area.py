@@ -4,8 +4,10 @@ Written by job 3 from the divided solutions. The figure is given as its sides in
 "?" where the figure doesn't give it; every corner is a right angle, so the sides take turns going across and going
 up or down; where the sides alone could close into more than one figure, the figure's turns are given too, the
 turn at the end of each side in order, "left" or "right" going around. An area is a plain number (the unit given beside the sides fixes its unit). A rectangle piece is
-[across, up] (its two lengths, either way round), "?" for a length still to be found. A cut is the list of pieces
-the figure is cut into, or {"whole": the rectangle around the figure, "less": the pieces cut out of it}. A step
+[across, up] (its two lengths, either way round), "?" for a length still to be found. This method cuts the figure into
+rectangles and adds their areas; a cut is the list of pieces the figure is cut into. (Seeing the figure as the
+rectangle around it less the pieces cut out of that is another method, rectilinear_area_take_away, whose rules
+file loads the helpers below.) A step
 that only sets up a calculation for later steps produces the list of values those calculations work on: the pieces'
 pairs of lengths, each pair multiplied.
 """
@@ -220,29 +222,33 @@ def _pairs_same(v):
     return {"whole": sorted(v["whole"]), "less": key(v["less"])} if isinstance(v, dict) else key(v)
 
 
+def _cut_into(result, sides, turns=None):
+    return isinstance(result, list) and _cut_ok(result, sides, turns)
+
+
+def _fill_into(pieces, fill):
+    if not isinstance(pieces, list):
+        raise ValueError("not a cut into rectangles")
+    return _fill(pieces, fill)
+
+
 RULES = {
     "rectilinear_area": {
         "result": {
-            "words": "the figure's area: the sum of the areas of rectangles it is cut into, or the area of the "
-                     "rectangle around it less the rectangles cut out of that, each rectangle's area its two "
-                     "lengths multiplied",
+            "words": "the figure's area: the sum of the areas of the rectangles it is cut into, each rectangle's "
+                     "area its two lengths multiplied",
             "run": _area,
         },
         "cut": {
-            "words": "a way to see the figure as rectangles: cut it along lines through its corners, all across or "
-                     "all up and down, into rectangles, or see it as the rectangle around it with rectangles cut out; "
-                     "each rectangle's two lengths, where the figure gives them, '?' where they are still to be found",
-            "check": _cut_ok,
-        },
-        "rest": {
-            "words": "a length on one side of the figure and the known part of it: the rest of it, the length less "
-                     "the known part",
-            "run": lambda whole, part: whole - part,
+            "words": "a way to cut the figure into rectangles: cut it along lines through its corners, all across or "
+                     "all up and down; each rectangle's two lengths, where the figure gives them, '?' where they are "
+                     "still to be found",
+            "check": _cut_into,
         },
         "setup": {
             "words": "the cut, and the lengths found for its '?'s in order: each rectangle's two lengths, the pairs "
-                     "to multiply (to add up, or for a rectangle around the figure, the first less the others)",
-            "run": _fill,
+                     "to multiply and add up",
+            "run": _fill_into,
             "same": _pairs_same,
         },
     },

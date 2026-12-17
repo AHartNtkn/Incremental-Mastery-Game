@@ -85,29 +85,14 @@ RULES = {
     "unit_times_unit": {
         "result": {
             "words": "c of one place-value unit times d of another: the counts multiplied, as a count of the unit the "
-                     "two units multiplied make (tens times tens make hundreds), and that many of the unit written "
-                     "as a number",
+                     "two units multiplied make (tens times tens make hundreds)",
             "run": lambda a, b: _val(a) * _val(b),
             "same": _val,
-        },
-        "rewrite": {
-            "words": "the product rewritten as a product of factors that are the numbers themselves, the numbers read "
-                     "as counts of their units, those counts, or powers of ten, all of them multiplying to the same "
-                     "product",
-            "check": _rewrite_check,
         },
         "times": {
             "words": "a count of one place-value unit times a count of another: the counts multiplied, as a count of "
                      "the unit the two units multiplied make",
             "check": _times_check,
-        },
-        "counts": {
-            "words": "the counts of two place-value units multiplied, without their units",
-            "run": lambda a, b: _one_unit(a)[1] * _one_unit(b)[1],
-        },
-        "combine": {
-            "words": "the product of the counts, as a count of the unit the product of the units makes",
-            "run": _combine,
         },
     },
 }

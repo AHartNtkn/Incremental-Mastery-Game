@@ -57,7 +57,7 @@ RULES = {
         "setup": {
             "words": "a square's four sides are equal, so its perimeter is 4 times a side: the perimeter and 4, the "
                      "values the division that gives a side works on",
-            "run": lambda p: [p, 4],
+            "run": lambda p=None, P=None: [P if p is None else p, 4],
         },
         "split": {
             "words": "a decimal written as its parts: its tenths as a fraction over 10 and its hundredths as a "

@@ -1,0 +1,23 @@
+{
+ "question": "div_ten",
+ "skills": {
+  "div_ten_split": {
+   "takes": "a whole number that is a multiple of 10 (or given as counts of place-value units) and 10",
+   "produces": "the quotient, by renaming each count as ten times as many of the next smaller unit and sharing that count into 10 equal groups"
+  }
+ },
+ "decisions": [
+  {"solution": "q0c6c515f91.s28d686d7", "method": "div_ten_split", "why": "renames the thousands as hundreds, then shares the count into 10 groups; on the same values div_ten moves the count straight to the next smaller place, so the steps differ"},
+  {"solution": "qd0d3125ed3.s46713d9b", "method": "div_ten_split", "why": "renames then shares into 10 groups"},
+  {"solution": "q7389f8ec58.s24a5d246", "method": "div_ten_split", "relabel": {"s3": "counts_units_in"}, "why": "renames each place's count into the next smaller unit and shares it into 10 groups; s3 renames tens as ones exactly as s1 renames ten thousands as thousands, so it is counts_units_in, not base"},
+  {"solution": "qa8f785a083.sa4d5ac69", "method": "div_ten", "why": "moves the count to the place 10 times as small"},
+  {"solution": "qd0d3125ed3.s2b2baba3", "method": "div_ten", "why": "moves the count to the place 10 times as small"},
+  {"solution": "q7f785a3284.s432f493b", "method": "div_ten", "why": "moves each place's count to the place 10 times as small and writes the number"},
+  {"solution": "q04f77351ab.s090d10c7", "method": "div_ten", "why": "writes the counts as one number, then moves each digit to the place 10 times as small"},
+  {"solution": "q574e0a9a9b.s5a0fab02", "method": "div_ten", "why": "writes the counts as one number, then moves every digit one place right in one step: the move done on all places at once"},
+  {"solution": "q4ea3b93477.sca6e6468", "method": "div_ten", "why": "writes the count of hundreds as a number, moves each digit one place right and writes the result again as a count of tens, as the problem asks; the method's move on values written another way"}
+ ],
+ "wording_gaps": [
+  "Same gap as whole_compare's: q04f77351ab, q574e0a9a9b and q4ea3b93477 write the given counts as one number before moving digits, and q4ea3b93477 writes the result back as a count of a unit; P doesn't say whether rewriting a method's inputs (and its result) into another written form so its own step can work on them is a different step. Judged the same method; same proposed fix."
+ ]
+}

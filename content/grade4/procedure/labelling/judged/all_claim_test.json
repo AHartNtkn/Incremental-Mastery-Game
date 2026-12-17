@@ -1,0 +1,36 @@
+{
+ "question": "all_claim_test",
+ "skills": {
+  "all_claim_test": {
+   "takes": "a claim that every whole number with one stated factor also has some other stated factors",
+   "produces": "true if the claim holds; otherwise false, with the stated factor itself as a number that has it and lacks one of the others; found by asking whether each of the other factors goes into the stated one"
+  },
+  "all_claim_test_counterexample": {
+   "takes": "a claim, false, that every whole number with some stated factors also has some other stated factors",
+   "produces": "false, with one number shown by testing each factor to have every factor the claim assumes and to lack one it concludes"
+  },
+  "all_claim_test_list": {
+   "takes": "a claim that every whole number of a stated kind within a range with a greatest number has a stated property",
+   "produces": "true if every number of that kind in the range has the property; otherwise false, with one of them that lacks it; found by listing every number of that kind in the range and checking each"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q086050b86b.s642a9dc8",
+   "method": "all_claim_test",
+   "why": "settles a one-factor claim by asking whether each concluded factor goes into the assumed factor, which every such number has; no candidate is tested and nothing is listed"
+  },
+  {
+   "solution": "qf5590d3df6.sbe7fa92d",
+   "method": "all_claim_test_counterexample",
+   "relabel": {"s2": "divides_test"},
+   "why": "tests one chosen number for every assumed and concluded factor and concludes from the tests; on the same claim the factor method would instead test the concluded factors against a common factor, so the steps differ; s2 is a factor test like s1 and s3, so it is divides_test"
+  },
+  {
+   "solution": "qffdabdbe0c.s3c5317b4",
+   "method": "all_claim_test_list",
+   "why": "lists every number of the claim's kind in its bounded range and checks each for the property; the counterexample method on the same claim would test one chosen number, not list the range, so the steps differ"
+  }
+ ],
+ "wording_gaps": []
+}

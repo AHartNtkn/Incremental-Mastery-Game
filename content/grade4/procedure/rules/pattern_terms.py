@@ -20,12 +20,6 @@ def _rows(start, step):
     return [start // step, step]
 
 
-def _collect(first, rest, k):
-    if not isinstance(rest, list):
-        raise ValueError(rest)
-    return ([_whole(first)] + [_whole(t) for t in rest])[:_whole(k)]
-
-
 RULES = {
     "pattern_terms": {
         "result": {
@@ -37,11 +31,6 @@ RULES = {
             "words": "the first term drawn as a rectangle of rows, each row as many squares as the pattern grows by, "
                      "so that each later term adds one row: [how many rows, how many squares in a row]",
             "run": _rows,
-        },
-        "terms": {
-            "words": "the terms written as one list in order: the first term followed by the later terms found, "
-                     "k terms in all",
-            "run": _collect,
         },
     },
 }

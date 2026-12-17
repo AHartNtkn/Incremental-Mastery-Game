@@ -1,0 +1,33 @@
+{
+ "question": "whole_run_sum",
+ "skills": {
+  "whole_run_sum": {
+   "takes": "a whole number, and whether to start from 0 or 1",
+   "produces": "the sum of all whole numbers from the start up to it, found as half of the run added to itself reversed: the number of pairs times what each pair adds to, halved"
+  },
+  "whole_run_sum_fold": {
+   "takes": "a whole number, and whether to start from 0 or 1",
+   "produces": "the sum of all whole numbers from the start up to it, found by pairing the run's numbers from both ends inwards: the number of pairs times what each pair adds to, plus the middle number left without a pair"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "qe176feba7a.s650408fa",
+   "method": "whole_run_sum",
+   "why": "Run against its reverse, pairs times pair sum halved; halving a factor before multiplying is another way of doing the multiply-and-halve."
+  },
+  {
+   "solution": "q571c10f749.s3686b575",
+   "method": "whole_run_sum",
+   "why": "Same steps as the reverse-pairs method; multiplying then dividing by 2 does the same halving by other skills, so not another method (the *_by_divide split is merged away)."
+  },
+  {
+   "solution": "qe1848534e2.s9ecb93d4",
+   "method": "whole_run_sum_fold",
+   "why": "Pairs inwards, no doubling or halving, adds the middle number; on the same values the reverse-pairs method takes different steps, so another method."
+  }
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way ... does not make a different method\": the halving in qe176feba7a is an own step (halve_factor) of the method, not another skill, so whether halving a factor first vs dividing the product is the same method is not literally covered; judged the same, as both compute pairs x each / 2."
+ ]
+}

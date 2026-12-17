@@ -2,7 +2,8 @@
 
 Written by job 3 from the divided solutions. k is the number tested as a factor, n the number it may divide; a
 division's result is [quotient, remainder], as divide gives it; a number written as a product is the list of its
-factors.
+factors. The method finds how n stands to k by dividing, by a multiplication fact, by taking multiples of k away
+or by writing n as a product with k as a factor, and reads the answer from that.
 """
 
 
@@ -16,16 +17,15 @@ def _from_factors(factors):
     return True
 
 
-def _by_ones_digit(digit, k):
-    if 10 % k:
-        raise ValueError("the ones digit alone doesn't tell for this divisor")
-    return digit % k == 0
+def _split(result, n):
+    return (isinstance(result, list) and len(result) == 2 and all(_whole(f) and f >= 1 for f in result)
+            and result[0] * result[1] == n)
 
 
-def _between(below, above, n):
-    if not below <= n <= above:
-        raise ValueError("n is not between them")
-    return n in (below, above)
+def _left_less(left, k):
+    if not 0 <= left < k:
+        raise ValueError("another k can still be taken away")
+    return left == 0
 
 
 RULES = {
@@ -44,29 +44,14 @@ RULES = {
                      "false when not",
             "run": lambda division: division[1] == 0,
         },
-        "ones_digit": {
-            "words": "the number's ones digit",
-            "run": lambda n: n % 10,
+        "left_less": {
+            "words": "from what is left once multiples of the tested number are taken away from the number, less "
+                     "than the tested number: true when nothing is left, false when something is",
+            "run": _left_less,
         },
-        "by_ones_digit": {
-            "words": "for a tested number that divides 10 (1, 2, 5 or 10), whether the ones digit is a multiple of it "
-                     "(for 2: even; for 5: 0 or 5; for 10: 0), which tells whether it is a factor of the number",
-            "run": _by_ones_digit,
-        },
-        "multiple_ones_digits": {
-            "words": "the ones digits that the tested number's multiples end in, in any order",
-            "run": lambda k: sorted({k * m % 10 for m in range(10)}),
-            "same": sorted,
-        },
-        "digit_among": {
-            "words": "for a tested number that divides 10, whether the number's ones digit is one of the ones digits "
-                     "its multiples end in",
-            "run": lambda digits, digit: digit in digits,
-        },
-        "between": {
-            "words": "from two multiples of the tested number next to each other with the number from one to the "
-                     "other: true when the number is one of them, false when it lies strictly between them",
-            "run": _between,
+        "split": {
+            "words": "the number written as a product of two whole numbers (any such pair, in either order)",
+            "check": _split,
         },
     },
 }

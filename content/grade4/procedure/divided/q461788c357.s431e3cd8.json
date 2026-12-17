@@ -1,71 +1,76 @@
 {
-  "problem": "q461788c357",
-  "solution": "s431e3cd8",
-  "steps": [
-    {
-      "id": "s1",
-      "works_on": [
-        "given:x"
-      ],
-      "produces": {
-        "1": 3,
-        "0.1": 6
-      },
-      "inputs": {
-        "x": "3.6"
-      },
-      "rule": "places"
+ "problem": "q461788c357",
+ "solution": "s431e3cd8",
+ "steps": [
+  {
+   "id": "s1",
+   "works_on": [
+    "given:x"
+   ],
+   "produces": {
+    "1": 3,
+    "0.1": 6
+   },
+   "inputs": {
+    "x": "3.6"
+   },
+   "rule": "places"
+  },
+  {
+   "id": "s2",
+   "works_on": [
+    "s1",
+    "given:u"
+   ],
+   "produces": {
+    "0.01": 300
+   },
+   "inputs": {
+    "counts": {
+     "1": 3
     },
-    {
-      "id": "s2",
-      "works_on": [
-        "s1",
-        "given:u"
-      ],
-      "produces": {
-        "0.01": 300
-      }
+    "u": "hundredths"
+   }
+  },
+  {
+   "id": "s3",
+   "works_on": [
+    "s1",
+    "given:u"
+   ],
+   "produces": {
+    "0.01": 60
+   },
+   "inputs": {
+    "counts": {
+     "0.1": 6
     },
-    {
-      "id": "s3",
-      "works_on": [
-        "s1",
-        "given:u"
-      ],
-      "produces": {
-        "0.01": 60
-      },
-      "inputs": {
-        "counts": {
-          "0.1": 6
-        },
-        "u": "hundredths"
-      },
-      "rule": "rename"
-    },
-    {
-      "id": "s4",
-      "works_on": [
-        "s2",
-        "s3"
-      ],
-      "produces": {
-        "0.01": 360
-      },
-      "inputs": {
-        "parts": [
-          {
-            "0.01": 300
-          },
-          {
-            "0.01": 60
-          }
-        ]
-      },
-      "rule": "total"
-    }
-  ],
-  "answer": [
-    "s4"
-  ]
+    "u": "hundredths"
+   }
+  },
+  {
+   "id": "s4",
+   "works_on": [
+    "s2",
+    "s3"
+   ],
+   "produces": {
+    "0.01": 360
+   },
+   "inputs": {
+    "parts": [
+     {
+      "0.01": 300
+     },
+     {
+      "0.01": 60
+     }
+    ]
+   },
+   "rule": "total"
+  }
+ ],
+ "answer": [
+  "s4"
+ ]
 }

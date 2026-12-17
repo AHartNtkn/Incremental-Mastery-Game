@@ -2,7 +2,8 @@
 
 Written by job 3 from the divided solutions. A time is written as the problems' givens write it, "6:00" (a time on
 the next turn of the clock is marked "(next)"); a fraction of a full turn is a fraction "1/2"; degrees are a whole
-number; the angles to add are a list.
+number, and so is a count of quarter turns; the angles to add, and two numbers a step leaves to be multiplied,
+are a list.
 """
 import re as _re
 from fractions import Fraction as _F
@@ -66,6 +67,13 @@ def _quarters(turn):
     return [90] * int(q)
 
 
+def _quarter_count(start, end):
+    q = 4 * _turn(start, end)
+    if q.denominator != 1:
+        raise ValueError("not a whole number of quarter turns")
+    return int(q)
+
+
 RULES = {
     "hour_turn": {
         "result": {
@@ -89,6 +97,17 @@ RULES = {
             "words": "angles that together make the turn: their sum, in degrees",
             "run": lambda xs: _out(sum(_val(x) for x in xs)),
             "same": _num_same,
+        },
+        "quarter_count": {
+            "words": "how many quarter turns the hour hand makes going forward from the starting time to the ending "
+                     "time: one for every 3 hours",
+            "run": _quarter_count,
+        },
+        "setup": {
+            "words": "a number of quarter turns, to be written in degrees: that number and 90, the degrees in one "
+                     "quarter turn, the two numbers to multiply (in either order)",
+            "run": lambda n: [n, 90],
+            "same": lambda v: sorted(v) if isinstance(v, list) else v,
         },
     },
 }

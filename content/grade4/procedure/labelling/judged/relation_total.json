@@ -1,0 +1,63 @@
+{
+ "question": "relation_total",
+ "skills": {
+  "relation_total": {
+   "takes": "named amounts, each given outright or as another named amount plus or minus some amount",
+   "produces": "the total of them all, each defined amount worked out from the one it is defined from and all added"
+  },
+  "relation_total_cancel": {
+   "takes": "named amounts, each given outright or as another named amount plus or minus some amount, two of them made from the same amount by adding and by taking away the same amount",
+   "produces": "the total of them all, those two counted as that amount twice and the others worked out and added"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q19fee8f265.seeb02044",
+   "method": "relation_total",
+   "why": "works out each defined amount from the one it is defined from (adding or subtracting), then adds all the amounts"
+  },
+  {
+   "solution": "q3cf6de09c4.s42bda14d",
+   "method": "relation_total",
+   "why": "works out each defined amount from the one it is defined from (adding or subtracting), then adds all the amounts"
+  },
+  {
+   "solution": "q73b7775f0d.sb2645a62",
+   "method": "relation_total_cancel",
+   "why": "counts two amounts made from one amount by adding and taking away the same amount as that amount twice, where the nearest method works out each of them and adds: different steps on the same values; works only on values with such a pair (takes)"
+  },
+  {
+   "solution": "q73b7775f0d.sd049b02b",
+   "method": "relation_total",
+   "why": "works out each defined amount from the one it is defined from (adding or subtracting), then adds all the amounts"
+  },
+  {
+   "solution": "q87445a568d.s0a35926b",
+   "method": "relation_total",
+   "why": "works out each defined amount from the one it is defined from (adding or subtracting), then adds all the amounts"
+  },
+  {
+   "solution": "qe07d845a2d.sa7d586ef",
+   "method": "relation_total",
+   "why": "works out each defined amount from the one it is defined from (adding or subtracting), then adds all the amounts"
+  },
+  {
+   "solution": "qe07d845a2d.sc362577f",
+   "method": "relation_total",
+   "why": "works out each defined amount from the one it is defined from (adding or subtracting), then adds all the amounts"
+  },
+  {
+   "solution": "qfecebce447.s001b9b57",
+   "method": "relation_total",
+   "why": "works out each defined amount from the one it is defined from (adding or subtracting), then adds all the amounts"
+  },
+  {
+   "solution": "qfecebce447.s19238d6d",
+   "method": "relation_total",
+   "why": "works out each defined amount from the one it is defined from (adding or subtracting), then adds all the amounts"
+  }
+ ],
+ "wording_gaps": [
+  "'A solution that takes different steps on values the nearest method handles with its own steps is not a variation but another method' against 'A skill isn't one problem's quirk': relation_total_cancel is a shortcut only some values allow and one collected solution takes; P does not say whether a shortcut that only some values permit is a method or a quirk. Judged a method (with takes) by the first sentence."
+ ]
+}

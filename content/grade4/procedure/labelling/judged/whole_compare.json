@@ -1,0 +1,23 @@
+{
+ "question": "whole_compare",
+ "skills": {
+  "whole_compare_digit_count": {
+   "takes": "two whole numbers whose largest places differ (one has more digits than the other)",
+   "produces": "which is greater: the one whose largest place is larger"
+  }
+ },
+ "decisions": [
+  {"solution": "q043adc2917.s6d74e7f4", "method": "whole_compare", "why": "finds the largest differing place and compares digits there; writing both numbers in expanded form first only reads their digits by place, a group of steps doing part of what the method does"},
+  {"solution": "q4fd2653291.s996335ca", "method": "whole_compare", "why": "same steps as the direct comparison, digits read from expanded form"},
+  {"solution": "q6438d3b9e2.s3a982c15", "method": "whole_compare", "why": "same steps, digits read from expanded form; the place step is written in one line with the comparison"},
+  {"solution": "q8d83b283ed.sb6da3a58", "method": "whole_compare", "why": "same steps, digits read from expanded form; the place step is written in one line with the comparison"},
+  {"solution": "q9a792c5722.sf2810d85", "method": "whole_compare", "relabel": {"s4": "whole_compare"}, "why": "same steps; s4 compares the digits at the place s3 found, the method's compare step, not a base step"},
+  {"solution": "q73b6ca6b44.s224d4dd5", "method": "whole_compare", "why": "finds the largest differing place, compares digits there"},
+  {"solution": "q73c3a9d11b.sec865548", "method": "whole_compare", "why": "finds the largest differing place, compares digits there"},
+  {"solution": "q81d7df2ec8.s17c67fd0", "method": "whole_compare_digit_count", "why": "finds each number's largest place on its own and compares those places; on the same values whole_compare would find the first differing place across both numbers and compare digits there, so the steps differ"},
+  {"solution": "qc761cbf4c3.s02d539bb", "method": "whole_compare", "why": "compares digits at the largest place, which differ; the place step is written in one line with the comparison"}
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way ... or by a group of steps that together do what that skill does, does not make a different method\" versus \"A solution that takes different steps on values the nearest method handles with its own steps is another method\": five solutions first rewrite both numbers in expanded form (skill expanded) before finding the place, steps the direct solutions don't take; P doesn't say whether rewriting the inputs into another written form, so that a method's own step can read them, is a different step on values the method handles itself or another way of doing part of that step. Judged the same method, since the place and compare steps work on the same numbers and produce the same results. Proposed fix: add to 'Different methods and different questions' a sentence such as 'Writing the method's inputs another way before its own steps read them, without working out anything the method's steps then skip, does not make a different method.'"
+ ]
+}

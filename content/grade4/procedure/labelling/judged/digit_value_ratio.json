@@ -1,0 +1,14 @@
+{
+ "question": "digit_value_ratio",
+ "skills": {},
+ "decisions": [
+  {"solution": "q401d6abb43.s7a02679a", "method": "digit_value_ratio", "why": "finds the digit's value in each number (left as a count of its place's unit), then how many times one is the other; renaming 5 hundreds as 50 tens before dividing only writes a value another way"},
+  {"solution": "q5f98390594.s13a74a15", "method": "digit_value_ratio", "relabel": {"s3": "times_as_many_find_k"}, "why": "digit_value in each number, then how many times one value is the other; s3 does what times_as_many_find_k does on two whole numbers, so it is that skill, not an own rule"},
+  {"solution": "q2d21fd67e0.s513fbc2b", "method": "digit_value_ratio", "why": "digit_value in each number, then times_as_many_find_k: the same steps as the method; the by_times_ten split was on one other skill only"},
+  {"solution": "q401d6abb43.s07df916f", "method": "digit_value_ratio", "why": "digit_value in each number, then times_as_many_find_k"},
+  {"solution": "q401d6abb43.s61451845", "method": "digit_value_ratio", "why": "digit_value in each number, then times_as_many_find_k"}
+ ],
+ "wording_gaps": [
+  "\"A step that does what a listed skill does is labelled with that skill\" (JUDGE.md, from 'Steps that recur together'): in q401d6abb43.s7a02679a, s1 and s2 do digit_value's own first step (the digit as a count of its place's unit) without its last step (writing it as a number), and s4 finds how many times one count of a unit is another, which is what times_as_many_find_k does on numbers. Neither listed skill's result rule agrees with values left as unit counts, so they keep the method's own rules digit_amount and times. P does not say whether a step doing a listed skill on values written another way uses that skill; proposed fix: 'A step that does what a listed skill does, on the same values written another way, uses that skill, and the skill's rule is written to take both ways.'"
+ ]
+}

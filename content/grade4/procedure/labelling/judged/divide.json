@@ -1,0 +1,722 @@
+{
+ "question": "divide",
+ "skills": {
+  "divide": {
+   "takes": "a whole number a and a one-digit divisor b",
+   "produces": "the whole-number quotient and the remainder (less than the divisor, 0 when it divides exactly), found one place at a time from the largest place down, what is left in a place carried into the next"
+  },
+  "divide_bracket": {
+   "takes": "a whole number a and a one-digit divisor b",
+   "produces": "the whole-number quotient and the remainder, by trying products of b with counts, refined place by place, until a lies between b times a count and b times one more; the remainder is what a is past the lower product"
+  },
+  "divide_partial_quotients": {
+   "takes": "a whole number a and a one-digit divisor b",
+   "produces": "the whole-number quotient and the remainder, by taking away from what is left b times a count, again and again, until less than b is left, and adding the counts used"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q009be762db.s7a3e95d5",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q00e511d685.s08386a2f",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q011747c9ce.s6012077b",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q027a0c3d24.s2b718a1b",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q0437c6a846.sb839dee8",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q05f254a5d9.sb37ab1f5",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q0a05c0fd62.sbfa039e3",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q0ac728d45c.sc098d8d9",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q0e32ea225c.s0f2587b9",
+   "method": "divide_bracket",
+   "why": "Tries products of b with counts against the whole of a, refining by place, until a lies between two products one apart; remainder a less the lower product. Nothing is taken away along the way, so on the same values partial quotients and long division take different steps: this method."
+  },
+  {
+   "solution": "q0e32ea225c.s55a1dcde",
+   "method": "divide_bracket",
+   "why": "Tries products of b with counts against the whole of a, refining by place, until a lies between two products one apart; remainder a less the lower product. Nothing is taken away along the way, so on the same values partial quotients and long division take different steps: this method."
+  },
+  {
+   "solution": "q13209b8473.sa9446c76",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q13977af487.s1b925ad9",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q13e1a6629b.s30358583",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q18822a7ee1.s099a5a05",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q18c8460028.s328717dd",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q18cf4bcf14.sa9680b5a",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q1921188561.s1c369cf9",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q1921188561.sb45b99b8",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q1921188561.sbe428c75",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q1a224fa28a.s0246f08d",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q1a224fa28a.s392e1691",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q1a224fa28a.sfcdef42c",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q1c35778244.s58e79082",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q20729f0378.s21e6cad1",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q219fe9fa4a.se2341f23",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q248407188f.s8892c024",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q250684b9a8.s80bbded3",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q281c60393a.s43dc07ef",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q281c60393a.s903c21df",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q2a37ee2bc7.sfcff6c90",
+   "method": "divide_partial_quotients",
+   "relabel": {
+    "s7": "base"
+   },
+   "why": "Takes away b times the quotient of what is left rounded down to a place, then works on what is left, and adds the counts: the steps of partial quotients (the counts chosen as the greatest at a place is a way of choosing, not other steps)."
+  },
+  {
+   "solution": "q2ac08e836c.s1665365e",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q2ad94da113.sac7d7fdb",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q2b05497f25.s909dcea1",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q2b26916533.s598446c8",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q2b26916533.sa1733643",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q2b4fca637d.s4f5b071b",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q2d2bc2f090.s4004b695",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q2d5a38c7da.sf10fb811",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q2e6f56f9df.s330b44bc",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q3204db0925.s09a75ac8",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q32e3ef2f5e.s5ec8055d",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q3385d1e609.s22d5ac60",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q3385d1e609.s64938d07",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q34ba6f1b30.s72a620ac",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q355bc677f4.sd7267e01",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q381665d865.sed08c6d7",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q3de94ed1f7.s3b66d00f",
+   "method": "divide_partial_quotients",
+   "why": "Takes away b times a count from what is left, again and again, then adds the counts: the method's steps."
+  },
+  {
+   "solution": "q3e6db9e431.s3078d317",
+   "method": "divide_partial_quotients",
+   "why": "Multiplies b by 10 and by 2, checks the products make up a, adds the counts: nearest is partial quotients (b times counts, counts added); checking by adding instead of taking away is not judged other steps."
+  },
+  {
+   "solution": "q3e6db9e431.s49ce4d91",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q41025e5f49.s38cf30ed",
+   "method": "divide_nearby_multiple",
+   "why": "Writes a as a round multiple of b less b times a number and reads off the quotient: the method's steps."
+  },
+  {
+   "solution": "q462eb713cb.sde9a8591",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q4772405820.s50bfbe46",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q47b041ff87.seeb2c66c",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q47db4e43ec.sb7d01c46",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q4e393aaea8.s2e65e08b",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q4ef519e30f.s48a88e51",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q515a9a1f41.s1ecd1a93",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q51b08d5f33.s7008a4f0",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q55cd3367f0.sd05bbcc0",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q55cd3367f0.sf069c080",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q5703437a98.sab34c134",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q570535d5aa.s3ced37a2",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q578606b629.s08abd915",
+   "method": "divide",
+   "relabel": {
+    "s10": "divide",
+    "s17": "from_unit_counts"
+   },
+   "why": "Long division place by place on unit counts (its s10 is the tens digit of the quotient, s17 writes the digits as a number): the method divide."
+  },
+  {
+   "solution": "q58527b65e1.sb44add2b",
+   "method": "divide_nearby_multiple",
+   "why": "Writes a as a round multiple of b less b times a number and reads off the quotient: the method's steps."
+  },
+  {
+   "solution": "q591b8773df.se3faa4d5",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q5ebff4c6bf.saf63336d",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q62ddc0eacb.s780e005e",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q6420529079.sb088dadc",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q65b87b1208.s57390cea",
+   "method": "divide_bracket",
+   "why": "Tries products of b with counts against the whole of a, refining by place, until a lies between two products one apart; remainder a less the lower product. Nothing is taken away along the way, so on the same values partial quotients and long division take different steps: this method."
+  },
+  {
+   "solution": "q6826773671.sbbc6e186",
+   "method": "divide_partial_quotients",
+   "why": "Takes away b times a count from what is left, again and again, then adds the counts: the method's steps."
+  },
+  {
+   "solution": "q69842c0972.sb4708db7",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q711d6d1813.s4c441881",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q73021c09d1.s31285585",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q75e901710a.s99ae3a89",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q78c12d4819.s765eda84",
+   "method": "divide_partial_quotients",
+   "why": "Takes away b times the quotient of what is left rounded down to a place, then works on what is left, and adds the counts: the steps of partial quotients (the counts chosen as the greatest at a place is a way of choosing, not other steps)."
+  },
+  {
+   "solution": "q794872ee5d.s0de48341",
+   "method": "divide_partial_quotients",
+   "why": "Takes away b times a count from what is left, again and again, then adds the counts: the method's steps."
+  },
+  {
+   "solution": "q794872ee5d.sab8cbdb2",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q7961cb78ab.sd606549b",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q79d4c24e2f.s5d78da6f",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "q7a62bc5757.sd12c97db",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q7d12d75ddf.s8fc55790",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q824764f030.sfbc721b6",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q836981c244.s8e8bc800",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q841aa4c6ef.s1a7adad4",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q85b7bac8ae.sb1fd9417",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q85b7bac8ae.sca291a6f",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q8ef8934178.sec8eed06",
+   "method": "divide",
+   "why": "Long division starting at the hundreds (56 hundreds ÷ 7), places that are 0 not written out: the method divide, steps not needed left out."
+  },
+  {
+   "solution": "q91b98eca1a.sc7c8241f",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q99f3b8fd31.sc3bab57f",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q9cf5dc419f.s300803e6",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "q9f2dcb42ba.s7274f56b",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qa0537dfcfe.s792ed52c",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qa14a425a48.sbad8a4ce",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qa3116fd306.s9e66dc6a",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qa66106f242.s8e928845",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qa9e9de38a5.s6806e276",
+   "method": "divide_partial_quotients",
+   "relabel": {
+    "s7": "base"
+   },
+   "why": "Takes away b times the quotient of what is left rounded down to a place, then works on what is left, and adds the counts: the steps of partial quotients (the counts chosen as the greatest at a place is a way of choosing, not other steps)."
+  },
+  {
+   "solution": "qaa02a76b98.s07f95a42",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qaa068b331d.se235b885",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qaca9b49854.sf368f53f",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qaedcdf6b9d.s50468e86",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qaf250d5e31.s3c335016",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qaffb11fa54.s314bc6fd",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qb11ff91342.s39da26ba",
+   "method": "divide_bracket",
+   "why": "Tries products of b with counts against the whole of a, refining by place, until a lies between two products one apart; remainder a less the lower product. Nothing is taken away along the way, so on the same values partial quotients and long division take different steps: this method."
+  },
+  {
+   "solution": "qb5803eedb1.sab1952fa",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qb8513b010a.s4f77ed24",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qbd1eb5b09a.s6fed75ef",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qbf81a059ac.s202d95b8",
+   "method": "divide_partial_quotients",
+   "why": "Takes away b times a count from what is left, again and again, then adds the counts: the method's steps."
+  },
+  {
+   "solution": "qc117da81fb.s08203f4b",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qc3ea7089af.s2a79127f",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qc4295ba3cc.s555f3b72",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "qc4295ba3cc.sf7e592d1",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qc7ce3aa346.s1bf8f6da",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "qc8c0c6b2b4.sf6a8f979",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qc9540f46fb.s9fbb19c7",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qcae69a72e5.se8c0bb27",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qcb1ee1e4fd.s18c77372",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qccffe678d4.s464fde6a",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qcd803d9758.se8c25321",
+   "method": "divide_bracket",
+   "why": "Tries products of b with counts against the whole of a, refining by place, until a lies between two products one apart; remainder a less the lower product. Nothing is taken away along the way, so on the same values partial quotients and long division take different steps: this method."
+  },
+  {
+   "solution": "qcf6acc6940.s0a5caecf",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qd1ef224e5b.s4e5634e7",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qd374fbfa84.s097ef54d",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qd65c3bde61.sd97ad0ce",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qd83f21703d.s69a66e6a",
+   "method": "divide_partial_quotients",
+   "why": "Takes away b times a count from what is left, again and again, then adds the counts: the method's steps."
+  },
+  {
+   "solution": "qd8f114c0d1.sf3538d27",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qd950eca106.s04600517",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qe2a1af1675.s11cc5a51",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qe382bff9eb.s43205609",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qeff0049272.s201d6958",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qeff0049272.s273ae62c",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qf10bda94f4.s79b1eb87",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "qf10bda94f4.s99abe673",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qf61571499d.s398c2945",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qf61571499d.s9e0fe1dd",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "qf61571499d.s9e119434",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "qf7d7d49031.sa127fb88",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  },
+  {
+   "solution": "qf7d7d49031.se53825e0",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "qf7d7d49031.se87383a8",
+   "method": "divide_by_parts",
+   "why": "Splits a into parts that are multiples of b, divides each part and adds the quotients: the method's steps."
+  },
+  {
+   "solution": "qfad6ce9ebf.s15cbffc8",
+   "method": "divide",
+   "why": "Same steps as the method: the quotient found one place at a time from the largest place down, what is left in each place carried into the next; how a product or a quotient digit is found is another skill's doing."
+  }
+ ],
+ "wording_gaps": [
+  "\"A solution that takes different steps on values the nearest method handles with its own steps is another method\": q3e6db9e431.s3078d317 builds a up from products of b (80 + 16 = 96) where partial quotients takes them away (96 − 80 = 16) and by-parts divides given parts; whether adding back instead of taking away is 'different steps' is not settled by the wording. Kept under partial quotients."
+ ]
+}

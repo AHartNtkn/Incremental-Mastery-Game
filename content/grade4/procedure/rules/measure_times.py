@@ -118,7 +118,7 @@ def _as_larger(q):
     return f"{_out(size / _unit(big)[1])} {_NAMES.get(big, big)}"
 
 
-def _unit_ratio(a, b):
+def _unit_ratio(a, b):  # used by measure_times_same_count.py
     """Two units of one kind: how many of the smaller make one of the larger."""
     (ka, x), (kb, y) = _unit(a), _unit(b)
     if ka != kb:
@@ -149,17 +149,6 @@ RULES = {
             "words": "two amounts in the same unit: how many times the second the first is, the first divided by the "
                      "second",
             "run": _times,
-            "same": lambda v: str(_val(v)),
-        },
-        "unit_ratio": {
-            "words": "the units of two amounts of one kind: how many of the smaller unit make one of the larger",
-            "run": _unit_ratio,
-            "same": lambda v: str(_val(v)),
-        },
-        "same_count": {
-            "words": "how many of the smaller unit make one of the larger, when the two amounts have the same count: "
-                     "the first amount is that many times the second",
-            "run": lambda ratio: _out(_val(ratio)),
             "same": lambda v: str(_val(v)),
         },
     },

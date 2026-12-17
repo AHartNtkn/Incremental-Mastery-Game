@@ -190,11 +190,6 @@ RULES = {
                      "the smaller part less than one of the larger",
             "check": _result_check,
         },
-        "split": {
-            "words": "a count of the smaller unit and the part of it that makes up one larger unit with another "
-                     "amount: the count broken into [that part, what is left]",
-            "run": _split,
-        },
         "add": {
             "words": "counts of the larger unit and counts of the smaller unit, added together: the total in the "
                      "larger and the smaller unit, every whole larger unit the smaller counts make renamed as one "

@@ -1,0 +1,32 @@
+{
+ "question": "rect_scaled_ratio",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "q15b3d5d21c.s15dbf2f7",
+   "method": "rect_scaled_ratio",
+   "relabel": {
+    "s1": "rect_area_lw",
+    "s4": "rect_area_lw",
+    "s6": "rect_scaled_ratio"
+   },
+   "why": "first area, stretched sides, stretched area, k x k, conclusion: the method's steps; the two area steps do what rect_area_lw does, and the closing step is the method's own ratio step as in the other two solutions"
+  },
+  {
+   "solution": "q4355fc593b.s995d303f",
+   "method": "rect_scaled_ratio",
+   "why": "same steps as the other two (first measure, stretched sides, stretched measure, the factor, conclusion); the _by_rect_area_lw split on one other skill is not a method by P; s1 (the first area) does what rect_area_lw does",
+   "relabel": {
+    "s1": "rect_area_lw"
+   }
+  },
+  {
+   "solution": "qfb95bd2c75.se16c7151",
+   "method": "rect_scaled_ratio",
+   "why": "same steps with the perimeter as the measure: rect_perimeter in place of rect_area_lw is the measure the given asks for, and the factor is k; the _by_rect_perimeter split is not a method by P"
+  }
+ ],
+ "wording_gaps": [
+  "\"When the values of different problems of the same form call for different extra steps under one method, they belong to one skill if all of those steps can be covered together in a single hard problem, and they are separate skills if they cannot.\" The measure given (area or perimeter) is a value of one form, and area problems need rect_area_lw (and k x k) where perimeter problems need rect_perimeter; no single problem asks for both, so by this sentence they are two skills. The judged-file format has no field for this, so the method is kept as one and the pair [rect_area_lw, rect_perimeter] is left for labels.json exclusive_cases under rect_scaled_ratio. P also does not say whether a given that names which measure to work out is a value or a different question (\"Problems that ask different questions ... belong to one skill when the same method answers them all\")."
+ ]
+}

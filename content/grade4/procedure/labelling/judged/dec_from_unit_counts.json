@@ -1,0 +1,73 @@
+{
+ "question": "dec_from_unit_counts",
+ "skills": {
+  "dec_from_unit_counts": {
+   "takes": "counts of place-value units, some of them tenths or hundredths",
+   "produces": "the number they make, written as a decimal, each count's digit put in its place"
+  },
+  "dec_from_unit_counts_via_mixed": {
+   "takes": "counts of place-value units, some of them tenths or hundredths",
+   "produces": "the number they make, written as a decimal, by writing it first as a whole number and a fraction over 10 or 100 and then writing that as a decimal"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q16a03ae49b.s8ad5268b",
+   "method": "dec_from_unit_counts_via_mixed",
+   "why": "writes the number the counts make as a mixed number over 10 or 100 and then writes that as a decimal by to_decimal: on the same counts the nearest method writes the decimal straight from them, so another method; the decimal is what the question asks for, so to_decimal is part of this method, not a rewrite after it"
+  },
+  {
+   "solution": "q3b152ec33c.s58972c7e",
+   "method": "dec_from_unit_counts",
+   "why": "writes the decimal straight from the counts, each count's digit in its place; composing a count of ten or more into larger units first (compose_units) is what such counts call for under the method, a variation"
+  },
+  {
+   "solution": "q4ae4c3e2a5.sd426ba87",
+   "method": "dec_from_unit_counts_via_mixed",
+   "why": "writes the number the counts make as a mixed number over 10 or 100 and then writes that as a decimal by to_decimal: on the same counts the nearest method writes the decimal straight from them, so another method; the decimal is what the question asks for, so to_decimal is part of this method, not a rewrite after it"
+  },
+  {
+   "solution": "q53e1a6f6c4.se66792b1",
+   "method": "dec_from_unit_counts",
+   "why": "writes the decimal straight from the counts, each count's digit in its place; composing a count of ten or more into larger units first (compose_units) is what such counts call for under the method, a variation"
+  },
+  {
+   "solution": "qc08e841b81.sc5bf9a34",
+   "method": "dec_from_unit_counts_via_mixed",
+   "why": "writes the number the counts make as a mixed number over 10 or 100 and then writes that as a decimal by to_decimal: on the same counts the nearest method writes the decimal straight from them, so another method; the decimal is what the question asks for, so to_decimal is part of this method, not a rewrite after it"
+  },
+  {
+   "solution": "qc64006a2f1.sb14b55c0",
+   "method": "dec_from_unit_counts",
+   "why": "writes the decimal straight from the counts, each count's digit in its place; composing a count of ten or more into larger units first (compose_units) is what such counts call for under the method, a variation"
+  },
+  {
+   "solution": "qef93b9525e.s68b038dc",
+   "method": "dec_from_unit_counts_via_mixed",
+   "why": "writes the number the counts make as a mixed number over 10 or 100 and then writes that as a decimal by to_decimal: on the same counts the nearest method writes the decimal straight from them, so another method; the decimal is what the question asks for, so to_decimal is part of this method, not a rewrite after it"
+  },
+  {
+   "solution": "qf184b79107.s845fb850",
+   "method": "dec_from_unit_counts",
+   "why": "writes the decimal straight from the counts, each count's digit in its place"
+  },
+  {
+   "solution": "qf1fce5c7b2.s36ccebfd",
+   "method": "dec_from_unit_counts",
+   "why": "writes the decimal straight from the counts, each count's digit in its place; composing a count of ten or more into larger units first (compose_units) is what such counts call for under the method, a variation"
+  },
+  {
+   "solution": "qf5f333a9b9.s0e51c325",
+   "method": "dec_from_unit_counts_via_mixed",
+   "why": "writes the number the counts make as a mixed number over 10 or 100 and then writes that as a decimal by to_decimal: on the same counts the nearest method writes the decimal straight from them, so another method; the decimal is what the question asks for, so to_decimal is part of this method, not a rewrite after it"
+  },
+  {
+   "solution": "qf5f333a9b9.sc9636941",
+   "method": "dec_from_unit_counts_via_mixed",
+   "why": "writes the number the counts make as a mixed number over 10 or 100 and then writes that as a decimal by to_decimal: on the same counts the nearest method writes the decimal straight from them, so another method; the decimal is what the question asks for, so to_decimal is part of this method, not a rewrite after it"
+  }
+ ],
+ "wording_gaps": [
+  "JUDGE step 2 / P step 4 \"anything a solution goes on to do with B's result, such as writing it another way\": in dec_from_unit_counts the written form (a decimal) is what the question asks, so writing the mixed number as a decimal was judged part of the result, which makes the mixed-number route its own method; read the other way (result as any form of the value) it would be one method with result step s1 and to_decimal after it. P does not say when a written form is the result rather than a rewrite."
+ ]
+}

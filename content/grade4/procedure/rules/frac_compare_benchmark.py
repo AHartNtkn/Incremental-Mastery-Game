@@ -153,25 +153,6 @@ def _compare(x_vs, y_vs, b=None, x_b=None, y_b=None, wholes=None):
     return ">" if up else "<"
 
 
-def _by_parts(parts=None, x=None, y=None, wholes=None, x_part=None, y_part=None):
-    """How x compares with y by their parts: by the whole parts where they differ; where they are equal, as the
-    fraction parts compare (given as parts, or found from the parts as written or renamed in like units)."""
-    if x is not None and y is not None:
-        if _whole(x) != _whole(y):
-            return _sign(_whole(x), _whole(y))
-        px = _q(x_part) if x_part is not None else _part(x)
-        py = _q(y_part) if y_part is not None else _part(y)
-        if px != _part(x) or py != _part(y):
-            raise ValueError((x_part, y_part))
-        g = _sign(px, py)
-        if parts is not None and parts != g:
-            raise ValueError(parts)
-        return g
-    if parts not in ("<", "=", ">") or wholes is None or len(set(wholes)) != 1:
-        raise ValueError((parts, wholes))
-    return parts
-
-
 def _lift(part_vs, x=None, benchmark=None, b=None):
     """From the fraction part of a mixed number compared with a benchmark below 1 (a statement, or a sign with the
     benchmark b and the number x), the mixed number compared with its whole part plus that benchmark."""
@@ -201,14 +182,65 @@ def _bench_between(result, x, y):
     return lo != hi and _is_bench(result) and lo <= _q(result) <= hi
 
 
-def _vs_ok(result, x):
-    t, g, b = _stmt(result)
-    return _q(t) == _q(x) and _is_bench(b) and _holds(t, g, b)
+def _vs_ok(result, x, b=None):
+    """x against a benchmark: a statement "x > 1" where the step picks the benchmark, or a sign where b is given."""
+    if b is not None:
+        return _is_bench(b) and result in ("<", "=", ">") and result == _sign(x, b)
+    t, g, bb = _stmt(result)
+    return _q(t) == _q(x) and _is_bench(bb) and _holds(t, g, bb)
 
 
-def _past_ok(result, x):
-    return (isinstance(result, list) and len(result) == 2 and _is_bench(result[0]) and _q(result[1]) >= 0
-            and _q(result[0]) + _q(result[1]) == _q(x))
+def _takes(x, y):
+    """Some benchmark (a whole number, or a whole number and a half) lies between x and y or both equal it, or the
+    places benchmark_nearest gives (between 0 and 1) settle it."""
+    lo, hi = sorted([_q(x), _q(y)])
+    if lo == hi:
+        return _is_bench(lo)
+    if (2 * lo).denominator == 1 or (2 * hi).denominator == 1 or int(2 * lo) != int(2 * hi):
+        return True
+    return hi <= 1 and (lo <= _F(1, 4) < hi or lo < _F(3, 4) <= hi)
+
+
+def _place_range(place):
+    """Where a number lies, from benchmark_nearest's result [between 0 and 1, against 1/2, nearest benchmark]:
+    (number, lo, lo_closed, hi, hi_closed)."""
+    between, half, near = place
+    parts = re.split(r"\s*([<>=])\s*", str(between).strip())
+    if len(parts) == 5:
+        t, lo, hi = parts[2], _q(parts[0]), _q(parts[4])
+        r = (t, lo, parts[1] == "=", hi, parts[3] == "=")
+    else:
+        a, g, b = _stmt(between)
+        r = (a, _q(b), True, _q(b), True)
+    for extra in (_side(half, "1/2"), (r[0], _q(near) - _F(1, 4), True, _q(near) + _F(1, 4), True)):
+        r = _meet(r, extra)
+    return r
+
+
+def _meet(r, s):
+    t, lo, lc, hi, hc = r
+    _, lo2, lc2, hi2, hc2 = s
+    if lo2 is not None and (lo is None or lo2 > lo or (lo2 == lo and not lc2)):
+        lo, lc = lo2, lc2
+    if hi2 is not None and (hi is None or hi2 < hi or (hi2 == hi and not hc2)):
+        hi, hc = hi2, hc2
+    return t, lo, lc, hi, hc
+
+
+def _by_places(x=None, y=None, x_place=None, y_place=None):
+    rx = _place_range(x_place) if x_place is not None else (x, _q(x), True, _q(x), True)
+    ry = _place_range(y_place) if y_place is not None else (y, _q(y), True, _q(y), True)
+    tx, ty = x if x is not None else rx[0], y if y is not None else ry[0]
+    if x_place is not None and x is not None and _q(rx[0]) != _q(x) or y_place is not None and y is not None and _q(ry[0]) != _q(y):
+        raise ValueError((x, y))
+    up = _above(rx, ry)
+    if up is None:
+        if rx[3] == ry[1] and rx[4] and ry[2]:      # x's place ends where y's begins
+            return "=" if _q(tx) == _q(ty) == rx[3] else "<"
+        if ry[3] == rx[1] and ry[4] and rx[2]:
+            return "=" if _q(tx) == _q(ty) == ry[3] else ">"
+        raise ValueError((x_place, y_place))
+    return ">" if up else "<"
 
 
 RULES = {
@@ -217,46 +249,43 @@ RULES = {
             "words": "how x compares with y: \"<\" when x is less, \">\" when x is greater, \"=\" when they "
                      "are the same number (a true statement comparing the two says the same)",
             "check": _result,
+            "takes": _takes,
         },
         "compare": {
             "words": "from each of two numbers placed against a benchmark (less than, equal to or greater than "
                      "it; one benchmark for both, or one for each), how the first compares with the second: the one "
-                     "on the greater side of the benchmarks is greater, and two numbers equal to the same benchmark are equal; where the "
-                     "statements are about the fraction parts of two numbers with the same whole part, the numbers "
-                     "compare the same way",
+                     "on the greater side of the benchmarks is greater, and two numbers equal to the same benchmark "
+                     "are equal; where the statements are about the fraction parts of two numbers with the same "
+                     "whole part, the numbers compare the same way",
             "run": _compare,
+        },
+        "places": {
+            "words": "from where each of two numbers lies (between 0 and 1, against 1/2, and which of 0, 1/2 and 1 "
+                     "it is nearest, or the number itself), how the first compares with the second: the one whose "
+                     "place lies above the other's is greater; where the two places meet at one point, so is the one "
+                     "above, unless both are that point",
+            "run": _by_places,
         },
         "vs": {
             "words": "the number compared with a benchmark (a whole number, or a whole number and a half): less than, "
-                     "equal to or greater than it",
+                     "equal to or greater than it, as a statement where the step picks the benchmark, as \"<\", "
+                     "\"=\" or \">\" where the benchmark b is given",
             "check": _vs_ok,
-        },
-        "past": {
-            "words": "a benchmark at or below the number (a whole number, or a whole number and a half) and how far "
-                     "the number is past it: [benchmark, distance]",
-            "check": _past_ok,
-        },
-        "farther": {
-            "words": "from how far each of two numbers is past a benchmark, how the first compares with the "
-                     "second: past the same benchmark, the one farther past it is greater (each number is its "
-                     "benchmark plus its distance)",
-            "run": lambda x_past, y_past: _sign(_q(x_past[0]) + _q(x_past[1]), _q(y_past[0]) + _q(y_past[1])),
         },
         "benchmark": {
             "words": "a benchmark that lies between the two numbers: a whole number, or a whole number and a half",
             "check": _bench_between,
+        },
+        "wholes": {
+            "words": "the whole parts of the two numbers, in that order (for each, the greatest whole number "
+                     "not above it)",
+            "run": lambda x, y: [_whole(x), _whole(y)],
         },
         "lift": {
             "words": "from the fraction part of a number compared with a benchmark less than 1, the number "
                      "compared with its whole part plus that benchmark: the same way",
             "run": _lift,
             "same": _same_stmt,
-        },
-        "by_parts": {
-            "words": "how x compares with y by their parts: as the whole parts compare where they differ; where "
-                     "they are equal, as the fraction parts compare (as already compared, or as written or renamed "
-                     "in like units)",
-            "run": _by_parts,
         },
     },
 }

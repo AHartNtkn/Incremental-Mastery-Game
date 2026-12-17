@@ -158,12 +158,6 @@ def _rename(whole, take):
     return f"{w - k} {k * d}/{d}"
 
 
-def _combine(w, x):
-    if _q(w).denominator != 1 or not 0 < _q(x) < 1:
-        raise ValueError("not a whole number and a fraction less than 1")
-    return _fmt(_q(w) + _q(x))
-
-
 def _sub_sentence(whole, take, left):
     """The subtraction sentence whole − take = left, the three numbers as written, where it is true."""
     if _q(whole) - _q(take) != _q(left):
@@ -209,11 +203,6 @@ RULES = {
                      "that part making the difference",
             "run": _sub_sentence,
             "same": _sentence,
-        },
-        "combine": {
-            "words": "a whole number and a fraction less than 1: the mixed number they make",
-            "run": _combine,
-            "same": lambda v: str(_q(v)),
         },
     },
 }

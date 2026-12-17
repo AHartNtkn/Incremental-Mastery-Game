@@ -2,8 +2,8 @@
 procedure/rules.py).
 
 Written by job 3 from the divided solutions. The givens are whole numbers: the start x, the amounts ys taken from
-it, and the place-value unit u they are rounded to. The skill's own step rounds one number to the unit; adding and
-subtracting the rounded numbers use other skills whole.
+it, and the place-value unit u they are rounded to. Rounding each number (round), adding and subtracting the
+rounded numbers use other skills whole, so the skill has no own steps: only its result.
 """
 
 
@@ -25,11 +25,6 @@ RULES = {
                      "(half-way rounds up), then the rounded amounts taken from the rounded start (how far short it "
                      "falls, where they come to more)",
             "run": lambda x, ys, u: abs(_round(x, u) - sum(_round(y, u) for y in ys)),
-        },
-        "round": {
-            "words": "a number rounded to the unit: the multiple of the unit nearest to it, the larger one where it is "
-                     "half-way between two",
-            "run": lambda n, u: _round(n, u),
         },
     },
 }

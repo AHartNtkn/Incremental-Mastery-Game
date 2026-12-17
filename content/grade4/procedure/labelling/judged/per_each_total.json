@@ -1,0 +1,62 @@
+{
+ "question": "per_each_total",
+ "skills": {
+  "per_each_total": {
+   "takes": "a count n and the amounts each one costs or needs (two or more)",
+   "produces": "the total for all n, by adding the amounts for one and multiplying that by n, in any form equal to it"
+  },
+  "per_each_total_distribute": {
+   "takes": "a count n and the amounts each one costs or needs (two or more)",
+   "produces": "the total for all n, by multiplying each amount by n and adding the products, in any form equal to it"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q8d971a23e1.s2a4ea7c0",
+   "method": "per_each_total",
+   "why": "adds the amounts for one, then multiplies by n"
+  },
+  {
+   "solution": "q8d971a23e1.s73b5473e",
+   "method": "per_each_total",
+   "why": "adds the amounts for one, then multiplies by n (the adding done two at a time)"
+  },
+  {
+   "solution": "qe12d6d20ca.s837abe58",
+   "method": "per_each_total",
+   "why": "adds the amounts for one, then multiplies by n"
+  },
+  {
+   "solution": "q3d1bb5eabd.s73aa5b0b",
+   "method": "per_each_total",
+   "why": "adds the amounts for one, then multiplies by n (fractions; the multiplying names a mixed number directly)"
+  },
+  {
+   "solution": "q3d1bb5eabd.scc14b5e7",
+   "method": "per_each_total",
+   "why": "adds the amounts for one, then multiplies by n (fractions)"
+  },
+  {
+   "solution": "q1075c5b024.saae5fb17",
+   "method": "per_each_total",
+   "result_steps": [
+    "s6"
+   ],
+   "why": "adds the amounts for one, then multiplies by n, both done on numerators over the denominator; the rename to a mixed number is a rewrite after the result"
+  },
+  {
+   "solution": "q3d1bb5eabd.s2622411b",
+   "method": "per_each_total_distribute",
+   "why": "multiplies each amount by n, then adds the products: on the same values per_each_total adds first and multiplies once, so different steps, another method"
+  },
+  {
+   "solution": "q3ea9903644.s80ed02a9",
+   "method": "per_each_total_distribute",
+   "result_steps": [
+    "s10"
+   ],
+   "why": "multiplies each amount by n, renames to one denominator, adds; the rename to a mixed number is a rewrite after the result"
+  }
+ ],
+ "wording_gaps": []
+}

@@ -247,56 +247,59 @@ def _split(amount, part):
     return [part, rest]
 
 
-RULES = {
-    "mixed_difference": {
-        "result": {
-            "words": "how much the larger of a and b exceeds the smaller, as an amount; where unit is \"mixed\", "
-                     "written in the larger and the smaller of the units a and b use, the smaller count below one "
-                     "of the larger. Written as one amount, as amounts that together make it, or as the counts of "
-                     "the units a and b use (larger first); a plain number alone counts the smallest of them",
-            "check": _result,
-        },
-        "rename": {
-            "words": "the amount with one of its larger unit taken out: that one written as the smaller unit and "
-                     "joined to the smaller count (or written beside what is left of the larger units), or that "
-                     "one larger unit set beside the amount less it",
-            "check": _rename,
-        },
-        "subtract": {
-            "words": "x minus y, unit by unit: each count of y taken from x's count of the same unit",
-            "run": _subtract,
-            "same": _same_counts,
-        },
-        "larger_first": {
-            "words": "x less y's count of the larger unit (unit by unit), and y's smaller count still to take away",
-            "run": _larger_first,
-            "same": lambda v: [_same_counts(v[0]), _same_amount(v[1])],
-        },
-        "to_next": {
-            "words": "counting up from an amount: the next whole number of a larger unit above it, and the jump "
-                     "that takes it there; the pair [jump, landing]",
-            "check": _to_next,
-        },
-        "jump": {
-            "words": "counting up from an amount toward a target: the jump that lands on the target, or on the "
-                     "target's count of the larger unit with the smaller count kept, or, from a whole number of the "
-                     "larger unit, the jump of the target's smaller count; the pair [jump, landing]",
-            "check": _jump,
-        },
-        "add": {
-            "words": "amounts added: their total, regrouping the smaller unit into the larger where it makes one",
-            "run": _add,
-            "same": _same_amount,
-        },
-        "regroup": {
-            "words": "an amount in the smaller unit written in a larger unit and the smaller: as many of the larger "
-                     "as fit, and the rest in the smaller",
-            "check": _regroup,
-        },
-        "split": {
-            "words": "an amount split into a given part and the rest: [part, amount minus part]",
-            "run": _split,
-            "same": _same_pair,
-        },
+# Every step rule of the question's methods; each method's file takes the ones its steps use.
+_ALL = {
+    "result": {
+        "words": "how much the larger of a and b exceeds the smaller, as an amount; where unit is \"mixed\", "
+                 "written in the larger and the smaller of the units a and b use, the smaller count below one "
+                 "of the larger. Written as one amount, as amounts that together make it, or as the counts of "
+                 "the units a and b use (larger first); a plain number alone counts the smallest of them",
+        "check": _result,
     },
+    "rename": {
+        "words": "the amount with one of its larger unit taken out: that one written as the smaller unit and "
+                 "joined to the smaller count (or written beside what is left of the larger units), or that "
+                 "one larger unit set beside the amount less it",
+        "check": _rename,
+    },
+    "subtract": {
+        "words": "x minus y, unit by unit: each count of y taken from x's count of the same unit",
+        "run": _subtract,
+        "same": _same_counts,
+    },
+    "larger_first": {
+        "words": "x less y's count of the larger unit (unit by unit), and y's smaller count still to take away",
+        "run": _larger_first,
+        "same": lambda v: [_same_counts(v[0]), _same_amount(v[1])],
+    },
+    "to_next": {
+        "words": "counting up from an amount: the next whole number of a larger unit above it, and the jump "
+                 "that takes it there; the pair [jump, landing]",
+        "check": _to_next,
+    },
+    "jump": {
+        "words": "counting up from an amount toward a target: the jump that lands on the target, or on the "
+                 "target's count of the larger unit with the smaller count kept, or, from a whole number of the "
+                 "larger unit, the jump of the target's smaller count; the pair [jump, landing]",
+        "check": _jump,
+    },
+    "add": {
+        "words": "amounts added: their total, regrouping the smaller unit into the larger where it makes one",
+        "run": _add,
+        "same": _same_amount,
+    },
+    "regroup": {
+        "words": "an amount in the smaller unit written in a larger unit and the smaller: as many of the larger "
+                 "as fit, and the rest in the smaller",
+        "check": _regroup,
+    },
+    "split": {
+        "words": "an amount split into a given part and the rest: [part, amount minus part]",
+        "run": _split,
+        "same": _same_pair,
+    },
+}
+
+RULES = {
+    "mixed_difference": {r: _ALL[r] for r in ("result", "rename", "subtract", "larger_first", "add", "regroup")},
 }

@@ -48,20 +48,10 @@ RULES = {
                      "difference, and the rounded other amounts, all added",
             "run": _estimate,
         },
-        "round": {
-            "words": "the number rounded to the nearest unit: the multiple of the unit at or below it, or the next "
-                     "one up where what is left over is half the unit or more",
-            "run": _round,
-        },
         "round_parts": {
             "words": "the numbers to add to round the number to the nearest unit: the multiple of the unit at or "
                      "below it, and one more unit where what is left over is half the unit or more",
             "run": _round_parts,
-        },
-        "more": {
-            "words": "the estimate of an amount that much more than the base: the rounded base plus the rounded "
-                     "difference",
-            "run": lambda a, d: a + d,
         },
     },
 }

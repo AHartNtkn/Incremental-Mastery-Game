@@ -1,0 +1,19 @@
+{
+ "question": "frac_order",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "qd3d144adbb.se8c0fe2c",
+   "method": "frac_order",
+   "why": "places each fraction against 1/2 or 1 and orders by that; the order step works out the order from different benchmark results, so not gather"
+  },
+  {
+   "solution": "qc8ecb433fa.sfb556f4d",
+   "method": "frac_order",
+   "why": "finds how far each fraction is short of 1 and orders by the shortfalls; the benchmark method takes this same step (x as 1 minus its shortfall) and these values, all past 1/2, call for it on every fraction, so a variation; frac_order_by_mixed_sub (split-made) merged in, its by_shortfall rule moved to frac_order"
+  }
+ ],
+ "wording_gaps": [
+  "\"A problem whose answer is fixed by the results of one skill on several inputs, such as putting fractions in order ... belongs to that skill.\" Whether frac_order should then be a question of its own at all, rather than frac_compare on several inputs, is not a per-solution judgment; these solutions compare with benchmarks rather than pairwise, so left as is"
+ ]
+}

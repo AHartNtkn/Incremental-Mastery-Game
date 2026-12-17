@@ -29,11 +29,6 @@ RULES = {
                      "\"<\" if it is less, \"=\" if they are equal, \">\" if it is greater",
             "run": lambda r1, r2: _cmp(_perimeter(r1), _perimeter(r2)),
         },
-        "compare": {
-            "words": "the first perimeter against the second: \"<\" if it is less, \"=\" if they are equal, \">\" "
-                     "if it is greater",
-            "run": _cmp,
-        },
         "by_difference": {
             "words": "from the second perimeter minus the first: \"<\" if that is more than 0 (the first is less), "
                      "\"=\" if it is 0, \">\" if it is less than 0",

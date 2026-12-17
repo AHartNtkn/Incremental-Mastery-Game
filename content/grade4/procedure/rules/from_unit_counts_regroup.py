@@ -16,30 +16,10 @@ def _value(counts):
     return int(q)
 
 
-def _trade(counts):
-    if not isinstance(counts, dict) or len(counts) != 1:
-        raise ValueError("not a count of one unit")
-    (u, c), = counts.items()
-    if c % 10:
-        raise ValueError("not a whole number of tens of the unit")
-    n = _F(u) * 10
-    return {str(int(n)) if n.denominator == 1 else str(float(n)): c // 10}
-
-
 RULES = {
     "from_unit_counts_regroup": {
         "result": {
             "words": "the number the counts make, written with digits: each count times its unit's value, added",
-            "run": lambda counts: _value(counts),
-        },
-        "trade": {
-            "words": "a count of one unit that is a whole number of tens, traded as a tenth as many of the next "
-                     "larger unit",
-            "run": _trade,
-        },
-        "value": {
-            "words": "what counts of units are worth together, written with digits: each count times its unit's "
-                     "value, added",
             "run": lambda counts: _value(counts),
         },
     },

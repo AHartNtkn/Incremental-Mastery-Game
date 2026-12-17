@@ -1,0 +1,35 @@
+{
+ "question": "count_affordable",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "q59e2553729.s8c43e907",
+   "method": "count_affordable",
+   "why": "Divides the money by the price and takes the quotient, the remainder being less than the price: the method's own steps."
+  },
+  {
+   "solution": "q5d6bbbb465.s50d4591a",
+   "method": "count_affordable",
+   "why": "Divides the money by the price and takes the quotient, the remainder being less than the price: the method's own steps."
+  },
+  {
+   "solution": "q5d6bbbb465.s00049e78",
+   "method": "count_affordable",
+   "why": "Finds the quotient of money by price by bracketing it between the costs of two counts one apart: the division done another way (as divide_bracket does it), not another method; the closing step is the method's own."
+  },
+  {
+   "solution": "q5d6bbbb465.s04716d7a",
+   "method": "count_affordable",
+   "why": "Finds the quotient of money by price by taking the price away until less than it is left and counting: the division done by repeated subtraction, not another method."
+  },
+  {
+   "solution": "q5d6bbbb465.sbaabb8d5",
+   "method": "count_affordable",
+   "why": "Finds the quotient of money by price by listing the price's multiples past the money and counting those it covers: the division done another way, not another method."
+  }
+ ],
+ "wording_gaps": [
+  "\"by a group of steps that together do what that skill does\": in three solutions the group that does the division ends in the method's closing step and gives the quotient alone, not divide's quotient and remainder, so the group's own last step is kept as one of the method's own steps (rules between, count_takeaways, count_multiples) rather than labelled divide.",
+  "q5d6bbbb465.s04716d7a labels two of its twelve take-aways (s10, s12) base and the rest difference; left as they are, but job 2 may want to look (the step division is otherwise uniform)."
+ ]
+}

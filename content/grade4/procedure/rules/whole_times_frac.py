@@ -5,6 +5,11 @@ problem writes the fraction first, order: "x × k", which doesn't change the pro
 mixed numbers "w n/d"; a fraction as a count of its unit fraction is written "a × 1/b", as as_whole_times_unit
 writes it. A fraction whose numerator is a product still to be worked out is [[k, a], b], (k × a)/b: it is the same
 fraction as "ka/b", with the same denominator.
+
+The method's own steps: the product as a fraction with the given denominator (its numerator perhaps left to work out),
+the count of unit fractions written over the denominator, and putting the whole number first where the problem writes
+the fraction first. The question's other methods (whole_times_frac_repeated_add, whole_times_frac_from_whole,
+whole_times_frac_split) reuse RESULT and the helpers here.
 """
 import re
 from fractions import Fraction as _F
@@ -135,30 +140,22 @@ def _split_same(v):
     return [_by_value(a), _whole(j), _by_value(x)]
 
 
+RESULT = {
+    "words": "the product: the whole number times the fraction's numerator, over the fraction's denominator, "
+             "or any fraction, mixed number or whole number equal to it (the problems ask for its value); "
+             "where the product is the last factor of a longer product, that product with the product "
+             "found in its place",
+    "run": _result,
+    "same": _result_same,
+}
+
 RULES = {
     "whole_times_frac": {
-        "result": {
-            "words": "the product: the whole number times the fraction's numerator, over the fraction's denominator, "
-                     "or any fraction, mixed number or whole number equal to it (the problems ask for its value); "
-                     "where the product is the last factor of a longer product, that product with the product "
-                     "found in its place",
-            "run": _result,
-            "same": _result_same,
-        },
+        "result": RESULT,
         "times": {
             "words": "the whole number times the fraction, as a fraction with the fraction's denominator: numerator "
                      "the whole number times the fraction's numerator (that product may be left to work out)",
             "run": _times,
-            "same": _form,
-        },
-        "repeat": {
-            "words": "the product written as a sum: the fraction added to itself as many times as the whole number "
-                     "says",
-            "run": _repeat,
-        },
-        "add_copies": {
-            "words": "copies of one fraction added: the numerators added, over the fractions' denominator",
-            "run": _add_copies,
             "same": _form,
         },
         "commute": {
@@ -166,28 +163,10 @@ RULES = {
                      "[whole number, fraction]",
             "run": lambda k, x, order=None: [_whole(k), x],
         },
-        "unit_count": {
-            "words": "the fraction as a count of its unit fraction: its numerator times one over its denominator",
-            "run": _unit_count,
-            "same": lambda v: re.sub(r"\s+", " ", str(v).strip()),
-        },
         "over": {
             "words": "a count of the unit fraction one over d written as a fraction: the count over d",
             "run": _over,
             "same": _form,
-        },
-        "split": {
-            "words": "the whole number split into a part m whose product with the fraction is already known (mx) and "
-                     "the rest: the product written as mx plus the rest times the fraction, the list [mx, [rest, "
-                     "fraction]]",
-            "run": _split,
-            "same": _split_same,
-        },
-        "scale": {
-            "words": "the product found from the known product of m copies of the fraction (mx): mx times the whole "
-                     "number, divided by m; any form equal to it",
-            "run": _scale,
-            "same": _by_value,
         },
     },
 }

@@ -1,0 +1,119 @@
+{
+ "question": "share_equally",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "q01e673a07e.s70c658a4",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "q084725e3c5.s0dd6f230",
+   "method": "share_equally",
+   "relabel": {
+    "s1": "div_fact_remainder",
+    "s4": "div_fact_remainder"
+   },
+   "why": "Deals the total out unit by unit, a group of steps doing the division: same method; the steps that share one unit's count into the groups do what div_fact_remainder does (quotient only), so labelled with it instead of an own rule."
+  },
+  {
+   "solution": "q084725e3c5.s42dca796",
+   "method": "share_equally",
+   "why": "Tries a round size and lowers it to fit, a group of steps that together do the division: same method."
+  },
+  {
+   "solution": "q084725e3c5.s58cf2881",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "q084725e3c5.scb606d48",
+   "method": "share_equally",
+   "relabel": {
+    "s1": "div_fact_remainder",
+    "s4": "div_fact_remainder"
+   },
+   "why": "Deals the total out unit by unit, a group of steps doing the division: same method; the steps that share one unit's count into the groups do what div_fact_remainder does (quotient only), so labelled with it instead of an own rule."
+  },
+  {
+   "solution": "q08d2a0ef94.s9db31178",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "q211562b149.s82e928eb",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "q211562b149.scfe1e89e",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "q359b1b096b.se649e10b",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "q42a50ccbab.s52902bcd",
+   "method": "share_equally",
+   "relabel": {
+    "s1": "div_fact_remainder"
+   },
+   "why": "The total divided by the number of groups in one fact step, labelled base; it does what div_fact_remainder does, as in the other small-total solutions."
+  },
+  {
+   "solution": "q47f49a3902.s0fcd47ec",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "q4d628749a1.s2905c30d",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "q6944a23b48.s14a7b063",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "q89ad67f196.sf9c62747",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "qa3dba375bc.sc670d6d3",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "qb6fb1445ba.s29353708",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "qd2a8b0397e.sfe528afb",
+   "method": "share_equally",
+   "relabel": {
+    "s10": "div_fact_remainder"
+   },
+   "why": "Deals out the total place by place (a group of steps doing the division share_equally's method takes): same method, not another (merged from share_equally_by_unit_times_digit, a *_by_* split); s10 divides a count of ones by k like s2 and s6, so div_fact_remainder."
+  },
+  {
+   "solution": "qd5ec9d7b1e.se69df581",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  },
+  {
+   "solution": "qe8f83a0837.s6e111e64",
+   "method": "share_equally",
+   "why": "The total divided by the number of groups in one step (divide or div_fact_remainder, whichever the values call for): the method."
+  }
+ ],
+ "wording_gaps": [
+  "\"Problems that ask different questions, or write what they give in different ways, belong to one skill when the same method answers them all\": every share_equally solution is a division of the total by the number of groups, so the question may be divide's (or div_fact_remainder's) rather than its own; left to the question list.",
+  "\"Doing one of the other skills a method uses a different way ... does not make a different method\": where the method is a single use of another skill, the place-by-place and try-and-adjust routes keep own steps (change, join, combine, estimate, adjust) under share_equally; P doesn't say whether those steps should instead go to the divide methods they resemble."
+ ]
+}

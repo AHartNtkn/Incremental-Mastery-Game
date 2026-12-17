@@ -62,16 +62,9 @@ def _value(v):
     return str(_val(v))
 
 
-
 def _set_up(x, y):
     _one_den(x, y)
     return [y, x]
-
-
-def _missing_addend(start, target):
-    if _val(target) < _val(start):
-        raise ValueError("target is less than start")
-    return _mixed(_val(target) - _val(start), _one_den(start, target))
 
 
 RULES = {
@@ -88,12 +81,6 @@ RULES = {
                      "starts (y) and where it ends (x)",
             "run": _set_up,
             "same": lambda v: [_value(t) for t in v],
-        },
-        "missing_addend": {
-            "words": "what must be added to the start to reach the target: the target minus the start, written with "
-                     "their shared denominator",
-            "run": _missing_addend,
-            "same": _value,
         },
     },
 }

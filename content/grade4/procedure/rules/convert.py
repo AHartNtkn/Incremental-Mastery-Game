@@ -105,12 +105,13 @@ def _result_check(result, q=None, unit=None, to=None, a=None, b=None):
     return _val(result) == want
 
 
-def _split(q):
-    q = _val(q)
-    w = q.numerator // q.denominator
-    if w == 0 or w == q:
-        raise ValueError(f"{q} is not a mixed number")
-    return [w, _out(q - w)]
+def _split_ok(result, q):
+    """Parts that add up to q: at least two, each a whole number or a fraction less than one, at most one fraction."""
+    if not isinstance(result, list) or len(result) < 2:
+        return False
+    vals = [_val(x) for x in result]
+    fracs = [v for v in vals if v.denominator != 1]
+    return sum(vals) == _val(q) and all(v > 0 for v in vals) and len(fracs) <= 1 and all(v < 1 for v in fracs)
 
 
 def _split_up(q):
@@ -121,70 +122,49 @@ def _split_up(q):
     return [w, _out(w - q)]
 
 
+RESULT = {
+    "words": "given an amount q of one unit and a smaller unit of the same kind: q times how many of the "
+             "smaller unit make one of the larger, as a number of the smaller unit (or that amount written "
+             "with the smaller unit's name); given only two units a and b of the same kind: how many times "
+             "as much one of the larger is as one of the smaller",
+    "check": _result_check,
+}
+MULTIPLE = {
+    "words": "an amount q that is a whole number of times a known amount of the same unit, and what the known "
+             "amount is in the smaller unit: the two numbers to multiply, how many of the known amount make "
+             "q and what the known amount is in the smaller unit (in either order)",
+    "run": lambda q, of, worth: [_whole(_val(q) / _val(of)), worth],
+    "same": _pair_same,
+}
+PART = {
+    "words": "a fraction q of the larger unit and how many of the smaller unit make one of the larger: q of "
+             "that many, as a number of the smaller unit (where q's denominator is that many, q's numerator)",
+    "run": lambda q, ratio: _out(_val(q) * _val(ratio)),
+    "same": _num_same,
+}
+SPLIT = {
+    "words": "the amount q of the larger unit broken into parts that add up to it: two or more whole numbers "
+             "and, if q has one, its fraction part",
+    "check": _split_ok,
+}
+
 RULES = {
     "convert": {
-        "result": {
-            "words": "given an amount q of one unit and a smaller unit of the same kind: q times how many of the "
-                     "smaller unit make one of the larger, as a number of the smaller unit (or that amount written "
-                     "with the smaller unit's name); given only two units a and b of the same kind: how many times "
-                     "as much one of the larger is as one of the smaller",
-            "check": _result_check,
-        },
-        "multiple": {
-            "words": "an amount q that is a whole number of times a known amount of the same unit, and what the known "
-                     "amount is in the smaller unit: the two numbers to multiply, how many of the known amount make "
-                     "q and what the known amount is in the smaller unit (in either order)",
-            "run": lambda q, of, worth: [_whole(_val(q) / _val(of)), worth],
-            "same": _pair_same,
-        },
-        "share": {
-            "words": "an amount q that is an equal share of a known amount of the same unit, and what the known "
-                     "amount is in the smaller unit: the two numbers to divide, what the known amount is in the "
-                     "smaller unit and how many shares of size q make it, in that order",
-            "run": lambda q, of, worth: [worth, _whole(_val(of) / _val(q))],
-        },
+        "result": RESULT,
+        "multiple": MULTIPLE,
         "regroup": {
             "words": "an amount q and a smaller amount of the same unit that it is a whole number of times: that "
                      "number of times and the smaller amount, the two numbers to multiply (in either order)",
             "run": lambda q, of: [_whole(_val(q) / _val(of)), of],
             "same": _pair_same,
         },
-        "times": {
-            "words": "two numbers to multiply: their product",
-            "run": lambda a, b: _out(_val(a) * _val(b)),
-            "same": _num_same,
-        },
-        "divide": {
-            "words": "two numbers to divide, the amount and the number of equal shares: the size of one share",
-            "run": lambda a, b: _out(_val(a) / _val(b)),
-            "same": _num_same,
-        },
-        "part": {
-            "words": "a fraction q of the larger unit and how many of the smaller unit make one of the larger: q of "
-                     "that many, as a number of the smaller unit (where q's denominator is that many, q's numerator)",
-            "run": lambda q, ratio: _out(_val(q) * _val(ratio)),
-            "same": _num_same,
-        },
-        "split": {
-            "words": "a mixed number q of the larger unit: its whole number and its fraction, the two amounts that "
-                     "make it, in that order",
-            "run": _split,
-        },
-        "split_up": {
-            "words": "a mixed number q of the larger unit: the next whole number above it and what must be taken "
-                     "from that whole number to leave q, in that order",
-            "run": _split_up,
-        },
-        "sum": {
-            "words": "the two parts of an amount, each in the smaller unit: the whole amount in the smaller unit, "
-                     "their sum",
-            "run": lambda a, b: _out(_val(a) + _val(b)),
-            "same": _num_same,
-        },
-        "difference": {
-            "words": "an amount in the smaller unit and a part to take from it, in the smaller unit: what is left",
-            "run": lambda a, b: _out(_val(a) - _val(b)),
-            "same": _num_same,
+        "part": PART,
+        "split": SPLIT,
+        "repeat": {
+            "words": "a whole number q of the larger unit and how many of the smaller unit make one of the larger "
+                     "(worth): the addition that gives q in the smaller unit, as its addends, worth once for each "
+                     "of the larger",
+            "run": lambda q, worth: [worth] * _whole(_val(q)),
         },
         "via": {
             "words": "one of the larger unit is `ratio` of a middle unit, and `n` of the middle unit are `worth` of "

@@ -1,0 +1,33 @@
+{
+ "question": "measure_times",
+ "skills": {
+  "measure_times": {
+   "takes": "two amounts of one kind in different units",
+   "produces": "how many times the second the first is, by writing both in one unit and dividing the first by the second"
+  },
+  "measure_times_same_count": {
+   "takes": "two amounts of one kind with the same count, each in one unit, the first in the larger unit",
+   "produces": "how many times the second the first is, as how many of the smaller unit make one of the larger"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q98ca9e3833.s450ce70f",
+   "method": "measure_times",
+   "why": "writes the second amount in the first's unit (by own steps that rename it) and divides"
+  },
+  {
+   "solution": "q98ca9e3833.s72469e7b",
+   "method": "measure_times",
+   "why": "writes the first amount in the second's unit and divides; which of the two is renamed is the one-unit step done another way"
+  },
+  {
+   "solution": "qd6497d279e.s0b59e240",
+   "method": "measure_times_same_count",
+   "why": "reads the answer from the unit ratio because the counts are equal, never writing both in one unit as measure_times would on the same values"
+  }
+ ],
+ "wording_gaps": [
+  "\"Two solutions use the same method when they take the same steps, a step being identified by what it works on and what it produces.\" One solution renames the second amount into the first's unit, another renames the first into the second's; the renaming steps work on different givens and produce different amounts, so strictly they are different steps, yet both are 'write both in one unit'. Judged one method (the choice of common unit as the one-unit step done another way), as mixed_sum_in_one_unit was. Proposed fix: say whether a step that does the same thing to a different given (or into a different common unit) is the same step."
+ ]
+}

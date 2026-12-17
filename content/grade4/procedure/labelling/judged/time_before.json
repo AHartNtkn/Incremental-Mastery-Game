@@ -1,0 +1,32 @@
+{
+ "question": "time_before",
+ "skills": {
+  "time_before_from_hour": {
+   "takes": "a time of day not on the hour and a length of time",
+   "produces": "the time that much earlier, by moving the time up to the next whole hour, taking the length of time from that hour, and taking off again the minutes moved up"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q89c7cd3280.s399ec9f3",
+   "method": "time_before",
+   "why": "takes the length of time from the time in one step"
+  },
+  {
+   "solution": "qcd9df74c12.s661dd977",
+   "method": "time_before",
+   "why": "takes the length of time from the time in two parts, the second crossing 12: the same subtracting steps, split where the values call for it"
+  },
+  {
+   "solution": "qcd9df74c12.s1ea086a7",
+   "method": "time_before_from_hour",
+   "relabel": {
+    "s1": "time_before_from_hour",
+    "s2": "time_before",
+    "s3": "time_before"
+   },
+   "why": "moves the time up to the next whole hour, subtracts from that hour, then takes the added minutes off: on the same problem time_before would take the length from the time itself, so different steps on values the nearest method handles with its own; the two subtractions are steps of time_before"
+  }
+ ],
+ "wording_gaps": []
+}

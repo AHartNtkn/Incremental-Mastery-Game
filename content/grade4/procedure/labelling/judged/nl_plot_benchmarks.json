@@ -1,0 +1,39 @@
+{
+ "question": "nl_plot_benchmarks",
+ "skills": {
+  "nl_plot_benchmarks": {
+   "takes": "fractions between two consecutive whole numbers, and a line marked only at those wholes and the half between",
+   "produces": "each fraction marked at its place on the line, on the correct side of the half-way mark, by cutting a stretch of the line into equal parts and putting each fraction on its cut"
+  },
+  "nl_plot_benchmarks_side": {
+   "takes": "fractions between two consecutive whole numbers, and a line marked only at those wholes and the half between",
+   "produces": "each fraction marked on the line, on the correct side of the half-way mark, by finding for each which side of the half-way mark it falls on and putting it on that side"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0bab528557.s5ba5ae69",
+   "method": "nl_plot_benchmarks_side",
+   "why": "was nl_plot_benchmarks_by_frac_vs_benchmark: finds which side of the half-way mark each number falls on (against one half, or through another number) and puts it on that side, where the cutting method cuts the line into equal parts and puts each on its cut: different steps on the same values, so another method"
+  },
+  {
+   "solution": "q640846f923.sc92da46f",
+   "method": "nl_plot_benchmarks",
+   "why": "cuts a stretch of the line into equal parts (choosing how many where the denominators differ, renaming the fractions to match) and puts each fraction on its cut: the method's steps"
+  },
+  {
+   "solution": "qbda3017e33.s294b5d3e",
+   "method": "nl_plot_benchmarks_side",
+   "why": "was nl_plot_benchmarks_by_frac_vs_benchmark: finds which side of the half-way mark each number falls on (against one half, or through another number) and puts it on that side, where the cutting method cuts the line into equal parts and puts each on its cut: different steps on the same values, so another method; s6 compares the fraction part with one half, which is frac_vs_benchmark, not an own rule",
+   "relabel": {
+    "s6": "frac_vs_benchmark"
+   }
+  },
+  {
+   "solution": "qcc4b50c203.se9471177",
+   "method": "nl_plot_benchmarks",
+   "why": "cuts a stretch of the line into equal parts (choosing how many where the denominators differ, renaming the fractions to match) and puts each fraction on its cut: the method's steps"
+  }
+ ],
+ "wording_gaps": []
+}

@@ -94,11 +94,6 @@ RULES = {
             "run": _tenth,
             "same": _same,
         },
-        "split": {
-            "words": "a count of one place-value unit that is a multiple of 10, divided by 10: shared into 10 equal "
-                     "groups, one group's count of the same unit",
-            "run": _split,
-        },
         "number": {
             "words": "a whole number that is a multiple of 10, divided by 10: every digit moved one place to the "
                      "right, the 0 in the ones place dropped",

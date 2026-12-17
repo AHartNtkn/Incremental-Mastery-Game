@@ -104,18 +104,5 @@ RULES = {
             "run": _total,
             "same": _same,
         },
-        "regroup": {
-            "words": "the first amount added to the first amount and d, set up as two times the first amount, plus d: "
-                     "[[2, the first amount], d], a decimal written as a fraction or mixed number over 10, 100, ... "
-                     "(any equal form counts)",
-            "run": _regroup,
-            "same": _regroup_same,
-        },
-        "distribute": {
-            "words": "k times a mixed number, set up as k times its whole part plus k times its fraction part: "
-                     "[[k, the whole part], [k, the fraction part]], the fraction part with the mixed number's "
-                     "denominator",
-            "run": _distribute,
-        },
     },
 }

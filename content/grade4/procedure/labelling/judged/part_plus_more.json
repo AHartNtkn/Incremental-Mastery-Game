@@ -1,0 +1,15 @@
+{
+ "question": "part_plus_more",
+ "skills": {
+  "part_plus_more_double": {
+   "takes": "an amount a and an amount d: a second amount is d more than a",
+   "produces": "the two amounts together, by doubling the first amount and adding d"
+  }
+ },
+ "decisions": [
+  {"solution": "qa0dfd72d85.s6b70046f", "method": "part_plus_more", "why": "adds d to the first amount for the second amount, then adds the first"},
+  {"solution": "qa0dfd72d85.sebb577c1", "method": "part_plus_more_double", "why": "adds the first amount to itself, then adds d; on the same values part_plus_more finds the second amount first, so the steps differ (works on and produces other values)"},
+  {"solution": "qa0dfd72d85.s6cc96cc2", "method": "part_plus_more_double", "why": "doubles the first amount (as 2 times it, by parts: another skill giving the same double) and adds d: the same steps as the doubling solution"}
+ ],
+ "wording_gaps": ["\"Two solutions use the same method when they take the same steps, a step being identified by what it works on and what it produces\": adding a to a + d and adding d to a + a differ only in the order of two additions; P doesn't say whether reassociating a sum makes another method. Judged two methods by the sentence as written. Proposed fix, in 'A new method must differ from the nearest one': 'Doing the same operations on the same values in another order or grouping is the same method.' if that is the intent."]
+}

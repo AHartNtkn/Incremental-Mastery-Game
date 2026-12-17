@@ -1,0 +1,16 @@
+{
+ "question": "product_as_unit_times",
+ "skills": {
+  "product_as_unit_times": {
+   "takes": "a whole number times a fraction or mixed number",
+   "produces": "the product as a whole number times a unit fraction, and its value as a fraction"
+  }
+ },
+ "decisions": [
+  {"solution": "q4d6f973895.s05da3a8f", "method": "product_as_unit_times", "result_steps": ["s6", "s5"], "why": "the mixed number renamed as a fraction, the whole number times its numerator over the denominator, worked out, then written as that many of the unit fraction; s5 (the value as a fraction) and s6 give the result, and renaming the value as a mixed number (s7, to_mixed) is another skill used after"},
+  {"solution": "q67d15ce159.sda935290", "method": "product_as_unit_times", "result_steps": ["s3", "s4"], "why": "was product_as_unit_times_by_factor_regroup, but it regroups nothing: the whole number times the numerator over the denominator, worked out, written as that many of the unit fraction and as one fraction, the same steps as product_as_unit_times in another order; s3 and s4 give the result, the mixed number (s5, to_mixed) is a rewrite after"}
+ ],
+ "wording_gaps": [
+  "\"Two solutions use the same method when they take the same steps, a step being identified by what it works on and what it produces\": the two solutions take the same steps but one writes the count times the unit fraction from the worked-out fraction (as_whole_times_unit) and the other from the worked-out numerator before forming the fraction (an own step, times_unit), so one such step works on a fraction and the other on a count. Judged the same method, since both produce the same two results from the same values; P doesn't say whether a step that produces the same thing from an earlier or a later result of the same method counts as the same step."
+ ]
+}

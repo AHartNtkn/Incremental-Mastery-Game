@@ -1,0 +1,24 @@
+{
+ "question": "equalize_transfer",
+ "skills": {
+  "equalize_transfer_share": {
+   "takes": "two amounts a and b, a greater than b",
+   "produces": "how much a must pass to b for the two to be equal, by finding what each has once they are equal (half of their total) and how far b falls short of it"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q609d85f9c8.s4c97b7d2",
+   "method": "equalize_transfer",
+   "why": "subtracts b from a, puts the difference in the smaller unit, halves it and writes it back in the problem's two units: the method's steps; the answer in the problem's units is the method's result"
+  },
+  {
+   "solution": "q609d85f9c8.s4696843e",
+   "method": "equalize_transfer_share",
+   "why": "adds a and b, halves the total to get the equal share, then counts up from b to the share: on the same values equalize_transfer subtracts and halves the difference, so these are other steps"
+  }
+ ],
+ "wording_gaps": [
+  "'A step that does what a listed skill does is labelled with that skill': to_large writes an amount of cents as dollars and cents, what convert_to_mixed does, but convert_to_mixed's result is written [larger count, smaller count] and these steps produce a written amount, so its rule can't agree; kept as an own rule. Likewise large_sum/large_difference with the cents step do what mixed_sum/mixed_difference do, and s6-s8 of s4696843e together do what mixed_difference does, as several steps each (step division for job 2)"
+ ]
+}

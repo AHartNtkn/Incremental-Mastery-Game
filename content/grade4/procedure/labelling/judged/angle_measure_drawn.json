@@ -1,0 +1,67 @@
+{
+ "question": "angle_measure_drawn",
+ "skills": {
+  "angle_measure_drawn": {
+   "takes": "a drawn angle no greater than a straight angle, with a protractor to hand",
+   "produces": "its measure in degrees, read on the protractor's scales, choosing the reading by comparing the angle with a right angle"
+  },
+  "angle_measure_drawn_fill": {
+   "takes": "a drawn angle that pattern block corners can fill exactly, with the blocks to hand",
+   "produces": "its measure in degrees, as the sum of the measures of the corners that fill it"
+  },
+  "angle_measure_drawn_full_turn": {
+   "takes": "a drawn angle greater than a straight angle and less than a full turn, with a protractor to hand",
+   "produces": "its measure in degrees, as a full turn less the other angle at the vertex, read with the protractor"
+  },
+  "angle_measure_drawn_past_straight": {
+   "takes": "a drawn angle greater than a straight angle and less than a full turn, with a protractor to hand",
+   "produces": "its measure in degrees, as a straight angle (one ray extended past the vertex) plus the angle left past it, read with the protractor"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "qa592737dfa.sd97e008b",
+   "method": "angle_measure_drawn_fill",
+   "relabel": {
+    "s2": "sum"
+   },
+   "why": "fills the angle with pattern block corners of known measure and adds them; no protractor reading, so on the same angle the protractor method takes different steps; s2 adds the corner measures, which is sum"
+  },
+  {
+   "solution": "qe276d07f72.s2592dcc2",
+   "method": "angle_measure_drawn_fill",
+   "relabel": {
+    "s2": "sum"
+   },
+   "why": "fills the angle with pattern block corners of known measure and adds them; no protractor reading, so on the same angle the protractor method takes different steps; s2 adds the corner measures, which is sum"
+  },
+  {
+   "solution": "q605408b7ad.s5d3a3882",
+   "method": "angle_measure_drawn_fill",
+   "why": "fills the angle with pattern block corners of known measure and adds them; no protractor reading, so on the same angle the protractor method takes different steps"
+  },
+  {
+   "solution": "qe276d07f72.s1a400d72",
+   "method": "angle_measure_drawn",
+   "why": "reads both protractor scales and picks the reading on the angle's side of a right angle"
+  },
+  {
+   "solution": "q1291e59896.s83324ad5",
+   "method": "angle_measure_drawn_full_turn",
+   "why": "a reflex angle: reads the other angle at the vertex with the protractor and takes it from a full turn; the protractor method's steps do not reach past a straight angle, and the past-straight route takes different steps on the same angle"
+  },
+  {
+   "solution": "q1291e59896.s93d8b990",
+   "method": "angle_measure_drawn_full_turn",
+   "why": "a reflex angle: reads the other angle at the vertex with the protractor and takes it from a full turn"
+  },
+  {
+   "solution": "q1291e59896.sa59ee963",
+   "method": "angle_measure_drawn_past_straight",
+   "why": "a reflex angle: extends a ray to make a straight angle inside it, reads what is left past it and adds; on the same angle the full-turn route takes different steps"
+  }
+ ],
+ "wording_gaps": [
+  "\"When the values of different problems of the same form call for different extra steps under one method, they belong to one skill if all of those steps can be covered together in a single hard problem\": for angles past a straight angle the two reflex routes each read a smaller angle with the protractor in one recorded step, not by the protractor method's own steps, so whether each is the protractor method plus extra steps (and then which of the two) or a method of its own is not settled by the wording; judged as methods of their own, since neither takes the protractor method's own steps and the two differ from each other on the same angle"
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "question": "pieces_from_part",
+ "skills": {
+  "pieces_from_part": {
+   "takes": "an amount p that is 1/k of a whole amount, and a piece size s",
+   "produces": "how many pieces of size s make the whole amount, by finding the whole (k times p) and how many pieces make it"
+  },
+  "pieces_from_part_part_first": {
+   "takes": "an amount p that is 1/k of a whole amount, and a piece size s",
+   "produces": "how many pieces of size s make the whole amount, by finding how many pieces make the part p and multiplying that by k"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q523e4ece9e.se7ff330d",
+   "method": "pieces_from_part",
+   "relabel": {
+    "s4": "how_many_fit"
+   },
+   "why": "finds the whole (k times the part, unit by unit), then how many pieces make it; s4 finds how many pieces make an amount, what how_many_fit does"
+  },
+  {
+   "solution": "q523e4ece9e.sa078aa80",
+   "method": "pieces_from_part_part_first",
+   "why": "finds how many pieces make the part, then multiplies by k; on the same values pieces_from_part finds the whole first, so different steps, another method"
+  }
+ ],
+ "wording_gaps": []
+}

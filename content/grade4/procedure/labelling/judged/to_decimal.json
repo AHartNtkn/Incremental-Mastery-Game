@@ -1,0 +1,182 @@
+{
+ "question": "to_decimal",
+ "skills": {
+  "to_decimal": {
+   "takes": "a fraction over 10 or 100, or a mixed number with one",
+   "produces": "the same number written as a decimal (two places for hundredths, one for tenths): the number, whole or part by part, as counts of ones, tenths and hundredths (and tens and so on), and those counts written in their places"
+  },
+  "to_decimal_by_dec_notation": {
+   "takes": "a fraction over 10 or 100 that is 1 or more, or a mixed number with one",
+   "produces": "the same number written as a decimal (two places for hundredths, one for tenths): the whole number it holds and the fraction left over taken apart, the fraction written as a decimal less than 1, and the whole number written before its point"
+  },
+  "to_decimal_number_line": {
+   "takes": "a fraction over 10 or 100, not more than 1",
+   "produces": "the same number written as a decimal (two places for hundredths, one for tenths): a number line from 0 to 1 cut into as many equal parts as the denominator, its marks labelled in decimals, and the mark as many parts from 0 as the numerator read"
+  },
+  "to_decimal_unit": {
+   "takes": "a fraction over 10 or 100",
+   "produces": "the same number written as a decimal (two places for hundredths, one for tenths): one part of the denominator (one tenth or one hundredth) written as a decimal, then the numerator's count of that part written in its place"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0117c77239.s4166df75",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "q064ec96593.sc40adffc",
+   "method": "to_decimal",
+   "why": "takes the method's steps: the number (whole or by parts) as counts of place-value units, then written as one decimal (or that pair as one step)"
+  },
+  {
+   "solution": "q074bd971af.s8ec981e8",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "whole_as_fraction",
+    "s3": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method; 1200/100 to 12 does what whole_as_fraction does"
+  },
+  {
+   "solution": "q0f3917b2b4.s1271eaf1",
+   "method": "to_decimal_number_line",
+   "why": "labels a number line 0 to 1 in decimals and reads the mark at the numerator, where to_decimal takes the counts of tenths and writes them: different steps on the same value, so another method"
+  },
+  {
+   "solution": "q1f9b1c54ea.s0876c317",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "q22e7a32ee5.s51a8b3b9",
+   "method": "to_decimal",
+   "why": "takes the method's steps: the number (whole or by parts) as counts of place-value units, then written as one decimal (or that pair as one step)"
+  },
+  {
+   "solution": "q3432a2f492.sc785832b",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s3": "to_decimal",
+    "s4": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "q42be2b1d1b.sb031fa3d",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "q46d89054e6.sc171164a",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "q54f8707f7d.se0621183",
+   "method": "to_decimal",
+   "why": "takes the method's steps: the number (whole or by parts) as counts of place-value units, then written as one decimal (or that pair as one step)"
+  },
+  {
+   "solution": "q5bfb29fc7e.s91d64689",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s3": "to_decimal",
+    "s4": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "q6839860e8f.sfe0c831d",
+   "method": "to_decimal",
+   "why": "takes the method's steps: the number (whole or by parts) as counts of place-value units, then written as one decimal (or that pair as one step)"
+  },
+  {
+   "solution": "q6b6e22c4be.sd614f939",
+   "method": "to_decimal",
+   "why": "takes the method's steps: the number (whole or by parts) as counts of place-value units, then written as one decimal (or that pair as one step)"
+  },
+  {
+   "solution": "q9ab26ccad8.s0bb898e3",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "qa421d49d48.s3d686f74",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "qac96669323.s19c3d0e9",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "to_decimal",
+    "s3": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "qb87dd13715.s7bb9e253",
+   "method": "to_decimal",
+   "why": "takes the method's steps: the number (whole or by parts) as counts of place-value units, then written as one decimal (or that pair as one step)"
+  },
+  {
+   "solution": "qcea045f6d5.sd0cf47b0",
+   "method": "to_decimal_unit",
+   "why": "writes one hundredth as a decimal and then the numerator's count of it, where to_decimal takes the counts and writes them: different steps on the same value (one part found, then times the numerator), so another method"
+  },
+  {
+   "solution": "qe160933dc8.s51544c36",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "qe21b57fea6.sa19e1c6b",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "to_decimal",
+    "s3": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  },
+  {
+   "solution": "qeeeb28cc73.s4cce12f5",
+   "method": "to_decimal",
+   "why": "takes the method's steps: the number (whole or by parts) as counts of place-value units, then written as one decimal (or that pair as one step)"
+  },
+  {
+   "solution": "qfbe29eb037.s2402e57a",
+   "method": "to_decimal_by_dec_notation",
+   "relabel": {
+    "s2": "to_decimal"
+   },
+   "why": "takes the whole number and the fraction part apart, writes the fraction part as a decimal (does what to_decimal does) and joins the whole before its point (dec_notation), where to_decimal writes counts of ones, tenths and hundredths at once: different steps on mixed numbers it handles itself, so another method"
+  }
+ ],
+ "wording_gaps": [
+  "\"When a combination is its own skill ... If every problem uses the same skills in the same order, the method is just practice.\" With the fraction-part steps labelled to_decimal (as \"Steps that recur together\" and JUDGE.md ask), to_decimal_by_dec_notation is made only of other skills (mixed_notation or to_mixed/frac_decompose, to_decimal, dec_notation) in a fixed order, yet \"A solution that takes different steps on values the nearest method handles with its own steps is another method\" makes it a method of the question. P does not say whether a method of a question that is only other skills in one order is a skill or practice; kept as a method.",
+  "\"Two solutions use the same method when they take the same steps\" beside \"The rule says what the skill does; it doesn't fix how finely a component's moves divide that work\": the unit route (one hundredth is 0.01, so three hundredths is 0.03) and the counts route (3/100 is 3 hundredths, written 0.03) differ only in whether the first step yields the unit or the count. Judged literally (the first step produces another thing), as convert_unit_fraction was judged, so to_decimal_unit is another method; a reading by finer moves would merge it into to_decimal.",
+  "\"If it does what a listed skill does, the group is labelled as one step of that skill\": in 4 to_decimal_by_dec_notation solutions the fraction part is converted by two steps (counts, write) that together do what to_decimal does; labels are per step, so each is labelled to_decimal under its own rule (counts / write) rather than as one to_decimal step. Job 2 could divide each pair as one step."
+ ]
+}

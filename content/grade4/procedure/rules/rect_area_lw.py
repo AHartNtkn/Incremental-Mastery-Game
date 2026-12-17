@@ -130,10 +130,5 @@ RULES = {
             "run": lambda l, w: [l, w],
             "same": lambda v: _bag(_drop(x) for x in v),
         },
-        "add_row": {
-            "words": "the squares counted so far, row by row, and one row more: the count so far and the squares in "
-                     "one row, added",
-            "run": lambda total, row: _int(_num(total) + _num(row)),
-        },
     },
 }

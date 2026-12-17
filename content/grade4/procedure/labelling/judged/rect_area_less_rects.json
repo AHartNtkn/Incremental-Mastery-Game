@@ -1,0 +1,19 @@
+{
+ "question": "rect_area_less_rects",
+ "skills": {
+  "rect_area_less_rects_split": {
+   "takes": "a rectangle and smaller rectangles inside it that do not overlap",
+   "produces": "the area not covered by them, found by cutting the uncovered part into rectangles and adding their areas"
+  }
+ },
+ "decisions": [
+  {"solution": "qc685f03511.s8ffad040", "method": "rect_area_less_rects", "why": "the rectangle's area less the total area of the ones inside, that total the sum of their areas"},
+  {"solution": "qc685f03511.sf23daca1", "method": "rect_area_less_rects", "why": "the rectangle's area less the total area of the ones inside; it finds that total by packing them into a block less a gap instead of adding their areas, which is the total area found another way (a group of steps doing what rect_areas_sum does), not a different method"},
+  {"solution": "qf307c7e4d0.s02384325", "method": "rect_area_less_rects_split", "why": "cuts the uncovered part into rectangles and adds their areas, never finding the whole rectangle's area or taking anything away; on the same values rect_area_less_rects takes the whole area less the cut's (as qf307c7e4d0.s7283c757 does), so different steps and another method"},
+  {"solution": "qf307c7e4d0.s7283c757", "method": "rect_area_less_rects", "why": "the rectangle's area less the one rectangle inside's area"}
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way ... or by a group of steps that together do what that skill does, does not make a different method\" against \"A solution that takes different steps on values the nearest method handles with its own steps is another method\": qc685f03511.sf23daca1 finds the cut rectangles' total area by packing them into a block less a gap, where the other solution finds each cut's area with the method's own factors steps and adds them. Judged the same method, reading the total area of the cuts as a use of rect_areas_sum done another way; P doesn't say whether steps a method's solutions label with its own name can be 'another skill the method uses'. Proposed fix: 'Where a group of a method's own steps does what a listed skill does, another way of getting that group's result does not make a different method.'",
+  "Possible job 2 point: qf307c7e4d0.s02384325 cuts the uncovered part assuming the cut sits in a corner, a position the problem's givens don't state; its split_rest rule checks only that some placement tiles."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "question": "pattern_fill",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "qe58b3ce4e9.s27963b20",
+   "method": "pattern_fill",
+   "why": "finds the change per step from two given terms, then moves each missing term from a known neighbour by it; the regroup-and-take pair is that subtraction done by a group of steps"
+  },
+  {
+   "solution": "q4e68d1eaff.s702215c1",
+   "method": "pattern_fill",
+   "why": "same steps as pattern_fill (change per step, then each gap from a neighbour, up or down); going up as well as down is what the values call for, so pattern_fill_by_more_by is merged into it"
+  },
+  {
+   "solution": "q9dc77b10c3.sff69462b",
+   "method": "pattern_fill",
+   "why": "same steps: change per step from two adjacent terms, each gap from a neighbour up or down; merged from pattern_fill_by_more_by"
+  },
+  {
+   "solution": "qb2e32bd315.scd0146d9",
+   "method": "pattern_fill",
+   "why": "same steps; no two adjacent terms are given, so the change per step is found over two steps (rate), a step these values call for; merged from pattern_fill_by_more_by"
+  }
+ ],
+ "wording_gaps": [
+  "\"If it does what a listed skill does, the group is labelled as one step of that skill\": in qe58b3ce4e9.s27963b20 the pair s4 (decompose_unit) + s5 (take) together does what less_by does, but the brief forbids merging steps, so s5 keeps pattern_fill's own rule 'take'; job 2 could make the pair one less_by step"
+ ]
+}

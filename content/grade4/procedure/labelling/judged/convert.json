@@ -1,0 +1,637 @@
+{
+ "question": "convert",
+ "skills": {
+  "convert": {
+   "takes": "an amount in one unit (a whole number, fraction or mixed number) and a smaller unit of the same kind",
+   "produces": "the amount in the smaller unit: the amount times how many of the smaller unit make one of the larger, a fraction of the larger renamed to that many parts where needed and read as that many of the smaller, a mixed number taken as its whole number and its fraction, each converted and added"
+  },
+  "convert_unit_fraction": {
+   "takes": "an amount in one unit with a fraction part (a fraction or mixed number) and a smaller unit of the same kind",
+   "produces": "the amount in the smaller unit, the fraction found as one of its equal parts in the smaller unit (how many make one of the larger, divided by its denominator) and then its numerator times that part"
+  },
+  "convert_compensate": {
+   "takes": "a mixed number of one unit and a smaller unit of the same kind",
+   "produces": "the amount in the smaller unit, as the next whole number above it in the smaller unit less the fraction that whole number overshoots by, in the smaller unit"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0072591da2.s7339595d",
+   "method": "convert",
+   "relabel": {
+    "s3": "times_ten"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s3 does what times_ten does"
+  },
+  {
+   "solution": "q026c3a3df4.s28a76106",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q06055babc3.s964dd6a8",
+   "method": "convert",
+   "relabel": {
+    "s3": "times_ten"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s3 does what times_ten does"
+  },
+  {
+   "solution": "q0670be18ca.sf176b0af",
+   "method": "convert",
+   "relabel": {
+    "s3": "times_ten"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s3 does what times_ten does"
+  },
+  {
+   "solution": "q074af05e71.s43793db6",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q0fce3c2cb1.s5a1efb02",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q129df04c6f.sbcc3e764",
+   "method": "convert",
+   "relabel": {
+    "s4": "sum"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s4 does what sum does"
+  },
+  {
+   "solution": "q15036bc8a8.s0c95aaf7",
+   "method": "convert",
+   "relabel": {
+    "s4": "sum"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s4 does what sum does"
+  },
+  {
+   "solution": "q15036bc8a8.s0e655f9e",
+   "method": "convert_compensate",
+   "relabel": {
+    "s6": "difference"
+   },
+   "why": "takes the next whole number above the mixed number, converts it and the fraction it overshoots by, and subtracts, where convert splits into whole and fraction and adds: different steps on the same values, so another method; s6 does what difference does"
+  },
+  {
+   "solution": "q164757f20a.s58e4f57e",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "q1b5a3f5846.s5f1890bb",
+   "method": "convert",
+   "relabel": {
+    "s7": "sum"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s7 does what sum does"
+  },
+  {
+   "solution": "q206092313d.s6ec8e63d",
+   "method": "convert",
+   "relabel": {
+    "s6": "unit_times_digit"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s6 does what unit_times_digit does"
+  },
+  {
+   "solution": "q206092313d.sa8d40c0c",
+   "method": "convert",
+   "relabel": {
+    "s1": "unit_ratio"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s1 does what unit_ratio does"
+  },
+  {
+   "solution": "q2096deb719.s5e8c33df",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q264991454b.sc59d90eb",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q28c2019d24.s052bedc3",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q28c2019d24.s27e8e578",
+   "method": "convert_unit_fraction",
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "q28c2019d24.sedf666fb",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q2ab5ddca1b.s247aad2a",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "q30049be497.s9e74d2fb",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q315bf19580.s6d95fe7a",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q31caa39c68.s0ee9718a",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q320d05691d.s1b453098",
+   "method": "convert",
+   "relabel": {
+    "s3": "times_ten"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s3 does what times_ten does"
+  },
+  {
+   "solution": "q333258e649.sa838b6ca",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q34467f2e4c.s706066e3",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q3ecbb85b12.s0474dc4b",
+   "method": "convert_unit_fraction",
+   "relabel": {
+    "s4": "div_fact_remainder",
+    "s5": "sum"
+   },
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert; s4 does what div_fact_remainder does, s5 does what sum does"
+  },
+  {
+   "solution": "q40fd1d7af0.s41330bda",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q4200edb19a.se966e48a",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "q453e3bc988.s061b58a7",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q4c22f43ee2.s2db4ff32",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q4c22f43ee2.s4fb5705b",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q4d31a65d3d.s40017b10",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q4fe4c3a9b1.s00a93fcf",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "q5108bb79cf.s25e49b15",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q5108bb79cf.s50837bcd",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q5108bb79cf.scf98161b",
+   "method": "convert_unit_fraction",
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "q52106b8dcd.sb6a1f319",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q5483a5e019.sd6eacdaa",
+   "method": "convert",
+   "relabel": {
+    "s3": "times_ten"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s3 does what times_ten does"
+  },
+  {
+   "solution": "q55028eb3b0.s0814d11e",
+   "method": "convert_unit_fraction",
+   "relabel": {
+    "s5": "times_ten"
+   },
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert; s5 does what times_ten does"
+  },
+  {
+   "solution": "q55028eb3b0.s85862737",
+   "method": "convert_unit_fraction",
+   "relabel": {
+    "s5": "times_ten"
+   },
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert; s5 does what times_ten does"
+  },
+  {
+   "solution": "q5b7c51350d.s5f125109",
+   "method": "convert",
+   "relabel": {
+    "s4": "times_ten"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s4 does what times_ten does"
+  },
+  {
+   "solution": "q5b7c51350d.sd0891f95",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q5de7a8abca.s2dcaa97e",
+   "method": "convert",
+   "relabel": {
+    "s3": "times_ten"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s3 does what times_ten does"
+  },
+  {
+   "solution": "q5df3431629.sf57d5272",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q621f5df5b9.sb95994ed",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q628f2ed89e.s6fd6a5d4",
+   "method": "convert",
+   "relabel": {
+    "s3": "times_ten"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s3 does what times_ten does"
+  },
+  {
+   "solution": "q64994fff3d.s0ba6eedc",
+   "method": "convert_unit_fraction",
+   "relabel": {
+    "s3": "div_fact_remainder"
+   },
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert; s3 does what div_fact_remainder does"
+  },
+  {
+   "solution": "q64994fff3d.s5a168c96",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q64994fff3d.secbf95ff",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q64ef3d600f.s306b2310",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q64f7b91f40.s2c86170b",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q64f7b91f40.s9c37960b",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q6774129456.s68e230fe",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q6bd519d4d4.s11b6887f",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q6bd519d4d4.s2e419116",
+   "method": "convert_unit_fraction",
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "q6bd519d4d4.s7e5237e9",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q6bd519d4d4.scf21c49d",
+   "method": "convert_unit_fraction",
+   "relabel": {
+    "s3": "div_fact_remainder"
+   },
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert; s3 does what div_fact_remainder does"
+  },
+  {
+   "solution": "q6c213d7194.s65c0e1cc",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q7407a6a3ae.s136ddfac",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q764e7a91ce.s448737b6",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q77023766f6.s5f7b8d6c",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q782ff77854.s68fa0b51",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "q782ff77854.sa78b86b2",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "q7e2d75fe6a.sbc46604b",
+   "method": "convert",
+   "relabel": {
+    "s6": "sum"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s6 does what sum does"
+  },
+  {
+   "solution": "q8a6f092dc2.s6a6006d7",
+   "method": "convert_unit_fraction",
+   "relabel": {
+    "s6": "div_fact_remainder",
+    "s7": "sum"
+   },
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert; s6 does what div_fact_remainder does, s7 does what sum does"
+  },
+  {
+   "solution": "q8b4f0cd819.sa7ed82f1",
+   "method": "convert_unit_fraction",
+   "relabel": {
+    "s4": "div_fact_remainder",
+    "s5": "sum"
+   },
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert; s4 does what div_fact_remainder does, s5 does what sum does"
+  },
+  {
+   "solution": "q8baae15042.s7d5847bc",
+   "method": "convert",
+   "relabel": {
+    "s1": "unit_ratio"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s1 does what unit_ratio does"
+  },
+  {
+   "solution": "q8d44bdd4e8.s3a13bcfd",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q8e10269c3b.s8a9f6865",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q9172ed85d8.s34784307",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q935b7e98c2.s28adf4cf",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "q9567f9a287.s55511ef4",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q9567f9a287.se35129c2",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q9a222e59a4.s5d4e2f0c",
+   "method": "convert_unit_fraction",
+   "relabel": {
+    "s7": "sum"
+   },
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert; s7 does what sum does"
+  },
+  {
+   "solution": "q9ac1fe6886.s055bbb96",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q9ac1fe6886.s9255ea77",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "q9ac1fe6886.sf41ac5e3",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qa08e5f2db7.s116e38ec",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qa157301270.s817820a1",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "qa5594504c1.s5c04729b",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qa5594504c1.sfb1ec662",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qa57a72efef.s006acf99",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qa740a08b1d.s9f374a68",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qa8d794cc4d.sb9b1bea4",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "qad5f7ac4a5.sf4ef9f9d",
+   "method": "convert",
+   "relabel": {
+    "s6": "sum"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s6 does what sum does"
+  },
+  {
+   "solution": "qb17bc87092.sc84b0f1e",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qb33252ae7b.saed4dcf7",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "qb5de3e25bc.s2b19a20a",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qb92c53ca4f.sd8d0ef82",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "qbb119a8aa9.sdac8a1f4",
+   "method": "convert_unit_fraction",
+   "relabel": {
+    "s7": "sum"
+   },
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert; s7 does what sum does"
+  },
+  {
+   "solution": "qbc3b4a408b.sad40885e",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "qbe1c2fc78d.s43b21c08",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qcb111214d5.sc56d5d9a",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qd13c0aca83.s8d7c2805",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "qd58e3a707b.se0093d2d",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qe1ed177e88.s1db65e05",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qe2a90971e3.s35128ae2",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qe388b32423.s0c038563",
+   "method": "convert",
+   "why": "was convert_by_sum: takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qe43d840be5.s2987e64e",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qe43d840be5.s4ca736c7",
+   "method": "convert_unit_fraction",
+   "why": "finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "qe43d840be5.sc3931757",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qe43d840be5.se8ccaa9f",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qe50d7823c4.sbd855d7a",
+   "method": "convert_unit_fraction",
+   "why": "was convert_by_sum: finds the fraction's value as one part (how many of the smaller make one of the larger divided by the denominator, at once or by halving) and then the numerator's count of parts, where convert renames the fraction to that denominator or takes that fraction of it at once: different steps on the same values, so another method; whole parts as in convert"
+  },
+  {
+   "solution": "qf045e56728.s1aeffecf",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qf045e56728.saeef4006",
+   "method": "convert",
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added"
+  },
+  {
+   "solution": "qf05fda6c49.s78356a27",
+   "method": "convert",
+   "relabel": {
+    "s3": "times_ten"
+   },
+   "why": "takes the method's steps: how many of the smaller make one of the larger (looked up, a base fact, or through a middle unit), a whole number of the larger multiplied by it (by any multiplication skill, partial products or repeated addition), a fraction renamed to that denominator where needed and read as so many of the smaller, a mixed number split and its parts added; s3 does what times_ten does"
+  }
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way ... does not make a different method\" covers only other skills; P does not say whether finding a fraction of the ratio (an own step, no listed skill) by dividing by the denominator instead of renaming to that denominator is another way of one own step or another method. Judged by \"A solution that takes different steps on values the nearest method handles with its own steps is another method\": convert_unit_fraction (and convert_compensate likewise). Halving twice was taken as dividing by the denominator done by a group of steps, so kept in convert_unit_fraction.",
+  "\"If it does what a listed skill does, the group is labelled as one step of that skill\" does not say whether the listed skill's size range counts: sum and difference take values over 1,000, yet the two-part additions (e.g. 60 + 9) and one subtraction here were relabelled sum / difference, as the former convert_by_sum steps already were; 100 ÷ 10 was kept as an own divide step because div_fact_remainder's divisor is one digit by kind, not size."
+ ]
+}

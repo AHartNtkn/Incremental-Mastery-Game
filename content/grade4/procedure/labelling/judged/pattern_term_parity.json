@@ -1,0 +1,34 @@
+{
+ "question": "pattern_term_parity",
+ "skills": {
+  "pattern_term_parity": {
+   "takes": "the first terms of a pattern that grows by the same amount each step, and a position",
+   "produces": "whether the term at that position (the first term is position 1) is even or odd, by finding that term and telling its parity"
+  },
+  "pattern_term_parity_alternate": {
+   "takes": "the first terms of a pattern that grows by the same amount each step, and a position",
+   "produces": "whether the term at that position (the first term is position 1) is even or odd, from the parity shared by the terms at even or at odd positions, without finding that term"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q4aab9d83fb.s462edb81",
+   "method": "pattern_term_parity",
+   "relabel": {
+    "s3": "base"
+   },
+   "why": "finds the term at the position (by adding on from the given terms), then tells its parity; s3 is a small addition like the base steps around it, not an own rule"
+  },
+  {
+   "solution": "q4aab9d83fb.s93c2ad5d",
+   "method": "pattern_term_parity",
+   "why": "finds the term at the position (listing the terms, another skill giving it), then tells its parity: same method"
+  },
+  {
+   "solution": "q4aab9d83fb.s95b8127f",
+   "method": "pattern_term_parity_alternate",
+   "why": "never finds the term at the position: shows the terms two steps apart keep their parity and reads the parity for the position's kind; on the same values pattern_term_parity finds the term, so different steps, another method"
+  }
+ ],
+ "wording_gaps": []
+}

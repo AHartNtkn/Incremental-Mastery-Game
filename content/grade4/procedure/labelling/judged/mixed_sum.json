@@ -1,0 +1,424 @@
+{
+ "question": "mixed_sum",
+ "skills": {
+  "mixed_sum": {
+   "takes": "amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
+   "produces": "their total: the counts of the larger unit added, the counts of the smaller unit added, and every whole larger unit the smaller counts make renamed as one of the larger"
+  },
+  "mixed_sum_make_one": {
+   "takes": "amounts of one kind, each in one unit or two, whose parts below the larger unit together make at least one of the larger unit, and whether the answer is wanted in two units",
+   "produces": "their total, by splitting off from one amount's smaller part what completes a whole larger unit with another amount's smaller part"
+  },
+  "mixed_sum_in_one_unit": {
+   "takes": "amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
+   "produces": "their total as a count of one unit, by writing every amount in that unit and adding the counts"
+  },
+  "mixed_sum_compensate": {
+   "takes": "amounts of one kind, each in one unit or two, at least one with a part below the larger unit, and whether the answer is wanted in two units",
+   "produces": "their total, by adding a whole larger unit in place of one amount's smaller part and taking away what that adds too much"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0869391e3b.sd060e5db",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q0d5b520585.sd981ed13",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q147595594e.s180b4baa",
+   "method": "mixed_sum_in_one_unit",
+   "why": "writes every amount in one unit and adds the counts, where mixed_sum adds each unit's counts apart; any unit will do, so renaming the one-unit total in two units is a rewrite after the method; s8 only writes the rewrite's two counts as one amount",
+   "result_steps": [
+    "s4"
+   ],
+   "relabel": {
+    "s8": "base"
+   }
+  },
+  {
+   "solution": "q1a0a75fc0e.s4255be26",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q1a0a75fc0e.s4b963c01",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q1d553546cc.s37e3c4dd",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q1d553546cc.s90b2c083",
+   "method": "mixed_sum_in_one_unit",
+   "why": "writes every amount in one unit and adds the counts, where mixed_sum adds each unit's counts apart; any unit will do, so renaming the one-unit total in two units is a rewrite after the method",
+   "result_steps": [
+    "s2"
+   ]
+  },
+  {
+   "solution": "q264529751c.s4cd14391",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q284f7ea76c.s502cb8ae",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q31f62f94fb.s52a710f4",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q31f62f94fb.sa70ad3d5",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q33e55c08a8.s43643721",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q33e55c08a8.sab3df309",
+   "method": "mixed_sum_in_one_unit",
+   "why": "writes every amount in one unit and adds the counts, where mixed_sum adds each unit's counts apart; any unit will do, so renaming the one-unit total in two units is a rewrite after the method",
+   "result_steps": [
+    "s3"
+   ]
+  },
+  {
+   "solution": "q33e55c08a8.sd162e9b4",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q33e55c08a8.se8aa28a7",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q33e55c08a8.sef3b238e",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q36837e0f62.sb07ec8cd",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q36837e0f62.sfa234139",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q3750951311.sb7b8ce1f",
+   "method": "mixed_sum_in_one_unit",
+   "why": "writes every amount in one unit and adds the counts, where mixed_sum adds each unit's counts apart"
+  },
+  {
+   "solution": "q42cd625111.sf698b31d",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q44afa3b5a9.s33073a46",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q44d0f271b4.s2a08bebc",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q44d0f271b4.sfb2028f7",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q452bbb3026.s0d045a8c",
+   "method": "mixed_sum_in_one_unit",
+   "why": "writes every amount in one unit and adds the counts, where mixed_sum adds each unit's counts apart; any unit will do, so renaming the one-unit total in two units is a rewrite after the method",
+   "result_steps": [
+    "s3"
+   ]
+  },
+  {
+   "solution": "q452bbb3026.s4ac15448",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q452bbb3026.sbbe74239",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q452bbb3026.sc1f37068",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q4a89e9cfd3.sfc63f0de",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q5e22fd49c4.s457ebd5b",
+   "method": "mixed_sum_in_one_unit",
+   "why": "writes every amount in one unit and adds the counts, where mixed_sum adds each unit's counts apart"
+  },
+  {
+   "solution": "q5e22fd49c4.s6c06358e",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q5e22fd49c4.se7b8bbaf",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q5e22fd49c4.sedd933b6",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q6ce5bb1238.s336b8a8e",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q7185654ff7.s53eae4c6",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q7185654ff7.s8eb069f4",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q72364bd6e6.s5d61cf7a",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q7309611d2b.s45717b8b",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q7309611d2b.scdb05d79",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q763637ffcb.sa0a3af77",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q763637ffcb.sca406c9f",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q763637ffcb.sfed70c69",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q7b75b573bc.s015a30bd",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q7b75b573bc.s7b8b813d",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q7b7f710ac4.s651f3c6f",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q7b7f710ac4.sd870aa8d",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q82753d3991.s8d9ad5ae",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q87923df611.s8a16de2b",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q87923df611.s92a4855c",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q87923df611.s953f20b1",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q87f512156a.sa45774a3",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q8c96bb670f.s7a98f0b8",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q991189bbd6.s3c1daf81",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q991189bbd6.s862162f9",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q991189bbd6.sc7a9bf74",
+   "method": "mixed_sum_compensate",
+   "why": "adds a whole larger unit in place of an amount's smaller part and takes back the excess, where mixed_sum adds the smaller parts and renames"
+  },
+  {
+   "solution": "q9b9e61a8d2.sc38a4825",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "q9c2ab16ff3.sc0818cd8",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q9fe6716545.s1f4f217a",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "q9fe6716545.s6bfcf34e",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "qa5baf13722.s944b93ff",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "qa972bf1d63.sb5024cb2",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "qab40fe3124.se20e600f",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "qbc055f34d9.sc2c09e71",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "qc100a219ac.s86acd721",
+   "method": "mixed_sum_in_one_unit",
+   "why": "writes every amount in one unit and adds the counts, where mixed_sum adds each unit's counts apart; any unit will do, so renaming the one-unit total in two units is a rewrite after the method",
+   "result_steps": [
+    "s2"
+   ]
+  },
+  {
+   "solution": "qc100a219ac.sd3a07a70",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "qc745e82dce.s120ea8be",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "qca4149439e.s3ae746eb",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "qdb84890867.s32366cc8",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "qdfbb0f4ee7.sda3c33da",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "qe48e66b81f.s0cafebc4",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "qe9c09e4d05.se3e1c402",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "qf07921b8e5.s1d5eb5db",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "qf07921b8e5.sa0075173",
+   "method": "mixed_sum_in_one_unit",
+   "why": "writes every amount in one unit and adds the counts, where mixed_sum adds each unit's counts apart"
+  },
+  {
+   "solution": "qf86760374a.s129227bc",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  },
+  {
+   "solution": "qf86760374a.s1c9266fb",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "qf86760374a.sda560690",
+   "method": "mixed_sum_make_one",
+   "why": "splits one amount's smaller part to complete a whole larger unit with another's, where mixed_sum adds the smaller parts and renames their total"
+  },
+  {
+   "solution": "qfa56459043.sb407e06f",
+   "method": "mixed_sum",
+   "why": "adds the larger counts and the smaller counts and renames whole larger units (sums or renames done by other skills or own steps do not change the method)"
+  }
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way, whether by another method of that skill, by another skill that produces the same result from the same values, or by a group of steps that together do what that skill does, does not make a different method.\" The make-one and compensating routes replace two skills in a row (adding the smaller counts, then renaming the total) with a group that gives their combined result. The sentence speaks of one skill, so it doesn't say whether a group standing in for a run of several skills keeps the method. Judged as new methods, since they take different steps on the same values (\"A new method must differ from the nearest one\"). Proposed fix: add 'or several of them in a row' after 'one of the other skills', or state that only a replacement of one skill keeps the method."
+ ]
+}

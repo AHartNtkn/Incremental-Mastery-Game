@@ -5,8 +5,9 @@ record keyed by the unit's value, {"1000": 508}; a number in words as text; a co
 first number against the second). A given number is a record of the form it is written in: {"standard": n},
 {"units": counts}, {"expanded": [terms]}, {"words": text}, {"sum": [numbers]} or {"difference": [number, number]},
 each number inside a sum or difference again such a record. Turning unit counts or expanded form into a number,
-and adding or subtracting, are other skills used whole; the method's own steps are comparing two whole numbers,
-and reading a number given in words, one group (a count of millions, of thousands, or of ones) at a time.
+and adding or subtracting, are other skills used whole; comparing the two whole numbers is whole_compare used whole; the
+method's own steps are reading a number given in words, one group (a count of millions, of thousands, or of ones)
+at a time, and joining the groups.
 """
 import re
 
@@ -96,12 +97,6 @@ RULES = {
             "words": "\"<\" if the first number is less than the second, \">\" if it is greater, \"=\" if they are "
                      "equal, each number being the whole number its form stands for",
             "run": lambda a, b: _compare(_number(a), _number(b)),
-        },
-        "compare": {
-            "words": "\"<\" if the first whole number is less than the second, \">\" if it is greater, \"=\" if they "
-                     "are equal: the one with more digits is greater, and with as many digits, the first place from "
-                     "the left where their digits differ decides",
-            "run": lambda a, b: _compare(a, b),
         },
         "read_group": {
             "words": "one group of a number in words, the words for a number below a thousand followed by \"million\", "

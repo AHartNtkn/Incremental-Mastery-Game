@@ -1,0 +1,21 @@
+{
+ "question": "num_compare_forms",
+ "skills": {
+  "num_compare_forms_benchmark": {
+   "takes": "two numbers written differently (decimal, fraction, mixed number or unit counts) with a whole number between them",
+   "produces": "which number is greater, by placing each against that whole number"
+  }
+ },
+ "decisions": [
+  {"solution": "q4800cad24f.se698babb", "method": "num_compare_forms", "why": "writes both unit counts as hundredths (by adding tenths and hundredths, another skill giving the renamed number) and compares"},
+  {"solution": "q7184de5dad.se62913f1", "method": "num_compare_forms", "why": "writes both unit counts as hundredths and compares"},
+  {"solution": "qb9975803b4.s96105fc0", "method": "num_compare_forms", "why": "the decimal's parts read as a mixed number, compared by whole then fractional parts: a group of steps doing the compare step"},
+  {"solution": "qed339dca5b.s330b28ee", "method": "num_compare_forms", "why": "renames the decimal as a mixed number and compares"},
+  {"solution": "q14593eb6a3.s2030bb98", "method": "num_compare_forms", "why": "renames the counts as a fraction then a decimal and compares"},
+  {"solution": "q3f1ca34d86.sf3113fb2", "method": "num_compare_forms", "why": "renames the mixed number as a decimal (to_decimal) and compares decimals (dec_compare): other skills doing the method's rename and compare"},
+  {"solution": "q6c7018c891.s84c92fd6", "method": "num_compare_forms_benchmark", "why": "places each number against 1 and concludes from the sides; on the same values the rename method would write both one way and compare them directly, so the steps differ"},
+  {"solution": "qa1c781fefd.s8a994004", "method": "num_compare_forms", "why": "renames the fraction as a decimal and compares decimals"},
+  {"solution": "qc7ba23f082.s0b80c6e4", "method": "num_compare_forms", "why": "renames the counts as a decimal and compares decimals"}
+ ],
+ "wording_gaps": []
+}

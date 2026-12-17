@@ -1,0 +1,66 @@
+{
+ "question": "from_unit_counts_regroup",
+ "skills": {
+  "from_unit_counts_regroup_add_values": {
+   "takes": "counts of place-value units, at least one count ten or more",
+   "produces": "the number they make, written with digits, by finding what each count of a unit is worth and adding those amounts"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q1634ba0571.s4679800f",
+   "method": "from_unit_counts_regroup",
+   "why": "Same method; the last step writes the number from counts all below ten, which is what from_unit_counts does.",
+   "relabel": {
+    "s2": "from_unit_counts"
+   }
+  },
+  {
+   "solution": "q26f1c906ac.s6000f3bb",
+   "method": "from_unit_counts_regroup",
+   "why": "Same steps as the method: counts of ten or more traded into the next larger unit (the traded unit added to that unit's count) until every count is below ten, then the number written from the counts."
+  },
+  {
+   "solution": "q40a855d073.s478bbe1a",
+   "method": "from_unit_counts_regroup",
+   "why": "Same steps as the method: counts of ten or more traded into the next larger unit (the traded unit added to that unit's count) until every count is below ten, then the number written from the counts."
+  },
+  {
+   "solution": "q6c841e2d7f.s9754f8a1",
+   "method": "from_unit_counts_regroup",
+   "why": "Same steps as the method: counts of ten or more traded into the next larger unit (the traded unit added to that unit's count) until every count is below ten, then the number written from the counts."
+  },
+  {
+   "solution": "q96ef59488e.sba57e6b1",
+   "method": "from_unit_counts_regroup",
+   "why": "Same steps as the method: counts of ten or more traded into the next larger unit (the traded unit added to that unit's count) until every count is below ten, then the number written from the counts."
+  },
+  {
+   "solution": "qe663a67bdc.s510b8a31",
+   "method": "from_unit_counts_regroup_add_values",
+   "why": "Finds what each count is worth and adds the values, never writing the number from counts below ten; the worth of the large count is found by trading then writing it, a group doing what units_value does.",
+   "relabel": {
+    "s1": "compose_units",
+    "s2": "from_unit_counts"
+   }
+  },
+  {
+   "solution": "qe663a67bdc.s59e40a0c",
+   "method": "from_unit_counts_regroup_add_values",
+   "why": "Finds what each count is worth and adds the values: on the same counts the regrouping method would trade and write digits, so this is another method.",
+   "relabel": {
+    "s2": "units_value"
+   }
+  },
+  {
+   "solution": "qe663a67bdc.s6b0782f7",
+   "method": "from_unit_counts_regroup_add_values",
+   "why": "Finds what each count is worth and adds the values; those two steps are from_unit_counts and units_value, not steps of their own.",
+   "relabel": {
+    "s1": "from_unit_counts",
+    "s2": "units_value"
+   }
+  }
+ ],
+ "wording_gaps": []
+}

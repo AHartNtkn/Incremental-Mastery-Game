@@ -96,31 +96,6 @@ def _fraction(x):
     return int(m[1]), int(m[2])
 
 
-def _marks(x):
-    _, d = _fraction(x)
-    p = _places_of_den(d)
-    return [_dec(_F(k, d), p) for k in range(1, d + 1)]
-
-
-def _read_mark(x, marks):
-    n, d = _fraction(x)
-    if len(marks) != d or not 1 <= n <= d:
-        raise ValueError("marks")
-    return marks[n - 1]
-
-
-def _unit(x):
-    _, d = _fraction(x)
-    return _dec(_F(1, d), _places_of_den(d))
-
-
-def _times_unit(x, unit):
-    n, d = _fraction(x)
-    if _val(unit) != _F(1, d):
-        raise ValueError("not the fraction's unit")
-    return _dec(n * _val(unit), _places(unit))
-
-
 def _is_decimal_text(v):
     return (isinstance(v, int) and not isinstance(v, bool)) or (
         isinstance(v, str) and re.fullmatch(r"\d+(\.\d+)?", v.strip()) is not None)
@@ -148,28 +123,6 @@ RULES = {
             "words": "counts of place-value units (or several such parts together) written as one decimal: each "
                      "count's value added, written with as many places as the smallest unit",
             "run": lambda counts: _dec(_val(counts), _places(counts)),
-            "same": _same_decimal,
-        },
-        "marks": {
-            "words": "the labels of a number line from 0 to 1 cut into as many equal parts as the fraction's "
-                     "denominator: each mark, counting on by one part, written as a decimal",
-            "run": _marks,
-            "same": lambda v: [_same_decimal(m) for m in v],
-        },
-        "read_mark": {
-            "words": "the label of the mark as many parts from 0 as the fraction's numerator",
-            "run": _read_mark,
-            "same": _same_decimal,
-        },
-        "unit": {
-            "words": "one part of the fraction's denominator (one tenth or one hundredth) written as a decimal",
-            "run": _unit,
-            "same": _same_decimal,
-        },
-        "times_unit": {
-            "words": "the fraction written as a decimal from its unit's decimal: the numerator's count of that "
-                     "unit, written in the unit's place",
-            "run": _times_unit,
             "same": _same_decimal,
         },
     },

@@ -1,0 +1,35 @@
+{
+ "question": "how_many_fit",
+ "skills": {
+  "how_many_fit": {
+   "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind",
+   "produces": "how many whole pieces make the total: the total divided by the size of one piece, both in one unit, as a whole-number quotient"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q2b83745c27.sb4746556",
+   "method": "how_many_fit",
+   "why": "writes the total in the piece's unit and divides by the piece; the _by_divide split was on which skill divides, the same method"
+  },
+  {
+   "solution": "q981d77ed21.s16a51476",
+   "method": "how_many_fit",
+   "why": "writes the total in the piece's unit, divides by the piece, and takes the quotient as the count of whole pieces (own step, rule whole_pieces)"
+  },
+  {
+   "solution": "q9faf147418.s00e79bc7",
+   "method": "how_many_fit",
+   "why": "same units, so no rewrite is needed; the division is done by ratio_of, another skill giving the same result from the same values, which is no different method"
+  },
+  {
+   "solution": "q5a8c772d81.s80306b86",
+   "method": "how_many_fit",
+   "relabel": {
+    "s1": "ratio_of"
+   },
+   "why": "same units; one step that finds how many times the piece the total is, which is what ratio_of does, so it is labelled with that skill (inputs named as its rule names them); the _by_unit_times_digit split named no different steps"
+  }
+ ],
+ "wording_gaps": []
+}

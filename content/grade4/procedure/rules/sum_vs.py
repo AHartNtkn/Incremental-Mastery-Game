@@ -132,6 +132,15 @@ def _add(xs):
     return [big, small]
 
 
+def _top_up(larger, left):
+    """[larger + 1, left]: whole larger units, the one more that an amount topped up to a whole larger unit makes,
+    and what is left of the smaller unit."""
+    for v in (larger, left):
+        if isinstance(v, bool) or not isinstance(v, int) or v < 0:
+            raise ValueError(v)
+    return [larger + 1, left]
+
+
 RULES = {
     "sum_vs": {
         "result": {
@@ -144,6 +153,12 @@ RULES = {
                      "counting the larger unit alone), added unit by unit: [the larger counts added, the smaller "
                      "counts added]",
             "run": _add,
+        },
+        "total": {
+            "words": "the total of the amounts, where one amount's smaller part has been topped up to a whole larger "
+                     "unit by borrowing from another's smaller part: [the count of whole larger units plus the one the "
+                     "top-up makes, what is left of the smaller unit after the borrowing]",
+            "run": lambda larger, left: _top_up(larger, left),
         },
         "compare": {
             "words": "the total against the limit: \"<\", \"=\" or \">\"; amounts written as counts of a larger "

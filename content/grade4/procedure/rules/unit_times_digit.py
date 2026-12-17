@@ -2,7 +2,7 @@
 
 Written by job 3 from the divided solutions. A whole number is a JSON number; a count of one place-value unit is a
 record keyed by the unit's value, {"100": 6} for 6 hundreds. A count of a unit and the number it makes are the same
-result, since the skill produces both.
+result: a step may write the count as a number at once, while writing it as a number after is another skill.
 """
 
 
@@ -43,7 +43,7 @@ def _times_unit(k, units):
 RULES = {
     "unit_times_digit": {
         "result": {
-            "words": "k × c of a place-value unit: k times the count c, as a count of the same unit, and that many of the unit written as a number",
+            "words": "k × c of a place-value unit: k times the count c, as a count of the same unit",
             "run": lambda a, b: _val(a) * _val(b),
             "same": _val,
         },

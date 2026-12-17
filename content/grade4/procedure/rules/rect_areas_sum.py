@@ -113,68 +113,9 @@ def _bag(xs):
     return sorted(xs, key=_key)
 
 
-def _tiles(whole, pieces):
-    """Whether the rectangles `pieces` ([a, b] each, turned either way) fit together, without overlapping, to fill
-    the rectangle `whole` exactly."""
-    W, H = (_int(s) for s in whole)
-    ps = [tuple(_int(s) for s in p) for p in pieces]
-    if W <= 0 or H <= 0 or any(a <= 0 or b <= 0 for a, b in ps) or sum(a * b for a, b in ps) != W * H:
-        return False
-    tops = [0] * W  # how far down each column is filled; pieces go in the highest, then leftmost, gap
-
-    def place(left):
-        if not left:
-            return True
-        y = min(tops)
-        x = tops.index(y)
-        run = 0
-        while x + run < W and tops[x + run] == y:
-            run += 1
-        tried = set()
-        for i, (a, b) in enumerate(left):
-            for w, h in {(a, b), (b, a)}:
-                if (w, h) in tried or w > run or y + h > H:
-                    continue
-                tried.add((w, h))
-                for c in range(x, x + w):
-                    tops[c] += h
-                if place(left[:i] + left[i + 1:]):
-                    return True
-                for c in range(x, x + w):
-                    tops[c] -= h
-        return False
-
-    return place(ps)
-
-
-def _side(s, cut=False):
-    """A side written as a length, or (cut False) the list of lengths laid end to end that make it, or (cut True)
-    [a length, the part of it taken off]."""
-    if isinstance(s, list):
-        return s[0] - s[1] if cut else sum(s)
-    return s
-
-
 def _total(rects):
     sides, _ = _counts(*(s for r in rects for s in r))
     return _int(sum(sides[i] * sides[i + 1] for i in range(0, len(sides), 2)))
-
-
-def _arrange_check(result, rects):
-    """result {"whole": [side, side], "gap": [side, side]}: the rectangles, put together without overlapping, fill
-    the whole except for a rectangular gap. A side of the whole is a length or the list of lengths laid end to end
-    that make it; a side of the gap is a length or [a length, the part of it the other rectangles cover]."""
-    sides, _ = _counts(*(s for r in rects for s in r))
-    pieces = [sides[i:i + 2] for i in range(0, len(sides), 2)]
-    whole = [_side(_num_all(s)) for s in result["whole"]]
-    gap = [_side(_num_all(s), cut=True) for s in result["gap"]]
-    if set(result) != {"whole", "gap"} or len(whole) != 2 or len(gap) != 2:
-        return False
-    return _tiles(whole, pieces + [gap])
-
-
-def _num_all(s):
-    return [_num(x) for x in s] if isinstance(s, list) else _num(s)
 
 
 def _same_pairs(v):
@@ -199,19 +140,6 @@ RULES = {
                      "add",
             "run": lambda rects: [list(r) for r in rects],
             "same": _same_pairs,
-        },
-        "arrange": {
-            "words": "the rectangles put side to side so that together they fill a larger rectangle (the whole) but "
-                     "for a rectangular gap: {\"whole\": its two sides, \"gap\": its two sides}, each side a length, "
-                     "or for the whole the lengths laid end to end that make it, or for the gap [a length, the part "
-                     "of it the rectangles cover]",
-            "check": _arrange_check,
-        },
-        "less": {
-            "words": "the total area as the whole's area less the gap's, set up: [the whole's two sides, the gap's "
-                     "two sides], each pair the two numbers to multiply",
-            "run": lambda whole, gap: [list(whole), list(gap)],
-            "same": lambda v: [_bag(_drop(x) for x in p) for p in v],
         },
     },
 }

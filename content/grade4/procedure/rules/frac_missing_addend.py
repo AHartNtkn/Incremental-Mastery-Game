@@ -1,6 +1,8 @@
 """Grade 4: frac_missing_addend's step rules (P step 3, "Each step's rule"; format and checker in procedure/rules.py).
 
-Written by job 3 from the divided solutions. Numbers are written the way the problems' givens are: whole numbers
+Written by job 3 from the divided solutions. frac_missing_addend is the question its methods answer (labels.json
+method_of): a step that uses it names the question, so only its result is ruled here; the methods' own steps are in
+rules/frac_missing_addend_count_up.py and rules/frac_missing_addend_parts.py, which reuse these helpers. Numbers are written the way the problems' givens are: whole numbers
 as numbers, fractions "7/12", mixed numbers "4 4/10"; a comparison is "<", "=" or ">".
 """
 import math as _math
@@ -115,36 +117,14 @@ def _join(w, f):
     return _mixed(_val(w) + _val(f), _den(f))
 
 
+RESULT = {
+    "words": "the unknown addend: the sum s minus the known addend a, in any form equal to it",
+    "run": _missing,
+    "same": _value,
+}
+
 RULES = {
     "frac_missing_addend": {
-        "result": {
-            "words": "the unknown addend: the sum s minus the known addend a, in any form equal to it",
-            "run": _missing,
-            "same": _value,
-        },
-        "whole_as_units": {
-            "words": "the whole number w written as a fraction with denominator d: w times d over d",
-            "run": lambda w, d: _frac(_val(w), d),
-        },
-        "missing_count": {
-            "words": "how much must be added to a to make s, counted in a's unit fraction: s minus a, written with "
-                     "a's denominator (as a mixed number when it is 1 or more)",
-            "run": _missing_count,
-            "same": _value,
-        },
-        "parts_target": {
-            "words": "what the fractional parts of the two addends must add up to, written with a's denominator: s's "
-                     "fractional part, and 1 whole more when s's fractional part is less than a's",
-            "run": _parts_target,
-        },
-        "whole_part": {
-            "words": "the whole part of the unknown addend: s's whole part minus a's whole part minus the whole the "
-                     "fractional parts made together (carry)",
-            "run": _whole_part,
-        },
-        "join": {
-            "words": "the whole number w and the fraction f, less than 1, written together as the mixed number w f",
-            "run": _join,
-        },
+        "result": RESULT,
     },
 }

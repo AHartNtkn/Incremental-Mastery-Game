@@ -1,0 +1,26 @@
+{
+ "question": "money_short_of",
+ "skills": {
+  "money_short_of": {
+   "takes": "several sums of money given as dollars and coins, and a price",
+   "produces": "whether together they cover the price; if not, how much more is needed, in dollars written with a decimal point and two places: the amounts added into one, then taken from the price at once"
+  },
+  "money_short_of_one_by_one": {
+   "takes": "several sums of money given as dollars and coins, and a price",
+   "produces": "whether together they cover the price; if not, how much more is needed, in dollars written with a decimal point and two places: each amount taken in turn from what the last subtraction left of the price"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q274c7f2562.s2b2b3454",
+   "method": "money_short_of",
+   "why": "adds the amounts (dollars and cents apart, renaming cents as a dollar), takes the total from the price once"
+  },
+  {
+   "solution": "q274c7f2562.sb62979c0",
+   "method": "money_short_of_one_by_one",
+   "why": "takes each amount in turn from what is left of the price and never adds them, where money_short_of adds the amounts and takes the total once (as take_away_many_one_by_one)"
+  }
+ ],
+ "wording_gaps": []
+}

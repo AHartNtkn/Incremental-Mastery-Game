@@ -1,0 +1,22 @@
+{
+ "question": "estimate_quotient",
+ "skills": {
+  "estimate_quotient": {
+   "takes": "two whole numbers",
+   "produces": "roughly how many times the second fits into the first: each rounded, and how many times the rounded second fits into the rounded first"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "qdbd3528e70.sb69ebdc8",
+   "method": "estimate_quotient",
+   "why": "rounds both numbers and divides the rounded first by the rounded second with a division fact; the old split *_by_div_fact_remainder named only the skill used for that division, so merged into estimate_quotient"
+  },
+  {
+   "solution": "q5a6ec116f5.s321dc927",
+   "method": "estimate_quotient",
+   "why": "rounds both numbers and finds how many times the rounded second fits into the rounded first by multiplying it by ten and matching: a group of steps doing that division another way, not another method, so merged into estimate_quotient (s4 keeps the method's own rule ten_times)"
+  }
+ ],
+ "wording_gaps": []
+}

@@ -1,0 +1,22 @@
+{
+ "question": "packages_for_amount",
+ "skills": {
+  "packages_for_amount_by_divide": {
+   "takes": "how much one package holds and how much is needed, perhaps in different units",
+   "produces": "the fewest packages that hold at least that much, by dividing the amount needed by what one package holds and rounding the quotient up where there is a remainder"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q3edcc69c15.s12c9cda6",
+   "method": "packages_for_amount",
+   "why": "tries counts (count times size against the amount) and takes the least that holds enough"
+  },
+  {
+   "solution": "q02f9868b16.s26082d35",
+   "method": "packages_for_amount_by_divide",
+   "why": "divides with remainder and rounds up; on the same values the trying method would multiply counts and compare instead, so the steps differ and the split stays a method"
+  }
+ ],
+ "wording_gaps": []
+}

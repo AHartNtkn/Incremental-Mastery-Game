@@ -19,11 +19,6 @@ def _to_fraction(x):
     return f"{w * d + n}/{d}"
 
 
-def _whole_over(w, d):
-    if isinstance(w, bool) or not isinstance(w, int) or isinstance(d, bool) or not isinstance(d, int) or d < 1:
-        raise ValueError((w, d))
-    return f"{w * d}/{d}"
-
 
 RULES = {
     "mixed_to_fraction": {
@@ -32,11 +27,6 @@ RULES = {
                      "denominator, plus the numerator, over the denominator",
             "run": _to_fraction,
             "same": lambda v: _re.sub(r"\s+", "", str(v)),
-        },
-        "whole_part": {
-            "words": "the whole number part written as a fraction over the fraction part's denominator: the whole "
-                     "number times the denominator, over the denominator",
-            "run": _whole_over,
         },
     },
 }

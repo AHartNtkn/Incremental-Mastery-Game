@@ -1,0 +1,78 @@
+{
+ "question": "figure_angle",
+ "skills": {
+  "figure_angle": {
+   "takes": "rays and lines meeting at one point, some angles there measured or marked right",
+   "produces": "the measure of a named angle at that point, from angles that together fill one side of a line through it (180°)"
+  },
+  "figure_angle_opposite": {
+   "takes": "two lines crossing at a point (other rays may meet there too), with the angle across the point from the named angle known or marked right",
+   "produces": "the measure of a named angle at that point, equal to the known angle across the point from it"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q554147dd63.s336a0c28",
+   "method": "figure_angle",
+   "why": "angles along line AB: 180 less the known part"
+  },
+  {
+   "solution": "q9ff23cf8db.s2b5ee77c",
+   "method": "figure_angle",
+   "why": "angles along a line: 180 less the known part"
+  },
+  {
+   "solution": "q64a1519406.s7e0fdb74",
+   "method": "figure_angle",
+   "why": "angles along line AB: known parts added, taken from 180"
+  },
+  {
+   "solution": "q64a1519406.sc77f0191",
+   "method": "figure_angle",
+   "why": "angles along line AB: known parts added, taken from 180"
+  },
+  {
+   "solution": "q29cdf271d3.s2a62f03f",
+   "method": "figure_angle",
+   "why": "two uses of angles along a line, the second on the angle the first found; reaches the opposite angle by straight lines, the extra steps the values call for"
+  },
+  {
+   "solution": "q38388da827.s92bdf3df",
+   "method": "figure_angle",
+   "why": "angles along a line with the right angle: parts added, taken from 180"
+  },
+  {
+   "solution": "q57f5f97566.sa6af843c",
+   "method": "figure_angle",
+   "why": "angles along a line twice, the second on the first's result"
+  },
+  {
+   "solution": "qbcb5f22e99.s5b3a1530",
+   "method": "figure_angle",
+   "why": "angles along a line with the right angle: parts added, taken from 180"
+  },
+  {
+   "solution": "qbf6f905766.s62aad40f",
+   "method": "figure_angle",
+   "why": "angles along line AB: known parts added, taken from 180"
+  },
+  {
+   "solution": "qe7227a5e07.s11c39561",
+   "method": "figure_angle",
+   "why": "angles along a line: 180 less the known part"
+  },
+  {
+   "solution": "qfa041e40b6.se00e1e92",
+   "method": "figure_angle",
+   "why": "angles along a line: 180 less the known part"
+  },
+  {
+   "solution": "q64a1519406.sbffaba0c",
+   "method": "figure_angle_opposite",
+   "why": "reads the asked angle as the known angle across the point from it in one step; on the same problem figure_angle takes the angles along line AB, adds and subtracts from 180, so the steps differ: another method"
+  }
+ ],
+ "wording_gaps": [
+  "\"A solution that takes different steps on values the nearest method handles with its own steps is another method\": q29cdf271d3 and q57f5f97566 find an angle across the point from a known one by two straight-line steps, where figure_angle_opposite takes one step. Judged figure_angle (its steps are the straight-line method's, used twice), and the one-step solution of q64a1519406 another method, since the same problem is solved both ways there. P doesn't say whether a method that repeats its own step to reach what a second method gets in one step is still the nearest method's variation; it was read so."
+ ]
+}

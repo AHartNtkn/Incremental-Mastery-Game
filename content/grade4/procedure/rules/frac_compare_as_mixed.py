@@ -22,69 +22,78 @@ def _q(v):
 
 
 def _parts(v):
-    """(whole part, fractional part) of a whole number or a mixed number as written: the fractional part may be 0 or
-    unreduced, but must be less than 1."""
-    if isinstance(v, int) or (isinstance(v, str) and "/" not in v):
-        return int(v), _F(0)
-    ps = v.split()
-    if len(ps) != 2:
-        raise ValueError(v)  # a fraction is written as a mixed number first
-    w, f = int(ps[0]), _F(ps[1])
-    if not 0 <= f < 1:
-        raise ValueError(v)
-    return w, f
+    """(whole part, fractional part) of a number: its whole ones, and what is left beyond them (less than 1)."""
+    q = _q(v)
+    w = q.numerator // q.denominator
+    return w, q - w
 
 
 def _cmp(a, b):
     return "<" if a < b else ">" if a > b else "="
 
 
-def _compare(a=None, b=None, wholes=None, parts=None):
-    if wholes is None:
-        wholes = _cmp(_parts(a)[0], _parts(b)[0])
-    if wholes != "=":
-        return wholes
-    if parts is None:
-        parts = _cmp(_parts(a)[1], _parts(b)[1])
-    return parts
+def _sign(c):
+    if c not in ("<", "=", ">"):
+        raise ValueError(c)
+    return c
 
 
-def _through(first, second):
-    """a against b, from a against some number and b against the same number."""
-    flip = {"<": ">", ">": "<", "=": "="}[second]  # the number against b
-    if first == "=":
-        return flip
-    if flip in (first, "="):
-        return first
-    raise ValueError("the two comparisons don't settle it")
+def _compare(a=None, b=None, wholes=None, parts=None, a_part=None, b_part=None):
+    """a against b by their parts. wholes, where given, is how the whole parts compare ("<", "=" or ">") or the two
+    whole parts; parts, where given, is how the fractional parts compare, or the two fractional parts renamed (equal
+    to them); a_part and b_part are the fractional parts renamed. Without a and b, wholes and parts settle it."""
+    if a is None or b is None:
+        if a is not None or b is not None or wholes is None:
+            raise ValueError((a, b, wholes))
+        w = _cmp(*wholes) if isinstance(wholes, list) else _sign(wholes)
+        return w if w != "=" else _sign(parts)
+    (wa, fa), (wb, fb) = _parts(a), _parts(b)
+    if isinstance(wholes, list):
+        if wholes != [wa, wb]:
+            raise ValueError(wholes)
+    elif wholes is not None and _sign(wholes) != _cmp(wa, wb):
+        raise ValueError(wholes)
+    if wa != wb:
+        return _cmp(wa, wb)
+    if isinstance(parts, list):
+        a_part, b_part = parts
+        parts = None
+    if a_part is not None and _q(a_part) != fa or b_part is not None and _q(b_part) != fb:
+        raise ValueError((a_part, b_part))
+    if parts is not None:
+        return _sign(parts)
+    return _cmp(fa, fb)
+
+
+def _wholes(result, a, b):
+    (wa, _), (wb, _) = _parts(a), _parts(b)
+    return result == _cmp(wa, wb) or result == [wa, wb]
+
+
+def _takes(x, y):
+    return max(_q(x), _q(y)) >= 1
 
 
 RULES = {
     "frac_compare_as_mixed": {
         "result": {
-            "words": "how x compares with y, each written as a mixed number (or a whole number): \"<\", \"=\" or "
-                     "\">\"; the greater whole part is the greater number, and where the whole parts are equal the "
-                     "greater fractional part is",
+            "words": "how x compares with y: \"<\" when x is less, \">\" when x is greater, \"=\" when they are the "
+                     "same number",
             "run": lambda x, y: _cmp(_q(x), _q(y)),
+            "takes": _takes,
         },
         "wholes": {
-            "words": "how the whole part of mixed number a compares with the whole part of mixed number b (a whole "
-                     "number is its own whole part): \"<\", \"=\" or \">\"",
-            "run": lambda a, b: _cmp(_parts(a)[0], _parts(b)[0]),
+            "words": "the whole parts of a and b (a whole number is its own whole part; a fraction's whole part is "
+                     "the whole ones it holds): how they compare, \"<\", \"=\" or \">\", or the two whole parts in "
+                     "that order",
+            "check": _wholes,
         },
         "compare": {
-            "words": "how mixed number a compares with mixed number b (a whole number is a mixed number with no "
-                     "fractional part): where their whole parts differ, as the whole parts compare; where the whole "
-                     "parts are equal, as the fractional parts compare. A step may work on the comparison of the "
-                     "whole parts (wholes) or of the fractional parts (parts) found before, instead of finding it "
-                     "itself",
+            "words": "how a compares with b by their parts: where their whole parts differ, as the whole parts "
+                     "compare; where the whole parts are equal, as the fractional parts compare (the parts beyond "
+                     "the whole ones, as written or renamed). A step may work on the comparison of the whole parts "
+                     "(wholes) or of the fractional parts (parts) found before, instead of finding it itself",
             "run": _compare,
-        },
-        "through": {
-            "words": "how a compares with b, from how a compares with some number (first) and how b compares with "
-                     "the same number (second), where those settle it: a above the number and b not above it means "
-                     "a is greater; a below it and b not below it means a is less; both equal to it means equal",
-            "run": _through,
         },
     },
 }

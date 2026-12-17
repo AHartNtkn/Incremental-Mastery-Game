@@ -21,8 +21,10 @@ def _factor(a, p):
 RULES = {
     "missing_factor": {
         "result": {
-            "words": "the unknown factor: the product divided by the known factor",
+            "words": "the unknown factor: the product divided by the known factor (a quotient written with its "
+                     "remainder 0 counts as that quotient)",
             "run": _factor,
+            "same": lambda v: v[0] if isinstance(v, list) and len(v) == 2 and v[1] == 0 else v,
         },
         "divide": {
             "words": "the known factor and the product: the product divided by the known factor, the number that "

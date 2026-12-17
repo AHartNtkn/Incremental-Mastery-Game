@@ -1,0 +1,68 @@
+{
+ "question": "unit_ratio",
+ "skills": {
+  "unit_ratio": {
+   "takes": "two units measuring the same kind of thing",
+   "produces": "how many of the smaller make one of the larger, as a known fact"
+  },
+  "unit_ratio_common_unit": {
+   "takes": "two units measuring the same kind of thing",
+   "produces": "how many of the smaller make one of the larger, found by measuring both in a third, smaller unit and dividing the larger measure by the smaller"
+  },
+  "unit_ratio_by_product": {
+   "takes": "two units measuring the same kind of thing",
+   "produces": "how many of the smaller make one of the larger, found by seeing one of the larger as equal groups of the smaller and multiplying the number of groups by the size of each"
+  },
+  "unit_ratio_by_sum": {
+   "takes": "two units measuring the same kind of thing",
+   "produces": "how many of the smaller make one of the larger, found by seeing one of the larger as parts and adding how many of the smaller are in each part"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q83abf49451.sda4dfcca",
+   "method": "unit_ratio",
+   "why": "Recalls how many of the smaller make one of the larger in one step."
+  },
+  {
+   "solution": "qa04a2471b7.s154e4917",
+   "method": "unit_ratio",
+   "why": "Recalls how many of the smaller make one of the larger in one step."
+  },
+  {
+   "solution": "qb8bc907806.s577373dc",
+   "method": "unit_ratio",
+   "why": "Recalls how many of the smaller make one of the larger in one step."
+  },
+  {
+   "solution": "qd48c526838.s36e4783e",
+   "method": "unit_ratio",
+   "why": "Recalls how many of the smaller make one of the larger in one step."
+  },
+  {
+   "solution": "qfbc3079a57.s687a459b",
+   "method": "unit_ratio",
+   "why": "Recalls how many of the smaller make one of the larger in one step."
+  },
+  {
+   "solution": "q22d4fedac3.s8bc49189",
+   "method": "unit_ratio_common_unit",
+   "relabel": {
+    "s1": "unit_ratio",
+    "s2": "unit_ratio"
+   },
+   "why": "Measures both units in inches and divides: on the same two units the recall method takes one different step, so another method; its two measuring steps are recalls, labelled with that method."
+  },
+  {
+   "solution": "q9d4d345850.s3fb5c1c1",
+   "method": "unit_ratio_by_product",
+   "why": "Sees one of the larger as equal groups of the smaller and multiplies: different steps from recall and from the parts route on the same units; kept as a method though its id came from splitting."
+  },
+  {
+   "solution": "q59d46c55b5.s0e2bd819",
+   "method": "unit_ratio_by_sum",
+   "why": "Sees one of the larger as parts and adds them: different steps from recall and from equal groups on the same units; kept as a method though its id came from splitting."
+  }
+ ],
+ "wording_gaps": []
+}

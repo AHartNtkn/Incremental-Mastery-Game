@@ -61,11 +61,6 @@ RULES = {
                      "area = side × other side), in that order",
             "run": lambda area, side: [area, side],
         },
-        "quotient": {
-            "words": "the area divided by the given side",
-            "run": _other,
-            "same": _same,
-        },
         "share_left": {
             "words": "the area left over once the whole units of length are found, cut into as many equal parts as "
                      "the given side is long: the length one part adds, what is left divided by the side",

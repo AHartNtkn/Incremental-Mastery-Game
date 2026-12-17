@@ -1,0 +1,88 @@
+{
+ "question": "counts_units_in",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "q0bbbbf7cb3.s31adf57f",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "q27968ba4d3.s084aca92",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "q2e46a95af4.s4fd98878",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "q36e2721db6.s33364030",
+   "method": "counts_units_in",
+   "why": "Finds how many tenths make one (by whole_as_fraction) and takes that many for each one: the regroup step done by other steps, as the method's other per-unit variation; the closing step is left base."
+  },
+  {
+   "solution": "q36e2721db6.s8e11f34c",
+   "method": "counts_units_in",
+   "relabel": {
+    "s1": "counts_units_in"
+   },
+   "why": "Its one step turns the ones' count into tenths, which is the method's regroup step; labelled so (was base), inputs and rule added."
+  },
+  {
+   "solution": "q6671dd26c6.sf22653e0",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "q752cb18e2b.s4b00ebda",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "q75efdaeed5.se82160ab",
+   "method": "counts_units_in",
+   "why": "Finds how many hundredths make one tenth, then multiplies the count by it: that is the regroup step's own work (count times how many of the smaller unit make one of the place) divided more finely, the multiplying done by times_ten, so not another method; counts_units_in_by_times_ten merged into counts_units_in, its step now the rule per_unit."
+  },
+  {
+   "solution": "q88aedbb4db.s4df915d9",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "q9e9bb5f03c.s201c8fa0",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "qcd838385ab.s0fec6b71",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "qcd838385ab.s166f7704",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "qe6b3270c80.s999aa0ea",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "qeb004d3454.s130872e4",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  },
+  {
+   "solution": "qebdb093a17.sbc32fc9c",
+   "method": "counts_units_in",
+   "why": "Regroups each larger place's count into the smaller unit and adds the count already of that unit: the method's own steps (the add is simply not needed where there is nothing to add)."
+  }
+ ],
+ "wording_gaps": [
+  "\"The rule says what the skill does; it doesn't fix how finely a component's moves divide that work\": q75efdaeed5.se82160ab splits the regroup step (count times how many smaller units make one of the place) into finding that many and multiplying; read as the same method divided more finely, not \"different steps on values the nearest method handles with its own steps\", which the wording does not separate.",
+  "q75efdaeed5.se82160ab answers with a bare count (240) where the other solutions write a count of the unit ({\"0.01\": 240}); the result rule now compares counts, the unit being the one the problem names."
+ ]
+}

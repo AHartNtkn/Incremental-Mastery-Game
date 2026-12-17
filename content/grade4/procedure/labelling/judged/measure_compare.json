@@ -1,0 +1,79 @@
+{
+ "question": "measure_compare",
+ "skills": {
+  "measure_compare": {
+   "takes": "two amounts of one kind, each in its own unit or as an expression",
+   "produces": "which amount is greater, or that they are equal, by writing them alike (in one unit, or in the same larger and smaller unit) and comparing"
+  },
+  "measure_compare_unit_size": {
+   "takes": "two amounts of one kind, each a count of one unit, the counts equal or one amount at most one of the other's unit",
+   "produces": "which amount is greater, or that they are equal, by comparing one of each unit and carrying that over to the counts, without writing them in one unit"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0612369c99.s65ac8f10",
+   "method": "measure_compare",
+   "why": "writes one amount in the other's unit (convert) and compares the two numbers"
+  },
+  {
+   "solution": "q2510533b4a.sd3b6f1e6",
+   "method": "measure_compare",
+   "why": "writes one amount in the other's unit (convert) and compares the two numbers"
+  },
+  {
+   "solution": "q4d92d5db21.s82810eed",
+   "method": "measure_compare",
+   "why": "writes one amount in the other's unit (convert) and compares the two numbers"
+  },
+  {
+   "solution": "q774ce1fafc.s71040139",
+   "method": "measure_compare",
+   "why": "writes one amount in the other's unit (convert) and compares the two numbers"
+  },
+  {
+   "solution": "qd91df371e8.s6d1eaf93",
+   "method": "measure_compare",
+   "why": "writes one amount in the other's unit (convert) and compares the two numbers"
+  },
+  {
+   "solution": "qf5dc2daed5.sd486545d",
+   "method": "measure_compare",
+   "why": "writes one amount in the other's unit (convert) and compares the two numbers"
+  },
+  {
+   "solution": "q10adf7a879.s2e874fad",
+   "method": "measure_compare",
+   "why": "writes the one-unit amount in the other's larger and smaller unit (convert_to_mixed) and compares larger unit first: the same steps as writing both alike by convert, the rewrite done by another skill"
+  },
+  {
+   "solution": "qd1b838e8e0.s4d676df8",
+   "method": "measure_compare",
+   "why": "writes the one-unit amount in the other's larger and smaller unit (convert_to_mixed) and compares larger unit first: the same steps as writing both alike by convert, the rewrite done by another skill"
+  },
+  {
+   "solution": "qf5dc2daed5.s94efb90f",
+   "method": "measure_compare",
+   "why": "writes the one-unit amount in the other's larger and smaller unit (convert_to_mixed) and compares larger unit first: the same steps as writing both alike by convert, the rewrite done by another skill"
+  },
+  {
+   "solution": "q356b5b3d90.s4872b483",
+   "method": "measure_compare_unit_size",
+   "relabel": {
+    "s1": "measure_compare"
+   },
+   "why": "compares one of the larger unit with the other amount, then carries that over to the larger amount's count (chain) without writing both in one unit; on the same problem the convert method would take a convert step, so another method. s1 compares two amounts, which measure_compare does"
+  },
+  {
+   "solution": "q3c955c1d99.sd27c5977",
+   "method": "measure_compare_unit_size",
+   "relabel": {
+    "s1": "measure_compare"
+   },
+   "why": "same count of two units: compares one of each unit and carries that over (same_count) without converting; the convert method would take different steps on these values. s1 compares two amounts, which measure_compare does"
+  }
+ ],
+ "wording_gaps": [
+  "Step 3, \"Two solutions use the same method when they take the same steps\": q356b5b3d90 (chain: one of the larger unit is already more than the other amount) and q3c955c1d99 (same_count: equal counts) take different second steps but the same idea, comparing unit sizes instead of converting. Judged one method whose second step depends on the values; P doesn't say whether two different reasoning steps after one shared step are one method's value-dependent extra steps or two methods."
+ ]
+}

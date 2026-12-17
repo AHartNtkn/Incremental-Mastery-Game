@@ -1,0 +1,29 @@
+{
+ "question": "chain_more_total",
+ "skills": {
+  "chain_more_total": {
+   "takes": "an amount a and amounts d1, d2: b is d1 more than a, and c is d2 more than b",
+   "produces": "a + b + c, found as three times a with d1 twice and d2 once added"
+  },
+  "chain_more_total_in_turn": {
+   "takes": "an amount a and amounts d1, d2: b is d1 more than a, and c is d2 more than b",
+   "produces": "a + b + c, found by working out b from a, then c from b, and adding the three"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q8fc2fe871d.s46628292",
+   "method": "chain_more_total_in_turn",
+   "why": "finds the second and third amounts by adding in turn, then adds all three (whole and fractional parts separately, a group of steps doing the adding); on the same values the regrouping method takes other steps"
+  },
+  {
+   "solution": "q8fc2fe871d.se9e1affc",
+   "method": "chain_more_total",
+   "result_steps": [
+    "s5"
+   ],
+   "why": "regroups the total as three times the first amount plus the extras; the last step, writing the mixed-number total as a decimal, is a skill used after the method"
+  }
+ ],
+ "wording_gaps": []
+}

@@ -103,6 +103,26 @@ def _near_ten(amount):
     return [up, up - c]
 
 
+def _distribute(k, x):
+    m = _re.fullmatch(r"\s*(\d+) (\d+)/(\d+)\s*", x) if isinstance(x, str) else None
+    if not m or int(m[1]) == 0 or not 0 < int(m[2]) < int(m[3]):
+        raise ValueError(f"{x} is not a mixed number")
+    return [[_k(k), int(m[1])], [k, f"{m[2]}/{m[3]}"]]
+
+
+def _result(result, a, k):
+    """k + 1 times the first amount, in any form equal to it; money in any of its forms (cents, dollars and cents,
+    or with "$")."""
+    q, u = _val(a)
+    want = (_k(k) + 1) * q
+    try:
+        if u == "$":
+            return _cents(result) == want * 100
+        return _same(result) == _same(_out(want, u))
+    except (ValueError, TypeError):
+        return False
+
+
 def _pair_same(v):
     return sorted(str(_val(x)[0]) for x in v)
 
@@ -110,9 +130,9 @@ def _pair_same(v):
 RULES = {
     "part_plus_times": {
         "result": {
-            "words": "the two amounts together, the first and k times the first: k + 1 times the first amount",
-            "run": lambda a, k: _out((_k(k) + 1) * _val(a)[0], _val(a)[1]),
-            "same": _same,
+            "words": "the two amounts together, the first and k times the first: k + 1 times the first amount, in "
+                     "any form equal to it (money in cents, in dollars and cents, or with \"$\")",
+            "check": _result,
         },
         "count": {
             "words": "the second amount is k copies of the first, so both together are k + 1 copies of the first: "
@@ -125,20 +145,16 @@ RULES = {
             "run": lambda a, k: [_k(k) + 1, a],
             "same": _pair_same,
         },
-        "second_setup": {
-            "words": "the second amount as a multiplication: k and the first amount, the two numbers to multiply",
-            "run": lambda a, k: [_k(k), a],
-            "same": _pair_same,
-        },
-        "sum_setup": {
-            "words": "both amounts together as an addition: the first amount and the second, the two numbers to add",
-            "run": lambda a, second: [a, second],
-            "same": _pair_same,
-        },
         "total": {
             "words": "a number of copies of the first amount: that number times the first amount",
             "run": lambda copies, a: _out(_k(copies) * _val(a)[0], _val(a)[1]),
             "same": _same,
+        },
+        "distribute": {
+            "words": "k times a mixed number, set up as k times its whole part plus k times its fraction part: "
+                     "[[k, the whole part], [k, the fraction part]], the fraction part with the mixed number's "
+                     "denominator",
+            "run": _distribute,
         },
         "money": {
             "words": "an amount of money written another way: as dollars with \"$\", as a number of cents, or as "

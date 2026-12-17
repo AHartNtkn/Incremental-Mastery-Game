@@ -1,0 +1,98 @@
+{
+ "question": "more_by",
+ "skills": {
+  "more_by": {
+   "takes": "a whole number and an amount that is some of one place-value unit (one nonzero digit)",
+   "produces": "the number that much larger, by adding the amount to the count at its place, regrouping ten of a unit as one of the next where needed, and writing the counts as a number"
+  },
+  "more_by_add": {
+   "takes": "a whole number and an amount",
+   "produces": "the number that much larger, by adding the two numbers whole"
+  },
+  "more_by_split": {
+   "takes": "a whole number and an amount",
+   "produces": "the number that much larger, by splitting the number at a place above the amount, adding the amount to the lower part and adding the two parts back together"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0f37c33b70.sdb42349d",
+   "method": "more_by",
+   "why": "the place method's steps: add at d's place, write the counts as a number; s1 writes n's places out first (expanded), another skill's step"
+  },
+  {
+   "solution": "q1f9ee53269.s78f0bdca",
+   "method": "more_by",
+   "relabel": {
+    "s2": "from_unit_counts"
+   },
+   "why": "the place method's steps; s2 writes the counts, one of them changed, as a number, which is from_unit_counts (inputs given as the full counts), not an own rule"
+  },
+  {
+   "solution": "q3d900430a4.sa9f07857",
+   "method": "more_by_add",
+   "why": "adds n and d whole in one sum step, where the place method adds d only at its own place and writes the counts as a number: different steps on the same values, so another method"
+  },
+  {
+   "solution": "q62349bd6ea.s1d1c98ed",
+   "method": "more_by",
+   "relabel": {
+    "s1": "unit_add_sub"
+   },
+   "why": "adds the counts of d's place (n has no other places, so writing the counts as a number is not needed); s1 adds 2 and 1 thousands, which is unit_add_sub, not compose_units (which takes ten or more of a unit)"
+  },
+  {
+   "solution": "q6f93abfab3.se62f274d",
+   "method": "more_by",
+   "why": "the place method's steps: add d to the count at its place, regrouping ten of a unit where needed, and write the counts as a number"
+  },
+  {
+   "solution": "q81803a457b.sc464c020",
+   "method": "more_by",
+   "why": "the place method's steps: add d to the count at its place, regrouping ten of a unit where needed, and write the counts as a number"
+  },
+  {
+   "solution": "q89ec3ea183.s0bbb5f99",
+   "method": "more_by_add",
+   "why": "adds n and d whole in one sum step, where the place method adds d only at its own place and writes the counts as a number: different steps on the same values, so another method"
+  },
+  {
+   "solution": "q8a4ad8d9dc.s59c5a01d",
+   "method": "more_by",
+   "why": "the place method's steps: add d to the count at its place, regrouping ten of a unit where needed, and write the counts as a number"
+  },
+  {
+   "solution": "q973ed3243e.s29dcd5bc",
+   "method": "more_by",
+   "why": "the place method's steps: add d to the count at its place, regrouping ten of a unit where needed, and write the counts as a number"
+  },
+  {
+   "solution": "qbf23456a3b.s11ca2550",
+   "method": "more_by_split",
+   "why": "splits n at a place above d, adds d to the lower part and adds the parts back, where the place method regroups and adds at d's place: different steps on the same values, so another method"
+  },
+  {
+   "solution": "qbf23456a3b.sf4b01048",
+   "method": "more_by",
+   "why": "the place method's steps: add d to the count at its place, regrouping ten of a unit where needed, and write the counts as a number"
+  },
+  {
+   "solution": "qd097d06207.s28feb3bd",
+   "method": "more_by",
+   "why": "the place method's steps: add d to the count at its place, regrouping ten of a unit where needed, and write the counts as a number"
+  },
+  {
+   "solution": "qef9783e6a2.sdc8234e4",
+   "method": "more_by_add",
+   "why": "adds n and d whole in one sum step, where the place method adds d only at its own place and writes the counts as a number: different steps on the same values, so another method"
+  },
+  {
+   "solution": "qfbc9c69c45.s15e54153",
+   "method": "more_by",
+   "why": "the place method's steps: add d to the count at its place, regrouping ten of a unit where needed, and write the counts as a number"
+  }
+ ],
+ "wording_gaps": [
+  "\"When a combination is its own skill\": \"A problem that just uses skills the player already has, one after another, with nothing extra, is practice of those skills\". The more_by_add solutions are a single sum step; P does not say whether a method that is one other skill used whole is a method of the question or just practice of that skill. Kept as a method of the question (as equiv_show was kept); proposed fix: 'A method that is one other skill used whole is that skill: its solutions belong to that skill, and the question keeps only its other methods.'"
+ ]
+}

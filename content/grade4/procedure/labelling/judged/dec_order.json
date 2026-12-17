@@ -1,0 +1,12 @@
+{
+ "question": "dec_order",
+ "skills": {},
+ "decisions": [
+  {"solution": "q108651d82e.s8c633e3b", "method": "dec_order", "why": "groups the decimals by ones and tenths and writes them in order; taking out the greatest first only does part of the grouping step on one decimal, the order still being fixed by place-by-place comparison"},
+  {"solution": "qe18de09ec7.s02c44a18", "method": "dec_order", "why": "groups by ones and tenths, compares the two in one group at the hundredths, writes them in order"}
+ ],
+ "wording_gaps": [
+  "\"A solution that takes different steps on values the nearest method handles with its own steps is another method\": q108651d82e.s8c633e3b first takes out the greatest decimal and then groups the rest by tenths, where the other solution groups all of them at once; P speaks of doing another skill a different way (\"by a group of steps that together do what that skill does\") but not of splitting one of the method's own steps into two steps on parts of its input. Judged the same method. Proposed fix: extend that sentence of 'Different methods and different questions' to 'or by doing one of the method's own steps on parts of its values in turn'.",
+  "\"Gathering those results, counting them, or putting them in the order they fix is part of using the skill on several inputs\": the in_order steps write out the order fixed by the method's own grouping step together with a comparison of decimals (dec_compare), so the order comes from two skills, not one skill on several inputs. Kept as the method's own step, not gather. P does not say whether writing out an order fixed by several skills' results is gathering; proposed fix: 'Putting results in the order they fix is gathering whichever skills gave them.'"
+ ]
+}

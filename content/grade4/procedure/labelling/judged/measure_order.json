@@ -1,0 +1,54 @@
+{
+ "question": "measure_order",
+ "skills": {
+  "measure_order": {
+   "takes": "amounts of one kind in various units, and whether to go up or down",
+   "produces": "every one of the amounts, each listed once and as written in the problem, in the order asked for by their sizes once written alike; amounts equal in size may stand in either order"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q031dbe41bb.s479e4170",
+   "method": "measure_order",
+   "gather": [
+    "s6"
+   ],
+   "relabel": {
+    "s2": "sum",
+    "s4": "sum"
+   },
+   "why": "writes every amount in one unit (convert, then sum of the two parts, which is what sum does), orders the numbers (whole_order), and s6 only puts the given amounts in the order those results fix"
+  },
+  {
+   "solution": "q3edbfade04.s3c7a7548",
+   "method": "measure_order",
+   "gather": [
+    "s10"
+   ],
+   "relabel": {
+    "s2": "sum",
+    "s5": "sum",
+    "s8": "sum"
+   },
+   "why": "writes every amount in one unit (convert, and sum of the two parts), orders the numbers (whole_order), and s10 only puts the given amounts in the order those results fix"
+  },
+  {
+   "solution": "q2a88467c15.sdbbda36f",
+   "method": "measure_order",
+   "why": "writes every amount in the same larger and smaller unit (convert_up, convert_to_mixed) and orders them larger unit first (own step)"
+  },
+  {
+   "solution": "q458b5ed2e7.s64e98b44",
+   "method": "measure_order",
+   "why": "writes every amount in the same larger and smaller unit (convert_to_mixed) and orders them larger unit first (own step)"
+  },
+  {
+   "solution": "qcf08d10fe5.s5bb311a9",
+   "method": "measure_order",
+   "why": "writes every amount in one unit (convert_compound) and orders them (own step)"
+  }
+ ],
+ "wording_gaps": [
+  "Step 3, \"A problem whose answer is fixed by the results of one skill on several inputs, such as putting fractions in order ... belongs to that skill.\" Ordering amounts is fixed by comparing them (measure_compare) or by ordering their values in one unit (whole_order), so measure_order may belong to one of those rather than be a skill of its own; P doesn't say which skill's results 'fix' the order when the values are first rewritten by other skills, and moving the question is beyond one question's judgment. Kept as one method; the steps that only map the ordered values back to the given amounts are gather."
+ ]
+}

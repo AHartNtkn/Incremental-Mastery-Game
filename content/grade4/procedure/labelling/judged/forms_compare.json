@@ -1,0 +1,102 @@
+{
+ "question": "forms_compare",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "q0d8b3e50e5.s5e92fe85",
+   "method": "forms_compare",
+   "relabel": {
+    "s3": "whole_compare"
+   },
+   "why": "turns each unit-count form into a number, then compares; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  },
+  {
+   "solution": "q313cfa6676.sbff73b3e",
+   "method": "forms_compare",
+   "relabel": {
+    "s2": "whole_compare"
+   },
+   "why": "regroups the unit counts into a number, then compares with the number given in digits; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  },
+  {
+   "solution": "q3672e25f4c.sb581ab83",
+   "method": "forms_compare",
+   "relabel": {
+    "s4": "whole_compare"
+   },
+   "why": "turns each unit count into a number and adds them, then compares; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  },
+  {
+   "solution": "q4ee7d1e814.sbb81b70d",
+   "method": "forms_compare",
+   "relabel": {
+    "s5": "whole_compare"
+   },
+   "why": "turns the unit counts into numbers and subtracts, turns the other into a number, then compares; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  },
+  {
+   "solution": "q5087c16add.s259ceef0",
+   "method": "forms_compare",
+   "relabel": {
+    "s4": "whole_compare"
+   },
+   "why": "turns the unit counts into numbers and subtracts, then compares; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  },
+  {
+   "solution": "q5939908295.se5b0d1f9",
+   "method": "forms_compare",
+   "relabel": {
+    "s3": "whole_compare"
+   },
+   "why": "turns each unit-count form into a number (one regrouping), then compares; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  },
+  {
+   "solution": "q86e8c30007.sf0d33bcb",
+   "method": "forms_compare",
+   "relabel": {
+    "s5": "whole_compare"
+   },
+   "why": "turns expanded form into a number, reads the words group by group into a number, then compares; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  },
+  {
+   "solution": "q9c859c3e4f.sbc8bb581",
+   "method": "forms_compare",
+   "relabel": {
+    "s2": "whole_compare"
+   },
+   "why": "turns the unit counts into a number, then compares; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  },
+  {
+   "solution": "qc1dd812294.s7016c097",
+   "method": "forms_compare",
+   "relabel": {
+    "s2": "whole_compare"
+   },
+   "why": "turns the unit count into a number, then compares; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  },
+  {
+   "solution": "qcbc6c02b2e.s877f515a",
+   "method": "forms_compare",
+   "why": "turns each unit count into a number, then compares; compare step already whole_compare"
+  },
+  {
+   "solution": "qe2ddd902d9.saf926dde",
+   "method": "forms_compare",
+   "relabel": {
+    "s2": "whole_compare"
+   },
+   "why": "turns expanded form into a number, then compares; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  },
+  {
+   "solution": "qed5c93a244.saa5e028c",
+   "method": "forms_compare",
+   "relabel": {
+    "s5": "whole_compare"
+   },
+   "why": "turns the unit counts into numbers and adds, then compares; the last step compares two whole numbers, what whole_compare does, so it is labelled with that question"
+  }
+ ],
+ "wording_gaps": [
+  "\"Doing several skills together is a skill of its own only when it needs something beyond them, such as deciding how they fit together\": once the comparing step is labelled whole_compare, every solution only turns each form into a number (from_unit_counts, from_expanded, sum, difference, words read by groups) and then uses whole_compare, the form given fixing which conversion to use, like the clock example; the only own steps left are reading words group by group (one solution), which is what words_number does. P does not say what job 3 does with a question whose method turns out to be only other skills in sequence (no label for 'practice, not a skill'), so forms_compare is kept as the method. Proposed: let job 3 mark such a question as practice of the skills it uses."
+ ]
+}

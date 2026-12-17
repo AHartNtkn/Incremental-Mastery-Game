@@ -1,0 +1,100 @@
+{
+ "question": "data_range",
+ "skills": {
+  "data_range": {
+   "takes": "a set of measurements, fractions and mixed numbers",
+   "produces": "the greatest measurement minus the least"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q24f1b62e5c.s0ecd1d04",
+   "method": "data_range",
+   "why": "finds the greatest and the least of the measurements and subtracts, the steps of data_range; it finds them by greatest_least where data_range's other solutions use a group of steps (by whole part, then within it) that together do what greatest_least does, which keeps the method"
+  },
+  {
+   "solution": "q24f1b62e5c.s580b4b42",
+   "method": "data_range",
+   "why": "finds the greatest and the least of the measurements and subtracts, the steps of data_range; it finds them by greatest_least where data_range's other solutions use a group of steps (by whole part, then within it) that together do what greatest_least does, which keeps the method"
+  },
+  {
+   "solution": "q24f1b62e5c.sd645ce30",
+   "method": "data_range",
+   "why": "finds the greatest and the least of the measurements and subtracts, the steps of data_range; it finds them by greatest_least where data_range's other solutions use a group of steps (by whole part, then within it) that together do what greatest_least does, which keeps the method"
+  },
+  {
+   "solution": "q52e127da13.sd3c39fc9",
+   "method": "data_range",
+   "why": "finds the greatest measurement and the least (by whole part, then within it: together what greatest_least does) and subtracts them by mixed_sub"
+  },
+  {
+   "solution": "q548d236214.s7ff940e5",
+   "method": "data_range",
+   "why": "finds the greatest measurement and the least (by whole part, then within it: together what greatest_least does) and subtracts them by mixed_sub; s2 and s5 pick the greatest and least of the candidates, the method's greatest_of/least_of steps, not the base",
+   "relabel": {
+    "s2": "data_range",
+    "s5": "data_range"
+   }
+  },
+  {
+   "solution": "q7a04013e11.s887796b0",
+   "method": "data_range",
+   "why": "finds the greatest measurement and the least (by whole part, then within it: together what greatest_least does) and subtracts them by mixed_sub"
+  },
+  {
+   "solution": "q8e3bebb094.s28eb105a",
+   "method": "data_range",
+   "why": "finds the greatest measurement and the least (by whole part, then within it: together what greatest_least does) and subtracts them by mixed_sub; simplifying the difference afterwards (s11) is a rewrite after the method; s9 only sets the greatest and least side by side; s6 and s8 pick the greatest and least of the candidates, the method's greatest_of/least_of steps, not the base",
+   "result_steps": [
+    "s10"
+   ],
+   "gather": [
+    "s9"
+   ],
+   "relabel": {
+    "s6": "data_range",
+    "s8": "data_range"
+   }
+  },
+  {
+   "solution": "q91ce6d0907.s006966d5",
+   "method": "data_range",
+   "why": "finds the greatest and the least of the measurements and subtracts, the steps of data_range; it finds them by greatest_least where data_range's other solutions use a group of steps (by whole part, then within it) that together do what greatest_least does, which keeps the method; s3, the greatest minus the least, does what mixed_sub does and is labelled with it, inputs named as its rule names them",
+   "relabel": {
+    "s3": "mixed_sub"
+   }
+  },
+  {
+   "solution": "q9e1759ccc0.s204f5e91",
+   "method": "data_range",
+   "why": "finds the greatest and the least of the measurements and subtracts, the steps of data_range; it finds them by greatest_least where data_range's other solutions use a group of steps (by whole part, then within it) that together do what greatest_least does, which keeps the method"
+  },
+  {
+   "solution": "qabf7f28e1c.sb371efe0",
+   "method": "data_range",
+   "why": "finds the greatest measurement and the least (by whole part, then within it: together what greatest_least does) and subtracts them by mixed_sub; s7 only sets the greatest and least side by side; s2 and s5 rename a fraction part in eighths, what equiv_with_denominator does (as the same step is labelled in the question's other solutions), not the base",
+   "gather": [
+    "s7"
+   ],
+   "relabel": {
+    "s2": "equiv_with_denominator",
+    "s5": "equiv_with_denominator"
+   }
+  },
+  {
+   "solution": "qec1d839d26.s4a0d8d2a",
+   "method": "data_range",
+   "why": "finds the greatest measurement and the least (by whole part, then within it: together what greatest_least does) and subtracts them by mixed_sub; simplifying the difference afterwards (s10) is a rewrite after the method; s6 and s8 pick the greatest and least of the candidates, the method's greatest_of/least_of steps, not the base",
+   "result_steps": [
+    "s9"
+   ],
+   "relabel": {
+    "s6": "data_range",
+    "s8": "data_range"
+   }
+  }
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way (... by a group of steps that together do what that skill does) does not make a different method\": data_range's own steps (measurements with the greatest whole part, then the greatest of those) do together what greatest_least does, but greatest_least is not one of the steps in those solutions, only in the others; read as covering a group that does what a listed skill does even where the method's other solutions show that skill as a step, which merges data_range_by_greatest_least into data_range. The own group cannot be labelled greatest_least as one step without job 2 joining the steps (\"Steps that recur together\": \"the group is labelled as one step of that skill\"), so it keeps own rules."
+ ]
+}

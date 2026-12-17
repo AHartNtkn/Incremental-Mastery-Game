@@ -1,0 +1,89 @@
+{
+ "question": "nl_locate",
+ "skills": {},
+ "decisions": [
+  {
+   "solution": "q0af71f08e9.s5c83f102",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "q25454159ad.s522f4f8f",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "q2b1e6fb67f.s6faea253",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "q574801ee68.se653b3d6",
+   "method": "nl_locate",
+   "why": "was nl_locate_by_frac_vs_benchmark: rewrites the fraction as a mixed number, finds the marks and places the point, as the method does on the same values (q0af71f08e9); the added frac_vs_benchmark step only fixes on which side of half-way within the part the point is drawn, which the point step uses, so not a different method"
+  },
+  {
+   "solution": "q7e80936cca.s80bedea9",
+   "method": "nl_locate",
+   "why": "the method's steps; the point is found as the last mark not past the number and the rest of it counted on past that mark, the point step done in two own steps (mark_below, past), with the number's places written out first (dec_expanded)"
+  },
+  {
+   "solution": "q7f5abff233.s5e2d069f",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "q8db3cb92d0.s4376b952",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "qa22e9f4850.s0e4a1876",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "qc9dc40a2cf.sd0f58d8f",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "qd4f01d1db0.sd04e7781",
+   "method": "nl_locate",
+   "why": "the method's steps; the point is found as the last mark not past the number and the rest of it counted on past that mark, the point step done in two own steps (mark_below, past), after writing the decimal as unit counts (own step units)"
+  },
+  {
+   "solution": "qd639c3a131.sd25eb960",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "qdcc0ba7802.s7c26cc38",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "qe2922d1a56.secd09a71",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "qe4ad407fd7.s7d0cb20e",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "qeee66ed50f.sf64cfc33",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  },
+  {
+   "solution": "qef7a19e3c6.s962fd4d2",
+   "method": "nl_locate",
+   "why": "the method's steps: find the numbers at the marks and place the point among them; any step before them only writes the number in the line's form or unit (another skill)"
+  }
+ ],
+ "wording_gaps": [
+  "\"A solution whose extra steps are what its values call for under the method is a variation of that method\" (JUDGE.md; P: \"A solution that takes different steps on values the nearest method handles with its own steps is ... another method\"): q574801ee68.se653b3d6 adds a frac_vs_benchmark step whose result the point step also works on, where q0af71f08e9 places a mixed number on the same kind of line without it. P does not say whether an added step of another skill that only narrows the result of one of the method's own steps is different steps or the same step worked more finely. Judged the same method (the point rule now takes the comparison where one is made). Proposed fix: 'A step of another skill whose result only narrows the value one of the method's own steps gives belongs to that step's use and does not make a different method.'"
+ ]
+}

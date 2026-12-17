@@ -1,0 +1,114 @@
+{
+ "question": "frac_run_sum",
+ "skills": {
+  "frac_run_sum_add_all": {
+   "takes": "a denominator",
+   "produces": "the sum of every fraction with that denominator from 0 up to 1 (0 and 1 included), as a fraction with that denominator, found by listing the fractions and adding them all"
+  },
+  "frac_run_sum_halve_count": {
+   "takes": "a denominator",
+   "produces": "the sum of every fraction with that denominator from 0 up to 1 (0 and 1 included), in any form equal to it, found by pairing the fractions into ones and getting how many pairs there are by halving how many fractions there are"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q099b8898ce.sd7e6e9a9",
+   "method": "frac_run_sum",
+   "gather": [
+    "s4"
+   ],
+   "why": "pairs the fractions into ones, adds each pair and counts the ones (with the lone half joined on for even n); the count only counts frac_add_like's results, so gather"
+  },
+  {
+   "solution": "q731bb3a35a.sabae8d64",
+   "method": "frac_run_sum",
+   "gather": [
+    "s5"
+   ],
+   "why": "pairs the fractions into ones, adds each pair and counts the ones (with the lone half joined on for even n); the count only counts frac_add_like's results, so gather"
+  },
+  {
+   "solution": "q731bb3a35a.sdcf5a06e",
+   "method": "frac_run_sum",
+   "gather": [
+    "s5"
+   ],
+   "why": "pairs the fractions into ones, adds each pair and counts the ones (with the lone half joined on for even n); the count only counts frac_add_like's results, so gather"
+  },
+  {
+   "solution": "qff6cf9039b.s3816923d",
+   "method": "frac_run_sum",
+   "gather": [
+    "s6"
+   ],
+   "why": "pairs the fractions into ones, adds each pair and counts the ones (with the lone half joined on for even n); the count only counts frac_add_like's results, so gather"
+  },
+  {
+   "solution": "q1160ea861b.s1e8b278a",
+   "method": "frac_run_sum",
+   "gather": [
+    "s6"
+   ],
+   "why": "pairs the fractions into ones, adds each pair and counts the ones (with the lone half joined on for even n); the count only counts frac_add_like's results, so gather"
+  },
+  {
+   "solution": "q17b7946b91.s3864a886",
+   "method": "frac_run_sum",
+   "gather": [
+    "s5"
+   ],
+   "why": "pairs the fractions into ones, adds each pair and counts the ones (with the lone half joined on for even n); the count only counts frac_add_like's results, so gather"
+  },
+  {
+   "solution": "q7bcb043262.s3048aabd",
+   "method": "frac_run_sum",
+   "gather": [
+    "s4"
+   ],
+   "why": "pairs the fractions into ones, adds each pair and counts the ones (with the lone half joined on for even n); the count only counts frac_add_like's results, so gather"
+  },
+  {
+   "solution": "q7bcb043262.s1a8d29fc",
+   "method": "frac_run_sum",
+   "gather": [
+    "s4"
+   ],
+   "why": "pairs the fractions into ones, adds each pair and counts the ones (with the lone half joined on for even n); the count only counts frac_add_like's results, so gather"
+  },
+  {
+   "solution": "q3ded7e5ab0.s92dc86aa",
+   "method": "frac_run_sum",
+   "why": "pairs the fractions into ones and counts the pairs, joining the lone middle fraction; same steps as the pair method"
+  },
+  {
+   "solution": "qc09dccf2a0.scdf5b70a",
+   "method": "frac_run_sum",
+   "why": "pairs the fractions into ones and counts the pairs, joining the lone middle fraction; same steps as the pair method"
+  },
+  {
+   "solution": "q17b7946b91.sd2ea6c4a",
+   "method": "frac_run_sum",
+   "gather": [
+    "s6"
+   ],
+   "why": "lists the fractions then pairs them into ones, adds each pair, counts the ones (gather: only counts frac_add_like's results) and joins the half"
+  },
+  {
+   "solution": "q17b7946b91.sbec24a59",
+   "method": "frac_run_sum_add_all",
+   "result_steps": [
+    "s7"
+   ],
+   "why": "lists the fractions and adds them all one after another (frac_add_like); on the same n the pair method pairs them into ones instead, so another method; the mixed-number rename after the sum is a skill used after it"
+  },
+  {
+   "solution": "qa03cfeb68e.s4961bde7",
+   "method": "frac_run_sum_halve_count",
+   "why": "finds how many pairs make 1 by counting the fractions and halving the count (divide) instead of counting the pairs; renamed from the split-made frac_run_sum_by_divide"
+  }
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way ... does not make a different method.\" covers other skills, not a method's own step; halving the count of fractions instead of counting the pairs replaces the pair method's own count_pairs step, so by \"A solution that takes different steps on values the nearest method handles with its own steps is another method\" it was made a method (frac_run_sum_halve_count), though it differs from the pair method only in how the pairs are counted",
+  "\"If every problem uses the same skills in the same order, the method is just practice.\" frac_run_sum_add_all is listing the fractions then frac_add_like on them; kept as a method since listing is its own step, but it may be only practice of frac_add_like"
+ ]
+}

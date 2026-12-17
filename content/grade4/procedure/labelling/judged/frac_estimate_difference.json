@@ -1,0 +1,89 @@
+{
+ "question": "frac_estimate_difference",
+ "skills": {
+  "frac_estimate_difference_check_wholes": {
+   "takes": "two fractions or mixed numbers, the first not less than the second",
+   "produces": "the difference of the two numbers after each is rounded to the nearest whole, or, where that rounded one up and the other down, after each is rounded to the nearest whole or half, in any form equal to it"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q091cab0b0e.sbe60818e",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts; renaming the rounded whole as one whole fewer and two halves is mixed_rename, a listed skill, inside the subtraction",
+   "relabel": {
+    "s5": "mixed_rename"
+   }
+  },
+  {
+   "solution": "q1e0803cec6.sf8642c66",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "q25f7c6bc79.s3aa0adf3",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts; the whole renamed as one fewer and two halves is mixed_rename; the last step joins the whole difference and the half into a mixed number (mixed_notation), not mixed_sub",
+   "relabel": {
+    "s6": "mixed_rename",
+    "s9": "mixed_notation"
+   }
+  },
+  {
+   "solution": "q4d0730b470.s52eca282",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "q72eb8cc1e0.s8e3e0a9f",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "q7739edfa39.s2ce09093",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "q7f6c372e82.s51f1ab2f",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "q7f6c372e82.sd4ce2a9f",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "q85f397d919.s94f26935",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "qb96c3868c4.saccc8e82",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "qc2f5926fe8.s1c876626",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "qcf632f398a.sc65b652f",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "qdadb91c9af.saab52df4",
+   "method": "frac_estimate_difference",
+   "why": "rounds each number to the nearest whole or half (by comparing with benchmarks or a halfway point, or after writing it as a mixed number, where it does) and subtracts"
+  },
+  {
+   "solution": "qf10ecb4165.s3fb29f26",
+   "method": "frac_estimate_difference_check_wholes",
+   "why": "first rounds both numbers to wholes and decides from how they moved whether to use wholes or halves, steps the nearest method does not take on the same values"
+  }
+ ],
+ "wording_gaps": []
+}

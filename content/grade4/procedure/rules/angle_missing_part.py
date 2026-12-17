@@ -44,19 +44,6 @@ RULES = {
             "run": lambda whole, known=(), n=1: _share(_rest(whole, known), n),
             "same": _part,
         },
-        "rest": {
-            "words": "what the measured parts leave of the whole angle: the whole's measure less the measured parts' "
-                     "measures; the unknown parts together",
-            "run": _rest,
-        },
-        "known_total": {
-            "words": "the measured parts' measures added together",
-            "run": lambda known: sum(known),
-        },
-        "share": {
-            "words": "the measure of each of n equal parts that together make the given measure: it divided by n",
-            "run": _share,
-        },
         "setup": {
             "words": "the division that gives each unknown part: [what the measured parts leave of the whole, the "
                      "number of unknown parts]",

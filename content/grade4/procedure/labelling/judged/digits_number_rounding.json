@@ -1,0 +1,48 @@
+{
+ "question": "digits_number_rounding",
+ "skills": {
+  "digits_number_rounding": {
+   "takes": "digits each to be used once, a place-value unit, a target, and whether the greatest, least or any such number is wanted",
+   "produces": "a number built from the digits that rounds to the target at that unit, by placing the digits one place at a time from the highest, each time a digit that keeps the number among those that round to the target"
+  },
+  "digits_number_rounding_list": {
+   "takes": "digits each to be used once, a place-value unit, a target, and whether the greatest, least or any such number is wanted",
+   "produces": "a number built from the digits that rounds to the target at that unit, by listing every number made of the digits that rounds to the target and taking the greatest, the least or any of them"
+  },
+  "digits_number_rounding_try": {
+   "takes": "digits each to be used once (or a given count of them), a place-value unit and a target, where any such number is wanted",
+   "produces": "a number built from the digits that rounds to the target at that unit, by making a number of the digits near the target and checking that it rounds to the target"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0d8f760714.s7a688822",
+   "method": "digits_number_rounding",
+   "why": "finds the numbers that round to the target, picks the part of that range to search, then places digits one place at a time from the highest"
+  },
+  {
+   "solution": "q476d5ca2e2.sd342e2b3",
+   "method": "digits_number_rounding",
+   "why": "places digits one place at a time from the highest against the least number that rounds to the target; finding only that low end (round_preimage_extreme) is another skill doing the range-finding part"
+  },
+  {
+   "solution": "q888479cade.s4764cfdb",
+   "method": "digits_number_rounding_list",
+   "gather": [
+    "s5"
+   ],
+   "why": "lists every number of the digits in the range and compares them, where placing digits would build the least number place by place: different steps on the same values; s5 only takes the least that the comparisons fix"
+  },
+  {
+   "solution": "q5f0d44658d.s3495b007",
+   "method": "digits_number_rounding_try",
+   "why": "makes one number of the digits near the target and checks that it rounds to the target, where placing digits would build it place by place"
+  },
+  {
+   "solution": "q5f0d44658d.sc070fcb1",
+   "method": "digits_number_rounding_try",
+   "why": "makes one number of the digits near the target and checks it against the range of numbers that round to the target"
+  }
+ ],
+ "wording_gaps": []
+}

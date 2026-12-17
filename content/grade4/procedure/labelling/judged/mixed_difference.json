@@ -1,0 +1,436 @@
+{
+ "question": "mixed_difference",
+ "skills": {
+  "mixed_difference": {
+   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
+   "produces": "the larger minus the smaller: one larger unit of the larger amount renamed in the smaller unit where its smaller count is too small, then each unit's counts subtracted"
+  },
+  "mixed_difference_count_up": {
+   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
+   "produces": "the larger minus the smaller, found as what must be added to the smaller to reach the larger, counting up through the next whole larger unit"
+  },
+  "mixed_difference_compensate": {
+   "takes": "two amounts of one kind, each in one unit or two, the smaller with a part below the larger unit, and whether the answer is wanted in two units",
+   "produces": "the larger minus the smaller, by adding to both what takes the smaller up to a whole larger unit and taking that whole from the raised larger amount"
+  },
+  "mixed_difference_from_one": {
+   "takes": "two amounts of one kind, each in one unit or two, the larger's part below the larger unit less than the smaller's, and whether the answer is wanted in two units",
+   "produces": "the larger minus the smaller, by taking the smaller's part below the larger unit from one larger unit of the larger amount and adding what is left of that unit to the rest"
+  },
+  "mixed_difference_count_down": {
+   "takes": "two amounts of one kind, each in one unit or two, the larger's part below the larger unit less than the smaller's, and whether the answer is wanted in two units",
+   "produces": "the larger minus the smaller, by taking the smaller away in parts: first down to a whole number of the larger unit, then the rest from that whole renamed"
+  },
+  "mixed_difference_in_one_unit": {
+   "takes": "two amounts of one kind, each in one unit or two, and whether the answer is wanted in two units",
+   "produces": "the larger minus the smaller, by writing both amounts in one unit and subtracting the counts, the count then written in a larger unit and the smaller where the solution wants two units"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q10d80aa251.scf36fd24",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q1400ec7381.s148f4f84",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q1b49939d4c.sfc9783d2",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q2dfb8d16b7.s2e08ef3f",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q2f034ec46d.s2df54a1b",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q362b62eb1d.sd6e71590",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q39b59a5322.s2e043d6d",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q39b59a5322.sd28cf6ff",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "q39b59a5322.sf0d357db",
+   "method": "mixed_difference_compensate",
+   "why": "adds to both amounts what takes the smaller up to a whole larger unit, then subtracts that whole, where mixed_difference renames the larger amount and subtracts unit by unit"
+  },
+  {
+   "solution": "q3f6cfdd151.s3b4b48e7",
+   "method": "mixed_difference_in_one_unit",
+   "why": "writes both amounts in one unit and subtracts the counts, where mixed_difference subtracts each unit's counts apart"
+  },
+  {
+   "solution": "q3fc74c195d.secc7ce98",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q441900e157.s0a568e70",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q55061cb85e.s25351ede",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q581dfbb685.s3fad4ed5",
+   "method": "mixed_difference_in_one_unit",
+   "why": "writes both amounts in one unit and subtracts the counts, where mixed_difference subtracts each unit's counts apart"
+  },
+  {
+   "solution": "q581dfbb685.sd5250be6",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q5920fe9040.sdc91f5ce",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q5f00158ab0.s1c656e40",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "q5f00158ab0.s692aa9f2",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q5f00158ab0.s695c4bd8",
+   "method": "mixed_difference_in_one_unit",
+   "why": "writes both amounts in one unit and subtracts the counts, where mixed_difference subtracts each unit's counts apart; the closing regroup into two units is kept as the method's last step (see wording_gaps)"
+  },
+  {
+   "solution": "q5f00158ab0.s9aff70e4",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "q5f00158ab0.sffc81b13",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q609316d664.s0f389da1",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q612393a9f9.sa09f21ad",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q6b7358ab5f.s93c15140",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q7647b79470.sff1efab4",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q7b1dfeeca3.scc2be98d",
+   "method": "mixed_difference",
+   "why": "renames the one larger unit in the smaller unit and subtracts; on these values mixed_difference takes the same steps as writing both in one unit, so the existing method keeps it"
+  },
+  {
+   "solution": "q7bd2eaa029.sd103ecbb",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q7d00a9a241.s2573c715",
+   "method": "mixed_difference_in_one_unit",
+   "why": "writes both amounts in one unit and subtracts the counts, where mixed_difference subtracts each unit's counts apart"
+  },
+  {
+   "solution": "q7d00a9a241.s4441f99b",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q7d00a9a241.s844c30a7",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q7d00a9a241.sce07cc36",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "q7d00a9a241.se6d93863",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "q7e5474ec3e.s8d7bb577",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q9eb9620b49.s4ee5e02f",
+   "method": "mixed_difference",
+   "why": "renames the one larger unit in the smaller unit and subtracts; on these values mixed_difference takes the same steps as writing both in one unit, so the existing method keeps it"
+  },
+  {
+   "solution": "q9fa39fcf48.s7efecb91",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "q9fa39fcf48.s85596c72",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "q9fa39fcf48.sada3e1e7",
+   "method": "mixed_difference_compensate",
+   "why": "adds to both amounts what takes the smaller up to a whole larger unit, then subtracts that whole, where mixed_difference renames the larger amount and subtracts unit by unit"
+  },
+  {
+   "solution": "q9fbda46aba.sea9b4547",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "qa16463d193.s9c0817a0",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qa17fca99cd.sfa8ce2d2",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qa762cf60c2.s6b499d5e",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qa762cf60c2.se46ea020",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "qab5d8d474d.s56b9824e",
+   "method": "mixed_difference_count_down",
+   "why": "takes the smaller amount away in parts, first down to a whole larger unit and then the rest from it renamed, where mixed_difference renames first and subtracts once"
+  },
+  {
+   "solution": "qab5d8d474d.s95860d76",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qab5d8d474d.sccc6a53a",
+   "method": "mixed_difference_from_one",
+   "why": "takes the smaller amount's smaller part from one larger unit set beside the rest and adds what is left to the rest, where mixed_difference joins that unit to the smaller count and subtracts"
+  },
+  {
+   "solution": "qab5d8d474d.se50d0b39",
+   "method": "mixed_difference_compensate",
+   "why": "adds to both amounts what takes the smaller up to a whole larger unit, then subtracts that whole, where mixed_difference renames the larger amount and subtracts unit by unit"
+  },
+  {
+   "solution": "qad24dc3e7d.sbf647dd8",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qb099fd3dd5.s0ea1f789",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "qb5b2f26c11.s251fbff3",
+   "method": "mixed_difference_in_one_unit",
+   "why": "writes both amounts in one unit and subtracts the counts, where mixed_difference subtracts each unit's counts apart"
+  },
+  {
+   "solution": "qbc26353d8c.sb5fe2c03",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qbfc77d717a.scbc03974",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qc47297568a.s982150b4",
+   "method": "mixed_difference_from_one",
+   "why": "takes the smaller amount's smaller part from one larger unit set beside the rest and adds what is left to the rest, where mixed_difference joins that unit to the smaller count and subtracts"
+  },
+  {
+   "solution": "qc47297568a.sa2c36320",
+   "method": "mixed_difference_in_one_unit",
+   "why": "writes both amounts in one unit and subtracts the counts, where mixed_difference subtracts each unit's counts apart; the closing regroup into two units is kept as the method's last step (see wording_gaps)"
+  },
+  {
+   "solution": "qc47297568a.sd87f1653",
+   "method": "mixed_difference_count_down",
+   "why": "takes the smaller amount away in parts, first down to a whole larger unit and then the rest from it renamed, where mixed_difference renames first and subtracts once"
+  },
+  {
+   "solution": "qc709caf9a0.sb22ca891",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qcd48dc21cd.s4c5a7da6",
+   "method": "mixed_difference_in_one_unit",
+   "why": "writes both amounts in one unit and subtracts the counts, where mixed_difference subtracts each unit's counts apart; the closing regroup into two units is kept as the method's last step (see wording_gaps)"
+  },
+  {
+   "solution": "qcd48dc21cd.s5abfd230",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "qcd48dc21cd.s83a87dd3",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qcd48dc21cd.s8fc0fc8a",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "qcd48dc21cd.sa61644fd",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qd230e30e7c.sa690dd5f",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qd272caf838.s855ac9a6",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qd4921b2aec.s2112c1a3",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qd9a84e368a.s180f2060",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "qda8f73b77a.sbc552079",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qda8f73b77a.sbff083eb",
+   "method": "mixed_difference_count_down",
+   "why": "takes the smaller amount away in parts, first down to a whole larger unit and then the rest from it renamed, where mixed_difference renames first and subtracts once"
+  },
+  {
+   "solution": "qda8f73b77a.sf8ff8a0d",
+   "method": "mixed_difference_compensate",
+   "why": "adds to both amounts what takes the smaller up to a whole larger unit, then subtracts that whole, where mixed_difference renames the larger amount and subtracts unit by unit"
+  },
+  {
+   "solution": "qe19b101d02.s1e69b81d",
+   "method": "mixed_difference_count_down",
+   "why": "takes the smaller amount away in parts, first down to a whole larger unit and then the rest from it renamed, where mixed_difference renames first and subtracts once"
+  },
+  {
+   "solution": "qe19b101d02.s61d54dc4",
+   "method": "mixed_difference_from_one",
+   "why": "takes the smaller amount's smaller part from one larger unit set beside the rest and adds what is left to the rest, where mixed_difference joins that unit to the smaller count and subtracts"
+  },
+  {
+   "solution": "qe19b101d02.sb33e9e01",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qe19b101d02.sce2fa6cc",
+   "method": "mixed_difference_compensate",
+   "why": "adds to both amounts what takes the smaller up to a whole larger unit, then subtracts that whole, where mixed_difference renames the larger amount and subtracts unit by unit"
+  },
+  {
+   "solution": "qec686e7dd0.se0e3ac4d",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qf200669798.s46b9fcf5",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qf7a0b02e32.sa87a21ff",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qf941079d32.s59d9f13f",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "qf949496705.s6488e4fb",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  },
+  {
+   "solution": "qff312816ad.s2e2a7804",
+   "method": "mixed_difference_count_up",
+   "why": "counts up from the smaller amount through the next whole larger unit to the larger and adds the jumps, where mixed_difference renames and subtracts unit by unit (jumps found by other skills do not change the method)"
+  },
+  {
+   "solution": "qff312816ad.s76fbf3df",
+   "method": "mixed_difference_from_one",
+   "why": "takes the smaller amount's smaller part from one larger unit set beside the rest and adds what is left to the rest, where mixed_difference joins that unit to the smaller count and subtracts"
+  },
+  {
+   "solution": "qff312816ad.sa2d325b6",
+   "method": "mixed_difference_compensate",
+   "why": "adds to both amounts what takes the smaller up to a whole larger unit, then subtracts that whole, where mixed_difference renames the larger amount and subtracts unit by unit"
+  },
+  {
+   "solution": "qff312816ad.sebf65f4a",
+   "method": "mixed_difference",
+   "why": "renames one larger unit of the larger amount where needed and subtracts unit by unit (subtractions or renames done by other skills, or in another order, do not change the method)"
+  }
+ ],
+ "wording_gaps": [
+  "\"Doing one of the other skills a method uses a different way ... or by a group of steps that together do what that skill does, does not make a different method.\" The count-up, compensating, from-one and count-down routes replace the method's own rename-then-subtract pair with a group giving the same combined result. The sentence speaks of one skill, not a run of a method's own steps, so it does not settle whether such a group keeps the method; judged as new methods by \"A new method must differ from the nearest one\" (as mixed_sum and mixed_sub were).",
+  "P step 4: \"... neither does anything a solution goes on to do with B's result, such as writing it another way, since that is another skill used after B.\" In three in-one-unit solutions (q5f00158ab0.s695c4bd8.s4, qc47297568a.sa2c36320.s3, qcd48dc21cd.s4c5a7da6.s4) the closing regroup of the one-unit count into two units is such a rewrite (convert_to_mixed), but the step's produces is written as one amount (\"3 L 615 mL\") while convert_to_mixed's rule writes [larger count, smaller count], and job 3 may not change produces. Kept as the method's own last step (rule regroup) so the rules agree; job 2 could rewrite those produces so the step can go to convert_to_mixed with result_steps on the subtraction.",
+  "\"A new method must differ from the nearest one.\" q7b1dfeeca3.scc2be98d and q9eb9620b49.s4ee5e02f (one larger unit less some of the smaller) take the same steps under mixed_difference and under mixed_difference_in_one_unit; P names no tie-break, so the existing method kept them."
+ ]
+}

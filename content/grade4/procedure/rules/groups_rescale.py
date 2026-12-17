@@ -138,11 +138,11 @@ def _check(result, t, n, m):
     return _num(result) * _CHAINS[ch][little] == want
 
 
-def _times_as_many(m, n):
-    _whole(m, n)
-    if m % n:
-        raise ValueError(f"{m} is not a whole number of times {n}")
-    return m // n
+def _size_whole(t, n, m):
+    """True where one group's size is a whole number (of t's smallest unit, for an amount with units)."""
+    _whole(n, m)
+    q = _F(t) if isinstance(t, int) and not isinstance(t, bool) else _small(t)[1]
+    return q % n == 0
 
 
 def _share(t, n):
@@ -161,10 +161,7 @@ RULES = {
             "words": "the total of m groups, each the size of one of the n equal groups that make t: t divided by "
                      "n, times m, in any of the ways the amount can be written",
             "check": _check,
-        },
-        "times_as_many": {
-            "words": "how many times as many groups the new number of groups is: m divided by n",
-            "run": _times_as_many,
+            "takes": _size_whole,
         },
         "share": {
             "words": "the division that finds one group's size: [the total of the groups, the number of groups]",

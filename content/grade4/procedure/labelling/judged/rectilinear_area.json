@@ -1,0 +1,37 @@
+{
+ "question": "rectilinear_area",
+ "skills": {
+  "rectilinear_area": {
+   "takes": "a polygon whose corners are all right angles, with enough side lengths known",
+   "produces": "its area, by cutting it into rectangles and adding their areas"
+  },
+  "rectilinear_area_take_away": {
+   "takes": "a polygon whose corners are all right angles, with enough side lengths known",
+   "produces": "its area, as the area of the rectangle around it less the rectangles cut out of that"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q742d43656c.s2e718870",
+   "method": "rectilinear_area",
+   "relabel": {
+    "s4": "missing_part"
+   },
+   "why": "cuts the figure into rectangles, finds missing lengths, multiplies each and adds; s4 does what missing_part does"
+  },
+  {
+   "solution": "q742d43656c.s5bbb2d3e",
+   "method": "rectilinear_area_take_away",
+   "relabel": {
+    "s3": "missing_part"
+   },
+   "why": "takes the rectangle around the figure and subtracts the piece cut out, where cutting into rectangles multiplies and adds the pieces: different steps on the same values; s3 does what missing_part does"
+  },
+  {
+   "solution": "q742d43656c.s733b3537",
+   "method": "rectilinear_area",
+   "why": "cuts the figure into rectangles (another cut, same steps), finds missing lengths, multiplies each and adds"
+  }
+ ],
+ "wording_gaps": []
+}

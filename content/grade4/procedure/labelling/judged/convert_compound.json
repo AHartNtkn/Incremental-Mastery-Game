@@ -1,0 +1,145 @@
+{
+ "question": "convert_compound",
+ "skills": {
+  "convert_compound": {
+   "takes": "an amount written in two units of one kind",
+   "produces": "the amount in the smaller unit alone: the larger part converted into it and the smaller part added"
+  },
+  "convert_compound_compensate": {
+   "takes": "an amount written in two units of one kind",
+   "produces": "the amount in the smaller unit alone, found as the next whole number of the larger unit in the smaller unit, less what the smaller part falls short of one of the larger"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q15361b5cd0.sd3c1816c",
+   "method": "convert_compound",
+   "relabel": {
+    "s2": "convert_compound"
+   },
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added; unit_ratio, factors and product together do what convert does, so not another method (merged from convert_compound_by_product)"
+  },
+  {
+   "solution": "q15361b5cd0.se7b0a966",
+   "method": "convert_compound",
+   "relabel": {
+    "s1": "expanded",
+    "s4": "base"
+   },
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added; s1 does what expanded does, s4 adds within 1,000 (the base); split, convert each, add is a group doing what convert does"
+  },
+  {
+   "solution": "q18a7619e94.sa01f1e2c",
+   "method": "convert_compound",
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added"
+  },
+  {
+   "solution": "q1cb6b5f5ea.s074afc9f",
+   "method": "convert_compound",
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added"
+  },
+  {
+   "solution": "q2513df7bd5.s36271ca5",
+   "method": "convert_compound",
+   "relabel": {
+    "s4": "convert_compound"
+   },
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added; the ratio through a middle unit, factors and product together do what convert does, so not another method (merged from convert_compound_by_product)"
+  },
+  {
+   "solution": "q265346d3be.sd011fe2e",
+   "method": "convert_compound",
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added"
+  },
+  {
+   "solution": "q265346d3be.sd5e012d2",
+   "method": "convert_compound",
+   "relabel": {
+    "s1": "expanded"
+   },
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added; s1 does what expanded does; split, convert each, add is a group doing what convert does"
+  },
+  {
+   "solution": "q5ebc1a696b.sb83ad37a",
+   "method": "convert_compound",
+   "relabel": {
+    "s2": "base"
+   },
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added; s2 adds within 1,000, the base"
+  },
+  {
+   "solution": "q717e09def5.s7b4b6c0a",
+   "method": "convert_compound",
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added"
+  },
+  {
+   "solution": "q73c4d77dfd.s1c8a41bb",
+   "method": "convert_compound",
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added"
+  },
+  {
+   "solution": "q826ea4e6c7.s44a40649",
+   "method": "convert_compound",
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added"
+  },
+  {
+   "solution": "q826ea4e6c7.s54bb7ad7",
+   "method": "convert_compound",
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added"
+  },
+  {
+   "solution": "q826ea4e6c7.sf020a585",
+   "method": "convert_compound_compensate",
+   "relabel": {
+    "s3": "convert_compound_compensate"
+   },
+   "why": "completes the smaller part to one more of the larger, converts that next whole number and takes off what was added, where convert_compound converts the larger part and adds the smaller: different steps on the same values, so another method"
+  },
+  {
+   "solution": "q9062183e5a.s7fd74ca5",
+   "method": "convert_compound",
+   "relabel": {
+    "s2": "base"
+   },
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added; s2 adds within 1,000, the base"
+  },
+  {
+   "solution": "qd02e94784d.sa3e0a553",
+   "method": "convert_compound",
+   "relabel": {
+    "s2": "sum"
+   },
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added; s2 does what sum does"
+  },
+  {
+   "solution": "qdbbbc19629.sf7212550",
+   "method": "convert_compound",
+   "relabel": {
+    "s2": "sum"
+   },
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added; s2 does what sum does"
+  },
+  {
+   "solution": "qec5cf35a03.s3cfc858d",
+   "method": "convert_compound",
+   "relabel": {
+    "s2": "sum"
+   },
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added; s2 does what sum does"
+  },
+  {
+   "solution": "qf22d3dfea8.s5b049702",
+   "method": "convert_compound",
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added"
+  },
+  {
+   "solution": "qf22d3dfea8.s6a8c997a",
+   "method": "convert_compound",
+   "why": "takes the method's steps: the larger part converted into the smaller unit (by convert, by a base fact or unit_ratio where it is one unit, by place-value parts each converted and added, or by its count times the ratio), and the smaller part added"
+  }
+ ],
+ "wording_gaps": [
+  "\"If it does what a listed skill does, the group is labelled as one step of that skill\": a group (unit_ratio, factors, product) doing what convert does cannot be relabelled as one step without changing the division, so the factors step stays an own step of convert_compound; P does not say how to label a group that job 2 kept as several steps.",
+  "Additions with no `answers` were labelled by size (sum over 1,000, the base within 1,000, by \"Naming the skill each step uses\" 1); additions and subtractions within 1,000 that carry `answers` keep sum/difference as the answered problem's skill."
+ ]
+}

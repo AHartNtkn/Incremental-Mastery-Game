@@ -21,11 +21,17 @@ def _setup(a, b):
     raise ValueError("no factor is one less than a power of ten")
 
 
+def _takes(a, b):
+    """One factor is 9, 99 or 999 (one less than a power of ten)."""
+    return a in (9, 99, 999) or b in (9, 99, 999)
+
+
 RULES = {
     "product_compensation": {
         "result": {
             "words": "a times b",
             "run": lambda a, b: a * b,
+            "takes": lambda a, b: _takes(a, b),
         },
         "setup": {
             "words": "the calculation to do: the power of ten that the factor 9, 99 or 999 is one less than, and the "

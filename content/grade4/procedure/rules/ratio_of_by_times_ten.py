@@ -18,11 +18,17 @@ def _compare(product, a):
     return 10
 
 
+def _takes(a, b):
+    return not isinstance(a, bool) and not isinstance(b, bool) and isinstance(a, int) and isinstance(b, int) \
+        and b > 0 and a == 10 * b
+
+
 RULES = {
     "ratio_of_by_times_ten": {
         "result": {
             "words": "how many times b the whole number a is: the number that b is multiplied by to make a",
             "run": _ratio,
+            "takes": _takes,
         },
         "compare": {
             "words": "b times 10, and a: where they are the same number, a is 10 times b, so the answer is 10",

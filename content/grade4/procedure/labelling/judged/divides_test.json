@@ -1,0 +1,171 @@
+{
+ "question": "divides_test",
+ "skills": {
+  "divides_test": {
+   "takes": "two whole numbers, the first 1 or more",
+   "produces": "whether the first is a factor of the second, found from the second's quotient by the first (or the second written as the first times a whole number)"
+  },
+  "divides_test_ones_digit": {
+   "takes": "two whole numbers, the first 1, 2, 5 or 10",
+   "produces": "whether the first is a factor of the second, told from the second's ones digit"
+  },
+  "divides_test_multiples": {
+   "takes": "two whole numbers, the first 1 or more",
+   "produces": "whether the first is a factor of the second, by finding the first's multiples up to at least the second and seeing whether the second is one of them"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0cd1b123de.s54b513a6",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "q0dd014eee8.s743c3f1a",
+   "method": "divides_test_ones_digit",
+   "why": "reads the ones digit of the number and tells from it whether a divisor of 10 is a factor; on the same values the division method would divide, so these are other steps"
+  },
+  {
+   "solution": "q23acc3de23.s65fcec7d",
+   "method": "divides_test_ones_digit",
+   "why": "reads the ones digit of the number and tells from it whether a divisor of 10 is a factor; on the same values the division method would divide, so these are other steps"
+  },
+  {
+   "solution": "q2ebc6e534d.se4e3143b",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "q3bafdb8609.sd65654d4",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "q439bb92401.s60d3a9c0",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "q554316b29b.s2d2a71e2",
+   "method": "divides_test_ones_digit",
+   "why": "reads the ones digit of the number and tells from it whether a divisor of 10 is a factor; on the same values the division method would divide, so these are other steps"
+  },
+  {
+   "solution": "q554316b29b.s6eedad4a",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it; the ones digit read in s2 feeds nothing the answer uses (step division for job 2)",
+   "relabel": {
+    "s2": "base"
+   }
+  },
+  {
+   "solution": "q6e934434f0.s919ec1c3",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "q8039868383.s2ffb3e9e",
+   "method": "divides_test_multiples",
+   "why": "finds multiples of the tested number reaching the number and sees whether it is one of them; other steps than dividing on the same values"
+  },
+  {
+   "solution": "q88cfd3853c.s5602cd6f",
+   "method": "divides_test_multiples",
+   "why": "finds multiples of the tested number reaching the number and sees whether it is one of them; other steps than dividing on the same values; working out the two multiples around the number is the same route with a shorter list"
+  },
+  {
+   "solution": "q8920a083f7.sebb9c866",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "q977d2a09aa.sb74078da",
+   "method": "divides_test",
+   "why": "writes the number as the tested number times a whole number by regrouping a product: a group of steps that gives what dividing gives, then the division method's own from_factors step"
+  },
+  {
+   "solution": "q977d2a09aa.sbc030c41",
+   "method": "divides_test",
+   "why": "writes the number as the tested number times a whole number by regrouping a product: a group of steps that gives what dividing gives, then the division method's own from_factors step"
+  },
+  {
+   "solution": "q977d2a09aa.sfafaaef0",
+   "method": "divides_test",
+   "why": "writes the number as the tested number times a whole number by regrouping a product: a group of steps that gives what dividing gives, then the division method's own from_factors step"
+  },
+  {
+   "solution": "qa1fbf6592f.sc7cc80be",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "qac816f09af.s5cc6cfb6",
+   "method": "divides_test",
+   "why": "takes multiples of the tested number away and reads the answer from what is left: a group of steps that does what dividing does, so the division method"
+  },
+  {
+   "solution": "qb2aebb29f5.sd0a29e47",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "qc6507b7497.s7ef7cc42",
+   "method": "divides_test_multiples",
+   "why": "finds multiples of the tested number reaching the number and sees whether it is one of them; other steps than dividing on the same values"
+  },
+  {
+   "solution": "qc7df3627e2.scbbfd7ff",
+   "method": "divides_test",
+   "why": "takes multiples of the tested number away and reads the answer from what is left: a group of steps that does what dividing does, so the division method"
+  },
+  {
+   "solution": "qc7df3627e2.se09ef2ef",
+   "method": "divides_test",
+   "why": "takes multiples of the tested number away and reads the answer from what is left: a group of steps that does what dividing does, so the division method"
+  },
+  {
+   "solution": "qcbc86755a6.sff832e20",
+   "method": "divides_test_ones_digit",
+   "why": "reads the ones digit of the number and tells from it whether a divisor of 10 is a factor; on the same values the division method would divide, so these are other steps"
+  },
+  {
+   "solution": "qd29600bb09.s6ef05609",
+   "method": "divides_test",
+   "why": "takes multiples of the tested number away and reads the answer from what is left: a group of steps that does what dividing does, so the division method"
+  },
+  {
+   "solution": "qd6f098b3c2.s80223315",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "qd71fc5badf.s0c25c2e5",
+   "method": "divides_test_ones_digit",
+   "why": "reads the ones digit of the number and tells from it whether a divisor of 10 is a factor; on the same values the division method would divide, so these are other steps"
+  },
+  {
+   "solution": "qf28a735f31.s2053d25a",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "qf6bb8130f1.s824ad603",
+   "method": "divides_test",
+   "why": "finds the quotient of the number by the tested number (by dividing, a fact or a product with it as a factor) and reads the answer from it"
+  },
+  {
+   "solution": "qf7cd56137e.sc1ee4540",
+   "method": "divides_test_ones_digit",
+   "why": "reads the ones digit of the number and tells from it whether a divisor of 10 is a factor; on the same values the division method would divide, so these are other steps"
+  },
+  {
+   "solution": "qfcd7e5c25e.s23fef447",
+   "method": "divides_test_ones_digit",
+   "why": "reads the ones digit of the number and tells from it whether a divisor of 10 is a factor; on the same values the division method would divide, so these are other steps"
+  }
+ ],
+ "wording_gaps": [
+  "'by another skill that produces the same result from the same values': writing n as k times a whole number (from a fact, times_ten or regrouping) gives the quotient only when k divides n, in another form than [quotient, remainder]; judged as doing division another way, so one method with the division route",
+  "'A solution that takes different steps on values the nearest method handles with its own steps is another method': q88cfd3853c works out only the two multiples around n, not a list from k; put with the multiples method as the nearest, though it is also close to finding the greatest multiple not more than n in division"
+ ]
+}

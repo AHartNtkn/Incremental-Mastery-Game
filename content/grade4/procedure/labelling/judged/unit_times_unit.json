@@ -1,0 +1,152 @@
+{
+ "question": "unit_times_unit",
+ "skills": {
+  "unit_times_unit": {
+   "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)",
+   "produces": "their product as a count of the unit the two units multiplied make (tens times tens make hundreds)"
+  },
+  "unit_times_unit_counts_and_units": {
+   "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)",
+   "produces": "their product as a count of the unit the two units multiplied make, found by multiplying the two counts and, apart, the two units, then joining the product of the counts to the product of the units"
+  },
+  "unit_times_unit_count_first": {
+   "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)",
+   "produces": "their product, found by multiplying one factor's count by the other factor whole first, and giving that product the first factor's unit last"
+  },
+  "unit_times_unit_unit_first": {
+   "takes": "counts c and d (1 to 9) of place-value units of ten or more (such as c tens and d tens)",
+   "produces": "their product, found by multiplying the other factor by one factor's unit first, and that product by the first factor's count last"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q53ff44b704.s35c393de",
+   "method": "unit_times_unit",
+   "result_steps": [
+    "s1"
+   ],
+   "why": "One step multiplies the counts as a count of the unit the units make; writing that count as a number after is another skill used after the method."
+  },
+  {
+   "solution": "q5d642139f1.s754d7ca5",
+   "method": "unit_times_unit",
+   "result_steps": [
+    "s1"
+   ],
+   "why": "One step multiplies the counts as a count of the unit the units make; writing that count as a number after is another skill used after the method."
+  },
+  {
+   "solution": "q9987665117.sbda5a525",
+   "method": "unit_times_unit",
+   "result_steps": [
+    "s1"
+   ],
+   "why": "One step multiplies the counts as a count of the unit the units make; writing that count as a number after is another skill used after the method."
+  },
+  {
+   "solution": "qa43f5dbf7d.sbf7524c7",
+   "method": "unit_times_unit",
+   "result_steps": [
+    "s1"
+   ],
+   "why": "One step multiplies the counts as a count of the unit the units make; writing that count as a number after is another skill used after the method."
+  },
+  {
+   "solution": "qad6fc43236.sae93a5a2",
+   "method": "unit_times_unit",
+   "result_steps": [
+    "s1"
+   ],
+   "why": "One step multiplies the counts as a count of the unit the units make; writing that count as a number after is another skill used after the method."
+  },
+  {
+   "solution": "qb1c10b3085.s7cd91437",
+   "method": "unit_times_unit",
+   "result_steps": [
+    "s1"
+   ],
+   "why": "One step multiplies the counts as a count of the unit the units make; writing that count as a number after is another skill used after the method."
+  },
+  {
+   "solution": "qb92c4c70e4.s7365e13d",
+   "method": "unit_times_unit",
+   "result_steps": [
+    "s1"
+   ],
+   "why": "One step multiplies the counts as a count of the unit the units make; writing that count as a number after is another skill used after the method."
+  },
+  {
+   "solution": "qf18f364162.s668ab9ee",
+   "method": "unit_times_unit",
+   "result_steps": [
+    "s1"
+   ],
+   "why": "One step multiplies the counts as a count of the unit the units make; writing that count as a number after is another skill used after the method."
+  },
+  {
+   "solution": "qa34221fc68.s923efc59",
+   "method": "unit_times_unit",
+   "result_steps": [
+    "s1"
+   ],
+   "why": "One step multiplies the counts as a count of the unit the units make; writing that count as a number after is another skill used after the method."
+  },
+  {
+   "solution": "qec65d3cf86.s118908ba",
+   "method": "unit_times_unit",
+   "result_steps": [
+    "s1"
+   ],
+   "why": "One step multiplies the counts as a count of the unit the units make; writing that count as a number after is another skill used after the method."
+  },
+  {
+   "solution": "qea881c31b8.se31252ac",
+   "method": "unit_times_unit_counts_and_units",
+   "relabel": {
+    "s3": "base"
+   },
+   "why": "Multiplies the units (10 x 10) and the counts apart and joins them with times_ten; on the same values the one-step method takes different steps. The counts product is a one-digit fact, in the base."
+  },
+  {
+   "solution": "q6925a4620a.sea1ede37",
+   "method": "unit_times_unit_counts_and_units",
+   "result_steps": [
+    "s4"
+   ],
+   "why": "Counts product (base) and units product (times_ten) joined as a count of hundreds; the number written after is another skill."
+  },
+  {
+   "solution": "qbe4de85297.s3968ce08",
+   "method": "unit_times_unit_counts_and_units",
+   "result_steps": [
+    "s4"
+   ],
+   "why": "Counts and units multiplied apart and joined at s4; s5-s8 only rewrite that count of hundreds as a number, after the method."
+  },
+  {
+   "solution": "qec65d3cf86.sfcd97995",
+   "method": "unit_times_unit_count_first",
+   "result_steps": [
+    "s3"
+   ],
+   "why": "Regroups so one factor times the other's count goes first, then times the unit; different steps from multiplying the two counts; s4 only restates s3."
+  },
+  {
+   "solution": "qea881c31b8.s240e3467",
+   "method": "unit_times_unit_count_first",
+   "result_steps": [
+    "s4"
+   ],
+   "why": "The other factor times one factor's count first (4 x 20), then that many of the unit; s4 is the method's own attach step, s5 writes it as a number after."
+  },
+  {
+   "solution": "q470d5ffb11.sd98fa7b2",
+   "method": "unit_times_unit_unit_first",
+   "why": "The other factor times one factor's unit first (10 x 20), then by its count; on the same values the count-first and counts-multiplied methods take different steps."
+  }
+ ],
+ "wording_gaps": [
+  "\"A solution that takes different steps on values the nearest method handles with its own steps is another method\" vs \"The rule ... doesn't fix how finely a component's moves divide that work\": whether multiplying counts and units apart (counts_and_units) is a finer division of the one-step method or another method is not settled; split, as unit_times_digit's judgment did.",
+  "\"Reading something already shown on the screen isn't a step\": the rewrite steps reading 40 as 4 tens (q470d5ffb11.s1, qbe4de85297.s1, qea881c31b8.se31252ac.s1) may not be steps at all; left for job 2."
+ ]
+}

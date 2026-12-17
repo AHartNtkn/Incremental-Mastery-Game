@@ -1,0 +1,16 @@
+{
+ "question": "ratio_of",
+ "skills": {
+  "ratio_of_by_times_ten": {
+   "takes": "two whole numbers, the first 10 times the second",
+   "produces": "how many times the second the first is, found by multiplying the second by 10 and seeing that the product is the first"
+  }
+ },
+ "decisions": [
+  {"solution": "q16bbda9f40.s2e390810", "method": "ratio_of", "why": "finds at once the number the second is multiplied by to make the first: the method's one step"},
+  {"solution": "q64cc514f60.s2555cd44", "method": "ratio_of_by_times_ten", "why": "multiplies the second number by 10 (times_ten) and compares the product with the first; on the same values ratio_of finds the multiplier in its one step, so these are different steps and another method, kept; it works only where the first is 10 times the second, hence its takes"}
+ ],
+ "wording_gaps": [
+  "\"A solution that takes different steps on values the nearest method handles with its own steps is another method\" against \"A skill isn't one problem's quirk\": the times-ten route is a guess-and-check that works only where the answer is 10, and one collected problem uses it. P doesn't say whether a method that only reaches the values whose answer it guesses is a method of the question or a quirk of those values. Judged a method (with a takes predicate), as the brief keeps `_by_` ids that are methods by the sentences."
+ ]
+}

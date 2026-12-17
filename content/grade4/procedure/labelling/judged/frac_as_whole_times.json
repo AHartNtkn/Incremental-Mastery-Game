@@ -1,0 +1,26 @@
+{
+ "question": "frac_as_whole_times",
+ "skills": {
+  "frac_as_whole_times_by_ordered_factor_pairs": {
+   "takes": "a fraction",
+   "produces": "every way to write it as a whole number k times a fraction m/d with its denominator d, where k × m is its numerator and k and m are both at least 2 (k × m/d and m × k/d are two ways when k and m differ), in any order, found by listing the ordered pairs of whole numbers whose product is its numerator and writing each pair with both numbers at least 2 as the first number times the second over the denominator"
+  },
+  "frac_as_whole_times_by_whole_times_frac": {
+   "takes": "a fraction",
+   "produces": "every way to write it as a whole number k times a fraction m/d with its denominator d, where k × m is its numerator and k and m are both at least 2 (k × m/d and m × k/d are two ways when k and m differ), in any order, found by writing it as its numerator times the unit fraction, writing the numerator as a product of two whole numbers each at least 2, and multiplying the second of them by the unit fraction"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q6b3cd04b79.sfcb49052",
+   "method": "frac_as_whole_times_by_ordered_factor_pairs",
+   "why": "lists the ordered factor pairs of the numerator and writes each usable pair as k × m/d; no unit fraction or multiplication, so not the same steps as the other method"
+  },
+  {
+   "solution": "qf9090d7e1c.s23579bf3",
+   "method": "frac_as_whole_times_by_whole_times_frac",
+   "why": "writes the fraction as numerator × unit fraction, splits the numerator into two factors and multiplies one into the unit fraction; on the same fraction the factor-pair method takes different steps"
+  }
+ ],
+ "wording_gaps": []
+}

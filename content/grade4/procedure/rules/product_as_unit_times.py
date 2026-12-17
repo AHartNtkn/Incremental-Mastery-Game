@@ -63,6 +63,13 @@ def _multiply(k, x):
     return f"({k} {_X} {n})/{d}"
 
 
+def _times(k, unit):
+    w, n, d = _mixed(unit)
+    if w or n != 1 or isinstance(k, bool) or not isinstance(k, int):
+        raise ValueError((k, unit))
+    return f"{k} {_X} 1/{d}"
+
+
 def _over(n, d):
     if any(isinstance(v, bool) or not isinstance(v, int) for v in (n, d)) or d < 1:
         raise ValueError((n, d))
@@ -82,6 +89,12 @@ RULES = {
                      "numerator is the whole number times the fraction's numerator, not yet multiplied out",
             "run": _multiply,
             "same": lambda v: _re.sub(r"\s+", "", str(v)),
+        },
+        "times_unit": {
+            "words": "the whole number times the fraction's numerator, worked out, written as that many of the unit "
+                     "fraction of its denominator: the count times the unit fraction",
+            "run": _times,
+            "same": _times_unit,
         },
         "over": {
             "words": "the numerator worked out, written over the denominator: one fraction",

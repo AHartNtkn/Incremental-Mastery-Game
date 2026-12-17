@@ -1,0 +1,14 @@
+{
+ "question": "part_plus_times_overlap",
+ "skills": {
+  "part_plus_times_overlap_second_then_add": {
+   "takes": "an amount a, a whole number k (a second amount is k times a) and an amount d taken from each when they are joined",
+   "produces": "the length of the two joined, by taking d twice off the first amount and adding the second amount to what is left"
+  }
+ },
+ "decisions": [
+  {"solution": "q31a95f78fd.sdba724e4", "method": "part_plus_times_overlap", "why": "counts k + 1 copies, finds their total and takes d twice off it"},
+  {"solution": "q31a95f78fd.s0cd73364", "method": "part_plus_times_overlap_second_then_add", "why": "takes d twice off the first amount, finds the second amount (k times the first) and adds; on the same values the copies method multiplies k + 1 times the first and subtracts from that total, so the steps differ"}
+ ],
+ "wording_gaps": []
+}

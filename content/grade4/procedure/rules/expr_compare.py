@@ -83,16 +83,6 @@ def _cmp(a, b):
 
 
 
-def _bound(left, part):
-    """A sum of positive numbers, and how one of its addends compares with the other side: the sum compared with it."""
-    t = _tokens(left)
-    if "+" not in t or "−" in t or "÷" in t or any(isinstance(v, _F) and v <= 0 for v in t):
-        raise ValueError("not a sum of positive numbers")
-    if part not in (">", "="):
-        raise ValueError("an addend below the other side settles nothing")
-    return ">"
-
-
 RULES = {
     "expr_compare": {
         "result": {
@@ -104,11 +94,6 @@ RULES = {
         "compare": {
             "words": "two expressions, or the values they work out to: the first's value compared with the second's",
             "run": lambda left, right: _cmp(_eval(str(left)), _eval(str(right))),
-        },
-        "bound": {
-            "words": "a sum of positive numbers, and that one of its addends is already at least the other side: the "
-                     "sum is greater, since adding more only makes it greater",
-            "run": _bound,
         },
     },
 }

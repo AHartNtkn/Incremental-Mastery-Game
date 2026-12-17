@@ -1,0 +1,98 @@
+{
+ "question": "dec_compare",
+ "skills": {
+  "dec_compare": {
+   "takes": "two decimals with up to two places",
+   "produces": "which decimal is greater, or that they are equal, by comparing their digits from the largest place down"
+  },
+  "dec_compare_number_line": {
+   "takes": "two decimals with up to two places",
+   "produces": "which decimal is greater, or that they are equal, by placing both on a number line marked in tenths and hundredths and taking the one farther right"
+  },
+  "dec_compare_hundredths": {
+   "takes": "two decimals with up to two places",
+   "produces": "which decimal is greater, or that they are equal, by writing both as counts of hundredths (fractions over 100) and comparing the counts"
+  }
+ },
+ "decisions": [
+  {
+   "solution": "q0058236a13.s16a4885c",
+   "method": "dec_compare_number_line",
+   "why": "places the numbers on a number line and takes the one farther right: on the same problem the digit-by-digit method takes no such steps, so another method"
+  },
+  {
+   "solution": "q04cf7aeb3f.s85f6155d",
+   "method": "dec_compare_hundredths",
+   "why": "writes both numbers as hundredths and compares the counts: on the same problem the digit-by-digit method takes no such steps, so another method"
+  },
+  {
+   "solution": "q10ac80e06f.s3d947d6d",
+   "method": "dec_compare_number_line",
+   "why": "places the numbers on a number line and takes the one farther right: on the same problem the digit-by-digit method takes no such steps, so another method; only one of the two numbers is placed as divided"
+  },
+  {
+   "solution": "q224344aa6a.s3f1eb375",
+   "method": "dec_compare_hundredths",
+   "why": "writes both numbers as hundredths and compares the counts: on the same problem the digit-by-digit method takes no such steps, so another method"
+  },
+  {
+   "solution": "q6b55baab69.s469cf6e3",
+   "method": "dec_compare_number_line",
+   "why": "places the numbers on a number line and takes the one farther right: on the same problem the digit-by-digit method takes no such steps, so another method; only one of the two numbers is placed as divided"
+  },
+  {
+   "solution": "qa34d729eff.sc98b918d",
+   "method": "dec_compare",
+   "why": "compares the two decimals directly by their digits (where divided, deciding the largest place where they differ first)"
+  },
+  {
+   "solution": "qab6cd7873a.sccab22d3",
+   "method": "dec_compare_number_line",
+   "why": "places the numbers on a number line and takes the one farther right: on the same problem the digit-by-digit method takes no such steps, so another method; writing one decimal as a fraction before placing it is a step the method does not need, kept as decimal_to_fraction"
+  },
+  {
+   "solution": "qac1826afcd.sfabc4dae",
+   "method": "dec_compare",
+   "why": "compares the two decimals directly by their digits (where divided, deciding the largest place where they differ first)"
+  },
+  {
+   "solution": "qbf1914b91d.s3881ddfe",
+   "method": "dec_compare_hundredths",
+   "why": "writes both numbers as hundredths and compares the counts: on the same problem the digit-by-digit method takes no such steps, so another method; writing them as hundredths by decimal_to_fraction and equiv_with_denominator is a group of steps doing the method's hundredths step, which keeps the method"
+  },
+  {
+   "solution": "qc8a503621a.s658579a4",
+   "method": "dec_compare",
+   "why": "compares the two decimals directly by their digits (where divided, deciding the largest place where they differ first)"
+  },
+  {
+   "solution": "qdd8181847a.see5ed8e4",
+   "method": "dec_compare_hundredths",
+   "why": "writes both numbers as hundredths and compares the counts: on the same problem the digit-by-digit method takes no such steps, so another method"
+  },
+  {
+   "solution": "qe2b132d063.s012e16f6",
+   "method": "dec_compare",
+   "why": "compares the two decimals directly by their digits (where divided, deciding the largest place where they differ first)"
+  },
+  {
+   "solution": "qe9160b207e.s5c58f997",
+   "method": "dec_compare",
+   "why": "compares the two decimals directly by their digits (where divided, deciding the largest place where they differ first)"
+  },
+  {
+   "solution": "qeefa713e78.sd16ffa17",
+   "method": "dec_compare",
+   "why": "compares the two decimals directly by their digits (where divided, deciding the largest place where they differ first)"
+  },
+  {
+   "solution": "qf8d0755ee1.s3cc9d437",
+   "method": "dec_compare_number_line",
+   "why": "places the numbers on a number line and takes the one farther right: on the same problem the digit-by-digit method takes no such steps, so another method; writing one decimal as a fraction before placing it is a step the method does not need, kept as decimal_to_fraction"
+  }
+ ],
+ "wording_gaps": [
+  "\"When a combination is its own skill\" (\"If every problem uses the same skills in the same order, the method is just practice\") against \"Where one problem can be solved by two methods, each method is a separate skill\": dec_compare_hundredths is writing both as hundredths and then comparing counts of one unit, close to decimal_to_fraction (with a rename) followed by comparing same-denominator fractions; kept as a method because its hundredths step is no one listed skill (a tenths decimal needs decimal_to_fraction and equiv_with_denominator), but if that step is judged to be those skills the method would be practice and P does not say where its problems would go.",
+  "\"Two solutions use the same method when they take the same steps\": solutions of one step (compare) show no steps beyond the skill whole; they were put with the digit-by-digit method, whose compare works on the decimals as given, the only method whose steps a one-step division matches."
+ ]
+}
