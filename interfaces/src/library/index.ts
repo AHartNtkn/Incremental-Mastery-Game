@@ -12,6 +12,7 @@ import { equivScale } from "./grade4/equiv_scale";
 import { drawAngle } from "./grade4/draw_angle";
 import { productAB1 } from "./grade4/multiply";
 import { composeUnits } from "./grade4/compose_units";
+import { timeBefore } from "./grade4/time_before";
 
 export const LIBRARY: Record<string, Record<string, AnyDef>> = {
   grade4: {
@@ -25,5 +26,6 @@ export const LIBRARY: Record<string, Record<string, AnyDef>> = {
     "prime_test_by_factor_pairs": primeTestByFactorPairs,
     "primes_among": primesAmong,
     "equiv_scale": equivScale,
+    "time_before": timeBefore,
   },
 };
