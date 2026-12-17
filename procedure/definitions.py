@@ -119,6 +119,19 @@ def value_kind(v):
     return str(type(v).__name__)
 
 
+def result_inputs(rules):
+    """[(name, whether it may be left out)] of the inputs a skill's rule `result` takes, or None where it has none."""
+    import inspect
+    r = rules.get("result")
+    if not r:
+        return None
+    f = r.get("check") or r.get("run")
+    ps = list(inspect.signature(f).parameters.values())[1 if "check" in r else 0:]
+    if any(q.kind in (q.VAR_POSITIONAL, q.VAR_KEYWORD) for q in ps):
+        return None
+    return [(q.name, q.default is not q.empty) for q in ps]
+
+
 def givens_of(forms):
     """{given: kind} over the forms of a skill's problems; a given some forms lack says so."""
     per = []
@@ -181,13 +194,15 @@ def build(subject):
     _, divided, _ = solutions.read(subject)
     import rules as R
     step_rules = R.load(subject)
-    on_steps = {}
+    on_steps, input_kinds = {}, {}  # input_kinds: skill -> input name -> the kinds steps using it record
     for key, lab in labels["steps"].items():
         k, st = key.rsplit(".", 1)
         rec = next((x for x in divided.get(k, {}).get("steps", []) if x["id"] == st), None)
         if rec is not None:
             if "inputs" in rec:  # written as values: what it works on, exactly
                 on_steps.setdefault(lab, []).extend(numbers(rec["inputs"]))
+                for name, v in rec["inputs"].items():
+                    input_kinds.setdefault(lab, {}).setdefault(name, set()).add(value_kind(v))
                 continue
             text = str(rec["produces"]).split(": ")[0].split(" = ")[0]
             on_steps.setdefault(lab, []).extend(numbers(text))
@@ -217,6 +232,15 @@ def build(subject):
         else:
             givens = (labels["skills"].get(g) or {}).get("givens") or \
                 givens_of(sorted({forms[p] for p in problems.get(g, []) if p in forms}))
+            names = result_inputs(step_rules.get(g, {}))
+            if names is not None:
+                # what the skill takes is what its rule `result` takes, by those names (P step 3, "Each step's
+                # rule": the rule works for any values the skill takes); each one's kind as its problems write it,
+                # else as the steps that use it whole record it. An input the rule lets be left out says so.
+                kinds = {k: v.replace(" (only in some problems)", "") for k, v in (givens or {}).items()}
+                seen = input_kinds.get(g, {})
+                givens = {k: (kinds.get(k) or " or ".join(sorted(seen.get(k, ()))) or "(its kind isn't written anywhere)")
+                          + (" (may be left out)" if optional else "") for k, optional in names}
         if givens and bound:
             # what its steps work on isn't told apart by given, so each given is held to the skill's bound
             givens = {k: v + f", every number in it at most {size(bound)}" for k, v in givens.items()}

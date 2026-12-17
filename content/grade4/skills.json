@@ -159,7 +159,7 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "angle": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); rays: a list, each item a list, each item a list, each item a whole number, every number in it at most 1,000"
+    "angle": "a record of points: a record keyed by labels or numbers, each value a list, each item a whole number; rays: a list, each item a list, each item a list, each item a whole number, every number in it at most 1,000"
    },
    "method_steps": {
     "steps": [
@@ -280,10 +280,9 @@
     "sum"
    ],
    "givens": {
-    "d": "a whole number (only in some problems), every number in it at most 1,000",
-    "known": "a list, each item a whole number or an empty list (only in some problems), every number in it at most 1,000",
-    "n": "a whole number (only in some problems), every number in it at most 1,000",
-    "whole": "a whole number (only in some problems), every number in it at most 1,000"
+    "known": "a list, each item a whole number or an empty list (may be left out), every number in it at most 1,000",
+    "n": "a whole number (may be left out), every number in it at most 1,000",
+    "whole": "a whole number, every number in it at most 1,000"
    },
    "method_steps": {
     "steps": [
@@ -431,8 +430,8 @@
    ],
    "givens": {
     "areas": "a list, each item a whole number, every number in it at most 10,000",
-    "left": "a whole number, every number in it at most 10,000",
-    "lengths": "a list, each item a whole number or nothing, every number in it at most 10,000",
+    "left": "a whole number (may be left out), every number in it at most 10,000",
+    "lengths": "a list, each item a whole number or nothing (may be left out), every number in it at most 10,000",
     "side": "a whole number, every number in it at most 10,000"
    },
    "method_steps": {
@@ -1496,7 +1495,7 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "half": "a record of line: a list, each item a list, each item a whole number; path: a list, each item a list, each item a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); polygon: a list, each item a list, each item a whole number (only in some problems), every number in it at most 10"
+    "half": "a record of line: a list, each item a list, each item a whole number; path: a list, each item a list, each item a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number, every number in it at most 10"
    },
    "method_steps": {
     "steps": [
@@ -1558,7 +1557,7 @@
    "extras": [],
    "givens": {
     "paper": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
-    "shape": "a record of equal_sides: a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a whole number (only in some problems); obtuse_angles: a whole number (only in some problems); parallel_pairs: a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a whole number (only in some problems); right_angles: a whole number (only in some problems); sides: a whole number, every number in it at most 100"
+    "shape": "a record of equal_sides: a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a whole number; obtuse_angles: a whole number; parallel_pairs: a list, each item a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a whole number; right_angles: a whole number; sides: a whole number, every number in it at most 100"
    },
    "method_steps": {
     "steps": [
@@ -1758,11 +1757,11 @@
     "unit_times_digit"
    ],
    "givens": {
-    "a": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000",
-    "b": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000",
-    "q": "a fraction or a mixed number or a whole number (only in some problems), every number in it at most 100,000",
-    "to": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000",
-    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000"
+    "a": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100,000",
+    "b": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100,000",
+    "q": "a fraction or a mixed number or a whole number (may be left out), every number in it at most 100,000",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100,000",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100,000"
    },
    "method_steps": {
     "steps": [
@@ -2571,8 +2570,8 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "counts": "a record keyed by labels or numbers, each value a whole number (only in some problems), every number in it at most 1,000",
-    "x": "a decimal (only in some problems), every number in it at most 1,000"
+    "counts": "a record keyed by labels or numbers, each value a whole number (may be left out), every number in it at most 1,000",
+    "x": "a decimal (may be left out), every number in it at most 1,000"
    },
    "method_steps": {
     "steps": [
@@ -2905,14 +2904,8 @@
    ],
    "extras": [],
    "givens": {
-    "P": "a whole number (only in some problems), every number in it at most 1,000,000",
-    "a": "a whole number (only in some problems), every number in it at most 1,000,000",
-    "b": "a whole number (only in some problems), every number in it at most 1,000,000",
-    "change": "a whole number (only in some problems), every number in it at most 1,000,000",
-    "end": "a whole number (only in some problems), every number in it at most 1,000,000",
-    "l": "a whole number (only in some problems), every number in it at most 1,000,000",
-    "s": "a whole number (only in some problems), every number in it at most 1,000,000",
-    "t": "a whole number (only in some problems), every number in it at most 1,000,000"
+    "a": "a whole number, every number in it at most 1,000,000",
+    "b": "a whole number, every number in it at most 1,000,000"
    },
    "method_steps": {
     "steps": [
@@ -3119,7 +3112,7 @@
     "whole_compare"
    ],
    "givens": {
-    "choose": "a whole number (only in some problems), every number in it at most 100,000",
+    "choose": "a whole number (may be left out), every number in it at most 100,000",
     "digits": "a list, each item a whole number, every number in it at most 100,000",
     "t": "a whole number, every number in it at most 100,000",
     "u": "a whole number, every number in it at most 100,000",
@@ -3198,12 +3191,8 @@
     "units_in"
    ],
    "givens": {
-    "a": "a whole number (only in some problems), every number in it at most 100,000",
-    "b": "a whole number (only in some problems), every number in it at most 100,000",
-    "k": "a whole number (only in some problems), every number in it at most 100,000",
-    "n": "a whole number (only in some problems), every number in it at most 100,000",
-    "t": "a whole number (only in some problems), every number in it at most 100,000",
-    "x": "a whole number (only in some problems), every number in it at most 100,000"
+    "a": "a whole number, every number in it at most 100,000",
+    "b": "a whole number, every number in it at most 100,000"
    },
    "method_steps": {
     "steps": [
@@ -3287,9 +3276,10 @@
     "units_in"
    ],
    "givens": {
-    "c": "a whole number (only in some problems), every number in it at most 100,000",
-    "counts": "a record keyed by labels or numbers, each value a whole number (only in some problems), every number in it at most 100,000",
-    "u": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000"
+    "b": "a whole number (may be left out), every number in it at most 100,000",
+    "c": "a whole number (may be left out), every number in it at most 100,000",
+    "counts": "a record keyed by labels or numbers, each value a whole number (may be left out), every number in it at most 100,000",
+    "u": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100,000"
    },
    "method_steps": {
     "steps": [
@@ -3326,11 +3316,11 @@
    ],
    "extras": [],
    "givens": {
-    "a": "a whole number (only in some problems), every number in it at most 100,000",
-    "b": "a whole number (only in some problems), every number in it at most 100,000",
-    "p": "a whole number (only in some problems), every number in it at most 100,000",
-    "t": "a whole number (only in some problems), every number in it at most 100,000",
-    "x": "a whole number (only in some problems), every number in it at most 100,000"
+    "a": "a whole number (may be left out), every number in it at most 100,000",
+    "b": "a whole number (may be left out), every number in it at most 100,000",
+    "p": "a whole number (may be left out), every number in it at most 100,000",
+    "t": "a whole number (may be left out), every number in it at most 100,000",
+    "x": "a whole number (may be left out), every number in it at most 100,000"
    },
    "method_steps": {
     "steps": [
@@ -3944,7 +3934,8 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "line": "a record of lines: a list, each item a list, each item a list, each item a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number, every number in it at most 100"
+    "line": "a record of lines: a list, each item a list, each item a list, each item a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number, every number in it at most 100",
+    "point": "(its kind isn't written anywhere) (may be left out), every number in it at most 100"
    },
    "method_steps": {
     "steps": [
@@ -4213,7 +4204,7 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "k": "a whole number (only in some problems), every number in it at most 100",
+    "k": "a whole number (may be left out), every number in it at most 100",
     "x": "a fraction, every number in it at most 100"
    },
    "method_steps": {
@@ -4376,9 +4367,8 @@
     "whole_times_frac"
    ],
    "givens": {
-    "d": "a whole number (only in some problems), every number in it at most 10,000",
-    "x": "a fraction or a mixed number, every number in it at most 10,000",
-    "y": "a fraction (only in some problems), every number in it at most 10,000"
+    "d": "a whole number, every number in it at most 10,000",
+    "x": "a fraction or a mixed number, every number in it at most 10,000"
    },
    "method_steps": {
     "steps": [
@@ -4554,10 +4544,10 @@
     "whole_times_frac"
    ],
    "givens": {
-    "left": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000",
-    "right": "a fraction or a whole number (only in some problems), every number in it at most 100,000",
-    "x": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000",
-    "y": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000"
+    "left": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100,000",
+    "right": "a fraction or a whole number (may be left out), every number in it at most 100,000",
+    "x": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100,000",
+    "y": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100,000"
    },
    "method_steps": {
     "steps": [
@@ -4795,7 +4785,7 @@
     "sum"
    ],
    "givens": {
-    "figure": "a record of lines: a list, each item text (an amount with its unit, a time, a name or a statement, as written); meet: text (an amount with its unit, a time, a name or a statement, as written); rays: a list, each item text (an amount with its unit, a time, a name or a statement, as written) (only in some problems); right: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000",
+    "figure": "a record of lines: a list, each item text (an amount with its unit, a time, a name or a statement, as written); meet: text (an amount with its unit, a time, a name or a statement, as written); rays: a list, each item text (an amount with its unit, a time, a name or a statement, as written); right: text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "find": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
     "known": "a record keyed by labels or numbers, each value a whole number, every number in it at most 1,000"
    },
@@ -4847,7 +4837,7 @@
    "extras": [],
    "givens": {
     "claim": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000",
-    "figure": "a record of equal: a list, each item a list, each item a whole number (only in some problems); labels: a record keyed by labels or numbers, each value a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number; right: a list, each item a whole number (only in some problems); unit: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000"
+    "figure": "a record of equal: a list, each item a list, each item a whole number; labels: a record keyed by labels or numbers, each value a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number; right: a list, each item a whole number; unit: text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
    "method_steps": {
     "steps": [
@@ -4886,8 +4876,8 @@
     "whole_compare"
    ],
    "givens": {
-    "a": "a record of difference: a list, each item a record of units: a record keyed by labels or numbers, each value a whole number (only in some problems); expanded: a list, each item a whole number (only in some problems); units: a record keyed by labels or numbers, each value a whole number (only in some problems), every number in it at most 1,000,000",
-    "b": "a record of standard: a whole number (only in some problems); sum: a list, each item a record of units: a record keyed by labels or numbers, each value a whole number (only in some problems); units: a record keyed by labels or numbers, each value a whole number (only in some problems); words: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000"
+    "a": "a record of difference: a list, each item a record of units: a record keyed by labels or numbers, each value a whole number; expanded: a list, each item a whole number; units: a record keyed by labels or numbers, each value a whole number, every number in it at most 1,000,000",
+    "b": "a record of standard: a whole number; sum: a list, each item a record of units: a record keyed by labels or numbers, each value a whole number; units: a record keyed by labels or numbers, each value a whole number; words: text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
    "method_steps": {
     "steps": [
@@ -5807,9 +5797,9 @@
     "mixed_notation"
    ],
    "givens": {
-    "d": "a whole number (only in some problems), every number in it at most 10,000",
-    "k": "a whole number (only in some problems), every number in it at most 10,000",
-    "m": "a whole number (only in some problems), every number in it at most 10,000",
+    "d": "a whole number (may be left out), every number in it at most 10,000",
+    "k": "a whole number (may be left out), every number in it at most 10,000",
+    "m": "a whole number (may be left out), every number in it at most 10,000",
     "x": "a fraction or a mixed number or a whole number, every number in it at most 10,000"
    },
    "method_steps": {
@@ -5858,8 +5848,9 @@
    ],
    "extras": [],
    "givens": {
-    "d": "a whole number, every number in it at most 10",
-    "m": "a whole number, every number in it at most 10",
+    "d": "a whole number (may be left out), every number in it at most 10",
+    "k": "(its kind isn't written anywhere) (may be left out), every number in it at most 10",
+    "m": "a whole number (may be left out), every number in it at most 10",
     "x": "a fraction, every number in it at most 10"
    },
    "method_steps": {
@@ -6701,7 +6692,7 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "shape": "a record of lines: a list, each item a list, each item a list, each item a whole number (only in some problems); segments: a list, each item a list, each item a list, each item a whole number (only in some problems), every number in it at most 100"
+    "shape": "a record of lines: a list, each item a list, each item a list, each item a whole number; segments: a list, each item a list, each item a list, each item a whole number, every number in it at most 100"
    },
    "method_steps": {
     "steps": [
@@ -7075,7 +7066,7 @@
    ],
    "givens": {
     "order": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000",
-    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 1,000,000",
     "xs": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
    "method_steps": {
@@ -7315,7 +7306,7 @@
    ],
    "givens": {
     "part": "a decimal or a fraction or a mixed number or a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000",
-    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000,000",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 1,000,000",
     "whole": "a mixed number or a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
    "method_steps": {
@@ -7536,7 +7527,7 @@
    "givens": {
     "a": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000",
     "b": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000",
-    "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10,000"
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 10,000"
    },
    "method_steps": {
     "steps": [
@@ -7615,7 +7606,8 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "xs": "a list, each item a fraction or a whole number, every number in it at most 1,000"
+    "x": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 1,000",
+    "xs": "a list, each item a fraction or a whole number (may be left out), every number in it at most 1,000"
    },
    "method_steps": {
     "steps": [
@@ -8169,7 +8161,7 @@
     "to_mixed"
    ],
    "givens": {
-    "coins": "a record of dime: a whole number (only in some problems); penny: a whole number (only in some problems); quarter: a whole number (only in some problems), every number in it at most 1,000"
+    "coins": "a record of dime: a whole number; penny: a whole number; quarter: a whole number, every number in it at most 1,000"
    },
    "method_steps": {
     "steps": [
@@ -8327,8 +8319,8 @@
     "to_mixed"
    ],
    "givens": {
-    "a": "a record of dime: a whole number (only in some problems); dollar: a whole number (only in some problems); penny: a whole number (only in some problems), every number in it at most 100",
-    "b": "a record of dime: a whole number (only in some problems); dollar: a whole number (only in some problems); penny: a whole number (only in some problems); quarter: a whole number (only in some problems), every number in it at most 100"
+    "a": "a record of dime: a whole number; dollar: a whole number; penny: a whole number, every number in it at most 100",
+    "b": "a record of dime: a whole number; dollar: a whole number; penny: a whole number; quarter: a whole number, every number in it at most 100"
    },
    "method_steps": {
     "steps": [
@@ -8384,7 +8376,7 @@
    "extras": [],
    "givens": {
     "a": "a record of dime: a whole number; dollar: a whole number; penny: a whole number, every number in it at most 100",
-    "b": "a record of dime: a whole number (only in some problems); dollar: a whole number; penny: a whole number (only in some problems); quarter: a whole number, every number in it at most 100"
+    "b": "a record of dime: a whole number; dollar: a whole number; penny: a whole number; quarter: a whole number, every number in it at most 100"
    },
    "method_steps": {
     "steps": [
@@ -8564,8 +8556,8 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "facts": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
-    "shape": "a record of polygon: a list, each item a list, each item a whole number (only in some problems); polygons: a list, each item a list, each item a list, each item a whole number (only in some problems), every number in it at most 100"
+    "facts": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100",
+    "shape": "a record of polygon: a list, each item a list, each item a whole number; polygons: a list, each item a list, each item a list, each item a whole number, every number in it at most 100"
    },
    "method_steps": {
     "steps": [
@@ -8591,7 +8583,7 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "polygon": "text (an amount with its unit, a time, a name or a statement, as written)",
+    "polygon": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out)",
     "vertices": "a list, each item text (an amount with its unit, a time, a name or a statement, as written)"
    },
    "method_steps": {
@@ -8650,7 +8642,7 @@
     "to_mixed"
    ],
    "givens": {
-    "line": "a record of from: a whole number (only in some problems); labels: a record keyed by labels or numbers, each value a whole number or a record keyed by labels or numbers, each value text (an amount with its unit, a time, a name or a statement, as written) (only in some problems); parts: a whole number (only in some problems); ticks: a whole number (only in some problems); to: a whole number (only in some problems), every number in it at most 1,000,000",
+    "line": "a record of from: a whole number; labels: a record keyed by labels or numbers, each value a whole number or a record keyed by labels or numbers, each value text (an amount with its unit, a time, a name or a statement, as written); parts: a whole number; ticks: a whole number; to: a whole number, every number in it at most 1,000,000",
     "x": "a decimal or a fraction or a mixed number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000,000"
    },
    "method_steps": {
@@ -9415,8 +9407,8 @@
     "whole_times_frac"
    ],
    "givens": {
-    "amounts": "a list, each item a whole number (only in some problems), every number in it at most 100,000",
-    "each": "a list, each item a fraction (only in some problems), every number in it at most 100,000",
+    "amounts": "a list, each item a whole number (may be left out), every number in it at most 100,000",
+    "each": "a list, each item a fraction (may be left out), every number in it at most 100,000",
     "n": "a whole number, every number in it at most 100,000"
    },
    "method_steps": {
@@ -9771,8 +9763,7 @@
    "extras": [],
    "givens": {
     "a": "a whole number, every number in it at most 100,000",
-    "b": "a whole number, every number in it at most 100,000",
-    "x": "a whole number (only in some problems), every number in it at most 100,000"
+    "b": "a whole number, every number in it at most 100,000"
    },
    "method_steps": {
     "steps": [
@@ -10405,8 +10396,8 @@
    ],
    "extras": [],
    "givens": {
-    "A": "a whole number (only in some problems), every number in it at most 10,000",
-    "area": "a whole number (only in some problems), every number in it at most 10,000",
+    "A": "a whole number (may be left out), every number in it at most 10,000",
+    "area": "a whole number (may be left out), every number in it at most 10,000",
     "side": "a whole number, every number in it at most 10,000"
    },
    "method_steps": {
@@ -10536,8 +10527,8 @@
    "extras": [],
    "givens": {
     "sides": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
-    "turns": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
-    "unit": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
+    "turns": "a list, each item text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100",
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100"
    },
    "method_steps": {
     "steps": [
@@ -10727,7 +10718,8 @@
    "extras": [],
    "givens": {
     "item": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10",
-    "k": "a whole number, every number in it at most 10",
+    "k": "a whole number (may be left out), every number in it at most 10",
+    "limit": "(its kind isn't written anywhere) (may be left out), every number in it at most 10",
     "unit": "a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
    "method_steps": {
@@ -11067,7 +11059,7 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "condition": "a record of acute_angles: a whole number (only in some problems); obtuse_angles: a whole number (only in some problems); right_angles: a whole number (only in some problems), every number in it at most 10",
+    "condition": "a record of acute_angles: a whole number; obtuse_angles: a whole number; right_angles: a whole number, every number in it at most 10",
     "shape": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
    },
    "method_steps": {
@@ -11181,7 +11173,7 @@
    ],
    "givens": {
     "P": "a whole number, every number in it at most 1,000",
-    "shape": "a record of labels: a record keyed by labels or numbers, each value a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a record keyed by labels or numbers, each value text (an amount with its unit, a time, a name or a statement, as written); line: a list, each item a list, each item a whole number (only in some problems); lines: a list, each item a list, each item a list, each item a whole number (only in some problems); points: a record keyed by labels or numbers, each value a list, each item a whole number (only in some problems); polygon: a list, each item a list, each item a whole number; symmetry_lines: a whole number (only in some problems); unit: text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000"
+    "shape": "a record of labels: a record keyed by labels or numbers, each value a whole number or text (an amount with its unit, a time, a name or a statement, as written) or a record keyed by labels or numbers, each value text (an amount with its unit, a time, a name or a statement, as written); line: a list, each item a list, each item a whole number; lines: a list, each item a list, each item a list, each item a whole number; points: a record keyed by labels or numbers, each value a list, each item a whole number; polygon: a list, each item a list, each item a whole number; symmetry_lines: a whole number; unit: text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
    "method_steps": {
     "steps": [
@@ -11271,8 +11263,9 @@
    ],
    "extras": [],
    "givens": {
-    "p": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10",
-    "to": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 10"
+    "P": "(its kind isn't written anywhere) (may be left out), every number in it at most 10",
+    "p": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 10",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 10"
    },
    "method_steps": {
     "steps": [
@@ -11318,9 +11311,9 @@
     "convert"
    ],
    "givens": {
-    "P": "a whole number (only in some problems), every number in it at most 10,000",
-    "p": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 10,000",
-    "to": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 10,000"
+    "P": "a whole number (may be left out), every number in it at most 10,000",
+    "p": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 10,000",
+    "to": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 10,000"
    },
    "method_steps": {
     "steps": [
@@ -11386,11 +11379,9 @@
    ],
    "extras": [],
    "givens": {
-    "a": "a whole number (only in some problems), every number in it at most 1,000,000",
-    "b": "a whole number (only in some problems), every number in it at most 1,000,000",
-    "ds": "a list, each item a whole number (only in some problems), every number in it at most 1,000,000",
-    "ns": "a list, each item a whole number (only in some problems), every number in it at most 1,000,000",
-    "others": "a list, each item a whole number or an empty list (only in some problems), every number in it at most 1,000,000"
+    "a": "a whole number (may be left out), every number in it at most 1,000,000",
+    "b": "a whole number (may be left out), every number in it at most 1,000,000",
+    "ns": "a list, each item a whole number (may be left out), every number in it at most 1,000,000"
    },
    "method_steps": {
     "steps": [
@@ -12024,7 +12015,7 @@
    "givens": {
     "b": "a whole number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100,000",
     "k": "a whole number, every number in it at most 100,000",
-    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000"
+    "unit": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100,000"
    },
    "method_steps": {
     "steps": [
@@ -12242,11 +12233,11 @@
     "from_unit_counts_regroup"
    ],
    "givens": {
-    "a": "a whole number (only in some problems), every number in it at most 100,000",
-    "b": "a whole number (only in some problems), every number in it at most 100,000",
-    "c": "a whole number (only in some problems), every number in it at most 100,000",
-    "counts": "a record keyed by labels or numbers, each value a whole number (only in some problems), every number in it at most 100,000",
-    "u": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100,000"
+    "a": "a whole number (may be left out), every number in it at most 100,000",
+    "b": "a whole number (may be left out), every number in it at most 100,000",
+    "c": "a whole number (may be left out), every number in it at most 100,000",
+    "counts": "a record keyed by labels or numbers, each value a whole number (may be left out), every number in it at most 100,000",
+    "u": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 100,000"
    },
    "method_steps": {
     "steps": [
@@ -12988,7 +12979,7 @@
    "contains": [],
    "extras": [],
    "givens": {
-    "d": "a whole number, 1 or more, every number in it at most 1,000",
+    "d": "a whole number, 1 or more (may be left out), every number in it at most 1,000",
     "w": "a whole number (or a fraction whose numerator is a multiple of its denominator), every number in it at most 1,000"
    },
    "own_steps": [],
@@ -13125,7 +13116,8 @@
    ],
    "givens": {
     "k": "a whole number, every number in it at most 1,000",
-    "order": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 1,000",
+    "order": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 1,000",
+    "within": "text (an amount with its unit, a time, a name or a statement, as written) (may be left out), every number in it at most 1,000",
     "x": "a fraction, every number in it at most 1,000"
    },
    "method_steps": {
@@ -13237,9 +13229,7 @@
    ],
    "extras": [],
    "givens": {
-    "a": "a mixed number (only in some problems), every number in it at most 100",
-    "expr": "text (an amount with its unit, a time, a name or a statement, as written) (only in some problems), every number in it at most 100",
-    "k": "a whole number (only in some problems), every number in it at most 100"
+    "expr": "text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100"
    },
    "method_steps": {
     "steps": [
