@@ -501,7 +501,8 @@
   "area_rows_equiv_by_frac_add_like_whole_times_frac": {
    "contains": [
     "equiv_scale",
-    "frac_add_like_by_whole_times_frac"
+    "frac_add_like",
+    "whole_times_frac"
    ],
    "extras": [],
    "givens": {
@@ -969,6 +970,19 @@
    "sampled": [],
    "takes": "a problem of form frac_sum|xs:[frac,mixed] that more than one of the methods before this skill solves; every number in what it takes is at most 100"
   },
+  "choose:frac_sum|xs:[frac]": {
+   "contains": [
+    "frac_add_like_make_one"
+   ],
+   "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction, every number in it at most 100"
+   },
+   "own_steps": [],
+   "produces": "a method among those that solves it (where several of them do, any of those counts)",
+   "sampled": [],
+   "takes": "a problem of form frac_sum|xs:[frac] that more than one of the methods before this skill solves; every number in what it takes is at most 100"
+  },
   "choose:frac_sum|xs:[mixed]": {
    "contains": [
     "mixed_add_make_one"
@@ -1106,7 +1120,7 @@
   },
   "choose:take_away_many|x:frac,ys:[frac]": {
    "contains": [
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "take_away_many"
    ],
    "extras": [],
@@ -1121,7 +1135,7 @@
   },
   "choose:take_away_many|x:whole,ys:[frac]": {
    "contains": [
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "frac_missing_addend",
     "mixed_sub"
    ],
@@ -3996,7 +4010,7 @@
   "equation_true_fix": {
    "contains": [
     "as_whole_times_unit",
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "mixed_notation"
    ],
    "extras": [],
@@ -4396,7 +4410,7 @@
    "contains": [
     "div_ten",
     "equiv_scale",
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "frac_decompose",
     "whole_as_fraction"
    ],
@@ -4477,7 +4491,7 @@
     "frac_compare_benchmark"
    ],
    "extras": [
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "times_ten",
     "unit_add_sub",
     "whole_times_frac"
@@ -4519,7 +4533,7 @@
   },
   "fact_family": {
    "contains": [
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "frac_sub_like"
    ],
    "extras": [
@@ -4856,11 +4870,7 @@
    "takes": "two whole numbers, each given as digits, expanded form, words, unit counts, or a sum or difference of such; every number in what it takes is at most 1,000,000"
   },
   "frac_add_like": {
-   "contains": [
-    "frac_decompose",
-    "mixed_notation",
-    "whole_as_fraction"
-   ],
+   "contains": [],
    "extras": [],
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 1,000"
@@ -4880,7 +4890,6 @@
    "sampled": [
     "02d00364e2c3aa6ee9213873f527d1b70d9553f18fbcb139bc83bad2cda63b22",
     "04f33986cc494d4ac372eab76ff4ec3ec1a898625f708182379fc9f4c6b84be4",
-    "057b7aa8f9702680a95bfea9d476e124694cf269429019849d1b273cd24c1e67",
     "2a2d8b37144c2739dadae1b3290a4c937b534bdd3c9f141bed58e27557555a02",
     "305959cbbc7712a76707ad52933e2fddd454c6e4256ea0b83d645e471876e9f8",
     "3ec1ffa3170867445cf689f498ab4b36a074e7a82a400bac84b83eabcce268b5",
@@ -4892,15 +4901,12 @@
     "68912fcdfaecc5eabee6841c6a2bbf58d5d4b2a587dd68023d13c67e357b5e4f",
     "7263413dc1a70b580317f306c59ab36813b756e338cf17c1ba331f726044f4a5",
     "772dfc2f0fa0a4544d23299ec26ed38a77fbdcc0b8c057a7a5b9ac7790504f95",
-    "91fa986e615026e032c1affb33db9567433f5c84b72cea0b641bcae35504dad6",
     "9c3f77edf4e9e4b2f62ef5485f4a8a18c7fdaa3e386d9c16a0f20f8342390b58",
-    "9e8ea05cd7fa863c7b95c917e78f759bd89ec8fa28481594d7290e1d13399625",
     "9eb38430637e8a6c67a63d07cad4c71bfd18adef47c6cca0bb63c6afef5f636f",
     "b2b1a7c68648edc6926dd3db8a73fb470c5fb70e660d601660e571efe58804ca",
     "c1d4afd140ef959cf58415c2f1efa3f9295ef5adb541a4d7d6840906f4ed0703",
     "c5b5bc2106ed27b119cce4b5b47de2366e5f72210af8a7dcf60ddb3c7588f803",
     "cc426f477ed6400335fbfa32b90f5b414b780b8d8ba845061ca92296e55cea9d",
-    "cf7ec50877454082e960800ec1cef7865b5d5bf4c886fff34fab2d147d567f1e",
     "dad09ccbada7efe3700b7e90b476e6fb02a1740aca1cc32ec6436d034b762d0d",
     "e0e7689060ae93eab9cef33ba180015b0fb82198fcade5b489d415f017b1d115"
    ],
@@ -4946,10 +4952,52 @@
    ],
    "takes": "two or more fractions with the same denominator; every number in what it takes is at most 100"
   },
+  "frac_add_like_make_one": {
+   "contains": [
+    "frac_add_like",
+    "frac_decompose",
+    "mixed_notation",
+    "whole_as_fraction"
+   ],
+   "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction, every number in it at most 100"
+   },
+   "method_steps": {
+    "steps": [
+     "frac_add_like",
+     "mixed_notation"
+    ],
+    "uses": [
+     [
+      "frac_add_like",
+      "mixed_notation"
+     ]
+    ]
+   },
+   "own_steps": [],
+   "produces": "their sum, by putting together (or splitting off) fractions that make a whole and counting the wholes and what is left",
+   "result": "text (an amount with its unit, a time, a name or a statement, as written)",
+   "rules": {
+    "result": "the sum of fractions that share a denominator, as wholes and what is left: a whole number, or a mixed number with that denominator (a fraction with it where the sum is less than 1)"
+   },
+   "sampled": [
+    "02d00364e2c3aa6ee9213873f527d1b70d9553f18fbcb139bc83bad2cda63b22",
+    "04f33986cc494d4ac372eab76ff4ec3ec1a898625f708182379fc9f4c6b84be4",
+    "057b7aa8f9702680a95bfea9d476e124694cf269429019849d1b273cd24c1e67",
+    "305959cbbc7712a76707ad52933e2fddd454c6e4256ea0b83d645e471876e9f8",
+    "68912fcdfaecc5eabee6841c6a2bbf58d5d4b2a587dd68023d13c67e357b5e4f",
+    "7263413dc1a70b580317f306c59ab36813b756e338cf17c1ba331f726044f4a5",
+    "91fa986e615026e032c1affb33db9567433f5c84b72cea0b641bcae35504dad6",
+    "9e8ea05cd7fa863c7b95c917e78f759bd89ec8fa28481594d7290e1d13399625",
+    "cf7ec50877454082e960800ec1cef7865b5d5bf4c886fff34fab2d147d567f1e"
+   ],
+   "takes": "two or more fractions with the same denominator, some of which together make a whole; every number in what it takes is at most 100"
+  },
   "frac_add_tenths_hundredths": {
    "contains": [
     "equiv_with_denominator",
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "sum"
    ],
    "extras": [],
@@ -5047,7 +5095,7 @@
   "frac_add_unlike": {
    "contains": [
     "equiv_with_denominator",
-    "frac_add_like_by_whole_times_frac"
+    "frac_add_like"
    ],
    "extras": [],
    "givens": {
@@ -5721,7 +5769,7 @@
    "contains": [],
    "extras": [
     "equiv_scale",
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "mixed_notation"
    ],
    "givens": {
@@ -5772,7 +5820,7 @@
   },
   "frac_decompose_by_frac_add_like": {
    "contains": [
-    "frac_add_like_by_whole_times_frac"
+    "frac_add_like"
    ],
    "extras": [],
    "givens": {
@@ -5869,7 +5917,7 @@
     "difference_add_up",
     "equiv_reduce",
     "equiv_scale",
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "frac_decompose",
     "frac_sub_like",
     "frac_vs_benchmark",
@@ -5968,7 +6016,7 @@
     "whole_as_fraction"
    ],
    "extras": [
-    "frac_add_like_by_whole_times_frac"
+    "frac_add_like"
    ],
    "givens": {
     "a": "a fraction or a mixed number or text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 100",
@@ -6119,7 +6167,7 @@
   "frac_run_sum": {
    "contains": [
     "equiv_reduce",
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "mixed_notation"
    ],
    "extras": [],
@@ -6595,7 +6643,7 @@
   },
   "groups_total_by_frac_add_like": {
    "contains": [
-    "frac_add_like_by_whole_times_frac"
+    "frac_add_like"
    ],
    "extras": [],
    "givens": {
@@ -7331,7 +7379,7 @@
   "mixed_add": {
    "contains": [
     "equiv_with_denominator",
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "sum",
     "to_mixed"
    ],
@@ -7643,7 +7691,7 @@
    ],
    "extras": [
     "difference_add_up",
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "frac_decompose",
     "mixed_add",
     "mixed_notation",
@@ -8004,7 +8052,7 @@
   },
   "mixed_to_fraction": {
    "contains": [
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "mixed_notation",
     "sum",
     "whole_as_fraction"
@@ -9030,7 +9078,8 @@
   "part_plus_times_by_product_whole_times_frac": {
    "contains": [
     "mixed_add",
-    "product"
+    "product",
+    "whole_times_frac"
    ],
    "extras": [],
    "givens": {
@@ -9330,7 +9379,7 @@
    ],
    "extras": [
     "equiv_with_denominator",
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "whole_times_frac"
    ],
    "givens": {
@@ -11522,7 +11571,7 @@
     "convert",
     "convert_compound",
     "difference_add_up",
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "mixed_difference",
     "mixed_sum",
     "mixed_to_fraction",
@@ -11726,7 +11775,7 @@
   },
   "tape_sentence_by_frac_add_like": {
    "contains": [
-    "frac_add_like_by_whole_times_frac",
+    "frac_add_like",
     "frac_decompose"
    ],
    "extras": [],
