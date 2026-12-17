@@ -273,7 +273,7 @@
   },
   "angle_missing_part": {
    "contains": [
-    "divide_nearby_multiple"
+    "divide_bracket"
    ],
    "extras": [
     "difference_add_up",
@@ -331,7 +331,7 @@
   },
   "angle_turn_fraction": {
    "contains": [
-    "product_by_regrouping"
+    "product"
    ],
    "extras": [],
    "givens": {
@@ -425,7 +425,7 @@
     "sum"
    ],
    "extras": [
-    "divide_nearby_multiple",
+    "divide_bracket",
     "unit_add_sub"
    ],
    "givens": {
@@ -582,8 +582,9 @@
   },
   "benchmark_nearest": {
    "contains": [
+    "frac_sub_like",
     "frac_vs_benchmark",
-    "mixed_sub"
+    "mixed_sub_count_up"
    ],
    "extras": [],
    "givens": {
@@ -615,10 +616,8 @@
     "result": "where the fraction lies between 0 and 1, whether it is less than, equal to or greater than 1/2 (\"<\", \"=\" or \">\"), and which of 0, 1/2 and 1 it is nearest (any of them equally near)"
    },
    "sampled": [
-    "3602825c75b2f27df7d3aea2ffbd234724d78e50ff05e75dd4eb565129a79fa2",
     "888d5332db9980a8b37d8d4e6583e97f5d9e361114c1a02dac2688fa48ea966a",
-    "adcde03bb10c67cf0d974d4d600c97484c380993c1d2d71e75ea3753a5fd990a",
-    "fc6a11fa74d2cae66a959e308d4a3e77307bfb2a033f0c013ca53cd525cb3031"
+    "adcde03bb10c67cf0d974d4d600c97484c380993c1d2d71e75ea3753a5fd990a"
    ],
    "takes": "a fraction between 0 and 1; every number in what it takes is at most 100"
   },
@@ -831,7 +830,6 @@
   },
   "choose:frac_as_sums|d:w,m:w,x:frac": {
    "contains": [
-    "frac_decompose",
     "frac_decompose_by_frac_add_like"
    ],
    "extras": [],
@@ -849,7 +847,6 @@
    "contains": [
     "frac_compare_as_mixed",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
-    "frac_compare_benchmark",
     "frac_compare_benchmark_by_benchmark_nearest",
     "frac_compare_benchmark_by_frac_vs_benchmark",
     "frac_compare_common_denominator",
@@ -871,7 +868,6 @@
    "contains": [
     "frac_compare_as_mixed",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
-    "frac_compare_benchmark",
     "frac_compare_common_denominator",
     "frac_compare_common_numerator"
    ],
@@ -889,7 +885,6 @@
    "contains": [
     "frac_compare_as_mixed",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
-    "frac_compare_benchmark",
     "frac_compare_common_denominator",
     "frac_compare_common_numerator",
     "frac_compare_number_line"
@@ -907,7 +902,6 @@
   "choose:frac_compare|x:mixed,y:mixed": {
    "contains": [
     "frac_compare_as_mixed",
-    "frac_compare_benchmark",
     "frac_compare_benchmark_by_frac_vs_benchmark",
     "frac_compare_common_denominator",
     "frac_compare_common_numerator",
@@ -925,8 +919,8 @@
   },
   "choose:frac_difference|x:mixed,y:frac": {
    "contains": [
+    "frac_sub_like",
     "mixed_sub_count_down",
-    "mixed_sub_count_up",
     "mixed_sub_from_one",
     "mixed_to_fraction"
    ],
@@ -942,8 +936,8 @@
   },
   "choose:frac_difference|x:mixed,y:mixed": {
    "contains": [
+    "frac_sub_like",
     "mixed_sub_count_down",
-    "mixed_sub_count_up",
     "mixed_sub_from_one",
     "mixed_to_fraction"
    ],
@@ -970,19 +964,6 @@
    "sampled": [],
    "takes": "a problem of form frac_sum|xs:[frac,mixed] that more than one of the methods before this skill solves; every number in what it takes is at most 100"
   },
-  "choose:frac_sum|xs:[frac]": {
-   "contains": [
-    "frac_add_like_make_one"
-   ],
-   "extras": [],
-   "givens": {
-    "xs": "a list, each item a fraction, every number in it at most 100"
-   },
-   "own_steps": [],
-   "produces": "a method among those that solves it (where several of them do, any of those counts)",
-   "sampled": [],
-   "takes": "a problem of form frac_sum|xs:[frac] that more than one of the methods before this skill solves; every number in what it takes is at most 100"
-  },
   "choose:frac_sum|xs:[mixed]": {
    "contains": [
     "mixed_add_make_one"
@@ -998,6 +979,7 @@
   },
   "choose:groups_total|k:w,x:mixed": {
    "contains": [
+    "divide_bracket",
     "groups_total",
     "whole_times_frac"
    ],
@@ -1014,7 +996,7 @@
   "choose:missing_part|part:frac,whole:whole": {
    "contains": [
     "missing_part_by_frac_missing_addend",
-    "mixed_sub"
+    "mixed_sub_count_up"
    ],
    "extras": [],
    "givens": {
@@ -1074,6 +1056,7 @@
   },
   "choose:quotient|a:w,b:w": {
    "contains": [
+    "divide_bracket",
     "divide_by_parts",
     "divide_nearby_multiple",
     "divide_partial_quotients"
@@ -1090,7 +1073,6 @@
   },
   "choose:rect_side_from_perimeter|P:w,l:w": {
    "contains": [
-    "difference_add_up",
     "rect_side_from_perimeter_by_divide"
    ],
    "extras": [],
@@ -1137,7 +1119,7 @@
    "contains": [
     "frac_add_like",
     "frac_missing_addend",
-    "mixed_sub"
+    "mixed_sub_count_up"
    ],
    "extras": [],
    "givens": {
@@ -1433,6 +1415,39 @@
     "9dd5bd6f4a787894853458f86db77121fb59ea60d8b468ee77310208cebfd493"
    ],
    "takes": "a collection given as how many items of each size, and a limit; every number in what it takes is at most 100"
+  },
+  "common_factor_among": {
+   "contains": [
+    "divides_test_by_multiples_upto"
+   ],
+   "extras": [],
+   "givens": {
+    "candidates": "a list, each item a whole number, every number in it at most 1,000",
+    "ns": "a list, each item a whole number, every number in it at most 1,000"
+   },
+   "method_steps": {
+    "steps": [
+     "divides_test",
+     "own"
+    ],
+    "uses": [
+     [
+      "divides_test",
+      "own"
+     ]
+    ]
+   },
+   "own_steps": [],
+   "produces": "every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
+   "result": "a list, each item a whole number",
+   "rules": {
+    "collect": "every candidate whose every test found it divides the number tested with no remainder, each listed once (a candidate one test rules out is left out)",
+    "result": "every candidate that divides each of the numbers with no remainder, each listed once"
+   },
+   "sampled": [
+    "0d57b4b58320eb126f6ed05d9919d467a32b05811f12a629ec8acb4679a1a5c8"
+   ],
+   "takes": "several whole numbers, each 1 or more, and some candidate whole numbers, each 1 or more; every number in what it takes is at most 1,000"
   },
   "compare_difference": {
    "contains": [
@@ -2390,9 +2405,10 @@
   },
   "data_range": {
    "contains": [
-    "mixed_sub"
+    "mixed_sub_count_up"
    ],
    "extras": [
+    "equiv_reduce",
     "equiv_with_denominator",
     "greatest_least"
    ],
@@ -2685,7 +2701,9 @@
    "contains": [
     "mixed_add"
    ],
-   "extras": [],
+   "extras": [
+    "to_decimal"
+   ],
    "givens": {
     "xs": "a list, each item a decimal or a fraction or a list, each item text (an amount with its unit, a time, a name or a statement, as written), every number in it at most 1,000"
    },
@@ -2722,7 +2740,9 @@
     "decimal_to_fraction",
     "mixed_add"
    ],
-   "extras": [],
+   "extras": [
+    "to_decimal"
+   ],
    "givens": {
     "xs": "a list, each item a decimal or a list, each item a decimal or a fraction, every number in it at most 100"
    },
@@ -3166,6 +3186,7 @@
    "extras": [
     "counts_units_in",
     "difference_add_up",
+    "from_unit_counts",
     "unit_times_digit",
     "units_in"
    ],
@@ -3291,7 +3312,6 @@
    "contains": [
     "counts_units_in",
     "div_fact_remainder",
-    "from_unit_counts",
     "unit_times_digit"
    ],
    "extras": [],
@@ -3681,7 +3701,6 @@
     "result": "whether k is a factor of n: true when k times some whole number is n, false when not"
    },
    "sampled": [
-    "0d57b4b58320eb126f6ed05d9919d467a32b05811f12a629ec8acb4679a1a5c8",
     "1251fb2c9fd26fabef0567e3ab18e8c753dfad62d34929b71fd1129654580935",
     "12a1ec21496bd2d605b942d7d9643213137b3b8dc60b83c80111b3156b8c546b",
     "28a64cc2f7d710be1f30bdf4dbbe85ecf471e013c93a03a5152271fabdee76c4",
@@ -3940,7 +3959,7 @@
   "enough_for": {
    "contains": [
     "convert",
-    "product_by_regrouping"
+    "product"
    ],
    "extras": [],
    "givens": {
@@ -4010,8 +4029,7 @@
   "equation_true_fix": {
    "contains": [
     "as_whole_times_unit",
-    "frac_add_like",
-    "mixed_notation"
+    "frac_add_like"
    ],
    "extras": [],
    "givens": {
@@ -4148,6 +4166,40 @@
    ],
    "takes": "a fraction and a number of equal pieces that is a multiple of its numerator; every number in what it takes is at most 10"
   },
+  "equiv_odd_one_out": {
+   "contains": [
+    "equiv_with_denominator"
+   ],
+   "extras": [],
+   "givens": {
+    "xs": "a list, each item a fraction, every number in it at most 100"
+   },
+   "method_steps": {
+    "steps": [
+     "equiv_with_denominator",
+     "own"
+    ],
+    "uses": [
+     [
+      "equiv_with_denominator",
+      "own"
+     ]
+    ]
+   },
+   "own_steps": [],
+   "produces": "the one fraction that is not equal to the others, and the reason: its value written with the others' common denominator, or the others' value written with its denominator",
+   "result": "text (an amount with its unit, a time, a name or a statement, as written)",
+   "rules": {
+    "pick": "with the others shown equal (written with one denominator), the one fraction whose value is not theirs",
+    "result": "the one fraction whose value differs from the value all the others share"
+   },
+   "sampled": [
+    "00fa9bd00dc75ef6289bc8ef359a093d7fd73bd1d6d8a5d540005901db612396",
+    "509bc2f9707a9c612051e3095db291fa78754ac1e717163c1b78174d1db29655",
+    "588f718d3714215d86cfcc14f3845753d3afafe88b0f6e2a02ca2ec4fa28a502"
+   ],
+   "takes": "several fractions of which all but one are equal; every number in what it takes is at most 100"
+  },
   "equiv_reduce": {
    "contains": [],
    "extras": [],
@@ -4196,7 +4248,7 @@
   },
   "equiv_reduce_by_common_factor_among": {
    "contains": [
-    "divides_test_by_multiples_upto"
+    "common_factor_among"
    ],
    "extras": [],
    "givens": {
@@ -4336,14 +4388,11 @@
     "result": "the fraction equal to the given one with exactly the target denominator (a mixed number keeps its whole number and an amount keeps its unit), or none where the target denominator times the numerator is not a whole-number multiple of the denominator"
    },
    "sampled": [
-    "00fa9bd00dc75ef6289bc8ef359a093d7fd73bd1d6d8a5d540005901db612396",
     "0246f4a382042d944986ad75146cfe4fc27b773a5d0bfef5bd38ebd5d6c5fda6",
     "12a2828f3b05e93fc473102b2249ca53010a6d162f3760ccb7b8926c55972b81",
     "1a0616e9c11521cecf70ac5494a60588d7b08fea1724dbfcffe13bda5b7706db",
     "3dceead3e9e1dae18d2a85e6ca0760f051e5330f9d2fbaa0d837626ea79b21fd",
-    "509bc2f9707a9c612051e3095db291fa78754ac1e717163c1b78174d1db29655",
     "52683436c0af8ee29e2e7624a9cc51b332804e2e5f7226cb0d4ddd78efde5f82",
-    "588f718d3714215d86cfcc14f3845753d3afafe88b0f6e2a02ca2ec4fa28a502",
     "5cd7927f43e38bafa30d1c5f19abdf4be621daaad8287cb955d327242c138876",
     "63e2704f1aa9f78cfe7402cd52ee06c0aba27669c15a71778bde01c9c9b4cb72",
     "6a56a1a96c21fcc503efe26e171cf65d17fe5c7ae52898230b6afe0db16ecea7",
@@ -4410,9 +4459,7 @@
    "contains": [
     "div_ten",
     "equiv_scale",
-    "frac_add_like",
-    "frac_decompose",
-    "whole_as_fraction"
+    "frac_add_like"
    ],
    "extras": [],
    "givens": {
@@ -4639,7 +4686,7 @@
   },
   "factor_regroup": {
    "contains": [
-    "divide_nearby_multiple"
+    "divide_bracket"
    ],
    "extras": [
     "product",
@@ -4870,7 +4917,9 @@
    "takes": "two whole numbers, each given as digits, expanded form, words, unit counts, or a sum or difference of such; every number in what it takes is at most 1,000,000"
   },
   "frac_add_like": {
-   "contains": [],
+   "contains": [
+    "to_mixed"
+   ],
    "extras": [],
    "givens": {
     "xs": "a list, each item a fraction, every number in it at most 1,000"
@@ -4890,6 +4939,7 @@
    "sampled": [
     "02d00364e2c3aa6ee9213873f527d1b70d9553f18fbcb139bc83bad2cda63b22",
     "04f33986cc494d4ac372eab76ff4ec3ec1a898625f708182379fc9f4c6b84be4",
+    "057b7aa8f9702680a95bfea9d476e124694cf269429019849d1b273cd24c1e67",
     "2a2d8b37144c2739dadae1b3290a4c937b534bdd3c9f141bed58e27557555a02",
     "305959cbbc7712a76707ad52933e2fddd454c6e4256ea0b83d645e471876e9f8",
     "3ec1ffa3170867445cf689f498ab4b36a074e7a82a400bac84b83eabcce268b5",
@@ -4901,12 +4951,15 @@
     "68912fcdfaecc5eabee6841c6a2bbf58d5d4b2a587dd68023d13c67e357b5e4f",
     "7263413dc1a70b580317f306c59ab36813b756e338cf17c1ba331f726044f4a5",
     "772dfc2f0fa0a4544d23299ec26ed38a77fbdcc0b8c057a7a5b9ac7790504f95",
+    "91fa986e615026e032c1affb33db9567433f5c84b72cea0b641bcae35504dad6",
     "9c3f77edf4e9e4b2f62ef5485f4a8a18c7fdaa3e386d9c16a0f20f8342390b58",
+    "9e8ea05cd7fa863c7b95c917e78f759bd89ec8fa28481594d7290e1d13399625",
     "9eb38430637e8a6c67a63d07cad4c71bfd18adef47c6cca0bb63c6afef5f636f",
     "b2b1a7c68648edc6926dd3db8a73fb470c5fb70e660d601660e571efe58804ca",
     "c1d4afd140ef959cf58415c2f1efa3f9295ef5adb541a4d7d6840906f4ed0703",
     "c5b5bc2106ed27b119cce4b5b47de2366e5f72210af8a7dcf60ddb3c7588f803",
     "cc426f477ed6400335fbfa32b90f5b414b780b8d8ba845061ca92296e55cea9d",
+    "cf7ec50877454082e960800ec1cef7865b5d5bf4c886fff34fab2d147d567f1e",
     "dad09ccbada7efe3700b7e90b476e6fb02a1740aca1cc32ec6436d034b762d0d",
     "e0e7689060ae93eab9cef33ba180015b0fb82198fcade5b489d415f017b1d115"
    ],
@@ -4914,6 +4967,7 @@
   },
   "frac_add_like_by_whole_times_frac": {
    "contains": [
+    "to_mixed",
     "whole_times_frac"
    ],
    "extras": [],
@@ -4951,48 +5005,6 @@
     "6864b207c7221e7c2cdd58c6c64075c950bb4dcb2735e93404b555fd09b9c3b6"
    ],
    "takes": "two or more fractions with the same denominator; every number in what it takes is at most 100"
-  },
-  "frac_add_like_make_one": {
-   "contains": [
-    "frac_add_like",
-    "frac_decompose",
-    "mixed_notation",
-    "whole_as_fraction"
-   ],
-   "extras": [],
-   "givens": {
-    "xs": "a list, each item a fraction, every number in it at most 100"
-   },
-   "method_steps": {
-    "steps": [
-     "frac_add_like",
-     "mixed_notation"
-    ],
-    "uses": [
-     [
-      "frac_add_like",
-      "mixed_notation"
-     ]
-    ]
-   },
-   "own_steps": [],
-   "produces": "their sum, by putting together (or splitting off) fractions that make a whole and counting the wholes and what is left",
-   "result": "text (an amount with its unit, a time, a name or a statement, as written)",
-   "rules": {
-    "result": "the sum of fractions that share a denominator, as wholes and what is left: a whole number, or a mixed number with that denominator (a fraction with it where the sum is less than 1)"
-   },
-   "sampled": [
-    "02d00364e2c3aa6ee9213873f527d1b70d9553f18fbcb139bc83bad2cda63b22",
-    "04f33986cc494d4ac372eab76ff4ec3ec1a898625f708182379fc9f4c6b84be4",
-    "057b7aa8f9702680a95bfea9d476e124694cf269429019849d1b273cd24c1e67",
-    "305959cbbc7712a76707ad52933e2fddd454c6e4256ea0b83d645e471876e9f8",
-    "68912fcdfaecc5eabee6841c6a2bbf58d5d4b2a587dd68023d13c67e357b5e4f",
-    "7263413dc1a70b580317f306c59ab36813b756e338cf17c1ba331f726044f4a5",
-    "91fa986e615026e032c1affb33db9567433f5c84b72cea0b641bcae35504dad6",
-    "9e8ea05cd7fa863c7b95c917e78f759bd89ec8fa28481594d7290e1d13399625",
-    "cf7ec50877454082e960800ec1cef7865b5d5bf4c886fff34fab2d147d567f1e"
-   ],
-   "takes": "two or more fractions with the same denominator, some of which together make a whole; every number in what it takes is at most 100"
   },
   "frac_add_tenths_hundredths": {
    "contains": [
@@ -5040,8 +5052,7 @@
    "contains": [
     "frac_add_unlike",
     "sum",
-    "to_decimal",
-    "to_mixed"
+    "to_decimal"
    ],
    "extras": [],
    "givens": {
@@ -5398,7 +5409,9 @@
     "result": "how x compares with y: \"<\" when x is less, \">\" when x is greater, \"=\" when they are the same number (a true statement comparing the two says the same)"
    },
    "sampled": [
-    "80132fa21a0df9fa7549fdffb28ce59402c801479b9776fb54e927192f5f2ce8"
+    "3602825c75b2f27df7d3aea2ffbd234724d78e50ff05e75dd4eb565129a79fa2",
+    "80132fa21a0df9fa7549fdffb28ce59402c801479b9776fb54e927192f5f2ce8",
+    "fc6a11fa74d2cae66a959e308d4a3e77307bfb2a033f0c013ca53cd525cb3031"
    ],
    "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number); every number in what it takes is at most 10"
   },
@@ -5439,19 +5452,31 @@
    },
    "sampled": [
     "00ef755c60eba5bf8428c83fa54fd915d3d192d7e09f2860c88bda4cba7c0d7f",
+    "07fa2be93811dd5149f72f07f9b669a58bab3c2d0c9207e049ebb6034d7871f5",
     "1eb9d01f9374a840693ce0943d757ffb22b8345b6ed96f2a957119b60880b4cf",
+    "25ce982f404c235a5997d895a774b7af793436b36fc4353b942b55f576955374",
     "28f0605da4cc8d174ad22047ea4e998780688fb084399f51e67c0d92728183e3",
     "2b52c8e2d0ff73572ba5e65b453d7efe1beb44450e4c67977c18e28a4287f3b6",
     "4a04b28e6cc9c0393432ed0ebcd9953c7a1d3ae0b6b248af7dbfd4cf8d9a710a",
     "4d321d6f13802a3247a2c2dac5ee976541f08acce472a36e3cb40078a7354318",
+    "574ed610d4aa35bfb23c943ce371142c6ba82de063206ec707cd3c139d23f43b",
     "5e3e4daab2058b0eed0d6dda586e3298bbdc1d55f16f7f0e62209c5d8d98b061",
     "620a3e9efed168356e39f226b83efba61460003c11e44a7f7f5215ecd99d1970",
     "675a17ade46852243a991fffb72b4f6750f002a783b39d97d1b711521b04f268",
+    "74892c6e026037596278a1d6024ea4f767b6876e56adc5ef1f58f56729929182",
     "776c5bd105a6669bee428df8c32be3c0c6a2dbcead4246426ae5fd732b3ea984",
+    "8acb02f8d72bc85dd7c2960a69cffd6d30e48cb5f2197dd58a975a830e7d18a7",
     "929b8f0e65b3fc8eadfd87f20b26ff8b7a71b1f39f638b497ed66310b21e9ceb",
     "9554ac176aeda988cd03c0010a6008e7dad6881b38f2f327ff6524de8dffdf3c",
+    "9926b9d2876823c287e84c17f9f4b20096eafc6e930c55613344aed25badaba3",
+    "9dcd7df564cee5924b1d1b56ce81e40d3c3a20b5ae66947a425949959ca06553",
+    "b8716ffeab05f6d6225874c119755da1a3f3709babf0f7e8ac9fec69c037a0bf",
     "cde740c81972a9ba8fd164c24c1a5017ec5af086f61bdfe5dbfee1b4547bcc85",
+    "d17c8a5cd53deef0175a28e60753a51b7ff8792ebfffb769c4d0bc0af650e9ec",
+    "d64c354dd4c3a86c061fe48c782f1b7dc15e7402290fe9ed4d7d46ff9802f3dd",
     "e26ef80b9840525a7aeb273026f9cea76887565e0f86f5926f5554272d1a5ba1",
+    "e6641c039fb8abb2f4790544d8c3a72de97b09500972b3022f9e18cf6b7b7f4f",
+    "eb0af32aef9ce27b9f090cc9ff6af35622aa7a3f3ee49adde44a0761b38dd628",
     "ee1ebbc8078ac5f11ed28bb326778371d2570bc2d36622aaebbc1b3ca1b8328b",
     "f426f0940f2148647389e5022e8628fd744c02f6143bdb8148ded4719769a81c"
    ],
@@ -5601,7 +5626,7 @@
   "frac_compare_common_numerator_by_mixed_sub": {
    "contains": [
     "frac_compare_same_part",
-    "mixed_sub"
+    "mixed_sub_count_up"
    ],
    "extras": [],
    "givens": {
@@ -5641,8 +5666,7 @@
    "contains": [
     "equiv_with_denominator",
     "frac_compare_same_part",
-    "frac_sub_like",
-    "to_mixed"
+    "frac_sub_like"
    ],
    "extras": [],
    "givens": {
@@ -5859,8 +5883,8 @@
   },
   "frac_estimate_difference": {
    "contains": [
-    "frac_compare_number_line",
-    "mixed_sub"
+    "frac_compare_benchmark",
+    "mixed_sub_count_up"
    ],
    "extras": [
     "benchmark_nearest",
@@ -5910,7 +5934,6 @@
   "frac_estimate_sum": {
    "contains": [
     "benchmark_nearest",
-    "frac_compare_number_line",
     "mixed_add"
    ],
    "extras": [
@@ -5921,7 +5944,7 @@
     "frac_decompose",
     "frac_sub_like",
     "frac_vs_benchmark",
-    "mixed_sub",
+    "mixed_sub_count_up",
     "product",
     "sum",
     "to_mixed",
@@ -6167,8 +6190,7 @@
   "frac_run_sum": {
    "contains": [
     "equiv_reduce",
-    "frac_add_like",
-    "mixed_notation"
+    "frac_add_like"
    ],
    "extras": [],
    "givens": {
@@ -6211,7 +6233,9 @@
    "takes": "a denominator; every number in what it takes is at most 100"
   },
   "frac_sub_like": {
-   "contains": [],
+   "contains": [
+    "to_mixed"
+   ],
    "extras": [],
    "givens": {
     "x": "a fraction, every number in it at most 100",
@@ -6254,11 +6278,11 @@
   },
   "frac_vs_benchmark": {
    "contains": [
-    "whole_times_frac"
+    "frac_compare_benchmark"
    ],
    "extras": [
     "equiv_reduce",
-    "frac_compare_benchmark"
+    "whole_times_frac"
    ],
    "givens": {
     "b": "a fraction or a mixed number or a whole number, every number in it at most 100",
@@ -6278,25 +6302,13 @@
     "result": "whether x is less than, equal to or greater than the benchmark b: \"<\", \"=\" or \">\""
    },
    "sampled": [
-    "07fa2be93811dd5149f72f07f9b669a58bab3c2d0c9207e049ebb6034d7871f5",
     "1dc8655cd4575c8788996b90abea39a11f3a5a0c1dd4244f9fa71ff52c287581",
-    "25ce982f404c235a5997d895a774b7af793436b36fc4353b942b55f576955374",
     "3284a9fec300a83b2273f7e04e8e49b5816dac056f3c721c513589c811672f15",
     "44ed14bb397bb9d40f98f49e63f3932900d48492a3b466c5dbce59f6fea78c69",
-    "574ed610d4aa35bfb23c943ce371142c6ba82de063206ec707cd3c139d23f43b",
     "6b15cef76bcdae009a94cbb856b3481ba11c41ddbeadf46dac4c1347acb8f84e",
-    "74892c6e026037596278a1d6024ea4f767b6876e56adc5ef1f58f56729929182",
-    "8acb02f8d72bc85dd7c2960a69cffd6d30e48cb5f2197dd58a975a830e7d18a7",
-    "9926b9d2876823c287e84c17f9f4b20096eafc6e930c55613344aed25badaba3",
     "99a2a8703c8f642706742b0b453ff56de5a4b4290490c08ba0fdecb50fd028d3",
     "9d6b38fdfec71251fb5b4a4f4356bad9730052ee498e86a692b8a0732fd8b9cd",
-    "9dcd7df564cee5924b1d1b56ce81e40d3c3a20b5ae66947a425949959ca06553",
-    "b8716ffeab05f6d6225874c119755da1a3f3709babf0f7e8ac9fec69c037a0bf",
     "ce19cb65b3854df579c0fd3abde10927ddfdfd0543c77eb2be7c5ed0fcc657a1",
-    "d17c8a5cd53deef0175a28e60753a51b7ff8792ebfffb769c4d0bc0af650e9ec",
-    "d64c354dd4c3a86c061fe48c782f1b7dc15e7402290fe9ed4d7d46ff9802f3dd",
-    "e6641c039fb8abb2f4790544d8c3a72de97b09500972b3022f9e18cf6b7b7f4f",
-    "eb0af32aef9ce27b9f090cc9ff6af35622aa7a3f3ee49adde44a0761b38dd628",
     "fa7d068c3c90cfdee3d3dff514dfe26469c8563250d320fb2dfb4e1ed022faac",
     "fb2b006742c78a08081044cb95ba2af667c6279f3f6b80bce8a23eac34981f01"
    ],
@@ -6513,10 +6525,12 @@
   },
   "groups_rescale": {
    "contains": [
-    "product_by_regrouping"
+    "divide_bracket",
+    "product"
    ],
    "extras": [
-    "convert_compound"
+    "convert_compound",
+    "convert_to_mixed"
    ],
    "givens": {
     "m": "a whole number, every number in it at most 10,000",
@@ -7278,15 +7292,16 @@
    "takes": "a multiplication equation in whole numbers with one factor unknown; every number in what it takes is at most 100"
   },
   "missing_part": {
-   "contains": [],
+   "contains": [
+    "difference_add_up"
+   ],
    "extras": [
     "decimal_to_fraction",
-    "difference_add_up",
     "frac_missing_addend",
     "measure_difference_by_sum",
     "mixed_difference",
     "mixed_rename",
-    "mixed_sub",
+    "mixed_sub_count_up",
     "to_decimal"
    ],
    "givens": {
@@ -7380,8 +7395,7 @@
    "contains": [
     "equiv_with_denominator",
     "frac_add_like",
-    "sum",
-    "to_mixed"
+    "sum"
    ],
    "extras": [
     "frac_add_unlike"
@@ -7439,6 +7453,7 @@
     "mixed_add"
    ],
    "extras": [
+    "equiv_reduce",
     "frac_add_unlike",
     "frac_sub_like",
     "sum"
@@ -7787,7 +7802,7 @@
    "contains": [
     "frac_decompose",
     "mixed_rename",
-    "mixed_sub"
+    "mixed_sub_count_up"
    ],
    "extras": [],
    "givens": {
@@ -7900,7 +7915,7 @@
    ],
    "extras": [
     "frac_sub_like",
-    "mixed_sub"
+    "mixed_sub_count_up"
    ],
    "givens": {
     "x": "a mixed number, every number in it at most 100",
@@ -8053,9 +8068,7 @@
   "mixed_to_fraction": {
    "contains": [
     "frac_add_like",
-    "mixed_notation",
-    "sum",
-    "whole_as_fraction"
+    "sum"
    ],
    "extras": [],
    "givens": {
@@ -8294,14 +8307,16 @@
    "takes": "several sums of money given as dollars and coins, and a price; every number in what it takes is at most 100"
   },
   "money_sum": {
-   "contains": [],
+   "contains": [
+    "dec_sum"
+   ],
    "extras": [
     "coins_value_cents",
     "convert_to_mixed",
-    "dec_sum",
     "difference_add_up",
     "equiv_scale",
-    "sum"
+    "sum",
+    "to_mixed"
    ],
    "givens": {
     "a": "a record of dime: a whole number; dollar: a whole number; penny: a whole number, every number in it at most 100",
@@ -8986,6 +9001,7 @@
    ],
    "extras": [
     "convert_compound",
+    "convert_to_mixed",
     "difference_add_up",
     "unit_add_sub"
    ],
@@ -9024,7 +9040,7 @@
   },
   "part_plus_times": {
    "contains": [
-    "product_by_regrouping"
+    "product"
    ],
    "extras": [
     "convert_compound",
@@ -9352,9 +9368,15 @@
    },
    "method_steps": {
     "steps": [
-     "own"
+     "own",
+     "sum"
     ],
-    "uses": []
+    "uses": [
+     [
+      "sum",
+      "own"
+     ]
+    ]
    },
    "own_steps": [],
    "produces": "that many terms of the pattern, starting with the first, in order",
@@ -9369,6 +9391,7 @@
     "2d15ad2ec8a52ff8563b7db2bba8fe10357725eca79112f28c27adbe7f287d73",
     "43657d8894117ef685b8c2329a19ca1746a2060081ba8d90d62c1d0fc6168ef4",
     "4baa306defa092471dff6c779472184c6732be1ecde0314ab570c8823d43b598",
+    "869e377f14dff48ae190ef9f68ce14b6fbeb4bcb423b022d20aa96291f7eb0fe",
     "a299b0e160e3715ed30866f67df789dd9bbf10b0beddeb0af58b18d149d81fbc"
    ],
    "takes": "the first term of a pattern that grows by a fixed amount, that amount, and how many terms; every number in what it takes is at most 1,000"
@@ -9380,6 +9403,7 @@
    "extras": [
     "equiv_with_denominator",
     "frac_add_like",
+    "to_mixed",
     "whole_times_frac"
    ],
    "givens": {
@@ -9574,8 +9598,7 @@
    },
    "sampled": [
     "1b697982570fac683f5e92b35b18bfd8839e953f3e1a4693a96ac565e44be9b0",
-    "3121d08779f28c38d26f9378decf9eaae3d71177e50226b782127bf209803b9a",
-    "fde26e30414290faac34c892825ea6cc1e8997cad7e22025d14c825528a4de4c"
+    "3121d08779f28c38d26f9378decf9eaae3d71177e50226b782127bf209803b9a"
    ],
    "takes": "a whole number greater than 1; every number in what it takes is at most 100"
   },
@@ -9659,6 +9682,38 @@
     "e3e8cf019b55fda9bd64e988edc38de6b667f43a996f4fe223e3c3a2b2a2057e"
    ],
    "takes": "a whole number greater than 1; every number in what it takes is at most 100"
+  },
+  "primes_among": {
+   "contains": [
+    "prime_test_by_factor_pairs"
+   ],
+   "extras": [],
+   "givens": {
+    "xs": "a list, each item a whole number, every number in it at most 100"
+   },
+   "method_steps": {
+    "steps": [
+     "own",
+     "prime_test"
+    ],
+    "uses": [
+     [
+      "prime_test",
+      "own"
+     ]
+    ]
+   },
+   "own_steps": [],
+   "produces": "every one of them that is prime, each listed once, in any order, or that none is",
+   "result": "a list, each item a whole number",
+   "rules": {
+    "keep": "from whether each number is prime or composite: the numbers that are prime, each once (none, if none is)",
+    "result": "every one of the numbers that is prime, each once (none, if none is)"
+   },
+   "sampled": [
+    "fde26e30414290faac34c892825ea6cc1e8997cad7e22025d14c825528a4de4c"
+   ],
+   "takes": "several different whole numbers, each greater than 1 (0 and 1 are never among them); every number in what it takes is at most 100"
   },
   "primes_upto": {
    "contains": [
@@ -9807,7 +9862,6 @@
    "contains": [
     "as_whole_times_unit",
     "mixed_to_fraction",
-    "to_mixed",
     "unit_times_digit"
    ],
    "extras": [],
@@ -9861,7 +9915,8 @@
   "product_by_regrouping": {
    "contains": [
     "factor_regroup",
-    "sum"
+    "sum",
+    "unit_times_digit"
    ],
    "extras": [],
    "givens": {
@@ -10382,7 +10437,7 @@
   },
   "rect_side_from_perimeter_by_divide": {
    "contains": [
-    "divide_nearby_multiple",
+    "divide_bracket",
     "sum"
    ],
    "extras": [],
@@ -10747,7 +10802,6 @@
     "13bf910b37302ab53f34f98dbaecc88315fe664c4603d22a765771410f03f8a0",
     "1481532d676c9da50f3f95aa23e38b15e5badb84b516c28dbc14acf3c2a26a0c",
     "23d4a08ae6764a09367ad705be85a0fa88f5a381d7070dcf617c676cd0ef7415",
-    "2686817afc70f97d506777ef239c3938188bb6075faa9583b8831764147de041",
     "2ab778af59a1e07df07aefc5008c4f6d63ae5f7143b3e0cea4a7e27c7ac1050a",
     "3849dabc91f418f653de10c6cf6196834c73ef05ae5de00f28a9cd90cd57b219",
     "3de116f49048d0d6af49ebc83f1451dc9a25560a96cf894f95fa1b6e701c3e72",
@@ -10776,6 +10830,40 @@
     "fad9724be45843d42104fa17da1c445431df2bf4393b566785572d3de9ba9525"
    ],
    "takes": "a whole number and a place-value unit; every number in what it takes is at most 1,000,000"
+  },
+  "round_among": {
+   "contains": [
+    "round"
+   ],
+   "extras": [],
+   "givens": {
+    "ns": "a list, each item a whole number, every number in it at most 100,000",
+    "t": "a whole number, every number in it at most 100,000",
+    "u": "a whole number, every number in it at most 100,000"
+   },
+   "method_steps": {
+    "steps": [
+     "own",
+     "round"
+    ],
+    "uses": [
+     [
+      "round",
+      "own"
+     ]
+    ]
+   },
+   "own_steps": [],
+   "produces": "every one of the numbers that rounds to the target at that unit (half-way rounds up), each listed once, in any order",
+   "result": "a list, each item a whole number",
+   "rules": {
+    "result": "every one of the numbers whose multiple of the unit nearest it is the target (half-way rounds up), each listed once, in any order",
+    "select": "the numbers whose rounding equals the target"
+   },
+   "sampled": [
+    "2686817afc70f97d506777ef239c3938188bb6075faa9583b8831764147de041"
+   ],
+   "takes": "several whole numbers, a place-value unit and a target; every number in what it takes is at most 100,000"
   },
   "round_preimage_extreme": {
    "contains": [],
@@ -11080,7 +11168,7 @@
    ],
    "extras": [
     "difference_add_up",
-    "divide_nearby_multiple",
+    "divide_bracket",
     "sum"
    ],
    "givens": {
@@ -11170,9 +11258,8 @@
   "square_side_from_perimeter": {
    "contains": [
     "convert",
-    "divide_nearby_multiple",
-    "frac_add_tenths_hundredths",
-    "frac_decompose"
+    "divide_bracket",
+    "frac_add_tenths_hundredths"
    ],
    "extras": [],
    "givens": {
@@ -11218,7 +11305,7 @@
   },
   "square_side_from_perimeter_by_divide": {
    "contains": [
-    "divide_nearby_multiple"
+    "divide_bracket"
    ],
    "extras": [
     "convert"
@@ -11327,7 +11414,6 @@
     "4cba2da08109c1926d785b4c48f3265a02a7a5e6f683a02687179293bbeb16ca",
     "4ddc12aeef73c266e356fe3ae205cd8e0d8fdaa6536954563d728387722e7c96",
     "6eb2eedbcf3c87218a64c4ad6ac181133581b2278456164d54dfc73ddd02c86e",
-    "869e377f14dff48ae190ef9f68ce14b6fbeb4bcb423b022d20aa96291f7eb0fe",
     "88702710f54659a274783661234c0be90ac9777da4324481264a6b8c96af0cc4",
     "89f9e7daa848351709ef675b515f19519f35d498c125e82396883fdcbe8825c8",
     "8ad1bd1b00ebf423d3eea85b090f8602a38f55485cb4455304cd1040559753e2",
@@ -11348,7 +11434,7 @@
   },
   "sum_then_times": {
    "contains": [
-    "product_by_regrouping"
+    "product"
    ],
    "extras": [],
    "givens": {
@@ -11775,8 +11861,7 @@
   },
   "tape_sentence_by_frac_add_like": {
    "contains": [
-    "frac_add_like",
-    "frac_decompose"
+    "frac_add_like"
    ],
    "extras": [],
    "givens": {
@@ -11840,13 +11925,13 @@
   },
   "times_as_many": {
    "contains": [
-    "whole_times_frac_mixed"
+    "product"
    ],
    "extras": [
     "mixed_add",
-    "product",
     "times_ten",
-    "unit_times_digit"
+    "unit_times_digit",
+    "whole_times_frac_mixed"
    ],
    "givens": {
     "a": "a fraction or a mixed number or a whole number, every number in it at most 100,000",
@@ -11919,7 +12004,7 @@
   },
   "times_as_many_find_small": {
    "contains": [
-    "divide_nearby_multiple"
+    "divide_bracket"
    ],
    "extras": [
     "convert",
@@ -12140,9 +12225,10 @@
    "takes": "a multiplication of a whole number by an amount; every number in what it takes is at most 10"
   },
   "times_ten": {
-   "contains": [],
+   "contains": [
+    "compose_units"
+   ],
    "extras": [
-    "compose_units",
     "from_unit_counts",
     "from_unit_counts_regroup"
    ],
@@ -12643,7 +12729,9 @@
    "takes": "two units measuring the same kind of thing; every number in what it takes is at most 100"
   },
   "unit_times_digit": {
-   "contains": [],
+   "contains": [
+    "from_unit_counts"
+   ],
    "extras": [],
    "givens": {
     "a": "a whole number, every number in it at most 10,000",
@@ -13021,6 +13109,7 @@
    "contains": [],
    "extras": [
     "as_whole_times_unit",
+    "equiv_reduce",
     "mixed_notation",
     "product",
     "whole_as_fraction"
