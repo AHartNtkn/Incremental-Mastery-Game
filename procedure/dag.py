@@ -140,7 +140,7 @@ def cycles(prereqs):
     return sorted(out, key=lambda c: sorted(c))
 
 
-def build(collected, divided, labels, answers, base, collapse=True):
+def build(collected, divided, labels, answers, base, collapse=True, rules=None):
     skills = labels["skills"]
     refusals = []
     qs = lookup.questions(collected, divided, labels)
@@ -201,7 +201,7 @@ def build(collected, divided, labels, answers, base, collapse=True):
     # these groups says which skills come before which
     after = {}
     if collapse and known:
-        g0 = build(collected, divided, labels, answers, base, collapse=False)[0]
+        g0 = build(collected, divided, labels, answers, base, collapse=False, rules=rules)[0]
         pre = {n["id"]: set(n["prereqs"]) for n in g0["nodes"]}
         for n in g0["nodes"]:
             seen, todo = set(), list(pre[n["id"]])
@@ -415,8 +415,27 @@ def build(collected, divided, labels, answers, base, collapse=True):
     needs = {g: {q for q in prereqs[g] if methods(q)} for g in prereqs}
     before = {}  # skill -> the skills before it, itself included
 
-    def pick(q):
-        return min((m for m in methods(q) if m in before), key=lambda m: (len(before[m]), m))
+    # a method produces the result B uses only where it takes B's values: where the subject's step rules are given,
+    # a method counts for B only if its rule `result` gives the result of every step of B's solutions that uses
+    # the question, on that step's values (P step 4: "a result that several methods produce")
+    import rules as R
+    uses_vals = {}
+    for g0_, ks in own_sols.items():
+        for k in ks:
+            part = solutions.skill_part(labels, k, divided[k])
+            for st in divided[k]["steps"]:
+                q0 = labels["steps"][f"{k}.{st['id']}"]
+                if st["id"] in part and q0 in multi and "inputs" in st:
+                    uses_vals.setdefault((g0_, q0), []).append((st["inputs"], st["produces"]))
+
+    def takes(m, g, q):
+        rr = (rules or {}).get(m, {}).get("result")
+        return rr is None or all(R.verdict(rr, i, o) == "right" for i, o in uses_vals.get((g, q), []))
+
+    def pick(q, g=None):
+        ms = [m for m in methods(q) if m in before]
+        fit = [m for m in ms if g is None or takes(m, g, q)]
+        return min(fit or ms, key=lambda m: (len(before[m]), m))
     waiting = set(prereqs)
     while waiting:
         ready = [g for g in waiting if all(any(m in before for m in methods(q)) for q in needs[g])]
@@ -424,10 +443,10 @@ def build(collected, divided, labels, answers, base, collapse=True):
             stuck = {g: {m for q in needs[g] for m in methods(q) if m in waiting} for g in waiting}
             raise DagError("\n".join("skills that come before each other by every method: " + ", ".join(sorted(c))
                                       for c in cycles(stuck)) or "skills wait on each other")
-        sized = {g: {g}.union(*[before[pick(q)] for q in needs[g]]) for g in ready}
+        sized = {g: {g}.union(*[before[pick(q, g)] for q in needs[g]]) for g in ready}
         g = min(ready, key=lambda r: (len(sized[r]), r))
         before[g] = sized[g]
-        prereqs[g] = {pick(q) for q in needs[g]}
+        prereqs[g] = {pick(q, g) for q in needs[g]}
         waiting.discard(g)
     # an extra that uses a result several methods produce names, like an edge, the method with fewest before it
     extras = {g: sorted({pick(q) if q in multi and any(m in before for m in methods(q)) else q for q in e}
@@ -528,7 +547,7 @@ def build(collected, divided, labels, answers, base, collapse=True):
                           if sk == b and forms.get(k.split(".")[0]) == f})
     if moved:
         return build(collected, divided, {**labels, "solutions": {**labels["solutions"], **moved}}, answers, base,
-                     collapse)
+                     collapse, rules)
     return {"schema": SCHEMA, "build": "procedure/dag.py (P steps 3-4)", "base": base, "nodes": out_nodes,
             "notes": notes}, problems, sorted(requests, key=lambda r: (r["skill"], r["form"], r["uses"]))
 
@@ -546,7 +565,8 @@ def main(argv):
         answers = lookup.answers(proc, lookup.questions(collected, divided, labels))
         base_path = proc / "domain/collect/base.json"
         base = json.loads(base_path.read_text()) if base_path.exists() else []
-        dag, problems, requests = build(collected, divided, labels, answers, base)
+        import rules as R
+        dag, problems, requests = build(collected, divided, labels, answers, base, rules=R.load(subject))
     except (DagError, solutions.FormatError) as e:
         print(f"refused:\n{e}", file=sys.stderr)
         sys.exit(1)

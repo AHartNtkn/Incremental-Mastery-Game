@@ -3654,43 +3654,6 @@
    "problems": 25
   },
   {
-   "id": "convert_up_by_divide",
-   "prereqs": [
-    "divide_nearby_multiple",
-    "unit_ratio"
-   ],
-   "takes": "an amount in one unit and a larger unit of the same kind",
-   "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "divide",
-     "own",
-     "unit_ratio"
-    ],
-    "uses": [
-     [
-      "divide",
-      "own"
-     ],
-     [
-      "own",
-      "divide"
-     ],
-     [
-      "unit_ratio",
-      "divide"
-     ],
-     [
-      "unit_ratio",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
    "id": "count_affordable",
    "prereqs": [
     "divide_nearby_multiple"
@@ -3716,23 +3679,6 @@
    "problems": 2
   },
   {
-   "id": "divides_test",
-   "prereqs": [
-    "divide_nearby_multiple"
-   ],
-   "takes": "two whole numbers, the first 1 or more",
-   "produces": "whether the first is a factor of the second",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 19
-  },
-  {
    "id": "factor_regroup",
    "prereqs": [
     "divide_nearby_multiple"
@@ -3751,116 +3697,6 @@
     "uses": []
    },
    "problems": 12
-  },
-  {
-   "id": "how_many_fit_by_divide",
-   "prereqs": [
-    "convert",
-    "divide_nearby_multiple"
-   ],
-   "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind",
-   "produces": "how many pieces make the total, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "convert",
-     "divide",
-     "own"
-    ],
-    "uses": [
-     [
-      "convert",
-      "divide"
-     ],
-     [
-      "divide",
-      "own"
-     ]
-    ]
-   },
-   "problems": 2
-  },
-  {
-   "id": "packages_for_amount_by_divide",
-   "prereqs": [
-    "divide_nearby_multiple"
-   ],
-   "takes": "how much one package holds and how much is needed, perhaps in different units",
-   "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "divide",
-     "own"
-    ],
-    "uses": [
-     [
-      "divide",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
-   "id": "packages_spare",
-   "prereqs": [
-    "divide_nearby_multiple"
-   ],
-   "takes": "how many one package holds and how many are needed",
-   "produces": "how many spaces are left empty in the least number of packages that hold them all (0 if they fill the packages exactly)",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "divide",
-     "own"
-    ],
-    "uses": [
-     [
-      "divide",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
-   "id": "rect_side_from_area",
-   "prereqs": [
-    "divide_nearby_multiple"
-   ],
-   "takes": "the area of a rectangle and one side",
-   "produces": "the other side",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 15
-  },
-  {
-   "id": "share_equally",
-   "prereqs": [
-    "div_fact_remainder",
-    "divide_nearby_multiple"
-   ],
-   "takes": "a total and a number of equal groups",
-   "produces": "the whole-number size of each group and what is left over, less than the number of groups",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "divide"
-    ],
-    "uses": []
-   },
-   "problems": 14
   },
   {
    "id": "square_side_from_perimeter_by_divide",
@@ -4681,32 +4517,6 @@
    "problems": 4
   },
   {
-   "id": "whole_times_frac_mixed",
-   "prereqs": [
-    "div_fact_remainder",
-    "divide_nearby_multiple",
-    "to_mixed",
-    "whole_times_frac"
-   ],
-   "takes": "a whole number and a fraction",
-   "produces": "their product as a whole number, or as a mixed number with the given fraction's denominator whose fraction is less than 1",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "to_mixed"
-    ],
-    "uses": [
-     [
-      "own",
-      "to_mixed"
-     ]
-    ]
-   },
-   "problems": 15
-  },
-  {
    "id": "prime_test_by_factors",
    "prereqs": [
     "factors"
@@ -4896,6 +4706,197 @@
    "extras": [],
    "method_steps": null,
    "problems": 0
+  },
+  {
+   "id": "convert_up_by_divide",
+   "prereqs": [
+    "divide_bracket",
+    "unit_ratio"
+   ],
+   "takes": "an amount in one unit and a larger unit of the same kind",
+   "produces": "the amount in the larger unit, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own",
+     "unit_ratio"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ],
+     [
+      "own",
+      "divide"
+     ],
+     [
+      "unit_ratio",
+      "divide"
+     ],
+     [
+      "unit_ratio",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "divides_test",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "two whole numbers, the first 1 or more",
+   "produces": "whether the first is a factor of the second",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 19
+  },
+  {
+   "id": "how_many_fit_by_divide",
+   "prereqs": [
+    "convert",
+    "divide_bracket"
+   ],
+   "takes": "a total amount and the size of one piece, the two perhaps in different units of one kind",
+   "produces": "how many pieces make the total, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "convert",
+      "divide"
+     ],
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "packages_for_amount_by_divide",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "how much one package holds and how much is needed, perhaps in different units",
+   "produces": "the fewest packages that hold at least that much, by a method that also finds the whole-number quotient and the remainder, the remainder less than the divisor (0 when it divides exactly)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "packages_spare",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "how many one package holds and how many are needed",
+   "produces": "how many spaces are left empty in the least number of packages that hold them all (0 if they fill the packages exactly)",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "rect_side_from_area",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "the area of a rectangle and one side",
+   "produces": "the other side",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 15
+  },
+  {
+   "id": "share_equally",
+   "prereqs": [
+    "div_fact_remainder",
+    "divide_bracket"
+   ],
+   "takes": "a total and a number of equal groups",
+   "produces": "the whole-number size of each group and what is left over, less than the number of groups",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "divide"
+    ],
+    "uses": []
+   },
+   "problems": 14
+  },
+  {
+   "id": "whole_times_frac_mixed",
+   "prereqs": [
+    "div_fact_remainder",
+    "divide_bracket",
+    "to_mixed",
+    "unit_times_digit",
+    "whole_times_frac"
+   ],
+   "takes": "a whole number and a fraction",
+   "produces": "their product as a whole number, or as a mixed number with the given fraction's denominator whose fraction is less than 1",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "to_mixed"
+    ],
+    "uses": [
+     [
+      "own",
+      "to_mixed"
+     ]
+    ]
+   },
+   "problems": 15
   },
   {
    "id": "choose:quotient|a:w,b:w",
@@ -6486,7 +6487,7 @@
   {
    "id": "containers_needed",
    "prereqs": [
-    "divide_nearby_multiple",
+    "divide_bracket",
     "product"
    ],
    "takes": "a number of items given as a product, and how many one container holds",
