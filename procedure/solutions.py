@@ -37,7 +37,10 @@ labels.json   (P step 3; written by job 3)
       solutions  {"<problem>.<solution>": skill id}: the skill each solution's method is, so the skill the
                  problem belongs to by that solution ("Problems that differ only in what they give",
                  "Different methods and different questions")
-      steps      {"<problem>.<solution>.<step>": skill id or "base"}: the skill each step uses, or the base
+      steps      {"<problem>.<solution>.<step>": skill id, "base" or "gather"}: the skill each step uses, or the base,
+                 or "gather" for a step that only gathers, counts or puts in the order they fix the results of one
+                 skill on several inputs (P step 3, "Different methods and different questions": part of using that
+                 skill, no step of its own); otherwise the base
                  ("Where the graph starts"). A step that uses a result several methods produce names the question
                  (method_of), not one of its methods, since it can be done by any of them (P step 4), except inside a
                  method of that same question, where it names the method it uses. A step with
@@ -165,7 +168,7 @@ def check_labels(labels, collected, divided):
             out.append(f"{k}: no skill for its method (labels.json solutions)")
         for s in divided[k]["steps"]:
             lab = labels.get("steps", {}).get(f"{k}.{s['id']}")
-            if lab == "base" or lab in multi:
+            if lab in ("base", "gather") or lab in multi:
                 continue
             if lab not in skills:
                 out.append(f"{k}.{s['id']}: unlabelled, or labelled with no listed skill")

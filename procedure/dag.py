@@ -31,7 +31,8 @@ Job 3 labels each solution with the skill its method is, and each step with the 
   methods that solve one problem is a skill of its own only where another problem of the same form (labels.json
   forms) can be solved with just one of them (its collected solutions and labels.json solvable). A problem whose
   solutions use only one other skill, with no step of their own, has an answer fixed by that skill's results, so it
-  belongs to that skill.
+  belongs to that skill. A step labelled "gather" (gathering, counting or ordering one skill's results on several
+  inputs) is no step of its own (P step 3, "Different methods and different questions").
 - When a combination is its own skill. A skill whose solutions have no step of their own is made only of other
   skills. It is a skill when which skill comes next differs between its solutions of one form; when every solution
   of each form has the same shape it is practice of them, not a skill, and a step using it uses what all its
@@ -77,7 +78,7 @@ def own_steps(d, labels, key, standalone):
         if s["id"] not in part:
             continue
         lab = labels["steps"][f"{key}.{s['id']}"]
-        if lab == "base":
+        if lab in ("base", "gather"):
             continue
         if (s.get("decides") and s["id"] not in read) or lab == sk or lab not in standalone:
             own[s["id"]] = lab
@@ -179,7 +180,7 @@ def build(collected, divided, labels, answers, base, collapse=True, rules=None):
     def kind_used(k):
         """A solution's step -> the question of the skill it uses, None for base and for its own steps."""
         own = split[k][0]
-        return lambda x: (None if labels["steps"][f"{k}.{x}"] == "base" or x in own
+        return lambda x: (None if labels["steps"][f"{k}.{x}"] in ("base", "gather") or x in own
                           else question(labels["steps"][f"{k}.{x}"]))
     by_skill = {}
     for k, sk in labels["solutions"].items():
@@ -215,7 +216,7 @@ def build(collected, divided, labels, answers, base, collapse=True, rules=None):
         sk, kind = labels["solutions"][k], kind_used(k)
         feeds = {s["id"]: set(s.get("works_on") or []) for s in divided[k]["steps"]}
         cand = [x for x in feeds if kind(x) is not None]
-        raw = {x for x in feeds if labels["steps"][f"{k}.{x}"] == "base"}
+        raw = {x for x in feeds if labels["steps"][f"{k}.{x}"] in ("base", "gather")}
         outside_use = lambda y, inside: y in divided[k]["answer"] or any(y in feeds[z] for z in feeds if z not in inside)
         taken = set()
         for t, s2 in sorted(known.items(), key=lambda x: (-len(x[0][0]), x[0])):
@@ -244,7 +245,7 @@ def build(collected, divided, labels, answers, base, collapse=True, rules=None):
         own, uses = split[k]
         drop = {x for _, ids in gs for x in ids}
         kept = [labels["steps"][f"{k}.{s['id']}"] for s in divided[k]["steps"]
-                if s["id"] not in drop and s["id"] not in own and labels["steps"][f"{k}.{s['id']}"] != "base"]
+                if s["id"] not in drop and s["id"] not in own and labels["steps"][f"{k}.{s['id']}"] not in ("base", "gather")]
         split[k] = (own, kept + [s2 for s2, _ in gs])
     groups = {}
     for k, sk in labels["solutions"].items():

@@ -2437,7 +2437,7 @@
     ],
     "uses": []
    },
-   "problems": 33
+   "problems": 34
   },
   {
    "id": "distribute_over_mixed",
@@ -2540,7 +2540,7 @@
     ],
     "uses": []
    },
-   "problems": 22
+   "problems": 25
   },
   {
    "id": "same_unit_fraction",
@@ -3302,15 +3302,9 @@
    ],
    "method_steps": {
     "steps": [
-     "frac_vs_benchmark",
-     "own"
+     "frac_vs_benchmark"
     ],
-    "uses": [
-     [
-      "frac_vs_benchmark",
-      "own"
-     ]
-    ]
+    "uses": []
    },
    "problems": 28
   },
@@ -3441,22 +3435,22 @@
    "problems": 5
   },
   {
-   "id": "common_factor_among",
+   "id": "equiv_reduce_by_common_factor_among",
    "prereqs": [
     "divides_test_by_multiples_upto"
    ],
-   "takes": "several whole numbers, each 1 or more, and some candidate whole numbers, each 1 or more",
-   "produces": "every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
+   "takes": "a fraction and a number that divides both its numerator and denominator",
+   "produces": "the equal fraction with both divided by that number, by a method that also finds every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
    "own_steps": [],
    "extras": [],
    "method_steps": {
     "steps": [
-     "divides_test",
+     "common_factor_among",
      "own"
     ],
     "uses": [
      [
-      "divides_test",
+      "common_factor_among",
       "own"
      ]
     ]
@@ -4047,29 +4041,6 @@
    "problems": 9
   },
   {
-   "id": "round_among",
-   "prereqs": [
-    "round"
-   ],
-   "takes": "several whole numbers, a place-value unit and a target",
-   "produces": "every one of the numbers that rounds to the target at that unit (half-way rounds up), each listed once, in any order",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "round"
-    ],
-    "uses": [
-     [
-      "round",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
    "id": "dec_compare",
    "prereqs": [
     "decimal_to_fraction",
@@ -4086,29 +4057,6 @@
     "uses": []
    },
    "problems": 15
-  },
-  {
-   "id": "equiv_odd_one_out",
-   "prereqs": [
-    "equiv_with_denominator"
-   ],
-   "takes": "several fractions of which all but one are equal",
-   "produces": "the one fraction that is not equal to the others, and the reason: its value written with the others' common denominator, or the others' value written with its denominator",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "equiv_with_denominator",
-     "own"
-    ],
-    "uses": [
-     [
-      "equiv_with_denominator",
-      "own"
-     ]
-    ]
-   },
-   "problems": 3
   },
   {
    "id": "equiv_test",
@@ -4540,29 +4488,6 @@
    "problems": 12
   },
   {
-   "id": "primes_among",
-   "prereqs": [
-    "prime_test_by_factor_pairs"
-   ],
-   "takes": "several different whole numbers, each greater than 1 (0 and 1 are never among them)",
-   "produces": "every one of them that is prime, each listed once, in any order, or that none is",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "prime_test"
-    ],
-    "uses": [
-     [
-      "prime_test",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
-  },
-  {
    "id": "choose:frac_as_sums|d:w,m:w,x:frac",
    "prereqs": [
     "frac_decompose",
@@ -4586,40 +4511,11 @@
    "extras": [],
    "method_steps": {
     "steps": [
-     "benchmark_nearest",
-     "own"
+     "benchmark_nearest"
     ],
-    "uses": [
-     [
-      "benchmark_nearest",
-      "own"
-     ]
-    ]
+    "uses": []
    },
    "problems": 3
-  },
-  {
-   "id": "equiv_reduce_by_common_factor_among",
-   "prereqs": [
-    "common_factor_among"
-   ],
-   "takes": "a fraction and a number that divides both its numerator and denominator",
-   "produces": "the equal fraction with both divided by that number, by a method that also finds every candidate that divides each of the whole numbers with no remainder, each listed once, in any order",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "common_factor_among",
-     "own"
-    ],
-    "uses": [
-     [
-      "common_factor_among",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
   },
   {
    "id": "corner_by_fitting",
@@ -4759,7 +4655,7 @@
     ],
     "uses": []
    },
-   "problems": 19
+   "problems": 20
   },
   {
    "id": "how_many_fit_by_divide",
@@ -5647,15 +5543,9 @@
    "extras": [],
    "method_steps": {
     "steps": [
-     "own",
-     "sum"
+     "own"
     ],
-    "uses": [
-     [
-      "sum",
-      "own"
-     ]
-    ]
+    "uses": []
    },
    "problems": 6
   },
@@ -6863,7 +6753,7 @@
      ]
     ]
    },
-   "problems": 2
+   "problems": 3
   },
   {
    "id": "rect_area_less_rects",
@@ -7648,7 +7538,7 @@
  ],
  "notes": [
   "122 one-problem skills not taught in their own right, left out",
-  "56 methods made of other skills always in the same shape, practice of them",
+  "63 methods made of other skills always in the same shape, practice of them",
   "18 methods made of other skills whose next skill differs between problems, skills of their own",
   "0 forms whose collected problems don't show whether they need a skill every other form uses: a hard problem of each is asked of step 1 (procedure/hard_problem_requests.json)"
  ],

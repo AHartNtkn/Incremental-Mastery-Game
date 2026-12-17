@@ -51,7 +51,7 @@ def problems_using(labels):
     for k, sk in (labels.get("solutions") or {}).items():
         out.setdefault(sk, set()).add(k.split(".")[0])
     for k, sk in (labels.get("steps") or {}).items():
-        if sk != "base":
+        if sk not in ("base", "gather"):
             out.setdefault(sk, set()).add(k.split(".")[0])
     return out
 
@@ -62,7 +62,7 @@ def questions(collected, divided, labels):
     known = settled_standalone(collected, labels)
     multi = multi_method_questions(labels)
     known |= {q for q, ms in multi.items() if set(ms) & known}
-    used = {v for v in (labels.get("steps") or {}).values() if v != "base"}
+    used = {v for v in (labels.get("steps") or {}).values() if v not in ("base", "gather")}
     for sk in sorted(used - known):
         out[qid("standalone", sk)] = {"kind": "standalone", "skill": sk, **skills[sk]}
     methods = {m for ms in multi.values() for m in ms}

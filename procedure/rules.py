@@ -93,7 +93,7 @@ def check(subject, only=None):
         for s in d["steps"]:
             key = f"{k}.{s['id']}"
             sk = labels["steps"][key]
-            if sk == "base" or (only and sk not in only) or sk not in rules:
+            if sk in ("base", "gather") or (only and sk not in only) or sk not in rules:
                 continue
             seen[sk] = seen.get(sk, 0) + 1
             name = rule_of(rules, labels, key, sk, s)
@@ -132,7 +132,7 @@ def past(subject):
         if k in named or res is None:
             continue
         labs = {s["id"]: labels["steps"][f"{k}.{s['id']}"] for s in d["steps"]}
-        if all(labs[a] in (sk, "base") for a in d["answer"]):
+        if all(labs[a] in (sk, "base", "gather") for a in d["answer"]):
             continue
         gives = collected[d["problem"]].get("gives") or {}
         before = set().union(*[solutions.skill_part(labels, k, {**d, "answer": [a]}) for a in d["answer"]]) - set(d["answer"])
@@ -147,7 +147,7 @@ def todo(subject):
     _, _, labels = solutions.read(subject)
     n = {}
     for sk in labels["steps"].values():
-        if sk != "base" and sk not in rules:
+        if sk not in ("base", "gather") and sk not in rules:
             n[sk] = n.get(sk, 0) + 1
     return sorted(n.items(), key=lambda x: (-x[1], x[0]))
 
