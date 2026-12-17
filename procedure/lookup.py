@@ -1,4 +1,4 @@
-"""The yes/no lookup job 3 asks the sources through (procedure/tasks.md job 3; CLAUDE.md "Keep out of view what
+"""The yes/no lookup job 3 asks the sources through (procedure/tasks.md job 3; AGENTS.md "Keep out of view what
 the work must not depend on").
 
 Job 3 must not see the sources, but two of step 3's rules ask about them:

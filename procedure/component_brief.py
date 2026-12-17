@@ -4,7 +4,7 @@
     python3 procedure/component_brief.py <subject> brief <skill id> [k]      # maker k's brief, as markdown
     python3 procedure/component_brief.py <subject> judge <rule> <inputs> <result>   # right / wrong / out
     python3 procedure/component_brief.py <subject> sorts <value>             # the sorts a value is in
-    python3 procedure/component_brief.py <subject> base <rule> <inputs> <result>    # the base entry a step on these values is, or own (once procedure/base_map.py exists)
+    python3 procedure/component_brief.py <subject> base <rule> <inputs> <result>    # the base entry a step on these values is, or own (once content/<subject>/procedure/tools/base_map.py exists)
     python3 procedure/component_brief.py <subject> todo                      # skills with no component yet, contained ones first
 
 The brief is written by code from what may cross to the making side (tasks.md, "What crosses between
@@ -157,7 +157,7 @@ def brief(subject, sid):
             "it leaves the player are those of this skill's own method (interfaces/README.md, \"The interfaces\"). The same gesture serves every value, so nothing before the move tells base values from others. In an own step on values that are not base, a player who can't do the step would leave a wrong result, other than by a slip of the hand (interfaces/README.md, \"The interfaces\"). "
             + (f"Ask which a step is with `python3 procedure/component_brief.py {subject} base <rule> '<inputs json>' '<result json>'`, "
                "and make your component decide it the same way; its test checks that on values of both kinds."
-               if (ROOT / "procedure" / "base_map.py").exists() else
+               if (ROOT / "content" / subject / "procedure" / "tools" / "base_map.py").exists() else
                "No tool answers which a step is yet: decide it from the base list's own words, say in your report how you read "
                "them, and have the component's test check that on values of both kinds."), "",
             "## What you hand back", "",
@@ -178,9 +178,8 @@ def brief(subject, sid):
               if (ROOT / "content" / subject / "procedure" / "tools" / "problems.py").exists() else []),
             f"- Look at it, and drag it: from `interfaces/`, `node --import tsx scripts/look.ts {subject} '<skill id>' '<givens json>' <out dir> '[[x1,y1,x2,y2], ...]'` "
             "writes a screenshot before and after each drag and prints each drop's records. Look at every screenshot.",
-            "- In your report, for each own step: the drag or drags that do it, what the player supplies in them, and why that is not "
-            "chosen from places, cells or options that stand for the step's possible results (note 163 §2). A row of place "
-            "columns to drop on for a step whose result is a place is such a set.",
+            "- In your report, for each own step: the drag or drags that do it, what the player supplies in them, and why a player "
+            "who can't do the step would leave a wrong result in them, other than by a slip of the hand (note 163 test 2).",
             # The self-check (added 2026-12-16). 1. The failure: in two rounds, four of six factor_pairs makers drew n tiles
             # that poured into rows by themselves, which does the division for the player, though interfaces/README.md
             # ("The interfaces") rules it out; makers read the rule but never tested their own design against it. 2. Only the
@@ -208,9 +207,10 @@ def brief(subject, sid):
             # component's whole state space, which only replaying the skill's problems on it shows. 3. The packager is
             # the stage's own tool and runs in seconds, against a component rebuilt after packaging. 4. Removed if it
             # catches no real problem in its first 20 components.
-            f"- Pose the skill's problems on it: from `interfaces/`, `npm run -s package-library -- {subject}`. Every finding that "
-            "names this skill is yours to clear: a problem the component can't do as its worked solution does it, an own step the "
-            "component works out itself (note 163 test 2), or a guessing rate above MAX_GUESS (note 170).",
+            *([f"- Pose the skill's problems on it: from `interfaces/`, `npm run -s package-library -- {subject}`. Every finding that "
+               "names this skill is yours to clear: a problem the component can't do as its worked solution does it, an own step the "
+               "component works out itself (note 163 test 2), or a guessing rate above MAX_GUESS (note 170)."]
+              if (ROOT / "content" / subject / "procedure" / "solved" / f"{sid}.json").exists() else []),
             "- If no component can pass note 163 tests 1 and 2 for some own step, build nothing and report the step and why.", ""]
     path = ROOT / "interfaces" / "src" / "library" / subject / f"{module_name(sid)}.tsx"
     if path.exists():
@@ -280,7 +280,7 @@ def main(argv):
     elif cmd == "judge" and len(rest) == 3:
         _, _, P = load(subject)
         print(construct.judge(P, rest[0], json.loads(rest[1]), json.loads(rest[2])))
-    elif cmd == "base" and not (ROOT / "procedure" / "base_map.py").exists():
+    elif cmd == "base" and not (ROOT / "content" / subject / "procedure" / "tools" / "base_map.py").exists():
         sys.exit("No tool answers which a step is yet: decide it from the base list's own words (see your brief).")
     elif cmd == "base" and len(rest) == 3:
         print(base_verdict(subject, rest[0], json.loads(rest[1]), json.loads(rest[2])))
