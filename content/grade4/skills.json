@@ -331,7 +331,7 @@
   },
   "angle_turn_fraction": {
    "contains": [
-    "product"
+    "product_by_regrouping"
    ],
    "extras": [],
    "givens": {
@@ -614,8 +614,10 @@
     "result": "where the fraction lies between 0 and 1, whether it is less than, equal to or greater than 1/2 (\"<\", \"=\" or \">\"), and which of 0, 1/2 and 1 it is nearest (any of them equally near)"
    },
    "sampled": [
+    "3602825c75b2f27df7d3aea2ffbd234724d78e50ff05e75dd4eb565129a79fa2",
     "888d5332db9980a8b37d8d4e6583e97f5d9e361114c1a02dac2688fa48ea966a",
-    "adcde03bb10c67cf0d974d4d600c97484c380993c1d2d71e75ea3753a5fd990a"
+    "adcde03bb10c67cf0d974d4d600c97484c380993c1d2d71e75ea3753a5fd990a",
+    "fc6a11fa74d2cae66a959e308d4a3e77307bfb2a033f0c013ca53cd525cb3031"
    ],
    "takes": "a fraction between 0 and 1; every number in what it takes is at most 100"
   },
@@ -846,6 +848,7 @@
    "contains": [
     "frac_compare_as_mixed",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_benchmark",
     "frac_compare_benchmark_by_benchmark_nearest",
     "frac_compare_benchmark_by_frac_vs_benchmark",
     "frac_compare_common_denominator",
@@ -867,6 +870,7 @@
    "contains": [
     "frac_compare_as_mixed",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_benchmark",
     "frac_compare_common_denominator",
     "frac_compare_common_numerator"
    ],
@@ -884,6 +888,7 @@
    "contains": [
     "frac_compare_as_mixed",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_benchmark",
     "frac_compare_common_denominator",
     "frac_compare_common_numerator",
     "frac_compare_number_line"
@@ -901,6 +906,7 @@
   "choose:frac_compare|x:mixed,y:mixed": {
    "contains": [
     "frac_compare_as_mixed",
+    "frac_compare_benchmark",
     "frac_compare_benchmark_by_frac_vs_benchmark",
     "frac_compare_common_denominator",
     "frac_compare_common_numerator",
@@ -2196,7 +2202,7 @@
   },
   "count_affordable": {
    "contains": [
-    "divide_nearby_multiple"
+    "divide_bracket"
    ],
    "extras": [],
    "givens": {
@@ -3920,7 +3926,7 @@
   "enough_for": {
    "contains": [
     "convert",
-    "product"
+    "product_by_regrouping"
    ],
    "extras": [],
    "givens": {
@@ -5326,9 +5332,15 @@
    },
    "method_steps": {
     "steps": [
-     "benchmark_nearest"
+     "benchmark_nearest",
+     "own"
     ],
-    "uses": []
+    "uses": [
+     [
+      "benchmark_nearest",
+      "own"
+     ]
+    ]
    },
    "own_steps": [],
    "produces": "which is greater, by comparing each with the benchmark, by a method that also finds which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
@@ -5338,9 +5350,7 @@
     "result": "how x compares with y: \"<\" when x is less, \">\" when x is greater, \"=\" when they are the same number (a true statement comparing the two says the same)"
    },
    "sampled": [
-    "3602825c75b2f27df7d3aea2ffbd234724d78e50ff05e75dd4eb565129a79fa2",
-    "80132fa21a0df9fa7549fdffb28ce59402c801479b9776fb54e927192f5f2ce8",
-    "fc6a11fa74d2cae66a959e308d4a3e77307bfb2a033f0c013ca53cd525cb3031"
+    "80132fa21a0df9fa7549fdffb28ce59402c801479b9776fb54e927192f5f2ce8"
    ],
    "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number); every number in what it takes is at most 10"
   },
@@ -5358,9 +5368,15 @@
    },
    "method_steps": {
     "steps": [
-     "frac_vs_benchmark"
+     "frac_vs_benchmark",
+     "own"
     ],
-    "uses": []
+    "uses": [
+     [
+      "frac_vs_benchmark",
+      "own"
+     ]
+    ]
    },
    "own_steps": [],
    "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to, or greater than it",
@@ -5375,31 +5391,19 @@
    },
    "sampled": [
     "00ef755c60eba5bf8428c83fa54fd915d3d192d7e09f2860c88bda4cba7c0d7f",
-    "07fa2be93811dd5149f72f07f9b669a58bab3c2d0c9207e049ebb6034d7871f5",
     "1eb9d01f9374a840693ce0943d757ffb22b8345b6ed96f2a957119b60880b4cf",
-    "25ce982f404c235a5997d895a774b7af793436b36fc4353b942b55f576955374",
     "28f0605da4cc8d174ad22047ea4e998780688fb084399f51e67c0d92728183e3",
     "2b52c8e2d0ff73572ba5e65b453d7efe1beb44450e4c67977c18e28a4287f3b6",
     "4a04b28e6cc9c0393432ed0ebcd9953c7a1d3ae0b6b248af7dbfd4cf8d9a710a",
     "4d321d6f13802a3247a2c2dac5ee976541f08acce472a36e3cb40078a7354318",
-    "574ed610d4aa35bfb23c943ce371142c6ba82de063206ec707cd3c139d23f43b",
     "5e3e4daab2058b0eed0d6dda586e3298bbdc1d55f16f7f0e62209c5d8d98b061",
     "620a3e9efed168356e39f226b83efba61460003c11e44a7f7f5215ecd99d1970",
     "675a17ade46852243a991fffb72b4f6750f002a783b39d97d1b711521b04f268",
-    "74892c6e026037596278a1d6024ea4f767b6876e56adc5ef1f58f56729929182",
     "776c5bd105a6669bee428df8c32be3c0c6a2dbcead4246426ae5fd732b3ea984",
-    "8acb02f8d72bc85dd7c2960a69cffd6d30e48cb5f2197dd58a975a830e7d18a7",
     "929b8f0e65b3fc8eadfd87f20b26ff8b7a71b1f39f638b497ed66310b21e9ceb",
     "9554ac176aeda988cd03c0010a6008e7dad6881b38f2f327ff6524de8dffdf3c",
-    "9926b9d2876823c287e84c17f9f4b20096eafc6e930c55613344aed25badaba3",
-    "9dcd7df564cee5924b1d1b56ce81e40d3c3a20b5ae66947a425949959ca06553",
-    "b8716ffeab05f6d6225874c119755da1a3f3709babf0f7e8ac9fec69c037a0bf",
     "cde740c81972a9ba8fd164c24c1a5017ec5af086f61bdfe5dbfee1b4547bcc85",
-    "d17c8a5cd53deef0175a28e60753a51b7ff8792ebfffb769c4d0bc0af650e9ec",
-    "d64c354dd4c3a86c061fe48c782f1b7dc15e7402290fe9ed4d7d46ff9802f3dd",
     "e26ef80b9840525a7aeb273026f9cea76887565e0f86f5926f5554272d1a5ba1",
-    "e6641c039fb8abb2f4790544d8c3a72de97b09500972b3022f9e18cf6b7b7f4f",
-    "eb0af32aef9ce27b9f090cc9ff6af35622aa7a3f3ee49adde44a0761b38dd628",
     "ee1ebbc8078ac5f11ed28bb326778371d2570bc2d36622aaebbc1b3ca1b8328b",
     "f426f0940f2148647389e5022e8628fd744c02f6143bdb8148ded4719769a81c"
    ],
@@ -5807,7 +5811,7 @@
   },
   "frac_estimate_difference": {
    "contains": [
-    "frac_compare_benchmark",
+    "frac_compare_number_line",
     "mixed_sub"
    ],
    "extras": [
@@ -5858,6 +5862,7 @@
   "frac_estimate_sum": {
    "contains": [
     "benchmark_nearest",
+    "frac_compare_number_line",
     "mixed_add"
    ],
    "extras": [
@@ -6201,11 +6206,11 @@
   },
   "frac_vs_benchmark": {
    "contains": [
-    "frac_compare_benchmark"
+    "whole_times_frac"
    ],
    "extras": [
     "equiv_reduce",
-    "whole_times_frac"
+    "frac_compare_benchmark"
    ],
    "givens": {
     "b": "a fraction or a mixed number or a whole number, every number in it at most 100",
@@ -6225,13 +6230,25 @@
     "result": "whether x is less than, equal to or greater than the benchmark b: \"<\", \"=\" or \">\""
    },
    "sampled": [
+    "07fa2be93811dd5149f72f07f9b669a58bab3c2d0c9207e049ebb6034d7871f5",
     "1dc8655cd4575c8788996b90abea39a11f3a5a0c1dd4244f9fa71ff52c287581",
+    "25ce982f404c235a5997d895a774b7af793436b36fc4353b942b55f576955374",
     "3284a9fec300a83b2273f7e04e8e49b5816dac056f3c721c513589c811672f15",
     "44ed14bb397bb9d40f98f49e63f3932900d48492a3b466c5dbce59f6fea78c69",
+    "574ed610d4aa35bfb23c943ce371142c6ba82de063206ec707cd3c139d23f43b",
     "6b15cef76bcdae009a94cbb856b3481ba11c41ddbeadf46dac4c1347acb8f84e",
+    "74892c6e026037596278a1d6024ea4f767b6876e56adc5ef1f58f56729929182",
+    "8acb02f8d72bc85dd7c2960a69cffd6d30e48cb5f2197dd58a975a830e7d18a7",
+    "9926b9d2876823c287e84c17f9f4b20096eafc6e930c55613344aed25badaba3",
     "99a2a8703c8f642706742b0b453ff56de5a4b4290490c08ba0fdecb50fd028d3",
     "9d6b38fdfec71251fb5b4a4f4356bad9730052ee498e86a692b8a0732fd8b9cd",
+    "9dcd7df564cee5924b1d1b56ce81e40d3c3a20b5ae66947a425949959ca06553",
+    "b8716ffeab05f6d6225874c119755da1a3f3709babf0f7e8ac9fec69c037a0bf",
     "ce19cb65b3854df579c0fd3abde10927ddfdfd0543c77eb2be7c5ed0fcc657a1",
+    "d17c8a5cd53deef0175a28e60753a51b7ff8792ebfffb769c4d0bc0af650e9ec",
+    "d64c354dd4c3a86c061fe48c782f1b7dc15e7402290fe9ed4d7d46ff9802f3dd",
+    "e6641c039fb8abb2f4790544d8c3a72de97b09500972b3022f9e18cf6b7b7f4f",
+    "eb0af32aef9ce27b9f090cc9ff6af35622aa7a3f3ee49adde44a0761b38dd628",
     "fa7d068c3c90cfdee3d3dff514dfe26469c8563250d320fb2dfb4e1ed022faac",
     "fb2b006742c78a08081044cb95ba2af667c6279f3f6b80bce8a23eac34981f01"
    ],
@@ -6448,8 +6465,7 @@
   },
   "groups_rescale": {
    "contains": [
-    "divide_nearby_multiple",
-    "product"
+    "product_by_regrouping"
    ],
    "extras": [
     "convert_compound"
@@ -8960,7 +8976,7 @@
   },
   "part_plus_times": {
    "contains": [
-    "product"
+    "product_by_regrouping"
    ],
    "extras": [
     "convert_compound",
@@ -9304,7 +9320,6 @@
     "2d15ad2ec8a52ff8563b7db2bba8fe10357725eca79112f28c27adbe7f287d73",
     "43657d8894117ef685b8c2329a19ca1746a2060081ba8d90d62c1d0fc6168ef4",
     "4baa306defa092471dff6c779472184c6732be1ecde0314ab570c8823d43b598",
-    "869e377f14dff48ae190ef9f68ce14b6fbeb4bcb423b022d20aa96291f7eb0fe",
     "a299b0e160e3715ed30866f67df789dd9bbf10b0beddeb0af58b18d149d81fbc"
    ],
    "takes": "the first term of a pattern that grows by a fixed amount, that amount, and how many terms; every number in what it takes is at most 1,000"
@@ -11263,6 +11278,7 @@
     "4cba2da08109c1926d785b4c48f3265a02a7a5e6f683a02687179293bbeb16ca",
     "4ddc12aeef73c266e356fe3ae205cd8e0d8fdaa6536954563d728387722e7c96",
     "6eb2eedbcf3c87218a64c4ad6ac181133581b2278456164d54dfc73ddd02c86e",
+    "869e377f14dff48ae190ef9f68ce14b6fbeb4bcb423b022d20aa96291f7eb0fe",
     "88702710f54659a274783661234c0be90ac9777da4324481264a6b8c96af0cc4",
     "89f9e7daa848351709ef675b515f19519f35d498c125e82396883fdcbe8825c8",
     "8ad1bd1b00ebf423d3eea85b090f8602a38f55485cb4455304cd1040559753e2",
@@ -11283,7 +11299,7 @@
   },
   "sum_then_times": {
    "contains": [
-    "product"
+    "product_by_regrouping"
    ],
    "extras": [],
    "givens": {
@@ -11775,13 +11791,13 @@
   },
   "times_as_many": {
    "contains": [
-    "product"
+    "whole_times_frac_mixed"
    ],
    "extras": [
     "mixed_add",
+    "product",
     "times_ten",
-    "unit_times_digit",
-    "whole_times_frac_mixed"
+    "unit_times_digit"
    ],
    "givens": {
     "a": "a fraction or a mixed number or a whole number, every number in it at most 100,000",

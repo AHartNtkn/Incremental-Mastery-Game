@@ -17,6 +17,10 @@ A subject's rules are in content/<subject>/procedure/rules/<skill>.py, one file 
           rule gives "check" instead: check(result, **inputs) -> True or False
   same    g(value) -> a form in which two right results are equal (order that doesn't matter, and so on); default:
           the value itself
+  takes   t(**inputs) -> True where the skill takes these values (its definition's takes), on a rule `result` whose
+          skill takes less than the other methods of its question. Only picking among methods reads it: where several
+          methods produce a result a skill uses, a method counts only on values it takes (procedure/dag.py). A step
+          labelled with the question is still checked by the result rule alone
 
 Every skill has a rule named "result": what the skill produces from its givens, by name (the definition's
 givens). A step that uses the skill whole, in some other skill's solution, is checked by it, and so is each of the
@@ -152,6 +156,17 @@ def todo(subject):
     return sorted(n.items(), key=lambda x: (-x[1], x[0]))
 
 
+def takes(rule, inputs):
+    """Whether a rule `result`'s skill takes these values: its `takes`, where it has one, else True."""
+    t = (rule or {}).get("takes")
+    if t is None:
+        return True
+    try:
+        return bool(t(**inputs))
+    except Exception:
+        return False
+
+
 def main(argv):
     if len(argv) >= 2 and argv[0] == "check":
         bad, seen = check(argv[1], set(argv[2:]) or None)
@@ -180,3 +195,4 @@ def main(argv):
 
 if __name__ == "__main__":
     main(sys.argv[1:])
+

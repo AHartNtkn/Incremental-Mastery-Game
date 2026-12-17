@@ -96,3 +96,40 @@ RULES = {
         },
     },
 }
+
+
+# ---- what the skill takes (its definition's takes), for picking among the methods of its question (procedure/rules.py)
+from fractions import Fraction as _TF
+
+
+def _tk_parts(v):
+    """(whole, numerator, denominator) of a whole number, "a/b" or "w a/b"; numerator and denominator None for a
+    whole number."""
+    if isinstance(v, bool):
+        raise ValueError(v)
+    if isinstance(v, int):
+        return v, None, None
+    p = str(v).strip().split()
+    w = int(p[0]) if len(p) == 2 else 0
+    f = p[-1]
+    if "/" not in f:
+        return int(f), None, None
+    n, d = f.split("/")
+    return w, int(n), int(d)
+
+
+def _tk_val(v):
+    w, n, d = _tk_parts(v)
+    return _TF(w) + (_TF(n, d) if d else 0)
+
+
+def _tk_is_fraction(v):
+    w, n, d = _tk_parts(v)
+    return d is not None and len(str(v).split()) == 1
+
+
+def _tk_single_digit_times_power_of_ten(n):
+    t = str(n)
+    return t[0] != "0" and set(t[1:]) <= {"0"}
+
+RULES["mixed_sub_count_down"]["result"]["takes"] = lambda x, y: _tk_parts(x)[0] > 0 and _tk_parts(x)[2] is not None and len(str(x).split()) == 2 and _tk_parts(y)[2] == _tk_parts(x)[2]

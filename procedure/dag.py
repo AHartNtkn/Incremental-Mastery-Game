@@ -299,7 +299,15 @@ def build(collected, divided, labels, answers, base, collapse=True, rules=None):
                 continue
             if g in combos:
                 continue
-        nodes[g] = ks
+        # the same holds problem by problem: a solution that only gathers one skill's results on several inputs
+        # belongs to that skill even where the skill's other solutions take steps of their own
+        gathered = [k for k in ks if not split[k][0] and len(set(split[k][1])) == 1
+                    and any(labels["steps"][f"{k}.{s['id']}"] == "gather" for s in divided[k]["steps"])]
+        for k in gathered:
+            attached.setdefault(split[k][1][0], []).append(k)
+        if gathered and len(gathered) == len(ks):
+            continue
+        nodes[g] = [k for k in ks if k not in gathered]
     own_sols = dict(nodes)  # a skill's prerequisites come from its own solutions: an attached problem is one use of it
     for t, ks in attached.items():
         if t in nodes:
@@ -429,21 +437,30 @@ def build(collected, divided, labels, answers, base, collapse=True, rules=None):
                 if st["id"] in part and q0 in multi and "inputs" in st:
                     uses_vals.setdefault((g0_, q0), []).append((st["inputs"], st["produces"]))
 
-    def takes(m, g, q):
+    def fits(m, g, q, every):
         rr = (rules or {}).get(m, {}).get("result")
-        return rr is None or all(R.verdict(rr, i, o) == "right" for i, o in uses_vals.get((g, q), []))
+        used = uses_vals.get((g, q)) or uses_vals.get((g, method_of.get(m, m)), [])  # a version's: by the method's question
+        ok = [R.takes(rr, i) and R.verdict(rr, i, o) == "right" for i, o in used] if rr else []
+        return rr is None or not ok or (all(ok) if every else any(ok))
 
     def pick(q, g=None):
-        ms = [m for m in methods(q) if m in before]
-        fit = [m for m in ms if g is None or takes(m, g, q)]
-        return min(fit or ms, key=lambda m: (len(before[m]), m))
+        """The method with fewest skills before it among those that take every one of B's uses of q; failing that,
+        among those that take some of them (each use is then done by one that takes it, P step 4 "When every form
+        needs its own version of a step"); a method that takes none of them never."""
+        return min((m for m in candidates(q, g) if m in before), key=lambda m: (len(before[m]), m))
+
+    def candidates(q, g=None):
+        ms = methods(q)
+        if g is None:
+            return ms
+        return [m for m in ms if fits(m, g, q, True)] or [m for m in ms if fits(m, g, q, False)] or ms
     waiting = set(prereqs)
     while waiting:
-        ready = [g for g in waiting if all(any(m in before for m in methods(q)) for q in needs[g])]
+        ready = [g for g in waiting if all(any(m in before for m in candidates(q, g)) for q in needs[g])]
         if not ready:
             stuck = {g: {m for q in needs[g] for m in methods(q) if m in waiting} for g in waiting}
             raise DagError("\n".join("skills that come before each other by every method: " + ", ".join(sorted(c))
-                                      for c in cycles(stuck)) or "skills wait on each other")
+                                      for c in cycles(stuck)) or "skills wait on each other: " + "; ".join(f"{g} needs one of {sorted(candidates(q, g))} for {q}" for g in sorted(waiting) for q in needs[g] if not any(m in before for m in candidates(q, g)))[:3000])
         sized = {g: {g}.union(*[before[pick(q, g)] for q in needs[g]]) for g in ready}
         g = min(ready, key=lambda r: (len(sized[r]), r))
         before[g] = sized[g]

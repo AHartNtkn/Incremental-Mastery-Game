@@ -1597,6 +1597,26 @@
    "problems": 4
   },
   {
+   "id": "frac_vs_benchmark",
+   "prereqs": [
+    "whole_times_frac"
+   ],
+   "takes": "a fraction and either 1/2 or 1",
+   "produces": "whether the fraction is less than, equal to, or greater than it",
+   "own_steps": [],
+   "extras": [
+    "equiv_reduce",
+    "frac_compare_benchmark"
+   ],
+   "method_steps": {
+    "steps": [
+     "frac_compare"
+    ],
+    "uses": []
+   },
+   "problems": 21
+  },
+  {
    "id": "nl_read",
    "prereqs": [
     "whole_times_frac"
@@ -1775,26 +1795,6 @@
     ]
    },
    "problems": 5
-  },
-  {
-   "id": "frac_vs_benchmark",
-   "prereqs": [
-    "frac_compare_benchmark"
-   ],
-   "takes": "a fraction and either 1/2 or 1",
-   "produces": "whether the fraction is less than, equal to, or greater than it",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "whole_times_frac"
-   ],
-   "method_steps": {
-    "steps": [
-     "frac_compare"
-    ],
-    "uses": []
-   },
-   "problems": 9
   },
   {
    "id": "dec_from_unit_counts",
@@ -3026,6 +3026,32 @@
    "problems": 2
   },
   {
+   "id": "frac_compare_benchmark_by_frac_vs_benchmark",
+   "prereqs": [
+    "frac_vs_benchmark"
+   ],
+   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
+   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to, or greater than it",
+   "own_steps": [],
+   "extras": [
+    "equiv_reduce",
+    "frac_compare_same_part"
+   ],
+   "method_steps": {
+    "steps": [
+     "frac_vs_benchmark",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_vs_benchmark",
+      "own"
+     ]
+    ]
+   },
+   "problems": 16
+  },
+  {
    "id": "equation_true_fix",
    "prereqs": [
     "as_whole_times_unit",
@@ -3130,6 +3156,35 @@
    "problems": 1
   },
   {
+   "id": "benchmark_nearest",
+   "prereqs": [
+    "frac_vs_benchmark",
+    "mixed_sub"
+   ],
+   "takes": "a fraction between 0 and 1",
+   "produces": "which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "frac_sub_like",
+     "frac_vs_benchmark",
+     "own"
+    ],
+    "uses": [
+     [
+      "frac_sub_like",
+      "own"
+     ],
+     [
+      "frac_vs_benchmark",
+      "frac_sub_like"
+     ]
+    ]
+   },
+   "problems": 4
+  },
+  {
    "id": "data_range",
    "prereqs": [
     "mixed_sub"
@@ -3189,30 +3244,6 @@
    "problems": 4
   },
   {
-   "id": "frac_estimate_difference",
-   "prereqs": [
-    "frac_compare_benchmark",
-    "mixed_sub"
-   ],
-   "takes": "two fractions or mixed numbers, the first not less than the second",
-   "produces": "the difference of the two numbers after each is rounded to the nearest whole or half (a number exactly between rounds up), in any form equal to it",
-   "own_steps": [],
-   "extras": [
-    "benchmark_nearest",
-    "difference_add_up",
-    "frac_sub_like",
-    "mixed_notation",
-    "to_mixed"
-   ],
-   "method_steps": {
-    "steps": [
-     "own"
-    ],
-    "uses": []
-   },
-   "problems": 13
-  },
-  {
    "id": "mixed_sub_count_down",
    "prereqs": [
     "frac_decompose",
@@ -3258,55 +3289,6 @@
    "extras": [],
    "method_steps": null,
    "problems": 0
-  },
-  {
-   "id": "benchmark_nearest",
-   "prereqs": [
-    "frac_vs_benchmark",
-    "mixed_sub"
-   ],
-   "takes": "a fraction between 0 and 1",
-   "produces": "which of 0, 1/2 and 1 it is nearest, and whether it is less than, equal to or greater than 1/2",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "frac_sub_like",
-     "frac_vs_benchmark",
-     "own"
-    ],
-    "uses": [
-     [
-      "frac_sub_like",
-      "own"
-     ],
-     [
-      "frac_vs_benchmark",
-      "frac_sub_like"
-     ]
-    ]
-   },
-   "problems": 2
-  },
-  {
-   "id": "frac_compare_benchmark_by_frac_vs_benchmark",
-   "prereqs": [
-    "frac_vs_benchmark"
-   ],
-   "takes": "two fractions or mixed numbers on opposite sides of a benchmark (0, 1/2, 1 or a whole number)",
-   "produces": "which is greater, by comparing each with the benchmark, by a method that also finds whether the fraction is less than, equal to, or greater than it",
-   "own_steps": [],
-   "extras": [
-    "equiv_reduce",
-    "frac_compare_same_part"
-   ],
-   "method_steps": {
-    "steps": [
-     "frac_vs_benchmark"
-    ],
-    "uses": []
-   },
-   "problems": 28
   },
   {
    "id": "conversion_table",
@@ -3646,31 +3628,6 @@
     "uses": []
    },
    "problems": 25
-  },
-  {
-   "id": "count_affordable",
-   "prereqs": [
-    "divide_nearby_multiple"
-   ],
-   "takes": "a sum of money and the price of one item",
-   "produces": "the most items the money pays for",
-   "own_steps": [
-    "multiples_past"
-   ],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "divide",
-     "own"
-    ],
-    "uses": [
-     [
-      "divide",
-      "own"
-     ]
-    ]
-   },
-   "problems": 2
   },
   {
    "id": "factor_regroup",
@@ -4488,6 +4445,30 @@
    "problems": 12
   },
   {
+   "id": "frac_estimate_difference",
+   "prereqs": [
+    "frac_compare_number_line",
+    "mixed_sub"
+   ],
+   "takes": "two fractions or mixed numbers, the first not less than the second",
+   "produces": "the difference of the two numbers after each is rounded to the nearest whole or half (a number exactly between rounds up), in any form equal to it",
+   "own_steps": [],
+   "extras": [
+    "benchmark_nearest",
+    "difference_add_up",
+    "frac_sub_like",
+    "mixed_notation",
+    "to_mixed"
+   ],
+   "method_steps": {
+    "steps": [
+     "own"
+    ],
+    "uses": []
+   },
+   "problems": 13
+  },
+  {
    "id": "choose:frac_as_sums|d:w,m:w,x:frac",
    "prereqs": [
     "frac_decompose",
@@ -4511,11 +4492,17 @@
    "extras": [],
    "method_steps": {
     "steps": [
-     "benchmark_nearest"
+     "benchmark_nearest",
+     "own"
     ],
-    "uses": []
+    "uses": [
+     [
+      "benchmark_nearest",
+      "own"
+     ]
+    ]
    },
-   "problems": 3
+   "problems": 1
   },
   {
    "id": "corner_by_fitting",
@@ -4639,6 +4626,31 @@
     ]
    },
    "problems": 1
+  },
+  {
+   "id": "count_affordable",
+   "prereqs": [
+    "divide_bracket"
+   ],
+   "takes": "a sum of money and the price of one item",
+   "produces": "the most items the money pays for",
+   "own_steps": [
+    "multiples_past"
+   ],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "own"
+    ],
+    "uses": [
+     [
+      "divide",
+      "own"
+     ]
+    ]
+   },
+   "problems": 2
   },
   {
    "id": "divides_test",
@@ -4953,6 +4965,7 @@
    "id": "choose:frac_compare|x:mixed,y:mixed",
    "prereqs": [
     "frac_compare_as_mixed",
+    "frac_compare_benchmark",
     "frac_compare_benchmark_by_frac_vs_benchmark",
     "frac_compare_common_denominator",
     "frac_compare_common_numerator",
@@ -4970,6 +4983,7 @@
    "prereqs": [
     "frac_compare_as_mixed",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_benchmark",
     "frac_compare_common_denominator",
     "frac_compare_common_numerator"
    ],
@@ -4985,6 +4999,7 @@
    "prereqs": [
     "frac_compare_as_mixed",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_benchmark",
     "frac_compare_common_denominator",
     "frac_compare_common_numerator",
     "frac_compare_number_line"
@@ -5014,6 +5029,7 @@
    "prereqs": [
     "frac_compare_as_mixed",
     "frac_compare_as_mixed_by_frac_vs_benchmark",
+    "frac_compare_benchmark",
     "frac_compare_benchmark_by_benchmark_nearest",
     "frac_compare_benchmark_by_frac_vs_benchmark",
     "frac_compare_common_denominator",
@@ -5027,6 +5043,26 @@
    "extras": [],
    "method_steps": null,
    "problems": 0
+  },
+  {
+   "id": "times_as_many",
+   "prereqs": [
+    "whole_times_frac_mixed"
+   ],
+   "takes": "an amount and a whole number",
+   "produces": "the amount that many times as large",
+   "own_steps": [],
+   "extras": [
+    "mixed_add",
+    "product",
+    "times_ten",
+    "unit_times_digit"
+   ],
+   "method_steps": {
+    "steps": [],
+    "uses": []
+   },
+   "problems": 22
   },
   {
    "id": "difference",
@@ -5124,7 +5160,7 @@
      ]
     ]
    },
-   "problems": 27
+   "problems": 28
   },
   {
    "id": "unit_add_bundle",
@@ -5547,7 +5583,7 @@
     ],
     "uses": []
    },
-   "problems": 6
+   "problems": 5
   },
   {
    "id": "product",
@@ -6017,6 +6053,7 @@
    "id": "frac_estimate_sum",
    "prereqs": [
     "benchmark_nearest",
+    "frac_compare_number_line",
     "mixed_add"
    ],
    "takes": "two fractions or mixed numbers",
@@ -6211,33 +6248,6 @@
     ]
    },
    "problems": 3
-  },
-  {
-   "id": "angle_turn_fraction",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "an angle in degrees",
-   "produces": "the fraction of a full turn it is (a full turn is 360°); any fraction equal to it counts",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "own",
-     "product"
-    ],
-    "uses": [
-     [
-      "own",
-      "product"
-     ],
-     [
-      "product",
-      "own"
-     ]
-    ]
-   },
-   "problems": 1
   },
   {
    "id": "border_area_by_product",
@@ -6517,39 +6527,6 @@
    "problems": 2
   },
   {
-   "id": "enough_for",
-   "prereqs": [
-    "convert",
-    "product"
-   ],
-   "takes": "an amount, a number of recipients, and how much each needs, perhaps in a different unit",
-   "produces": "whether the amount covers all of them",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "convert",
-     "own",
-     "product"
-    ],
-    "uses": [
-     [
-      "convert",
-      "own"
-     ],
-     [
-      "product",
-      "convert"
-     ],
-     [
-      "product",
-      "own"
-     ]
-    ]
-   },
-   "problems": 2
-  },
-  {
    "id": "full_groups_of_total",
    "prereqs": [
     "convert_to_mixed",
@@ -6581,59 +6558,6 @@
     ]
    },
    "problems": 1
-  },
-  {
-   "id": "groups_rescale",
-   "prereqs": [
-    "divide_nearby_multiple",
-    "product"
-   ],
-   "takes": "the total of some number of equal groups, and another number of groups",
-   "produces": "the total of that many groups",
-   "own_steps": [],
-   "extras": [
-    "convert_compound"
-   ],
-   "method_steps": {
-    "steps": [
-     "divide",
-     "product"
-    ],
-    "uses": [
-     [
-      "divide",
-      "product"
-     ]
-    ]
-   },
-   "problems": 6
-  },
-  {
-   "id": "part_plus_times",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "an amount and a whole number; a second amount is that many times the first",
-   "produces": "the two amounts together",
-   "own_steps": [],
-   "extras": [
-    "convert_compound",
-    "convert_to_mixed",
-    "sum"
-   ],
-   "method_steps": {
-    "steps": [
-     "own",
-     "product"
-    ],
-    "uses": [
-     [
-      "own",
-      "product"
-     ]
-    ]
-   },
-   "problems": 10
   },
   {
    "id": "part_plus_times_by_product_whole_times_frac",
@@ -6874,49 +6798,6 @@
    "problems": 21
   },
   {
-   "id": "sum_then_times",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "amounts a and b and a whole number k",
-   "produces": "k times as much as a and b together",
-   "own_steps": [],
-   "extras": [],
-   "method_steps": {
-    "steps": [
-     "sum",
-     "unit_times_digit"
-    ],
-    "uses": [
-     [
-      "unit_times_digit",
-      "sum"
-     ]
-    ]
-   },
-   "problems": 2
-  },
-  {
-   "id": "times_as_many",
-   "prereqs": [
-    "product"
-   ],
-   "takes": "an amount and a whole number",
-   "produces": "the amount that many times as large",
-   "own_steps": [],
-   "extras": [
-    "mixed_add",
-    "times_ten",
-    "unit_times_digit",
-    "whole_times_frac_mixed"
-   ],
-   "method_steps": {
-    "steps": [],
-    "uses": []
-   },
-   "problems": 22
-  },
-  {
    "id": "times_as_many_less",
    "prereqs": [
     "difference_add_up",
@@ -7035,6 +6916,141 @@
     ]
    },
    "problems": 20
+  },
+  {
+   "id": "angle_turn_fraction",
+   "prereqs": [
+    "product_by_regrouping"
+   ],
+   "takes": "an angle in degrees",
+   "produces": "the fraction of a full turn it is (a full turn is 360°); any fraction equal to it counts",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ],
+     [
+      "product",
+      "own"
+     ]
+    ]
+   },
+   "problems": 1
+  },
+  {
+   "id": "enough_for",
+   "prereqs": [
+    "convert",
+    "product_by_regrouping"
+   ],
+   "takes": "an amount, a number of recipients, and how much each needs, perhaps in a different unit",
+   "produces": "whether the amount covers all of them",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "convert",
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "convert",
+      "own"
+     ],
+     [
+      "product",
+      "convert"
+     ],
+     [
+      "product",
+      "own"
+     ]
+    ]
+   },
+   "problems": 2
+  },
+  {
+   "id": "groups_rescale",
+   "prereqs": [
+    "product_by_regrouping"
+   ],
+   "takes": "the total of some number of equal groups, and another number of groups",
+   "produces": "the total of that many groups",
+   "own_steps": [],
+   "extras": [
+    "convert_compound"
+   ],
+   "method_steps": {
+    "steps": [
+     "divide",
+     "product"
+    ],
+    "uses": [
+     [
+      "divide",
+      "product"
+     ]
+    ]
+   },
+   "problems": 6
+  },
+  {
+   "id": "part_plus_times",
+   "prereqs": [
+    "product_by_regrouping"
+   ],
+   "takes": "an amount and a whole number; a second amount is that many times the first",
+   "produces": "the two amounts together",
+   "own_steps": [],
+   "extras": [
+    "convert_compound",
+    "convert_to_mixed",
+    "sum"
+   ],
+   "method_steps": {
+    "steps": [
+     "own",
+     "product"
+    ],
+    "uses": [
+     [
+      "own",
+      "product"
+     ]
+    ]
+   },
+   "problems": 10
+  },
+  {
+   "id": "sum_then_times",
+   "prereqs": [
+    "product_by_regrouping"
+   ],
+   "takes": "amounts a and b and a whole number k",
+   "produces": "k times as much as a and b together",
+   "own_steps": [],
+   "extras": [],
+   "method_steps": {
+    "steps": [
+     "sum",
+     "unit_times_digit"
+    ],
+    "uses": [
+     [
+      "unit_times_digit",
+      "sum"
+     ]
+    ]
+   },
+   "problems": 2
   },
   {
    "id": "choose:product|a:w,b:w",
