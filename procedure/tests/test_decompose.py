@@ -8,6 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "procedure"))
 import decompose as D
+from chr.cover import Free
 
 SUBJECTS = sorted(p.parent for p in ROOT.glob("content/*/methods/program.chr"))
 PROGRAM = '''
@@ -139,3 +140,89 @@ def test_stored_files_are_current_and_replay(folder):
             for r, cells in p["end"].items():
                 for i, v in cells.items():
                     assert b.signs[r, int(i)] == v, p
+
+
+# the inputs that cover a program ----------------------------------------------------
+
+COMPARE = """
+facts order(a, b, c) for a in 0..9, b in 0..9 where c = '<' if a < b else '>' if a > b else '='
+facts same(a, b) for a in ('<', '=', '>') where b = a
+compare(X, Y, r) ==> at(X, Y, r, 1).
+at(X, Y, r, i) ==> order(X[i], Y[i], c), then(X, Y, r, i, c).
+then(X, Y, r, i, c), c != '=' ==> same(c, r).
+then(X, Y, r, 0, c), c = '=' ==> same(c, r).
+then(X, Y, r, i, c), c = '=', i != 0 ==> at(X, Y, r, i-1).
+ask compare(X, Y -> r)
+"""
+
+
+def covering(program, marks, squares, takes=()):
+    prog = D.parse(program)
+    D.find_square_args(prog)
+    d, left = D.inputs(squares, takes)
+    return list(D.ways(D.Tracing(prog), marks, squares, d, left)), d, left
+
+
+def two_numbers():
+    free = Free(tuple(range(10)))
+    return [((line, i), free) for line in "xy" for i in (1, 0)]
+
+
+def test_one_input_for_each_way():
+    """Comparing takes the way of the first pair of digits that differ, and whether it is smaller or larger makes no difference to these rules."""
+    found, _, _ = covering(COMPARE, [("compare", ("x", "y", ("r", 0)))], two_numbers())
+    first = lambda q: next((i for i in (1, 0) if q["x", i] != q["y", i]), None)
+    assert len(found) == len({first(q) for q in found}) == 3
+
+
+def test_conditions_leave_ways_out():
+    """With x > y, the way that finds no difference can't happen."""
+    takes = [({("x", 1): 10, ("x", 0): 1, ("y", 1): -10, ("y", 0): -1}, 0, ">")]
+    found, _, _ = covering(COMPARE, [("compare", ("x", "y", ("r", 0)))], two_numbers(), takes)
+    assert len(found) == 2
+    assert all(q["x", 1] * 10 + q["x", 0] > q["y", 1] * 10 + q["y", 0] for q in found)
+
+
+def test_sets_of_inputs_against_a_plain_list():
+    import random
+    from itertools import product
+    weights = {("x", 1): 10, ("x", 0): 1, ("y", 1): -20, ("y", 0): -3}
+    for how in ("<", "<=", ">", ">=", "==", "!="):
+        d, left = D.inputs(two_numbers(), [(weights, 7, how)])
+        fits = lambda q: eval(f"{7 + sum(w * q[s] for s, w in weights.items())} {how} 0")
+        every = [q for q in (dict(zip(d.order, v)) for v in product(range(10), repeat=4)) if fits(q)]
+        assert d.count(left)[0] == len(every)
+        drawn = d.sample(left, random.Random(1), 50)
+        assert len(drawn) == min(50, len(every)) and all(map(fits, drawn))
+
+
+def test_covering_finds_a_rare_mistake(tmp_path):
+    """One pair of numbers in ten thousand gets a wrong answer. A random choice would miss it."""
+    program = COMPARE.replace("compare(X, Y, r) ==>", """compare(X, Y, r), X[1] = 4, X[0] = 7, Y[1] = 1, Y[0] = 3 ==> r = '='.
+compare(X, Y, r), X[1] != 4 ==> at(X, Y, r, 1).
+compare(X, Y, r), X[1] = 4, X[0] != 7 ==> at(X, Y, r, 1).
+compare(X, Y, r), X[1] = 4, X[0] = 7, Y[1] != 1 ==> at(X, Y, r, 1).
+compare(X, Y, r), X[1] = 4, X[0] = 7, Y[1] = 1, Y[0] != 3 ==>""")
+    (tmp_path / "program.chr").write_text(program)
+    (tmp_path / "problems.py").write_text("""
+from chr.cover import Free
+TASKS, PRUNE = {"compare": "compare"}, {}
+def check(b):
+    x, y = (b.signs[n, 1] * 10 + b.signs[n, 0] for n in "xy")
+    right = "<" if x < y else ">" if x > y else "="
+    return None if b.signs["r", 0] == right else (x, y)
+def starts():
+    yield "compare", [("compare", ("x", "y", ("r", 0)))], [((n, i), Free(tuple(range(10)))) for n in "xy" for i in (1, 0)], [], check
+""")
+    with pytest.raises(AssertionError, match=r"wrong answer: \(47, 13\)"):
+        D.build(tmp_path)
+
+
+@pytest.mark.parametrize("folder", SUBJECTS, ids=lambda f: f.parent.name)
+def test_grouped_sign_rules_lose_none(folder):
+    prog = D.parse((folder / "program.chr").read_text())
+    D.find_square_args(prog)
+    b = D.Board(prog)
+    grouped = {f for fs in b.on_one.values() for f in fs} | set(b.on_sign)
+    assert all(set(b.on_sign) <= set(fs) for fs in b.on_one.values())
+    assert len(grouped) == len({f.__name__ for f in grouped})

@@ -6,6 +6,7 @@ The folder holds program.chr (the program, in the one dialect of procedure/chr/l
 known answers, the tasks' names and what to prune) and names.json (each skill's name). Writes content/<subject>/dag.json,
 the skill graph the game reads, and problems.json beside the program.
 
+0. cover    from the starts each task takes (problems.py), work out inputs that take every way through the program
 1. run      answer every query with the program as written; a wrong answer stops the build
 2. unfold   replace every mark that only names a group of steps by the steps (chr/share.py)
 3. share    give a name again to steps that occur together, where that leaves less to learn (chr/share.py)
@@ -17,15 +18,19 @@ the skill graph the game reads, and problems.json beside the program.
 """
 import importlib.util
 import json
+import random
 import sys
 from collections import Counter, defaultdict
+from itertools import chain
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from chr.cover import Tracing, filled, inputs, ways          # noqa: E402
 from chr.language import Var, names, parse, put, show            # noqa: E402
 from chr.run import Board, find_square_args          # noqa: E402
 from chr.share import share, unfold                  # noqa: E402
 
+POSED = 300           # inputs drawn at random for each task, as more tests and to have problems to choose from
 SAMPLES = 40          # problems written out for each skill
 ENOUGH = 20           # a skill is put late enough to have this many different problems, if the queries give them
 
@@ -213,6 +218,29 @@ def prune(uses, marks, known):
     return uses, out
 
 
+# the inputs -----------------------------------------------------------------------
+
+def queries(prog, domain):
+    """The inputs that cover the program, as a function that lists them, and others drawn at random to pose problems from.
+
+    domain.starts() yields (task, marks, squares, takes, check): the marks a query starts with, the squares it gives as
+    (square, sign) or (square, Free(signs)), the conditions the inputs satisfy (chr/cover.py, inputs), and a function that
+    returns None if a finished board holds the right answer. The check is called after starts() has moved on, so it can't
+    read a variable of the loop that made it. No start may list an input that the program isn't meant to take.
+    """
+    if not hasattr(domain, "starts"):          # a subject that doesn't say yet which inputs its tasks take
+        return domain.problems, []
+    board, r, cover, more = Tracing(prog), random.Random(0), [], []
+    starts = list(domain.starts())
+    each = Counter(s[0] for s in starts)
+    for task, marks, squares, takes, check in starts:
+        d, all_ = inputs(squares, takes)
+        assert all_ is not False, f"no input fits {task} {marks} {squares}"
+        cover += [(task, marks, filled(squares, x), check) for x in ways(board, marks, squares, d, all_)]
+        more += [(task, marks, filled(squares, x), check) for x in d.sample(all_, r, -(-POSED // each[task]))]
+    return lambda: cover, more
+
+
 # the whole ------------------------------------------------------------------------
 
 def build(folder):
@@ -222,21 +250,24 @@ def build(folder):
     source = parse((folder / "program.chr").read_text())
     assert set(source.asks) == set(domain.TASKS), "the queries and the tasks' names differ"
     find_square_args(source)
+    cover, more = queries(source, domain)
     b, count = Board(source), Counter()
-    for task, start, squares, check in domain.problems():            # as the author wrote it
+    for task, start, squares, check in chain(cover(), more):                 # as the author wrote it
         b.run(start, squares)
         wrong = check(b)
         assert wrong is None, f"wrong answer: {wrong}"
         count[task] += 1
     assert set(count) == set(domain.TASKS), f"no problems for {set(domain.TASKS) - set(count)}"
     prog = share(unfold(source))
-    uses, marks, _ = study(prog, domain.problems())                  # and again as decomposed
+    uses, marks, _ = study(prog, cover())                            # and again as decomposed
+    if more:
+        marks = study(prog, chain(cover(), more))[1]
     ids = rule_ids(prog)
     rule = {}
     for n, x in zip(ids, prog.rules):
         rule.setdefault(n, []).append(x)
     unused = set(ids) - {u for u, _ in uses}
-    assert not unused, f"no problem uses {unused}"
+    assert not unused, f"no input ever uses {unused}"
     of = lambda rel: {n for n in rule if n.split(".")[0] == rel}
     known = {u for u, _ in uses if u in domain.PRUNE or u.split(":")[0].split(".")[0] in domain.PRUNE}
     keep = getattr(domain, "KEEP", ())
