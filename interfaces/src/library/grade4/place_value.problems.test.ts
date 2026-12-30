@@ -1,0 +1,42 @@
+// What the hard problems of "What a digit is worth" must defeat (procedure/content-creation.md, "It must take the skill
+// to pass"). Each wrong way here is a number of 0s put after the ringed digit; each must be wrong on every hard problem.
+import { describe, expect, it } from "vitest";
+import set from "../../../../content/grade4/problems/worth.1.json";
+
+/** How many 0s a wrong way puts after digit `k` of `n`. */
+const WRONG: Record<string, (n: string, k: number) => number> = {
+  "the digit itself": () => 0,
+  "places counted from the left": (_n, k) => k,
+  "the digit's own place counted too": (n, k) => n.length - k,
+  "one 0 too few": (n, k) => Math.max(0, n.length - k - 2),
+  "every digit given the first one's place": (n) => n.length - 1,
+  "0s in the number not counted": (n, k) => [...n.slice(k + 1)].filter((d) => d !== "0").length,
+  "only the 0s in the number counted": (n, k) => [...n.slice(k + 1)].filter((d) => d === "0").length,
+};
+const read = (p: (typeof set.pool)[number]) => {
+  const g = p.parts[0].givens;
+  return { n: g.n, marks: g.mark.split(",").map(Number) };
+};
+
+describe("What a digit is worth: the hard problems", () => {
+  it("are passed by no wrong way", () => {
+    for (const p of set.pool) {
+      const { n, marks } = read(p);
+      for (const [name, zeros] of Object.entries(WRONG))
+        expect(marks.some((k) => n[k] + "0".repeat(zeros(n, k)) !== n[k] + "0".repeat(n.length - 1 - k)), `${p.id}: ${name}`).toBe(true);
+    }
+  });
+  it("ask for two or three digits, never a 0 and never every part of the number", () => {
+    for (const p of set.pool) {
+      const { n, marks } = read(p);
+      expect(marks.length, p.id).toBeGreaterThanOrEqual(2);
+      expect(marks.every((k) => n[k] !== "0"), p.id).toBe(true);
+      // asking for every digit that is not 0 would be taking the number apart, a later skill
+      expect(marks.length, p.id).toBeLessThan([...n].filter((d) => d !== "0").length);
+    }
+  });
+  it("use no number twice", () => {
+    const all = [set.example, ...set.practice, ...set.pool].map((p) => read(p).n);
+    expect(new Set(all).size).toBe(all.length);
+  });
+});
