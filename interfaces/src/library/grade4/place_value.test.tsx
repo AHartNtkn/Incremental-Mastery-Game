@@ -52,6 +52,13 @@ describe("What digits are worth", () => {
     expect(parts(drop(s, 1, 1).to)).toEqual(["400", "0"]);
   });
 
+  it("rings the digits a problem marks, and takes no drop away for it", () => {
+    const marked = placeValue.start({ n: "7377", mark: "0,2" });
+    expect(marked.mark).toEqual([0, 2]);
+    expect(placeValue.drops(marked).map((d) => d.piece)).toEqual(placeValue.drops(start("7377")).map((d) => d.piece));
+    expect(placeValue.start({ n: "37", mark: "5" }).mark).toBeUndefined();
+  });
+
   it("has an inlet while it has no number, and takes a carried one until a cup is pulled", () => {
     expect(placeValue.drops(start())).toEqual([]);
     const s = placeValue.inlets!(start())[0].put("407");

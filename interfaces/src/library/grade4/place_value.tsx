@@ -1,6 +1,7 @@
-// "What digits are worth": a whole number taken apart. Under each digit hangs a cup with that many beads. A cup slides
-// down its track, and at each notch every bead becomes ten times bigger (bead, ten-stick, hundred-square, thousand-cube,
-// bar of ten cubes) and the part written under them gains a 0. The parts are what other components take from it.
+// "What digits are worth": a whole number's digits, each with a pull tab hanging under it on its own track. The tab is
+// pulled down a notch at a time. At the first notch it opens into as many beads as the digit says; at each further notch
+// every bead becomes ten times bigger (bead, ten-stick, hundred-square, thousand-cube, bar of ten cubes) and the part
+// written under them gains a 0. A problem may ring digits (`mark`); the rings change nothing that can be done.
 import { translate, type Svgx } from "dragology";
 import { C, DIGIT, digit, number, place, slot } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Rect, Ui } from "../table";
@@ -9,27 +10,34 @@ type S = {
   n?: string;
   /** The number was carried in, not given: until a cup is pulled, another may be carried in its stead. */
   carried?: boolean;
-  /** The notch each digit's cup stands at, by the digit's place in the writing; none while it hangs under its digit. */
+  /** The digits a problem rings, by their place in the writing. */
+  mark?: number[];
+  /** The notch each digit's tab stands at, by the digit's place in the writing; none while it hangs under its digit. */
   at: Record<number, number>;
 };
 
 const NUMBER = /^(0|[1-9]\d{0,4})$/;
 const read = (v: unknown) => (v !== undefined && NUMBER.test(String(v)) ? String(v) : undefined);
 
+const marks = (v: unknown, n: string | undefined) => {
+  const at = String(v ?? "").split(",").filter((x) => /^\d$/.test(x)).map(Number).filter((k) => k < (n?.length ?? 0));
+  return at.length ? at : undefined;
+};
+
 /** The part a cup at notch `m` has written: its digit, then a 0 for each notch passed. A 0 stays 0. */
 const part = (d: string, m: number) => (d === "0" ? "0" : d + "0".repeat(m));
 
 // ---- where things are ----------------------------------------------------------------------------------------------
 const W = 776, H = 404, COL = 148, NOTCHES = 5;
-/** A tray within its column, the top of the cups, and the way from one notch to the next. */
-const TRAY = { x: 18, w: 126, h: 114 }, CUP = { y: 64, h: 46 }, STEP = 45;
-/** How far below a tray's top its peg is, hanging as a cup and standing at a notch. */
-const PEG = { cup: CUP.h / 2, tray: 41 }, RAIL_X = 8;
-const DIGIT_Y = 6;
+/** A tray within its column, the top of the tabs, and the way from one notch to the next. */
+const TRAY = { x: 11, w: 126, h: 124 }, TAB = { y: 70, w: 46, h: 36 }, STEP = 45;
+const DIGIT_Y = 8;
 
 const columns = (count: number) => (k: number) => (W - count * COL) / 2 + k * COL;
 const middle = TRAY.x + TRAY.w / 2;
-const top = (m: number | undefined) => (m === undefined ? CUP.y : CUP.y + STEP * (m + 1));
+const top = (m: number | undefined) => (m === undefined ? TAB.y : TAB.y + STEP * m + 22);
+/** Where on its track a notch is marked: the middle of the grip of a tray standing there. */
+const notch = (m: number) => top(m) + 12;
 const SLOT: Rect = { x: W / 2 - 100, y: DIGIT_Y, w: 200, h: DIGIT.h };
 
 // ---- drops ---------------------------------------------------------------------------------------------------------
@@ -91,44 +99,43 @@ function token(m: number): Svgx {
 }
 
 /** Where bead `j` of nine lies: five and four, as in a ten-frame. */
-const spot = (j: number, out: boolean) => ({ x: 15 + (j % 5) * 24, y: out ? (j < 5 ? 22 : 61) : j < 5 ? 13 : 33 });
+const spot = (j: number) => ({ x: 15 + (j % 5) * 24, y: j < 5 ? 34 : 72 });
 
-/** A cup of beads, hanging under its digit or standing at a notch of its track. */
-function cup(k: number, d: string, m: number | undefined, ui: Ui): Svgx {
-  const out = m !== undefined, h = out ? TRAY.h : CUP.h;
-  const n = Number(d);
-  const value = out ? part(d, m) : "";
+/** A digit's tab: shut while it hangs under its digit, the same for every digit; pulled to notch `m`, it opens into
+ *  the digit's beads, as big as they are there, over the part they make. Shut and open are one body, so that it
+ *  stretches from one into the other as it is pulled. */
+function pull(k: number, d: string, m: number | undefined, ui: Ui): Svgx {
+  const open = m !== undefined;
+  const x = open ? 0 : (TRAY.w - TAB.w) / 2, w = open ? TRAY.w : TAB.w, h = open ? TRAY.h : TAB.h;
+  const value = open ? part(d, m) : "";
   const size = { w: 23, h: 28 }, wide = value.length * size.w;
   return (
     <g>
-      <rect transform={translate(-10, (out ? PEG.tray : PEG.cup) - 4)} width={14} height={8} rx={4} fill={WOOD.edge} />
-      <circle transform={translate(RAIL_X - TRAY.x, out ? PEG.tray : PEG.cup)} r={6} fill={WOOD.edge} stroke={C.paper} strokeWidth={1.5} />
-      <rect transform={translate(2, 3)} width={TRAY.w} height={h - 3} rx={out ? 11 : 21} fill={C.ink} opacity={0.12} />
-      <rect width={TRAY.w} height={h} rx={out ? 11 : 21} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
-      <rect transform={translate(3, 3)} width={TRAY.w - 6} height={h - 6} rx={out ? 8 : 18} fill={WOOD.floor} />
-      {Array.from({ length: 10 }, (_, j) => (j < n ? null : (
-        <circle id={`hole${k}-${j}`} transform={translate(spot(j, out).x, spot(j, out).y)} r={6} fill="none" stroke={C.line} strokeWidth={1.2} />)))}
-      {Array.from({ length: n }, (_, j) => (
-        <g id={`bead${k}-${j}`} transform={translate(spot(j, out).x, spot(j, out).y)}>
-          {out
-            ? <g id={`as${k}-${j}-${m}`}>{token(m)}</g>
-            : <g id={`as${k}-${j}-cup`}><circle r={8} fill={PLAIN_BEAD} />{gloss(8)}</g>}
-        </g>))}
-      {out ? (
-        <g {...ui.piece(`part${k}`)} transform={translate((TRAY.w - wide) / 2, 82)}>
+      <rect transform={translate(x + 2, 3)} width={w} height={h} rx={11} fill={C.ink} opacity={0.12} />
+      <rect transform={translate(x, 0)} width={w} height={h} rx={11} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={open ? 1.5 : 2} />
+      <rect transform={translate(x + 3, 3)} width={w - 6} height={h - 6} rx={8} fill={open ? WOOD.floor : WOOD.face} />
+      <path transform={translate(TRAY.w / 2, 8)} d="M-9 0h18M-9 5h18" stroke={WOOD.edge} strokeWidth={2} strokeLinecap="round" fill="none" />
+      {open ? null : (
+        <path id={`arrow${k}`} transform={translate(TRAY.w / 2, 21)} d="M-7 0l7 7l7 -7" stroke={WOOD.edge} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" fill="none" />)}
+      {open ? Array.from({ length: Number(d) }, (_, j) => (
+        <g id={`bead${k}-${j}`} pointerEvents="none" transform={translate(spot(j).x, spot(j).y)}>
+          <g id={`as${k}-${j}-${m}`}>{token(m)}</g>
+        </g>)) : null}
+      {open ? (
+        <g {...ui.piece(`part${k}`)} transform={translate((TRAY.w - wide) / 2, 93)}>
           <rect transform={translate(-4, -3)} width={wide + 8} height={size.h + 6} rx={9} fill={C.warmFill} stroke={C.warm} strokeWidth={1.5} opacity={ui.can(`part${k}`) ? 1 : 0} />
           <g id={`written${k}-${value}`}>{number(value, size)}</g>
         </g>) : null}
     </g>);
 }
 
-/** The groove a cup slides in: from where it hangs to the last of five notches, all alike. */
+/** The cord a tab runs on: from its digit to the last of five notches, all alike. */
 function track(x: number, k: number): Svgx {
-  const from = CUP.y + PEG.cup, to = top(NOTCHES - 1) + PEG.tray;
+  const from = DIGIT_Y + DIGIT.h, to = notch(NOTCHES - 1);
   return (
-    <g id={`track${k}`} transform={translate(x + RAIL_X, 0)}>
+    <g id={`track${k}`} transform={translate(x + middle, 0)}>
       <rect transform={translate(-2, from)} width={4} height={to - from} rx={2} fill={C.line} />
-      {Array.from({ length: NOTCHES }, (_, m) => <circle transform={translate(0, top(m) + PEG.tray)} r={5.5} fill={C.paper} stroke={C.muted} strokeWidth={1.5} />)}
+      {Array.from({ length: NOTCHES }, (_, m) => <circle transform={translate(0, notch(m))} r={5.5} fill={C.paper} stroke={C.muted} strokeWidth={1.5} />)}
     </g>);
 }
 
@@ -149,7 +156,11 @@ function draw(s: S, ui: Ui): Svgx {
       )}
       {(digits.length ? digits : ["", "", "", "", ""]).map((_, k) => track(x(k), k))}
       {digits.map((d, k) => <g id={`digit${k}`} transform={translate(x(k) + middle - DIGIT.w / 2, DIGIT_Y)}>{digit(d)}</g>)}
-      {digits.map((d, k) => <g {...ui.piece(`cup${k}`)} transform={translate(x(k) + TRAY.x, top(s.at[k]))}>{cup(k, d, s.at[k], ui)}</g>)}
+      {(s.mark ?? []).map((k) => <rect id={`ring${k}`} transform={translate(x(k) + middle - 23, DIGIT_Y - 2)} width={46} height={DIGIT.h + 4} rx={13} fill="none" stroke={C.accent} strokeWidth={3.5} />)}
+      {digits.map((d, k) => {
+        const m = s.at[k];
+        return <g {...ui.piece(`cup${k}`)} transform={translate(x(k) + TRAY.x, top(m))}>{pull(k, d, m, ui)}</g>;
+      })}
     </g>);
 }
 
@@ -166,15 +177,18 @@ export const placeValue: Kind<S> = {
   kind: "place-value",
   name: "What digits are worth",
   skills: {
-    "worth.1": "Slide a digit's cup of beads down its track to the notch where its beads are as big as the digit's place.",
-    "apart.2": "With a part already out, pull the cup of a further digit down.",
+    "worth.1": "Pull a digit's tab down its cord to the notch where its beads are as big as the digit's place.",
+    "apart.2": "With a part already out, pull the tab of a further digit down.",
   },
-  start: (g) => ({ n: read(g.n), at: {} }),
+  start: (g) => {
+    const n = read(g.n), mark = marks(g.mark, n);
+    return { n, at: {}, ...(mark ? { mark } : {}) };
+  },
   size: () => ({ w: W, h: H }),
   draw,
   drops,
   outlets: (s): Outlet[] => [...(s.n ?? "")].flatMap((d, k) => (k in s.at ? [{ piece: `part${k}`, type: "number", value: part(d, s.at[k]) }] : [])),
   inlets,
   card: (s) => s.n ?? "?",
-  samples: [{ n: "37" }, { n: "10" }, { n: "99" }, { n: "407" }, { n: "3052" }, { n: "90407" }, { n: "99999" }, { n: "10000" }, {}],
+  samples: [{ n: "37" }, { n: "10" }, { n: "99" }, { n: "407" }, { n: "3052" }, { n: "90407" }, { n: "99999" }, { n: "10000" }, { n: "7377", mark: "0,2" }, {}],
 };
