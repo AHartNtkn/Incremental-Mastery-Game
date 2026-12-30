@@ -90,7 +90,7 @@ describe("Subtract", () => {
     t = { ...t, open: "p1" };
     t = drop((d) => d.piece === "card-p0.diff").to;
     expect(t.parts[1].s).toMatchObject({ a: "5" });
-    expect(t.parts[0].taken).toBe(true);
+    expect(t.parts[0].taken).toEqual(["diff"]);
     const [a, b] = subtraction.inlets!(start());
     expect(a.put("41")).toMatchObject({ a: "41" });
     expect(b.put("007").b).toBe("7");
