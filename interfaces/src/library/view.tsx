@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { DraggableRenderer } from "dragology";
 import { createRoot } from "react-dom/client";
-import { CANVAS, table, tableDraggable, type AnyKind, type Kinds, type Table } from "./table";
+import { CANVAS, FONT, table, tableDraggable, type AnyKind, type Kinds, type Table } from "./table";
 
 const q = new URLSearchParams(location.search);
 const files = import.meta.glob(["./*/*.tsx", "!./*/*.test.tsx"], { eager: true }) as Record<string, Record<string, unknown>>;
@@ -19,7 +19,7 @@ function View() {
   const now = past[past.length - 1];
   (window as unknown as { __TABLE__: Table }).__TABLE__ = now;
   return (
-    <main id="ready">
+    <main id="ready" style={{ fontFamily: FONT, userSelect: "none" }}>
       <DraggableRenderer draggable={drawing} state={now} width={CANVAS.w} height={CANVAS.h} onDropState={(t: Table) => { if (t !== now) setPast([...past, t]); }} />
       <p><button id="undo" disabled={past.length < 2} onClick={() => setPast(past.slice(0, -1))}>Undo</button></p>
     </main>);

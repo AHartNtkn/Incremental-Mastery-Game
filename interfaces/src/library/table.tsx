@@ -222,7 +222,8 @@ function drag(d: DragSpecBuilder<Table>, t: Table, drops: TableDrop[]) {
 }
 
 const INK = "#0f172a", MUTED = "#64748b", LINE = "#cbd5e1";
-const FONT = "Nunito, 'Segoe UI', Helvetica, Arial, sans-serif";
+/** The typeface of the table. Dragology lifts pieces out of their groups, so it is set on what holds the drawing. */
+export const FONT = "Nunito, 'Segoe UI', Helvetica, Arial, sans-serif";
 
 /** The table as a dragology drawing. */
 export function tableDraggable(kinds: Kinds): Draggable<Table> {
@@ -269,7 +270,7 @@ export function tableDraggable(kinds: Kinds): Draggable<Table> {
           <rect transform={translate(z.x, z.y)} width={z.w} height={z.h} rx={8} fill={i === t.held!.over ? "#2563eb" : "none"} fillOpacity={0.12}
             stroke="#2563eb" strokeOpacity={i === t.held!.over ? 0.9 : 0.35} strokeWidth={i === t.held!.over ? 2.5 : 1.5} strokeDasharray={i === t.held!.over ? undefined : "5 5"} />))}
       </g>);
-    return <g fontFamily={FONT} style={{ userSelect: "none" }}>{els}</g>;
+    return <g style={{ userSelect: "none" }}>{els}</g>;
   };
 }
 
