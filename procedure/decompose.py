@@ -6,8 +6,9 @@ The folder holds program.chr (the program, in the one dialect of procedure/chr/l
 known answers, the tasks' names and what to prune) and names.json (each skill's name). Writes content/<subject>/dag.json,
 the skill graph.
 
-0. cover    from the starts each task takes (problems.py), work out inputs that take every way through the program
-1. run      answer every query with the program as written; a wrong answer stops the build
+1. run      answer queries with the program as written and as decomposed; a wrong answer stops the build. Some are drawn at
+            random. The others are worked out from the program (chr/cover.py): for every way that one piece could use
+            another, an input that shows it, or that there is none
 2. unfold   replace every mark that only names a group of steps by the steps (chr/share.py)
 3. share    give a name again to steps that occur together, where that leaves less to learn (chr/share.py)
 4. split    a piece is one rule, or one direction of one fact table
@@ -23,14 +24,16 @@ import random
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from chr.cover import Tracing, filled, inputs, ways          # noqa: E402
+from chr.cover import Tracing, Uses, filled, inputs, ways          # noqa: E402
 from chr.language import Var, names, parse, put, show            # noqa: E402
 from chr.run import Board, find_square_args          # noqa: E402
 from chr.share import share, unfold                  # noqa: E402
 
-CHECKED = 300         # inputs drawn at random for each task, as a test beside the ones that cover the program
+CHECKED = 300         # inputs drawn at random for each task: they show most uses at once, and test the answers
+LIMIT = 1000          # ways tried from one start before what is left there is reported as undecided
 
 
 def rule_ids(prog):
@@ -58,7 +61,7 @@ def fact_id(name, given):
 
 def study(b, ids, queries):
     """Answer every query. Returns what every use of every piece took."""
-    pieces = {n: p for p, n in b.ids.items()}
+    pieces = b.pieces
     uses = set()
     for task, start, squares, check in queries:
         b.run(start, squares)
@@ -130,59 +133,76 @@ def prune(uses, known):
 
 # the inputs -----------------------------------------------------------------------
 
-def queries(domain, board, k, of):
-    """Part k of all the queries: from each start the inputs that cover the program, and some more drawn at random.
+def queries(k):
+    """Part k of the queries that are drawn at random.
 
     domain.starts() yields (task, marks, squares, takes, check): the marks a query starts with, the squares it gives as
     (square, sign) or (square, Free(signs)), the conditions the inputs satisfy (chr/cover.py, inputs), and a function that
     returns None if a finished board holds the right answer. The check is called after starts() has moved on, so it can't
     read a variable of the loop that made it. No start may list an input that the program isn't meant to take.
     """
-    if not hasattr(domain, "starts"):          # a subject that doesn't say yet which inputs its tasks take
-        yield from ((q, True) for n, q in enumerate(domain.problems()) if n % of == k)
+    starts = SHARED.starts
+    if not starts:                             # a subject that doesn't say yet which inputs its tasks take
+        yield from (q for n, q in enumerate(SHARED.domain.problems()) if n % SHARED.parts == k)
         return
-    starts = list(domain.starts())
     each = Counter(s[0] for s in starts)
     task, marks, squares, takes, check = starts[k]
     d, all_ = inputs(squares, takes)
     assert all_ is not False, f"no input fits {task} {marks} {squares}"
-    for x in ways(board, marks, squares, d, all_):
-        yield (task, marks, filled(squares, x), check), True
     for x in d.sample(all_, random.Random(k), -(-CHECKED // each[task])):
-        yield (task, marks, filled(squares, x), check), False
+        yield task, marks, filled(squares, x), check
 
 
-def answer(part):
-    """Answer one part of the queries, with the program as the author wrote it and as decomposed."""
-    source, prog, domain, boards, ids, of = SHARED
+def answer(q, uses, count):
+    """Answer a query with the program as the author wrote it, and as decomposed."""
+    task, start, squares, check = q
+    b = SHARED.board.run(start, squares)
+    wrong = check(b)
+    assert wrong is None, f"wrong answer: {wrong}"
+    count[task] += 1
+    new = study(SHARED.pieces, SHARED.ids, [q])
+    uses |= new
+    return new
+
+
+def draw(part):
     count, uses = Counter(), set()
-    for q, covers in queries(domain, boards[0], part, of):
-        task, start, squares, check = q
-        boards[1].run(start, squares)
-        wrong = check(boards[1])
-        assert wrong is None, f"wrong answer: {wrong}"
-        count[task] += 1
-        if covers:
-            uses |= study(boards[2], ids, [q])
-    return count, uses
+    for q in queries(part):
+        answer(q, uses, count)
+    return count, uses, set()
+
+
+def search(part):
+    """The inputs of one start that show uses nobody has seen yet, or that none does."""
+    task, marks, squares, takes, check = SHARED.starts[part]
+    count, uses = Counter(), set()
+    left = SHARED.left                        # this process's own copy, which keeps what earlier parts showed
+    d, all_ = inputs(squares, takes)
+    for x in ways(SHARED.tracing, marks, squares, d, all_, left, LIMIT):
+        left.saw(answer((task, marks, filled(squares, x), check), uses, count))
+    return count, uses, left.undecided
 
 
 def answer_all(source, prog, domain):
-    """The parts are independent of each other, so each core takes the next one that is left."""
+    """Returns how many queries of each task were answered, the uses they showed, and the uses that are still undecided.
+    The parts are independent of each other, so each core takes the next one that is left."""
     global SHARED
     cores = os.cpu_count()
-    of = len(list(domain.starts())) if hasattr(domain, "starts") else cores
-    boards = []
-    for x, make in (source, Tracing), (source, Board), (prog, Board):
-        find_square_args(x)
-        boards.append(make(x))
-    SHARED = source, prog, domain, boards, rule_ids(prog), of
-    count, uses = Counter(), set()
-    with multiprocessing.get_context("fork").Pool(cores) as pool:         # fork: the checks can't be sent
-        for c, u in pool.imap_unordered(answer, range(of)):
-            count += c
-            uses |= u
-    return count, uses
+    starts = list(domain.starts()) if hasattr(domain, "starts") else []
+    SHARED = SimpleNamespace(domain=domain, starts=starts, ids=rule_ids(prog), parts=len(starts) or cores)
+    find_square_args(source)
+    SHARED.board = Board(source)
+    find_square_args(prog)
+    SHARED.pieces, SHARED.tracing, SHARED.left = Board(prog), Tracing(prog), Uses(prog, SHARED.ids)
+    count, uses, undecided = Counter(), set(), set()
+    for job in (draw, search) if starts else (draw,):
+        with multiprocessing.get_context("fork").Pool(cores) as pool:     # fork: the checks can't be sent
+            for c, u, x in pool.imap_unordered(job, range(SHARED.parts), 1):
+                count += c
+                uses |= u
+                undecided |= x
+        SHARED.left.saw(uses)
+    return count, uses, undecided & (SHARED.left.open | SHARED.left.free)
 
 
 # the whole ------------------------------------------------------------------------
@@ -194,7 +214,7 @@ def build(folder):
     source = parse((folder / "program.chr").read_text())
     assert set(source.asks) == set(domain.TASKS), "the queries and the tasks' names differ"
     prog = share(unfold(source))
-    count, uses = answer_all(source, prog, domain)
+    count, uses, undecided = answer_all(source, prog, domain)
     assert set(count) == set(domain.TASKS), f"no problems for {set(domain.TASKS) - set(count)}"
     ids = rule_ids(prog)
     rule = {}
@@ -236,7 +256,7 @@ def build(folder):
             f, given = u.split(":")
             args = "abcdefgh"[:len(prog.facts[f][0])]
             text[u] = f"{f}({', '.join(args)}), to find {', '.join(x for x in args if x not in given)}"
-    return dict(domain=domain, prog=prog, up=up, both=both, also=also, count=count, text=text,
+    return dict(domain=domain, prog=prog, up=up, both=both, also=also, count=count, text=text, undecided=undecided,
                 pruned=sorted(known), rules=len(source.rules))
 
 
@@ -249,6 +269,9 @@ def main(folder):
     ordered = sorted(up, key=lambda b: (level[b], b))
     print(sum(W["count"].values()), "queries answered, all right;", W["rules"], "rules written,", len(W["prog"].rules), "after sharing")
     print(len(up), "skills,", sum(map(len, prereqs.values())), "arrows,", max(level.values()), "levels")
+    if W["undecided"]:
+        print("no input shows these uses, and the search stopped before it could rule them out:",
+              ", ".join(sorted(f"{b} using {a}" for b, a in W["undecided"])))
     if set(names) != set(up):
         for b in ordered:
             print(f"{level[b]:3} {b:18} {W['also'].get(b, '')} {W['text'][b]}  <- {', '.join(prereqs[b])}")

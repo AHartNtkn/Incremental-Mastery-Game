@@ -5,12 +5,17 @@ make on a sign splits the inputs that came this far into those that go on the sa
 there are any of the second kind, one of them is run too. When nothing is left to split, every way through the program has
 been taken, by exactly one input each, and what never happened on them can't happen.
 
+A loop has far too many ways for that. So the search is after one thing only: which pieces of the program can use which
+(Uses). The rules give every use there could be. Inputs that split off are only followed while the work that is still to be
+done for them could show a use that no input has shown yet. When none is left to follow, every use has been shown or can't
+happen. One thing isn't covered: a fact used in a direction it was never seen used in.
+
 A sign that depends on the input is a decision diagram: a tree over the free squares that ends in signs, in which equal
 parts are stored once. So a set of billions of inputs takes little room when it is described digit by digit.
 """
-import ast
 from dataclasses import dataclass
 
+from .language import Var, names, put
 from .run import EDGE, Board
 
 
@@ -149,8 +154,29 @@ class Diagrams:
         return go(0, base)
 
 
+class Later:
+    """A diagram that is worked out when it is first asked for: `f` of the diagrams or signs in `args`."""
+    __slots__ = "d", "name", "f", "args", "done"
+
+    def __init__(self, d, name, f, args):
+        self.d, self.name, self.f, self.args, self.done = d, name, f, args, None
+
+    def get(self):
+        todo = [self]
+        while todo:
+            x = todo[-1]
+            wait = [a for a in x.args if isinstance(a, Later) and a.done is None]
+            if x.done is None and not wait:
+                x.done = [x.d.apply(x.name, x.f, [a.done[0] if isinstance(a, Later) else a for a in x.args])]
+            if x.done is None:
+                todo += wait
+            else:
+                todo.pop()
+        return self.done[0]
+
+
 class Sign:
-    """A sign that depends on the input: what it is this time, and its diagram."""
+    """A sign that depends on the input: what it is this time, and its diagram, or the Later that gives it."""
     __slots__ = "now", "at", "board"
 
     def __init__(self, now, at, board):
@@ -158,9 +184,7 @@ class Sign:
 
     def _test(self, name, how, other):
         now = how(self.now, plain(other))
-        at = self.board.d.apply(name, how, (self.at, other.at if isinstance(other, Sign) else other))
-        if Diagrams.inner(at):
-            self.board.tests.append((at, now))
+        self.board.tests.append((Later(self.board.d, name, how, (self.at, at(other))), now))
         return now
 
     def __eq__(self, other): return self._test("==", lambda a, b: a == b, other)
@@ -173,6 +197,10 @@ class Sign:
     def __repr__(self): return repr(self.now)
 
 
+def at(x):
+    return x.at if isinstance(x, Sign) else x
+
+
 def plain(x):
     return x.now if isinstance(x, Sign) else x
 
@@ -182,10 +210,29 @@ class Tracing(Board):
     LATE = True               # a sign is looked at only for a rule whose marks are all there
     d, tests = None, ()
 
+    def run(self, marks, signs, limit=2000000):
+        # How many tests came before each mark, before each firing, and before each time a rule was ruled out for a mark.
+        self.born, self.when, self.out = [], [], {}
+        super().run(marks, signs, limit)
+        del self.when[:len(self.when) - len(self.links)]         # those of the start
+        return self
+
+    def off(self, n, m):
+        self.out.setdefault((n, m), len(self.tests))
+
+    def mark(self, rel, args, parents, piece):
+        self.born.append(len(self.tests))
+        self.when.append(len(self.tests))
+        super().mark(rel, args, parents, piece)
+
     def write(self, square, sign, parents, piece):
         self.steps += 1
         old = self.written.setdefault(square, sign)
         assert plain(old) == plain(sign), f"{square} holds {old}, and now {sign}"
+        if isinstance(old, Sign) or isinstance(sign, Sign):
+            # Do all inputs that come this way agree?
+            self.tests.append((Later(self.d, "==", lambda a, b: a == b, (at(old), at(sign))), True))
+        self.when.append(len(self.tests))
         self.links.append((parents, piece, None))
         self.wrote.append(square)
         if square in self.seen:
@@ -216,18 +263,16 @@ class Tracing(Board):
             return
         rows, now = self.lookup[rel, given], tuple(map(plain, vals))
         if any(isinstance(v, Sign) for v in vals):
-            at = [v.at if isinstance(v, Sign) else v for v in vals]
-            there = self.d.apply(("has", rel, given), lambda *k: k in rows, at)
-            if there is not True:            # is there a fact for every input that comes this way?
-                self.tests.append((there, now in rows))
+            # Is there a fact for every input that comes this way?
+            self.tests.append((Later(self.d, ("has", rel, given), lambda *k: k in rows, tuple(map(at, vals))), now in rows))
         assert now in rows, (rel, args, vals)
         self.way[m] = given
         piece = self.number("fact", rel, given)
         for i, a in unknown:
             sign = rows[now][i]
             if any(isinstance(v, Sign) for v in vals):
-                out = self.d.apply((rel, given, i), lambda *k: rows[k][i] if k in rows else None, at)
-                sign = Sign(sign, out, self) if Diagrams.inner(out) else out
+                sign = Sign(sign, Later(self.d, (rel, given, i), lambda *k, i=i: rows[k][i] if k in rows else None,
+                                        tuple(map(at, vals))), self)
             self.write(a, sign, (m,), piece)
 
 
@@ -245,21 +290,181 @@ def filled(squares, chosen):
     return [(s, chosen[s] if isinstance(x, Free) else x) for s, x in squares]
 
 
-def ways(board, marks, squares, d, left, limit=100000):
-    """One input for each way through the program from this start: {square: sign} for its free squares."""
+class Uses:
+    """The uses of one piece by another that the rules allow, and which of them no input has shown yet.
+
+    A piece is the id of a rule, or "F:" and the name of a fact table. `open` holds (b, a): b may use a, which no input has
+    shown. `free` holds (b, a): every use of b so far used a, and it matters whether one can do without."""
+    def __init__(self, prog, ids):
+        self.prog, self.ids = prog, ids
+        self.by, self.next = {}, {}
+        for n, r in enumerate(prog.rules):
+            self.by.setdefault(r.head[0].rel, []).append(n)
+        for n, r in enumerate(prog.rules):
+            for rel, fit in self._fit(r):
+                self.next.setdefault(ids[n], set()).update(["F:" + rel] if rel in prog.facts else (ids[q] for q in fit))
+            self.next.setdefault(ids[n], set())
+        self.reach = {}
+        for b in self.next:
+            seen, todo = {b}, [b]
+            while todo:
+                for x in self.next.get(todo.pop(), ()):
+                    if x not in seen:
+                        seen.add(x)
+                        todo.append(x)
+            self.reach[b] = frozenset(seen)
+        self.open = {(b, a) for b, r in self.reach.items() for a in r}
+        # Whether b always uses a only counts for the order if a can use b as well.
+        always = self._always()
+        self.free = {(b, a) for b, r in self.reach.items() for a in r if a != b and b in self.reach.get(a, ()) and a not in always[b]}
+        self.memo, self.undecided = {}, set()
+        written = {i.rel for r in prog.rules for i in r.body}
+        self.one = []                          # is all of a rule's cue settled by its first mark?
+        for r in prog.rules:
+            marks = [i for i in r.head if i.rel not in ("=", "!=")]
+            have = set(names(marks))
+            signs = {v for i in r.head if i.rel == "=" for v in names(i.args[1])}
+            self.one.append(all(i.rel not in written for i in marks[1:])
+                            and all(set(names(i.args[0])) <= have | signs for i in r.head if i.rel in ("=", "!=")))
+
+    def _fit(self, r):
+        """Each mark that rule r writes, with the rules that can work on it."""
+        const = {i.args[0]: i.args[1] for i in r.body if i.rel == "=" and not isinstance(i.args[1], Var)}
+        for i in r.body:
+            if i.rel in ("=", "!="):
+                continue
+            fit = []
+            for n in self.by.get(i.rel, ()):
+                q = self.prog.rules[n]
+                at = dict(zip(q.head[0].args, i.args))
+                # A cue that asks for another sign than the one just written there never fits.
+                if all(h.rel not in ("=", "!=") or isinstance(h.args[1], Var) or at.get(h.args[0]) not in const
+                       or (const[at[h.args[0]]] == h.args[1]) == (h.rel == "=") for h in q.head[1:]):
+                    fit.append(n)
+            yield i.rel, fit
+
+    def _always(self):
+        """b -> pieces that every use of b takes: at least one of the rules for a mark does its work, if their cues leave no
+        case out and the squares they ask about get written. If one never is, the answer is missing, which is an error."""
+        def complete(cases):
+            """Does one of these lists of (what, "=" or "!=", sign) always hold?"""
+            if any(not c for c in cases):
+                return True
+            if not cases:
+                return False
+            what = cases[0][0][0]
+            for sign in {s for c in cases for w, _, s in c if w == what} | {None}:
+                if not complete([[t for t in c if t[0] != what] for c in cases
+                                 if all((s == sign) == (how == "=") for w, how, s in c if w == what)]):
+                    return False
+            return True
+
+        def cases(ns):
+            out = []
+            for n in ns:
+                r = self.prog.rules[n]
+                args = r.head[0].args
+                if len(set(args)) < len(args) or not all(isinstance(a, Var) for a in args):
+                    continue
+                tests, slot = [], {a: k for k, a in enumerate(args)}
+                for h in r.head[1:] + r.guard:
+                    if h.rel not in ("=", "!=") or isinstance(h.args[1], Var) and h.rel == "!=":
+                        break
+                    if not isinstance(h.args[1], Var):
+                        tests.append((repr(put(h.args[0], slot)), h.rel, h.args[1]))
+                else:
+                    out.append(tests)
+            return out
+
+        every = frozenset(range(len(self.prog.rules)))
+        always = dict.fromkeys(every, every)
+        marks = {n: [fit for _, fit in self._fit(self.prog.rules[n]) if fit and complete(cases(fit))] for n in every}
+        while True:
+            new = {n: frozenset([n]).union(*(frozenset.intersection(*(always[q] for q in fit)) for fit in marks[n])) for n in every}
+            if new == always:
+                break
+            always = new
+        out = {}
+        for n in every:                        # several rules can be one piece
+            t = {self.ids[q] for q in always[n]}
+            out[self.ids[n]] = out.get(self.ids[n], t) & t
+        return out
+
+    def saw(self, uses):
+        """`uses`: (b, what one use of b took), with b itself."""
+        before = len(self.open) + len(self.free)
+        for b, t in uses:
+            t = {"F:" + a.split(":")[0] if ":" in a else a for a in t}
+            self.open -= {(b, a) for a in t}
+            self.free -= {x for x in self.free if x[0] == b and x[1] not in t}
+        if len(self.open) + len(self.free) < before:
+            self.memo = {}
+
+    def new(self, above, piece):
+        """What work that starts with this piece, under the pieces `above`, could show for the first time."""
+        below = self.reach.get(piece, (piece,))
+        yield from ((b, a) for b, a in self.open if a in below and (b in above or b in below and a in self.reach[b]))
+        yield from ((b, a) for b, a in self.free if b in above or b in below)
+
+    def wanted(self, above, piece):
+        if (above, piece) not in self.memo:
+            self.memo[above, piece] = any(True for _ in self.new(above, piece))
+        return self.memo[above, piece]
+
+    def last(self, board):
+        """For each test of a run, the work that was still to be done when it was made and could show something new."""
+        tests, marks = len(board.tests), board.marks
+        above, done = [frozenset()] * len(marks), {}
+        for (parents, piece, child), when in zip(board.links, board.when):
+            kind = board.pieces[piece]
+            if kind[0] == "fact":
+                done["F", parents[0]] = when
+                continue
+            done.setdefault((kind[1], parents[0]) if parents else None, when)
+            if child is not None and parents:
+                above[child] = above[parents[0]] | {self.ids[kind[1]]}
+        spans = {}                             # (above, piece) -> while which tests such work was still to be done
+        for m, (rel, _) in enumerate(marks):
+            for n in ("F",) if rel in self.prog.facts else self.by.get(rel, ()):
+                start, end = board.born[m], tests
+                if n == "F":
+                    end = done.get(("F", m), tests)
+                elif self.one[n]:
+                    end = min(done.get((n, m), tests), board.out.get((n, m), tests))
+                if start < end:
+                    spans.setdefault((above[m], "F:" + rel if n == "F" else self.ids[n]), []).append((start, end))
+        out = [[] for _ in range(tests)]
+        for key, ranges in spans.items():
+            if self.wanted(*key):
+                for k in {k for a, b in ranges for k in range(a, b)}:
+                    out[k].append(key)
+        return out
+
+
+def ways(board, marks, squares, d, left, uses=None, limit=100000):
+    """One input for each way through the program from this start: {square: sign} for its free squares. With `uses`, ways
+    that can't show anything new are left out; the caller tells `uses` what each input showed before asking for the next."""
     board.d = d
-    todo, count = [(left, 0)] if left is not False else [], 0
+    todo, count = [(left, 0, None)] if left is not False else [], 0
     while todo:
-        come, start = todo.pop()               # the inputs that go this way, and how many tests brought them here
+        come, start, work = todo.pop()         # the inputs that go this way, and how many tests brought them here
+        if work and not any(uses.wanted(*w) for w in work):
+            continue                           # shown by another way in the meantime
         chosen = d.pick(come)
         count += 1
-        assert count <= limit, f"more than {limit} ways"
+        if count > limit:
+            assert uses, f"more than {limit} ways"
+            uses.undecided |= {pair for work in [work, *(w for _, _, w in todo)] for w in work or () for pair in uses.new(*w)}
+            return
         board.tests = []
         board.run(marks, [(s, Sign(chosen[s], d.square(s), board) if isinstance(x, Free) else x) for s, x in squares])
-        for k in range(start, len(board.tests)):
-            at, now = board.tests[k]
+        yield chosen
+        works = uses.last(board) if uses else [None] * len(board.tests)
+        end = max((k + 1 for k in range(len(works)) if works[k] != []), default=0)
+        for k in range(start, end):
+            at, now = board.tests[k][0].get(), board.tests[k][1]
             same = d.both(come, at) if now else d.without(come, at)
             if same != come:
-                todo.append((d.without(come, at) if now else d.both(come, at), k + 1))
+                if works[k] != []:
+                    todo.append((d.without(come, at) if now else d.both(come, at), k + 1, works[k]))
                 come = same
-        yield chosen
