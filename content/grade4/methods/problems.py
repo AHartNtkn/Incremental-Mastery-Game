@@ -311,7 +311,7 @@ def kinds():
     yield from every("area", W(1, 2), W(1, 2))
     yield from every("divide", W(1, 4), W(1, 1), takes=least(1, 1))
     yield from every("divide", W(2, 4), W(2, 2))
-    yield from every("divide", W(3, 3), W(3, 3))
+    yield from every("divide", W(3, 4), W(3, 3))
     yield from every("divide", W(1, 5), (10, 100, 1000))
     yield from every("tomixed", W(1, 2), W(1, 1), takes=least(2, 1))
     yield from every("multiple", W(1, 4), W(1, 1), takes=least(2, 1))
