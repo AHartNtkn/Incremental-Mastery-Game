@@ -6,6 +6,10 @@
 
 **The language.** A subject is a CHR program. It can use all of CHR: simplification, propagation and simpagation rules, with guards. Its constraints and built-ins are whatever its domain needs. Every subject runs on the same CHR implementation and goes through the same decomposition.
 
+**The domain.** The domain is the environment that problems are posed and solved in. It fixes what can be on the screen and how it can be arranged. For example, calculation on a chalkboard can be approximated by a grid of squares, each empty or holding one symbol, such as a digit, a letter or an operation sign.
+
+**The domain is generic.** It is a sandbox that could be used for many subjects, not one designed around the subject at hand. P finds skills by decomposing the program, so it can only find what the program does. If the environment does part of the work, that part is missing from the program, and the skill for it is never found or taught. For example, if the environment has an object for numbers that carries tens by itself, no rule carries, and carrying is missing from the DAG. In the grid of symbols, a number is only digits in squares, so the program has to say how to carry.
+
 **What the search must produce.** Every skill of the subject, from its base up, with nothing left out. A skill is identified by what it takes in and what it produces. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
 
 **What a DAG covers.** A DAG is built to cover a subject, such as a school course or the contents of a textbook. What belongs to a subject isn't sharply defined, and no rule settles it. The best guide is material described as being about that subject, especially problems for it shown with their full solutions. Most of the skills those solutions use should be fairly clear. Whoever builds the DAG has to make an honest effort to be thorough, including every skill the subject really involves and leaving out what isn't relevant to it.
