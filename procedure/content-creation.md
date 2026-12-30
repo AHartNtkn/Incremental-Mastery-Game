@@ -15,7 +15,7 @@
 
 **A finite set we have seen.** Each skill has a finite, complete set of problems made for it. Every problem a player can ever be shown is in that set, and we have looked at every one before release. Nothing is posed that nobody has seen. How the set is made is up to us.
 
-**Made for this skill.** Every problem for a skill must use that skill. Any other skill it uses must come earlier in the DAG, because the player hasn't learned the later ones yet. DAG creation checks this by running the program on the problem and seeing which skills it uses.
+**Made for this skill.** Every problem for a skill must use that skill. Any other skill it uses must come earlier in the DAG, because the player hasn't learned the later ones yet.
 
 **Enough problems.** A skill needs enough problems to practice on. Sometimes it has too few, because most problems that use it also use a skill that isn't before it. DAG creation then puts that other skill before it. The player unlocks the skill later, and those problems become usable.
 
