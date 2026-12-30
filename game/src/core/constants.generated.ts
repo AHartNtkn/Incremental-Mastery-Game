@@ -27,7 +27,7 @@ export const FIRST_LESSON_EARNS = 1;
 /** sourced: design.md 'The scale' (economy philosophy): one day's harvest once every skill is mastered; 'For grade 4 and Book I it's a billion' (theory/160 §3). Source: docs/design.md. */
 export const END_HARVEST = 1000000000;
 
-/** sourced: P's locked 'A skill's problems' (plain wording approved 2026-12-07): 'when a problem comes back, the player is unlikely to remember its answer'. Unlikely is less likely than not: the model's recall of the problem below one half. Source: procedure/P.md. */
+/** sourced: P's locked 'A skill's problems' (plain wording approved 2026-12-07): 'when a problem comes back, the player is unlikely to remember its answer'. Unlikely is less likely than not: the model's recall of the problem below one half. Source: procedure/content-creation.md. */
 export const REMEMBER_BOUND = 0.5;
 
 /** sourced: The time over which a problem's return is held to REMEMBER_BOUND: ten years (note 159). Source: docs/theory/159-recall-of-a-solved-problem.md. */

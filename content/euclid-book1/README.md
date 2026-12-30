@@ -3,7 +3,7 @@
 Subject content: the project lead is the learner for this subject and does not read
 this folder (decision 2026-11-25).
 
-Book I is built by procedure P (`procedure/P.md`), stage by stage, by the
+Book I is built by procedure P (`procedure/P.md`, since removed; its last version is in commit 94792ebc), stage by stage, by the
 commands declared in `procedure/pipeline.json`. Run
 `python3 procedure/pipeline.py status euclid-book1` from the repository root
 to list the stages; git log says what ran last.
