@@ -100,7 +100,7 @@
 
 **A finite set we have seen.** Each skill has a finite, complete set of problems made for it. Every problem a player can ever be shown is in that set, and we have looked at every one before release. Nothing is posed that nobody has seen. How the set is made is up to us.
 
-**Made for this skill.** Each problem has its own set of prerequisite skills: the skill's own, plus any others the problem's writer chose to use. It exercises what the skill adds to that set, nothing more.
+**Made for this skill.** Every problem for a skill must use that skill. Any other skill it uses must come earlier in the DAG, because the player hasn't learned the later ones yet. P checks this by running the program on the problem and seeing which skills it uses.
 
 **It must take the skill to pass.** Guessing and random moves must not reach a passing answer. Repeating the worked example's moves must not pass a problem either, unless repeating those moves on new values is exactly what the skill is. Neither may the well-known wrong ways of doing the skill. A wrong method often gives the right answer on some problems and only fails on others. So each problem is chosen so that the common wrong methods give a wrong answer on it. A problem that can be passed without the skill doesn't count as evidence, and it is changed.
 
