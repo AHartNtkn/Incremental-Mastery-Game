@@ -1,0 +1,140 @@
+# Grade 4 arithmetic on a counting board, as a CHR program (procedure/chr/language.py).
+#
+# A line is a row of the board and a square is a cell with 0 to 9 counters in it (up to 19 while it is worked on).
+# Place 0 is the ones, 1 the tens, -1 the tenths. column(i) holds for every column of the board, left(e) and right(e)
+# for its two end columns. A fact is one thing done by hand: it fills the cells that follow from the others.
+
+facts pour(a, b, u) for a in 0..10, b in 0..9 where u = a + b
+facts trade(u, k, z) for u in 0..19 where k = u // 10; z = u % 10
+facts short(z, w, k) for z in 0..9, w in 0..10 where k = int(z < w)
+facts times(x, y, t, o) for x in 0..9, y in 0..9 where t = x * y // 10; o = x * y % 10
+facts fits(r, x, d, q) for (r, x, d) in [(r, x, d) for d in range(1, 10) for r in range(d) for x in range(10)] where q = (10 * r + x) // d
+facts taller(a, b, s) for a in 0..9, b in 0..9 where s = '<' if a < b else '>' if a > b else '='
+facts half(x, c) for x in 0..9 where c = int(x >= 5)
+facts same(a, b) for a in 0..9 where b = a
+
+# Rows
+copy(X, Z), column(i) ==> same(X[i], Z[i]).
+slide(X, Z), column(i) ==> same(X[i], Z[i+1]).
+slide(X, Z), right(e) ==> Z[e] = 0.
+back(X, Z), column(i), right(e), i != e ==> same(X[i], Z[i-1]).
+back(X, Z), left(e) ==> Z[e] = 0.
+empty(Z), column(i) ==> Z[i] = 0.
+unit(I) ==> I[0] = 1.
+unit(I), column(i), i != 0 ==> I[i] = 0.
+start(K), right(e) ==> K[e] = 0.
+
+# Adding pours each column together and trades ten for one. Subtracting is the same column with the total known.
+add(X, Y, Z) ==> start(K), sum(X, Y, K, Z).
+sum(X, Y, K, Z), column(i) ==> pour(Y[i], K[i], w), pour(w, X[i], u), trade(u, K[i+1], Z[i]).
+subtract(X, Y, Z) ==> start(K), take(X, Y, K, Z).
+take(X, Y, K, Z), column(i) ==>
+  pour(Y[i], K[i], w), short(X[i], w, K[i+1]), trade(u, K[i+1], X[i]), pour(w, Z[i], u).
+
+# Comparing goes from the left until two columns differ.
+compare(X, Y, r), left(e) ==> level(X, Y, r, e).
+level(X, Y, r, i) ==> taller(X[i], Y[i], s), decide(X, Y, r, i, s).
+decide(X, Y, r, i, s), s = '<' ==> r = '<'.
+decide(X, Y, r, i, s), s = '>' ==> r = '>'.
+decide(X, Y, r, i, s), s = '=', right(i) ==> r = '='.
+decide(X, Y, r, i, s), s = '=', right(e), i != e ==> level(X, Y, r, i-1).
+
+# Rounding clears what is right of the place, and adds one there when the next column is 5 or more.
+round(X, i, Z) ==> from(X, H, i), below(H, i), half(X[i-1], I[i]), others(I, i), add(H, I, Z).
+from(X, H, i) ==> same(X[i], H[i]).
+from(X, H, i), left(e), i != e ==> from(X, H, i+1).
+below(H, i), right(e), i != e ==> H[i-1] = 0, below(H, i-1).
+others(I, i), column(j), j != i ==> I[j] = 0.
+
+# Multiplying takes the digits of Y from the left. Before each next digit, what there is slides one column.
+multiply(X, Y, Z), left(e) ==> seek(X, Y, Z, e).
+seek(X, Y, Z, i), Y[i] = 0, right(i) ==> empty(Z).
+seek(X, Y, Z, i), Y[i] = 0, right(e), i != e ==> seek(X, Y, Z, i-1).
+seek(X, Y, Z, i), Y[i] != 0 ==> partial(X, Y[i], S), rest(X, Y, S, Z, i).
+rest(X, Y, S, Z, i), right(i) ==> copy(S, Z).
+rest(X, Y, S, Z, i), right(e), i != e ==>
+  slide(S, V), partial(X, Y[i-1], W), add(V, W, T), rest(X, Y, T, Z, i-1).
+partial(X, y, W) ==> start(T), lay(X, y, T, O), add(T, O, W).
+lay(X, y, T, O), column(i) ==> times(X[i], y, T[i+1], O[i]).
+
+# Dividing by one digit. A holds what is left over in each column, and A[0] is left at the end.
+divide(X, D, Q, A), left(e) ==> A[e+1] = 0.
+divide(X, D, Q, A), column(i) ==>
+  fits(A[i+1], X[i], D[0], Q[i]), times(Q[i], D[0], t, o), short(X[i], o, k), trade(u, k, X[i]), pour(o, A[i], u).
+
+multiple(X, D, r) ==> divide(X, D, Q, A), none(A[0], r).
+none(m, r), m = 0 ==> r = 'yes'.
+none(m, r), m != 0 ==> r = 'no'.
+
+# Factors: try 1, 2, 3 ... until the pairs would repeat.
+factors(N) ==> unit(K), pairs(N, K).
+pairs(N, K), K[1] = 0 ==> divide(N, K, Q, A), compare(Q, K, c), pair(N, K, Q, A[0], c).
+pair(N, K, Q, m, c), c = '=', m = 0 ==> entry(K, Q).
+pair(N, K, Q, m, c), c = '>', m = 0 ==> entry(K, Q), unit(I), add(K, I, L), pairs(N, L).
+pair(N, K, Q, m, c), c = '>', m != 0 ==> unit(I), add(K, I, L), pairs(N, L).
+prime(N, a), N[1] = 0, N[0] = 1 ==> a = 'no'.
+prime(N, a), N[1] = 0, N[0] != 1 ==> two(K), trial(N, K, a).
+prime(N, a), N[1] != 0 ==> two(K), trial(N, K, a).
+two(K) ==> K[0] = 2.
+two(K), column(i), i != 0 ==> K[i] = 0.
+trial(N, K, a), K[1] = 1 ==> a = 'yes'.
+trial(N, K, a), K[1] = 0 ==> divide(N, K, Q, A), compare(Q, K, c), verdict(N, K, a, A[0], c).
+verdict(N, K, a, m, c), c = '<' ==> a = 'yes'.
+verdict(N, K, a, m, c), c != '<', m = 0 ==> a = 'no'.
+verdict(N, K, a, m, c), c != '<', m != 0 ==> unit(I), add(K, I, L), trial(N, L, a).
+
+# Rectangles
+perimeter(X, Y, P) ==> add(X, Y, S), add(S, S, P).
+area(X, Y, P) ==> multiply(X, Y, P).
+
+# Decimals: slide the top and the bottom together.
+todecimal(N, P, Z), P[0] = 1 ==> copy(N, Z).
+todecimal(N, P, Z), P[0] = 0 ==> back(N, M), back(P, R), todecimal(M, R, Z).
+fromdecimal(Z, N, P) ==> unit(I), whole(Z, I, N, P).
+whole(Z, I, N, P), Z[-1] = 0, Z[-2] = 0 ==> copy(Z, N), copy(I, P).
+whole(Z, I, N, P), Z[-1] != 0 ==> slide(Z, V), slide(I, J), whole(V, J, N, P).
+whole(Z, I, N, P), Z[-1] = 0, Z[-2] != 0 ==> slide(Z, V), slide(I, J), whole(V, J, N, P).
+
+# Fractions
+toimproper(W, A, B, N) ==> multiply(W, B, S), add(S, A, N).
+tomixed(N, B, W, R) ==> divide(N, B, W, R).
+timesfraction(K, A, B, W, R) ==> multiply(K, A, S), divide(S, B, W, R).
+smallerparts(A, B, D, C) ==> divide(D, B, K, R), multiply(A, K, C).
+comparefractions(A, B, C, D, r) ==> multiply(A, D, E), multiply(C, B, F), compare(E, F, r).
+lowest(A, B, P, Q) ==> two(K), common(A, B, K, P, Q).
+common(A, B, K, P, Q), K[1] = 1 ==> copy(A, P), copy(B, Q).
+common(A, B, K, P, Q), K[1] = 0 ==>
+  divide(A, K, G, X), divide(B, K, H, Y), both(A, B, K, P, Q, G, H, X[0], Y[0]).
+both(A, B, K, P, Q, G, H, x, y), x = 0, y = 0 ==> common(G, H, K, P, Q).
+both(A, B, K, P, Q, G, H, x, y), x != 0 ==> unit(I), add(K, I, L), common(A, B, L, P, Q).
+both(A, B, K, P, Q, G, H, x, y), x = 0, y != 0 ==> unit(I), add(K, I, L), common(A, B, L, P, Q).
+addmixed(W, A, V, C, B, P, Q) ==>
+  add(W, V, S), add(A, C, T), compare(T, B, c), regroup(S, T, B, P, Q, c).
+regroup(S, T, B, P, Q, c), c = '<' ==> copy(S, P), copy(T, Q).
+regroup(S, T, B, P, Q, c), c != '<' ==> unit(I), add(S, I, P), subtract(T, B, Q).
+subtractmixed(W, A, V, C, B, P, Q) ==> compare(A, C, c), lend(W, A, V, C, B, P, Q, c).
+lend(W, A, V, C, B, P, Q, c), c != '<' ==> subtract(W, V, P), subtract(A, C, Q).
+lend(W, A, V, C, B, P, Q, c), c = '<' ==>
+  unit(I), subtract(W, I, S), subtract(S, V, P), add(A, B, T), subtract(T, C, Q).
+
+ask add(X, Y -> Z)
+ask subtract(X, Y -> Z)
+ask compare(X, Y -> r)
+ask round(X, i -> Z)
+ask multiply(X, Y -> Z)
+ask divide(X, D -> Q, A)
+ask multiple(X, D -> r)
+ask factors(N -> F)
+ask prime(N -> a)
+ask perimeter(X, Y -> P)
+ask area(X, Y -> P)
+ask todecimal(N, P -> Z)
+ask fromdecimal(Z -> N, P)
+ask toimproper(W, A, B -> N)
+ask tomixed(N, B -> W, R)
+ask timesfraction(K, A, B -> W, R)
+ask smallerparts(A, B, D -> C)
+ask comparefractions(A, B, C, D -> r)
+ask lowest(A, B -> P, Q)
+ask addmixed(W, A, V, C, B -> P, Q)
+ask subtractmixed(W, A, V, C, B -> P, Q)
