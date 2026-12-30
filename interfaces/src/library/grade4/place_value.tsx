@@ -30,12 +30,12 @@ const part = (d: string, m: number) => (d === "0" ? "0" : d + "0".repeat(m));
 // ---- where things are ----------------------------------------------------------------------------------------------
 const W = 776, H = 404, COL = 148, NOTCHES = 5;
 /** A tray within its column, the top of the tabs, and the way from one notch to the next. */
-const TRAY = { x: 11, w: 126, h: 124 }, TAB = { y: 70, w: 46, h: 36 }, STEP = 45;
+const TRAY = { x: 5, w: 138, h: 124 }, TAB = { y: 55, w: 46, h: 36 }, STEP = 45;
 const DIGIT_Y = 8;
 
 const columns = (count: number) => (k: number) => (W - count * COL) / 2 + k * COL;
 const middle = TRAY.x + TRAY.w / 2;
-const top = (m: number | undefined) => (m === undefined ? TAB.y : TAB.y + STEP * m + 22);
+const top = (m: number | undefined) => (m === undefined ? TAB.y : TAB.y + STEP * (m + 1));
 /** Where on its track a notch is marked: the middle of the grip of a tray standing there. */
 const notch = (m: number) => top(m) + 12;
 const SLOT: Rect = { x: W / 2 - 100, y: DIGIT_Y, w: 200, h: DIGIT.h };
@@ -60,46 +60,36 @@ const PLAIN_BEAD = "#8b5e34";
 
 const gloss = (r: number): Svgx => <circle transform={translate(-r * 0.32, -r * 0.36)} r={r * 0.28} fill={C.paper} opacity={0.55} />;
 
-/** Lines across a piece that show the ten it is made of. */
-const cuts = (x: number, y: number, w: number, h: number, across: boolean, width: number): Svgx => (
-  <path d={Array.from({ length: 9 }, (_, i) => (across ? `M${x} ${y + ((i + 1) * h) / 10}h${w}` : `M${x + ((i + 1) * w) / 10} ${y}v${h}`)).join("")}
-    stroke={C.paper} strokeWidth={width} strokeOpacity={0.85} fill="none" />);
+/** A bar of ten, its top-left corner at (x, y): ten pieces each `w` wide, one every `p`. */
+const bar = (x: number, y: number, w: number, p: number, fill: string): Svgx => (
+  <g>{Array.from({ length: 10 }, (_, i) => <rect transform={translate(x, y + i * p)} width={w} height={p * 0.74} rx={p * 0.25} fill={fill} />)}</g>);
 
-/** A block seen from above and the right: its front from (x, y), and `d` deep. */
+/** A small block seen from above and the right: its front from (x, y), and `d` deep. */
 const block = (x: number, y: number, w: number, h: number, d: number, fill: string, light: string): Svgx => (
   <g>
-    <path d={`M${x} ${y}l${d} ${-d}h${w}l${-d} ${d}z`} fill={light} stroke={fill} strokeWidth={1} strokeLinejoin="round" />
+    <path d={`M${x} ${y}l${d} ${-d}h${w}l${-d} ${d}z`} fill={light} stroke={fill} strokeWidth={0.8} strokeLinejoin="round" />
     <path d={`M${x + w} ${y}l${d} ${-d}v${h}l${-d} ${d}z`} fill={fill} />
     <path d={`M${x + w} ${y}l${d} ${-d}v${h}l${-d} ${d}z`} fill={C.ink} opacity={0.35} />
     <rect transform={translate(x, y)} width={w} height={h} fill={fill} />
   </g>);
 
-/** One bead as it is at notch `m`, centred on (0, 0): each is ten of the one before. */
+/** One bead as it is at notch `m`, centred on (0, 0). Each is visibly ten of the one before: ten beads in a bar, ten
+ *  bars side by side, ten such squares stacked, ten such cubes. */
 function token(m: number): Svgx {
   const { line, fill } = place(m);
-  if (m === 0) return <g><circle r={10} fill={line} />{gloss(10)}</g>;
-  if (m === 1) return <g><rect transform={translate(-4.5, -17)} width={9} height={34} rx={2} fill={line} />{cuts(-4.5, -17, 9, 34, true, 0.9)}</g>;
-  if (m === 2) return (
-    <g>
-      <rect transform={translate(-11, -11)} width={22} height={22} rx={1.5} fill={line} />
-      {cuts(-11, -11, 22, 22, true, 0.6)}
-      {cuts(-11, -11, 22, 22, false, 0.6)}
-    </g>);
+  if (m === 0) return <g><circle r={11} fill={line} />{gloss(11)}</g>;
+  if (m === 1) return <g>{bar(-4.5, -17, 9, 3.45, line)}</g>;
+  if (m === 2) return <g>{Array.from({ length: 10 }, (_, i) => bar(-12 + i * 2.45, -12, 1.8, 2.45, line))}</g>;
   if (m === 3) return (
-    <g>
-      {block(-10.5, -5.5, 16, 16, 5.5, line, fill)}
-      {cuts(-10.5, -5.5, 16, 16, true, 0.45)}
-      {cuts(-10.5, -5.5, 16, 16, false, 0.45)}
-    </g>);
-  return (
-    <g>
-      {block(-10, -13, 14, 31, 6, line, fill)}
-      {cuts(-10, -13, 14, 31, true, 1)}
-    </g>);
+    // ten squares lying on one another, the lowest first
+    <g>{Array.from({ length: 10 }, (_, i) => (
+      <path d={`M-12 ${15 - i * 3.2}l6 -5h18l-6 5z`} fill={i === 9 ? fill : line} stroke={i === 9 ? line : fill} strokeWidth={0.9} strokeLinejoin="round" />))}</g>);
+  // ten cubes, five and five
+  return <g>{Array.from({ length: 10 }, (_, i) => block(i % 2 ? -0.5 : -10.5, -13.5 + Math.floor(i / 2) * 6.5, 8.5, 4.5, 2.4, line, fill))}</g>;
 }
 
 /** Where bead `j` of nine lies: five and four, as in a ten-frame. */
-const spot = (j: number) => ({ x: 15 + (j % 5) * 24, y: j < 5 ? 34 : 72 });
+const spot = (j: number) => ({ x: 15 + (j % 5) * 27, y: j < 5 ? 35 : 71 });
 
 /** A digit's tab: shut while it hangs under its digit, the same for every digit; pulled to notch `m`, it opens into
  *  the digit's beads, as big as they are there, over the part they make. Shut and open are one body, so that it
