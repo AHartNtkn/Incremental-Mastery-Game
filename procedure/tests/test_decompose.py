@@ -1,4 +1,4 @@
-"""The CHR dialect (procedure/chr) and procedure/decompose.py, on small programs, and every stored problem done again."""
+"""The CHR dialect (procedure/chr) and procedure/decompose.py, on small programs."""
 import json
 import sys
 from pathlib import Path
@@ -123,23 +123,15 @@ def test_rules_for_one_mark_that_write_the_same_are_one_piece():
 
 
 @pytest.mark.parametrize("folder", SUBJECTS, ids=lambda p: p.parent.name)
-def test_stored_files_are_current_and_replay(folder):
-    W = D.build(folder)
+def test_the_stored_graph_is_current(folder):
     nodes = {n["id"]: n for n in json.loads((folder.parent / "dag.json").read_text())["nodes"]}
-    stored = json.loads((folder / "problems.json").read_text())
-    assert {b: set(n["prereqs"]) for b, n in nodes.items()} == {b: set(p) for b, p in D.near(W["up"]).items()}
-    assert set(stored) == set(nodes) and all(stored.values())
-    # A stored problem, put on a board of its own with nothing else, comes out as stored.
-    b = D.Board(W["prog"])
-    for ps in stored.values():
-        for p in ps:
-            args = tuple(tuple(a) if isinstance(a, list) else a for a in p["on"])
-            squares = [((r, int(i)), v) for r, cells in p["start"].items() for i, v in cells.items()]
-            b.run([*((r, tuple(a)) for r, *a in p["given"]), (p["do"], args)], squares)
-            assert sum(m[0] == "entry" for m in b.marks) == len(p["made"]), p      # possibly none: no more pairs
-            for r, cells in p["end"].items():
-                for i, v in cells.items():
-                    assert b.signs[r, int(i)] == v, p
+    assert {b: set(n["prereqs"]) for b, n in nodes.items()} == {b: set(p) for b, p in D.near(D.build(folder)["up"]).items()}
+
+
+def test_a_skill_can_be_told_to_wait(tmp_path):
+    folder = subject(tmp_path)
+    (folder / "problems.py").write_text(PROBLEMS + 'LATER = {"next:b": ["next:a"]}\n')
+    assert D.build(folder)["up"]["next:b"] == {"next:a"}
 
 
 # the inputs that cover a program ----------------------------------------------------
