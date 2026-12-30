@@ -13,11 +13,13 @@ EDGE = 12          # the board ends here: a blank beyond a blank is seen at once
 class Board:
     """Compiles the rules into Python functions, one for each item of a cue that can come last."""
 
+    LATE = False
+
     def __init__(self, prog):
         self.facts, self.rules = prog.facts, prog.rules
         self.ids = {}
         self.fixes, self.lookup = {}, {}
-        self.on_mark, self.on_sign = defaultdict(list), []
+        self.on_mark, self.on_sign, self.on_one = defaultdict(list), [], defaultdict(list)
         for n, r in enumerate(self.rules):
             for j in range(len(r.body)):
                 self.number("rule", n, j)
@@ -39,8 +41,17 @@ class Board:
         for n, r in enumerate(self.rules):
             for k, i in sorted(enumerate(r.head), key=lambda x: x[0] not in r.drop):      # what goes is tried first
                 f = env.get(f"r{n}_{k}")
-                if f:
-                    (self.on_sign if i.rel in ("=", "!=") else self.on_mark[i.rel]).append(f)
+                if f and i.rel not in ("=", "!="):
+                    self.on_mark[i.rel].append(f)
+                elif f and i.rel == "=" and not isinstance(i.args[1], Var) and not self.LATE:
+                    self.on_one[i.args[1]].append((len(self.on_sign), f))       # only for this sign
+                    self.on_sign.append(None)
+                elif f:
+                    self.on_sign.append(f)
+        # for each sign, what to try when it is written, in the order of the rules
+        every = [(n, f) for n, f in enumerate(self.on_sign) if f]
+        self.on_one = {s: [f for _, f in sorted(every + fs, key=lambda x: x[0])] for s, fs in self.on_one.items()}
+        self.on_sign = [f for _, f in every]
 
     def number(self, *rule):
         return self.ids.setdefault(rule, len(self.ids))
@@ -110,11 +121,15 @@ class Board:
             else:
                 bind(i.args[1], e)
 
-        i = r.head[first]
+        i, late = r.head[first], None
         if i.rel in ("=", "!="):
             w("c, x = new")
-            sign(i, "x")
-            bind(i.args[0], "c")
+            if self.LATE and not isinstance(i.args[1], Var):
+                late = lambda: sign(i, "x")
+                bind(i.args[0], "c")
+            else:
+                sign(i, "x")
+                bind(i.args[0], "c")
         else:
             w("a = new")
             for k, t in enumerate(i.args):
@@ -125,7 +140,7 @@ class Board:
         while looks:
             k = len(looks)
             ready = [i for i in looks if i.rel in ("=", "!=") and all(v in have for v in names(i.args[0]))]
-            if ready:
+            if ready and not (self.LATE and any(i.rel not in ("=", "!=") for i in looks)):
                 i = ready[0]
                 w(f"g{k} = b.signs.get({value(i.args[0])})")
                 w(f"if g{k} is None: {fail}")
@@ -156,6 +171,9 @@ class Board:
             check()
             looks = [t for t in looks if t is not i]
         assert not tests, (n, tests)
+        if late:
+            i = r.head[first]
+            late()
         order = {id(i): "m0" if j == first else f"m{at[id(i)]}" for j, i in enumerate(r.head) if i.rel not in ("=", "!=")}
         marked = [order[id(i)] for i in r.head if id(i) in order]      # as the head is written, its first one first
         if marked:
@@ -266,7 +284,7 @@ class Board:
             if rel is None:
                 square, sign = args
                 self.signs[square] = self.lines.setdefault(square[0], {})[square[1]] = sign
-                for f in self.on_sign:
+                for f in self.on_one.get(sign, self.on_sign):
                     f(self, args, m)
                 for fact in self.watch.get(square, ()):
                     self.fill(*fact)
