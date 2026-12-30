@@ -2,7 +2,7 @@
 
 ## What the procedure is for
 
-**The procedure.** This is how a subject's skills are found, so that the game can be built on them: the skill graph, and each skill's lessons and problems. Whoever builds a subject's content follows it. Its goal is every skill a learner needs for the subject, with nothing left out. Each step's output is what the next step works from.
+**The procedure.** P compiles a subject into a skill DAG and a set of problems for each skill. Its input is a CHR program. The constraints are the domain, the queries are the tasks, and the rules are the canonical implementations of those tasks. P decomposes the program, and the pieces are the skills.
 
 **What the search must produce.** Every skill of the subject, from its base up, with nothing left out. A skill is identified by what it takes in and what it produces. A missing skill is never noticed by anyone. It just makes every lesson that needs it fail for a reason no lesson teaches. So completeness matters more than anything else here.
 
