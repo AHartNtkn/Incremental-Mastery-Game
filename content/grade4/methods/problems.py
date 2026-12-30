@@ -15,112 +15,132 @@ TASKS = {
 }
 # Facts and rules that are no skills, each with the reason.
 PRUNE = {
-    "times": "base: the times tables", "same": "handling: copying a cell", "taller": "seen at a glance",
-    "short": "seen at a glance", "half": "seen at a glance", "copy": "handling: copying a row",
-    "from": "handling: copying part of a row", "below": "handling: leaving cells empty",
+    "times": "base: the times tables", "plus:ab": "base: adding two digits", "same": "handling: copying a square",
+    "filled": "handling: an empty square counts as zero", "either": "seen at a glance", "order": "seen at a glance",
+    "half": "seen at a glance", "copy": "handling: copying a line", "rest": "handling: copying a line",
+    "begin": "seen at a glance: where a number starts", "climb.1": "seen at a glance: where a number starts",
+    "zeros": "handling: writing zeros", "lead": "handling: no zeros in front of a number",
+    "front": "handling: copying part of a line", "after": "handling: copying part of a line",
+    "lift": "handling: copying part of a line", "end": "seen at a glance: where a number ends",
 }
 
 
-def board(left, right=0):
-    return [("column", (i,)) for i in range(right, left + 1)] + [("left", (left,)), ("right", (right,))]
+def row(name, n):
+    """The squares that show n, a whole number or a Fraction with tenths or hundredths. Nothing stands on either side."""
+    whole, after = divmod(Fraction(n), 1)
+    out = [((name, i), int(d)) for i, d in enumerate(reversed(str(whole)))]
+    if isinstance(n, Fraction):
+        digits = str(int(after * 100)).zfill(2)
+        digits = digits[0] + digits[1].replace("0", "")
+        out += [((name, -1), ".")] + [((name, -2 - i), int(d)) for i, d in enumerate(digits)]
+        out.append(((name, -2 - len(digits)), "_"))
+    return out + [((name, len(str(whole))), "_")]
 
-def row(name, n, left, right):
-    t = Fraction(n) * 1000
-    assert t.denominator == 1 and t < 10 ** (left + 4), n
-    return [((name, i), int(t) // 10 ** (i + 3) % 10) for i in range(right, left + 1)]
+def shown(n):
+    """How many digits row writes after the point."""
+    return 1 if (n * 10).denominator == 1 else 2
 
-def read(b, name, left, right):
-    v = sum(Fraction(10) ** i * b.signs[name, i] for i in range(right, left + 1))
-    return int(v) if v.denominator == 1 else v
+def last(squares):
+    return min((i for (_, i), s in squares if s != "_"), default=0)
+
+def read(b, name):
+    """What the line shows, as it is written."""
+    line, out, i = b.lines.get(name, {}), "", 0
+    while line.get(i, "_") != "_":
+        out, i = str(line[i]) + out, i + 1
+    i = -1
+    while line.get(i, "_") != "_":
+        out, i = out + str(line[i]), i - 1
+    return out
 
 def cmp(a, b):
     return "<" if a < b else ">" if a > b else "="
 
 
 def cases(seed=4, many=150):
-    """(task, the givens, the answers, left and right column). A given ("place", i) is a place. An answer is a number, a
-    card, or ("ones", n) when only the ones cell counts. For factors it is the list of pairs."""
+    """(task, the givens, the answers). A given ("place", i) is a place. An answer is a number or what a single square
+    holds, and a decimal answer is given as it is written. For factors it is the list of pairs."""
     r = random.Random(seed)
     def num(d):
         return r.choice([r.randrange(1, 10 ** d), r.randrange(10 ** (d - 1), 10 ** d), r.randrange(1, 10) * 10 ** (d - 1),
                          int("".join(r.choice("0199") for _ in range(d))) or 9])
     for a in range(1, 100):
-        yield "factors", [a], [(k, a // k) for k in range(1, a + 1) if a % k == 0 and k * k <= a], 2, 0
-        yield "prime", [a], ["yes" if a > 1 and all(a % k for k in range(2, a)) else "no"], 2, 0
+        yield "factors", [a], [(k, a // k) for k in range(1, a + 1) if a % k == 0 and k * k <= a]
+        yield "prime", [a], ["y" if a > 1 and all(a % k for k in range(2, a)) else "n"]
     for b in range(2, 10):
         for c in range(2, 10):
             for a in range(1, b):
-                if c % b == 0:
-                    yield "smallerparts", [a, b, c], [a * c // b], 2, 0
+                yield "smallerparts", [a, b, b * c], [a * c]
                 d = r.randrange(1, c)
-                yield "comparefractions", [a, b, d, c], [cmp(a * c, d * b)], 2, 0
+                yield "comparefractions", [a, b, d, c], [cmp(a * c, d * b)]
     for b in (2, 3, 4, 5, 6, 8, 10, 12, 100):
         for a in range(1, b, 1 if b < 100 else 3):
-            yield "lowest", [a, b], [a // gcd(a, b), b // gcd(a, b)], 2, 0
+            yield "lowest", [a, b], [a // gcd(a, b), b // gcd(a, b)]
     for n in range(many):
         d = 1 + n % 5
         a, b = num(d), num(r.randint(1, d))
-        yield "add", [a, b], [a + b], 5, 0
+        yield "add", [a, b], [a + b]
         a, b = max(a, b), min(a, b)
-        yield "subtract", [a, b], [a - b], 5, 0
+        yield "subtract", [a, b], [a - b]
         c = a if n % 9 == 0 else r.choice([num(d), a + r.randint(1, 9), num(d + 1)])
-        yield "compare", [a, c], [cmp(a, c)], 5, 0
-        yield "compare", [c, a], [cmp(c, a)], 5, 0
+        yield "compare", [a, c], [cmp(a, c)]
+        yield "compare", [c, a], [cmp(c, a)]
         d = 2 + n % 4
-        a, i = num(d), 1 + n // 4 % (d - 1)
-        yield "round", [a, ("place", i)], [(a + 5 * 10 ** (i - 1)) // 10 ** i * 10 ** i], 5, 0
+        a, i = r.randrange(10 ** (d - 1), 10 ** d), 1 + n // 4 % (d - 1)
+        yield "round", [a, ("place", i)], [(a + 5 * 10 ** (i - 1)) // 10 ** i * 10 ** i]
         a, b = num(1 + n % 4), num(1 + n % 2) if n % 4 < 2 else num(1)
-        yield "multiply", [a, b if n % 20 else 0], [a * b if n % 20 else 0], 5, 0
+        yield "multiply", [a, b if n % 20 else 0], [a * b if n % 20 else 0]
         a, b = num(1 + n % 4), r.randrange(2, 10)
-        yield "divide", [a, b], [a // b, ("ones", a % b)], 4, 0
-        yield "multiple", [a, b], ["no" if a % b else "yes"], 4, 0
+        yield "divide", [a, b], [a // b, a % b]
+        yield "multiple", [a, b], ["n" if a % b else "y"]
         a, b = num(1 + n % 3), num(1 + n % 3)
-        yield "perimeter", [a, b], [2 * (a + b)], 4, 0
+        yield "perimeter", [a, b], [2 * (a + b)]
         a, b = num(1 + n % 2), num(1 + n % 2)
-        yield "area", [a, b], [a * b], 4, 0
+        yield "area", [a, b], [a * b]
         a, b = Fraction(num(1 + n % 4), 100), Fraction(num(1 + n % 3), 10 ** (1 + n % 2))
-        yield "add", [a, b], [a + b], 3, -2
-        yield "compare", [a, b], [cmp(a, b)], 2, -2
+        k = max(shown(a), shown(b))
+        yield "add", [a, b], [f"{(a + b) // 1}.{int((a + b) % 1 * 10 ** k):0{k}}"]
+        yield "compare", [a, b], [cmp(a, b)]
         a, p = num(1 + n % 3), r.choice([10, 100])
-        yield "todecimal", [a, p], [Fraction(a, p)], 3, -2
+        yield "todecimal", [a, p], [f"{a // p}.{a % p:0{len(str(p)) - 1}}"]
         a = Fraction(num(1 + n % 3), p)
         if a.denominator > 1:
             q = 10 if (a * 10).denominator == 1 else 100
-            yield "fromdecimal", [a], [int(a * q), q], 5, -2
+            yield "fromdecimal", [a], [int(a * q), q]
         b = r.randrange(2, 10)
         w, a = r.randrange(1, 13), r.randrange(1, b)
-        yield "toimproper", [w, a, b], [w * b + a], 3, 0
+        yield "toimproper", [w, a, b], [w * b + a]
         a = a if n % 2 else 0
-        yield "tomixed", [w * b + a, b], [w, ("ones", a)], 3, 0
+        yield "tomixed", [w * b + a, b], [w, a]
         k, a = r.randrange(1, 13), r.randrange(1, b)
-        yield "timesfraction", [k, a, b], [a * k // b, ("ones", a * k % b)], 3, 0
+        yield "timesfraction", [k, a, b], [a * k // b, a * k % b]
         v, c = r.randrange(1, 13), r.randrange(1, b)
         s = (w + v) * b + a + c
-        yield "addmixed", [w, a, v, c, b], [s // b, s % b], 2, 0
+        yield "addmixed", [w, a, v, c, b], [s // b, s % b]
         if (w, a) < (v, c):
             w, a, v, c = v, c, w, a
         s = (w - v) * b + a - c
-        yield "subtractmixed", [w, a, v, c, b], [s // b, s % b], 2, 0
+        yield "subtractmixed", [w, a, v, c, b], [s // b, s % b]
 
 
 def problems(**k):
-    """(task, the marks and the squares on the board at the start, check(board) -> None or what went wrong)"""
-    for task, given, right, hi, lo in cases(**k):
+    """(task, the marks and the squares on the grid at the start, check(board) -> None or what went wrong)"""
+    for task, given, right in cases(**k):
         args, squares = [], []
         for n, g in enumerate(given):
             if isinstance(g, tuple):
                 args.append(g[1])
             else:
                 args.append(f"given{n}")
-                squares += row(args[-1], g, hi, lo)
-        answers = [] if task == "factors" else [("answer", 0) if isinstance(a, str) else f"answer{n}" for n, a in enumerate(right)]
-        marks = board(hi, lo) + [(task, (*args, *answers))]
+                squares += row(args[-1], g)
+        single = lambda w: isinstance(w, str) and not w[0].isdigit()
+        answers = [] if task == "factors" else [("answer", 0) if single(w) else f"answer{n}" for n, w in enumerate(right)]
+        marks = [("right", (last(squares),)), (task, (*args, *answers))]
 
         def check(b):
             if task == "factors":
-                got = sorted((read(b, x, hi, lo), read(b, y, hi, lo)) for (x, y), _ in b.index.get("entry", ()))
+                got, want = sorted((int(read(b, x)), int(read(b, y))) for (x, y), _ in b.index.get("entry", ())), right
             else:
-                got = [b.signs.get(a) if isinstance(w, str) else ("ones", b.signs[a, 0]) if isinstance(w, tuple)
-                       else read(b, a, hi, lo) for a, w in zip(answers, right)]
-            return None if got == right else (task, given, right, got)
+                got, want = [b.signs.get(a) if single(w) else read(b, a) for a, w in zip(answers, right)], list(map(str, right))
+            return None if got == want else (task, given, want, got)
         yield task, marks, squares, check

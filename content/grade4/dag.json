@@ -3,56 +3,86 @@
  "subject": "grade4",
  "build": "procedure/decompose.py",
  "pruned": {
-  "back.2": "back(X, Z), left(e) ==> Z[e] = 0",
-  "below.1": "below(H, i), right(e), i != e ==> H[i-1] = 0, below(H, i-1)",
-  "common.1": "common(A, B, K, P, Q), K[1] = 1 ==> copy(B, Q), copy(A, P)",
-  "copy.1": "copy(X, Z), column(i) ==> same(X[i], Z[i])",
+  "after.1": "after(N, Z, i, m) ==> filled(N[i], Z[m])",
+  "after.2": "after(N, Z, i, m), i != 0 ==> after(N, Z, i-1, m-1)",
+  "after.3": "after(N, Z, i, m) ==> i = 0 | Z[m-1] = '_'",
+  "along.2": "along(X, y, C, R, i, m), X[i] = '_', C[i] = 0 ==> R[m] = '_'",
+  "along.3": "along(X, y, C, R, i, m), X[i] = '_', C[i] != 0 ==> R[m+1] = '_', same(C[i], R[m])",
+  "begin.1": "begin(X, D, Q, R, i), X[i+1] != '_' ==> begin(X, D, Q, R, i+1)",
+  "begin.2": "begin(X, D, Q, R, i), X[i+1] = '_' ==> A[i+1] = 0, bring(X, D, S, A, R, i), group4(Q, i, S)",
+  "bring.3": "bring(X, D, S, A, R, i) ==> i = 0 | R[i+1] = '_', same(A[i], R[i])",
+  "climb.1": "climb(X, Y, r, i), X[i+1] != '_' or climb(X, Y, r, i), X[i+1] = '_', Y[i+1] != '_' ==> climb(X, Y, r, i+1)",
+  "common.1": "common(A, B, K, P, Q), K[1] != '_' ==> copy(B, Q, 0), copy(A, P, 0)",
+  "copy.1": "copy(X, Z, i) ==> same(X[i], Z[i])",
+  "copy.2": "copy(X, Z, i), X[i] != '_' ==> copy(X, Z, i+1)",
   "decide.1": "decide(X, Y, r, i, s), s = '<' ==> r = '<'",
   "decide.2": "decide(X, Y, r, i, s), s = '>' ==> r = '>'",
   "decide.3": "decide(X, Y, r, i, s), s = '=', right(i) ==> r = '='",
-  "divide.1": "divide(X, D, Q, A), left(e) ==> A[e+1] = 0",
-  "empty.1": "empty(Z), column(i) ==> Z[i] = 0",
-  "from.1": "from(X, H, i) ==> same(X[i], H[i])",
-  "from.2": "from(X, H, i), left(e), i != e ==> from(X, H, i+1)",
+  "either:ab": "either:ab",
+  "end.1": "end(Z, N, P, m, k), Z[m-1] != '_' ==> end(Z, N, P, m-1, k+1)",
+  "end.2": "end(Z, N, P, m, k), Z[m-1] = '_' ==> lift(Z, D, N, m, 0), zeros(P, k), group0(P, k)",
+  "filled:a": "filled:a",
+  "front.1": "front(N, Z, i, m) ==> same(N[i], Z[m])",
+  "front.2": "front(N, Z, i, m), N[i] != '_' ==> front(N, Z, i+1, m+1)",
+  "group0.1": "group0(v0, v1) <=> v0[v1] = 1, v0[v1+1] = '_'",
+  "group4.1": "group4(v0, v1, v2) <=> v0[v1+1] = '_', lead(v2, v0, v1)",
+  "group5.1": "group5(v0, v1, v2, v3, v4) <=> filled(v0[v1], v2), filled(v3[v1], v4)",
   "half:a": "half:a",
-  "none.1": "none(m, r), m = 0 ==> r = 'yes'",
-  "none.2": "none(m, r), m != 0 ==> r = 'no'",
-  "others.1": "others(I, i), column(j), j != i ==> I[j] = 0",
+  "lead.1": "lead(D, Z, i), D[i] = 0, i != 0 ==> group4(Z, i-1, D)",
+  "lead.2": "lead(D, Z, i), D[i] != 0 ==> rest(D, Z, i)",
+  "lead.3": "lead(D, Z, i), D[i] = 0 ==> i = 0 | Z[i] = 0",
+  "lift.1": "lift(Z, D, N, m, n), Z[m] != '_', Z[m] != '.' ==> lift(Z, D, N, m+1, n+1), same(Z[m], D[n])",
+  "lift.2": "lift(Z, D, N, m, n), Z[m] = '.' ==> lift(Z, D, N, m+1, n)",
+  "lift.3": "lift(Z, D, N, m, n), Z[m] = '_' ==> group4(N, n-1, D)",
+  "line.1": "line(X, Y, R, j), Y[j] = 0 ==> R[0] = 0, R[1] = '_'",
+  "none.1": "none(m, r), m = 0 ==> r = 'y'",
+  "none.2": "none(m, r), m != 0 ==> r = 'n'",
+  "order:ab": "order:ab",
   "pair.1": "pair(N, K, Q, m, c), c = '=', m = 0 ==> entry(K, Q)",
-  "prime.1": "prime(N, a), N[1] = 0, N[0] = 1 ==> a = 'no'",
-  "regroup.1": "regroup(S, T, B, P, Q, c), c = '<' ==> copy(T, Q), copy(S, P)",
-  "rest.1": "rest(X, Y, S, Z, i), right(i) ==> copy(S, Z)",
+  "plus:ab": "plus:ab",
+  "prime.1": "prime(N, a), N[1] = '_', N[0] = 1 ==> a = 'n'",
+  "regroup.1": "regroup(S, T, B, P, Q, c), c = '<' ==> copy(T, Q, 0), copy(S, P, 0)",
+  "rest.1": "rest(D, Z, i) ==> same(D[i], Z[i])",
+  "rest.2": "rest(D, Z, i), i != 0 ==> rest(D, Z, i-1)",
   "same:a": "same:a",
-  "seek.1": "seek(X, Y, Z, i), Y[i] = 0, right(i) ==> empty(Z)",
-  "short:ab": "short:ab",
-  "slide.2": "slide(X, Z), right(e) ==> Z[e] = 0",
-  "start.1": "start(K), right(e) ==> K[e] = 0",
-  "taller:ab": "taller:ab",
+  "sum.3": "sum(X, Y, K, Z, i), X[i] = '_', Y[i] = '_', K[i] = 0 ==> Z[i] = '_'",
+  "sum.4": "sum(X, Y, K, Z, i), X[i] = '_', Y[i] = '_', K[i] = 1 ==> group0(Z, i)",
+  "take.2": "take(X, Y, K, D, Z, i), X[i] = '_' ==> group4(Z, i-1, D)",
   "times:ab": "times:ab",
-  "todecimal.1": "todecimal(N, P, Z), P[0] = 1 ==> copy(N, Z)",
-  "trial.1": "trial(N, K, a), K[1] = 1 ==> a = 'yes'",
-  "two.1": "two(K) ==> K[0] = 2",
-  "two.2": "two(K), column(i), i != 0 ==> K[i] = 0",
-  "unit.1": "unit(I) ==> I[0] = 1",
-  "unit.2": "unit(I), column(i), i != 0 ==> I[i] = 0",
-  "verdict.1": "verdict(N, K, a, m, c), c = '<' ==> a = 'yes'",
-  "verdict.2": "verdict(N, K, a, m, c), c != '<', m = 0 ==> a = 'no'",
-  "whole.1": "whole(Z, I, N, P), Z[-1] = 0, Z[-2] = 0 ==> copy(I, P), copy(Z, N)"
+  "total.2": "total(X, Y, S, Z, j), Y[j] = '_' ==> copy(S, Z, 0)",
+  "trial.1": "trial(N, K, a), K[1] != '_' ==> a = 'y'",
+  "verdict.1": "verdict(N, K, a, m, c), c = '<' ==> a = 'y'",
+  "verdict.2": "verdict(N, K, a, m, c), c != '<', m = 0 ==> a = 'n'",
+  "zeros.1": "zeros(Z, i), i != 0 ==> Z[i-1] = 0, zeros(Z, i-1)"
  },
  "nodes": [
   {
-   "id": "back.1",
-   "title": "A tenth as much",
-   "newUnit": "back.1",
+   "id": "along.1",
+   "title": "Multiply by one digit",
+   "newUnit": "along.1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "back.1"
+    "along.1"
    ],
-   "rule": "back(X, Z), column(i), right(e), i != e ==> same(X[i], Z[i-1])",
+   "rule": "along(X, y, C, R, i, m), X[i] != '_' ==> along(X, y, C, R, i+1, m+1), plus(o, C[i], s, R[m]), plus(t, s, z, C[i+1]), times(X[i], y, t, o)",
    "level": 1,
    "tasks": [],
-   "problems": 109
+   "problems": 648
+  },
+  {
+   "id": "climb.2",
+   "title": "Compare the first digits",
+   "newUnit": "climb.2",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "climb.2"
+   ],
+   "rule": "climb(X, Y, r, i), X[i+1] = '_', Y[i+1] = '_' ==> group5(Y, i, y~15, X, x~15), decide(X, Y, r, i, s~15), order(x~15, y~15, s~15)",
+   "level": 1,
+   "tasks": [],
+   "problems": 1522
   },
   {
    "id": "decide.4",
@@ -63,10 +93,10 @@
    "components": [
     "decide.4"
    ],
-   "rule": "decide(X, Y, r, i, s), s = '=', right(e), i != e ==> decide(X, Y, r, i-1, s~16), taller(X[i-1], Y[i-1], s~16)",
+   "rule": "decide(X, Y, r, i, s), s = '=', right(e), i != e ==> group5(X, i-1, x~16, Y, y~16), decide(X, Y, r, i-1, s~16), order(x~16, y~16, s~16)",
    "level": 1,
    "tasks": [],
-   "problems": 1707
+   "problems": 329
   },
   {
    "id": "fits:abc",
@@ -80,91 +110,86 @@
    "rule": "fits(a, b, c, d), to find d",
    "level": 1,
    "tasks": [],
-   "problems": 669
+   "problems": 629
   },
   {
-   "id": "lay.1",
-   "title": "A whole row times a digit",
-   "newUnit": "lay.1",
+   "id": "fromdecimal.1",
+   "title": "Decimal to fraction",
+   "newUnit": "fromdecimal.1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "lay.1"
+    "fromdecimal.1"
    ],
-   "rule": "lay(X, y, T, O), column(i) ==> times(X[i], y, T[i+1], O[i])",
+   "rule": "fromdecimal(Z, N, P) ==> end(Z, N, P, -2, 1)",
    "level": 1,
-   "tasks": [],
-   "problems": 498
+   "tasks": [
+    "a decimal as tenths or hundredths"
+   ],
+   "problems": 64
   },
   {
-   "id": "pour:ab",
-   "title": "Pour two cells together",
-   "newUnit": "pour:ab",
+   "id": "group14.1",
+   "title": "Add one column",
+   "newUnit": "group14.1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "pour:ab"
+    "group14.1"
    ],
-   "rule": "pour(a, b, c), to find c",
+   "rule": "group14(v0, v1, v3, v7, v9) <=> group5(v0, v1, v2, v3, v4), either(v5, v6, v7[v1+1]), plus(v4, v7[v1], v5, v8), plus(v8, v2, v6, v9[v1]), sum(v0, v3, v7, v9, v1+1)",
    "level": 1,
    "tasks": [],
-   "problems": 543
+   "problems": 842
   },
   {
-   "id": "pour:ac",
-   "title": "How many to pour in",
-   "newUnit": "pour:ac",
+   "id": "plus:ad",
+   "title": "What must be added?",
+   "newUnit": "plus:ad",
    "composite": false,
    "prereqs": [],
    "components": [
-    "pour:ac"
+    "plus:ad"
    ],
-   "rule": "pour(a, b, c), to find b",
+   "rule": "plus(a, b, c, d), to find b, c",
    "level": 1,
    "tasks": [],
-   "problems": 278
+   "problems": 273
   },
   {
-   "id": "slide.1",
-   "title": "Ten times as much",
-   "newUnit": "slide.1",
+   "id": "todecimal.1",
+   "title": "Fraction to decimal",
+   "newUnit": "todecimal.1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "slide.1"
+    "todecimal.1"
    ],
-   "rule": "slide(X, Z), column(i) ==> same(X[i], Z[i+1])",
+   "rule": "todecimal(N, P, Z), P[k] = 1 ==> Z[-1] = '.', after(N, Z, k-1, -2), filled(N[k], Z[0]), front(N, Z, k+1, 1)",
    "level": 1,
-   "tasks": [],
-   "problems": 197
+   "tasks": [
+    "tenths or hundredths as a decimal"
+   ],
+   "problems": 92
   },
   {
-   "id": "trade:a",
-   "title": "Trade ten for one",
-   "newUnit": "trade:a",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "trade:a"
+   "id": "bring.1",
+   "title": "Divide at one digit",
+   "newUnit": "bring.1",
+   "composite": true,
+   "prereqs": [
+    "fits:abc",
+    "plus:ad"
    ],
-   "rule": "trade(a, b, c), to find b, c",
-   "level": 1,
-   "tasks": [],
-   "problems": 121
-  },
-  {
-   "id": "trade:bc",
-   "title": "Trade one for ten",
-   "newUnit": "trade:bc",
-   "composite": false,
-   "prereqs": [],
    "components": [
-    "trade:bc"
+    "bring.1",
+    "fits:abc",
+    "plus:ad"
    ],
-   "rule": "trade(a, b, c), to find a",
-   "level": 1,
+   "rule": "bring(X, D, S, A, R, i) ==> fits(A[i+1], X[i], D[0], S[i]), plus(o, A[i], k, X[i]), times(S[i], D[0], t, o)",
+   "level": 2,
    "tasks": [],
-   "problems": 119
+   "problems": 1054
   },
   {
    "id": "compare.1",
@@ -172,119 +197,54 @@
    "newUnit": "compare.1",
    "composite": true,
    "prereqs": [
+    "climb.2",
     "decide.4"
    ],
    "components": [
+    "climb.2",
     "compare.1",
     "decide.4"
    ],
-   "rule": "compare(X, Y, r), left(e) ==> decide(X, Y, r, e, s~15), taller(X[e], Y[e], s~15)",
+   "rule": "compare(X, Y, r) ==> climb(X, Y, r, 0)",
    "level": 2,
    "tasks": [
     "compare two numbers"
    ],
-   "problems": 880
+   "problems": 423
   },
   {
-   "id": "divide.2",
-   "title": "Long division",
-   "newUnit": "divide.2",
+   "id": "line.2",
+   "title": "A line for one digit",
+   "newUnit": "line.2",
    "composite": true,
    "prereqs": [
-    "fits:abc",
-    "pour:ac",
-    "trade:bc"
+    "along.1"
    ],
    "components": [
-    "divide.2",
-    "fits:abc",
-    "pour:ac",
-    "trade:bc"
+    "along.1",
+    "line.2"
    ],
-   "rule": "divide(X, D, Q, A), column(i) ==> fits(A[i+1], X[i], D[0], Q[i]), pour(o, A[i], u), short(X[i], o, k), times(Q[i], D[0], t, o), trade(u, k, X[i])",
-   "level": 2,
-   "tasks": [
-    "divide, with what is left over",
-    "is it a multiple?",
-    "fraction to mixed number"
-   ],
-   "problems": 1388
-  },
-  {
-   "id": "group10.1",
-   "title": "One column",
-   "newUnit": "group10.1",
-   "composite": true,
-   "prereqs": [
-    "pour:ab",
-    "trade:a"
-   ],
-   "components": [
-    "group10.1",
-    "pour:ab",
-    "trade:a"
-   ],
-   "rule": "group10(v0, v1, v2, v3, v4, v6) <=> pour(v0[v1], v2[v1], v3), pour(v3, v4[v1], v5), trade(v5, v2[v1+1], v6[v1])",
+   "rule": "line(X, Y, R, j), Y[j] != 0 ==> C[0] = 0, along(X, Y[j], C, R, 0, j), zeros(R, j)",
    "level": 2,
    "tasks": [],
-   "problems": 3147
-  },
-  {
-   "id": "group12.1",
-   "title": "Slide top and bottom",
-   "newUnit": "group12.1",
-   "composite": true,
-   "prereqs": [
-    "slide.1"
-   ],
-   "components": [
-    "group12.1",
-    "slide.1"
-   ],
-   "rule": "group12(v0, v3, v4, v5) <=> slide(v0, v1), whole(v1, v2, v3, v4), slide(v5, v2)",
-   "level": 2,
-   "tasks": [],
-   "problems": 67
-  },
-  {
-   "id": "todecimal.2",
-   "title": "Fraction to decimal",
-   "newUnit": "todecimal.2",
-   "composite": true,
-   "prereqs": [
-    "back.1"
-   ],
-   "components": [
-    "back.1",
-    "todecimal.2"
-   ],
-   "rule": "todecimal(N, P, Z), P[0] = 0 ==> back(N, M), back(P, R), todecimal(M, R, Z)",
-   "level": 2,
-   "tasks": [
-    "tenths or hundredths as a decimal"
-   ],
-   "problems": 129
+   "problems": 337
   },
   {
    "id": "sum.1",
-   "title": "Add",
+   "title": "Add column by column",
    "newUnit": "sum.1",
    "composite": true,
    "prereqs": [
-    "group10.1"
+    "group14.1"
    ],
    "components": [
-    "group10.1",
-    "pour:ab",
-    "sum.1",
-    "trade:a"
+    "group14.1",
+    "sum.1"
    ],
-   "rule": "sum(X, Y, K, Z), column(i) ==> group10(Y, i, K, w, X, Z)",
-   "level": 3,
-   "tasks": [
-    "add"
-   ],
-   "problems": 2463
+   "rule": "sum(X, Y, K, Z, i), X[i] != '_', X[i] != '.' or sum(X, Y, K, Z, i), X[i] = '_', Y[i] != '_' ==> group14(X, i, Y, K, Z)",
+   "level": 2,
+   "tasks": [],
+   "problems": 4321
   },
   {
    "id": "take.1",
@@ -292,86 +252,59 @@
    "newUnit": "take.1",
    "composite": true,
    "prereqs": [
-    "group10.1",
-    "pour:ac",
-    "trade:bc"
+    "plus:ad"
    ],
    "components": [
-    "group10.1",
-    "pour:ab",
-    "pour:ac",
-    "take.1",
-    "trade:a",
-    "trade:bc"
+    "plus:ad",
+    "take.1"
    ],
-   "rule": "take(X, Y, K, Z), column(i) ==> short(X[i], w, K[i+1]), group10(Y, i, K, w, Z, X)",
-   "level": 3,
+   "rule": "take(X, Y, K, D, Z, i), X[i] != '_' ==> filled(Y[i], y), plus(w, D[i], t, X[i]), take(X, Y, K, D, Z, i+1), either(s, t, K[i+1]), plus(y, K[i], s, w)",
+   "level": 2,
    "tasks": [
     "subtract"
    ],
-   "problems": 444
+   "problems": 712
   },
   {
-   "id": "whole.2",
-   "title": "Decimal to fraction",
-   "newUnit": "whole.2",
+   "id": "bring.2",
+   "title": "Long division",
+   "newUnit": "bring.2",
    "composite": true,
    "prereqs": [
-    "group12.1"
+    "bring.1"
    ],
    "components": [
-    "group12.1",
-    "slide.1",
-    "whole.2"
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "plus:ad"
    ],
-   "rule": "whole(Z, I, N, P), Z[-1] != 0 or whole(Z, I, N, P), Z[-1] = 0, Z[-2] != 0 ==> group12(Z, N, P, I)",
+   "rule": "bring(X, D, S, A, R, i), i != 0 ==> bring(X, D, S, A, R, i-1)",
    "level": 3,
    "tasks": [
-    "a decimal as tenths or hundredths"
+    "divide, with what is left over",
+    "is it a multiple?",
+    "fraction to mixed number"
    ],
-   "problems": 200
+   "problems": 3032
   },
   {
-   "id": "group2.1",
+   "id": "group3.1",
    "title": "One more",
-   "newUnit": "group2.1",
+   "newUnit": "group3.1",
    "composite": true,
    "prereqs": [
     "sum.1"
    ],
    "components": [
-    "group10.1",
-    "group2.1",
-    "pour:ab",
-    "sum.1",
-    "trade:a"
-   ],
-   "rule": "group2(v1, v3) <=> add(v1, v2, v3), unit(v2)",
-   "level": 4,
-   "tasks": [],
-   "problems": 24
-  },
-  {
-   "id": "group8.1",
-   "title": "Multiply by one digit",
-   "newUnit": "group8.1",
-   "composite": true,
-   "prereqs": [
-    "lay.1",
+    "group14.1",
+    "group3.1",
     "sum.1"
    ],
-   "components": [
-    "group10.1",
-    "group8.1",
-    "lay.1",
-    "pour:ab",
-    "sum.1",
-    "trade:a"
-   ],
-   "rule": "group8(v3, v4, v5) <=> add(v1, v2, v3), lay(v4, v5, v1, v2), start(v1)",
-   "level": 4,
+   "rule": "group3(v0, v2) <=> add(v0, v1, v2), group0(v1, 0)",
+   "level": 3,
    "tasks": [],
-   "problems": 498
+   "problems": 23
   },
   {
    "id": "lend.1",
@@ -382,18 +315,14 @@
     "take.1"
    ],
    "components": [
-    "group10.1",
     "lend.1",
-    "pour:ab",
-    "pour:ac",
-    "take.1",
-    "trade:a",
-    "trade:bc"
+    "plus:ad",
+    "take.1"
    ],
-   "rule": "lend(W, A, V, C, B, P, Q, c), c != '<' ==> subtract(W, V, P), subtract(A, C, Q)",
-   "level": 4,
+   "rule": "lend(W, A, V, C, B, P, Q, c), c != '<' ==> subtract(A, C, Q), subtract(W, V, P)",
+   "level": 3,
    "tasks": [],
-   "problems": 102
+   "problems": 98
   },
   {
    "id": "lend.2",
@@ -405,19 +334,16 @@
     "take.1"
    ],
    "components": [
-    "group10.1",
+    "group14.1",
     "lend.2",
-    "pour:ab",
-    "pour:ac",
+    "plus:ad",
     "sum.1",
-    "take.1",
-    "trade:a",
-    "trade:bc"
+    "take.1"
    ],
-   "rule": "lend(W, A, V, C, B, P, Q, c), c = '<' ==> unit(I), add(A, B, T), subtract(T, C, Q), subtract(S, V, P), subtract(W, I, S)",
-   "level": 4,
+   "rule": "lend(W, A, V, C, B, P, Q, c), c = '<' ==> add(A, B, T), group0(I, 0), subtract(S, V, P), subtract(W, I, S), subtract(T, C, Q)",
+   "level": 3,
    "tasks": [],
-   "problems": 45
+   "problems": 49
   },
   {
    "id": "perimeter.1",
@@ -428,18 +354,16 @@
     "sum.1"
    ],
    "components": [
-    "group10.1",
+    "group14.1",
     "perimeter.1",
-    "pour:ab",
-    "sum.1",
-    "trade:a"
+    "sum.1"
    ],
-   "rule": "perimeter(X, Y, P) ==> start(K~7), sum(S, S, K~7, P), add(X, Y, S)",
-   "level": 4,
+   "rule": "perimeter(X, Y, P) ==> add(X, Y, S), add(S, S, P)",
+   "level": 3,
    "tasks": [
     "perimeter of a rectangle"
    ],
-   "problems": 128
+   "problems": 134
   },
   {
    "id": "round.1",
@@ -450,18 +374,57 @@
     "sum.1"
    ],
    "components": [
-    "group10.1",
-    "pour:ab",
+    "group14.1",
     "round.1",
-    "sum.1",
-    "trade:a"
+    "sum.1"
    ],
-   "rule": "round(X, i, Z) ==> below(H, i), from(X, H, i), half(X[i-1], I[i]), others(I, i), add(H, I, Z)",
-   "level": 4,
+   "rule": "round(X, i, Z) ==> I[i+1] = '_', add(H, I, Z), copy(X, H, i), half(X[i-1], I[i]), zeros(I, i), zeros(H, i)",
+   "level": 3,
    "tasks": [
     "round to a place"
    ],
-   "problems": 131
+   "problems": 142
+  },
+  {
+   "id": "sum.2",
+   "title": "Add past the point",
+   "newUnit": "sum.2",
+   "composite": true,
+   "prereqs": [
+    "sum.1"
+   ],
+   "components": [
+    "group14.1",
+    "sum.1",
+    "sum.2"
+   ],
+   "rule": "sum(X, Y, K, Z, i), X[i] = '.' ==> Z[i] = '.', same(K[i], K[i+1]), sum(X, Y, K, Z, i+1)",
+   "level": 3,
+   "tasks": [
+    "add"
+   ],
+   "problems": 812
+  },
+  {
+   "id": "total.1",
+   "title": "Add up the lines",
+   "newUnit": "total.1",
+   "composite": true,
+   "prereqs": [
+    "line.2",
+    "sum.1"
+   ],
+   "components": [
+    "along.1",
+    "group14.1",
+    "line.2",
+    "sum.1",
+    "total.1"
+   ],
+   "rule": "total(X, Y, S, Z, j), Y[j] != '_' ==> add(S, R, V), line(X, Y, R, j), total(X, Y, V, Z, j+1)",
+   "level": 3,
+   "tasks": [],
+   "problems": 99
   },
   {
    "id": "both.2",
@@ -469,25 +432,47 @@
    "newUnit": "both.2",
    "composite": true,
    "prereqs": [
-    "divide.2",
-    "group2.1"
+    "bring.2",
+    "group3.1"
    ],
    "components": [
     "both.2",
-    "divide.2",
+    "bring.1",
+    "bring.2",
     "fits:abc",
-    "group10.1",
-    "group2.1",
-    "pour:ab",
-    "pour:ac",
-    "sum.1",
-    "trade:a",
-    "trade:bc"
+    "group14.1",
+    "group3.1",
+    "plus:ad",
+    "sum.1"
    ],
-   "rule": "both(A, B, K, P, Q, G, H, x, y), x != 0 or both(A, B, K, P, Q, G, H, x, y), x = 0, y != 0 ==> common(A, B, L, P, Q), group2(K, L)",
-   "level": 5,
+   "rule": "both(A, B, K, P, Q, G, H, x, y), x != 0 or both(A, B, K, P, Q, G, H, x, y), x = 0, y != 0 ==> common(A, B, L, P, Q), group3(K, L)",
+   "level": 4,
    "tasks": [],
    "problems": 52
+  },
+  {
+   "id": "multiply.1",
+   "title": "Long multiplication",
+   "newUnit": "multiply.1",
+   "composite": true,
+   "prereqs": [
+    "total.1"
+   ],
+   "components": [
+    "along.1",
+    "group14.1",
+    "line.2",
+    "multiply.1",
+    "sum.1",
+    "total.1"
+   ],
+   "rule": "multiply(X, Y, Z) ==> line(X, Y, v2_, 0), total(X, Y, v2_, Z, 1)",
+   "level": 4,
+   "tasks": [
+    "multiply",
+    "area of a rectangle"
+   ],
+   "problems": 409
   },
   {
    "id": "pairs.1",
@@ -495,26 +480,23 @@
    "newUnit": "pairs.1",
    "composite": true,
    "prereqs": [
-    "compare.1",
-    "divide.2",
-    "group2.1"
+    "bring.2",
+    "climb.2",
+    "group3.1"
    ],
    "components": [
-    "compare.1",
-    "decide.4",
-    "divide.2",
+    "bring.1",
+    "bring.2",
+    "climb.2",
     "fits:abc",
-    "group10.1",
-    "group2.1",
+    "group14.1",
+    "group3.1",
     "pairs.1",
-    "pour:ab",
-    "pour:ac",
-    "sum.1",
-    "trade:a",
-    "trade:bc"
+    "plus:ad",
+    "sum.1"
    ],
-   "rule": "pairs(N, K), K[1] = 0 ==> pair(N, K, Q, A[0], c), compare(Q, K, c), divide(N, K, Q, A)",
-   "level": 5,
+   "rule": "pairs(N, K), K[1] = '_' ==> pair(N, K, Q, R[0], c), begin(N, K, Q, R, 0), climb(Q, K, c, 0)",
+   "level": 4,
    "tasks": [],
    "problems": 89
   },
@@ -524,70 +506,21 @@
    "newUnit": "regroup.2",
    "composite": true,
    "prereqs": [
-    "group2.1",
+    "group3.1",
     "take.1"
    ],
    "components": [
-    "group10.1",
-    "group2.1",
-    "pour:ab",
-    "pour:ac",
+    "group14.1",
+    "group3.1",
+    "plus:ad",
     "regroup.2",
     "sum.1",
-    "take.1",
-    "trade:a",
-    "trade:bc"
+    "take.1"
    ],
-   "rule": "regroup(S, T, B, P, Q, c), c != '<' ==> subtract(T, B, Q), group2(S, P)",
-   "level": 5,
+   "rule": "regroup(S, T, B, P, Q, c), c != '<' ==> subtract(T, B, Q), group3(S, P)",
+   "level": 4,
    "tasks": [],
-   "problems": 94
-  },
-  {
-   "id": "rest.2",
-   "title": "Slide, then the next digit",
-   "newUnit": "rest.2",
-   "composite": true,
-   "prereqs": [
-    "group8.1",
-    "slide.1"
-   ],
-   "components": [
-    "group10.1",
-    "group8.1",
-    "lay.1",
-    "pour:ab",
-    "rest.2",
-    "slide.1",
-    "sum.1",
-    "trade:a"
-   ],
-   "rule": "rest(X, Y, S, Z, i), right(e), i != e ==> rest(X, Y, T, Z, i-1), slide(S, V), add(V, W, T), group8(W, X, Y[i-1])",
-   "level": 5,
-   "tasks": [],
-   "problems": 101
-  },
-  {
-   "id": "seek.3",
-   "title": "Start multiplying at the first digit",
-   "newUnit": "seek.3",
-   "composite": true,
-   "prereqs": [
-    "group8.1"
-   ],
-   "components": [
-    "group10.1",
-    "group8.1",
-    "lay.1",
-    "pour:ab",
-    "seek.3",
-    "sum.1",
-    "trade:a"
-   ],
-   "rule": "seek(X, Y, Z, i), Y[i] != 0 ==> rest(X, Y, S, Z, i), group8(S, X, Y[i])",
-   "level": 5,
-   "tasks": [],
-   "problems": 316
+   "problems": 89
   },
   {
    "id": "subtractmixed.1",
@@ -595,26 +528,22 @@
    "newUnit": "subtractmixed.1",
    "composite": true,
    "prereqs": [
-    "compare.1",
+    "climb.2",
     "lend.1",
     "lend.2"
    ],
    "components": [
-    "compare.1",
-    "decide.4",
-    "group10.1",
+    "climb.2",
+    "group14.1",
     "lend.1",
     "lend.2",
-    "pour:ab",
-    "pour:ac",
+    "plus:ad",
     "subtractmixed.1",
     "sum.1",
-    "take.1",
-    "trade:a",
-    "trade:bc"
+    "take.1"
    ],
-   "rule": "subtractmixed(W, A, V, C, B, P, Q) ==> compare(A, C, c), lend(W, A, V, C, B, P, Q, c)",
-   "level": 5,
+   "rule": "subtractmixed(W, A, V, C, B, P, Q) ==> climb(A, C, c, 0), lend(W, A, V, C, B, P, Q, c)",
+   "level": 4,
    "tasks": [
     "subtract mixed numbers"
    ],
@@ -626,26 +555,23 @@
    "newUnit": "trial.2",
    "composite": true,
    "prereqs": [
-    "compare.1",
-    "divide.2",
-    "group2.1"
+    "bring.2",
+    "climb.2",
+    "group3.1"
    ],
    "components": [
-    "compare.1",
-    "decide.4",
-    "divide.2",
+    "bring.1",
+    "bring.2",
+    "climb.2",
     "fits:abc",
-    "group10.1",
-    "group2.1",
-    "pour:ab",
-    "pour:ac",
+    "group14.1",
+    "group3.1",
+    "plus:ad",
     "sum.1",
-    "trade:a",
-    "trade:bc",
     "trial.2"
    ],
-   "rule": "trial(N, K, a), K[1] = 0 ==> verdict(N, K, a, A[0], c), compare(Q, K, c), divide(N, K, Q, A)",
-   "level": 5,
+   "rule": "trial(N, K, a), K[1] = '_' ==> verdict(N, K, a, R[0], c), begin(N, K, Q, R, 0), climb(Q, K, c, 0)",
+   "level": 4,
    "tasks": [],
    "problems": 95
   },
@@ -655,29 +581,25 @@
    "newUnit": "addmixed.1",
    "composite": true,
    "prereqs": [
-    "compare.1",
+    "climb.2",
     "regroup.2"
    ],
    "components": [
     "addmixed.1",
-    "compare.1",
-    "decide.4",
-    "group10.1",
-    "group2.1",
-    "pour:ab",
-    "pour:ac",
+    "climb.2",
+    "group14.1",
+    "group3.1",
+    "plus:ad",
     "regroup.2",
     "sum.1",
-    "take.1",
-    "trade:a",
-    "trade:bc"
+    "take.1"
    ],
-   "rule": "addmixed(W, A, V, C, B, P, Q) ==> compare(T, B, c), regroup(S, T, B, P, Q, c), add(W, V, S), add(A, C, T)",
-   "level": 6,
+   "rule": "addmixed(W, A, V, C, B, P, Q) ==> add(A, C, T), add(W, V, S), climb(T, B, c, 0), regroup(S, T, B, P, Q, c)",
+   "level": 5,
    "tasks": [
     "add mixed numbers"
    ],
-   "problems": 148
+   "problems": 149
   },
   {
    "id": "common.2",
@@ -689,21 +611,47 @@
    ],
    "components": [
     "both.2",
+    "bring.1",
+    "bring.2",
     "common.2",
-    "divide.2",
     "fits:abc",
-    "group10.1",
-    "group2.1",
-    "pour:ab",
-    "pour:ac",
-    "sum.1",
-    "trade:a",
-    "trade:bc"
+    "group14.1",
+    "group3.1",
+    "plus:ad",
+    "sum.1"
    ],
-   "rule": "common(A, B, K, P, Q), K[1] = 0 ==> both(A, B, K, P, Q, G, H, X[0], Y[0]), divide(B, K, H, Y), divide(A, K, G, X)",
-   "level": 6,
+   "rule": "common(A, B, K, P, Q), K[1] = '_' ==> begin(A, K, G, X, 0), begin(B, K, H, Y, 0), both(A, B, K, P, Q, G, H, X[0], Y[0])",
+   "level": 5,
    "tasks": [],
    "problems": 805
+  },
+  {
+   "id": "comparefractions.1",
+   "title": "Compare two fractions",
+   "newUnit": "comparefractions.1",
+   "composite": true,
+   "prereqs": [
+    "climb.2",
+    "decide.4",
+    "multiply.1"
+   ],
+   "components": [
+    "along.1",
+    "climb.2",
+    "comparefractions.1",
+    "decide.4",
+    "group14.1",
+    "line.2",
+    "multiply.1",
+    "sum.1",
+    "total.1"
+   ],
+   "rule": "comparefractions(A, B, C, D, r) ==> climb(E, F, r, 0), multiply(C, B, F), multiply(A, D, E)",
+   "level": 5,
+   "tasks": [
+    "compare two fractions"
+   ],
+   "problems": 288
   },
   {
    "id": "pair.2",
@@ -714,22 +662,19 @@
     "pairs.1"
    ],
    "components": [
-    "compare.1",
-    "decide.4",
-    "divide.2",
+    "bring.1",
+    "bring.2",
+    "climb.2",
     "fits:abc",
-    "group10.1",
-    "group2.1",
+    "group14.1",
+    "group3.1",
     "pair.2",
     "pairs.1",
-    "pour:ab",
-    "pour:ac",
-    "sum.1",
-    "trade:a",
-    "trade:bc"
+    "plus:ad",
+    "sum.1"
    ],
-   "rule": "pair(N, K, Q, m, c), c = '>', m = 0 ==> entry(K, Q), group2(K, L), pairs(N, L)",
-   "level": 6,
+   "rule": "pair(N, K, Q, m, c), c = '>', m = 0 ==> entry(K, Q), group3(K, L), pairs(N, L)",
+   "level": 5,
    "tasks": [],
    "problems": 76
   },
@@ -742,47 +687,103 @@
     "pairs.1"
    ],
    "components": [
-    "compare.1",
-    "decide.4",
-    "divide.2",
+    "bring.1",
+    "bring.2",
+    "climb.2",
     "fits:abc",
-    "group10.1",
-    "group2.1",
+    "group14.1",
+    "group3.1",
     "pair.3",
     "pairs.1",
-    "pour:ab",
-    "pour:ac",
-    "sum.1",
-    "trade:a",
-    "trade:bc"
+    "plus:ad",
+    "sum.1"
    ],
-   "rule": "pair(N, K, Q, m, c), c = '>', m != 0 ==> group2(K, L), pairs(N, L)",
-   "level": 6,
+   "rule": "pair(N, K, Q, m, c), c = '>', m != 0 ==> group3(K, L), pairs(N, L)",
+   "level": 5,
    "tasks": [],
    "problems": 482
   },
   {
-   "id": "seek.2",
-   "title": "Skip the empty columns",
-   "newUnit": "seek.2",
+   "id": "smallerparts.1",
+   "title": "Same fraction, smaller parts",
+   "newUnit": "smallerparts.1",
    "composite": true,
    "prereqs": [
-    "seek.3"
+    "bring.2",
+    "multiply.1"
    ],
    "components": [
-    "group10.1",
-    "group8.1",
-    "lay.1",
-    "pour:ab",
-    "seek.2",
-    "seek.3",
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group14.1",
+    "line.2",
+    "multiply.1",
+    "plus:ad",
+    "smallerparts.1",
     "sum.1",
-    "trade:a"
+    "total.1"
    ],
-   "rule": "seek(X, Y, Z, i), Y[i] = 0, right(e), i != e ==> seek(X, Y, Z, i-1)",
-   "level": 6,
-   "tasks": [],
-   "problems": 1121
+   "rule": "smallerparts(A, B, D, C) ==> begin(D, B, K, R, 0), multiply(A, K, C)",
+   "level": 5,
+   "tasks": [
+    "the same fraction in smaller parts"
+   ],
+   "problems": 288
+  },
+  {
+   "id": "timesfraction.1",
+   "title": "Whole number times a fraction",
+   "newUnit": "timesfraction.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "multiply.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group14.1",
+    "line.2",
+    "multiply.1",
+    "plus:ad",
+    "sum.1",
+    "timesfraction.1",
+    "total.1"
+   ],
+   "rule": "timesfraction(K, A, B, W, R) ==> begin(S, B, W, R, 0), multiply(K, A, S)",
+   "level": 5,
+   "tasks": [
+    "a whole number times a fraction"
+   ],
+   "problems": 118
+  },
+  {
+   "id": "toimproper.1",
+   "title": "Mixed number to fraction",
+   "newUnit": "toimproper.1",
+   "composite": true,
+   "prereqs": [
+    "multiply.1"
+   ],
+   "components": [
+    "along.1",
+    "group14.1",
+    "line.2",
+    "multiply.1",
+    "sum.1",
+    "toimproper.1",
+    "total.1"
+   ],
+   "rule": "toimproper(W, A, B, N) ==> add(S, A, N), multiply(W, B, S)",
+   "level": 5,
+   "tasks": [
+    "mixed number to fraction"
+   ],
+   "problems": 130
   },
   {
    "id": "verdict.3",
@@ -793,22 +794,19 @@
     "trial.2"
    ],
    "components": [
-    "compare.1",
-    "decide.4",
-    "divide.2",
+    "bring.1",
+    "bring.2",
+    "climb.2",
     "fits:abc",
-    "group10.1",
-    "group2.1",
-    "pour:ab",
-    "pour:ac",
+    "group14.1",
+    "group3.1",
+    "plus:ad",
     "sum.1",
-    "trade:a",
-    "trade:bc",
     "trial.2",
     "verdict.3"
    ],
-   "rule": "verdict(N, K, a, m, c), c != '<', m != 0 ==> trial(N, L, a), group2(K, L)",
-   "level": 6,
+   "rule": "verdict(N, K, a, m, c), c != '<', m != 0 ==> trial(N, L, a), group3(K, L)",
+   "level": 5,
    "tasks": [],
    "problems": 324
   },
@@ -823,19 +821,17 @@
    "components": [
     "both.1",
     "both.2",
+    "bring.1",
+    "bring.2",
     "common.2",
-    "divide.2",
     "fits:abc",
-    "group10.1",
-    "group2.1",
-    "pour:ab",
-    "pour:ac",
-    "sum.1",
-    "trade:a",
-    "trade:bc"
+    "group14.1",
+    "group3.1",
+    "plus:ad",
+    "sum.1"
    ],
    "rule": "both(A, B, K, P, Q, G, H, x, y), x = 0, y = 0 ==> common(G, H, K, P, Q)",
-   "level": 7,
+   "level": 6,
    "tasks": [
     "a fraction in lowest terms"
    ],
@@ -851,218 +847,53 @@
     "pair.3"
    ],
    "components": [
-    "compare.1",
-    "decide.4",
-    "divide.2",
+    "bring.1",
+    "bring.2",
+    "climb.2",
     "factors.1",
     "fits:abc",
-    "group10.1",
-    "group2.1",
+    "group14.1",
+    "group3.1",
     "pair.2",
     "pair.3",
     "pairs.1",
-    "pour:ab",
-    "pour:ac",
-    "sum.1",
-    "trade:a",
-    "trade:bc"
+    "plus:ad",
+    "sum.1"
    ],
-   "rule": "factors(N) ==> pairs(N, K), unit(K)",
-   "level": 7,
+   "rule": "factors(N) ==> pairs(N, K), group0(K, 0)",
+   "level": 6,
    "tasks": [
     "find every factor pair"
    ],
    "problems": 99
   },
   {
-   "id": "multiply.1",
-   "title": "Long multiplication",
-   "newUnit": "multiply.1",
-   "composite": true,
-   "prereqs": [
-    "rest.2",
-    "seek.2"
-   ],
-   "components": [
-    "group10.1",
-    "group8.1",
-    "lay.1",
-    "multiply.1",
-    "pour:ab",
-    "rest.2",
-    "seek.2",
-    "seek.3",
-    "slide.1",
-    "sum.1",
-    "trade:a"
-   ],
-   "rule": "multiply(X, Y, Z), left(e) ==> seek(X, Y, Z, e)",
-   "level": 7,
-   "tasks": [
-    "multiply",
-    "area of a rectangle"
-   ],
-   "problems": 534
-  },
-  {
-   "id": "prime.2",
+   "id": "group15.1",
    "title": "Is it prime?",
-   "newUnit": "prime.2",
+   "newUnit": "group15.1",
    "composite": true,
    "prereqs": [
     "verdict.3"
    ],
    "components": [
-    "compare.1",
-    "decide.4",
-    "divide.2",
+    "bring.1",
+    "bring.2",
+    "climb.2",
     "fits:abc",
-    "group10.1",
-    "group2.1",
-    "pour:ab",
-    "pour:ac",
-    "prime.2",
+    "group14.1",
+    "group15.1",
+    "group3.1",
+    "plus:ad",
     "sum.1",
-    "trade:a",
-    "trade:bc",
     "trial.2",
     "verdict.3"
    ],
-   "rule": "prime(N, a), N[1] = 0, N[0] != 1 or prime(N, a), N[1] != 0 ==> trial(N, K, a), two(K)",
-   "level": 7,
+   "rule": "group15(v2, v3) <=> v0[0] = 2, v0[1] = '_', trial(v2, v0, v3)",
+   "level": 6,
    "tasks": [
     "is it prime?"
    ],
-   "problems": 98
-  },
-  {
-   "id": "comparefractions.1",
-   "title": "Compare two fractions",
-   "newUnit": "comparefractions.1",
-   "composite": true,
-   "prereqs": [
-    "compare.1",
-    "multiply.1"
-   ],
-   "components": [
-    "compare.1",
-    "comparefractions.1",
-    "decide.4",
-    "group10.1",
-    "group8.1",
-    "lay.1",
-    "multiply.1",
-    "pour:ab",
-    "rest.2",
-    "seek.2",
-    "seek.3",
-    "slide.1",
-    "sum.1",
-    "trade:a"
-   ],
-   "rule": "comparefractions(A, B, C, D, r) ==> compare(E, F, r), multiply(C, B, F), multiply(A, D, E)",
-   "level": 8,
-   "tasks": [
-    "compare two fractions"
-   ],
-   "problems": 288
-  },
-  {
-   "id": "smallerparts.1",
-   "title": "Same fraction, smaller parts",
-   "newUnit": "smallerparts.1",
-   "composite": true,
-   "prereqs": [
-    "divide.2",
-    "multiply.1"
-   ],
-   "components": [
-    "divide.2",
-    "fits:abc",
-    "group10.1",
-    "group8.1",
-    "lay.1",
-    "multiply.1",
-    "pour:ab",
-    "pour:ac",
-    "rest.2",
-    "seek.2",
-    "seek.3",
-    "slide.1",
-    "smallerparts.1",
-    "sum.1",
-    "trade:a",
-    "trade:bc"
-   ],
-   "rule": "smallerparts(A, B, D, C) ==> divide(D, B, K, R), multiply(A, K, C)",
-   "level": 8,
-   "tasks": [
-    "the same fraction in smaller parts"
-   ],
-   "problems": 46
-  },
-  {
-   "id": "timesfraction.1",
-   "title": "Whole number times a fraction",
-   "newUnit": "timesfraction.1",
-   "composite": true,
-   "prereqs": [
-    "divide.2",
-    "multiply.1"
-   ],
-   "components": [
-    "divide.2",
-    "fits:abc",
-    "group10.1",
-    "group8.1",
-    "lay.1",
-    "multiply.1",
-    "pour:ab",
-    "pour:ac",
-    "rest.2",
-    "seek.2",
-    "seek.3",
-    "slide.1",
-    "sum.1",
-    "timesfraction.1",
-    "trade:a",
-    "trade:bc"
-   ],
-   "rule": "timesfraction(K, A, B, W, R) ==> divide(S, B, W, R), multiply(K, A, S)",
-   "level": 8,
-   "tasks": [
-    "a whole number times a fraction"
-   ],
-   "problems": 129
-  },
-  {
-   "id": "toimproper.1",
-   "title": "Mixed number to fraction",
-   "newUnit": "toimproper.1",
-   "composite": true,
-   "prereqs": [
-    "multiply.1"
-   ],
-   "components": [
-    "group10.1",
-    "group8.1",
-    "lay.1",
-    "multiply.1",
-    "pour:ab",
-    "rest.2",
-    "seek.2",
-    "seek.3",
-    "slide.1",
-    "sum.1",
-    "toimproper.1",
-    "trade:a"
-   ],
-   "rule": "toimproper(W, A, B, N) ==> multiply(W, B, S), add(S, A, N)",
-   "level": 8,
-   "tasks": [
-    "mixed number to fraction"
-   ],
-   "problems": 116
+   "problems": 196
   }
  ]
 }

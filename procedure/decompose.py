@@ -238,22 +238,24 @@ def build(folder):
     unused = set(ids) - {u for u, _ in uses}
     assert not unused, f"no problem uses {unused}"
     of = lambda rel: {n for n in rule if n.split(".")[0] == rel}
-    known = {u for u, _ in uses if u.split(":")[0].split(".")[0] in domain.PRUNE}
+    known = {u for u, _ in uses if u in domain.PRUNE or u.split(":")[0].split(".")[0] in domain.PRUNE}
     while True:
         done = {x for x in {n.split(".")[0] for n in rule} if of(x) <= known} | {"=", "entry"}
+        done |= {f for f in prog.facts if {u for u, _ in uses if u.split(":")[0] == f} <= known}
         more = {n for n, rs in rule.items() if n not in known and all(i.rel in done for x in rs for i in x.body)}
+        more = {n for n in more if n.split(".")[0] not in domain.TASKS or of(n.split(".")[0]) - known - more}   # a task stays
         if not more:
             break
         known |= more
     uses, marks = prune(uses, marks, known)
-    # A query that is one step of real work, with one skill right before it, is that skill.
-    idle = done | {f for f in prog.facts if domain.PRUNE.get(f, "").startswith("handling")}
+    # A query that is at most one step of real work, with one skill right before it, is that skill.
+    idle = done - set(prog.facts) | {f for f in prog.facts if domain.PRUNE.get(f, "").startswith("handling")}
     also = defaultdict(list)
     while True:
         first, both = order(uses, domain.TASKS)
         prereqs = near(close(first))
-        one = next((n for n in rule if n in prereqs and n.split(".")[0] in domain.TASKS and len(rule[n]) == 1
-                    and len([i for i in rule[n][0].body if i.rel not in idle]) == 1 and len(prereqs[n]) == 1), None)
+        one = next((n for n in rule if n in prereqs and n.split(".")[0] in domain.TASKS
+                    and len([i for i in rule[n][0].body if i.rel not in idle]) <= 1 and len(prereqs[n]) == 1), None)
         if one is None:
             break
         also[prereqs[one][0]] += [one.split(".")[0], *also.pop(one, [])]
