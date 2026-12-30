@@ -1,28 +1,27 @@
-// One library component, live, on givens of the caller's choosing (note 169): for a maker to look at and
-// drag what it builds. library.html?subject=<subject>&skill=<skill id>&givens=<json>&w=<px>&h=<px>.
-// After each drop, window.__STATE__ is the component's state and window.__RECORDS__ its records (framework
-// `records`), and #ready carries data-drops, for a driver such as scripts/look.ts to read.
+// Components live on a table, on givens of the caller's choosing: for a maker to look at and a playtester to play.
+// library.html?subject=<subject>&parts=<json: [{kind, givens}]>[&tools=<json: [kind]>]
+import { useState } from "react";
 import { DraggableRenderer } from "dragology";
 import { createRoot } from "react-dom/client";
-import { records, type ComponentState } from "./framework";
-import { LIBRARY } from "./index";
+import { CANVAS, table, tableDraggable, type AnyKind, type Kinds, type Table } from "./table";
 
 const q = new URLSearchParams(location.search);
-const root = createRoot(document.getElementById("root")!);
-const def = LIBRARY[q.get("subject") ?? ""]?.[q.get("skill") ?? ""];
-const w = window as unknown as { __STATE__?: ComponentState; __RECORDS__?: unknown };
-if (!def) root.render(<p id="missing">No component for {q.get("subject")} / {q.get("skill")} in the library.</p>);
-else {
-  const start = def.start(JSON.parse(q.get("givens") ?? "{}"));
-  let drops = 0;
-  const show = (s: ComponentState) => { w.__STATE__ = s; w.__RECORDS__ = records(s); };
-  show(start);
-  const draw = () => root.render(
-    <main id="ready" data-drops={drops}>
-      <DraggableRenderer draggable={def.draggable} initialState={start}
-        width={Number(q.get("w") ?? def.size?.w ?? 900)} height={Number(q.get("h") ?? def.size?.h ?? 600)}
-        onDropState={(s: ComponentState) => { drops++; show(s); draw(); }} />
-    </main>,
-  );
-  draw();
+const files = import.meta.glob(["./*/*.tsx", "!./*/*.test.tsx"], { eager: true }) as Record<string, Record<string, unknown>>;
+const kinds: Kinds = {};
+for (const [path, m] of Object.entries(files)) if (path.startsWith(`./${q.get("subject")}/`)) {
+  for (const x of Object.values(m)) if (x && typeof x === "object" && "kind" in x && "drops" in x) kinds[(x as AnyKind).kind] = x as AnyKind;
 }
+const start = table(kinds, JSON.parse(q.get("parts") ?? "[]"), q.has("tools") ? JSON.parse(q.get("tools")!) : undefined);
+const drawing = tableDraggable(kinds);
+
+function View() {
+  const [past, setPast] = useState<Table[]>([start]);
+  const now = past[past.length - 1];
+  (window as unknown as { __TABLE__: Table }).__TABLE__ = now;
+  return (
+    <main id="ready">
+      <DraggableRenderer draggable={drawing} state={now} width={CANVAS.w} height={CANVAS.h} onDropState={(t: Table) => { if (t !== now) setPast([...past, t]); }} />
+      <p><button id="undo" disabled={past.length < 2} onClick={() => setPast(past.slice(0, -1))}>Undo</button></p>
+    </main>);
+}
+createRoot(document.getElementById("root")!).render(<View />);
