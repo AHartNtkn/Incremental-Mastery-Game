@@ -6,6 +6,8 @@
 
 **Methods don't assume what a skill looks like.** Skills come in many forms: a single operation, a choice between moves, several steps done together, and so on. Writing problems, grading answers and checking the results each use one method for every form of skill, with no special cases. If a method fails for some form, the method is fixed rather than given an exception.
 
+**Components and problems are made together.** A skill's components and its problems are designed, built and revised at the same time, by makers who work together. Making the problems shows what is wrong with the components, and changing the components changes which problems are possible. So neither is finished first and handed over to the other. Both may be revised many times, and neither is final until they work well together.
+
 ## Components
 
 **Components.** A component is something on the screen that the player moves or changes to do a skill. Every skill gets one or more components. They are kept in a shared library, `interfaces/`, so that different problems and skills can use the same ones. A component is not a problem: it has no goal or answer of its own. It follows these rules:
