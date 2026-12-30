@@ -1,0 +1,128 @@
+# The methods of grade 4 arithmetic on the counting board (board.py).
+#
+#   cue(ROWS, columns) when what is seen: step, step.
+#
+# Capitals are rows, small letters are columns, and i+1 is the column to the left of i. X[i] is a cell, X[>i] and
+# X[<i] are what lies to its left and right, and X is the whole row. A row named only in the steps is a free row.
+
+task add(X, Y)                    "add"
+task subtract(X, Y)               "subtract"
+task compare(X, Y, R)             "compare two numbers"
+task round_to(X, i)               "round to a place"
+task multiply(X, Y, Z)            "multiply"
+task divide(X, Y, Q)              "divide, with what is left over"
+task is_multiple(X, Y, R)         "is it a multiple?"
+task factor_pairs(N)              "find every factor pair"
+task prime(N, R)                  "is it prime?"
+task perimeter(X, Y, P)           "perimeter of a rectangle"
+task area(X, Y, P)                "area of a rectangle"
+task add_decimals(X, Y)           "add decimals"
+task to_decimal(N, P)             "tenths or hundredths as a decimal"
+task to_fraction(N, P)            "a decimal as tenths or hundredths"
+task to_improper(W, A, B, N)      "mixed number to fraction"
+task to_mixed(N, B, W)            "fraction to mixed number"
+task times_fraction(A, B, K, W, C) "a whole number times a fraction"
+task same_amount(A, B, D, C)      "the same fraction in smaller parts"
+task lowest_terms(A, B, P, Q)     "a fraction in lowest terms"
+task compare_fractions(A, B, C, D, R) "compare two fractions"
+task add_mixed(W, A, V, C, B)     "add mixed numbers"
+task subtract_mixed(W, A, V, C, B) "subtract mixed numbers"
+
+prune prime.1    "one fact about one number, learned inside the prime test"
+
+# Adding: slide Y into X column by column, trading as you go.
+add(X, Y): join(X, Y, 0).
+add_decimals(X, Y): join(X, Y, -2).
+join(X, Y, i) when Y[>i] != 0: push(Y, X, i), tidy(X, i), join(X, Y, i+1).
+join(X, Y, i) when Y[>i] = 0: push(Y, X, i), carry(X, i).
+tidy(X, i) when X[i] < 10: .
+tidy(X, i) when X[i] > 9: trade(X, i).
+carry(X, i) when X[i] < 10: .
+carry(X, i) when X[i] > 9: trade(X, i), carry(X, i+1).
+
+# Subtracting: take equal counters off both rows. If some of Y is left, open a counter from further left.
+subtract(X, Y): takeoff(X, Y, 0).
+takeoff(X, Y, i) when Y[>i] != 0: cancel(X, Y, i), settle(X, Y, i), takeoff(X, Y, i+1).
+takeoff(X, Y, i) when Y[>i] = 0: cancel(X, Y, i), settle(X, Y, i).
+settle(X, Y, i) when Y[i] = 0: .
+settle(X, Y, i) when Y[i] != 0: open(X, i), cancel(X, Y, i).
+open(X, i) when X[i+1] != 0: split(X, i+1).
+open(X, i) when X[i+1] = 0: open(X, i+1), split(X, i+1).
+
+# Comparing: start at the leftmost column in use, and go right while the columns are equal.
+compare(X, Y, R): furthest(X, Y, R, 0).
+furthest(X, Y, R, i) when X[>i] != 0 or Y[>i] != 0: furthest(X, Y, R, i+1).
+furthest(X, Y, R, i) when X[>i] = 0 and Y[>i] = 0: heights(X, Y, R, i).
+heights(X, Y, R, i) when X[i] < Y[i]: card(R, '<').
+heights(X, Y, R, i) when X[i] > Y[i]: card(R, '>').
+heights(X, Y, R, i) when X[i] = Y[i] and X[<i] = 0 and Y[<i] = 0: card(R, '=').
+heights(X, Y, R, i) when X[i] = Y[i] and X[<i] != 0 or X[i] = Y[i] and Y[<i] != 0: heights(X, Y, R, i-1).
+
+# Rounding: the column to the right decides.
+round_to(X, i) when X[i-1] < 5: sweep(X, i-1).
+round_to(X, i) when X[i-1] > 4: sweep(X, i-1), one(X, i), carry(X, i).
+sweep(X, i) when X[<i] = 0: clear(X, i).
+sweep(X, i) when X[<i] != 0: clear(X, i), sweep(X, i-1).
+
+# Multiplying: for each digit of Y lay out its products with X, then slide X one column left.
+multiply(X, Y, Z): digits(X, Y, Z, 0).
+digits(X, Y, Z, j) when Y[>j] != 0: along(X, Y, Z, j, j), left(X), digits(X, Y, Z, j+1).
+digits(X, Y, Z, j) when Y[>j] = 0: along(X, Y, Z, j, j).
+along(X, Y, Z, i, j) when X[>i] != 0: product(X, i, Y, j, Z), carry(Z, i), carry(Z, i+1), along(X, Y, Z, i+1, j).
+along(X, Y, Z, i, j) when X[>i] = 0: product(X, i, Y, j, Z), carry(Z, i), carry(Z, i+1).
+
+# Dividing by one digit: from the left, how often it fits, and take that many away.
+divide(X, Y, Q): top(X, Y, Q, 0).
+top(X, Y, Q, i) when X[>i] != 0: top(X, Y, Q, i+1).
+top(X, Y, Q, i) when X[>i] = 0: share(X, Y, Q, i).
+share(X, Y, Q, i) when i > 0: quotient(X, i, Y, Q), product(Q, i, Y, 0, P), takeoff(X, P, i), share(X, Y, Q, i-1).
+share(X, Y, Q, i) when i = 0: quotient(X, i, Y, Q), product(Q, i, Y, 0, P), takeoff(X, P, i).
+
+# Factors: try 1, 2, 3 ... until the pairs would repeat.
+is_multiple(X, Y, R): divide(X, Y, Q), nothing_left(X, R).
+nothing_left(X, R) when X = 0: card(R, 'yes').
+nothing_left(X, R) when X != 0: card(R, 'no').
+factor_pairs(N): one(K, 0), pairs(N, K).
+pairs(N, K) when K[1] != 0: .
+pairs(N, K) when K[1] = 0: double(N, X), divide(X, K, Q), compare(Q, K, R), pair(N, K, X, Q, R).
+pair(N, K, X, Q, R) when R = '<': .
+pair(N, K, X, Q, R) when R = '=' and X = 0: keep(K, Q).
+pair(N, K, X, Q, R) when R = '>' and X = 0: keep(K, Q), one(K, 0), carry(K, 0), pairs(N, K).
+pair(N, K, X, Q, R) when R != '<' and X != 0: one(K, 0), carry(K, 0), pairs(N, K).
+prime(N, A) when N[>0] = 0 and N[0] < 2: card(A, 'no').
+prime(N, A) when N[>0] != 0 or N[0] > 1: one(K, 0), one(K, 0), trial(N, K, A).
+trial(N, K, A) when K[1] != 0: card(A, 'yes').
+trial(N, K, A) when K[1] = 0: double(N, X), divide(X, K, Q), compare(Q, K, R), verdict(N, K, X, R, A).
+verdict(N, K, X, R, A) when R = '<': card(A, 'yes').
+verdict(N, K, X, R, A) when R != '<' and X = 0: card(A, 'no').
+verdict(N, K, X, R, A) when R != '<' and X != 0: one(K, 0), carry(K, 0), trial(N, K, A).
+
+# Rectangles
+perimeter(X, Y, P): add(X, Y), double(X, P), add(P, X).
+area(X, Y, P): multiply(X, Y, P).
+
+# Decimals: slide the top and the bottom together until the bottom is 1, or until the top is whole.
+to_decimal(N, P) when P[0] != 0: .
+to_decimal(N, P) when P[0] = 0: right(N), right(P), to_decimal(N, P).
+to_fraction(N, P): one(P, 0), whole(N, P).
+whole(N, P) when N[<0] = 0: .
+whole(N, P) when N[<0] != 0: left(N), left(P), whole(N, P).
+
+# Fractions
+to_improper(W, A, B, N): multiply(W, B, N), add(N, A).
+to_mixed(N, B, W): divide(N, B, W).
+times_fraction(A, B, K, W, C): multiply(K, A, C), divide(C, B, W).
+same_amount(A, B, D, C): divide(D, B, K), multiply(A, K, C).
+compare_fractions(A, B, C, D, R): multiply(A, D, E), multiply(C, B, F), compare(E, F, R).
+lowest_terms(A, B, P, Q): one(K, 0), one(K, 0), common(A, B, K, P, Q).
+common(A, B, K, P, Q) when K[1] != 0: double(A, P), double(B, Q).
+common(A, B, K, P, Q) when K[1] = 0:
+  double(A, X), divide(X, K, G), double(B, Y), divide(Y, K, H), both(A, B, K, P, Q, X, Y, G, H).
+both(A, B, K, P, Q, X, Y, G, H) when X = 0 and Y = 0: common(G, H, K, P, Q).
+both(A, B, K, P, Q, X, Y, G, H) when X != 0 or Y != 0: one(K, 0), carry(K, 0), common(A, B, K, P, Q).
+add_mixed(W, A, V, C, B): add(W, V), add(A, C), compare(A, B, R), regroup(W, A, B, R).
+regroup(W, A, B, R) when R = '<': .
+regroup(W, A, B, R) when R != '<': subtract(A, B), one(W, 0), carry(W, 0).
+subtract_mixed(W, A, V, C, B): compare(A, C, R), lend(W, A, B, R), subtract(A, C), subtract(W, V).
+lend(W, A, B, R) when R != '<': .
+lend(W, A, B, R) when R = '<': one(U, 0), subtract(W, U), add(A, B).
