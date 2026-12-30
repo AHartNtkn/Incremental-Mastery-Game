@@ -1,7 +1,10 @@
-"""Problems for grade 4's program, with right answers, and what of it is no skill."""
+"""Which inputs each of grade 4's tasks takes, the right answers, and what of the program is no skill."""
 import random
 from fractions import Fraction
+from itertools import product
 from math import gcd, lcm
+
+from chr.cover import Free, inputs
 
 TASKS = {
     "add": "add", "subtract": "subtract", "compare": "compare two numbers", "round": "round to a place",
@@ -61,23 +64,48 @@ SETS = {"factors", "expanded", "mirror"}
 KEEP = {"test.1", "test.2", "settle.1", "lowest.1", "multiply.3", "cut.1", "fold.1", "howmany.1", "repeating.1"}
 
 
-def row(name, n):
-    """The squares that show n, a whole number or a Fraction with tenths or hundredths. Nothing stands on either side."""
-    whole, after = divmod(Fraction(n), 1)
-    out = [((name, i), int(d)) for i, d in enumerate(reversed(str(whole)))]
-    if isinstance(n, Fraction):
-        digits = str(int(after * 100)).zfill(2)
-        digits = digits[0] + digits[1].replace("0", "")
-        out += [((name, -1), ".")] + [((name, -2 - i), int(d)) for i, d in enumerate(digits)]
-        out.append(((name, -2 - len(digits)), "_"))
-    return out + [((name, len(str(whole))), "_")]
+# What a task is given. An int or a Fraction is that number, as it is written. The others:
 
-def shown(n):
-    """How many digits row writes after the point."""
-    return 1 if (n * 10).denominator == 1 else 2
+class N:
+    """Any number with so many digits, and so many after the point. `ones` are the digits it may end in."""
+    def __init__(self, whole, after=0, ones=tuple(range(10))):
+        self.whole, self.after, self.ones = whole, after, ones
 
-def last(squares):
-    return min((i for (_, i), s in squares if s != "_"), default=0)
+class Place(int):
+    """The number of a place."""
+
+class Sign(str):
+    """One square."""
+
+class Line(tuple):
+    """Signs from left to right, from place 0 on."""
+
+class Signs(tuple):
+    """Signs from left to right, from place 1 on."""
+
+class Row(tuple):
+    """A row of a picture: the signs from the fold to the left, or None, and from the fold to the right."""
+
+
+def squares_of(name, g):
+    """The squares that show a given. Nothing stands on either side."""
+    if isinstance(g, N):
+        top = g.whole - 1
+        out = [((name, i), Free(tuple(x for x in (g.ones if i == 0 else range(10)) if x or i < top or top == 0))) for i in range(g.whole)]
+        if g.after:
+            out += [((name, -1), "."), *(((name, -2 - i), Free(tuple(range(10)))) for i in range(g.after)), ((name, -2 - g.after), "_")]
+        return out + [((name, g.whole), "_")]
+    if isinstance(g, Sign):
+        return [((name, 0), str(g)), ((name, 1), "_")]
+    if isinstance(g, Line):
+        return [((name, i), c) for i, c in enumerate(["_", *g, "_"], -1)]
+    if isinstance(g, Signs):
+        return [((name, i), c) for i, c in enumerate([*g, "_"], 1)]
+    if isinstance(g, Row):
+        left, right = g
+        return [((name, i), c) for i, c in enumerate([*right, "_"])] + ([((name, -1 - i), c) for i, c in enumerate([*left, "_"])] if left else [])
+    return [((name, i), int(d)) for i, d in enumerate(reversed(str(g)))] + [((name, len(str(g))), "_")]
+
 
 def read(b, name):
     """What the line shows, as it is written."""
@@ -89,252 +117,329 @@ def read(b, name):
         out, i = out + str(line[i]), i - 1
     return out
 
+def seen(b, name, g):
+    """The given as a value."""
+    if isinstance(g, (Place, Sign)):
+        return g
+    if isinstance(g, (Line, Signs)):
+        first = isinstance(g, Signs)
+        return [b.signs[name, i + first] for i in range(len(g))]
+    if isinstance(g, Row):
+        return [[b.signs[name, side(i)] for i in range(len(g[1]))] for side in ((lambda i: -1 - i, lambda i: i) if g[0] else (lambda i: i,))]
+    text = read(b, name)
+    return Fraction(text) if "." in text else int(text)
+
+
+# Conditions on the givens, by their number: total({0: 1, 2: -1}, ">=") says that the first is at least the third. where(f, 0, 1)
+# says that f holds for the first two, and is for small numbers.
+
+def weights(k, n, by=1):
+    return {(f"given{k}", i): by * 10 ** i for i in range(n.whole)}
+
+def total(by, how, more=0):
+    def take(givens):
+        out, base = {}, more
+        for k, w in by.items():
+            if isinstance(givens[k], N):
+                out |= weights(k, givens[k], w)
+            else:
+                base += w * givens[k]
+        return out, base, how
+    return take
+
+def where(f, *ks):
+    def take(givens):
+        args = [weights(k, givens[k]) if isinstance(givens[k], N) else givens[k] for k in ks]
+        return lambda d: d.apply(f, f, [d.value(a) if isinstance(a, dict) else a for a in args])
+    return take
+
+def least(n, *ks):
+    return [total({k: 1}, ">=", -n) for k in ks]
+
+def W(a, b):
+    return [N(k) for k in range(a, b + 1)]
+
+def goes(x, y):
+    return y > 0 and x % y == 0
+
+
+# The right answers, found without the program
+
 def cmp(a, b):
     return "<" if a < b else ">" if a > b else "="
 
+def point(x, k):
+    """x with k digits after the point"""
+    return f"{int(x)}.{int(x % 1 * 10 ** k):0{k}}" if k else str(x)
 
-def cases(seed=4, many=150):
-    """(task, the givens, the answers). A given ("place", i) is a place. An answer is a number or what a single square
-    holds, and a decimal answer is given as it is written. For factors it is the list of pairs."""
-    r = random.Random(seed)
-    def num(d):
-        return r.choice([r.randrange(1, 10 ** d), r.randrange(10 ** (d - 1), 10 ** d), r.randrange(1, 10) * 10 ** (d - 1),
-                         int("".join(r.choice("0199") for _ in range(d))) or 9])
-    for a in range(1, 100):
-        yield "factors", [a], [(k, a // k) for k in range(1, a + 1) if a % k == 0 and k * k <= a]
-        yield "prime", [a], ["y" if a > 1 and all(a % k for k in range(2, a)) else "n"]
-    for b in range(2, 10):
-        for c in range(2, 10):
-            for a in range(1, b):
-                yield "smallerparts", [a, b, b * c], [a * c]
-                d = r.randrange(1, c)
-                yield "comparefractions", [a, b, d, c], [cmp(a * c, d * b)]
-    for b in (2, 3, 4, 5, 6, 8, 10, 12, 100):
-        for a in range(1, b, 1 if b < 100 else 3):
-            yield "lowest", [a, b], [a // gcd(a, b), b // gcd(a, b)]
-    for b in (14, 20, 21, 28, 30, 40, 50, 60, 80, 90, 100, 120):
-        for a in sorted({*range(10, b, 10), r.randrange(1, b), r.randrange(1, b), *range(7, b if b < 30 else 0, 7)}):
-            yield "lowest", [a, b], [a // gcd(a, b), b // gcd(a, b)]
-    for p in (11, 13, 17, 19, 23):
-        for a, b in ((1, 2), (1, 3), (2, 3), (1, 4), (3, 4), (2, 5), (11, 12), (11, 13), (13, 17)):
-            yield "lowest", [a * p, b * p], [a, b]
-    for n in range(many):
-        d = 1 + n % 5
-        a, b = num(d), num(r.randint(1, d))
-        yield "add", [a, b], [a + b]
-        a, b = max(a, b), min(a, b)
-        yield "subtract", [a, b], [a - b]
-        c = a if n % 9 == 0 else r.choice([num(d), a + r.randint(1, 9), num(d + 1)])
-        yield "compare", [a, c], [cmp(a, c)]
-        yield "compare", [c, a], [cmp(c, a)]
-        d = 2 + n % 4
-        a, i = r.randrange(10 ** (d - 1), 10 ** d), 1 + n // 4 % (d - 1)
-        yield "round", [a, ("place", i)], [(a + 5 * 10 ** (i - 1)) // 10 ** i * 10 ** i]
-        a, b = num(1 + n % 4), num(1 + n % 2) if n % 4 < 2 else num(1)
-        yield "multiply", [a, b if n % 20 else 0], [a * b if n % 20 else 0]
-        if n % 20 == 0:
-            yield "multiply", [0, a], [0]
-            a, b = num(2 + n // 20 % 2), 100 * r.randrange(1, 10) + r.randrange(1, 10)
-            yield "multiply", [a, b], [a * b]
-        a, b = num(1 + n % 4), r.randrange(2, 10)
-        yield "divide", [a, b], [a // b, a % b]
-        c, d = num(3 + n % 2), r.choice([4, 9])
-        yield "multiple", [c, d], ["n" if c % d else "y"]
-        c, d = num(2 + n % 3), num(2 + n % 5 // 4)
-        yield "divide", [c, d], [c // d, c % d]
-        c, i = num(2 + n % 4), n // 4 % (2 + n % 4)
-        i = min(i, len(str(c)) - 1)
-        yield "worth", [c, ("place", i)], [c // 10 ** i % 10 * 10 ** i]
-        c, d = (r.randrange(1, 13) * k for k in [r.randrange(1, 10)] * 2) if n % 2 else (num(2), num(2))
-        yield "gcd", [c, d], [gcd(c, d)]
-        yield "lcm", [c, d], [lcm(c, d)]
-        d, f = r.choice([(b, b), (r.randrange(2, 13), r.randrange(2, 13)), (b, b * r.randrange(2, 5))])
-        c, e = r.randrange(1, d + 1), r.randrange(1, f + 1)
-        x, y = Fraction(c, d), Fraction(e, f)
-        yield "addfractions", [c, d, e, f], [(x + y).numerator, (x + y).denominator]
-        if x < y:
-            x, y, c, d, e, f = y, x, e, f, c, d
-        yield "subtractfractions", [c, d, e, f], [(x - y).numerator, (x - y).denominator]
-        for depth in (1, 2, 2):
-            yield "value", [("line", t := expression(r, depth)[0])], [expression_value(t)]
-        yield "multiple", [a, b], ["n" if a % b else "y"]
-        a, b = num(1 + n % 3), num(1 + n % 3)
-        yield "perimeter", [a, b], [2 * (a + b)]
-        a, b = num(1 + n % 2), num(1 + n % 2)
-        yield "area", [a, b], [a * b]
-        a, b = Fraction(num(1 + n % 4), 100), Fraction(num(1 + n % 3), 10 ** (1 + n % 2))
-        k = max(shown(a), shown(b))
-        yield "add", [a, b], [f"{(a + b) // 1}.{int((a + b) % 1 * 10 ** k):0{k}}"]
-        yield "compare", [a, b], [cmp(a, b)]
-        a, p = num(1 + n % 3), r.choice([10, 100])
-        yield "todecimal", [a, p], [f"{a // p}.{a % p:0{len(str(p)) - 1}}"]
-        a = Fraction(num(1 + n % 3), p)
-        if a.denominator > 1:
-            q = 10 if (a * 10).denominator == 1 else 100
-            yield "fromdecimal", [a], [int(a * q), q]
-        b = r.randrange(2, 10)
-        w, a = r.randrange(1, 13), r.randrange(1, b)
-        yield "toimproper", [w, a, b], [w * b + a]
-        a = a if n % 2 else 0
-        yield "tomixed", [w * b + a, b], [w, a]
-        k, a = r.randrange(1, 13), r.randrange(1, b)
-        yield "timesfraction", [k, a, b], [a * k // b, a * k % b]
-        v, c = r.randrange(1, 13), r.randrange(1, b)
-        s = (w + v) * b + a + c
-        yield "addmixed", [w, a, v, c, b], [s // b, s % b]
-        if (w, a) < (v, c):
-            w, a, v, c = v, c, w, a
-        s = (w - v) * b + a - c
-        yield "subtractmixed", [w, a, v, c, b], [s // b, s % b]
+def lowest(x):
+    return [x.numerator, x.denominator]
+
+def kind(a):
+    return "a" if a < 90 else "r" if a == 90 else "o"
+
+def missing(a, s, b, c):
+    first = a == ["?"]
+    return {"+": lambda k: c - k, "*": lambda k: c // k, "-": lambda k: c + k if first else k - c,
+            "/": lambda k: c * k if first else k // c}[s](b if first else a)
+
+def comes_next(a, b, c):
+    return c + b - a if c - b == b - a else c * b // a
+
+UNITS = {("km", "m"): 1000, ("m", "cm"): 100, ("m", "mm"): 1000, ("cm", "mm"): 10, ("kg", "g"): 1000, ("L", "mL"): 1000,
+         ("ft", "in"): 12, ("yd", "ft"): 3, ("yd", "in"): 36, ("lb", "oz"): 16, ("T", "lb"): 2000, ("gal", "qt"): 4,
+         ("qt", "pt"): 2, ("pt", "c"): 2, ("h", "min"): 60, ("min", "s"): 60, ("day", "h"): 24, ("week", "day"): 7,
+         ("year", "month"): 12}
+ANGLES = {"right": 90, "straight": 180, "full": 360}
+SHAPES = [("square", ["x", "xx", "x", "xx"], "xxxx", "xxxx"), ("rhombus", ["x", "xx", "x", "xx"], "xxxx", "----"),
+          ("rectangle", ["x", "xx", "x", "xx"], ["x", "xx", "x", "xx"], "xxxx"), ("parallelogram", ["x", "xx", "x", "xx"], ["x", "xx", "x", "xx"], "----"),
+          ("trapezoid", "x-x-", "----", "----"), ("trapezoid", "x-x-", "-x-x", "----"), ("other", "----", "----", "----"),
+          ("other", "----", ["x", "x", "xx", "xx"], "----"), ("other", "----", "----", "x---")]
+
+ANSWERS = {
+    "subtract": lambda a, b: [a - b], "compare": lambda a, b: cmp(a, b),
+    "round": lambda a, i: [(a + 5 * 10 ** (i - 1)) // 10 ** i * 10 ** i],
+    "multiply": lambda a, b: [a * b], "area": lambda a, b: [a * b], "divide": lambda a, b: [a // b, a % b],
+    "tomixed": lambda a, b: [a // b, a % b], "multiple": lambda a, b: "n" if a % b else "y",
+    "factors": lambda n: [(k, n // k) for k in range(1, n + 1) if n % k == 0 and k * k <= n],
+    "prime": lambda n: "y" if n > 1 and all(n % k for k in range(2, n)) else "n",
+    "perimeter": lambda a, b: [2 * (a + b)], "sidefromperimeter": lambda p, a: [p // 2 - a],
+    "todecimal": lambda a, p: [point(Fraction(a, p), len(str(p)) - 1)],
+    "toimproper": lambda w, a, b: [w * b + a], "timesfraction": lambda k, a, b: [k * a // b, k * a % b],
+    "smallerparts": lambda a, b, d: [a * d // b], "comparefractions": lambda a, b, c, d: cmp(a * d, c * b),
+    "lowest": lambda a, b: lowest(Fraction(a, b)), "gcd": lambda a, b: [gcd(a, b)], "lcm": lambda a, b: [lcm(a, b)],
+    "addfractions": lambda a, b, c, d: lowest(Fraction(a, b) + Fraction(c, d)),
+    "subtractfractions": lambda a, b, c, d: lowest(Fraction(a, b) - Fraction(c, d)),
+    "addmixed": lambda w, a, v, c, b: list(divmod((w + v) * b + a + c, b)),
+    "subtractmixed": lambda w, a, v, c, b: list(divmod((w - v) * b + a - c, b)),
+    "worth": lambda a, i: [a // 10 ** i % 10 * 10 ** i],
+    "expanded": lambda a: sorted(int(c) * 10 ** i for i, c in enumerate(reversed(str(a))) if c != "0"),
+    "value": lambda t: [int(eval("".join(map(str, t)).replace("/", "//")))],
+    "pattern": lambda a, b, c: [comes_next(a, b, c)], "repeating": lambda p, k, n: p[(n - 1) % k],
+    "unknown": lambda a, s, b, c: [missing(a, s, b, c)],
+    "tosmaller": lambda n, u, v: [n * UNITS[u, v]], "tolarger": lambda n, u, v: list(divmod(n, UNITS[u, v])),
+    "joinunits": lambda w, a, u, v: [w * UNITS[u, v] + a], "protractor": lambda a, b: [abs(a - b)],
+    "missingangle": lambda t, a, b: [ANGLES[t] - a - b], "turnangle": lambda a, b: [360 * a // b], "anglekind": kind,
+    "trianglebyangles": lambda *abc: max(map(kind, abc), key="aro".index),
+    "trianglebysides": lambda *abc: {1: "equilateral", 2: "isosceles", 3: "scalene"}[len(set(abc))],
+    "foursides": lambda p, t, c: next(n for n, *marks in SHAPES for k in range(4)
+                                      if [[*m[k:], *m[:k]] for m in marks] == [p, t, c]),
+    "symmetric": lambda *rows: "y" if all(left == right for left, right in rows) else "n",
+    "mirror": lambda *rows: [right for right, in rows], "buildplot": lambda data, ticks: ["".join(str(data.count(t)) for t in reversed(ticks))],
+    "plotrange": lambda ticks, c: [max(t for t, n in zip(ticks, c) if n) - min(t for t, n in zip(ticks, c) if n)],
+    "plottotal": lambda ticks, c, b: list(divmod(sum(t * n for t, n in zip(ticks, c)), b)),
+}
+# The answers of "add" and "fromdecimal" depend on how the decimals are written: see start.
+ONE = {"compare", "multiple", "prime", "comparefractions", "repeating", "anglekind", "trianglebyangles", "trianglebysides",
+       "foursides", "symmetric"}                                    # the answer is one square
+TWO = {"divide", "tomixed", "fromdecimal", "timesfraction", "lowest", "addfractions", "subtractfractions", "addmixed", "subtractmixed",
+       "tolarger", "plottotal"}                                     # the answer is two numbers
 
 
-def more_cases(seed=4, many=120):
-    """The cases about measuring, patterns, shapes and data. A given ("sign", s) is one square, ("line", t) is a
-    line of signs from left to right, ("signs", t) is one that starts at place 1, and ("row", left, right) is a row of a picture."""
-    r = random.Random(seed)
-    num = lambda d: r.randrange(10 ** (d - 1), 10 ** d)
-    sign = lambda s: ("sign", s)
-    units = {("km", "m"): 1000, ("m", "cm"): 100, ("m", "mm"): 1000, ("cm", "mm"): 10, ("kg", "g"): 1000, ("L", "mL"): 1000,
-             ("ft", "in"): 12, ("yd", "ft"): 3, ("yd", "in"): 36, ("lb", "oz"): 16, ("T", "lb"): 2000, ("gal", "qt"): 4,
-             ("qt", "pt"): 2, ("pt", "c"): 2, ("h", "min"): 60, ("min", "s"): 60, ("day", "h"): 24, ("week", "day"): 7,
-             ("year", "month"): 12}
-    for (u, v), k in units.items():
-        for d in (1, 1, 1, 2, 2, 2):
-            w, a = num(d), r.randrange(1, k)
-            yield "tosmaller", [w, sign(u), sign(v)], [w * k]
-            yield "joinunits", [w, a, sign(u), sign(v)], [w * k + a]
-            n = w * k + r.choice([0, a])
-            yield "tolarger", [n, sign(u), sign(v)], [n // k, n % k]
-        yield "tolarger", [a, sign(u), sign(v)], [0, a]
-    for n in range(many):
-        a, b = num(1 + n % 2), num(1 + n // 2 % 2)
-        yield "sidefromperimeter", [2 * (a + b), a], [b]
-        x = int("".join(r.choice("0123456789") for _ in range(2 + n % 4))) + 10 ** (1 + n % 4)
-        yield "expanded", [x], sorted(int(c) * 10 ** i for i, c in enumerate(reversed(str(x))) if c != "0")
-        k, s = num(1 + n // 3 % 2), num(1 + n // 6 % 3)
-        if n % 3 == 0:
-            yield "pattern", [s, s + k, s + 2 * k], [s + 3 * k]
-        elif n % 3 == 1:
-            yield "pattern", [s + 3 * k, s + 2 * k, s + k], [s]
-        else:
-            m, s = r.randrange(2, 7), r.randrange(1, 10)
-            yield "pattern", [s, s * m, s * m * m], [s * m ** 3]
-        k, i = r.randrange(2, 7), num(1 + n % 3)
-        shown = "".join(r.choice("abcox") for _ in range(k))
-        yield "repeating", [("signs", shown), k, i], [shown[(i - 1) % k]]
-        a, b = num(1 + n % 3), num(1 + n % 2)
-        for op, x, y, z in (("+", a, b, a + b), ("-", a + b, b, a), ("*", a, b, a * b), ("/", a * b, b, a)):
-            left = r.random() < .5
-            yield "unknown", [("line", "?") if left else x, sign(op), y if left else ("line", "?"), z], [x if left else y]
-        a, b = (5 * r.randrange(0, 37) if n % 2 else r.randrange(0, 181) for _ in "ab")
-        yield "protractor", [a, b], [abs(a - b)]
-        t, w = r.choice([("right", 90), ("straight", 180), ("full", 360)])
-        a = r.randrange(5, w - 10)
-        b = r.randrange(1, w - a)
-        yield "missingangle", [sign(t), a, b], [w - a - b]
-        b = r.choice([k for k in range(2, 37) if 360 % k == 0])
-        a = r.randrange(1, b)
-        yield "turnangle", [a, b], [360 // b * a]
-        kind = lambda a: "a" if a < 90 else "r" if a == 90 else "o"
-        a = r.choice([90, r.randrange(1, 90), r.randrange(91, 180), r.randrange(80, 101)])
-        yield "anglekind", [a], [kind(a)]
-        a = r.choice([90, r.randrange(20, 90), r.randrange(91, 150)])
-        b = r.randrange(5, 180 - a - 4)
-        t = [a, b, 180 - a - b]
-        r.shuffle(t)
-        yield "trianglebyangles", t, [max(map(kind, t), key="aro".index)]
-        a = num(1 + n % 2) + 1
-        t = r.choice([[a] * 3, [a, a, r.randrange(1, 2 * a)], sorted({a + 1, a + 2, a + 3})])
-        r.shuffle(t)
-        yield "trianglebysides", t, [{1: "equilateral", 2: "isosceles", 3: "scalene"}[len(set(t))]]
-        w = 2 + n % 3
-        rows = [[r.choice("ox") for _ in range(w)] for _ in range(4)]
-        yield "mirror", [("row", None, h) for h in rows], rows
-        whole = [([*h], [*h]) for h in rows]
-        if n % 2:
-            left = r.choice(whole)[0]
-            i = r.randrange(w)
-            left[i] = "o" if left[i] == "x" else "x"
-        yield "symmetric", [("row", *h) for h in whole], ["n" if n % 2 else "y"]
-        b = r.choice([2, 4, 8])
-        data = [r.randrange(1, b + 1) for _ in range(4 + n % 6)]
-        stacks = [data.count(k) for k in range(1, b + 1)]
-        ticks = ("line", "".join(map(str, range(1, b + 1))))
-        yield "buildplot", [("line", "".join(map(str, data))), ticks], ["".join(map(str, stacks))[::-1]]
-        counts = ("line", "".join(map(str, stacks)))
-        yield "plotrange", [ticks, counts], [max(data) - min(data)]
-        yield "plottotal", [ticks, counts, b], [sum(data) // b, sum(data) % b]
-    # The marks on a four-sided shape: which sides are parallel, which are equally long, and which corners are right
-    for name, sides, ticks, corner in (
-            ("square", ["x", "xx", "x", "xx"], ["x"] * 4, "x"), ("rhombus", ["x", "xx", "x", "xx"], ["x"] * 4, "-"),
-            ("rectangle", ["x", "xx", "x", "xx"], ["x", "xx", "x", "xx"], "x"),
-            ("parallelogram", ["x", "xx", "x", "xx"], ["x", "xx", "x", "xx"], "-"),
-            ("trapezoid", ["x", "-", "x", "-"], ["-"] * 4, "-"), ("trapezoid", ["x", "-", "x", "-"], ["-", "x", "-", "x"], "-"),
-            ("other", ["-"] * 4, ["-"] * 4, "-"), ("other", ["-"] * 4, ["x", "x", "xx", "xx"], "-"),
-            ("other", ["-"] * 4, ["-"] * 4, "x")):
+# The inputs
+
+def expressions(most):
+    """The ways to put `most` numbers together, as a string with # for each number, with no bracket that isn't needed."""
+    def trees(n):
+        if n == 1:
+            yield "#", 3
+        for k in range(1, n):
+            for (s, p), (t, q) in product(list(trees(k)), list(trees(n - k))):
+                for op, level in (("+", 1), ("-", 1), ("*", 2), ("/", 2)):
+                    yield (s if p >= level else f"({s})") + op + (t if q > level else f"({t})"), level
+    return [s for s, _ in trees(most)]
+
+def sensible(text):
+    """Does every step of the expression give a whole number?"""
+    class Whole(int):
+        def __add__(a, b): return Whole(int(a) + int(b))
+        def __mul__(a, b): return Whole(int(a) * int(b))
+        def __sub__(a, b):
+            if a < b:
+                raise ArithmeticError
+            return Whole(int(a) - int(b))
+        def __truediv__(a, b):
+            if not goes(int(a), int(b)):
+                raise ArithmeticError
+            return Whole(int(a) // int(b))
+    parts = text.split("#")
+    code = compile("".join(p + (f"x[{k}]" if k < len(parts) - 1 else "") for k, p in enumerate(parts)), text, "eval")
+    def ok(*xs):
+        try:
+            eval(code, {"x": [Whole(x) for x in xs]})
+        except ArithmeticError:
+            return False
+        return True
+    return ok
+
+def expression_starts():
+    for text, digits in [*((t, d) for t in expressions(2) for d in product((1, 2), repeat=2)),
+                         *((t, d) for t in expressions(3) for d in ((1, 1, 1), (2, 1, 1)))]:
+        squares, numbers, digits = [], [], list(digits)
+        for c in text:
+            if c != "#":
+                squares.append(c)
+                continue
+            n = digits.pop(0)
+            numbers.append({("given0", len(squares) + i): 10 ** (n - 1 - i) for i in range(n)})
+            squares += [Free(tuple(range(1, 10)))] + [Free(tuple(range(10)))] * (n - 1)
+        ok = sensible(text)
+        yield Line(squares), lambda d, ok=ok, numbers=numbers, text=text: d.apply(text, ok, [d.value(n) for n in numbers])
+
+
+SOME = (12, 19, 24, 48)          # two-digit numbers, some with many divisors, and one that is prime
+
+def kinds():
+    """(task, the kinds of givens, the conditions)"""
+    r = random.Random(4)
+    decimals = [N(a, b) for a in (1, 2) for b in (1, 2)]
+    def every(task, *gs, takes=()):
+        for g in product(*gs):
+            yield task, g, takes
+    yield from every("add", W(1, 5), W(1, 5))
+    yield from every("add", decimals, decimals)
+    yield from every("subtract", W(1, 5), W(1, 5), takes=[total({0: 1, 1: -1}, ">=")])
+    yield from every("compare", W(1, 5), W(1, 5))
+    yield from every("compare", decimals, decimals)
+    for k in range(2, 6):
+        for i in range(k):
+            yield "worth", (N(k), Place(i)), []
+            if i:
+                yield "round", (N(k), Place(i)), []
+        yield "expanded", (N(k),), []
+    yield from every("multiply", W(1, 4), W(1, 1))
+    yield from every("multiply", W(1, 3), W(2, 2))
+    yield from every("multiply", W(2, 2), W(3, 3))
+    yield from every("area", W(1, 2), W(1, 2))
+    yield from every("divide", W(1, 4), W(1, 1), takes=least(1, 1))
+    yield from every("divide", W(2, 2), W(2, 2))
+    # WIDEN marks every place where a number is fixed only because there are too many ways through with a free one.
+    yield from every("divide", W(3, 3), SOME)                                                            # WIDEN
+    yield from every("divide", W(1, 5), (10, 100, 1000))
+    yield from every("tomixed", W(1, 2), W(1, 1), takes=least(2, 1))
+    yield from every("multiple", W(1, 4), W(1, 1), takes=least(2, 1))
+    yield from every("factors", W(1, 2), takes=least(1, 0))
+    yield from every("prime", W(1, 2), takes=least(1, 0))
+    yield from every("perimeter", W(1, 3), W(1, 3), takes=least(1, 0, 1))
+    yield from every("sidefromperimeter", [N(k, ones=(0, 2, 4, 6, 8)) for k in (1, 2, 3)], W(1, 3), takes=[*least(1, 1), total({0: 1, 1: -2}, ">")])
+    yield from every("todecimal", W(1, 3), (10, 100))
+    yield from every("fromdecimal", decimals)
+    proper = [*least(1, 0, 1), total({1: 1, 2: -1}, "<")]
+    yield from every("toimproper", W(1, 2), W(1, 1), W(1, 1), takes=proper)
+    yield from every("timesfraction", W(1, 2), W(1, 1), W(1, 1), takes=proper)
+    yield from every("smallerparts", W(1, 1), W(1, 1), W(1, 2), takes=[*least(1, 0, 2), total({0: 1, 1: -1}, "<"), where(goes, 2, 1)])
+    yield from every("comparefractions", *[W(1, 1)] * 4, takes=least(1, 0, 1, 2, 3))
+    yield from every("lowest", W(1, 1), W(1, 2), takes=[*least(1, 0), total({0: 1, 1: -1}, "<")])
+    for b in (*SOME, 77, 80, 91):                                                                        # WIDEN
+        yield "lowest", (N(2), b), [total({0: 1}, "<", -b)]
+    yield from every("lowest", W(1, 2), (100,))
+    yield from every("gcd", W(1, 2), W(1, 1), takes=least(1, 0, 1))
+    yield from every("gcd", W(1, 2), SOME, takes=least(1, 0))                                       # WIDEN
+    yield from every("lcm", W(1, 2), W(1, 1), takes=least(1, 0, 1))
+    yield from every("lcm", W(1, 2), (12, 30), takes=least(1, 0))                                   # WIDEN
+    parts = [*least(1, 0, 2), total({0: 1, 1: -1}, "<="), total({2: 1, 3: -1}, "<=")]
+    not_less = where(lambda a, b, c, d: a * d >= c * b, 0, 1, 2, 3)
+    # WIDEN: the bottoms, up to 12 and 100
+    for task, more in (("addfractions", []), ("subtractfractions", [not_less])):
+        for b, d in ((5, 5), (8, 8), (9, 9), (2, 3), (4, 3), (4, 6), (8, 6), (6, 9), (3, 7), (9, 4), (10, 10), (12, 12), (4, 12), (12, 3), (2, 10), (10, 5)):
+            yield from every(task, W(1, len(str(b - 1))), [b], W(1, len(str(d - 1))), [d], takes=[*parts, *more])
+        yield from every(task, W(1, 1), (10, 100), W(1, 1), [100], takes=[*parts, *more])
+        for a, b, c in ((3, 10, 27), (7, 10, 5), (45, 100, 30), (88, 100, 63), (63, 100, 33)):
+            yield task, (a, b, c, 100), []
+    mixed = [*least(1, 0, 1, 2, 3), total({1: 1, 4: -1}, "<"), total({3: 1, 4: -1}, "<")]
+    yield from every("addmixed", W(1, 2), W(1, 1), W(1, 1), W(1, 1), W(1, 1), takes=mixed)
+    yield from every("subtractmixed", W(1, 2), W(1, 1), W(1, 1), W(1, 1), W(1, 1),
+                     takes=[*mixed, where(lambda w, a, v, c: (w, a) >= (v, c), 0, 1, 2, 3)])
+    for line, ok in expression_starts():
+        yield "value", (line,), [lambda givens, ok=ok: ok]
+    yield from every("pattern", W(1, 3), W(1, 3), W(1, 3), takes=[*least(1, 0), total({0: 1, 1: -2, 2: 1}, "=="), total({0: 1, 1: -1}, "<")])
+    yield from every("pattern", W(1, 3), W(1, 3), W(1, 3), takes=[total({0: 1, 1: -2, 2: 1}, "=="), total({0: 1, 1: -1}, ">"), total({2: 2, 1: -1}, ">=")])
+    for s, m in product(range(1, 10), range(2, 7)):
+        yield "pattern", (s, s * m, s * m * m), []
+    for k in range(2, 7):
+        yield from every("repeating", [Signs([Free(tuple("abcox"))] * k)], [k], W(1, 3), takes=least(1, 2))
+    what = Line("?")
+    yield from every("unknown", [what], [Sign("+")], W(1, 2), W(1, 3), takes=[total({3: 1, 2: -1}, ">=")])
+    yield from every("unknown", W(1, 2), [Sign("+")], [what], W(1, 3), takes=[total({3: 1, 0: -1}, ">=")])
+    yield from every("unknown", [what], [Sign("-")], W(1, 2), W(1, 3))
+    yield from every("unknown", W(1, 3), [Sign("-")], [what], W(1, 2), takes=[total({0: 1, 3: -1}, ">=")])
+    yield from every("unknown", [what], [Sign("*")], W(1, 1), W(1, 3), takes=[where(goes, 3, 2)])
+    yield from every("unknown", W(1, 1), [Sign("*")], [what], W(1, 3), takes=[where(goes, 3, 0)])
+    yield from every("unknown", [what], [Sign("/")], W(1, 1), W(1, 2), takes=least(1, 2))
+    yield from every("unknown", W(1, 3), [Sign("/")], [what], W(1, 1), takes=[where(goes, 0, 3), *least(1, 0)])
+    for (u, v), k in UNITS.items():
+        u, v, size = Sign(u), Sign(v), len(str(k))
+        yield from every("tosmaller", W(1, 2), [u], [v], takes=least(1, 0))
+        yield from every("tolarger", W(1, max(2, min(size, 4))), [u], [v], takes=least(1, 0))
+        if k == 12:
+            yield from every("tolarger", W(3, 3), [u], [v])
+        yield from every("joinunits", W(1, 2), W(1, len(str(k - 1))), [u], [v], takes=[*least(1, 0, 1), total({1: 1}, "<", -k)])
+    yield from every("protractor", W(1, 3), W(1, 3), takes=[total({0: 1}, "<=", -180), total({1: 1}, "<=", -180)])
+    for t, w in ANGLES.items():
+        yield from every("missingangle", [Sign(t)], W(1, 3), W(1, 3), takes=[*least(1, 1, 2), total({1: 1, 2: 1}, "<", -w)])
+    for b in range(2, 37):
+        if 360 % b == 0:
+            yield from every("turnangle", W(1, len(str(b - 1))), [b], takes=[*least(1, 0), total({0: 1}, "<", -b)])
+    yield from every("anglekind", W(1, 3), takes=[*least(1, 0), total({0: 1}, "<", -180)])
+    yield from every("trianglebyangles", *[W(1, 3)] * 3, takes=[*least(1, 0, 1, 2), total({0: 1, 1: 1, 2: 1}, "==", -180)])
+    yield from every("trianglebysides", *[W(1, 2)] * 3, takes=[total({a: 1, b: 1, c: -1}, ">") for a, b, c in ((0, 1, 2), (1, 2, 0), (0, 2, 1))])
+    for _, *marks in SHAPES:
         for k in range(4):
-            turned = lambda m: m[k:] + m[:k]
-            corners = [corner] * 4 if name != "other" else turned([corner, "-", "-", "-"])
-            yield "foursides", [("line", turned(sides)), ("line", turned(ticks)), ("line", corners)], [name]
+            yield "foursides", tuple(Line([*m[k:], *m[:k]]) for m in marks), []
+    for w in (2, 3, 4):
+        half = [Free(("o", "x"))] * w
+        yield "mirror", (Row((None, half)),) * 4, []
+        if w < 4:
+            yield "symmetric", (Row((half, half)),) * 4, []
+    for b in (2, 4, 8):
+        ticks = Line(range(1, b + 1))
+        for n in range(2, {2: 6, 4: 4, 8: 3}[b]):
+            yield "buildplot", (Line([Free(tuple(ticks))] * n), ticks), []
+        for _ in range(40):          # WIDEN: longer ones
+            data = [r.choice(ticks) for _ in range(r.randrange(5, 10))]
+            counts = Line(data.count(t) for t in ticks)
+            yield "buildplot", (Line(data), ticks), []
+            yield "plottotal", (ticks, counts, b), []
+        some = [lambda givens: ({("given1", i): 1 for i in range(len(givens[1]))}, 0, ">")]
+        yield "plotrange", (ticks, Line([Free(tuple(range(10)))] * b)), some
+        if b < 8:
+            yield "plottotal", (ticks, Line([Free(tuple(range(4)))] * b), b), some
 
 
-def expression(r, depth):
-    """(its signs, its value, how tightly its last step binds)"""
-    while True:
-        if depth == 0:
-            n = r.choice([r.randrange(1, 10), r.randrange(2, 10), r.randrange(10, 100)])
-            return str(n), n, 3
-        (s, a, p), (t, b, q) = expression(r, depth - 1), expression(r, r.randrange(depth))
-        if r.random() < .5:
-            s, a, p, t, b, q = t, b, q, s, a, p
-        op, level = r.choice([("+", 1), ("-", 1), ("*", 2), ("/", 2)])
-        if op == "-" and a < b or op == "/" and (b == 0 or a % b) or op == "*" and a * b > 9999:
-            continue
-        out = (s if p >= level else f"({s})") + op + (t if q > level else f"({t})")
-        if len(out) <= 11:
-            return out, {"+": a + b, "-": a - b, "*": a * b, "/": a // b if b else 0}[op], level
-
-def expression_value(t):
-    return int(eval(t.replace("/", "//")))
+def starts():
+    """The marks and squares each kind of input starts with, the conditions on it, and check(board) -> None or what went wrong."""
+    for task, givens, takes in kinds():
+        one = start(task, givens, [t(givens) for t in takes])
+        if inputs(*one[2:4])[1] is not False:          # with some numbers of digits, no input fits
+            yield one
 
 
-def problems(**k):
-    """(task, the marks and the squares on the grid at the start, check(board) -> None or what went wrong)"""
-    for task, given, right in (*cases(**k), *more_cases(**k)):
-        args, squares = [], []
-        for n, g in enumerate(given):
-            if isinstance(g, tuple) and g[0] == "place":
-                args.append(g[1])
-            elif isinstance(g, tuple) and g[0] == "sign":
-                args.append((f"given{n}", 0))
-                squares += [(args[-1], g[1]), ((f"given{n}", 1), "_")]
-            elif isinstance(g, tuple) and g[0] == "signs":
-                args.append(f"given{n}")
-                squares += [((args[-1], i), c) for i, c in enumerate([*g[1], "_"], 1)]
-            elif isinstance(g, tuple) and g[0] == "row":
-                args.append(f"given{n}")
-                squares += [((args[-1], i), c) for i, c in enumerate([*g[2], "_"])]
-                squares += [((args[-1], -1 - i), c) for i, c in enumerate([*g[1], "_"])] if g[1] else []
-            elif isinstance(g, tuple):
-                args.append(f"given{n}")
-                signs = [int(c) if c.isdigit() else c for c in g[1]]
-                squares += [((args[-1], i), c) for i, c in enumerate(["_", *signs, "_"], -1)]
-            else:
-                args.append(f"given{n}")
-                squares += row(args[-1], g)
-        single = lambda w: isinstance(w, str) and not w[0].isdigit()
-        answers = [] if task in SETS else [("answer", 0) if single(w) else f"answer{n}" for n, w in enumerate(right)]
-        marks = [("right", (last(squares) if task in ("add", "compare") else 0,)), (task, (*args, *answers))]
+def start(task, givens, takes):
+    names, squares = [], []
+    for k, g in enumerate(givens):
+        names.append(int(g) if isinstance(g, Place) else (f"given{k}", 0) if isinstance(g, Sign) else f"given{k}")
+        squares += [] if isinstance(g, Place) else squares_of(f"given{k}", g)
+    many = 0 if task in SETS else 2 if task in TWO else 1
+    outs = [("answer", 0)] if task in ONE else [f"answer{k}" for k in range(many)]
+    right = min((-1 - g.after for g in givens if isinstance(g, N) and g.after), default=0)
 
-        def check(b):
-            if task == "factors":
-                got, want = sorted((int(read(b, x)), int(read(b, y))) for (x, y), _ in b.index.get("entry", ())), right
-            elif task == "expanded":
-                got, want = sorted(int(read(b, z)) for (_, z), _ in b.index.get("entry", ())), right
-            elif task == "mirror":
-                got = [[b.lines[a][-1 - i] for i in range(len(right[0]))] for a in args]
-                want = right
-            else:
-                got, want = [b.signs.get(a) if single(w) else read(b, a) for a, w in zip(answers, right)], list(map(str, right))
-            return None if got == want else (task, given, want, got)
-        yield task, marks, squares, check
+    def check(b):
+        values = [seen(b, f"given{k}", g) for k, g in enumerate(givens)]
+        if task == "fromdecimal":
+            want = [int(values[0] * 10 ** givens[0].after), 10 ** givens[0].after]
+        elif task == "add":
+            want = [point(sum(values), max(g.after for g in givens))]
+        else:
+            want = ANSWERS[task](*values)
+        if task in ONE:
+            got = b.signs.get(outs[0])
+        elif task == "factors":
+            got = sorted((int(read(b, x)), int(read(b, y))) for (x, y), _ in b.index.get("entry", ()))
+        elif task == "expanded":
+            got = sorted(int(read(b, z)) for (_, z), _ in b.index.get("entry", ()))
+        elif task == "mirror":
+            got = [[b.signs[a, -1 - i] for i in range(len(right_side))] for a, right_side in zip(names, want)]
+        else:
+            got, want = [read(b, a) for a in outs], [str(w) for w in want]
+        return None if got == want else (task, values, want, got)
+    return task, [("right", (right,)), (task, (*names, *outs))], squares, takes, check
