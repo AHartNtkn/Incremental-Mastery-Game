@@ -1,13 +1,15 @@
 // "Add": two numbers added column by column. The first number lies as beads, one tray to a place. Each digit of the
-// second is a bag that pours into whatever tray it is let go over. Beads settle into ten-frames, and each frame's clump,
-// full or not, can be carried to any tray: a ten arrives as one bead, fewer arrive as they are. The sum is how many
-// each tray holds, read off in a row.
+// second is a bag that pours into whatever tray it is let go over. Poured beads lie loose. The player makes a ten by
+// laying an empty ten frame on a heap: it takes ten beads, or all there are if fewer. A frame can be carried to any
+// tray: a full one arrives as one bead, a part-filled one as the beads it holds. A ten already carried waits as a
+// bead above its column until it is put in. The sum is how many each tray holds, read off in a row.
 import { translate, type Svgx } from "dragology";
 import { C, DIGIT, digit, place, places, slot } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Rect, Ui } from "../table";
 
-/** A bead. A carried one stands for the ten in `ten`, which came from place `from`. */
-type Bead = { id: string; bag?: number; ten?: Bead[]; from?: number };
+/** A bead. A carried one stands for a ten: the one in `ten`, which came from place `from`, or, for one that was
+ *  given (`given` is the place it waits above), a ten made before this work. `frame`: the ten frame that holds it. */
+type Bead = { id: string; bag?: number; ten?: Bead[]; from?: number; given?: number; frame?: number };
 type S = {
   a?: string;
   b?: string;
@@ -22,8 +24,12 @@ type S = {
   point?: number;
   /** The trays the player has put something in or taken something from. */
   touched: number[];
-  /** How many clumps and beads have been carried. */
+  /** How many clumps and beads have been carried, and frames laid. */
   carries: number;
+  /** The columns that are asked for, if only some are. */
+  ask: number[];
+  /** The places above which a carried ten is given. */
+  carried: number[];
 };
 
 const NUMBER = /^\d+(\.\d+)?$/;
@@ -47,13 +53,17 @@ function lay(beads: S["beads"], n: string): S["beads"] {
 const GAP = 8, WIDE = 776;
 const SHELF = 56, FIRST_Y = 57, TRAY_Y = 104, TRAY_H = 250, SUM_Y = 358, H = 404;
 const PITCH = 41, FRAME = { w: 100, h: 40 };
-const BAG = { w: 40, h: 56, pitch: 44 }, PLUS = 26, DOT = 34;
+const BAG = { w: 40, h: 56, pitch: 44 }, PLUS = 26, DOT = 34, ROW = 20;
+/** Where the empty ten frames are kept, at the right end of the shelf. */
+const stock = (t: Trays): Rect => ({ x: t.width - FRAME.w - 6, y: 4, w: FRAME.w + 6, h: FRAME.h + 6 });
+/** Where a given carried ten waits above its column. */
+const ledge = (t: Trays, p: number): Rect => ({ x: t.x(p) + t.w / 2 - 54, y: FIRST_Y + 6, w: 32, h: 32 });
 
 /** The trays: always six for whole numbers, or three places before the point and two after, so that their number does
  *  not say whether a digit in front will come; more only for longer numbers. */
 function trays(s: S) {
   const all = [s.a, s.b].flatMap((n) => (n === undefined ? [] : places(n).map((x) => x.i)));
-  const used = Object.keys(s.beads).map(Number).filter((p) => count(s, p));
+  const used = [...Object.keys(s.beads).map(Number).filter((p) => count(s, p)), ...s.carried, ...s.ask];
   const dec = needsPoint(s);
   const hi = Math.max(dec ? 2 : 5, ...all, ...used), lo = Math.min(dec ? -2 : 0, ...all, ...used);
   const n = hi - lo + 1;
@@ -106,49 +116,70 @@ const without = (s: S, p: number, gone: Bead[]) => (s.beads[p] ?? []).filter((x)
 const put = (s: S, p: number, more: Bead[], beads = s.beads): S["beads"] => ({ ...beads, [p]: [...(beads[p] ?? []), ...more] });
 const touch = (s: S, ...ps: number[]) => [...new Set([...s.touched, ...ps])];
 
+const loose = (s: S, p: number) => (s.beads[p] ?? []).filter((x) => x.frame === undefined);
+const frames = (s: S, p: number) => [...new Set((s.beads[p] ?? []).flatMap((x) => (x.frame === undefined ? [] : [x.frame])))];
+const bare = ({ frame: _, ...x }: Bead): Bead => x;
+/** Whether the given ten above place p is still waiting there. */
+const waits = (s: S, p: number) => !Object.values(s.beads).some((l) => l.some(function has(x): boolean { return x.given === p || !!x.ten?.some(has); }));
+
 /** A poured bag's beads, while every one of them still lies loose in the tray it went to. */
 function still(s: S, k: number): Bead[] | undefined {
-  const mine = (s.beads[s.poured[k]] ?? []).filter((x) => x.bag === k);
+  const mine = loose(s, s.poured[k]).filter((x) => x.bag === k);
   return mine.length === Number(bags(s)[k].d) ? mine : undefined;
 }
 
 function drops(s: S): Drop<S>[] {
   const t = trays(s), home = shelf(s).zone, out: Drop<S>[] = [];
-  const add = { skill: "sum.1" }, carry = { skill: "group40.1" };
+  const work = { skill: "group40.1" };
   bags(s).forEach((b, k) => {
     if (b.d === "0") return;
     const piece = `bag${k}`, from = s.poured[k];
     if (from === undefined) {
       const fresh = Array.from({ length: Number(b.d) }, (_, j) => ({ id: `b${k}.${j}`, bag: k }));
-      for (const p of t.list) out.push({ piece, step: add, zone: trayRect(t, p), to: { ...s, beads: put(s, p, fresh), poured: { ...s.poured, [k]: p }, touched: touch(s, p) } });
+      for (const p of t.list) out.push({ piece, step: work, zone: trayRect(t, p), to: { ...s, beads: put(s, p, fresh), poured: { ...s.poured, [k]: p }, touched: touch(s, p) } });
       return;
     }
     const mine = still(s, k);
     if (!mine) return;
     const left = { ...s.beads, [from]: without(s, from, mine) };
-    for (const p of t.list) if (p !== from) out.push({ piece, step: add, zone: trayRect(t, p), to: { ...s, beads: put(s, p, mine, left), poured: { ...s.poured, [k]: p }, touched: touch(s, from, p) } });
+    for (const p of t.list) if (p !== from) out.push({ piece, step: work, zone: trayRect(t, p), to: { ...s, beads: put(s, p, mine, left), poured: { ...s.poured, [k]: p }, touched: touch(s, from, p) } });
     const { [k]: _, ...rest } = s.poured;
     out.push({ piece, step: "move", zone: home, to: { ...s, beads: left, poured: rest } });
   });
+  for (const p of s.carried) {
+    if (!waits(s, p)) continue;
+    const ten: Bead = { id: `g${p}`, ten: [], given: p };
+    for (const q of t.list) out.push({ piece: `g${p}`, step: work, zone: trayRect(t, q), to: { ...s, beads: put(s, q, [ten]), touched: touch(s, q) } });
+  }
   for (const p of t.list) {
-    const here = s.beads[p] ?? [];
+    const here = s.beads[p] ?? [], free = loose(s, p);
+    // an empty frame laid on a heap takes ten of its beads, or all of them
+    if (free.length) {
+      const taken = free.slice(0, 10);
+      const beads = { ...s.beads, [p]: here.map((x) => (taken.includes(x) ? { ...x, frame: s.carries } : x)) };
+      out.push({ piece: "stock", step: work, zone: trayRect(t, p), to: { ...s, beads, touched: touch(s, p), carries: s.carries + 1 } });
+    }
     /** Take `gone` out of this tray and set them down in another: `whole`, as the one bead that stands for them. */
     const move = (piece: string, gone: Bead[], whole: boolean) => {
       const left = { ...s.beads, [p]: without(s, p, gone) };
       for (const q of t.list) {
         if (q === p) continue;
         // a bead set back where it came from is its ten again
-        const there = whole ? [{ id: `c${s.carries}`, ten: gone, from: p }] : gone.flatMap((x) => (x.ten && x.from === q ? x.ten : [x]));
-        out.push({ piece, step: carry, zone: trayRect(t, q), to: { ...s, beads: put(s, q, there, left), touched: touch(s, p, q), carries: s.carries + 1 } });
+        const there = whole ? [{ id: `c${s.carries}`, ten: gone.map(bare), from: p }] : gone.map(bare).flatMap((x) => (x.ten && x.from === q ? x.ten : [x]));
+        out.push({ piece, step: work, zone: trayRect(t, q), to: { ...s, beads: put(s, q, there, left), touched: touch(s, p, q), carries: s.carries + 1 } });
       }
     };
-    // the clumps as they lie, the full ones and the other alike
-    for (let f = 0; f * 10 < here.length; f++) {
-      const clump = here.slice(f * 10, f * 10 + 10);
-      move(`f${p}.${f}`, clump, clump.length === 10);
+    for (const f of frames(s, p)) {
+      const held = here.filter((x) => x.frame === f);
+      move(`f${f}`, held, held.length === 10);
+      out.push({ piece: `f${f}`, step: "move", zone: stock(t), to: { ...s, beads: { ...s.beads, [p]: here.map((x) => (x.frame === f ? bare(x) : x)) } } });
     }
-    // a carried bead can also be taken up again by itself
-    for (const x of here) if (x.ten) move(x.id, [x], false);
+    if (free.length > 1 || (free.length === 1 && !free[0].ten)) move(`l${p}`, free, false);
+    // a carried bead can also be taken up by itself
+    for (const x of free) if (x.ten) {
+      move(x.id, [x], false);
+      if (x.given !== undefined) out.push({ piece: x.id, step: "move", zone: ledge(t, x.given), to: { ...s, beads: { ...s.beads, [p]: without(s, p, [x]) } } });
+    }
   }
   if (needsPoint(s)) {
     for (const g of t.list.slice(0, -1)) if (g !== s.point) out.push({ piece: "point", step: { skill: "sum.2" }, zone: gapRect(t, g), to: { ...s, point: g } });
@@ -167,44 +198,44 @@ function bead(x: Bead, p: number): Svgx {
     <g>
       <circle r={9} fill={c.line} />
       {x.ten
-        ? <g><circle r={6} fill="none" stroke={C.paper} strokeWidth={2.2} /><circle r={9} fill="none" stroke={C.ink} strokeWidth={1.5} /></g>
+        ? <g><circle r={15} fill={C.paper} opacity={0.01} /><circle r={6} fill="none" stroke={C.paper} strokeWidth={2.2} /><circle r={9} fill="none" stroke={C.ink} strokeWidth={1.5} /></g>
         : <circle transform={translate(-3, -3.2)} r={2.6} fill={C.paper} opacity={0.55} />}
     </g>);
 }
 
+const hole = (j: number, stroke: string): Svgx => <circle transform={translate((j % 5) * 20 + 10, j < 5 ? 30 : 10)} r={6.5} fill="none" stroke={stroke} strokeWidth={1.2} />;
+/** A ten frame, with the beads it holds, from its top left. */
+function frame(held: Bead[], p: number, ui: Ui): Svgx {
+  return (
+    <g>
+      <rect transform={translate(1.5, 2.5)} width={FRAME.w} height={FRAME.h} rx={8} fill={C.ink} opacity={0.12} />
+      <rect width={FRAME.w} height={FRAME.h} rx={8} fill={C.paper} stroke={WOOD.edge} strokeWidth={held.length === 10 ? 2.5 : 1.5} />
+      <g>{Array.from({ length: 10 - held.length }, (_, n) => hole(held.length + n, C.line))}</g>
+      {held.map((x, j) => (
+        <g id={x.id} {...(ui.can(x.id) ? ui.piece(x.id) : { pointerEvents: "none" })} transform={translate((j % 5) * 20 + 10, j < 5 ? 30 : 10)}>{bead(x, p)}</g>))}
+    </g>);
+}
+
 function tray(s: S, t: Trays, p: number, ui: Ui): Svgx {
-  const here = s.beads[p] ?? [], sc = Math.min(1, (t.w - 4) / FRAME.w);
-  const frames = Math.ceil(here.length / 10), pitch = Math.min(PITCH, (TRAY_H - 6) / Math.max(1, frames));
-  const k = Math.min(sc, pitch / PITCH);
-  const holes = (from: number, stroke: string) => Array.from({ length: 10 - from }, (_, n) => {
-    const j = from + n;
-    return <circle transform={translate((j % 5) * 20 + 10, j < 5 ? 30 : 10)} r={6.5} fill="none" stroke={stroke} strokeWidth={1.2} />;
-  });
-  const out: Svgx[] = [];
-  for (let f = 0; f < frames; f++) {
-    const clump = here.slice(f * 10, f * 10 + 10);
-    out.push(
-      <g {...ui.piece(`f${p}.${f}`)} transform={translate(t.x(p) + (t.w - FRAME.w * k) / 2, TRAY_Y + TRAY_H - 4 - (f + 1) * pitch + 1)}>
-        <g transform={`scale(${k})`}>
-          <rect transform={translate(1.5, 2.5)} width={FRAME.w} height={FRAME.h} rx={8} fill={C.ink} opacity={0.12} />
-          <rect width={FRAME.w} height={FRAME.h} rx={8} fill={C.paper} stroke={WOOD.edge} strokeWidth={1.5} />
-          <g>{holes(clump.length, C.line)}</g>
-          {clump.map((x, j) => (
-            <g {...(x.ten ? ui.piece(x.id) : { id: x.id, pointerEvents: "none" })} transform={translate((j % 5) * 20 + 10, j < 5 ? 30 : 10)}>{bead(x, p)}</g>))}
-        </g>
-      </g>);
-  }
+  const k = Math.min(1, (t.w - 4) / FRAME.w), left = t.x(p) + (t.w - FRAME.w * k) / 2, floor = TRAY_Y + TRAY_H - 4;
+  const held = frames(s, p).map((f) => ({ f, beads: (s.beads[p] ?? []).filter((x) => x.frame === f) }));
+  const free = loose(s, p), rows = Math.ceil(free.length / 5);
+  const room = TRAY_H - 8 - held.length * PITCH, pitch = Math.min(ROW, room / Math.max(1, rows));
+  const above = floor - held.length * PITCH;
   return (
     <g id={`tray${p}`}>
       <g transform={translate(t.x(p), TRAY_Y)}>
         <rect width={t.w} height={TRAY_H} rx={12} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
         <rect transform={translate(3, 3)} width={t.w - 6} height={TRAY_H - 6} rx={9} fill={WOOD.floor} />
       </g>
-      {frames ? null : (
-        <g id={`empty${p}`} transform={translate(t.x(p) + (t.w - FRAME.w * sc) / 2, TRAY_Y + TRAY_H - 4 - PITCH + 1)}>
-          <g transform={`scale(${sc})`} opacity={0.7}>{holes(0, C.line)}</g>
-        </g>)}
-      {out}
+      {held.map(({ f, beads }, n) => <g {...ui.piece(`f${f}`)} transform={`${translate(left, floor - (n + 1) * PITCH + 1)} scale(${k})`}>{frame(beads, p, ui)}</g>)}
+      {free.length ? (
+        <g {...ui.piece(`l${p}`)} transform={`${translate(left, above - rows * pitch)} scale(${k})`}>
+          <rect width={FRAME.w} height={rows * pitch} rx={9} fill={C.paper} opacity={0.01} />
+          {free.map((x, j) => (
+            <g id={x.id} {...(x.ten && ui.can(x.id) ? ui.piece(x.id) : {})}
+              transform={translate((j % 5) * 20 + 10, rows * pitch - (Math.floor(j / 5) + 0.5) * pitch)}>{bead(x, p)}</g>))}
+        </g>) : null}
     </g>);
 }
 
@@ -250,8 +281,23 @@ function draw(s: S, ui: Ui): Svgx {
   const wide = (p: number) => (figures(p).length > 1 ? 24 + figures(p).length * 12 : DIGIT.w);
   const sumBox = shown.length ? { x: middle(shown[0]) - 30, w: middle(shown[shown.length - 1]) - middle(shown[0]) + 60 } : { x: 0, w: 0 };
   const aSlot = slotA(t);
+  const st = stock(t);
   return (
     <g>
+      {s.ask.map((p) => (
+        <rect id={`ask${p}`} transform={translate(t.x(p) - 3, FIRST_Y - 1)} width={t.w + 6} height={H - FIRST_Y + 1} rx={14} fill={C.warmFill} stroke={C.warm} strokeWidth={2.5} />))}
+      <g {...ui.piece("stock")} transform={translate(st.x + 3, st.y + 3)}>
+        <g transform={translate(3, -3)}>{frame([], 0, ui)}</g>
+        <g>{frame([], 0, ui)}</g>
+      </g>
+      {s.carried.map((p) => {
+        const l = ledge(t, p);
+        return (
+          <g id={`ledge${p}`}>
+            <circle transform={translate(l.x + 16, l.y + 16)} r={15} fill={C.slot} stroke={C.line} strokeWidth={1.5} />
+            {waits(s, p) ? <g transform={`${translate(l.x, l.y)} scale(1)`}><g {...ui.piece(`g${p}`)} transform={translate(16, 16)}>{bead({ id: "", ten: [] }, p)}</g></g> : null}
+          </g>);
+      })}
       <rect id="plank" transform={translate(0, SHELF - 2)} width={sh.zone.w} height={3} rx={1.5} fill={WOOD.edge} />
       <g id="plus" transform={translate(11, 32)}>
         <path d="M-8 0H8M0 -8V8" stroke={C.ink} strokeWidth={3.5} strokeLinecap="round" />
@@ -316,13 +362,14 @@ export const addition: Kind<S> = {
   kind: "addition",
   name: "Add",
   skills: {
-    "group40.1": "Carry a clump of beads to another tray; a ten arrives there as one bead.",
-    "sum.1": "Pour the bag of one digit of the second number into a tray.",
+    "group40.1": "Pour a digit's bag or put a carried bead into a tray; lay a ten frame on a heap; carry a frame or beads to another tray.",
+    "sum.1": "No drag of its own: the column work, column after column.",
     "sum.2": "Set the point down in a gap between the figures of the sum.",
   },
   start(g) {
     const a = given(g.a), b = given(g.b);
-    return { a, b, beads: a === undefined ? {} : lay({}, a), poured: {}, touched: [], carries: 0 };
+    const list = (v: unknown) => (Array.isArray(v) ? v.map(Number) : []);
+    return { a, b, beads: a === undefined ? {} : lay({}, a), poured: {}, touched: [], carries: 0, ask: list(g.ask), carried: list(g.carried) };
   },
   size: (s) => ({ w: Math.max(trays(s).width, shelf(s).zone.w), h: H }),
   draw,
@@ -332,6 +379,7 @@ export const addition: Kind<S> = {
   card: (s) => `${s.a ?? "?"} + ${s.b ?? "?"}`.slice(0, 22),
   samples: [
     { a: "7", b: "8" }, { a: "99999", b: "99999" }, { a: "748", b: "395" }, { a: "58", b: "67" }, { a: "40007", b: "0" },
+    { a: "748", b: "395", ask: [0, 2], carried: [2] }, { a: "99999", b: "99999", ask: [4], carried: [4, 0] },
     { a: "3.5", b: "12.75" }, { a: "99.99", b: "99.99" }, { a: "0.5", b: "0.5" }, { a: "12", b: "3.4" }, { a: "5" }, { b: "5" },
   ],
 };
