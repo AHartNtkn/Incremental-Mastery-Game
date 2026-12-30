@@ -1,0 +1,2933 @@
+{
+ "skill": "plus:ad",
+ "example": {
+  "id": "example",
+  "parts": [
+   {
+    "kind": "top-up",
+    "givens": {
+     "path": "385"
+    }
+   }
+  ],
+  "answer": [
+   {
+    "part": 0,
+    "piece": "socket0.straight",
+    "value": "5"
+   },
+   {
+    "part": 0,
+    "piece": "socket1.over",
+    "value": "7"
+   }
+  ],
+  "solution": [
+   {
+    "piece": "p0.c5.0",
+    "at": [
+     442,
+     348
+    ],
+    "say": "3, and 5 more, is 8. So 5 goes straight across."
+   },
+   {
+    "piece": "p0.c7.0",
+    "at": [
+     598,
+     240
+    ],
+    "say": "No amount takes 8 up to 5. Go past ten, to 15: 8 and 7 more is 15."
+   }
+  ],
+  "why": "One step of each way. The first stays under ten and the second cannot, so the player handles both arrivals once. The amounts and ways are in no other problem's start, so copying them passes nothing."
+ },
+ "practice": [
+  {
+   "id": "practice-1",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "263"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "7"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      598,
+      240
+     ]
+    }
+   ],
+   "why": "Two steps, one of each way, both small to picture: 4 up to 6, then 7 from 6 to 13. Taking the smaller from the larger gives 3 on the second."
+  },
+  {
+   "id": "practice-2",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "582"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "4"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      598,
+      240
+     ]
+    }
+   ],
+   "why": "Again one of each, with the step past ten now needing only a few: 8 to 12. The difference of 8 and 2 is 6, the right amount is 4."
+  },
+  {
+   "id": "practice-3",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "9402"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "2"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      364,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      520,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      676,
+      348
+     ]
+    }
+   ],
+   "why": "Three steps. It opens past ten from 9, then from 4 reaches exactly ten, then starts from 0."
+  },
+  {
+   "id": "practice-4",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "58351"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "6"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Four steps, the hard length. Two ways go past ten, and 8 to 3 is one where the difference happens to be right, so the way has to be chosen and not only the amount."
+  },
+  {
+   "id": "practice-5",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "82967"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "1"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c7.2",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Four steps with near neighbours: 9 to 6 and 8 to 2 look like small steps down and are large steps up."
+  }
+ ],
+ "pool": [
+  {
+   "id": "hard-1",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "72860"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "4"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Ends by reaching ten exactly, where the sign reads 10 and the amount is what is left to ten."
+  },
+  {
+   "id": "hard-2",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "90472"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "5"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Starts at 9, where one more already reaches ten, then starts from 0."
+  },
+  {
+   "id": "hard-3",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "41638"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "5"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c7.1",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c5.2",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Alternates past and straight, so no habit of one way survives it."
+  },
+  {
+   "id": "hard-4",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "58092"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "3"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c3.1",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Reaches nine more than 0 straight, then leaves 9 for 2 past ten."
+  },
+  {
+   "id": "hard-5",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "36914"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "3"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c3.1",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c3.2",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "3 to 6 to 9 invites adding 3 again, and the next step is 2."
+  },
+  {
+   "id": "hard-6",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "80751"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "6"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Eight to exactly ten, then 0 up to 7, then two steps down that are both past ten."
+  },
+  {
+   "id": "hard-7",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "24639"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "6"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c2.1",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Small straight steps around one step past ten from 6 to 3, which looks like 3 less and is 7 more."
+  },
+  {
+   "id": "hard-8",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "13520"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "8"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c2.1",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Ends at 0 from 2, after a step from 5 to 2 that the difference gets wrong."
+  },
+  {
+   "id": "hard-9",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "67523"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "1"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c1.1",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Neighbouring digits: 6 to 7 adds 1, while 7 to 5 adds 8."
+  },
+  {
+   "id": "hard-10",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "99081"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "3"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Opens with a digit that stays, where nothing is added, then 9 to 0 and 8 to 1."
+  },
+  {
+   "id": "hard-11",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "89340"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "6"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c1.1",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "8 to 9 and 3 to 4 add 1. Between and after them, 9 to 3 and 4 to exactly ten go past ten."
+  },
+  {
+   "id": "hard-12",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "17845"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "1"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.1",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c1.2",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "One step past ten among three straight ones, hidden in the middle."
+  },
+  {
+   "id": "hard-13",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "62051"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "6"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.1",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Two steps past ten, one straight, one past ten again, with 0 first reached and then started from."
+  },
+  {
+   "id": "hard-14",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "48827"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "5"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c4.1",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Holds a digit that stays between two steps of 4, then drops past ten from 8 to 2."
+  },
+  {
+   "id": "hard-15",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "31966"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c8.1",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Three to one is almost a whole ten more; the last digit stays."
+  },
+  {
+   "id": "hard-16",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "70294"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "5"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Seven to exactly ten, then from 0, then a step of five past ten after one of seven."
+  },
+  {
+   "id": "hard-17",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "54386"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "8"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c9.1",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Two steps of nine past ten in a row, each looking like one less."
+  },
+  {
+   "id": "hard-18",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "05737"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "4"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Starts at 0, where the amount is the next digit itself, and nowhere else is it."
+  },
+  {
+   "id": "hard-19",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "26624"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "2"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "A digit that stays, then 6 to 2 past ten."
+  },
+  {
+   "id": "hard-20",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "92158"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "3"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c3.1",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Nine to 2 and 2 to 1, then straight up twice."
+  },
+  {
+   "id": "hard-21",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "47110"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "9"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Seven to 1, a stay, then 1 down to 0, which is nine more."
+  },
+  {
+   "id": "hard-22",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "85963"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "7"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c7.1",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c7.3",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Down, up, down, down, with the only straight step from 5 to 9."
+  },
+  {
+   "id": "hard-23",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "03224"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "2"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "From 0, down by one, a stay, and up by two: the smallest moves of each sort."
+  },
+  {
+   "id": "hard-24",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "68770"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "3"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Ends by going from 7 to exactly ten after a stay."
+  },
+  {
+   "id": "hard-25",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "15429"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "7"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Two neighbouring steps down, 5 to 4 to 2, adding 9 and 8."
+  },
+  {
+   "id": "hard-26",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "33895"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "6"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Opens with a stay, ends by going from 9 to 15."
+  },
+  {
+   "id": "hard-27",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "79462"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "6"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c2.1",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Two small straight steps of 2, each followed by one past ten: 9 to 4 adds 5, 6 to 2 adds 6."
+  },
+  {
+   "id": "hard-28",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "20856"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "1"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c8.1",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Two to exactly ten, then up to 8, down to 5 and up one."
+  },
+  {
+   "id": "hard-29",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "50943"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "9"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c5.1",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c9.2",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Five to exactly ten, 0 to 9, 9 to 4, then 4 to 3, which looks like 1 less and is 9 more."
+  },
+  {
+   "id": "hard-30",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "64187"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "9"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c7.2",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "6 to 4, 4 to 1 and 8 to 7 go past ten; 1 to 8 does not, though it is a long step."
+  },
+  {
+   "id": "hard-31",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "01253"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "8"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c1.1",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Climbs from 0 by small amounts, so the one step past ten at the end is easy to take straight."
+  },
+  {
+   "id": "hard-32",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "30655"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Three to exactly ten, then six from 0, and ends on a stay."
+  },
+  {
+   "id": "hard-33",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "15397"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "8"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.2",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Ways alternate at every step."
+  },
+  {
+   "id": "hard-34",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "44974"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.straight",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "7"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      286,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "A stay, a step of five up, then two steps down."
+  },
+  {
+   "id": "hard-35",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "76985"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "7"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c9.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c9.1",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Three steps down around one step up of three."
+  },
+  {
+   "id": "hard-36",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "52082"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "4"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c8.2",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Five to 2, 2 to exactly ten, then from 0 and down again."
+  },
+  {
+   "id": "hard-37",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "63819"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.over",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.straight",
+     "value": "8"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      598,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      754,
+      348
+     ]
+    }
+   ],
+   "why": "Ways alternate in pairs of different sizes: 7, 5, 3 and 8 more."
+  },
+  {
+   "id": "hard-38",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "90175"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "8"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c1.1",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Nine to exactly ten, then from 0, then one more, then six, then down by two."
+  },
+  {
+   "id": "hard-39",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "41773"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "6"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.2",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "A stay between a long straight step and a step down of four."
+  },
+  {
+   "id": "hard-40",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "85261"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "5"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c7.1",
+     "at": [
+      442,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "8 to 5 and 5 to 2 look alike and both add 7; only 2 to 6 goes straight."
+  },
+  {
+   "id": "hard-41",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "path": "70083"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "socket0.over",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "socket1.straight",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "socket2.straight",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "socket3.over",
+     "value": "5"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      286,
+      240
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      442,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      598,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      754,
+      240
+     ]
+    }
+   ],
+   "why": "Seven to exactly ten, a stay at 0, straight up to 8, and 8 to 3."
+  }
+ ]
+}

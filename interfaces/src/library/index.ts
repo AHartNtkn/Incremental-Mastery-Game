@@ -17,12 +17,13 @@ import { fourSides } from "./grade4/four_sides";
 import { linePlot } from "./grade4/line_plot";
 import { mirrorPicture } from "./grade4/mirror_picture";
 import { triangleSides } from "./grade4/triangle_sides";
+import { topUp } from "./grade4/top_up";
 import type { AnyKind, Kinds } from "./table";
 
 const by = (...kinds: AnyKind[]): Kinds => Object.fromEntries(kinds.map((k) => [k.kind, k]));
 
 export const KINDS: Record<string, Kinds> = { grade4: by(
-  addition, compareNumbers, foldCheck, multiplication, shortDivision, subtraction, cutZeros, rounding, placeValue, decimalFraction, longDivision, multipleTest,
+  addition, topUp, compareNumbers, foldCheck, multiplication, shortDivision, subtraction, cutZeros, rounding, placeValue, decimalFraction, longDivision, multipleTest,
   fourSides, linePlot, mirrorPicture, triangleSides,
 ) };
 
