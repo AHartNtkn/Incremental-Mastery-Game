@@ -6,8 +6,9 @@ export const C = {
   ink: "#0f172a", muted: "#64748b", line: "#cbd5e1", paper: "#ffffff", table: "#f8fafc", slot: "#f1f5f9",
   accent: "#2563eb", warm: "#b45309", warmFill: "#fef3c7",
 };
-/** A colour for each place, from the ones up: digits of the same worth have the same colour everywhere. Places after
- *  the point take the last ones, tenths first. */
+/** A colour for each place, from the ones up; places after the point take the last ones, tenths first. A written number
+ *  is never coloured by place, because then lining two numbers up would be matching colours instead of knowing places.
+ *  A component may colour what the player has already put in a place. */
 const PLACES = [
   { fill: "#dbeafe", line: "#2563eb" }, { fill: "#dcfce7", line: "#15803d" }, { fill: "#fef3c7", line: "#b45309" },
   { fill: "#fce7f3", line: "#be185d" }, { fill: "#ede9fe", line: "#6d28d9" }, { fill: "#cffafe", line: "#0e7490" },
@@ -16,10 +17,11 @@ const AFTER = [{ fill: "#e2e8f0", line: "#475569" }, { fill: "#f5f5f4", line: "#
 /** The colour of place `i`: 0 is the ones, 1 the tens, -1 the tenths. */
 export const place = (i: number) => (i < 0 ? AFTER[Math.min(-i - 1, 1)] : PLACES[i % PLACES.length]);
 
-/** One digit in its square. */
+const PLAIN = { fill: "#fffbeb", line: "#a8a29e" };
+/** One digit in its square, plain, or in the colour of place `i` once the player has settled its place. */
 export const DIGIT = { w: 34, h: 44 };
-export function digit(d: string | number, i: number, size = DIGIT): Svgx {
-  const c = place(i);
+export function digit(d: string | number, size = DIGIT, i?: number): Svgx {
+  const c = i === undefined ? PLAIN : place(i);
   return (
     <g>
       <rect width={size.w} height={size.h} rx={7} fill={c.fill} stroke={c.line} strokeWidth={1.5} />
@@ -38,7 +40,7 @@ export const numberWidth = (n: string, size = DIGIT) => places(n).length * size.
 export function number(n: string, size = DIGIT): Svgx {
   return (
     <g>
-      {places(n).map(({ d, i }, k) => <g transform={translate(k * size.w + (i < 0 ? POINT : 0), 0)}>{digit(d, i, size)}</g>)}
+      {places(n).map(({ d, i }, k) => <g transform={translate(k * size.w + (i < 0 ? POINT : 0), 0)}>{digit(d, size)}</g>)}
       {n.includes(".") ? <circle transform={translate(n.indexOf(".") * size.w + POINT / 2, size.h - 7)} r={3.5} fill={C.ink} /> : null}
     </g>);
 }

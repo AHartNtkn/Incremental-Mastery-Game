@@ -75,7 +75,7 @@ Think of several genuinely different designs from that start, weigh them against
 - A wrong move is as possible as a right one, and shows itself only in how things then lie.
 - At the largest values every piece is still at least 30 pixels to grab and every numeral at least 16 pixels tall, within the size above.
 - The fewer drags for a skilled hand the better. Count them at the largest values.
-- Written numbers look the same on every component: a strip of digits, each in its square, coloured by place (interfaces/src/library/look.tsx). Use other pictures wherever they make the idea clearer.
+- Written numbers look the same on every component: a strip of digits, each in its plain square (interfaces/src/library/look.tsx). They are not coloured by place, since that would show which digits belong together. Use other pictures wherever they make the idea clearer.
 
 {KEEP_OUT}
 
