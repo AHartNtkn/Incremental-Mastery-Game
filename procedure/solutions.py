@@ -23,7 +23,7 @@ divided/<problem>.<solution>.json   (P step 2; written by job 2)
                               an earlier step
                    produces   what it produces, written the way the problem's givens are (numbers, lists, points
                               and so on), never as a sentence (P step 2)
-                   inputs     (where a rule applies to the step: procedure/rules.py) {name: value}, the values it
+                   inputs     (where a rule applies to the step) {name: value}, the values it
                               works on, each taken from what works_on refers to
                    rule       (where the step's skill has several own rules) the one it uses
                    decides    (only for a step that decides which step comes next or what a step works on) the
@@ -62,7 +62,7 @@ labels.json   (P step 3; written by job 3)
                  than its collected solutions show (for "Choosing between them is a skill of its own only where
                  other problems of the same form can be solved with just one of them")
 
-lookup/answers.json   the yes/no answers to lookup/questions.json (procedure/lookup.py)
+lookup/answers.json   the yes/no answers to lookup/questions.json
 
 The reader below checks only what the files must be for steps 3 and 4 to run on them: ids that exist, steps that
 work on what exists before them, every result used, and every step labelled. Whether a division follows P step 2

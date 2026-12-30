@@ -1,5 +1,5 @@
 // Content selection. A subject is any folder content/<subject>/ whose pipeline has written
-// content/<subject>/dag.json (the dag stage, procedure/dag.py); its items are the interfaces stage's output
+// content/<subject>/dag.json (procedure/decompose.py); its items are the interfaces stage's output
 // interfaces/src/<subject>/items.json, played on its components in the library (interfaces/src/library/index.ts)
 // and judged by its rules (content/<subject>/procedure/productions.py and the files beside it, run in Pyodide:
 // interfaces/src/engine/rules.ts); its items' par is the durations stage's durations.out.json; its town is the

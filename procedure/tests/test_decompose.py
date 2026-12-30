@@ -78,7 +78,7 @@ def test_repeated_steps_are_named_once():
 @pytest.mark.parametrize("folder", SUBJECTS, ids=lambda p: p.parent.name)
 def test_stored_problems_play_as_stored(folder):
     W = D.build(folder)
-    skills = {s["id"]: s for s in json.loads((folder / "skills.json").read_text())["skills"]}
+    skills = {s["id"]: s for s in json.loads((folder.parent / "dag.json").read_text())["nodes"]}
     stored = json.loads((folder / "problems.json").read_text())
     assert set(skills) == set(W["up"]) == set(stored)
     w, pruned = D.Worker(W["domain"], W["rules"]), {m for m, v in W["domain"].MOVES.items() if v[2]} | set(W["pruned"])

@@ -30,60 +30,6 @@
     "divided/*.json"
    ],
    "note": "Job 2 divides each solution in collected.json into divided/<problem>.<solution>.json; the command checks the files (format in procedure/solutions.py)."
-  },
-  {
-   "id": "label",
-   "governs": "procedure/P.md step 3 and the rules under it; procedure/tasks.md job 3",
-   "run": [
-    [
-     "python3",
-     "../../../procedure/lookup.py",
-     "questions",
-     "../../euclid-book1"
-    ]
-   ],
-   "outputs": [
-    "labels.json",
-    "lookup/questions.json"
-   ],
-   "note": "Job 3 writes labels.json; the command writes the questions the sources must answer (procedure/lookup.py)."
-  },
-  {
-   "id": "lookup",
-   "governs": "procedure/tasks.md job 3 (the yes/no tool)",
-   "run": [
-    [
-     "python3",
-     "../../../procedure/lookup.py",
-     "check",
-     "../../euclid-book1"
-    ]
-   ],
-   "outputs": [
-    "lookup/answers.json"
-   ],
-   "note": "The collecting side answers each question in lookup/answers.json, yes or no only; the command refuses anything else."
-  },
-  {
-   "id": "dag",
-   "governs": "procedure/P.md steps 3 and 4; procedure/tasks.md \"What crosses between them\"",
-   "run": [
-    [
-     "python3",
-     "../../../procedure/dag.py",
-     "../../euclid-book1"
-    ],
-    [
-     "python3",
-     "../../../procedure/definitions.py",
-     "../../euclid-book1"
-    ]
-   ],
-   "outputs": [
-    "/content/euclid-book1/dag.json",
-    "skill_problems.json",
-    "/content/euclid-book1/skills.json"
-   ]
   }
  ]
 }

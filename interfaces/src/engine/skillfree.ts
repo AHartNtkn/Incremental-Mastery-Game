@@ -15,7 +15,7 @@
 export type Draw = { classes: number[]; accepts: number[][]; g: number[]; sheet: boolean;
   /** Per seed whose problem has prerequisites of its own (P, locked, "Made for this skill"): the skills beyond
    *  the item's skill and its prerequisites that the problem needs (content/<subject>/procedure/solved,
-   *  procedure/prereqs.py). It is posed only once the player has learned all of them; a seed not listed
+   *  procedure/decompose.py). It is posed only once the player has learned all of them; a seed not listed
    *  needs none. */
   needs?: Record<number, string[]> };
 

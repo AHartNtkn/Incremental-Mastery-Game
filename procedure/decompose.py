@@ -4,7 +4,8 @@
 
 The folder holds the domain (board.py: what the screen can hold, the moves, what can be seen, problems with their
 right answers), the methods (methods.txt: for every task, rules that say what to do at each cue) and the names
-(names.json). Nothing here knows the subject.
+(names.json). Nothing here knows the subject. Writes content/<subject>/dag.json, the skill graph the game reads, and
+problems.json beside the methods.
 
 1. run      do every problem by the methods; a cue no rule or two rules answer, or a wrong result, stops the build
 2. unfold   put the steps of every mark that only names a group of steps in its place
@@ -481,6 +482,7 @@ def near(up):
 
 
 def main(folder):
+    folder = folder.resolve()
     W = build(folder)
     rule = {r.id: str(r) for r in W["rules"]} | {m: v[0] for m, v in W["domain"].MOVES.items()}
     names = json.loads((folder / "names.json").read_text())
@@ -495,12 +497,14 @@ def main(folder):
             does[b].append(b.split(".")[0])
     for b, ts in W["also"].items():
         does[b] += ts
-    nodes = [dict(id=b, title=names[b], rule=rule[b], prereqs=prereqs[b], level=level[b],
+    nodes = [dict(id=b, title=names[b], newUnit=b, composite=bool(up[b]), prereqs=prereqs[b],
+                  components=sorted(up[b] | {b}), rule=rule[b], level=level[b],
                   tasks=[W["tasks"][t] for t in does[b]], problems=W["problems"][b][0])
              for b in sorted(up, key=lambda b: (level[b], b))]
-    dump = lambda name, x: (folder / name).write_text(json.dumps(x, indent=1, ensure_ascii=False) + "\n")
-    dump("skills.json", dict(build="procedure/decompose.py", pruned={b: rule[b] for b in W["pruned"]}, skills=nodes))
-    dump("problems.json", {b: ps for b, (_, ps) in W["problems"].items()})
+    dump = lambda path, x: path.write_text(json.dumps(x, indent=1, ensure_ascii=False) + "\n")
+    dump(folder.parent / "dag.json", dict(schema="mastery-dag/4", subject=folder.parent.name, build="procedure/decompose.py",
+                                          pruned={b: rule[b] for b in W["pruned"]}, nodes=nodes))
+    dump(folder / "problems.json", {b: ps for b, (_, ps) in W["problems"].items()})
     print(sum(W["count"].values()), "problems done, all right;", W["written"], "rules written,", len(W["rules"]), "after sharing")
     print(len(up), "skills,", sum(map(len, prereqs.values())), "arrows,", max(level.values()), "levels")
     print("fewest problems:", sorted((n, b) for b, (n, _) in W["problems"].items())[:5])
