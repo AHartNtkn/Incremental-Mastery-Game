@@ -17,10 +17,11 @@ the skill graph.
 """
 import importlib.util
 import json
+import multiprocessing
+import os
 import random
 import sys
 from collections import Counter, defaultdict
-from itertools import chain
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -55,10 +56,8 @@ def fact_id(name, given):
 
 # doing the queries ----------------------------------------------------------------
 
-def study(prog, queries):
+def study(b, ids, queries):
     """Answer every query. Returns what every use of every piece took."""
-    find_square_args(prog)
-    b, ids = Board(prog), rule_ids(prog)
     pieces = {n: p for p, n in b.ids.items()}
     uses = set()
     for task, start, squares, check in queries:
@@ -131,8 +130,8 @@ def prune(uses, known):
 
 # the inputs -----------------------------------------------------------------------
 
-def queries(prog, domain):
-    """The inputs that cover the program, as a function that lists them, and others drawn at random.
+def queries(domain, board, k, of):
+    """Part k of all the queries: from each start the inputs that cover the program, and some more drawn at random.
 
     domain.starts() yields (task, marks, squares, takes, check): the marks a query starts with, the squares it gives as
     (square, sign) or (square, Free(signs)), the conditions the inputs satisfy (chr/cover.py, inputs), and a function that
@@ -140,16 +139,50 @@ def queries(prog, domain):
     read a variable of the loop that made it. No start may list an input that the program isn't meant to take.
     """
     if not hasattr(domain, "starts"):          # a subject that doesn't say yet which inputs its tasks take
-        return domain.problems, []
-    board, r, cover, more = Tracing(prog), random.Random(0), [], []
+        yield from ((q, True) for n, q in enumerate(domain.problems()) if n % of == k)
+        return
     starts = list(domain.starts())
     each = Counter(s[0] for s in starts)
-    for task, marks, squares, takes, check in starts:
-        d, all_ = inputs(squares, takes)
-        assert all_ is not False, f"no input fits {task} {marks} {squares}"
-        cover += [(task, marks, filled(squares, x), check) for x in ways(board, marks, squares, d, all_)]
-        more += [(task, marks, filled(squares, x), check) for x in d.sample(all_, r, -(-CHECKED // each[task]))]
-    return lambda: cover, more
+    task, marks, squares, takes, check = starts[k]
+    d, all_ = inputs(squares, takes)
+    assert all_ is not False, f"no input fits {task} {marks} {squares}"
+    for x in ways(board, marks, squares, d, all_):
+        yield (task, marks, filled(squares, x), check), True
+    for x in d.sample(all_, random.Random(k), -(-CHECKED // each[task])):
+        yield (task, marks, filled(squares, x), check), False
+
+
+def answer(part):
+    """Answer one part of the queries, with the program as the author wrote it and as decomposed."""
+    source, prog, domain, boards, ids, of = SHARED
+    count, uses = Counter(), set()
+    for q, covers in queries(domain, boards[0], part, of):
+        task, start, squares, check = q
+        boards[1].run(start, squares)
+        wrong = check(boards[1])
+        assert wrong is None, f"wrong answer: {wrong}"
+        count[task] += 1
+        if covers:
+            uses |= study(boards[2], ids, [q])
+    return count, uses
+
+
+def answer_all(source, prog, domain):
+    """The parts are independent of each other, so each core takes the next one that is left."""
+    global SHARED
+    cores = os.cpu_count()
+    of = len(list(domain.starts())) if hasattr(domain, "starts") else cores
+    boards = []
+    for x, make in (source, Tracing), (source, Board), (prog, Board):
+        find_square_args(x)
+        boards.append(make(x))
+    SHARED = source, prog, domain, boards, rule_ids(prog), of
+    count, uses = Counter(), set()
+    with multiprocessing.get_context("fork").Pool(cores) as pool:         # fork: the checks can't be sent
+        for c, u in pool.imap_unordered(answer, range(of)):
+            count += c
+            uses |= u
+    return count, uses
 
 
 # the whole ------------------------------------------------------------------------
@@ -160,17 +193,9 @@ def build(folder):
     spec.loader.exec_module(domain)
     source = parse((folder / "program.chr").read_text())
     assert set(source.asks) == set(domain.TASKS), "the queries and the tasks' names differ"
-    find_square_args(source)
-    cover, more = queries(source, domain)
-    b, count = Board(source), Counter()
-    for task, start, squares, check in chain(cover(), more):                 # as the author wrote it
-        b.run(start, squares)
-        wrong = check(b)
-        assert wrong is None, f"wrong answer: {wrong}"
-        count[task] += 1
-    assert set(count) == set(domain.TASKS), f"no problems for {set(domain.TASKS) - set(count)}"
     prog = share(unfold(source))
-    uses = study(prog, cover())                                      # and again as decomposed
+    count, uses = answer_all(source, prog, domain)
+    assert set(count) == set(domain.TASKS), f"no problems for {set(domain.TASKS) - set(count)}"
     ids = rule_ids(prog)
     rule = {}
     for n, x in zip(ids, prog.rules):
