@@ -6,9 +6,9 @@
 
 ## Components
 
-**Step 5: build each skill's components.** Each skill gets the reusable component or components in the shared library that represent its pieces and manipulations, never a ready-made problem and with no goal or answer of its own. A component follows these rules:
+**Components.** A component is something on the screen that the player moves or changes to do a skill. Every skill gets one or more components. They are kept in a shared library, `interfaces/`, so that different problems and skills can use the same ones. A component is not a problem: it has no goal or answer of its own. It follows these rules:
 
-1. A move does exactly what the skill's rule does to whatever it's given. No legal move is blocked or judged right or wrong; it simply leaves whatever state it produces.
+1. A move does exactly what the skill does, to whatever it's given. No legal move is blocked or judged right or wrong. It simply leaves whatever state it produces.
 2. Nothing gives the answer away before the player moves. There are no drop targets that only accept the right piece, no colouring by correctness, no previews of results, and no layout or order chosen by the answer.
 3. Anything the player must work out, such as which piece goes where, starts out not worked out.
 4. If several designs follow these rules, use the one that guessing beats least often.
