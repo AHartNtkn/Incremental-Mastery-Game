@@ -24,6 +24,4 @@
 
 **Checking the program.** The program has to give the right answer on every input. The inputs that cover the program are also its test. On each one, the program's answer is compared with an answer found without the program, such as by the computer's own arithmetic. DAG creation runs the program both as the author wrote it and after decomposing it, so that a mistake in the decomposition is caught as well. One wrong answer stops DAG creation until the program is fixed.
 
-**Reproducible.** Given the same problems and solutions, anyone following the procedure gets the same skills and the same graph.
-
 **Methods don't assume what a skill looks like.** Skills come in many forms: a single operation, a choice between moves, several steps done together, and so on. Finding skills, writing their problems, grading answers and checking the results each use one method for every form of skill, with no special cases. If a method fails for some form, the method is fixed rather than given an exception.
