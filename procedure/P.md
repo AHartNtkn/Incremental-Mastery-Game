@@ -2,7 +2,7 @@
 
 ## What the procedure is for
 
-**The procedure.** P compiles a subject into a skill DAG and a set of problems for each skill. Its input is a CHR program. The constraints are the domain, the queries are the tasks, and the rules are the canonical implementations of those tasks. P decomposes the program, and the pieces are the skills.
+**The procedure.** P compiles a subject into a skill DAG and a set of problems for each skill. Its input is a CHR program that works in the subject's domain and contains a canonical implementation of each of the subject's tasks. P decomposes the program, and the pieces are the skills.
 
 **The language.** A subject is a CHR program. It can use all of CHR: simplification, propagation and simpagation rules, with guards. Its built-ins only act on the domain: in a grid of squares, for example, they read the symbol in a square or write one there. Everything specific to the subject is written in the program itself, as rules and as tables of the facts a person knows by heart, such as sums of two digits. Every subject runs on the same CHR implementation and goes through the same decomposition.
 
