@@ -175,6 +175,59 @@ def test_conditions_leave_ways_out():
     assert all(q["x", 1] * 10 + q["x", 0] > q["y", 1] * 10 + q["y", 0] for q in found)
 
 
+def every_use(prog, ids, marks, inputs_):
+    """What the uses are when every input is tried."""
+    b, out = D.Board(prog), set()
+    for q in inputs_:
+        out |= {(x, "F:" + a.split(":")[0] if ":" in a else a) for x, t in
+                D.study(b, ids, [("", marks, list(q.items()), lambda _: None)]) for a in t}
+    return out
+
+
+LOOP = """
+facts order(a, b, c) for a in 0..9, b in 0..9 where c = '<' if a < b else '>' if a > b else '='
+facts less(a, b, c) for a in 0..9, b in 0..9 where c = a - b if a >= b else 0
+facts next(a, b) for a in 0..9 where b = (a + 1) % 10
+down(X, Y, r) ==> order(X[0], Y[0], c), turn(X, Y, r, c).
+turn(X, Y, r, c), c = '<' ==> end(X, r).
+turn(X, Y, r, c), c = '=' ==> r = 0.
+turn(X, Y, r, c), c = '>' ==> less(X[0], Y[0], Z[0]), down(Z, Y, r).
+end(X, r), X[0] != 9 ==> next(X[0], r).
+end(X, r), X[0] = 9 ==> r = 0, never(X).
+never(X) ==> mark(X).
+ask down(X, Y -> r)
+"""
+
+
+def test_the_search_finds_exactly_the_uses_that_can_happen():
+    """X is made smaller by Y as often as it goes. It can end at 9 only if Y is larger, which one digit never is."""
+    from itertools import product
+    prog = D.parse(LOOP)
+    D.find_square_args(prog)
+    ids, marks = D.rule_ids(prog), [("down", ("x", "y", ("r", 0)))]
+    squares = [(("x", 0), Free(tuple(range(10)))), (("y", 0), Free(tuple(range(1, 10))))]
+    d, left = D.inputs(squares)
+    uses, b, n = D.Uses(prog, ids), D.Board(prog), 0
+    for x in D.ways(D.Tracing(prog), marks, squares, d, left, uses):
+        uses.saw(D.study(b, ids, [("", marks, D.filled(squares, x), lambda _: None)]))
+        n += 1
+    seen = every_use(prog, ids, marks, [{("x", 0): x, ("y", 0): y} for x, y in product(range(10), range(1, 10))])
+    allowed = {(p, a) for p, r in uses.reach.items() for a in r}
+    assert uses.open == allowed - seen and ("down.1", "never.1") in uses.open
+    assert n < 60 and not uses.undecided
+
+
+def test_a_search_that_stops_early_says_what_is_undecided():
+    prog = D.parse(LOOP)
+    D.find_square_args(prog)
+    ids, marks = D.rule_ids(prog), [("down", ("x", "y", ("r", 0)))]
+    squares = [(("x", 0), Free(tuple(range(10)))), (("y", 0), Free(tuple(range(1, 10))))]
+    d, left = D.inputs(squares)
+    uses = D.Uses(prog, ids)
+    assert len(list(D.ways(D.Tracing(prog), marks, squares, d, left, uses, 1))) == 1
+    assert ("down.1", "never.1") in uses.undecided
+
+
 def test_sets_of_inputs_against_a_plain_list():
     import random
     from itertools import product

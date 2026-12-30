@@ -2,6 +2,8 @@
 
 **Game content creation.** This is the process that turns a skill DAG into what the player sees and uses, including the problems for each skill. Its input is the finished DAG. It is wholly separate from DAG creation: the player never uses the CHR program or its domain.
 
+**Methods don't assume what a skill looks like.** Skills come in many forms: a single operation, a choice between moves, several steps done together, and so on. Writing problems, grading answers and checking the results each use one method for every form of skill, with no special cases. If a method fails for some form, the method is fixed rather than given an exception.
+
 ## Components
 
 **Step 5: build each skill's components.** Each skill gets the reusable component or components in the shared library that represent its pieces and manipulations, never a ready-made problem and with no goal or answer of its own. A component follows these rules:

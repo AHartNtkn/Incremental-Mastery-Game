@@ -52,6 +52,7 @@ class Board:
         every = [(n, f) for n, f in enumerate(self.on_sign) if f]
         self.on_one = {s: [f for _, f in sorted(every + fs, key=lambda x: x[0])] for s, fs in self.on_one.items()}
         self.on_sign = [f for _, f in every]
+        self.pieces = {n: p for p, n in self.ids.items()}
 
     def number(self, *rule):
         return self.ids.setdefault(rule, len(self.ids))
@@ -95,9 +96,21 @@ class Board:
                 return f"({value(t.line)}, {value(t.place)})"
             return repr(t)
 
+        def off():
+            """The way out where a test fails. A tracing board is told, once the marks are all there."""
+            first_mark = joined_marks().get(id(r.head[0]))
+            return f"b.off({n}, {first_mark}); {fail}" if self.LATE and first_mark and len(joined_marks()) == len(marks_in_head) else fail
+
+        def joined_marks():
+            return {id(i): "m0" if j == first else f"m{at[id(i)]}" for j, i in enumerate(r.head)
+                    if i.rel not in ("=", "!=") and (j == first or id(i) in at)}
+
+        marks_in_head = [i for i in r.head if i.rel not in ("=", "!=")]
+        at = {}
+
         def bind(t, e):
             if all(v in have for v in names(t)):
-                w(f"if {value(t)} != {e}: {fail}")
+                w(f"if {value(t)} != {e}: {off()}")
             elif isinstance(t, Var):
                 w(f"{value(t)} = {e}")
                 have.add(t)
@@ -112,12 +125,12 @@ class Board:
         def check():
             for t in list(tests):
                 if all(v in have for v in names(t)):
-                    w(f"if {value(t.args[0])} == {value(t.args[1])}: {fail}")
+                    w(f"if {value(t.args[0])} == {value(t.args[1])}: {off()}")
                     tests.remove(t)
 
         def sign(i, e):
             if i.rel == "!=":
-                w(f"if {e} == {value(i.args[1])}: {fail}")
+                w(f"if {e} == {value(i.args[1])}: {off()}")
             else:
                 bind(i.args[1], e)
 
@@ -136,7 +149,6 @@ class Board:
                 bind(t, f"a[{k}]")
         check()
         looks = [t for t in looks if t is not i]
-        at = {}
         while looks:
             k = len(looks)
             ready = [i for i in looks if i.rel in ("=", "!=") and all(v in have for v in names(i.args[0]))]
@@ -174,17 +186,18 @@ class Board:
         if late:
             i = r.head[first]
             late()
-        order = {id(i): "m0" if j == first else f"m{at[id(i)]}" for j, i in enumerate(r.head) if i.rel not in ("=", "!=")}
+        order = joined_marks()
         marked = [order[id(i)] for i in r.head if id(i) in order]      # as the head is written, its first one first
         if marked:
             w(f"if not ({' and '.join(f'b.alive[{x}]' for x in marked)}): {fail}")
         for g in r.guard:
+            out_ = f"b.off({n}, {marked[0]}); {fail}" if self.LATE else fail
             for side, t in enumerate(g.args):
                 w(f"y{side} = b.known({value(t)})")
                 w(f"if y{side} is None:")
                 w(f"    b.wait[{value(t)}].append((r{n}_{first}, new, m0))")
                 w(f"    {fail}")
-            w(f"if not (y0 {'==' if g.rel == '=' else g.rel} y1): {fail}")
+            w(f"if not (y0 {'==' if g.rel == '=' else g.rel} y1): {out_}")
         w(f"m = ({''.join(x + ', ' for x in marked)})")
         seen = names(r.head)
         w(f"key = ({n}, m, {''.join(value(v) + ', ' for v in dict.fromkeys(seen))})")
