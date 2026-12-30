@@ -175,7 +175,13 @@ def share(prog):
     """Join the two steps that occur together most often, again and again. Then drop
     every group that isn't worth its name: naming it must leave less to learn."""
     facts, sort = prog.facts, argument_sorts(prog)
-    rules = [Rule(list(r.head), settled(r), r.drop, r.guard) for r in prog.rules]
+    written = [Rule(list(r.head), settled(r), r.drop, r.guard) for r in prog.rules]
+    # Rules for one mark that say the same with another cue are one thing to learn, so they count once.
+    same = {}
+    for r in written:
+        same.setdefault((r.head[0], tuple(r.body), tuple(r.head[n] for n in r.drop)), r)
+    first = [same[r.head[0], tuple(r.body), tuple(r.head[n] for n in r.drop)] for r in written]
+    rules = list(same.values())
     contents, clean = {}, once(prog)
 
     def pairs(body):
@@ -283,7 +289,9 @@ def share(prog):
     for r in rules:                       # readable names
         s = {v: Var("v" + v.name.replace("~", "_")) for v in names(r.head + r.body) if v.name[0].isdigit()}
         r.head, r.body = [put(i, s) for i in r.head], [put(i, s) for i in r.body]
-    return Program(prog.facts, rules, prog.asks)
+    for r, one in zip(written, first):
+        r.body = list(one.body)
+    return Program(prog.facts, written + rules[len(same):], prog.asks)
 
 
 def _slot_sorts(items, facts, sort):

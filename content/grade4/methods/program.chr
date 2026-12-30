@@ -1,6 +1,6 @@
-# Grade 4 arithmetic on a grid of squares, as a CHR program (procedure/chr/language.py).
+# Grade 4 math on a grid of squares, as a CHR program (procedure/chr/language.py).
 #
-# A square is empty, '_', or holds one symbol: a digit, '.', '<', '=', '>', or y for yes and n for no. The grid knows nothing
+# A square is empty, '_', or holds one symbol: a digit, '.', a sign, a bracket, a unit, a name, or y for yes and n for no. The grid knows nothing
 # about numbers. This program writes a number one digit to a square along a line, with nothing in front of it. Place 0 is
 # the ones and 1 the tens. A decimal has '.' in place -1, its tenths in -2 and its hundredths in -3. right(e) says which
 # column is the last one in use. A fact is known by heart, and fills the squares that follow from the others.
@@ -18,9 +18,18 @@ facts three(x, a) for x in 0..9 where a = 'n' if x % 3 else 'y'
 facts nine(x, a) for x in 0..9 where a = 'n' if x % 9 else 'y'
 facts smallprime(x, a) for x in 0..9 where a = 'y' if x in (2, 3, 5, 7) else 'n'
 facts judge(a, b, r) for (a, b, r) in [('<', '=', '<'), ('=', '=', '='), ('>', '=', '>'), ('=', '<', '>'), ('=', '>', '<'), ('>', '<', '>'), ('<', '>', '<')]
+facts kind(a, b) for a in [*range(10), '+', '-', '*', '/', '(', ')', '_'] where b = 'n' if a in range(10) else a
+facts unit(u, v, e, a, b, c, d) for (u, v, k) in [('km', 'm', 1000), ('m', 'cm', 100), ('m', 'mm', 1000), ('cm', 'mm', 10), ('kg', 'g', 1000), ('L', 'mL', 1000), ('ft', 'in', 12), ('yd', 'ft', 3), ('yd', 'in', 36), ('lb', 'oz', 16), ('T', 'lb', 2000), ('gal', 'qt', 4), ('qt', 'pt', 2), ('pt', 'c', 2), ('h', 'min', 60), ('min', 's', 60), ('day', 'h', 24), ('week', 'day', 7), ('year', 'month', 12)] for (e, a, b, c, d) in [tuple(int(x) if x != '_' else x for x in str(k).rjust(5, '_'))]
+facts turn(t, e, a, b, c) for (t, e, a, b, c) in [('right', '_', '_', 9, 0), ('straight', '_', 1, 8, 0), ('full', '_', 3, 6, 0)]
+facts sides(x, y, z, r) for (x, y, z) in [(x, y, z) for x in '<=>' for y in '<=>' for z in '<=>'] where r = 'scalene' if (x + y + z).count('=') == 0 else 'isosceles' if (x + y + z).count('=') == 1 else 'equilateral'
+facts widest(x, y, z, r) for (x, y, z) in [(x, y, z) for x in 'aro' for y in 'aro' for z in 'aro'] where r = 'o' if 'o' in x + y + z else 'r' if 'r' in x + y + z else 'a'
+facts alike(x, y, a) for (x, y) in [(x, y) for x in ['-', 'x', 'xx'] for y in ['-', 'x', 'xx']] where a = 'y' if x == y != '-' else 'n'
+facts shape(p, q, e, c, r) for (p, q, e, c) in [(p, q, e, c) for p in 'yn' for q in 'yn' for e in 'yn' for c in 'x-'] where r = 'other' if p == q == 'n' else 'trapezoid' if p != q else {'yx': 'square', 'y-': 'rhombus', 'nx': 'rectangle', 'n-': 'parallelogram'}[e + c]
+facts match(x, y, a) for (x, y) in [(x, y) for x in 'ox' for y in 'ox'] where a = 'y' if x == y else 'n'
+facts every(a, b, c, d, r) for (a, b, c, d) in [(a, b, c, d) for a in 'yn' for b in 'yn' for c in 'yn' for d in 'yn'] where r = 'n' if 'n' in a + b + c + d else 'y'
 facts half(x, c) for x in 0..9 where c = int(x >= 5)
 facts filled(a, b) for a in [*range(10), '_', '.'] where b = 0 if a == '_' else a
-facts same(a, b) for a in [*range(10), '_', '.'] where b = a
+facts same(a, b) for a in [*range(10), '_', '.', 'o', 'x', 'a', 'b', 'c'] where b = a
 
 # Lines
 copy(X, Z, i) ==> same(X[i], Z[i]).
@@ -69,7 +78,12 @@ up(H, i, Z, h), h = 0 ==> copy(H, Z, 0).
 up(H, i, Z, h), h = 1 ==> I[i] = 1, I[i+1] = '_', zeros(I, i), add(H, I, Z).
 
 # Long multiplication: a line for each digit of Y, added up as they come.
-multiply(X, Y, Z) ==> line(X, Y, S, 0), total(X, Y, S, Z, 1).
+# A zero at the end of Y is left off and put behind the result.
+multiply(X, Y, Z), Y[0] != 0, X[0] != 0 ==> line(X, Y, S, 0), total(X, Y, S, Z, 1).
+multiply(X, Y, Z), Y[0] != 0, X[0] = 0, X[1] != '_' ==> line(X, Y, S, 0), total(X, Y, S, Z, 1).
+multiply(X, Y, Z), Y[0] != 0, X[0] = 0, X[1] = '_' ==> Z[0] = 0, Z[1] = '_'.
+multiply(X, Y, Z), Y[0] = 0, Y[1] = '_' ==> Z[0] = 0, Z[1] = '_'.
+multiply(X, Y, Z), Y[0] = 0, Y[1] != '_' ==> shorter(Y, T, 0), multiply(X, T, S), k = 0, pull(k, S, Z).
 total(X, Y, S, Z, j), Y[j] != '_' ==> line(X, Y, R, j), add(S, R, V), total(X, Y, V, Z, j+1).
 total(X, Y, S, Z, j), Y[j] = '_' ==> copy(S, Z, 0).
 line(X, Y, R, j), Y[j] = 0 ==> R[0] = 0, R[1] = '_'.
@@ -79,13 +93,44 @@ along(X, y, C, R, i, m), X[i] != '_' ==>
 along(X, y, C, R, i, m), X[i] = '_', C[i] = 0 ==> R[m] = '_'.
 along(X, y, C, R, i, m), X[i] = '_', C[i] != 0 ==> same(C[i], R[m]), R[m+1] = '_'.
 
-# Long division by one digit, from the left. A holds what is left over after each digit.
-divide(X, D, Q, R) ==> begin(X, D, Q, R, 0).
+# Long division, from the left. By one digit, each step is known facts. A holds what is left over after each digit.
+divide(X, D, Q, R), D[1] = '_' ==> begin(X, D, Q, R, 0).
 begin(X, D, Q, R, i), X[i+1] != '_' ==> begin(X, D, Q, R, i+1).
 begin(X, D, Q, R, i), X[i+1] = '_' ==> A[i+1] = 0, bring(X, D, S, A, R, i), strip(S, Q, i).
 bring(X, D, S, A, R, i) ==> fits(A[i+1], X[i], D[0], S[i]), times(S[i], D[0], t, o), plus(o, A[i], k, X[i]).
 bring(X, D, S, A, R, i), i != 0 ==> bring(X, D, S, A, R, i-1).
 bring(X, D, S, A, R, i) ==> i = 0 | same(A[i], R[i]), R[i+1] = '_'.
+# By a longer number, the first digits give a guess that is never too small. V holds what is left over so far.
+divide(X, D, Q, R), D[1] != '_', D[0] != 0 ==> reach(X, D, Q, R, 0).
+# By 10, 100 or 1000, the last digits are what is left over and the others are how many times it goes.
+divide(X, D, Q, R), D[1] != '_', D[0] = 0 ==> tens(X, D, Q, R, 1).
+tens(X, D, Q, R, k), D[k] = 0 ==> tens(X, D, Q, R, k+1).
+tens(X, D, Q, R, k), D[k] = 1, D[k+1] = '_' ==> cut(X, Q, R, k).
+tens(X, D, Q, R, k), D[k] = 1, D[k+1] != '_' ==> reach(X, D, Q, R, 0).
+tens(X, D, Q, R, k), D[k] != 0, D[k] != 1 ==> reach(X, D, Q, R, 0).
+cut(X, Q, R, k), X[k] != '_' ==> before(X, Q, k, 0), strip(X, R, k-1).
+cut(X, Q, R, k), X[k] = '_' ==> Q[0] = 0, Q[1] = '_', copy(X, R, 0).
+reach(X, D, Q, R, i), X[i+1] != '_' ==> reach(X, D, Q, R, i+1).
+reach(X, D, Q, R, i), X[i+1] = '_' ==> V[0] = 0, V[1] = '_', step(X, D, S, V, R, i), strip(S, Q, i).
+step(X, D, S, V, R, i) ==> pull(X[i], V, N), quotient(N, D, S[i], W), more(X, D, S, W, R, i).
+more(X, D, S, W, R, i), i != 0 ==> step(X, D, S, W, R, i-1).
+more(X, D, S, W, R, i) ==> i = 0 | copy(W, R, i).
+pull(x, V, N), V[0] = 0, V[1] = '_' ==> same(x, N[0]), N[1] = '_'.
+pull(x, V, N), V[0] = 0, V[1] != '_' ==> same(x, N[0]), push(V, N, 0).
+pull(x, V, N), V[0] != 0 ==> same(x, N[0]), push(V, N, 0).
+push(V, N, i) ==> same(V[i], N[i+1]).
+push(V, N, i), V[i] != '_' ==> push(V, N, i+1).
+quotient(N, D, q, W) ==> compare(N, D, c), often(N, D, q, W, c).
+often(N, D, q, W, c), c = '<' ==> q = 0, copy(N, W, 0).
+often(N, D, q, W, c), c = '=' ==> q = 1, W[0] = 0, W[1] = '_'.
+often(N, D, q, W, c), c = '>' ==> front(N, D, q, W, 1).
+front(N, D, q, W, e), D[e+1] != '_' ==> front(N, D, q, W, e+1).
+front(N, D, q, W, e), D[e+1] = '_' ==> filled(N[e+1], h), order(h, D[e], s), estimate(N, D, q, W, h, N[e], D[e], s).
+estimate(N, D, q, W, h, n, d, s), s = '<' ==> fits(h, n, d, g), guess(N, D, q, W, g).
+estimate(N, D, q, W, h, n, d, s), s != '<' ==> g = 9, guess(N, D, q, W, g).
+guess(N, D, q, W, g) ==> C[0] = 0, along(D, g, C, M, 0, 0), compare(M, N, s), judged(N, D, q, W, g, M, s).
+judged(N, D, q, W, g, M, s), s != '>' ==> same(g, q), subtract(N, M, W).
+judged(N, D, q, W, g, M, s), s = '>' ==> next(f, g), guess(N, D, q, W, f).
 
 # Is X a multiple of the digit d? Dividing is the last resort.
 # 2 and 5 show in the last digit, 3 and 9 in the sum of the digits, 4 in the last two digits, and 6 is 2 and 3 together.
@@ -132,11 +177,12 @@ verdict(N, k, a, x), x = 'n', k != 7 ==> nextprime(k, l), sieve(N, l, a).
 # Rectangles
 perimeter(X, Y, P) ==> add(X, Y, S), add(S, S, P).
 area(X, Y, P) ==> multiply(X, Y, P).
+sidefromperimeter(P, X, Y) ==> T[0] = 2, T[1] = '_', divide(P, T, H, R), subtract(H, X, Y).
 
 # Decimals: the bottom has as many zeros as there are digits after the point.
-todecimal(N, P, Z), P[k] = 1 ==> filled(N[k], Z[0]), front(N, Z, k+1, 1), Z[-1] = '.', after(N, Z, k-1, -2).
-front(N, Z, i, m) ==> same(N[i], Z[m]).
-front(N, Z, i, m), N[i] != '_' ==> front(N, Z, i+1, m+1).
+todecimal(N, P, Z), P[k] = 1 ==> filled(N[k], Z[0]), before(N, Z, k+1, 1), Z[-1] = '.', after(N, Z, k-1, -2).
+before(N, Z, i, m) ==> same(N[i], Z[m]).
+before(N, Z, i, m), N[i] != '_' ==> before(N, Z, i+1, m+1).
 after(N, Z, i, m) ==> filled(N[i], Z[m]).
 after(N, Z, i, m), i != 0 ==> after(N, Z, i-1, m-1).
 after(N, Z, i, m) ==> i = 0 | Z[m-1] = '_'.
@@ -161,10 +207,28 @@ settle(A, B, C, D, r, a, b), a = '>', b = '<' ==> judge(a, b, r).
 settle(A, B, C, D, r, a, b), a = '<', b = '<' ==> multiply(A, D, E), multiply(C, B, F), compare(E, F, r).
 settle(A, B, C, D, r, a, b), a = '>', b = '>' ==> multiply(A, D, E), multiply(C, B, F), compare(E, F, r).
 
+# The greatest common divisor stays the same when the larger number is replaced by what is left over.
+gcd(X, Y, G) ==> divide(X, Y, Q, R), euclid(Y, R, G).
+euclid(Y, R, G), R[0] = 0, R[1] = '_' ==> copy(Y, G, 0).
+euclid(Y, R, G), R[0] != 0 ==> gcd(Y, R, G).
+euclid(Y, R, G), R[0] = 0, R[1] != '_' ==> gcd(Y, R, G).
+lcm(X, Y, L) ==> gcd(X, Y, G), divide(X, G, Q, R), multiply(Q, Y, L).
+
+# Adding and subtracting fractions: equal bottoms stay. Otherwise the bottoms are multiplied.
+addfractions(A, B, C, D, P, Q) ==> compare(B, D, c), plusparts(A, B, C, D, P, Q, c).
+plusparts(A, B, C, D, P, Q, c), c = '=' ==> add(A, C, N), lowest(N, B, P, Q).
+plusparts(A, B, C, D, P, Q, c), c != '=' ==>
+  multiply(A, D, E), multiply(C, B, F), multiply(B, D, H), add(E, F, N), lowest(N, H, P, Q).
+subtractfractions(A, B, C, D, P, Q) ==> compare(B, D, c), minusparts(A, B, C, D, P, Q, c).
+minusparts(A, B, C, D, P, Q, c), c = '=' ==> subtract(A, C, N), lowest(N, B, P, Q).
+minusparts(A, B, C, D, P, Q, c), c != '=' ==>
+  multiply(A, D, E), multiply(C, B, F), multiply(B, D, H), subtract(E, F, N), lowest(N, H, P, Q).
+
 # Lowest terms: cross out zeros at the end of both, then divide both by 2, 3, 5 and 7 as often as they go.
-lowest(A, B, P, Q), A[0] = 0, B[0] = 0 ==> shorter(A, G, 0), shorter(B, H, 0), lowest(G, H, P, Q).
+lowest(A, B, P, Q), A[0] = 0, A[1] != '_', B[0] = 0 ==> shorter(A, G, 0), shorter(B, H, 0), lowest(G, H, P, Q).
 lowest(A, B, P, Q), A[0] != 0 ==> K[0] = 2, K[1] = '_', common(A, B, K, P, Q).
-lowest(A, B, P, Q), A[0] = 0, B[0] != 0 ==> K[0] = 2, K[1] = '_', common(A, B, K, P, Q).
+lowest(A, B, P, Q), A[0] = 0, A[1] != '_', B[0] != 0 ==> K[0] = 2, K[1] = '_', common(A, B, K, P, Q).
+lowest(A, B, P, Q), A[0] = 0, A[1] = '_' ==> P[0] = 0, P[1] = '_', one(Q).
 shorter(X, Z, i) ==> same(X[i+1], Z[i]).
 shorter(X, Z, i), X[i+1] != '_' ==> shorter(X, Z, i+1).
 common(A, B, K, P, Q), A[0] = 1, A[1] = '_' ==> copy(A, P, 0), copy(B, Q, 0).
@@ -174,7 +238,10 @@ both(A, B, K, P, Q, x), x = 'n' ==> onward(A, B, K, P, Q).
 both(A, B, K, P, Q, x), x = 'y' ==> test(B, K[0], y), cancel(A, B, K, P, Q, y).
 cancel(A, B, K, P, Q, y), y = 'n' ==> onward(A, B, K, P, Q).
 cancel(A, B, K, P, Q, y), y = 'y' ==> divide(A, K, G, X), divide(B, K, H, Y), common(G, H, K, P, Q).
-onward(A, B, K, P, Q), K[0] = 7 ==> copy(A, P, 0), copy(B, Q, 0).
+onward(A, B, K, P, Q), K[0] = 7, A[1] = '_' ==> copy(A, P, 0), copy(B, Q, 0).
+onward(A, B, K, P, Q), K[0] = 7, A[1] != '_' ==> gcd(B, A, G), finish(A, B, G, P, Q).
+finish(A, B, G, P, Q), G[1] = '_' ==> copy(A, P, 0), copy(B, Q, 0).
+finish(A, B, G, P, Q), G[1] != '_' ==> divide(A, G, P, R), divide(B, G, Q, S).
 onward(A, B, K, P, Q), K[0] != 7 ==> nextprime(K[0], L[0]), L[1] = '_', common(A, B, L, P, Q).
 addmixed(W, A, V, C, B, P, Q) ==>
   add(W, V, S), add(A, C, T), compare(T, B, c), regroup(S, T, B, P, Q, c).
@@ -185,6 +252,123 @@ lend(W, A, V, C, B, P, Q, c), c != '<' ==> subtract(W, V, P), subtract(A, C, Q).
 lend(W, A, V, C, B, P, Q, c), c = '<' ==>
   one(I), subtract(W, I, S), subtract(S, V, P), add(A, B, T), subtract(T, C, Q).
 
+# What the digit of X in place i is worth, and every part of a number, from the left
+worth(X, i, Z) ==> same(X[i], D[i]), zeros(D, i), strip(D, Z, i).
+expanded(X) ==> outward(X, 0).
+outward(X, i), X[i+1] != '_' ==> outward(X, i+1).
+outward(X, i), X[i+1] = '_' ==> apart(X, i).
+apart(X, i), X[i] != 0 ==> worth(X, i, Z), entry(X, Z).
+apart(X, i), i != 0 ==> apart(X, i-1).
+
+# A pattern goes down by the same amount, up by the same amount, or up by the same number of times. What comes after C?
+pattern(A, B, C, D) ==> compare(A, B, s), trend(A, B, C, D, s).
+trend(A, B, C, D, s), s = '>' ==> subtract(A, B, K), subtract(C, K, D).
+trend(A, B, C, D, s), s = '<' ==> subtract(B, A, K), add(B, K, T), compare(T, C, c), grow(A, B, C, K, D, c).
+grow(A, B, C, K, D, c), c = '=' ==> add(C, K, D).
+grow(A, B, C, K, D, c), c != '=' ==> divide(B, A, M, R), multiply(C, M, D).
+
+# P shows K signs, from place 1 on, that repeat without end. Which one is the Nth?
+repeating(P, K, N, s) ==> divide(N, K, Q, R), whichone(P, K, R, s).
+whichone(P, K, R, s), R[0] != 0 ==> spot(P, R[0], s, 1).
+whichone(P, K, R, s), R[0] = 0 ==> spot(P, K[0], s, 1).
+spot(P, q, s, i), P[i+1] != '_' ==> spot(P, q, s, i+1).
+spot(P, q, s, i) ==> q = i | same(P[i], s).
+
+# Find the number that ? stands for: A sign B = C
+unknown(A, s, B, C, X) ==> seek(A, s, B, C, X).
+seek(A, s, B, C, X), A[0] = '?' ==> undo(B, s, C, X).
+seek(A, s, B, C, X), B[0] = '?', s = '+' ==> undo(A, s, C, X).
+seek(A, s, B, C, X), B[0] = '?', s = '*' ==> undo(A, s, C, X).
+seek(A, s, B, C, X), B[0] = '?', s = '-' ==> gone(A, s, C, X).
+seek(A, s, B, C, X), B[0] = '?', s = '/' ==> gone(A, s, C, X).
+undo(B, s, C, X), s = '+' ==> subtract(C, B, X).
+undo(B, s, C, X), s = '-' ==> add(C, B, X).
+undo(B, s, C, X), s = '*' ==> divide(C, B, X, R).
+undo(B, s, C, X), s = '/' ==> multiply(C, B, X).
+gone(A, s, C, X), s = '-' ==> subtract(A, C, X).
+gone(A, s, C, X), s = '/' ==> divide(A, C, X, R).
+
+# Units: u is the larger one. How many v make one u is known by heart.
+tosmaller(N, u, v, M) ==> unit(u, v, K[4], K[3], K[2], K[1], K[0]), multiply(N, K, M).
+tolarger(N, u, v, W, R) ==> unit(u, v, K[4], K[3], K[2], K[1], K[0]), divide(N, K, W, R).
+joinunits(W, A, u, v, N) ==> unit(u, v, K[4], K[3], K[2], K[1], K[0]), multiply(W, K, S), add(S, A, N).
+
+# Angles, in degrees. On a protractor, both sides of the angle are read on the same scale.
+protractor(X, Y, Z) ==> compare(X, Y, c), between(X, Y, Z, c).
+between(X, Y, Z, c), c = '<' ==> subtract(Y, X, Z).
+between(X, Y, Z, c), c != '<' ==> subtract(X, Y, Z).
+missingangle(t, A, B, C) ==> turn(t, W[3], W[2], W[1], W[0]), add(A, B, S), subtract(W, S, C).
+turnangle(A, B, Z) ==> F[3] = '_', F[2] = 3, F[1] = 6, F[0] = 0, divide(F, B, Q, R), multiply(Q, A, Z).
+anglekind(A, k) ==> N[2] = '_', N[1] = 9, N[0] = 0, compare(A, N, c), beside(A, k, c).
+beside(A, k, c), c = '<' ==> k = 'a'.
+beside(A, k, c), c = '=' ==> k = 'r'.
+beside(A, k, c), c = '>' ==> k = 'o'.
+
+# Shapes. A four-sided shape has a mark on each side for the sides it is parallel to (P) and as long as (T), and on a right corner (C).
+trianglebysides(A, B, C, r) ==> compare(A, B, x), compare(B, C, y), compare(A, C, z), sides(x, y, z, r).
+trianglebyangles(A, B, C, r) ==> anglekind(A, x), anglekind(B, y), anglekind(C, z), widest(x, y, z, r).
+foursides(P, T, C, r) ==> alike(P[0], P[2], p), alike(P[1], P[3], q), alike(T[0], T[1], e), shape(p, q, e, C[0], r).
+
+# A picture is four rows of squares, x or o, with the fold between places -1 and 0.
+symmetric(A, B, C, D, r) ==> fold(A, a, 0, -1), fold(B, b, 0, -1), fold(C, c, 0, -1), fold(D, d, 0, -1), every(a, b, c, d, r).
+fold(A, r, i, m), A[i] != '_' ==> match(A[i], A[m], s), folded(A, r, i, m, s).
+fold(A, r, i, m), A[i] = '_' ==> r = 'y'.
+folded(A, r, i, m, s), s = 'y' ==> fold(A, r, i+1, m-1).
+folded(A, r, i, m, s), s = 'n' ==> r = 'n'.
+mirror(A, B, C, D) ==> flip(A, 0, -1), flip(B, 0, -1), flip(C, 0, -1), flip(D, 0, -1).
+flip(A, i, m) ==> same(A[i], A[m]).
+flip(A, i, m), A[i] != '_' ==> flip(A, i+1, m-1).
+
+# A line plot: L says how many parts each tick is, and C how many marks stand over it. The whole has B parts.
+# To make one, go through the numbers D once for each tick and count.
+buildplot(D, L, C) ==> over(D, L, C, 0).
+over(D, L, C, i), L[i] != '_' ==> n = 0, howmany(D, L[i], n, C[i], 0), over(D, L, C, i+1).
+over(D, L, C, i), L[i] = '_' ==> C[i] = '_'.
+howmany(D, v, n, c, j), D[j] != '_' ==> order(D[j], v, s), onemore(D, v, n, c, j, s).
+howmany(D, v, n, c, j), D[j] = '_' ==> same(n, c).
+onemore(D, v, n, c, j, s), s = '=' ==> next(n, m), howmany(D, v, m, c, j+1).
+onemore(D, v, n, c, j, s), s != '=' ==> howmany(D, v, n, c, j+1).
+plotrange(L, C, P) ==> leftmost(L, C, a, 0), rightmost(L, C, b, 0), plus(a, P[0], t, b), P[1] = '_'.
+leftmost(L, C, a, i), C[i] = 0 ==> leftmost(L, C, a, i+1).
+leftmost(L, C, a, i), C[i] != 0 ==> same(L[i], a).
+rightmost(L, C, b, i), C[i+1] != '_' ==> rightmost(L, C, b, i+1).
+rightmost(L, C, b, i), C[i+1] = '_' ==> down(L, C, b, i).
+down(L, C, b, i), C[i] = 0 ==> down(L, C, b, i-1).
+down(L, C, b, i), C[i] != 0 ==> same(L[i], b).
+plottotal(L, C, B, W, R) ==> S[0] = 0, S[1] = '_', tally(L, C, B, S, W, R, 0).
+tally(L, C, B, S, W, R, i), C[i] = 0 ==> tally(L, C, B, S, W, R, i+1).
+tally(L, C, B, S, W, R, i), C[i] != 0, C[i] != '_' ==>
+  same(L[i], X[0]), X[1] = '_', same(C[i], Y[0]), Y[1] = '_', multiply(X, Y, N), add(S, N, V), tally(L, C, B, V, W, R, i+1).
+tally(L, C, B, S, W, R, i), C[i] = '_' ==> divide(S, B, W, R).
+
+# An expression is a line of digits and signs from left to right, with place 0 first. G holds what kind each square is.
+# single, product and whole (G, i, j, A): the part from i to j is worth A.
+value(T, V) ==> G[-1] = '_', scan(T, G, 0).
+scan(T, G, i) ==> kind(T[i], G[i]).
+scan(T, G, i), G[i] != '_' ==> scan(T, G, i+1).
+scan(T, G, i), G[i] = 'n', G[i-1] != 'n' ==> number(T, G, i, i).
+number(T, G, i, j), G[j+1] = 'n' ==> number(T, G, i, j+1).
+number(T, G, i, j), G[j+1] != 'n' ==> pick(T, N, i, j, 0), single(G, i, j, N).
+pick(T, N, i, j, k) ==> same(T[j], N[k]).
+pick(T, N, i, j, k), i != j ==> pick(T, N, i, j-1, k+1).
+pick(T, N, i, j, k) ==> i = j | N[k+1] = '_'.
+single(G, i, j, A), G[i-1] != '*', G[i-1] != '/' ==> product(G, i, j, A).
+product(G, i, j, A), G[j+1] = '*', single(G, j+2, k, B) ==> multiply(A, B, C), product(G, i, k, C).
+product(G, i, j, A), G[j+1] = '/', single(G, j+2, k, B) ==> divide(A, B, C, R), product(G, i, k, C).
+product(G, i, j, A), G[j+1] != '*', G[j+1] != '/' ==> term(G, i, j, A).
+term(G, i, j, A), G[i-1] = '_' ==> whole(G, i, j, A).
+term(G, i, j, A), G[i-1] = '(' ==> whole(G, i, j, A).
+whole(G, i, j, A), G[j+1] = '+', term(G, j+2, k, B) ==> add(A, B, C), whole(G, i, k, C).
+whole(G, i, j, A), G[j+1] = '-', term(G, j+2, k, B) ==> subtract(A, B, C), whole(G, i, k, C).
+whole(G, i, j, A), G[i-1] = '(', G[j+1] = ')' ==> single(G, i-1, j+1, A).
+whole(G, i, j, A), G[i-1] = '_', G[j+1] = '_', value(T, V) ==> copy(A, V, 0).
+
+ask worth(X, i -> Z)
+ask value(T -> V)
+ask gcd(X, Y -> G)
+ask lcm(X, Y -> L)
+ask addfractions(A, B, C, D -> P, Q)
+ask subtractfractions(A, B, C, D -> P, Q)
 ask add(X, Y -> Z)
 ask subtract(X, Y -> Z)
 ask compare(X, Y -> r)
@@ -206,3 +390,23 @@ ask comparefractions(A, B, C, D -> r)
 ask lowest(A, B -> P, Q)
 ask addmixed(W, A, V, C, B -> P, Q)
 ask subtractmixed(W, A, V, C, B -> P, Q)
+ask sidefromperimeter(P, X -> Y)
+ask expanded(X)
+ask pattern(A, B, C -> D)
+ask repeating(P, K, N -> s)
+ask unknown(A, s, B, C -> X)
+ask tosmaller(N, u, v -> M)
+ask tolarger(N, u, v -> W, R)
+ask joinunits(W, A, u, v -> N)
+ask protractor(X, Y -> Z)
+ask missingangle(t, A, B -> C)
+ask turnangle(A, B -> Z)
+ask anglekind(A -> k)
+ask trianglebysides(A, B, C -> r)
+ask trianglebyangles(A, B, C -> r)
+ask foursides(P, T, C -> r)
+ask symmetric(A, B, C, D -> r)
+ask mirror(A, B, C, D)
+ask buildplot(D, L -> C)
+ask plotrange(L, C -> P)
+ask plottotal(L, C, B -> W, R)

@@ -6,11 +6,20 @@
   "after.1": "after(N, Z, i, m) ==> filled(N[i], Z[m])",
   "after.2": "after(N, Z, i, m), i != 0 ==> after(N, Z, i-1, m-1)",
   "after.3": "after(N, Z, i, m) ==> i = 0 | Z[m-1] = '_'",
+  "alike:ab": "alike:ab",
   "along.2": "along(X, y, C, R, i, m), X[i] = '_', C[i] = 0 ==> R[m] = '_'",
-  "along.3": "along(X, y, C, R, i, m), X[i] = '_', C[i] != 0 ==> R[m+1] = '_', same(C[i], R[m])",
+  "along.3": "along(X, y, C, R, i, m), X[i] = '_', C[i] != 0 ==> group15(R, m, C, i)",
+  "apart.1": "apart(X, i), X[i] != 0 ==> entry(X, Z), worth(X, i, Z)",
   "attempt.1": "attempt(N, K, c), c != '>' ==> pair(N, K, c, a), test(N, K[0], a)",
+  "before.1": "before(N, Z, i, m) ==> same(N[i], Z[m])",
+  "before.2": "before(N, Z, i, m), N[i] != '_' ==> before(N, Z, i+1, m+1)",
   "begin.1": "begin(X, D, Q, R, i), X[i+1] != '_' ==> begin(X, D, Q, R, i+1)",
-  "begin.2": "begin(X, D, Q, R, i), X[i+1] = '_' ==> A[i+1] = 0, bring(X, D, S, A, R, i), group4(Q, i, S)",
+  "begin.2": "begin(X, D, Q, R, i), X[i+1] = '_' ==> A[i+1] = 0, bring(X, D, S, A, R, i), group1(Q, i, S)",
+  "beside.1": "beside(A, k, c), c = '<' ==> k = 'a'",
+  "beside.2": "beside(A, k, c), c = '=' ==> k = 'r'",
+  "beside.3": "beside(A, k, c), c = '>' ==> k = 'o'",
+  "between.1": "between(X, Y, Z, c), c = '<' ==> subtract(Y, X, Z)",
+  "between.2": "between(X, Y, Z, c), c != '<' ==> subtract(X, Y, Z)",
   "both.1": "both(A, B, K, P, Q, x), x = 'n' ==> onward(A, B, K, P, Q)",
   "bring.3": "bring(X, D, S, A, R, i) ==> i = 0 | R[i+1] = '_', same(A[i], R[i])",
   "cancel.1": "cancel(A, B, K, P, Q, y), y = 'n' ==> onward(A, B, K, P, Q)",
@@ -18,64 +27,129 @@
   "common.1": "common(A, B, K, P, Q), A[0] = 1, A[1] = '_' ==> copy(B, Q, 0), copy(A, P, 0)",
   "copy.1": "copy(X, Z, i) ==> same(X[i], Z[i])",
   "copy.2": "copy(X, Z, i), X[i] != '_' ==> copy(X, Z, i+1)",
+  "cut.2": "cut(X, Q, R, k), X[k] = '_' ==> copy(X, R, 0), group2(Q)",
   "decide.1": "decide(X, Y, r, i, s), s = '<' ==> r = '<'",
   "decide.2": "decide(X, Y, r, i, s), s = '>' ==> r = '>'",
   "decide.3": "decide(X, Y, r, i, s), s = '=', right(i) ==> r = '='",
+  "divide.3": "divide(X, D, Q, R), D[1] != '_', D[0] = 0 ==> tens(X, D, Q, R, 1)",
+  "down.1": "down(L, C, b, i), C[i] = 0 ==> down(L, C, b, i-1)",
+  "down.2": "down(L, C, b, i), C[i] != 0 ==> same(L[i], b)",
   "either:ab": "either:ab",
   "end.1": "end(Z, N, P, m, k), Z[m-1] != '_' ==> end(Z, N, P, m-1, k+1)",
-  "end.2": "end(Z, N, P, m, k), Z[m-1] = '_' ==> lift(Z, D, N, m, 0), zeros(P, k), group2(P, k)",
+  "end.2": "end(Z, N, P, m, k), Z[m-1] = '_' ==> lift(Z, D, N, m, 0), zeros(P, k), group3(P, k)",
+  "euclid.1": "euclid(Y, R, G), R[0] = 0, R[1] = '_' ==> copy(Y, G, 0)",
+  "euclid.2": "euclid(Y, R, G), R[0] != 0 or euclid(Y, R, G), R[0] = 0, R[1] != '_' ==> gcd(Y, R, G)",
   "even:a": "even:a",
+  "every:abcd": "every:abcd",
   "filled:a": "filled:a",
+  "finish.1": "finish(A, B, G, P, Q), G[1] = '_' ==> copy(B, Q, 0), copy(A, P, 0)",
   "five:a": "five:a",
-  "front.1": "front(N, Z, i, m) ==> same(N[i], Z[m])",
-  "front.2": "front(N, Z, i, m), N[i] != '_' ==> front(N, Z, i+1, m+1)",
-  "group2.1": "group2(v0, v1) <=> v0[v1] = 1, v0[v1+1] = '_'",
-  "group4.1": "group4(v0, v1, v2) <=> v0[v1+1] = '_', lead(v2, v0, v1)",
-  "group6.1": "group6(v2, v4, v5, v6, v7) <=> v0[1] = '_', begin(v2, v0, v3, v4, 0), none(v5, v6), same(v7, v0[0])",
-  "group7.1": "group7(v0, v1, v2, v3, v4) <=> filled(v0[v1], v2), filled(v3[v1], v4)",
+  "flip.1": "flip(A, i, m) ==> same(A[i], A[m])",
+  "fold.2": "fold(A, r, i, m), A[i] = '_' ==> r = 'y'",
+  "folded.1": "folded(A, r, i, m, s), s = 'y' ==> fold(A, r, i+1, m-1)",
+  "folded.2": "folded(A, r, i, m, s), s = 'n' ==> r = 'n'",
+  "front.1": "front(N, D, q, W, e), D[e+1] != '_' ==> front(N, D, q, W, e+1)",
+  "front.2": "front(N, D, q, W, e), D[e+1] = '_' ==> estimate(N, D, q, W, h, N[e], D[e], s), filled(N[e+1], h), order(h, D[e], s)",
+  "group1.1": "group1(v0, v1, v2) <=> v0[v1+1] = '_', lead(v2, v0, v1)",
+  "group11.1": "group11(v0, v1, v2, v3, v4) <=> filled(v0[v1], v2), filled(v3[v1], v4)",
+  "group15.1": "group15(v0, v1, v2, v3) <=> v0[v1+1] = '_', same(v2[v3], v0[v1])",
+  "group2.1": "group2(v0) <=> v0[0] = 0, v0[1] = '_'",
+  "group3.1": "group3(v0, v1) <=> v0[v1] = 1, v0[v1+1] = '_'",
   "half:a": "half:a",
+  "howmany.2": "howmany(D, v, n, c, j), D[j] = '_' ==> same(n, c)",
   "judge:ab": "judge:ab",
-  "lead.1": "lead(D, Z, i), D[i] = 0, i != 0 ==> group4(Z, i-1, D)",
+  "kind:a": "kind:a",
+  "lead.1": "lead(D, Z, i), D[i] = 0, i != 0 ==> group1(Z, i-1, D)",
   "lead.2": "lead(D, Z, i), D[i] != 0 ==> rest(D, Z, i)",
   "lead.3": "lead(D, Z, i), D[i] = 0 ==> i = 0 | Z[i] = 0",
+  "leftmost.1": "leftmost(L, C, a, i), C[i] = 0 ==> leftmost(L, C, a, i+1)",
+  "leftmost.2": "leftmost(L, C, a, i), C[i] != 0 ==> same(L[i], a)",
   "lift.1": "lift(Z, D, N, m, n), Z[m] != '_', Z[m] != '.' ==> lift(Z, D, N, m+1, n+1), same(Z[m], D[n])",
   "lift.2": "lift(Z, D, N, m, n), Z[m] = '.' ==> lift(Z, D, N, m+1, n)",
-  "lift.3": "lift(Z, D, N, m, n), Z[m] = '_' ==> group4(N, n-1, D)",
-  "line.1": "line(X, Y, R, j), Y[j] = 0 ==> R[0] = 0, R[1] = '_'",
+  "lift.3": "lift(Z, D, N, m, n), Z[m] = '_' ==> group1(N, n-1, D)",
+  "line.1": "line(X, Y, R, j), Y[j] = 0 ==> group2(R)",
+  "lowest.3": "lowest(A, B, P, Q), A[0] = 0, A[1] = '_' ==> group2(P), group3(Q, 0)",
+  "match:ab": "match:ab",
+  "more.2": "more(X, D, S, W, R, i) ==> i = 0 | copy(W, R, i)",
+  "multiply.2": "multiply(X, Y, Z), Y[0] != 0, X[0] = 0, X[1] = '_' or multiply(X, Y, Z), Y[0] = 0, Y[1] = '_' ==> group2(Z)",
   "next:a": "next:a",
+  "next:b": "next:b",
   "nextprime:a": "nextprime:a",
   "nine:a": "nine:a",
   "none.1": "none(m, r), m = 0 ==> r = 'y'",
   "none.2": "none(m, r), m != 0 ==> r = 'n'",
-  "onward.1": "onward(A, B, K, P, Q), K[0] = 7 ==> copy(B, Q, 0), copy(A, P, 0)",
+  "number.1": "number(T, G, i, j), G[j+1] = 'n' ==> number(T, G, i, j+1)",
+  "number.2": "number(T, G, i, j), G[j+1] != 'n' ==> pick(T, N, i, j, 0), single(G, i, j, N)",
+  "often.1": "often(N, D, q, W, c), c = '<' ==> q = 0, copy(N, W, 0)",
+  "often.2": "often(N, D, q, W, c), c = '=' ==> q = 1, group2(W)",
+  "often.3": "often(N, D, q, W, c), c = '>' ==> front(N, D, q, W, 1)",
+  "onemore.1": "onemore(D, v, n, c, j, s), s = '=' ==> howmany(D, v, m, c, j+1), next(n, m)",
+  "onemore.2": "onemore(D, v, n, c, j, s), s != '=' ==> howmany(D, v, n, c, j+1)",
+  "onward.1": "onward(A, B, K, P, Q), K[0] = 7, A[1] = '_' ==> copy(B, Q, 0), copy(A, P, 0)",
   "order:ab": "order:ab",
+  "outward.1": "outward(X, i), X[i+1] != '_' ==> outward(X, i+1)",
+  "outward.2": "outward(X, i), X[i+1] = '_' ==> apart(X, i)",
+  "over.2": "over(D, L, C, i), L[i] = '_' ==> C[i] = '_'",
   "pair.2": "pair(N, K, c, a), a = 'y', c = '=' ==> entry(K, K)",
-  "pair.4": "pair(N, K, c, a), a = 'y', c = '<', K[0] = 9 ==> begin(N, K, Q, R, 0), entry(K, Q)",
+  "pair.4": "pair(N, K, c, a), a = 'y', c = '<', K[0] = 9 ==> divide(N, K, Q, R), entry(K, Q)",
+  "pick.1": "pick(T, N, i, j, k) ==> same(T[j], N[k])",
+  "pick.2": "pick(T, N, i, j, k), i != j ==> pick(T, N, i, j-1, k+1)",
+  "pick.3": "pick(T, N, i, j, k) ==> i = j | N[k+1] = '_'",
   "plus:ab": "plus:ab",
   "prime.1": "prime(N, a), N[1] = '_' ==> smallprime(N[0], a)",
+  "product.3": "product(G, i, j, A), G[j+1] != '*', G[j+1] != '/' ==> term(G, i, j, A)",
+  "pull.1": "pull(x, V, N), V[0] = 0, V[1] = '_' ==> N[1] = '_', same(x, N[0])",
+  "pull.2": "pull(x, V, N), V[0] = 0, V[1] != '_' or pull(x, V, N), V[0] != 0 ==> push(V, N, 0), same(x, N[0])",
+  "push.1": "push(V, N, i) ==> same(V[i], N[i+1])",
+  "push.2": "push(V, N, i), V[i] != '_' ==> push(V, N, i+1)",
+  "reach.1": "reach(X, D, Q, R, i), X[i+1] != '_' ==> reach(X, D, Q, R, i+1)",
+  "reach.2": "reach(X, D, Q, R, i), X[i+1] = '_' ==> group1(Q, i, S), group2(V), group39(D, X, S, R, i, S[i], X[i], V)",
   "regroup.1": "regroup(S, T, B, P, Q, c), c = '<' ==> copy(T, Q, 0), copy(S, P, 0)",
   "rest.1": "rest(D, Z, i) ==> same(D[i], Z[i])",
   "rest.2": "rest(D, Z, i), i != 0 ==> rest(D, Z, i-1)",
+  "rightmost.1": "rightmost(L, C, b, i), C[i+1] != '_' ==> rightmost(L, C, b, i+1)",
+  "rightmost.2": "rightmost(L, C, b, i), C[i+1] = '_' ==> down(L, C, b, i)",
   "run.2": "run(X, t, s, i), X[i] = '_' ==> same(t, s)",
   "same:a": "same:a",
-  "settle.2": "settle(A, B, C, D, r, a, b), a = '<', b = '<' or settle(A, B, C, D, r, a, b), a = '>', b = '>' ==> group20(C, B, r, A, D)",
+  "scan.1": "scan(T, G, i) ==> kind(T[i], G[i])",
+  "scan.2": "scan(T, G, i), G[i] != '_' ==> scan(T, G, i+1)",
+  "scan.3": "scan(T, G, i), G[i] = 'n', G[i-1] != 'n' ==> number(T, G, i, i)",
+  "seek.1": "seek(A, s, B, C, X), A[0] = '?' ==> undo(B, s, C, X)",
+  "seek.2": "seek(A, s, B, C, X), B[0] = '?', s = '+' or seek(A, s, B, C, X), B[0] = '?', s = '*' ==> undo(A, s, C, X)",
+  "seek.3": "seek(A, s, B, C, X), B[0] = '?', s = '-' or seek(A, s, B, C, X), B[0] = '?', s = '/' ==> gone(A, s, C, X)",
+  "settle.2": "settle(A, B, C, D, r, a, b), a = '<', b = '<' or settle(A, B, C, D, r, a, b), a = '>', b = '>' ==> climb(E, F, r, 0), multiply(A, D, E), multiply(C, B, F)",
+  "shape:abcd": "shape:abcd",
   "shorter.1": "shorter(X, Z, i) ==> same(X[i+1], Z[i])",
   "shorter.2": "shorter(X, Z, i), X[i+1] != '_' ==> shorter(X, Z, i+1)",
+  "sides:abc": "sides:abc",
+  "single.1": "single(G, i, j, A), G[i-1] != '*', G[i-1] != '/' ==> product(G, i, j, A)",
   "six.1": "six(X, r, a), a = 'n' ==> r = 'n'",
   "six.2": "six(X, r, a), a = 'y' ==> k = 3, test(X, k, r)",
   "smallprime:a": "smallprime:a",
+  "spot.1": "spot(P, q, s, i), P[i+1] != '_' ==> spot(P, q, s, i+1)",
+  "spot.2": "spot(P, q, s, i) ==> q = i | same(P[i], s)",
   "sum.3": "sum(X, Y, K, Z, i), X[i] = '_', Y[i] = '_', K[i] = 0 ==> Z[i] = '_'",
-  "sum.4": "sum(X, Y, K, Z, i), X[i] = '_', Y[i] = '_', K[i] = 1 ==> group2(Z, i)",
-  "take.2": "take(X, Y, K, D, Z, i), X[i] = '_' ==> group4(Z, i-1, D)",
+  "sum.4": "sum(X, Y, K, Z, i), X[i] = '_', Y[i] = '_', K[i] = 1 ==> group3(Z, i)",
+  "take.2": "take(X, Y, K, D, Z, i), X[i] = '_' ==> group1(Z, i-1, D)",
+  "tally.1": "tally(L, C, B, S, W, R, i), C[i] = 0 ==> tally(L, C, B, S, W, R, i+1)",
+  "tally.3": "tally(L, C, B, S, W, R, i), C[i] = '_' ==> divide(S, B, W, R)",
+  "tens.1": "tens(X, D, Q, R, k), D[k] = 0 ==> tens(X, D, Q, R, k+1)",
+  "tens.2": "tens(X, D, Q, R, k), D[k] = 1, D[k+1] = '_' ==> cut(X, Q, R, k)",
+  "tens.3": "tens(X, D, Q, R, k), D[k] = 1, D[k+1] != '_' or tens(X, D, Q, R, k), D[k] != 0, D[k] != 1 ==> reach(X, D, Q, R, 0)",
+  "term.1": "term(G, i, j, A), G[i-1] = '_' or term(G, i, j, A), G[i-1] = '(' ==> whole(G, i, j, A)",
   "test.5": "test(X, d, r), d = 6 ==> even(X[0], a), six(X, r, a)",
-  "test.6": "test(X, d, r), d = 4, X[1] != '_', X[2] != '_' ==> same(X[0], T[0]), same(X[1], T[1]), group4(E, 1, T), group6(E, R~47, R~47[0], r, d)",
-  "test.7": "test(X, d, r), d = 4, X[1] != '_', X[2] = '_' or test(X, d, r), d = 4, X[1] = '_' or test(X, d, r), d = 7 or test(X, d, r), d = 8 ==> group6(X, R~48, R~48[0], r, d)",
   "three:a": "three:a",
   "times:ab": "times:ab",
   "total.2": "total(X, Y, S, Z, j), Y[j] = '_' ==> copy(S, Z, 0)",
+  "turn:a": "turn:a",
   "up.1": "up(H, i, Z, h), h = 0 ==> copy(H, Z, 0)",
   "verdict.1": "verdict(N, k, a, x), x = 'y' ==> a = 'n'",
   "verdict.2": "verdict(N, k, a, x), x = 'n', k = 7 ==> a = 'y'",
+  "whichone.1": "whichone(P, K, R, s), R[0] != 0 ==> spot(P, R[0], s, 1)",
+  "whichone.2": "whichone(P, K, R, s), R[0] = 0 ==> spot(P, K[0], s, 1)",
+  "whole.3": "whole(G, i, j, A), G[i-1] = '(', G[j+1] = ')' ==> single(G, i-1, j+1, A)",
+  "whole.4": "whole(G, i, j, A), G[i-1] = '_', G[j+1] = '_', value(T, V) ==> copy(A, V, 0)",
+  "widest:abc": "widest:abc",
   "zeros.1": "zeros(Z, i), i != 0 ==> Z[i-1] = 0, zeros(Z, i-1)"
  },
  "nodes": [
@@ -91,7 +165,7 @@
    "rule": "along(X, y, C, R, i, m), X[i] != '_' ==> along(X, y, C, R, i+1, m+1), plus(o, C[i], s, R[m]), plus(t, s, z, C[i+1]), times(X[i], y, t, o)",
    "level": 1,
    "tasks": [],
-   "problems": 640
+   "problems": 2139
   },
   {
    "id": "climb.2",
@@ -102,10 +176,24 @@
    "components": [
     "climb.2"
    ],
-   "rule": "climb(X, Y, r, i), X[i+1] = '_', Y[i+1] = '_' ==> group7(Y, i, y~19, X, x~19), decide(X, Y, r, i, s~19), order(x~19, y~19, s~19)",
+   "rule": "climb(X, Y, r, i), X[i+1] = '_', Y[i+1] = '_' ==> group11(Y, i, y~35, X, x~35), decide(X, Y, r, i, s~35), order(x~35, y~35, s~35)",
    "level": 1,
    "tasks": [],
-   "problems": 2034
+   "problems": 6931
+  },
+  {
+   "id": "cut.1",
+   "title": "Divide by 10, 100 or 1000",
+   "newUnit": "cut.1",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "cut.1"
+   ],
+   "rule": "cut(X, Q, R, k), X[k] != '_' ==> before(X, Q, k, 0), group1(R, k-1, X)",
+   "level": 1,
+   "tasks": [],
+   "problems": 207
   },
   {
    "id": "decide.4",
@@ -116,10 +204,10 @@
    "components": [
     "decide.4"
    ],
-   "rule": "decide(X, Y, r, i, s), s = '=', right(e), i != e ==> group7(X, i-1, x~20, Y, y~20), decide(X, Y, r, i-1, s~20), order(x~20, y~20, s~20)",
+   "rule": "decide(X, Y, r, i, s), s = '=', right(e), i != e ==> group11(X, i-1, x~36, Y, y~36), decide(X, Y, r, i-1, s~36), order(x~36, y~36, s~36)",
    "level": 1,
    "tasks": [],
-   "problems": 377
+   "problems": 1241
   },
   {
    "id": "fits:abc",
@@ -133,7 +221,51 @@
    "rule": "fits(a, b, c, d), to find d",
    "level": 1,
    "tasks": [],
-   "problems": 516
+   "problems": 942
+  },
+  {
+   "id": "flip.2",
+   "title": "Mirror one row",
+   "newUnit": "flip.2",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "flip.2"
+   ],
+   "rule": "flip(A, i, m), A[i] != '_' ==> flip(A, i+1, m-1)",
+   "level": 1,
+   "tasks": [],
+   "problems": 96
+  },
+  {
+   "id": "fold.1",
+   "title": "Do both sides match?",
+   "newUnit": "fold.1",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "fold.1"
+   ],
+   "rule": "fold(A, r, i, m), A[i] != '_' ==> folded(A, r, i, m, s), match(A[i], A[m], s)",
+   "level": 1,
+   "tasks": [],
+   "problems": 274
+  },
+  {
+   "id": "foursides.1",
+   "title": "Name a four-sided shape",
+   "newUnit": "foursides.1",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "foursides.1"
+   ],
+   "rule": "foursides(P, T, C, r) ==> alike(T[0], T[1], e), alike(P[0], P[2], p), alike(P[1], P[3], q), shape(p, q, e, C[0], r)",
+   "level": 1,
+   "tasks": [
+    "name a four-sided shape"
+   ],
+   "problems": 21
   },
   {
    "id": "fromdecimal.1",
@@ -149,21 +281,35 @@
    "tasks": [
     "a decimal as tenths or hundredths"
    ],
-   "problems": 71
+   "problems": 66
   },
   {
-   "id": "group24.1",
+   "id": "group40.1",
    "title": "Add one column",
-   "newUnit": "group24.1",
+   "newUnit": "group40.1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "group24.1"
+    "group40.1"
    ],
-   "rule": "group24(v2, v3, v6, v8, v9) <=> either(v0, v1, v2[v3+1]), plus(v4, v2[v3], v0, v5), group7(v6, v3, v7, v8, v4), plus(v5, v7, v1, v9[v3]), sum(v6, v8, v2, v9, v3+1)",
+   "rule": "group40(v0, v1, v3, v7, v9) <=> group11(v0, v1, v2, v3, v4), either(v5, v6, v7[v1+1]), plus(v4, v7[v1], v5, v8), plus(v8, v2, v6, v9[v1]), sum(v0, v3, v7, v9, v1+1)",
    "level": 1,
    "tasks": [],
-   "problems": 783
+   "problems": 1658
+  },
+  {
+   "id": "howmany.1",
+   "title": "Count one number",
+   "newUnit": "howmany.1",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "howmany.1"
+   ],
+   "rule": "howmany(D, v, n, c, j), D[j] != '_' ==> onemore(D, v, n, c, j, s), order(D[j], v, s)",
+   "level": 1,
+   "tasks": [],
+   "problems": 6698
   },
   {
    "id": "plus:ad",
@@ -176,8 +322,10 @@
    ],
    "rule": "plus(a, b, c, d), to find b, c",
    "level": 1,
-   "tasks": [],
-   "problems": 269
+   "tasks": [
+    "largest minus smallest on a line plot"
+   ],
+   "problems": 421
   },
   {
    "id": "run.1",
@@ -191,7 +339,7 @@
    "rule": "run(X, t, s, i), X[i] != '_' ==> plus(t, X[i], a, b), plus(a, b, z, u), run(X, u, s, i+1)",
    "level": 1,
    "tasks": [],
-   "problems": 151
+   "problems": 328
   },
   {
    "id": "settle.1",
@@ -219,7 +367,7 @@
    "rule": "test(X, d, r), d = 2 ==> even(X[0], r)",
    "level": 1,
    "tasks": [],
-   "problems": 107
+   "problems": 151
   },
   {
    "id": "test.2",
@@ -233,7 +381,7 @@
    "rule": "test(X, d, r), d = 5 ==> five(X[0], r)",
    "level": 1,
    "tasks": [],
-   "problems": 104
+   "problems": 128
   },
   {
    "id": "todecimal.1",
@@ -244,12 +392,82 @@
    "components": [
     "todecimal.1"
    ],
-   "rule": "todecimal(N, P, Z), P[k] = 1 ==> Z[-1] = '.', after(N, Z, k-1, -2), filled(N[k], Z[0]), front(N, Z, k+1, 1)",
+   "rule": "todecimal(N, P, Z), P[k] = 1 ==> Z[-1] = '.', after(N, Z, k-1, -2), before(N, Z, k+1, 1), filled(N[k], Z[0])",
    "level": 1,
    "tasks": [
     "tenths or hundredths as a decimal"
    ],
-   "problems": 90
+   "problems": 93
+  },
+  {
+   "id": "unit:ab",
+   "title": "How many make one?",
+   "newUnit": "unit:ab",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "unit:ab"
+   ],
+   "rule": "unit(a, b, c, d, e, f, g), to find c, d, e, f, g",
+   "level": 1,
+   "tasks": [],
+   "problems": 19
+  },
+  {
+   "id": "worth.1",
+   "title": "What a digit is worth",
+   "newUnit": "worth.1",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "worth.1"
+   ],
+   "rule": "worth(X, i, Z) ==> group1(Z, i, v2_), same(X[i], v2_[i]), zeros(v2_, i)",
+   "level": 1,
+   "tasks": [
+    "what a digit is worth"
+   ],
+   "problems": 574
+  },
+  {
+   "id": "anglekind.1",
+   "title": "Acute, right or obtuse",
+   "newUnit": "anglekind.1",
+   "composite": true,
+   "prereqs": [
+    "climb.2",
+    "decide.4"
+   ],
+   "components": [
+    "anglekind.1",
+    "climb.2",
+    "decide.4"
+   ],
+   "rule": "anglekind(A, k) ==> beside(A, k, v2_), v3_[2] = '_', climb(A, v3_, v2_, 0), v3_[0] = 0, v3_[1] = 9",
+   "level": 2,
+   "tasks": [
+    "acute, right or obtuse"
+   ],
+   "problems": 141
+  },
+  {
+   "id": "apart.2",
+   "title": "Take a number apart",
+   "newUnit": "apart.2",
+   "composite": true,
+   "prereqs": [
+    "worth.1"
+   ],
+   "components": [
+    "apart.2",
+    "worth.1"
+   ],
+   "rule": "apart(X, i), i != 0 ==> apart(X, i-1)",
+   "level": 2,
+   "tasks": [
+    "write a number as the sum of its parts"
+   ],
+   "problems": 829
   },
   {
    "id": "bring.1",
@@ -268,7 +486,7 @@
    "rule": "bring(X, D, S, A, R, i) ==> fits(A[i+1], X[i], D[0], S[i]), plus(o, A[i], k, X[i]), times(S[i], D[0], t, o)",
    "level": 2,
    "tasks": [],
-   "problems": 650
+   "problems": 1050
   },
   {
    "id": "compare.1",
@@ -289,7 +507,28 @@
    "tasks": [
     "compare two numbers"
    ],
-   "problems": 420
+   "problems": 414
+  },
+  {
+   "id": "group39.1",
+   "title": "Bring down and compare",
+   "newUnit": "group39.1",
+   "composite": true,
+   "prereqs": [
+    "climb.2",
+    "fits:abc",
+    "plus:ad"
+   ],
+   "components": [
+    "climb.2",
+    "fits:abc",
+    "group39.1",
+    "plus:ad"
+   ],
+   "rule": "group39(v1, v4, v5, v7, v8, v9, v10, v11) <=> climb(v0, v1, v2, 0), more(v4, v1, v5, v6, v7, v8), often(v0, v1, v9, v6, v2), pull(v10, v11, v0)",
+   "level": 2,
+   "tasks": [],
+   "problems": 144
   },
   {
    "id": "line.2",
@@ -306,7 +545,45 @@
    "rule": "line(X, Y, R, j), Y[j] != 0 ==> C[0] = 0, along(X, Y[j], C, R, 0, j), zeros(R, j)",
    "level": 2,
    "tasks": [],
-   "problems": 332
+   "problems": 1099
+  },
+  {
+   "id": "mirror.1",
+   "title": "Finish a symmetric picture",
+   "newUnit": "mirror.1",
+   "composite": true,
+   "prereqs": [
+    "flip.2"
+   ],
+   "components": [
+    "flip.2",
+    "mirror.1"
+   ],
+   "rule": "mirror(A, B, C, D) ==> flip(A, 0, -1), flip(C, 0, -1), flip(D, 0, -1), flip(B, 0, -1)",
+   "level": 2,
+   "tasks": [
+    "finish a symmetric picture"
+   ],
+   "problems": 115
+  },
+  {
+   "id": "over.1",
+   "title": "Make a line plot",
+   "newUnit": "over.1",
+   "composite": true,
+   "prereqs": [
+    "howmany.1"
+   ],
+   "components": [
+    "howmany.1",
+    "over.1"
+   ],
+   "rule": "over(D, L, C, i), L[i] != '_' ==> n = 0, howmany(D, L[i], n, C[i], 0), over(D, L, C, i+1)",
+   "level": 2,
+   "tasks": [
+    "make a line plot"
+   ],
+   "problems": 666
   },
   {
    "id": "sum.1",
@@ -314,16 +591,35 @@
    "newUnit": "sum.1",
    "composite": true,
    "prereqs": [
-    "group24.1"
+    "group40.1"
    ],
    "components": [
-    "group24.1",
+    "group40.1",
     "sum.1"
    ],
-   "rule": "sum(X, Y, K, Z, i), X[i] != '_', X[i] != '.' or sum(X, Y, K, Z, i), X[i] = '_', Y[i] != '_' ==> group24(K, i, X, Y, Z)",
+   "rule": "sum(X, Y, K, Z, i), X[i] != '_', X[i] != '.' or sum(X, Y, K, Z, i), X[i] = '_', Y[i] != '_' ==> group40(X, i, Y, K, Z)",
    "level": 2,
    "tasks": [],
-   "problems": 3861
+   "problems": 8545
+  },
+  {
+   "id": "symmetric.1",
+   "title": "Is the fold a line of symmetry?",
+   "newUnit": "symmetric.1",
+   "composite": true,
+   "prereqs": [
+    "fold.1"
+   ],
+   "components": [
+    "fold.1",
+    "symmetric.1"
+   ],
+   "rule": "symmetric(A, B, C, D, r) ==> every(a, b, c, d, r), fold(B, b, 0, -1), fold(A, a, 0, -1), fold(D, d, 0, -1), fold(C, c, 0, -1)",
+   "level": 2,
+   "tasks": [
+    "is the fold a line of symmetry?"
+   ],
+   "problems": 120
   },
   {
    "id": "take.1",
@@ -342,7 +638,7 @@
    "tasks": [
     "subtract"
    ],
-   "problems": 708
+   "problems": 5403
   },
   {
    "id": "test.3",
@@ -359,7 +655,7 @@
    "rule": "test(X, d, r), d = 3 ==> run(X, X[0], s, 1), three(s, r)",
    "level": 2,
    "tasks": [],
-   "problems": 193
+   "problems": 220
   },
   {
    "id": "test.4",
@@ -376,7 +672,28 @@
    "rule": "test(X, d, r), d = 9 ==> nine(s, r), run(X, X[0], s, 1)",
    "level": 2,
    "tasks": [],
-   "problems": 52
+   "problems": 106
+  },
+  {
+   "id": "trianglebysides.1",
+   "title": "Name a triangle by its sides",
+   "newUnit": "trianglebysides.1",
+   "composite": true,
+   "prereqs": [
+    "climb.2",
+    "decide.4"
+   ],
+   "components": [
+    "climb.2",
+    "decide.4",
+    "trianglebysides.1"
+   ],
+   "rule": "trianglebysides(A, B, C, r) ==> climb(B, C, y, 0), climb(A, B, x, 0), climb(A, C, z, 0), sides(x, y, z, r)",
+   "level": 2,
+   "tasks": [
+    "name a triangle by its sides"
+   ],
+   "problems": 98
   },
   {
    "id": "bring.2",
@@ -398,7 +715,61 @@
     "divide, with what is left over",
     "fraction to mixed number"
    ],
-   "problems": 2322
+   "problems": 3980
+  },
+  {
+   "id": "gone.1",
+   "title": "How much was taken away?",
+   "newUnit": "gone.1",
+   "composite": true,
+   "prereqs": [
+    "take.1"
+   ],
+   "components": [
+    "gone.1",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "gone(A, s, C, X), s = '-' ==> subtract(A, C, X)",
+   "level": 3,
+   "tasks": [],
+   "problems": 112
+  },
+  {
+   "id": "grow.1",
+   "title": "Keep adding the same amount",
+   "newUnit": "grow.1",
+   "composite": true,
+   "prereqs": [
+    "sum.1"
+   ],
+   "components": [
+    "group40.1",
+    "grow.1",
+    "sum.1"
+   ],
+   "rule": "grow(A, B, C, K, D, c), c = '=' ==> add(C, K, D)",
+   "level": 3,
+   "tasks": [],
+   "problems": 40
+  },
+  {
+   "id": "judged.1",
+   "title": "Subtract a good guess",
+   "newUnit": "judged.1",
+   "composite": true,
+   "prereqs": [
+    "take.1"
+   ],
+   "components": [
+    "judged.1",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "judged(N, D, q, W, g, M, s), s != '>' ==> same(g, q), subtract(N, M, W)",
+   "level": 3,
+   "tasks": [],
+   "problems": 709
   },
   {
    "id": "lend.1",
@@ -416,7 +787,7 @@
    "rule": "lend(W, A, V, C, B, P, Q, c), c != '<' ==> subtract(A, C, Q), subtract(W, V, P)",
    "level": 3,
    "tasks": [],
-   "problems": 108
+   "problems": 94
   },
   {
    "id": "lend.2",
@@ -428,16 +799,39 @@
     "take.1"
    ],
    "components": [
-    "group24.1",
+    "group40.1",
     "lend.2",
     "plus:ad",
     "sum.1",
     "take.1"
    ],
-   "rule": "lend(W, A, V, C, B, P, Q, c), c = '<' ==> add(A, B, T), subtract(S, V, P), subtract(W, I, S), subtract(T, C, Q), group2(I, 0)",
+   "rule": "lend(W, A, V, C, B, P, Q, c), c = '<' ==> add(A, B, T), subtract(S, V, P), subtract(W, I, S), subtract(T, C, Q), group3(I, 0)",
    "level": 3,
    "tasks": [],
-   "problems": 38
+   "problems": 51
+  },
+  {
+   "id": "missingangle.1",
+   "title": "The missing part of an angle",
+   "newUnit": "missingangle.1",
+   "composite": true,
+   "prereqs": [
+    "sum.1",
+    "take.1"
+   ],
+   "components": [
+    "group40.1",
+    "missingangle.1",
+    "plus:ad",
+    "sum.1",
+    "take.1"
+   ],
+   "rule": "missingangle(t, A, B, C) ==> add(A, B, S), turn(t, W[3], W[2], W[1], W[0]), subtract(W, S, C)",
+   "level": 3,
+   "tasks": [
+    "the missing part of an angle"
+   ],
+   "problems": 120
   },
   {
    "id": "perimeter.1",
@@ -448,7 +842,7 @@
     "sum.1"
    ],
    "components": [
-    "group24.1",
+    "group40.1",
     "perimeter.1",
     "sum.1"
    ],
@@ -457,7 +851,31 @@
    "tasks": [
     "perimeter of a rectangle"
    ],
-   "problems": 135
+   "problems": 136
+  },
+  {
+   "id": "protractor.1",
+   "title": "Read an angle on a protractor",
+   "newUnit": "protractor.1",
+   "composite": true,
+   "prereqs": [
+    "climb.2",
+    "decide.4",
+    "take.1"
+   ],
+   "components": [
+    "climb.2",
+    "decide.4",
+    "plus:ad",
+    "protractor.1",
+    "take.1"
+   ],
+   "rule": "protractor(X, Y, Z) ==> between(X, Y, Z, c), climb(X, Y, c, 0)",
+   "level": 3,
+   "tasks": [
+    "the size of an angle on a protractor"
+   ],
+   "problems": 117
   },
   {
    "id": "regroup.2",
@@ -469,16 +887,16 @@
     "take.1"
    ],
    "components": [
-    "group24.1",
+    "group40.1",
     "plus:ad",
     "regroup.2",
     "sum.1",
     "take.1"
    ],
-   "rule": "regroup(S, T, B, P, Q, c), c != '<' ==> subtract(T, B, Q), add(S, I, P), group2(I, 0)",
+   "rule": "regroup(S, T, B, P, Q, c), c != '<' ==> subtract(T, B, Q), add(S, I, P), group3(I, 0)",
    "level": 3,
    "tasks": [],
-   "problems": 92
+   "problems": 89
   },
   {
    "id": "sum.2",
@@ -489,7 +907,7 @@
     "sum.1"
    ],
    "components": [
-    "group24.1",
+    "group40.1",
     "sum.1",
     "sum.2"
    ],
@@ -498,7 +916,7 @@
    "tasks": [
     "add"
    ],
-   "problems": 811
+   "problems": 829
   },
   {
    "id": "total.1",
@@ -511,7 +929,7 @@
    ],
    "components": [
     "along.1",
-    "group24.1",
+    "group40.1",
     "line.2",
     "sum.1",
     "total.1"
@@ -519,7 +937,82 @@
    "rule": "total(X, Y, S, Z, j), Y[j] != '_' ==> add(S, R, V), line(X, Y, R, j), total(X, Y, V, Z, j+1)",
    "level": 3,
    "tasks": [],
-   "problems": 96
+   "problems": 359
+  },
+  {
+   "id": "trend.1",
+   "title": "Keep going down",
+   "newUnit": "trend.1",
+   "composite": true,
+   "prereqs": [
+    "take.1"
+   ],
+   "components": [
+    "plus:ad",
+    "take.1",
+    "trend.1"
+   ],
+   "rule": "trend(A, B, C, D, s), s = '>' ==> subtract(C, K, D), subtract(A, B, K)",
+   "level": 3,
+   "tasks": [],
+   "problems": 40
+  },
+  {
+   "id": "trianglebyangles.1",
+   "title": "Name a triangle by its angles",
+   "newUnit": "trianglebyangles.1",
+   "composite": true,
+   "prereqs": [
+    "anglekind.1"
+   ],
+   "components": [
+    "anglekind.1",
+    "climb.2",
+    "decide.4",
+    "trianglebyangles.1"
+   ],
+   "rule": "trianglebyangles(A, B, C, r) ==> widest(x, y, z, r), anglekind(B, y), anglekind(C, z), anglekind(A, x)",
+   "level": 3,
+   "tasks": [
+    "name a triangle by its angles"
+   ],
+   "problems": 117
+  },
+  {
+   "id": "undo.1",
+   "title": "Undo adding",
+   "newUnit": "undo.1",
+   "composite": true,
+   "prereqs": [
+    "take.1"
+   ],
+   "components": [
+    "plus:ad",
+    "take.1",
+    "undo.1"
+   ],
+   "rule": "undo(B, s, C, X), s = '+' ==> subtract(C, B, X)",
+   "level": 3,
+   "tasks": [],
+   "problems": 240
+  },
+  {
+   "id": "undo.2",
+   "title": "Undo subtracting",
+   "newUnit": "undo.2",
+   "composite": true,
+   "prereqs": [
+    "sum.1"
+   ],
+   "components": [
+    "group40.1",
+    "sum.1",
+    "undo.2"
+   ],
+   "rule": "undo(B, s, C, X), s = '-' ==> add(C, B, X)",
+   "level": 3,
+   "tasks": [],
+   "problems": 128
   },
   {
    "id": "up.2",
@@ -530,11 +1023,11 @@
     "sum.1"
    ],
    "components": [
-    "group24.1",
+    "group40.1",
     "sum.1",
     "up.2"
    ],
-   "rule": "up(H, i, Z, h), h = 1 ==> zeros(I, i), add(H, I, Z), group2(I, i)",
+   "rule": "up(H, i, Z, h), h = 1 ==> zeros(I, i), add(H, I, Z), group3(I, i)",
    "level": 3,
    "tasks": [],
    "problems": 51
@@ -551,13 +1044,13 @@
    "components": [
     "addmixed.1",
     "climb.2",
-    "group24.1",
+    "group40.1",
     "plus:ad",
     "regroup.2",
     "sum.1",
     "take.1"
    ],
-   "rule": "addmixed(W, A, V, C, B, P, Q) ==> add(A, C, T), add(W, V, S), climb(T, B, c, 0), regroup(S, T, B, P, Q, c)",
+   "rule": "addmixed(W, A, V, C, B, P, Q) ==> add(W, V, S), regroup(S, T, B, P, Q, c), add(A, C, T), climb(T, B, c, 0)",
    "level": 4,
    "tasks": [
     "add mixed numbers"
@@ -565,91 +1058,49 @@
    "problems": 148
   },
   {
-   "id": "common.2",
-   "title": "Test the top",
-   "newUnit": "common.2",
+   "id": "group22.1",
+   "title": "Try the guess",
+   "newUnit": "group22.1",
    "composite": true,
    "prereqs": [
-    "bring.2",
-    "test.2",
-    "test.3"
-   ],
-   "components": [
-    "bring.1",
-    "bring.2",
-    "common.2",
-    "fits:abc",
-    "plus:ad",
-    "run.1",
-    "test.2",
-    "test.3"
-   ],
-   "rule": "common(A, B, K, P, Q), A[0] != 1 or common(A, B, K, P, Q), A[0] = 1, A[1] != '_' ==> both(A, B, K, P, Q, x), test(A, K[0], x)",
-   "level": 4,
-   "tasks": [],
-   "problems": 61
-  },
-  {
-   "id": "group13.1",
-   "title": "Try one factor",
-   "newUnit": "group13.1",
-   "composite": true,
-   "prereqs": [
-    "bring.2",
+    "along.1",
     "climb.2",
     "decide.4",
-    "test.2",
-    "test.3",
-    "test.4"
+    "judged.1"
    ],
    "components": [
-    "bring.1",
-    "bring.2",
+    "along.1",
     "climb.2",
     "decide.4",
-    "fits:abc",
-    "group13.1",
+    "group22.1",
+    "judged.1",
     "plus:ad",
-    "run.1",
-    "test.2",
-    "test.3",
-    "test.4"
+    "take.1"
    ],
-   "rule": "group13(v2, v4) <=> v0[2] = '_', climb(v0, v2, v3, 0), v4[1] = '_', attempt(v2, v4, v3), times(v4[0], v4[0], v0[1], v0[0])",
+   "rule": "group22(v1, v5, v6, v7, v8) <=> climb(v0, v1, v2, 0), v4[0] = 0, along(v5, v6, v4, v0, 0, 0), judged(v1, v5, v7, v8, v6, v0, v2)",
    "level": 4,
    "tasks": [],
-   "problems": 98
+   "problems": 709
   },
   {
-   "id": "multiple.1",
-   "title": "Is it a multiple?",
-   "newUnit": "multiple.1",
+   "id": "group7.1",
+   "title": "Divide to see what is left",
+   "newUnit": "group7.1",
    "composite": true,
    "prereqs": [
-    "bring.2",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.4"
+    "bring.2"
    ],
    "components": [
     "bring.1",
     "bring.2",
     "fits:abc",
-    "multiple.1",
-    "plus:ad",
-    "run.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.4"
+    "group7.1",
+    "plus:ad"
    ],
-   "rule": "multiple(X, D, r) ==> test(X, D[0], r)",
+   "rule": "group7(v2, v4, v5, v6, v7) <=> v0[1] = '_', divide(v2, v0, v3, v4), same(v5, v0[0]), none(v6, v7)",
    "level": 4,
-   "tasks": [
-    "is it a multiple?"
-   ],
-   "problems": 133
+   "tasks": [],
+   "problems": 274
   },
   {
    "id": "multiply.1",
@@ -661,19 +1112,40 @@
    ],
    "components": [
     "along.1",
-    "group24.1",
+    "group40.1",
     "line.2",
     "multiply.1",
     "sum.1",
     "total.1"
    ],
-   "rule": "multiply(X, Y, Z) ==> line(X, Y, v2_, 0), total(X, Y, v2_, Z, 1)",
+   "rule": "multiply(X, Y, Z), Y[0] != 0, X[0] != 0 or multiply(X, Y, Z), Y[0] != 0, X[0] = 0, X[1] != '_' ==> line(X, Y, S, 0), total(X, Y, S, Z, 1)",
    "level": 4,
    "tasks": [
-    "multiply",
-    "area of a rectangle"
+    "multiply"
    ],
-   "problems": 403
+   "problems": 844
+  },
+  {
+   "id": "repeating.1",
+   "title": "A place in a repeating pattern",
+   "newUnit": "repeating.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2"
+   ],
+   "components": [
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "plus:ad",
+    "repeating.1"
+   ],
+   "rule": "repeating(P, K, N, s) ==> divide(N, K, Q, R), whichone(P, K, R, s)",
+   "level": 4,
+   "tasks": [
+    "which sign comes at a place in a repeating pattern"
+   ],
+   "problems": 120
   },
   {
    "id": "round.1",
@@ -684,7 +1156,7 @@
     "up.2"
    ],
    "components": [
-    "group24.1",
+    "group40.1",
     "round.1",
     "sum.1",
     "up.2"
@@ -694,7 +1166,31 @@
    "tasks": [
     "round to a place"
    ],
-   "problems": 144
+   "problems": 142
+  },
+  {
+   "id": "sidefromperimeter.1",
+   "title": "A side from the perimeter",
+   "newUnit": "sidefromperimeter.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "take.1"
+   ],
+   "components": [
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "plus:ad",
+    "sidefromperimeter.1",
+    "take.1"
+   ],
+   "rule": "sidefromperimeter(P, X, Y) ==> T[0] = 2, subtract(H, X, Y), T[1] = '_', divide(P, T, H, R)",
+   "level": 4,
+   "tasks": [
+    "a side of a rectangle from its perimeter"
+   ],
+   "problems": 113
   },
   {
    "id": "subtractmixed.1",
@@ -708,7 +1204,7 @@
    ],
    "components": [
     "climb.2",
-    "group24.1",
+    "group40.1",
     "lend.1",
     "lend.2",
     "plus:ad",
@@ -721,7 +1217,630 @@
    "tasks": [
     "subtract mixed numbers"
    ],
-   "problems": 146
+   "problems": 145
+  },
+  {
+   "id": "comparefractions.1",
+   "title": "Compare two fractions",
+   "newUnit": "comparefractions.1",
+   "composite": true,
+   "prereqs": [
+    "climb.2",
+    "decide.4",
+    "multiply.1",
+    "settle.1"
+   ],
+   "components": [
+    "along.1",
+    "climb.2",
+    "comparefractions.1",
+    "decide.4",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "settle.1",
+    "sum.1",
+    "total.1"
+   ],
+   "rule": "comparefractions(A, B, C, D, r) ==> climb(B, D, b, 0), climb(A, C, a, 0), settle(A, B, C, D, r, a, b)",
+   "level": 5,
+   "tasks": [
+    "compare two fractions"
+   ],
+   "problems": 288
+  },
+  {
+   "id": "estimate.1",
+   "title": "Guess from the first digits",
+   "newUnit": "estimate.1",
+   "composite": true,
+   "prereqs": [
+    "fits:abc",
+    "group22.1"
+   ],
+   "components": [
+    "along.1",
+    "climb.2",
+    "decide.4",
+    "estimate.1",
+    "fits:abc",
+    "group22.1",
+    "judged.1",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "estimate(N, D, q, W, h, n, d, s), s = '<' ==> fits(h, n, d, g), group22(N, D, g, q, W)",
+   "level": 5,
+   "tasks": [],
+   "problems": 1354
+  },
+  {
+   "id": "judged.2",
+   "title": "Too big, one less",
+   "newUnit": "judged.2",
+   "composite": true,
+   "prereqs": [
+    "group22.1"
+   ],
+   "components": [
+    "along.1",
+    "climb.2",
+    "decide.4",
+    "group22.1",
+    "judged.1",
+    "judged.2",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "judged(N, D, q, W, g, M, s), s = '>' ==> next(f, g), group22(N, D, f, q, W)",
+   "level": 5,
+   "tasks": [],
+   "problems": 730
+  },
+  {
+   "id": "multiply.3",
+   "title": "Multiply by a number ending in 0",
+   "newUnit": "multiply.3",
+   "composite": true,
+   "prereqs": [
+    "multiply.1"
+   ],
+   "components": [
+    "along.1",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "multiply.3",
+    "sum.1",
+    "total.1"
+   ],
+   "rule": "multiply(X, Y, Z), Y[0] = 0, Y[1] != '_' ==> k = 0, multiply(X, T, S), pull(k, S, Z), shorter(Y, T, 0)",
+   "level": 5,
+   "tasks": [
+    "multiply",
+    "area of a rectangle"
+   ],
+   "problems": 195
+  },
+  {
+   "id": "product.1",
+   "title": "Multiply inside an expression",
+   "newUnit": "product.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "multiply.1",
+    "take.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "plus:ad",
+    "product.1",
+    "sum.1",
+    "take.1",
+    "total.1"
+   ],
+   "rule": "product(G, i, j, A), G[j+1] = '*', single(G, j+2, k, B) ==> multiply(A, B, C), product(G, i, k, C)",
+   "level": 5,
+   "tasks": [],
+   "problems": 1041
+  },
+  {
+   "id": "product.2",
+   "title": "Divide inside an expression",
+   "newUnit": "product.2",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "multiply.1",
+    "take.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "plus:ad",
+    "product.2",
+    "sum.1",
+    "take.1",
+    "total.1"
+   ],
+   "rule": "product(G, i, j, A), G[j+1] = '/', single(G, j+2, k, B) ==> divide(A, B, C, R), product(G, i, k, C)",
+   "level": 5,
+   "tasks": [],
+   "problems": 222
+  },
+  {
+   "id": "smallerparts.1",
+   "title": "Same fraction, smaller parts",
+   "newUnit": "smallerparts.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "multiply.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "plus:ad",
+    "smallerparts.1",
+    "sum.1",
+    "total.1"
+   ],
+   "rule": "smallerparts(A, B, D, C) ==> divide(D, B, v2_, v3_), multiply(A, v2_, C)",
+   "level": 5,
+   "tasks": [
+    "the same fraction in smaller parts"
+   ],
+   "problems": 313
+  },
+  {
+   "id": "tally.2",
+   "title": "The total of a line plot",
+   "newUnit": "tally.2",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "multiply.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "plus:ad",
+    "sum.1",
+    "tally.2",
+    "total.1"
+   ],
+   "rule": "tally(L, C, B, S, W, R, i), C[i] != 0, C[i] != '_' ==> add(S, N, V), multiply(X, Y, N), tally(L, C, B, V, W, R, i+1), group15(X, 0, L, i), group15(Y, 0, C, i)",
+   "level": 5,
+   "tasks": [
+    "the total of a line plot"
+   ],
+   "problems": 555
+  },
+  {
+   "id": "test.6",
+   "title": "Multiple of 4: last two digits",
+   "newUnit": "test.6",
+   "composite": true,
+   "prereqs": [
+    "group7.1"
+   ],
+   "components": [
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group7.1",
+    "plus:ad",
+    "test.6"
+   ],
+   "rule": "test(X, d, r), d = 4, X[1] != '_', X[2] != '_' ==> same(X[0], T[0]), group7(E, R~75, d, R~75[0], r), group1(E, 1, T), same(X[1], T[1])",
+   "level": 5,
+   "tasks": [],
+   "problems": 64
+  },
+  {
+   "id": "test.7",
+   "title": "Multiple of 7 or 8: divide",
+   "newUnit": "test.7",
+   "composite": true,
+   "prereqs": [
+    "group7.1"
+   ],
+   "components": [
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group7.1",
+    "plus:ad",
+    "test.7"
+   ],
+   "rule": "test(X, d, r), d = 4, X[1] != '_', X[2] = '_' or test(X, d, r), d = 4, X[1] = '_' or test(X, d, r), d = 7 or test(X, d, r), d = 8 ==> group7(X, R~76, d, R~76[0], r)",
+   "level": 5,
+   "tasks": [],
+   "problems": 272
+  },
+  {
+   "id": "timesfraction.1",
+   "title": "Whole number times a fraction",
+   "newUnit": "timesfraction.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "multiply.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "plus:ad",
+    "sum.1",
+    "timesfraction.1",
+    "total.1"
+   ],
+   "rule": "timesfraction(K, A, B, W, R) ==> divide(S, B, W, R), multiply(K, A, S)",
+   "level": 5,
+   "tasks": [
+    "a whole number times a fraction"
+   ],
+   "problems": 115
+  },
+  {
+   "id": "whole.1",
+   "title": "Add inside an expression",
+   "newUnit": "whole.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "multiply.1",
+    "take.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "plus:ad",
+    "sum.1",
+    "take.1",
+    "total.1",
+    "whole.1"
+   ],
+   "rule": "whole(G, i, j, A), G[j+1] = '+', term(G, j+2, k, B) ==> add(A, B, C), whole(G, i, k, C)",
+   "level": 5,
+   "tasks": [],
+   "problems": 1410
+  },
+  {
+   "id": "whole.2",
+   "title": "Subtract inside an expression",
+   "newUnit": "whole.2",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "multiply.1",
+    "take.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "plus:ad",
+    "sum.1",
+    "take.1",
+    "total.1",
+    "whole.2"
+   ],
+   "rule": "whole(G, i, j, A), G[j+1] = '-', term(G, j+2, k, B) ==> whole(G, i, k, C), subtract(A, B, C)",
+   "level": 5,
+   "tasks": [],
+   "problems": 806
+  },
+  {
+   "id": "cancel.2",
+   "title": "Divide both and go on",
+   "newUnit": "cancel.2",
+   "composite": true,
+   "prereqs": [
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "components": [
+    "bring.1",
+    "bring.2",
+    "cancel.2",
+    "fits:abc",
+    "group7.1",
+    "plus:ad",
+    "run.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "cancel(A, B, K, P, Q, y), y = 'y' ==> common(G, H, K, P, Q), divide(B, K, H, Y), divide(A, K, G, X)",
+   "level": 6,
+   "tasks": [],
+   "problems": 29
+  },
+  {
+   "id": "common.2",
+   "title": "Test the top",
+   "newUnit": "common.2",
+   "composite": true,
+   "prereqs": [
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "components": [
+    "bring.1",
+    "bring.2",
+    "common.2",
+    "fits:abc",
+    "group7.1",
+    "plus:ad",
+    "run.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "common(A, B, K, P, Q), A[0] != 1 or common(A, B, K, P, Q), A[0] = 1, A[1] != '_' ==> both(A, B, K, P, Q, x), test(A, K[0], x)",
+   "level": 6,
+   "tasks": [],
+   "problems": 43
+  },
+  {
+   "id": "estimate.2",
+   "title": "Guess 9",
+   "newUnit": "estimate.2",
+   "composite": true,
+   "prereqs": [
+    "judged.2"
+   ],
+   "components": [
+    "along.1",
+    "climb.2",
+    "decide.4",
+    "estimate.2",
+    "group22.1",
+    "judged.1",
+    "judged.2",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "estimate(N, D, q, W, h, n, d, s), s != '<' ==> g = 9, group22(N, D, g, q, W)",
+   "level": 6,
+   "tasks": [],
+   "problems": 118
+  },
+  {
+   "id": "group23.1",
+   "title": "Try one factor",
+   "newUnit": "group23.1",
+   "composite": true,
+   "prereqs": [
+    "climb.2",
+    "decide.4",
+    "test.2",
+    "test.3",
+    "test.4",
+    "test.7"
+   ],
+   "components": [
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "decide.4",
+    "fits:abc",
+    "group23.1",
+    "group7.1",
+    "plus:ad",
+    "run.1",
+    "test.2",
+    "test.3",
+    "test.4",
+    "test.7"
+   ],
+   "rule": "group23(v0, v2) <=> v0[1] = '_', attempt(v2, v0, v3), v4[2] = '_', climb(v4, v2, v3, 0), times(v0[0], v0[0], v4[1], v4[0])",
+   "level": 6,
+   "tasks": [],
+   "problems": 98
+  },
+  {
+   "id": "grow.2",
+   "title": "Keep growing the same number of times",
+   "newUnit": "grow.2",
+   "composite": true,
+   "prereqs": [
+    "smallerparts.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group40.1",
+    "grow.2",
+    "line.2",
+    "multiply.1",
+    "plus:ad",
+    "smallerparts.1",
+    "sum.1",
+    "total.1"
+   ],
+   "rule": "grow(A, B, C, K, D, c), c != '=' ==> smallerparts(C, A, B, D)",
+   "level": 6,
+   "tasks": [],
+   "problems": 25
+  },
+  {
+   "id": "more.1",
+   "title": "Go on to the next digit",
+   "newUnit": "more.1",
+   "composite": true,
+   "prereqs": [
+    "estimate.1",
+    "group39.1"
+   ],
+   "components": [
+    "along.1",
+    "climb.2",
+    "decide.4",
+    "estimate.1",
+    "fits:abc",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "more.1",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "more(X, D, S, W, R, i), i != 0 ==> group39(D, X, S, R, i-1, S[i-1], X[i-1], W)",
+   "level": 6,
+   "tasks": [],
+   "problems": 2930
+  },
+  {
+   "id": "multiple.1",
+   "title": "Is it a multiple?",
+   "newUnit": "multiple.1",
+   "composite": true,
+   "prereqs": [
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.4",
+    "test.6",
+    "test.7"
+   ],
+   "components": [
+    "bring.1",
+    "bring.2",
+    "fits:abc",
+    "group7.1",
+    "multiple.1",
+    "plus:ad",
+    "run.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.4",
+    "test.6",
+    "test.7"
+   ],
+   "rule": "multiple(X, D, r) ==> test(X, D[0], r)",
+   "level": 6,
+   "tasks": [
+    "is it a multiple?"
+   ],
+   "problems": 252
+  },
+  {
+   "id": "toimproper.1",
+   "title": "Mixed number to fraction",
+   "newUnit": "toimproper.1",
+   "composite": true,
+   "prereqs": [
+    "multiply.3"
+   ],
+   "components": [
+    "along.1",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "multiply.3",
+    "sum.1",
+    "toimproper.1",
+    "total.1"
+   ],
+   "rule": "toimproper(W, A, B, N) ==> add(v0_, A, N), multiply(W, B, v0_)",
+   "level": 6,
+   "tasks": [
+    "mixed number to fraction"
+   ],
+   "problems": 308
+  },
+  {
+   "id": "tosmaller.1",
+   "title": "Change to a smaller unit",
+   "newUnit": "tosmaller.1",
+   "composite": true,
+   "prereqs": [
+    "multiply.3",
+    "unit:ab"
+   ],
+   "components": [
+    "along.1",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "multiply.3",
+    "sum.1",
+    "tosmaller.1",
+    "total.1",
+    "unit:ab"
+   ],
+   "rule": "tosmaller(N, u, v, M) ==> multiply(N, K, M), unit(u, v, K[4], K[3], K[2], K[1], K[0])",
+   "level": 6,
+   "tasks": [
+    "change to a smaller unit"
+   ],
+   "problems": 112
+  },
+  {
+   "id": "undo.4",
+   "title": "Undo dividing",
+   "newUnit": "undo.4",
+   "composite": true,
+   "prereqs": [
+    "multiply.3"
+   ],
+   "components": [
+    "along.1",
+    "group40.1",
+    "line.2",
+    "multiply.1",
+    "multiply.3",
+    "sum.1",
+    "total.1",
+    "undo.4"
+   ],
+   "rule": "undo(B, s, C, X), s = '/' ==> multiply(C, B, X)",
+   "level": 6,
+   "tasks": [],
+   "problems": 118
   },
   {
    "id": "verdict.3",
@@ -729,55 +1848,117 @@
    "newUnit": "verdict.3",
    "composite": true,
    "prereqs": [
-    "bring.2",
     "test.2",
-    "test.3"
+    "test.3",
+    "test.7"
    ],
    "components": [
     "bring.1",
     "bring.2",
     "fits:abc",
+    "group7.1",
     "plus:ad",
     "run.1",
     "test.2",
     "test.3",
+    "test.7",
     "verdict.3"
    ],
-   "rule": "verdict(N, k, a, x), x = 'n', k != 7 ==> nextprime(k, l), test(N, l, x~36), verdict(N, l, a, x~36)",
-   "level": 4,
+   "rule": "verdict(N, k, a, x), x = 'n', k != 7 ==> nextprime(k, l), test(N, l, x~46), verdict(N, l, a, x~46)",
+   "level": 6,
    "tasks": [],
    "problems": 99
   },
   {
-   "id": "group20.1",
-   "title": "Compare by multiplying across",
-   "newUnit": "group20.1",
+   "id": "both.2",
+   "title": "Test both",
+   "newUnit": "both.2",
    "composite": true,
    "prereqs": [
-    "climb.2",
-    "decide.4",
-    "multiply.1"
+    "cancel.2"
+   ],
+   "components": [
+    "both.2",
+    "bring.1",
+    "bring.2",
+    "cancel.2",
+    "fits:abc",
+    "group7.1",
+    "plus:ad",
+    "run.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "both(A, B, K, P, Q, x), x = 'y' ==> cancel(A, B, K, P, Q, y), test(B, K[0], y)",
+   "level": 7,
+   "tasks": [],
+   "problems": 34
+  },
+  {
+   "id": "divide.2",
+   "title": "Divide by a longer number",
+   "newUnit": "divide.2",
+   "composite": true,
+   "prereqs": [
+    "estimate.2",
+    "more.1"
    ],
    "components": [
     "along.1",
     "climb.2",
     "decide.4",
-    "group20.1",
-    "group24.1",
-    "line.2",
-    "multiply.1",
-    "sum.1",
-    "total.1"
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "more.1",
+    "plus:ad",
+    "take.1"
    ],
-   "rule": "group20(v0, v1, v6, v7, v8) <=> multiply(v0, v1, v4), climb(v5, v4, v6, 0), multiply(v7, v8, v5)",
-   "level": 5,
-   "tasks": [],
-   "problems": 330
+   "rule": "divide(X, D, Q, R), D[1] != '_', D[0] != 0 ==> reach(X, D, Q, R, 0)",
+   "level": 7,
+   "tasks": [
+    "divide, with what is left over"
+   ],
+   "problems": 615
   },
   {
-   "id": "onward.2",
+   "id": "joinunits.1",
+   "title": "Two units into one",
+   "newUnit": "joinunits.1",
+   "composite": true,
+   "prereqs": [
+    "toimproper.1",
+    "unit:ab"
+   ],
+   "components": [
+    "along.1",
+    "group40.1",
+    "joinunits.1",
+    "line.2",
+    "multiply.1",
+    "multiply.3",
+    "sum.1",
+    "toimproper.1",
+    "total.1",
+    "unit:ab"
+   ],
+   "rule": "joinunits(W, A, u, v, N) ==> unit(u, v, K[4], K[3], K[2], K[1], K[0]), toimproper(W, A, K, N)",
+   "level": 7,
+   "tasks": [
+    "two units into the smaller one"
+   ],
+   "problems": 114
+  },
+  {
+   "id": "onward.3",
    "title": "Try the next prime on both",
-   "newUnit": "onward.2",
+   "newUnit": "onward.3",
    "composite": true,
    "prereqs": [
     "common.2"
@@ -787,16 +1968,18 @@
     "bring.2",
     "common.2",
     "fits:abc",
-    "onward.2",
+    "group7.1",
+    "onward.3",
     "plus:ad",
     "run.1",
     "test.2",
-    "test.3"
+    "test.3",
+    "test.7"
    ],
    "rule": "onward(A, B, K, P, Q), K[0] != 7 ==> nextprime(K[0], L[0]), L[1] = '_', common(A, B, L, P, Q)",
-   "level": 5,
+   "level": 7,
    "tasks": [],
-   "problems": 395
+   "problems": 210
   },
   {
    "id": "pair.1",
@@ -804,7 +1987,7 @@
    "newUnit": "pair.1",
    "composite": true,
    "prereqs": [
-    "group13.1"
+    "group23.1"
    ],
    "components": [
     "bring.1",
@@ -812,16 +1995,18 @@
     "climb.2",
     "decide.4",
     "fits:abc",
-    "group13.1",
+    "group23.1",
+    "group7.1",
     "pair.1",
     "plus:ad",
     "run.1",
     "test.2",
     "test.3",
-    "test.4"
+    "test.4",
+    "test.7"
    ],
-   "rule": "pair(N, K, c, a), a = 'n', K[0] != 9 ==> group13(N, L), next(K[0], L[0])",
-   "level": 5,
+   "rule": "pair(N, K, c, a), a = 'n', K[0] != 9 ==> group23(L, N), next(K[0], L[0])",
+   "level": 7,
    "tasks": [],
    "problems": 752
   },
@@ -831,7 +2016,7 @@
    "newUnit": "pair.3",
    "composite": true,
    "prereqs": [
-    "group13.1"
+    "group23.1"
    ],
    "components": [
     "bring.1",
@@ -839,16 +2024,18 @@
     "climb.2",
     "decide.4",
     "fits:abc",
-    "group13.1",
+    "group23.1",
+    "group7.1",
     "pair.3",
     "plus:ad",
     "run.1",
     "test.2",
     "test.3",
-    "test.4"
+    "test.4",
+    "test.7"
    ],
-   "rule": "pair(N, K, c, a), a = 'y', c = '<', K[0] != 9 ==> begin(N, K, Q, R, 0), entry(K, Q), group13(N, L), next(K[0], L[0])",
-   "level": 5,
+   "rule": "pair(N, K, c, a), a = 'y', c = '<', K[0] != 9 ==> divide(N, K, Q, R), entry(K, Q), group23(L, N), next(K[0], L[0])",
+   "level": 7,
    "tasks": [],
    "problems": 49
   },
@@ -865,156 +2052,58 @@
     "bring.1",
     "bring.2",
     "fits:abc",
+    "group7.1",
     "plus:ad",
     "prime.2",
     "run.1",
     "test.1",
     "test.2",
     "test.3",
+    "test.7",
     "verdict.3"
    ],
-   "rule": "prime(N, a), N[1] != '_' ==> k = 2, test(N, k, x~35), verdict(N, k, a, x~35)",
-   "level": 5,
+   "rule": "prime(N, a), N[1] != '_' ==> k = 2, test(N, k, x~45), verdict(N, k, a, x~45)",
+   "level": 7,
    "tasks": [
     "is it prime?"
    ],
    "problems": 90
   },
   {
-   "id": "smallerparts.1",
-   "title": "Same fraction, smaller parts",
-   "newUnit": "smallerparts.1",
+   "id": "trend.2",
+   "title": "Adding or multiplying?",
+   "newUnit": "trend.2",
    "composite": true,
    "prereqs": [
-    "bring.2",
-    "multiply.1"
+    "climb.2",
+    "decide.4",
+    "grow.1",
+    "grow.2",
+    "take.1"
    ],
    "components": [
     "along.1",
     "bring.1",
     "bring.2",
+    "climb.2",
+    "decide.4",
     "fits:abc",
-    "group24.1",
+    "group40.1",
+    "grow.1",
+    "grow.2",
     "line.2",
     "multiply.1",
     "plus:ad",
     "smallerparts.1",
     "sum.1",
-    "total.1"
+    "take.1",
+    "total.1",
+    "trend.2"
    ],
-   "rule": "smallerparts(A, B, D, C) ==> begin(D, B, K, R, 0), multiply(A, K, C)",
-   "level": 5,
-   "tasks": [
-    "the same fraction in smaller parts"
-   ],
-   "problems": 288
-  },
-  {
-   "id": "timesfraction.1",
-   "title": "Whole number times a fraction",
-   "newUnit": "timesfraction.1",
-   "composite": true,
-   "prereqs": [
-    "bring.2",
-    "multiply.1"
-   ],
-   "components": [
-    "along.1",
-    "bring.1",
-    "bring.2",
-    "fits:abc",
-    "group24.1",
-    "line.2",
-    "multiply.1",
-    "plus:ad",
-    "sum.1",
-    "timesfraction.1",
-    "total.1"
-   ],
-   "rule": "timesfraction(K, A, B, W, R) ==> begin(S, B, W, R, 0), multiply(K, A, S)",
-   "level": 5,
-   "tasks": [
-    "a whole number times a fraction"
-   ],
-   "problems": 115
-  },
-  {
-   "id": "toimproper.1",
-   "title": "Mixed number to fraction",
-   "newUnit": "toimproper.1",
-   "composite": true,
-   "prereqs": [
-    "multiply.1"
-   ],
-   "components": [
-    "along.1",
-    "group24.1",
-    "line.2",
-    "multiply.1",
-    "sum.1",
-    "toimproper.1",
-    "total.1"
-   ],
-   "rule": "toimproper(W, A, B, N) ==> add(S, A, N), multiply(W, B, S)",
-   "level": 5,
-   "tasks": [
-    "mixed number to fraction"
-   ],
-   "problems": 118
-  },
-  {
-   "id": "cancel.2",
-   "title": "Divide both and go on",
-   "newUnit": "cancel.2",
-   "composite": true,
-   "prereqs": [
-    "onward.2"
-   ],
-   "components": [
-    "bring.1",
-    "bring.2",
-    "cancel.2",
-    "common.2",
-    "fits:abc",
-    "onward.2",
-    "plus:ad",
-    "run.1",
-    "test.2",
-    "test.3"
-   ],
-   "rule": "cancel(A, B, K, P, Q, y), y = 'y' ==> begin(A, K, G, X, 0), begin(B, K, H, Y, 0), common(G, H, K, P, Q)",
-   "level": 6,
+   "rule": "trend(A, B, C, D, s), s = '<' ==> grow(A, B, C, K, D, c), subtract(B, A, K), add(B, K, T), climb(T, C, c, 0)",
+   "level": 7,
    "tasks": [],
-   "problems": 22
-  },
-  {
-   "id": "comparefractions.1",
-   "title": "Compare two fractions",
-   "newUnit": "comparefractions.1",
-   "composite": true,
-   "prereqs": [
-    "group20.1",
-    "settle.1"
-   ],
-   "components": [
-    "along.1",
-    "climb.2",
-    "comparefractions.1",
-    "decide.4",
-    "group20.1",
-    "group24.1",
-    "line.2",
-    "multiply.1",
-    "settle.1",
-    "sum.1",
-    "total.1"
-   ],
-   "rule": "comparefractions(A, B, C, D, r) ==> climb(B, D, b, 0), climb(A, C, a, 0), settle(A, B, C, D, r, a, b)",
-   "level": 6,
-   "tasks": [
-    "compare two fractions"
-   ],
-   "problems": 288
+   "problems": 65
   },
   {
    "id": "factors.1",
@@ -1033,7 +2122,8 @@
     "decide.4",
     "factors.1",
     "fits:abc",
-    "group13.1",
+    "group23.1",
+    "group7.1",
     "pair.1",
     "pair.3",
     "plus:ad",
@@ -1041,71 +2131,497 @@
     "test.1",
     "test.2",
     "test.3",
-    "test.4"
+    "test.4",
+    "test.7"
    ],
-   "rule": "factors(N) ==> L[0] = 2, entry(K, N), group2(K, 0), group13(N, L)",
-   "level": 6,
+   "rule": "factors(N) ==> L[0] = 2, entry(K, N), group3(K, 0), group23(L, N)",
+   "level": 8,
    "tasks": [
     "find every factor pair"
    ],
    "problems": 99
   },
   {
-   "id": "both.2",
-   "title": "Test both",
-   "newUnit": "both.2",
+   "id": "finish.2",
+   "title": "Divide both by the common divisor",
+   "newUnit": "finish.2",
    "composite": true,
    "prereqs": [
-    "cancel.2"
+    "divide.2"
    ],
    "components": [
-    "both.2",
-    "bring.1",
-    "bring.2",
-    "cancel.2",
-    "common.2",
+    "along.1",
+    "climb.2",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "finish.2",
     "fits:abc",
-    "onward.2",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "more.1",
     "plus:ad",
-    "run.1",
-    "test.2",
-    "test.3"
+    "take.1"
    ],
-   "rule": "both(A, B, K, P, Q, x), x = 'y' ==> cancel(A, B, K, P, Q, y), test(B, K[0], y)",
-   "level": 7,
+   "rule": "finish(A, B, G, P, Q), G[1] != '_' ==> divide(B, G, Q, S), divide(A, G, P, R)",
+   "level": 8,
    "tasks": [],
-   "problems": 312
+   "problems": 47
   },
   {
-   "id": "group14.1",
+   "id": "gcd.1",
+   "title": "Greatest common divisor",
+   "newUnit": "gcd.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "cut.1",
+    "divide.2"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "more.1",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "gcd(X, Y, G) ==> divide(X, Y, v2_, v3_), euclid(Y, v3_, G)",
+   "level": 8,
+   "tasks": [
+    "greatest common divisor"
+   ],
+   "problems": 993
+  },
+  {
+   "id": "gone.2",
+   "title": "Shared by how many?",
+   "newUnit": "gone.2",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "divide.2"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "gone.2",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "more.1",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "gone(A, s, C, X), s = '/' ==> divide(A, C, X, R)",
+   "level": 8,
+   "tasks": [],
+   "problems": 122
+  },
+  {
+   "id": "pattern.1",
+   "title": "What comes next?",
+   "newUnit": "pattern.1",
+   "composite": true,
+   "prereqs": [
+    "trend.1",
+    "trend.2"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "decide.4",
+    "fits:abc",
+    "group40.1",
+    "grow.1",
+    "grow.2",
+    "line.2",
+    "multiply.1",
+    "pattern.1",
+    "plus:ad",
+    "smallerparts.1",
+    "sum.1",
+    "take.1",
+    "total.1",
+    "trend.1",
+    "trend.2"
+   ],
+   "rule": "pattern(A, B, C, D) ==> climb(A, B, s, 0), trend(A, B, C, D, s)",
+   "level": 8,
+   "tasks": [
+    "what comes next in a number pattern"
+   ],
+   "problems": 105
+  },
+  {
+   "id": "tolarger.1",
+   "title": "Change to a larger unit",
+   "newUnit": "tolarger.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "cut.1",
+    "divide.2",
+    "unit:ab"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "more.1",
+    "plus:ad",
+    "take.1",
+    "tolarger.1",
+    "unit:ab"
+   ],
+   "rule": "tolarger(N, u, v, W, R) ==> divide(N, K, W, R), unit(u, v, K[4], K[3], K[2], K[1], K[0])",
+   "level": 8,
+   "tasks": [
+    "change to a larger unit"
+   ],
+   "problems": 132
+  },
+  {
+   "id": "turnangle.1",
+   "title": "Part of a full turn",
+   "newUnit": "turnangle.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "cut.1",
+    "divide.2",
+    "multiply.3"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "group22.1",
+    "group39.1",
+    "group40.1",
+    "judged.1",
+    "judged.2",
+    "line.2",
+    "more.1",
+    "multiply.1",
+    "multiply.3",
+    "plus:ad",
+    "sum.1",
+    "take.1",
+    "total.1",
+    "turnangle.1"
+   ],
+   "rule": "turnangle(A, B, Z) ==> F[0] = 0, F[1] = 6, F[2] = 3, F[3] = '_', divide(F, B, Q, R), multiply(Q, A, Z)",
+   "level": 8,
+   "tasks": [
+    "a part of a full turn in degrees"
+   ],
+   "problems": 75
+  },
+  {
+   "id": "undo.3",
+   "title": "Undo multiplying",
+   "newUnit": "undo.3",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "divide.2"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "more.1",
+    "plus:ad",
+    "take.1",
+    "undo.3"
+   ],
+   "rule": "undo(B, s, C, X), s = '*' ==> divide(C, B, X, R)",
+   "level": 8,
+   "tasks": [],
+   "problems": 240
+  },
+  {
+   "id": "value.1",
+   "title": "Value of an expression",
+   "newUnit": "value.1",
+   "composite": true,
+   "prereqs": [
+    "divide.2",
+    "multiply.3",
+    "product.1",
+    "product.2",
+    "whole.1",
+    "whole.2"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "group22.1",
+    "group39.1",
+    "group40.1",
+    "judged.1",
+    "judged.2",
+    "line.2",
+    "more.1",
+    "multiply.1",
+    "multiply.3",
+    "plus:ad",
+    "product.1",
+    "product.2",
+    "sum.1",
+    "take.1",
+    "total.1",
+    "value.1",
+    "whole.1",
+    "whole.2"
+   ],
+   "rule": "value(T, V) ==> G[-1] = '_', scan(T, G, 0)",
+   "level": 8,
+   "tasks": [
+    "the value of an expression"
+   ],
+   "problems": 441
+  },
+  {
+   "id": "lcm.1",
+   "title": "Least common multiple",
+   "newUnit": "lcm.1",
+   "composite": true,
+   "prereqs": [
+    "gcd.1",
+    "multiply.3"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "group40.1",
+    "judged.1",
+    "judged.2",
+    "lcm.1",
+    "line.2",
+    "more.1",
+    "multiply.1",
+    "multiply.3",
+    "plus:ad",
+    "sum.1",
+    "take.1",
+    "total.1"
+   ],
+   "rule": "lcm(X, Y, L) ==> gcd(X, Y, G), divide(X, G, Q, R), multiply(Q, Y, L)",
+   "level": 9,
+   "tasks": [
+    "least common multiple"
+   ],
+   "problems": 146
+  },
+  {
+   "id": "onward.2",
+   "title": "Look for a larger common divisor",
+   "newUnit": "onward.2",
+   "composite": true,
+   "prereqs": [
+    "gcd.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "more.1",
+    "onward.2",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "onward(A, B, K, P, Q), K[0] = 7, A[1] != '_' ==> finish(A, B, G, P, Q), gcd(B, A, G)",
+   "level": 9,
+   "tasks": [],
+   "problems": 192
+  },
+  {
+   "id": "unknown.1",
+   "title": "Find the missing number",
+   "newUnit": "unknown.1",
+   "composite": true,
+   "prereqs": [
+    "gone.1",
+    "gone.2",
+    "undo.1",
+    "undo.2",
+    "undo.3",
+    "undo.4"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "gone.1",
+    "gone.2",
+    "group22.1",
+    "group39.1",
+    "group40.1",
+    "judged.1",
+    "judged.2",
+    "line.2",
+    "more.1",
+    "multiply.1",
+    "multiply.3",
+    "plus:ad",
+    "sum.1",
+    "take.1",
+    "total.1",
+    "undo.1",
+    "undo.2",
+    "undo.3",
+    "undo.4",
+    "unknown.1"
+   ],
+   "rule": "unknown(A, s, B, C, X) ==> seek(A, s, B, C, X)",
+   "level": 9,
+   "tasks": [
+    "find the missing number in an equation"
+   ],
+   "problems": 480
+  },
+  {
+   "id": "lowest.2",
    "title": "Lowest terms",
-   "newUnit": "group14.1",
+   "newUnit": "lowest.2",
    "composite": true,
    "prereqs": [
     "both.2",
+    "finish.2",
+    "onward.2",
+    "onward.3",
     "test.1"
    ],
    "components": [
+    "along.1",
     "both.2",
     "bring.1",
     "bring.2",
     "cancel.2",
+    "climb.2",
     "common.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "finish.2",
     "fits:abc",
-    "group14.1",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "group7.1",
+    "judged.1",
+    "judged.2",
+    "lowest.2",
+    "more.1",
     "onward.2",
+    "onward.3",
     "plus:ad",
     "run.1",
+    "take.1",
     "test.1",
     "test.2",
-    "test.3"
+    "test.3",
+    "test.7"
    ],
-   "rule": "group14(v2, v3, v4, v5) <=> v0[0] = 2, v0[1] = '_', common(v2, v3, v0, v4, v5)",
-   "level": 8,
+   "rule": "lowest(A, B, P, Q), A[0] != 0 or lowest(A, B, P, Q), A[0] = 0, A[1] != '_', B[0] != 0 ==> K[0] = 2, K[1] = '_', common(A, B, K, P, Q)",
+   "level": 10,
    "tasks": [
     "a fraction in lowest terms"
    ],
-   "problems": 230
+   "problems": 349
   },
   {
    "id": "lowest.1",
@@ -1113,30 +2629,375 @@
    "newUnit": "lowest.1",
    "composite": true,
    "prereqs": [
-    "group14.1"
+    "lowest.2"
    ],
    "components": [
+    "along.1",
     "both.2",
     "bring.1",
     "bring.2",
     "cancel.2",
+    "climb.2",
     "common.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "finish.2",
     "fits:abc",
-    "group14.1",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "group7.1",
+    "judged.1",
+    "judged.2",
     "lowest.1",
+    "lowest.2",
+    "more.1",
     "onward.2",
+    "onward.3",
     "plus:ad",
     "run.1",
+    "take.1",
     "test.1",
     "test.2",
-    "test.3"
+    "test.3",
+    "test.7"
    ],
-   "rule": "lowest(A, B, P, Q), A[0] = 0, B[0] = 0 ==> lowest(G, H, P, Q), shorter(B, H, 0), shorter(A, G, 0)",
-   "level": 9,
+   "rule": "lowest(A, B, P, Q), A[0] = 0, A[1] != '_', B[0] = 0 ==> lowest(G, H, P, Q), shorter(B, H, 0), shorter(A, G, 0)",
+   "level": 11,
    "tasks": [
     "a fraction in lowest terms"
    ],
    "problems": 50
+  },
+  {
+   "id": "minusparts.1",
+   "title": "Subtract with equal bottoms",
+   "newUnit": "minusparts.1",
+   "composite": true,
+   "prereqs": [
+    "lowest.2"
+   ],
+   "components": [
+    "along.1",
+    "both.2",
+    "bring.1",
+    "bring.2",
+    "cancel.2",
+    "climb.2",
+    "common.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "finish.2",
+    "fits:abc",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "group7.1",
+    "judged.1",
+    "judged.2",
+    "lowest.2",
+    "minusparts.1",
+    "more.1",
+    "onward.2",
+    "onward.3",
+    "plus:ad",
+    "run.1",
+    "take.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "minusparts(A, B, C, D, P, Q, c), c = '=' ==> subtract(A, C, N), lowest(N, B, P, Q)",
+   "level": 11,
+   "tasks": [],
+   "problems": 44
+  },
+  {
+   "id": "plusparts.1",
+   "title": "Add with equal bottoms",
+   "newUnit": "plusparts.1",
+   "composite": true,
+   "prereqs": [
+    "lowest.2",
+    "sum.1"
+   ],
+   "components": [
+    "along.1",
+    "both.2",
+    "bring.1",
+    "bring.2",
+    "cancel.2",
+    "climb.2",
+    "common.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "finish.2",
+    "fits:abc",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "group40.1",
+    "group7.1",
+    "judged.1",
+    "judged.2",
+    "lowest.2",
+    "more.1",
+    "onward.2",
+    "onward.3",
+    "plus:ad",
+    "plusparts.1",
+    "run.1",
+    "sum.1",
+    "take.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "plusparts(A, B, C, D, P, Q, c), c = '=' ==> add(A, C, N), lowest(N, B, P, Q)",
+   "level": 11,
+   "tasks": [],
+   "problems": 49
+  },
+  {
+   "id": "minusparts.2",
+   "title": "Subtract with different bottoms",
+   "newUnit": "minusparts.2",
+   "composite": true,
+   "prereqs": [
+    "lowest.1",
+    "multiply.3"
+   ],
+   "components": [
+    "along.1",
+    "both.2",
+    "bring.1",
+    "bring.2",
+    "cancel.2",
+    "climb.2",
+    "common.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "finish.2",
+    "fits:abc",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "group40.1",
+    "group7.1",
+    "judged.1",
+    "judged.2",
+    "line.2",
+    "lowest.1",
+    "lowest.2",
+    "minusparts.2",
+    "more.1",
+    "multiply.1",
+    "multiply.3",
+    "onward.2",
+    "onward.3",
+    "plus:ad",
+    "run.1",
+    "sum.1",
+    "take.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7",
+    "total.1"
+   ],
+   "rule": "minusparts(A, B, C, D, P, Q, c), c != '=' ==> multiply(A, D, E), subtract(E, F, N), lowest(N, H, P, Q), multiply(C, B, F), multiply(B, D, H)",
+   "level": 12,
+   "tasks": [],
+   "problems": 95
+  },
+  {
+   "id": "plusparts.2",
+   "title": "Add with different bottoms",
+   "newUnit": "plusparts.2",
+   "composite": true,
+   "prereqs": [
+    "lowest.1",
+    "toimproper.1"
+   ],
+   "components": [
+    "along.1",
+    "both.2",
+    "bring.1",
+    "bring.2",
+    "cancel.2",
+    "climb.2",
+    "common.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "finish.2",
+    "fits:abc",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "group40.1",
+    "group7.1",
+    "judged.1",
+    "judged.2",
+    "line.2",
+    "lowest.1",
+    "lowest.2",
+    "more.1",
+    "multiply.1",
+    "multiply.3",
+    "onward.2",
+    "onward.3",
+    "plus:ad",
+    "plusparts.2",
+    "run.1",
+    "sum.1",
+    "take.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7",
+    "toimproper.1",
+    "total.1"
+   ],
+   "rule": "plusparts(A, B, C, D, P, Q, c), c != '=' ==> lowest(N, H, P, Q), toimproper(A, F, D, N), multiply(C, B, F), multiply(B, D, H)",
+   "level": 12,
+   "tasks": [],
+   "problems": 95
+  },
+  {
+   "id": "addfractions.1",
+   "title": "Add fractions",
+   "newUnit": "addfractions.1",
+   "composite": true,
+   "prereqs": [
+    "plusparts.1",
+    "plusparts.2"
+   ],
+   "components": [
+    "addfractions.1",
+    "along.1",
+    "both.2",
+    "bring.1",
+    "bring.2",
+    "cancel.2",
+    "climb.2",
+    "common.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "finish.2",
+    "fits:abc",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "group40.1",
+    "group7.1",
+    "judged.1",
+    "judged.2",
+    "line.2",
+    "lowest.1",
+    "lowest.2",
+    "more.1",
+    "multiply.1",
+    "multiply.3",
+    "onward.2",
+    "onward.3",
+    "plus:ad",
+    "plusparts.1",
+    "plusparts.2",
+    "run.1",
+    "sum.1",
+    "take.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7",
+    "toimproper.1",
+    "total.1"
+   ],
+   "rule": "addfractions(A, B, C, D, P, Q) ==> climb(B, D, c, 0), plusparts(A, B, C, D, P, Q, c)",
+   "level": 13,
+   "tasks": [
+    "add fractions"
+   ],
+   "problems": 144
+  },
+  {
+   "id": "subtractfractions.1",
+   "title": "Subtract fractions",
+   "newUnit": "subtractfractions.1",
+   "composite": true,
+   "prereqs": [
+    "minusparts.1",
+    "minusparts.2"
+   ],
+   "components": [
+    "along.1",
+    "both.2",
+    "bring.1",
+    "bring.2",
+    "cancel.2",
+    "climb.2",
+    "common.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "finish.2",
+    "fits:abc",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "group40.1",
+    "group7.1",
+    "judged.1",
+    "judged.2",
+    "line.2",
+    "lowest.1",
+    "lowest.2",
+    "minusparts.1",
+    "minusparts.2",
+    "more.1",
+    "multiply.1",
+    "multiply.3",
+    "onward.2",
+    "onward.3",
+    "plus:ad",
+    "run.1",
+    "subtractfractions.1",
+    "sum.1",
+    "take.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7",
+    "total.1"
+   ],
+   "rule": "subtractfractions(A, B, C, D, P, Q) ==> climb(B, D, c, 0), minusparts(A, B, C, D, P, Q, c)",
+   "level": 13,
+   "tasks": [
+    "subtract fractions"
+   ],
+   "problems": 139
   }
  ]
 }
