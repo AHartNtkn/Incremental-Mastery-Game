@@ -255,13 +255,18 @@ export function tableDraggable(kinds: Kinds): Draggable<Table> {
       const p = t.parts.find((q) => q.id === c.id)!, k = kinds[p.kind];
       const gives = cardOutlets(k, p).filter((o) => typeof o.value === "string");
       const chip = (o: Outlet) => Math.max(26, 12 + String(o.value).length * 10);
-      const from = gives.map((_, i) => 8 + gives.slice(0, i).reduce((a, o) => a + chip(o) + 4, 0));
+      let x = 8, y = 26;
+      const at = gives.map((o) => {
+        if (x > 8 && x + chip(o) > CARD.w - 4) { x = 8; y += 28; }
+        x += chip(o) + 4;
+        return { x: x - chip(o) - 4, y };
+      });
       els.push(
         <g {...grab(`card-${c.id}`)} transform={translate(c.x, c.y)}>
-          <rect width={CARD.w} height={CARD.h} rx={10} fill={p.taken?.length && !gives.length ? "#f1f5f9" : "#ffffff"} stroke={LINE} strokeWidth={1.5} />
+          <rect width={CARD.w} height={y + 34} rx={10} fill={p.taken?.length && !gives.length ? "#f1f5f9" : "#ffffff"} stroke={LINE} strokeWidth={1.5} />
           <text transform={translate(10, 19)} fontSize={12} fill={MUTED}>{k.card(p.s)}</text>
           {gives.map((o, i) => (
-            <g {...grab(`card-${p.id}.${o.piece}`)} transform={translate(from[i], 28)}>
+            <g {...grab(`card-${p.id}.${o.piece}`)} transform={translate(at[i].x, at[i].y)}>
               <rect width={chip(o)} height={26} rx={6} fill="#fef3c7" stroke="#b45309" />
               <text transform={translate(6, 19)} fontSize={16} fill={INK}>{String(o.value)}</text>
             </g>))}

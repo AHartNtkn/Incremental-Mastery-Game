@@ -48,8 +48,10 @@ function frame(s: Fold) {
 function places(count: number): { x: number; y: number; r: number }[] {
   if (count === 1) return [{ x: 38, y: 44, r: 18 }];
   if (count === 2) return [{ x: 20, y: 44, r: 17 }, { x: 56, y: 44, r: 17 }];
+  // three stand in a triangle, so that they are seen as three at a glance
+  if (count === 3) return [{ x: 38, y: 27, r: 15 }, { x: 21, y: 57, r: 15 }, { x: 55, y: 57, r: 15 }];
   const side = Math.ceil(Math.sqrt(count)), step = side === 2 ? 32 : side === 3 ? 22 : side === 4 ? 17 : 14;
-  const r = step / 2 - (side === 2 ? 1 : 0.5), rows = Math.ceil(count / side), mid = side === 2 ? 43 : 40;
+  const r = step / 2 - (side === 2 ? 1.5 : 0.5), rows = Math.ceil(count / side), mid = side === 2 ? 43 : 40;
   return Array.from({ length: count }, (_, i) => ({
     x: 38 + ((i % side) - (side - 1) / 2) * step, y: mid + (Math.floor(i / side) - (rows - 1) / 2) * step, r,
   }));
@@ -73,16 +75,20 @@ const token = (w: Said): Svgx => (
 
 const WOOD = { board: "#e9cc9b", rim: "#a97c45", well: "#d4ae74", shade: "#b98f55", mark: "#6b4a22", fold: "#4a2f14" };
 
-/** The path a moved marble took, from its home well. It is higher the longer it is, so that moves mirroring each
- *  other nest. It says where the marble came from and nothing else. */
-function trail(from: Rect, to: Rect): Svgx {
-  const x1 = from.x + WELL / 2, y1 = from.y + 22, x2 = to.x + WELL / 2, y2 = to.y + 22;
-  const lift = 14 + Math.abs(x2 - x1) / 16;
+/** Where a marble was before it was carried off: a mark of its place, plainly not a marble to be counted. */
+const ghost: Svgx = <circle r={17} fill="#0f766e" fillOpacity={0.16} stroke="#0f766e" strokeOpacity={0.55} strokeWidth={2} strokeDasharray="5 4" />;
+
+/** The path a moved marble took, from its home well: up, along a lane of its own, and into the well it is in. The
+ *  lane goes by how far from the fold the marble started (`far`, 0 the nearest), so that moves mirroring each other
+ *  nest and any others cross where they can be followed. It says where the marble came from and nothing else. */
+function trail(from: Rect, to: Rect, far: number, leftward: boolean, out: number): Svgx {
+  // marbles that came from the right run between the lanes of those from the left, so two never lie on each other
+  const lane = from.y + 20 - 8 * far + (leftward ? 4 : 0);
+  const x1 = from.x + WELL / 2, x2 = to.x + WELL / 2 + out, y1 = from.y + 27, y2 = to.y + (to.y < from.y ? 44 : 27);
+  const dx = Math.sign(x2 - x1), dy = Math.sign(y2 - lane) || 1, r = Math.min(7, y1 - lane, Math.abs(y2 - lane));
   return (
-    <g>
-      <path d={`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${(y1 + y2) / 2 - lift} ${x2} ${y2}`} fill="none" stroke={WOOD.mark} strokeWidth={2} strokeLinecap="round" />
-      <circle transform={translate(x1, y1)} r={4} fill={WOOD.mark} />
-    </g>);
+    <path d={`M ${x1} ${y1} L ${x1} ${lane + r} Q ${x1} ${lane} ${x1 + dx * r} ${lane} L ${x2 - dx * r} ${lane} Q ${x2} ${lane} ${x2} ${lane + dy * r} L ${x2} ${y2}`}
+      fill="none" stroke={WOOD.mark} strokeWidth={2} strokeLinecap="round" />);
 }
 
 function draw(s: Fold, ui: Ui): Svgx {
@@ -112,8 +118,17 @@ function draw(s: Fold, ui: Ui): Svgx {
           <text transform={translate(f.bw / 2, f.bh / 2 + 7)} textAnchor="middle" fontSize={20} fill={C.muted}>picture</text>
         </g>)}
       {s.rows ? <line id="fold" x1={fold} x2={fold} y1={f.by - OVER + 3} y2={f.by + f.bh + OVER - 3} stroke={WOOD.fold} strokeWidth={7} strokeLinecap="round" /> : null}
-      {marbles.filter((m) => s.at[m.home] !== m.home).map((m) => (
-        <g id={`trail-${m.home}`} pointerEvents="none">{trail(f.well(m.home), f.well(s.at[m.home]))}</g>))}
+      {marbles.filter((m) => s.at[m.home] !== m.home).map((m) => {
+        const from = f.well(m.home), to = f.well(s.at[m.home]), col = m.home % (2 * f.k), leftward = col >= f.k;
+        const far = leftward ? col - f.k : f.k - 1 - col;
+        // the ends fan outwards, so that marbles gathered in one well are still reached by separate lines
+        const out = (s.at[m.home] % (2 * f.k) < f.k ? -1 : 1) * (far - (f.k - 1) / 2) * 8;
+        return (
+          <g id={`trail-${m.home}`} pointerEvents="none">
+            <g transform={translate(from.x + WELL / 2, from.y + 44)}>{ghost}</g>
+            {trail(from, to, far, leftward, out)}
+          </g>);
+      })}
       {marbles.map((m) => <g {...ui.piece(`m${m.home}`)} transform={translate(m.x, m.y)}>{marble(m.r)}</g>)}
       <text id="ask" transform={translate(f.px + PANEL.w / 2, f.py + 15)} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.ink}>{f.n > 1 ? "Symmetric?" : "Match?"}</text>
       <g id="slot">{slot(f.slotAt)}</g>

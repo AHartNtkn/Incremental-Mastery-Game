@@ -7,12 +7,18 @@ import { foldCheck } from "./grade4/fold_check";
 import { multiplication } from "./grade4/multiplication";
 import { shortDivision } from "./grade4/short_division";
 import { subtraction } from "./grade4/subtraction";
+import { cutZeros } from "./grade4/cut_zeros";
+import { rounding } from "./grade4/rounding";
+import { placeValue } from "./grade4/place_value";
+import { decimalFraction } from "./grade4/decimal_fraction";
+import { longDivision } from "./grade4/long_division";
+import { multipleTest } from "./grade4/multiple_test";
 import type { AnyKind, Kinds } from "./table";
 
 const by = (...kinds: AnyKind[]): Kinds => Object.fromEntries(kinds.map((k) => [k.kind, k]));
 
 export const KINDS: Record<string, Kinds> = { grade4: by(
-  addition, compareNumbers, foldCheck, multiplication, shortDivision, subtraction,
+  addition, compareNumbers, foldCheck, multiplication, shortDivision, subtraction, cutZeros, rounding, placeValue, decimalFraction, longDivision, multipleTest,
 ) };
 
 /** The component that does a skill. */

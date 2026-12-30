@@ -82,13 +82,48 @@ function gauge(upper: boolean, n: number | null): Svgx {
     </g>);
 }
 
-const SIGNS: Record<string, string> = { "<": "M 9 -12 L -10 0 L 9 12", ">": "M -9 -12 L 10 0 L -9 12", "=": "M -12 -6 L 12 -6 M -12 6 L 12 6" };
+const SIGNS: Record<string, string> = { "<": "M 8 -11 L -9 0 L 8 11", ">": "M -8 -11 L 9 0 L -8 11", "=": "M -10 -5.5 L 10 -5.5 M -10 5.5 L 10 5.5" };
 
-const knob: Svgx = (
-  <g>
-    <circle r={20} fill={GOLD.fill} stroke={GOLD.line} strokeWidth={2.5} />
-    <rect transform={translate(-5, -15)} width={10} height={30} rx={5} fill="#fde68a" stroke={GOLD.line} strokeWidth={2} />
-  </g>);
+const KNOB = 20;
+/** The round seat the key's disc drops into: one under every column, and one in its holder. */
+const seat: Svgx = <circle r={KNOB + 2} fill={C.paper} stroke={C.muted} strokeWidth={1.5} strokeDasharray="4 4" />;
+
+/** The key's disc. In a column it carries that column's sign; in its holder, its grip; locked, it is grey. */
+function knob(shown: string | null, locked: boolean): Svgx {
+  return (
+    <g>
+      <circle r={KNOB} fill={locked ? C.line : shown ? C.warmFill : GOLD.fill} stroke={locked ? C.muted : GOLD.line} strokeWidth={shown ? 3.5 : 2.5} />
+      {/* both are always drawn, and without ids of their own, so that a press on either takes hold of the disc */}
+      <rect transform={translate(-5, -14)} width={10} height={28} rx={5} fill={locked ? C.slot : "#fde68a"} stroke={locked ? C.muted : GOLD.line} strokeWidth={2} opacity={shown ? 0 : 1} />
+      <path d={SIGNS[shown ?? "="]} fill="none" stroke={C.ink} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" opacity={shown ? 1 : 0} />
+    </g>);
+}
+
+/** The key's holder: a lamp for each rail, lit while that rail holds its number. */
+function holder(upper: boolean, lower: boolean): Svgx {
+  return (
+    <g>
+      <rect transform={translate(-58, -26)} width={116} height={50} rx={16} fill={C.slot} stroke={C.muted} strokeWidth={1.5} />
+      {seat}
+      {[upper, lower].map((lit, i) => (
+        <g transform={translate(i ? 40 : -40, 0)}>
+          {lit ? mark(i === 0) : i === 0
+            ? <circle r={6} fill={C.paper} stroke={A.line} strokeWidth={2} />
+            : <rect transform={translate(-6, -6)} width={12} height={12} rx={2} fill={C.paper} stroke={B.line} strokeWidth={2} />}
+        </g>))}
+    </g>);
+}
+
+/** The lower strip: with a ridged grip at each end while it can slide, and flat on its rail while it is pinned. */
+function strip(n: string, lb: number, free: boolean): Svgx {
+  const w = lb * PITCH;
+  return (
+    <g>
+      <rect transform={translate(-4, -3)} width={w + 8} height={DIGIT.h + 6} rx={9} fill="#fdba74" fillOpacity={free ? 1 : 0} stroke={B.line} strokeWidth={1.5} strokeOpacity={free ? 1 : 0} />
+      {[-1, 3, w - 3, w + 1].map((x) => <path d={`M ${x} 11 L ${x} 33`} fill="none" stroke={B.line} strokeWidth={2} strokeLinecap="round" strokeOpacity={free ? 1 : 0} />)}
+      {onColumns(n)}
+    </g>);
+}
 
 export const compareNumbers: Kind<State> = {
   kind: "compare-numbers",
@@ -111,6 +146,7 @@ export const compareNumbers: Kind<State> = {
     const { la, lb, cols, first, right, tray } = board(s);
     const push = shoves(s), up = push?.[0] ?? 0, down = push?.[1] ?? 0;
     const ya = UPPER - up * SHOVE, yb = LOWER + down * SHOVE;
+    const free = ui.can("b"), locked = s.key === null && !ui.can("key");
     const home = column(cols / 2), keyX = s.key === null ? home : column(s.key) + PITCH / 2;
     const gx = right + 16;
     return (
@@ -122,9 +158,7 @@ export const compareNumbers: Kind<State> = {
           <g id="shaft" transform={translate(keyX, 0)}>
             <rect transform={translate(-6, ya - 7)} width={12} height={HANDLE - ya + 7} rx={6} fill={GOLD.fill} stroke={GOLD.line} strokeWidth={1.5} />
           </g>)}
-        <g id="holster" transform={translate(home - 30, HOLSTER - 24)}>
-          <rect width={60} height={48} rx={14} fill={C.slot} stroke={C.muted} strokeWidth={1.5} />
-        </g>
+        <g id="holster" transform={translate(home, HOLSTER)}>{holder(s.a !== undefined, s.b !== undefined && s.at !== null)}</g>
 
         <g id="rail-a" transform={translate(0, ya)}>{rail(s, true)}</g>
         <g id="rail-b" transform={translate(0, yb)}>{rail(s, false)}</g>
@@ -132,16 +166,17 @@ export const compareNumbers: Kind<State> = {
           ? <g id="a-empty">{slot({ x: column(first), y: UPPER + 4, w: la * PITCH, h: RAIL - 8 })}</g>
           : <g id="a" transform={translate(column(first), ya + 6)}>{onColumns(s.a)}</g>}
 
-        {s.key !== null ? null : (
+        {/* once both numbers are on, the tray gives way to a seat for the key under every column, all alike */}
+        {locked ? (
           <g id="tray" transform={translate(3, TRAY - 2)}>
             <rect width={right + 1} height={56} rx={12} fill={C.slot} stroke={C.line} strokeWidth={1.5} />
-          </g>)}
+          </g>) : null}
+        {locked ? null : Array.from({ length: cols }, (_, i) => <g id={`seat-${i}`} transform={translate(column(i) + PITCH / 2, HANDLE)}>{seat}</g>)}
         {s.b === undefined
           ? <g id="b-empty">{slot({ x: tray, y: TRAY + 2, w: lb * PITCH, h: RAIL - 8 })}</g>
           : (
             <g {...ui.piece("b")} transform={s.at === null ? translate(tray, TRAY + 4) : translate(column(s.at), yb + 6)}>
-              <rect transform={translate(2, -3)} width={lb * PITCH - 4} height={DIGIT.h + 6} rx={9} fill="#fdba74" stroke={B.line} strokeWidth={1.5} />
-              {onColumns(s.b)}
+              {strip(s.b, lb, free)}
             </g>)}
 
         {/* the two places the key has reached through */}
@@ -154,16 +189,13 @@ export const compareNumbers: Kind<State> = {
             <rect transform={translate(-DIGIT.w / 2 - 2, -2)} width={DIGIT.w + 4} height={DIGIT.h + 4} rx={9} fill="none" stroke={GOLD.line} strokeWidth={3} />
           </g>)}
 
-        <g {...ui.piece("key")} transform={s.key === null ? translate(home, HOLSTER) : translate(keyX, HANDLE)}>{knob}</g>
+        <g {...ui.piece("key")} transform={s.key === null ? translate(home, HOLSTER) : translate(keyX, HANDLE)}>{knob(push ? sign(push) : null, locked)}</g>
+        {locked ? <path id="latch" d={`M ${home - 27} ${HOLSTER} L ${home + 27} ${HOLSTER}`} fill="none" stroke={C.muted} strokeWidth={7} strokeLinecap="round" /> : null}
 
         <g id="gauge-a" transform={translate(gx, 0)}>{gauge(true, push ? up : null)}</g>
         <g id="gauge-b" transform={translate(gx + 48, 0)}>{gauge(false, push ? down : null)}</g>
         {push ? <path id="level" d={`M ${gx + 16} ${FLOOR - 6 - up * UNIT} L ${gx + 64} ${FLOOR - 6 - down * UNIT}`} fill="none" stroke={C.ink} strokeWidth={3.5} strokeLinecap="round" /> : null}
         {push ? [up, down].map((n, i) => <circle id={`end-${i}`} transform={translate(gx + 16 + 48 * i, FLOOR - 6 - n * UNIT)} r={5} fill={C.ink} />) : null}
-        <g {...ui.piece("wheel")} transform={translate(gx + 40, FLOOR + 62)}>
-          <circle r={29} fill={push ? C.warmFill : C.slot} stroke={push ? C.warm : C.muted} strokeWidth={2.5} strokeDasharray={push ? undefined : "6 5"} />
-          {push ? <path id="sign" d={SIGNS[sign(push)]} fill="none" stroke={C.ink} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" /> : null}
-        </g>
       </g>);
   },
 
@@ -179,13 +211,13 @@ export const compareNumbers: Kind<State> = {
       const step = key === s.key ? "move" : { skill: s.key === null ? "climb.2" : "decide.4" };
       out.push({ piece: "key", to: { ...s, key }, step, zone: { x: column(key), y: 58, w: PITCH, h: H - 62 } });
     }
-    if (s.key !== null) out.push({ piece: "key", to: { ...s, key: null }, step: "move", zone: { x: column(cols / 2) - 32, y: 2, w: 64, h: 52 } });
+    if (s.key !== null) out.push({ piece: "key", to: { ...s, key: null }, step: "move", zone: { x: column(cols / 2) - 58, y: 2, w: 116, h: 52 } });
     return out;
   },
 
   outlets(s) {
     const push = shoves(s);
-    return push ? [{ piece: "wheel", type: "sign", value: sign(push) }] : [];
+    return push ? [{ piece: "key", type: "sign", value: sign(push) }] : [];
   },
 
   inlets(s) {

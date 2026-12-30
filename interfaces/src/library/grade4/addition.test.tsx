@@ -72,6 +72,15 @@ describe("Add", () => {
     expect(stepOf(s, "f0.0", 2)).toEqual({ skill: "group40.1" });
     expect(value(go(go(s, "f0.0", 2), "bag0", 1))).toBe("1" + "11" + "5");
   });
+  it("group40.1: the loose ones carried and the ten left", () => {
+    const s = play("7", "8", [["bag0", 0]]);
+    expect(stepOf(s, "f0.0", 1)).toEqual(stepOf(s, "f0.1", 1));
+    expect(value(go(s, "f0.1", 1))).toBe("510");
+  });
+  it("keeps the zeros inside a sum", () => {
+    expect(value(play("105", "200", [["bag0", 2]]))).toBe("305");
+    expect(value(play("10", "20", [["bag0", 1]]))).toBe("30");
+  });
   it("sum.2: the point in the wrong gap", () => {
     const s = play("3.5", "1.2", [["bag1", -1], ["bag0", 0]]);
     expect(stepOf(s, "point", 1)).toEqual({ skill: "sum.2" });
