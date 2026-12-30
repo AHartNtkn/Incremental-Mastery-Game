@@ -24,12 +24,12 @@ ask back(X -> Z)
 PROBLEMS = '''
 TASKS = {"count": "count on", "twice": "count on twice", "back": "count back"}
 PRUNE = {}
-def problems():
+def starts():
     for task, by in (("count", 1), ("twice", 2), ("back", -1)):
         for n in range(1, 8):
-            def check(b):
+            def check(b, task=task, n=n, by=by):
                 return None if b.signs.get(("out", 0)) == n + by else (task, n, b.signs.get(("out", 0)))
-            yield task, [("cell", (0,)), (task, ("in", "out"))], [(("in", 0), n)], check
+            yield task, [("cell", (0,)), (task, ("in", "out"))], [(("in", 0), n)], [], check
 '''
 
 
@@ -110,8 +110,8 @@ def test_the_decomposition_of_a_program_that_uses_constraints_up(tmp_path):
     (tmp_path / "program.chr").write_text(COINS)
     (tmp_path / "problems.py").write_text("""
 TASKS, PRUNE = {"six": "six"}, {}
-def problems():
-    yield "six", [("six", ("k",))], [], lambda b: None if [m for m, a in zip(b.marks, b.alive) if a] == [("dime", ("k",))] else "no"
+def starts():
+    yield "six", [("six", ("k",))], [], [], lambda b: None if [m for m, a in zip(b.marks, b.alive) if a] == [("dime", ("k",))] else "no"
 """)
     assert D.build(tmp_path)["up"] == {
         "nickel.1": set(), "penny.1": {"nickel.1"}, "group0.1": {"nickel.1", "penny.1"}, "six.1": {"group0.1", "nickel.1", "penny.1"}}

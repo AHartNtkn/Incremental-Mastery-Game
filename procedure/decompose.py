@@ -143,9 +143,6 @@ def queries(k):
     read a variable of the loop that made it. No start may list an input that the program isn't meant to take.
     """
     starts = SHARED.starts
-    if not starts:                             # a subject that doesn't say yet which inputs its tasks take
-        yield from (q for n, q in enumerate(SHARED.domain.problems()) if n % SHARED.parts == k)
-        return
     each = Counter(s[0] for s in starts)
     task, marks, squares, takes, check = starts[k]
     d, all_ = inputs(squares, takes)
@@ -201,14 +198,14 @@ def answer_all(source, prog, domain):
     The parts are independent of each other, so each core takes the next one that is left."""
     global SHARED
     cores = os.cpu_count()
-    starts = list(domain.starts()) if hasattr(domain, "starts") else []
-    SHARED = SimpleNamespace(domain=domain, starts=starts, ids=rule_ids(prog), parts=len(starts) or cores)
+    starts = list(domain.starts())
+    SHARED = SimpleNamespace(domain=domain, starts=starts, ids=rule_ids(prog), parts=len(starts))
     find_square_args(source)
     SHARED.board = Board(source)
     find_square_args(prog)
-    SHARED.pieces, SHARED.tracing, SHARED.left = Board(prog), Tracing(prog), Uses(prog, SHARED.ids, [(s[1], s[2]) for s in starts] or None)
+    SHARED.pieces, SHARED.tracing, SHARED.left = Board(prog), Tracing(prog), Uses(prog, SHARED.ids, [(s[1], s[2]) for s in starts])
     count, uses, undecided, rest = Counter(), set(), set(), []
-    for job in (draw, search, each) if starts else (draw,):
+    for job in draw, search, each:
         with multiprocessing.get_context("fork").Pool(cores) as pool:     # fork: the checks can't be sent
             for c, u, x, more in pool.imap_unordered(job, rest if job is each else range(SHARED.parts), 1):
                 count += c
