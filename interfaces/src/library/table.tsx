@@ -47,8 +47,9 @@ export type Outlet = { piece: string; type: string; value: Value; /** the skill 
 export type Inlet<S> = { type: string; zone: Rect; put(v: Value): S; /** the skill that filling it is a step of, if any */ skill?: string };
 
 /** What a drawing is given: `piece(id)` makes the props of a piece that can be dragged; spread them on its `<g>`. A
- *  piece with no drop in this state is drawn the same, only not draggable. */
-export type Ui = { piece(id: string): Record<string, unknown> };
+ *  piece with no drop in this state is drawn the same, only not draggable. `can(id)` says whether it can be dragged now: draw a grip, a frame or a
+ *  handle for carrying a result off only when it can, since alone on the table a result has nowhere to go. */
+export type Ui = { piece(id: string): Record<string, unknown>; can(id: string): boolean };
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type AnyKind = Kind<any>;
@@ -78,7 +79,7 @@ export interface Kind<S extends object = object> {
   samples: Givens[];
 }
 
-export type Part = { id: string; kind: string; s: object; /** its result was carried off */ taken?: boolean };
+export type Part = { id: string; kind: string; s: object; /** the outlets already carried off */ taken?: string[] };
 /** One drop made: in which component, whose step, and which piece. */
 export type Record_ = { part: string; kind: string; piece: string; step: Step };
 export type Table = {
@@ -154,7 +155,7 @@ const at = (r: Rect, f: Frame): Rect => ({ x: r.x + f.x, y: r.y + f.y, w: r.w, h
 const swap = (t: Table, id: string, s: object, more: Partial<Part> = {}): Part[] => t.parts.map((p) => (p.id === id ? { ...p, ...more, s } : p));
 
 /** What a put-away component still offers: the pieces it can give, until one is carried off. */
-const cardOutlets = (k: AnyKind, p: Part): Outlet[] => (p.taken ? [] : (k.outlets?.(p.s) ?? []));
+const cardOutlets = (k: AnyKind, p: Part): Outlet[] => (k.outlets?.(p.s) ?? []).filter((o) => !p.taken?.includes(o.piece));
 
 export function tableDrops(kinds: Kinds, t: Table): TableDrop[] {
   const lay = layout(kinds, t), out: TableDrop[] = [];
@@ -173,7 +174,7 @@ export function tableDrops(kinds: Kinds, t: Table): TableDrop[] {
         let parts = swap(t, q.id, n.put(o.value));
         // a tool whose result goes to a scene has done its work: it is put away by itself
         const done = !k.scene && kinds[q.kind].scene;
-        if (!k.scene) parts = parts.map((r) => (r.id === p.id ? { ...r, taken: true } : r));
+        if (!k.scene) parts = parts.map((r) => (r.id === p.id ? { ...r, taken: [...(r.taken ?? []), o.piece] } : r));
         out.push({ piece: f ? `${p.id}.${o.piece}` : `card-${p.id}.${o.piece}`, zone: at(n.zone, g),
           to: { ...t, parts, open: done && t.open === p.id ? undefined : t.open, log: log(skill === o.skill && !n.skill ? p : q, o.piece, skill ? { skill } : "move") } });
       }
@@ -230,11 +231,11 @@ export function tableDraggable(kinds: Kinds): Draggable<Table> {
   return ({ state: t, d, draggedId }) => {
     const lay = layout(kinds, t);
     const by = new Map<string, TableDrop[]>();
-    if (!t.held) for (const x of tableDrops(kinds, t)) by.set(x.piece, [...(by.get(x.piece) ?? []), x]);
+    for (const x of tableDrops(kinds, t)) by.set(x.piece, [...(by.get(x.piece) ?? []), x]);
     const grab = (full: string, id = full): Record<string, unknown> => ({
       id,
       dragologyZIndex: draggedId === full ? "/2" : false,
-      ...(by.has(full) ? { dragologyOnDrag: () => drag(d, t, by.get(full)!), style: { cursor: "grab" } } : {}),
+      ...(by.has(full) && !t.held ? { dragologyOnDrag: () => drag(d, t, by.get(full)!), style: { cursor: "grab" } } : {}),
     });
     const els: ReactNode[] = [];
     if (lay.bench) els.push(<rect id="bench" transform={translate(lay.bench.x, lay.bench.y)} width={lay.bench.w} height={lay.bench.h} rx={14} fill="#f8fafc" stroke={LINE} strokeDasharray={t.open ? undefined : "7 6"} />);
@@ -242,7 +243,7 @@ export function tableDraggable(kinds: Kinds): Draggable<Table> {
     for (const p of t.parts) {
       const f = lay.frames[p.id];
       if (!f) continue;
-      const body = kinds[p.kind].draw(p.s, { piece: (id) => grab(`${p.id}.${id}`, id) });
+      const body = kinds[p.kind].draw(p.s, { piece: (id) => grab(`${p.id}.${id}`, id), can: (id) => by.has(`${p.id}.${id}`) });
       els.push(<g id={p.id} transform={translate(f.x, f.y)}>{prefix(body, `${p.id}.`)}</g>);
     }
     for (const r of lay.rail) els.push(
@@ -253,14 +254,16 @@ export function tableDraggable(kinds: Kinds): Draggable<Table> {
     for (const c of lay.cards) {
       const p = t.parts.find((q) => q.id === c.id)!, k = kinds[p.kind];
       const gives = cardOutlets(k, p).filter((o) => typeof o.value === "string");
+      const chip = (o: Outlet) => Math.max(26, 12 + String(o.value).length * 10);
+      const from = gives.map((_, i) => 8 + gives.slice(0, i).reduce((a, o) => a + chip(o) + 4, 0));
       els.push(
         <g {...grab(`card-${c.id}`)} transform={translate(c.x, c.y)}>
-          <rect width={CARD.w} height={CARD.h} rx={10} fill={p.taken ? "#f1f5f9" : "#ffffff"} stroke={LINE} strokeWidth={1.5} />
+          <rect width={CARD.w} height={CARD.h} rx={10} fill={p.taken?.length && !gives.length ? "#f1f5f9" : "#ffffff"} stroke={LINE} strokeWidth={1.5} />
           <text transform={translate(10, 19)} fontSize={12} fill={MUTED}>{k.card(p.s)}</text>
           {gives.map((o, i) => (
-            <g {...grab(`card-${p.id}.${o.piece}`)} transform={translate(10 + i * 58, 28)}>
-              <rect width={Math.max(26, 12 + String(o.value).length * 11)} height={26} rx={6} fill="#fef3c7" stroke="#b45309" />
-              <text transform={translate(6, 19)} fontSize={17} fill={INK}>{String(o.value)}</text>
+            <g {...grab(`card-${p.id}.${o.piece}`)} transform={translate(from[i], 28)}>
+              <rect width={chip(o)} height={26} rx={6} fill="#fef3c7" stroke="#b45309" />
+              <text transform={translate(6, 19)} fontSize={16} fill={INK}>{String(o.value)}</text>
             </g>))}
         </g>);
     }
@@ -311,7 +314,7 @@ export function within<S, I extends object>(k: Kind<I>, inner: I, key: string, w
   return {
     draw: (ui: Ui): Svgx => (
       <g id={key} transform={translate(where.x, where.y)}>
-        {prefix(k.draw(inner, { piece: (id) => ({ ...ui.piece(`${key}.${id}`), id }) }), `${key}.`)}
+        {prefix(k.draw(inner, { piece: (id) => ({ ...ui.piece(`${key}.${id}`), id }), can: (id) => ui.can(`${key}.${id}`) }), `${key}.`)}
       </g>),
     drops: k.drops(inner).map((d): Drop<S> => ({ piece: `${key}.${d.piece}`, to: put(d.to), step: d.step, ...(d.zone ? { zone: at(d.zone, where) } : {}) })),
     outlets: (k.outlets?.(inner) ?? []).map((o): Outlet => ({ ...o, piece: `${key}.${o.piece}` })),

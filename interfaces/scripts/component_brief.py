@@ -93,7 +93,8 @@ Write {FILE}, exporting a `Kind` with kind "{kind}" and name "{c['name']}", and 
 
 - `skills` names every skill of the brief, each with the drag that is its step. Every drop that works a skill's pieces carries that skill; laying things out is "move".
 - `drops` offers wrong moves exactly like right ones. Never leave out a drop because it is wrong. The component never tells the player that something is right or wrong.
-- Numbers are strings ("407", "3.50"), type number. Every given may be missing: its place is then an empty inlet that takes a value carried in, and a player must see that something goes there. Results are outlets.
+- Numbers are strings ("407", "3.50"), type number. Every given may be missing: its place is then an empty inlet that takes a value carried in, and a player must see that something goes there. Results are outlets. Alone on the table a result has nowhere to go, so draw a grip or a frame for carrying it off only when `ui.can(piece)`.
+- Nothing is drawn that a player would take for a handle, a target or a button and that is none; what can be dragged looks as if it can.
 - Whatever a player puts down can be taken up again or put down anew where that makes sense.
 - Depart from the design where the screen shows it does not work, and say so.
 - At most a few words on the picture, and none that say how to do the skill.

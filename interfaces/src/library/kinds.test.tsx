@@ -29,7 +29,7 @@ function drawn(node: ReactNode, out: string[] = []): string[] {
 }
 function check(k: AnyKind, s: object, ids: Set<string>) {
   const z = k.size(s);
-  const seen = drawn(k.draw(s, { piece: (id) => ({ id }) }));
+  const seen = drawn(k.draw(s, { piece: (id) => ({ id }), can: () => true }));
   expect(new Set(seen).size, `ids drawn twice in ${JSON.stringify(s)}`).toBe(seen.length);
   const drops = k.drops(s);
   const slides = new Set(drops.filter((d) => !d.zone).map((d) => d.piece));

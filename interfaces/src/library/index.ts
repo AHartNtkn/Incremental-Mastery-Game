@@ -4,12 +4,15 @@ import type { AnyDef } from "./framework";
 import { addition } from "./grade4/addition";
 import { compareNumbers } from "./grade4/compare_numbers";
 import { foldCheck } from "./grade4/fold_check";
+import { multiplication } from "./grade4/multiplication";
+import { shortDivision } from "./grade4/short_division";
+import { subtraction } from "./grade4/subtraction";
 import type { AnyKind, Kinds } from "./table";
 
 const by = (...kinds: AnyKind[]): Kinds => Object.fromEntries(kinds.map((k) => [k.kind, k]));
 
 export const KINDS: Record<string, Kinds> = { grade4: by(
-  addition, compareNumbers, foldCheck,
+  addition, compareNumbers, foldCheck, multiplication, shortDivision, subtraction,
 ) };
 
 /** The component that does a skill. */
