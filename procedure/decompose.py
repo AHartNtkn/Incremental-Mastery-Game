@@ -33,7 +33,8 @@ from chr.run import Board, find_square_args          # noqa: E402
 from chr.share import share, unfold                  # noqa: E402
 
 CHECKED = 300         # inputs drawn at random for each task: they show most uses at once, and test the answers
-LIMIT = 1000          # ways tried from one start before what is left there is reported as undecided
+LIMIT = 60            # ways tried from one start before its other inputs are all tried one by one, if there are
+SMALL = 10000         # no more than this many. If there are, it goes on to ten times LIMIT
 
 
 def rule_ids(prog):
@@ -153,12 +154,12 @@ def queries(k):
         yield task, marks, filled(squares, x), check
 
 
-def answer(q, uses, count):
+def answer(q, uses, count, as_written=True):
     """Answer a query with the program as the author wrote it, and as decomposed."""
     task, start, squares, check = q
-    b = SHARED.board.run(start, squares)
-    wrong = check(b)
-    assert wrong is None, f"wrong answer: {wrong}"
+    if as_written:
+        wrong = check(SHARED.board.run(start, squares))
+        assert wrong is None, f"wrong answer: {wrong}"
     count[task] += 1
     new = study(SHARED.pieces, SHARED.ids, [q])
     uses |= new
@@ -169,7 +170,7 @@ def draw(part):
     count, uses = Counter(), set()
     for q in queries(part):
         answer(q, uses, count)
-    return count, uses, set()
+    return count, uses, set(), []
 
 
 def search(part):
@@ -178,9 +179,21 @@ def search(part):
     count, uses = Counter(), set()
     left = SHARED.left                        # this process's own copy, which keeps what earlier parts showed
     d, all_ = inputs(squares, takes)
-    for x in ways(SHARED.tracing, marks, squares, d, all_, left, LIMIT):
+    for x in ways(SHARED.tracing, marks, squares, d, all_, left, LIMIT, SMALL):
         left.saw(answer((task, marks, filled(squares, x), check), uses, count))
-    return count, uses, left.undecided
+    rest, left.rest = left.rest, []
+    return count, uses, left.undecided, [(part, could, xs[k:k + 100]) for could, xs in rest for k in range(0, len(xs), 100)]
+
+
+def each(job):
+    """Inputs tried one by one, as long as there is something they could show that nobody has seen."""
+    part, could, xs = job
+    task, marks, squares, takes, check = SHARED.starts[part]
+    count, uses, left = Counter(), set(), SHARED.left
+    for x in xs:
+        if could & (left.open | left.free):
+            left.saw(answer((task, marks, filled(squares, x), check), uses, count, as_written=False))
+    return count, uses, set(), []
 
 
 def answer_all(source, prog, domain):
@@ -193,14 +206,15 @@ def answer_all(source, prog, domain):
     find_square_args(source)
     SHARED.board = Board(source)
     find_square_args(prog)
-    SHARED.pieces, SHARED.tracing, SHARED.left = Board(prog), Tracing(prog), Uses(prog, SHARED.ids)
-    count, uses, undecided = Counter(), set(), set()
-    for job in (draw, search) if starts else (draw,):
+    SHARED.pieces, SHARED.tracing, SHARED.left = Board(prog), Tracing(prog), Uses(prog, SHARED.ids, [(s[1], s[2]) for s in starts] or None)
+    count, uses, undecided, rest = Counter(), set(), set(), []
+    for job in (draw, search, each) if starts else (draw,):
         with multiprocessing.get_context("fork").Pool(cores) as pool:     # fork: the checks can't be sent
-            for c, u, x in pool.imap_unordered(job, range(SHARED.parts), 1):
+            for c, u, x, more in pool.imap_unordered(job, rest if job is each else range(SHARED.parts), 1):
                 count += c
                 uses |= u
                 undecided |= x
+                rest += more
         SHARED.left.saw(uses)
     return count, uses, undecided & (SHARED.left.open | SHARED.left.free)
 

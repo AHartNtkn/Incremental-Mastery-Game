@@ -224,7 +224,7 @@ def test_a_search_that_stops_early_says_what_is_undecided():
     squares = [(("x", 0), Free(tuple(range(10)))), (("y", 0), Free(tuple(range(1, 10))))]
     d, left = D.inputs(squares)
     uses = D.Uses(prog, ids)
-    assert len(list(D.ways(D.Tracing(prog), marks, squares, d, left, uses, 1))) == 1
+    assert not list(D.ways(D.Tracing(prog), marks, squares, d, left, uses, 0))
     assert ("down.1", "never.1") in uses.undecided
 
 
@@ -263,11 +263,28 @@ def starts():
         D.build(tmp_path)
 
 
-@pytest.mark.parametrize("folder", SUBJECTS, ids=lambda f: f.parent.name)
-def test_grouped_sign_rules_lose_none(folder):
-    prog = D.parse((folder / "program.chr").read_text())
+def test_inputs_left_over_are_listed():
+    prog = D.parse(LOOP)
     D.find_square_args(prog)
-    b = D.Board(prog)
-    grouped = {f for fs in b.on_one.values() for f in fs} | set(b.on_sign)
-    assert all(set(b.on_sign) <= set(fs) for fs in b.on_one.values())
-    assert len(grouped) == len({f.__name__ for f in grouped})
+    ids, marks = D.rule_ids(prog), [("down", ("x", "y", ("r", 0)))]
+    squares = [(("x", 0), Free(tuple(range(10)))), (("y", 0), Free(tuple(range(1, 10))))]
+    d, left = D.inputs(squares)
+    uses = D.Uses(prog, ids)
+    assert list(D.ways(D.Tracing(prog), marks, squares, d, left, uses, 0, 90)) == []
+    listed = [(x["x", 0], x["y", 0]) for _, xs in uses.rest for x in xs]
+    assert sorted(listed) == [(x, y) for x in range(10) for y in range(1, 10)]
+
+
+def test_signs_are_followed_from_rule_to_rule():
+    """The digit K is always 2 or 3, so the rule for 5 is never used, which running can't prove."""
+    prog = D.parse("""
+facts next(a, b) for a in 0..8 where b = a + 1
+go(X, r) ==> K[0] = 2, K[1] = '_', try(X, K, r).
+try(X, K, r), K[0] = 2, K[1] = '_' ==> next(K[0], L[0]), L[1] = '_', try(X, L, r).
+try(X, K, r), K[0] = 3 ==> r = 0.
+try(X, K, r), K[0] = 5 ==> r = 1.
+try(X, K, r), K[1] != '_' ==> r = 1.
+ask go(X -> r)
+""")
+    D.find_square_args(prog)
+    assert D.Uses(prog, D.rule_ids(prog)).reach["go.1"] == {"go.1", "try.1", "try.2", "F:next"}

@@ -19,7 +19,7 @@ class Board:
         self.facts, self.rules = prog.facts, prog.rules
         self.ids = {}
         self.fixes, self.lookup = {}, {}
-        self.on_mark, self.on_sign, self.on_one = defaultdict(list), [], defaultdict(list)
+        self.on_mark, self.on_sign, self.any_sign = defaultdict(list), defaultdict(list), []
         for n, r in enumerate(self.rules):
             for j in range(len(r.body)):
                 self.number("rule", n, j)
@@ -43,15 +43,13 @@ class Board:
                 f = env.get(f"r{n}_{k}")
                 if f and i.rel not in ("=", "!="):
                     self.on_mark[i.rel].append(f)
-                elif f and i.rel == "=" and not isinstance(i.args[1], Var) and not self.LATE:
-                    self.on_one[i.args[1]].append((len(self.on_sign), f))       # only for this sign
-                    self.on_sign.append(None)
-                elif f:
-                    self.on_sign.append(f)
-        # for each sign, what to try when it is written, in the order of the rules
-        every = [(n, f) for n, f in enumerate(self.on_sign) if f]
-        self.on_one = {s: [f for _, f in sorted(every + fs, key=lambda x: x[0])] for s, fs in self.on_one.items()}
-        self.on_sign = [f for _, f in every]
+                elif f:                        # tried when a sign is written in a square, or on a line, of such a mark
+                    line = isinstance(i.args[0], Square)
+                    what = i.args[0].line if line else i.args[0]
+                    sign = None if self.LATE or i.rel == "!=" or isinstance(i.args[1], Var) else i.args[1]
+                    at = next(((h.rel, p, line) for h in r.head if h.rel not in ("=", "!=") for p, a in enumerate(h.args) if a == what), None)
+                    (self.on_sign[at] if at else self.any_sign).append((len(env), f, sign))
+                    env[len(env)] = f          # the order of the rules
         self.pieces = {n: p for p, n in self.ids.items()}
 
     def number(self, *rule):
@@ -284,6 +282,7 @@ class Board:
         self.fired, self.alive, self.wait = set(), [], defaultdict(list)
         self.seen, self.queue = {}, deque()
         self.signs, self.lines, self.index, self.written = {}, {}, {}, {}
+        self.has = {}                       # square or line -> which arguments of which marks it is
         self.watch, self.marks, self.links, self.way = defaultdict(list), [], [], {}
         self.steps, self.wrote = 0, []      # the square each link wrote, if it wrote one
         for square, sign in signs:
@@ -297,8 +296,13 @@ class Board:
             if rel is None:
                 square, sign = args
                 self.signs[square] = self.lines.setdefault(square[0], {})[square[1]] = sign
-                for f in self.on_one.get(sign, self.on_sign):
-                    f(self, args, m)
+                tries = list(self.any_sign)
+                for what, line in ((square[0], True), (square, False)):
+                    for rel, p in self.has.get(what, ()):
+                        tries += self.on_sign.get((rel, p, line), ())
+                for _, f, only in sorted(tries, key=lambda x: x[0]):
+                    if only is None or only == sign:
+                        f(self, args, m)
                 for fact in self.watch.get(square, ()):
                     self.fill(*fact)
                 for f, new, m0 in self.wait.pop(square, ()):
@@ -313,6 +317,7 @@ class Board:
             self.index.setdefault(rel, []).append((args, m))
             for p, a in enumerate(args):
                 self.index.setdefault((rel, p, a), []).append((args, m))
+                self.has.setdefault(a, {})[rel, p] = None
             for f in self.on_mark.get(rel, ()):
                 if not self.alive[m]:
                     break

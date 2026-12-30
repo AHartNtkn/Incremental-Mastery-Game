@@ -17,6 +17,7 @@ from dataclasses import dataclass
 
 from .language import Var, names, put
 from .run import EDGE, Board
+from .values import Values
 
 
 @dataclass(frozen=True)
@@ -126,6 +127,20 @@ class Diagrams:
                 got[self.order[level]], at = self.signs[level][k], under[k]
             out.setdefault(tuple(got.items()), got)
         return list(out.values())
+
+    def each(self, a):
+        """Every input of a set."""
+        todo = [(a, 0, {})]
+        while todo:
+            a, level, got = todo.pop()
+            if a is False:
+                continue
+            if level == len(self.signs):
+                yield got
+                continue
+            mine = self.inner(a) and self.nodes[a[1]][0] == level
+            todo += [(self.nodes[a[1]][1][k] if mine else a, level + 1, {**got, self.order[level]: sign})
+                     for k, sign in enumerate(self.signs[level])]
 
     def linear(self, weights, base, how):
         """The inputs on which base + the weighted digits compares with 0. `weights`: {square: weight}."""
@@ -295,15 +310,16 @@ class Uses:
 
     A piece is the id of a rule, or "F:" and the name of a fact table. `open` holds (b, a): b may use a, which no input has
     shown. `free` holds (b, a): every use of b so far used a, and it matters whether one can do without."""
-    def __init__(self, prog, ids):
+    def __init__(self, prog, ids, starts=None):
+        """`starts`: the marks and squares that the inputs start with, if they are known."""
         self.prog, self.ids = prog, ids
+        values = Values(prog, starts)
+        self.fit = {n: fit for n in range(len(prog.rules)) if (fit := values.next(n)) is not None}
         self.by, self.next = {}, {}
         for n, r in enumerate(prog.rules):
             self.by.setdefault(r.head[0].rel, []).append(n)
-        for n, r in enumerate(prog.rules):
-            for rel, fit in self._fit(r):
-                self.next.setdefault(ids[n], set()).update(["F:" + rel] if rel in prog.facts else (ids[q] for q in fit))
-            self.next.setdefault(ids[n], set())
+        for n, marks in self.fit.items():
+            self.next.setdefault(ids[n], set()).update(*(["F:" + rel] if rel in prog.facts else [ids[q] for q in fit] for rel, fit in marks))
         self.reach = {}
         for b in self.next:
             seen, todo = {b}, [b]
@@ -317,7 +333,7 @@ class Uses:
         # Whether b always uses a only counts for the order if a can use b as well.
         always = self._always()
         self.free = {(b, a) for b, r in self.reach.items() for a in r if a != b and b in self.reach.get(a, ()) and a not in always[b]}
-        self.memo, self.undecided = {}, set()
+        self.memo, self.undecided, self.rest = {}, set(), []
         written = {i.rel for r in prog.rules for i in r.body}
         self.one = []                          # is all of a rule's cue settled by its first mark?
         for r in prog.rules:
@@ -326,22 +342,6 @@ class Uses:
             signs = {v for i in r.head if i.rel == "=" for v in names(i.args[1])}
             self.one.append(all(i.rel not in written for i in marks[1:])
                             and all(set(names(i.args[0])) <= have | signs for i in r.head if i.rel in ("=", "!=")))
-
-    def _fit(self, r):
-        """Each mark that rule r writes, with the rules that can work on it."""
-        const = {i.args[0]: i.args[1] for i in r.body if i.rel == "=" and not isinstance(i.args[1], Var)}
-        for i in r.body:
-            if i.rel in ("=", "!="):
-                continue
-            fit = []
-            for n in self.by.get(i.rel, ()):
-                q = self.prog.rules[n]
-                at = dict(zip(q.head[0].args, i.args))
-                # A cue that asks for another sign than the one just written there never fits.
-                if all(h.rel not in ("=", "!=") or isinstance(h.args[1], Var) or at.get(h.args[0]) not in const
-                       or (const[at[h.args[0]]] == h.args[1]) == (h.rel == "=") for h in q.head[1:]):
-                    fit.append(n)
-            yield i.rel, fit
 
     def _always(self):
         """b -> pieces that every use of b takes: at least one of the rules for a mark does its work, if their cues leave no
@@ -376,9 +376,9 @@ class Uses:
                     out.append(tests)
             return out
 
-        every = frozenset(range(len(self.prog.rules)))
+        every = frozenset(self.fit)
         always = dict.fromkeys(every, every)
-        marks = {n: [fit for _, fit in self._fit(self.prog.rules[n]) if fit and complete(cases(fit))] for n in every}
+        marks = {n: [fit for _, fit in self.fit[n] if fit and complete(cases(fit))] for n in every}
         while True:
             new = {n: frozenset([n]).union(*(frozenset.intersection(*(always[q] for q in fit)) for fit in marks[n])) for n in every}
             if new == always:
@@ -395,6 +395,7 @@ class Uses:
         before = len(self.open) + len(self.free)
         for b, t in uses:
             t = {"F:" + a.split(":")[0] if ":" in a else a for a in t}
+            assert t <= self.reach.get(b, frozenset(["F:" + b.split(":")[0]])), f"{b} used {t}, which its rules don't allow"
             self.open -= {(b, a) for a in t}
             self.free -= {x for x in self.free if x[0] == b and x[1] not in t}
         if len(self.open) + len(self.free) < before:
@@ -441,9 +442,13 @@ class Uses:
         return out
 
 
-def ways(board, marks, squares, d, left, uses=None, limit=100000):
+def ways(board, marks, squares, d, left, uses=None, limit=100000, small=0):
     """One input for each way through the program from this start: {square: sign} for its free squares. With `uses`, ways
-    that can't show anything new are left out; the caller tells `uses` what each input showed before asking for the next."""
+    that can't show anything new are left out; the caller tells `uses` what each input showed before asking for the next.
+
+    After `limit` ways, sets of inputs that are left go to uses.rest, as (what they could show, the inputs), to be tried one
+    by one: the smallest ones, up to `small` inputs in all. With the others the search goes on to ten times as many ways, and
+    then what could still be shown stays undecided."""
     board.d = d
     todo, count = [(left, 0, None)] if left is not False else [], 0
     while todo:
@@ -452,10 +457,25 @@ def ways(board, marks, squares, d, left, uses=None, limit=100000):
             continue                           # shown by another way in the meantime
         chosen = d.pick(come)
         count += 1
-        if count > limit:
+        if count > limit and (count - limit) % 20 == 1:
+            could = lambda work: uses.open | uses.free if work is None else {pair for w in work for pair in uses.new(*w)}
             assert uses, f"more than {limit} ways"
-            uses.undecided |= {pair for work in [work, *(w for _, _, w in todo)] for w in work or () for pair in uses.new(*w)}
-            return
+            left = []                          # the smallest sets are listed, as far as `small` goes
+            for c, at, w in sorted([(come, start, work), *todo], key=lambda x: d.count(x[0])[0]):
+                size = d.count(c)[0]
+                if size <= small:
+                    small -= size
+                    uses.rest.append((could(w), list(d.each(c))))
+                else:
+                    left.append((c, at, w))
+            todo = left[::-1]
+            if not todo:
+                return
+            if count > 10 * limit:
+                uses.undecided = uses.undecided.union(*(could(work) for _, _, work in left))
+                return
+            come, start, work = todo.pop()
+            chosen = d.pick(come)
         board.tests = []
         board.run(marks, [(s, Sign(chosen[s], d.square(s), board) if isinstance(x, Free) else x) for s, x in squares])
         yield chosen
