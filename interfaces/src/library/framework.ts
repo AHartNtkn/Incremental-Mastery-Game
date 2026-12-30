@@ -46,7 +46,7 @@ export type ComponentState = {
 /** Whether the component draws the given `name` itself: true unless its caller already shows it. */
 export const shows = (state: ComponentState, name: string): boolean => !state.shown?.includes(name);
 
-/** One skill's component, as its maker builds it (procedure/tasks.md job 4). */
+/** One skill's component, as its maker builds it (procedure/tasks.md, building components). */
 export interface ComponentDef<S extends ComponentState = ComponentState> {
   /** The skill's id in the subject's graph (dag.json, skills.json). */
   skill: string;
