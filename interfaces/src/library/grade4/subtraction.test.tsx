@@ -16,7 +16,7 @@ function find(s: S, m: Move) {
   const id = "rod" in m ? (m.on === undefined ? s.rack[m.rod] : s.cols[m.on].rod!.id) : m.on === undefined ? s.spare : s.cols[m.on].one!;
   const found = subtraction.drops(s).filter((d) => {
     if (d.piece !== id) return false;
-    if (m.to === "rack") return d.step === "move";
+    if (m.to === "rack") return d.step === "move" && d.to !== s;
     const c = d.to.cols[m.to];
     return ("rod" in m ? c?.rod?.id : c?.one) === id;
   });
@@ -74,9 +74,16 @@ describe("Subtract", () => {
     expect(s.cols[0].one).toBeUndefined();
     s = go(s, { one: true, on: 1, to: "rack" });
     expect(s.cols[1].one).toBeUndefined();
-    s = go(go(s, O(1)), O(1));
-    expect(s.cols[1].one).toBeDefined();
-    expect(s.spare).not.toBe(s.cols[1].one);
+  });
+
+  it("offers a column no second bead, and takes a rod off anywhere but on a column", () => {
+    const s = play("52", "7", [O(1), R(5, 0)]);
+    expect(subtraction.drops(s).filter((d) => d.piece === s.spare)).toHaveLength(1);
+    const rod = subtraction.drops(s).filter((d) => d.piece === s.cols[0].rod!.id);
+    const off = rod.find((d) => d.zone!.w === subtraction.size(s).w)!;
+    expect(off.to.cols[0].rod).toBeUndefined();
+    // on its own column it stays
+    expect(rod.filter((d) => d.to === s)).toHaveLength(1);
   });
 
   it("takes carried numbers and gives its difference away", () => {

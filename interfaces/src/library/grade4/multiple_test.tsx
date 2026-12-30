@@ -76,13 +76,13 @@ function taken(s: S): Step {
 // ---- the division held inside ----------------------------------------------------------------------------------------
 function held(s: S) {
   const i = inner(s), z = shortDivision.size(i);
-  const at = { x: FLOOR.x + Math.round((FLOOR.w - z.w) / 2), y: FLOOR.y + 3 };
+  const at = { x: FLOOR.x + Math.round((FLOOR.w - z.w) / 2), y: FLOOR.y + 6 };
   const put = (div: Div): S => ({ ...s, div, ...(s.parked?.what === "quot" || s.parked?.what === "rem" ? { parked: undefined } : {}) });
   const w = within(shortDivision, i, "shed", at, put);
   // what has been shunted to a siding is no longer here
   const gone = new Set<string>();
   if (s.parked?.what === "quot") gone.add("shed.quot");
-  if (s.parked?.what === "rem") { gone.add("shed.rem"); const o = w.outlets[1]; if (o) gone.add(o.piece); }
+  if (s.parked?.what === "rem") { gone.add("shed.rem"); const o = w.outlets.find((x) => x.piece !== "shed.quot"); if (o) gone.add(o.piece); }
   return { ...w, gone };
 }
 
@@ -129,8 +129,8 @@ function drops(s: S): Drop<S>[] {
   if (s.wheel === "shed") {
     const h = held(s);
     out.push(...h.drops.filter((d) => !h.gone.has(d.piece)));
-    h.outlets.forEach((o, k) => {
-      const what = k === 0 ? "quot" : "rem";
+    h.outlets.forEach((o) => {
+      const what = o.piece === "shed.quot" ? "quot" : "rem";
       if (!h.gone.has(o.piece)) both((side) => park(o.piece, side, { side, what, v: String(o.value) }, judged(s, what)));
     });
     if (s.shed.length) out.push({ piece: "tow", step: "move", zone: TRACK, to: { ...s, shed: [], div: undefined, parked: s.parked?.what === "cars" ? s.parked : undefined } });
@@ -335,7 +335,7 @@ function looking(): Svgx {
 /** The engine that pulls what is in "divide" back out. */
 function tow(ui: Ui): Svgx {
   return (
-    <g {...ui.piece("tow")} transform={translate(FLOOR.x + 6, FLOOR.y + 210)}>
+    <g {...ui.piece("tow")} transform={translate(FLOOR.x + 6, FLOOR.y + 256)}>
       <rect width={56} height={50} rx={10} fill="transparent" />
       <path transform={translate(1, 3)} d="M4 8H24V20H46Q52 20 52 26V38H4Z" fill={C.ink} fillOpacity={0.2} />
       <path d="M4 8H24V20H46Q52 20 52 26V38H4Z" fill="#4d7c6a" stroke="#1f4436" strokeWidth={1.8} strokeLinejoin="round" />

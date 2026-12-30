@@ -13,12 +13,17 @@ import { placeValue } from "./grade4/place_value";
 import { decimalFraction } from "./grade4/decimal_fraction";
 import { longDivision } from "./grade4/long_division";
 import { multipleTest } from "./grade4/multiple_test";
+import { fourSides } from "./grade4/four_sides";
+import { linePlot } from "./grade4/line_plot";
+import { mirrorPicture } from "./grade4/mirror_picture";
+import { triangleSides } from "./grade4/triangle_sides";
 import type { AnyKind, Kinds } from "./table";
 
 const by = (...kinds: AnyKind[]): Kinds => Object.fromEntries(kinds.map((k) => [k.kind, k]));
 
 export const KINDS: Record<string, Kinds> = { grade4: by(
   addition, compareNumbers, foldCheck, multiplication, shortDivision, subtraction, cutZeros, rounding, placeValue, decimalFraction, longDivision, multipleTest,
+  fourSides, linePlot, mirrorPicture, triangleSides,
 ) };
 
 /** The component that does a skill. */

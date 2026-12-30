@@ -1,22 +1,22 @@
 // "Multiply": two numbers, and a tray for each digit of the second. A digit of the second number set in a tray's
-// socket makes it that tray's multiplier; a digit of the first set in a column pours that many times itself there, as
-// rods of ten and beads. Nothing leaves its column by itself: the player takes rods or beads to another column, where
-// each is one bead; a 0 set at the end shoves every heap one column up; a tray taken by its grip is emptied into
-// another. The product is what each column of the bottom tray holds, read off in a row.
+// socket makes it that tray's multiplier; a digit of the first set in a column pours that many times itself there.
+// A column's tens and its ones lie as two clumps, each on a card like the other. Nothing leaves its column by itself:
+// the player takes a clump to another column, where a ten is one bead. A 0 set in a column takes that column, and
+// what lay there and above moves one up. A tray taken by its grip is emptied into another. Under each tray, its own
+// number: what each of its columns holds.
 import { translate, type Svgx } from "dragology";
 import { C, DIGIT, digit, place, slot } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Rect, Step, Ui } from "../table";
 
-/** What one column of a tray holds. `c`: the beads last brought here, while they still lie loose: how many, the
- *  column they left, and whether they were rods there. */
-type Col = { n: number; c?: { k: number; from: number; rods: boolean } };
+/** What one column of a tray holds. `key` stays with the heap when it is moved up, so that it is seen to slide. */
+type Col = { n: number; key: number };
 type Tray = {
   /** The digit of the second number in the socket, by its index as written. */
   m?: number;
   /** The columns, 0 the ones. */
   cols: Col[];
-  /** The zeros set at the end, each by its index in the second number. */
-  zeros: number[];
+  /** The zeros set in columns: the digit of the second number each is, and its column. */
+  zeros: { k: number; at: number }[];
   /** Another tray has been emptied into this one. */
   got?: boolean;
 };
@@ -35,39 +35,39 @@ const given = (v: unknown) => (v !== undefined && NUMBER.test(String(v)) ? Strin
 // ---- the values ----------------------------------------------------------------------------------------------------
 /** Six columns whatever the values, so that they do not say how long the product is; more only for longer numbers. */
 const columns = (a?: string, b?: string) => Math.max(6, (a?.length ?? 0) + (b?.length ?? 0));
-const fresh = (n: number): Col[] => Array.from({ length: n }, () => ({ n: 0 }));
+const fresh = (n: number): Col[] => Array.from({ length: n }, (_, key) => ({ n: 0, key }));
 /** A tray for each digit of the second number. */
 const made = (a?: string, b?: string): Tray[] => Array.from({ length: b?.length ?? 1 }, () => ({ cols: fresh(columns(a, b)), zeros: [] }));
 const empty = (t: Tray) => t.cols.every((c) => !c.n);
-const untouched = (s: S) => s.trays.every((t) => t.m === undefined && empty(t));
+const untouched = (s: S) => s.trays.every((t) => t.m === undefined && empty(t) && !t.zeros.length);
 
-/** What the bottom tray reads: each column's whole amount, from the highest that holds anything down to the ones. */
-function amounts(s: S): number[] {
-  const cols = s.trays[s.trays.length - 1].cols;
+/** What a tray reads: each column's whole amount, from the highest that holds anything down to the ones. */
+function amounts(tray: Tray): number[] {
   let top = -1;
-  cols.forEach((c, i) => { if (c.n) top = i; });
-  return cols.slice(0, top + 1).map((c) => c.n);
+  tray.cols.forEach((c, i) => { if (c.n) top = i; });
+  for (const z of tray.zeros) top = Math.max(top, z.at);
+  return tray.cols.slice(0, top + 1).map((c) => c.n);
 }
-const product = (s: S) => [...amounts(s)].reverse().join("");
+const reading = (tray: Tray) => [...amounts(tray)].reverse().join("");
 
 // ---- where things are ----------------------------------------------------------------------------------------------
-const WIDE = 776, GAP = 6, SIDE = 90, END = 44, TOP = 54, TRAY = 94, PLATE = 46;
+const WIDE = 776, GAP = 6, SIDE = 90, TOP = 54, BETWEEN = 4, HEAPS = 84, LIP = 30;
 const PITCH = 38, SOCKET = { x: 19, alone: 36, w: 37, h: 50 }, GRIP = { x: 60, w: 28 };
+const CARD = { w: 100, h: 40 };
 
+/** Each tray is a strip: its heaps, and under them, on its lip, its number. */
 function frame(s: S) {
   const n = s.trays[0].cols.length, rows = s.trays.length;
-  const w = Math.floor((WIDE - SIDE - END - GAP * (n + 1)) / n);
-  const h = Math.min(TRAY, Math.floor((404 - TOP - GAP - PLATE - GAP * (rows - 1)) / rows));
+  const w = Math.floor((WIDE - SIDE - GAP * (n + 1)) / n);
+  const tall = Math.min(HEAPS + LIP, Math.floor((404 - TOP - BETWEEN * (rows - 1)) / rows)), h = tall - LIP;
   const x = (i: number) => SIDE + GAP + (n - 1 - i) * (w + GAP);
-  const y = (t: number) => TOP + t * (h + GAP);
-  const plate = y(rows - 1) + h + GAP;
-  return { n, rows, w, h, x, y, plate, end: SIDE + GAP + n * (w + GAP), height: plate + PLATE };
+  const y = (t: number) => TOP + t * (tall + BETWEEN);
+  return { n, rows, w, h, tall, x, y, height: y(rows - 1) + tall };
 }
 type Frame = ReturnType<typeof frame>;
 const colRect = (f: Frame, t: number, i: number): Rect => ({ x: f.x(i), y: f.y(t), w: f.w, h: f.h });
 const socketRect = (f: Frame, t: number): Rect => ({ x: f.rows > 1 ? SOCKET.x : SOCKET.alone, y: f.y(t) + (f.h - SOCKET.h) / 2, w: SOCKET.w, h: SOCKET.h });
-const endRect = (f: Frame, t: number): Rect => ({ x: f.end, y: f.y(t), w: END, h: f.h });
-const trayRect = (f: Frame, t: number): Rect => ({ x: 0, y: f.y(t), w: WIDE, h: f.h });
+const trayRect = (f: Frame, t: number): Rect => ({ x: 0, y: f.y(t), w: WIDE, h: f.tall });
 
 /** The top row: the first number, the times sign, the second. */
 function head(s: S) {
@@ -79,35 +79,34 @@ function head(s: S) {
 
 // ---- drops ---------------------------------------------------------------------------------------------------------
 const set = (s: S, t: number, tray: Tray): S => ({ ...s, trays: s.trays.map((x, k) => (k === t ? tray : x)) });
-const cols = (tray: Tray, change: Record<number, Col>): Tray => ({ ...tray, cols: tray.cols.map((c, i) => change[i] ?? c) });
-/** `k` beads brought to a column: they stay marked as brought while they lie loose there. */
-const bring = (to: Col, k: number, from: number, rods: boolean): Col =>
-  ({ n: to.n + k, ...((to.n % 10) + k <= 9 ? { c: { k, from, rods } } : {}) });
-/** Every heap one column up (`by` 1) or back down (-1); what is in the last column stays there. */
-function shove(tray: Tray, by: 1 | -1): Col[] {
-  const out = fresh(tray.cols.length);
-  tray.cols.forEach((c, i) => {
-    const j = Math.min(tray.cols.length - 1, i + by);
-    if (j < 0 || !c.n) return;
-    out[j] = out[j].n ? { n: out[j].n + c.n } : { n: c.n, ...(c.c ? { c: { ...c.c, from: c.c.from + by } } : {}) };
-  });
-  return out;
-}
+const cols = (tray: Tray, change: Record<number, number>): Tray => ({ ...tray, cols: tray.cols.map((c, i) => (i in change ? { ...c, n: change[i] } : c)) });
+const spare = (tray: Tray) => 1 + Math.max(...tray.cols.map((c) => c.key));
 
-/** A heap's id goes up with it when it is shoved, so that it is seen to slide. */
-const heapId = (what: "r" | "o" | "c", t: number, i: number, tray: Tray) => `${what}${t}.${i - tray.zeros.length}`;
+/** A 0 set in column `p`: what lay there and above is one column up. What is in the last column stays there. */
+function insert(tray: Tray, k: number, p: number): Tray {
+  const out = [...tray.cols.slice(0, p), { n: 0, key: spare(tray) }, ...tray.cols.slice(p)];
+  const over = out.pop()!;
+  if (over.n) out[out.length - 1] = { ...out[out.length - 1], n: out[out.length - 1].n + over.n };
+  const top = tray.cols.length - 1;
+  return { ...tray, cols: out, zeros: [...tray.zeros.map((z) => (z.at >= p ? { ...z, at: Math.min(top, z.at + 1) } : z)), { k, at: p }] };
+}
+/** The `j`th zero taken out again, and what lay above it one column down. */
+function takeOut(tray: Tray, j: number): Tray {
+  const p = tray.zeros[j].at;
+  const out = [...tray.cols.slice(0, p), ...tray.cols.slice(p + 1), { n: 0, key: spare(tray) }];
+  return { ...tray, cols: out, zeros: tray.zeros.filter((_, i) => i !== j).map((z) => (z.at > p ? { ...z, at: z.at - 1 } : z)) };
+}
 
 function drops(s: S): Drop<S>[] {
   const f = frame(s), out: Drop<S>[] = [], home = head(s).bZone;
   const all = s.trays.map((_, t) => t);
-  // the second number's digits: into a socket, and a 0 also to the end of a tray
+  // the second number's digits: into a socket, and a 0 also into a column
   [...(s.b ?? "")].forEach((d, k) => {
     for (const t of all) {
       const tray = s.trays[t];
       if (tray.m !== k) out.push({ piece: `b${k}`, step: { skill: "multiply.1" }, zone: socketRect(f, t), to: set(s, t, { ...tray, m: k }) });
-      if (d === "0" && !empty(tray)) {
-        out.push({ piece: `b${k}`, step: { skill: "multiply.3" }, zone: endRect(f, t), to: set(s, t, { ...tray, cols: shove(tray, 1), zeros: [...tray.zeros, k] }) });
-      }
+      if (d !== "0") continue;
+      for (let i = 0; i < f.n; i++) out.push({ piece: `b${k}`, step: { skill: "multiply.3" }, zone: colRect(f, t, i), to: set(s, t, insert(tray, k, i)) });
     }
   });
   // the first number's digits: into a column of a tray that has its multiplier
@@ -119,29 +118,20 @@ function drops(s: S): Drop<S>[] {
       if (!amount) continue;
       // the first heap of a line settles where the line starts
       const step = { skill: empty(tray) && !tray.got ? "line.2" : "along.1" };
-      for (let i = 0; i < f.n; i++) out.push({ piece: `a${k}`, step, zone: colRect(f, t, i), to: set(s, t, cols(tray, { [i]: { n: tray.cols[i].n + amount } })) });
+      for (let i = 0; i < f.n; i++) out.push({ piece: `a${k}`, step, zone: colRect(f, t, i), to: set(s, t, cols(tray, { [i]: tray.cols[i].n + amount })) });
     }
   });
   for (const t of all) {
     const tray = s.trays[t];
     const carry: Step = { skill: tray.got ? "total.1" : "along.1" };
+    // a column's tens and its ones: either clump goes to any column, and is there as many beads as it has pieces
     tray.cols.forEach((c, i) => {
-      const rods = Math.floor(c.n / 10), brought = c.c?.k ?? 0, loose = (c.n % 10) - brought;
+      const tens = Math.floor(c.n / 10), ones = c.n % 10;
       for (let j = 0; j < f.n; j++) {
         if (j === i) continue;
-        const to = tray.cols[j], zone = colRect(f, t, j);
-        if (rods) {
-          out.push({ piece: heapId("r", t, i, tray), step: carry, zone, to: set(s, t, cols(tray, { [i]: { ...c, n: c.n - rods * 10 }, [j]: bring(to, rods, i, true) })) });
-        }
-        if (loose) {
-          out.push({ piece: heapId("o", t, i, tray), step: carry, zone, to: set(s, t, cols(tray, { [i]: { n: c.n - loose }, [j]: bring(to, loose, i, false) })) });
-        }
-        if (c.c) {
-          // back where they came from, they are what they were there
-          const back = j === c.c.from;
-          const there = back ? { n: to.n + c.c.k * (c.c.rods ? 10 : 1) } : bring(to, c.c.k, c.c.from, c.c.rods);
-          out.push({ piece: heapId("c", t, i, tray), step: back ? "move" : carry, zone, to: set(s, t, cols(tray, { [i]: { n: c.n - c.c.k }, [j]: there })) });
-        }
+        const zone = colRect(f, t, j), there = tray.cols[j].n;
+        if (tens) out.push({ piece: `r${t}.${c.key}`, step: carry, zone, to: set(s, t, cols(tray, { [i]: ones, [j]: there + tens })) });
+        if (ones) out.push({ piece: `o${t}.${c.key}`, step: carry, zone, to: set(s, t, cols(tray, { [i]: c.n - ones, [j]: there + ones })) });
       }
     });
     // the multiplier taken out again, and with it what was poured under it
@@ -154,14 +144,14 @@ function drops(s: S): Drop<S>[] {
         }
       }
     }
-    if (tray.zeros.length && !tray.cols[0].n) {
-      out.push({ piece: `z${t}`, step: "move", zone: home, to: set(s, t, { ...tray, cols: shove(tray, -1), zeros: tray.zeros.slice(0, -1) }) });
-    }
+    tray.zeros.forEach((z, j) => {
+      if (!tray.cols[z.at].n) out.push({ piece: `z${t}.${j}`, step: "move", zone: home, to: set(s, t, takeOut(tray, j)) });
+    });
     if (!empty(tray)) {
       for (const u of all) {
         if (u === t) continue;
         const into = s.trays[u];
-        const sum: Tray = { ...into, got: true, cols: into.cols.map((c, i) => (tray.cols[i].n ? { n: c.n + tray.cols[i].n } : c)) };
+        const sum: Tray = { ...into, got: true, cols: into.cols.map((c, i) => ({ ...c, n: c.n + tray.cols[i].n })) };
         const left: Tray = { ...(tray.m === undefined ? {} : { m: tray.m }), cols: fresh(f.n), zeros: [] };
         out.push({ piece: `grip${t}`, step: { skill: "total.1" }, zone: trayRect(f, u), to: set(set(s, u, sum), t, left) });
       }
@@ -176,79 +166,90 @@ const WOOD = { face: "#f6e7c8", edge: "#b08650", floor: "#fbf2de" };
 // A heap's drawing has the same elements whatever it holds, the unused ones unseen, so that any can glide into any.
 const hidden = (on: boolean) => ({ opacity: on ? 1 : 0, ...(on ? {} : { pointerEvents: "none" }) });
 
-/** A bead, the same as on "Add": a ringed one has been brought from another column. */
-function bead(i: number, ringed: boolean): Svgx {
-  const c = place(i);
+/** A bead, the same as on "Add". */
+function bead(i: number): Svgx {
   return (
     <g>
-      <circle r={9} fill={c.line} />
-      {ringed
-        ? <g><circle r={6} fill="none" stroke={C.paper} strokeWidth={2.2} /><circle r={9} fill="none" stroke={C.ink} strokeWidth={1.5} /></g>
-        : <circle transform={translate(-3, -3.2)} r={2.6} fill={C.paper} opacity={0.55} />}
+      <circle r={9} fill={place(i).line} />
+      <circle transform={translate(-3, -3.2)} r={2.6} fill={C.paper} opacity={0.55} />
     </g>);
 }
-/** Where bead `j` of a column lies, in the column's box of 100 by 94: two rows of five, the lower one first. */
-const spot = (j: number) => ({ x: (j % 5) * 20 + 10, y: j % 10 < 5 ? 80 : 60 });
-/** `n` beads, lying from place `from` on. */
-const beads = (i: number, from: number, n: number, ringed: boolean): Svgx => (
-  <g>
-    {Array.from({ length: 9 }, (_, j) => (
-      <g transform={translate(spot(from + j).x, spot(from + j).y)} {...hidden(j < n)}>{bead(i, ringed)}</g>))}
-  </g>);
 
 /** A rod: ten beads pressed into one, standing. */
 function rod(i: number): Svgx {
-  const c = place(i);
   return (
     <g>
-      <rect width={9.5} height={44} rx={3.5} fill={c.line} />
-      {Array.from({ length: 9 }, (_, j) => <rect transform={translate(0, (j + 1) * 4.4 - 0.6)} width={9.5} height={1.2} fill={C.paper} />)}
-      <rect transform={translate(1.6, 2)} width={1.6} height={40} rx={0.8} fill={C.paper} opacity={0.35} />
+      <rect width={7.6} height={32} rx={3} fill={place(i).line} />
+      {Array.from({ length: 9 }, (_, j) => <rect transform={translate(0, (j + 1) * 3.2 - 0.5)} width={7.6} height={1} fill={C.paper} />)}
     </g>);
 }
 
-/** The rods of a column: up to nine side by side; more are one strapped bundle with its number. */
-function bundle(i: number, rods: number): Svgx {
-  const many = rods > 9, shown = many ? 3 : rods;
-  const pitch = many ? 10.8 : Math.min(14, 96 / rods), left = many ? 12 : 50 - (rods * pitch - (pitch - 9.5)) / 2;
+/** The card a clump lies on, the same under both. */
+const card = (): Svgx => (
+  <g>
+    <rect transform={translate(1.5, 2.5)} width={CARD.w} height={CARD.h} rx={8} fill={C.ink} opacity={0.12} />
+    <rect width={CARD.w} height={CARD.h} rx={8} fill={C.paper} stroke={WOOD.edge} strokeWidth={1.5} />
+  </g>);
+
+/** Up to nine beads on their card. */
+const onesClump = (i: number, n: number): Svgx => (
+  <g>
+    {card()}
+    {Array.from({ length: 10 }, (_, j) => {
+      const at = translate((j % 5) * 20 + 10, j < 5 ? 30 : 10);
+      return (
+        <g transform={at}>
+          <circle r={6.5} fill="none" stroke={C.line} strokeWidth={1.2} />
+          <g opacity={j < n ? 1 : 0}>{bead(i)}</g>
+        </g>);
+    })}
+  </g>);
+
+/** The tens on their card: up to ten rods side by side; more are one strapped bundle with its number. */
+function tensClump(i: number, n: number): Svgx {
+  const many = n > 10;
   return (
     <g>
-      {Array.from({ length: 9 }, (_, j) => <g transform={translate(left + Math.min(j, shown - 1) * pitch, 5)} {...hidden(j < shown)}>{rod(i)}</g>)}
-      <rect transform={translate(9, 20)} width={37} height={9} rx={3} fill={C.ink} {...hidden(many)} />
-      <text transform={translate(68, 34)} textAnchor="middle" fontSize={24} fontWeight={700} fill={place(i).line} {...hidden(many)}>{String(rods)}</text>
+      {card()}
+      {Array.from({ length: 10 }, (_, j) => (
+        <g transform={translate(3 + j * 9.6, 4)}>
+          <rect width={7.6} height={32} rx={3} fill="none" stroke={C.line} strokeWidth={1.2} opacity={many ? 0 : 1} />
+          <g opacity={j < (many ? 3 : n) ? 1 : 0}>{rod(i)}</g>
+        </g>))}
+      <rect transform={translate(2, 16)} width={31} height={8} rx={3} fill={C.ink} opacity={many ? 1 : 0} />
+      <text transform={translate(64, 29)} textAnchor="middle" fontSize={24} fontWeight={700} fill={place(i).line} opacity={many ? 1 : 0}>{String(n)}</text>
     </g>);
 }
 
-/** What a column holds, drawn in its box. */
-function heap(s: S, f: Frame, t: number, i: number, ui: Ui): Svgx[] {
-  const tray = s.trays[t], c = tray.cols[i];
-  if (!c.n) return [];
-  const rods = Math.floor(c.n / 10), brought = c.c?.k ?? 0, loose = (c.n % 10) - brought;
-  const k = Math.min(1, f.w / 100, f.h / TRAY);
-  const at = translate(f.x(i) + (f.w - 100 * k) / 2, f.y(t) + (f.h - TRAY * k) / 2);
-  const part = (what: "r" | "o" | "c", body: Svgx) => (
-    <g {...ui.piece(heapId(what, t, i, tray))} transform={at}><g transform={`scale(${k})`}>{body}</g></g>);
+/** A column's two clumps, the tens above the ones. */
+function heap(f: Frame, tray: Tray, t: number, i: number, ui: Ui): Svgx[] {
+  const c = tray.cols[i], tens = Math.floor(c.n / 10), ones = c.n % 10;
+  const k = Math.min(1, (f.w - 6) / CARD.w, f.h / HEAPS);
+  const x = f.x(i) + (f.w - CARD.w * k) / 2;
+  const clump = (id: string, y: number, body: Svgx) => (
+    <g {...ui.piece(id)} transform={translate(x, y)}><g transform={`scale(${k})`}>{body}</g></g>);
   const out: Svgx[] = [];
-  if (rods) out.push(part("r", <g><rect transform={translate(2, 1)} width={96} height={48} rx={8} fill={C.paper} fillOpacity={0} />{bundle(i, rods)}</g>));
-  if (loose) {
-    out.push(part("o", (
-      <g>
-        <rect transform={translate(0, loose > 5 ? 50 : 70)} width={Math.min(loose, 5) * 20} height={loose > 5 ? 40 : 20} fill={C.paper} fillOpacity={0} />
-        {beads(i, 0, loose, false)}
-      </g>)));
-  }
-  if (brought) out.push(part("c", beads(i, loose, brought, true)));
+  if (tens) out.push(clump(`r${t}.${c.key}`, f.y(t) + 2, tensClump(i, tens)));
+  if (ones) out.push(clump(`o${t}.${c.key}`, f.y(t) + f.h - CARD.h * k - 2, onesClump(i, ones)));
   return out;
 }
 
+/** The zeros set in a tray's columns, each standing where it was set while nothing lies on it. */
+function zeros(f: Frame, tray: Tray, t: number, ui: Ui): Svgx[] {
+  const size = { w: 30, h: Math.min(38, f.h - 8) };
+  return tray.zeros.map((z, j) => (
+    <g {...ui.piece(`z${t}.${j}`)} transform={translate(f.x(z.at) + (f.w - size.w) / 2, f.y(t) + (f.h - size.h) / 2)}
+      {...hidden(!tray.cols[z.at].n)}>{digit(0, size)}</g>));
+}
+
 function trayDrawing(s: S, f: Frame, t: number, ui: Ui): Svgx {
-  const tray = s.trays[t], sock = socketRect(f, t), end = endRect(f, t), grip = { y: f.y(t) + 8, h: f.h - 16 };
-  const full = !empty(tray);
+  const tray = s.trays[t], sock = socketRect(f, t), grip = { y: f.y(t) + 8, h: f.h - 16 };
   return (
     <g id={`tray${t}`}>
       <g transform={translate(0, f.y(t))}>
-        <rect width={WIDE} height={f.h} rx={12} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
-        {Array.from({ length: f.n }, (_, i) => <rect transform={translate(f.x(i), 4)} width={f.w} height={f.h - 8} rx={9} fill={WOOD.floor} />)}
+        <rect width={WIDE} height={f.tall} rx={12} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
+        {Array.from({ length: f.n }, (_, i) => (
+          <rect transform={translate(f.x(i), 1)} width={f.w} height={f.h - 1} rx={8} fill={WOOD.floor} stroke={WOOD.edge} strokeOpacity={0.45} />))}
       </g>
       <g id={`times${t}`} transform={translate(f.rows > 1 ? 10 : 22, f.y(t) + f.h / 2)}>
         <path d="M-4 -4L4 4M-4 4L4 -4" stroke={WOOD.edge} strokeWidth={2.5} strokeLinecap="round" />
@@ -256,51 +257,25 @@ function trayDrawing(s: S, f: Frame, t: number, ui: Ui): Svgx {
       {tray.m === undefined
         ? <g id={`socket${t}`}>{slot(sock)}</g>
         : <g {...ui.piece(`m${t}`)} transform={translate(sock.x, sock.y)}>{digit(s.b![tray.m], { w: sock.w, h: sock.h })}</g>}
-      {f.rows > 1 ? (
+      {ui.can(`grip${t}`) ? (
         <g {...ui.piece(`grip${t}`)} transform={translate(GRIP.x, grip.y)}>
-          <rect width={GRIP.w} height={grip.h} rx={9} fill={full ? WOOD.edge : WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
-          {[-9, 0, 9].map((d) => <path d={`M7 ${grip.h / 2 + d}H${GRIP.w - 7}`} stroke={full ? C.paper : WOOD.edge} strokeWidth={3} strokeLinecap="round" />)}
+          <rect width={GRIP.w} height={grip.h} rx={9} fill={WOOD.edge} stroke={WOOD.edge} strokeWidth={1.5} />
+          {[-9, 0, 9].map((d) => <path d={`M7 ${grip.h / 2 + d}H${GRIP.w - 7}`} stroke={C.paper} strokeWidth={3} strokeLinecap="round" />)}
         </g>) : null}
-      <g id={`end${t}`} transform={translate(end.x, end.y + 4)}>
-        <rect width={END - 4} height={end.h - 8} rx={9} fill={tray.zeros.length ? "none" : C.slot} fillOpacity={0.6} stroke={WOOD.edge} strokeWidth={1.2} strokeDasharray="5 4" />
-        <path opacity={tray.zeros.length ? 0 : 1} d={`M22 ${end.h / 2 - 13}l-9 9l9 9M31 ${end.h / 2 - 13}l-9 9l9 9`} fill="none" stroke={WOOD.edge} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
-      </g>
     </g>);
 }
 
-/** The zeros set at the end of a tray, the last one on top. */
-function zeros(s: S, f: Frame, t: number, ui: Ui): Svgx[] {
-  const n = s.trays[t].zeros.length, shown = Math.min(n, 3);
-  if (!shown) return [];
-  const end = endRect(f, t), size = { w: 30, h: Math.min(36, end.h - 14) };
-  const step = 7, top = end.y + (end.h - size.h - (shown - 1) * step) / 2;
-  return Array.from({ length: shown }, (_, j) => {
-    const last = j === shown - 1;
-    return (
-      <g {...(last ? ui.piece(`z${t}`) : { id: `z${t}.${j}` })} transform={translate(end.x + 5, top + j * step)}>
-        {digit(0, size)}
-        <text transform={translate(size.w - 2, 9)} textAnchor="end" fontSize={11} fill={C.ink} opacity={last && n > 3 ? 1 : 0}>{String(n)}</text>
-      </g>);
-  });
-}
-
-function plate(s: S, f: Frame, ui: Ui): Svgx {
-  const read = amounts(s), ready = read.length && s.a !== undefined && s.b !== undefined;
-  const middle = (i: number) => f.x(i) + f.w / 2;
-  const box = read.length ? { x: middle(read.length - 1) - 36, w: middle(0) - middle(read.length - 1) + 72 } : { x: 0, w: 0 };
+/** A tray's own number, each column's amount under its column. It can be carried off where there is a place for it. */
+function number(f: Frame, tray: Tray, t: number, ui: Ui): Svgx {
+  const read = amounts(tray), y = f.y(t) + f.h, left = f.x(f.n - 1);
   return (
-    <g>
-      {Array.from({ length: f.n }, (_, i) => (i < read.length ? null : (
-        <g id={`blank${i}`} transform={translate(middle(i) - DIGIT.w / 2, f.plate + 1)}>
-          <rect width={DIGIT.w} height={DIGIT.h} rx={7} fill={C.slot} stroke={C.line} strokeWidth={1.5} />
-        </g>)))}
-      <g {...ui.piece("product")}>
-        <rect transform={translate(box.x, f.plate)} width={box.w} height={PLATE} rx={11} fill={C.warmFill} stroke={C.warm} strokeWidth={1.5} opacity={ready ? 1 : 0} />
-        {read.map((n, i) => {
-          const v = String(n), w = v.length > 1 ? 14 + v.length * 17 : DIGIT.w;
-          return <g id={`s${i}`} transform={translate(middle(i) - w / 2, f.plate + 1)}>{digit(v, { w, h: DIGIT.h })}</g>;
-        })}
-      </g>
+    <g {...ui.piece(`product${t}`)}>
+      <rect transform={translate(left, y)} width={f.x(0) + f.w - left} height={LIP - 2} rx={9} fill={C.warmFill} stroke={C.warm} strokeWidth={1.5}
+        {...hidden(ui.can(`product${t}`))} />
+      {Array.from({ length: f.n }, (_, i) => {
+        const v = i < read.length ? String(read[i]) : "", w = Math.max(30, 12 + v.length * 15);
+        return <g id={`s${t}.${i}`} transform={translate(f.x(i) + (f.w - w) / 2, y)} opacity={v ? 1 : 0}>{digit(v, { w, h: LIP - 2 })}</g>;
+      })}
     </g>);
 }
 
@@ -327,9 +302,9 @@ function draw(s: S, ui: Ui): Svgx {
             <g {...ui.piece(`b${k}`)}>{digit(d)}</g>
           </g>))}
       {s.trays.map((_, t) => trayDrawing(s, f, t, ui))}
-      {s.trays.flatMap((tray, t) => tray.cols.flatMap((_, i) => heap(s, f, t, i, ui)))}
-      {s.trays.flatMap((_, t) => zeros(s, f, t, ui))}
-      {plate(s, f, ui)}
+      {s.trays.map((tray, t) => number(f, tray, t, ui))}
+      {s.trays.flatMap((tray, t) => tray.cols.flatMap((_, i) => heap(f, tray, t, i, ui)))}
+      {s.trays.flatMap((tray, t) => zeros(f, tray, t, ui))}
     </g>);
 }
 
@@ -350,11 +325,11 @@ export const multiplication: Kind<S> = {
   kind: "multiplication",
   name: "Multiply",
   skills: {
-    "along.1": "Pour a further digit of the first number into a tray, or take a column's rods or beads to another column.",
+    "along.1": "Pour a further digit of the first number into a tray, or take one of a column's clumps to another column.",
     "line.2": "Pour the first digit into a tray, in the column where its line starts.",
     "total.1": "Take a tray by its grip and empty it into another tray (and carry in the tray that took it).",
     "multiply.1": "Set a digit of the second number in a tray's socket.",
-    "multiply.3": "Set a 0 of the second number at the end of a tray, which shoves every heap one column up.",
+    "multiply.3": "Set a 0 of the second number in a column of a tray: what lies there and above moves one column up.",
   },
   start(g) {
     const a = given(g.a), b = given(g.b);
@@ -363,7 +338,8 @@ export const multiplication: Kind<S> = {
   size: (s) => ({ w: Math.max(WIDE, head(s).bZone.x + head(s).bZone.w), h: frame(s).height }),
   draw,
   drops,
-  outlets: (s): Outlet[] => (s.a !== undefined && s.b !== undefined && amounts(s).length ? [{ piece: "product", type: "number", value: product(s) }] : []),
+  outlets: (s): Outlet[] => (s.a === undefined || s.b === undefined ? [] : s.trays.flatMap((tray, t) =>
+    (amounts(tray).length ? [{ piece: `product${t}`, type: "number", value: reading(tray) }] : []))),
   inlets,
   card: (s) => `${s.a ?? "?"} × ${s.b ?? "?"}`.slice(0, 22),
   samples: [
