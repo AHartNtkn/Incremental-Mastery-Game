@@ -287,8 +287,6 @@ def expression_starts():
         yield Line(squares), lambda d, ok=ok, numbers=numbers, text=text: d.apply(text, ok, [d.value(n) for n in numbers])
 
 
-SOME = (12, 19, 24, 48)          # two-digit numbers, some with many divisors, and one that is prime
-
 def kinds():
     """(task, the kinds of givens, the conditions)"""
     r = random.Random(4)
@@ -312,9 +310,8 @@ def kinds():
     yield from every("multiply", W(2, 2), W(3, 3))
     yield from every("area", W(1, 2), W(1, 2))
     yield from every("divide", W(1, 4), W(1, 1), takes=least(1, 1))
-    yield from every("divide", W(2, 2), W(2, 2))
-    # WIDEN marks every place where a number is fixed only because there are too many ways through with a free one.
-    yield from every("divide", W(3, 3), SOME)                                                            # WIDEN
+    yield from every("divide", W(2, 4), W(2, 2))
+    yield from every("divide", W(3, 3), W(3, 3))
     yield from every("divide", W(1, 5), (10, 100, 1000))
     yield from every("tomixed", W(1, 2), W(1, 1), takes=least(2, 1))
     yield from every("multiple", W(1, 4), W(1, 1), takes=least(2, 1))
@@ -329,19 +326,15 @@ def kinds():
     yield from every("timesfraction", W(1, 2), W(1, 1), W(1, 1), takes=proper)
     yield from every("smallerparts", W(1, 1), W(1, 1), W(1, 2), takes=[*least(1, 0, 2), total({0: 1, 1: -1}, "<"), where(goes, 2, 1)])
     yield from every("comparefractions", *[W(1, 1)] * 4, takes=least(1, 0, 1, 2, 3))
-    yield from every("lowest", W(1, 1), W(1, 2), takes=[*least(1, 0), total({0: 1, 1: -1}, "<")])
-    for b in (*SOME, 77, 80, 91):                                                                        # WIDEN
-        yield "lowest", (N(2), b), [total({0: 1}, "<", -b)]
+    yield from every("lowest", W(1, 2), W(1, 2), takes=[*least(1, 0), total({0: 1, 1: -1}, "<")])
     yield from every("lowest", W(1, 2), (100,))
-    yield from every("gcd", W(1, 2), W(1, 1), takes=least(1, 0, 1))
-    yield from every("gcd", W(1, 2), SOME, takes=least(1, 0))                                       # WIDEN
-    yield from every("lcm", W(1, 2), W(1, 1), takes=least(1, 0, 1))
-    yield from every("lcm", W(1, 2), (12, 30), takes=least(1, 0))                                   # WIDEN
+    yield from every("gcd", W(1, 2), W(1, 2), takes=least(1, 0, 1))
+    yield from every("lcm", W(1, 2), W(1, 2), takes=least(1, 0, 1))
     parts = [*least(1, 0, 2), total({0: 1, 1: -1}, "<="), total({2: 1, 3: -1}, "<=")]
     not_less = where(lambda a, b, c, d: a * d >= c * b, 0, 1, 2, 3)
-    # WIDEN: the bottoms, up to 12 and 100
     for task, more in (("addfractions", []), ("subtractfractions", [not_less])):
-        for b, d in ((5, 5), (8, 8), (9, 9), (2, 3), (4, 3), (4, 6), (8, 6), (6, 9), (3, 7), (9, 4), (10, 10), (12, 12), (4, 12), (12, 3), (2, 10), (10, 5)):
+        yield task, (N(1), N(1), N(1), N(1)), parts + more
+        for b, d in ((10, 10), (12, 12), (100, 100), (2, 10), (10, 5), (4, 12), (12, 3), (8, 12), (10, 12)):
             yield from every(task, W(1, len(str(b - 1))), [b], W(1, len(str(d - 1))), [d], takes=[*parts, *more])
         yield from every(task, W(1, 1), (10, 100), W(1, 1), [100], takes=[*parts, *more])
         for a, b, c in ((3, 10, 27), (7, 10, 5), (45, 100, 30), (88, 100, 63), (63, 100, 33)):
@@ -395,7 +388,7 @@ def kinds():
         ticks = Line(range(1, b + 1))
         for n in range(2, {2: 6, 4: 4, 8: 3}[b]):
             yield "buildplot", (Line([Free(tuple(ticks))] * n), ticks), []
-        for _ in range(40):          # WIDEN: longer ones
+        for _ in range(40):          # longer ones have too many ways through, so these are examples
             data = [r.choice(ticks) for _ in range(r.randrange(5, 10))]
             counts = Line(data.count(t) for t in ticks)
             yield "buildplot", (Line(data), ticks), []

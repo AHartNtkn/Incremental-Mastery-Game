@@ -1209,30 +1209,6 @@
    ]
   },
   {
-   "id": "estimate.1",
-   "title": "Guess from the first digits",
-   "newUnit": "estimate.1",
-   "composite": true,
-   "prereqs": [
-    "fits:abc",
-    "group22.1"
-   ],
-   "components": [
-    "along.1",
-    "climb.2",
-    "decide.4",
-    "estimate.1",
-    "fits:abc",
-    "group22.1",
-    "judged.1",
-    "plus:ad",
-    "take.1"
-   ],
-   "rule": "estimate(N, D, q, W, h, n, d, s), s = '<' ==> fits(h, n, d, g), group22(N, D, g, q, W)",
-   "level": 5,
-   "tasks": []
-  },
-  {
    "id": "judged.2",
    "title": "Too big, one less",
    "newUnit": "judged.2",
@@ -1508,6 +1484,31 @@
    "tasks": []
   },
   {
+   "id": "estimate.1",
+   "title": "Guess from the first digits",
+   "newUnit": "estimate.1",
+   "composite": true,
+   "prereqs": [
+    "fits:abc",
+    "judged.2"
+   ],
+   "components": [
+    "along.1",
+    "climb.2",
+    "decide.4",
+    "estimate.1",
+    "fits:abc",
+    "group22.1",
+    "judged.1",
+    "judged.2",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "estimate(N, D, q, W, h, n, d, s), s = '<' ==> fits(h, n, d, g), group22(N, D, g, q, W)",
+   "level": 6,
+   "tasks": []
+  },
+  {
    "id": "estimate.2",
    "title": "Guess 9",
    "newUnit": "estimate.2",
@@ -1559,30 +1560,6 @@
     "test.7"
    ],
    "rule": "group23(v0, v2) <=> v0[1] = '_', attempt(v2, v0, v3), v4[2] = '_', climb(v4, v2, v3, 0), times(v0[0], v0[0], v4[1], v4[0])",
-   "level": 6,
-   "tasks": []
-  },
-  {
-   "id": "group39.1",
-   "title": "Bring down and compare",
-   "newUnit": "group39.1",
-   "composite": true,
-   "prereqs": [
-    "estimate.1"
-   ],
-   "components": [
-    "along.1",
-    "climb.2",
-    "decide.4",
-    "estimate.1",
-    "fits:abc",
-    "group22.1",
-    "group39.1",
-    "judged.1",
-    "plus:ad",
-    "take.1"
-   ],
-   "rule": "group39(v1, v4, v5, v7, v8, v9, v10, v11) <=> climb(v0, v1, v2, 0), more(v4, v1, v5, v6, v7, v8), often(v0, v1, v9, v6, v2), pull(v10, v11, v0)",
    "level": 6,
    "tasks": []
   },
@@ -1765,6 +1742,31 @@
    "tasks": []
   },
   {
+   "id": "group39.1",
+   "title": "Bring down and compare",
+   "newUnit": "group39.1",
+   "composite": true,
+   "prereqs": [
+    "estimate.1"
+   ],
+   "components": [
+    "along.1",
+    "climb.2",
+    "decide.4",
+    "estimate.1",
+    "fits:abc",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "group39(v1, v4, v5, v7, v8, v9, v10, v11) <=> climb(v0, v1, v2, 0), more(v4, v1, v5, v6, v7, v8), often(v0, v1, v9, v6, v2), pull(v10, v11, v0)",
+   "level": 7,
+   "tasks": []
+  },
+  {
    "id": "grow.2",
    "title": "Keep growing the same number of times",
    "newUnit": "grow.2",
@@ -1817,31 +1819,6 @@
    "tasks": [
     "two units into the smaller one"
    ]
-  },
-  {
-   "id": "more.1",
-   "title": "Go on to the next digit",
-   "newUnit": "more.1",
-   "composite": true,
-   "prereqs": [
-    "group39.1"
-   ],
-   "components": [
-    "along.1",
-    "climb.2",
-    "decide.4",
-    "estimate.1",
-    "fits:abc",
-    "group22.1",
-    "group39.1",
-    "judged.1",
-    "more.1",
-    "plus:ad",
-    "take.1"
-   ],
-   "rule": "more(X, D, S, W, R, i), i != 0 ==> group39(D, X, S, R, i-1, S[i-1], X[i-1], W)",
-   "level": 7,
-   "tasks": []
   },
   {
    "id": "pair.1",
@@ -1929,37 +1906,6 @@
    ]
   },
   {
-   "id": "divide.2",
-   "title": "Divide by a longer number",
-   "newUnit": "divide.2",
-   "composite": true,
-   "prereqs": [
-    "estimate.2",
-    "more.1"
-   ],
-   "components": [
-    "along.1",
-    "climb.2",
-    "decide.4",
-    "divide.2",
-    "estimate.1",
-    "estimate.2",
-    "fits:abc",
-    "group22.1",
-    "group39.1",
-    "judged.1",
-    "judged.2",
-    "more.1",
-    "plus:ad",
-    "take.1"
-   ],
-   "rule": "divide(X, D, Q, R), D[1] != '_', D[0] != 0 ==> reach(X, D, Q, R, 0)",
-   "level": 8,
-   "tasks": [
-    "divide, with what is left over"
-   ]
-  },
-  {
    "id": "factors.1",
    "title": "Every factor pair",
    "newUnit": "factors.1",
@@ -1993,6 +1939,32 @@
    "tasks": [
     "find every factor pair"
    ]
+  },
+  {
+   "id": "more.1",
+   "title": "Go on to the next digit",
+   "newUnit": "more.1",
+   "composite": true,
+   "prereqs": [
+    "group39.1"
+   ],
+   "components": [
+    "along.1",
+    "climb.2",
+    "decide.4",
+    "estimate.1",
+    "fits:abc",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "more.1",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "more(X, D, S, W, R, i), i != 0 ==> group39(D, X, S, R, i-1, S[i-1], X[i-1], W)",
+   "level": 8,
+   "tasks": []
   },
   {
    "id": "trend.2",
@@ -2031,12 +2003,13 @@
    "tasks": []
   },
   {
-   "id": "finish.2",
-   "title": "Divide both by the common divisor",
-   "newUnit": "finish.2",
+   "id": "divide.2",
+   "title": "Divide by a longer number",
+   "newUnit": "divide.2",
    "composite": true,
    "prereqs": [
-    "divide.2"
+    "estimate.2",
+    "more.1"
    ],
    "components": [
     "along.1",
@@ -2045,7 +2018,6 @@
     "divide.2",
     "estimate.1",
     "estimate.2",
-    "finish.2",
     "fits:abc",
     "group22.1",
     "group39.1",
@@ -2055,44 +2027,10 @@
     "plus:ad",
     "take.1"
    ],
-   "rule": "finish(A, B, G, P, Q), G[1] != '_' ==> divide(B, G, Q, S), divide(A, G, P, R)",
-   "level": 9,
-   "tasks": []
-  },
-  {
-   "id": "gcd.1",
-   "title": "Greatest common divisor",
-   "newUnit": "gcd.1",
-   "composite": true,
-   "prereqs": [
-    "bring.2",
-    "cut.1",
-    "divide.2"
-   ],
-   "components": [
-    "along.1",
-    "bring.1",
-    "bring.2",
-    "climb.2",
-    "cut.1",
-    "decide.4",
-    "divide.2",
-    "estimate.1",
-    "estimate.2",
-    "fits:abc",
-    "gcd.1",
-    "group22.1",
-    "group39.1",
-    "judged.1",
-    "judged.2",
-    "more.1",
-    "plus:ad",
-    "take.1"
-   ],
-   "rule": "gcd(X, Y, G) ==> divide(X, Y, v2_, v3_), euclid(Y, v3_, G)",
+   "rule": "divide(X, D, Q, R), D[1] != '_', D[0] != 0 ==> reach(X, D, Q, R, 0)",
    "level": 9,
    "tasks": [
-    "greatest common divisor"
+    "divide, with what is left over"
    ]
   },
   {
@@ -2133,6 +2071,71 @@
    ]
   },
   {
+   "id": "finish.2",
+   "title": "Divide both by the common divisor",
+   "newUnit": "finish.2",
+   "composite": true,
+   "prereqs": [
+    "divide.2"
+   ],
+   "components": [
+    "along.1",
+    "climb.2",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "finish.2",
+    "fits:abc",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "more.1",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "finish(A, B, G, P, Q), G[1] != '_' ==> divide(B, G, Q, S), divide(A, G, P, R)",
+   "level": 10,
+   "tasks": []
+  },
+  {
+   "id": "gcd.1",
+   "title": "Greatest common divisor",
+   "newUnit": "gcd.1",
+   "composite": true,
+   "prereqs": [
+    "bring.2",
+    "cut.1",
+    "divide.2"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "bring.2",
+    "climb.2",
+    "cut.1",
+    "decide.4",
+    "divide.2",
+    "estimate.1",
+    "estimate.2",
+    "fits:abc",
+    "gcd.1",
+    "group22.1",
+    "group39.1",
+    "judged.1",
+    "judged.2",
+    "more.1",
+    "plus:ad",
+    "take.1"
+   ],
+   "rule": "gcd(X, Y, G) ==> divide(X, Y, v2_, v3_), euclid(Y, v3_, G)",
+   "level": 10,
+   "tasks": [
+    "greatest common divisor"
+   ]
+  },
+  {
    "id": "tolarger.1",
    "title": "Change to a larger unit",
    "newUnit": "tolarger.1",
@@ -2165,7 +2168,7 @@
     "unit:ab"
    ],
    "rule": "tolarger(N, u, v, W, R) ==> divide(N, K, W, R), unit(u, v, K[4], K[3], K[2], K[1], K[0])",
-   "level": 9,
+   "level": 10,
    "tasks": [
     "change to a larger unit"
    ]
@@ -2208,7 +2211,7 @@
     "turnangle.1"
    ],
    "rule": "turnangle(A, B, Z) ==> F[0] = 0, F[1] = 6, F[2] = 3, F[3] = '_', divide(F, B, Q, R), multiply(Q, A, Z)",
-   "level": 9,
+   "level": 10,
    "tasks": [
     "a part of a full turn in degrees"
    ]
@@ -2258,7 +2261,7 @@
     "whole.2"
    ],
    "rule": "value(T, V) ==> G[-1] = '_', scan(T, G, 0)",
-   "level": 9,
+   "level": 10,
    "tasks": [
     "the value of an expression"
    ]
@@ -2300,7 +2303,7 @@
     "total.1"
    ],
    "rule": "lcm(X, Y, L) ==> gcd(X, Y, G), divide(X, G, Q, R), multiply(Q, Y, L)",
-   "level": 10,
+   "level": 11,
    "tasks": [
     "least common multiple"
    ]
@@ -2335,7 +2338,7 @@
     "take.1"
    ],
    "rule": "onward(A, B, K, P, Q), K[0] = 7, A[1] != '_' ==> finish(A, B, G, P, Q), gcd(B, A, G)",
-   "level": 10,
+   "level": 11,
    "tasks": []
   },
   {
@@ -2377,7 +2380,7 @@
     "test.7"
    ],
    "rule": "both(A, B, K, P, Q, x), x = 'y' ==> cancel(A, B, K, P, Q, y), test(B, K[0], y)",
-   "level": 11,
+   "level": 12,
    "tasks": []
   },
   {
@@ -2419,7 +2422,7 @@
     "test.7"
    ],
    "rule": "cancel(A, B, K, P, Q, y), y = 'y' ==> common(G, H, K, P, Q), divide(B, K, H, Y), divide(A, K, G, X)",
-   "level": 11,
+   "level": 12,
    "tasks": []
   },
   {
@@ -2461,7 +2464,7 @@
     "test.7"
    ],
    "rule": "common(A, B, K, P, Q), A[0] != 1 or common(A, B, K, P, Q), A[0] = 1, A[1] != '_' ==> both(A, B, K, P, Q, x), test(A, K[0], x)",
-   "level": 11,
+   "level": 12,
    "tasks": []
   },
   {
@@ -2501,7 +2504,7 @@
     "test.7"
    ],
    "rule": "onward(A, B, K, P, Q), K[0] != 7 ==> nextprime(K[0], L[0]), L[1] = '_', common(A, B, L, P, Q)",
-   "level": 12,
+   "level": 13,
    "tasks": []
   },
   {
@@ -2550,7 +2553,7 @@
     "test.7"
    ],
    "rule": "lowest(A, B, P, Q), A[0] != 0 or lowest(A, B, P, Q), A[0] = 0, A[1] != '_', B[0] != 0 ==> K[0] = 2, K[1] = '_', common(A, B, K, P, Q)",
-   "level": 13,
+   "level": 14,
    "tasks": [
     "a fraction in lowest terms"
    ]
@@ -2598,7 +2601,7 @@
     "test.7"
    ],
    "rule": "lowest(A, B, P, Q), A[0] = 0, A[1] != '_', B[0] = 0 ==> lowest(G, H, P, Q), shorter(B, H, 0), shorter(A, G, 0)",
-   "level": 14,
+   "level": 15,
    "tasks": [
     "a fraction in lowest terms"
    ]
@@ -2647,7 +2650,7 @@
     "test.7"
    ],
    "rule": "minusparts(A, B, C, D, P, Q, c), c = '=' ==> subtract(A, C, N), lowest(N, B, P, Q)",
-   "level": 15,
+   "level": 16,
    "tasks": []
   },
   {
@@ -2701,7 +2704,7 @@
     "total.1"
    ],
    "rule": "minusparts(A, B, C, D, P, Q, c), c != '=' ==> multiply(A, D, E), subtract(E, F, N), lowest(N, H, P, Q), multiply(C, B, F), multiply(B, D, H)",
-   "level": 15,
+   "level": 16,
    "tasks": []
   },
   {
@@ -2751,7 +2754,7 @@
     "test.7"
    ],
    "rule": "plusparts(A, B, C, D, P, Q, c), c = '=' ==> add(A, C, N), lowest(N, B, P, Q)",
-   "level": 15,
+   "level": 16,
    "tasks": []
   },
   {
@@ -2806,7 +2809,7 @@
     "total.1"
    ],
    "rule": "plusparts(A, B, C, D, P, Q, c), c != '=' ==> lowest(N, H, P, Q), toimproper(A, F, D, N), multiply(C, B, F), multiply(B, D, H)",
-   "level": 15,
+   "level": 16,
    "tasks": []
   },
   {
@@ -2863,7 +2866,7 @@
     "total.1"
    ],
    "rule": "addfractions(A, B, C, D, P, Q) ==> climb(B, D, c, 0), plusparts(A, B, C, D, P, Q, c)",
-   "level": 16,
+   "level": 17,
    "tasks": [
     "add fractions"
    ]
@@ -2921,7 +2924,7 @@
     "total.1"
    ],
    "rule": "subtractfractions(A, B, C, D, P, Q) ==> climb(B, D, c, 0), minusparts(A, B, C, D, P, Q, c)",
-   "level": 16,
+   "level": 17,
    "tasks": [
     "subtract fractions"
    ]
