@@ -239,10 +239,11 @@ def build(folder):
     assert not unused, f"no problem uses {unused}"
     of = lambda rel: {n for n in rule if n.split(".")[0] == rel}
     known = {u for u, _ in uses if u in domain.PRUNE or u.split(":")[0].split(".")[0] in domain.PRUNE}
+    keep = getattr(domain, "KEEP", ())
     while True:
         done = {x for x in {n.split(".")[0] for n in rule} if of(x) <= known} | {"=", "entry"}
         done |= {f for f in prog.facts if {u for u, _ in uses if u.split(":")[0] == f} <= known}
-        more = {n for n, rs in rule.items() if n not in known and all(i.rel in done for x in rs for i in x.body)}
+        more = {n for n, rs in rule.items() if n not in known and n not in keep and all(i.rel in done for x in rs for i in x.body)}
         more = {n for n in more if n.split(".")[0] not in domain.TASKS or of(n.split(".")[0]) - known - more}   # a task stays
         if not more:
             break
@@ -254,7 +255,7 @@ def build(folder):
     while True:
         first, both = order(uses, domain.TASKS)
         prereqs = near(close(first))
-        one = next((n for n in rule if n in prereqs and n.split(".")[0] in domain.TASKS
+        one = next((n for n in rule if n in prereqs and n not in keep and n.split(".")[0] in domain.TASKS
                     and len([i for i in rule[n][0].body if i.rel not in idle]) <= 1 and len(prereqs[n]) == 1), None)
         if one is None:
             break
@@ -301,7 +302,7 @@ def main(folder):
     tasks = W["domain"].TASKS
     does = {b: [t for t in [b.split(".")[0], *W["also"].get(b, [])] if t in tasks] for b in up}
     nodes = [dict(id=b, title=names[b], newUnit=b, composite=bool(up[b]), prereqs=prereqs[b], components=sorted(up[b] | {b}),
-                  rule=W["text"][b], level=level[b], tasks=[tasks[t] for t in does[b]], problems=problems[b][0]) for b in ordered]
+                  rule=W["text"][b], level=level[b], tasks=[tasks[t] for t in dict.fromkeys(does[b])], problems=problems[b][0]) for b in ordered]
     dump = lambda path, x: path.write_text(json.dumps(x, indent=1, ensure_ascii=False) + "\n")
     dump(folder.parent / "dag.json", dict(schema="mastery-dag/4", subject=folder.parent.name, build="procedure/decompose.py",
                                           pruned={b: W["text"].get(b, b) for b in W["pruned"]}, nodes=nodes))

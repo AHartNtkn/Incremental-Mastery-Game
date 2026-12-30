@@ -10,6 +10,14 @@ facts either(a, b, k) for (a, b) in [(0, 0), (0, 1), (1, 0)] where k = a + b
 facts times(x, y, t, o) for x in 0..9, y in 0..9 where t = x * y // 10; o = x * y % 10
 facts fits(r, x, d, q) for (r, x, d) in [(r, x, d) for d in range(1, 10) for r in range(d) for x in range(10)] where q = (10 * r + x) // d
 facts order(a, b, s) for (a, b) in [('.', '.')] + [(a, b) for a in range(10) for b in range(10)] where s = '=' if a == b else '<' if a < b else '>'
+facts next(a, b) for a in 0..8 where b = a + 1
+facts nextprime(a, b) for (a, b) in [(2, 3), (3, 5), (5, 7)]
+facts even(x, a) for x in 0..9 where a = 'n' if x % 2 else 'y'
+facts five(x, a) for x in 0..9 where a = 'n' if x % 5 else 'y'
+facts three(x, a) for x in 0..9 where a = 'n' if x % 3 else 'y'
+facts nine(x, a) for x in 0..9 where a = 'n' if x % 9 else 'y'
+facts smallprime(x, a) for x in 0..9 where a = 'y' if x in (2, 3, 5, 7) else 'n'
+facts judge(a, b, r) for (a, b, r) in [('<', '=', '<'), ('=', '=', '='), ('>', '=', '>'), ('=', '<', '>'), ('=', '>', '<'), ('>', '<', '>'), ('<', '>', '<')]
 facts half(x, c) for x in 0..9 where c = int(x >= 5)
 facts filled(a, b) for a in [*range(10), '_', '.'] where b = 0 if a == '_' else a
 facts same(a, b) for a in [*range(10), '_', '.'] where b = a
@@ -19,7 +27,6 @@ copy(X, Z, i) ==> same(X[i], Z[i]).
 copy(X, Z, i), X[i] != '_' ==> copy(X, Z, i+1).
 zeros(Z, i), i != 0 ==> Z[i-1] = 0, zeros(Z, i-1).
 one(I) ==> I[0] = 1, I[1] = '_'.
-two(K) ==> K[0] = 2, K[1] = '_'.
 
 # Leave out the zeros in front. i is the first place that has a digit.
 strip(D, Z, i) ==> Z[i+1] = '_', lead(D, Z, i).
@@ -56,9 +63,10 @@ decide(X, Y, r, i, s), s = '>' ==> r = '>'.
 decide(X, Y, r, i, s), s = '=', right(i) ==> r = '='.
 decide(X, Y, r, i, s), s = '=', right(e), i != e ==> level(X, Y, r, i-1).
 
-# Rounding writes zeros right of place i, and adds one there when the next digit is 5 or more.
-round(X, i, Z) ==>
-  copy(X, H, i), zeros(H, i), half(X[i-1], I[i]), I[i+1] = '_', zeros(I, i), add(H, I, Z).
+# Rounding writes zeros right of place i. Only when the next digit is 5 or more is there something to add.
+round(X, i, Z) ==> copy(X, H, i), zeros(H, i), half(X[i-1], h), up(H, i, Z, h).
+up(H, i, Z, h), h = 0 ==> copy(H, Z, 0).
+up(H, i, Z, h), h = 1 ==> I[i] = 1, I[i+1] = '_', zeros(I, i), add(H, I, Z).
 
 # Long multiplication: a line for each digit of Y, added up as they come.
 multiply(X, Y, Z) ==> line(X, Y, S, 0), total(X, Y, S, Z, 1).
@@ -79,24 +87,47 @@ bring(X, D, S, A, R, i) ==> fits(A[i+1], X[i], D[0], S[i]), times(S[i], D[0], t,
 bring(X, D, S, A, R, i), i != 0 ==> bring(X, D, S, A, R, i-1).
 bring(X, D, S, A, R, i) ==> i = 0 | same(A[i], R[i]), R[i+1] = '_'.
 
-multiple(X, D, r) ==> divide(X, D, Q, R), none(R[0], r).
+# Is X a multiple of the digit d? Dividing is the last resort.
+# 2 and 5 show in the last digit, 3 and 9 in the sum of the digits, 4 in the last two digits, and 6 is 2 and 3 together.
+multiple(X, D, r) ==> test(X, D[0], r).
+test(X, d, r), d = 2 ==> even(X[0], r).
+test(X, d, r), d = 5 ==> five(X[0], r).
+test(X, d, r), d = 3 ==> digits(X, s), three(s, r).
+test(X, d, r), d = 9 ==> digits(X, s), nine(s, r).
+test(X, d, r), d = 6 ==> even(X[0], a), six(X, r, a).
+six(X, r, a), a = 'n' ==> r = 'n'.
+six(X, r, a), a = 'y' ==> k = 3, test(X, k, r).
+test(X, d, r), d = 4, X[1] != '_', X[2] != '_' ==> same(X[0], T[0]), same(X[1], T[1]), strip(T, E, 1), try(E, d, r).
+test(X, d, r), d = 4, X[1] != '_', X[2] = '_' ==> try(X, d, r).
+test(X, d, r), d = 4, X[1] = '_' ==> try(X, d, r).
+test(X, d, r), d = 7 ==> try(X, d, r).
+test(X, d, r), d = 8 ==> try(X, d, r).
+try(X, d, r) ==> same(d, D[0]), D[1] = '_', divide(X, D, Q, R), none(R[0], r).
 none(m, r), m = 0 ==> r = 'y'.
 none(m, r), m != 0 ==> r = 'n'.
+# Add the digits up, and the digits of the sum again, so that there is never more than one digit to keep.
+digits(X, s) ==> run(X, X[0], s, 1).
+run(X, t, s, i), X[i] != '_' ==> plus(t, X[i], a, b), plus(a, b, z, u), run(X, u, s, i+1).
+run(X, t, s, i), X[i] = '_' ==> same(t, s).
 
-# Factors: try 1, 2, 3 ... until the pairs would repeat.
-factors(N) ==> one(K), pairs(N, K).
-pairs(N, K), K[1] = '_' ==> divide(N, K, Q, R), compare(Q, K, c), pair(N, K, Q, R[0], c).
-pair(N, K, Q, m, c), c = '=', m = 0 ==> entry(K, Q).
-pair(N, K, Q, m, c), c = '>', m = 0 ==> entry(K, Q), one(I), add(K, I, L), pairs(N, L).
-pair(N, K, Q, m, c), c = '>', m != 0 ==> one(I), add(K, I, L), pairs(N, L).
-prime(N, a), N[1] = '_', N[0] = 1 ==> a = 'n'.
-prime(N, a), N[1] = '_', N[0] != 1 ==> two(K), trial(N, K, a).
-prime(N, a), N[1] != '_' ==> two(K), trial(N, K, a).
-trial(N, K, a), K[1] != '_' ==> a = 'y'.
-trial(N, K, a), K[1] = '_' ==> divide(N, K, Q, R), compare(Q, K, c), verdict(N, K, a, R[0], c).
-verdict(N, K, a, m, c), c = '<' ==> a = 'y'.
-verdict(N, K, a, m, c), c != '<', m = 0 ==> a = 'n'.
-verdict(N, K, a, m, c), c != '<', m != 0 ==> one(I), add(K, I, L), trial(N, L, a).
+# Factors: 1 and the number, then try 2, 3, 4 ... until the square is more than the number.
+factors(N) ==> one(K), entry(K, N), L[0] = 2, L[1] = '_', pairs(N, L).
+pairs(N, K) ==> times(K[0], K[0], S[1], S[0]), S[2] = '_', compare(S, N, c), attempt(N, K, c).
+attempt(N, K, c), c != '>' ==> test(N, K[0], a), pair(N, K, c, a).
+pair(N, K, c, a), a = 'n', K[0] != 9 ==> next(K[0], L[0]), L[1] = '_', pairs(N, L).
+pair(N, K, c, a), a = 'y', c = '=' ==> entry(K, K).
+pair(N, K, c, a), a = 'y', c = '<', K[0] != 9 ==>
+  divide(N, K, Q, R), entry(K, Q), next(K[0], L[0]), L[1] = '_', pairs(N, L).
+pair(N, K, c, a), a = 'y', c = '<', K[0] = 9 ==> divide(N, K, Q, R), entry(K, Q).
+
+# Is it prime? The one-digit primes are known. Below 100, only 2, 3, 5 and 7 need a test. (Stopping before 7 below
+# 49 saves almost nothing on average and costs three more skills.)
+prime(N, a), N[1] = '_' ==> smallprime(N[0], a).
+prime(N, a), N[1] != '_' ==> k = 2, sieve(N, k, a).
+sieve(N, k, a) ==> test(N, k, x), verdict(N, k, a, x).
+verdict(N, k, a, x), x = 'y' ==> a = 'n'.
+verdict(N, k, a, x), x = 'n', k = 7 ==> a = 'y'.
+verdict(N, k, a, x), x = 'n', k != 7 ==> nextprime(k, l), sieve(N, l, a).
 
 # Rectangles
 perimeter(X, Y, P) ==> add(X, Y, S), add(S, S, P).
@@ -121,14 +152,30 @@ toimproper(W, A, B, N) ==> multiply(W, B, S), add(S, A, N).
 tomixed(N, B, W, R) ==> divide(N, B, W, R).
 timesfraction(K, A, B, W, R) ==> multiply(K, A, S), divide(S, B, W, R).
 smallerparts(A, B, D, C) ==> divide(D, B, K, R), multiply(A, K, C).
-comparefractions(A, B, C, D, r) ==> multiply(A, D, E), multiply(C, B, F), compare(E, F, r).
-lowest(A, B, P, Q) ==> two(K), common(A, B, K, P, Q).
-common(A, B, K, P, Q), K[1] != '_' ==> copy(A, P, 0), copy(B, Q, 0).
-common(A, B, K, P, Q), K[1] = '_' ==>
-  divide(A, K, G, X), divide(B, K, H, Y), both(A, B, K, P, Q, G, H, X[0], Y[0]).
-both(A, B, K, P, Q, G, H, x, y), x = 0, y = 0 ==> common(G, H, K, P, Q).
-both(A, B, K, P, Q, G, H, x, y), x != 0 ==> one(I), add(K, I, L), common(A, B, L, P, Q).
-both(A, B, K, P, Q, G, H, x, y), x = 0, y != 0 ==> one(I), add(K, I, L), common(A, B, L, P, Q).
+# Two fractions: with equal tops or equal bottoms, or when one has more parts and bigger parts, a look settles it.
+comparefractions(A, B, C, D, r) ==> compare(A, C, a), compare(B, D, b), settle(A, B, C, D, r, a, b).
+settle(A, B, C, D, r, a, b), b = '=' ==> judge(a, b, r).
+settle(A, B, C, D, r, a, b), a = '=', b != '=' ==> judge(a, b, r).
+settle(A, B, C, D, r, a, b), a = '<', b = '>' ==> judge(a, b, r).
+settle(A, B, C, D, r, a, b), a = '>', b = '<' ==> judge(a, b, r).
+settle(A, B, C, D, r, a, b), a = '<', b = '<' ==> multiply(A, D, E), multiply(C, B, F), compare(E, F, r).
+settle(A, B, C, D, r, a, b), a = '>', b = '>' ==> multiply(A, D, E), multiply(C, B, F), compare(E, F, r).
+
+# Lowest terms: cross out zeros at the end of both, then divide both by 2, 3, 5 and 7 as often as they go.
+lowest(A, B, P, Q), A[0] = 0, B[0] = 0 ==> shorter(A, G, 0), shorter(B, H, 0), lowest(G, H, P, Q).
+lowest(A, B, P, Q), A[0] != 0 ==> K[0] = 2, K[1] = '_', common(A, B, K, P, Q).
+lowest(A, B, P, Q), A[0] = 0, B[0] != 0 ==> K[0] = 2, K[1] = '_', common(A, B, K, P, Q).
+shorter(X, Z, i) ==> same(X[i+1], Z[i]).
+shorter(X, Z, i), X[i+1] != '_' ==> shorter(X, Z, i+1).
+common(A, B, K, P, Q), A[0] = 1, A[1] = '_' ==> copy(A, P, 0), copy(B, Q, 0).
+common(A, B, K, P, Q), A[0] != 1 ==> test(A, K[0], x), both(A, B, K, P, Q, x).
+common(A, B, K, P, Q), A[0] = 1, A[1] != '_' ==> test(A, K[0], x), both(A, B, K, P, Q, x).
+both(A, B, K, P, Q, x), x = 'n' ==> onward(A, B, K, P, Q).
+both(A, B, K, P, Q, x), x = 'y' ==> test(B, K[0], y), cancel(A, B, K, P, Q, y).
+cancel(A, B, K, P, Q, y), y = 'n' ==> onward(A, B, K, P, Q).
+cancel(A, B, K, P, Q, y), y = 'y' ==> divide(A, K, G, X), divide(B, K, H, Y), common(G, H, K, P, Q).
+onward(A, B, K, P, Q), K[0] = 7 ==> copy(A, P, 0), copy(B, Q, 0).
+onward(A, B, K, P, Q), K[0] != 7 ==> nextprime(K[0], L[0]), L[1] = '_', common(A, B, L, P, Q).
 addmixed(W, A, V, C, B, P, Q) ==>
   add(W, V, S), add(A, C, T), compare(T, B, c), regroup(S, T, B, P, Q, c).
 regroup(S, T, B, P, Q, c), c = '<' ==> copy(S, P, 0), copy(T, Q, 0).

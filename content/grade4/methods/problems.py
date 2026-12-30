@@ -22,7 +22,14 @@ PRUNE = {
     "zeros": "handling: writing zeros", "lead": "handling: no zeros in front of a number",
     "front": "handling: copying part of a line", "after": "handling: copying part of a line",
     "lift": "handling: copying part of a line", "end": "seen at a glance: where a number ends",
+    "shorter": "handling: crossing out a zero", "next": "base: counting on", "nextprime": "the order of trying, seen at a glance",
+    "even": "base: the times tables", "five": "base: the times tables", "three": "base: the times tables",
+    "nine": "base: the times tables", "judge": "seen at a glance", "smallprime": "seen at a glance",
+    "both.1": "handling: going on to the next step", "cancel.1": "handling: going on to the next step",
+    "attempt.1": "handling: going on to the next step", "settle.2": "handling: going on to the next step", "six.2": "handling: going on to the next step",
 }
+# Rules that are skills although all they lead to is pruned: knowing where to look is the skill.
+KEEP = {"test.1", "test.2", "settle.1", "lowest.1"}
 
 
 def row(name, n):
@@ -76,6 +83,10 @@ def cases(seed=4, many=150):
     for b in (2, 3, 4, 5, 6, 8, 10, 12, 100):
         for a in range(1, b, 1 if b < 100 else 3):
             yield "lowest", [a, b], [a // gcd(a, b), b // gcd(a, b)]
+    for b in (14, 20, 21, 28, 30, 40, 50, 60, 80, 90, 100, 120):
+        for a in sorted({*range(10, b, 10), r.randrange(1, b), r.randrange(1, b), *range(7, b if b < 30 else 0, 7)}):
+            if gcd(a, b) % 11:
+                yield "lowest", [a, b], [a // gcd(a, b), b // gcd(a, b)]
     for n in range(many):
         d = 1 + n % 5
         a, b = num(d), num(r.randint(1, d))
