@@ -17,7 +17,7 @@
 
 **Made for this skill.** Every problem for a skill must use that skill. Any other skill it uses must come earlier in the DAG, because the player hasn't learned the later ones yet.
 
-**Enough problems.** A skill needs enough problems to practice on. Sometimes it has too few, because most problems that use it also use a skill that isn't before it. DAG creation then puts that other skill before it. The player unlocks the skill later, and those problems become usable.
+**Enough problems.** A skill needs enough problems to practice on. Sometimes it has too few, because most problems that use it also use another skill that doesn't come earlier in the DAG. The game then waits to unlock the skill until the player has learned that other skill too, and those problems can be used. This doesn't change the DAG.
 
 **It must take the skill to pass.** Guessing and random moves must not reach a passing answer. Repeating the worked example's moves must not pass a problem either, unless repeating those moves on new values is exactly what the skill is. Neither may the well-known wrong ways of doing the skill. A wrong method often gives the right answer on some problems and only fails on others. So each problem is chosen so that the common wrong methods give a wrong answer on it. A problem that can be passed without the skill doesn't count as evidence, and it is changed.
 
