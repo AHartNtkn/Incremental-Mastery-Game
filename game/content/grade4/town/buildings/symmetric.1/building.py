@@ -1,107 +1,68 @@
-"""Is the fold a line of symmetry: a butterfly house, painted on one half and folded, so that every dab on one wing has its match
-on the other across the crease."""
+"""Is the fold a line of symmetry: a butterfly house, smiling over its door, its two new wings still unpainted: whatever
+goes on one of them goes on the other, as far from the fold."""
 import math
+import runpy
+from pathlib import Path
 
-LEAN = math.radians(29)   # the wings lie back from upright, so their faces look up at us
-S, C = math.sin(LEAN), math.cos(LEAN)
-FOOT_Y, FOOT_Z = .35, .35
-SIZE = .72
-
-
-def hull(points):
-    pts = sorted(set(points))
-    cross = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
-    def half(seq):
-        out = []
-        for p in seq:
-            while len(out) > 1 and cross(out[-2], out[-1], p) <= 0:
-                out.pop()
-            out.append(p)
-        return out[:-1]
-    return half(pts) + half(pts[::-1])   # anticlockwise
+W = runpy.run_path(str(Path(__file__).with_name("shapes.py")))
+HEAD = (.3, 4.7, 1.4)    # how far back, how high, how big
 
 
-def cut(k, mat, points, back, front, **kw):
-    """A shape cut out flat in the wings' plane: points are (across, up the wing), from `back` to `front` out of the plane."""
-    pts = hull(points)
-    n = (0, -C, S)
-    at = lambda x, v, t: (x, FOOT_Y + v * S - t * C, FOOT_Z + v * C + t * S)
-    base = n[1] * FOOT_Y + n[2] * FOOT_Z
-    planes = [(n, base + front), (tuple(-a for a in n), -base - back)]
-    for (x0, v0), (x1, v1) in zip(pts, pts[1:] + pts[:1]):
-        length = math.hypot(x1 - x0, v1 - v0)
-        ex, ev = (v1 - v0) / length, -(x1 - x0) / length
-        normal = (ex, ev * S, ev * C)
-        p = at(x0, v0, 0)
-        planes.append((normal, sum(a * b for a, b in zip(normal, p))))
-    corners = [at(x, v, t) for x, v in pts for t in (back, front)]
-    k.poly(mat, planes, tuple(map(min, zip(*corners))), tuple(map(max, zip(*corners))), **kw)
+def face(k):
+    """Painted on the head a pixel at a time, each lying just on it, so that no outline muddies the eyes and cheeks."""
+    cy, cz, r = HEAD
+    top = cz + cy + .3       # height on the picture (z + y) of the eyes' top
+
+    def dot(mat, col, row, layer=0, **kw):
+        x, h = (col + .5) * .1, top - (row + .5) * .1414
+        a = h - cz - cy      # the ray to this pixel: z - cz = a - (y - cy)
+        q = 2 * (r * r - x * x) - a * a
+        if q < 0:
+            return
+        y = cy + (a - math.sqrt(q)) / 2   # where it meets the head
+        k.box(mat, x, y - .12 - .02 * layer, h - y + .065 + .02 * layer, .1, .05, .11, no_shadow=True, **kw)
+
+    def patch(mat, rows, col, row, **kw):
+        """`rows` of '#' marks, its left edge `col` pixels right of the crease; and its fold."""
+        for j, line in enumerate(rows):
+            for i, c in enumerate(line):
+                if c == "#":
+                    dot(mat, col + i, row + j, **kw)
+                    dot(mat, -1 - col - i, row + j, **kw)
+
+    patch("white", (".###.", "#####", "#####", "#####", "#####", "#####", ".###."), 2, -1, colour="#ffffff")
+    patch("black", (".##.", "####", "####", "####", ".##."), 2, 0, layer=1)
+    patch("white", ("##", "##"), 3, 1, layer=2, colour="#ffffff")
+    patch("pink", (".###.", "#####", ".###."), 6, 6, colour="#ffb4ac")
+    patch("black", ("....##", "#####.", "###..."), 0, 7, colour="#0d021e")
 
 
-def oval(x, v, a, b, turn=0.0, n=24):
-    c, s = math.cos(turn), math.sin(turn)
-    return [(x + a * math.cos(t) * c - b * math.sin(t) * s, v + a * math.cos(t) * s + b * math.sin(t) * c)
-            for t in (2 * math.pi * i / n for i in range(n))]
-
-
-def wings(k, side):
-    m = lambda points: [(side * x * SIZE * .965, v * SIZE) for x, v in points]
-    upper = oval(2.55, 5.25, 2.35, 1.75, .5) + [(.3, 3.4), (.3, 5.0)]
-    lower = oval(2.2, 2.0, 1.95, 1.55, -.45) + [(.3, 3.4), (.3, 1.6)]
-    for shape, t in ((lower, 0), (upper, .04)):   # a dark rim of paint, then its colour inside it
-        cut(k, "purple", m(shape), -.35, t)
-    cut(k, "teal", m(oval(2.2, 2.0, 1.55, 1.18, -.45) + [(.5, 3.0), (.5, 1.8)]), 0, .1)
-    cut(k, "orange", m(oval(2.55, 5.25, 1.9, 1.33, .5) + [(.5, 3.6), (.5, 4.8)]), 0, .14)
-    # the dabs, the same on both halves
-    cut(k, "white", m(oval(3.0, 5.6, .9, .9)), 0, .2)
-    cut(k, "purple", m(oval(3.0, 5.6, .48, .48)), 0, .26)
-    cut(k, "yellow", m(oval(1.9, 4.3, .48, .48, n=12)), 0, .2)
-    # the lower dabs are round windows
-    cut(k, "cream", m(oval(2.5, 2.0, .95, .95)), 0, .2)
-    cut(k, "window", m(oval(2.5, 2.0, .64, .64)), 0, .28)
-    for x, v in ((3.9, 4.5), (1.7, 6.0), (3.6, 1.05)):
-        cut(k, "white", m(oval(x, v, .26, .26, n=12)), 0, .2)
+def head(k):
+    cy, cz, r = HEAD
+    k.ball("yellow", 0, cy, cz, r)
+    face(k)
+    for deg in (64, 84):     # the crease over its forehead
+        a = math.radians(deg)
+        for d in (-4, 0, 4):
+            b = a + math.radians(d)
+            k.ball("purple", 0, cy - (r - .01) * math.cos(b), cz + (r - .01) * math.sin(b), .1, no_shadow=True)
+    for side in (-1, 1):
+        for i in range(24):
+            t = i / 23
+            k.ball("purple", side * (.45 + .7 * t * t), .55 + .3 * t, cz + .9 + 2.1 * t - .3 * t * t, .12, no_shadow=True)
+        k.ball("pink", side * 1.22, .85, cz + 2.75, .4, no_shadow=True)
+        k.ball("white", side * 1.22 - .12, .5, cz + 2.9, .11, no_shadow=True)
 
 
 def draw(k):
     for side in (-1, 1):
-        wings(k, side)
-    # the two halves are one sheet, and the crease down it is the line of symmetry, dashed as it is drawn in class
-    cut(k, "purple", [(-.25, 1.0), (.25, 1.0), (-.25, 4.9), (.25, 4.9)], -.3, .08)
-    for i in range(3):
-        v = 3.9 + .34 * i
-        cut(k, "white", [(-.11, v), (.11, v), (-.11, v + .2), (.11, v + .2)], 0, .14)
-
-    # its body, which is the house, standing on the crease
-    k.cyl("cream", 0, .9, 0, 1.3, .2)
-    k.cyl("yellow", 0, .9, 0, 1.15, 2.4)
-    k.door(y=-.3)
-
-    # its head, looking at us, held up and forward so that the whole face shows
-    y, z = .3, 3.8
-    k.ball("yellow", 0, y, z, 1.15)
-    # the face, drawn a pixel at a time so that it reads from the street: two bright eyes, rosy cheeks, a smile
-    def dot(mat, col, row, wide=1, tall=1, layer=0):
-        """`wide` by `tall` pixels, col pixels right of the crease and row pixels down from the eyes' top."""
-        k.box(mat, (col + wide / 2) * .1, -1.3 - .06 * layer, 5.7 - (row + tall) * .142, wide * .1, .06, tall * .142, no_shadow=True)
-
-    for left in (-6, 3):
-        dot("white", left, 0, 3, 4)
-        dot("black", left + (1 if left < 0 else 0), 1, 2, 3, layer=1)
-        dot("white", left + (1 if left < 0 else 0), 1, layer=2)
-    for col in (-8, 6):
-        dot("pink", col, 4, 2, layer=1)
-    for col, row in ((-3, 5), (-2, 6), (-1, 6), (0, 6), (1, 6), (2, 5)):
-        dot("black", col, row, layer=1)
-    # dashes of the crease over its forehead
-    for deg in (66, 90):
-        a = math.radians(deg)
-        for d in (-5, 0, 5):
-            b = a + math.radians(d)
-            k.ball("purple", 0, y - 1.14 * math.cos(b), z + 1.14 * math.sin(b), .09, no_shadow=True)
-    for side in (-1, 1):
-        for i in range(20):
-            t = i / 19
-            k.ball("purple", side * (.45 + .85 * t * t), .55, 4.5 + 2.0 * t - .45 * t * t, .12, no_shadow=True)
-        k.ball("pink", side * 1.34, .5, 6.2, .36, no_shadow=True)
-        k.ball("white", side * 1.34 - .1, .18, 6.34, .11, no_shadow=True)
+        for edge, inside, t in ((W["LOWER_EDGE"], W["LOWER"], 0), (W["UPPER_EDGE"], W["UPPER"], .02)):
+            W["cut"](k, "purple", edge, -.3, t, side)
+            W["cut"](k, "lined", inside, 0, .06 + t, side)
+    W["cut"](k, "purple", [(-.28, .9), (.28, .9), (-.28, 4.9), (.28, 4.9)], -.25, .09)
+    # body: the house
+    k.cyl("cream", 0, .9, 0, 1.35, .2)
+    k.cyl("yellow", 0, .9, 0, 1.2, 3.7)
+    k.door(y=-.35, step=False)
+    k.on_ground(lambda: k.box("tape", 0, -.85, 0, 1.7, .5, .06))
+    head(k)
