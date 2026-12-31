@@ -54,19 +54,21 @@ def explain(program, start, signs, unit, entries):
     b = Board(parse(program))
     b.run([start, ("right", (0,))], signs)
     kids = defaultdict(list)
-    for (par, _, child) in b.links:
-        if par and child is not None:
+    for (par, piece, child), wrote in zip(b.links, b.wrote):
+        if child is not None:
             kids[par[0]].append(child)
+        elif b.pieces[piece][0] == "rule":              # a rule can also write in a square itself
+            kids[par[0]].append(("write", (wrote,)))
     def visit(m):
         said, after = [], []
         for k in kids[m]:
-            name, args = b.marks[k]
+            name, args = b.marks[k] if type(k) is int else k
             e = entries.get((b.marks[m][0], name)) or entries.get(name)
             if e:
                 text = e["say"](Step(b, unit, args, b.marks[m]))
                 if text:
                     said.append(text)
-            if not (e and e.get("whole")):
+            if type(k) is int and not (e and e.get("whole")):
                 after.append(k)
         if said:
             yield said if type(said[0]) is dict else " ".join(said)
@@ -115,7 +117,7 @@ def same(s):
 # k is a square on top, a a digit of the number, c the multiplier, p the squares a product is worked out in, r below the line.
 
 def square(a):
-    return {"X": "a", "C": "k", "R": "r"}[a[0]] + str(a[1])
+    return {"X": "a", "Y": "c", "C": "k", "K": "k", "R": "r", "Z": "r"}[a[0]] + str(a[1])
 
 def walk_times(s):
     u, (t, o) = s.of(0), (s.value(2), s.value(3))
@@ -153,6 +155,50 @@ def walk(x, y):
             out.append(dict(open=opens, look=["p0", "p1", low["top"]], col=t["col"], side=t["side"], say=f"Add the {some(low['adds'], u)} on top. {where}"))
         else:
             out.append(dict(open=opens, look=t["look"], col=t["col"], say=f"{t['does']} {where}"))
+    return out
+
+def add_filled(s):
+    s.gives(1, s.of(0))
+    if s.value(0) != "_":
+        return dict(digit=s.value(0), square=square(s.args[0]))
+
+def add_plus(s):
+    """The first adds what is on top to the lower digit, the second adds the upper digit to that."""
+    u = s.of(0)
+    s.gives(1, u), s.gives(2, 10 * u), s.gives(3, u)
+    out = dict(unit=u)
+    if s.args[1][0] == "K" and s.value(1):
+        out.update(top=s.value(1), square=square(s.args[1]))
+    if s.args[3][0] == "Z":
+        out.update(low=[square(s.args[3]), str(s.value(3))], col=s.args[3][1])
+    return out
+
+def add_either(s):
+    s.gives(1, s.of(0)), s.gives(2, s.of(0))
+    return dict(high=[square(s.args[2]), str(s.value(2))]) if s.value(2) else dict()
+
+def add_write(s):
+    a, (_, (_, _, K, _, i)) = s.args[0], s.asker
+    if a[0] == "Z" and s.value(0) != "_":
+        return dict(last=[square(a), str(s.value(0))], unit=s.unit[K, i], look=square((K, i)), col=i)
+
+ADD = {"filled": dict(say=add_filled), "plus": dict(say=add_plus), "either": dict(say=add_either), "write": dict(say=add_write)}
+
+def walk_add(x, y):
+    signs = digits(X=x, Y=y) + [(("K", 0), 0)]
+    unit = {**{(n, i): 10 ** i for n in "XY" for i in range(9)}, ("K", 0): 1}
+    out = []
+    for said in explain(PROGRAM, ("sum", ("X", "Y", "K", "Z", 0)), signs, unit, ADD):
+        e = {k: v for s in said for k, v in s.items() if k not in ("digit", "square")}
+        u, look = e["unit"], [s["square"] for s in said if "square" in s]
+        if "last" in e:
+            out.append(dict(open=[e["last"]], look=[e["look"]], col=e["col"], say=f"Only the {some(int(e['last'][1]), u)} on top is left. Write it below the line."))
+            continue
+        given = [some(s["digit"], u) for s in said if "digit" in s][::-1]          # the lower digit comes first
+        what = ([f"the {some(e['top'], u)} on top"] if "top" in e else []) + given
+        where = f"{PLACE[u].capitalize()}s below the line, {PLACE[10 * u]}s on top." if "high" in e else f"Write the {PLACE[u]}s below the line."
+        say = f"Only {what[0]} here." if len(what) == 1 else f"Add {', '.join(what[:-1])} and {what[-1]}."
+        out.append(dict(open=[e["low"], *([e["high"]] if "high" in e else [])], look=look, col=e["col"], say=f"{say} {where}"))
     return out
 
 DIGITS = {"times": dict(say=times), "plus": dict(say=plus), "same": dict(say=same)}
@@ -201,8 +247,8 @@ def compare(a, b, c, d, program=PROGRAM):
     return program, ("comparefractions", ("A", "B", "C", "D", ("r", 0))), digits(A=a, B=b, C=c, D=d), {"A": Fraction(1, b), "C": Fraction(1, d)}, FRACTIONS
 
 if __name__ == "__main__":
-    if sys.argv[1:]:                                    # python3 annotate.py 283×6 126×3: the walks for multiply.html
-        print(json.dumps({q: walk(*map(int, q.split("×"))) for q in sys.argv[1:]}, ensure_ascii=False, separators=(",", ":")))
+    if sys.argv[1:]:                                    # python3 annotate.py 283×6 386+57: the walks for multiply.html and lesson.html
+        print(json.dumps({q: walk_add(*map(int, q.split("+"))) if "+" in q else walk(*map(int, q.split("×"))) for q in sys.argv[1:]}, ensure_ascii=False, separators=(",", ":")))
         sys.exit()
     for title, job in [("283 × 6", multiply(283, 6)), ("4070 × 8", multiply(4070, 8)), ("3/4 and 5/7", compare(3, 4, 5, 7)), ("3/4 and 2/5", compare(3, 4, 2, 5)),
                        ("3/4 and 5/7, with a wrong step put into the program", compare(3, 4, 5, 7, PROGRAM.replace("multiply(C, B, F), compare(E, F, r)", "multiply(C, D, F), compare(E, F, r)")))]:
