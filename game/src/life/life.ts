@@ -23,8 +23,9 @@ export type Activity = {
 /** Somewhere to do it, and the building it belongs to (none for the city's own). `ground`: the open ground it is
  *  brought out to, such as a neighborhood's square, which holds one thing at a time. `small`: a little moment, gone
  *  through once now and then by whoever is near. `up`: reached by going in at the door, which is where it is here. `meets`: a creature
- *  it needs to itself. */
-export type Place = XY & { id: string; does: string; home?: string; ground?: string; small?: boolean; up?: boolean; meets?: string };
+ *  it needs to itself. `crowds`: the places a small moment would stand in the way at:
+ *  it keeps clear of what goes on there, or they wait for it before they begin. */
+export type Place = XY & { id: string; does: string; home?: string; ground?: string; small?: boolean; up?: boolean; meets?: string; crowds?: string[] };
 export type Resident = { id: string; kind: string; home: XY; friends: string[] };
 export type City = { streets: Streets; residents: Resident[]; places: Place[] };
 export type Rules = {
@@ -64,7 +65,7 @@ export function chance(...words: (string | number)[]): number {
 /** Where one goes to take a seat: to the door, if it is reached by one. */
 const seatAt = (p: Place, s: XY): XY => (p.up ? { x: p.x, y: p.y } : { x: p.x + s.x, y: p.y + s.y });
 /** Seconds a small moment may run into the next part of the day. */
-const LATE = 20;
+const LATE = 40;
 /** Seconds between going in at a door and being seen again. */
 const INSIDE = .8;
 const near = (a: XY, b: XY) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -126,6 +127,8 @@ export class Life {
   private turn = -1;
   /** The small moment each building had last. */
   private had = new Map<string, string>();
+  /** Until when a place has to wait for a small moment that would be in its way. */
+  private held = new Map<string, number>();
   constructor(private city: City, private rules: Rules) {}
 
   /** The city has changed: a building or an upgrade was added. */
@@ -137,7 +140,7 @@ export class Life {
   }
   /** When a place is free of those who are still finishing something there, or on the same ground, or with the same creature. */
   private free(p: Place): number {
-    let at = -Infinity;
+    let at = this.held.get(p.id) ?? -Infinity;
     for (const { still, leaves } of this.trips.values()) {
       const q = still?.outing.place;
       if (q && (q.id === p.id || (p.ground && q.ground === p.ground) || (p.meets && q.meets === p.meets))) at = Math.max(at, leaves);
@@ -179,9 +182,11 @@ export class Life {
     for (const [home, all] of by) {
       const about = (at?: Place) => at?.home === home && at.does === this.rules.about;
       if (chance(home, turn, "moment") >= s.chance && ![...this.trips.values()].some((x) => about(x.outing.place))) continue;
-      const fresh = all.filter((p) => all.length === 1 || p.id !== this.had.get(home));
-      const p = fresh[Math.floor(chance(home, turn, "which") * fresh.length)], does = this.rules.activities[p.does];
       const now = [...this.trips.values()].flatMap((x) => (x.outing.place ? [x.outing.place] : []));
+      const going = new Set([...[...begun].flatMap(([id, from]) => (from <= t ? [id] : [])), ...[...this.trips.values()].flatMap((x) => (x.still?.outing.place && t < x.leaves ? [x.still.outing.place.id] : []))]);
+      const fresh = all.filter((p) => (all.length === 1 || p.id !== this.had.get(home)) && !p.crowds?.some((id) => going.has(id)));
+      if (!fresh.length) continue;
+      const p = fresh[Math.floor(chance(home, turn, "which") * fresh.length)], does = this.rules.activities[p.does];
       if (now.some((q) => (q.small && q.home === home) || (p.meets && q.meets === p.meets)) || t < this.free(p)) continue;
       // When someone who sets out at once is there, and how long they first wait so as to be there when the creature's own story comes round.
       const there = (r: Resident) => t + walk(this.city.streets, this.trips.get(r.id)!.outing.to, p) / this.rules.pace + (p.up ? INSIDE : 0) + .5;
@@ -195,6 +200,8 @@ export class Life {
       }).sort((a, b) => near(this.trips.get(a.id)!.outing.to, p) - near(this.trips.get(b.id)!.outing.to, p));
       if (free.length < does.least) continue;
       this.had.set(home, p.id);
+      const until = Math.max(...free.slice(0, does.least).map((r) => there(r) + wait(r))) + (does.lasts ?? 0);
+      for (const id of p.crowds ?? []) this.held.set(id, until);
       free.slice(0, does.seats.length).forEach((r, k) => {
         const x = this.trips.get(r.id)!, q = does.seats[k];
         this.set(r, { place: p, seat: k, to: seatAt(p, q), face: q.face }, x.outing.to, t + wait(r), x.outing);
@@ -211,7 +218,7 @@ export class Life {
     const { part, day, spread, activities, pace } = this.rules, all = Math.floor(t / part);
     if (all !== this.part) {
       const first = this.part < 0, start = all * part;
-      // What goes on up on a building is a story, and is told to its end; so is a small moment.
+      // What goes on at a building is a story, and is told to its end; so is a small moment.
       const begun = first ? new Map<string, number>() : this.begun();
       const next = plan(this.city, this.rules, Math.floor(all / day.length), all % day.length);
       for (const r of this.city.residents) {
@@ -221,7 +228,7 @@ export class Life {
         else {
           const was = this.trips.get(r.id), p = was?.outing.place, from = p && begun.get(p.id), lasts = p && activities[p.does].lasts;
           if (was && p?.small) { was.back = o; continue; }
-          const going = was && p?.up && lasts && from !== undefined && from < t ? { outing: was.outing, from } : undefined;
+          const going = was && p?.home && p.does !== this.rules.about && p.does !== this.rules.chat && lasts && from !== undefined && from < t ? { outing: was.outing, from } : undefined;
           this.set(r, o, this.where(r, t), going ? going.from + Math.ceil((t - going.from) / lasts!) * lasts! : start + spread * chance(r.id, all, "leaves"));
           if (going) this.trips.get(r.id)!.still = going;
         }
