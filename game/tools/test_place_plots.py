@@ -94,3 +94,17 @@ def test_neighbors_are_a_short_walk_apart():
             for t in h["spots"]:
                 if abs(s["x"] - t["x"]) < 60 and abs(s["y"] - t["y"]) < 100:
                     assert far[t["door"]] < 420, (s, t, far[t["door"]])
+
+
+def test_landmarks_and_the_widest_buildings_stand_in_view():
+    """What hides in a landmark can be found, and what goes on before a wide building can be seen."""
+    town = json.loads(TOWN.read_text())
+    plots = town["plots"].values()
+    before = lambda x, y, half: sum(max(0, min(half * 2, half + p["width"] * 5 - abs(p["x"] - x))) for p in plots if 0 < p["y"] - y < 75)
+    marks = [p for p in town["props"] if p["art"].startswith("mark-")]
+    assert len(marks) == len(town["neighborhoods"])
+    for m in marks:
+        assert not before(m["x"], m["y"], 17), m
+    for p in plots:
+        if p["width"] == 12:
+            assert before(p["x"], p["y"], 60) <= 50, p

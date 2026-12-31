@@ -70,7 +70,7 @@ def write(path, layout):
     """One spot, street or plot a line, so that a change to one reads as one."""
     def lines(v, depth):
         inside = list(v.values()) if isinstance(v, dict) else v if isinstance(v, list) else []
-        if not any(isinstance(i, (dict, list)) for i in inside):
+        if not any(isinstance(i, (dict, list)) for i in inside) or isinstance(v, list) and all(isinstance(i, list) for i in v):
             return json.dumps(v, ensure_ascii=False)
         items = [f"{json.dumps(k, ensure_ascii=False)}: {lines(i, depth + 1)}" for k, i in v.items()] if isinstance(v, dict) else [lines(i, depth + 1) for i in v]
         a, b = "{}" if isinstance(v, dict) else "[]"

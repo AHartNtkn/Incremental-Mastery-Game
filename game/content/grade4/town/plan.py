@@ -96,6 +96,7 @@ COLOURS = {   # each neighborhood's own colour, from the palette
     "supplies": "#745f99", "measure": "#e3b347", "lunch": "#c34a48",
 }
 STAIRS = (-560, -330)                     # up to Blackboard Heights
+WIDEST, MARK = 120, 34            # the widest building, and a neighborhood's landmark
 SQUARE, GREEN = (104, 58), (80, 50)       # room for a monument, and for people to play in
 
 
@@ -127,7 +128,7 @@ class Bridge:
         return [out(-1, WEST_BANK), *over, out(1, EAST_BANK)]
 
 
-# Room to do things together before the hall, for those who live nearest on either side: over a bridge, from the east.
+# Room to do things together before the hall, one green of the two each neighborhood has, for those who live nearest on either side: over a bridge, from the east.
 PLAZA = [{"x": x, "y": 88, "w": 80, "h": 50, "neighborhood": q} for x, q in ((-62, "blocks"), (62, "lunch"))]
 
 # Each bridge (bridges.py draws them) crosses straight over the river, where a street comes down to it on either side.
@@ -172,19 +173,21 @@ def widths():
     return {q: sorted((p["width"] for p in plots.values() if p["neighborhood"] == q), reverse=True) + [10] for q in QUARTERS}
 
 
-def arrange(q, room, need, tries=4000):
+def arrange(q, room, need, tries=4000, most=80000):
     """What stands along each lane of a neighborhood, left to right: [(kind, middle, width in pixels)]. Kinds are spot, square,
-    green, path (up to the next lane) and gap. Of many tries it keeps the one whose doors are hidden least by the buildings
-    before them, and whose rows are least alike."""
+    green, mark (the landmark), path (up to the next lane) and gap. Of many tries it keeps the one whose doors are hidden least by the buildings
+    before them, whose widest buildings have the most open ground before them, and whose rows are least alike."""
     pick, best = random.Random(f"spots {q}"), None
     ends = [(l[0, 0] + 15, l[-1, 0] - 15) for l in room]
     first = QUARTERS[q][2] not in AVENUES
-    for _ in range(tries):
+    for n in range(most):
+        if n >= tries and best:
+            break
         rows = [[] for _ in room]
         left = [b - a for a, b in ends]
-        things = [("spot", w * 10) for w in need] + [("square", SQUARE[0]), ("green", GREEN[0]), ("green", GREEN[0])]
-        big = [t for t in things if t[0] != "spot"]
-        rest = [t for t in things if t[0] == "spot"]
+        things = [("spot", w * 10) for w in need] + [("square", SQUARE[0]), *[("green", GREEN[0])] * (2 - sum(g["neighborhood"] == q for g in PLAZA)), ("mark", MARK)]
+        big = [t for t in things if t[0] in ("square", "green")]
+        rest = [t for t in things if t[0] in ("spot", "mark")]
         pick.shuffle(rest)
         for i in range(len(rows)):
             if i or not first:
@@ -192,7 +195,7 @@ def arrange(q, room, need, tries=4000):
                 left[i] -= 18
         ok = True
         for kind, w in big + sorted(rest, key=lambda t: -t[1] + pick.uniform(-30, 30)):
-            fits = [i for i in range(len(rows)) if left[i] >= w + 5 and not (kind != "spot" and any(k in ("green", "square") for k, _ in rows[i]) and len(rows) > 3)]
+            fits = [i for i in range(len(rows)) if left[i] >= w + 5 and not (kind in ("square", "green") and any(k in ("green", "square") for k, _ in rows[i]) and len(rows) > 3)]
             if not fits:
                 ok = False
                 break
@@ -216,11 +219,18 @@ def arrange(q, room, need, tries=4000):
                 x += w + 2.5
             placed.append(out)
             score += sum((a[0] == b[0] == "spot" and a[2] == b[2]) * 6 for a, b in zip(out, out[1:]))
+        for row, (lo, hi) in zip(placed, ends):      # nobody lives far from a way to the next street
+            ways = [lo, hi, *(x for kind, x, _ in row if kind == "path")]
+            score += sum(max(0, min(abs(x - o) for o in ways) - 130) * 3 for kind, x, _ in row if kind == "spot")
         for behind, before in zip(placed, placed[1:]):
-            for ka, a, _ in behind:
+            for ka, a, wa in behind:
                 for kb, b, w in before:
+                    if ka == "mark" and kb == "spot":      # a landmark is to be seen, and what hides in it found
+                        score += max(0, (wa + w) / 2 - abs(a - b)) * 4
                     if ka == kb == "spot":
                         score += max(0, w / 6 + 9 - abs(a - b)) * 2
+                        if wa == WIDEST:
+                            score += max(0, (wa + w) / 2 - abs(a - b)) * 1.5
         if best is None or score < best[0]:
             best = score, placed, [round(l) for l in left]
     if best is None:
@@ -296,7 +306,7 @@ def city():
             ends = rows[r][0][0], rows[r][-1][0]
             for a, b in zip(list(row), row[1:]):
                 x = round((a[1] + a[2] / 2 + b[1] - b[2] / 2) / 2)
-                if "path" not in (a[0], b[0]) and b[1] - b[2] / 2 - a[1] - a[2] / 2 >= 9 and all(abs(x - o) > 90 for o in (*ends, *(t[1] for t in row if t[0] == "path"))):
+                if "path" not in (a[0], b[0]) and b[1] - b[2] / 2 - a[1] - a[2] / 2 >= 9 and all(abs(x - o) > 70 for o in (*ends, *(t[1] for t in row if t[0] == "path"))):
                     row.append(("path", x, 10))
         for r, row in enumerate(placed):
             half = AVENUE if r == len(rows) - 1 and q != "board" and spec[3] in AVENUES else LANE
@@ -310,6 +320,8 @@ def city():
                 at = {"x": x, "lane": r, "width": w // 10}
                 if kind == "spot":
                     hoods[q]["spots"].append({**at, "y": round(edge - YARD - FRONT)})
+                elif kind == "mark":
+                    hoods[q]["mark"] = {**at, "y": round(edge - YARD - FRONT)}
                 elif kind == "square":
                     hoods[q]["square"] = {**at, "y": round(edge - 12 - FRONT)}
                 else:
@@ -392,7 +404,7 @@ def taken(hoods, s):
         d.polygon([o(*ends[0]), o(*ends[1]), o(ends[1][0], ends[1][1] + 34), o(ends[0][0], ends[0][1] + 34)], 1)
     d.line([o(*p) for p in WATER], 1, 2 * RIVER + 12, joint="curve")
     for h in hoods.values():
-        for p in h["spots"]:
+        for p in [*h["spots"], {**h["mark"], "width": MARK / 10}]:
             d.rectangle([*o(p["x"] - p["width"] * 5, p["y"] + FRONT - 32), *o(p["x"] + p["width"] * 5, p["y"] + FRONT + YARD + 8)], 1)
         for p in h["greens"]:
             d.rectangle([*o(p["x"] - 47, p["y"] - 30), *o(p["x"] + 47, p["y"] + 30)], 1)
@@ -435,13 +447,8 @@ def props(hoods, s):
         out.append((name, round(x), round(y) - FRONT))
         return True
 
-    # each neighborhood's landmark, as near its middle as there is room
     for q, h in hoods.items():
-        ground = np.concatenate(h["lanes"])
-        mx, my = ground.mean(0)
-        near = sorted(((x, y) for x in range(int(mx) - 200, int(mx) + 200, 4) for y in range(int(my) - 170, int(my) + 150, 4)), key=lambda p: math.hypot(p[0] - mx, p[1] - my))
-        if not any(put(f"mark-{q}", x, y, 28, 13) for x, y in near):
-            raise SystemExit(f"{q}: there is no room for its landmark")
+        put(f"mark-{q}", h["mark"]["x"], h["mark"]["y"] + FRONT, 0, 0)
     # the park behind the hall
     put("lot-fountain", -6, -112, 74, 34)
     for side in (-1, 1):
@@ -508,7 +515,8 @@ def main():
         "greens": [*(g for q in planned for g in planned[q]["greens"]), *PLAZA],
         "streets": {"points": s.points, "links": s.links},
         "props": [{"art": a, "x": x, "y": y} for a, x, y in props(planned, s)],
-        "plots": old["plots"],
+        # whoever's spot is gone is to be placed again (tools/place_plots.py)
+        "plots": {i: p if (p.get("x"), p.get("y")) in {(t["x"], t["y"]) for t in hoods[p["neighborhood"]]["spots"]} else {"neighborhood": p["neighborhood"], "width": p["width"]} for i, p in old["plots"].items()},
     })
 
 

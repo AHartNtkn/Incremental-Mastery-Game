@@ -20,7 +20,7 @@ export type Standing = { art?: Sprite; ground?: Sprite };
 
 /** A building as drawn: where it stands, its art and the layer under it, its own upgrades in level order, their art by
  *  upgrade id, and where an upgrade with no art shows its icon. */
-export type Building = Point & { building?: Sprite; /** The building with the creatures that live there, for its book. */ arriving?: Sprite; ground?: Sprite; levels: Flourish[]; upgrades: Record<string, Sprite>; spots: Point[] };
+export type Building = Point & { /** The room it has, in tens of pixels. */ width: number; building?: Sprite; /** The building with the creatures that live there, for its book. */ arriving?: Sprite; ground?: Sprite; levels: Flourish[]; upgrades: Record<string, Sprite>; spots: Point[] };
 
 /** The parts of the town every town has besides its buildings and its ground, each a sprite of scenery/ with its layer
  *  underneath, <name>-ground. */
@@ -108,7 +108,7 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
     for (const [id, s] of Object.entries(ups))
       if (canvas && (s.width !== canvas.width || s.height !== canvas.height))
         throw new Error(`town buildings/${folder}/${id}.png is ${s.width}×${s.height} pixels, but the images of buildings/${folder}/ are ${canvas.width}×${canvas.height}: a building's images are layers of one canvas`);
-    return { x: at.x, y: at.y, building: drawn ?? stopgap.art, arriving: art[`buildings/${folder}/arriving`] ?? drawn ?? stopgap.art, ground: drawn ? art[`buildings/${folder}/ground`] : stopgap.ground, levels, upgrades: ups, spots: own(n.id)?.spots ?? defaults.building.spots ?? [] };
+    return { x: at.x, y: at.y, width: at.width ?? 10, building: drawn ?? stopgap.art, arriving: art[`buildings/${folder}/arriving`] ?? drawn ?? stopgap.art, ground: drawn ? art[`buildings/${folder}/ground`] : stopgap.ground, levels, upgrades: ups, spots: own(n.id)?.spots ?? defaults.building.spots ?? [] };
   };
   const hall = layout.hall ?? { x: 0, y: 0 };
   const hidden = Object.entries(files.hidden ?? {}).flatMap(([name, h]) => {

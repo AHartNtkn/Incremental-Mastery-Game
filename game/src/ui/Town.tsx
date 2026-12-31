@@ -13,6 +13,7 @@ import { memo, useEffect, useRef, useState, type ReactNode, type RefObject } fro
 import type { Flourish, Node, Point, Sprite } from "../content/schema";
 import type { Standing, Town as TownLayout } from "../content/town";
 import { GLIDE, PopUp, PopUpgrade, ShutBook, type Arriving, type Under } from "./Arrival";
+import { barAt, type Block } from "./bars";
 import { inside, middle, useCamera } from "./camera";
 import { useFolk } from "./folk";
 import { useMoving } from "./moving";
@@ -161,6 +162,8 @@ export function Town(props: {
     ...views.flatMap((p) => (p.bubble ? [{ x: plots[p.node.id].x, y: plots[p.node.id].y, bubble: p.bubble }] : [])),
     ...shown.flatMap((m) => (bubbleOf.get(m.id) ? [{ x: m.x, y: m.y, bubble: bubbleOf.get(m.id)! }] : [])),
   ];
+  // the buildings a bar must keep clear of
+  const blocks: Block[] = [{ ...hall, width: 14 }, ...shown.map((m) => ({ x: m.x, y: m.y, width: 10 })), ...views.filter((p) => p.state === "built").map((p) => plots[p.node.id])];
   const edges: { x: number; y: number; turn: number; to: Point; icon: string; kind: string; n: number }[] = [];
   if (!coming && !props.still)
     for (const o of offers.filter((o) => !inside(f, o)).sort((a, b) => Math.hypot(a.x - c.x, a.y - c.y) - Math.hypot(b.x - c.x, b.y - c.y))) {
@@ -186,7 +189,7 @@ export function Town(props: {
         {views.map((p) => {
           const at = plots[p.node.id];
           const here = props.arriving?.id === p.node.id ? props.arriving : undefined;
-          const rising = here && !here.upgrade;
+          const rising = here && !here.upgrade, bar = p.state === "built" && !rising ? barAt(at, blocks, k) : undefined;
           return (
             <g key={p.node.id} className={`plot ${p.state}`} transform={`translate(${at.x},${at.y})`}
               onClick={(e) => { e.stopPropagation(); p.bubble ? props.onBubble(p.node.id) : props.onBuilding(p.node.id, at); }}>
@@ -196,8 +199,8 @@ export function Town(props: {
                 const s = at.spots[i % at.spots.length], icon = <text key={f.id} x={s.x} y={s.y} textAnchor="middle" className="flourish">{f.icon}</text>;
                 return here?.upgrade === f.id ? <PopUpgrade key={`${f.id}/${here.k}`} at={s}>{icon}</PopUpgrade> : icon;
               })}
-              {p.state === "built" && !rising && (
-                <g transform={`translate(0,50) scale(${k})`}>
+              {bar && (
+                <g transform={`translate(${bar.x},${bar.y}) scale(${k})`}>
                   <g className="bar"><rect x={-18} width={36} height={4} rx={2} className="bar-bg" /><rect x={-18} width={36 * p.fill} height={4} rx={2} className="bar-fg" /></g>
                   {p.barLabel && <text y={15} textAnchor="middle" className="count">{p.barLabel}</text>}
                 </g>
