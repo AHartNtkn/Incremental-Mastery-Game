@@ -193,6 +193,10 @@ def _written(p, u, v, size):
     bits = bitmap(p["text"])
     rows, cols = bits.shape
     dot = p.get("letter") or max(1, round(min(size[0] * .82 / cols, size[2] * .62 * UP / rows) * PER))
+    lit = np.argwhere(bits)   # what is written must not run over the edge
+    tall, wide = (2 * np.abs(lit + .5 - (rows / 2, cols / 2)).max(0) + 1) * dot
+    if wide > size[0] * PER + .5 or tall > size[2] * UP * PER + .5:
+        raise SystemExit(f"\"{p['text']}\" at letter={dot} needs a front {wide / PER:.1f} wide and {tall / UP / PER:.1f} tall; it has {size[0]:.1f} by {size[2]:.1f}")
     a = np.floor((u * PER - (size[0] * PER - dot * cols) / 2) / dot + 1e-6).astype(int)
     b = rows - 1 - np.floor((v * UP * PER - (size[2] * UP * PER - dot * rows) / 2) / dot + 1e-6).astype(int)
     on = np.zeros(len(u), bool)

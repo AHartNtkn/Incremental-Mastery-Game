@@ -19,6 +19,7 @@ stopgap/ houses included. The ground itself is drawn by ground.py.
 """
 import json
 import runpy
+import subprocess
 import sys
 from pathlib import Path
 
@@ -96,7 +97,7 @@ def pieces(folder, skill, upgrades, width, wanted=None):
     drawn = [u["id"] for u in upgrades if (folder / f"{u['id']}.py").exists()]
     alone = scene("building")
     before, stands, lies = layers(alone)
-    out, where = {"building": stands, "ground": lies}, {}
+    out, where, clashes = {"building": stands, "ground": lies}, {}, []
     check("building", alone, stands[..., 3] > 0, width)
     for id in drawn:
         solids = scene("building", id)
@@ -108,9 +109,18 @@ def pieces(folder, skill, upgrades, width, wanted=None):
         changed = changes(before, after, own)
         out[id] = np.where(changed[..., None], np.where(above[..., 3:] > 0, above, below), 0).astype("uint8")
         for other, theirs in where.items():
-            if (theirs & own).sum() > 0:
-                raise SystemExit(f"{id} covers {int((theirs & own).sum())} pixels of {other}: every upgrade needs a place of its own")
+            if (theirs & own).any():
+                rows, columns = np.nonzero(theirs & own)
+                clashes.append(f"{id} covers {len(rows)} pixels of {other}, from x {(columns.min() - WIDTH / 2) / 10:.1f} to {(columns.max() + 1 - WIDTH / 2) / 10:.1f},"
+                               f" {(HEIGHT / 2 + FOOT - rows.max() - 1) / 7:.1f} to {(HEIGHT / 2 + FOOT - rows.min()) / 7:.1f} up the front wall")
         where[id] = own
+    if clashes:
+        raise SystemExit("every upgrade needs a place of its own:\n  " + "\n  ".join(clashes))
+    # An upgrade's shadow never paints over another upgrade, whichever is bought first.
+    for id in drawn:
+        for other in drawn:
+            if other != id:
+                out[id][where[other]] = 0
     if wanted is not None:
         missing = [w for w in wanted if w not in out]
         if missing:
@@ -147,9 +157,9 @@ def check(name, solids, own, width):
     if edges:
         raise SystemExit(f"{name}: it reaches the edge of the {WIDTH} by {HEIGHT} canvas")
     if left < -width / 2 or right > width / 2:
-        raise SystemExit(f"{name}: it spans {left:.1f} to {right:.1f}; its plot is {width} wide, from {-width / 2:.1f} to {width / 2:.1f}")
+        raise SystemExit(f"{name}: it spans {left:.2f} to {right:.2f}; its plot is {width} wide, from {-width / 2:.1f} to {width / 2:.1f}")
     if min(s["lo"][1] for s in solid) < -YARD:
-        raise SystemExit(f"{name}: it stands {-min(s['lo'][1] for s in solid):.1f} before the front wall; the street begins at {YARD}")
+        raise SystemExit(f"{name}: it stands {-min(s['lo'][1] for s in solid):.2f} before the front wall; the street begins at {YARD}")
     high = [s for s in solid if s["lo"][2] >= LOW]
     if high and (min(s["lo"][0] for s in high) < -width / 6 or max(s["hi"][0] for s in high) > width / 6):
         print(f"{name}: above {LOW} units it is wider than the middle third of its plot, and may hide a door behind it")
@@ -191,14 +201,33 @@ def over(ground, *images):
     return base.crop((WIDTH // 2 - SHOWN // 2, 0, WIDTH // 2 + SHOWN // 2, HEIGHT))
 
 
+def people(folder, skill, names, spots):
+    """The whole building with a plain figure, 1 wide and 2 tall, at each spot where an upgrade's life has somebody stand."""
+    k = kit(skill)
+    for name in ("building", *names):
+        k.tag = name
+        k.at(0, 0)
+        runpy.run_path(str(folder / f"{name}.py"))["draw"](k)
+    k.at(0, 0)
+    for x, y, z in spots:
+        k.cone("pinkchalk", x, y, z, .5, .3, 1.3)
+        k.ball("pinkchalk", x, y, z + 1.55, .45)
+    return layers(k.solids)[1]
+
+
 def preview(out, art, subject, skill, zoom=4):
-    """Each piece large on its own ground, and last the building in its street at the size it is seen in the game."""
+    """Each piece large on its own ground, all of them, a figure at each spot in the upgrades' lives, and last the building
+    in its street at the size it is seen in the game."""
     ground = street(subject, skill, WIDTH, HEIGHT)
     names = [n for n in art if n not in ("building", "ground")]
     views = [[art["ground"], art["building"]]] + [[art["ground"], art["building"], art[n]] for n in names]
     if len(names) > 1:
         views.append([art["ground"], art["building"], *(art[n] for n in names)])
     shown = [over(ground, *v).resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST) for v in views]
+    folder, upgrades, _ = load(subject, skill)
+    spots = [u["life"]["at"] for u in upgrades if u["id"] in names and "at" in (u.get("life") or {})]
+    if spots:
+        shown.append(over(ground, art["ground"], people(folder, skill, names, spots)).resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST))
     place = street(subject, skill, SHOWN * zoom // 2, HEIGHT * zoom // 2, True)
     for a in [art["ground"], art["building"], *(art[n] for n in names)]:
         lay(place, Image.fromarray(a), place.width // 2, place.height // 2)
@@ -226,6 +255,8 @@ def brief(subject, skill, upgrade=None):
     print("Standing in this neighborhood already, to be unlike: " + (", ".join(str((town / "buildings" / foldername(i)).relative_to(ROOT)) for i in beside) or "nothing yet"))
     if upgrades:
         print("The building's upgrades: " + "; ".join(f"{u['name']} ({u['id']}{', drawn' if (folder / (u['id'] + '.png')).exists() else ''})" for u in upgrades))
+    if not upgrade:
+        print(subprocess.run([sys.executable, ROOT / "game/tools/life.py", subject, "near", skill], capture_output=True, text=True, check=True).stdout.strip())
     print(f"Write {(folder / ((upgrade or 'building') + '.py')).relative_to(ROOT)}, then run draw.py {subject} {skill} preview <out.png> and look at it.")
 
 

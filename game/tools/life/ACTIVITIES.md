@@ -23,6 +23,6 @@ Read `src/life/figure.ts` first (`Act`, `Pose`, `Thing`: what your file exports 
 
 **Traps.** In a side view the far arm shows above the head when raised, so keep arms low and forward there. A shadow falls to the right and back.
 
-**Looking at it.** `npx tsx tools/life/preview.ts <subject> act <name> <out.png> [kinds, comma separated, one per seat]` shows six moments. Look at the picture as critically as an art director would, with tall and short kinds. Fix what isn't clear or lovely, and look again. `npx tsc --noEmit | grep acts/<name>` must print nothing. When you think it's done, ask whether any part of it is something you aren't proud of. If so, it isn't done.
+**Looking at it.** `npx tsx tools/life/preview.ts <subject> act <name> <out.png> [kinds, comma separated, one per seat]` shows six moments. Add `--frames 0,8,16` to choose the moments, `--seats 1` for how it looks before company comes, and `--thing` to see it with a stand-in for a building's own thing. Look at the picture as critically as an art director would, with tall and short kinds. Fix what isn't clear or lovely, and look again. `npx tsc --noEmit | grep acts/<name>` must print nothing. When you think it's done, ask whether any part of it is something you aren't proud of. If so, it isn't done.
 
 Write only your own file. Put scratch files and pictures in a new folder from `mktemp -d`. If a tool here is wrong, say so in your report instead of changing it.

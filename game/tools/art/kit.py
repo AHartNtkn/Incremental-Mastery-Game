@@ -15,8 +15,8 @@ class Kit(Scene):
         self.random = random.Random(seed)
 
     def on_ground(self, draw):
-        """What draw() adds lies flat on the ground, under everything that stands."""
-        self.tag, tag = "ground", self.tag
+        """What draw() adds lies flat on the ground: a building's lies under everything that stands, an upgrade's stays the upgrade's."""
+        self.tag, tag = "ground" if self.tag == "building" else self.tag, self.tag
         draw()
         self.tag = tag
 
