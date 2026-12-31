@@ -1,9 +1,10 @@
-// A sitting with the flash cards (core/cards.ts): recall those due, or learn a few new ones. Plain on purpose: typing
-// stands in for writing on the board. A missed fact is shown, and asked for again after the rest.
+// A sitting with the flash cards (core/cards.ts): recall those due, or learn a few new ones. A number is
+// written on the board; a name is typed, since the board reads no letters. A missed fact is shown, and asked for again after the rest.
 
 import { useEffect, useRef, useState } from "react";
+import { PosedBoard } from "../../../interfaces/src/board/Board";
 import type { Node } from "../content/schema";
-import { cardGrade, cardsReward, dueCards, freshCards, isRight, nextGroup, priceOf, type FlashCard } from "../core/cards";
+import { cardGrade, cardsReward, onBoard, writesNumber, dueCards, freshCards, isRight, nextGroup, priceOf, type FlashCard } from "../core/cards";
 import type { GameState } from "../core/game";
 import type { Grade } from "../core/memory";
 import { inspiration } from "./Card";
@@ -34,10 +35,11 @@ export function FlashCards(props: {
     // shown in turn, then asked for starting from the first, so that each comes after the others
     setTurns([...cards.map((card) => ({ card, ask: card.asks[0], show: true })), ...cards.map(asked)]);
   };
-  const submit = () => {
-    if (!text.trim()) return;
-    const ok = isRight(turn.card, text), minutes = (performance.now() - since.current) / 60_000;
-    props.onAnswer(turn.card.id, ok, props.wordsPerMinute ? cardGrade(turn.card, minutes, props.wordsPerMinute) : "good");
+  // the board shows how it turned out before going on, so the time is taken when it is judged
+  const took = useRef(0);
+  const judge = (written: string) => { took.current = (performance.now() - since.current) / 60_000; return isRight(turn.card, written); };
+  const submit = (ok: boolean) => {
+    props.onAnswer(turn.card.id, ok, props.wordsPerMinute ? cardGrade(turn.card, took.current, props.wordsPerMinute) : "good");
     if (ok) return next();
     setText("");
     setTurns((t) => [{ ...turn, show: true, missed: true }, ...t.slice(1), asked(turn.card)]);
@@ -46,7 +48,7 @@ export function FlashCards(props: {
 
   return (
     <div className="veil" onClick={() => !turn && props.onClose()}>
-      <section className="card" role="dialog" aria-label="Flash cards" onClick={(e) => e.stopPropagation()}>
+      <section className={turn && !turn.show && writesNumber(turn.card) ? "card wide" : "card"} role="dialog" aria-label="Flash cards" onClick={(e) => e.stopPropagation()}>
         <header className="cardhead">
           <h2>Flash cards</h2>
           <button className="ghost close" aria-label="Close" onClick={props.onClose}>×</button>
@@ -64,12 +66,14 @@ export function FlashCards(props: {
             <p className="flash">{before}<b>{turn.card.answer}</b>{after}</p>
             <div className="actions"><button className="primary" autoFocus onClick={() => next()}>Next</button></div>
           </>
+        ) : writesNumber(turn.card) ? (
+          <PosedBoard key={turns.length + turn.card.id} {...onBoard(turn.ask)} judge={judge} onDone={(_, ok) => submit(ok)} />
         ) : (
-          <form onSubmit={(e) => { e.preventDefault(); submit(); }}>
+          <form onSubmit={(e) => { e.preventDefault(); if (text.trim()) submit(judge(text)); }}>
             <p className="flash">
               {before}
               <input key={turns.length} autoFocus aria-label="Your answer" autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} value={text}
-                inputMode={/^\d+$/.test(turn.card.answer) ? "numeric" : "text"} onChange={(e) => setText(e.target.value)} />
+                onChange={(e) => setText(e.target.value)} />
               {after}
             </p>
             <div className="actions"><button className="primary" disabled={!text.trim()}>Done</button></div>

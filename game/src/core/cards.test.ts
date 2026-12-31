@@ -3,7 +3,7 @@ import dag from "../../../content/grade4/dag.json";
 import words from "../../content/grade4/cards.json";
 import type { ContentPackage, DagFile } from "../content/schema";
 import { normalize } from "../content/schema";
-import { GROUP, answerCard, buyCards, cardsReward, cardsWorth, deckOf, dueCards, freshCards, isRight, nextGroup, priceOf } from "./cards";
+import { GROUP, answerCard, buyCards, onBoard, writesNumber, cardsReward, cardsWorth, deckOf, dueCards, freshCards, isRight, nextGroup, priceOf } from "./cards";
 import { cardPrice, economy, skillPrice } from "./economy";
 import { DAY_MS, newGame, perDayOf, priceNow, type GameState } from "./game";
 import { S0 } from "./memory";
@@ -27,6 +27,9 @@ describe("the cards", () => {
     expect(card("unit:cm,mm")).toMatchObject({ asks: ["1 centimeter = {a} millimeters"], answer: "10" });
     expect(card("unit:kg,g").answer).toBe("1000");
     expect(card("anglename:<").answer).toBe("acute");
+    expect(onBoard(card("times:6,8").asks[0])).toEqual({ lines: ["6×8"], ask: "Write the answer." });
+    expect(onBoard(card("unit:cm,mm").asks[0])).toEqual({ lines: [], ask: "1 centimeter = ? millimeters" });
+    expect(deck.filter((c) => !writesNumber(c)).map((c) => c.id.split(":")[0]).every((f) => ["anglename", "sidename", "shapename"].includes(f))).toBe(true);
     expect(isRight(card("unit:kg,g"), " 1,000")).toBe(true);
     expect(isRight(card("times:6,8"), "84")).toBe(false);
   });

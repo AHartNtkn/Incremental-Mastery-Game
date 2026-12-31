@@ -11,7 +11,7 @@ import { cardPrice, position } from "./economy";
 import { lessonMemory, perDayOf, practiceDay, settle, type GameState } from "./game";
 import { D_LESSON, S0, nextInterval, observe, observeSameDay, type Grade } from "./memory";
 import { gradeOf, readMinutes } from "./pace";
-import { DROP_MINUTES } from "./constants.generated";
+import { DONE_MINUTES, DROP_MINUTES } from "./constants.generated";
 import type { ContentPackage, Node } from "../content/schema";
 
 /** A card as the player meets it. `asks` are its sentences, "{a}" where the answer goes: two when it can be asked either way round. */
@@ -84,9 +84,16 @@ export function cardsReward(g: GameState, ids: string[], nodes: Node[]): number 
 const plain = (x: string) => x.toLowerCase().replace(/[\s,]/g, "");
 export const isRight = (c: FlashCard, written: string) => plain(written) === plain(c.answer);
 
-/** The grade of a right answer from its time: its par is reading the sentence and one standard drop a character. */
+/** Whether the answer is a number, which the board can read. */
+export const writesNumber = (c: FlashCard) => /^\d+$/.test(c.answer);
+/** How a sentence is posed on the board: a sum or product stands on it as in a lesson, and words stand over it. */
+export const onBoard = (ask: string): { lines: string[]; ask: string } =>
+  /[a-z]/i.test(ask.replace("{a}", "")) ? { lines: [], ask: ask.replace("{a}", "?") } : { lines: [ask.replace(/ = \{a\}$/, "").replace(/\s/g, "")], ask: "Write the answer." };
+
+/** The grade of a right answer from its time: its par is reading the sentence, one standard drop a character, and
+ *  handing it in, as for a problem on the board (pace.ts boardMinutes). */
 export const cardGrade = (c: FlashCard, minutes: number, wordsPerMinute: number): Grade =>
-  gradeOf({ minutes, par: readMinutes(c.asks[0], wordsPerMinute) + c.answer.length * DROP_MINUTES });
+  gradeOf({ minutes, par: readMinutes(c.asks[0], wordsPerMinute) + c.answer.length * DROP_MINUTES + DONE_MINUTES });
 
 /** Apply one answer. A card not yet learned stays so until it is recalled. */
 export function answerCard(g: GameState, id: string, ok: boolean, grade: Grade, nodes: Node[]): GameState {
