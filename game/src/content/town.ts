@@ -55,17 +55,21 @@ export type Town = {
 /** How far a building's canvas reaches around its plot: what a town with no plan of its own is framed by. */
 const REACH = 120;
 
+/** The folder of a skill's building: its id, with a dash for a colon, which some systems refuse in a path. */
+const folderOf = (id: string) => id.replaceAll(":", "-");
+
 const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 17);
 
 /** The town for these nodes: the subject's town folder, and the defaults' placeholder art for what it hasn't drawn. */
 export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefaults = TOWN_DEFAULTS): Town {
   const layout = { ...defaults.layout, ...files.layout };
   const art = files.art ?? {};
-  const own = files.buildings ?? {};
+  const byFolder = files.buildings ?? {};
   const authored = layout.plots ?? {};
   const missing = nodes.filter((n) => !authored[n.id]).map((n) => n.id);
   if (missing.length) throw new Error(`town layout.json has no plot for ${missing.length} skill(s): ${missing.slice(0, 5).join(", ")}${missing.length > 5 ? ", ..." : ""}; run python3 game/tools/place_plots.py <subject>`);
-  const upgradesOf = (id: string) => own[id]?.upgrades ?? defaults.building.upgrades ?? [];
+  const own = (id: string) => byFolder[folderOf(id)];
+  const upgradesOf = (id: string) => own(id)?.upgrades ?? defaults.building.upgrades ?? [];
   // Every building has the same number of upgrades (design.md A8 "Twelve upgrades per building").
   const counts = new Set(nodes.map((n) => upgradesOf(n.id).length));
   if (counts.size > 1) throw new Error(`town buildings have different numbers of upgrades (${[...counts].join(", ")}); every building has the same number (design.md A8)`);
@@ -84,15 +88,16 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
   };
   const stopgaps = Object.keys(defaults.art).filter((k) => k.startsWith("stopgap/") && !k.endsWith("-ground")).sort();
   const dress = (n: Node, at: Point): Building => {
-    const drawn = art[`buildings/${n.id}/building`];
+    const folder = folderOf(n.id);
+    const drawn = art[`buildings/${folder}/building`];
     const stopgap = stopgaps.length ? standing(stopgaps[hash(n.id) % stopgaps.length]) : {};
     const levels = upgradesOf(n.id);
-    const ups = Object.fromEntries(levels.flatMap((u) => (art[`buildings/${n.id}/${u.id}`] ? [[u.id, art[`buildings/${n.id}/${u.id}`]]] : [])));
+    const ups = Object.fromEntries(levels.flatMap((u) => (art[`buildings/${folder}/${u.id}`] ? [[u.id, art[`buildings/${folder}/${u.id}`]]] : [])));
     const canvas = drawn ?? Object.values(ups)[0];
     for (const [id, s] of Object.entries(ups))
       if (canvas && (s.width !== canvas.width || s.height !== canvas.height))
-        throw new Error(`town buildings/${n.id}/${id}.png is ${s.width}×${s.height} pixels, but the images of buildings/${n.id}/ are ${canvas.width}×${canvas.height}: a building's images are layers of one canvas`);
-    return { x: at.x, y: at.y, building: drawn ?? stopgap.art, ground: drawn ? art[`buildings/${n.id}/ground`] : stopgap.ground, levels, upgrades: ups, spots: own[n.id]?.spots ?? defaults.building.spots ?? [] };
+        throw new Error(`town buildings/${folder}/${id}.png is ${s.width}×${s.height} pixels, but the images of buildings/${folder}/ are ${canvas.width}×${canvas.height}: a building's images are layers of one canvas`);
+    return { x: at.x, y: at.y, building: drawn ?? stopgap.art, ground: drawn ? art[`buildings/${folder}/ground`] : stopgap.ground, levels, upgrades: ups, spots: own(n.id)?.spots ?? defaults.building.spots ?? [] };
   };
   const hall = layout.hall ?? { x: 0, y: 0 };
   const hidden = Object.entries(files.hidden ?? {}).flatMap(([name, h]) => {

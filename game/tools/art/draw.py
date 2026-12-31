@@ -71,8 +71,13 @@ def changes(before, after, own):
     return own | (moved & (crowd >= 3))
 
 
+def foldername(skill):
+    """The folder of a skill's building: its id, with a dash for a colon, which some systems refuse in a path."""
+    return skill.replace(":", "-")
+
+
 def load(subject, skill):
-    folder = ROOT / "game/content" / subject / "town/buildings" / skill
+    folder = ROOT / "game/content" / subject / "town/buildings" / foldername(skill)
     layout = folder.parents[1] / "layout.json"
     width = (json.loads(layout.read_text())["plots"].get(skill, {}) if layout.exists() else {}).get("width", WIDE)
     upgrades = json.loads((folder / "building.json").read_text())["upgrades"] if (folder / "building.json").exists() else []
@@ -164,7 +169,7 @@ def street(subject, skill, across, down, neighbors=False):
     left, top = here["x"] - across // 2, here["y"] - down // 2
     base.paste(Image.open(town / "scenery/ground.png").convert("RGBA"), (layout["ground"]["x"] - left, layout["ground"]["y"] - top))
     if neighbors:
-        stand = [(p, town / "buildings" / i) for i, p in layout["plots"].items() if i != skill and (town / "buildings" / i / "building.png").exists()]
+        stand = [(p, town / "buildings" / foldername(i)) for i, p in layout["plots"].items() if i != skill and (town / "buildings" / foldername(i) / "building.png").exists()]
         for name in ("ground", "building"):
             for p, folder in sorted(stand, key=lambda s: s[0]["y"]):
                 lay(base, Image.open(folder / f"{name}.png").convert("RGBA"), p["x"] - left, p["y"] - top)
@@ -213,12 +218,12 @@ def brief(subject, skill, upgrade=None):
         raise SystemExit(f"{skill} is not a skill of {subject}")
     plots = json.loads((town / "layout.json").read_text())["plots"]
     place = plots[skill]["neighborhood"]
-    beside = [i for i, p in plots.items() if i != skill and p["neighborhood"] == place and (town / "buildings" / i / "building.png").exists()]
+    beside = [i for i, p in plots.items() if i != skill and p["neighborhood"] == place and (town / "buildings" / foldername(i) / "building.png").exists()]
     what = next(u for u in upgrades if u["id"] == upgrade)["name"] if upgrade else "the building"
     print(f"Draw {what} for the skill \"{node['title']}\" ({skill}), in {place}.\nIts rule: {node['rule']}\n")
     print(f"Read {HERE.relative_to(ROOT) / 'LOOK.md'}, {(town / 'NEIGHBORHOODS.md').relative_to(ROOT)} (the paragraph on {place}) and kit.py.")
     print(f"Its plot is {width} units wide for the building and all its upgrades; the building alone is about {width - 3}.")
-    print("Standing in this neighborhood already, to be unlike: " + (", ".join(str((town / "buildings" / i).relative_to(ROOT)) for i in beside) or "nothing yet"))
+    print("Standing in this neighborhood already, to be unlike: " + (", ".join(str((town / "buildings" / foldername(i)).relative_to(ROOT)) for i in beside) or "nothing yet"))
     if upgrades:
         print("The building's upgrades: " + "; ".join(f"{u['name']} ({u['id']}{', drawn' if (folder / (u['id'] + '.png')).exists() else ''})" for u in upgrades))
     print(f"Write {(folder / ((upgrade or 'building') + '.py')).relative_to(ROOT)}, then run draw.py {subject} {skill} preview <out.png> and look at it.")

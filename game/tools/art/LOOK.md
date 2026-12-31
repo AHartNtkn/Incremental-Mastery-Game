@@ -41,4 +41,4 @@ This is for whoever draws a building, an upgrade or a piece of scenery. The look
 
 ## To learn from
 
-In `game/content/grade4/town/buildings/`: `group40.1` (the crane yard, with three of its upgrades), `compare.1`, `multiply.1`, `grow.1`, `fits:abc`, `unknown.1`, `undo.3`, `value.1`, `run.1`, `gcd.1`, `addmixed.1`, `todecimal.1` and `trianglebysides.1`. They show how the tool is used and how much detail is right. Don't copy their shapes.
+In `game/content/grade4/town/buildings/`: `group40.1` (the crane yard, with three of its upgrades), `compare.1`, `multiply.1`, `grow.1`, `fits-abc`, `unknown.1`, `undo.3`, `value.1`, `run.1`, `gcd.1`, `addmixed.1`, `todecimal.1` and `trianglebysides.1`. They show how the tool is used and how much detail is right. Don't copy their shapes.
