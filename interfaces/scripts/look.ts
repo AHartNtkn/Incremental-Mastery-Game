@@ -4,7 +4,8 @@
 //
 // <parts json>: [{"kind": "...", "givens": {...}}], the components on the table. The tools they need are on the rail.
 // <moves json>: the whole play from the start, in order. Each move is [x1, y1, x2, y2] (press, carry, let go; pixels of
-// the picture, its top-left being 0, 0), [x1, y1, x2, y2, 1] (the same, with a picture while still held), or "undo".
+// the picture, its top-left being 0, 0), [x1, y1, x2, y2, 1] (the same, with a picture while still held), "undo", or "submit" (where a component plays something out
+// once submitted; it is pictured partway, as <k>-held, and at its end).
 // Writes <out>/<k>.png after move k, for the start (0) and the moves from --from <k> on (default: the last only), and
 // <out>/<k>-held.png. With --state it also prints the state and the record after each pictured move.
 import { mkdirSync } from "node:fs";
@@ -18,7 +19,7 @@ const from = Number(flag("--from") ?? NaN);
 const si = args.indexOf("--state"), say = si >= 0; if (say) args.splice(si, 1);
 const [subject, parts, out, movesArg] = args;
 if (!subject || !parts || !out) { console.error("usage: look.ts <subject> <parts json> <out dir> <moves json> [--from k] [--state]"); process.exit(2); }
-type Move = "undo" | [number, number, number, number, number?];
+type Move = "undo" | "submit" | [number, number, number, number, number?];
 const moves = JSON.parse(movesArg ?? "[]") as Move[];
 const first = Number.isNaN(from) ? moves.length : from;
 const HERE = resolve(new URL("..", import.meta.url).pathname);
@@ -47,6 +48,13 @@ try {
   await report(0);
   for (const [i, m] of moves.entries()) {
     if (m === "undo") await page.click("#undo");
+    else if (m === "submit") {
+      // a picture partway through what plays out, then wait for its end
+      await page.click("#submit");
+      await page.waitForTimeout(1600);
+      await shot(`${i + 1}-held`); console.log(join(out, `${i + 1}-held.png`));
+      await page.waitForSelector("#done", { state: "attached", timeout: 20000 });
+    }
     else {
       const [x1, y1, x2, y2, held] = m;
       await page.mouse.move(box.x + x1, box.y + y1);

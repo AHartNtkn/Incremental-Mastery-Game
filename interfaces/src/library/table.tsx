@@ -73,6 +73,9 @@ export interface Kind<S extends object = object> {
   draw(s: S, ui: Ui): Svgx;
   drops(s: S): Drop<S>[];
   outlets?(s: S): Outlet[];
+  /** What plays out once the table has been submitted, as states shown one after another, the last one kept. None of
+   *  them has a drop, so what it shows can't be used on the work it was made from. */
+  submitted?(s: S): S[];
   inlets?(s: S): Inlet<S>[];
   /** The line on its card when it is put away. It repeats what was put in, never what came out. */
   card(s: S): string;

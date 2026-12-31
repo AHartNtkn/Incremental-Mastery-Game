@@ -40,3 +40,13 @@ describe("What must be added?", () => {
     expect(topUp.outlets!(s).map((o) => o.value)).toEqual(["5", "5"]);
   });
 });
+
+describe("What must be added?, once submitted", () => {
+  it("plays out with nothing left to move, and keeps the answers", () => {
+    const s = lay(topUp.start({ top: "72" }), 4, true, 1, 0);
+    const frames = topUp.submitted!(s);
+    expect(frames.length).toBeGreaterThan(9);
+    for (const f of frames) expect(topUp.drops(f)).toEqual([]);
+    expect(laid(frames[frames.length - 1], 1, 0)).toEqual({ add: 4, over: true });
+  });
+});
