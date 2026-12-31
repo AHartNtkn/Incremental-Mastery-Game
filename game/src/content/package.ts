@@ -1,7 +1,7 @@
 // One subject's content package, assembled the same way for every subject, the stub included: its DAG
 // (content/<subject>/dag.json; the stub's is game/test-fixtures/stub/dag.json), its skills' problems
 // (content/<subject>/problems/<skill id>.json), the components they are played on (interfaces/src/library/index.ts), its
-// puzzles (interfaces/src/<subject>/puzzles.ts), its players and its town files (game/content/<subject>/, authored;
+// puzzles (interfaces/src/<subject>/puzzles.ts), its players, its cards' words and its town files (game/content/<subject>/, authored;
 // game/TOWN.md) and its coin schedule (game/content/<subject>/coin-schedule.json). Nothing here names a subject.
 
 import type { CoinSchedule } from "../core/coin-schedule";
@@ -9,10 +9,11 @@ import { minutesOf } from "../core/pace";
 import { deadlocked, skillsTaken, type ProblemSet } from "../../../interfaces/src/library/problems";
 import type { Puzzle } from "../../../interfaces/src/library/puzzle";
 import type { Kinds } from "../../../interfaces/src/library/table";
-import type { ContentPackage, DagFile, Lesson, Players, TownFiles } from "./schema";
+import type { CardWords, ContentPackage, DagFile, Lesson, Players, TownFiles } from "./schema";
 import { townOf } from "./town";
 import { monumentNeeds } from "./monuments";
 import { normalize } from "./schema";
+import { deckOf } from "../core/cards";
 
 /** What a subject brings besides its DAG and town. */
 export type SubjectParts = {
@@ -20,6 +21,7 @@ export type SubjectParts = {
   problems?: ProblemSet[];
   kinds?: Kinds;
   players?: Players;
+  cards?: CardWords;
   puzzles?: Record<string, Puzzle>;
 };
 
@@ -43,7 +45,7 @@ export function lessonsOf(dag: DagFile, parts: SubjectParts): Record<string, Les
 
 export function assemble(subject: string, dag: DagFile, parts: SubjectParts, town?: TownFiles, schedule?: CoinSchedule & { subject?: string }, label?: string): { pkg: ContentPackage; notes: string[] } {
   const pkg: ContentPackage = {
-    dag, lessons: lessonsOf(dag, parts), kinds: parts.kinds ?? {}, players: parts.players, puzzles: parts.puzzles ?? {},
+    dag, lessons: lessonsOf(dag, parts), kinds: parts.kinds ?? {}, players: parts.players, cards: parts.cards, puzzles: parts.puzzles ?? {},
     // A schedule built for another DAG's subject is not this one's (game review 19 F2: never computed at load).
     schedule: schedule && schedule.subject === dag.subject ? schedule : undefined,
     town,
@@ -54,6 +56,7 @@ export function assemble(subject: string, dag: DagFile, parts: SubjectParts, tow
   // what is no skill of this subject, refuses here too, before the town is drawn.
   const nodes = normalize(pkg), t = townOf(nodes, pkg.town ?? {});
   for (const m of t.monuments) monumentNeeds(m, pkg.puzzles!, nodes);
+  deckOf(pkg); // refuses a card with no words
   // A skill with no problems can't be taught yet, and is not offered.
   const taught = nodes.filter((n) => n.taught).length;
   if (taught < nodes.length) notes.push(`${taught} of ${nodes.length} skills have problems so far.`);

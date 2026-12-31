@@ -35,6 +35,23 @@ export type DagFile = {
   units?: Record<string, UnitDecl>;
   nodes: DagNode[];
   capstone?: unknown;
+  /** The facts to recall, which are flash cards and no skill's. */
+  cards?: DagCard[];
+};
+
+/** A fact: what it is given and its answer, in the program's own terms ("_" fills an empty place of a number), and the
+ *  skills it belongs with: those that work it out when `worked`, otherwise those that look it up. */
+export type DagCard = { id: string; fact: string; given: (string | number)[]; answer: (string | number)[]; skills: string[]; worked?: boolean };
+
+/** How a subject's facts read (game/content/<subject>/cards.json). */
+export type CardWords = {
+  /** The length of an average skill in program steps, on hard problems: a card, one step, is worth 1 / skillSteps of
+   *  a skill (docs/design.md "What a card is worth"). */
+  skillSteps: number;
+  /** By fact: the sentence, {0} and {1} what it is given and {a} its answer; the words for the program's terms
+   *  ("0:cm" for one that reads differently as {0}); and
+   *  whether its two givens can be asked either way round. */
+  facts: Record<string, { says: string; words?: Record<string, string>; either?: boolean }>;
 };
 
 /** One of a building's upgrades (buildings/<node>/building.json): its id, which names its image beside it
@@ -122,6 +139,8 @@ export type ContentPackage = {
   lessons: Record<string, Lesson>;
   /** The subject's components, by name, that problems and puzzles are played on. */
   kinds: Kinds;
+  /** Present whenever the DAG has cards. */
+  cards?: CardWords;
   /** Present whenever there are problems. */
   players?: Players;
   /** The coin schedule calculated for this content (core/coin-schedule.ts; docs/theory/161). Absent until

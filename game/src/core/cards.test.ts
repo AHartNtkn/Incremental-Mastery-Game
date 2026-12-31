@@ -1,0 +1,81 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import dag from "../../../content/grade4/dag.json";
+import words from "../../content/grade4/cards.json";
+import type { ContentPackage, DagFile } from "../content/schema";
+import { normalize } from "../content/schema";
+import { GROUP, answerCard, buyCards, cardsReward, cardsWorth, deckOf, dueCards, freshCards, isRight, nextGroup, priceOf } from "./cards";
+import { cardPrice, economy, skillPrice } from "./economy";
+import { DAY_MS, newGame, perDayOf, priceNow, type GameState } from "./game";
+import { S0 } from "./memory";
+
+const pkg = { dag: dag as unknown as DagFile, cards: words, lessons: {}, kinds: {}, label: "" } as ContentPackage;
+const nodes = normalize(pkg), deck = deckOf(pkg), card = (id: string) => deck.find((c) => c.id === id)!;
+const at = (g: GameState, days: number): GameState => ({ ...g, offsetMs: g.offsetMs + days * DAY_MS });
+const building = { s: S0, d: 5, last: 0, mastered: false };
+let g: GameState;
+beforeEach(() => {
+  g = newGame("grade4", nodes, cardsWorth(pkg));
+  const n = nodes.find((x) => x.id === "sumof.1")!;
+  g = { ...g, sites: { "sumof.1": "built" }, mem: { [n.unit]: building }, purse: { store: 1e9, center: 0 } };
+});
+
+describe("the cards", () => {
+  it("read as sentences with a written answer", () => {
+    expect(deck).toHaveLength(105);
+    for (const c of deck) { expect(c.asks[0]).toMatch(/\{a\}/); expect(c.asks[0]).not.toMatch(/\{\d\}|undefined/); }
+    expect(card("times:6,8")).toMatchObject({ asks: ["6 × 8 = {a}", "8 × 6 = {a}"], answer: "48" });
+    expect(card("unit:cm,mm")).toMatchObject({ asks: ["1 centimeter = {a} millimeters"], answer: "10" });
+    expect(card("unit:kg,g").answer).toBe("1000");
+    expect(card("anglename:<").answer).toBe("acute");
+    expect(isRight(card("unit:kg,g"), " 1,000")).toBe(true);
+    expect(isRight(card("times:6,8"), "84")).toBe(false);
+  });
+
+  it("are offered after the skill that works them out, or before the one that looks them up", () => {
+    const fresh = (x: GameState) => new Set(freshCards(x, deck).map((c) => c.id.split(":")[0]));
+    expect(fresh({ ...g, sites: {} })).toEqual(new Set());
+    expect(fresh(g)).toEqual(new Set(["plus", "shapename"]));
+    expect(fresh({ ...g, sites: { ...g.sites, "multiply.3": "built" } })).toEqual(new Set(["plus", "shapename", "unit"]));
+  });
+
+  it("are learned when first recalled, come back by FSRS-6, and are mastered on a later day", () => {
+    const id = "plus:2,3";
+    g = buyCards(g, [id], nodes);
+    expect(answerCard(g, id, false, "good", nodes).cards[id]).toBeNull();
+    g = answerCard(g, id, true, "good", nodes);
+    g = answerCard(g, id, true, "good", nodes);
+    expect(g.cards[id]!.mastered).toBe(false);
+    expect(dueCards(g, deck)).toEqual([]);
+    g = at(g, 30);
+    expect(dueCards(g, deck).map((c) => c.id)).toEqual([id]);
+    const missed = answerCard(g, id, false, "good", nodes);
+    expect(missed.cards[id]!.s).toBeLessThan(g.cards[id]!.s);
+    expect(answerCard(missed, id, true, "good", nodes).cards[id]!.mastered).toBe(false);
+    g = answerCard(g, id, true, "good", nodes);
+    expect(g.cards[id]!.mastered).toBe(true);
+    expect(dueCards(g, deck)).toEqual([]);
+  });
+});
+
+describe("what a card is worth (docs/design.md)", () => {
+  it("costs its share of a skill's price, and raises later prices by its share", () => {
+    const { P1, r } = economy();
+    expect(cardPrice(3, words.skillSteps)).toBeCloseTo(P1 * r ** 3, 6);
+    const ids = nextGroup(g, deck), price = priceOf(g, ids), before = priceNow(g);
+    expect(ids).toHaveLength(GROUP);
+    const after = buyCards(g, ids, nodes);
+    expect(g.purse.store - after.purse.store).toBeCloseTo(price, 4);
+    expect(priceOf(after, ids)).toBe(0);
+    expect(priceNow(after) / before).toBeCloseTo(r ** (GROUP / words.skillSteps), 9);
+    expect(before).toBeCloseTo(skillPrice(1), 9);
+  });
+  it("earns its share of a building and raises the rest by its share", () => {
+    const { q, card: w } = economy(), one = perDayOf(g, nodes);
+    expect(cardsReward(g, ["plus:2,3"], nodes)).toBeCloseTo(one * ((1 + w) * q ** w - 1), 6);
+  });
+  it("offers only as many new cards as the town can pay for", () => {
+    const two = priceOf(g, ["plus:2,2", "plus:2,3"]);
+    expect(nextGroup({ ...g, purse: { store: two, center: 0 } }, deck)).toHaveLength(2);
+    expect(nextGroup({ ...g, purse: { store: 0, center: 0 } }, deck)).toHaveLength(0);
+  });
+});

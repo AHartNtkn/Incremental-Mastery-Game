@@ -343,7 +343,7 @@ def build(folder):
         for row in dict.fromkeys(map(tuple, prog.facts[f])):
             if wanted(*row):
                 cards.append(dict(id=f"{f}:{','.join(str(row[i]) for i in given)}", fact=f, given=[row[i] for i in given],
-                                  answer=[x for i, x in enumerate(row) if i not in given], skills=sorted(home)))
+                                  answer=[x for i, x in enumerate(row) if i not in given], skills=sorted(home), worked=bool(does)))
     up = {b: {a for a in t if ":" not in a} for b, t in up.items() if ":" not in b}
     text = {n: show(rs[0]) if len(rs) == 1 else " or ".join(", ".join(map(show, x.head + x.guard)) for x in rs)
             + (" <=> " if rs[0].drop else " ==> ") + ", ".join(map(show, rs[0].body)) for n, rs in rule.items()}

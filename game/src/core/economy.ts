@@ -8,8 +8,11 @@
 //   as possible to one next price per day's income (theory/166 §4). The start's size R from "The start": the
 //   smallest for which, from then on, the typical (middle) pace's day of income stays below two next prices.
 //   Nothing here is typed: skillEconomy computes it from the course when it loads.
+// - A flash card counts as a fraction of a skill everywhere (design.md "What a card is worth"): with c cards at
+//   fraction w, "n purchases" and "b buildings" above include c·w, so a card's price is its share of the price line
+//   and its income is w of a building's.
 
-import type { Memory } from "./memory";
+import type { Memory, SkillMem } from "./memory";
 import { nextInterval, recall, sLapse, sSuccess, nextD } from "./memory";
 import { D_LESSON, END_HARVEST, FIRST_LESSON_EARNS, PACE_LEAST_MINUTES, PACE_MOST_MINUTES, S0, S_MASTERED, TUNING } from "./constants.generated";
 
@@ -18,7 +21,9 @@ export { TUNING };
 /** The skill economy of one course: the rate scale s and income factor q, the price factor r and first price P₁,
  *  the starting fund, R, the skills the start buys (the free first among them), and what the prices were set
  *  for: "steady" (theory/166 §4) or "floor" (theory/160 §4, only when the course gives no lesson minutes). */
-export type SkillEconomy = { s: number; q: number; r: number; P1: number; fund: number; R: number; basis: "steady" | "floor" };
+export type SkillEconomy = { s: number; q: number; r: number; P1: number; fund: number; R: number; basis: "steady" | "floor";
+  /** What one flash card counts for, as a fraction of a skill; 0 without cards. */
+  card: number };
 
 type CourseNode = { id: string; prereqs: string[]; after: string[]; minutes?: { lesson: number; review: number } };
 
@@ -106,10 +111,11 @@ function floorPrices(N: number, s: number, q: number, m0: number): { r: number; 
   return { r, P1: (s * m0 * R * Math.pow(q, R)) / Math.pow(r, R), R };
 }
 
-/** The course's skill economy (theory/160 §3 for s and q; theory/166 §4 for prices and the start). */
-export function skillEconomy(nodes: CourseNode[]): SkillEconomy {
-  const N = nodes.length;
-  if (N < 1 + 1) throw new Error("a skill economy needs at least two skills");
+/** The course's skill economy (theory/160 §3 for s and q; theory/166 §4 for prices and the start), with its flash cards:
+ *  how many, and what each counts for. The steady player the prices are fitted to takes no cards. */
+export function skillEconomy(nodes: CourseNode[], cards: { count: number; worth: number } = { count: 0, worth: 0 }): SkillEconomy {
+  const N = nodes.length + cards.count * cards.worth;
+  if (nodes.length < 1 + 1) throw new Error("a skill economy needs at least two skills");
   const m0 = Math.log1p(nextInterval(S0)), mM = Math.log1p(nextInterval(S_MASTERED));
   // The scale: s·q·m₀ = FIRST_LESSON_EARNS and s·q^N·N·m_M = END_HARVEST.
   const q = Math.pow((END_HARVEST * m0) / (FIRST_LESSON_EARNS * N * mM), 1 / (N - 1));
@@ -118,7 +124,7 @@ export function skillEconomy(nodes: CourseNode[]): SkillEconomy {
   const { r, P1, R } = steady ? steadyPrices(nodes, s, q) : floorPrices(N, s, q, m0);
   let fund = 0;
   for (let n = 1; n < R; n++) fund += P1 * Math.pow(r, n);
-  return { s, q, r, P1, fund, R, basis: steady ? "steady" : "floor" };
+  return { s, q, r, P1, fund, R, basis: steady ? "steady" : "floor", card: cards.worth };
 }
 
 let current: SkillEconomy | undefined;
@@ -136,16 +142,25 @@ export const bought = (sites: Record<string, unknown>) => Object.keys(sites).len
 /** The buildings built: every lesson passed. */
 export const builtCount = (sites: Record<string, unknown>) => Object.values(sites).filter((s) => s === "built").length;
 
+/** The flash cards bought, by card id: each one's memory, or null until it is first recalled. */
+export type Cards = Record<string, SkillMem | null>;
+export const cardsLearned = (cards: Cards) => Object.values(cards).filter(Boolean).length;
+/** How far along the price line the town is: the skills bought, and the cards at their fraction. */
+export const position = (sites: Record<string, unknown>, cards: Cards) => bought(sites) + Object.keys(cards).length * economy().card;
+/** The price of `k` cards from position x: their share of the price line. A whole skill's worth costs what a skill does. */
+export const cardPrice = (x: number, k: number) => (economy().P1 * (Math.pow(economy().r, x + k * economy().card) - Math.pow(economy().r, x))) / (economy().r - 1);
+
 /** The next skill's price after n bought; the first is free ("The start"). */
 export const skillPrice = (n: number) => (n === 0 ? 0 : economy().P1 * Math.pow(economy().r, n));
 
 /** A building's inspiration per day with `b` buildings built, its skill's unit at stability `stab`. */
 export const buildingRate = (b: number, stab: number) => economy().s * Math.pow(economy().q, b) * Math.log1p(nextInterval(stab));
 
-/** Each built building's rate per day, by node id. */
-export function rates(nodes: { id: string; unit: string }[], sites: Record<string, unknown>, mem: Memory): Record<string, number> {
-  const b = builtCount(sites), out: Record<string, number> = {};
+/** Each built building's rate per day, by node id, and each learned card's, by card id. */
+export function rates(nodes: { id: string; unit: string }[], sites: Record<string, unknown>, mem: Memory, cards: Cards = {}): Record<string, number> {
+  const b = builtCount(sites) + cardsLearned(cards) * economy().card, out: Record<string, number> = {};
   for (const n of nodes) if (sites[n.id] === "built" && mem[n.unit]) out[n.id] = buildingRate(b, mem[n.unit].s);
+  for (const [id, m] of Object.entries(cards)) if (m) out[id] = economy().card * buildingRate(b, m.s);
   return out;
 }
 

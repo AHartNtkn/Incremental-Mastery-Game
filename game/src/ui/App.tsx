@@ -19,6 +19,8 @@ import { canBuy, canBuyMonument, coinsShown, setCoinSchedule, setPuzzles, type C
 import { gap } from "../core/puzzles";
 import { MonumentPanel, PuzzleCard, monumentLabel } from "./Monument";
 import { noSchedule } from "../core/coin-schedule";
+import { answerCard, buyCards, cardsWorth, deckOf, dueCards, freshCards } from "../core/cards";
+import { FlashCards } from "./FlashCards";
 import { countdown, dayBar, researchBar } from "./clock";
 
 const saveKey = (pkg: ContentPackage) => `mastery-town:${pkg.dag.subject}`;
@@ -30,12 +32,12 @@ function load(pkg: ContentPackage): GameState {
       const g = JSON.parse(raw) as GameState;
       // a building whose skill the graph no longer has is dropped
       const ids = new Set(pkg.dag.nodes.map((n) => n.id));
-      if (g.content === pkg.dag.subject) return { ...g, sites: Object.fromEntries(Object.entries(g.sites).filter(([id]) => ids.has(id))) };
+      if (g.content === pkg.dag.subject) return { ...g, cards: g.cards ?? {}, sites: Object.fromEntries(Object.entries(g.sites).filter(([id]) => ids.has(id))) };
     }
   } catch {
     /* a fresh town */
   }
-  return newGame(pkg.dag.subject, normalize(pkg));
+  return newGame(pkg.dag.subject, normalize(pkg), cardsWorth(pkg));
 }
 
 // One icon per kind of thing that can happen, used on the bubble and on the bar that leads to it.
@@ -55,7 +57,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   useMemo(() => {
     setUpgrades(Object.fromEntries(Object.entries(town.plots).map(([id, p]) => [id, p.levels])));
     setCoinSchedule(pkg.schedule ?? noSchedule());
-    setSkillEconomy(skillEconomy(nodes));
+    setSkillEconomy(skillEconomy(nodes, cardsWorth(pkg)));
     // Each monument's puzzle, with what its bonus reads: its metrics' bounds, the curated gap g_best and ε (puzzles.ts).
     setPuzzles(Object.fromEntries(town.monuments.map((m) => {
       const p = puzzles[m.puzzle], bounds = p.metrics.map((x) => ({ worst: x.worst, ideal: x.ideal }));
@@ -72,6 +74,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [note, setNote] = useState<{ title: string; text: string } | null>(null);
   const [monument, setMonument] = useState<string | null>(null);
   const [hushed, setHushed] = useState(isQuiet);
+  const deck = useMemo(() => deckOf(pkg), [pkg]);
+  const [recalling, setRecalling] = useState(false);
   const [playing, setPlaying] = useState<string | null>(null);
   // the building or upgrade arriving now; it starts once its card is closed, and a tap ends it
   const [arriving, setArriving] = useState<Arriving | undefined>();
@@ -113,8 +117,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   // The music gains each neighborhood's instrument with its first building, and there is none while a problem is open.
   const instruments = [...new Set(g.events.flatMap((e) => (e.kind === "lesson" && e.ok && e.node && town.neighborhoodOf[e.node] ? [town.neighborhoodOf[e.node].instrument] : [])))].join();
   useEffect(() => setInstruments(instruments ? instruments.split(",") : []), [instruments]);
-  const studying = !!open || !!playing;
+  const studying = !!open || !!playing || recalling;
   useEffect(() => { setMusic(!studying); return () => setMusic(false); }, [studying]);
+  const cardsDue = dueCards(g, deck).length, cardsNew = freshCards(g, deck).length;
   const ripe = g.purse.center;
   const perDay = perDayOf(g, nodes);
   const untilFull = daysUntilFull(g.purse, perDay);
@@ -216,7 +221,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         plots={plots}
         town={town}
         arriving={open ? undefined : arriving}
-        still={!!open || !!playing}
+        still={studying}
         keep={`mastery-town-day:${pkg.dag.subject}`}
         hall={ripe >= 0.5 ? { kind: "harvest", label: `${ICON.harvest} +${inspiration(ripe)}` } : undefined}
         monuments={town.monuments.map((m) => {
@@ -247,6 +252,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <span className="meter"><i style={{ width: `${100 * day.fill}%` }} /></span>
           <span className="rate">{`${ICON.day} New day in ${countdown(day.left)}`}</span>
         </div>
+        {(cardsDue > 0 || cardsNew > 0) && (
+          <button onClick={() => { setPeek(null); setNote(null); setMonument(null); setRecalling(true); }}>
+            {`🃏 ${[cardsDue && `${cardsDue} to recall`, cardsNew && `${cardsNew} new`].filter(Boolean).join(", ")}`}
+          </button>
+        )}
         {coinsShown() && <CoinHud g={g} nodes={nodes} />}
         {gain && <div key={gain.k} className="gain">{gain.text}</div>}
       </div>
@@ -279,6 +289,12 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         <PuzzleCard pkg={pkg} puzzle={puzzles[playing]}
           onSolved={(scores) => setG((x) => solvePuzzle(x, nodes, playing, scores))}
           onClose={() => setPlaying(null)} />
+      )}
+      {recalling && (
+        <FlashCards g={g} deck={deck} nodes={nodes} wordsPerMinute={pkg.players?.wordsPerMinute}
+          onBuy={(ids) => setG((x) => buyCards(x, ids, nodes))}
+          onAnswer={(id, ok, grade) => { const next = answerCard(g, id, ok, grade, nodes); setG((x) => answerCard(x, id, ok, grade, nodes)); flash(perDayOf(next, nodes) - perDayOf(g, nodes)); }}
+          onClose={() => setRecalling(false)} />
       )}
       {card && open && (
         <Card
@@ -340,7 +356,7 @@ function DevTools({ g, setG, pkg, nodes, onArrive }: { onArrive: () => void; g: 
           a.click();
         }}>Export</button>
         <label className="filebtn">Import<input type="file" accept="application/json" onChange={(e) => e.target.files?.[0]?.text().then((t) => setG(() => JSON.parse(t)))} /></label>
-        <button onClick={() => { if (armed) { setG(() => newGame(pkg.dag.subject, nodes)); setArmed(false); } else setArmed(true); }}>{armed ? "Erase and restart" : "New town"}</button>
+        <button onClick={() => { if (armed) { setG(() => newGame(pkg.dag.subject, nodes, cardsWorth(pkg))); setArmed(false); } else setArmed(true); }}>{armed ? "Erase and restart" : "New town"}</button>
         <button className="ghost" onClick={() => setOpenPanel(false)}>×</button>
       </div>
     </div>

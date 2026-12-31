@@ -4,7 +4,7 @@
 import { D_LESSON, S0, d0, expose, firstStability, nextD, observe, observeSameDay, ratingOf, sSameDay, unitRecall, type Exposure, type Grade, type Memory, type UnitMem } from "./memory";
 import { S0_AGAIN } from "./constants.generated";
 import { gradeOf, type Paces } from "./pace";
-import { bought, collect, dailyRate, economy, gather, rates, setSkillEconomy, skillEconomy, skillPrice, type Purse } from "./economy";
+import { collect, dailyRate, economy, gather, position, rates, setSkillEconomy, skillEconomy, skillPrice, type Cards, type Purse } from "./economy";
 import { Model, SimState, frontier, nextDueDays, planDay } from "./planner";
 import { accrue, buyItem, buyMonument, income, recordSolution, newCoins, type CoinItem, type Coins } from "./coins";
 import type { Node } from "../content/schema";
@@ -44,6 +44,8 @@ export type GameState = {
   /** Per skill, the memory of each of its hard problems the player has met, by problem id (note 129 §3;
    *  game/src/core/problems.ts): unmet problems are posed first, then the one least likely recalled. */
   problems: Record<string, Record<string, UnitMem>>;
+  /** The flash cards bought (cards.ts). */
+  cards: Cards;
 };
 
 export const nowMs = (g: GameState) => Date.now() + g.offsetMs;
@@ -86,14 +88,14 @@ export function dayKey(ms: number): string {
 }
 
 /** A new town on the course `nodes`, whose skill economy it puts in force and whose starting fund it holds. */
-export function newGame(content: string, nodes: Node[]): GameState {
+export function newGame(content: string, nodes: Node[], cards?: { count: number; worth: number }): GameState {
   const g: GameState = {
     content, offsetMs: 0, mem: {}, sites: {}, purse: { store: 0, center: 0 }, tick: 0,
-    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(0), problems: {},
+    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(0), problems: {}, cards: {},
   };
   g.tick = nowDays(g);
   g.coins = newCoins(nowLattice(g));
-  setSkillEconomy(skillEconomy(nodes));
+  setSkillEconomy(skillEconomy(nodes, cards));
   g.purse.store = economy().fund;
   return g;
 }
@@ -116,7 +118,7 @@ export function settle(g: GameState, nodes: Node[]): GameState {
 }
 
 /** The town's inspiration per day now. */
-export const perDayOf = (g: GameState, nodes: Node[]) => dailyRate(rates(nodes, g.sites, g.mem));
+export const perDayOf = (g: GameState, nodes: Node[]) => dailyRate(rates(nodes, g.sites, g.mem, g.cards));
 
 /** Bring the state up to the current time: gather the income and, on a new day, plan. */
 export function advance(g: GameState, nodes: Node[], model: Model): GameState {
@@ -159,7 +161,7 @@ export function lessonChoices(g: GameState, nodes: Node[], model: Model): string
 }
 
 /** The next skill's price now: P₁·r^n after n bought, the first free. */
-export const priceNow = (g: GameState) => skillPrice(bought(g.sites));
+export const priceNow = (g: GameState) => skillPrice(position(g.sites, g.cards));
 
 export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= priceNow(g);
 
@@ -189,7 +191,7 @@ export function buy(g: GameState, n: Node): GameState {
  * the recall at the next day start and stamped there, so practice on consecutive days is one day apart and the
  * memory model is told how much time really passed (design.md "Late reviews are rated honestly").
  */
-function practiceDay(g: GameState): { at: number; stamp: number } {
+export function practiceDay(g: GameState): { at: number; stamp: number } {
   const at = latticeDay(nowMs(g));
   return { at, stamp: at + 1 };
 }
@@ -271,7 +273,7 @@ export const recallOf = (g: GameState, u: string) => unitRecall(g.mem, u, nowLat
 export type Reward = { perDay: number; coinsPerDay: number };
 
 function rewardAfter(g: GameState, mem: Memory, nodes: Node[], sites = g.sites): Reward {
-  const perDay = dailyRate(rates(nodes, sites, mem)) - dailyRate(rates(nodes, g.sites, g.mem));
+  const perDay = perDayOf({ ...g, sites, mem }, nodes) - perDayOf(g, nodes);
   const t = nowLattice(g);
   const coinsPerDay = income(g.coins, mem, nodes, (id) => sites[id] === "built", t) - income(g.coins, g.mem, nodes, builtIn(g), t);
   return { perDay, coinsPerDay };
