@@ -131,8 +131,9 @@ export type Act = {
   pose: (seat: number, k: number, thing?: Thing) => Pose;
   /** What lies on the ground, drawn under everyone. */
   flat?: ((s: Solids, k: number, thing?: Thing) => Dot[] | void)[];
-  /** What stands or moves, each drawn about its own x and y and sorted with the residents. */
-  stand?: { x: number | ((k: number) => number); y: number | ((k: number) => number); draw: (s: Solids, k: number, thing?: Thing) => Dot[] | void }[];
+  /** What stands or moves, each drawn about its own x and y and sorted with the residents. `needs`: only there when that
+   *  upgrade of the building is bought, such as a roof's posts, drawn again to stand in front of someone. */
+  stand?: { needs?: string; x: number | ((k: number) => number); y: number | ((k: number) => number); draw: (s: Solids, k: number, thing?: Thing) => Dot[] | void }[];
 };
 /** An upgrade's own thing, for an activity done with one: drawn about (x, y, z), its middle on the ground or in a hand. */
 export type Thing = (s: Solids, x: number, y: number, z: number, k: number) => Dot[] | void;

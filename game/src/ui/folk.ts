@@ -102,6 +102,7 @@ class Folk implements Mover {
         this.strip(`${at.does}:${part}`, () => ({ w: THING.w, h: THING.h, foot: THING.foot, n: act.loop, draw: (i) => draw((s) => make(s, i), THING.w, THING.h, THING.foot) }));
       act.flat?.forEach((f, i) => all.push({ id: `${id}:flat${i}`, x: at.at.x, y: at.at.y, depth: at.on ? at.on.front - FOOT + .5 : 0, ground: !at.on, k, strip: thing(`flat${i}`, f) }));
       act.stand?.forEach((o, i) => {
+        if (o.needs && !at.has?.has(o.needs)) return;
         const num = (v: number | ((k: number) => number)) => (typeof v === "number" ? v : v(k)), y = at.at.y - num(o.y) * AWAY;
         all.push({ id: `${id}:stand${i}`, x: at.at.x + num(o.x) * ACROSS, y, depth: depthAt(at, y), k, strip: thing(`stand${i}`, o.draw) });
       });
