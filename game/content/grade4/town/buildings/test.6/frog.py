@@ -11,7 +11,7 @@ def draw(k):
         for dx in (.9, 1.54):
             k.ball("orange", dx * s, -.85, z + .14, .2)
     k.ball("orange", 0, .25, z + 1.2, 1.3, .92)
-    k.ball("cream", 0, -.62, z + .65, .72, .75)   # the pale throat
+    k.ball("bread", 0, -.62, z + .65, .72, .75)   # the pale throat
     for s in (-1, 1):
         k.ball("orange", .76 * s, -.2, z + 2.25, .66)
         k.ball("white", .76 * s, -.7, z + 2.32, .4)
