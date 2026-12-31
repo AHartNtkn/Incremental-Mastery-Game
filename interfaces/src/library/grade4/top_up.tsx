@@ -1,146 +1,157 @@
-// "What must be added?": a tower of digits. Between two neighbours hangs a place for what is added to the left one to
-// reach the right one. It is laid on one of two ways, straight on or over a ten, and is itself a digit of the next row
-// down. Nothing is added up on screen, and nothing says whether a digit is right.
+// "What must be added?": a tower of amounts. Between two neighbours hangs a bead string: the player pulls out of it what
+// is added to the left one to reach the right one, along the line that stays under ten or the line that goes past it.
+// The beads pulled are themselves a number of the next row down. Nothing says whether they are right; once submitted,
+// the adding plays out down the tower.
 import { translate, type Svgx } from "dragology";
-import { clearDigits, digitDrops, freshDigits, laidTile, rack, rackRect, rackSize, type DigitPlace, type Digits } from "../digits";
-import { C, TILE, digit, wanted } from "../look";
+import { C, digit, wanted } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Ui } from "../table";
 
+const WAYS = ["under", "over"] as const;
+type Way = (typeof WAYS)[number];
+type Made = { k: number; way: Way };
 type S = {
   /** The top row; a missing digit is an empty place that takes a number. */
   top: (number | undefined)[];
-  /** The digit tiles; a place is "row.i.way": row r hangs under row r-1, its place i between places i and i+1 there. */
-  tiles: Digits;
+  /** The beads pulled out, by "row.place": row r hangs under row r-1, its place i between places i and i+1 there. */
+  made: Partial<Record<string, Made>>;
   /** Once submitted, how far the adding has played out. */
   ran?: number;
 };
 
-const DX = 86, DY = 69, ST = { w: 46, h: 52 }, PAD = 12, TOP = 4;
-const WAYS = ["under", "over"] as const;
-type Way = (typeof WAYS)[number];
+const DX = 150, DY = 69, ST = { w: 46, h: 52 }, PAD = 12, TOP = 6, FRAME = { w: 146, h: 60 };
+/** The bead strings inside a frame, from its middle: the line of each way, where the pull rests, and where the pull
+ *  stands once k beads are out, with a little room after the fifth. */
+const LINE: Record<Way, number> = { over: -13, under: 13 };
+const REST = -60;
+const spot = (k: number) => -37 + k * 11 + (k >= 5 ? 5 : 0);
 
 const n = (s: S) => s.top.length;
-const width = (s: S) => Math.max(n(s) * DX, rackSize(10).w) + 2 * PAD;
-const rackAt = (s: S) => rackRect((width(s) - rackSize(10).w) / 2, TOP + n(s) * DY + 4, 10);
-const height = (s: S) => rackAt(s).y + rackSize(10).h + 4;
+const width = (s: S) => n(s) * DX + 2 * PAD;
+const height = (s: S) => TOP + n(s) * DY;
 /** The middle of place i of row r. */
-const at = (s: S, r: number, i: number) => ({ x: (width(s) - n(s) * DX) / 2 + i * DX + (r * DX) / 2 + DX / 2, y: TOP + r * DY + ST.h / 2 });
+const at = (r: number, i: number) => ({ x: PAD + i * DX + (r * DX) / 2 + DX / 2, y: TOP + r * DY + ST.h / 2 });
 const places = (s: S) => Array.from({ length: n(s) - 1 }, (_, k) => k + 1).flatMap((r) => Array.from({ length: n(s) - r }, (_, i) => ({ r, i, key: `${r}.${i}` })));
-/** The tile laid between two digits, and the way it took. */
-const taken = (s: S, key: string) => WAYS.map((way) => ({ way, tile: s.tiles.laid[`${key}.${way}`] })).find((x) => x.tile);
-/** The digit that stands at place i of row r, if one does. */
-const value = (s: S, r: number, i: number): number | undefined => (r === 0 ? s.top[i] : taken(s, `${r}.${i}`)?.tile.d);
-/** Whether a tile can be laid there: both digits above it stand. */
+/** The number that stands at place i of row r, if one does. */
+const value = (s: S, r: number, i: number): number | undefined => (r === 0 ? s.top[i] : s.made[`${r}.${i}`]?.k);
+/** Whether beads can be pulled there: both numbers above stand. */
 const open = (s: S, r: number, i: number) => value(s, r - 1, i) !== undefined && value(s, r - 1, i + 1) !== undefined;
 
-/** What the player laid at place i of row r (from 1). */
+/** What the player made at place i of row r (from 1). */
 export const laid = (s: S, r: number, i: number) => {
-  const c = taken(s, `${r}.${i}`);
-  return c ? { add: c.tile.d, over: c.way === "over" } : undefined;
+  const c = s.made[`${r}.${i}`];
+  return c ? { add: c.k, over: c.way === "over" } : undefined;
 };
-
-const wayX = (way: Way) => (way === "under" ? -20 : 20);
-const placeAt = (s: S, r: number, i: number, way: Way) => ({ x: at(s, r, i).x + wayX(way) - TILE.w / 2, y: at(s, r, i).y - 10 });
 
 // ---- once submitted -----------------------------------------------------------------------------------------------
 /** The ticks one row takes: nine to count, and some to settle. */
 const ROW_TICKS = 12;
 /** How many ticks into its count a place of row r is; below 0, not begun. */
 const into = (s: S, r: number) => (s.ran ?? -1) - (r - 1) * ROW_TICKS;
-/** Whether the tile under two digits, added to the left one by its way, makes the right one. */
+/** Whether the beads under two numbers, added to the left one by their line, make the right one. */
 function holds(s: S, r: number, i: number): boolean {
-  const c = taken(s, `${r}.${i}`), a = value(s, r - 1, i), b = value(s, r - 1, i + 1);
-  return !!c && a !== undefined && b !== undefined && a + c.tile.d === b + (c.way === "over" ? 10 : 0);
+  const c = s.made[`${r}.${i}`], a = value(s, r - 1, i), b = value(s, r - 1, i + 1);
+  return !!c && a !== undefined && b !== undefined && a + c.k === b + (c.way === "over" ? 10 : 0);
 }
 /** Whether it holds, and everything it hangs from. */
 const sound = (s: S, r: number, i: number): boolean => r === 0 || (holds(s, r, i) && sound(s, r - 1, i) && sound(s, r - 1, i + 1));
 /** A place has played out when its count is over. */
-const settled = (s: S, r: number, i: number) => into(s, r) > (taken(s, `${r}.${i}`)?.tile.d ?? 0);
-/** How a place has come to rest: held, broken by its own tile, or hanging from something broken. */
+const settled = (s: S, r: number, i: number) => into(s, r) > (s.made[`${r}.${i}`]?.k ?? 0);
+/** How a place has come to rest: held, broken by its own beads, or hanging from something broken. */
 const rest = (s: S, r: number, i: number) => (!settled(s, r, i) ? undefined : !holds(s, r, i) ? "broken" : sound(s, r, i) ? "held" : "loose");
 const playOut = (s: S): S[] => Array.from({ length: (n(s) - 1) * ROW_TICKS + 1 }, (_, t) => ({ ...s, ran: t }));
 
+// ---- drops ---------------------------------------------------------------------------------------------------------
 function drops(s: S): Drop<S>[] {
   if (s.ran !== undefined) return [];
-  const list: DigitPlace[] = places(s).flatMap((p) => WAYS.map((way) => ({
-    name: `${p.key}.${way}`,
-    zone: { x: at(s, p.r, p.i).x + (way === "under" ? -40 : 1), y: at(s, p.r, p.i).y - 29, w: 39, h: 60 },
-    step: () => (open(s, p.r, p.i) || taken(s, p.key) ? { skill: "plus:ad" } : undefined),
-  })));
-  // two digits hold one tile between them, so a tile on one way sends back the one on the other
-  return digitDrops(s.tiles, list, rackAt(s), (tiles, m) => ({
-    ...s, tiles: m.to ? clearDigits(tiles, [m.to.endsWith(".under") ? m.to.replace(/under$/, "over") : m.to.replace(/over$/, "under")]) : tiles,
-  }));
+  const out: Drop<S>[] = [];
+  for (const p of places(s)) {
+    const now = s.made[p.key];
+    if (!now && !open(s, p.r, p.i)) continue;
+    // every length of either line, and back to rest: a slide, so the beads come out as they are pulled
+    for (const way of WAYS) for (let k = 0; k <= 9; k++) {
+      if (now?.way === way && now.k === k) continue;
+      out.push({ piece: `pull${p.key}`, step: { skill: "plus:ad" }, to: { ...s, made: { ...s.made, [p.key]: { k, way } } } });
+    }
+    if (now) {
+      const made = { ...s.made };
+      delete made[p.key];
+      out.push({ piece: `pull${p.key}`, step: "move", to: { ...s, made } });
+    }
+  }
+  return out;
 }
 
-const OVER = "#6d28d9", UNDER = "#57534e";
+// ---- the drawing ---------------------------------------------------------------------------------------------------
+const OVER = "#6d28d9", UNDER = "#57534e", BEAD = "#b45309";
 /** The mark of a way: straight on, or up over a ten. */
 const mark = (way: Way) => (way === "over"
-  ? <g><path d="M-9 4C-9 -7 7 -7 7 2" fill="none" stroke={OVER} strokeWidth={2.5} strokeLinecap="round" /><path d="M3 -1L7 4L11 -1" fill="none" stroke={OVER} strokeWidth={2.5} strokeLinecap="round" /></g>
-  : <g><path d="M-9 0H8M3 -5L9 0L3 5" fill="none" stroke={UNDER} strokeWidth={2.5} strokeLinecap="round" /></g>);
+  ? <g><path d="M-6 3C-6 -6 5 -6 5 1" fill="none" stroke={OVER} strokeWidth={2.2} strokeLinecap="round" /><path d="M2 -2L5 3L8 -2" fill="none" stroke={OVER} strokeWidth={2.2} strokeLinecap="round" /></g>
+  : <g><path d="M-6 0H6M2 -4L7 0L2 4" fill="none" stroke={UNDER} strokeWidth={2.2} strokeLinecap="round" /></g>);
 
-/** Under two digits: a frame that holds both ways, hung from the digit on its left and the one on its right. It is
- *  faint until both stand. */
-function between(s: S, p: { r: number; i: number; key: string }): Svgx {
-  const l = at(s, p.r - 1, p.i), rt = at(s, p.r - 1, p.i + 1), m = at(s, p.r, p.i), y = l.y + (p.r === 1 ? ST.h / 2 : 31);
-  const ready = open(s, p.r, p.i) || !!taken(s, p.key), how = rest(s, p.r, p.i);
-  // once its count has begun a place shows only the way taken, so that what is counted reads as that way's sum; a way
-  // that the sum didn't take is left crooked
-  const c = taken(s, p.key), from = value(s, p.r - 1, p.i), playing = into(s, p.r) >= 0 && !!c;
-  const shownWays = playing ? [c.way] : [...WAYS];
-  const wrongWay = playing && settled(s, p.r, p.i) && from !== undefined && from + c.tile.d >= 10 !== (c.way === "over");
-  // held: the two joins close up; broken: they part; loose: they stay, faint, with nothing under them
+/** Under two numbers: the frame with its two bead strings, hung from the one on its left and the one on its right. It
+ *  is faint until both stand. */
+function frame(s: S, ui: Ui, p: { r: number; i: number; key: string }): Svgx {
+  const l = at(p.r - 1, p.i), rt = at(p.r - 1, p.i + 1), m = at(p.r, p.i), y = l.y + (p.r === 1 ? ST.h / 2 : FRAME.h / 2 + 1);
+  const c = s.made[p.key], how = rest(s, p.r, p.i), ready = open(s, p.r, p.i) || !!c;
+  const from = value(s, p.r - 1, p.i), playing = into(s, p.r) >= 0 && !!c;
+  // once its count has begun a frame shows only the way taken; a way the sum didn't take is left crooked
+  const wrongWay = playing && settled(s, p.r, p.i) && from !== undefined && from + c.k >= 10 !== (c.way === "over");
   const join = how === "broken"
-    ? `M${l.x} ${y}l4 4M${m.x - 26} ${m.y - 29}l-4 -4M${rt.x} ${y}l-4 4M${m.x + 26} ${m.y - 29}l4 -4`
-    : `M${l.x} ${y}L${m.x - 26} ${m.y - 29}M${rt.x} ${y}L${m.x + 26} ${m.y - 29}`;
+    ? `M${l.x} ${y}l4 3M${m.x - 34} ${m.y - 30}l-5 -3M${rt.x} ${y}l-4 3M${m.x + 34} ${m.y - 30}l5 -3`
+    : `M${l.x} ${y}L${m.x - 34} ${m.y - 30}M${rt.x} ${y}L${m.x + 34} ${m.y - 30}`;
+  const tip = how === "broken" ? 6 : how === "loose" ? 3 : 0;
+  const counted = playing ? Math.min(into(s, p.r), c.k) : 0;
   return (
-    <g id={`between${p.key}`} opacity={!ready ? 0.3 : how === "loose" ? 0.55 : 1}>
-      <path id={`join${p.key}.${how === "broken" ? "parted" : "whole"}`} d={join} fill="none" stroke={how === "held" ? C.ink : "#a8a29e"} strokeWidth={how === "held" ? 6 : 3} strokeLinecap="round" />
+    <g id={`frame${p.key}`} opacity={!ready ? 0.3 : how === "loose" ? 0.55 : 1}>
+      <path id={`join${p.key}.${how === "broken" ? "parted" : "whole"}`} d={join} fill="none" stroke={how === "held" ? C.ink : "#a8a29e"} strokeWidth={how === "held" ? 5 : 3} strokeLinecap="round" />
       <g transform={translate(m.x, m.y)}>
-        <g transform={`rotate(${how === "broken" ? 8 : how === "loose" ? 4 : 0})`}>
-          <rect transform={translate(-41, -29)} width={82} height={60} rx={12} fill={how === "held" ? "#dbe4ef" : "#eef2f7"} stroke={how === "held" ? C.ink : C.muted} strokeWidth={how === "held" ? 3 : 1.5} />
+        <g transform={`rotate(${tip})`}>
+          <rect transform={translate(-FRAME.w / 2, -FRAME.h / 2)} width={FRAME.w} height={FRAME.h} rx={14} fill={how === "held" ? "#dbe4ef" : "#f6ecd6"} stroke={how === "held" ? C.ink : "#b08650"} strokeWidth={how === "held" ? 3 : 1.5} />
+          {WAYS.map((way) => (
+            <line x1={-40} x2={spot(9) + 2} y1={LINE[way]} y2={LINE[way]} stroke="#b08650" strokeWidth={2.5} strokeLinecap="round" opacity={playing && c.way !== way ? 0 : 1} />))}
+          {(playing ? [c.way] : [...WAYS]).map((way) => (
+            <g id={`mark${p.key}.${way}`} transform={translate(REST, LINE[way] + (way === "over" ? -6 : 6))}>
+              <g transform={`rotate(${wrongWay ? 45 : 0})`}>{mark(way)}</g>
+            </g>))}
         </g>
       </g>
-      {shownWays.map((way) => (
-        <g id={`mark${p.key}.${way}`} transform={translate(m.x + wayX(way), m.y - 20)}>
-          <g transform={`rotate(${wrongWay ? 40 : 0})`}>{mark(way)}</g>
-        </g>))}
-      {(playing ? [] : WAYS).map((way) => (
-        <g id={`empty${p.key}.${way}`} transform={translate(m.x + wayX(way) - TILE.w / 2, m.y - 10)}>
-          <rect width={TILE.w} height={TILE.h} rx={7} fill={C.paper} stroke={way === "over" ? OVER : C.muted} strokeWidth={1.5} strokeDasharray="5 4" />
-          <path d={`M${TILE.w / 2 - 7} ${TILE.h / 2}h14M${TILE.w / 2} ${TILE.h / 2 - 7}v14`} stroke={C.muted} strokeWidth={2.5} strokeLinecap="round" />
-        </g>))}
+      {c ? (
+        <g {...ui.piece(`beads${p.key}`)} transform={translate(m.x, m.y + LINE[c.way])}>
+          {Array.from({ length: c.k }, (_, j) => (
+            <g id={`bead${p.key}.${j}`} transform={translate(spot(j), 0)}>
+              <circle r={5.5} fill={j < counted ? C.ink : BEAD} />
+              <circle transform={translate(-1.6, -1.8)} r={1.5} fill={C.paper} opacity={0.6} />
+            </g>))}
+        </g>) : null}
+      <g {...ui.piece(`pull${p.key}`)} transform={c ? translate(m.x + spot(c.k), m.y + LINE[c.way]) : translate(m.x + REST + 14, m.y)}>
+        <rect transform={translate(-10, -13)} width={20} height={26} fill="transparent" />
+        <rect transform={translate(-4.5, -10)} width={9} height={20} rx={4.5} fill={playing ? C.muted : "#2563eb"} />
+      </g>
     </g>);
 }
 
-/** The adding, counting up from the left digit by as much as the tile says, in the place beside the tile. */
+/** The adding, counting up from the left number by as many beads as were pulled, on the other line. */
 function count(s: S, p: { r: number; i: number; key: string }): Svgx {
-  const c = taken(s, p.key)!, a = value(s, p.r - 1, p.i), m = at(s, p.r, p.i);
+  const c = s.made[p.key]!, a = value(s, p.r - 1, p.i), m = at(p.r, p.i);
   if (a === undefined) return <g id={`count${p.key}`} />;
   const other: Way = c.way === "under" ? "over" : "under";
-  const now = a + Math.min(into(s, p.r), c.tile.d);
   return (
-    <g id={`count${p.key}`} transform={translate(m.x + wayX(other) - TILE.w / 2, m.y - 10)} pointerEvents="none">
-      <rect width={TILE.w} height={TILE.h} rx={19} fill={C.ink} />
-      <text transform={translate(TILE.w / 2, TILE.h / 2 + 7)} textAnchor="middle" fontSize={20} fontWeight={700} fill={C.paper}>{String(now)}</text>
+    <g id={`count${p.key}`} transform={translate(m.x + 54, m.y + LINE[other])} pointerEvents="none">
+      <rect transform={translate(-15, -12)} width={30} height={24} rx={12} fill={C.ink} />
+      <text transform={translate(0, 6)} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.paper}>{String(a + Math.min(into(s, p.r), c.k))}</text>
     </g>);
 }
 
 function draw(s: S, ui: Ui): Svgx {
   return (
     <g>
-      {places(s).map((p) => between(s, p))}
       {s.top.map((d, i) => (
-        <g id={`top${i}`} transform={translate(at(s, 0, i).x - ST.w / 2, at(s, 0, i).y - ST.h / 2)}>
+        <g id={`top${i}`} transform={translate(at(0, i).x - ST.w / 2, at(0, i).y - ST.h / 2)}>
           {d === undefined ? wanted({ x: 0, y: 0, ...ST }) : digit(d, ST)}
         </g>))}
-      <g id="store" opacity={s.ran === undefined ? 1 : 0.25}>{rack(s.tiles, ui, rackAt(s), 10)}</g>
-      {places(s).map((p) => {
-        const c = taken(s, p.key);
-        return c ? laidTile(c.tile, ui, placeAt(s, p.r, p.i, c.way)) : null;
-      })}
-      {places(s).map((p) => (into(s, p.r) >= 0 && taken(s, p.key) ? count(s, p) : null))}
-      {places(s).map((p) => (taken(s, p.key) ? <g id={`read${p.key}.${taken(s, p.key)!.way}`} /> : null))}
+      {places(s).map((p) => frame(s, ui, p))}
+      {places(s).map((p) => (into(s, p.r) >= 0 && s.made[p.key] ? count(s, p) : null))}
+      {places(s).map((p) => (s.made[p.key] ? <g id={`read${p.key}.${s.made[p.key]!.way}`} /> : null))}
     </g>);
 }
 
@@ -148,17 +159,17 @@ function draw(s: S, ui: Ui): Svgx {
 function start(g: Record<string, unknown>): S {
   const d = (v: unknown) => (v !== undefined && /^\d$/.test(String(v)) ? Number(v) : undefined);
   const top = typeof g.top === "string" && /^\d{2,5}$/.test(g.top) ? [...g.top].map(Number) : [d(g.from), d(g.to)];
-  return { top, tiles: freshDigits() };
+  return { top, made: {} };
 }
 
 /** The digits carried into empty places, when the top row isn't given. */
 function inlets(s: S): Inlet<S>[] {
-  if (n(s) !== 2 || taken(s, "1.0")) return [];
+  if (n(s) !== 2 || s.made["1.0"]) return [];
   const out: Inlet<S>[] = [];
   s.top.forEach((v, i) => {
     if (v !== undefined) return;
     out.push({
-      type: "number", zone: { x: at(s, 0, i).x - ST.w / 2, y: at(s, 0, i).y - ST.h / 2, ...ST },
+      type: "number", zone: { x: at(0, i).x - ST.w / 2, y: at(0, i).y - ST.h / 2, ...ST },
       put: (x) => (/^\d$/.test(String(x)) ? { ...s, top: s.top.map((p, j) => (j === i ? Number(x) : p)) } : s),
     });
   });
@@ -168,16 +179,16 @@ function inlets(s: S): Inlet<S>[] {
 export const topUp: Kind<S> = {
   kind: "top-up",
   name: "What must be added?",
-  skills: { "plus:ad": "Lay a digit on one of the two ways between two digits." },
+  skills: { "plus:ad": "Pull beads out on one of the two lines between two numbers." },
   start,
   size: (s) => ({ w: width(s), h: height(s) }),
   draw,
   drops,
-  // each card laid can be carried off as a number; each place that holds one reads as its amount, under the way taken,
-  // which is what a problem asks of the table
+  // the beads pulled can be carried off as a number; each place reads as its amount, under the way taken, which is what
+  // a problem asks of the table
   outlets: (s): Outlet[] => places(s).flatMap((p) => {
-    const c = taken(s, p.key);
-    return c ? [{ piece: c.tile.id, type: "number", value: String(c.tile.d) }, { piece: `read${p.key}.${c.way}`, type: "laid", value: String(c.tile.d) }] : [];
+    const c = s.made[p.key];
+    return c ? [...(c.k ? [{ piece: `beads${p.key}`, type: "number", value: String(c.k) }] : []), { piece: `read${p.key}.${c.way}`, type: "laid", value: String(c.k) }] : [];
   }),
   inlets,
   submitted: playOut,
