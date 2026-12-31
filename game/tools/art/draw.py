@@ -7,6 +7,10 @@
     python3 game/tools/art/draw.py <subject> <skill> preview <out.png>    the building, each upgrade on it and all of them, large, and
                                                                           the building in its street at the size it is seen
 
+    python3 game/tools/art/draw.py <subject> <skill> finished <drawing.py> <out.png>
+                                                                          one drawing of the whole finished place, large and in
+                                                                          its street
+
 A piece's drawing is a file beside the images it makes, game/content/<subject>/town/buildings/<skill>/: building.py, or
 <upgrade id>.py. It defines draw(k), k being the kit (kit.py): (0, 0, 0) is the middle of the building's front at the
 ground. The images are building.png, ground.png (its doorstep and the shadows on the ground, drawn under everything that
@@ -222,7 +226,8 @@ def preview(out, art, subject, skill, zoom=4):
     names = [n for n in art if n not in ("building", "ground")]
     views = [[art["ground"], art["building"]]] + [[art["ground"], art["building"], art[n]] for n in names]
     if len(names) > 1:
-        views.append([art["ground"], art["building"], *(art[n] for n in names)])
+        for some in (names[::2], names[1::2], names):   # two halves, as if bought in different orders, and all of them
+            views.append([art["ground"], art["building"], *(art[n] for n in some)])
     shown = [over(ground, *v).resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST) for v in views]
     folder, upgrades, _ = load(subject, skill)
     spots = [u["life"]["at"] for u in upgrades if u["id"] in names and "at" in (u.get("life") or {})]
@@ -236,6 +241,24 @@ def preview(out, art, subject, skill, zoom=4):
     sheet = Image.new("RGB", (across * SHOWN * zoom, -(-len(shown) // across) * HEIGHT * zoom))
     for i, v in enumerate(shown):
         sheet.paste(v.convert("RGB"), (i % across * SHOWN * zoom, i // across * HEIGHT * zoom))
+    sheet.save(out)
+
+
+def finished(source, out, subject, skill, zoom=6):
+    """One drawing of the whole finished place: large on its own ground, and in its street at the size it is seen in the game."""
+    width = load(subject, skill)[2]
+    k = kit(skill)
+    k.at(0, 0)
+    runpy.run_path(str(source))["draw"](k)
+    _, stands, lies = layers(k.solids)
+    check("the finished place", k.solids, stands[..., 3] > 0, width)
+    large = over(street(subject, skill, WIDTH, HEIGHT), lies, stands).resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST)
+    place = street(subject, skill, SHOWN * zoom // 2, HEIGHT * zoom // 2, True)
+    for a in (lies, stands):
+        lay(place, Image.fromarray(a), place.width // 2, place.height // 2)
+    sheet = Image.new("RGB", (2 * large.width, large.height))
+    sheet.paste(large.convert("RGB"), (0, 0))
+    sheet.paste(place.resize(large.size, Image.NEAREST).convert("RGB"), (large.width, 0))
     sheet.save(out)
 
 
@@ -270,6 +293,8 @@ def main(args):
     if rest[:1] == ["brief"]:
         return brief(subject, skill, *rest[1:])
     folder, upgrades, width = load(subject, skill)
+    if rest[:1] == ["finished"]:
+        return finished(rest[1], rest[2], subject, skill)
     if rest[:1] == ["preview"]:
         return preview(rest[1], pieces(folder, skill, upgrades, width), subject, skill)
     art = pieces(folder, skill, upgrades, width, rest or None)
