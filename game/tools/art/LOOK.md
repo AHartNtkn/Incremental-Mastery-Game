@@ -18,7 +18,7 @@ This is for whoever draws a building, an upgrade or a piece of scenery. The look
 
 1. Run `python3 game/tools/art/draw.py <subject> <skill> brief`, or `brief <upgrade id>` for an upgrade. It tells you the skill, its rule, its neighborhood and what already stands there.
 2. Write `building.py`, or `<upgrade id>.py`, in the building's folder: a line saying what it is, then `draw(k)`. The point (0, 0, 0) is the middle of the building's front, on the ground. x runs right, y away from us, z up. `k` has the solids (`scene.py`) and the shared parts, such as doors, windows, awnings and flags (`kit.py`). The materials are listed in `look.py`.
-3. Run `draw.py <subject> <skill> preview out.png` and look at it. Change it and look again until you'd be proud of it. Then run `draw.py <subject> <skill>` to make the images.
+3. Run `draw.py <subject> <skill> preview out.png` and look at it. The last picture shows it in its street at the size it is seen in the game: it has to be clear there, not only large. Change it and look again until you'd be proud of it. Then run `draw.py <subject> <skill>` to make the images.
 
 ## A good building
 
@@ -29,7 +29,8 @@ This is for whoever draws a building, an upgrade or a piece of scenery. The look
 - It has a door on the ground, facing us, at the same size as everyone's, and usually windows. They make a pencil sharpener read as a house.
 - It uses two or three main colours and one bright accent. Its walls should stand out from its neighborhood's ground.
 - It is between 5 and 9 units wide, 3 to 4.5 deep and 5 to 11 tall. The tool refuses one wider than 9.4. Nothing stands more than 1.2 in front of the front wall, because the street is there.
-- A number or a sum on a sign must be right.
+- A number or a sum on a sign must be right, and big enough to read from the street: `letter=2`.
+- A line drawn in the air, such as a chalk outline, is at least .3 thick and has `no_shadow=True`.
 
 ## A good upgrade
 

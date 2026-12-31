@@ -4,7 +4,8 @@
     python3 game/tools/art/draw.py <subject> <skill> [piece ...]          draws the building and each upgrade that has a
                                                                           drawing, or only the pieces named
     python3 game/tools/art/draw.py <subject> scenery [name ...]           draws the town's other sprites
-    python3 game/tools/art/draw.py <subject> <skill> preview <out.png>    the building, each upgrade on it and all of them, large
+    python3 game/tools/art/draw.py <subject> <skill> preview <out.png>    the building, each upgrade on it and all of them, large, and
+                                                                          the building in its street at the size it is seen
 
 A piece's drawing is a file beside the images it makes, game/content/<subject>/town/buildings/<skill>/: building.py, or
 <upgrade id>.py. It defines draw(k), k being the kit (kit.py): (0, 0, 0) is the middle of the building's front at the
@@ -143,23 +144,55 @@ def check(name, solids, own):
 SHOWN = 160
 
 
-def over(*images):
-    """The layers on plain paving, without the canvas's empty sides."""
-    base = Image.new("RGBA", (WIDTH, HEIGHT), "#d7ae76")
+def street(subject, skill, across, down, neighbors=False):
+    """The town's own ground around the skill's plot, `across` by `down`, with the plot in the middle; with the neighbors, what
+    is finished around it stands there too. Plain paving in a town whose ground isn't drawn."""
+    town = ROOT / "game/content" / subject / "town"
+    layout = json.loads((town / "layout.json").read_text())
+    base, here = Image.new("RGBA", (across, down), "#d7ae76"), layout["plots"].get(skill)
+    if not here or not (town / "scenery/ground.png").exists():
+        return base
+    left, top = here["x"] - across // 2, here["y"] - down // 2
+    base.paste(Image.open(town / "scenery/ground.png").convert("RGBA"), (layout["ground"]["x"] - left, layout["ground"]["y"] - top))
+    if neighbors:
+        stand = [(p, town / "buildings" / i) for i, p in layout["plots"].items() if i != skill and (town / "buildings" / i / "building.png").exists()]
+        for name in ("ground", "building"):
+            for p, folder in sorted(stand, key=lambda s: s[0]["y"]):
+                lay(base, Image.open(folder / f"{name}.png").convert("RGBA"), p["x"] - left, p["y"] - top)
+    return base
+
+
+def lay(base, art, x, y):
+    """Lays the image on the base with its middle at (x, y), whatever of it falls inside."""
+    whole = Image.new("RGBA", base.size)
+    whole.paste(art, (x - art.width // 2, y - art.height // 2))
+    base.alpha_composite(whole)
+
+
+def over(ground, *images):
+    """The layers on the ground, without the canvas's empty sides."""
+    base = ground.copy()
     for a in images:
         base.alpha_composite(Image.fromarray(a))
     return base.crop((WIDTH // 2 - SHOWN // 2, 0, WIDTH // 2 + SHOWN // 2, HEIGHT))
 
 
-def preview(out, art, zoom=4):
+def preview(out, art, subject, skill, zoom=4):
+    """Each piece large on its own ground, and last the building in its street at the size it is seen in the game."""
+    ground = street(subject, skill, WIDTH, HEIGHT)
     names = [n for n in art if n not in ("building", "ground")]
     views = [[art["ground"], art["building"]]] + [[art["ground"], art["building"], art[n]] for n in names]
     if len(names) > 1:
         views.append([art["ground"], art["building"], *(art[n] for n in names)])
-    across = min(4, len(views))
-    sheet = Image.new("RGB", (across * SHOWN * zoom, -(-len(views) // across) * HEIGHT * zoom))
-    for i, v in enumerate(views):
-        sheet.paste(over(*v).resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST).convert("RGB"), (i % across * SHOWN * zoom, i // across * HEIGHT * zoom))
+    shown = [over(ground, *v).resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST) for v in views]
+    place = street(subject, skill, SHOWN * zoom // 2, HEIGHT * zoom // 2, True)
+    for a in [art["ground"], art["building"], *(art[n] for n in names)]:
+        lay(place, Image.fromarray(a), place.width // 2, place.height // 2)
+    shown.append(place.resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST))
+    across = min(4, len(shown))
+    sheet = Image.new("RGB", (across * SHOWN * zoom, -(-len(shown) // across) * HEIGHT * zoom))
+    for i, v in enumerate(shown):
+        sheet.paste(v.convert("RGB"), (i % across * SHOWN * zoom, i // across * HEIGHT * zoom))
     sheet.save(out)
 
 
@@ -192,7 +225,7 @@ def main(args):
         return brief(subject, skill, *rest[1:])
     folder, upgrades = load(subject, skill)
     if rest[:1] == ["preview"]:
-        return preview(rest[1], pieces(folder, skill, upgrades))
+        return preview(rest[1], pieces(folder, skill, upgrades), subject, skill)
     art = pieces(folder, skill, upgrades, rest or None)
     for name in rest or art:
         Image.fromarray(art[name]).save(folder / f"{name}.png", optimize=True)

@@ -29,7 +29,8 @@ def bitmap(text):
 
 class Scene:
     """Solids, each with a material (look.py MATERIALS). `tag` says what the solids added next belong to, `at` moves the
-    origin they are placed from, and `base` moves a whole drawing, origins and all."""
+    origin they are placed from, and `base` moves a whole drawing, origins and all. Any solid may be given no_shadow=True (lines
+    drawn in the air, things that glow) or its own colour="#rrggbb", and a box may be given text, ink and letter."""
 
     def __init__(self):
         self.solids, self.base, self.o, self.tag = [], (0, 0, 0), (0, 0, 0), "building"
