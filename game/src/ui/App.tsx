@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { GROWTH_MAX } from "../content/canvas";
 import type { ContentPackage, Node } from "../content/schema";
 import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
@@ -155,7 +154,6 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     return [{
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
       fill: researching ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !researching && forecastDone ? `${ICON.research} –` : undefined,
-      growth: m ? Math.min(GROWTH_MAX, Math.log2(1 + m.s / 4)) : 0,
       flourishes: flourishesOf(g.coins, n.id),
       buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id, learnedCount(g)),
     }];

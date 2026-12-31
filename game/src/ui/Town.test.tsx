@@ -26,7 +26,7 @@ describe("the town draws the town file's monuments", () => {
     const t = townOf(nodes, { layout: { plots: { ...STUB.town!.layout!.plots!, [id]: { x: 0, y: 0 } } }, buildings: Object.fromEntries(nodes.map((n) => [n.id, { upgrades: two }])),
       art: { [`buildings/${id}/building`]: { src: "h0.png", width: 20, height: 16 }, [`buildings/${id}/workshop`]: { src: "mill.png", width: 20, height: 16 } } });
     const plot = (bought: number) => renderToStaticMarkup(createElement(Town, {
-      plots: [{ node: nodes[0], state: "built", fill: 0, growth: 0, flourishes: t.plots[id].levels.slice(0, bought) }], town: t, monuments: [],
+      plots: [{ node: nodes[0], state: "built", fill: 0, flourishes: t.plots[id].levels.slice(0, bought) }], town: t, monuments: [],
       onBubble: () => {}, onBuilding: () => {}, onGround: () => {},
     }));
     // Each image is centred on the plot; the upgrades bought are laid over the building in the order bought.
@@ -38,7 +38,7 @@ describe("the town draws the town file's monuments", () => {
   it("draws a building that is arriving out of its paper, with no bar until it stands, and an arriving upgrade in its place", () => {
     const id = nodes[0].id, bought = town.plots[id].levels.slice(0, 2);
     const arrive = (upgrade?: string) => renderToStaticMarkup(createElement(Town, {
-      plots: [{ node: nodes[0], state: "built", fill: 0, growth: 0, barLabel: "soon", flourishes: bought }], town, monuments: [], arriving: { id, upgrade, k: 1 },
+      plots: [{ node: nodes[0], state: "built", fill: 0, barLabel: "soon", flourishes: bought }], town, monuments: [], arriving: { id, upgrade, k: 1 },
       onBubble: () => {}, onBuilding: () => {}, onGround: () => {},
     }));
     expect(arrive()).toContain('class="popup"');

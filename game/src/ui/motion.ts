@@ -37,7 +37,7 @@ export function between(a: Frame, b: Frame, t: number): Frame {
 }
 const box = (f: Frame) => `${f.x} ${f.y} ${f.w} ${f.h}`;
 
-/** Glides an svg's view to `to` whenever `to` changes, from wherever it is. Returns the viewBox to draw it with first. */
+/** Glides an svg's view to `to` whenever `to` changes, from wherever it is, or goes there at once when `ms` is 0. Returns the viewBox to draw it with first. */
 export function useGlide(svg: RefObject<SVGSVGElement | null>, to: Frame, ms: number): string {
   const [first] = useState(() => box(to));
   const at = useRef(to);
@@ -45,7 +45,7 @@ export function useGlide(svg: RefObject<SVGSVGElement | null>, to: Frame, ms: nu
     const from = at.current;
     const show = (f: Frame) => { at.current = f; svg.current?.setAttribute("viewBox", box(f)); };
     if (box(from) === box(to)) return;
-    if (lessMotion()) return show(to);
+    if (lessMotion() || !ms) return show(to);
     let start: number | undefined;
     let h = requestAnimationFrame(function step(now) {
       start ??= now;

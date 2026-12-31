@@ -1,60 +1,80 @@
-"""Give every DAG node without a plot a place in its subject's town, and drop the plots of nodes the DAG no
-longer has (game/content/<subject>/town/layout.json).
+"""Give every skill without a plot a spot in its subject's town, and take back the plots of skills the graph no longer has.
 
     python3 game/tools/place_plots.py <subject>
 
-The layout is a chosen input (design.md, the player's screen: the layout is ours), seeded once by
-seed_layout.py; this tool keeps it whole when the DAG grows or is recut, without moving any plot that
-stands. Plots for nodes the DAG lacks go; the game refuses a node with no plot. A new node takes
-the free cell of seed_layout's grid nearest the middle of the plots of its components (the skills its
-work calls, dag.json `components`), so a composite skill stands among the buildings of the skills it
-puts together, as seed_layout groups a district; a node none of whose components stands yet takes the
-free cell nearest the hall. Nodes are placed shallowest first (seed_layout's depth), so each one's
-components are already placed where they can be. A cell is free when no plot stands on it.
+The town's plan is already there (game/content/<subject>/town/layout.json): neighborhoods, each with its spots. A plot is one
+spot given to one skill. This never moves a plot that stands. A new skill joins the neighborhood its plot already names, or
+else the one where most of the skills it contains (dag.json `components`, then `prereqs`) have theirs, and takes that
+neighborhood's free spot nearest the hall. When there are several to place, the ones a player can reach soonest choose first,
+so each neighborhood fills outward from the middle of the town. A full neighborhood stops it: its plan needs more spots.
 """
-import json, math, sys
+import json
+import math
+import random
+import sys
+from collections import Counter
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from seed_layout import DX, DY, R_INNER, SQUASH   # noqa: E402  the one grid every plot stands on
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def main(subject: str) -> None:
-    dag = json.loads((ROOT / "content" / subject / "dag.json").read_text())
-    path = ROOT / "game" / "content" / subject / "town" / "layout.json"
+def soonest(nodes, orders=300):
+    """Each skill's place in the order skills are learned, averaged over random orders that respect the prerequisites."""
+    pick, total = random.Random(0), Counter()
+    for _ in range(orders):
+        waiting, known = set(nodes), set()
+        for turn in range(len(nodes)):
+            i = pick.choice(sorted(i for i in waiting if known.issuperset(nodes[i]["prereqs"])))
+            waiting.remove(i)
+            known.add(i)
+            total[i] += turn
+    return {i: total[i] / orders for i in nodes}
+
+
+def place(layout, nodes):
+    """The layout's plots with every skill of `nodes` placed; returns them, the ones placed and the ones dropped."""
+    hoods = layout.get("neighborhoods", {})
+    if not any(h.get("spots") for h in hoods.values()):
+        raise SystemExit("this town has no plan yet: layout.json needs neighborhoods with spots")
+    plots = {i: p for i, p in layout.get("plots", {}).items() if i in nodes}
+    dropped = [i for i in layout.get("plots", {}) if i not in nodes]
+    taken = {(p["x"], p["y"]) for p in plots.values() if "x" in p}
+    new = [i for i in nodes if "x" not in plots.get(i, {})]
+    when = soonest(nodes) if new else {}
+    for i in sorted(new, key=lambda i: (when[i], i)):
+        home = plots.get(i, {}).get("neighborhood")
+        for kin in ("components", "prereqs"):
+            homes = Counter(plots[c]["neighborhood"] for c in nodes[i].get(kin, []) if c != i and "neighborhood" in plots.get(c, {}))
+            home = home or (homes.most_common(1)[0][0] if homes else None)
+        free = [s for h in ([home] if home else hoods) for s in hoods[h]["spots"] if (s["x"], s["y"]) not in taken]
+        if not free:
+            raise SystemExit(f"{i}: {home or 'the town'} has no free spot; add some to its plan")
+        spot = min(free, key=lambda s: (math.hypot(s["x"], s["y"]), s["x"]))
+        home = home or next(h for h in hoods if spot in hoods[h]["spots"])
+        taken.add((spot["x"], spot["y"]))
+        plots[i] = {"x": spot["x"], "y": spot["y"], "neighborhood": home}
+    return plots, new, dropped
+
+
+def main(subject):
+    path = ROOT / "game/content" / subject / "town/layout.json"
     layout = json.loads(path.read_text())
-    nodes = {n["id"]: n for n in dag["nodes"]}
-    plots = {k: v for k, v in layout["plots"].items() if k in nodes}
-    dropped = sorted(set(layout["plots"]) - set(plots))
-    depth: dict = {}
+    nodes = {n["id"]: n for n in json.loads((ROOT / "content" / subject / "dag.json").read_text())["nodes"]}
+    layout["plots"], placed, dropped = place(layout, nodes)
+    write(path, layout)
+    print(f"placed {len(placed)}: {', '.join(placed) or 'none'}; dropped {len(dropped)}: {', '.join(dropped) or 'none'}")
 
-    def deep(i):
-        if i not in depth:
-            depth[i] = 1 + max((deep(q) for q in nodes[i].get("prereqs", []) if q in nodes), default=-1)
-        return depth[i]
 
-    taken = {(v["x"], v["y"]) for v in plots.values()}
-    n = int(math.sqrt(len(nodes))) + 10
-    cells = []
-    for row in range(-n, n + 1):
-        for col in range(-n, n + 1):
-            x, y = round((col + (row % 2) / 2) * DX), round(row * DY)
-            if math.hypot(x, y / SQUASH) >= R_INNER and (x, y) not in taken:
-                cells.append((x, y))
-    placed = []
-    for i in sorted((i for i in nodes if i not in plots), key=lambda i: (deep(i), i)):
-        near = [plots[c] for c in nodes[i].get("components", []) if c in plots]
-        cx = sum(p["x"] for p in near) / len(near) if near else 0.0
-        cy = sum(p["y"] for p in near) / len(near) if near else 0.0
-        best = min(cells, key=lambda c: (math.hypot(c[0] - cx, (c[1] - cy) / SQUASH), math.hypot(c[0], c[1] / SQUASH), c))
-        cells.remove(best)
-        plots[i] = {"x": best[0], "y": best[1]}
-        placed.append(i)
-    layout["plots"] = plots      # standing plots keep their order, new ones follow
-    path.write_text(json.dumps(layout, indent=1) + "\n")
-    print(f"{path}: placed {len(placed)} ({', '.join(placed)}); dropped {len(dropped)} ({', '.join(dropped)})")
+def write(path, layout):
+    """One spot, street or plot a line, so that a change to one reads as one."""
+    def lines(v, depth):
+        inside = list(v.values()) if isinstance(v, dict) else v if isinstance(v, list) else []
+        if not any(isinstance(i, (dict, list)) for i in inside):
+            return json.dumps(v, ensure_ascii=False)
+        items = [f"{json.dumps(k, ensure_ascii=False)}: {lines(i, depth + 1)}" for k, i in v.items()] if isinstance(v, dict) else [lines(i, depth + 1) for i in v]
+        a, b = "{}" if isinstance(v, dict) else "[]"
+        return a + "\n" + ",\n".join(" " * (depth + 1) + i for i in items) + "\n" + " " * depth + b
+    path.write_text(lines(layout, 0) + "\n")
 
 
 if __name__ == "__main__":

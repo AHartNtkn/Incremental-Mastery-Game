@@ -6,36 +6,52 @@
 //
 // Every skill must have a plot in layout.json (game/tools/place_plots.py places new ones); a skill without one
 // stops the game from loading. Art the folder doesn't have is a placeholder: a node with no building.png gets
-// one of the defaults' stopgap houses turned to a hue, both by a hash of its id; an upgrade with no image
-// shows its icon at the next spot; the hall stands at the origin. Files for anything the town doesn't draw
+// one of the defaults' stopgap houses, by a hash of its id; an upgrade with no image
+// shows its icon at the next spot; the hall stands at the origin; a town with no plan has no streets and a plain ground. Files for anything the town doesn't draw
 // are ignored. A building's images are layers of one canvas (src/content/art.ts), so an upgrade image whose
 // size differs from its building's stops the game from loading, naming the file.
 
-import type { Flourish, Monument, Neighborhood, Node, Point, Sprite, TownFiles } from "./schema";
-import { PX_PER_UNIT, TOWN_DEFAULTS, type TownDefaults } from "./art";
+import type { Flourish, Layout, Monument, Neighborhood, Node, Point, Sprite, TownFiles } from "./schema";
+import { TOWN_DEFAULTS, type TownDefaults } from "./art";
 
-/** A building as drawn: where it stands, its art, the hue rotation (degrees) a placeholder house is drawn with,
- *  its own upgrades in level order, their art by upgrade id, and where an upgrade with no art shows its icon. */
-export type Building = Point & { building?: Sprite; hue?: number; levels: Flourish[]; upgrades: Record<string, Sprite>; spots: Point[] };
+/** Something that stands in the town, and the layer under it: its doorstep and the shadows it casts. */
+export type Standing = { art?: Sprite; ground?: Sprite };
 
-/** The parts of the town that are not buildings, each one PNG image of scenery/. */
-export const SCENERY = ["ground", "foundation", "site", "site-laid", "hall", "monument"] as const;
+/** A building as drawn: where it stands, its art and the layer under it, its own upgrades in level order, their art by
+ *  upgrade id, and where an upgrade with no art shows its icon. */
+export type Building = Point & { building?: Sprite; ground?: Sprite; levels: Flourish[]; upgrades: Record<string, Sprite>; spots: Point[] };
+
+/** The parts of the town every town has besides its buildings and its ground, each a sprite of scenery/ with its layer
+ *  underneath, <name>-ground. */
+export const SCENERY = ["site", "site-laid", "hall", "monument"] as const;
 
 /** The town as drawn: every node placed, every sprite chosen. */
 export type Town = {
   hall: Point;
+  /** The ground's image, and the corner it is laid from; without one it repeats as a tile. */
+  ground?: { sprite: Sprite; at?: Point };
+  /** The part of the ground that is town, which the view keeps to. */
+  city: Point & { w: number; h: number };
   plots: Record<string, Building>;
   /** The neighborhood each plot is in, for the plots that are in one. */
   neighborhoodOf: Record<string, Neighborhood>;
+  /** What stands on each spot until a plot does. */
+  until: (Point & Standing)[];
+  /** What always stands along the streets. */
+  props: (Point & { art: Sprite })[];
+  /** The streets, as points and the pairs of points they join. */
+  streets?: Layout["streets"];
   /** The number of upgrades every building has (design.md A8). */
   levels: number;
-  scenery: Partial<Record<(typeof SCENERY)[number], Sprite>>;
+  scenery: Record<(typeof SCENERY)[number], Standing>;
   /** Each monument's own art (monuments/<id>.png), or the scenery's monument. */
-  monumentArt: Record<string, Sprite | undefined>;
-  growth: { base: number; step: number };
+  monumentArt: Record<string, Standing>;
   /** The monuments monuments.json places (their puzzles' openings are derived in src/content/monuments.ts). */
   monuments: Monument[];
 };
+
+/** How far a building's canvas reaches around its plot: what a town with no plan of its own is framed by. */
+const REACH = 120;
 
 const hash = (s: string) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 17);
 
@@ -57,17 +73,24 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
     if (seen.has(m.id)) throw new Error(`town monuments.json: monument ${m.id} is declared twice`);
     seen.add(m.id);
   }
-  const stopgaps = Object.keys(defaults.art).filter((k) => k.startsWith("stopgap/")).sort();
+  const standing = (key: string): Standing => ({ art: art[key] ?? defaults.art[key], ground: art[key] ? art[`${key}-ground`] : defaults.art[`${key}-ground`] });
+  /** A sprite layout.json names, which must be there. */
+  const named = (name: string) => {
+    const s = standing(`scenery/${name}`);
+    if (!s.art) throw new Error(`town layout.json uses scenery/${name}.png, which isn't there`);
+    return s as Standing & { art: Sprite };
+  };
+  const stopgaps = Object.keys(defaults.art).filter((k) => k.startsWith("stopgap/") && !k.endsWith("-ground")).sort();
   const dress = (n: Node, at: Point): Building => {
     const drawn = art[`buildings/${n.id}/building`];
-    const fallback = stopgaps.length ? defaults.art[stopgaps[hash(n.id + "s") % stopgaps.length]] : undefined;
+    const stopgap = stopgaps.length ? standing(stopgaps[hash(n.id) % stopgaps.length]) : {};
     const levels = upgradesOf(n.id);
     const ups = Object.fromEntries(levels.flatMap((u) => (art[`buildings/${n.id}/${u.id}`] ? [[u.id, art[`buildings/${n.id}/${u.id}`]]] : [])));
     const canvas = drawn ?? Object.values(ups)[0];
     for (const [id, s] of Object.entries(ups))
       if (canvas && (s.width !== canvas.width || s.height !== canvas.height))
-        throw new Error(`town buildings/${n.id}/${id}.png is ${s.width * PX_PER_UNIT}×${s.height * PX_PER_UNIT} pixels, but the images of buildings/${n.id}/ are ${canvas.width * PX_PER_UNIT}×${canvas.height * PX_PER_UNIT}: a building's images are layers of one canvas`);
-    return { x: at.x, y: at.y, building: drawn ?? fallback, hue: drawn ? undefined : hash(n.id), levels, upgrades: ups, spots: own[n.id]?.spots ?? defaults.building.spots ?? [] };
+        throw new Error(`town buildings/${n.id}/${id}.png is ${s.width}×${s.height} pixels, but the images of buildings/${n.id}/ are ${canvas.width}×${canvas.height}: a building's images are layers of one canvas`);
+    return { x: at.x, y: at.y, building: drawn ?? stopgap.art, ground: drawn ? art[`buildings/${n.id}/ground`] : stopgap.ground, levels, upgrades: ups, spots: own[n.id]?.spots ?? defaults.building.spots ?? [] };
   };
   const hall = layout.hall ?? { x: 0, y: 0 };
   const plots: Town["plots"] = {};
@@ -81,15 +104,22 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
     if (!found) throw new Error(`town layout.json puts ${n.id} in the neighborhood ${id}, which it doesn't have`);
     neighborhoodOf[n.id] = found;
   }
-  const scenery = Object.fromEntries(SCENERY.map((p) => [p, art[`scenery/${p}`] ?? defaults.art[`scenery/${p}`]]));
+  const scenery = Object.fromEntries(SCENERY.map((p) => [p, standing(`scenery/${p}`)])) as Town["scenery"];
+  const ground = art["scenery/ground"] ? { sprite: art["scenery/ground"], at: layout.ground } : defaults.art["scenery/ground"] && { sprite: defaults.art["scenery/ground"] };
+  const all = [hall, ...Object.values(plots), ...monuments], xs = all.map((p) => p.x), ys = all.map((p) => p.y);
+  const x = Math.min(...xs) - REACH, y = Math.min(...ys) - REACH;
   return {
     hall,
+    ground,
+    city: layout.city ?? { x, y, w: Math.max(...xs) + REACH - x, h: Math.max(...ys) + REACH - y },
     plots,
     neighborhoodOf,
+    until: Object.values(layout.neighborhoods ?? {}).flatMap((h) => h.spots ?? []).flatMap((s) => (s.until ? [{ x: s.x, y: s.y, ...named(s.until) }] : [])),
+    props: (layout.props ?? []).map((p) => ({ x: p.x, y: p.y, art: named(p.art).art })),
+    streets: layout.streets,
     levels: counts.size ? [...counts][0] : 0,
     scenery,
-    monumentArt: Object.fromEntries(monuments.map((m) => [m.id, art[`monuments/${m.id}`] ?? scenery.monument])),
-    growth: layout.growth ?? { base: 1, step: 0 },
+    monumentArt: Object.fromEntries(monuments.map((m) => [m.id, art[`monuments/${m.id}`] ? standing(`monuments/${m.id}`) : scenery.monument])),
     monuments,
   };
 }

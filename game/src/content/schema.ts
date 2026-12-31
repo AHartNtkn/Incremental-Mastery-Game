@@ -40,16 +40,29 @@ export type DagFile = {
 export type Flourish = { id: string; icon: string; name: string };
 export type Point = { x: number; y: number };
 
-/** A sprite: one PNG image (its URL) and its width and height in town units (src/content/art.ts), drawn with its
- *  centre at its anchor (a plot, the hall); the ground repeats as a tile of that size. */
+/** A sprite: one PNG image (its URL) and its width and height in pixels, which are town units, drawn with its centre at
+ *  its anchor (a plot, the hall). */
 export type Sprite = { src: string; width: number; height: number };
 
-/** One of the town's neighborhoods: its name, and the instrument it brings to the town's music (src/ui/music.ts). */
-export type Neighborhood = { name: string; instrument: string };
+/** A place a building can stand: the street point its door opens onto (an index into streets.points), and the sprite of
+ *  scenery/ that stands there until a building's plot does. */
+export type Spot = Point & { door?: number; until?: string };
 
-/** layout.json: where the hall and each node's plot stand (plots keyed by node id), the town's neighborhoods by id and
- *  the one each plot is in, and how a building grows with its research (drawn at scale base + step × growth). */
-export type Layout = { hall?: Point; plots?: Record<string, Point & { neighborhood?: string }>; neighborhoods?: Record<string, Neighborhood>; growth?: { base: number; step: number } };
+/** One of the town's neighborhoods: its name, the instrument it brings to the town's music (src/ui/music.ts), its colour,
+ *  its spots, and its open square, kept for a monument. */
+export type Neighborhood = { name: string; instrument: string; colour?: string; spots?: Spot[]; square?: Spot };
+
+/** layout.json: where the hall and each node's plot stand (plots keyed by node id, each on a spot of its neighborhood); the
+ *  corner the ground's image is laid from (without one, the image repeats as a tile); the part of it that is town, which
+ *  the view keeps to; the neighborhoods by id; the streets, as points and the pairs of points they join; and what always
+ *  stands along them, each a sprite of scenery/. */
+export type Layout = {
+  hall?: Point; ground?: Point; city?: Point & { w: number; h: number };
+  neighborhoods?: Record<string, Neighborhood>;
+  streets?: { points: [number, number][]; links: [number, number][] };
+  props?: (Point & { art: string })[];
+  plots?: Record<string, Point & { neighborhood?: string }>;
+};
 
 /** buildings/<node>/building.json: the building's own upgrades (design.md A8: twelve, which the player buys in
  *  any order; every building has the same number), and where an upgrade with no image shows its icon, in the
@@ -58,7 +71,7 @@ export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
 
 /** A subject's town (game/TOWN.md): layout.json, monuments.json and each building's building.json (by node id)
  *  from game/content/<subject>/town/, each optional, and its PNG images by path under town/ without ".png"
- *  (scenery/<part>, buildings/<node>/building and buildings/<node>/<upgrade id>, monuments/<id>). Art it leaves out comes from game/content/town-defaults/;
+ *  (scenery/<name>, buildings/<node>/building, buildings/<node>/ground for what lies under it, buildings/<node>/<upgrade id>, monuments/<id>). Art it leaves out comes from game/content/town-defaults/;
  *  every skill needs a plot in layout.json (game/tools/place_plots.py). Chosen inputs, the town's art (design.md "The town is
  *  the screen": the layout and the art are ours), never derived from learner data. */
 export type TownFiles = { layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite> };

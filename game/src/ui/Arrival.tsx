@@ -31,8 +31,8 @@ export const lasts = (a: Arriving) => (a.upgrade ? UPGRADE : START + BOOK);
 export const soundsOf = (a: Arriving): [keyof typeof SOUNDS, number][] =>
   a.upgrade ? [["upgrade", 0]] : [["paper", START + OPEN[0] + 150], ["land", START + OPEN[1] - 60]];
 
-/** Where a building's art meets the ground, in town units below its plot (tools/art/art.ts, "its base near y = 20"). */
-const BASE = 20;
+/** Where a building's art meets the ground, in town units below its plot (tools/art/draw.py FOOT). */
+const BASE = 40;
 
 /** An image's pixels, once it has loaded, turned to `hue` if it is a placeholder. */
 function usePixels(src?: string, hue?: number): Pixels | undefined {

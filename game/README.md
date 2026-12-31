@@ -46,3 +46,4 @@ A skill can be played as soon as its problem file is there. Until then the game 
 | `src/content/` | reading a subject's files |
 | `src/ui/` | the screen |
 | `tools/` | tools that write data: constants from accepted constraints, plot placement |
+| `tools/art/` | what the town's art is drawn with, and its look ([LOOK.md](tools/art/LOOK.md)) |

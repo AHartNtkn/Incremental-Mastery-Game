@@ -1,0 +1,205 @@
+"""Draws a building and its upgrades in the town's look (LOOK.md). Run it from anywhere:
+
+    python3 game/tools/art/draw.py <subject> <skill> brief [upgrade]      what the maker needs to know
+    python3 game/tools/art/draw.py <subject> <skill> [piece ...]          draws the building and each upgrade that has a
+                                                                          drawing, or only the pieces named
+    python3 game/tools/art/draw.py <subject> scenery [name ...]           draws the town's other sprites
+    python3 game/tools/art/draw.py <subject> <skill> preview <out.png>    the building, each upgrade on it and all of them, large
+
+A piece's drawing is a file beside the images it makes, game/content/<subject>/town/buildings/<skill>/: building.py, or
+<upgrade id>.py. It defines draw(k), k being the kit (kit.py): (0, 0, 0) is the middle of the building's front at the
+ground. The images are building.png, ground.png (its doorstep and the shadows on the ground, drawn under everything that
+stands) and <upgrade id>.png, all layers of one canvas. An upgrade's image is every pixel it changes, shadows included, so
+upgrades may be bought in any order; two that would cover the same pixels are refused.
+
+Everything else that stands in the town is drawn the same way: scenery/<name>.py in the subject's town folder makes <name>.png
+and <name>-ground.png. The subject town-defaults is the shared art any town falls back on (game/content/town-defaults/), its
+stopgap/ houses included. The ground itself is drawn by ground.py.
+"""
+import json
+import runpy
+import sys
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from kit import Kit            # noqa: E402
+from look import CONTACT_ALPHA, SHADOW, SHADOW_ALPHA, hexed, paint, save_flat   # noqa: E402
+
+ROOT = HERE.parents[2]
+# Every building's canvas: its middle is the plot, and the middle of the building's front stands FOOT pixels below that.
+# It is wide enough for the longest shadow.
+WIDTH, HEIGHT, FOOT = 240, 136, 40
+WIDEST = 9.4   # units a building and its upgrades may span, so that the street beside it stays open
+
+
+def kit(seed):
+    """A kit with nothing in it but bare ground to catch the shadows."""
+    k = Kit(seed)
+    k.box("air", 0, -20, -1, 60, 60, 1)
+    return k
+
+
+def shaded(picture, where):
+    """RGBA for the shadows on open ground."""
+    out = np.zeros(where.shape + (4,), "uint8")
+    out[where & picture.contact] = (*(hexed(SHADOW) * 255).round(), round(255 * CONTACT_ALPHA))
+    out[where & picture.shadow] = (*(hexed(SHADOW) * 255).round(), round(255 * SHADOW_ALPHA))
+    return out
+
+
+def layers(solids, width=WIDTH, height=HEIGHT, left=WIDTH // 2, base=HEIGHT // 2 + FOOT):
+    """The picture of the solids, and its two layers: what stands, and what lies on the ground (as RGBA)."""
+    p = paint(solids, width, height, left, base)
+    opaque = np.dstack([p.rgb, np.full(p.rgb.shape[:2], 255, "uint8")])
+    stands = (p.tag != "") & (p.tag != "ground")
+    lies = np.where((p.tag == "ground")[..., None], opaque, shaded(p, p.tag == ""))
+    return p, np.where(stands[..., None], opaque, 0).astype("uint8"), lies.astype("uint8")
+
+
+def changes(before, after, own):
+    """Where an upgrade changes the building's picture: its own pixels, and the shadow and light around them."""
+    moved = (before.rgb != after.rgb).any(-1) & (after.tag != "")
+    moved |= (after.tag == "") & (after.shadow & ~before.shadow)
+    crowd = sum(np.roll(moved | own, s, (0, 1)).astype(int) for s in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (1, -1), (-1, 1)))
+    return own | (moved & (crowd >= 3))
+
+
+def load(subject, skill):
+    folder = ROOT / "game/content" / subject / "town/buildings" / skill
+    upgrades = json.loads((folder / "building.json").read_text())["upgrades"] if (folder / "building.json").exists() else []
+    return folder, upgrades
+
+
+def pieces(folder, skill, upgrades, wanted=None):
+    """Draws the pieces wanted (all that have a drawing, if None): {name: RGBA}, and the upgrades' pixels."""
+    def scene(*names):
+        k = kit(skill)
+        for name in names:
+            k.tag = "building" if name == "building" else name
+            k.at(0, 0)
+            runpy.run_path(str(folder / f"{name}.py"))["draw"](k)
+        return k.solids
+    drawn = [u["id"] for u in upgrades if (folder / f"{u['id']}.py").exists()]
+    alone = scene("building")
+    before, stands, lies = layers(alone)
+    out, where = {"building": stands, "ground": lies}, {}
+    check("building", alone, stands[..., 3] > 0)
+    for id in drawn:
+        solids = scene("building", id)
+        after, above, below = layers(solids)
+        own = after.tag == id
+        if not own.any():
+            raise SystemExit(f"{id}: nothing of it can be seen")
+        check(id, [s for s in solids if s["tag"] == id], own)
+        changed = changes(before, after, own)
+        out[id] = np.where(changed[..., None], np.where(above[..., 3:] > 0, above, below), 0).astype("uint8")
+        for other, theirs in where.items():
+            if (theirs & own).sum() > 0:
+                raise SystemExit(f"{id} covers {int((theirs & own).sum())} pixels of {other}: every upgrade needs a place of its own")
+        where[id] = own
+    if wanted is not None:
+        missing = [w for w in wanted if w not in out]
+        if missing:
+            raise SystemExit(f"no drawing for {', '.join(missing)} in {folder}")
+    return out
+
+
+def scenery(folder, names=()):
+    """Draws the sprites of the folder's scenery/ and stopgap/, each on the smallest canvas its middle allows."""
+    for source in sorted([*folder.glob("scenery/*.py"), *folder.glob("stopgap/*.py")]):
+        if names and source.stem not in names:
+            continue
+        k = kit(source.stem)
+        runpy.run_path(str(source))["draw"](k)
+        if source.stem == "ground":   # a square of it, to repeat
+            save_flat(paint(k.solids, 256, 256, 128, 128), source.with_suffix(".png"))
+            continue
+        width, height = 360, 280
+        _, stands, lies = layers(k.solids, width, height, width // 2, height // 2 + FOOT)
+        for name, art in ((source.stem, stands), (f"{source.stem}-ground", lies)):
+            ys, xs = np.nonzero(art[..., 3])
+            if not len(xs):
+                continue
+            w = max(width // 2 - xs.min(), xs.max() + 1 - width // 2)
+            h = max(height // 2 - ys.min(), ys.max() + 1 - height // 2)
+            Image.fromarray(art[height // 2 - h:height // 2 + h, width // 2 - w:width // 2 + w]).save(source.with_name(f"{name}.png"), optimize=True)
+        print(source.with_suffix(".png").relative_to(ROOT))
+
+
+def check(name, solids, own):
+    edges = own[0].any() or own[-1].any() or own[:, 0].any() or own[:, -1].any()
+    solid = [s for s in solids if s["mat"] != "air" and s["tag"] != "ground"]
+    left, right = min(s["lo"][0] for s in solid), max(s["hi"][0] for s in solid)
+    if edges:
+        raise SystemExit(f"{name}: it reaches the edge of the {WIDTH} by {HEIGHT} canvas")
+    if left < -WIDEST / 2 or right > WIDEST / 2:
+        raise SystemExit(f"{name}: it spans {left:.1f} to {right:.1f}; it must stay within {-WIDEST / 2:.1f} and {WIDEST / 2:.1f}, so the street stays open")
+
+
+SHOWN = 160
+
+
+def over(*images):
+    """The layers on plain paving, without the canvas's empty sides."""
+    base = Image.new("RGBA", (WIDTH, HEIGHT), "#d7ae76")
+    for a in images:
+        base.alpha_composite(Image.fromarray(a))
+    return base.crop((WIDTH // 2 - SHOWN // 2, 0, WIDTH // 2 + SHOWN // 2, HEIGHT))
+
+
+def preview(out, art, zoom=4):
+    names = [n for n in art if n not in ("building", "ground")]
+    views = [[art["ground"], art["building"]]] + [[art["ground"], art["building"], art[n]] for n in names]
+    if len(names) > 1:
+        views.append([art["ground"], art["building"], *(art[n] for n in names)])
+    across = min(4, len(views))
+    sheet = Image.new("RGB", (across * SHOWN * zoom, -(-len(views) // across) * HEIGHT * zoom))
+    for i, v in enumerate(views):
+        sheet.paste(over(*v).resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST).convert("RGB"), (i % across * SHOWN * zoom, i // across * HEIGHT * zoom))
+    sheet.save(out)
+
+
+def brief(subject, skill, upgrade=None):
+    folder, upgrades = load(subject, skill)
+    town = folder.parents[1]
+    node = next((n for n in json.loads((ROOT / "content" / subject / "dag.json").read_text())["nodes"] if n["id"] == skill), None)
+    if node is None:
+        raise SystemExit(f"{skill} is not a skill of {subject}")
+    plots = json.loads((town / "layout.json").read_text())["plots"]
+    place = plots[skill]["neighborhood"]
+    beside = [i for i, p in plots.items() if i != skill and p["neighborhood"] == place and (town / "buildings" / i / "building.png").exists()]
+    what = next(u for u in upgrades if u["id"] == upgrade)["name"] if upgrade else "the building"
+    print(f"Draw {what} for the skill \"{node['title']}\" ({skill}), in {place}.\nIts rule: {node['rule']}\n")
+    print(f"Read {HERE.relative_to(ROOT) / 'LOOK.md'}, {(town / 'NEIGHBORHOODS.md').relative_to(ROOT)} (the paragraph on {place}) and kit.py.")
+    print("Standing in this neighborhood already, to be unlike: " + (", ".join(str((town / "buildings" / i).relative_to(ROOT)) for i in beside) or "nothing yet"))
+    if upgrades:
+        print("The building's upgrades: " + "; ".join(f"{u['name']} ({u['id']}{', drawn' if (folder / (u['id'] + '.png')).exists() else ''})" for u in upgrades))
+    print(f"Write {(folder / ((upgrade or 'building') + '.py')).relative_to(ROOT)}, then run draw.py {subject} {skill} preview <out.png> and look at it.")
+
+
+def main(args):
+    if len(args) < 2:
+        raise SystemExit(__doc__)
+    subject, skill, *rest = args
+    if skill == "scenery":
+        content = ROOT / "game/content"
+        return scenery(content / subject if subject == "town-defaults" else content / subject / "town", rest)
+    if rest[:1] == ["brief"]:
+        return brief(subject, skill, *rest[1:])
+    folder, upgrades = load(subject, skill)
+    if rest[:1] == ["preview"]:
+        return preview(rest[1], pieces(folder, skill, upgrades))
+    art = pieces(folder, skill, upgrades, rest or None)
+    for name in rest or art:
+        Image.fromarray(art[name]).save(folder / f"{name}.png", optimize=True)
+        if name == "building":
+            Image.fromarray(art["ground"]).save(folder / "ground.png", optimize=True)
+    print(f"{folder.relative_to(ROOT)}: drew {', '.join(rest or art)}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

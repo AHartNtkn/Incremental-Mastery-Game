@@ -7,10 +7,10 @@
 //   no ?content         runs the only subject with a DAG; with several, the first by name, and says so.
 // There is no built-in fallback course: grade 4 is the demo DAG, and a subject that fails to load says why.
 
-import type { DagFile, Players, TownFiles } from "./schema";
+import type { DagFile, Players, Sprite, TownFiles } from "./schema";
 import type { CoinSchedule } from "../core/coin-schedule";
 import { assemble, type SubjectParts } from "./package";
-import { artOf, type PngFile } from "./art";
+import { artOf } from "./art";
 import type { ContentPackage } from "./schema";
 import { KINDS } from "../../../interfaces/src/library/index";
 import PROBLEMS from "virtual:problems";
@@ -41,7 +41,7 @@ for (const path of [...Object.keys(TOWN_JSON), ...Object.keys(TOWN_PNG)]) {
     return {
       ...Object.fromEntries(top.map(([p, v]) => [p.split("/").at(-1)!.replace(/\.json$/, ""), v])),
       buildings: Object.fromEntries(buildings.map(([p, v]) => [p.split("/").at(-2)!, v])),
-      art: artOf(Object.fromEntries(png) as Record<string, PngFile>),
+      art: artOf(Object.fromEntries(png) as Record<string, Sprite>),
     };
   };
 }
