@@ -14,7 +14,8 @@ def draw(k):
     k.box("red", 0, -.1, 5.85, 4.6, 1.0, 1.4)
     k.box("white", -1.45, -.02, 3.5, 1.6, .1, 1.7, text="20", ink="metal", letter=2)
     k.box("white", .8, -.02, 3.5, 1.7, .1, 1.7, text="28", ink="navy", letter=2)
-    # the little frog
+    # the little frog, far enough back that the great one hides all of it
+    k.at(0, .5)
     z = 7.25
     k.ball("orange", 0, .45, z + .62, .82, .85)
     k.ball("cream", 0, .02, z + .45, .5, .75)
@@ -23,3 +24,4 @@ def draw(k):
         k.ball("white", .48 * s, -.16, z + 1.36, .3)
         k.ball("black", .45 * s, -.45, z + 1.36, .16)
         k.ball("orange", .72 * s, -.1, z + .16, .28)
+    k.at(0, 0)
