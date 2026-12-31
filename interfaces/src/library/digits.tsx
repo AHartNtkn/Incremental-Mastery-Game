@@ -4,6 +4,11 @@
 // a digit. There it can be taken up again: to another place, or back to the rack. A tile let go on a full place takes
 // it, and the one that lay there goes back to the rack. What a digit does in its place is the component's own affair.
 //
+// Use it only where the digit is a move: something the player tries, which the pieces then act on. Never use it to have
+// a worked-out answer put into a blank: that is typing by drag ("No textbook questions", interfaces/README.md). If a
+// digit laid here changes nothing but the place it lies in, the component needs another idea, one where the pieces
+// themselves are brought to show the result.
+//
 // Tiles, not a dial: the digit is settled before it is put down, so nothing can be turned until it happens to fit, and
 // the same move says which digit and where. A number of several digits is several places.
 //
