@@ -63,11 +63,11 @@ const ALONE=[
 let at='example',n=0,alone=0,won=0,lost=0,wrong=0,saved=null,ended=null,marks=[];
 const NOW=()=>at==='example'?EXAMPLE:at==='practice'?PRACTICE[n]:ALONE[alone%ALONE.length];
 /** On to what comes after the problem just finished. */
-function next(){
+function next(){if(at==='alone')alone++;
  if(at==='example')at='practice',n=0;
  else if(lost>1||wrong>2)ended='wait';
  else if(at==='practice'){if(++n>=PRACTICE.length)at='alone',n=0}
- else{alone++;n++;if(won>1)ended='built'}
+ else{n++;if(won>1)ended='built'}
  start()}
 function again(){at='example';n=won=lost=wrong=0;ended=null;marks=[];start()}
 
@@ -82,10 +82,10 @@ function begin([a,c],mine){const A=[...`${a}`].reverse(),C=[...`${c}`].reverse()
  const steps=[{open:C.map((v,i)=>['c'+i,v]),look:A.map((_,i)=>'a'+i),say:`Set ${c} under ${a}, ones under ones.`}];
  let k=0;for(let i=0;i<R.length;i++){const d=[C[i]!==undefined&&C[i],A[i]!==undefined&&A[i]].filter(v=>v!==false).reverse(),s=d.reduce((u,v)=>u+ +v,k),t=s>9?1:0,open=[['r'+i,R[i]]];if(t)open.push(['k'+(i+1),'1']);
   const names=[...d,...(k?['the 1 on top']:[])],list=names.length>2?`${names[0]}, ${names[1]} and ${names[2]}`:names.join(' and ');
-  const both=C[i]!==undefined&&A[i]!==undefined,first=steps.some(z=>z.t);
-  let say=!d.length?'Only the 1 is left. Bring it down.':!i?`Start at the ones: ${list}.`:!both&&!k?`Nothing joins the ${d[0]}. Bring it down.`:!both?`Nothing below the ${A[i]??C[i]} here, so add ${list}.`:`Next column: ${list}.`;
-  if(A[i]===undefined&&both===false&&C[i]!==undefined)say=k?`Nothing above the ${C[i]} here, so add ${list}.`:`Nothing joins the ${C[i]}. Bring it down.`;
-  if(t)say+=first?' Its ten moves on too.':' The last digit goes below, and the ten goes on top of the next column.';else if(d.length&&(both||k))say+=' That is under ten, so nothing moves on.';
+  const both=C[i]!==undefined&&A[i]!==undefined;
+  const where=both||!i?'':A[i]===undefined?`Nothing is above the ${C[i]}. `:`Nothing is below the ${A[i]}. `,start=!i?'Start at the ones. ':where;
+  const say=!d.length?'Only the 1 on top is left. Write it below the line.':!both&&!k?`${where}Write it below the line.`
+   :t?`${start}Add ${list}: last digit below the line, ten on top of the next column.`:`${start}Add ${list}, and write it below the line.`;
   steps.push({open,look:['k','a','c'].map(z=>z+i),col:i,t,say});k=t}
  walk={q,steps,i:0,a,c,R,mine,cols,x1,w,h,y0};S={L:[],K:[],ink:[],c:{},p:{},d:{},id:1};past=[];out=null}
 const step=()=>walk&&walk.steps[walk.i];
