@@ -16,6 +16,12 @@ export type Pose = {
   /** How much of it, from its feet up, in units, is out of sight below the line it stands on: behind a wall, in water, at a window. */ sunk?: number;
   /** The walking step, 0 to 3. */ step?: number;
   blink?: boolean;
+  /** Shuts only the eye on that side. */ wink?: -1 | 1;
+  /** The eyes looking that many pixels to the right and up, 1 or so. */ look?: [number, number];
+  /** Where the legs are instead, for one who isn't walking: none to be seen, or how far each is put out to its own side, forward and up, left first. */
+  legs?: "none" | [out: number, forward: number, up: number][];
+  /** Only what of it shows here is seen, through a door or a window: left, right, bottom and top, in units from where its feet stand. */
+  within?: [number, number, number, number];
   /** Turned from, and moved from, the seat's own. */ face?: Face; dx?: number; dy?: number;
   arms?: Arm[];
   /** Draws what is in the hands. Knowing how tall this one is (`p.eyeline`), it may still change `p.pose.hop`. */ hold?: Hold;
@@ -35,6 +41,8 @@ export type Worn = (s: Solids, p: Body, at: V3, brow: number) => Dot[] | void;
 /** A material or colour so far toward white. */
 export const lighter = (mat: string, by: number) => "#" + rgbOf(MATERIALS[mat] ?? mat).map((c) => Math.round(c + (255 - c) * by).toString(16).padStart(2, "0")).join("");
 
+/** Pixels to a unit of height. */
+const PER_UP = 10 * Math.SQRT1_2;
 const INK = "#2b2140", SHUT = "#a5626a", LIMB = "black";
 /** The figure's own frame: f its forward, r its own side; and the parts all kinds share. */
 export class Body {
@@ -58,6 +66,16 @@ export class Body {
   /** How far forward the leg on side q is, and how far it is lifted. */
   leg(q: -1 | 1): [number, number] { const f = this.pose.step; return [q * this.stride, (f === 1 && q === 1) || (f === 3 && q === -1) ? .12 : 0]; }
   legs(s: Solids, gap = .17, h = .66, stride = .24, r = .07) {
+    const put = this.pose.legs;
+    if (put === "none") return;
+    if (put) {
+      for (const q of [-1, 1] as const) {
+        const [out, forward, up] = put[q < 0 ? 0 : 1];
+        for (let i = 0; i < 8; i++) s.ball(LIMB, this.rx * q * (gap + out * i / 7) + this.fx * forward * i / 7, this.ry * q * (gap + out * i / 7) + this.fy * forward * i / 7, h * (1 - i / 7) + (.08 + up) * i / 7, r);
+        s.ball(LIMB, this.rx * q * (gap + out) + this.fx * (forward + .06), this.ry * q * (gap + out) + this.fy * (forward + .06), .08 + up, .13, .7);
+      }
+      return;
+    }
     for (const q of [-1, 1] as const) {
       const at = (f: number): [number, number] => [this.rx * q * gap + this.fx * f, this.ry * q * gap + this.fy * f];
       if (this.pose.sit) {
@@ -70,13 +88,19 @@ export class Body {
       s.ball(LIMB, ...at(a * stride + .06), .08 + lift, .13, .7);
     }
   }
+  /** Whether the eye on that side is shut, and how far the eyes look aside, in units: for a kind that draws its own. */
+  shut(q: -1 | 1): boolean { return !!this.pose.blink || this.pose.wink === q; }
+  gaze(): [number, number] { const [x, y] = this.pose.look ?? [0, 0]; return [x * .1, y / PER_UP]; }
   /** Two eyes, each two pixels high and shut one, on a front `front` nearer us than the middle x. In a side view they are
    *  at the two distances `side` toward the way it faces. */
   eyes(x: number, front: number, z: number, half = .17, side: [number, number] = [.02, .24]): Dot[] {
     this.eyeline = z;
     if (this.face === 2) return [];
-    const c = this.pose.blink ? SHUT : INK, at = this.face === 0 ? [-half, half] : side.map((e) => e * this.fx);
-    return at.flatMap((e): Dot[] => [[x + e, -front, z, c], ...(this.pose.blink ? [] : [[x + e, -front, z + .142, c] as Dot])]);
+    const at = this.face === 0 ? [-half, half] : side.map((e) => e * this.fx), [right, up] = this.gaze();
+    return at.flatMap((e, i): Dot[] => {
+      const shut = this.shut(i ? 1 : -1), c = shut ? SHUT : INK, X = x + e + (shut ? 0 : right), Z = z + (shut ? 0 : up);
+      return [[X, -front, Z, c], ...(shut ? [] : [[X, -front, Z + .142, c] as Dot])];
+    });
   }
   /** A box w across and d deep as the figure sees itself, its foot at z. */
   block(s: Solids, mat: string, w: number, d: number, z: number, h: number) {
@@ -87,8 +111,6 @@ export class Body {
 
 /** The size of a resident's picture. */
 export const SIZE = { w: 44, h: 48, foot: 38 };
-/** Pixels to a unit of height. */
-const PER_UP = 10 * Math.SQRT1_2;
 
 export function figure(kind: Kind, colour: string | undefined, worn: Worn | undefined, face: Face, pose: Pose): Picture {
   const down = Math.round((pose.sunk ?? 0) * PER_UP), whole = draw((s) => {
@@ -107,6 +129,10 @@ export function figure(kind: Kind, colour: string | undefined, worn: Worn | unde
     s.lift(hop);
     return dots.map(([a, b, c, d]): Dot => [a, b, c + hop, d]);
   }, SIZE.w, SIZE.h + down, SIZE.foot);
+  if (pose.within) {
+    const [l, t, b, u] = pose.within, x = [SIZE.w / 2 + l * 10, SIZE.w / 2 + t * 10].map(Math.round), y = [SIZE.foot + down - u * PER_UP, SIZE.foot + down - b * PER_UP].map(Math.round);
+    for (let i = 0; i < whole.data.length; i += 4) { const X = i / 4 % whole.w, Y = Math.floor(i / 4 / whole.w); if (X < x[0] || X >= x[1] || Y < y[0] || Y >= y[1]) whole.data[i + 3] = 0; }
+  }
   if (!down) return whole;
   // Lowered, and cut off at the line; its shadow, which falls on the ground, is out of sight with its feet.
   const { w, foot } = SIZE, data = new Uint8ClampedArray(w * SIZE.h * 4);

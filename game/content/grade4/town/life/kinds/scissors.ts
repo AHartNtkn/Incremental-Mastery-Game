@@ -14,7 +14,7 @@ export default {
     }
     s.ball("brass", 0, -.12, pivot, .08);
     if (p.face === 2) return [];
-    const off = [0, .07, 0, -.07][p.face], c = p.pose.blink ? "#c96a2a" : "#2b2140";
-    return [-1, 1].flatMap((q): Dot[] => [[q * .27 + off, -.1, pivot + .38, c], ...(p.pose.blink ? [] : [[q * .27 + off, -.1, pivot + .52, c] as Dot])]);
+    const off = [0, .07, 0, -.07][p.face], [right, up] = p.gaze();
+    return ([-1, 1] as const).flatMap((q): Dot[] => p.shut(q) ? [[q * .27 + off, -.1, pivot + .38, "#c96a2a"]] : [.38, .52].map((z): Dot => [q * .27 + off + right, -.1, pivot + z + up, "#2b2140"]));
   },
 } satisfies Kind;

@@ -12,6 +12,7 @@ Read `src/life/figure.ts` first (`Act`, `Pose`, `Thing`: what your file exports 
 - `when`: as your task gives it. The parts of the day are morning, recess, lunch, clubs and evening.
 - `pose(seat, k)`: what each one is doing at frame k. A hand is given from its shoulder; arms are about .4 long and never more than .55.
 - What is held up to the eyes goes at `p.eyeline` (`Hold` in figure.ts).
+- `wink`, `look`, `legs` and `within` (`Pose`) shut one eye, turn the eyes aside, put the legs out (splits, a leg stretched, none at all when seated in something) and show only what is in a doorway or a window. Use them rather than taking apart what a resident is drawn with: every kind is built differently.
 - `flat` is drawn on the ground under everyone. `stand` is sorted with the residents by y.
 - Something thinner than a tenth of a unit needs `Dot`s, single pixels placed exactly.
 - When it is done with a thing of the upgrade's own, `pose`, `flat` and `stand` are given `thing`. Draw that where your own would be, and your own when it isn't given.
@@ -32,6 +33,9 @@ Read `src/life/figure.ts` first (`Act`, `Pose`, `Thing`: what your file exports 
 - **In front of them.** Where a piece of the building must stand before someone (a tooth of a battlement, a rail, the rim of a mug, a window's frame), draw that piece again as a `stand` nearer us, as pixels copied exactly from the building's images, and say in the file where they come from. If it belongs to an upgrade that your activity doesn't need, give that `stand` its id as `needs`, and it is there only when the upgrade is.
 - **Something in the building's picture that must move** (a door flapping, a flower box dripping, a pig opening its mouth) is drawn over it: cover it exactly, and end with the picture as it was.
 - **Never copy the town's ground** into your pictures: it changes. If a thing on the ground must be picked up and leave bare ground behind, say so in your report instead.
+- **Within its own ground.** People and things stay on the building's own floor, terrace or steps, its front edge the limit: before it runs a street with passers-by, and to the sides stand neighbors, who would hide them.
+- **Clear.** One idea at a time, big enough to see: a thought in a bubble, a number of things that can be counted, one face. No arms like sticks: whoever must reach further stands closer or on something. Cover the building's best parts only for a moment.
+- **What it teaches is right.** Where a story counts, shares or measures, every number of things shown must be true at every moment.
 - **Shadows.** A shadow falls flat at the height someone stands, for ever to the right and back. Up on a building that is wrong past the edge: give `s.floor` where there is a floor, for things you draw, and use `sunk` of a pixel to lose a resident's own while they climb or hang.
 - **High up.** A resident's picture is 48 pixels tall, so a `hop` above 1 or so is cut off: rise with `dy` instead, which looks the same but also moves them back among the things sorted by y.
 - They come out of the door, or walk up, to where seat 0 stands (or another seat), and are simply there; the act begins and ends with each at their own seat, standing, unless they are hidden there.
@@ -41,7 +45,7 @@ Read `src/life/figure.ts` first (`Act`, `Pose`, `Thing`: what your file exports 
 
 **A small moment** has no `when`, and one seat unless its story needs two. Someone near does it once and goes back to what they were doing, so it is one short story, 5 to 25 seconds, that begins and ends with them standing where they came in.
 
-The castle's (`*@perimeter.1.ts`) are the measure of what is good.
+The castle's (`*@perimeter.1.ts`), the pencil shop's (`*@lowest.2.ts`) and the cocoa baths' (`*@lend.2.ts`) are the measure of what is good. Look in the list of files for one that does something like yours (a window, a door, a slide, water, someone sitting high up) and read how.
 
 **Looking at it.** `npx tsx tools/life/preview.ts <subject> act <name> <out.png> [kinds, comma separated, one per seat]` shows six moments. Add `--frames 0,8,16` to choose the moments, `--seats 1` for how it looks before company comes, `--on <building>` to see it where it happens (do, for anything that belongs to a building; without it you see nothing of whether it fits), and `--thing` to see it with a stand-in for a building's own thing. Look at the picture as critically as an art director would, with tall and short kinds. Fix what isn't clear or lovely, and look again. `npx tsc --noEmit | grep acts/<name>` must print nothing. When you think it's done, ask whether any part of it is something you aren't proud of. If so, it isn't done.
 
