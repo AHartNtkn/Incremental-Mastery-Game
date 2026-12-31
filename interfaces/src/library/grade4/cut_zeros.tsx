@@ -2,7 +2,7 @@
 // the last one) into one of two chutes: the cord snaps before it, it goes there with all that is strung after it, and
 // the rest goes to the other chute. A chute drops zeros from the front, and shows 0 when nothing else is in it.
 import { translate, type Svgx } from "dragology";
-import { C, digit, number, numberWidth, slot } from "../look";
+import { C, carryFrame, digit, number, numberWidth, wanted } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Rect, Ui } from "../table";
 
 /** "q" is the chute of the quotient, "r" the chute of what is left over. */
@@ -127,11 +127,7 @@ function strip(s: S, piece: "quot" | "rem", ui: Ui): Svgx {
   const w = numberWidth(value(s, side), BEAD), x = r.x + (r.w - w) / 2, y = r.y + 38 + (r.h - 48 - BEAD.h) / 2 + 2;
   return (
     <g {...ui.piece(piece)} transform={translate(x, y)}>
-      {ui.can(piece) ? (
-        <g>
-          <rect transform={translate(-4, 0)} width={w + 12} height={BEAD.h + 10} rx={11} fill={C.ink} fillOpacity={0.2} />
-          <rect transform={translate(-6, -6)} width={w + 12} height={BEAD.h + 12} rx={11} fill={C.warmFill} stroke={C.warm} strokeWidth={2} />
-        </g>) : null}
+      {carryFrame({ x: -6, y: -6, w: w + 12, h: BEAD.h + 12 }, ui.can(piece))}
       {/* built like a digit on the cord, so that each digit flies from its place there to its place here; a press on
           one goes through to the frame under it, which is the strip that is picked up */}
       {got.map((b, i) => (
@@ -151,7 +147,7 @@ function draw(s: S, ui: Ui): Svgx {
         <rect transform={translate(PLATE.x, PLATE.y)} width={plateW} height={PLATE.h} rx={12} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={2} />
         {text("÷", PLATE.x + 25, PLATE.y + PLATE.h / 2 - 1, 36)}
         {s.d === undefined
-          ? <g>{slot(DIVISOR_SLOT)}{text("?", DIVISOR_SLOT.x + DIVISOR_SLOT.w / 2, DIVISOR_SLOT.y + 22, 22, C.muted)}</g>
+          ? <g>{wanted(DIVISOR_SLOT)}</g>
           : <g transform={translate(DIVISOR.x, DIVISOR.y)}>{number(s.d)}</g>}
       </g>
       {chuteBox(s, "q")}
@@ -163,8 +159,7 @@ function draw(s: S, ui: Ui): Svgx {
       {s.n === undefined ? (
         <g id="slotN">
           <g transform={translate(0, MID)}>{cord(24, NUMBER_SLOT.x, 0)}</g>
-          {slot(NUMBER_SLOT)}
-          {text("?", NUMBER_SLOT.x + NUMBER_SLOT.w / 2, MID, 28, C.muted)}
+          {wanted(NUMBER_SLOT)}
         </g>
       ) : s.cut ? (
         // the snapped cord, and faint marks where the digits hung

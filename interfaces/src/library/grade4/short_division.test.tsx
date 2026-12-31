@@ -11,13 +11,11 @@ const result = (s: S) => shortDivision.outlets!(s).map((o) => o.value);
 type Move = ["pull", number, number | null] | ["tile", number | string, string];
 function find(s: S, [kind, what, to]: Move) {
   const piece = kind === "pull" ? `bar${what}`
-    : typeof what === "number" ? `n${what}.${s.made[what]}`
-    : `n${s.tiles[what].d}.${s.tiles[what].k}`;
-  const id = piece.slice(1);
+    : typeof what === "number" ? s.digits.ids[what] : s.digits.laid[what].id;
   const found = shortDivision.drops(s).filter((x) => {
     if (x.piece !== piece) return false;
     if (kind === "pull") return x.to.rows[what as number] === to;
-    const at = Object.entries(x.to.tiles).find(([, t]) => `${t.d}.${t.k}` === id)?.[0];
+    const at = Object.entries(x.to.digits.laid).find(([, t]) => t.id === piece)?.[0];
     return (at ?? "tray") === to;
   });
   expect(found.length, `${kind} ${what} ${to}`).toBe(1);
@@ -56,7 +54,7 @@ describe("Divide by one digit", () => {
   it("sets a rack digit straight in front of a digit", () => {
     const x = find(start("52", "4"), ["tile", 1, "p1"]);
     expect(x.step).toEqual({ skill: "bring.2" });
-    expect(x.to.tiles).toEqual({ p1: { d: 1, k: 0 } });
+    expect(x.to.digits.laid).toEqual({ p1: { d: 1, id: "n1.0" } });
   });
   it("records the step of each skill", () => {
     let s = start("52", "4");
@@ -83,10 +81,10 @@ describe("Divide by one digit", () => {
     expect(s.rows).toEqual([null, null]);
     expect(find(s, ["tile", "p1", "l0"]).step).toBe("move");
     s = go(s, ["tile", "p1", "tray"]);
-    expect(s.tiles).toEqual({});
+    expect(s.digits.laid).toEqual({});
     // a tile set on another takes its place
     s = play("52", "4", [["tile", 1, "l0"], ["tile", 3, "l0"]]);
-    expect(Object.values(s.tiles).map((t) => t.d)).toEqual([3]);
+    expect(Object.values(s.digits.laid).map((t) => t.d)).toEqual([3]);
   });
 
   it("takes carried numbers and gives away the quotient and what is left", () => {
@@ -97,7 +95,7 @@ describe("Divide by one digit", () => {
     let t: Table = table(kinds, [{ kind: "short-division", givens: { n: "7", d: "2" } }, { kind: "short-division" }]);
     const drop = (f: (x: TableDrop) => boolean) => tableDrops(kinds, t).find(f)!;
     t = drop((x) => x.piece === "p0.bar0" && (x.to.parts[0].s as S).rows[0] === 3).to;
-    t = drop((x) => x.piece === "p0.n1.0" && "l0" in (x.to.parts[0].s as S).tiles).to;
+    t = drop((x) => x.piece === "p0.n1.0" && "l0" in (x.to.parts[0].s as S).digits.laid).to;
     const outs = shortDivision.outlets!(t.parts[0].s as S);
     expect(outs.map((o) => [o.piece, o.value])).toEqual([["quot", "3"], ["n1.0", "1"]]);
   });

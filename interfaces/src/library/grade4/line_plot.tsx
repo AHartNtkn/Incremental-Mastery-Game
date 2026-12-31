@@ -3,7 +3,7 @@
 // for that mark. Nothing is tallied by itself, so the screen never prevents a double count. A card can be nudged down
 // and back to keep one's place.
 import { translate, type Svgx } from "dragology";
-import { C, digit, slot } from "../look";
+import { C, carryFrame, digit, slot, wanted } from "../look";
 import type { Drop, Inlet, Kind, Outlet } from "../table";
 
 export type State = {
@@ -162,9 +162,8 @@ export const linePlot: Kind<State> = {
         <g id="plot" transform={translate(0, BASE - TALL)}>
           {drawPlot(s.counts, den, (k) => (
             <g {...ui.piece(`top-${k}`)}>
+              {carryFrame({ x: -4, y: -4, w: CELL.w + 8, h: CELL.h + 8 }, ui.can(`top-${k}`))}
               {cell(String(k))}
-              {/* a frame, only while the number has somewhere to go */}
-              {ui.can(`top-${k}`) ? <rect transform={translate(-3, -3)} width={CELL.w + 6} height={CELL.h + 6} rx={9} fill="none" stroke={C.warm} strokeWidth={2.5} /> : null}
             </g>))}
         </g>
 
@@ -177,7 +176,7 @@ export const linePlot: Kind<State> = {
         {s.data.map((v, i) => {
           const nudged = s.down.includes(i);
           return v === null
-            ? <g id={`empty-${i}`}>{slot({ x: cardX(i, n), y: CARD_Y, w: CARD.w, h: CARD.h })}</g>
+            ? <g id={`empty-${i}`}>{wanted({ x: cardX(i, n), y: CARD_Y, w: CARD.w, h: CARD.h })}</g>
             : (
               <g {...ui.piece(`m-${i}`)} transform={translate(cardX(i, n), CARD_Y + (nudged ? NUDGE : 0))}>
                 {card(v, s.den, nudged)}
@@ -188,7 +187,7 @@ export const linePlot: Kind<State> = {
         {s.mark === null ? <g id="mark-empty">{slot(MARK)}<g transform={translate(MARK.x + MARK.w / 2, MARK.y + MARK.h / 2)}><path d="M -12 0 L 12 0" fill="none" stroke={C.muted} strokeWidth={3} strokeLinecap="round" /></g></g>
           : s.open.mark && s.mark !== undefined ? <g id="mark-shown" transform={translate(MARK.x, MARK.y)}>{card(s.mark, s.den, false)}</g> : null}
 
-        {s.den === undefined ? <g id="den-empty">{slot(DEN)}</g> : null}
+        {s.den === undefined ? <g id="den-empty">{wanted(DEN)}</g> : null}
         {/* a scale carried in that the line cannot show is still shown */}
         {s.den !== undefined && den === 0 ? <g id="den-shown" transform={translate(X1 - CELL.w / 2, DEN.y + 10)}>{cell(s.den)}</g> : null}
       </g>);

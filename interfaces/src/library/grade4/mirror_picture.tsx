@@ -2,7 +2,7 @@
 // of each marble, the original staying, and sets it down on the bare side. The trays, marbles and fold are those of
 // Fold (fold_check.tsx). Nothing compares the sides: the wells only show where the marbles were put.
 import { translate, type Svgx } from "dragology";
-import { C, slot } from "../look";
+import { C, GRIP as HANDLE, carryGrip, marble, slot } from "../look";
 import type { Drop, Givens, Kind, Rect, Ui } from "../table";
 
 export type Mirror = {
@@ -79,15 +79,6 @@ function picture(s: Mirror): string[] {
   });
 }
 
-const marble = (r: number): Svgx => (
-  <g>
-    <circle transform={translate(r * 0.1, r * 0.18)} r={r} fill="#3f2a10" fillOpacity={0.25} />
-    <circle r={r} fill="#134e4a" />
-    <circle transform={translate(-r * 0.08, -r * 0.1)} r={r * 0.84} fill="#0f766e" />
-    <circle transform={translate(-r * 0.18, -r * 0.22)} r={r * 0.56} fill="#14b8a6" />
-    <circle transform={translate(-r * 0.36, -r * 0.4)} r={r * 0.2} fill="#f0fdfa" />
-  </g>);
-
 const WOOD = { board: "#e9cc9b", rim: "#a97c45", well: "#d4ae74", shade: "#b98f55", mark: "#6b4a22", fold: "#4a2f14" };
 /** Where a marble sits in its well, and how large it is, as in Fold. */
 const SEAT = { x: 38, y: 44, r: 18 };
@@ -127,9 +118,8 @@ function draw(s: Mirror, ui: Ui): Svgx {
       {marked(s).map((i) => <g id={`stays-${i}`} transform={seat(i)}>{marble(SEAT.r * z)}</g>)}
       {pieces.map((p) => <g {...ui.piece(p.id)} transform={seat(p.at)}>{marble(SEAT.r * z)}</g>)}
       {s.half && ui.can("grip") ? (
-        <g {...ui.piece("grip")} transform={translate(f.fold - 48, f.h + 3)}>
-          <rect width={96} height={30} rx={15} fill={WOOD.board} stroke={WOOD.rim} strokeWidth={2} />
-          {[-16, -8, 0, 8, 16].flatMap((x) => [11, 19].map((y) => <circle transform={translate(48 + x, y)} r={2.5} fill={WOOD.mark} />))}
+        <g {...ui.piece("grip")} transform={translate(f.fold - HANDLE.h / 2, f.h + 6)}>
+          {carryGrip(true)}
         </g>) : null}
     </g>);
 }

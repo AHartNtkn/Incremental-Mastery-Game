@@ -12,7 +12,7 @@ const verdict = (s: S) => multipleTest.outlets!(s)[0]?.value;
 type Move =
   | ["wheel", "signal" | "buffers" | "shed"]
   | ["car" | "tail", number, "yes" | "no" | "floor"]
-  | ["sum", number]
+  | ["sum", "s1" | "s0", number]
   | ["judge", "total" | "quot" | "rem" | "parked", "yes" | "no"]
   | ["pull", number, number]
   | ["tile", number | string, string];
@@ -26,21 +26,21 @@ function find(s: S, m: Move) {
   else if (m[0] === "car" || m[0] === "tail") {
     found = drops.filter((x) => x.piece === `${m[0]}${m[1]}` && where(x.to) === m[2]
       && (m[2] !== "floor" || x.to.load.length > s.load.length || x.to.shed.length > s.shed.length));
-  } else if (m[0] === "sum") found = drops.filter((x) => x.piece === "weight" && x.to.total === m[1]);
+  } else if (m[0] === "sum") found = drops.filter((x) => x.piece === s.sum.ids[m[2]] && x.to.sum.laid[m[1]]?.id === x.piece);
   else if (m[0] === "judge") {
     const piece = m[1] === "quot" ? "shed.quot" : m[1] === "rem" ? remPiece(s) : m[1];
     found = drops.filter((x) => x.piece === piece && x.to.parked?.side === m[2] && x.to.parked !== s.parked);
   } else if (m[0] === "pull") found = drops.filter((x) => x.piece === `shed.bar${m[1]}` && x.to.div?.rows[m[1]] === m[2]);
   else {
-    const t = typeof m[1] === "number" ? { d: m[1], k: s.div!.made[m[1]] ?? 0 } : s.div!.tiles[m[1]];
-    found = drops.filter((x) => x.piece === `shed.n${t.d}.${t.k}` && x.to.div?.tiles[m[2]]?.d === t.d && x.to.div.tiles[m[2]].k === t.k);
+    const id = typeof m[1] === "number" ? s.div!.digits.ids[m[1]] : s.div!.digits.laid[m[1]].id;
+    found = drops.filter((x) => x.piece === `shed.${id}` && x.to.div?.digits.laid[m[2]]?.id === id);
   }
   expect(found.length, JSON.stringify(m)).toBe(1);
   return found[0];
 }
 function remPiece(s: S) {
-  const t = s.div!.tiles[`l${s.div!.n!.length - 1}`];
-  return t ? `shed.n${t.d}.${t.k}` : "shed.rem";
+  const t = s.div!.digits.laid[`l${s.div!.n!.length - 1}`];
+  return t ? `shed.${t.id}` : "shed.rem";
 }
 function play(n: string, d: string, moves: Move[]) {
   let s = start(n, d);
@@ -67,13 +67,15 @@ function divide(n: string, d: number): Move[] {
   return moves;
 }
 const yn = (n: string, d: number) => (Number(n) % d ? "no" : "yes") as "yes" | "no";
+/** The sum laid digit by digit, the ones first. */
+const lay = (v: number): Move[] => [["sum", "s0", v % 10], ...(v > 9 ? [["sum", "s1", Math.floor(v / 10)] as Move] : [])];
 const digitSum = (n: string) => [...n].reduce((a, c) => a + Number(c), 0);
 
 /** A whole right solution by the quickest test. */
 function solve(n: string, d: number): Move[] {
   const last = n.length - 1;
   if (d === 2 || d === 5) return [["wheel", "signal"], ["car", last, yn(n, d)]];
-  const add: Move[] = [["wheel", "buffers"], ["tail", 0, "floor"], ["sum", digitSum(n)]];
+  const add: Move[] = [["wheel", "buffers"], ["tail", 0, "floor"], ...lay(digitSum(n))];
   if (d === 3 || d === 9) return [...add, ["judge", "total", yn(n, d)]];
   if (d === 6) return Number(n) % 2 ? [["wheel", "signal"], ["car", last, "no"]] : [...add, ["judge", "total", yn(String(digitSum(n)), 3)]];
   const from = d === 4 && n.length >= 3 ? n.length - 2 : 0;
@@ -111,12 +113,13 @@ describe("Is it a multiple?", () => {
     expect(verdict(play("53", "5", [["wheel", "signal"], ["car", 0, "yes"]]).s)).toBe("yes");
   });
   it("run.1: a car left standing, or a wrong sum", () => {
-    const { s } = play("999", "9", [["wheel", "buffers"], ["car", 0, "floor"], ["car", 2, "floor"], ["sum", 17]]);
-    expect(s).toMatchObject({ load: [0, 2], total: 17 });
+    const { s } = play("999", "9", [["wheel", "buffers"], ["car", 0, "floor"], ["car", 2, "floor"], ...lay(17)]);
+    expect(s).toMatchObject({ load: [0, 2] });
+    expect(multipleTest.drops(s).some((x) => x.to.parked?.what === "total" && x.to.parked.v === "17")).toBe(true);
   });
   it("test.3 and test.4: the sum on the wrong siding", () => {
-    expect(verdict(play("51", "3", [["wheel", "buffers"], ["sum", 6], ["judge", "total", "no"]]).s)).toBe("no");
-    expect(verdict(play("39", "9", [["wheel", "buffers"], ["sum", 12], ["judge", "total", "yes"]]).s)).toBe("yes");
+    expect(verdict(play("51", "3", [["wheel", "buffers"], ...lay(6), ["judge", "total", "no"]]).s)).toBe("no");
+    expect(verdict(play("39", "9", [["wheel", "buffers"], ...lay(12), ["judge", "total", "yes"]]).s)).toBe("yes");
   });
   it("test.6: one car or three go in", () => {
     expect(play("13716", "4", [["wheel", "shed"], ["car", 4, "floor"]]).s.div?.n).toBe("6");
@@ -133,15 +136,15 @@ describe("Is it a multiple?", () => {
   });
 
   it("takes up again what was put down", () => {
-    let { s } = play("51", "3", [["wheel", "buffers"], ["tail", 0, "floor"], ["sum", 6], ["judge", "total", "yes"]]);
+    let { s } = play("51", "3", [["wheel", "buffers"], ["tail", 0, "floor"], ...lay(6), ["judge", "total", "yes"]]);
     s = find(s, ["judge", "parked", "no"]).to;
     expect(verdict(s)).toBe("no");
     const back = multipleTest.drops(s).find((x) => x.piece === "parked" && !x.to.parked)!;
     expect(back.step).toBe("move");
-    expect(back.to.total).toBe(6);
+    expect(back.to.sum.laid.s0.d).toBe(6);
     // a car goes back from the adding line; another works clears this one
     expect(multipleTest.drops(back.to).some((x) => x.piece === "car1" && x.step === "move" && x.to.load.join() === "0")).toBe(true);
-    expect(find(back.to, ["wheel", "signal"]).to).toMatchObject({ load: [], total: undefined });
+    expect(find(back.to, ["wheel", "signal"]).to).toMatchObject({ load: [], sum: { laid: {} } });
     s = play("56", "7", [["wheel", "shed"], ["tail", 0, "floor"]]).s;
     expect(multipleTest.drops(s).find((x) => x.piece === "tow")!.to.shed).toEqual([]);
   });

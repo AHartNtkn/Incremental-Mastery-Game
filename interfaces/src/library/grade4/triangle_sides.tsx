@@ -3,7 +3,7 @@
 // sets the name in the triangle. Nothing compares two lengths: a pile is only where the player put the tags, the
 // triangle is the same shape for every value, and the wavy cords say it isn't drawn to scale.
 import { translate, type Svgx } from "dragology";
-import { C, DIGIT, number, numberWidth, slot } from "../look";
+import { C, DIGIT, GRIP, WORD, carryGrip, number, numberWidth, slot, tile } from "../look";
 import type { Drop, Givens, Inlet, Kind, Outlet, Rect, Ui } from "../table";
 
 const SIDES = ["a", "b", "c"] as const;
@@ -110,19 +110,7 @@ function tag(n: string, k: Side): Svgx {
     </g>);
 }
 
-const word = (w: Word): Svgx => (
-  <g>
-    <rect transform={translate(0, 4)} width={NAME.w} height={NAME.h} rx={12} fill="#92590c" />
-    <rect width={NAME.w} height={NAME.h} rx={12} fill={C.warmFill} stroke={C.warm} strokeWidth={2} />
-    <text transform={translate(NAME.w / 2, NAME.h / 2 + 6)} textAnchor="middle" fontSize={18} fontWeight={800} fill={C.ink}>{w}</text>
-  </g>);
-
-/** Six dots: the triangle can be taken up and carried off. */
-const grip: Svgx = (
-  <g>
-    <rect transform={translate(-22, -13)} width={44} height={26} rx={13} fill={C.paper} stroke={C.muted} strokeWidth={1.5} />
-    {[-9, 0, 9].flatMap((x) => [-4.5, 4.5].map((y) => <circle transform={translate(x, y)} r={2.6} fill={C.muted} />))}
-  </g>);
+const word = (w: Word): Svgx => tile(w, NAME, true, WORD);
 
 const post = (i: number): Svgx => {
   const x = peg(i).x + PEG.w / 2;
@@ -159,7 +147,7 @@ function draw(s: TriangleSides, ui: Ui): Svgx {
         {s.name ? null : <text id="hole-word" transform={translate(APEX.x, HOLE.y + HOLE.h / 2 + 6)} textAnchor="middle" fontSize={17} fill={C.muted}>name</text>}
         {s.name ? <g {...ui.piece(`name-${s.name}`)} transform={translate(HOLE.x + 5, HOLE.y + 3)}>{word(s.name)}</g> : null}
         {/* no id: dragology would take it out of the triangle, and a hand on it would then take hold of nothing */}
-        {ui.can("tri") ? <g transform={translate(APEX.x, 82)}>{grip}</g> : null}
+        {ui.can("tri") ? <g transform={translate(APEX.x - GRIP.h / 2, 70)}>{carryGrip(true)}</g> : null}
       </g>
       {[0, 1, 2].map(post)}
       {SIDES.map((k) => {
@@ -170,7 +158,7 @@ function draw(s: TriangleSides, ui: Ui): Svgx {
         const r = home(w);
         return (
           <g id={`home-${w}`} transform={translate(r.x, r.y)}>
-            <rect width={r.w} height={r.h} rx={12} fill={C.slot} stroke={C.line} strokeWidth={1.5} />
+            <rect width={r.w} height={r.h} rx={7} fill={C.slot} stroke={C.line} strokeWidth={1.5} />
           </g>);
       })}
       {WORDS.map((w) => (s.name === w ? null : <g {...ui.piece(`name-${w}`)} transform={translate(home(w).x, home(w).y)}>{word(w)}</g>))}

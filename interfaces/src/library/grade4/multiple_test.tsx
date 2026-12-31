@@ -1,11 +1,12 @@
 // "Is it a multiple?": a little shunting yard. The number is a train, one digit to a car, and the divisor is a driving
 // wheel fitted to one of three works: look, add or divide. A car is dragged by its body, a car with all behind it by
-// the coupling in front of it. At "add" the cars are shunted onto the works' own track and the player sets their sum on
-// a weighbeam; at "divide" they go into the short-division component, where the wheel is the divisor. What the player
+// the coupling in front of it. At "add" the cars are shunted onto the works' own track and the player sets their sum
+// with two digits; at "divide" they go into the short-division component, where the wheel is the divisor. What the player
 // judged is left on the Yes or the No siding, and that siding is the result.
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { translate, type Svgx } from "dragology";
-import { C, digit, slot } from "../look";
+import { digitDrops, freshDigits, laidTile, rack, rackRect, rackSize, type Digits } from "../digits";
+import { C, TILE, carryGrip, digit, slot, wanted } from "../look";
 import { within, type Drop, type Inlet, type Kind, type Outlet, type Rect, type Step, type Ui } from "../table";
 import { shortDivision } from "./short_division";
 
@@ -21,9 +22,10 @@ type S = {
   carriedD?: boolean;
   /** The works the wheel is on; none while it is in its rest. */
   wheel?: Works;
-  /** The cars (by their position in the number) shunted to "add", and the sum the player has set for them. */
+  /** The cars (by their position in the number) shunted to "add", and the digits the player has laid for their sum:
+   *  "s1" the tens, "s0" the ones. */
   load: number[];
-  total?: number;
+  sum: Digits;
   /** The cars in "divide", and the division as far as it has come. */
   shed: number[];
   div?: Div;
@@ -47,7 +49,10 @@ const siding = (side: Side): Rect => ({ x: 650, y: side === "yes" ? 100 : 254, w
 /** The left edge of car i on the top track, the train centred. */
 const carX = (s: S, i: number) => Math.round(370 - ((s.n?.length ?? 1) * PITCH - 26) / 2 + i * PITCH);
 const LOAD = { x: 40, y: 24, pitch: 70 };
-const BEAM = { x: 25, y: 250, step: 10, max: 45 };
+/** On the floor of "add": the sum's two places on their plate, and the rack its digits come from. */
+const PLATE: Rect = { x: FLOOR.x + FLOOR.w / 2 - 54, y: FLOOR.y + 118, w: 108, h: 62 };
+const SUM = ["s1", "s0"], sumAt = (name: string) => ({ x: PLATE.x + 16 + SUM.indexOf(name) * (TILE.w + 8), y: PLATE.y + 12 });
+const RACK = rackRect(FLOOR.x + (FLOOR.w - rackSize(10).w) / 2, FLOOR.y + 224, 10);
 
 // ---- the values ----------------------------------------------------------------------------------------------------
 const all = (s: S) => [...(s.n ?? "")].map((_, i) => i);
@@ -57,7 +62,9 @@ const without = (a: number[], b: number[]) => a.filter((i) => !b.includes(i));
 const union = (a: number[], b: number[]) => [...new Set([...a, ...b])].sort((x, y) => x - y);
 const division = (s: S, shed: number[]) => shortDivision.start({ n: shed.map((i) => s.n![i]).join("") || undefined, d: s.d });
 const inner = (s: S) => s.div ?? division(s, s.shed);
-const untouched = (s: S) => !s.wheel && !s.load.length && !s.shed.length && !s.parked && s.total === undefined;
+/** The sum as laid, if there is one: a place left empty is not written. */
+const total = (s: S) => SUM.map((n) => s.sum.laid[n]?.d ?? "").join("") || undefined;
+const untouched = (s: S) => !s.wheel && !s.load.length && !s.shed.length && !s.parked && total(s) === undefined;
 
 // ---- whose step ----------------------------------------------------------------------------------------------------
 /** The step of judging: of a digit or digits, of the sum, or of what the division left. */
@@ -91,7 +98,7 @@ function drops(s: S): Drop<S>[] {
   const out: Drop<S>[] = [];
   if (s.d !== undefined) {
     // the wheel; what was in a works goes back to the track when the wheel leaves it
-    const left: S = { ...s, load: [], total: undefined, shed: [], div: undefined };
+    const left: S = { ...s, load: [], sum: freshDigits(), shed: [], div: undefined };
     for (const w of WORKS) if (w !== s.wheel) out.push({ piece: "wheel", step: { skill: "multiple.1" }, zone: station(w), to: { ...left, wheel: w } });
     if (s.wheel) out.push({ piece: "wheel", step: "move", zone: { x: HOME.x - 36, y: HOME.y - 36, w: 72, h: 72 }, to: { ...left, wheel: undefined } });
   }
@@ -121,10 +128,11 @@ function drops(s: S): Drop<S>[] {
     }
   }
   if (s.wheel === "buffers") {
-    for (let v = 0; v <= BEAM.max; v++) {
-      if (v !== s.total) out.push({ piece: "weight", step: { skill: "run.1" }, to: { ...s, total: v, parked: s.parked?.what === "total" ? undefined : s.parked } });
-    }
-    if (s.total !== undefined && s.parked?.what !== "total") both((side) => park("total", side, { side, what: "total", v: String(s.total) }, judged(s, "total")));
+    // a sum already judged is no longer that sum once a digit of it changes
+    const at = SUM.map((name) => ({ name, zone: { x: sumAt(name).x - 4, y: PLATE.y, w: TILE.w + 8, h: PLATE.h }, step: () => ({ skill: "run.1" }) }));
+    out.push(...digitDrops(s.sum, at, RACK, (sum) => ({ ...s, sum, parked: s.parked?.what === "total" ? undefined : s.parked })));
+    const v = total(s);
+    if (v !== undefined && s.parked?.what !== "total") both((side) => park("total", side, { side, what: "total", v }, judged(s, "total")));
   }
   if (s.wheel === "shed") {
     const h = held(s);
@@ -285,9 +293,8 @@ function sidingDraw(side: Side): Svgx {
     </g>);
 }
 
-/** The floor of "add": the cars shunted together, their sum on its plate, and the weighbeam that sets it. */
+/** The floor of "add": the cars shunted together, their sum on its plate, and the rack its digits come from. */
 function adding(s: S, ui: Ui): Svgx {
-  const v = s.total, hidden = s.parked?.what === "total";
   return (
     <g id="adding" transform={translate(FLOOR.x, FLOOR.y)}>
       {rail(14, LOAD.y + 66, FLOOR.w - 28)}
@@ -296,25 +303,21 @@ function adding(s: S, ui: Ui): Svgx {
         <rect transform={translate(-2, 14)} width={12} height={34} rx={4} fill={BRASS.fill} stroke={BRASS.edge} strokeWidth={1.8} />
       </g>
       {s.load.map((i, k) => <g {...ui.piece(`car${i}`)} transform={translate(LOAD.x + k * LOAD.pitch, LOAD.y)}>{wagon(s.n![i])}</g>)}
-      <g transform={translate(FLOOR.w / 2 - 110, 134)}>{ICONS.buffers}</g>
-      <rect transform={translate(FLOOR.w / 2 - 66, 108)} width={132} height={60} rx={12} fill={C.slot} stroke="#94a3b8" strokeWidth={1.5} strokeDasharray="6 5" />
-      {v === undefined || hidden ? null : (
-        <g {...ui.piece("total")} transform={translate(FLOOR.w / 2 - 60, 112)}>
-          <rect transform={translate(1, 3)} width={120} height={52} rx={10} fill={C.ink} fillOpacity={0.2} />
-          <rect width={120} height={52} rx={10} fill={BRASS.fill} stroke={BRASS.edge} strokeWidth={2} />
-          {word(String(v), 60, 26, 36)}
-          <path d="M9 18V34M15 18V34M105 18V34M111 18V34" stroke={BRASS.edge} strokeWidth={2} strokeLinecap="round" />
-        </g>)}
-      <g id="beam" transform={translate(BEAM.x, BEAM.y)}>
-        <rect transform={translate(-14, -5)} width={BEAM.max * BEAM.step + 28} height={10} rx={5} fill="#cbd5e1" stroke={IRON} strokeWidth={1.5} />
-        <path d={Array.from({ length: BEAM.max + 1 }, (_, i) => `M${i * BEAM.step} 9V${i % 5 ? 16 : 22}`).join("")} stroke={IRON} strokeWidth={1.5} />
-        {Array.from({ length: 10 }, (_, k) => word(String(k * 5), k * 5 * BEAM.step, 34, 15))}
+      <g transform={translate(FLOOR.w / 2 - 88, PLATE.y - FLOOR.y + PLATE.h / 2)}>{ICONS.buffers}</g>
+      <g transform={translate(PLATE.x - FLOOR.x, PLATE.y - FLOOR.y)}>
+        <rect width={PLATE.w} height={PLATE.h} rx={12} fill={BRASS.fill} stroke={BRASS.edge} strokeWidth={2} />
       </g>
-      <g {...ui.piece("weight")} transform={translate(BEAM.x + (v ?? 0) * BEAM.step, BEAM.y)}>
-        <path transform={translate(1, 3)} d="M-7 9L-14 -26Q-15 -31 -10 -31H10Q15 -31 14 -26L7 9L0 15Z" fill={C.ink} fillOpacity={0.2} />
-        <path d="M-7 9L-14 -26Q-15 -31 -10 -31H10Q15 -31 14 -26L7 9L0 15Z" fill={BRASS.fill} stroke={BRASS.edge} strokeWidth={1.8} strokeLinejoin="round" />
-        <path d="M-6 -21H6M-5 -15H5M-4 -9H4" stroke={BRASS.edge} strokeWidth={2} strokeLinecap="round" />
-      </g>
+    </g>);
+}
+/** The digits of the sum, and the grip it is taken to Yes or No by. */
+function sum(s: S, ui: Ui): Svgx {
+  const away = s.parked?.what === "total";
+  return (
+    <g id="sum">
+      {SUM.map((n) => <g id={`sum-${n}`}>{slot({ ...sumAt(n), ...TILE })}</g>)}
+      {SUM.map((n) => (s.sum.laid[n] ? laidTile(s.sum.laid[n], ui, sumAt(n)) : null))}
+      {rack(s.sum, ui, RACK, 10)}
+      {total(s) === undefined || away ? null : <g {...ui.piece("total")} transform={translate(PLATE.x + PLATE.w + 8, PLATE.y + 11)}>{carryGrip()}</g>}
     </g>);
 }
 
@@ -335,7 +338,7 @@ function looking(): Svgx {
 /** The engine that pulls what is in "divide" back out. */
 function tow(ui: Ui): Svgx {
   return (
-    <g {...ui.piece("tow")} transform={translate(FLOOR.x + 6, FLOOR.y + 256)}>
+    <g {...ui.piece("tow")} transform={translate(FLOOR.x + 6, FLOOR.y + 258)}>
       <rect width={56} height={50} rx={10} fill="transparent" />
       <path transform={translate(1, 3)} d="M4 8H24V20H46Q52 20 52 26V38H4Z" fill={C.ink} fillOpacity={0.2} />
       <path d="M4 8H24V20H46Q52 20 52 26V38H4Z" fill="#4d7c6a" stroke="#1f4436" strokeWidth={1.8} strokeLinejoin="round" />
@@ -398,9 +401,9 @@ function draw(s: S, ui: Ui): Svgx {
       {sidingDraw("yes")}
       {sidingDraw("no")}
       {s.n === undefined
-        ? <g id="slotN">{slot({ x: mid - 130, y: TRACK_Y, w: 260, h: 62 })}{word("?", mid, TRACK_Y + 31, 30, C.muted)}</g>
+        ? <g id="slotN">{wanted({ x: mid - 130, y: TRACK_Y, w: 260, h: 62 })}</g>
         : <g id="train" transform={translate(0, TRACK_Y)}>{train(s, ui, onTrack(s), 0)}</g>}
-      {s.wheel === "signal" ? looking() : s.wheel === "buffers" ? adding(s, ui) : s.wheel === "shed" ? dividing(s, ui) : null}
+      {s.wheel === "signal" ? looking() : s.wheel === "buffers" ? [adding(s, ui), sum(s, ui)] : s.wheel === "shed" ? dividing(s, ui) : null}
       {parkedPiece(s, ui)}
       {s.wheel === "shed" ? null : s.d === undefined
         ? <g id="slotD" transform={translate(HOME.x, HOME.y)}><circle r={R} fill={C.slot} stroke={C.muted} strokeWidth={1.5} strokeDasharray="6 5" />{word("?", 0, 0, 26, C.muted)}</g>
@@ -426,7 +429,7 @@ export const multipleTest: Kind<S> = {
     "multiple.1": "Fit the divisor's wheel to a works: look, add or divide.",
     "test.1": "Judge a multiple of 2: take the digit that tells to Yes or No.",
     "test.2": "Judge a multiple of 5: take the digit that tells to Yes or No.",
-    "run.1": "Shunt cars onto the adding track and set their sum on the weighbeam.",
+    "run.1": "Shunt cars onto the adding track and lay the digits of their sum.",
     "test.3": "Judge a multiple of 3: take the digit sum to Yes or No.",
     "test.4": "Judge a multiple of 9: take the digit sum to Yes or No.",
     "group7.1": "Take what the division left, or a number known from the times tables, to Yes or No.",
@@ -434,7 +437,7 @@ export const multipleTest: Kind<S> = {
     "test.7": "For 7, 8 and short numbers by 4, take the number into the division.",
   },
   start(g) {
-    return { n: asNumber(g.n), d: asDivisor(g.d), load: [], shed: [] };
+    return { n: asNumber(g.n), d: asDivisor(g.d), load: [], sum: freshDigits(), shed: [] };
   },
   size: () => ({ w: W, h: H }),
   draw,

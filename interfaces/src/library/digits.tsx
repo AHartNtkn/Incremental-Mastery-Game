@@ -41,8 +41,9 @@ const lay = (t: Digits, name: string, x: Tile): Digits => {
   return { ...free, laid: { ...free.laid, [name]: x } };
 };
 
-/** Every drop of every tile. `to` makes the component's state from the tiles as the drop leaves them. */
-export function digitDrops<S>(t: Digits, places: DigitPlace[], rackAt: Rect, to: (t: Digits, m: Moved) => S): Drop<S>[] {
+/** Every drop of every tile. `to` makes the component's state from the tiles as the drop leaves them.
+ *  Tiles on the `settled` places stay where they are. */
+export function digitDrops<S>(t: Digits, places: DigitPlace[], rackAt: Rect, to: (t: Digits, m: Moved) => S, settled: string[] = []): Drop<S>[] {
   const out: Drop<S>[] = [];
   t.ids.forEach((id, d) => {
     const left = { ...t, ids: t.ids.map((r, k) => (k === d ? `n${d}.${t.next}` : r)), next: t.next + 1 };
@@ -52,6 +53,7 @@ export function digitDrops<S>(t: Digits, places: DigitPlace[], rackAt: Rect, to:
     }
   });
   for (const [from, x] of Object.entries(t.laid)) {
+    if (settled.includes(from)) continue;
     const { [from]: _, ...rest } = t.laid;
     for (const p of places) {
       const step = p.name === from ? undefined : p.step(x.d, from);
@@ -63,7 +65,7 @@ export function digitDrops<S>(t: Digits, places: DigitPlace[], rackAt: Rect, to:
 }
 
 // ---- the drawing ---------------------------------------------------------------------------------------------------
-const PAD = 3, GAP = 1;
+const PAD = 4, GAP = 3;
 /** The rack's room: two tiles across and five down, or one row of ten. */
 export type Across = 2 | 10;
 export const rackSize = (across: Across) => ({ w: across * (TILE.w + GAP) - GAP + 2 * PAD, h: (10 / across) * (TILE.h + GAP) - GAP + 2 * PAD });
@@ -74,7 +76,7 @@ export function rack(t: Digits, ui: Ui, at: Rect, across: Across): Svgx {
   return (
     <g>
       <g id="digit-rack" transform={translate(at.x, at.y)}>
-        <rect width={at.w} height={at.h} rx={10} fill={WOOD.floor} stroke={WOOD.edge} strokeWidth={1.5} />
+        <rect width={at.w} height={at.h} rx={10} fill="#d9b77f" stroke={WOOD.edge} strokeWidth={1.5} />
       </g>
       {t.ids.map((id, d) => (
         <g {...ui.piece(id)} transform={translate(at.x + PAD + (d % across) * (TILE.w + GAP), at.y + PAD + Math.floor(d / across) * (TILE.h + GAP))}>
@@ -82,5 +84,5 @@ export function rack(t: Digits, ui: Ui, at: Rect, across: Across): Svgx {
         </g>))}
     </g>);
 }
-/** A tile where it was laid, its top-left corner at (x, y). */
-export const laidTile = (x: Tile, ui: Ui, at: { x: number; y: number }): Svgx => <g {...ui.piece(x.id)} transform={translate(at.x, at.y)}>{tile(x.d)}</g>;
+/** A tile where it was laid, its top-left corner at (x, y); one that is settled lies flat. */
+export const laidTile = (x: Tile, ui: Ui, at: { x: number; y: number }): Svgx => <g {...ui.piece(x.id)} transform={translate(at.x, at.y)}>{tile(x.d, TILE, ui.can(x.id))}</g>;

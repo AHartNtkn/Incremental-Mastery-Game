@@ -3,7 +3,7 @@
 // pulled from the right spins every wheel it passes to 0. Which digit to look at, and whether to go up, is read off the
 // wheels and decided by the player.
 import { translate, type Svgx } from "dragology";
-import { C, slot } from "../look";
+import { C, GRIP, carryGrip, wanted } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Rect, Ui } from "../table";
 
 type S = {
@@ -183,7 +183,7 @@ function plate(s: S): Svgx {
       <circle transform={translate(w - 11, h / 2)} r={3} fill={BRASS.edge} />
       <text transform={translate(22, h / 2 + 8)} fontSize={23} fontWeight={600} fill={C.ink}>nearest</text>
       {s.to === undefined
-        ? slot({ x: 112, y: 7, w: 106, h: h - 14 })
+        ? wanted({ x: 112, y: 7, w: 106, h: h - 14 })
         : <text transform={translate(165, h / 2 + 11)} textAnchor="middle" fontSize={s.to.length > 5 ? 23 : 31} fontWeight={800} fill={C.ink}>{s.to}</text>}
     </g>);
 }
@@ -213,19 +213,11 @@ function draw(s: S, ui: Ui): Svgx {
       {s.x === undefined ? null : <rect id="axle" transform={translate(f.x0 - 26, mid - 6)} width={f.n * f.pitch + 26} height={12} rx={4} fill={STEEL.shine} stroke={STEEL.light} strokeWidth={1.5} />}
       {s.r.map((_, k) => cup(f, k))}
       {s.x === undefined ? null : s.r.map((_, k) => wheel(s, f, k))}
-      {s.x === undefined ? <g id="inlet">{slot(windows(f))}</g> : null}
+      {s.x === undefined ? <g id="inlet">{wanted(windows(f))}</g> : null}
       <g id="rail" transform={translate(f.x0 - 8, RAIL_Y + 2)}>
         <rect width={f.n * f.pitch + 16} height={8} rx={4} fill={STEEL.shine} stroke={STEEL.light} strokeWidth={1.5} />
       </g>
-      <g {...ui.piece("out")} transform={translate(f.x0 - 48, mid)}>
-        {ui.can("out") ? (
-          <g>
-            <circle transform={translate(2, 4)} r={26} fill={C.ink} opacity={0.18} />
-            <circle r={26} fill={C.warmFill} stroke={C.warm} strokeWidth={2.5} />
-            <circle r={21} fill="none" stroke={C.warm} strokeWidth={6} strokeDasharray="3 5.25" />
-            <circle r={11} fill={C.warm} />
-          </g>) : null}
-      </g>
+      {ui.can("out") ? <g {...ui.piece("out")} transform={translate(f.x0 - 34 - GRIP.w, mid - GRIP.h / 2)}>{carryGrip()}</g> : null}
       {s.x === undefined ? null : <g {...ui.piece("squeegee")} transform={translate(f.edge(s.at), 0)}>{squeegee(s.at > 0)}</g>}
       {s.cups.flatMap((c, k) => c.map((p, i) => {
         const shown = Math.min(c.length, 3), j = Math.min(i, 2);

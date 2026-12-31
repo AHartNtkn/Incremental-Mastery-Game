@@ -3,7 +3,7 @@
 // equal, a right corner. The lever sets the frame and stamps its name. Nothing reads the given shape: the frame and its
 // name follow from the bolts alone.
 import { translate, type Svgx } from "dragology";
-import { C, slot } from "../look";
+import { C, carryGrip, slot } from "../look";
 import type { Drop, Kind, Ui } from "../table";
 
 type Pt = [number, number];
@@ -217,7 +217,7 @@ function plate(name: string | null, grip: boolean): Svgx {
       {screw(16, PLATE.h / 2, 5)}
       {screw(PLATE.w - 16, PLATE.h / 2, 5)}
       <text transform={translate(PLATE.w / 2, PLATE.h / 2 + 8)} textAnchor="middle" fontSize={23} fontWeight={800} letterSpacing={1} fill={C.ink}>{name ?? ""}</text>
-      {grip ? [0, 1, 2].flatMap((i) => [0, 1].map((j) => <circle transform={translate(34 + j * 8, 16 + i * 8)} r={2.2} fill={BRASS.line} />)) : null}
+      {grip ? <g transform={translate(28, 4)}>{carryGrip()}</g> : null}
     </g>);
 }
 

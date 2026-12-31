@@ -84,7 +84,7 @@ elif job == "build":
     print(f"""Build one component of the game's shared library, "{c['name']}", to the design in {rest[0]}. It is your whole job.
 
 {GOVERN}
-- interfaces/src/library/table.tsx and look.tsx, all of both: the table your component lives on and the shared look. The drag library underneath is node_modules/dragology (docs/AGENTS.md); the table makes all drags from your `drops`, so you never call it, but its rules for drawing hold: position with transform (never x/y), give an id to everything that can come, go or move, no React keys, no fragments.
+- interfaces/src/library/table.tsx, look.tsx and digits.tsx, all of each: the table your component lives on, the shared look, and the one way a digit is chosen. A digit the player chooses comes from the rack in digits.tsx; a word to choose, a result to carry off, an empty place for a missing number and a mark on what is asked about are drawn by look.tsx. The drag library underneath is node_modules/dragology (docs/AGENTS.md); the table makes all drags from your `drops`, so you never call it, but its rules for drawing hold: position with transform (never x/y), give an id to everything that can come, go or move, no React keys, no fragments.
 - The components already in interfaces/src/library/{subject}/, to see how the types are used and which common parts to reuse (how a value is chosen, how pieces join), never for what idea yours should be built on.
 
 {rules()}

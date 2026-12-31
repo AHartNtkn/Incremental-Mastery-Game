@@ -2,7 +2,7 @@
 // carrying a marble over the line into the well it lands on, and then says yes or no. Nothing compares the sides:
 // the wells only show where the marbles were put.
 import { translate, type Svgx } from "dragology";
-import { C, slot } from "../look";
+import { C, WORD, marble, slot, tile } from "../look";
 import type { Drop, Givens, Kind, Rect, Ui } from "../table";
 
 type Said = "yes" | "no";
@@ -15,7 +15,7 @@ export type Fold = {
 };
 
 const WELL = 76, ACROSS = 80, DOWN = 84, GUTTER = 12, EDGE = 10, OVER = 8;
-const PANEL = { gap: 20, w: 124, h: 176 }, SLOT = 80, TOKEN = 56;
+const PANEL = { gap: 20, w: 124, h: 176 }, TOKEN = { w: 56, h: 48 }, SLOT = { w: 80, h: 64 };
 const SAID: Said[] = ["yes", "no"];
 
 /** A picture from a given or a carried value: rows with as many squares on one side of the fold as on the other. */
@@ -39,8 +39,8 @@ function frame(s: Fold) {
     const r = Math.floor(i / (2 * k)), c = i % (2 * k);
     return { x: EDGE + c * ACROSS + (c >= k ? GUTTER : 0), y: by + EDGE + r * DOWN, w: WELL, h: WELL };
   };
-  const slotAt: Rect = { x: px + (PANEL.w - SLOT) / 2, y: py + 24, w: SLOT, h: SLOT };
-  const tray = (w: Said): Rect => ({ x: px + (w === "yes" ? 3 : PANEL.w - TOKEN - 3), y: py + 116, w: TOKEN, h: TOKEN });
+  const slotAt: Rect = { x: px + (PANEL.w - SLOT.w) / 2, y: py + 24, w: SLOT.w, h: SLOT.h };
+  const tray = (w: Said): Rect => ({ x: px + (w === "yes" ? 3 : PANEL.w - TOKEN.w - 3), y: py + 116, ...TOKEN });
   return { n, k, bw, bh, by, px, py, w: px + PANEL.w, h, well, slotAt, tray };
 }
 
@@ -56,22 +56,6 @@ function places(count: number): { x: number; y: number; r: number }[] {
     x: 38 + ((i % side) - (side - 1) / 2) * step, y: mid + (Math.floor(i / side) - (rows - 1) / 2) * step, r,
   }));
 }
-
-const marble = (r: number): Svgx => (
-  <g>
-    <circle transform={translate(r * 0.1, r * 0.18)} r={r} fill="#3f2a10" fillOpacity={0.25} />
-    <circle r={r} fill="#134e4a" />
-    <circle transform={translate(-r * 0.08, -r * 0.1)} r={r * 0.84} fill="#0f766e" />
-    <circle transform={translate(-r * 0.18, -r * 0.22)} r={r * 0.56} fill="#14b8a6" />
-    <circle transform={translate(-r * 0.36, -r * 0.4)} r={r * 0.2} fill="#f0fdfa" />
-  </g>);
-
-const token = (w: Said): Svgx => (
-  <g>
-    <circle r={TOKEN / 2} fill={C.warmFill} stroke={C.warm} strokeWidth={2.5} />
-    <circle r={TOKEN / 2 - 6} fill="none" stroke={C.warm} strokeOpacity={0.35} strokeWidth={1.5} />
-    <text transform={translate(0, 7)} textAnchor="middle" fontSize={21} fontWeight={800} fill={C.ink}>{w}</text>
-  </g>);
 
 const WOOD = { board: "#e9cc9b", rim: "#a97c45", well: "#d4ae74", shade: "#b98f55", mark: "#6b4a22", fold: "#4a2f14" };
 
@@ -134,11 +118,11 @@ function draw(s: Fold, ui: Ui): Svgx {
       <g id="slot">{slot(f.slotAt)}</g>
       {SAID.map((w) => {
         const t = f.tray(w);
-        return <circle id={`tray-${w}`} transform={translate(t.x + TOKEN / 2, t.y + TOKEN / 2)} r={TOKEN / 2} fill={C.slot} stroke={C.line} strokeWidth={1.5} />;
+        return <rect id={`tray-${w}`} transform={translate(t.x, t.y)} width={t.w} height={t.h} rx={7} fill={C.slot} stroke={C.line} strokeWidth={1.5} />;
       })}
       {SAID.map((w) => {
         const z = s.said === w ? f.slotAt : f.tray(w);
-        return <g {...ui.piece(w)} transform={translate(z.x + z.w / 2, z.y + z.h / 2)}>{token(w)}</g>;
+        return <g {...ui.piece(w)} transform={translate(z.x + (z.w - TOKEN.w) / 2, z.y + (z.h - TOKEN.h) / 2)}>{tile(w, TOKEN, true, WORD)}</g>;
       })}
     </g>);
 }

@@ -2,7 +2,7 @@
 // it meets there is big (an empty place shoves nothing). The sign is read from the two shoves alone. Sliding the lower
 // strip along its rail lines the places up; choosing the column is choosing which digits decide.
 import { translate, type Svgx } from "dragology";
-import { C, DIGIT, digit, places, slot } from "../look";
+import { C, DIGIT, digit, places, wanted } from "../look";
 import type { Drop, Kind } from "../table";
 
 export type State = {
@@ -163,7 +163,7 @@ export const compareNumbers: Kind<State> = {
         <g id="rail-a" transform={translate(0, ya)}>{rail(s, true)}</g>
         <g id="rail-b" transform={translate(0, yb)}>{rail(s, false)}</g>
         {s.a === undefined
-          ? <g id="a-empty">{slot({ x: column(first), y: UPPER + 4, w: la * PITCH, h: RAIL - 8 })}</g>
+          ? <g id="a-empty">{wanted({ x: column(first), y: UPPER + 4, w: la * PITCH, h: RAIL - 8 })}</g>
           : <g id="a" transform={translate(column(first), ya + 6)}>{onColumns(s.a)}</g>}
 
         {/* once both numbers are on, the tray gives way to a seat for the key under every column, all alike */}
@@ -173,7 +173,7 @@ export const compareNumbers: Kind<State> = {
           </g>) : null}
         {locked ? null : Array.from({ length: cols }, (_, i) => <g id={`seat-${i}`} transform={translate(column(i) + PITCH / 2, HANDLE)}>{seat}</g>)}
         {s.b === undefined
-          ? <g id="b-empty">{slot({ x: tray, y: TRAY + 2, w: lb * PITCH, h: RAIL - 8 })}</g>
+          ? <g id="b-empty">{wanted({ x: tray, y: TRAY + 2, w: lb * PITCH, h: RAIL - 8 })}</g>
           : (
             <g {...ui.piece("b")} transform={s.at === null ? translate(tray, TRAY + 4) : translate(column(s.at), yb + 6)}>
               {strip(s.b, lb, free)}

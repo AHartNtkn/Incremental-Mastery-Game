@@ -8,7 +8,7 @@ const start = (n?: string, d?: string) => longDivision.start({ n, d });
 const out = (s: S) => longDivision.outlets!(s).map((o) => o.value);
 const col = (s: S) => s.pulled.length - 1;
 
-/** A move: bring a digit down (by its index), set a cog, add the marble over a place to a place, lay a figure in a
+/** A move: bring a digit down (by its index), try a digit, add the marble over a place to a place, lay a figure in a
  *  place, set the bead on a place. Places count from the column being worked, 0. */
 type Move = { down: number } | { cog: number } | { marble: [number, number] } | { lay: [number, number] } | { bead: number };
 const P = (down: number): Move => ({ down });
@@ -21,8 +21,8 @@ function find(s: S, m: Move): Drop<S> {
   const all = longDivision.drops(s);
   let found: Drop<S>[];
   if ("down" in m) found = all.filter((d) => d.piece === `x${m.down}` && d.to.pulled.length > s.pulled.length);
-  else if ("cog" in m) found = all.filter((d) => d.piece === s.rack[m.cog] && d.to.quot[col(s)]?.id === d.piece);
-  else if ("lay" in m) found = all.filter((d) => d.piece === s.rack[m.lay[1]] && d.to.left[m.lay[0]]?.id === d.piece);
+  else if ("cog" in m) found = all.filter((d) => d.piece === s.digits.ids[m.cog] && d.to.digits.laid[`q${col(s)}`]?.id === d.piece);
+  else if ("lay" in m) found = all.filter((d) => d.piece === s.digits.ids[m.lay[1]] && d.to.digits.laid[`l${m.lay[0]}`]?.id === d.piece);
   else if ("bead" in m) found = all.filter((d) => d.piece === s.spare && d.to.beads[m.bead] === s.spare);
   else {
     const mb = s.stamp!.marbles.find((x) => x.at === m.marble[0])!;
@@ -78,7 +78,7 @@ describe("Divide by a longer number", () => {
     expect(out(s)).toEqual(["999", "9"]);
   });
 
-  it("each cog drop has the skill of what is there", () => {
+  it("each digit tried has the skill of what is there", () => {
     expect(skill(run("84", "21", [P(0), P(1)]), Q(4))).toBe("estimate.1");
     expect(skill(run("2715", "28", [P(0), P(1), P(2)]), Q(9))).toBe("estimate.2");
     expect(skill(run("84", "84", [P(0), P(1)]), Q(1))).toBe("group39.1");
@@ -96,7 +96,7 @@ describe("Divide by a longer number", () => {
     expect(skill(s, P(3))).toBe("more.1");
     expect(out(play(s, [P(3)]))).toEqual(["3", "62"]);
   });
-  it("group39.1: no cog where a 0 belongs leaves the 0 out", () => {
+  it("group39.1: no digit where a 0 belongs leaves the 0 out", () => {
     const s = run("2142", "21", [P(0), P(1), Q(1), L(0, 0), P(2), P(3), Q(2), L(0, 0)]);
     expect(out(s)).toEqual(["12", "0"]);
   });
@@ -127,18 +127,18 @@ describe("Divide by a longer number", () => {
     expect(out(run("84", "21", [P(0), P(1), Q(5), M(1, 2), L(0, 9), B(1), L(1, 7)]))[0]).toBe("5");
   });
 
-  it("another cog stamps afresh and clears what was laid; what is put down comes up again", () => {
+  it("another digit stamps afresh and clears what was laid; what is put down comes up again", () => {
     let s = run("84", "21", [P(0), P(1), Q(5), L(0, 9), B(1), Q(4)]);
     expect(stamped(s)).toBe("84");
-    expect(s.left).toEqual({});
+    expect(Object.keys(s.digits.laid)).toEqual(["q1"]);
     expect(s.beads).toEqual({});
-    expect(s.rack[5]).toBe("r5.0");
+    expect(s.digits.ids[5]).toBe("n5.0");
     const back = (piece: string, to: (x: S) => boolean) => longDivision.drops(s).find((d) => d.piece === piece && d.step === "move" && to(d.to))!.to;
     s = play(s, [L(0, 3), B(1)]);
-    s = back(s.left[0].id, (x) => !x.left[0]);
+    s = back(s.digits.laid.l0.id, (x) => !x.digits.laid.l0);
     s = back(s.beads[1], (x) => !x.beads[1]);
-    expect(s.left).toEqual({});
-    s = back(s.quot[1].id, (x) => !x.quot[1]);
+    expect(Object.keys(s.digits.laid)).toEqual(["q1"]);
+    s = back(s.digits.laid.q1.id, (x) => !x.digits.laid.q1);
     expect(s.stamp).toBeUndefined();
     s = back("x1", (x) => x.pulled.length === 1);
     expect(s.work[0].id).toBe("x0");

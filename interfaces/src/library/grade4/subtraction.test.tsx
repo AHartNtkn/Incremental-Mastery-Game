@@ -7,18 +7,17 @@ type S = ReturnType<typeof subtraction.start>;
 const start = (a?: string, b?: string) => subtraction.start({ a, b });
 const value = (s: S) => subtraction.outlets!(s)[0]?.value;
 
-/** A move: a rod of some size, or the single bead, from the rack or from a column, to a column or back. */
+/** A move: a digit, or the single bead, from the rack or from a column, to a column or back. */
 type Move = { rod: number; on?: number; to: number | "rack" } | { one: true; on?: number; to: number | "rack" };
 const R = (rod: number, to: number): Move => ({ rod, to });
 const O = (to: number): Move => ({ one: true, to });
 
 function find(s: S, m: Move) {
-  const id = "rod" in m ? (m.on === undefined ? s.rack[m.rod] : s.cols[m.on].rod!.id) : m.on === undefined ? s.spare : s.cols[m.on].one!;
+  const id = "rod" in m ? (m.on === undefined ? s.digits.ids[m.rod] : s.digits.laid[m.on].id) : m.on === undefined ? s.spare : s.ones[m.on];
   const found = subtraction.drops(s).filter((d) => {
     if (d.piece !== id) return false;
-    if (m.to === "rack") return d.step === "move" && d.to !== s;
-    const c = d.to.cols[m.to];
-    return ("rod" in m ? c?.rod?.id : c?.one) === id;
+    if (m.to === "rack") return d.step === "move";
+    return ("rod" in m ? d.to.digits.laid[m.to]?.id : d.to.ones[m.to]) === id;
   });
   expect(found.length, JSON.stringify(m)).toBe(1);
   return found[0];
@@ -43,7 +42,7 @@ describe("Subtract", () => {
     expect(value(play("99999", "99999", [0, 1, 2, 3, 4].map((i) => R(0, i))))).toBe("0");
     expect(value(play("10000", "9999", [R(1, 0), O(1), R(0, 1), O(2), R(0, 2), O(3), R(0, 3), O(4), R(0, 4)]))).toBe("1");
   });
-  it("gives no difference until every column has a rod and both numbers are there", () => {
+  it("gives no difference until every column has a digit and both numbers are there", () => {
     expect(value(play("52", "7", [R(5, 0)]))).toBeUndefined();
     expect(value(go(start("9"), R(5, 0)))).toBeUndefined();
   });
@@ -64,26 +63,21 @@ describe("Subtract", () => {
 
   it("takes up again, moves and replaces what was put down", () => {
     let s = play("52", "7", [R(3, 0), R(5, 0)]);
-    expect(s.cols[0].rod!.k).toBe(5);
-    expect(s.rack[3]).toBe("rod3.0");
+    expect(s.digits.laid[0].d).toBe(5);
+    expect(s.digits.ids[3]).toBe("n3.0");
     s = go(s, { rod: 5, on: 0, to: 1 });
-    expect(s.cols[0].rod).toBeUndefined();
+    expect(s.digits.laid[0]).toBeUndefined();
     s = go(s, { rod: 5, on: 1, to: "rack" });
-    expect(s.cols[1].rod).toBeUndefined();
+    expect(s.digits.laid[1]).toBeUndefined();
     s = go(go(s, O(0)), { one: true, on: 0, to: 1 });
-    expect(s.cols[0].one).toBeUndefined();
+    expect(s.ones[0]).toBeUndefined();
     s = go(s, { one: true, on: 1, to: "rack" });
-    expect(s.cols[1].one).toBeUndefined();
+    expect(s.ones[1]).toBeUndefined();
   });
 
-  it("offers a column no second bead, and takes a rod off anywhere but on a column", () => {
+  it("offers a column no second bead", () => {
     const s = play("52", "7", [O(1), R(5, 0)]);
     expect(subtraction.drops(s).filter((d) => d.piece === s.spare)).toHaveLength(1);
-    const rod = subtraction.drops(s).filter((d) => d.piece === s.cols[0].rod!.id);
-    const off = rod.find((d) => d.zone!.w === subtraction.size(s).w)!;
-    expect(off.to.cols[0].rod).toBeUndefined();
-    // on its own column it stays
-    expect(rod.filter((d) => d.to === s)).toHaveLength(1);
   });
 
   it("takes carried numbers and gives its difference away", () => {
@@ -91,7 +85,7 @@ describe("Subtract", () => {
     let t: Table = table(kinds, [{ kind: "subtraction", givens: { a: "7", b: "2" } }, { kind: "addition" }]);
     const drop = (f: (d: TableDrop) => boolean) => tableDrops(kinds, t).find(f)!;
     expect(tableDrops(kinds, t).some((d) => d.piece === "p0.diff")).toBe(false);
-    t = drop((d) => d.piece === "p0.rod5.0").to;
+    t = drop((d) => d.piece === "p0.n5.0").to;
     expect(value(t.parts[0].s as S)).toBe("5");
     // put away, it still gives its difference to the tool that is open
     t = { ...t, open: "p1" };

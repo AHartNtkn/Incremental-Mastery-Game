@@ -3,7 +3,7 @@
 // A fraction: set the cart down, and the pin drops between the cab and the first wheel. A decimal: pull the cab along
 // until its wheels say the bottom, and pull the pin out to leave the top.
 import { translate, type Svgx } from "dragology";
-import { C, digit, slot } from "../look";
+import { C, carryGrip, digit, slot, tile as loose, wanted } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Rect, Step, Ui } from "../table";
 
 /** A digit on the bed; `added` if it is a zero the player took from the supply. */
@@ -139,8 +139,9 @@ const shadow = (w: number, h: number): Svgx => <rect transform={translate(1, 3)}
 const figure = (text: string, x: number, y: number, size: number, fill: string = C.ink): Svgx =>
   <text transform={translate(x, y + size * 0.36)} textAnchor="middle" fontSize={size} fontWeight={700} fill={fill}>{text}</text>;
 
-/** A loose digit: the same wherever it lies, on the bed, the supply or in the bin. */
+/** A digit of the number, the same wherever it lies; a zero from the supply is a tile, as every digit the player adds. */
 const tile = (d: string, size = SQ): Svgx => <g>{shadow(size.w, size.h)}{digit(d, size)}</g>;
+const ZERO = loose("0", SQ, true, 33);
 /** The cab: a 1 behind a headlight, taller than a wheel, with a grip to take hold of. Where it slides, it says which ways. */
 function cab(slides: boolean): Svgx {
   const h = 70;
@@ -201,25 +202,18 @@ function pin(s: S, ui: Ui): Svgx {
 }
 
 /** A grip that carries a result off. */
-function grip(id: string, y: number, ui: Ui): Svgx | null {
-  if (!ui.can(id)) return null;
-  return (
-    <g {...ui.piece(id)} transform={translate(GRIP_X, y)}>
-      {shadow(32, 48)}
-      <rect width={32} height={48} rx={8} fill={C.warmFill} stroke={C.warm} strokeWidth={1.8} />
-      {[0, 1, 2].flatMap((r) => [0, 1].map((c) => <circle transform={translate(11 + c * 10, 14 + r * 10)} r={2.8} fill={C.warm} />))}
-    </g>);
-}
+const grip = (id: string, y: number, ui: Ui): Svgx | null =>
+  (ui.can(id) ? <g {...ui.piece(id)} transform={translate(GRIP_X, y + 4)}>{carryGrip()}</g> : null);
 
 function bin(s: S, ui: Ui): Svgx[] {
   const x = BIN.x + (BIN.w - SQ.w) / 2;
   return [
     <g id="bin">
       <rect transform={translate(BIN.x, BIN.y)} width={BIN.w} height={BIN.h} rx={14} fill="#e2e8f0" stroke="#64748b" strokeWidth={2} />
-      <rect transform={translate(x + 7, LOAD_Y + 12)} width={SQ.w} height={SQ.h} rx={7} fill="#fffbeb" stroke="#a8a29e" strokeWidth={1.5} />
-      <rect transform={translate(x + 3.5, LOAD_Y + 8)} width={SQ.w} height={SQ.h} rx={7} fill="#fffbeb" stroke="#a8a29e" strokeWidth={1.5} />
+      <rect transform={translate(x + 7, LOAD_Y + 12)} width={SQ.w} height={SQ.h} rx={7} fill="#dbeafe" stroke={C.accent} strokeWidth={1.5} />
+      <rect transform={translate(x + 3.5, LOAD_Y + 8)} width={SQ.w} height={SQ.h} rx={7} fill="#dbeafe" stroke={C.accent} strokeWidth={1.5} />
     </g>,
-    <g {...ui.piece(`z${s.made}`)} transform={translate(x, LOAD_Y + 4)}>{tile("0")}</g>,
+    <g {...ui.piece(`z${s.made}`)} transform={translate(x, LOAD_Y + 4)}>{ZERO}</g>,
     ...s.out.map((t, k) => (
       <g {...ui.piece(t.id)} transform={translate(BIN.x + 14 + (k % 2) * 38, 122 + Math.floor(k / 2) * 33)}>{tile(t.d, { w: 30, h: 30 })}</g>)),
   ];
@@ -230,9 +224,9 @@ function waiting(): Svgx {
   const q = (x: number, y: number) => figure("?", x, y, 28, C.muted);
   return (
     <g>
-      <g id="slotTop">{slot(TOP_EMPTY)}{q(TOP_EMPTY.x + TOP_EMPTY.w / 2, TOP_EMPTY.y + 32)}</g>
+      <g id="slotTop">{wanted(TOP_EMPTY)}</g>
       <rect id="deck" transform={translate(TOP_EMPTY.x - 10, DECK_Y)} width={TOP_EMPTY.w + 20} height={9} rx={4.5} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
-      <g id="slotBottom">{slot(BOTTOM_EMPTY)}{q(BOTTOM_EMPTY.x + BOTTOM_EMPTY.w / 2, BOTTOM_EMPTY.y + 32)}</g>
+      <g id="slotBottom">{wanted(BOTTOM_EMPTY)}</g>
       <g id="or">{figure("or", 378, DECK_Y + 4, 24, C.muted)}</g>
       <g id="slotDecimal">
         {slot(DECIMAL_EMPTY)}
@@ -278,9 +272,9 @@ function draw(s: S, ui: Ui): Svgx {
         {dec ? null : rail(PARK_Y + SQ.h + 16, X0, 5 * COL)}
       </g>
       <rect id="deck" transform={translate(X0 - 4, DECK_Y)} width={COLS * COL + 8} height={9} rx={4.5} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
-      {!dec && s.inp.top === undefined ? <g id="slotTop">{slot(TOP_SLOT)}{figure("?", TOP_SLOT.x + TOP_SLOT.w / 2, TOP_SLOT.y + 32, 28, C.muted)}</g> : null}
-      {!dec && s.inp.bottom === undefined ? <g id="slotBottom">{slot(BOTTOM_SLOT)}{figure("?", BOTTOM_SLOT.x + BOTTOM_SLOT.w / 2, BOTTOM_SLOT.y + 32, 28, C.muted)}</g> : null}
-      {s.load.map((x, j) => (x ? <g {...ui.piece(x.id)} transform={translate(sqX(j), LOAD_Y)}>{tile(x.d)}</g> : null))}
+      {!dec && s.inp.top === undefined ? <g id="slotTop">{wanted(TOP_SLOT)}</g> : null}
+      {!dec && s.inp.bottom === undefined ? <g id="slotBottom">{wanted(BOTTOM_SLOT)}</g> : null}
+      {s.load.map((x, j) => (x ? <g {...ui.piece(x.id)} transform={translate(sqX(j), LOAD_Y)}>{x.added ? ZERO : tile(x.d)}</g> : null))}
       {bin(s, ui)}
       {dec || s.inp.bottom !== undefined ? cart(s, ui) : null}
       {!dec && s.cab !== null ? (

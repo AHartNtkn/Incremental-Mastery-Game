@@ -54,8 +54,7 @@ export function wanted(r: Rect): Svgx {
 
 // ---- what the hand can do ------------------------------------------------------------------------------------------
 // The same signs everywhere. A blue tile is something to choose: a digit, a word (digits.tsx). Dots are where to take
-// hold. Gold is a result that can be carried into another component, drawn only while there is one to carry it to
-// (`ui.can`). A thick blue ring marks what a problem asks about, and does nothing.
+// hold. Gold is a result that can be carried off, drawn only while there is somewhere to carry it to (`ui.can`). A thick blue ring marks what a problem asks about, and does nothing.
 /** The wood of racks and trays. */
 export const WOOD = { face: "#f6e7c8", edge: "#b08650", floor: "#fbf2de" };
 
@@ -80,6 +79,8 @@ export const dots = (across: number, down: number, fill: string): Svgx => (
 /** The gold frame round a result that is carried off as it lies; `on` is `ui.can` of its piece. */
 export const carryFrame = (r: Rect, on: boolean): Svgx => (
   <rect transform={translate(r.x, r.y)} width={r.w} height={r.h} rx={10} fill={C.warmFill} stroke={C.warm} strokeWidth={1.6} opacity={on ? 1 : 0} pointerEvents={on ? undefined : "none"} />);
+/** The size of a word on its tile. */
+export const WORD = 18;
 /** The gold grip of a result that can't be taken by its own pieces, because they are moved by themselves. Its top-left
  *  corner is at (0, 0); lying down it is as wide as it is otherwise high. */
 export const GRIP = { w: 24, h: 40 };
