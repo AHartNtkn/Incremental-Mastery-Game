@@ -1,6 +1,6 @@
 # Game content creation
 
-**Game content creation.** This is the process that turns a skill DAG into what the player sees and uses, including the problems for each skill. Its input is the finished DAG. It is wholly separate from DAG creation: the player never uses the subject's CHR program or its domain.
+**Game content creation.** This is the process that turns a skill DAG into what the player sees and uses, including the problems for each skill. Its input is the finished DAG. It is wholly separate from DAG creation: the player never uses the subject's CHR program. A little of its domain may be shown where that helps the player, such as a walkthrough drawing the places where symbols can go and marking the ones the current step uses.
 
 **What the CHR rules are for.** Each skill in the DAG comes with the CHR rules that define it. Content creators use the rules to settle exactly what the skill is, because its name can be read in more than one way. The rules can also serve as broad inspiration, but they are not to be copied. They were written so that a program could be decomposed, not to be shown to a player. The best way to present a skill may look nothing like its rules.
 
