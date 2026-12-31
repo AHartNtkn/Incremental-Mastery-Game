@@ -39,6 +39,14 @@ describe("the pop-up page", () => {
       expect(Math.abs(x)).toBeLessThanOrEqual(sheet.half + 1e-6);
     }
   });
+  it("shut, shows its cover and the edges of its leaves, and nothing of what is inside", () => {
+    const s = scene(120, 120, { x: 60, y: 60 }), ps = pieces(house, c, sheet, 0);
+    draw(s, ps, 3, 0, 1);
+    const seen = new Set([...s.id].filter((k) => k >= 0).map((k) => ps[k].name));
+    expect(seen).toContain("cover");
+    expect(seen).toContain("front edge");
+    for (const name of ["wall", "roof", "roof top", "left side", "right side"]) expect(seen).not.toContain(name);
+  });
   it("open, is exactly the building's picture once the page has gone", () => {
     const s = scene(120, 120, { x: 48 + 12, y: 60 + c.bottom - Math.round(sheet.foot * SIN) });
     draw(s, pieces(house, c, sheet, 180), 0, 1, 1);

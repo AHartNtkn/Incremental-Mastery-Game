@@ -70,7 +70,32 @@ const rgb = (r: number, g: number, b: number) => (r << 16) | (g << 8) | b;
 /** The cut edge of the paper. */
 const RIM = rgb(138, 116, 140);
 const CREAM = rgb(246, 239, 220), PULP = rgb(233, 223, 198), LAWN = rgb(190, 214, 156), LAWN2 = rgb(176, 203, 141);
-const COVER = rgb(74, 96, 128), COVER2 = rgb(92, 117, 150), SPINE = rgb(148, 72, 62);
+/** A cover's binding: its cloth, lighter and darker, and the gold on it. */
+export type Cloth = { cloth: number; light: number; dark: number };
+const GOLD = rgb(242, 193, 78), GOLD2 = rgb(205, 145, 60);
+export function clothOf(hex: string): Cloth {
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255];
+  const to = (k: number, t: number[]) => { const [a, b, d] = c.map((v, i) => Math.round(v + (t[i] - v) * k)); return rgb(a, b, d); };
+  return { cloth: n, light: to(0.22, [255, 236, 200]), dark: to(0.42, [58, 40, 100]) };
+}
+/** What is stamped in gold on every cover: a house, since that is what is inside. */
+const STAMP = [
+  ".........#.........",
+  "........###..##....",
+  ".......#####.##....",
+  "......#########....",
+  ".....##########....",
+  "....###########....",
+  "...#############...",
+  "..###############..",
+  ".#################.",
+  "...#############...",
+  "...##..#####..##...",
+  "...##..#####..##...",
+  "...#####...#####...",
+  "...#####...#####...",
+  "...#####...#####...",
+];
 const scatter = (x: number, y: number) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 
 /** A turn from `a` to `b` while the page goes from `from` to `to` degrees, slow at both ends. */
@@ -82,6 +107,9 @@ const during = (page: number, from: number, to: number, a: number, b: number) =>
 /** The ground around a plot, and the pixel in it where the middle of the page's fold will lie. */
 export type Ground = Pixels & { x: number; y: number };
 export type Sheet = { half: number; deep: number; foot: number; px: number };
+/** How thick each of the book's two halves is, seen from the front, and in space. */
+const THICK = 3;
+export const thick = (s: Sheet) => THICK * s.px;
 /** The page a building needs: wide enough for it, and deep enough that shut, nothing sticks out. */
 export function sheetOf(c: Creases, px: number): Sheet {
   const middle = (c.wallL + c.wallR) / 2;
@@ -90,7 +118,7 @@ export function sheetOf(c: Creases, px: number): Sheet {
 }
 
 /** Every piece of paper with the page open by `page` degrees; `sway` leans the loose parts a little, in degrees. */
-export function pieces(pic: Pixels, c: Creases, s: Sheet, page: number, sway = 0, ground?: Ground): Piece[] {
+export function pieces(pic: Pixels, c: Creases, s: Sheet, page: number, sway = 0, ground?: Ground, binding: Cloth = clothOf("#d9655c")): Piece[] {
   const { half, deep, foot, px } = s, out: Piece[] = [];
   const middle = (c.wallL + c.wallR) / 2, X: V = [1, 0, 0];
   const paint = (x0: number, foot0: number) => (x: number, y: number, back: boolean) => {
@@ -114,16 +142,33 @@ export function pieces(pic: Pixels, c: Creases, s: Sheet, page: number, sway = 0
     const g = scatter(Math.floor(x / (2 * px)), Math.floor(y / (2 * px)));
     return g > 0.86 ? LAWN2 : LAWN;
   };
+  const across = Math.floor((2 * half) / px), down = Math.floor((deep * SIN) / px), { cloth, light, dark } = binding;
   const cover = (x: number, y: number) => {
-    if (y < 5 * px) return SPINE;
-    const lx = Math.abs(x - half), ly = Math.abs(y - deep * 0.55);
-    if (lx < half * 0.42 && ly < deep * 0.17) return lx > half * 0.42 - px || ly > deep * 0.17 - px * 1.5 ? SPINE : CREAM;
-    return scatter(Math.floor(x / (2 * px)), Math.floor(y / px)) > 0.62 ? COVER2 : COVER;
+    const a = Math.floor(x / px), b = Math.min(down - 1, Math.floor((y * SIN) / px)), ea = Math.min(a, across - 1 - a), eb = Math.min(b, down - 1 - b);
+    if (ea + eb < 5) return ea + eb === 4 ? GOLD2 : GOLD;
+    if (b === 0 || ea === 0) return light;
+    if ((ea === 3 && eb >= 3) || (eb === 3 && ea >= 3)) return dark;
+    const sx = a - Math.floor((across - STAMP[0].length) / 2), sy = b - Math.floor((down - STAMP.length) / 2);
+    if (STAMP[sy]?.[sx] === "#") return GOLD;
+    return STAMP[sy - 1]?.[sx] === "#" || STAMP[sy]?.[sx - 1] === "#" ? dark : cloth;
+  };
+  // the edge of a half of the book: its leaves, and the board they are bound in on the outside, a little proud of them
+  const edge = (outside: boolean) => (x: number, z: number) => {
+    const a = Math.min(x, 2 * half - x) / px, row = Math.floor((z * COS) / px);
+    if (!outside && Math.abs(x - half * 1.62) < 1.5 * px) return x > half * 1.62 + 0.5 * px ? GOLD2 : GOLD; // the ribbon that keeps its place
+    if (outside ? row >= THICK - 1 : row === 0) return dark;
+    return a < 1.5 ? undefined : row % 2 ? CREAM : PULP;
   };
   const leaf = at(page), wall = page / 2;
   const up: V = [0, 0, 1];
   out.push({ name: "front leaf", o: [-half, 0, 0], u: X, v: at(0), w: 2 * half, h: deep, rest: up, face: (x, y) => inside(x, y, -1) });
-  out.push({ name: "back leaf", o: [-half, 0, 2 * px * (1 - page / 180)], u: X, v: leaf, w: 2 * half, h: deep, rest: up, face: (x, y, back) => (back ? cover(x, y) : inside(x, y, 1)) });
+  out.push({ name: "back leaf", o: [-half, 0, 2 * px * (1 - page / 180)], u: X, v: leaf, w: 2 * half, h: deep, rest: up, face: (x, y) => inside(x, y, 1) });
+  // the book's own thickness, under the front leaf and outside the back one
+  const high = (THICK * px) / COS, off = at(page + 90), hinge: V = [-half, 0, 2 * px * (1 - page / 180)];
+  out.push({ name: "front edge", o: [-half, -deep, -high], u: X, v: up, w: 2 * half, h: high, rest: at(0), face: edge(false) });
+  out.push({ name: "back edge", o: add(hinge, leaf, deep), u: X, v: off, w: 2 * half, h: high, rest: at(0), face: edge(true) });
+  out.push({ name: "spine", o: hinge, u: X, v: off, w: 2 * half, h: high, rest: at(180), face: () => dark });
+  out.push({ name: "cover", o: add(hinge, off, high), u: X, v: leaf, w: 2 * half, h: deep, rest: up, face: cover });
   // the wall and its struts: post in the fold, foot on the front leaf, foot on the back leaf, and the strips across
   const stand = at(wall), out1 = at(wall - 90);
   const strut = Math.round((c.bottom - c.eave) * 0.55 / COS), wide = Math.round((c.wallR - c.wallL) * 0.3), up1 = add([0, 0, 0], stand, strut);
@@ -174,9 +219,13 @@ const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((x) => 
 export const speck = (x: number, y: number) => BAYER[(y & 3) * 4 + (x & 3)];
 
 const isPage = (p: Piece) => p.name.endsWith("leaf");
+const BOUND = ["cover", "spine", "front edge", "back edge"], STRUTS = ["post", "strip", "far foot"];
+const isBook = (p: Piece) => isPage(p) || BOUND.includes(p.name);
+/** The town's shadow on the ground. */
+const DUSK = [74, 58, 134, 97];
 
-/** Draws the pieces, nearest in front, each in one flat shade, with the shadow they cast on the page. `lift` is how far
- *  the whole book is off the ground; `gone` (0 to 1) is how much of the page and its struts has dissolved. */
+/** Draws the pieces, nearest in front, each in one flat shade, with the shadow they cast on the page, and the book's on
+ *  the ground. `lift` is how far the page is above the ground; `gone` (0 to 1) is how much of the page and its struts has dissolved. */
 export function draw(s: Scene, ps: Piece[], lift: number, gone: number, cell: number) {
   const { width: W, height: H, rgba, far, id, fold } = s;
   rgba.fill(0); far.fill(Infinity); id.fill(-1);
@@ -197,14 +246,14 @@ export function draw(s: Scene, ps: Piece[], lift: number, gone: number, cell: nu
   });
   flat.forEach(({ p, n, ux, uy, vx, vy, det }, k) => {
     if (Math.abs(det) < 0.02) return; // edge on
-    const passing = gone > 0 && (isPage(p) || ["post", "strip", "far foot"].includes(p.name));
+    const passing = gone > 0 && (isBook(p) || STRUTS.includes(p.name));
     const cx = fold.x + p.o[0], cy = fold.y - lift - (p.o[2] * COS + p.o[1] * SIN);
     const xs = [0, p.w * ux, p.h * vx, p.w * ux + p.h * vx], ys = [0, p.w * uy, p.h * vy, p.w * uy + p.h * vy];
     const x0 = Math.max(0, Math.floor(cx + Math.min(...xs))), x1 = Math.min(W, Math.ceil(cx + Math.max(...xs)));
     const y0 = Math.max(0, Math.floor(cy + Math.min(...ys))), y1 = Math.min(H, Math.ceil(cy + Math.max(...ys)));
     const back = det > 0, facing: V = back ? [-n[0], -n[1], -n[2]] : n;
     // the paint has its own light in it, so a printed face is shaded only by how far it has yet to turn
-    const lit = back && !isPage(p) ? 0.72 + 0.34 * dot(facing, LIGHT) : 1 + 0.6 * (Math.max(-0.2, dot(facing, LIGHT)) - dot(p.rest, LIGHT));
+    const lit = back && !isBook(p) ? 0.72 + 0.34 * dot(facing, LIGHT) : 1 + 0.6 * (Math.max(-0.2, dot(facing, LIGHT)) - dot(p.rest, LIGHT));
     const tone = shade(lit), dusk = shade(lit * 0.84);
     for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
       const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
@@ -228,6 +277,20 @@ export function draw(s: Scene, ps: Piece[], lift: number, gone: number, cell: nu
     const near = (j: number, ok: boolean) => ok && id[j] >= 0 && id[j] !== id[i] && far[i] - far[j] > 1.2 * cell;
     if (near(i - 1, x > 0) || near(i + 1, x < W - 1) || near(i - W, y > 0) || near(i + W, y < H - 1))
       for (let c = 0; c < 3; c++) rgba[4 * i + c] *= VIOLET(0.66, c);
+  }
+  // the book's shadow on the ground around it, kept short so that it never climbs a neighbour's wall
+  const casts = flat.filter(({ p }) => p.name === "front leaf" || p.name === "cover").map((f) => ({ ...f, n: cross(f.p.u, f.p.v) }));
+  const reach = Math.min(W, Math.ceil(fold.x + casts[0].p.w / 2 + 6 * cell));
+  for (let y = 0; y < H; y++) for (let x = 0; x < reach; x++) {
+    const i = y * W + x;
+    if (id[i] >= 0 || (gone > 0 && speck(Math.floor(x / cell), Math.floor(y / cell)) < gone)) continue;
+    const q: V = [x + 0.5 - fold.x, (fold.y - y - 0.5) / SIN, -lift / COS];
+    if (casts.some(({ p, n, nn }) => {
+      const t = dot(n, add(p.o, q, -1)) / dot(n, LIGHT);
+      if (!(t > 0)) return false;
+      const h = add(add(q, LIGHT, t), p.o, -1), a = dot(cross(h, p.v), n) / nn, b = dot(cross(p.u, h), n) / nn;
+      return a >= 0 && b >= 0 && a < p.w && b < p.h;
+    })) rgba.set(DUSK, 4 * i);
   }
 }
 
