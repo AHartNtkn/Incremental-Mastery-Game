@@ -1,0 +1,1768 @@
+{
+ "skill": "group40.1",
+ "example": {
+  "id": "example",
+  "prompt": "Add the lit column.",
+  "parts": [
+   {
+    "kind": "addition",
+    "givens": {
+     "a": "4786",
+     "b": "2537",
+     "ask": [
+      1
+     ],
+     "carried": [
+      1
+     ]
+    }
+   }
+  ],
+  "answer": [
+   {
+    "part": 0,
+    "piece": "tray0",
+    "value": "6"
+   },
+   {
+    "part": 0,
+    "piece": "tray1",
+    "value": "2"
+   },
+   {
+    "part": 0,
+    "piece": "tray2",
+    "value": "8"
+   },
+   {
+    "part": 0,
+    "piece": "tray3",
+    "value": "4"
+   },
+   {
+    "part": 0,
+    "piece": "tray4",
+    "value": "0"
+   },
+   {
+    "part": 0,
+    "piece": "tray5",
+    "value": "0"
+   }
+  ],
+  "solution": [
+   {
+    "piece": "p0.bag2",
+    "at": [
+     712,
+     380
+    ],
+    "say": "Pour in the other digit of this column."
+   },
+   {
+    "piece": "p0.g1",
+    "at": [
+     712,
+     380
+    ],
+    "say": "The ten carried here counts in this column too."
+   },
+   {
+    "piece": "p0.stock",
+    "at": [
+     712,
+     380
+    ],
+    "say": "There are at least ten: lay a frame on them."
+   },
+   {
+    "piece": "p0.f0",
+    "at": [
+     584,
+     380
+    ],
+    "say": "The full ten goes one column to the left. The rest stay."
+   }
+  ],
+  "why": "One column does it all: both digits and the carried ten come together, the ones stay, a ten goes left."
+ },
+ "practice": [
+  {
+   "id": "practice-1",
+   "prompt": "Add the lit column.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "52",
+      "b": "36",
+      "ask": [
+       0
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag1",
+     "at": [
+      840,
+      380
+     ]
+    }
+   ],
+   "why": "Under ten, the two digits just stay together."
+  },
+  {
+   "id": "practice-2",
+   "prompt": "Add the lit column.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "48",
+      "b": "35",
+      "ask": [
+       0
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag1",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      712,
+      380
+     ]
+    }
+   ],
+   "why": "Past ten, ten of them leave as one and the rest stay."
+  },
+  {
+   "id": "practice-3",
+   "prompt": "Add the lit column.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "47",
+      "b": "23",
+      "ask": [
+       0
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag1",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      712,
+      380
+     ]
+    }
+   ],
+   "why": "Exactly ten leaves the column empty."
+  },
+  {
+   "id": "practice-4",
+   "prompt": "Add the lit column.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "368",
+      "b": "427",
+      "ask": [
+       1
+      ],
+      "carried": [
+       1
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag1",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g1",
+     "at": [
+      712,
+      380
+     ]
+    }
+   ],
+   "why": "A carried ten is one more to count."
+  },
+  {
+   "id": "practice-5",
+   "prompt": "Add the lit column.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "637",
+      "b": "365",
+      "ask": [
+       1
+      ],
+      "carried": [
+       1
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag1",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g1",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      584,
+      380
+     ]
+    }
+   ],
+   "why": "The carried ten can be the one that makes ten."
+  },
+  {
+   "id": "practice-6",
+   "prompt": "Add the lit column.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "3498",
+      "b": "7",
+      "ask": [
+       1
+      ],
+      "carried": [
+       1
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.g1",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      584,
+      380
+     ]
+    }
+   ],
+   "why": "With nothing below, a 9 and the carried one still send a ten."
+  }
+ ],
+ "pool": [
+  {
+   "id": "pool-1",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "2484",
+      "b": "555",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag2",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.bag0",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      456,
+      380
+     ]
+    }
+   ],
+   "why": "The same two digits end differently where a ten was carried in."
+  },
+  {
+   "id": "pool-2",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "5673",
+      "b": "964",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag2",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.bag0",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      456,
+      380
+     ]
+    }
+   ],
+   "why": "A 9 and a carried one give the top digit back, and send a ten."
+  },
+  {
+   "id": "pool-3",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "4975",
+      "b": "953",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag2",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.bag0",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      456,
+      380
+     ]
+    }
+   ],
+   "why": "The fullest a column gets, 9 and 9 and one, still sends only one ten."
+  },
+  {
+   "id": "pool-4",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "29863",
+      "b": "1508",
+      "ask": [
+       1,
+       3
+      ],
+      "carried": [
+       1,
+       3
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.g1",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.bag0",
+     "at": [
+      456,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g3",
+     "at": [
+      456,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      456,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      328,
+      380
+     ]
+    }
+   ],
+   "why": "A 0 below adds nothing, but the carried ten still counts."
+  },
+  {
+   "id": "pool-5",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "5674",
+      "b": "58",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag1",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    }
+   ],
+   "why": "Where the lower number has run out, the top digit and the carried one are the column."
+  },
+  {
+   "id": "pool-6",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "74",
+      "b": "3658",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag3",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.bag1",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    }
+   ],
+   "why": "Where the top number has run out, the lower digit still has its column."
+  },
+  {
+   "id": "pool-7",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "15046",
+      "b": "3078",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag3",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    }
+   ],
+   "why": "Two zeros are not nothing when a ten was carried to them."
+  },
+  {
+   "id": "pool-8",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "5326",
+      "b": "495",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag2",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.bag0",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    }
+   ],
+   "why": "When one bead is left after the ten has gone, it is the one that stays."
+  },
+  {
+   "id": "pool-9",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "81546",
+      "b": "573",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag2",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.bag0",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      456,
+      380
+     ]
+    }
+   ],
+   "why": "The lower number's first digit belongs in the middle of the top number."
+  },
+  {
+   "id": "pool-10",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "5169",
+      "b": "870",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag0",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      456,
+      380
+     ]
+    }
+   ],
+   "why": "A 1 and an 8 can send a ten where a 9 does not."
+  },
+  {
+   "id": "pool-11",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "9716",
+      "b": "582",
+      "ask": [
+       0,
+       3
+      ],
+      "carried": [
+       3
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag2",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g3",
+     "at": [
+      456,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      456,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      328,
+      380
+     ]
+    }
+   ],
+   "why": "A ten from the front column starts a place neither number has."
+  },
+  {
+   "id": "pool-12",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "3073",
+      "b": "954",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag2",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.bag0",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      456,
+      380
+     ]
+    }
+   ],
+   "why": "A 0 on top still sends a ten when 9 and the carried one meet it."
+  },
+  {
+   "id": "pool-13",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "36728",
+      "b": "4715",
+      "ask": [
+       0,
+       2,
+       4
+      ],
+      "carried": [
+       4
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag3",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      712,
+      380
+     ]
+    },
+    {
+     "piece": "p0.bag1",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f2",
+     "at": [
+      456,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g4",
+     "at": [
+      328,
+      380
+     ]
+    }
+   ],
+   "why": "Each column's ten goes one place left of that column, not to the front."
+  },
+  {
+   "id": "pool-14",
+   "prompt": "Add the lit columns.",
+   "parts": [
+    {
+     "kind": "addition",
+     "givens": {
+      "a": "2781",
+      "b": "542",
+      "ask": [
+       0,
+       2
+      ],
+      "carried": [
+       2
+      ]
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "tray0",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray1",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "tray2",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray3",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "tray4",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "tray5",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.bag2",
+     "at": [
+      840,
+      380
+     ]
+    },
+    {
+     "piece": "p0.bag0",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.g2",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.stock",
+     "at": [
+      584,
+      380
+     ]
+    },
+    {
+     "piece": "p0.f0",
+     "at": [
+      456,
+      380
+     ]
+    }
+   ],
+   "why": "Two columns leave the same digit, and only one of them sent a ten."
+  }
+ ]
+}

@@ -2,7 +2,9 @@
 // second is a bag that pours into whatever tray it is let go over. Poured beads lie loose. The player makes a ten by
 // laying an empty ten frame on a heap: it takes ten beads, or all there are if fewer. A frame can be carried to any
 // tray: a full one arrives as one bead, a part-filled one as the beads it holds. A ten already carried waits as a
-// bead above its column until it is put in. The sum is how many each tray holds, read off in a row.
+// bead above its column until it is put in. The sum is how many each tray holds, read off in a row. Where only some
+// columns are asked for, no figures are written under the trays: the beads alone show what is there, and each tray's
+// count is what the problem reads.
 import { translate, type Svgx } from "dragology";
 import { C, DIGIT, digit, place, places, slot } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Rect, Ui } from "../table";
@@ -51,7 +53,7 @@ function lay(beads: S["beads"], n: string): S["beads"] {
 
 // ---- where things are ----------------------------------------------------------------------------------------------
 const GAP = 8, WIDE = 776;
-const SHELF = 56, FIRST_Y = 57, TRAY_Y = 104, TRAY_H = 250, SUM_Y = 358, H = 404;
+const SHELF = 56, FIRST_Y = 62, TRAY_Y = 110, TRAY_H = 244, SUM_Y = 358, H = 404;
 const PITCH = 41, FRAME = { w: 100, h: 40 };
 const BAG = { w: 40, h: 56, pitch: 44 }, PLUS = 26, DOT = 34, ROW = 20;
 /** Where the empty ten frames are kept, at the right end of the shelf. */
@@ -96,6 +98,7 @@ function shelf(s: S) {
  *  emptied. Once it is, every place of the number, so that the zeros inside it stand: from the highest tray holding a
  *  bead down to the ones, and past the point as far as the player has had anything to do. */
 function read(s: S): number[] {
+  if (s.ask.length) return [];
   const t = trays(s);
   const here = t.list.filter((p) => count(s, p) || s.touched.includes(p));
   if (!done(s)) return here;
@@ -196,7 +199,7 @@ function bead(x: Bead, p: number): Svgx {
   const c = place(p);
   return (
     <g>
-      <circle r={9} fill={c.line} />
+      <circle r={x.ten ? 10 : 9} fill={c.line} />
       {x.ten
         ? <g><circle r={15} fill={C.paper} opacity={0.01} /><circle r={6} fill="none" stroke={C.paper} strokeWidth={2.2} /><circle r={9} fill="none" stroke={C.ink} strokeWidth={1.5} /></g>
         : <circle transform={translate(-3, -3.2)} r={2.6} fill={C.paper} opacity={0.55} />}
@@ -285,7 +288,7 @@ function draw(s: S, ui: Ui): Svgx {
   return (
     <g>
       {s.ask.map((p) => (
-        <rect id={`ask${p}`} transform={translate(t.x(p) - 3, FIRST_Y - 1)} width={t.w + 6} height={H - FIRST_Y + 1} rx={14} fill={C.warmFill} stroke={C.warm} strokeWidth={2.5} />))}
+        <rect id={`ask${p}`} transform={translate(t.x(p) - 3, FIRST_Y - 3)} width={t.w + 6} height={TRAY_Y + TRAY_H + 4 - FIRST_Y + 3} rx={14} fill={C.warmFill} stroke={C.warm} strokeWidth={2.5} />))}
       <g {...ui.piece("stock")} transform={translate(st.x + 3, st.y + 3)}>
         <g transform={translate(3, -3)}>{frame([], 0, ui)}</g>
         <g>{frame([], 0, ui)}</g>
@@ -294,7 +297,7 @@ function draw(s: S, ui: Ui): Svgx {
         const l = ledge(t, p);
         return (
           <g id={`ledge${p}`}>
-            <circle transform={translate(l.x + 16, l.y + 16)} r={15} fill={C.slot} stroke={C.line} strokeWidth={1.5} />
+            <rect transform={translate(l.x, l.y)} width={l.w} height={l.h} rx={9} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
             {waits(s, p) ? <g transform={`${translate(l.x, l.y)} scale(1)`}><g {...ui.piece(`g${p}`)} transform={translate(16, 16)}>{bead({ id: "", ten: [] }, p)}</g></g> : null}
           </g>);
       })}
@@ -304,7 +307,7 @@ function draw(s: S, ui: Ui): Svgx {
       </g>
       {s.b === undefined ? <g id="slotB">{slot({ x: PLUS, y: 2, w: 140, h: 46 })}</g> : null}
       {bags(s).map((b, k) => {
-        if (b.d === "0") return <g id={`bag${k}`} transform={translate(sh.at[k] + 8, 20)} opacity={0.45}>{digit("0", { w: 24, h: 31 })}</g>;
+        if (b.d === "0") return <g id={`bag${k}`} transform={translate(sh.at[k] + 8, 20)}>{digit("0", { w: 24, h: 31 })}</g>;
         return <g {...ui.piece(`bag${k}`)} transform={translate(sh.at[k], 0)}>{bag(b.d, k in s.poured)}</g>;
       })}
       {s.a === undefined
@@ -312,7 +315,7 @@ function draw(s: S, ui: Ui): Svgx {
         : places(s.a).map(({ d, i }) => <g id={`a${i}`} transform={translate(middle(i) - DIGIT.w / 2, FIRST_Y)}>{digit(d)}</g>)}
       {s.a?.includes(".") ? <g id="apoint" transform={translate(middle(0) + DIGIT.w / 2 + 6, FIRST_Y + DIGIT.h - 7)}>{point(5)}</g> : null}
       {t.list.map((p) => tray(s, t, p, ui))}
-      {t.list.map((p) => (shown.includes(p) ? null : (
+      {t.list.map((p) => (shown.includes(p) || s.ask.length ? null : (
         <g id={`blank${p}`} transform={translate(middle(p) - DIGIT.w / 2, SUM_Y)}>
           <rect width={DIGIT.w} height={DIGIT.h} rx={7} fill={C.slot} stroke={C.line} strokeWidth={1.5} />
         </g>)))}
@@ -374,7 +377,10 @@ export const addition: Kind<S> = {
   size: (s) => ({ w: Math.max(trays(s).width, shelf(s).zone.w), h: H }),
   draw,
   drops,
-  outlets: (s): Outlet[] => (done(s) ? [{ piece: "sum", type: "number", value: total(s) }] : []),
+  outlets: (s): Outlet[] => {
+    if (s.ask.length) return trays(s).list.map((p) => ({ piece: `tray${p}`, type: "count", value: String(count(s, p)) }));
+    return done(s) ? [{ piece: "sum", type: "number", value: total(s) }] : [];
+  },
   inlets,
   card: (s) => `${s.a ?? "?"} + ${s.b ?? "?"}`.slice(0, 22),
   samples: [
