@@ -7,6 +7,7 @@ import type { Puzzle } from "../../../interfaces/src/library/puzzle";
 import type { Kinds } from "../../../interfaces/src/library/table";
 import type { CoinSchedule } from "../core/coin-schedule";
 import type { Act, Kind, Look } from "../life/figure";
+import type { Animal } from "../life/wild";
 
 export type UnitDecl = { title: string; role?: string };
 
@@ -82,8 +83,8 @@ export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[]; resident?: 
  *  the screen": the layout and the art are ours), never derived from learner data. */
 export type TownFiles = { hidden?: Record<string, HiddenFile>; layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite>; life?: LifeFiles; wildlife?: Home[] };
 
-/** What residents can be and do, by name: the modules of the subject's town/life/kinds/ and town/life/acts/. */
-export type LifeFiles = { kinds: Record<string, Kind>; acts: Record<string, Act> };
+/** What residents can be and do, by name: the modules of the subject's town/life/kinds/ and town/life/acts/, and the animals of town/life/wild/. */
+export type LifeFiles = { kinds: Record<string, Kind>; acts: Record<string, Act>; wild?: Record<string, Animal> };
 
 /** wildlife.json: where each animal lives. Its kind is a file of life/wild/ (src/life/wild.ts); n tells those of a kind apart. */
 export type Home = Point & { kind: string; n: number };
