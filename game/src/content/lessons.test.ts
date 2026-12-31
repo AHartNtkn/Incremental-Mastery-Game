@@ -16,7 +16,7 @@ const switches: Kind<Record<string, boolean>> = {
 const kinds: Kinds = { switches };
 const set = (skill: string, ...on: string[]): ProblemSet => {
   const problem = (id: string, pieces: string[]) => ({ id, parts: [{ kind: "switches" }], answer: [], solution: pieces.map((x) => ({ piece: `p0.${x}`, slide: 0 })) });
-  return { skill, example: problem("example", [skill]), practice: [problem("practice", [skill])], pool: [problem("hard", [skill, ...on])] };
+  return { skill, example: problem("example", [skill]), easy: problem("easy", [skill]), medium: problem("medium", [skill]), pool: [problem("hard", [skill, ...on])] };
 };
 const withSets = (...problems: ProblemSet[]) => assemble("stub", STUB.dag, { kinds, problems, players: { wordsPerMinute: 100 } }, { layout: STUB.town!.layout });
 

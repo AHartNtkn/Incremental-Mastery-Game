@@ -7,7 +7,6 @@ import { gradeOf, type Paces } from "./pace";
 import { bought, collect, dailyRate, economy, gather, rates, setSkillEconomy, skillEconomy, skillPrice, type Purse } from "./economy";
 import { Model, SimState, frontier, nextDueDays, planDay } from "./planner";
 import { accrue, buyItem, buyMonument, income, recordSolution, newCoins, type CoinItem, type Coins } from "./coins";
-import { LESSON_AGREEING_SCORED } from "./constants.generated";
 import type { Node } from "../content/schema";
 
 export const DAY_MS = 86_400_000;
@@ -165,9 +164,9 @@ export const priceNow = (g: GameState) => skillPrice(bought(g.sites));
 export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || g.purse.store + 1e-6 >= priceNow(g);
 
 /** Outcome of one task, per unit (blame through the call tree). Missing = unobserved. */
-/** A practice's result. A lesson adds the grade of each passing scored item, in order, and whether the skill
- *  was taught before them (the worked example walked or practice posed): note 146. */
-export type Outcome = { pass: boolean; units: Record<string, boolean>; pace?: Paces; items?: Grade[]; taught?: boolean };
+/** A practice's result. A lesson adds how each of its hard problems went, in order, and whether the worked example
+ *  was walked before them (design.md "What a lesson tells the memory model"). */
+export type Outcome = { pass: boolean; units: Record<string, boolean>; pace?: Paces; items?: Exposure[]; taught?: boolean };
 
 /** The paid skill whose first lesson has not been taken yet, if any. Buying a skill starts its lesson (design.md
  *  A4 "Buying skills"), so a player holds at most one: no other skill is bought until it is taken, which keeps
@@ -208,23 +207,22 @@ function practise(mem: Memory, items: Outcome[], day: { at: number; stamp: numbe
 }
 
 /** The stability and difficulty a passed lesson leaves (note 146; design.md "What a lesson tells the memory model"). FSRS's
- *  first rating is the grade at the skill's first presentation: Again when the lesson taught it first (w0), the
- *  first scored item's grade when the player skipped the teaching and solved it unaided. Every later scored
- *  item is a same-day review, which updates the difficulty too. Without item grades, a new skill's planned
- *  lesson: S0 and D_LESSON. */
+ *  first rating is Again (w0) when the lesson taught the skill first, and its first hard problem's when the player
+ *  skipped the worked example. Every later hard problem is a same-day review, which updates the difficulty too.
+ *  Without them, a new skill's planned lesson: S0 and D_LESSON. */
 export function lessonMemory(out: Outcome): { s: number; d: number } {
   const items = out.items;
   if (!items?.length) return { s: S0, d: D_LESSON };
-  const recalled = out.taught === false;
-  let s = recalled ? firstStability[items[0]] : S0_AGAIN, d = d0(recalled ? ratingOf(items[0]) : 1);
+  const recalled = out.taught === false, first = items[0];
+  let s = recalled && first !== "again" ? firstStability[first] : S0_AGAIN, d = d0(recalled ? ratingOf(items[0]) : 1);
   for (const g of recalled ? items.slice(1) : items) { s = sSameDay(s, g); d = nextD(d, ratingOf(g)); }
   return { s, d };
 }
 
-/** Whether a passed lesson masters its skill: only when the teaching was skipped and the first scored
- *  problem, the skill's first rating, was rated Good or Easy (design.md "Philosophy: mastery learning"). */
+/** Whether a passed lesson masters its skill: only when the worked example was skipped and a hard problem was rated
+ *  Good or Easy (design.md "Mastery learning"). */
 export const lessonMasters = (out: Outcome): boolean =>
-  out.pass && out.taught === false && !!out.items?.length && out.items[0] !== "hard";
+  out.pass && out.taught === false && !!out.items?.some((x) => x === "good" || x === "easy");
 
 export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[]): { g: GameState; perDay: number } {
   g = settle(g, nodes);

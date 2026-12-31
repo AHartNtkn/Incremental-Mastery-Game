@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { KINDS } from "./index";
-import { deadlocked, passes, replay, skillsTaken, startOf, type ProblemSet } from "./problems";
+import { deadlocked, passes, problemsOf, replay, skillsTaken, startOf, type ProblemSet } from "./problems";
 
 const files = import.meta.glob("../../../content/*/problems/*.json", { eager: true, import: "default" }) as Record<string, ProblemSet>;
 
@@ -11,7 +11,7 @@ describe("every skill's problems", () => {
     const [, subject, file] = /content\/([^/]+)\/problems\/(.+)\.json$/.exec(path)!;
     const nodes = (JSON.parse(readFileSync(new URL(`../../../content/${subject}/dag.json`, import.meta.url), "utf8")) as { nodes: { id: string }[] }).nodes;
     describe(`${subject} ${file}`, () => {
-      const all = [set.example, ...set.practice, ...set.pool];
+      const all = problemsOf(set);
       it("is named for a skill of the graph, and gives each problem its own id", () => {
         expect(set.skill).toBe(file);
         expect(nodes.map((n) => n.id)).toContain(set.skill);

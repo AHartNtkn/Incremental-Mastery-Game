@@ -23,7 +23,7 @@ const clampD = (d: number) => Math.min(10, Math.max(1, d));
 const rawD0 = (g: number) => W[4] - Math.exp(W[5] * (g - 1)) + 1;
 export const d0 = (g: number) => clampD(rawD0(g));
 export const nextD = (d: number, g: number) => clampD(W[7] * rawD0(4) + (1 - W[7]) * (d + (-W[6] * (g - 3) * (10 - d)) / 9));
-export const ratingOf = (how: Grade | "again") => (how === "again" ? 1 : GRADE_NUMBER[how]);
+export const ratingOf = (how: Exposure) => (how === "again" ? 1 : GRADE_NUMBER[how]);
 
 // Take the powers before dividing. Even at tiny positive stability
 // the success branch of a finite-age review has positive probability.
@@ -54,8 +54,8 @@ const sShortTerm = (s: number, g: number) => {
   const inc = Math.exp(W[17] * (g - 3 + W[18])) * Math.pow(s, -W[19]);
   return Math.max(STABILITY_MIN, s * (g > 1 ? Math.max(1, inc) : inc));
 };
-/** A success's same-day review; a lesson's scored items after its first presentation are same-day reviews (note 146). */
-export const sSameDay = (s: number, grade: Grade) => sShortTerm(s, GRADE_NUMBER[grade]);
+/** A same-day review; a lesson's hard problems after its first presentation are same-day reviews (note 146). */
+export const sSameDay = (s: number, how: Exposure) => sShortTerm(s, ratingOf(how));
 
 export type UnitMem = { s: number; d: number; last: number };
 /** A learned skill's unit: its memory, and whether the skill is mastered (design.md "Philosophy: mastery

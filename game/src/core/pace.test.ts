@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { gradeOf, minutesOf, pacesOf as pacesOfProblem, readMinutes, sumPaces, type TimedDrop } from "./pace";
 import { D_LESSON, firstStability, observe, sSameDay, sSuccess, S0, type Memory } from "./memory";
 import { DONE_MINUTES, DROP_MINUTES, S0_AGAIN } from "./constants.generated";
-import { mergeOutcomes } from "./lesson";
+import { lessonOutcome } from "./lesson";
 import { DAY_MS, finishLesson, finishReview, newGame, latticeDay, nowMs } from "./game";
 import type { Node } from "../content/schema";
 
@@ -43,17 +43,17 @@ describe("grading each skill by its own time against its par (design.md 'How spe
   });
   it("adds a skill's lesson and review up from its problems", () => {
     const two = { prompt: "Four words to read.", solution: [{ say: "Do it." }, {}] }, one = { solution: [{}] };
-    const t = minutesOf({ example: two, practice: [one, two], pool: [one, two] }, 60);
+    const t = minutesOf({ example: two, easy: one, medium: two, pool: [one, two] }, 60);
     const t1 = DROP_MINUTES + DONE_MINUTES, t2 = 2 * DROP_MINUTES + DONE_MINUTES + m(4);
     expect(readMinutes(undefined, 60)).toBe(0);
-    expect(t.lesson).toBeCloseTo(t2 + m(2) + t1 + t2 + (t1 + t2), 12);
+    expect(t.lesson).toBeCloseTo(t2 + m(2) + t1 + t2 + (t1 + t2) / 2, 12);
     expect(t.review).toBeCloseTo((t1 + t2) / 2 + 0.1 * (t1 + t2 + m(2)) / 2, 12);
   });
-  it("sums a lesson's passed scored problems unit by unit", () => {
+  it("sums a lesson's problems unit by unit", () => {
     const one = pacesOf([commit("a", 0, 1_000)]);
     const s = sumPaces([one, undefined, one])!;
     expect(s.a.minutes).toBeCloseTo(m(2));
-    const out = mergeOutcomes(true, [{ pass: true, units: { a: true }, pace: one }, { pass: true, units: { a: true }, pace: one }]);
+    const out = lessonOutcome(true, [{ pass: true, units: { a: true }, pace: one }, { pass: true, units: { a: true }, pace: one }], [], true);
     expect(gradeOf(out.pace!.a)).toBe("easy");
   });
   it("orders the FSRS transition Hard < Good < Easy, and first stabilities w1 < w2 < w3", () => {
@@ -81,6 +81,8 @@ describe("grading each skill by its own time against its par (design.md 'How spe
     expect(slow.mem.b.s).toBe(S0_AGAIN); // a same-day Hard never raises S
     expect(fast.mem.b.s).toBe(sSameDay(sSameDay(S0_AGAIN, "easy"), "easy"));
     expect(known.mem.b.s).toBe(sSameDay(firstStability.easy, "easy"));
+    const missed = finishLesson(g, node, { pass: true, units, pace: fastB, items: ["again", "good", "good"], taught: false }, [node]).g;
+    expect(missed.mem.b.s).toBe(sSameDay(sSameDay(S0_AGAIN, "good"), "good")); // a first hard problem missed is a first rating of Again
     expect(fast.mem.b.s).toBeLessThan(1); // a taught skill comes back the next day
     expect(slow.mem.a.s).toBe(fast.mem.a.s); // a was as quick in both
     const later = { ...slow, offsetMs: slow.offsetMs + 3 * DAY_MS };

@@ -39,9 +39,10 @@ export type ProblemSet = {
   after?: string[];
   /** The worked example, walked with the player's own hands. */
   example: Problem;
-  /** The lesson's fixed practice, easy to hard, in order. */
-  practice: Problem[];
-  /** The hard problems, for scored problems and reviews. Each exercises the whole skill. */
+  /** The lesson's easy problem and its medium one. */
+  easy: Problem;
+  medium: Problem;
+  /** The hard problems, for the rest of the lesson and all reviews. Each exercises the whole skill. */
   pool: Problem[];
 };
 
@@ -81,9 +82,12 @@ export function skillOfLast(t: Table): string | undefined {
 /** The state the solution leaves. Throws where a move can't be made. */
 export const replay = (kinds: Kinds, p: Problem): Table => solutionDrops(kinds, p).at(-1)?.drop.to ?? startOf(kinds, p);
 
+/** Every problem of a set. */
+export const problemsOf = (set: ProblemSet): Problem[] => [set.example, set.easy, set.medium, ...set.pool];
+
 /** Every skill a set's problems need: those its solutions' drops are steps of, and those it names in `after`. */
 export const skillsTaken = (kinds: Kinds, set: ProblemSet): string[] =>
-  [...new Set([...(set.after ?? []), ...[set.example, ...set.practice, ...set.pool].flatMap((p) => solutionDrops(kinds, p).flatMap((d) => d.skill ?? []))])];
+  [...new Set([...(set.after ?? []), ...problemsOf(set).flatMap((p) => solutionDrops(kinds, p).flatMap((d) => d.skill ?? []))])];
 
 /** The skills of a graph that can never be unlocked, because each waits, however indirectly, for itself. `waits`: per
  *  skill, the skills that must be learned before it. */

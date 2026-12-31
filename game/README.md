@@ -31,7 +31,7 @@ The game names no subject, so adding these files adds one:
 |---|---|
 | `content/<subject>/dag.json` | the skill graph |
 | `interfaces/src/library/<subject>/` | the components (listed in `interfaces/src/library/index.ts`) |
-| `content/<subject>/problems/<skill id>.json` | a skill's worked example, practice and hard problems (the format is in `interfaces/src/library/problems.ts`) |
+| `content/<subject>/problems/<skill id>.json` | a skill's worked example, easy, medium and hard problems (the format is in `interfaces/src/library/problems.ts`) |
 | `interfaces/src/<subject>/puzzles.ts` | the puzzles (`interfaces/src/library/puzzle.ts`), once there are any |
 | `game/content/<subject>/players.json` | how fast the subject's typical player reads, in words a minute, with its source |
 | `game/content/<subject>/town/` | the town (see [TOWN.md](TOWN.md)) |

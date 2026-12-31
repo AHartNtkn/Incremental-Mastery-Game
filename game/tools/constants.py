@@ -181,11 +181,6 @@ def pace_multiple(rate, cv, model_error):
     return Decimal(repr(math.exp(NormalDist().inv_cdf(float(rate)) * sigma - sigma * sigma / 2)))
 
 
-def max_scored(agreeing):
-    """Note 42 Q2: a items must agree; a split takes more until one side has a, so at most 2a - 1."""
-    return 2 * agreeing - 1
-
-
 def dec(f):
     return Decimal(f.numerator) / Decimal(f.denominator)
 
@@ -202,16 +197,16 @@ def derive(v, kind):
         out[name] = (value, rule, uses)
     put("FACT", fsrs_fact(v["DECAY"]), "FSRS-6: 0.9^(1/DECAY) - 1, so R(S, S) = 0.9", ["DECAY"])
     put("TARGET", FSRS_TARGET, "FSRS-6: R(S, S) = 0.9 by FACT's definition; the interval at this target equals the stability", ["DECAY"])
-    put("S0", lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
-        "note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review",
-        ["W", "LESSON_AGREEING_SCORED"])
-    put("D_LESSON", Decimal(repr(lesson_difficulty(v["W"], int(v["LESSON_AGREEING_SCORED"])))),
-        "FSRS-6 difficulty a taught lesson leaves: D0(Again), then each agreeing scored item a same-day Good review (theory/162)",
-        ["W", "LESSON_AGREEING_SCORED"])
-    put("S_MASTERED", mastered_stability(v["W"], lesson_difficulty(v["W"], int(v["LESSON_AGREEING_SCORED"])), lesson_stability(v["W"], int(v["LESSON_AGREEING_SCORED"])),
+    put("S0", lesson_stability(v["W"], int(v["LESSON_HARD"])),
+        "note 146: a new skill's lesson, first rating Again (w0), then each hard problem a same-day Good review",
+        ["W", "LESSON_HARD"])
+    put("D_LESSON", Decimal(repr(lesson_difficulty(v["W"], int(v["LESSON_HARD"])))),
+        "FSRS-6 difficulty a taught lesson leaves: D0(Again), then each hard problem a same-day Good review (theory/162)",
+        ["W", "LESSON_HARD"])
+    put("S_MASTERED", mastered_stability(v["W"], lesson_difficulty(v["W"], int(v["LESSON_HARD"])), lesson_stability(v["W"], int(v["LESSON_HARD"])),
                                          fsrs_fact(v["DECAY"]), v["DECAY"]),
         "design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0",
-        ["W", "DECAY", "LESSON_AGREEING_SCORED"])
+        ["W", "DECAY", "LESSON_HARD"])
     put("PACE_EASY", pace_multiple(v["PACE_EASY_RATE"], v["KLM_RUN_CV"], v["KLM_MODEL_ERROR"]),
         "note 155 §3: the multiple of par within which a skilled, error-free run falls with probability PACE_EASY_RATE (design.md 'How speed is rated')",
         ["PACE_EASY_RATE", "KLM_RUN_CV", "KLM_MODEL_ERROR"])
@@ -228,13 +223,12 @@ def derive(v, kind):
     put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
     put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])
     put("S0_EASY", v["W"][3], "FSRS-6 first-Easy stability w3", ["W"])
-    put("MAX_SCORED", Fraction(max_scored(int(v["LESSON_AGREEING_SCORED"]))), "note 42 Q2: at most 2a - 1 scored items", ["LESSON_AGREEING_SCORED"])
-    # a lesson takes only its scored problems from the pool: its worked example and practice are fixed
-    lesson = max_scored(int(v["LESSON_AGREEING_SCORED"]))
-    put("POOL_PROBLEMS", Fraction(pool_problems(v["W"], int(v["LESSON_AGREEING_SCORED"]), v["W"][15], FSRS_TARGET, lesson,
+    # a lesson takes only its hard problems from the pool, at most these: its example, easy and medium ones are fixed
+    lesson = int(v["LESSON_HARD"] + v["LESSON_MORE"])
+    put("POOL_PROBLEMS", Fraction(pool_problems(v["W"], int(v["LESSON_HARD"]), v["W"][15], FSRS_TARGET, lesson,
                                                 v["REMEMBER_BOUND"], fsrs_fact(v["DECAY"]), v["DECAY"], v["POOL_HORIZON_DAYS"])),
         "theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS)",
-        ["W", "DECAY", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND", "POOL_HORIZON_DAYS"])
+        ["W", "DECAY", "LESSON_HARD", "LESSON_MORE", "REMEMBER_BOUND", "POOL_HORIZON_DAYS"])
     return out
 
 

@@ -3,7 +3,7 @@
 // judged here: the card judges the table the player hands in with Done.
 //
 // Modes:
-// - `free`: practice and scored problems. Done is offered once anything has been moved, since no problem starts solved;
+// - `free`: a problem to solve. Done is offered once anything has been moved, since no problem starts solved;
 //   it never depends on what is on the table, which would tell the player something about the answer.
 // - `walk`: the worked example, or the solution after a miss, walked with the player's own hands (core/walk.ts). The
 //   piece to drag and where it goes are marked, with the solution's line where it has one, and only that drop is kept.
@@ -35,11 +35,9 @@ export function Workspace(props: {
   /** Play mode: whether a table is a solution. */
   solved?: (t: Table) => boolean;
   submitLabel?: string;
-  /** Practice only: reopen the worked example. Never passed to a scored problem (interfaces/README.md "The
-   *  example uses the same tools"). */
+  /** A lesson's first three problems only: reopen the worked example (interfaces/README.md "The example uses the same
+   *  tools"). */
   onLookBack?: () => void;
-  /** The table was submitted and is playing something out (true), or that is over (false). */
-  onPlaying?: (on: boolean) => void;
   onDone: (r: Run) => void;
 }) {
   const { kinds, mode, walk } = props;
@@ -60,14 +58,12 @@ export function Workspace(props: {
     return () => clearTimeout(timer);
   }, [played]);
   const finish = () => {
-    props.onPlaying?.(false);
     props.onDone({ end: now, drops: drops.current });
   };
   const submit = () => {
     const frames = playedOut(kinds, now);
     if (!frames.length) return finish();
     setMsg(null);
-    props.onPlaying?.(true);
     setPlayed({ frames, at: 0 });
   };
 

@@ -28,13 +28,10 @@ class Derivations(unittest.TestCase):
 
     def test_pool_problems_note_159(self):
         # note 159: a problem's answer, first rated Again (S = w0 = 0.212), falls below recall 1/2 after 19.2 days;
-        # the densest schedule, a lesson of three scored problems and then its reviews, makes 11 posings before then
-        n = C.pool_problems(V["W"], 2, V["W"][15], C.FSRS_TARGET, C.max_scored(2), V["REMEMBER_BOUND"],
+        # the densest schedule, a lesson of three hard problems and then its reviews, makes 10 posings before then
+        n = C.pool_problems(V["W"], 1, V["W"][15], C.FSRS_TARGET, 3, V["REMEMBER_BOUND"],
                             C.fsrs_fact(V["DECAY"]), V["DECAY"], V["POOL_HORIZON_DAYS"])
-        self.assertEqual(n, 11)
-
-    def test_note_42(self):
-        self.assertEqual(C.max_scored(2), 3)
+        self.assertEqual(n, 10)
 
     def test_upper_bounds_round_up(self):
         for x in [F(1, 3), F("0.0000668358674414824224825"), F("4359.86260572050134195933"), F(5, 2)]:

@@ -13,7 +13,7 @@
 // error-free run stays within with probability 0.9 and 0.99 (game/tools/constants.py). A skill with no par is Good.
 
 import type { Grade } from "./memory";
-import { DONE_MINUTES, DROP_MINUTES, LESSON_AGREEING_SCORED, PACE_EASY, PACE_GOOD, TARGET } from "./constants.generated";
+import { DONE_MINUTES, DROP_MINUTES, PACE_EASY, PACE_GOOD, TARGET } from "./constants.generated";
 
 /** Minutes a skill took, and its par on the posed problem. */
 export type Pace = { minutes: number; par: number };
@@ -61,14 +61,14 @@ export function sumPaces(ps: (Paces | undefined)[]): Paces | undefined {
 type Timed = { prompt?: string; solution: { say?: string }[] };
 
 /** The expected minutes the typical player spends on a skill's lesson and on one review of it (note 166 §4), as the
- *  game runs them (ui/Card.tsx): the lesson is the worked example, every practice problem and the scored problems that
- *  pass it; a review is one scored problem, and, as often as a due skill is forgotten, the walk through its solution. */
-export function minutesOf(set: { example: Timed; practice: Timed[]; pool: Timed[] }, wordsPerMinute: number): { lesson: number; review: number } {
+ *  game runs them (ui/Card.tsx): the lesson is the worked example and the three problems that pass it; a review is one
+ *  hard problem, and, as often as a due skill is forgotten, the walk through its solution. */
+export function minutesOf(set: { example: Timed; easy: Timed; medium: Timed; pool: Timed[] }, wordsPerMinute: number): { lesson: number; review: number } {
   const time = (p: Timed) => readMinutes(p.prompt, wordsPerMinute) + p.solution.length * DROP_MINUTES + DONE_MINUTES;
   const walk = (p: Timed) => time(p) + p.solution.reduce((a, m) => a + readMinutes(m.say, wordsPerMinute), 0);
   const mean = (f: (p: Timed) => number) => set.pool.reduce((a, p) => a + f(p), 0) / set.pool.length;
   return {
-    lesson: walk(set.example) + set.practice.reduce((a, p) => a + time(p), 0) + LESSON_AGREEING_SCORED * mean(time),
+    lesson: walk(set.example) + time(set.easy) + time(set.medium) + mean(time),
     review: mean(time) + (1 - TARGET) * mean(walk),
   };
 }

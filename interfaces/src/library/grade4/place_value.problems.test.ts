@@ -42,7 +42,7 @@ describe("What a digit is worth: the hard problems", () => {
     }
   });
   it("give every problem an idea of its own, and no number twice", () => {
-    const all = [set.example, ...set.practice, ...set.pool];
+    const all = [set.example, set.easy, set.medium, ...set.pool];
     expect(new Set(all.map((p) => p.why)).size).toBe(all.length);
     const numbers = all.flatMap((p) => read(p).map((x) => x.n));
     expect(new Set(numbers).size).toBe(numbers.length);

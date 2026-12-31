@@ -52,149 +52,76 @@
   ],
   "why": "Each digit is followed by as many 0s as there are digits after it in the number."
  },
- "practice": [
-  {
-   "id": "end",
-   "prompt": "Make what each ringed digit is worth.",
-   "parts": [
-    {
-     "kind": "place-value",
-     "givens": {
-      "n": "38",
-      "mark": "1"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "part1",
-     "value": "8"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.digit1",
-     "at": [
-      649,
-      376
-     ]
-    }
-   ],
-   "why": "The last digit is worth only itself."
-  },
-  {
-   "id": "tens",
-   "prompt": "Make what each ringed digit is worth.",
-   "parts": [
-    {
-     "kind": "place-value",
-     "givens": {
-      "n": "63",
-      "mark": "0"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "part0",
-     "value": "60"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.digit0",
-     "at": [
-      391,
-      376
-     ]
-    },
-    {
-     "piece": "p0.coin",
-     "at": [
-      391,
-      376
-     ]
-    }
-   ],
-   "why": "One place left of the end, a digit is worth ten of itself."
-  },
-  {
-   "id": "holds",
-   "prompt": "Make what each ringed digit is worth.",
-   "parts": [
-    {
-     "kind": "place-value",
-     "givens": {
-      "n": "406",
-      "mark": "0"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "part0",
-     "value": "400"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.digit0",
-     "at": [
-      261,
-      376
-     ]
-    },
-    {
-     "piece": "p0.coin2",
-     "at": [
-      261,
-      376
-     ]
-    }
-   ],
-   "why": "A 0 after a digit holds a place, though it is worth nothing itself."
-  },
-  {
-   "id": "front",
-   "prompt": "Make what each ringed digit is worth.",
-   "parts": [
-    {
-     "kind": "place-value",
-     "givens": {
-      "n": "30058",
-      "mark": "3"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "part3",
-     "value": "50"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.digit3",
-     "at": [
-      675,
-      376
-     ]
-    },
-    {
-     "piece": "p0.coin",
-     "at": [
-      675,
-      376
-     ]
-    }
-   ],
-   "why": "0s in front of a digit add nothing to it."
-  }
+ "after": [
+  "compare.1"
  ],
+ "easy": {
+  "id": "end",
+  "prompt": "Make what each ringed digit is worth.",
+  "parts": [
+   {
+    "kind": "place-value",
+    "givens": {
+     "n": "38",
+     "mark": "1"
+    }
+   }
+  ],
+  "answer": [
+   {
+    "part": 0,
+    "piece": "part1",
+    "value": "8"
+   }
+  ],
+  "solution": [
+   {
+    "piece": "p0.digit1",
+    "at": [
+     649,
+     376
+    ]
+   }
+  ],
+  "why": "The last digit is worth only itself."
+ },
+ "medium": {
+  "id": "front",
+  "prompt": "Make what each ringed digit is worth.",
+  "parts": [
+   {
+    "kind": "place-value",
+    "givens": {
+     "n": "30058",
+     "mark": "3"
+    }
+   }
+  ],
+  "answer": [
+   {
+    "part": 0,
+    "piece": "part3",
+    "value": "50"
+   }
+  ],
+  "solution": [
+   {
+    "piece": "p0.digit3",
+    "at": [
+     675,
+     376
+    ]
+   },
+   {
+    "piece": "p0.coin",
+    "at": [
+     675,
+     376
+    ]
+   }
+  ],
+  "why": "0s in front of a digit add nothing to it."
+ },
  "pool": [
   {
    "id": "steps",
@@ -1045,8 +972,5 @@
    ],
    "why": "Even nine of one place fall short of a single one of the next."
   }
- ],
- "after": [
-  "compare.1"
  ]
 }

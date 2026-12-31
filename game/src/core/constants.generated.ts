@@ -18,8 +18,8 @@ export const DESIRED_RETENTION = 0.9;
 /** sourced: fsrs 6.3.4 Scheduler default maximum_interval: FSRS-6's longest interval in days. FSRS-6 puts no cap on stability itself; our former cap C = 3650 days existed only for the planner's proofs, removed with the planner (note 153). Source: docs/design.md. */
 export const MAX_INTERVAL = 36500;
 
-/** sourced: design.md 'Philosophy: mastery learning': three wrong answers in all, practice and scored problems together, end the lesson for the day. Source: docs/design.md. */
-export const LESSON_WRONG_ANSWERS = 3;
+/** sourced: design.md 'Mastery learning': if any of a lesson's first three problems is wrong, two more hard problems follow, and both must be right. Source: docs/design.md. */
+export const LESSON_MORE = 2;
 
 /** sourced: design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a day (theory/160 §3). Source: docs/design.md. */
 export const FIRST_LESSON_EARNS = 1;
@@ -33,8 +33,8 @@ export const REMEMBER_BOUND = 0.5;
 /** sourced: The time over which a problem's return is held to REMEMBER_BOUND: ten years (note 159). Source: docs/theory/159-recall-of-a-solved-problem.md. */
 export const POOL_HORIZON_DAYS = 3650;
 
-/** sourced: design.md 'Philosophy: mastery learning': the player solves two scored problems correctly without help, and a third decides if those two split. Note 42 Q2 bounds both lesson errors by 3e^2 - 2e^3 for scored-problem errors e (theory/154 §2). Source: docs/design.md. */
-export const LESSON_AGREEING_SCORED = 2;
+/** sourced: design.md 'Mastery learning': one of a lesson's first three problems is a hard one. Source: docs/design.md. */
+export const LESSON_HARD = 1;
 
 /** sourced: design.md 'How speed is rated': the cutoffs are set so that a skilled player who makes no mistakes is rated Easy 90% of the time. Source: docs/design.md. */
 export const PACE_EASY_RATE = 0.9;
@@ -75,14 +75,14 @@ export const FACT = 0.9803464944134801;
 /** derived: FSRS-6: R(S, S) = 0.9 by FACT's definition; the interval at this target equals the stability. From DECAY. */
 export const TARGET = 0.9;
 
-/** derived: note 146: a new skill's lesson, first rating Again (w0), then each agreeing scored item a same-day Good review. From W, LESSON_AGREEING_SCORED. */
-export const S0 = 0.28420635927589494;
+/** derived: note 146: a new skill's lesson, first rating Again (w0), then each hard problem a same-day Good review. From W, LESSON_HARD. */
+export const S0 = 0.24668918777567275;
 
-/** derived: FSRS-6 difficulty a taught lesson leaves: D0(Again), then each agreeing scored item a same-day Good review (theory/162). From W, LESSON_AGREEING_SCORED. */
-export const D_LESSON = 6.3909413235243795;
+/** derived: FSRS-6 difficulty a taught lesson leaves: D0(Again), then each hard problem a same-day Good review (theory/162). From W, LESSON_HARD. */
+export const D_LESSON = 6.402115069296838;
 
-/** derived: design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DECAY, LESSON_AGREEING_SCORED. */
-export const S_MASTERED = 2.1520782454047453;
+/** derived: design.md mastery learning: a taught skill is mastered at its first review rated Good, planned at the target recall but no sooner than the next day, from S0. From W, DECAY, LESSON_HARD. */
+export const S_MASTERED = 2.021477251638194;
 
 /** derived: note 155 §3: the multiple of par within which a skilled, error-free run falls with probability PACE_EASY_RATE (design.md 'How speed is rated'). From PACE_EASY_RATE, KLM_RUN_CV, KLM_MODEL_ERROR. */
 export const PACE_EASY = 1.4984595231016407;
@@ -108,11 +108,8 @@ export const S0_GOOD = 2.3065;
 /** derived: FSRS-6 first-Easy stability w3. From W. */
 export const S0_EASY = 8.2956;
 
-/** derived: note 42 Q2: at most 2a - 1 scored items. From LESSON_AGREEING_SCORED. */
-export const MAX_SCORED = 3;
-
-/** derived: theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS). From W, DECAY, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
-export const POOL_PROBLEMS = 11;
+/** derived: theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS). From W, DECAY, LESSON_HARD, LESSON_MORE, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
+export const POOL_PROBLEMS = 10;
 
 export const TUNING = {
   /** sourced: design.md A3 'Where inspiration comes from': 'The town center holds up to one day's income' (theory/160 §5). Source: docs/design.md. */

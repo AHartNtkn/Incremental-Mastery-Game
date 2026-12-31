@@ -1,47 +1,31 @@
-// The lesson's pass rule and its scored items (docs/theory/archive/42-pass-rules-answer.md, Q1–Q2).
-//
-// Target: the new unit is encoded, the state FSRS-6's first interval assumes
-// (theory/154 §2: under K3 no release threshold of ours is left to set).
-//
-// Profile (design.md "Philosophy: mastery learning"): a worked example and
-// practice, then scored whole items: two, and a third only if the two
-// disagree; the verdict is the majority. If a scored item passes a player
-// without the skill with probability at most g and fails one with it with
-// probability at most s, the two conditional errors are at most 3e^2 - 2e^3
-// for e = g and e = s (note 42 Q2).
-//
-// Each scored item gives one vote for the new unit: the unit's outcome in
-// the item's end state (blame.ts; interfaces/README.md "Components work on
-// any values": an attempt is judged by where it ends), so a wrong act the
-// player undid or abandoned does not vote. A unit the end state does
-// not observe votes with the whole item's verdict.
+// The lesson (docs/design.md "Mastery learning"): after the worked example come an easy, a medium and a hard problem.
+// Getting any of them wrong doesn't fail the lesson. Three right pass it. Any wrong brings LESSON_MORE more hard
+// problems, which must all be right: a wrong one ends the lesson for the day.
 
-import type { Node } from "../content/schema";
+import type { Exposure } from "./memory";
 import type { Outcome } from "./game";
 import { sumPaces } from "./pace";
-import { LESSON_AGREEING_SCORED as AGREE, LESSON_WRONG_ANSWERS, MAX_SCORED } from "./constants.generated";
+import { LESSON_MORE } from "./constants.generated";
 
-// MAX_SCORED = 2a - 1 is derived by the game-constants stage.
-export { MAX_SCORED };
+export type Level = "easy" | "medium" | "hard";
+export const FIRST: readonly Level[] = ["easy", "medium", "hard"];
 
-export function voteOf(node: Node, out: Outcome): boolean {
-  return out.units[node.unit] ?? out.pass;
+/** What follows these results, in order: the level of the next problem, or the lesson's end. */
+export function lessonNext(results: readonly boolean[]): Level | "pass" | "fail" {
+  if (results.length < FIRST.length) return FIRST[results.length];
+  const more = results.slice(FIRST.length);
+  if (more.includes(false)) return "fail";
+  return more.length < LESSON_MORE && results.includes(false) ? "hard" : "pass";
 }
 
-/** "pass" | "fail" once decided, "more" while another scored item is needed. `wrongBefore` counts the
- *  practice's wrong answers: LESSON_WRONG_ANSWERS wrong answers in all, practice and scored together, end the
- *  lesson (design.md "Philosophy: mastery learning"). */
-export function lessonVerdict(votes: boolean[], wrongBefore = 0): "pass" | "fail" | "more" {
-  const yes = votes.filter(Boolean).length, no = votes.length - yes;
-  if (yes >= AGREE) return "pass";
-  if (no >= AGREE || wrongBefore + no >= LESSON_WRONG_ANSWERS) return "fail";
-  return "more";
-}
+/** Whether the problem posed after these results is one of the more hard ones, posed without help. */
+export const isMore = (results: readonly boolean[]) => results.length >= FIRST.length;
 
-/** One memory update per unit for the whole lesson (all items share one timestamp): a unit fails if it failed on any item. */
-export function mergeOutcomes(pass: boolean, outs: Outcome[]): Outcome {
+/** One memory update per unit for the whole lesson (all its problems share one timestamp): a unit fails if it failed on
+ *  any problem. `hard`: how each hard problem went, in order; `taught`: whether the worked example was walked. */
+export function lessonOutcome(pass: boolean, outs: Outcome[], hard: Exposure[], taught: boolean): Outcome {
   const units: Record<string, boolean> = {};
   for (const o of outs) for (const [u, ok] of Object.entries(o.units)) units[u] = (units[u] ?? true) && ok;
   const pace = sumPaces(outs.map((o) => o.pace));
-  return { pass, units, ...(pace ? { pace } : {}) };
+  return { pass, units, ...(pace ? { pace } : {}), items: hard, taught };
 }
