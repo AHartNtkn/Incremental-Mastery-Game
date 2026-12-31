@@ -19,6 +19,8 @@ const COLOURS = ["blue", "red", "green", "yellow", "purple", "orange", "teal", "
 const CHAT = "chat";
 /** Being about at a building that has small moments: no file draws it, they just stand there between two of them. */
 const ABOUT = "about";
+/** How near, in the town's pixels, a small moment may be to those who are in the middle of something, or between them. */
+const ELBOW = 22;
 const DAY = ["morning", "recess", "lunch", "clubs", "evening"];
 
 /** Somewhere to do something, as drawn: the act's middle, and what it is sorted by when it isn't out on open ground. A
@@ -60,6 +62,12 @@ export function looksOf(town: Town): Record<string, Look> {
   }));
 }
 
+/** How far a point is from the line between two others. */
+function off(p: Point, a: Point, b: Point): number {
+  const x = b.x - a.x, y = b.y - a.y, k = Math.max(0, Math.min(1, ((p.x - a.x) * x + (p.y - a.y) * y) / (x * x + y * y || 1)));
+  return Math.hypot(p.x - a.x - k * x, p.y - a.y - k * y);
+}
+
 /** The city with these buildings, each with the upgrades bought there. */
 export function cityOf(town: Town, built: { node: Node; upgrades: Flourish[] }[]): { city: City; spots: Record<string, Spot> } {
   const acts = town.life!.acts, names = Object.keys(acts).filter((a) => a !== CHAT && acts[a].when.length && !a.includes("@")).sort(), spots: Record<string, Spot> = {}, places: Place[] = [];
@@ -96,6 +104,9 @@ export function cityOf(town: Town, built: { node: Node; upgrades: Flourish[] }[]
         places.push({ id, does, home: node.id, x: g.x, y: g.y, ground: `${g.x},${g.y}` });
       }
     }
+    // A small moment keeps out of the way of what goes on in the same corner of the building.
+    const mine = places.filter((p) => p.home === node.id && spots[p.id]?.home), seats = (p: Place) => acts[p.does].seats.map((s) => ({ x: spots[p.id].at.x + s.x * ACROSS, y: spots[p.id].at.y - s.y * AWAY }));
+    for (const p of mine) if (p.small) p.crowds = mine.filter((q) => !q.small && seats(q).some((a, i, all) => all.slice(i).some((c) => seats(p).some((b) => off(b, a, c) < ELBOW)))).map((q) => q.id);
     if (places.some((p) => p.small && p.home === node.id)) places.push({ id: `${node.id}/${ABOUT}`, does: ABOUT, home: node.id, ...door(node.id) });
   }
   const streets = { points: town.streets!.points.map(([x, y]) => ({ x, y })), links: town.streets!.links };

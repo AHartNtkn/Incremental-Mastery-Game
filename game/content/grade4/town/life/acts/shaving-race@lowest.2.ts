@@ -8,7 +8,7 @@
  *
  *  The middle of the act is the building's (x 0, y 0), at the height of the landings' own (z 6.79). Everyone is placed
  *  by where they are seen on the screen: H, their depth and height together, as building.py and slide-*.py give them. */
-import type { Dot, Solids } from "../../../../../src/life/draw";
+import { draw, type Dot, type Solids } from "../../../../../src/life/draw";
 import type { Act, Arm, Face, Pose } from "../../../../../src/life/figure";
 import { mod, span, swing } from "../../../../../src/life/motion";
 import { C45, px } from "../../../../../src/life/pixels";
@@ -32,7 +32,7 @@ function course(i: number, f: number): [x: number, H: number] {
 /** Where one stands on the landing, on the mat, and at the door. */
 const HATCH = (i: number) => course(i, 0);
 const MAT = (i: number): [number, number] => [SIDE[i] * 4.1, -1.5];
-const DOOR = (i: number): [number, number] => [SIDE[i] * .32, .25];
+const DOOR: [number, number] = [0, 1 / (10 * C45)];
 
 /** Someone seen at (x, H). Up on the building, where their shadow would hang in the air, or sitting with legs
  *  out ahead, which the cut that loses the shadow would take off: both are lifted clear of it and moved down as far. */
@@ -81,16 +81,43 @@ function slide(i: number, f: number, k: number, more: Partial<Pose> = {}): Pose 
 /** A bump on the mat, t frames after landing. */
 const bumped = (t: number) => (t >= 0 && t < 8 ? .25 * Math.sin(Math.PI * t / 8) : 0);
 
-// ---- going in at the door and coming out at the hatches: into the dark, and out of it
-const DARK = [0x23, 0x08, 0x20];
-/** 0 as they are, 1 all dark. */
-function shade(pose: Pose, by: number): Pose {
-  if (by <= 0) return pose;
-  return {
-    ...pose, hold: (s: Solids) => {
-      for (const p of s.list) p.colour = "#" + [1, 3, 5].map((c, n) => Math.round(mix(parseInt(p.colour.slice(c, c + 2), 16), DARK[n], by)).toString(16).padStart(2, "0")).join("");
+// ---- going in at the door and coming out at the hatches. In an opening they are only ever seen through it: their own
+// picture is taken out of theirs and put back pixel by pixel where the opening shows it (as peekaboo@round.1.ts does)
+/** [first column, past the last, first row, past the last], in the building's own pixels: the doorway of building.py's
+ *  door and red-door.py's, and each hatch's dark (slide-left.py, slide-right.py). */
+type Opening = [number, number, number, number];
+const DOORWAY: Opening = [-6, 6, 0, 11];
+const HATCHES: Opening[] = [[-34, -27, 63, 68], [27, 34, 63, 68]];
+const DARK = [0x23, 0x08, 0x20], INK = "#2b2140";
+/** Lifted this far, their own picture is out of theirs. */
+const AWAY = 100;
+
+/** Someone standing with their feet at pixel (col, row), seen only within `open`, `dim` 0 (their own colours) to 1 (all
+ *  dark). With `eyesAt`, they are raised or lowered so that their eyes come at that row, whatever their height. */
+function peek(open: Opening, col: number, row: number, i: number, face: Face, dim: number, eyesAt?: number, step?: number): Pose {
+  return at(i, [col / 10, row / PER], {
+    face, step,
+    hold: (s: Solids, p) => {
+      const list = s.list.slice(), eye = p.eyeline ?? 1.1;
+      const front = Math.max(0, ...list.filter((q) => q.lo[2] <= eye && q.hi[2] >= eye).map((q) => -q.lo[1]));
+      for (const q of list) q.colour = "#" + [1, 3, 5].map((c, n) => Math.round(mix(parseInt(q.colour.slice(c, c + 2), 16), DARK[n], dim)).toString(16).padStart(2, "0")).join("");
+      const own = draw((o) => { o.list = list; }, 44, 48, 38);
+      const eyes = Math.floor((eye - front) * PER), shift = eyesAt === undefined ? 0 : eyesAt - row - eyes;
+      const dots: Dot[] = [];
+      const put = (c: number, r: number, colour: string) => {
+        const C = col + c, R = row + shift + r;
+        if (C >= open[0] && C < open[1] && R >= open[2] && R < open[3]) dots.push([(c + .5) / 10, 0, (r + shift + .5) / PER - AWAY, colour]);
+      };
+      for (let j = 0; j < 38 + 6; j++) for (let x = 0; x < 44; x++) {
+        const from = (j * 44 + x) * 4;
+        if (own.data[from + 3] === 255) put(x - 22, 37 - j, "#" + [0, 1, 2].map((n) => own.data[from + n].toString(16).padStart(2, "0")).join(""));
+      }
+      if (face !== 2) for (const c of [-2, 1]) for (const up of [0, 1]) put(c, eyes + up, INK);
+      s.list.length = 0;
+      p.pose.hop = AWAY;
+      return dots;
     },
-  };
+  });
 }
 const GONE: Pose = { sunk: 9, dx: 0, dy: 0 };
 
@@ -99,19 +126,18 @@ function walk(i: number, a: [number, number], b: [number, number], t: number, k:
   const u = swing(t), going = t > 0 && t < 1, dir = b[0] > a[0] ? 1 : 3;
   return at(i, [mix(a[0], b[0], u), mix(a[1], b[1], u)], { face: (going ? dir : 2) as Face, step: going ? Math.floor(k / 3) % 4 : undefined, arms: going ? undefined : HANG });
 }
-/** In at the door, from the mat: walks from `a`, at the door by `b`, dark by `c`, then gone. */
+/** In at the door, from the mat: walks from `a`, on the threshold by `b`, then up into the doorway and its shadow. */
 function goIn(i: number, k: number, a: number, b: number): Pose {
-  if (k < b) return walk(i, MAT(i), DOOR(i), span(k, a, b), k);
-  if (k < b + 9) {
-    const t = span(k, b, b + 8);
-    return shade(at(i, [DOOR(i)[0], DOOR(i)[1] + .25 * swing(t)], { face: 2, step: Math.floor(k / 3) % 4 }), Math.min(1, .25 + t));
-  }
-  return GONE;
+  if (k < b) return walk(i, MAT(i), DOOR, span(k, a, b), k);
+  if (k >= b + 8) return GONE;
+  const t = span(k, b, b + 8);
+  return peek(DOORWAY, 0, 1 + Math.round(3 * t), i, 2, .1 + .65 * t, undefined, Math.floor(k / 3) % 4);
 }
-/** Out of the hatch's dark, from frame a. */
+/** Out at the hatch, from frame a: eyes in its dark, then the whole face in the light of it, then out on the landing. */
 function comeOut(i: number, k: number, a: number): Pose {
   if (k < a) return GONE;
-  return shade(at(i, HATCH(i), { face: 0, arms: HANG }), 1 - ease(k, a + 2, a + 12));
+  if (k < a + 8) return peek(HATCHES[i], i ? 30 : -31, 59, i, 0, .65 * (1 - ease(k, a + 1, a + 7)), 65);
+  return at(i, HATCH(i), { face: 0, arms: HANG });
 }
 
 // ---- little marks
@@ -147,8 +173,8 @@ function pose(i: number, k: number): Pose {
     const shake = k >= 159 ? .07 * Math.sin((k - 159) * Math.PI / 3) : 0;
     return at(i, MAT(i), { face: toward(i), arms: k < 156 ? UP : HANG, lean: shake, blink });
   }
-  if (k < 196) return goIn(i, k, 166, 185);
-  if (k < 204) return GONE;
+  // In they go, one after the other.
+  if (k < 204) return i ? goIn(1, k, 174, 190) : goIn(0, k, 165, 178);
 
   // Round two.
   if (k < 218) return comeOut(i, k, 204);
@@ -164,7 +190,7 @@ function pose(i: number, k: number): Pose {
     if (k < 314) return slide(1, 1, k, { hop: bumped(k - 304), lean: 0, blink: k >= 308 });
     // Beaten: stands there, head on one side, and peeps at the winner.
     if (k < 344) return at(1, MAT(1), { face: k < 332 ? 0 : 3, arms: HANG, lean: k < 340 ? .11 * ease(k, 314, 320) : .11 * (1 - ease(k, 340, 344)), blink: within(k, 314, 330) });
-    if (k < 366) return goIn(1, k, 344, 357);
+    if (k < 372) return goIn(1, k, 347, 364);
   } else {
     if (k < 232) return stand({ hop: beat, arms: ready });
     // Off on two! Looks, looks again, and shakes both fists.
@@ -179,10 +205,9 @@ function pose(i: number, k: number): Pose {
     // By a nose!
     if (k < 332) return at(0, MAT(0), { face: 0, arms: UP, blink: k >= 312, hold: star(Math.floor(k / 4)), hop: (within(k, 310, 316) || within(k, 320, 326)) ? .24 : 0, lean: k >= 326 ? .06 : 0 });
     if (k < 344) return at(0, MAT(0), { face: 1, arms: [[-1, .06, 0, -.32], [1, .4, .1, .18]], blink: within(k, 338, 341) });
-    if (k < 366) return goIn(0, k, 346, 357);
+    if (k < 372) return goIn(0, k, 342, 354);
   }
-  if (k < 368) return GONE;
-  if (k < 382) return comeOut(i, k, 368);
+  if (k < 383) return comeOut(i, k, 371 + 3 * i);
   return stand();
 }
 
@@ -249,7 +274,7 @@ function count(k: number): Dot[] {
 
 // ---- the door, open while they go in: its dark covers building.py's door and red-door.py's alike
 function doorway(k: number): Dot[] {
-  const open = within(k, 180, 196) ? Math.min(6, 2 * (k - 179), 2 * (196 - k)) : within(k, 353, 369) ? Math.min(6, 2 * (k - 352), 2 * (369 - k)) : 0;
+  const open = within(k, 175, 201) ? Math.min(6, 2 * (k - 174), 2 * (201 - k)) : within(k, 351, 375) ? Math.min(6, 2 * (k - 350), 2 * (375 - k)) : 0;
   const dots: Dot[] = [];
   for (let c = -open; c < open; c++) for (let r = 0; r < 12; r++) dots.push(px(c, r, r === 11 || c === -open ? "#4e2c2f" : "#230820"));
   return dots;
@@ -261,7 +286,7 @@ function worm(k: number): CurlPose {
   const blink = [30, 31, 110, 111, 190, 191, 320, 321, 376, 377].includes(k);
   // Out to watch the race go down: up with its eyes, out on the landing; and ducking as someone comes through.
   const watch = ease(k, 74, 90) - ease(k, 188, 200) + ease(k, 238, 250) - ease(k, 354, 364);
-  const duck = (ease(k, 198, 203) - ease(k, 236, 242)) + (ease(k, 362, 367) - ease(k, 380, 383));
+  const duck = (ease(k, 198, 203) - ease(k, 236, 242)) + (ease(k, 365, 370) - ease(k, 380, 383));
   const look: [number, number] = within(k, 8, 30) ? [-1, 0] : within(k, 30, 58) ? [-1, 1] : within(k, 58, 74) ? [0, -1] : within(k, 74, 134) ? [1, -1]
     : within(k, 134, 156) ? [-1, -1] : within(k, 156, 166) ? [1, -1] : within(k, 166, 196) ? [-1, -1] : within(k, 242, 254) ? [1, -1]
     : within(k, 254, 298) ? (Math.floor(k / 8) % 2 ? [-1, -1] : [1, -1]) : within(k, 298, 344) ? [-1, -1] : [0, 0];

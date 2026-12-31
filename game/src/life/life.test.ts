@@ -65,9 +65,18 @@ describe("life", () => {
     }
     expect(spells).toBeGreaterThan(3);
   });
-  it("tells what goes on up on a building to its end, before the next thing there begins", () => {
+  it("keeps a small moment out of the way: one or the other goes on, never both", () => {
+    const small = { ...rules, small: { every: 10, chance: 1, reach: 200 }, activities: { ...rules.activities, peek: { when: [], least: 1, lasts: 8, seats: [{ x: 0, y: 0, face: 0 }] } } };
+    const both = (crowds: string[]) => {
+      const life = new Life({ ...city, places: [{ id: "step", does: "sweep", x: 20, y: 5, home: "a" }, { id: "wall", does: "peek", x: 22, y: 5, home: "a", small: true, crowds }] }, small);
+      return Array.from({ length: 1200 }, (_, t) => life.at(t / 2).filter((r) => r.doing).map((r) => r.there)).filter((on) => on.includes("wall") && on.includes("step")).length;
+    };
+    expect(both([])).toBeGreaterThan(0);
+    expect(both(["step"])).toBe(0);
+  });
+  it("tells what goes on at a building to its end, before the next thing there begins", () => {
     const long = { ...rules, activities: { ...rules.activities, march: { when: ["morning", "recess"], least: 1, lasts: 25, seats: [{ x: 0, y: 0, face: 0 }] } } };
-    const life = new Life({ ...city, places: [{ id: "roof", does: "march", x: 0, y: 10, home: "a", up: true, ground: "a" }] }, long), told: number[] = [];
+    const life = new Life({ ...city, places: [{ id: "roof", does: "march", x: 0, y: 10, home: "a", ground: "a" }] }, long), told: number[] = [];
     let at = -1;
     for (let t = 0; t < 600; t += .25) {
       const on = life.at(t).filter((r) => r.doing);

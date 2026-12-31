@@ -16,11 +16,13 @@ const between = (k: number, a: number, b: number) => k >= a && k < b;
 /** building.json: where seat 0 stands (on the wafer floor, so .4 up). */
 const AT = { x: -1.5, y: -1.3, z: .4 };
 /** The crate the friend stirs from, left of the mug and its handle, from seat 0; and how high it is. */
-const BOX = { x: -4.1, y: .5, high: 2.2 };
+const BOX = { x: -3.9, y: .5, high: 2.2 };
 /** The friend's own place, on the floor in front of the crate. */
-const HOME = { x: -4.1, y: -.5 };
+const HOME = { x: -3.9, y: -.5 };
 /** Where the friend comes for their snack. */
-const SNACK = { x: -1.55, y: .05 };
+const SNACK = { x: -1.5, y: -.2 };
+/** Seat 0 stands a little aside of the seat, clear of the row. */
+const ASIDE = { dx: -.4, dy: -.2 };
 
 // The frames at which things happen.
 const THINK = 24, SHAKE = 66, CHOP = 124, TOSS = [164, 194, 224], FLY = 20, DOWN = 266, GIVE = 310, EAT = 326, FULL = 374, NEW = 384;
@@ -30,36 +32,33 @@ const PLOPS = TOSS.map((t) => t + FLY);
 // ---- the chocolate ----
 
 const CHOC = { k: "#30151b", l: "#b09078", m: "#8b5846", d: "#5e3b32" };
-/** A quarter of a square: bevelled, eight pixels each way. Four of them side by side are the whole square. */
-const QUARTER = ["kkkkkkkk", "klllllmk", "klmmmmdk", "klmmmmdk", "klmmmmdk", "klmmmmdk", "kmdddddk", "kkkkkkkk"];
+/** A quarter of a square: bevelled, six pixels each way. Four of them side by side are the whole square. */
+const QUARTER = ["kkkkkk", "klllmk", "klmmdk", "klmmdk", "kmdddk", "kkkkkk"];
 const quarter = (c: number, r: number, cut = -99): Dot[] => stamp(QUARTER.slice(0, Math.max(0, r - cut + 1)), CHOC, c, r);
-/** The five places in the row, by their left columns, and their top row. */
-const SLOTS = [-25, -15, -5, 5, 15], ROW = -13;
+/** The same, bigger, for the square thought of. */
+const BIG = ["kkkkkkkk", "klllllmk", "klmmmmdk", "klmmmmdk", "klmmmmdk", "klmmmmdk", "kmdddddk", "kkkkkkkk"];
+/** They lie on the wafer floor itself, none of them past its front edge. The five places in the row, by their left
+ *  columns, and their top row. */
+const SLOTS = [-13, -5, 3, 11, 19], ROW = -4;
 /** The whole square, its quarters in the order they fly to the first four places. */
-const WHOLE: Spot[] = [[-25, -9], [-25, -17], [-17, -9], [-17, -17]];
+const WHOLE: Spot[] = [[-13, 0], [-13, -6], [-7, 0], [-7, -6]];
 const LONE: Spot = [SLOTS[4], ROW];
 /** Where a tossed one leaves the hand, and where it goes into the cocoa. */
-const HAND: Spot = [-24, 6], MUG: Spot[] = [[-38, 14], [-35, 12], [-39, 11]];
+const HAND: Spot = [-28, 4], MUG: Spot[] = [[-38, 14], [-35, 12], [-39, 11]];
+/** The front edge of the floor's top. */
+const EDGE = -11;
 
 const arc = (a: Spot, b: Spot, t: number, high: number): Spot => [round(mix(a[0], b[0], t)), round(mix(a[1], b[1], t) + 4 * high * t * (1 - t))];
-
-/** The board the pieces lie on: cream, with the blue band of the mugs round it. */
-function board(): Dot[] {
-  const m: Dot[] = [], L = -28, R = 25, T = -6, B = -26;
-  for (let r = T; r >= B; r--) for (let c = L; c <= R; c++) {
-    const x = Math.min(c - L, R - c), y = Math.min(T - r, r - B);
-    if (x + y < 2) continue;
-    m.push(px(c, r, r === B ? "#4d2b73" : x === 0 || y === 0 || x + y === 2 ? "#461c7a" : x === 1 || y === 1 ? "#5b86c2" : "#faf3e0"));
-  }
-  return m;
-}
 
 /** A burst of short strokes round the square as it breaks. */
 function snap(k: number): Dot[] {
   if (!between(k, CHOP, CHOP + 12)) return [];
   const out = k < CHOP + 4 ? 0 : k < CHOP + 8 ? 2 : 4, m: Dot[] = [];
   for (const [dx, dy] of [[-1, 0], [1, 0], [-.75, .75], [.75, .75], [-.75, -.75], [.75, -.75], [0, 1]]) {
-    for (let i = 0; i < 4; i++) m.push(px(round(-17 + dx * (10 + out + i)), round(-17 + dy * (10 + out + i)), i < 2 ? "#f4964c" : "#d9483f"));
+    for (let i = 0; i < 3; i++) {
+      const r = round(-5 + dy * (8 + out + i));
+      if (r >= EDGE) m.push(px(round(-7 + dx * (8 + out + i)), r, i < 2 ? "#f4964c" : "#d9483f"));
+    }
   }
   return m;
 }
@@ -95,12 +94,12 @@ function flying(k: number): Dot[] {
     else if (between(k, from + 8, from + FLY)) m.push(...quarter(...arc(HAND, to, span(k, from + 8, from + FLY), 13)));
     else if (between(k, from + FLY, from + FLY + 6)) {
       // Into the cocoa: what is under it is hidden.
-      const sink = round(8 * span(k, from + FLY, from + FLY + 6));
-      m.push(...quarter(to[0], to[1] - sink, to[1] - 5));
+      const sink = round(6 * span(k, from + FLY, from + FLY + 6));
+      m.push(...quarter(to[0], to[1] - sink, to[1] - 3));
     }
     const s = span(k, from + FLY, from + FLY + 16);
     if (s > 0 && s < 1) {
-      const [c, r] = [to[0] + 4, to[1] - 5];
+      const [c, r] = [to[0] + 3, to[1] - 3];
       for (const [dx, up] of [[-9, 8], [-5, 13], [1, 15], [6, 11], [10, 7]]) {
         const x = round(c + dx * s), y = round(r + 4 * up * s * (1 - s));
         m.push(px(x, y, "#8b5846"), px(x + 1, y, "#8b5846"), px(x, y + 1, "#faf3e0"), px(x + 1, y + 1, "#c39d63"));
@@ -111,8 +110,8 @@ function flying(k: number): Dot[] {
   });
   // The two snacks: one across to the friend, one up to the chopper's own mouth.
   if (between(k, GIVE, EAT)) {
-    m.push(...quarter(...arc([SLOTS[3], ROW], [-27, -1], ease(k, GIVE, EAT - 2), 9)));
-    m.push(...quarter(...arc(LONE, [-17, 0], ease(k, GIVE, EAT - 2), 8)));
+    m.push(...quarter(...arc([SLOTS[3], ROW], [-32, 0], ease(k, GIVE, EAT - 2), 9)));
+    m.push(...quarter(...arc(LONE, [-21, 2], ease(k, GIVE, EAT - 2), 8)));
   }
   return m;
 }
@@ -129,7 +128,7 @@ function thought(k: number): Dot[] {
     for (let y = -ry - grow; y <= ry + grow; y++) for (let x = -rx - grow; x <= rx + grow; x++) if ((x / (rx + grow + .4)) ** 2 + (y / (ry + grow + .4)) ** 2 <= 1) m.push(px(c + x, r + y, colour));
   };
   const trail = k >= from + 3, cloud = k >= from + 6 && k < to - 4;
-  const small: [number, number, number][] = [[CX - 1, 14, 1], [CX + 1, 18, 2]];
+  const small: [number, number, number][] = [[CX - 5, 14, 1], [CX - 3, 18, 2]];
   for (const [c, r, n] of small.slice(0, trail ? 2 : 1)) { puff(c, r, n, n, "#4d2b73", 1); puff(c, r, n, n, "#faf3e0"); }
   if (!cloud) return m;
   const puffs: [number, number, number, number][] = [[0, 0, 14, 10], [-10, 2, 6, 6], [10, 2, 6, 6], [-10, -3, 6, 6], [10, -3, 6, 6], [0, 6, 8, 6], [0, -5, 10, 6]];
@@ -138,8 +137,8 @@ function thought(k: number): Dot[] {
   // Top left, bottom left, top right: the three wanted. Bottom right stays empty.
   const places: Spot[] = [[CX - 8, CY + 8], [CX - 8, CY], [CX, CY + 8]];
   places.forEach(([c, r], i) => {
-    if (wish || k >= PLOPS[i]) m.push(...quarter(c, r));
-    else m.push(...stamp(QUARTER, { k: "#c39d63", l: "#e9dabc", m: "#e9dabc", d: "#e9dabc" }, c, r));
+    if (wish || k >= PLOPS[i]) m.push(...stamp(BIG, CHOC, c, r));
+    else m.push(...stamp(BIG, { k: "#c39d63", l: "#e9dabc", m: "#e9dabc", d: "#e9dabc" }, c, r));
   });
   return m;
 }
@@ -165,7 +164,7 @@ function spoon(a: Spot, b: Spot): Dot[] {
 /** Seat 1 has the spoon between these frames. */
 const HOLDS = [16, DOWN];
 /** Left standing in the mug, leaning toward the crate. */
-const standing = (k: number): Dot[] => (between(k, HOLDS[0], HOLDS[1]) ? [] : spoon(bowl(k), [-51, 30]));
+const standing = (k: number): Dot[] => (between(k, HOLDS[0], HOLDS[1]) ? [] : spoon(bowl(k), [-49, 30]));
 
 // ---- the residents ----
 
@@ -190,7 +189,8 @@ const arms = (out: number, forward: number, up: number): Arm[] => [[-1, out, for
 const HIGH = arms(.22, .05, .45), LOW = arms(.05, .4, -.2);
 
 /** Seat 0: the one who thinks, chops and tosses. */
-function chef(k: number): Pose {
+const chef = (k: number): Pose => ({ ...chopper(k), ...ASIDE });
+function chopper(k: number): Pose {
   const p: Pose = { blink: k % 67 < 3 };
   if (k < THINK - 4) return { ...p, face: 3 };
   if (k < 48) return { ...p, face: 0, arms: [[1, .05, .15, .25]], lean: -.03 };
@@ -203,7 +203,7 @@ function chef(k: number): Pose {
   if (k < 104) return { ...p, face: 0, blink: k < 100 };
   if (k < 110) return { ...p, face: 0, hop: .3 * Math.sin(Math.PI * span(k, 104, 110)), arms: [[1, .1, .05, .48]] };
   if (k < CHOP - 3) return { ...p, face: 0, arms: HIGH, lean: -.05 * ease(k, 110, 120) };
-  if (k < CHOP + 8) return { ...p, face: 0, arms: arms(.02, .45, -.35), lean: .04, sit: false, blink: true, hop: 0 };
+  if (k < CHOP + 8) return { ...p, face: 1, arms: arms(.02, .45, -.3), blink: true };
   if (k < 156) return { ...p, face: 0, arms: arms(.3, .02, -.22), hop: between(k, 140, 148) ? .2 * Math.sin(Math.PI * span(k, 140, 148)) : 0 };
   for (const from of TOSS) {
     if (between(k, from - 6, from + 2)) return { ...p, face: 0, arms: LOW, lean: -.05 };
@@ -216,7 +216,7 @@ function chef(k: number): Pose {
   if (k < EAT) return { ...p, face: 0, arms: arms(.02, .35, .05) };
   if (k < FULL) return { face: 0, blink: k % 24 < 14, lean: .05 * Math.sin((k - EAT) / 6), arms: [[-1, .05, .25, -.2], [1, .05, .25, -.2]], hold: cheeks(k) };
   if (k < NEW - 2) return { ...p, face: 0 };
-  if (k < NEW + 32) return { ...p, face: 0, arms: LOW, lean: k < NEW + 16 ? -.04 : .06 };
+  if (k < NEW + 32) return { ...p, face: 1, arms: LOW };
   return { ...p, face: k < NEW + 34 ? 0 : 3 };
 }
 
@@ -289,7 +289,7 @@ const JUG = [
   ".kwwwwwgk..",
   "..kkkkkk...",
 ];
-const jug = (): Dot[] => stamp(JUG, { k: "#4d2b73", w: "#faf3e0", g: "#c8c1c8", b: "#5596c4", n: "#3d6db5" }, -66, -2);
+const jug = (): Dot[] => stamp(JUG, { k: "#4d2b73", w: "#faf3e0", g: "#c8c1c8", b: "#5596c4", n: "#3d6db5" }, -46, -3);
 
 /** A stand whose dots are placed by columns and rows from the building's (0, 0, 0), sorted as if at the building's y. */
 function placed(y: number, column: number, row: number, dots: (k: number) => Dot[]) {
@@ -307,12 +307,11 @@ export default {
   pose: (seat, k) => (seat === 0 ? chef(k) : friend(k)),
   stand: [
     { x: BOX.x, y: BOX.y + .03, draw: crate },
-    placed(-1.95, -61, 0, jug),
-    // The board and what lies on it: in front of everyone.
-    placed(-2.6, 0, 0, board),
-    placed(-2.65, 0, 0, (k) => [...lying(k), ...snap(k)]),
+    placed(-1.95, -46, 0, jug),
+    // On the floor: behind whoever stands by it.
+    placed(-.9, 0, 0, (k) => [...lying(k), ...snap(k)]),
     placed(-1.9, -44, 0, standing),
     placed(-3.2, -20, 0, flying),
-    placed(-3.3, -13, 10, thought),
+    placed(-3.1, -13, 10, thought),
   ],
 } satisfies Act;
