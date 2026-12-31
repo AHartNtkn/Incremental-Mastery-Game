@@ -2,6 +2,8 @@
 // never ask for attention, and there are none while a problem is open. The browser lets a page make sound only once
 // the player has touched it, so the first sound waits for that.
 
+import { startMusic } from "./music";
+
 const KEY = "mastery-town:quiet";
 let quiet = (() => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } })();
 export const isQuiet = () => quiet;
@@ -9,6 +11,7 @@ export function setQuiet(on: boolean) {
   quiet = on;
   try { localStorage.setItem(KEY, on ? "1" : "0"); } catch { /* it still holds until the page closes */ }
   if (live) live.out.gain.setTargetAtTime(on ? 0 : LEVEL, live.ctx.currentTime, 0.05);
+  tune();
 }
 
 /** How loud the whole of it is. */
@@ -90,4 +93,37 @@ export function play(name: keyof typeof SOUNDS, wait = 0): () => void {
     else o.ctx.resume().then(go, () => {});
   }, wait);
   return () => clearTimeout(h);
+}
+
+/** How loud the music is under everything else. */
+export const MUSIC_LEVEL = 0.55;
+let band: { ctx: AudioContext; out: GainNode; rest?: ReturnType<typeof setTimeout> } | undefined;
+let wanted = false, instruments: string[] = [];
+
+/** Fades the music in, or away and then stops it where it is, as things stand now. It waits for the player's first touch. */
+function tune() {
+  const on = wanted && !quiet && !document.hidden;
+  if (!band) {
+    if (!on || typeof AudioContext === "undefined" || !navigator.userActivation?.hasBeenActive) return;
+    const ctx = new AudioContext(), out = ctx.createGain();
+    out.gain.value = 0;
+    out.connect(ctx.destination);
+    band = { ctx, out };
+    startMusic(ctx, out, () => instruments);
+  }
+  const { ctx, out } = band;
+  clearTimeout(band.rest);
+  if (on) void ctx.resume().catch(() => {});
+  else band.rest = setTimeout(() => void ctx.suspend(), 1800);
+  out.gain.cancelScheduledValues(ctx.currentTime);
+  out.gain.setTargetAtTime(on ? MUSIC_LEVEL : 0, ctx.currentTime, on ? 1 : 0.35);
+}
+/** Whether the music should be playing: it should whenever no problem is open. */
+export function setMusic(on: boolean) { wanted = on; tune(); }
+/** The instruments the town has, in the order it got them. A new one comes in at the next phrase. */
+export function setInstruments(have: string[]) { instruments = have; }
+if (typeof document !== "undefined") {
+  document.addEventListener("visibilitychange", tune);
+  document.addEventListener("pointerup", tune);
+  document.addEventListener("keyup", tune);
 }

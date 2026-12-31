@@ -1,12 +1,13 @@
-// How a new building arrives, and, more briefly, a new upgrade: like a page of a pop-up book. The view glides to the
-// plot, a folded sheet of paper opens there, and the building stands up out of its fold, pale as paper until it is up.
-// It sets down in a little chalk dust, what it adds floats up, and the view glides back. It comes only after the
-// lesson's card has closed, and a tap anywhere ends it.
+// How a new building arrives, and, more briefly, a new upgrade: out of a pop-up book. The view glides to the plot, a
+// shut book is set down there, and as it opens the pages pull the building up out of flat folded paper (paper.ts). What
+// it adds floats up, the page dissolves into the ground, and the view glides back. It comes only after the lesson's card
+// has closed, and a tap anywhere ends it.
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Sprite } from "../content/schema";
-import type { SOUNDS } from "./sound";
 import { stretch, useProgress } from "./motion";
+import { atItsOwnPixels, creasesOf, draw, dust, pieces, scene, sheetOf, speck, type Pixels } from "./paper";
+import type { SOUNDS } from "./sound";
 
 export type Arriving = {
   /** The skill whose building it is. */
@@ -18,80 +19,99 @@ export type Arriving = {
   k: number;
 };
 
-/** Milliseconds: the view's glide, the unfolding, and the quiet look at the finished building. */
-export const GLIDE = 1500, UNFOLD = 2600, LOOK = 1900, UPGRADE = 1500;
-export const lasts = (a: Arriving) => (a.upgrade ? UPGRADE : GLIDE + UNFOLD + LOOK);
-
-/** The sounds of it, each with the milliseconds after its start: the paper as it opens, and the building as it sets down. */
+/** Milliseconds: the view's glide, the whole of the book, and an upgrade. */
+export const GLIDE = 1500, BOOK = 5400, UPGRADE = 1300;
+/** When, in the book's milliseconds, each part of it begins and ends. */
+const SET_DOWN = [0, 480], OPEN = [650, 3350], SWAY = 700, FADE = [4000, 4800], SAYS = [3400, 5350];
+/** Drawings a second: few enough to be seen one by one, as in hand-drawn pixel animation. */
+const RATE = 15;
+const START = GLIDE * 0.8;
+export const lasts = (a: Arriving) => (a.upgrade ? UPGRADE : START + BOOK);
+/** The sounds of it, each with the milliseconds after its start: the page as it opens, and as it lies down. */
 export const soundsOf = (a: Arriving): [keyof typeof SOUNDS, number][] =>
-  a.upgrade ? [["upgrade", 0]] : [["paper", GLIDE * 0.8 + UNFOLD * 0.18], ["land", GLIDE * 0.8 + UNFOLD * 0.9]];
+  a.upgrade ? [["upgrade", 0]] : [["paper", START + OPEN[0] + 150], ["land", START + OPEN[1] - 60]];
 
 /** Where a building's art meets the ground, in town units below its plot (tools/art/art.ts, "its base near y = 20"). */
 const BASE = 20;
-/** The opened sheet: half its width at the front and at the back, and how deep it lies on the ground. */
-const PAGE = { front: 47, back: 38, deep: 24 };
 
-/** Chalk dust: soft puffs that drift out along the ground and thin away. */
-function Dust({ t, size = 1 }: { t: number; size?: number }) {
-  if (t <= 0 || t >= 1) return null;
-  const out = 1 - (1 - t) ** 3;
+/** An image's pixels, once it has loaded, turned to `hue` if it is a placeholder. */
+function usePixels(src?: string, hue?: number): Pixels | undefined {
+  const [got, setGot] = useState<Pixels>();
+  useEffect(() => {
+    if (!src) return;
+    let on = true;
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true })!;
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      if (hue !== undefined) g.filter = `hue-rotate(${hue}deg)`;
+      g.drawImage(img, 0, 0);
+      if (on) setGot(atItsOwnPixels(g.getImageData(0, 0, c.width, c.height)));
+    };
+    img.src = src;
+    return () => { on = false; };
+  }, [src, hue]);
+  return got;
+}
+
+/** The book itself, drawn at the art's pixels: `t` is its milliseconds. */
+export function Book({ sprite, hue, t }: { sprite: Sprite; hue?: number; t: number }) {
+  const pic = usePixels(sprite.src, hue), canvas = useRef<HTMLCanvasElement>(null);
+  const [set, setSet] = useState<{ px: number; x: number; y: number; w: number; h: number; paint: (t: number) => void }>();
+  useEffect(() => {
+    const c = pic && creasesOf(pic);
+    if (!pic || !c) return;
+    const per = pic.width / sprite.width, px = Math.max(1, Math.round(per)), sheet = sheetOf(c, px), middle = (c.wallL + c.wallR) / 2;
+    // the picture's pixel (0, 0) stands at (left, over) of the drawing
+    const left = Math.ceil(sheet.half + 14 * px - Math.min(middle, sheet.half)), over = Math.ceil(Math.max(0, sheet.deep - (c.bottom - c.top)) + 22 * px);
+    const s = scene(Math.ceil(left + middle + sheet.half + 14 * px), Math.ceil(over + c.bottom + sheet.deep / 2 + 10 * px), { x: left + middle, y: over + c.bottom - sheet.foot / 2 });
+    const drop = 26 * px;
+    const paint = (t: number) => {
+      const g = canvas.current?.getContext("2d");
+      if (!g) return;
+      const down = stretch(t, SET_DOWN[0], SET_DOWN[1]), page = 180 * stretch(t, OPEN[0], OPEN[1]);
+      const since = (t - OPEN[1]) / SWAY, sway = since > 0 && since < 1 ? 3 * Math.sin(since * 3 * Math.PI) * (1 - since) ** 2 : 0;
+      const ps = pieces(pic, c, sheet, page, sway);
+      draw(s, ps, Math.round((1 - down) * drop), stretch(t, FADE[0], FADE[1]), px);
+      if (down < 0.5) for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) if (speck(Math.floor(x / px), Math.floor(y / px)) > 2 * down) s.rgba[4 * (y * s.width + x) + 3] = 0;
+      dust(s, ps, sheet, -1, (t - SET_DOWN[1]) / 500, 0.6);
+      dust(s, ps, sheet, 1, (t - OPEN[1] + 60) / 900, 1);
+      g.putImageData(new ImageData(s.rgba, s.width, s.height), 0, 0);
+    };
+    setSet({ px: per, x: -sprite.width / 2 - left / per, y: -sprite.height / 2 - over / per, w: s.width, h: s.height, paint });
+  }, [pic, sprite.width, sprite.height]);
+  useEffect(() => set?.paint(t), [set, t]);
+  if (!set) return null;
   return (
-    <g className="dust" opacity={0.75 * (1 - t) * Math.min(1, t * 8)}>
-      {[-1, -0.68, -0.34, 0.3, 0.66, 1].map((x, i) => (
-        <circle key={x} cx={x * size * (24 + 20 * out)} cy={BASE + 2 - (1.5 + 2.5 * (i % 3)) * out * size} r={size * (4 + (i % 3) + 6 * out)} fill="url(#chalk)" />
-      ))}
-    </g>
+    <foreignObject x={set.x} y={set.y} width={set.w / set.px} height={set.h / set.px} style={{ overflow: "visible" }}>
+      <canvas ref={canvas} className="book" width={set.w} height={set.h} style={{ width: set.w / set.px, height: set.h / set.px }} />
+    </foreignObject>
   );
 }
 
-/** The building coming up out of a sheet of paper. `scale` is the size it will stand at. */
+/** A building arriving in its book. `scale` is the size it stands at. */
 export function PopUp({ sprite, hue, scale, before, after, label }: {
   sprite?: Sprite; hue?: number; scale: number;
   /** What stood on the plot, and what the building will stand on. */
   before: ReactNode; after: ReactNode;
   label?: string;
 }) {
-  const t = useProgress(GLIDE * 0.8, UNFOLD + LOOK) * (UNFOLD + LOOK) / UNFOLD; // 1 when it stands; the rest is the look
-  const lie = stretch(t, 0, 0.18), open = stretch(t, 0.15, 0.6), up = stretch(t, 0.25, 0.92), ink = stretch(t, 0.6, 1), gone = stretch(t, 0.88, 1.25);
-  const w = sprite?.width ?? 0, h = sprite?.height ?? 0;
-  // Each half of the building is a panel hinged on the fold: edge-on while the sheet is shut, square to us once open.
-  const panel = (side: -1 | 1) => (
-    <g key={side} transform={`translate(0,${BASE}) skewY(${side * 24 * (1 - up)}) scale(${Math.max(0.001, open * (0.35 + 0.65 * up))},${Math.max(0.001, up)}) translate(0,${-BASE})`}>
-      {sprite && <svg x={side < 0 ? -w / 2 : 0} y={-h / 2} width={w / 2} height={h} viewBox={`${side < 0 ? 0 : w / 2} 0 ${w / 2} ${h}`}>
-        <image href={sprite.src} width={w} height={h}
-          style={{ filter: `${hue === undefined ? "" : `hue-rotate(${hue}deg) `}saturate(${0.15 + 0.85 * ink}) brightness(${1 + (side < 0 ? 0.3 : 0.14) * (1 - ink)})` }} />
-      </svg>}
-    </g>
-  );
-  const { front, back, deep } = PAGE;
-  const leaf = (side: -1 | 1, x: number, lift: number) => `M0 ${BASE - deep / 2} L${side * back * x} ${BASE - deep / 2 - lift - 1} L${side * front * x} ${BASE + deep / 2 - lift - 1.5} L0 ${BASE + deep / 2} Z`;
-  // The right leaf turns over from lying on the left one.
-  const turn = 2 * open - 1;
+  const ms = useProgress(START, BOOK) * BOOK, t = Math.floor((ms * RATE) / 1000) * (1000 / RATE);
   return (
     <g className="popup">
-      <g opacity={1 - lie}>{before}</g>
-      <g opacity={gone}>{after}</g>
-      <g className="page" opacity={lie * (1 - gone)}>
-        <ellipse cy={BASE + 2} rx={front * (0.6 + 0.4 * open)} ry={deep * 0.62} cx={-front * 0.4 * (1 - open)} className="shadow" />
-        <path d={leaf(-1, 1, 0)} />
-        <path d={leaf(turn < 0 ? -1 : 1, Math.abs(turn), 22 * (1 - Math.abs(turn)))} className="leaf" />
-      </g>
-      {t > 0.25 && (t < 1
-        ? <g transform={`scale(${scale})`}>{panel(-1)}{panel(1)}</g>
-        : <g transform={`scale(${scale})`}>{sprite && <image href={sprite.src} x={-w / 2} y={-h / 2} width={w} height={h} style={hue === undefined ? undefined : { filter: `hue-rotate(${hue}deg)` }} />}</g>)}
-      <Dust t={(t - 0.86) / 0.75} />
-      {label && <text className="adds" y={-46 - 10 * stretch(t, 1, 1.7)} textAnchor="middle" opacity={stretch(t, 1, 1.15) * (1 - stretch(t, 1.55, 1.73))}>{label}</text>}
+      <g opacity={1 - stretch(ms, 0, SET_DOWN[1])}>{before}</g>
+      <g opacity={stretch(ms, FADE[0], FADE[1])}>{after}</g>
+      {sprite && ms > 0 && <g transform={`scale(${scale})`}><Book sprite={sprite} hue={hue} t={t} /></g>}
+      {label && <text className="adds" y={-46 - 10 * stretch(ms, SAYS[0], SAYS[1])} textAnchor="middle" opacity={stretch(ms, SAYS[0], SAYS[0] + 400) * (1 - stretch(ms, SAYS[1] - 500, SAYS[1]))}>{label}</text>}
     </g>
   );
 }
 
-/** An upgrade standing up in its place on the building. `children` is its art. */
+/** An upgrade standing up in its place on the building: a flat piece hinged at its foot, turning up from lying toward
+ *  us, at its full size throughout. `children` is its art. */
 export function PopUpgrade({ children, at = { x: 0, y: BASE } }: { children: ReactNode; at?: { x: number; y: number } }) {
-  const t = useProgress(0, UPGRADE), up = stretch(t, 0, 0.7);
-  return (
-    <>
-      <g opacity={stretch(t, 0, 0.3)} transform={`translate(${at.x},${at.y}) scale(1,${Math.max(0.001, up)}) translate(${-at.x},${-at.y})`}>{children}</g>
-      <g transform={`translate(${at.x},${at.y - BASE})`}><Dust t={(t - 0.55) / 0.45} size={0.45} /></g>
-    </>
-  );
+  const t = useProgress(0, UPGRADE), turn = (30 + 60 * stretch(t, 0, 0.75)) * (Math.PI / 180);
+  // seen from 30 degrees above, as in paper.ts: edge on at the start, square to us when it stands
+  const tall = Math.sin(turn - Math.PI / 6) / Math.cos(Math.PI / 6);
+  return <g opacity={t > 0 ? 1 : 0} transform={`translate(${at.x},${at.y}) scale(1,${Math.max(0.001, tall)}) translate(${-at.x},${-at.y})`}>{children}</g>;
 }

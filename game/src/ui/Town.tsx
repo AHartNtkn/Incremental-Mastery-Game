@@ -98,7 +98,6 @@ export function Town(props: {
   const viewBox = useGlide(svg, frame, GLIDE);
   return (
     <svg ref={svg} className={`town${coming ? " arriving" : ""}${props.still ? " still" : ""}`} viewBox={viewBox} preserveAspectRatio="xMidYMid meet" onClick={props.onGround}>
-      <defs><radialGradient id="chalk"><stop offset="0" stopColor="#fffef8" /><stop offset=".55" stopColor="#fffef8" stopOpacity=".7" /><stop offset="1" stopColor="#fffef8" stopOpacity="0" /></radialGradient></defs>
       {ground && (
         <defs><pattern id="town-ground" patternUnits="userSpaceOnUse" width={ground.width} height={ground.height}><Art sprite={ground} tile /></pattern></defs>
       )}

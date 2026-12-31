@@ -44,9 +44,12 @@ export type Point = { x: number; y: number };
  *  centre at its anchor (a plot, the hall); the ground repeats as a tile of that size. */
 export type Sprite = { src: string; width: number; height: number };
 
-/** layout.json: where the hall and each node's plot stand (plots keyed by node id), and how a
- *  building grows with its research (drawn at scale base + step × growth). */
-export type Layout = { hall?: Point; plots?: Record<string, Point>; growth?: { base: number; step: number } };
+/** One of the town's neighborhoods: its name, and the instrument it brings to the town's music (src/ui/music.ts). */
+export type Neighborhood = { name: string; instrument: string };
+
+/** layout.json: where the hall and each node's plot stand (plots keyed by node id), the town's neighborhoods by id and
+ *  the one each plot is in, and how a building grows with its research (drawn at scale base + step × growth). */
+export type Layout = { hall?: Point; plots?: Record<string, Point & { neighborhood?: string }>; neighborhoods?: Record<string, Neighborhood>; growth?: { base: number; step: number } };
 
 /** buildings/<node>/building.json: the building's own upgrades (design.md A8: twelve, which the player buys in
  *  any order; every building has the same number), and where an upgrade with no image shows its icon, in the

@@ -9,7 +9,7 @@ import {
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { lasts, soundsOf, type Arriving } from "./Arrival";
-import { isQuiet, play, setQuiet } from "./sound";
+import { isQuiet, play, setInstruments, setMusic, setQuiet } from "./sound";
 import { lessMotion } from "./motion";
 import { Town, type Bubble, type PlotView } from "./Town";
 import { townOf } from "../content/town";
@@ -111,6 +111,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const choices = lessonChoices(g, nodes, model).filter((id) => byId.get(id)?.taught);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const builtOn = builtDays(g.events);
+  // The music gains each neighborhood's instrument with its first building, and there is none while a problem is open.
+  const instruments = [...new Set(g.events.flatMap((e) => (e.kind === "lesson" && e.ok && e.node && town.neighborhoodOf[e.node] ? [town.neighborhoodOf[e.node].instrument] : [])))].join();
+  useEffect(() => setInstruments(instruments ? instruments.split(",") : []), [instruments]);
+  const studying = !!open || !!playing;
+  useEffect(() => { setMusic(!studying); return () => setMusic(false); }, [studying]);
   const ripe = g.purse.center;
   const perDay = perDayOf(g, nodes);
   const untilFull = daysUntilFull(g.purse, perDay);

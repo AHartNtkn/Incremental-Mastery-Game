@@ -11,7 +11,7 @@
 // are ignored. A building's images are layers of one canvas (src/content/art.ts), so an upgrade image whose
 // size differs from its building's stops the game from loading, naming the file.
 
-import type { Flourish, Monument, Node, Point, Sprite, TownFiles } from "./schema";
+import type { Flourish, Monument, Neighborhood, Node, Point, Sprite, TownFiles } from "./schema";
 import { PX_PER_UNIT, TOWN_DEFAULTS, type TownDefaults } from "./art";
 
 /** A building as drawn: where it stands, its art, the hue rotation (degrees) a placeholder house is drawn with,
@@ -25,6 +25,8 @@ export const SCENERY = ["ground", "foundation", "site", "site-laid", "hall", "mo
 export type Town = {
   hall: Point;
   plots: Record<string, Building>;
+  /** The neighborhood each plot is in, for the plots that are in one. */
+  neighborhoodOf: Record<string, Neighborhood>;
   /** The number of upgrades every building has (design.md A8). */
   levels: number;
   scenery: Partial<Record<(typeof SCENERY)[number], Sprite>>;
@@ -71,10 +73,19 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
   const plots: Town["plots"] = {};
   // Files for skills that aren't in the graph are ignored: only what the town draws is read (game/TOWN.md).
   for (const n of nodes) plots[n.id] = dress(n, authored[n.id]);
+  const neighborhoodOf: Town["neighborhoodOf"] = {};
+  for (const n of nodes) {
+    const id = authored[n.id].neighborhood;
+    if (id === undefined) continue;
+    const found = layout.neighborhoods?.[id];
+    if (!found) throw new Error(`town layout.json puts ${n.id} in the neighborhood ${id}, which it doesn't have`);
+    neighborhoodOf[n.id] = found;
+  }
   const scenery = Object.fromEntries(SCENERY.map((p) => [p, art[`scenery/${p}`] ?? defaults.art[`scenery/${p}`]]));
   return {
     hall,
     plots,
+    neighborhoodOf,
     levels: counts.size ? [...counts][0] : 0,
     scenery,
     monumentArt: Object.fromEntries(monuments.map((m) => [m.id, art[`monuments/${m.id}`] ?? scenery.monument])),
