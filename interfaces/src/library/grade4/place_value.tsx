@@ -1,5 +1,5 @@
 // "What digits are worth": a digit of a number is carried down to the ground, where it stands as that many small cubes.
-// A 0 from the pile is then put behind it, and every cube becomes ten: a cube a rod, a rod a square, a square a block,
+// A 0, or two together, from the piles is then put behind it, and every cube becomes ten: a cube a rod, a rod a square, a square a block,
 // a block a tower of ten blocks, all in their true proportions. The number on the ground is only what the player has
 // laid there. A problem may ring digits (`mark`); the rings change nothing that can be done.
 import { translate, type Svgx } from "dragology";
@@ -27,7 +27,9 @@ const part = (d: string, z: number) => d + "0".repeat(z);
 // ---- where things are ----------------------------------------------------------------------------------------------
 const W = 776, H = 404;
 /** The ground the cubes stand on, the cards under it, and the pile of 0s. */
-const GROUND = 320, CARD = { y: 325, w: 24, h: 30 }, PILE: Rect = { x: W / 2 - 40, y: 366, w: 80, h: 38 };
+const GROUND = 320, CARD = { y: 325, w: 24, h: 30 }, PILE: Rect = { x: W / 2 - 66, y: 366, w: 132, h: 38 };
+/** The two piles of 0s: single ones, and pairs that stay together. */
+const PAIR = { w: 58, h: TILE.h };
 /** The edge of one small cube: a tower of ten thousand is a hundred of them high. */
 const U = 2.6;
 const colW = (count: number) => W / Math.max(count, 3);
@@ -64,7 +66,7 @@ const THINGS: { w: number; draw: () => Svgx }[] = [
 
 /** The `count` things of digit `k`, standing on the ground, closer together where there is little room. Small things
  *  stand five to a row, a second row behind the first; the tall ones all in one. */
-function heap(k: number, count: number, z: number, x: number, room: number): Svgx {
+export function heap(k: number, count: number, z: number, x: number, room: number): Svgx {
   const t = THINGS[z];
   const per = z < 4 ? 5 : 9;
   const inRow = Math.min(count, per);
@@ -96,6 +98,7 @@ function drops(s: S): Drop<S>[] {
       return;
     }
     if (z < MOST) out.push({ piece: "coin", step: { skill: "worth.1" }, to: to(z + 1), zone: plot(k, digits.length) });
+    if (z + 1 < MOST) out.push({ piece: "coin2", step: { skill: "worth.1" }, to: to(z + 2), zone: plot(k, digits.length) });
     if (z > 0) out.push({ piece: `zero${k}`, step: { skill: "worth.1" }, to: to(z - 1), zone: PILE });
     else out.push({ piece: `lead${k}`, step: "move", to: to(undefined), zone: home });
   });
@@ -140,9 +143,13 @@ function draw(s: S, ui: Ui): Svgx {
           </g>);
       })}
       {s.n === undefined ? null : (
-        <g id="pile" transform={translate(W / 2 - TILE.w / 2, PILE.y)}>
+        <g id="pile" transform={translate(W / 2 - 44, PILE.y)}>
           {[6, 3].map((y) => <g transform={translate(0, y)}>{tile("0", TILE, false)}</g>)}
           <g {...ui.piece("coin")}>{tile("0")}</g>
+          <g transform={translate(48, 0)}>
+            {[6, 3].map((y) => <g transform={translate(0, y)}>{tile("00", PAIR, false)}</g>)}
+            <g {...ui.piece("coin2")}>{tile("00", PAIR)}</g>
+          </g>
         </g>)}
     </g>);
 }

@@ -10,6 +10,7 @@ import { subtraction } from "./grade4/subtraction";
 import { cutZeros } from "./grade4/cut_zeros";
 import { rounding } from "./grade4/rounding";
 import { placeValue } from "./grade4/place_value";
+import { pile } from "./grade4/pile";
 import { decimalFraction } from "./grade4/decimal_fraction";
 import { longDivision } from "./grade4/long_division";
 import { multipleTest } from "./grade4/multiple_test";
@@ -23,7 +24,7 @@ import type { AnyKind, Kinds } from "./table";
 const by = (...kinds: AnyKind[]): Kinds => Object.fromEntries(kinds.map((k) => [k.kind, k]));
 
 export const KINDS: Record<string, Kinds> = { grade4: by(
-  addition, topUp, compareNumbers, foldCheck, multiplication, shortDivision, subtraction, cutZeros, rounding, placeValue, decimalFraction, longDivision, multipleTest,
+  addition, topUp, compareNumbers, foldCheck, multiplication, shortDivision, subtraction, cutZeros, rounding, placeValue, pile, decimalFraction, longDivision, multipleTest,
   fourSides, linePlot, mirrorPicture, triangleSides,
 ) };
 

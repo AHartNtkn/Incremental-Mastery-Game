@@ -20,6 +20,9 @@ export type Problem = {
   tools?: string[];
   /** The submitted state passes when every one of these reads so: the value on outlet `piece` of part `part`. */
   answer: { part: number; piece: string; value: string }[];
+  /** Nothing but the answer may be there on the parts it names: for a problem that asks the player to find which
+   *  thing to make, so that making them all does not pass. */
+  only?: boolean;
   solution: Move[];
   /** The one thing about the skill that this problem is built around and the player notices by solving it, in one
    *  sentence ("Each problem has its own idea"). No two problems of a skill have the same. Never shown. */
@@ -60,6 +63,10 @@ export function replay(kinds: Kinds, p: Problem): Table {
 
 /** Whether a submitted state passes. */
 export function passes(kinds: Kinds, p: Problem, t: Table): boolean {
+  if (p.only && p.answer.some(({ part: i }) => {
+    const part = t.parts[i];
+    return !part || (kinds[part.kind].outlets?.(part.s) ?? []).some((o) => !p.answer.some((a) => a.part === i && a.piece === o.piece));
+  })) return false;
   return p.answer.every((a) => {
     const part = t.parts[a.part];
     return !!part && !!kinds[part.kind].outlets?.(part.s).some((o) => o.piece === a.piece && String(o.value) === a.value);

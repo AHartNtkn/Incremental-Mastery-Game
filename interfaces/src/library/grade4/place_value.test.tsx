@@ -24,6 +24,11 @@ describe("What digits are worth", () => {
     expect(steps(start("37"), ...worth(0, 1), ...worth(1, 0))).toEqual(["worth.1", "worth.1", "apart.2"]);
     expect(parts(play(start("90407"), ...worth(0, 4), ...worth(2, 2), ...worth(4, 0)))).toEqual(["90000", "400", "7"]);
   });
+  it("lays two 0s at once from the pile of pairs, as far as the most there can be", () => {
+    const two = (s: S) => one(s, "coin2", 0);
+    expect(parts(play(start("47305"), down(0), two, two))).toEqual(["40000"]);
+    expect(placeValue.drops(play(start("47305"), down(0), two, two)).some((d) => d.piece === "coin2")).toBe(false);
+  });
   it("takes a 0 off again, and the digit back", () => {
     expect(parts(play(start("37"), ...worth(0, 2), off(0)))).toEqual(["30"]);
     const s = play(start("37"), down(0));
