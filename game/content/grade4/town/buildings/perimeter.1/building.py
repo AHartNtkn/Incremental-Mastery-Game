@@ -1,62 +1,79 @@
-"""Perimeter of a rectangle: a planter-box house whose rim a snail walks the whole way round, long side, short side,
-long side, short side."""
+"""Perimeter of a rectangle: a long plank house whose roof garden a great snail walks the whole way round, long side,
+short side, long side, short side, leaving a silver trail that closes. Its upgrades make it a little flowerpot castle."""
 import math
 
 H = 2.6            # the top of the walk round the roof
-X, D = 3.1, 4.4    # half the width, and the depth
+W, D = 4.55, 5.8   # half the width, and the depth
+CORNER = 5.14      # where a pot, and later a tower, stands at each side
+FRONT, BACK = .15, D - .2
+TRAIL = 4.06, .8, D - .65   # its half width, and its near and far sides
+SNAIL = -.8, D - .45
 
 
 def draw(k):
-    # the planter box is the house
-    k.box("lightwood", 0, 0, 0, 2 * X, D, H - .3)
-    k.box("cream", 0, -.14, H - .3, 2 * X + .1, D + .14, .2)
-    # the walk round its rim, and the lawn it goes round
-    k.box("soil", 0, -.1, H - .1, 2 * X, D + .1, .1)
-    k.box("lightleaf", 0, 1.0, H, 2 * X - 1.7, D - 1.85, .08)
-    # the snail's trail: from the far right corner down the right side, along the front, up the left side, along the back
-    for x0, y0, x1, y1 in ((2.65, 3.9, 2.65, .42), (2.65, .42, -2.65, .42), (-2.65, .42, -2.65, 3.9), (-2.65, 3.9, -2.2, 3.9)):
-        trail(k, x0, y0, x1, y1)
-    # a round pot turret at each corner
-    for y in (D - .2, .25):
-        for x in (-X, X):
-            k.cyl("terracotta", x, y, 0, .42, H + .1)
-            k.cyl("cream", x, y, H - .3, .5, .2)
-            k.cyl("terracotta", x, y, H + .1, .55, .35)
-            k.cyl("soil", x, y, H + .45, .42, .04)
-            k.ball("leaf", x, y, H + .72, .44)
-            k.ball("lightleaf", x - .15, y - .18, H + .92, .25)
-    k.door(0, 0, w=1.2, h=1.7, mat="green")
-    k.disc("pink", 0, -.24, 1.15, .3, .1)    # a snail shell for a knocker
-    k.disc("purple", .04, -.28, 1.13, .15, .1)
-    for x in (-2.0, 2.0):
-        k.window(x, 0, .8, .9, .9)
-    snail(k, -1.3, 4.0, H)
+    k.box("lightwood", 0, 0, 0, 2 * W, D, H - .1)
+    k.box("cocoa", 0, -.1, H - .1, 2 * W, D + .1, .1)
+    k.box("lightleaf", 0, 1.1, H, 7.2, D - 2.4, .08)
+    trail(k)
+    for x in (-CORNER, CORNER):
+        for y in (FRONT, BACK):
+            pot(k, x, y)
+    for x in (-3.65, -2.1, 2.1, 3.65):
+        k.window(x, 0, .9, .8, 1.0)
+    k.door(0, 0, w=1.4, h=1.85, mat="green")
+    k.disc("pink", 0, -.24, 1.25, .34, .1)    # a snail shell for a knocker
+    k.disc("purple", .04, -.28, 1.23, .17, .1)
+    snail(k, *SNAIL, H, 1.34)
 
 
-def trail(k, x0, y0, x1, y1):
-    """A shining wet line that wavers as a snail does."""
-    length = abs(x1 - x0) + abs(y1 - y0)
-    n = int(length / .08)
-    for i in range(n + 1):
-        t = i / n
-        w = .05 * math.sin(t * length * 3.5)
-        x, y = x0 + (x1 - x0) * t + (w if x0 == x1 else 0), y0 + (y1 - y0) * t + (w if y0 == y1 else 0)
-        k.ball("white", x, y, H - .04, .13, .6)
+def pot(k, x, y):
+    """A little bush in a flowerpot, where a tower may one day grow."""
+    k.cyl("terracotta", x, y, 0, .4, H - .2)
+    k.cyl("cream", x, y, H - .55, .47, .18)
+    k.cyl("terracotta", x, y, H - .2, .5, .35)
+    k.ball("leaf", x, y, H + .45, .42)
+    k.ball("lightleaf", x - .12, y - .14, H + .62, .22)
 
 
-def snail(k, x, y, z):
-    """On the far side of the walk, heading right, its trail behind it."""
+def tower(k, x, y, top, cone):
+    """A tall flowerpot with a clipped cone of leaves for its roof."""
+    k.cone("terracotta", x, y, 0, .52, .6, top)
+    k.cyl("cream", x, y, H - .55, .67, .18)
+    k.cyl("terracotta", x, y, top, .72, .42)
+    k.cone("leaf", x, y, top + .42, .68, 0, cone)
+
+
+def trail(k, z=H):
+    """A thin silver line that sways a little, as a snail does, with a glint now and then. It has no end."""
+    x, near, far = TRAIL
+    corners = ((-x, near), (x, near), (x, far), (-x, far), (-x, near))
+    gone = 0.0
+    for (x0, y0), (x1, y1) in zip(corners, corners[1:]):
+        length = abs(x1 - x0) + abs(y1 - y0)
+        n = int(length / .06)
+        for i in range(n + 1):
+            t = i / n
+            w = .06 * math.sin(t * math.pi * max(2, round(length / 1.6)))
+            a, b = x0 + (x1 - x0) * t + (w if x0 == x1 else 0), y0 + (y1 - y0) * t + (w if y0 == y1 else 0)
+            glint = (gone + t * length) % 4.5 < .35
+            k.box("white", a, b - .08, z, .14, .16, .03, colour="#b0d3db" if glint else "#e6e3e3", no_shadow=True)
+        gone += length
+
+
+def snail(k, x, y, z, s):
+    """On the far side of the walk, heading right, its trail behind it; s times the size of a small one."""
+    at = lambda dx, dy, dz: (x + s * dx, y + s * dy, z + s * dz)
+    ball = lambda mat, dx, dy, dz, r, tall=1: k.ball(mat, *at(dx, dy, dz), s * r, tall)
     for i in range(9):   # foot
-        k.ball("bread", x - 1.3 + i * .3, y, z + .18, .3, .8)
-    k.ball("bread", x + 1.4, y - .05, z + .55, .48)
-    k.ball("bread", x + 1.62, y - .15, z + 1.15, .62)   # its head
+        ball("bread", -1.3 + i * .3, 0, .18, .3, .8)
+    ball("bread", 1.4, -.05, .55, .48)
+    ball("bread", 1.62, -.15, 1.15, .62)   # its head
     for dx in (-.32, .4):   # eyes on stalks
-        k.box("bread", x + 1.62 + dx, y - .1, z + 1.55, .16, .16, .55)
-        k.ball("white", x + 1.62 + dx, y - .15, z + 2.3, .33)
-        k.ball("black", x + 1.68 + dx, y - .46, z + 2.42, .16)
-    k.box("black", x + 1.8, y - .82, z + .92, .34, .06, .1, no_shadow=True)   # its smile
-    k.ball("pink", x + 2.06, y - .7, z + 1.16, .15)   # a rosy cheek
-    cx, cz = x - .22, z + 1.3
-    k.disc("purple", cx, y - .35, cz, 1.12, .7)
+        k.box("bread", *at(1.62 + dx, -.1, 1.55), s * .16, s * .16, s * .55)
+        ball("white", 1.62 + dx, -.15, 2.3, .33)
+        ball("black", 1.68 + dx, -.46, 2.42, .16)
+    k.box("black", *at(1.8, -.82, .9), s * .3, .06, s * .08, no_shadow=True)   # its smile
+    ball("pink", 2.06, -.7, 1.16, .15)   # a rosy cheek
+    k.disc("purple", *at(-.22, -.35, 1.3), s * 1.12, s * .7)
     for j, (mat, r, dx, dz) in enumerate((("pink", .86, .07, -.05), ("purple", .61, .14, -.09), ("pink", .38, .09, -.04), ("purple", .17, .05, 0))):
-        k.disc(mat, cx + dx, y - .45 - .08 * j, cz + dz, r, .2)
+        k.disc(mat, *at(-.22 + dx, -.45 - .08 * j, 1.3 + dz), s * r, s * .2)
