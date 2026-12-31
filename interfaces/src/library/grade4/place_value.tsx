@@ -32,7 +32,7 @@ const GROUND = 320, CARD = { y: 325, w: 24, h: 30 }, PILE: Rect = { x: W / 2 - 4
 const U = 2.6;
 const colW = (count: number) => W / Math.max(count, 3);
 const centre = (k: number, count: number) => (W - count * colW(count)) / 2 + (k + 0.5) * colW(count);
-const plot = (k: number, count: number): Rect => ({ x: centre(k, count) - colW(count) / 2 + 2, y: 52, w: colW(count) - 4, h: CARD.y + CARD.h - 52 });
+const plot = (k: number, count: number): Rect => ({ x: centre(k, count) - colW(count) / 2 + 2, y: 52, w: colW(count) - 4, h: H - 52 });
 
 // ---- the cubes -----------------------------------------------------------------------------------------------------
 const CUBE = { face: "#f0b453", top: "#fbd998", side: "#b87a22", line: "#7c4f12" };
@@ -59,7 +59,7 @@ const THINGS: { w: number; draw: () => Svgx }[] = [
   { w: TEN, draw: () => box(TEN, TEN, 12, 10, 10) },
   { w: TEN, draw: () => <g>{Array.from({ length: 10 }, (_, i) => <g transform={translate(0, -i * TEN)}>{box(TEN, TEN, 7)}</g>)}</g> },
   // ten towers, one behind another
-  { w: TEN, draw: () => <g>{Array.from({ length: 10 }, (_, j) => <g transform={translate((9 - j) * 4, -(9 - j) * 1.6)}>{Array.from({ length: 10 }, (_, i) => <g transform={translate(0, -i * TEN)}>{box(TEN, TEN, 4)}</g>)}</g>)}</g> },
+  { w: TEN, draw: () => <g>{Array.from({ length: 10 }, (_, j) => <g transform={translate((9 - j) * 4, -(9 - j) * 0.9)}>{Array.from({ length: 10 }, (_, i) => <g transform={translate(0, -i * TEN)}>{box(TEN, TEN, 4)}</g>)}</g>)}</g> },
 ];
 
 /** The `count` things of digit `k`, standing on the ground, closer together where there is little room. Small things

@@ -914,6 +914,176 @@
     }
    ],
    "why": "When two digits change places, each takes on the other's size of worth."
+  },
+  {
+   "id": "outweighs",
+   "prompt": "Make what the ringed digit is worth. Then put it above on Compare.",
+   "parts": [
+    {
+     "kind": "place-value",
+     "givens": {
+      "n": "51093",
+      "mark": "1"
+     }
+    },
+    {
+     "kind": "compare-numbers",
+     "givens": {
+      "b": "999"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "part1",
+     "value": "1000"
+    },
+    {
+     "part": 1,
+     "piece": "key",
+     "value": ">"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.digit1",
+     "at": [
+      349,
+      376
+     ]
+    },
+    {
+     "piece": "p0.coin",
+     "at": [
+      349,
+      376
+     ]
+    },
+    {
+     "piece": "p0.coin",
+     "at": [
+      349,
+      376
+     ]
+    },
+    {
+     "piece": "p0.coin",
+     "at": [
+      349,
+      376
+     ]
+    },
+    {
+     "piece": "card-p1",
+     "at": [
+      504,
+      350
+     ]
+    },
+    {
+     "piece": "card-p0.part1",
+     "at": [
+      463,
+      314
+     ]
+    },
+    {
+     "piece": "p1.b",
+     "slide": 3
+    },
+    {
+     "piece": "p1.key",
+     "at": [
+      391,
+      377
+     ]
+    }
+   ],
+   "why": "A single 1 far enough to the left is worth more than three 9s."
+  },
+  {
+   "id": "short",
+   "prompt": "Make what the ringed digit is worth. Then put it above on Compare.",
+   "parts": [
+    {
+     "kind": "place-value",
+     "givens": {
+      "n": "4902",
+      "mark": "1"
+     }
+    },
+    {
+     "kind": "compare-numbers",
+     "givens": {
+      "b": "1000"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "part1",
+     "value": "900"
+    },
+    {
+     "part": 1,
+     "piece": "key",
+     "value": "<"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.digit1",
+     "at": [
+      407,
+      376
+     ]
+    },
+    {
+     "piece": "p0.coin",
+     "at": [
+      407,
+      376
+     ]
+    },
+    {
+     "piece": "p0.coin",
+     "at": [
+      407,
+      376
+     ]
+    },
+    {
+     "piece": "card-p1",
+     "at": [
+      504,
+      350
+     ]
+    },
+    {
+     "piece": "card-p0.part1",
+     "at": [
+      463,
+      314
+     ]
+    },
+    {
+     "piece": "p1.b",
+     "slide": 2
+    },
+    {
+     "piece": "p1.key",
+     "at": [
+      367,
+      377
+     ]
+    }
+   ],
+   "why": "Even nine of one place fall short of a single one of the next."
   }
+ ],
+ "after": [
+  "compare.1"
  ]
 }

@@ -14,7 +14,10 @@ const WRONG: Record<string, (n: string, k: number) => number> = {
   "only the 0s in the number counted": (n, k) => [...n.slice(k + 1)].filter((d) => d === "0").length,
 };
 /** Every ringed digit of a problem, over all its numbers. */
-const read = (p: (typeof set.pool)[number]) => p.parts.map(({ givens: g }) => ({ n: g.n, marks: g.mark.split(",").map(Number) }));
+const read = (p: (typeof set.pool)[number]) => p.parts.flatMap((x) => {
+  const g = x.givens as { n?: string; mark?: string };
+  return x.kind === "place-value" ? [{ n: g.n!, marks: g.mark!.split(",").map(Number) }] : [];
+});
 
 describe("What a digit is worth: the hard problems", () => {
   it("are passed by no wrong way", () => {
@@ -24,7 +27,8 @@ describe("What a digit is worth: the hard problems", () => {
   });
   it("ask for two digits or more, never a 0 and never every part of a number", () => {
     for (const p of set.pool) {
-      expect(read(p).flatMap((x) => x.marks).length, p.id).toBeGreaterThanOrEqual(2);
+      // or one digit, and the sign that compares its worth
+      expect(read(p).flatMap((x) => x.marks).length + p.parts.length - read(p).length, p.id).toBeGreaterThanOrEqual(2);
       for (const { n, marks } of read(p)) {
         expect(marks.every((k) => n[k] !== "0"), p.id).toBe(true);
         // asking for every digit that is not 0 would be taking the number apart, a later skill
