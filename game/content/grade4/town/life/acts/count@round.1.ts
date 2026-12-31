@@ -1,5 +1,5 @@
-/** A small moment at the fairground coaster: someone counts the bulbs. From beside station 30 they point at them one by
- *  one, and each glows as it is counted: four here, then across to station 40, five, six, seven... and the glows go out
+/** A small moment at the fairground coaster: someone counts the bulbs. From beside station 40, where no neighbor hides them, they point at them one by
+ *  one, and each glows as it is counted: four here, then across to station 30, five, six, seven... and the glows go out
  *  higgledy-piggledy. They turn to us and scratch their head. Again, a bit faster, and lost even sooner. A shrug, and a
  *  grand wave of "that'll do", at which every bulb glows at once. */
 import type { Dot } from "../../../../../src/life/draw";
@@ -11,16 +11,16 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (k: number, a: number, b: number) => smooth(span(k, a, b));
 
 /** The building's picture (lights.png): the column of each bulb's middle, the row of its top, and the building's middle
- *  and ground there. The seat is building.json's `at`, [-4.6, -1.1, 0]. */
-const BULBS = [84, 90, 97, 103, 176, 182, 189, 195], TOP = 95, MID = 140, GROUND = 108, SEAT = { x: -4.6, y: -1.1 };
-/** How far left of the seat they count from, so that the 30 stays in sight. */
-const ASIDE = -2.1;
+ *  and ground there. The seat is building.json's `at`, [4.6, -1.1, 0]. */
+const BULBS = [195, 189, 182, 176, 103, 97, 90, 84], TOP = 95, MID = 140, GROUND = 108, SEAT = { x: 4.6, y: -1.1 };
+/** How far right of the seat they count from, so that the 40 stays in sight. */
+const ASIDE = 2.1;
 
 /** Each count: the frame, and the bulb. */
 const FIRST = [34, 47, 60, 73, 88, 101, 114], AGAIN = [180, 187, 194, 201, 209];
 /** When each bulb's glow goes out in the muddle, after the first try and the second. */
 const OUT = [[137, 132, 140, 130, 134, 142, 128], [224, 220, 226, 218, 222]];
-/** The grand wave lights them all, and later they go out from left to right. */
+/** The grand wave lights them all, and later they go out from right to left. */
 const ALL = 259, OFF = 280;
 
 /** 0 dark, 1 lit, 2 just counted. */
@@ -52,7 +52,7 @@ const RAYS = [[0, -3], [0, -4], [-2, -2], [-3, -3], [2, -2], [3, -3], [0, 6], [0
 
 /** The glows of one station's four bulbs, drawn about its middle on the building's front (x, 0, 0). */
 function glows(first: number, k: number): Dot[] {
-  const middle = MID + (first ? 46 : -46), dots: Dot[] = [];
+  const middle = MID + (first ? -46 : 46), dots: Dot[] = [];
   const put = (px: number, py: number, c: string) => void dots.push([(px + .5 - middle) / 10, 0, (GROUND - py - .5) / (10 * Math.SQRT1_2), c]);
   for (let i = first; i < first + 4; i++) {
     const how = lit(i, k), x = BULBS[i];
@@ -64,11 +64,11 @@ function glows(first: number, k: number): Dot[] {
 }
 
 const DOWN: Arm[] = [[-1, .12, 0, -.32], [1, .12, 0, -.32]];
-/** Seen from behind, the arm on the left of the figure's own side -1 is the one toward screen right. It points high at
+/** Seen from behind, the arm on the figure's own side 1 is the one toward screen left. It points high at
  *  the first bulb and lower at each one further off: not quite true, but every count is a move that can be seen. */
 function toward(i: number, long: number): Arm {
   const a = mix(1.35, .25, i / 6);
-  return [-1, long * Math.cos(a), 0, long * Math.sin(a)];
+  return [1, long * Math.cos(a), 0, long * Math.sin(a)];
 }
 
 /** The pointing arm through one try: it swings from bulb to bulb, and jabs at each. */
@@ -77,7 +77,7 @@ function point(k: number, at: number[], quick: number): Arm {
   while (n + 1 < at.length && k >= at[n + 1] - quick) n++;
   const here = toward(n, .53), from = n ? toward(n - 1, .53) : DOWN[0], t = ease(k, at[n] - quick, at[n]);
   const jab = k >= at[n] && k < at[n] + 4 ? .02 : 0;
-  return [-1, mix(from[1], here[1], t) * (1 + jab), 0, mix(from[3], here[3], t) * (1 + jab)];
+  return [1, mix(from[1], here[1], t) * (1 + jab), 0, mix(from[3], here[3], t) * (1 + jab)];
 }
 
 /** A little tangle over their head: they've lost it. */
@@ -96,14 +96,14 @@ function pose(_seat: number, k: number): Pose {
   /** A bounce with each number said. */
   const said = (at: number[]) => { if (at.some((f) => k >= f && k < f + 4)) p.hop = .08; };
   if (k < 6 || k >= 286) p.face = 2;
-  else if (k < 24) walk(3);
+  else if (k < 24) walk(1);
   else if (k < 136) {
     // One, two, three...
-    p.arms = [point(k, FIRST, 7), DOWN[1]];
-    p.lean = .05 * (ease(k, 76, 90) - ease(k, 128, 136));
+    p.arms = [point(k, FIRST, 7), DOWN[0]];
+    p.lean = -.05 * (ease(k, 76, 90) - ease(k, 128, 136));
     said(FIRST);
     // ...seven? The finger wanders.
-    if (k >= 124) { const w = .09 * Math.sin((k - 124) / 12 * 2 * Math.PI), a = toward(6, .5); p.arms = [[-1, a[1] + w / 2, 0, a[3] + Math.abs(w)], DOWN[1]]; }
+    if (k >= 124) { const w = .09 * Math.sin((k - 124) / 12 * 2 * Math.PI), a = toward(6, .5); p.arms = [[1, a[1] + w / 2, 0, a[3] + Math.abs(w)], DOWN[0]]; }
   } else if (k < 172) {
     // Scratch, scratch.
     const up = ease(k, 138, 145) - ease(k, 165, 172), rub = k >= 145 && k < 165 ? .05 * Math.sin((k - 145) / 6 * 2 * Math.PI) : 0;
@@ -113,9 +113,9 @@ function pose(_seat: number, k: number): Pose {
     p.hold = tangle(k);
   } else if (k < 224) {
     // Again, quicker.
-    p.arms = [point(k, AGAIN, 4), DOWN[1]];
+    p.arms = [point(k, AGAIN, 4), DOWN[0]];
     said(AGAIN);
-    if (k >= 214) { const a = toward(4, .5); p.arms = [[-1, a[1] + .07 * Math.sin((k - 214) * .8), 0, a[3] + .08], DOWN[1]]; }
+    if (k >= 214) { const a = toward(4, .5); p.arms = [[1, a[1] + .07 * Math.sin((k - 214) * .8), 0, a[3] + .08], DOWN[0]]; }
   } else if (k < 252) {
     // Oh, who knows: a big shrug.
     const t = swing(span(k, 228, 236)) - swing(span(k, 244, 251));
@@ -131,7 +131,7 @@ function pose(_seat: number, k: number): Pose {
     p.arms = [[-1, .08, .15, -.28], [1, .55 * Math.cos(a), 0, .55 * Math.sin(a)]];
     p.lean = mix(-.05, .06, ease(k, 253, 262));
     p.hop = k < 264 ? .18 * Math.sin(Math.PI * span(k, 256, 264)) : 0;
-  } else walk(1);
+  } else walk(3);
   return p;
 }
 

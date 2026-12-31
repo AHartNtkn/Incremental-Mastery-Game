@@ -1,7 +1,9 @@
-/** Watering the flower shop's long bed. Two come from the glasshouse with little cans and work in from the two ends,
- *  three drips a flower, one, two, three, and each flower stands a pixel taller with a shine. At the last one the second
+/** Watering the flower shop's long bed. Two in from the glasshouse with little cans give its blooms three drips each,
+ *  one, two, three, and each stands a pixel taller with a shine. At the last one the second
  *  watches a butterfly and gives it the whole canful. It droops in a puddle with a tiny fed-up face. They gasp, kneel,
  *  dab it, hold an umbrella over it and bow. It shakes itself like a dog, all over them, and stands up tallest of all.
+ *
+ *  A neighbor's roof stands before the ground left of the middle, so it all happens right of it.
  *
  *  Everything is placed in the building's pixels: a column from the middle of its front, and a row up from the ground
  *  there. The blooms are copied from border.png and drawn again, higher. */
@@ -40,10 +42,11 @@ const BLOOMS: [number, string[], Record<string, string>][] = [
 ];
 const middle = (j: number) => BLOOMS[j][0] + 1;
 /** The one that gets the lot. */
-const SOAKED = 4;
-/** When each flower's watering starts: the left one does 0 to 3, the right one 8 down to 5, a flower at a time. */
+const SOAKED = 7;
+/** Who waters which, a flower at a time, and when each starts. */
+const THEIRS = [[3, 4, 5, 6], [8]];
 const FIRST = 58, EACH = 44;
-const starts = (j: number) => FIRST + EACH * (j < SOAKED ? j : 8 - j);
+const starts = (j: number) => (j === 8 ? FIRST : FIRST + EACH * (j - 3));
 /** When a flower's three drips leave the can, from its start, and how long each is in the air. */
 const DRIPS = [9, 20, 31], FALL = 8;
 
@@ -52,29 +55,29 @@ const DRIPS = [9, 20, 31], FALL = 8;
 /** The rows their feet are on: at work at the bed's front edge, and walking past. */
 const WORK = -6;
 /** From a resident's middle to where its water falls, in pixels. */
-const REACH = 18;
+const REACH = 16;
 /** Seats, in units from the middle, which is (0, -1.2) of the building. */
-const MID = -1.2, HOME = [[-4, 0], [-2.45, -.12]] as const;
+const MID = -1.2, HOME = [[2.1, 0], [4, -.12]] as const;
 const AT = WORK / C45 / 10 - MID;
 
 /** The columns each passes through: [frame, column]. */
 function columns(seat: number): [number, number][] {
-  const q = seat ? 1 : -1, flowers = seat ? [8, 7, 6, 5] : [0, 1, 2, 3];
-  const out: [number, number][] = [[0, HOME[seat][0] * 10], [seat ? 8 : 16, HOME[seat][0] * 10], [FIRST, middle(flowers[0]) + q * REACH]];
-  flowers.forEach((j, n) => { if (n) out.push([starts(j), middle(flowers[n - 1]) + q * REACH], [starts(j) + 9, middle(j) + q * REACH]); });
-  const last = middle(flowers[3]) + q * REACH, near = middle(SOAKED) + q * 11;
-  if (seat) out.push([234, last], [246, middle(SOAKED) + REACH], [358, middle(SOAKED) + REACH], [368, near]);
-  else out.push([350, last], [368, near]);
-  out.push([430, near], [438, near + q * 2], [484, near + q * 2], [528, HOME[seat][0] * 10]);
+  const home = HOME[seat][0] * 10, flowers = THEIRS[seat], near = middle(SOAKED) + (seat ? 11 : -11);
+  const out: [number, number][] = [[0, home], [16, home], [FIRST, middle(flowers[0]) + REACH]];
+  flowers.forEach((j, n) => { if (n) out.push([starts(j), middle(flowers[n - 1]) + REACH], [starts(j) + 9, middle(j) + REACH]); });
+  // The first one crosses in front to the other side of the last flower, and the second steps up to it.
+  if (seat) out.push([234, middle(8) + REACH], [247, middle(SOAKED) + REACH], [358, middle(SOAKED) + REACH], [368, near]);
+  else out.push([234, middle(6) + REACH], [262, near]);
+  out.push([430, near], [438, near + (seat ? 2 : -2)], [484, near + (seat ? 2 : -2)], [528, home]);
   return out;
 }
 const COLUMNS = [columns(0), columns(1)];
 function place(seat: number, k: number): [number, number] {
-  const [hx, hy] = HOME[seat], away = seat ? bump(k, 8, 20, 48, 58) : 0;
-  const t = seat ? ease(k, 46, 58) - ease(k, 500, 528) : ease(k, 16, 56) - ease(k, 488, 528);
-  // The right one passes in front of the bed, clear of the left one, and only then steps up to it.
-  return [path(k, COLUMNS[seat]) / 10, hy + (AT - hy) * t - .45 * away - .4 * (seat ? bump(k, 484, 496, 512, 524) : 0)];
+  const [, hy] = HOME[seat], t = ease(k, 16, 56) - ease(k, 488, 528);
+  return [path(k, COLUMNS[seat]) / 10, hy + (AT - hy) * t - (seat ? 0 : .5 * bump(k, 234, 242, 254, 262))];
 }
+/** Which way each works: to the left, but for the first once it has crossed over, and for both on the way home. */
+const way = (seat: number, k: number) => (within(k, 484, 528) || (!seat && within(k, 236, 528)) ? 1 : -1);
 const walking = (seat: number, k: number) => Math.abs(path(k + 1, COLUMNS[seat]) - path(k - 1, COLUMNS[seat])) > .5;
 
 // ---- Things in the hand ----
@@ -108,7 +111,7 @@ function arm(s: Solids, [x, y, z]: V3, column: number, row: number) {
 const headTop = (s: Solids, p: Body) => Math.round((Math.max(...s.list.map((q) => q.hi[2])) + (p.pose.hop ?? 0)) * C45 * 10);
 
 const holds = (seat: number, k: number): Hold => (s, p, hands) => {
-  const q = seat ? -1 : 1, top = headTop(s, p), dots: Dot[] = [], y = hands[0][1] - .1;
+  const q = seat ? -1 : 1, dir = way(seat, k), top = headTop(s, p), dots: Dot[] = [], y = hands[0][1] - .1;
   // A gasp.
   if (within(k, 340, 360)) {
     const up = k < 344 ? (k - 340) : 4;
@@ -136,30 +139,26 @@ const holds = (seat: number, k: number): Hold => (s, p, hands) => {
     }
     return dots;
   }
-  const flowers = seat ? [8, 7, 6, 5] : [0, 1, 2, 3];
-  const pouring = flowers.some((j) => DRIPS.some((d) => within(k - starts(j), d - 2, d + 5))) || (seat === 1 && within(k, 246, 326));
+  const pouring = THEIRS[seat].some((j) => DRIPS.some((d) => within(k - starts(j), d - 2, d + 5))) || (seat === 1 && within(k, 246, 326));
   // Carried low, out and up to pour.
-  const up = seat ? bump(k, 48, 58, 334, 342) : bump(k, 48, 58, 226, 236);
+  const up = seat ? bump(k, 48, 58, 96, 104) + bump(k, 240, 247, 334, 342) : bump(k, 48, 58, 226, 236);
   const dip = bump(k, 0, 6, 10, 16);
-  // Spout ahead: at home, out to either side of the pair; going back, the way they walk.
-  const way = k < 12 || k >= 528 ? -q : k >= 484 ? -1 : q;
-  const c = way * Math.round(4 + up), r = Math.round(6 + 4 * up - 2 * dip);
+  const c = dir * Math.round(4 + up), r = Math.round(6 + 4 * up - 2 * dip);
   arm(s, hands[0], c, r);
-  dots.push(...can(seat, way, pouring, c, r, y));
+  dots.push(...can(seat, dir, pouring, c, r, y));
   // A drop or two off a can just filled.
-  if (within(k, 12, 24)) dots.push(px(c + way * 3, r - 4 - Math.floor((k - 12) / 2), "#7bb4e0", y));
+  if (within(k, 12, 24)) dots.push(px(c + dir * 3, r - 4 - Math.floor((k - 12) / 2), "#7bb4e0", y));
   return dots;
 };
 
 function pose(seat: number, k: number): Pose {
   const [x, y] = place(seat, k), q = seat ? -1 : 1, walk = walking(seat, k) && !within(k, 430, 440);
-  const to: Face = seat ? 3 : 1, back: Face = seat ? 1 : 3;
+  const dir = way(seat, k), to: Face = dir > 0 ? 1 : 3;
   let face: Face = to;
-  if (k < 12 || k >= 532) face = 2;
-  if (seat === 1 && within(k, 8, 52)) face = 1;
-  if (k >= 484 && k < 532) face = 3;
-  // Done with its four, the left one stands content.
-  if (seat === 0 && within(k, 234, 344)) face = 0;
+  // Done with its one, the second looks about, and finds a butterfly.
+  if (seat === 1 && within(k, 204, 232)) face = 0;
+  // Over on its side, the first stands content.
+  if (seat === 0 && within(k, 264, 344)) face = 0;
   // Eyes on the butterfly.
   if (seat === 1 && within(k, 256, 338)) face = 0;
   if (within(k, 404, 430)) face = 0;
@@ -170,10 +169,11 @@ function pose(seat: number, k: number): Pose {
     blink: [30 + seat * 9, 31 + seat * 9, 140 + seat * 31, 141 + seat * 31, 500 + seat * 7, 501 + seat * 7].includes(k),
   };
   // A nod for each drip counted.
-  for (const j of seat ? [8, 7, 6, 5] : [0, 1, 2, 3]) if (DRIPS.some((d) => within(k - starts(j), d, d + 4))) pose.hop = .15;
+  for (const j of THEIRS[seat]) if (DRIPS.some((d) => within(k - starts(j), d, d + 4))) pose.hop = .15;
   if (seat === 0 && within(k, 244, 338)) pose.blink = within(k, 250, 300);
   if (seat === 0 && within(k, 300, 338)) pose.look = [1, 0];
-  if (seat === 1 && within(k, 246, 326)) { pose.look = [1, 1]; pose.lean = .05 * bump(k, 256, 270, 316, 326); }
+  if (seat === 1 && within(k, 204, 232)) pose.look = [-1, 1];
+  if (seat === 1 && within(k, 246, 326)) { pose.look = [-1, 1]; pose.lean = .05 * bump(k, 256, 270, 316, 326); }
   if (seat === 1 && within(k, 326, 340)) { pose.face = to; pose.arms = [[to === 3 ? 1 : -1, 0, 0, 0]]; }
   if (within(k, 340, 362)) {
     pose.hop = .3 * bump(k, 340, 344, 347, 353);
@@ -204,7 +204,7 @@ const at = (row: number) => (c: number, r: number, colour: string) => px(c - COL
 const BACK = -4, FRONT = -10;
 
 /** How far up a flower stands: one more after its three drips, down again at the end. */
-const raised = (j: number, k: number) => (j !== SOAKED && k >= starts(j) + DRIPS[2] + FALL && k < 530 + (j % 3) * 3 ? 1 : 0);
+const raised = (j: number, k: number) => (THEIRS.flat().includes(j) && k >= starts(j) + DRIPS[2] + FALL && k < 530 + (j % 3) * 3 ? 1 : 0);
 
 const bloom = (put: ReturnType<typeof at>, j: number, up: number, shift = 0): Dot[] => {
   const [c, rows, colours] = BLOOMS[j];
@@ -302,8 +302,8 @@ function water(_s: Solids, k: number): Dot[] {
     }
   }
   // Three drips a flower.
-  for (const j of [0, 1, 2, 3, 5, 6, 7, 8]) {
-    const q = j < SOAKED ? 1 : -1, c = middle(j), from = c - q * 4;
+  for (const j of THEIRS.flat()) {
+    const c = middle(j), from = c + 4;
     for (const d of DRIPS) {
       const t = (k - starts(j) - d) / FALL;
       if (t >= 0 && t < 1) dots.push(...drop(put, Math.round(from + (c - from) * t), Math.round(4 - 3 * t + 12 * t * (1 - t))));
@@ -353,10 +353,10 @@ const WINGS = [
   [".ww...ww.", "waaw.waaw", "wawabawaw", "waaabaaaw", ".wwabaww.", ".waabaaw.", "..ww.ww.."],
   ["...w.w...", "..wawaw..", "..wabaw..", "..wabaw..", "..wabaw..", "...w.w...", "........."]];
 function butterfly(_s: Solids, k: number): Dot[] | void {
-  if (!within(k, 232, 352)) return;
-  const home = middle(SOAKED) + 14;
-  const c = path(k, [[232, 46], [262, home + 4], [282, home - 9], [304, home + 6], [322, home - 3], [352, 6]]) + Math.round(Math.sin(k / 9));
-  const r = path(k, [[232, 40], [262, 21], [282, 27], [304, 22], [322, 25], [352, 46]]) + Math.round(1.5 * Math.sin(k / 6));
+  if (!within(k, 196, 352)) return;
+  const home = middle(SOAKED) - 2;
+  const c = path(k, [[196, 52], [232, home + 6], [262, home + 4], [282, home - 9], [304, home + 6], [322, home - 3], [352, 6]]) + Math.round(Math.sin(k / 9));
+  const r = path(k, [[196, 40], [232, 24], [262, 21], [282, 27], [304, 22], [322, 25], [352, 46]]) + Math.round(1.5 * Math.sin(k / 6));
   return stamp(WINGS[Math.floor(k / 5) % 2], { w: "#faf3e0", a: "#f4964c", b: "#2b2140" }, Math.round(c) - 4 - COL, Math.round(r) - FRONT);
 }
 
@@ -365,7 +365,7 @@ const stands = (row: number) => ({ x: COL / 10, y: row / C45 / 10 - MID });
 export default {
   loop: LOOP,
   when: ["lunch", "morning"],
-  seats: HOME.map(([x, y]) => ({ x, y, face: 2 as Face })),
+  seats: HOME.map(([x, y]) => ({ x, y, face: 3 as Face })),
   least: 2,
   pose: (seat, k) => pose(seat, mod(k, LOOP)),
   stand: [

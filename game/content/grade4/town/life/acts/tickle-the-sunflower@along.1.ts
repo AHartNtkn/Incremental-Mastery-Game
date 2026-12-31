@@ -213,6 +213,8 @@ function pose(_seat: number, k: number): Pose {
     p.sit = true;
     p.look = [1, 1];
   }
+  // The feather stays in their hand between one tickle and the next.
+  if (within(k, 46, LAUGH + 4)) p.arms ??= [[1, -.02, .3, .1]];
   p.hold = (s, body, hands) => hold(s, body, hands, k, p.dx ?? 0);
   return p;
 }
