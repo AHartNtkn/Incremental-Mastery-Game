@@ -1,19 +1,21 @@
-// "Multiply": two numbers, and a tray for each digit of the second, with a place for every column. A digit of the second
-// number is a stamp: pressed on a column, the number standing there becomes that many times as much, as one number,
-// whatever it is, a carried digit included. A number of two figures stands as two digit tiles on one plate, and either
-// tile can be taken to another column, where what it shows is added to what stands there. Nothing is parted or carried
-// by itself. With a second number of one digit the first stands on the tray from the start; with more digits each tray
-// is empty until the first number is set down on it, at whichever column it is let go over, and a 0 of the second
-// number set in a column takes that column, what lay there and above moving one up. A tray taken by its grip is emptied
-// into another. Under each column, the stamps it has had.
+// "Multiply": two numbers, a rack of digits, and a tray for each digit of the second number, with a place for every
+// column. The component multiplies nothing: each times fact is the player's, put down as digits from the rack, each in
+// the column where it belongs. A digit put on a column is added to what stands there. A number of two figures stands as
+// two digit tiles on one plate, and either tile can be taken to another column, where it is added in turn, or thrown
+// back into the rack. Nothing is carried by itself. With a second number of several digits, a tray has a socket for the
+// digit its line is for, and a 0 of the second number set in a column takes that column, what lay there and above moving
+// one up. A tray taken by its grip is emptied into another.
 import { translate, type Svgx } from "dragology";
 import { C, DIGIT, WOOD, carryFrame, digit, dots, wanted } from "../look";
+import { digitDrops, freshDigits, rack, rackRect, type DigitPlace, type Digits } from "../digits";
 import type { Drop, Inlet, Kind, Outlet, Rect, Step, Ui } from "../table";
 
 /** What stands in one column: the number as written there, "" where nothing does. `key` stays with it when it is moved
- *  up, so that it is seen to slide. `by`: the stamps pressed on it, in order. */
-type Col = { v: string; key: number; by: string };
+ *  up, so that it is seen to slide. */
+type Col = { v: string; key: number };
 type Tray = {
+  /** The digit of the second number in the socket, by its index as written. */
+  m?: number;
   cols: Col[];
   /** The zeros set in columns: the digit of the second number each is, and its column. */
   zeros: { k: number; at: number }[];
@@ -27,6 +29,7 @@ type S = {
   carriedA?: boolean;
   carriedB?: boolean;
   trays: Tray[];
+  digits: Digits;
 };
 
 const NUMBER = /^\d+$/;
@@ -35,23 +38,15 @@ const given = (v: unknown) => (v !== undefined && NUMBER.test(String(v)) ? Strin
 // ---- the values ----------------------------------------------------------------------------------------------------
 /** Six columns whatever the values, so that they do not say how long the product is; more only for longer numbers. */
 const columns = (a?: string, b?: string) => Math.max(6, (a?.length ?? 0) + (b?.length ?? 0));
-const fresh = (n: number): Col[] => Array.from({ length: n }, (_, key) => ({ v: "", key, by: "" }));
+const fresh = (n: number): Col[] => Array.from({ length: n }, (_, key) => ({ v: "", key }));
 /** A second number of two digits or more has a line for each. */
 const lined = (s: { b?: string }) => (s.b?.length ?? 1) > 1;
-/** The first number standing in a tray's columns, its last digit in column `j`, added to what is there. */
-const laid = (tray: Tray, a: string, j: number): Tray => {
-  const digits = [...a].reverse();
-  return { ...tray, cols: tray.cols.map((c, i) => (i >= j && i - j < digits.length ? { ...c, v: sum(c.v, digits[i - j]) } : c)) };
-};
 const sum = (x: string, y: string) => (x === "" ? y : y === "" ? x : String(Number(x) + Number(y)));
-/** A tray for each digit of the second number. Where there is only one, the first number stands on it. */
-const made = (a?: string, b?: string): Tray[] => Array.from({ length: b?.length ?? 1 }, () => {
-  const tray: Tray = { cols: fresh(columns(a, b)), zeros: [] };
-  return a !== undefined && b !== undefined && b.length === 1 ? laid(tray, a, 0) : tray;
-});
+/** A tray for each digit of the second number. */
+const made = (a?: string, b?: string): Tray[] => Array.from({ length: b?.length ?? 1 }, () => ({ cols: fresh(columns(a, b)), zeros: [] }));
 const empty = (t: Tray) => t.cols.every((c) => c.v === "");
-const bare = (t: Tray) => empty(t) && !t.zeros.length && !t.got && t.cols.every((c) => !c.by);
-const untouched = (s: S) => s.trays.every((t) => !t.got && !t.zeros.length && t.cols.every((c) => !c.by));
+const bare = (t: Tray) => empty(t) && !t.zeros.length && !t.got;
+const untouched = (s: S) => s.trays.every((t) => bare(t) && t.m === undefined);
 
 /** What a tray reads: each column's number, from the highest that holds anything down to the ones. */
 function amounts(tray: Tray): string[] {
@@ -63,14 +58,14 @@ function amounts(tray: Tray): string[] {
 const reading = (tray: Tray) => amounts(tray).reverse().join("");
 
 // ---- where things are ----------------------------------------------------------------------------------------------
-const WIDE = 776, GAP = 6, TOP = 62, BETWEEN = 6, CELL = 66, LIP = 26;
-const PITCH = 38, GRIP = { x: 8, w: 28 }, TILE = { w: 32, h: 44 };
+const WIDE = 776, GAP = 6, TOP = 62, SOCKET = { w: 36, h: 48 }, BETWEEN = 6, CELL = 66, LIP = 26;
+const PITCH = 38, GRIP = { x: 54, w: 28 }, TILE = { w: 32, h: 44 };
 
 /** Each tray is a strip: its columns, and under them, on its lip, the stamps they have had. */
 function frame(s: S) {
   const n = s.trays[0].cols.length, rows = s.trays.length;
-  // room at the left for the grips, only where there is another tray to empty into
-  const side = rows > 1 ? 44 : 0;
+  // room at the left for the sockets and grips, only where there are several lines
+  const side = rows > 1 ? 90 : 0;
   const w = Math.floor((WIDE - side - GAP * (n + 1)) / n);
   const tall = CELL + LIP, h = CELL;
   const x = (i: number) => side + GAP + (n - 1 - i) * (w + GAP);
@@ -79,13 +74,15 @@ function frame(s: S) {
 }
 type Frame = ReturnType<typeof frame>;
 const colRect = (f: Frame, t: number, i: number): Rect => ({ x: f.x(i), y: f.y(t), w: f.w, h: f.h });
+const socketRect = (f: Frame, t: number): Rect => ({ x: 10, y: f.y(t) + (f.h - SOCKET.h) / 2, w: SOCKET.w, h: SOCKET.h });
+const RACK = rackRect(WIDE - rackRect(0, 0, 10).w, 4, 10);
 const trayRect = (f: Frame, t: number): Rect => ({ x: 0, y: f.y(t), w: WIDE, h: f.tall });
 
 /** The top row: the first number on its board, the times sign, the second number's stamps. */
 function head(s: S) {
   const a = 24, aw = s.a === undefined ? 150 : s.a.length * PITCH - 4;
   const times = a + aw + 36;
-  const b = times + 30, bw = s.b === undefined ? 130 : s.b.length * PITCH - 4;
+  const b = times + 22, bw = s.b === undefined ? 130 : s.b.length * PITCH - 4;
   return { a, aw, times, b, bw, aZone: { x: a - 4, y: 2, w: aw + 8, h: 50 }, bZone: { x: b - 4, y: 2, w: bw + 8, h: 50 } };
 }
 
@@ -96,7 +93,7 @@ const spare = (tray: Tray) => 1 + Math.max(...tray.cols.map((c) => c.key));
 
 /** A 0 set in column `p`: what lay there and above is one column up. What is in the last column stays there. */
 function insert(tray: Tray, k: number, p: number): Tray {
-  const out = [...tray.cols.slice(0, p), { v: "", key: spare(tray), by: "" }, ...tray.cols.slice(p)];
+  const out = [...tray.cols.slice(0, p), { v: "", key: spare(tray) }, ...tray.cols.slice(p)];
   const over = out.pop()!;
   if (over.v !== "") out[out.length - 1] = { ...out[out.length - 1], v: sum(out[out.length - 1].v, over.v) };
   const top = tray.cols.length - 1;
@@ -105,7 +102,7 @@ function insert(tray: Tray, k: number, p: number): Tray {
 /** The `j`th zero taken out again, and what lay above it one column down. */
 function takeOut(tray: Tray, j: number): Tray {
   const p = tray.zeros[j].at;
-  const out = [...tray.cols.slice(0, p), ...tray.cols.slice(p + 1), { v: "", key: spare(tray), by: "" }];
+  const out = [...tray.cols.slice(0, p), ...tray.cols.slice(p + 1), { v: "", key: spare(tray) }];
   return { ...tray, cols: out, zeros: tray.zeros.filter((_, i) => i !== j).map((z) => (z.at > p ? { ...z, at: z.at - 1 } : z)) };
 }
 
@@ -115,32 +112,29 @@ const tile = (t: number, c: Col, r: number) => `d${t}.${c.key}.${r}`;
 function drops(s: S): Drop<S>[] {
   const f = frame(s), out: Drop<S>[] = [], home = head(s).bZone;
   const all = s.trays.map((_, t) => t);
-  // the first number set down on an empty tray: its last digit in the column it is let go over
-  if (s.a !== undefined && s.b !== undefined && lined(s)) {
-    for (const t of all) {
-      if (!empty(s.trays[t])) continue;
-      for (let j = 0; j + s.a.length <= f.n; j++) {
-        out.push({ piece: "num", step: { skill: "line.2" }, zone: colRect(f, t, j), to: set(s, t, laid(s.trays[t], s.a, j)) });
-      }
-    }
-  }
-  // a digit of the second number pressed on a column; in a second number of several digits a 0 is set in instead
-  [...(s.b ?? "")].forEach((d, k) => {
+  if (s.a === undefined || s.b === undefined) return out;
+  // a digit from the rack, added to what stands in a column
+  const places: (DigitPlace & { t: number; i: number })[] = all.flatMap((t) => Array.from({ length: f.n }, (_, i) => {
+    const tray = s.trays[t];
+    // the first digit put on a line settles where the line starts
+    const skill = tray.got ? "total.1" : lined(s) && empty(tray) ? "line.2" : "along.1";
+    return { t, i, name: `${t}.${i}`, zone: colRect(f, t, i), step: () => ({ skill }) };
+  }));
+  out.push(...digitDrops<S>(s.digits, places, RACK, (digits, m) => {
+    const p = places.find((x) => x.name === m.to);
+    const next = { ...s, digits: { ...digits, laid: {} } };
+    if (!p) return next;
+    const v = sum(s.trays[p.t].cols[p.i].v, String(m.d));
+    return set(next, p.t, put(s.trays[p.t], { [p.i]: v }));
+  }));
+  // the digits of a second number of several digits: into a socket, and a 0 into a column
+  if (lined(s)) [...s.b].forEach((d, k) => {
     for (const t of all) {
       const tray = s.trays[t];
-      for (let i = 0; i < f.n; i++) {
-        if (d === "0" && lined(s)) {
-          out.push({ piece: `b${k}`, step: { skill: "multiply.3" }, zone: colRect(f, t, i), to: set(s, t, insert(tray, k, i)) });
-          continue;
-        }
-        const c = tray.cols[i];
-        const v = c.v === "" ? "" : String(Number(c.v) * Number(d));
-        // four figures is as much as a column shows: a number pressed over and over stops there
-        if (v.length > 4) continue;
-        const pressed = { ...tray, cols: tray.cols.map((x, j) => (j === i ? { ...c, v, by: c.by.length < 3 ? c.by + d : c.by } : x)) };
-        // the first stamp on a line settles which digit it is for
-        const skill = lined(s) && tray.cols.every((x) => !x.by) && !tray.got ? "multiply.1" : "along.1";
-        out.push({ piece: `b${k}`, step: { skill }, zone: colRect(f, t, i), to: set(s, t, pressed) });
+      if (d === "0") {
+        for (let i = 0; i < f.n; i++) out.push({ piece: `b${k}`, step: { skill: "multiply.3" }, zone: colRect(f, t, i), to: set(s, t, insert(tray, k, i)) });
+      } else if (tray.m !== k) {
+        out.push({ piece: `b${k}`, step: { skill: "multiply.1" }, zone: socketRect(f, t), to: set(s, t, { ...tray, m: k }) });
       }
     }
   });
@@ -151,6 +145,7 @@ function drops(s: S): Drop<S>[] {
     tray.cols.forEach((c, i) => {
       for (let r = 0; r < c.v.length; r++) {
         const at = c.v.length - 1 - r, rest = c.v.slice(0, at) + c.v.slice(at + 1);
+        out.push({ piece: tile(t, c, r), step: "move", zone: RACK, to: set(s, t, put(tray, { [i]: rest })) });
         for (let j = 0; j < f.n; j++) {
           if (j === i) continue;
           const to = sum(tray.cols[j].v, c.v[at]);
@@ -159,6 +154,10 @@ function drops(s: S): Drop<S>[] {
         }
       }
     });
+    if (tray.m !== undefined) {
+      const { m: _, ...off } = tray;
+      out.push({ piece: `m${t}`, step: "move", zone: home, to: set(s, t, off) });
+    }
     tray.zeros.forEach((z, j) => {
       if (tray.cols[z.at].v === "") out.push({ piece: `z${t}.${j}`, step: "move", zone: home, to: set(s, t, takeOut(tray, j)) });
     });
@@ -167,7 +166,7 @@ function drops(s: S): Drop<S>[] {
         if (u === t) continue;
         const into = s.trays[u];
         const added: Tray = { ...into, got: true, cols: into.cols.map((c, i) => ({ ...c, v: sum(c.v, tray.cols[i].v) })) };
-        const left: Tray = { cols: fresh(f.n), zeros: [] };
+        const left: Tray = { ...(tray.m === undefined ? {} : { m: tray.m }), cols: fresh(f.n), zeros: [] };
         out.push({ piece: `grip${t}`, step: { skill: "total.1" }, zone: trayRect(f, u), to: set(set(s, u, added), t, left) });
       }
     }
@@ -202,7 +201,8 @@ function zeros(f: Frame, tray: Tray, t: number, ui: Ui): Svgx[] {
       {...hidden(tray.cols[z.at].v === "")}>{digit(0, TILE)}</g>));
 }
 
-function trayDrawing(f: Frame, t: number, ui: Ui): Svgx {
+function trayDrawing(s: S, f: Frame, t: number, ui: Ui): Svgx {
+  const m = s.trays[t].m, sock = socketRect(f, t);
   const grip = { y: f.y(t) + 10, h: f.tall - 20 };
   return (
     <g id={`tray${t}`}>
@@ -211,6 +211,9 @@ function trayDrawing(f: Frame, t: number, ui: Ui): Svgx {
         {Array.from({ length: f.n }, (_, i) => (
           <rect transform={translate(f.x(i), 1)} width={f.w} height={f.h - 1} rx={8} fill={WOOD.floor} stroke={WOOD.edge} strokeOpacity={0.45} />))}
       </g>
+      {f.rows === 1 ? null : m === undefined
+        ? <g id={`socket${t}`}>{wanted(sock)}</g>
+        : <g {...ui.piece(`m${t}`)} transform={translate(sock.x, sock.y)}>{digit(s.b![m], { w: sock.w, h: sock.h })}</g>}
       {ui.can(`grip${t}`) && f.rows > 1 ? (
         <g {...ui.piece(`grip${t}`)} transform={translate(GRIP.x, grip.y)}>
           <rect width={GRIP.w} height={grip.h} rx={9} fill={WOOD.edge} stroke={WOOD.edge} strokeWidth={1.5} />
@@ -219,39 +222,18 @@ function trayDrawing(f: Frame, t: number, ui: Ui): Svgx {
     </g>);
 }
 
-/** A digit of the second number as a stamp: a knob to hold it by over the face that prints. */
-const stamp = (d: string): Svgx => (
+/** The first number on its board. */
+const board = (a: string): Svgx => (
   <g>
-    <rect transform={translate(14, 5)} width={6} height={9} fill={WOOD.edge} />
-    <ellipse transform={translate(17, 5)} rx={11} ry={5.5} fill={WOOD.edge} />
-    <rect transform={translate(-1, 11)} width={DIGIT.w + 2} height={7} rx={3} fill={WOOD.edge} />
-    <g transform={translate(0, 16)}>{digit(d, { w: DIGIT.w, h: 34 })}</g>
+    <rect width={a.length * PITCH + 8} height={50} rx={10} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
+    {[...a].map((d, k) => <g transform={translate(6 + k * PITCH, 3)}>{digit(d)}</g>)}
   </g>);
 
-/** The first number on its board; where it is to be set down, with a grip at its ones end. */
-const board = (a: string, grip: boolean): Svgx => {
-  const w = a.length * PITCH - 4;
-  return (
-    <g>
-      <rect width={w + (grip ? 30 : 12)} height={50} rx={10} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
-      {grip ? <g transform={translate(w + 18, 25)}>{dots(2, 3, WOOD.edge)}</g> : null}
-      {[...a].map((d, k) => <g transform={translate(6 + k * PITCH, 3)}>{digit(d)}</g>)}
-    </g>);
-};
-
-/** A tray's lip: the stamps each column has had. The whole lip carries the tray's number off, where there is a place for
- *  it. */
-function lip(f: Frame, tray: Tray, t: number, ui: Ui): Svgx {
-  const left = f.x(f.n - 1);
-  return (
-    <g {...ui.piece(`product${t}`)}>
-      {carryFrame({ x: left, y: f.y(t) + f.h + 2, w: f.x(0) + f.w - left, h: LIP - 5 }, ui.can(`product${t}`))}
-      {tray.cols.map((c, i) => (
-        <text id={`by${t}.${i}`} transform={translate(f.x(i) + f.w / 2, f.y(t) + f.h + 19)} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.warm} opacity={c.by ? 1 : 0}>
-          {[...c.by].map((d) => `×${d}`).join(" ")}
-        </text>))}
-    </g>);
-}
+/** A tray's lip, which carries the tray's number off, where there is a place for it. */
+const lip = (f: Frame, t: number, ui: Ui): Svgx => (
+  <g {...ui.piece(`product${t}`)}>
+    {carryFrame({ x: f.x(f.n - 1), y: f.y(t) + f.h + 2, w: f.x(0) + f.w - f.x(f.n - 1), h: LIP - 5 }, ui.can(`product${t}`))}
+  </g>);
 
 function draw(s: S, ui: Ui): Svgx {
   const f = frame(s), h = head(s);
@@ -259,23 +241,20 @@ function draw(s: S, ui: Ui): Svgx {
     <g>
       {s.a === undefined
         ? <g id="slotA">{wanted({ x: h.a, y: 3, w: h.aw, h: 48 })}</g>
-        : <g id="first" transform={translate(h.a - 6, 2)}>
-          {/* what stays behind while a copy is carried */}
-          <g id="stays">{board(s.a, lined(s))}</g>
-          <g {...ui.piece("num")}>{board(s.a, lined(s))}</g>
-        </g>}
+        : <g id="first" transform={translate(h.a - 6, 2)}>{board(s.a)}</g>}
       <g id="times" transform={translate(h.times, 30)}>
         <path d="M-7 -7L7 7M-7 7L7 -7" stroke={C.ink} strokeWidth={3.5} strokeLinecap="round" />
       </g>
       {s.b === undefined
         ? <g id="slotB">{wanted({ x: h.b, y: 3, w: h.bw, h: 48 })}</g>
         : [...s.b].map((d, k) => (
-          <g id={`bt${k}`} transform={translate(h.b + k * PITCH, 2)}>
-            <g id={`bu${k}`}>{stamp(d)}</g>
-            <g {...ui.piece(`b${k}`)}>{stamp(d)}</g>
+          <g id={`bt${k}`} transform={translate(h.b + k * PITCH, 5)}>
+            <g id={`bu${k}`}>{digit(d)}</g>
+            {lined(s) ? <g {...ui.piece(`b${k}`)}>{digit(d)}</g> : null}
           </g>))}
-      {s.trays.map((_, t) => trayDrawing(f, t, ui))}
-      {s.trays.map((tray, t) => lip(f, tray, t, ui))}
+      {rack(s.digits, ui, RACK, 10)}
+      {s.trays.map((_, t) => trayDrawing(s, f, t, ui))}
+      {s.trays.map((_, t) => lip(f, t, ui))}
       {s.trays.flatMap((tray, t) => tray.cols.flatMap((c, i) => standing(f, c, t, i, ui)))}
       {s.trays.flatMap((tray, t) => zeros(f, tray, t, ui))}
     </g>);
@@ -298,15 +277,15 @@ export const multiplication: Kind<S> = {
   kind: "multiplication",
   name: "Multiply",
   skills: {
-    "along.1": "Press the second number's digit on a column, or take one digit of what stands in a column to another column.",
-    "line.2": "With a second number of several digits, set the first number down on a tray, at the column where that line starts.",
+    "along.1": "Put a digit from the rack on a column, or take one digit of what stands in a column to another column.",
+    "line.2": "With a second number of several digits, put the first digit of a line in the column where that line starts.",
     "total.1": "Take a tray by its grip and empty it into another tray (and carry in the tray that took it).",
-    "multiply.1": "Press the first stamp on a line, choosing which digit that line is for.",
+    "multiply.1": "Set a digit of the second number in a tray's socket.",
     "multiply.3": "Set a 0 of the second number in a column of a tray: what lies there and above moves one column up.",
   },
   start(g) {
     const a = given(g.a), b = given(g.b);
-    return { a, b, trays: made(a, b) };
+    return { a, b, trays: made(a, b), digits: freshDigits() };
   },
   size: (s) => ({ w: Math.max(WIDE, head(s).bZone.x + head(s).bZone.w), h: frame(s).height }),
   draw,
