@@ -66,7 +66,7 @@ if (what === "creatures") {
     const name = l.does!.toLowerCase().trim().replace(/\s+/g, "-"), w = 280, h = 136, data = new Uint8ClampedArray(w * h * 4);
     if (!existsSync(`${folder}/acts/${name}@${home.replaceAll(":", "-")}.ts`)) continue;
     const act = await load<Act>("acts", `${name}@${home.replaceAll(":", "-")}`), num = (v: number | ((k: number) => number)) => (typeof v === "number" ? v : v(0));
-    for (const t of [...(act.flat ?? []).map((draw) => ({ x: 0, y: 0, draw })), ...(act.stand ?? [])]) {
+    for (const t of [...(act.flat ?? []).map((draw) => ({ x: 0, y: 0, draw })), ...(act.stand ?? []).filter((t) => !t.needs)]) {
       const p = draw((s) => t.draw(s, 0), THING.w, THING.h, THING.foot), left = Math.round(w / 2 + (l.at[0] + num(t.x)) * 10) - p.left, top = Math.round(h / 2 + 40 - (l.at[1] + num(t.y) + l.at[2]) * 7.07) - p.foot;
       for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) if (p.data[(y * p.w + x) * 4 + 3] && x + left >= 0 && x + left < w && y + top >= 0 && y + top < h) data.set(p.data.subarray((y * p.w + x) * 4, (y * p.w + x) * 4 + 4), ((y + top) * w + x + left) * 4);
     }
@@ -83,7 +83,7 @@ if (what === "creatures") {
   if (plan && !here) throw new Error(`${option.on} has no life called ${name}`);
   const at = `${folder}/../buildings/${option.on?.replaceAll(":", "-")}`, layers = plan ? ["ground", "building", ...plan.upgrades.map((u) => u.id).filter((u) => !option.bare || here!.needs?.includes(u))].map((n) => `${at}/${n}.png`).filter(existsSync).map(layer) : [];
   const creatures = await Promise.all((plan?.lives ?? []).filter((l) => l.creature && l !== here && file(l) !== act.instead && existsSync(`${folder}/acts/${file(l)}.ts`)).map(async (l) => ({ act: await load<Act>("acts", file(l)), at: l.at })));
-  const w = plan ? 190 : 130, h = plan ? 130 : 100, cx = plan ? 90 : 65, cy = plan ? 106 : 62, rows = Math.ceil(frames.length / 3);
+  const w = plan ? 190 : 130, h = plan ? 146 : 100, cx = plan ? 90 : 65, cy = plan ? 120 : 62, rows = Math.ceil(frames.length / 3);
   const all = new Sheet(w * 3 + 4, (h + 2) * rows - 2, "#ffffff"), num = (v: number | ((k: number) => number), k: number) => (typeof v === "number" ? v : v(k));
   for (const [n, k] of frames.entries()) {
     const s = new Sheet(w, h, n % 2 || plan ? "#98ca6c" : "#d8b27c");
@@ -92,7 +92,7 @@ if (what === "creatures") {
     const show = (a: Act, [X, Y, Z]: number[], who: Kind[], q = k % a.loop) => {
       const mx = X - (a.seats[0]?.x ?? 0), my = Y - (a.seats[0]?.y ?? 0);
       for (const f of a.flat ?? []) s.put(draw((o) => f(o, q, thing), THING.w, THING.h, THING.foot), Math.round(cx + mx * 10), Math.round(cy - (my + Z) * 7.07));
-      for (const t of a.stand ?? []) up.push({ x: mx + num(t.x, q), y: my + num(t.y, q), z: Z, p: () => draw((o) => t.draw(o, q, thing), THING.w, THING.h, THING.foot) });
+      for (const t of a.stand ?? []) if (!t.needs || !option.bare || here!.needs?.includes(t.needs)) up.push({ x: mx + num(t.x, q), y: my + num(t.y, q), z: Z, p: () => draw((o) => t.draw(o, q, thing), THING.w, THING.h, THING.foot) });
       a.seats.slice(0, Number(option.seats ?? a.seats.length)).forEach((seat, i) => { const pose = a.pose(i, q, thing); up.push({ x: mx + seat.x + (pose.dx ?? 0), y: my + seat.y + (pose.dy ?? 0), z: Z, p: () => figure(who[i % who.length], undefined, undefined, pose.face ?? seat.face, pose) }); });
     };
     for (const c of creatures) show(c.act, c.at, []);

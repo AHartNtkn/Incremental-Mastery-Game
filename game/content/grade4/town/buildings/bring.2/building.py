@@ -46,18 +46,6 @@ def crate(k, x, y, z, w, h):
     k.box("cream", x, y - .04, z + h * .28, w * .42, .08, h * .36)
 
 
-def cat(k, x, y, z):
-    k.ball("orange", x, y + .15, z + .42, .56)
-    k.ball("cream", x, y - .28, z + .38, .28)
-    k.ball("orange", x, y - .2, z + 1.12, .48)
-    for side in (-1, 1):
-        k.cone("orange", x + side * .32, y - .1, z + 1.4, .25, 0, .65)
-        k.box("black", x + side * .22, y - .74, z + 1.14, .12, .1, .16)
-        k.ball("cream", x + side * .24, y - .52, z + .1, .17)
-    k.ball("cream", x, y - .62, z + .93, .17)
-    k.box("orange", x + .55, y - .55, z - .7, .24, .2, 1.0)
-
-
 def draw(k):
     # the packing house: one long low box and a calm flat roof
     k.box("teal", 0, 0, 0, 11.2, 3.4, 3.3)
@@ -69,13 +57,12 @@ def draw(k):
         k.box("cream", x, -.15, 3.6, .2, 3.65, .18)
     k.door(DOOR, 0)
     k.window(WINDOW, 0, .7, 1.1, 1.3)
-    # the rack, the cat on its shelf
+    # the rack, and the shelf of its cat, which is alive (life/acts/shelf-cat@bring.2.ts)
     for x in (-1.45, 1.45):
         k.box("purple", x, 1.0, 0, .3, .3, 9.4)
         k.box("purple", x, 2.2, 0, .3, .3, 9.4)
     k.box("purple", 0, 2.2, 9.1, 3.2, .3, .35)
     k.box("purple", 0, 1.0, 5.75, 3.2, 1.5, .25)
-    cat(k, .72, 1.25, 6.0)
     # the lift's landing with the next lot, and the plain chute that shares it
     k.box("purple", 0, -.1, 4.45, 3.3, 1.5, .35)
     for x in (-1.15, 1.15):

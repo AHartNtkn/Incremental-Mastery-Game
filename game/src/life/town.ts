@@ -29,6 +29,8 @@ export type Spot = {
   on?: { front: number; up: number };
   /** The building, and whether it is a creature's, which is there all day. */
   home?: string; creature?: boolean;
+  /** The upgrades that building has. */
+  has?: Set<string>;
 };
 /** What a spot's figure with its foot at y is sorted by: on a building, just after it, the nearer the later; else where it stands. */
 export function depthAt(s: Spot, y: number): number {
@@ -84,10 +86,10 @@ export function cityOf(town: Town, built: { node: Node; upgrades: Flourish[] }[]
         const middle = { x: at.x - seat.x * ACROSS, y: at.y + seat.y * AWAY };
         // what is up on it, or behind its front, is reached through the door
         const up = z > .5 || y > 0;
-        spots[id] = { does, at: middle, on: { front: plot.y + FOOT, up: z * AWAY }, home: node.id, creature: !acts[does].seats.length };
-        // one activity at a time up on a building: they share its floor, and often its creature
+        spots[id] = { does, at: middle, on: { front: plot.y + FOOT, up: z * AWAY }, home: node.id, creature: !acts[does].seats.length, has };
+        // one activity at a time at a building: they share its floor, and often its creature
         const instead = acts[does].instead;
-        if (acts[does].seats.length) places.push({ id, does, home: node.id, small: life.small, up, ground: up && !life.small ? node.id : undefined, meets: instead && `${node.id}/${instead}`, ...(up ? door(node.id) : middle) });
+        if (acts[does].seats.length) places.push({ id, does, home: node.id, small: life.small, up, ground: life.small ? undefined : node.id, meets: instead && `${node.id}/${instead}`, ...(up ? door(node.id) : middle) });
       } else if (greens.length && !life.small && !life.creature) {
         const g = greens[Math.floor(chance(id, "green") * greens.length)];
         spots[id] = { does, at: { x: g.x, y: g.y } };
