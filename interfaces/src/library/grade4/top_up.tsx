@@ -19,11 +19,11 @@ type S = {
 };
 
 const DX = 150, DY = 69, ST = { w: 46, h: 52 }, PAD = 12, TOP = 6, FRAME = { w: 146, h: 60 };
-/** The bead strings inside a frame, from its middle: the line of each way, where the pull rests, and where the pull
- *  stands once k beads are out, with a little room after the fifth. */
-const LINE: Record<Way, number> = { over: -13, under: 13 };
-const REST = -60;
-const spot = (k: number) => -37 + k * 11 + (k >= 5 ? 5 : 0);
+/** The bead strings inside a frame, from its middle: the line of each way, where the pull rests, where the pull
+ *  stands once k beads are out, with a little room after the fifth, and where each line says what it arrives at. */
+const LINE: Record<Way, number> = { over: -17, under: 17 };
+const REST = -65, ARRIVE = 60;
+const spot = (k: number) => -54 + k * 10.4 + (k >= 5 ? 5 : 0);
 
 const n = (s: S) => s.top.length;
 const width = (s: S) => n(s) * DX + 2 * PAD;
@@ -83,19 +83,23 @@ function drops(s: S): Drop<S>[] {
 
 // ---- the drawing ---------------------------------------------------------------------------------------------------
 const OVER = "#6d28d9", UNDER = "#57534e", BEAD = "#b45309";
-/** The mark of a way: straight on, or up over a ten. */
-const mark = (way: Way) => (way === "over"
-  ? <g><path d="M-6 3C-6 -6 5 -6 5 1" fill="none" stroke={OVER} strokeWidth={2.2} strokeLinecap="round" /><path d="M2 -2L5 3L8 -2" fill="none" stroke={OVER} strokeWidth={2.2} strokeLinecap="round" /></g>
-  : <g><path d="M-6 0H6M2 -4L7 0L2 4" fill="none" stroke={UNDER} strokeWidth={2.2} strokeLinecap="round" /></g>);
+/** What a line arrives at: the number on the right, or ten more than it. */
+function arrival(way: Way, to: number): Svgx {
+  const over = way === "over", w = over ? 28 : 22;
+  return (
+    <g>
+      <rect transform={translate(-w / 2, -11)} width={w} height={22} rx={6} fill={over ? "#ede9fe" : C.paper} stroke={over ? OVER : UNDER} strokeWidth={1.8} />
+      <text transform={translate(0, 6)} textAnchor="middle" fontSize={17} fontWeight={700} fill={over ? OVER : C.ink}>{String(over ? 10 + to : to)}</text>
+    </g>);
+}
 
 /** Under two numbers: the frame with its two bead strings, hung from the one on its left and the one on its right. It
  *  is faint until both stand. */
 function frame(s: S, ui: Ui, p: { r: number; i: number; key: string }): Svgx {
   const l = at(p.r - 1, p.i), rt = at(p.r - 1, p.i + 1), m = at(p.r, p.i), y = l.y + (p.r === 1 ? ST.h / 2 : FRAME.h / 2 + 1);
   const c = s.made[p.key], how = rest(s, p.r, p.i), ready = open(s, p.r, p.i) || !!c;
-  const from = value(s, p.r - 1, p.i), playing = into(s, p.r) >= 0 && !!c;
-  // once its count has begun a frame shows only the way taken; a way the sum didn't take is left crooked
-  const wrongWay = playing && settled(s, p.r, p.i) && from !== undefined && from + c.k >= 10 !== (c.way === "over");
+  const from = value(s, p.r - 1, p.i), to = value(s, p.r - 1, p.i + 1), playing = into(s, p.r) >= 0 && !!c;
+  // once its count has begun a frame shows only the line taken, and the count stands where the other line's end was
   const join = how === "broken"
     ? `M${l.x} ${y}l4 3M${m.x - 34} ${m.y - 30}l-5 -3M${rt.x} ${y}l-4 3M${m.x + 34} ${m.y - 30}l5 -3`
     : `M${l.x} ${y}L${m.x - 34} ${m.y - 30}M${rt.x} ${y}L${m.x + 34} ${m.y - 30}`;
@@ -108,24 +112,27 @@ function frame(s: S, ui: Ui, p: { r: number; i: number; key: string }): Svgx {
         <g transform={`rotate(${tip})`}>
           <rect transform={translate(-FRAME.w / 2, -FRAME.h / 2)} width={FRAME.w} height={FRAME.h} rx={14} fill={how === "held" ? "#dbe4ef" : "#f6ecd6"} stroke={how === "held" ? C.ink : "#b08650"} strokeWidth={how === "held" ? 3 : 1.5} />
           {WAYS.map((way) => (
-            <line x1={-40} x2={spot(9) + 2} y1={LINE[way]} y2={LINE[way]} stroke="#b08650" strokeWidth={2.5} strokeLinecap="round" opacity={playing && c.way !== way ? 0 : 1} />))}
-          {(playing ? [c.way] : [...WAYS]).map((way) => (
-            <g id={`mark${p.key}.${way}`} transform={translate(REST, LINE[way] + (way === "over" ? -6 : 6))}>
-              <g transform={`rotate(${wrongWay ? 45 : 0})`}>{mark(way)}</g>
-            </g>))}
+            <line x1={spot(0) - 4} x2={ARRIVE - 14} y1={LINE[way]} y2={LINE[way]} stroke={way === "over" ? "#a78bda" : "#b08650"} strokeWidth={2.5} strokeLinecap="round" opacity={playing && c.way !== way ? 0 : 1} />))}
+          {to === undefined ? null : (playing ? [c.way] : [...WAYS]).map((way) => (
+            <g id={`arrive${p.key}.${way}`} transform={translate(ARRIVE, LINE[way])}>{arrival(way, to)}</g>))}
         </g>
       </g>
       {c ? (
         <g {...ui.piece(`beads${p.key}`)} transform={translate(m.x, m.y + LINE[c.way])}>
           {Array.from({ length: c.k }, (_, j) => (
             <g id={`bead${p.key}.${j}`} transform={translate(spot(j), 0)}>
-              <circle r={5.5} fill={j < counted ? C.ink : BEAD} />
+              <circle r={5} fill={j < counted ? C.ink : BEAD} />
               <circle transform={translate(-1.6, -1.8)} r={1.5} fill={C.paper} opacity={0.6} />
             </g>))}
         </g>) : null}
+      {c ? (
+        <g id={`amount${p.key}`} transform={translate(m.x - 4, m.y)} pointerEvents="none">
+          <rect transform={translate(-13, -9)} width={26} height={18} rx={5} fill={C.paper} stroke={C.ink} strokeWidth={1.2} />
+          <text transform={translate(0, 6)} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.ink}>{String(c.k)}</text>
+        </g>) : null}
       <g {...ui.piece(`pull${p.key}`)} transform={c ? translate(m.x + spot(c.k), m.y + LINE[c.way]) : translate(m.x + REST + 14, m.y)}>
         <rect transform={translate(-10, -13)} width={20} height={26} fill="transparent" />
-        <rect transform={translate(-4.5, -10)} width={9} height={20} rx={4.5} fill={playing ? C.muted : "#2563eb"} />
+        <rect transform={translate(-4.5, -8)} width={9} height={16} rx={4.5} fill={playing ? C.muted : "#2563eb"} />
       </g>
     </g>);
 }
@@ -136,7 +143,7 @@ function count(s: S, p: { r: number; i: number; key: string }): Svgx {
   if (a === undefined) return <g id={`count${p.key}`} />;
   const other: Way = c.way === "under" ? "over" : "under";
   return (
-    <g id={`count${p.key}`} transform={translate(m.x + 54, m.y + LINE[other])} pointerEvents="none">
+    <g id={`count${p.key}`} transform={translate(m.x + ARRIVE, m.y + LINE[other])} pointerEvents="none">
       <rect transform={translate(-15, -12)} width={30} height={24} rx={12} fill={C.ink} />
       <text transform={translate(0, 6)} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.paper}>{String(a + Math.min(into(s, p.r), c.k))}</text>
     </g>);
