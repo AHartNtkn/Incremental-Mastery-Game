@@ -1,6 +1,6 @@
 // Reads what is written on the board. It is handed strokes and says which belong together and what sign each group is.
 // It knows nothing of lines, problems or lessons.
-import { NET } from "./net";
+import { MOTION, SHAPE } from "./net";
 
 export type Point = [number, number];
 export type Stroke = Point[];
@@ -35,10 +35,12 @@ function nearest(A: Stroke[], C: Stroke[]) {
 }
 
 // ---- one digit -----------------------------------------------------------------------------------------------------
-// A small network, made by train.py beside this file: three convolutions of 3 by 3, each halved, then one dense layer.
-// Its input is the strokes drawn again at one size, so neither the pen nor the size of the writing matters.
+// Two small networks, made by train.py beside this file, whose answers are averaged. One sees only the shape. The other
+// sees how the hand moved too, which tells an open 9 from a closed 4 but misleads a little where a stroke order is rare.
+// Each is three convolutions of 3 by 3, each halved, then one dense layer. Their input is the strokes drawn again at one
+// size, so neither the pen nor the size of the writing matters.
 const SIDE = 28;
-const weights = NET.map(([k, s]) => Float32Array.from(atob(s), c => ((c.charCodeAt(0) << 24) >> 24) * k));
+const [byShape, byMotion] = [SHAPE, MOTION].map((net) => net.map(([k, s]) => Float32Array.from(atob(s), c => ((c.charCodeAt(0) << 24) >> 24) * k)));
 
 /** A stroke as points evenly spaced along it. */
 function even(s: Stroke, n = 40): Stroke {
@@ -55,18 +57,32 @@ function even(s: Stroke, n = 40): Stroke {
   }
   return o;
 }
-function raster(ss: Stroke[]) {
-  const P = ss.map(s => even(s)), B = box(P.flat()), k = 22 / Math.max(B[2] - B[0], B[3] - B[1], .001), o = new Float32Array(SIDE * SIDE).fill(1e9);
-  for (const s of P) for (let i = 1; i < s.length; i++) {
-    const ax = (s[i - 1][0] - cx(B)) * k + 13.5, ay = (s[i - 1][1] - cy(B)) * k + 13.5, vx = (s[i][0] - s[i - 1][0]) * k, vy = (s[i][1] - s[i - 1][1]) * k, L = vx * vx + vy * vy + 1e-6;
-    // ink reaches no further than two dots from the pen
-    for (let y = Math.max(0, Math.floor(Math.min(ay, ay + vy) - 2)); y <= Math.min(SIDE - 1, Math.max(ay, ay + vy) + 2); y++)
-      for (let x = Math.max(0, Math.floor(Math.min(ax, ax + vx) - 2)); x <= Math.min(SIDE - 1, Math.max(ax, ax + vx) + 2); x++) {
-        const t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / L)), d = (x - ax - t * vx) ** 2 + (y - ay - t * vy) ** 2;
-        if (d < o[y * SIDE + x]) o[y * SIDE + x] = d;
+/** Seven pictures of the strokes: 0, their shape. 1 to 4, the parts drawn rightward, leftward, downward and upward. 5, how
+ *  late each part was drawn. 6, the way of the lifted finger from one stroke to the next. Shape alone can't tell an open 9
+ *  from a closed 4, but the hand moves differently in the two. train.py draws the same pictures. */
+const MAPS = 7;
+function pictures(ss: Stroke[]) {
+  const even40 = ss.map((s) => even(s)), B = box(even40.flat()), k = 22 / Math.max(B[2] - B[0], B[3] - B[1], .001), N = SIDE * SIDE, o = new Float32Array(MAPS * N);
+  const P = even40.map((s) => s.map(([x, y]): Point => [(x - cx(B)) * k + 13.5, (y - cy(B)) * k + 13.5])), total = P.reduce((a, p) => a + p.length, 0);
+  // ink reaches no further than two dots from the finger
+  const lay = ([ax, ay]: Point, [bx, by]: Point, on: [number, number][]) => {
+    const vx = bx - ax, vy = by - ay, L = vx * vx + vy * vy + 1e-6;
+    for (let y = Math.max(0, Math.ceil(Math.min(ay, by) - 2)); y <= Math.min(SIDE - 1, Math.max(ay, by) + 2); y++)
+      for (let x = Math.max(0, Math.ceil(Math.min(ax, bx) - 2)); x <= Math.min(SIDE - 1, Math.max(ax, bx) + 2); x++) {
+        const t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / L)), h = Math.min(1, 1.9 - Math.hypot(x - ax - t * vx, y - ay - t * vy));
+        if (h > 0) for (const [m, f] of on) { const q = m * N + y * SIDE + x; if (h * f > o[q]) o[q] = h * f; }
       }
-  }
-  return o.map(d => Math.max(0, Math.min(1, 1.9 - Math.sqrt(d))));
+  };
+  let n = 0;
+  P.forEach((p, i) => {
+    if (i) { const l = P[i - 1]; lay(l[l.length - 1], p[0], [[6, 1]]); }
+    for (let j = 1; j < p.length; j++) {
+      const vx = p[j][0] - p[j - 1][0], vy = p[j][1] - p[j - 1][1], L = Math.hypot(vx, vy) + 1e-6;
+      lay(p[j - 1], p[j], [[0, 1], vx > 0 ? [1, vx / L] : [2, -vx / L], vy > 0 ? [3, vy / L] : [4, -vy / L], [5, (n + j) / total]]);
+    }
+    n += p.length;
+  });
+  return o;
 }
 /** A 3 by 3 convolution with a border of nothing, cut off at zero, then the largest of every 2 by 2. */
 function layer(x: Float32Array, n: number, W: Float32Array, bias: Float32Array) {
@@ -81,13 +97,19 @@ function layer(x: Float32Array, n: number, W: Float32Array, bias: Float32Array) 
   }
   return o;
 }
-/** What digit some strokes make, taken together. */
-export function digit(ss: Stroke[]): Reading {
-  let x: Float32Array = raster(ss), n = SIDE;
+/** The chance of each digit, and last of no digit. */
+function chances(x: Float32Array, weights: Float32Array[]) {
+  let n = SIDE;
   for (let i = 0; i < 6; i += 2) { x = layer(x, n, weights[i], weights[i + 1]); n >>= 1; }
   const o = Array.from(weights[7], (a, i) => { for (let j = 0; j < x.length; j++) a += weights[6][i * x.length + j] * x[j]; return a; });
-  const top = Math.max(...o), e = o.map(v => Math.exp(v - top)), u = e.reduce((a, v) => a + v), all = e.slice(0, 10), d = all.indexOf(Math.max(...all));
-  return { d, p: all[d] / u, no: e[10] / u, all: all.map(v => v / (u - e[10])) };
+  const top = Math.max(...o), e = o.map(v => Math.exp(v - top)), u = e.reduce((a, v) => a + v);
+  return e.map(v => v / u);
+}
+/** What digit some strokes make, taken together. They have to be in the order they were written. */
+export function digit(ss: Stroke[]): Reading {
+  const x = pictures(ss), m = chances(x, byMotion), q = chances(x.subarray(0, SIDE * SIDE), byShape).map((v, i) => (v + m[i]) / 2);
+  const all = q.slice(0, 10), d = all.indexOf(Math.max(...all));
+  return { d, p: all[d], no: q[10], all: all.map(v => v / Math.max(1e-9, 1 - q[10])) };
 }
 
 // ---- signs ---------------------------------------------------------------------------------------------------------
@@ -114,11 +136,12 @@ function corner(s: Stroke): string {
  *  those of ASKED that can be meant. */
 export function signs(ink: Stroke[], asked = ""): Sign[] {
   const g: Sign[] = ink.map(s => { const B = box(s), w = B[2] - B[0], h = B[3] - B[1]; return { ss: [s], B, flat: w > 12 && h < w * .33 && straight(s), dot: w < 9 && h < 9, c: "?" }; });
+  const at = new Map(ink.map((s, i) => [s, i])), written = (ss: Stroke[]) => ss.sort((a, c) => at.get(a)! - at.get(c)!);
   const merge = (joins: (a: Sign, c: Sign) => boolean) => {
     for (let again = true; again;) {
       again = false;
       for (let i = 0; i < g.length && !again; i++) for (let j = i + 1; j < g.length; j++) if (joins(g[i], g[j])) {
-        g[i] = { ss: [...g[i].ss, ...g[j].ss], B: both([g[i].B, g[j].B]), flat: false, dot: false, c: "?" }; g.splice(j, 1); again = true; break;
+        g[i] = { ss: written([...g[i].ss, ...g[j].ss]), B: both([g[i].B, g[j].B]), flat: false, dot: false, c: "?" }; g.splice(j, 1); again = true; break;
       }
     }
   };
@@ -134,7 +157,7 @@ export function signs(ink: Stroke[], asked = ""): Sign[] {
     const [t, o] = bh(a.B) < bh(c.B) ? [a, c] : [c, a], h = bh(o.B);
     return t.ss.length === 1 && !t.dot && !o.flat && h > 16 && bh(t.B) < h * .45 && bw(t.B) < h * 1.1 && cy(t.B) < o.B[1] + h * .2 && gapX(t.B, o.B) < h * .3 && gapY(t.B, o.B) < h * .4 && cx(t.B) > o.B[0]
       && !g.some(q => q !== t && q !== o && cx(q.B) > t.B[0] && cx(q.B) < t.B[2] && cy(q.B) < t.B[1] && t.B[1] - q.B[3] < h * .8)
-      && (q => q.d === 5 && q.p > .9)(digit([...o.ss, ...t.ss]));
+      && (q => q.d === 5 && q.p > .9)(digit(written([...o.ss, ...t.ss])));
   });
   // two level strokes are =, a level stroke between two dots is ÷
   for (const a of g.filter(q => q.flat)) {
@@ -147,7 +170,7 @@ export function signs(ink: Stroke[], asked = ""): Sign[] {
   // a touch of the finger on a digit, or just over or under it, is part of it
   for (const q of g.filter(q => q.dot)) {
     const o = g.find(z => !z.dot && !z.flat && z.c === "?" && cx(q.B) >= z.B[0] && cx(q.B) <= z.B[2] && gapY(q.B, z.B) < bh(z.B) * .2);
-    if (o) { g.splice(g.indexOf(q), 1); o.ss.push(...q.ss); o.B = both([o.B, q.B]); }
+    if (o) { g.splice(g.indexOf(q), 1); o.ss = written([...o.ss, ...q.ss]); o.B = both([o.B, q.B]); }
   }
   for (const q of g) if (q.c === "?") {
     const c = !asked || q.ss.length > 1 ? "" : q.dot ? "." : q.flat ? "" : corner(q.ss[0]);
