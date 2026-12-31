@@ -186,22 +186,6 @@ def max_scored(agreeing):
     return 2 * agreeing - 1
 
 
-def lesson_posings(wrong, agreeing):
-    """The most problems one lesson can pose (design.md "Philosophy: mastery learning"): the worked example, then
-    practice problems until one is answered right, then scored problems until `agreeing` of them agree; `wrong`
-    wrong answers in all, practice and scored together, or `agreeing` wrong scored problems, end it. Counted over
-    every course a lesson can take."""
-    def scored(yes, no, left):
-        if yes >= agreeing or no >= agreeing or left == 0:
-            return 0
-        return 1 + max(scored(yes + 1, no, left), scored(yes, no + 1, left - 1))
-    best = 0
-    for w in range(wrong):  # w wrong practice answers, then a right one
-        best = max(best, w + 1 + scored(0, 0, wrong - w))
-    best = max(best, wrong)  # the practice's own wrong answers end it
-    return 1 + best
-
-
 def dec(f):
     return Decimal(f.numerator) / Decimal(f.denominator)
 
@@ -234,16 +218,23 @@ def derive(v, kind):
     put("PACE_GOOD", pace_multiple(1 - v["PACE_HARD_RATE"], v["KLM_RUN_CV"], v["KLM_MODEL_ERROR"]),
         "note 155 §3: the multiple of par past which a skilled, error-free run falls with probability PACE_HARD_RATE (design.md 'Where Good ends')",
         ["PACE_HARD_RATE", "KLM_RUN_CV", "KLM_MODEL_ERROR"])
+    put("DROP_MINUTES", (v["KLM_MENTAL"] + 2 * v["KLM_POINT"] + 2 * v["KLM_BUTTON"]) / 60,
+        "note 155 §2: one drag, in minutes: decide, point at the piece, press, point at where it goes, release",
+        ["KLM_MENTAL", "KLM_POINT", "KLM_BUTTON"])
+    put("DONE_MINUTES", (v["KLM_MENTAL"] + v["KLM_POINT"] + 2 * v["KLM_BUTTON"]) / 60,
+        "note 155 §4: one press of Done, in minutes: decide, point at it, press, release",
+        ["KLM_MENTAL", "KLM_POINT", "KLM_BUTTON"])
     put("S0_AGAIN", v["W"][0], "FSRS-6 first-Again stability w0", ["W"])
     put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
     put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])
     put("S0_EASY", v["W"][3], "FSRS-6 first-Easy stability w3", ["W"])
     put("MAX_SCORED", Fraction(max_scored(int(v["LESSON_AGREEING_SCORED"]))), "note 42 Q2: at most 2a - 1 scored items", ["LESSON_AGREEING_SCORED"])
-    lesson = lesson_posings(int(v["LESSON_WRONG_ANSWERS"]), int(v["LESSON_AGREEING_SCORED"]))
+    # a lesson takes only its scored problems from the pool: its worked example and practice are fixed
+    lesson = max_scored(int(v["LESSON_AGREEING_SCORED"]))
     put("POOL_PROBLEMS", Fraction(pool_problems(v["W"], int(v["LESSON_AGREEING_SCORED"]), v["W"][15], FSRS_TARGET, lesson,
                                                 v["REMEMBER_BOUND"], fsrs_fact(v["DECAY"]), v["DECAY"], v["POOL_HORIZON_DAYS"])),
         "theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS)",
-        ["W", "DECAY", "LESSON_WRONG_ANSWERS", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND", "POOL_HORIZON_DAYS"])
+        ["W", "DECAY", "LESSON_AGREEING_SCORED", "REMEMBER_BOUND", "POOL_HORIZON_DAYS"])
     return out
 
 

@@ -33,6 +33,10 @@ export type Problem = {
 
 export type ProblemSet = {
   skill: string;
+  /** Skills that must be learned too before this one is unlocked, because problems here need them
+   *  (procedure/content-creation.md "Enough problems"). A skill that a solution's drops are recorded under is found
+   *  without being named here; name one that no drop shows. */
+  after?: string[];
   /** The worked example, walked with the player's own hands. */
   example: Problem;
   /** The lesson's fixed practice, easy to hard, in order. */
@@ -52,13 +56,44 @@ export function dropOf(kinds: Kinds, t: Table, m: Move): TableDrop | undefined {
   return carried[i];
 }
 
+/** One drop of a problem's solution as it is made: the table before it, the drop, and the skill whose step it is
+ *  (none for a drop that is nobody's). */
+export type SolutionDrop = { move: Move; from: Table; drop: TableDrop; skill?: string };
+
+/** The solution's drops, in order. Throws where a move can't be made. */
+export function solutionDrops(kinds: Kinds, p: Problem): SolutionDrop[] {
+  let from = startOf(kinds, p);
+  return p.solution.map((move, i) => {
+    const drop = dropOf(kinds, from, move);
+    if (!drop) throw new Error(`problem ${p.id}: move ${i} (${move.piece}) can't be made`);
+    const skill = skillOfLast(drop.to), made = { move, from, drop, ...(skill ? { skill } : {}) };
+    from = drop.to;
+    return made;
+  });
+}
+
+/** The skill the last drop on a table was a step of, if any. */
+export function skillOfLast(t: Table): string | undefined {
+  const step = t.log[t.log.length - 1]?.step;
+  return step && step !== "move" ? step.skill : undefined;
+}
+
 /** The state the solution leaves. Throws where a move can't be made. */
-export function replay(kinds: Kinds, p: Problem): Table {
-  return p.solution.reduce((t, m, i) => {
-    const d = dropOf(kinds, t, m);
-    if (!d) throw new Error(`problem ${p.id}: move ${i} (${m.piece}) can't be made`);
-    return d.to;
-  }, startOf(kinds, p));
+export const replay = (kinds: Kinds, p: Problem): Table => solutionDrops(kinds, p).at(-1)?.drop.to ?? startOf(kinds, p);
+
+/** Every skill a set's problems need: those its solutions' drops are steps of, and those it names in `after`. */
+export const skillsTaken = (kinds: Kinds, set: ProblemSet): string[] =>
+  [...new Set([...(set.after ?? []), ...[set.example, ...set.practice, ...set.pool].flatMap((p) => solutionDrops(kinds, p).flatMap((d) => d.skill ?? []))])];
+
+/** The skills of a graph that can never be unlocked, because each waits, however indirectly, for itself. `waits`: per
+ *  skill, the skills that must be learned before it. */
+export function deadlocked(waits: Record<string, string[]>): string[] {
+  const free = new Set<string>();
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const [id, ws] of Object.entries(waits)) if (!free.has(id) && ws.every((w) => free.has(w))) { free.add(id); grew = true; }
+  }
+  return Object.keys(waits).filter((id) => !free.has(id));
 }
 
 /** Whether a submitted state passes. */

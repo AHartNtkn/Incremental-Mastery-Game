@@ -1,12 +1,12 @@
 // Monuments on the screen (note 88 §4c; note 76 Props. 8 and 9). A monument opens on the town when its
 // puzzle's skills are learned; it is bought once with coins, for the price fixed at its opening (Rule M″), and
-// buying it opens its one puzzle. The puzzle is its own workspace built from library components, played freely:
+// buying it opens its one puzzle. The puzzle is a table of library components, played freely:
 // nothing is judged and nothing is study (Prop. 8 condition 2). Each solution's scores
 // join the player's best, and the panel states what the puzzle adds to coin income now, up front (principle 13).
 
 import { useState } from "react";
 import type { ContentPackage } from "../content/schema";
-import { scoresOf, type Puzzle } from "../../../interfaces/src/library/puzzle";
+import { puzzleStart, scoresOf, type Puzzle } from "../../../interfaces/src/library/puzzle";
 import type { GameState } from "../core/game";
 import { canBuyMonument, monumentPrice, puzzleGain, currentSchedule } from "../core/coins";
 import type { Node } from "../content/schema";
@@ -18,7 +18,7 @@ import { scaled } from "../core/puzzles";
  *  metric, the ideal at the rim and the worst counted at the centre, each kept solution a polygon. With fewer than
  *  three metrics the axes are bars. The bonus is computed from the dominated region (core/puzzles.ts), not from
  *  the drawn area. */
-export function ScoreChart({ puzzle, front }: { puzzle: Puzzle<any>; front: number[][] }) {
+export function ScoreChart({ puzzle, front }: { puzzle: Puzzle; front: number[][] }) {
   const n = puzzle.metrics.length, R = 46;
   const at = (i: number, r: number) => {
     const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
@@ -51,7 +51,7 @@ const percent = (x: number) => `${Math.round(100 * x)}%`;
 
 /** What the monument panel says and offers: buy it, wait for coins, or play its puzzle. */
 export function MonumentPanel(props: {
-  g: GameState; nodes: Node[]; id: string; puzzle: Puzzle<any>; open: boolean;
+  g: GameState; nodes: Node[]; id: string; puzzle: Puzzle; open: boolean;
   onBuy: () => void; onPlay: () => void; onClose: () => void;
 }) {
   const { g, id, puzzle } = props;
@@ -87,9 +87,8 @@ export function MonumentPanel(props: {
 }
 
 /** The puzzle slot: the puzzle's workspace in play mode. Done with a solution hands its scores on. */
-export function PuzzleCard(props: { pkg: ContentPackage; puzzle: Puzzle<any>; onSolved: (scores: number[]) => void; onClose: () => void }) {
+export function PuzzleCard(props: { pkg: ContentPackage; puzzle: Puzzle; onSolved: (scores: number[]) => void; onClose: () => void }) {
   const { puzzle } = props;
-  const lib = (skill: string) => puzzle.uses.find((d) => d.skill === skill);
   const [last, setLast] = useState<number[] | null>(null);
   const [round, setRound] = useState(0);
   return (
@@ -110,7 +109,7 @@ export function PuzzleCard(props: { pkg: ContentPackage; puzzle: Puzzle<any>; on
         ) : (
           <>
             <p className="prompt">{puzzle.prompt}</p>
-            <Workspace key={round} def={puzzle.def} lib={lib} start={puzzle.def.start(puzzle.givens)} mode="play" solved={puzzle.solved}
+            <Workspace key={round} kinds={props.pkg.kinds} start={puzzleStart(props.pkg.kinds, puzzle)} mode="play" solved={puzzle.solved}
               onDone={(r) => {
                 const scores = scoresOf(puzzle, r.end);
                 setLast(scores);

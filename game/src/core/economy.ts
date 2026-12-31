@@ -20,7 +20,7 @@ export { TUNING };
  *  for: "steady" (theory/166 §4) or "floor" (theory/160 §4, only when the course gives no lesson minutes). */
 export type SkillEconomy = { s: number; q: number; r: number; P1: number; fund: number; R: number; basis: "steady" | "floor" };
 
-type CourseNode = { id: string; prereqs: string[]; minutes?: { lesson: number; review: number } };
+type CourseNode = { id: string; prereqs: string[]; after: string[]; minutes?: { lesson: number; review: number } };
 
 /** Paces the price line is fitted across: geometric steps from the least to the most daily minutes; the middle one
  *  is the typical pace. PACES and RUNS set only the calculation's resolution. */
@@ -46,7 +46,7 @@ function steadyTown(nodes: CourseNode[], minutesPerDay: number, seed: number): n
       u.last = day; u.due = day + nextInterval(u.s); bank -= u.review;
     }
     for (;;) {
-      const next = nodes.find((n) => !learned.has(n.id) && n.prereqs.every((p) => learned.has(p)));
+      const next = nodes.find((n) => !learned.has(n.id) && [...n.prereqs, ...n.after].every((p) => learned.has(p)));
       if (!next || bank < next.minutes!.lesson) break;
       const n = learned.size;
       if (n > 0) out[n] = units.reduce((a, u) => a + Math.log1p(nextInterval(u.s)), 0);

@@ -42,9 +42,9 @@ export type GameState = {
   events: Event[];
   /** The second currency (coins.ts). */
   coins: Coins;
-  /** Per item, the memory of each stored problem of its family the player has met, by seed (note 129 §3;
+  /** Per skill, the memory of each of its hard problems the player has met, by problem id (note 129 §3;
    *  game/src/core/problems.ts): unmet problems are posed first, then the one least likely recalled. */
-  problems: Record<string, Record<number, UnitMem>>;
+  problems: Record<string, Record<string, UnitMem>>;
 };
 
 export const nowMs = (g: GameState) => Date.now() + g.offsetMs;
@@ -99,13 +99,13 @@ export function newGame(content: string, nodes: Node[]): GameState {
   return g;
 }
 
-/** Record that the problem `seed` of `item` was met, and how, at game time t in days (GameState.problems). */
-export const recordProblem = (g: GameState, item: string, seed: number, how: Exposure, t: number): GameState =>
-  ({ ...g, problems: { ...g.problems, [item]: { ...g.problems[item], [seed]: expose(g.problems[item]?.[seed], how, t) } } });
+/** Record that a hard problem of a skill was met, and how, at game time t in days (GameState.problems). */
+export const recordProblem = (g: GameState, skill: string, id: string, how: Exposure, t: number): GameState =>
+  ({ ...g, problems: { ...g.problems, [skill]: { ...g.problems[skill], [id]: expose(g.problems[skill]?.[id], how, t) } } });
 
-export const isBuilt = (g: GameState, n: Node) => g.sites[n.id] === "built";
 /** Whether the player has learned a skill, by its node id: its lesson passed. */
 export const learnedIn = (g: GameState) => (skill: string) => g.sites[skill] === "built";
+export const isBuilt = (g: GameState, n: Node) => g.sites[n.id] === "built";
 const builtIn = (g: GameState) => (id: string) => g.sites[id] === "built";
 /** Skills learned: the buildings built. */
 export const learnedCount = (g: GameState) => Object.values(g.sites).filter((s) => s === "built").length;

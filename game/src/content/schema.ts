@@ -1,13 +1,11 @@
-// The content contract "mastery-dag/1": a subject's DAG file (content/<subject>/dag.json, the dag stage) and
-// its items, each skill's problems posed on its library component (interfaces/src/<subject>/items.json, the
-// interfaces stage; interfaces/src/library). The game hard-codes no subject content.
+// What the game reads of a subject: its DAG (content/<subject>/dag.json, written by procedure/decompose.py), each skill's
+// hand-made problems (content/<subject>/problems/<skill id>.json; interfaces/src/library/problems.ts), the components they
+// are played on (interfaces/src/library/index.ts) and its town. The game hard-codes no subject content.
 
-import type { Rules } from "../../../interfaces/src/engine/rules";
-import { opening } from "../../../interfaces/src/engine/skillfree";
-import type { SkillItem } from "../../../interfaces/src/library/item";
+import type { ProblemSet } from "../../../interfaces/src/library/problems";
 import type { Puzzle } from "../../../interfaces/src/library/puzzle";
+import type { Kinds } from "../../../interfaces/src/library/table";
 import type { CoinSchedule } from "../core/coin-schedule";
-import type { ItemPar } from "../core/pace";
 
 export type UnitDecl = { title: string; role?: string };
 
@@ -22,10 +20,6 @@ export type DagNode = {
   prereqs: string[];
   /** K(node): every unit its gate exercises on every route, including the new one. */
   components: string[];
-  /** The checker the skill's result is judged by (the step library's own name). */
-  produces?: string;
-  minutes?: { lesson?: number; review?: number };
-  est_minutes?: { lesson?: number; review?: number };
 };
 
 export type DagFile = {
@@ -67,27 +61,40 @@ export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
 export type TownFiles = { layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite> };
 
 /** A monument and its one puzzle (note 88 §4c), named by id. The puzzle is a chosen input (note 76 §4 item 5),
- *  written as a module of the subject (interfaces/src/<subject>/puzzles.ts) that declares its move set. The
- *  units those moves use, and so when the monument opens, are derived from them (src/content/monuments.ts),
- *  never written here. */
+ *  written as a module of the subject (interfaces/src/<subject>/puzzles.ts) that names the skills its moves use.
+ *  When the monument opens is read from them (src/content/monuments.ts), never written here. */
 export type Monument = Point & { id: string; puzzle: string };
+
+/** One skill's problems, ready to play, with what the game works out from them. */
+export type Lesson = {
+  set: ProblemSet;
+  /** The skills its problems need that don't come before it in the DAG: the game waits to unlock the skill until these
+   *  are learned too (procedure/content-creation.md "Enough problems"). */
+  after: string[];
+  /** Its lesson and review in standard minutes (core/pace.ts minutesOf). */
+  minutes: { lesson: number; review: number };
+};
+
+/** What the subject's players are like (game/content/<subject>/players.json, with its source): how fast the typical
+ *  one reads. */
+export type Players = { wordsPerMinute: number };
 
 /** What the game needs from a content package. */
 export type ContentPackage = {
   dag: DagFile;
-  /** Each skill's item, by skill id: its problems posed on its library component. */
-  items: Record<string, SkillItem>;
-  /** The subject's rules, which judge every attempt; present whenever there are items. */
-  rules?: Rules;
-  /** Each item's par (procedure/durations.py item_par, durations.out.json), by skill id. */
-  par?: Record<string, ItemPar>;
+  /** Each skill's problems, by skill id. A skill with none yet has no entry. */
+  lessons: Record<string, Lesson>;
+  /** The subject's components, by name, that problems and puzzles are played on. */
+  kinds: Kinds;
+  /** Present whenever there are problems. */
+  players?: Players;
   /** The coin schedule calculated for this content (core/coin-schedule.ts; docs/theory/161). Absent until
    *  it is; then no coin side is shown. */
   schedule?: CoinSchedule;
   /** The subject's town (game/content/<subject>/town/), if any of it is authored. */
   town?: TownFiles;
   /** The subject's puzzles by id (interfaces/src/<subject>/puzzles.ts, PUZZLES), each held by one monument. */
-  puzzles?: Record<string, Puzzle<any>>;
+  puzzles?: Record<string, Puzzle>;
   label: string;
 };
 
@@ -98,32 +105,27 @@ export type Node = {
   unit: string;
   prereqs: string[];
   components: string[];
-  /** The skill's item, when it has one: its lesson and its reviews pose that item's problems. A skill with no
-   *  item yet can't be taught, and is not offered. */
-  item?: string;
-  /** Where none of the item's problems can be posed with the skill's prerequisites alone (a choice whose every
-   *  problem serves some other step, design.md A5): the sets of skills one of which must also be learned before
-   *  the lesson opens, from its problems' own prerequisites (engine/skillfree.ts opening). */
-  opens?: string[][];
-  /** The skill's lesson and review in standard minutes (the DAG's `minutes`, from the durations stage), when the
-   *  course gives both: what skill prices are computed from (core/economy.ts). */
+  /** Whether the skill has problems. One with none yet can't be taught, and is not offered. */
+  taught: boolean;
+  /** The skills beyond its prerequisites that must also be learned before its lesson opens (Lesson.after). */
+  after: string[];
+  /** The skill's lesson and review in standard minutes, once it has problems: what skill prices are computed from
+   *  (core/economy.ts). */
   minutes?: { lesson: number; review: number };
 };
 
 export function normalize(pkg: ContentPackage): Node[] {
   const nodes = pkg.dag.nodes.map((n): Node => {
-    const item = pkg.items[n.id] ? n.id : undefined;
-    const opens = item ? opening(pkg.items[item].draw) : undefined;
+    const lesson = pkg.lessons[n.id];
     return {
       id: n.id, title: n.title, unit: n.newUnit, prereqs: n.prereqs ?? [], components: n.components?.length ? n.components : [n.newUnit],
-      ...(item ? { item } : {}), ...(opens ? { opens } : {}),
-      ...(n.minutes?.lesson && n.minutes?.review ? { minutes: { lesson: n.minutes.lesson, review: n.minutes.review } } : {}),
+      taught: !!lesson, after: lesson?.after ?? [], ...(lesson ? { minutes: lesson.minutes } : {}),
     };
   });
   const ids = new Set(nodes.map((n) => n.id));
   for (const n of nodes) {
     for (const p of n.prereqs) if (!ids.has(p)) throw new Error(`node ${n.id}: unknown prerequisite ${p}`);
-    for (const p of (n.opens ?? []).flat()) if (!ids.has(p)) throw new Error(`node ${n.id}: a problem needs unknown skill ${p}`);
+    for (const p of n.after) if (!ids.has(p)) throw new Error(`node ${n.id}: a problem needs unknown skill ${p}`);
   }
   return nodes;
 }

@@ -54,7 +54,7 @@ input.wide { width: 14em; }
 .bubble.dim { opacity: .55; } .bubble.dim path { stroke: var(--line); }
 .bob { animation: bob 2.6s ease-in-out infinite; }
 @keyframes bob { 50% { transform: translateY(-3px); } }
-@media (prefers-reduced-motion: reduce) { .bob, .gain { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .bob, .gain, .goal { animation: none !important; } }
 
 .hud { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 4px; padding: 10px 14px; border-radius: 16px; background: color-mix(in srgb, var(--paper) 88%, transparent); min-width: 170px; }
 .purse { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -88,17 +88,24 @@ input.wide { width: 14em; }
 .runner { display: grid; gap: 10px; }
 .prompt { margin: 0; font-size: 18px; font-weight: 600; }
 .guide { margin: 0; color: var(--accent); font-weight: 600; }
-.guide .goal { color: var(--ink); }
+.guide button { padding: 0 8px; }
 /* the piece the walk's next drop drags */
-.canvas .hint { animation: hint 1.4s ease-in-out infinite; }
-@keyframes hint { 0%, 100% { filter: drop-shadow(0 0 2px var(--accent)); } 50% { filter: drop-shadow(0 0 7px var(--accent)); } }
+.canvas .hint { display: inline; animation: hint 1.4s ease-in-out infinite; }
+@keyframes hint { 0%, 100% { filter: drop-shadow(0 0 3px #3d7a52); } 50% { filter: drop-shadow(0 0 4px #3d7a52) drop-shadow(0 0 10px #3d7a52); } }
 .stage { margin: -6px 0 0; font-size: 13px; color: var(--muted); }
 .hint { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); } .hint i { flex: 1; height: 4px; border-radius: 2px; background: var(--well); overflow: hidden; } .hint i b { display: block; height: 100%; background: var(--accent); }
 .runner .say { color: var(--bad); }
 
-/* A problem on its component: drawn at the component's own size, scrolled where the card is narrower */
-.card.wide { width: min(948px, 100%); }
-.canvas { max-width: 100%; overflow: auto; }
+/* A problem on its table: all of it that is used always fits the card, so no piece or place is ever out of sight. The
+   components are drawn for a light ground, so the table is light in the dark theme too. */
+.card.wide { width: min(1084px, 100%); }
+@media (max-width: 600px) { .veil:has(.card.wide) { padding-left: 6px; padding-right: 6px; } .card.wide { padding: 14px 8px; } }
+.canvas { max-width: 100%; overflow: hidden; border-radius: 14px; background: #fffefa; }
+.canvas .view { margin: 0 auto; overflow: hidden; }
+.table { position: relative; transform-origin: 0 0; }
+.table .after { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+.table .goal { position: absolute; background: rgba(61, 122, 82, .14); border: 4px dashed #3d7a52; border-radius: 10px; pointer-events: none; animation: goal 1.4s ease-in-out infinite; }
+@keyframes goal { 50% { opacity: .35; } }
 .muted { color: var(--muted); } .small { font-size: 13px; } .fail { color: var(--bad); }
 
 .ffwd { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); width: 44px; height: 44px; padding: 0; border-radius: 50%; background: color-mix(in srgb, var(--paper) 88%, transparent); font-size: 18px; line-height: 1; }
@@ -109,3 +116,4 @@ input.wide { width: 14em; }
 .scorechart { width: 160px; justify-self: center; } .scorechart .axis { font-size: 8px; fill: var(--muted); }
 .scorechart .axis-line, .scorechart .rim { stroke: var(--line); fill: none; } .scorechart .solution { fill: rgba(70, 140, 90, .25); stroke: #3d7a4f; }
 .scorechart .bar-bg { fill: var(--line); } .scorechart .bar-fg { fill: #3d7a4f; }
+.problem { display: grid; gap: 12px; }

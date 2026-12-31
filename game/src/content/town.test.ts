@@ -5,7 +5,7 @@ import { PX_PER_UNIT, spriteOf } from "./art";
 import { pngSize } from "../../vite-png-sprite";
 import { readFileSync } from "node:fs";
 import { assemble } from "./package";
-import { AREA, STUB_PARTS } from "./stub";
+import { STUB_PARTS } from "./stub";
 import { STUB } from "./stub-package";
 import { noSchedule } from "../core/coin-schedule";
 
@@ -101,7 +101,7 @@ describe("a town file's monuments are checked when the package is assembled", ()
   it("refuses a monument whose puzzle the subject lacks, or whose puzzle uses a component of no skill of the subject", () => {
     const bad = file({}, { monuments: [{ id: "m", x: 0, y: 0, puzzle: "nope" }] });
     expect(() => assemble("stub", STUB.dag, STUB_PARTS, bad)).toThrow(/not among the subject's puzzles/);
-    const wrong = { ...STUB_PARTS, puzzles: { field: { ...STUB_PARTS.puzzles!.field, uses: [{ ...AREA, skill: "nope" }] } } };
+    const wrong = { ...STUB_PARTS, puzzles: { field: { ...STUB_PARTS.puzzles!.field, skills: ["nope"] } } };
     expect(() => assemble("stub", STUB.dag, wrong, file({}, { monuments: [{ id: "m", x: 0, y: 0, puzzle: "field" }] }))).toThrow(/no skill of the DAG/);
   });
 });

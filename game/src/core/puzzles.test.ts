@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { addSolution, gap, puzzleBonus, scaled, unionVolume } from "./puzzles";
-import { scoresOf } from "../../../interfaces/src/library/puzzle";
-import { records } from "../../../interfaces/src/library/framework";
+import { puzzleStart, scoresOf } from "../../../interfaces/src/library/puzzle";
+import { tableDrops, type Table } from "../../../interfaces/src/library/table";
 import { puzzleSkills } from "../content/monuments";
-import { PUZZLES } from "../content/stub";
+import { PUZZLES, STUB_KINDS, type Rect } from "../content/stub";
 import { buyMonument, canBuyMonument, newCoins, puzzleFactor, puzzleGain, recordSolution, setCoinSchedule, setPuzzles, currentSchedule } from "./coins";
 
 const B = [{ worst: 30, ideal: 24 }, { worst: 4, ideal: 1 }];
@@ -46,17 +46,16 @@ describe("a puzzle pays on the hypervolume its solutions dominate (note 76 Prop.
   });
 });
 
-describe("the puzzle slot is the puzzle's workspace, played freely (note 76 Prop. 8 conditions 1, 2)", () => {
+describe("the puzzle slot is the puzzle's table, played freely (note 76 Prop. 8 conditions 1, 2)", () => {
   const p = PUZZLES.field;
-  it("uses the skills of the components it is built from, keeps every drop, and scores a solution", () => {
+  it("names the skills it uses, keeps every drop, and scores a solution", () => {
     expect(puzzleSkills(p)).toEqual(["area"]);
-    const pick = (s: typeof start, w: number, h: number) => p.def.moves(s).find((x) => x.w === w && x.h === h)!;
-    const start = p.def.start(p.givens);
-    const a = pick(start, 2, 3);
+    const pick = (t: Table, w: number, h: number) => tableDrops(STUB_KINDS, t).map((d) => d.to).find((x) => { const s = x.parts[0].s as Rect; return s.w === w && s.h === h; })!;
+    const a = pick(puzzleStart(STUB_KINDS, p), 2, 3);
     expect(p.solved(a)).toBe(false);
     const b = pick(a, 4, 9);
     expect(p.solved(b)).toBe(true);
-    expect(records(b).length).toBe(2);
+    expect(b.log.length).toBe(2);
     expect(scoresOf(p, b)).toEqual([26, 2]);
   });
 });

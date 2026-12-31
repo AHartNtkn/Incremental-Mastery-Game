@@ -30,10 +30,13 @@ The game names no subject, so adding these files adds one:
 | Path | What it holds |
 |---|---|
 | `content/<subject>/dag.json` | the skill graph |
-| `interfaces/src/library/<subject>/` | each skill's component (listed in `interfaces/src/library/index.ts`) |
-| `interfaces/src/<subject>/` | each skill's problems posed on its component (`items.json`, the interfaces stage), and the puzzles |
-| `content/<subject>/procedure/` | the rules every attempt is judged by (`productions.py`, `checkers.py`) and each problem's par (`durations.out.json`) |
+| `interfaces/src/library/<subject>/` | the components (listed in `interfaces/src/library/index.ts`) |
+| `content/<subject>/problems/<skill id>.json` | a skill's worked example, practice and hard problems (the format is in `interfaces/src/library/problems.ts`) |
+| `interfaces/src/<subject>/puzzles.ts` | the puzzles (`interfaces/src/library/puzzle.ts`), once there are any |
+| `game/content/<subject>/players.json` | how fast the subject's typical player reads, in words a minute, with its source |
 | `game/content/<subject>/town/` | the town (see [TOWN.md](TOWN.md)) |
+
+A skill can be played as soon as its problem file is there. Until then the game doesn't offer it. If a skill's problems need a skill that doesn't come before it in the graph, the game waits to offer it until that one is learned too. The browser's console says how many skills have problems, and names any that can never be offered because they wait for each other.
 
 ## Code layout
 

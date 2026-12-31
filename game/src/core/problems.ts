@@ -1,23 +1,16 @@
-// Which stored problem of an item to pose next (note 129 §3). A posing is one stored problem, exactly as it was
-// made and looked at: nothing is put together during play (P, "A finite set we have seen"; "one problem, one
-// result", "The problem writer is free"). An item poses its family's bank
-// problem (seed 0) and its stored instances (seeds 1..stored; interfaces/src/engine/compile.ts posedFamily),
-// all built ahead and gated; nothing is generated during play. A problem the player has not met is posed
-// first, drawn at random; once every one has been met, the one the player is least likely to recall now, by the
-// game's memory model applied to each problem (design.md A5 "Which problem comes up").
-// Only problems the player can be posed are drawn from: one with prerequisites of its own waits until the
-// player has learned all of them (P, locked, "Made for this skill"; engine/skillfree.ts posable). Each
-// function takes the posable seeds as `open`.
+// Which of a skill's hard problems to pose next (design.md A5 "Which problem comes up"; note 129 §3). A posing is one
+// problem of its pool, exactly as it was made and looked at (procedure/content-creation.md "A finite set we have seen").
+// A problem the player has not met is posed first, drawn at random; once every one has been met, the one the player is
+// least likely to recall now, by the game's memory model applied to each problem.
 import { recall, type UnitMem } from "./memory";
 
-export function pickSeed(stored: number | undefined, met: Readonly<Record<number, UnitMem>>, t: number, open: (seed: number) => boolean, random: () => number = Math.random): number {
-  const all = Array.from({ length: (stored ?? 0) + 1 }, (_, k) => k).filter(open);
-  const fresh = all.filter((s) => !met[s]);
+export function pickProblem(pool: string[], met: Readonly<Record<string, UnitMem>>, t: number, random: () => number = Math.random): string {
+  const fresh = pool.filter((id) => !met[id]);
   if (fresh.length) return fresh[Math.floor(random() * fresh.length)];
-  let best = 0, low = Infinity;
-  for (const s of all) {
-    const r = recall(met[s].s, Math.max(0, t - met[s].last));
-    if (r < low) { low = r; best = s; }
+  let best = pool[0], low = Infinity;
+  for (const id of pool) {
+    const r = recall(met[id].s, Math.max(0, t - met[id].last));
+    if (r < low) { low = r; best = id; }
   }
   return best;
 }

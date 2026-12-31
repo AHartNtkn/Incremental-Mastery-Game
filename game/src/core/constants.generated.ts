@@ -42,6 +42,15 @@ export const PACE_EASY_RATE = 0.9;
 /** sourced: design.md 'Where Good ends': a skilled player who makes no mistakes is rated Hard at most 1 time in 100. Source: docs/design.md. */
 export const PACE_HARD_RATE = 0.01;
 
+/** sourced: The Keystroke-Level Model's standard time in seconds to decide on the next act, M (Card, Moran and Newell 1983; Kieras 1993; note 155 §2). Source: docs/theory/155-par-and-the-easy-multiple.md. */
+export const KLM_MENTAL = 1.35;
+
+/** sourced: The Keystroke-Level Model's standard time in seconds to point at something with a mouse, P (Card, Moran and Newell 1983; Kieras 1993; note 155 §2). Source: docs/theory/155-par-and-the-easy-multiple.md. */
+export const KLM_POINT = 1.1;
+
+/** sourced: The Keystroke-Level Model's standard time in seconds to press or release a button, B (Card, Moran and Newell 1983; Kieras 1993; note 155 §2). Source: docs/theory/155-par-and-the-easy-multiple.md. */
+export const KLM_BUTTON = 0.1;
+
 /** sourced: Card, Moran and Newell (1980): the coefficient of variation of individual observations of one task by skilled users is 0.31 (note 155 §3). Source: docs/theory/155-par-and-the-easy-multiple.md. */
 export const KLM_RUN_CV = 0.31;
 
@@ -81,6 +90,12 @@ export const PACE_EASY = 1.4984595231016407;
 /** derived: note 155 §3: the multiple of par past which a skilled, error-free run falls with probability PACE_HARD_RATE (design.md 'Where Good ends'). From PACE_HARD_RATE, KLM_RUN_CV, KLM_MODEL_ERROR. */
 export const PACE_GOOD = 2.2023805341326206;
 
+/** derived: note 155 §2: one drag, in minutes: decide, point at the piece, press, point at where it goes, release. From KLM_MENTAL, KLM_POINT, KLM_BUTTON. */
+export const DROP_MINUTES = 0.0625;
+
+/** derived: note 155 §4: one press of Done, in minutes: decide, point at it, press, release. From KLM_MENTAL, KLM_POINT, KLM_BUTTON. */
+export const DONE_MINUTES = 53 / 1200;
+
 /** derived: FSRS-6 first-Again stability w0. From W. */
 export const S0_AGAIN = 0.212;
 
@@ -96,8 +111,8 @@ export const S0_EASY = 8.2956;
 /** derived: note 42 Q2: at most 2a - 1 scored items. From LESSON_AGREEING_SCORED. */
 export const MAX_SCORED = 3;
 
-/** derived: theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS). From W, DECAY, LESSON_WRONG_ANSWERS, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
-export const POOL_PROBLEMS = 14;
+/** derived: theory/159: each problem's answer an FSRS-6 card first rated Again (w0, unknown at first sight) and never reviewed; the posings of the densest never-failing schedule made before its recall falls to REMEMBER_BOUND (within POOL_HORIZON_DAYS). From W, DECAY, LESSON_AGREEING_SCORED, REMEMBER_BOUND, POOL_HORIZON_DAYS. */
+export const POOL_PROBLEMS = 11;
 
 export const TUNING = {
   /** sourced: design.md A3 'Where inspiration comes from': 'The town center holds up to one day's income' (theory/160 §5). Source: docs/design.md. */

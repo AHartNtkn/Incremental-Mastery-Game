@@ -1,11 +1,8 @@
-// A puzzle: an open-ended problem built from the subject's library components (design.md "Puzzles": "built from
-// the same components as the skills"; note 76 Prop. 8). Subject-free.
+// A puzzle: an open-ended problem on a table of the subject's components (table.tsx; docs/design.md "Puzzles": "built
+// from the same components as the skills"; note 76 Prop. 8). Subject-free.
 //
-// - Its workspace is a component of its own (framework.ts ComponentDef) whose pieces are the library components it
-//   calls. The skills it uses, and so when its monument opens, are those components' skills, read from `uses`,
-//   the library components themselves, never a list of names (game/src/content/monuments.ts).
 // - It is not study: nothing in it is judged, and the game records no memory, harvest or planner time for it.
-// - A solution is a state `solved` accepts. It is scored on several metrics, each a number with a worst value
+// - A solution is a table `solved` accepts. It is scored on several metrics, each a number with a worst value
 //   counted (the reference point) and a best possible one (the ideal point), so the rate is bounded. The game pays
 //   on the hypervolume all the player's solutions dominate, which no new solution lowers and every non-dominated
 //   one raises (game/src/core/puzzles.ts).
@@ -15,10 +12,10 @@
 // The metrics, the reference and ideal points, the curated scores and ε are the puzzle's chosen inputs; the
 // hypervolume, the gap and the bonus are computed from them.
 
-import type { AnyDef, ComponentDef, ComponentState, Givens } from "./framework";
+import { table, type Givens, type Kinds, type Table } from "./table";
 
 /** One score of a solution. Lower or higher may be better: `ideal` says which way, by lying beyond `worst`. */
-export type Metric<S> = {
+export type Metric = {
   id: string;
   /** What the player sees beside the number. */
   name: string;
@@ -26,27 +23,30 @@ export type Metric<S> = {
   worst: number;
   /** The best possible value. */
   ideal: number;
-  /** The metric of a solved state (its records are the drops that stand). */
-  of(s: S): number;
+  /** The metric of a solved table (its log holds the drops that stand). */
+  of(t: Table): number;
 };
 
-export interface Puzzle<S extends ComponentState = ComponentState> {
+export interface Puzzle {
   id: string;
   /** The one line the player reads: what to make. */
   prompt: string;
-  /** The workspace, started on `givens`. */
-  def: ComponentDef<S>;
-  givens: Givens;
-  /** The library components the workspace calls: the skills the puzzle uses are theirs. */
-  uses: AnyDef[];
-  /** Whether a state is a solution. */
-  solved(s: S): boolean;
-  metrics: Metric<S>[];
+  /** What lies on the table at the start, and the tool rail where it is not the parts' own, as in a problem. */
+  parts: { kind: string; givens?: Givens }[];
+  tools?: string[];
+  /** The skills its moves use, by id: it opens once the player has learned them all. A component may do several
+   *  skills, and a puzzle need not use every one. */
+  skills: string[];
+  /** Whether a table is a solution. */
+  solved(t: Table): boolean;
+  metrics: Metric[];
   /** The scores of the solutions found while the puzzle set was chosen (note 76 §5), one vector per solution, metrics in order. */
   curated: number[][];
   /** ε of note 85 §1's B_p(g). */
   epsilon: number;
 }
 
+export const puzzleStart = (kinds: Kinds, p: Puzzle): Table => table(kinds, p.parts, p.tools);
+
 /** A solution's scores, metrics in order. */
-export const scoresOf = <S extends ComponentState>(p: Puzzle<S>, s: S) => p.metrics.map((m) => m.of(s));
+export const scoresOf = (p: Puzzle, t: Table) => p.metrics.map((m) => m.of(t));

@@ -5,7 +5,10 @@ import { App } from "./ui/App";
 import "./style.css";
 
 const root = createRoot(document.getElementById("root")!);
-loadContent().then(
-  ({ pkg }) => root.render(<StrictMode><App pkg={pkg} /></StrictMode>),
+loadContent(new URLSearchParams(location.search).get("content")).then(
+  ({ pkg, note }) => {
+    if (note) console.info(note);
+    root.render(<StrictMode><App pkg={pkg} /></StrictMode>);
+  },
   (e: Error) => root.render(<p style={{ padding: 16 }}>The course could not load: {e.message}</p>),
 );

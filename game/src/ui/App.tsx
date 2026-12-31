@@ -5,7 +5,7 @@ import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
 import { capOf, collect, daysUntil, daysUntilFull, setSkillEconomy, skillEconomy } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, learnedCount, nowDays, perDayOf, settle, learnedIn, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
+  DAY_MS, advance, buildReward, learnedCount, nowDays, perDayOf, settle, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { Town, type Bubble, type PlotView } from "./Town";
@@ -26,7 +26,9 @@ function load(pkg: ContentPackage): GameState {
     const raw = localStorage.getItem(saveKey(pkg));
     if (raw) {
       const g = JSON.parse(raw) as GameState;
-      if (g.content === pkg.dag.subject) return g;
+      // a building whose skill the graph no longer has is dropped
+      const ids = new Set(pkg.dag.nodes.map((n) => n.id));
+      if (g.content === pkg.dag.subject) return { ...g, sites: Object.fromEntries(Object.entries(g.sites).filter(([id]) => ids.has(id))) };
     }
   } catch {
     /* a fresh town */
@@ -45,7 +47,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const nodes = useMemo(() => normalize(pkg), [pkg]);
   // The town is the subject's town folder, with placeholder art for what it hasn't drawn (src/content/town.ts).
   const town = useMemo(() => townOf(nodes, pkg.town), [nodes, pkg]);
-  // What each monument needs built before it opens, derived from its puzzle's moves (src/content/monuments.ts).
+  // What each monument needs built before it opens, read from its puzzle (src/content/monuments.ts).
   const puzzles = pkg.puzzles ?? {};
   const monumentNeedsById = useMemo(() => new Map(town.monuments.map((m) => [m.id, monumentNeeds(m, puzzles, nodes)])), [town, pkg, nodes]); // eslint-disable-line react-hooks/exhaustive-deps
   useMemo(() => {
@@ -91,9 +93,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   };
 
   const price = priceNow(g);
-  const reviews = pendingReviews(g);
-  // a skill with no item yet can't be taught, so it is not offered (src/content/package.ts)
-  const choices = lessonChoices(g, nodes, model).filter((id) => byId.get(id)?.item);
+  // a skill with no problems can't be taught or tested, so nothing is offered on it (src/content/package.ts)
+  const reviews = pendingReviews(g).filter((id) => byId.get(id)?.taught);
+  const choices = lessonChoices(g, nodes, model).filter((id) => byId.get(id)?.taught);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const builtOn = builtDays(g.events);
   const ripe = g.purse.center;
@@ -265,10 +267,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           pkg={pkg}
           node={card}
           kind={open.kind}
-          problems={g.problems}
+          met={g.problems[card.id] ?? {}}
           now={nowDays(g)}
-          learned={learnedIn(g)}
-          onMet={(item, seed, how) => setG((x) => recordProblem(x, item, seed, how, nowDays(x)))}
+          onMet={(id, how) => setG((x) => recordProblem(x, card.id, id, how, nowDays(x)))}
           missedText={missedText}
           onScored={(out) => {
             // applied to the state as it stands after the problems the card has just recorded (onMet)
