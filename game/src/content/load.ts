@@ -30,7 +30,7 @@ const PLAYERS: Record<string, Loader> = bySubject(import.meta.glob("../../conten
 // buildings/<node>/building.json), its PNG images and its residents' life (life/), read only for the subject that runs.
 const TOWN_JSON = import.meta.glob(["../../content/*/town/*.json", "../../content/*/town/buildings/*/building.json"], { import: "default" });
 const TOWN_PNG = import.meta.glob("../../content/*/town/**/*.png", { query: "?sprite", import: "default" });
-const TOWN_LIFE = import.meta.glob("../../content/*/town/life/{kinds,acts}/*.ts", { import: "default" });
+const TOWN_LIFE = import.meta.glob("../../content/*/town/life/{kinds,acts,wild}/*.ts", { import: "default" });
 const townSubject = (path: string) => path.split("/town/")[0].split("/").at(-1)!;
 const TOWNS: Record<string, Loader> = {};
 for (const path of [...Object.keys(TOWN_JSON), ...Object.keys(TOWN_PNG)]) {
@@ -44,7 +44,7 @@ for (const path of [...Object.keys(TOWN_JSON), ...Object.keys(TOWN_PNG)]) {
       ...Object.fromEntries(top.map(([p, v]) => [p.split("/").at(-1)!.replace(/\.json$/, ""), v])),
       buildings: Object.fromEntries(buildings.map(([p, v]) => [p.split("/").at(-2)!, v])),
       art: artOf(Object.fromEntries(png) as Record<string, Sprite>),
-      life: { kinds: named("kinds"), acts: named("acts") },
+      life: { kinds: named("kinds"), acts: named("acts"), wild: named("wild") },
     };
   };
 }

@@ -16,6 +16,7 @@ import { GLIDE, PopUp, PopUpgrade, ShutBook, type Arriving, type Under } from ".
 import { inside, middle, useCamera } from "./camera";
 import { useFolk } from "./folk";
 import { useMoving } from "./moving";
+import { useWildlife } from "./wildlife";
 import { useGlide, type Frame } from "./motion";
 import { play, type SOUNDS } from "./sound";
 
@@ -121,7 +122,8 @@ export function Town(props: {
   const layer = useRef<SVGGElement>(null);
   const folk = useFolk(props.town, views.filter((p) => p.state === "built" && p.node.id !== coming?.id)
     .map((p) => ({ node: p.node, upgrades: (p.flourishes ?? []).filter((f) => !(props.arriving?.id === p.node.id && props.arriving.upgrade === f.id)) })), props.keep);
-  useMoving(layer, [folk], camera.frame, !!props.still || !!props.arriving);
+  const wild = useWildlife(props.town);
+  useMoving(layer, [folk, wild], camera.frame, !!props.still || !!props.arriving);
 
   const land = props.town.ground;
   const under = (p: Point): Under | undefined => land && { src: land.sprite.src, x: p.x - (land.at?.x ?? 0), y: p.y - (land.at?.y ?? 0), tile: !land.at };
