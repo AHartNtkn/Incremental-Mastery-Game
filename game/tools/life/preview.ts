@@ -64,8 +64,8 @@ if (what === "creatures") {
   const [home, to] = rest, { lives = [] } = JSON.parse(readFileSync(`${folder}/../buildings/${home.replaceAll(":", "-")}/building.json`, "utf8")) as { lives?: { does?: string; creature?: boolean; at: number[] }[] };
   for (const l of lives.filter((l) => l.creature)) {
     const name = l.does!.toLowerCase().trim().replace(/\s+/g, "-"), w = 280, h = 136, data = new Uint8ClampedArray(w * h * 4);
-    if (!existsSync(`${folder}/acts/${name}.ts`)) continue;
-    const act = await load<Act>("acts", name), num = (v: number | ((k: number) => number)) => (typeof v === "number" ? v : v(0));
+    if (!existsSync(`${folder}/acts/${name}@${home.replaceAll(":", "-")}.ts`)) continue;
+    const act = await load<Act>("acts", `${name}@${home.replaceAll(":", "-")}`), num = (v: number | ((k: number) => number)) => (typeof v === "number" ? v : v(0));
     for (const t of [...(act.flat ?? []).map((draw) => ({ x: 0, y: 0, draw })), ...(act.stand ?? [])]) {
       const p = draw((s) => t.draw(s, 0), THING.w, THING.h, THING.foot), left = Math.round(w / 2 + (l.at[0] + num(t.x)) * 10) - p.left, top = Math.round(h / 2 + 40 - (l.at[1] + num(t.y) + l.at[2]) * 7.07) - p.foot;
       for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) if (p.data[(y * p.w + x) * 4 + 3] && x + left >= 0 && x + left < w && y + top >= 0 && y + top < h) data.set(p.data.subarray((y * p.w + x) * 4, (y * p.w + x) * 4 + 4), ((y + top) * w + x + left) * 4);
@@ -79,10 +79,10 @@ if (what === "creatures") {
   // Where it happens: open ground, or a building, whose front's middle is then at (cx, cy) of each moment's picture.
   type Entry = { does?: string; creature?: boolean; needs?: string[]; at: number[] };
   const plan = option.on ? JSON.parse(readFileSync(`${folder}/../buildings/${option.on.replaceAll(":", "-")}/building.json`, "utf8")) as { upgrades: { id: string }[]; lives: Entry[] } : undefined;
-  const slug = (t?: string) => (t ?? "").toLowerCase().trim().replace(/\s+/g, "-"), here = plan?.lives.find((l) => slug(l.does) === name.split("@")[0]);
+  const slug = (t?: string) => (t ?? "").toLowerCase().trim().replace(/\s+/g, "-"), file = (l: Entry) => `${slug(l.does)}@${option.on?.replaceAll(":", "-")}`, here = plan?.lives.find((l) => slug(l.does) === name.split("@")[0]);
   if (plan && !here) throw new Error(`${option.on} has no life called ${name}`);
   const at = `${folder}/../buildings/${option.on?.replaceAll(":", "-")}`, layers = plan ? ["ground", "building", ...plan.upgrades.map((u) => u.id).filter((u) => !option.bare || here!.needs?.includes(u))].map((n) => `${at}/${n}.png`).filter(existsSync).map(layer) : [];
-  const creatures = await Promise.all((plan?.lives ?? []).filter((l) => l.creature && l !== here && slug(l.does) !== act.instead && existsSync(`${folder}/acts/${slug(l.does)}.ts`)).map(async (l) => ({ act: await load<Act>("acts", slug(l.does)), at: l.at })));
+  const creatures = await Promise.all((plan?.lives ?? []).filter((l) => l.creature && l !== here && file(l) !== act.instead && existsSync(`${folder}/acts/${file(l)}.ts`)).map(async (l) => ({ act: await load<Act>("acts", file(l)), at: l.at })));
   const w = plan ? 190 : 130, h = plan ? 130 : 100, cx = plan ? 90 : 65, cy = plan ? 106 : 62, rows = Math.ceil(frames.length / 3);
   const all = new Sheet(w * 3 + 4, (h + 2) * rows - 2, "#ffffff"), num = (v: number | ((k: number) => number), k: number) => (typeof v === "number" ? v : v(k));
   for (const [n, k] of frames.entries()) {

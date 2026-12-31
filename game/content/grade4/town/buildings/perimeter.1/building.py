@@ -1,6 +1,6 @@
 """Perimeter of a rectangle: a long plank house whose roof garden a great snail walks the whole way round, long side,
 short side, long side, short side, leaving a silver trail that closes. The snail is alive, so the game draws it
-(life/acts/great-snail.ts). Its upgrades make it a little flowerpot castle."""
+(life/acts/great-snail@perimeter.1.ts). Its upgrades make it a little flowerpot castle."""
 import math
 
 H = 2.6            # the top of the walk round the roof

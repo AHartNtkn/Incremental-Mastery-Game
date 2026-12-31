@@ -58,11 +58,17 @@ describe("the whole of grade 4's city", () => {
     expect(performance.now() - from).toBeLessThan(1000);
   });
   it("brings something to do once all the upgrades it needs are bought, up on a building by its door", () => {
-    const id = ids[0], plot = layout.plots[id], own = { ...town, lives: { [id]: [{ does: "water", needs: ["u1", "u4"], at: [1, 2, 3], face: "back" }] } };
+    const id = ids[0], plot = layout.plots[id], name = `water@${id.replaceAll(":", "-")}`, own = { ...town, life: { ...life, acts: { ...life.acts, [name]: life.acts.water } }, lives: { [id]: [{ does: "water", needs: ["u1", "u4"], at: [1, 2, 3], face: "back" }] } };
     const having = (...i: number[]) => cityOf(own, [{ node: full[0].node, upgrades: i.map((k) => twelve[k]) }]);
     expect(having(1).city.places.length).toBe(0);
     const c = having(4, 0, 1), seat = life.acts.water.seats[0];
     expect(c.city.places[0].y).toBeGreaterThan(plot.y + FOOT);
-    expect(c.spots[`${id}/water`].at.y - seat.y * 10 * Math.SQRT1_2).toBeCloseTo(plot.y + FOOT - 5 * 10 * Math.SQRT1_2);
+    expect(c.spots[`${id}/${name}`].at.y - seat.y * 10 * Math.SQRT1_2).toBeCloseTo(plot.y + FOOT - 5 * 10 * Math.SQRT1_2);
+  });
+  it("keeps what everybody has, which brings its own things, on open ground until a building's own is drawn", () => {
+    const id = ids[0], own = { ...town, lives: { [id]: [{ does: "water", needs: [], at: [1, 2, 3], face: "back" }, { does: "water", small: true, needs: [], at: [1, 2, 3], face: "back" }] } };
+    const { city, spots } = cityOf(own, [full[0]]);
+    expect(city.places.map((p) => p.id)).toEqual([`${id}/water`]);
+    expect(spots[`${id}/water`].on).toBeUndefined();
   });
 });

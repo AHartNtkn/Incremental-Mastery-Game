@@ -20,8 +20,6 @@ const CHAT = "chat";
 /** Being about at a building that has small moments: no file draws it, they just stand there between two of them. */
 const ABOUT = "about";
 const DAY = ["morning", "recess", "lunch", "clubs", "evening"];
-/** An activity any building can borrow has a name of one word. */
-const SHARED = /^[a-z]+$/;
 
 /** Somewhere to do something, as drawn: the act's middle, and what it is sorted by when it isn't out on open ground. A
  *  spot up on a building is reached by its door, which is where its place in the city is. */
@@ -38,10 +36,11 @@ export function depthAt(s: Spot, y: number): number {
   const nearer = y + s.on.up - s.on.front;
   return s.on.front - FOOT + 1 + (nearer > 0 ? nearer : nearer / 100);
 }
-/** The file of an activity: the building's own way of doing it if there is one, or the one everybody has. */
+/** The file of an activity: `<name>@<building>`, drawn for that building's story and fitted to its picture, or else the one
+ *  everybody has, which brings what it needs and so belongs on open ground. */
 export const actOf = (acts: Record<string, Act>, does: string, home: string) => {
   const name = does.trim().toLowerCase().replace(/\s+/g, "-"), own = `${name}@${home.replaceAll(":", "-")}`;
-  return acts[own] ? own : acts[name] ? name : undefined;
+  return acts[own] ? own : acts[name] && acts[name].when.length ? name : undefined;
 };
 
 export const rulesOf = (acts: Record<string, Act>): Rules => ({
@@ -61,7 +60,7 @@ export function looksOf(town: Town): Record<string, Look> {
 
 /** The city with these buildings, each with the upgrades bought there. */
 export function cityOf(town: Town, built: { node: Node; upgrades: Flourish[] }[]): { city: City; spots: Record<string, Spot> } {
-  const acts = town.life!.acts, names = Object.keys(acts).filter((a) => a !== CHAT && acts[a].when.length && SHARED.test(a)).sort(), spots: Record<string, Spot> = {}, places: Place[] = [];
+  const acts = town.life!.acts, names = Object.keys(acts).filter((a) => a !== CHAT && acts[a].when.length && !a.includes("@")).sort(), spots: Record<string, Spot> = {}, places: Place[] = [];
   const here = new Set(built.map((b) => b.node.id));
   // friends are those whose skills build on each other
   const friends = new Map<string, string[]>(built.map((b) => [b.node.id, []]));
@@ -79,7 +78,7 @@ export function cityOf(town: Town, built: { node: Node; upgrades: Flourish[] }[]
     for (const life of lives) {
       const does = life.does && actOf(acts, life.does, node.id), id = `${node.id}/${does}`;
       if (!does || !(life.needs ?? []).every((u) => has.has(u))) continue;
-      if (life.at && !life.out) {
+      if (life.at && !life.out && does.includes("@")) {
         const [x, y, z] = life.at, at = { x: plot.x + x * ACROSS, y: plot.y + FOOT - (y + z) * AWAY }, seat = acts[does].seats[0] ?? { x: 0, y: 0 };
         // `at` is where the first of them stands, or a creature's middle
         const middle = { x: at.x - seat.x * ACROSS, y: at.y + seat.y * AWAY };
@@ -89,7 +88,7 @@ export function cityOf(town: Town, built: { node: Node; upgrades: Flourish[] }[]
         // one activity at a time up on a building: they share its floor, and often its creature
         const instead = acts[does].instead;
         if (acts[does].seats.length) places.push({ id, does, home: node.id, small: life.small, up, ground: up && !life.small ? node.id : undefined, meets: instead && `${node.id}/${instead}`, ...(up ? door(node.id) : middle) });
-      } else if (greens.length) {
+      } else if (greens.length && !life.small && !life.creature) {
         const g = greens[Math.floor(chance(id, "green") * greens.length)];
         spots[id] = { does, at: { x: g.x, y: g.y } };
         places.push({ id, does, home: node.id, x: g.x, y: g.y, ground: `${g.x},${g.y}` });

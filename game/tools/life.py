@@ -18,6 +18,7 @@ building.json, beside its upgrades and before any is drawn:
 needs: the upgrades that must all be bought, in whatever order, before it starts; none when it is there from the first day.
     An upgrade that no life needs is there for how the place looks, and that is as good a reason.
 does: an activity (content/<subject>/town/life/acts/), or a short new verb for one nobody has drawn yet.
+    Until it is drawn for this building (<name>@<building>.ts), residents do the shared one of that name on a green nearby.
 at, face: where the first resident's feet go, in the building's drawing space, and front, back, left or right.
 out: residents carry it to open ground nearby instead.
 with: the building's own thing that it is done with. how: what residents do, a small story with a turn in it.
@@ -158,7 +159,7 @@ if __name__ == "__main__":
         for skill, (_, _, lives, _) in town.items():
             for l in lives:
                 name = words(l.get("does")).replace(" ", "-")
-                if name and name not in acts and f"{name}@{skill.replace(':', '-')}" not in acts:
+                if name and f"{name}@{skill.replace(':', '-')}" not in acts:
                     print(f"{l['does']}: {skill}" + (" (small)" if l.get("small") else " (creature)" if l.get("creature") else "") + (f", with {l['with']}" if l.get("with") else "") + (f". {l['how']}" if l.get("how") else ""))
     else:
         raise SystemExit(__doc__)
