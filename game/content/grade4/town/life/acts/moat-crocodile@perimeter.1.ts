@@ -2,7 +2,7 @@
 // eyes: two stalks with big round white eyeballs. It lives in the right half of the moat, facing the drawbridge.
 //
 // It is placed pixel by pixel, not built of solids: what is under the water is simply left out, and nothing of it casts
-// a shadow on the water. An activity that meets it (`instead: "moat-crocodile"`) draws it with `crocodile`, from a
+// a shadow on the water. An activity that meets it (`instead: "moat-crocodile@perimeter.1"`) draws it with `crocodile`, from a
 // `stand` piece at the place its building.json gives it (at [3.4, -1.33, .1]).
 import type { Dot, Solids } from "../../../../../src/life/draw";
 import type { Act } from "../../../../../src/life/figure";

@@ -5,7 +5,7 @@
 import type { Dot } from "../../../../../src/life/draw";
 import type { Act, Arm, Hold, Pose } from "../../../../../src/life/figure";
 import { mod, span, swing } from "../../../../../src/life/motion";
-import { crocodile, type Croc } from "./moat-crocodile";
+import { crocodile, type Croc } from "./moat-crocodile@perimeter.1";
 
 const LOOP = 384;
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -154,7 +154,7 @@ function pose(_i: number, k: number): Pose {
 }
 
 export default {
-  loop: LOOP, when: [], instead: "moat-crocodile",
+  loop: LOOP, when: [], instead: "moat-crocodile@perimeter.1",
   seats: [{ x: 0, y: 0, face: 1 }], least: 1,
   pose,
   stand: [{

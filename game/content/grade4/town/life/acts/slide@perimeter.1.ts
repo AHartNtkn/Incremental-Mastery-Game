@@ -2,7 +2,7 @@
  *  round to see who that was. */
 import type { Act, Arm, Pose } from "../../../../../src/life/figure";
 import { span, swing } from "../../../../../src/life/motion";
-import { snail } from "./great-snail";
+import { snail } from "./great-snail@perimeter.1";
 
 const LOOP = 192;
 const ease = (k: number, a: number, b: number) => swing(span(k, a, b));
@@ -108,7 +108,7 @@ function pose(_seat: number, k: number): Pose {
 export default {
   loop: LOOP,
   when: [],
-  instead: "great-snail",
+  instead: "great-snail@perimeter.1",
   seats: [SEAT],
   least: 1,
   pose,

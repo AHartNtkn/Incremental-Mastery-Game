@@ -1,4 +1,4 @@
-"""A long moat in front, parted before the door; its crocodile is alive (life/acts/moat-crocodile.ts)."""
+"""A long moat in front, parted before the door; its crocodile is alive (life/acts/moat-crocodile@perimeter.1.ts)."""
 
 
 def draw(k):

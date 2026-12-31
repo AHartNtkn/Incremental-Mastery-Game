@@ -6,7 +6,7 @@ import type { Dot, Solids, V3 } from "../../../../../src/life/draw";
 import type { Act, Arm, Body, Face, Pose } from "../../../../../src/life/figure";
 import { mod, span, swing } from "../../../../../src/life/motion";
 import { px, spot, stamp } from "../../../../../src/life/pixels";
-import { snail, type SnailPose } from "./great-snail";
+import { snail, type SnailPose } from "./great-snail@perimeter.1";
 
 const LOOP = 384;
 const ease = (k: number, a: number, b: number) => swing(span(k, a, b));
@@ -300,7 +300,7 @@ const leafX = (k: number) => {
 export default {
   loop: LOOP,
   when: ["morning", "lunch"],
-  instead: "great-snail",
+  instead: "great-snail@perimeter.1",
   seats: SEATS,
   least: 2,
   pose,
