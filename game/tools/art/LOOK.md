@@ -42,6 +42,7 @@ They are one place, seen growing. So the finished place comes first, and the upg
 3. Take the building out of it: what stands on the first day, complete by itself.
 4. Divide the rest into twelve steps. A step may be a large part of the building, such as another floor, a wing, a porch or a tower. It may make what is there more beautiful, such as a mural, a tiled roof, shutters or a hedge along the whole front. Or it may be one part of something that several steps build up, such as a court's surface, then its lines, its net and its seats. Things that belong together touch, line up or repeat.
 5. Residents get the few activities this place is for, and no more. One may need several upgrades before it starts, and most upgrades need none.
+6. When the picture is settled, look at it again and ask what somebody would be tempted to do there: peek round a battlement, fall in the moat, tap the snail's eye. Think of many and keep the few that make you laugh. These small moments use what is already drawn. One may add something only if the picture stays as calm as it was, such as a crocodile's eyes in a moat that was there anyway.
 
 - Never twelve separate objects standing about. If a step could stand beside any other building just as well, it doesn't belong.
 - Upgrades are bought in any order. So each looks right with any of the others missing, and the tool refuses one that covers another: they may touch, but not overlap.
@@ -49,4 +50,4 @@ They are one place, seen growing. So the finished place comes first, and the upg
 
 ## To learn from
 
-In `game/content/grade4/town/buildings/`: `group40.1` (the crane yard, with three of its upgrades), `compare.1`, `multiply.1`, `grow.1`, `fits-abc`, `unknown.1`, `undo.3`, `value.1`, `run.1`, `gcd.1`, `addmixed.1`, `todecimal.1` and `trianglebysides.1`. They show how the tool is used and how much detail is right. Don't copy their shapes.
+`perimeter.1` is the one to learn from for a building with its upgrades: a snail's garden house that grows into a flowerpot castle. For single buildings, in `game/content/grade4/town/buildings/`: `group40.1` (the crane yard, with three of its upgrades), `compare.1`, `multiply.1`, `grow.1`, `fits-abc`, `unknown.1`, `undo.3`, `value.1`, `run.1`, `gcd.1`, `addmixed.1`, `todecimal.1` and `trianglebysides.1`. They show how the tool is used and how much detail is right. Don't copy their shapes.
