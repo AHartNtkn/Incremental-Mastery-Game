@@ -22,8 +22,8 @@ export default {
     s.ball(c, x + side * .6, 0, z + .98, .45, .8);
     for (const q of [-1, 1]) s.ball(c, x + q * .34, .1, z + 1.26, .15);
     if (p.face === 2) { s.ball(cream, x, .46, z + .3, .1); return []; }
-    const m = x + side * 1.4;
-    return [...[-1, 1].flatMap((q): Dot[] => [[m + q * .17, -.36, z + 1.08, ink], ...(open ? [[m + q * .17, -.36, z + 1.22, ink] as Dot] : [])]),
+    const m = x + side * 1.4, [right, up] = p.gaze();
+    return [...([-1, 1] as const).flatMap((q): Dot[] => p.shut(q) ? [[m + q * .17, -.36, z + 1.08, "#a5626a"]] : [1.08, 1.22].map((e): Dot => [m + q * .17 + right, -.36, z + e + up, "#2b2140"])),
       ...[-.1, .1, .2, -.2, -.3, .3].map((e): Dot => [m + e, -.36, z + .92, cream]), [m, -.36, z + .94, "#d9707a"], ...[-1, 1].map((q): Dot => [x + q * .35, -.05, z + 1.28, "#f3b0b4"])];
   },
 } satisfies Kind;
