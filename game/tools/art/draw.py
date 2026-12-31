@@ -19,6 +19,7 @@ stopgap/ houses included. The ground itself is drawn by ground.py.
 """
 import json
 import runpy
+import subprocess
 import sys
 from pathlib import Path
 
@@ -254,6 +255,8 @@ def brief(subject, skill, upgrade=None):
     print("Standing in this neighborhood already, to be unlike: " + (", ".join(str((town / "buildings" / foldername(i)).relative_to(ROOT)) for i in beside) or "nothing yet"))
     if upgrades:
         print("The building's upgrades: " + "; ".join(f"{u['name']} ({u['id']}{', drawn' if (folder / (u['id'] + '.png')).exists() else ''})" for u in upgrades))
+    if not upgrade:
+        print(subprocess.run([sys.executable, ROOT / "game/tools/life.py", subject, "near", skill], capture_output=True, text=True, check=True).stdout.strip())
     print(f"Write {(folder / ((upgrade or 'building') + '.py')).relative_to(ROOT)}, then run draw.py {subject} {skill} preview <out.png> and look at it.")
 
 

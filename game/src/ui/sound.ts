@@ -87,6 +87,33 @@ export const SOUNDS = {
   bubbles: (o: Out, at: number) => {
     for (const [t, hz, loud] of [[0, 330, 0.12], [0.2, 415, 0.1], [0.37, 370, 0.09], [0.52, 494, 0.08], [5.6, 294, 0.1]]) tone(o, at + t, hz, loud, 0.02, 0.16, hz * 1.7);
   },
+  /** A sleepy mouse: a yawn, as small as it is. */
+  squeak: (o: Out, at: number) => { breath(o, at + 0.3, 700, 0.06, 0.8); tone(o, at + 3, 620, 0.06, 0.25, 0.9, 420); },
+  /** A spring let go, wobbling to rest. */
+  spring: (o: Out, at: number) => {
+    tone(o, at + 0.1, 300, 0.12, 0.004, 0.08, 230); tone(o, at + 0.3, 300, 0.12, 0.004, 0.08, 230);
+    for (let i = 0; i < 6; i++) tone(o, at + 0.72 + i * 0.13, i % 2 ? 330 : 262, 0.13 * 0.75 ** i, 0.01, 0.2, i % 2 ? 262 : 392);
+    tone(o, at + 5.1, 190, 0.16, 0.005, 0.15, 130);
+  },
+  /** Five small voices, and one that won't stop. */
+  choir: (o: Out, at: number) => {
+    const sing = (t: number, hz: number, lasts: number, loud: number) => { tone(o, at + t, hz, loud, 0.12, lasts * 2.2); tone(o, at + t, 2 * hz, loud * 0.18, 0.15, lasts * 1.6); };
+    for (const [t, notes] of [[1.2, [C4, E4]], [1.87, [E4, G4]], [2.53, [G4, C5]]] as [number, number[]][]) for (const n of notes) sing(t, n, 0.55, 0.07);
+    sing(3.4, 587.33, 1.6, 0.05); sing(3.5, C5, 1.7, 0.1);
+  },
+  /** Pigeons, one after another and then together. */
+  coo: (o: Out, at: number) => { for (const t of [0.5, 2.4, 3.7, 5, 5.15, 5.35]) { tone(o, at + t, 262, 0.1, 0.05, 0.22, 330); tone(o, at + t + 0.22, 330, 0.12, 0.06, 0.45, 247); } },
+  /** Small careful steps up a ruler, and down it again. */
+  tiptoe: (o: Out, at: number) => { [C4, E4, G4, 0, 0, 0, G4, E4, C4].forEach((hz, i) => { if (hz) bar(o, at + 0.4 + i * 0.8 + (i > 4 ? 0.1 : 0), hz, 0.09); }); bar(o, at + 3, C5, 0.06); },
+  /** One contented croak, and rain on an umbrella. */
+  ribbit: (o: Out, at: number) => {
+    for (const t of [1.3, 1.42, 1.54, 5]) tone(o, at + t, 175, 0.16, 0.01, 0.1, 235);
+    for (let i = 0; i < 14; i++) tone(o, at + 3.8 + i * 0.09, [880, 784, 1047][(i * 2) % 3], 0.025, 0.003, 0.05);
+  },
+  /** Paper wings. */
+  flutter: (o: Out, at: number) => { breath(o, at + 0.2, 1500, 0.08, 0.6); for (let i = 0; i < 24; i++) if (i < 14 || i > 17) breath(o, at + 1.6 + i * 0.145 + (i > 17 ? 1.1 : 0), 900, 0.05, 0.1); },
+  /** Four colours tried on, each its own note. */
+  shimmer: (o: Out, at: number) => { [[1.3, C4], [2.4, E4], [3.4, G4], [4.4, C5], [5.6, A4]].forEach(([t, hz]) => { bar(o, at + t, hz, 0.07); bar(o, at + t + 0.12, hz * 1.5, 0.035); }); },
   /** The town's income collected. */
   collect: (o: Out, at: number) => { bar(o, at, G3, 0.1); bar(o, at + 0.09, C5, 0.13); bar(o, at + 0.24, A4, 0.1); },
 } as const;
