@@ -33,6 +33,6 @@
 
 **The problem writer is free.** Whoever writes a skill's problems can design each one however they see fit, as long as it meets the rules in this section. When a problem is too easy to pass without the skill, the fix is to redesign that problem. For example, it can be built so that getting it right takes several correct decisions rather than one. Every problem is still scored the same way: one problem, one result. When making a problem shows that a component is wrong or missing something, the component is changed. The DAG isn't: a problem's design is never a reason to change it, such as by merging the skill into another.
 
-**It covers the whole skill.** Each skill has a fixed initial practice sequence for its lesson that ramps from easy to medium to hard right after the worked example, and a pool of hard problems for all scored problems and reviews after that. Every hard problem exercises the whole skill on its own, so passing one shows mastery of all of it.
+**It covers the whole skill.** Each skill has one easy problem and one medium problem for its lesson, and a pool of hard problems for the rest of the lesson and all reviews. Every hard problem exercises the whole skill on its own, so passing one shows mastery of all of it.
 
 **Memory can't stand in for skill.** The set is large enough that when a problem comes back, the player is unlikely to remember its answer. A set that's too small is reported short.
