@@ -1,9 +1,7 @@
 """Giant Watering Can: the roof garden's water butt, rose and all."""
-LIFE = dict(does="water", at=(2.65, 2.0, 2.6), face="back")
-
 
 def draw(k):
-    x, y, z = 1.55, 3.65, 2.65
+    x, y, z = 1.55, 3.75, 2.65
     k.cyl("teal", x, y, z, .65, 1.45)
     k.cyl("cream", x, y, z + .4, .68, .25)
     k.cyl("teal", x, y, z + 1.45, .74, .18)
@@ -15,6 +13,3 @@ def draw(k):
     k.disc("cream", x + 1.48, y - .9, z + 1.75, .34, .3)
     for dx, dz in ((-.13, -.1), (.13, -.1), (0, .13)):
         k.ball("navy", x + 1.48 + dx, y - .94, z + 1.75 + dz, .07)
-    for s in k.solids:   # no shadow: it would repaint the upgrades beside it, whichever was bought first
-        if s["tag"] == k.tag:
-            s["no_shadow"] = True

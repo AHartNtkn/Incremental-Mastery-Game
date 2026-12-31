@@ -1,16 +1,17 @@
-"""Baby Snail: following the big one round, a side behind."""
-LIFE = dict(does="feed snail", at=(.3, .3, 2.6), face="right")
+"""Baby Snail: following the big one round, a side behind, in a bright red shell."""
 
 
 def draw(k):
-    x, y, z = 1.55, .15, 2.6
-    for i in range(6):
-        k.ball("cheese", x - .5 + i * .2, y, z + .13, .18, .75)
-    k.ball("cheese", x + .66, y - .05, z + .4, .32)
-    for dx in (-.18, .22):
-        k.box("cheese", x + .66 + dx, y - .1, z + .55, .1, .1, .3)
-        k.ball("white", x + .66 + dx, y - .1, z + .92, .17)
-        k.ball("black", x + .69 + dx, y - .28, z + .98, .09)
-    k.disc("teal", x - .12, y - .25, z + .57, .5, .4)
-    k.disc("bluechalk", x - .08, y - .32, z + .55, .33, .2)
-    k.disc("teal", x - .05, y - .4, z + .54, .15, .2)
+    x, y, z = 1.45, .15, 2.6
+    for i in range(7):
+        k.ball("cheese", x - .65 + i * .22, y, z + .15, .21, .75)
+    k.ball("cheese", x + .82, y - .05, z + .45, .36)
+    for dx in (-.2, .24):
+        k.box("cheese", x + .82 + dx, y - .1, z + .6, .12, .12, .36)
+        k.ball("white", x + .82 + dx, y - .1, z + 1.05, .2)
+        k.ball("black", x + .86 + dx, y - .3, z + 1.1, .1)
+    cx = x - .15
+    k.disc("red", cx, y - .25, z + .68, .62, .45)
+    k.disc("yellow", cx + .04, y - .33, z + .66, .42, .1)
+    k.disc("red", cx + .08, y - .4, z + .65, .24, .1)
+    k.disc("yellow", cx + .08, y - .47, z + .65, .1, .1)

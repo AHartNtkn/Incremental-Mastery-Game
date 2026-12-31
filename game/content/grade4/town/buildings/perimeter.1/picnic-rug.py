@@ -1,6 +1,4 @@
 """Stitched Picnic Rug: a rectangle with stitches all the way round, two long sides and two short."""
-LIFE = dict(does="picnic", at=(-1.45, 1.75, 2.72), face="front")
-
 
 def draw(k):
     x, y, z = -1.35, 1.35, 2.68

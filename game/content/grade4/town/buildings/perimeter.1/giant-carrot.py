@@ -1,22 +1,19 @@
-"""Giant Carrot: half pulled, and far too big for its little bed, which is still fenced all the way round."""
-LIFE = dict(does="tug carrot", at=(3.35, -1.15, 0), face="right")
+"""Giant Carrot: taller than a resident and only half pulled, leaning out of its fenced bed."""
 
 
 def draw(k):
-    x0, x1, y0, y1 = 3.66, 4.68, -.85, .35
-    k.box("soil", (x0 + x1) / 2, y0, 0, x1 - x0, y1 - y0, .14)
-    for i in range(14):   # the root, from its tip up to its broad shoulder, leaning
-        t = i / 13
-        k.ball("orange", 3.95 + .27 * t, -.25, .3 + 1.2 * t, .12 + .32 * t)
-    for dx, z in ((-.04, .72), (.1, 1.1)):
-        k.box("terracotta", 4.06 + dx, -.7, z, .26, .06, .1)
-    for dx, h, r in ((-.2, 1.95, .18), (.28, 2.0, .18), (.06, 2.12, .2)):
-        k.ball("leaf" if dx < 0 or dx > .2 else "lightleaf", 4.22 + dx, -.25, h, r, 1.8)
-    for y in (y0, y1 - .08):
-        k.box("white", (x0 + x1) / 2, y, .16, x1 - x0, .08, .1)
-    for x in (x0 + .06, x1 - .06):
-        for y in (y0 - .03, y1 - .1):
-            k.box("white", x, y, 0, .12, .12, .4)
-    for s in k.solids:   # no shadow: it would repaint the upgrades beside it, whichever was bought first
-        if s["tag"] == k.tag:
-            s["no_shadow"] = True
+    x, y = 5.0, .55
+    k.box("soil", x - .03, y - .75, 0, 1.8, 1.5, .18)
+    for i in range(20):   # the root, from its tip up to its broad shoulder, leaning
+        t = i / 19
+        k.ball("orange", x - .35 + .6 * t, y, .25 + 2.0 * t, .14 + .59 * t ** .8)
+    for dx, z, w in ((-.3, .85, .42), (.1, 1.5, .6), (-.3, 1.95, .5)):   # its creases
+        k.box("terracotta", x + dx, y - .7, z, w, .08, .11)
+    for dx, z, r in ((-.3, 3.0, .26), (.55, 3.0, .26), (.15, 3.25, .3)):
+        k.cyl("leaf", x + .25 + dx * .3, y, 2.7, .09, z - 2.8)
+        k.ball("lightleaf" if r > .28 else "leaf", x + dx * .9 + .12, y, z, r, 1.6)
+    for yy in (y - .78, y + .7):
+        k.box("white", x, yy, .22, 1.8, .09, .12)
+    for dx in (-.83, .83):
+        for yy in (y - .82, y + .66):
+            k.box("white", x + dx, yy, 0, .14, .14, .5)
