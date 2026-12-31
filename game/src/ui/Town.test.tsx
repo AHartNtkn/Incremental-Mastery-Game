@@ -35,6 +35,15 @@ describe("the town draws the town file's monuments", () => {
     expect(plot(2)).toMatch(/href="h0\.png".*href="mill\.png"/);
     expect(plot(2)).toContain("🌳");
   });
+  it("lays a book, and no house, on the plot of a skill that can be started, where the scenery was", () => {
+    const at = town.plots[nodes[0].id], tree = { src: "tree.png", width: 10, height: 10 };
+    const t = { ...town, until: [{ x: at.x, y: at.y, art: tree }] };
+    const drawn = (plots: Parameters<typeof Town>[0]["plots"]) => renderToStaticMarkup(createElement(Town, { plots, town: t, monuments: [], onBubble: () => {}, onBuilding: () => {}, onGround: () => {} }));
+    expect(drawn([])).toContain("tree.png");
+    const book = drawn([{ node: nodes[0], state: "plot", fill: 0 }]);
+    expect(book).not.toContain("tree.png");
+    expect(book).not.toContain(at.building!.src);
+  });
   it("draws a building that is arriving out of its paper, with no bar until it stands, and an arriving upgrade in its place", () => {
     const id = nodes[0].id, bought = town.plots[id].levels.slice(0, 2);
     const arrive = (upgrade?: string) => renderToStaticMarkup(createElement(Town, {

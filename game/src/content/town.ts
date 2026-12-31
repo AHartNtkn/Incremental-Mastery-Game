@@ -11,7 +11,7 @@
 // are ignored. A building's images are layers of one canvas (src/content/art.ts), so an upgrade image whose
 // size differs from its building's stops the game from loading, naming the file.
 
-import type { Flourish, Layout, Monument, Neighborhood, Node, Point, Sprite, TownFiles } from "./schema";
+import type { HiddenFile, Flourish, Layout, Monument, Neighborhood, Node, Point, Sprite, TownFiles } from "./schema";
 import { TOWN_DEFAULTS, type TownDefaults } from "./art";
 
 /** Something that stands in the town, and the layer under it: its doorstep and the shadows it casts. */
@@ -23,7 +23,7 @@ export type Building = Point & { building?: Sprite; ground?: Sprite; levels: Flo
 
 /** The parts of the town every town has besides its buildings and its ground, each a sprite of scenery/ with its layer
  *  underneath, <name>-ground. */
-export const SCENERY = ["site", "site-laid", "hall", "monument"] as const;
+export const SCENERY = ["hall", "monument"] as const;
 
 /** The town as drawn: every node placed, every sprite chosen. */
 export type Town = {
@@ -46,6 +46,8 @@ export type Town = {
   scenery: Record<(typeof SCENERY)[number], Standing>;
   /** Each monument's own art (monuments/<id>.png), or the scenery's monument. */
   monumentArt: Record<string, Standing>;
+  /** What does a little turn when tapped, by name, with its drawings. */
+  hidden: (HiddenFile & { name: string; art: Sprite })[];
   /** The monuments monuments.json places (their puzzles' openings are derived in src/content/monuments.ts). */
   monuments: Monument[];
 };
@@ -92,6 +94,11 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
         throw new Error(`town buildings/${n.id}/${id}.png is ${s.width}×${s.height} pixels, but the images of buildings/${n.id}/ are ${canvas.width}×${canvas.height}: a building's images are layers of one canvas`);
     return { x: at.x, y: at.y, building: drawn ?? stopgap.art, ground: drawn ? art[`buildings/${n.id}/ground`] : stopgap.ground, levels, upgrades: ups, spots: own[n.id]?.spots ?? defaults.building.spots ?? [] };
   };
+  const hidden = Object.entries(files.hidden ?? {}).map(([name, h]) => {
+    const drawings = art[`hidden/${name}`];
+    if (!drawings || (Math.max(...h.play) + 1) * h.wide > drawings.width) throw new Error(`town hidden.json: hidden/${name}.png is missing, or has too few drawings for its play`);
+    return { name, ...h, art: drawings };
+  });
   const hall = layout.hall ?? { x: 0, y: 0 };
   const plots: Town["plots"] = {};
   // Files for skills that aren't in the graph are ignored: only what the town draws is read (game/TOWN.md).
@@ -121,5 +128,6 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
     scenery,
     monumentArt: Object.fromEntries(monuments.map((m) => [m.id, art[`monuments/${m.id}`] ? standing(`monuments/${m.id}`) : scenery.monument])),
     monuments,
+    hidden,
   };
 }
