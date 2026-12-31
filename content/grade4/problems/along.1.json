@@ -48,7 +48,12 @@
    {
     "piece": "p0.coil2.0",
     "slide": 0,
-    "say": "Squeeze the full turn. What is left, 1 2 6 8, is the cable."
+    "say": "Squeeze the full turn."
+   },
+   {
+    "piece": "p0.end",
+    "slide": 0,
+    "say": "Only the 1 that waits: pull it out. What hangs, 1 2 6 8, is the cable."
    }
   ],
   "idea": "Ten links close into one bigger link; the rest stay."
@@ -93,6 +98,11 @@
      "piece": "p0.coil1.0",
      "slide": 0,
      "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 0,
+     "say": "Only the 1 that waits: 1."
     }
    ],
    "idea": "The waiting links are part of what is pulled out."
@@ -159,6 +169,11 @@
      "piece": "p0.coil1.0",
      "slide": 0,
      "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 2,
+     "say": "Only the 3 that wait: 3."
     }
    ],
    "idea": "What a digit leaves behind can tell which digit it was."
@@ -212,6 +227,11 @@
      "piece": "p0.coil2.0",
      "slide": 0,
      "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 0,
+     "say": "Only the 1 that waits: 1."
     }
    ],
    "idea": "What stays at one size can be the very digit to reckon with next."
@@ -340,6 +360,11 @@
      "piece": "p0.coil2.0",
      "slide": 0,
      "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 2,
+     "say": "Only the 3 that wait: 3."
     }
    ],
    "idea": "Two digits can both leave the right small links; what they send on tells them apart."
@@ -419,6 +444,11 @@
      "piece": "p0.coil1.0",
      "slide": 0,
      "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 1,
+     "say": "Only the 2 that wait: 2."
     }
    ],
    "idea": "The number of spans and a digit can trade places and leave the same small links."
@@ -484,6 +514,11 @@
      "piece": "p0.coil3.0",
      "slide": 0,
      "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 1,
+     "say": "Only the 2 that wait: 2."
     }
    ],
    "idea": "A cable can carry its span's digits along one place: 3913 and 27391."
@@ -645,6 +680,11 @@
      "piece": "p0.coil3.0",
      "slide": 0,
      "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 0,
+     "say": "Only the 1 that waits: 1."
     }
    ],
    "idea": "One forgotten coil at the start changes every size after it."
@@ -849,135 +889,14 @@
      "piece": "p0.coil3.0",
      "slide": 0,
      "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 1,
+     "say": "Only the 2 that wait: 2."
     }
    ],
    "idea": "A size can come out empty twice running and still send links on."
-  },
-  {
-   "id": "h09",
-   "prompt": "Each ringed place takes its digit from your cable, where the ring is the same colour. Make a cable that just reaches.",
-   "parts": [
-    {
-     "kind": "cable",
-     "givens": {
-      "a": "CBA9",
-      "b": "8"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "line",
-     "value": "50632"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.end",
-     "slide": 71,
-     "say": "8 × 9 = 72."
-    },
-    {
-     "piece": "p0.coil0.0",
-     "slide": 0,
-     "say": "Squeeze the full turns. They wait at the next size."
-    },
-    {
-     "piece": "p0.end",
-     "slide": 22,
-     "say": "8 × 2 = 16. With the 7 that wait, 23."
-    },
-    {
-     "piece": "p0.coil1.0",
-     "slide": 0,
-     "say": "Squeeze the full turns. They wait at the next size."
-    },
-    {
-     "piece": "p0.end",
-     "slide": 25,
-     "say": "8 × 3 = 24. With the 2 that wait, 26."
-    },
-    {
-     "piece": "p0.coil2.0",
-     "slide": 0,
-     "say": "Squeeze the full turns. They wait at the next size."
-    },
-    {
-     "piece": "p0.end",
-     "slide": 49,
-     "say": "8 × 6 = 48. With the 2 that wait, 50."
-    },
-    {
-     "piece": "p0.coil3.0",
-     "slide": 0,
-     "say": "Squeeze the full turns. They wait at the next size."
-    }
-   ],
-   "idea": "The largest wait there can be with 8 spans is 7, and it turns 16 into 23."
-  },
-  {
-   "id": "h10",
-   "prompt": "Each ringed place takes its digit from your cable, where the ring is the same colour. Make a cable that just reaches.",
-   "parts": [
-    {
-     "kind": "cable",
-     "givens": {
-      "a": "A7A6",
-      "b": "8"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "line",
-     "value": "70288"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.end",
-     "slide": 47,
-     "say": "8 × 6 = 48."
-    },
-    {
-     "piece": "p0.coil0.0",
-     "slide": 0,
-     "say": "Squeeze the full turns. They wait at the next size."
-    },
-    {
-     "piece": "p0.end",
-     "slide": 67,
-     "say": "8 × 8 = 64. With the 4 that wait, 68."
-    },
-    {
-     "piece": "p0.coil1.0",
-     "slide": 0,
-     "say": "Squeeze the full turns. They wait at the next size."
-    },
-    {
-     "piece": "p0.end",
-     "slide": 61,
-     "say": "8 × 7 = 56. With the 6 that wait, 62."
-    },
-    {
-     "piece": "p0.coil2.0",
-     "slide": 0,
-     "say": "Squeeze the full turns. They wait at the next size."
-    },
-    {
-     "piece": "p0.end",
-     "slide": 69,
-     "say": "8 × 8 = 64. With the 6 that wait, 70."
-    },
-    {
-     "piece": "p0.coil3.0",
-     "slide": 0,
-     "say": "Squeeze the full turns. They wait at the next size."
-    }
-   ],
-   "idea": "The same digit can be copied to two places and not do the same there."
   },
   {
    "id": "h11",
@@ -1136,6 +1055,11 @@
      "piece": "p0.coil2.0",
      "slide": 0,
      "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 0,
+     "say": "Only the 1 that waits: 1."
     }
    ],
    "idea": "A single big link can be made of small links with nothing left over at any size."
@@ -1209,11 +1133,6 @@
      "piece": "p0.end",
      "slide": 42,
      "say": "6 × 7 = 42. With the 1 that waits, 43."
-    },
-    {
-     "piece": "p0.coil3.0",
-     "slide": 0,
-     "say": "Squeeze the full turns. They wait at the next size."
     }
    ],
    "idea": "Two starts leave the same links, and only the last size tells them apart."
@@ -1376,11 +1295,6 @@
      "piece": "p0.end",
      "slide": 25,
      "say": "8 × 3 = 24. With the 2 that wait, 26."
-    },
-    {
-     "piece": "p0.coil3.0",
-     "slide": 0,
-     "say": "Squeeze the full turns. They wait at the next size."
     }
    ],
    "idea": "The largest links say what must have been sent on to them."
@@ -1467,9 +1381,508 @@
      "piece": "p0.coil3.0",
      "slide": 0,
      "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 0,
+     "say": "Only the 1 that waits: 1."
     }
    ],
    "idea": "One finished size in the middle can settle what lies on both sides of it."
+  },
+  {
+   "id": "h20",
+   "prompt": "Part of the cable is finished. Put a digit in every empty place, and make the rest of the cable, so that it just reaches.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "???",
+      "b": "?",
+      "tiles": "23569",
+      "cable": "_77"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "259"
+    },
+    {
+     "part": 0,
+     "piece": "sign",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "777"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.loose1.0",
+     "at": [
+      170,
+      213
+     ],
+     "say": "Try 3 spans. The small links must leave 7, and 3 × 9 = 27 does."
+    },
+    {
+     "piece": "p0.loose4.0",
+     "at": [
+      250,
+      148
+     ],
+     "say": "3 × 9 = 27. That leaves 7, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 26,
+     "say": "3 × 9 = 27."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose2.0",
+     "at": [
+      216,
+      148
+     ],
+     "say": "3 × 5 = 15. With the 2 that wait, 17. That leaves 7, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 16,
+     "say": "3 × 5 = 15. With the 2 that wait, 17."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose0.0",
+     "at": [
+      182,
+      148
+     ],
+     "say": "Try 2 here."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 6,
+     "say": "3 × 2 = 6. With the 1 that waits, 7."
+    }
+   ],
+   "idea": "Three equal digits can come from one that is nowhere on the spans."
+  },
+  {
+   "id": "h21",
+   "prompt": "Part of the cable is finished. Put digits on the spans, and make the rest of the cable, so that it just reaches the last pylon.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "????",
+      "b": "7",
+      "tiles": "12459",
+      "cable": "_0003"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "1429"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "10003"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.loose4.0",
+     "at": [
+      174,
+      148
+     ],
+     "say": "7 × 9 = 63. That leaves 3, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 62,
+     "say": "7 × 9 = 63."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose1.0",
+     "at": [
+      144,
+      148
+     ],
+     "say": "7 × 2 = 14. With the 6 that wait, 20. That leaves 0, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 19,
+     "say": "7 × 2 = 14. With the 6 that wait, 20."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose2.0",
+     "at": [
+      114,
+      148
+     ],
+     "say": "7 × 4 = 28. With the 2 that wait, 30. That leaves 0, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 29,
+     "say": "7 × 4 = 28. With the 2 that wait, 30."
+    },
+    {
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose0.0",
+     "at": [
+      84,
+      148
+     ],
+     "say": "7 × 1 = 7. With the 3 that wait, 10. That leaves 0, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 9,
+     "say": "7 × 1 = 7. With the 3 that wait, 10."
+    },
+    {
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 0,
+     "say": "Only the 1 that waits: 1."
+    }
+   ],
+   "idea": "Seven spans can end one step past a round number."
+  },
+  {
+   "id": "h22",
+   "prompt": "Part of the cable is finished. Put a digit in every empty place, and make the rest of the cable, so that it just reaches.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "???",
+      "b": "?",
+      "tiles": "35778",
+      "cable": "_999"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "857"
+    },
+    {
+     "part": 0,
+     "piece": "sign",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "5999"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.loose2.0",
+     "at": [
+      170,
+      213
+     ],
+     "say": "Try 7 spans. The small links must leave 9, and 7 × 7 = 49 does."
+    },
+    {
+     "piece": "p0.loose3.0",
+     "at": [
+      163,
+      148
+     ],
+     "say": "7 × 7 = 49. That leaves 9, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 48,
+     "say": "7 × 7 = 49."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose1.0",
+     "at": [
+      129,
+      148
+     ],
+     "say": "7 × 5 = 35. With the 4 that wait, 39. That leaves 9, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 38,
+     "say": "7 × 5 = 35. With the 4 that wait, 39."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose4.0",
+     "at": [
+      95,
+      148
+     ],
+     "say": "7 × 8 = 56. With the 3 that wait, 59. That leaves 9, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 58,
+     "say": "7 × 8 = 56. With the 3 that wait, 59."
+    },
+    {
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 4,
+     "say": "Only the 5 that wait: 5."
+    }
+   ],
+   "idea": "A row of nines is one small link short of a single big one."
+  },
+  {
+   "id": "h23",
+   "prompt": "Put digits in the empty places. Each ringed place takes its digit from the cable. Make the rest of it so that it just reaches.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "?66?",
+      "b": "6",
+      "tiles": "1247",
+      "cable": "_0002"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "1667"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "10002"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.loose3.0",
+     "at": [
+      191,
+      148
+     ],
+     "say": "6 × 7 = 42. That leaves 2, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 41,
+     "say": "6 × 7 = 42."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 39,
+     "say": "6 × 6 = 36. With the 4 that wait, 40."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 39,
+     "say": "6 × 6 = 36. With the 4 that wait, 40."
+    },
+    {
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose0.0",
+     "at": [
+      89,
+      148
+     ],
+     "say": "6 × 1 = 6. With the 4 that wait, 10. That leaves 0, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 9,
+     "say": "6 × 1 = 6. With the 4 that wait, 10."
+    },
+    {
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 0,
+     "say": "Only the 1 that waits: 1."
+    }
+   ],
+   "idea": "The same digit three times over leaves different links each time."
+  },
+  {
+   "id": "h24",
+   "prompt": "Part of the cable is finished. Put a digit in every empty place, and make the rest of the cable, so that it just reaches.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "???",
+      "b": "?",
+      "tiles": "13457",
+      "cable": "_001"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "143"
+    },
+    {
+     "part": 0,
+     "piece": "sign",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "1001"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.loose4.0",
+     "at": [
+      170,
+      213
+     ],
+     "say": "Try 7 spans. The small links must leave 1, and 7 × 3 = 21 does."
+    },
+    {
+     "piece": "p0.loose1.0",
+     "at": [
+      163,
+      148
+     ],
+     "say": "7 × 3 = 21. That leaves 1, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 20,
+     "say": "7 × 3 = 21."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose2.0",
+     "at": [
+      129,
+      148
+     ],
+     "say": "7 × 4 = 28. With the 2 that wait, 30. That leaves 0, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 29,
+     "say": "7 × 4 = 28. With the 2 that wait, 30."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose0.0",
+     "at": [
+      95,
+      148
+     ],
+     "say": "7 × 1 = 7. With the 3 that wait, 10. That leaves 0, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 9,
+     "say": "7 × 1 = 7. With the 3 that wait, 10."
+    },
+    {
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full turns. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 0,
+     "say": "Only the 1 that waits: 1."
+    }
+   ],
+   "idea": "Zeros in the middle can hide the hardest pulls."
   }
  ]
 }

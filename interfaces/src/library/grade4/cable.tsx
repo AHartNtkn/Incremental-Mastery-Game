@@ -39,10 +39,10 @@ type S = {
 };
 const sizes = (a?: string) => Math.max(5, (a?.length ?? 0) + 1);
 const loose = (n: number) => n % 10, coils = (n: number) => Math.floor(n / 10);
-const lies = (s: S, k: number) => s.done[k] ?? s.n[k] ?? s.came[k] ?? 0;
-/** What hangs: the loose links of every size. */
+const lies = (s: S, k: number) => s.done[k] ?? s.n[k] ?? 0;
+/** What hangs: the loose links of every size. What waits does not hang until it is pulled out. */
 const hangs = (s: S) => s.n.reduce<number>((t, _, k) => t + loose(lies(s, k)) * 10 ** k, 0);
-const touched = (s: S, k: number) => s.done[k] !== null || s.n[k] !== null || s.came[k] > 0;
+const touched = (s: S, k: number) => s.done[k] !== null || s.n[k] !== null;
 const spans = (s: S): number | undefined => (s.m === "?" ? (s.laid.m === undefined ? undefined : Number(s.tiles[s.laid.m]) || undefined) : s.m);
 /** The size of the cable that a place of the span repeats. */
 const echo = (c: string) => (c >= "A" && c <= "F" ? c.charCodeAt(0) - 65 : undefined);
