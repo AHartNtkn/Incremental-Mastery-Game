@@ -89,22 +89,23 @@ function begin([a,c],mine){const A=[...`${a}`].reverse(),C=[...`${c}`].reverse()
   steps.push({open,look:['k','a','c'].map(z=>z+i),col:i,t,say});k=t}
  walk={q,steps,i:0,a,c,R,mine,cols,x1,w,h,y0};S={L:[],K:[],ink:[],c:{},p:{},d:{},id:1};past=[];out=null}
 const step=()=>walk&&walk.steps[walk.i];
-/** Puts settled ink into the open squares nearest to it. */
-function fill(g){const st=step();if(!st)return;for(const z of g){let best=null,bd=1e9;for(const [k,v] of st.open){const q=walk.q[k];if(q.c===v)continue;const d=Math.hypot(cx(z.B)-q.x-q.w/2,cy(z.B)-q.y-q.h/2);if(d<bd)bd=d,best=[k,v]}
-  if(!best||bd>walk.w*1.1)continue;const [k,v]=best,d=digit(z.ss);const c=d.all[+v]>.12?v:String(d.d);if(d.no>.8&&c!==v)continue;walk.q[k].c=c;walk.q[k].at=Date.now();if(c!==v)walk.q[k].miss=(walk.q[k].miss??0)+1}
- while(step()&&step().open.every(([k,v])=>walk.q[k].c===v))walk.i++;
+/** Puts settled ink into the nearest square that has been opened so far. A step is over once its squares hold something,
+ *  whatever it is: nothing here compares it with the solution. */
+function fill(g){const opened=walk.steps.slice(0,walk.i+1).flatMap(z=>z.open.map(([k])=>k));
+ for(const z of g){let best=null,bd=1e9;for(const k of opened){const q=walk.q[k],d=Math.hypot(cx(z.B)-q.x-q.w/2,cy(z.B)-q.y-q.h/2);if(d<bd)bd=d,best=q}
+  const d=digit(z.ss);if(!best||bd>walk.w*1.1||d.no>.8)continue;best.c=String(d.d)}
+ while(step()&&step().open.every(([k])=>walk.q[k].c))walk.i++;
  if(!step()&&at==='example'&&!saved&&!walk.mine)lay()}
 /** The example ends on the ordinary board, with the total ready to be handed in. */
 function lay(){const {q,a,c,R,w,cols}=walk,z=w/CELL,row=(t,k)=>addLine([...`${t}`].map(c=>({c})),q[k+0].x+w-`${t}`.length*w,q[k+0].y+q[k+0].h/2,z);
- row(a,'a').fixed=1;row(c,'c').fixed=1;const L=row(R.slice().reverse().join(''),'r');L.fixed=1;for(let i=0;i<cols;i++)if(q['k'+i].c)addLine([{c:q['k'+i].c}],q['k'+i].x+(w-26*CELL)/2,q['k'+i].y+q['k'+i].h/2,26).fixed=1;
+ row(a,'a').fixed=1;row(c,'c').fixed=1;row(R.map((_,i)=>q['r'+i].c).reverse().join(''),'r');for(let i=0;i<cols;i++)if(q['k'+i].c)addLine([{c:q['k'+i].c}],q['k'+i].x+(w-26*CELL)/2,q['k'+i].y+q['k'+i].h/2,26).fixed=1;
  const y=q.r0.y-4;S.K.push([[q['a'+(cols-1)].x-6,y],[q.a0.x+w+6,y]]);walk=null;S.c.box=place('box');if(S.c.box.x<q.a0.x+w+20)S.c.box.y=Math.min(H-120,q.r0.y+w*2.2);laid=1}
 let laid=0;
 const squares=()=>{const st=step(),{q,x1,w,y0,cols}=walk,open=new Map(st?st.open:[]),look=new Set(st?st.look:[]);let o='';
  if(st&&st.col!==undefined){const p=q['k'+st.col];o+=rc(p.x-3,p.y-3,w+6,q.r0.y+q.r0.h-p.y+6,'#ffd166',10,'opacity=".13"')}
- for(const [k,z] of Object.entries(q)){const v=open.get(k),want=v!==undefined&&z.c!==v,mine=k[0]==='m',ld=look.has(k)&&z.c;
+ for(const [k,z] of Object.entries(q)){const v=open.get(k),want=v!==undefined&&!z.c,mine=k[0]==='m',ld=look.has(k)&&z.c;
   o+=rc(z.x+1.5,z.y+1.5,z.w-3,z.h-3,want?'#ffffff1f':ld?'#ffd16633':'none',5,want?'stroke="#ffd166" stroke-width="2.5"':`stroke="#cfe3d8" stroke-width="1" opacity="${mine?.18:.32}"`);
-  const g=want&&(z.miss??0)>1&&!z.c?v:'';
-  if(z.c||want&&(z.miss??0)>1)o+=`<text class="chalk" x="${z.x+z.w/2}" y="${z.y+z.h*(z.row?.83:.8)}" font-size="${z.h*(z.row?.96:.83)}" text-anchor="middle" fill="${mine?'#a9c0b5':k[0]==='a'||k[0]==='c'?'#ffe9a8':'#f4f1e6'}" ${want?'opacity=".45"':''}>${want&&(z.miss??0)>1?v:z.c}</text>`}
+  if(z.c)o+=`<text class="chalk" x="${z.x+z.w/2}" y="${z.y+z.h*(z.row?.83:.8)}" font-size="${z.h*(z.row?.96:.83)}" text-anchor="middle" fill="${mine?'#a9c0b5':k[0]==='a'||k[0]==='c'?'#ffe9a8':'#f4f1e6'}">${z.c}</text>`}
  o+=`<path d="M${x1-cols*w-6} ${q.r0.y-4}H${x1+6}" stroke="#f4f1e6" stroke-width="4" stroke-linecap="round"/>`;
  if(walk.mine)o+=tx(x1+8,q.m0.y+q.m0.h/2+5,'yours',14,'#a9c0b5','start');return o};
 const SOCK={frame:['b'],tray:['00','01','10','11'],glass:['1','2'],balance:['w'],box:['a']};
@@ -282,11 +283,11 @@ function draw(){const g=[];
     if(r)wires+=rc(r.B[0]-3,r.B[1]-2,r.B[2]-r.B[0]+6,r.B[3]-r.B[1]+4,'none',8,`stroke="${HUE[c]}" stroke-width="2.5" stroke-dasharray="5 4"`);wires+='</g>'}
    wires+=`<g data-k="plug-${id}"><circle cx="${x}" cy="${y}" r="${on?16:24}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${on?9:c==='tray'?11:14}" fill="${HUE[c]}" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="4" fill="#1c1c1c"/></g>`}}
  $('comps').innerHTML=g.join('')+wires;
- const st=step(),bad=st&&st.open.some(([k,v])=>walk.q[k].c&&walk.q[k].c!==v),mine=walk&&walk.mine,last=at==='example'||saved;
+ const st=step(),mine=walk&&walk.mine;
  $('ask').innerHTML=ended==='built'?'It is built. Adding is yours, however long the numbers.':ended?'That is enough adding for today. The plot is yours to try again tomorrow.'
-  :st?bad?'Not that one. Write over it.':(walk.i?'':mine?`Here is ${walk.a} + ${walk.c}, one column at a time. `:'')+st.say
+  :st?(walk.i?'':mine?`Here is ${walk.a} + ${walk.c}, one column at a time. `:'')+st.say
   :walk?(mine?`${walk.a} + ${walk.c} = ${walk.R.slice().reverse().join('')}. Your answer is underneath, to compare.`:'That is all of it.')
-  :laid?(out?(out.ok?'The lamp is green. That is right.':'The lamp is red. The total is the number under the line.'):`Drag the green clip onto ${EXAMPLE[0]+EXAMPLE[1]}, then press Answer.`)
+  :laid?(out?(out.ok?'The lamp is green. That is right.':'The lamp is red. That is not it.'):'Drag the green clip onto the number under the line, then press Answer.')
   :out?(out.ok?'The lamp is green. That is right.':'The lamp is red. That is not it.')
   :at==='alone'&&!n?'Two on your own now. Add them.':at==='alone'&&n>1?'One each way. This one decides it.':'Add them.'+(at==='practice'&&!n?' Work any way you like, or just write the answer.':'');
  const go=$('go'),label=ended?'Play it again':saved&&!st?'Back to mine':walk&&!st?'Next':'';go.hidden=!label;go.textContent=label;
@@ -300,7 +301,7 @@ const line=s=>'M'+s.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+(s.length
 
 // ---- hands ---------------------------------------------------------------------------------------------------------
 const pt=e=>{const m=b.getScreenCTM();return [(e.clientX-m.e)/m.a,(e.clientY-m.f)/m.d]};
-b.onpointerdown=e=>{if(drag)return;const [x,y]=pt(e),k=e.target.closest?.('[data-k]')?.dataset.k;if(out&&k==='pull'){if(out.ok)return next();if(laid){out=null;return draw()}begin(NOW(),out.s);return draw()}if(out||ended)return;e.preventDefault();b.setPointerCapture(e.pointerId);clearTimeout(timer);if((k||tool!=='chalk'||laid)&&S.ink.length){settle();draw()}before=snap();
+b.onpointerdown=e=>{if(drag)return;const [x,y]=pt(e),k=e.target.closest?.('[data-k]')?.dataset.k;if(out&&k==='pull'){if(out.ok)return next();laid=0;begin(NOW(),out.s);return draw()}if(out||ended)return;e.preventDefault();b.setPointerCapture(e.pointerId);clearTimeout(timer);if((k||tool!=='chalk'||laid)&&S.ink.length){settle();draw()}before=snap();
  const lift=e.pointerType==='touch'?30:0; // so the finger does not hide what the clip is on
  if(k){const [w,...r]=k.split('-'),id=r.join('-');
   if(w==='plug')drag={w,id,lift,x,y};
@@ -308,7 +309,6 @@ b.onpointerdown=e=>{if(drag)return;const [x,y]=pt(e),k=e.target.closest?.('[data
   else if(w==='cut')drag={w,id};
   else drag={w,id};
   return}
- if(laid||walk&&!step())return;
  drag=tool==='rub'&&!walk?{w:'rub'}:{w:'ink',s:[[x,y]]};if(drag.w==='ink')$('live').setAttribute('d',line(drag.s))};
 b.onpointermove=e=>{if(!drag)return;const [x,y]=pt(e),d=drag;
  if(d.w==='ink'){for(const q of e.getCoalescedEvents?.()??[e]){const p=pt(q),l=d.s[d.s.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>1.8)d.s.push(p)}$('live').setAttribute('d',line(d.s));return}
