@@ -7,7 +7,7 @@
 // number set in a column takes that column, what lay there and above moving one up. A tray taken by its grip is emptied
 // into another. Under each column, the stamps it has had.
 import { translate, type Svgx } from "dragology";
-import { C, DIGIT, digit, slot } from "../look";
+import { C, DIGIT, WOOD, carryFrame, digit, dots, wanted } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Rect, Step, Ui } from "../table";
 
 /** What stands in one column: the number as written there, "" where nothing does. `key` stays with it when it is moved
@@ -63,15 +63,17 @@ function amounts(tray: Tray): string[] {
 const reading = (tray: Tray) => amounts(tray).reverse().join("");
 
 // ---- where things are ----------------------------------------------------------------------------------------------
-const WIDE = 776, GAP = 6, SIDE = 44, TOP = 62, BETWEEN = 6, CELL = 66, LIP = 26;
+const WIDE = 776, GAP = 6, TOP = 62, BETWEEN = 6, CELL = 66, LIP = 26;
 const PITCH = 38, GRIP = { x: 8, w: 28 }, TILE = { w: 32, h: 44 };
 
 /** Each tray is a strip: its columns, and under them, on its lip, the stamps they have had. */
 function frame(s: S) {
   const n = s.trays[0].cols.length, rows = s.trays.length;
-  const w = Math.floor((WIDE - SIDE - GAP * (n + 1)) / n);
+  // room at the left for the grips, only where there is another tray to empty into
+  const side = rows > 1 ? 44 : 0;
+  const w = Math.floor((WIDE - side - GAP * (n + 1)) / n);
   const tall = CELL + LIP, h = CELL;
-  const x = (i: number) => SIDE + GAP + (n - 1 - i) * (w + GAP);
+  const x = (i: number) => side + GAP + (n - 1 - i) * (w + GAP);
   const y = (t: number) => TOP + t * (tall + BETWEEN);
   return { n, rows, w, h, tall, x, y, height: y(rows - 1) + tall };
 }
@@ -174,7 +176,6 @@ function drops(s: S): Drop<S>[] {
 }
 
 // ---- the drawing ---------------------------------------------------------------------------------------------------
-const WOOD = { face: "#f6e7c8", edge: "#b08650", floor: "#fbf2de" };
 const hidden = (on: boolean) => ({ opacity: on ? 1 : 0, ...(on ? {} : { pointerEvents: "none" }) });
 
 /** What stands in a column: its digit tiles side by side, on one plate where there are several. */
@@ -213,7 +214,7 @@ function trayDrawing(f: Frame, t: number, ui: Ui): Svgx {
       {ui.can(`grip${t}`) && f.rows > 1 ? (
         <g {...ui.piece(`grip${t}`)} transform={translate(GRIP.x, grip.y)}>
           <rect width={GRIP.w} height={grip.h} rx={9} fill={WOOD.edge} stroke={WOOD.edge} strokeWidth={1.5} />
-          {[-9, 0, 9].map((d) => <path d={`M7 ${grip.h / 2 + d}H${GRIP.w - 7}`} stroke={C.paper} strokeWidth={3} strokeLinecap="round" />)}
+          <g transform={translate(GRIP.w / 2, grip.h / 2)}>{dots(2, 3, C.paper)}</g>
         </g>) : null}
     </g>);
 }
@@ -233,7 +234,7 @@ const board = (a: string, grip: boolean): Svgx => {
   return (
     <g>
       <rect width={w + (grip ? 30 : 12)} height={50} rx={10} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
-      {grip ? [0, 1, 2].flatMap((j) => [0, 1].map((k) => <circle transform={translate(w + 12 + k * 7, 17 + j * 8)} r={2.2} fill={WOOD.edge} />)) : null}
+      {grip ? <g transform={translate(w + 18, 25)}>{dots(2, 3, WOOD.edge)}</g> : null}
       {[...a].map((d, k) => <g transform={translate(6 + k * PITCH, 3)}>{digit(d)}</g>)}
     </g>);
 };
@@ -244,10 +245,9 @@ function lip(f: Frame, tray: Tray, t: number, ui: Ui): Svgx {
   const left = f.x(f.n - 1);
   return (
     <g {...ui.piece(`product${t}`)}>
-      <rect transform={translate(left, f.y(t) + f.h + 2)} width={f.x(0) + f.w - left} height={LIP - 5} rx={8} fill={C.warmFill} stroke={C.warm} strokeWidth={1.5}
-        {...hidden(ui.can(`product${t}`))} />
+      {carryFrame({ x: left, y: f.y(t) + f.h + 2, w: f.x(0) + f.w - left, h: LIP - 5 }, ui.can(`product${t}`))}
       {tray.cols.map((c, i) => (
-        <text id={`by${t}.${i}`} transform={translate(f.x(i) + f.w / 2, f.y(t) + f.h + 19)} textAnchor="middle" fontSize={16} fontWeight={700} fill={WOOD.edge} opacity={c.by ? 1 : 0}>
+        <text id={`by${t}.${i}`} transform={translate(f.x(i) + f.w / 2, f.y(t) + f.h + 19)} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.warm} opacity={c.by ? 1 : 0}>
           {[...c.by].map((d) => `×${d}`).join(" ")}
         </text>))}
     </g>);
@@ -258,7 +258,7 @@ function draw(s: S, ui: Ui): Svgx {
   return (
     <g>
       {s.a === undefined
-        ? <g id="slotA">{slot({ x: h.a, y: 3, w: h.aw, h: 48 })}</g>
+        ? <g id="slotA">{wanted({ x: h.a, y: 3, w: h.aw, h: 48 })}</g>
         : <g id="first" transform={translate(h.a - 6, 2)}>
           {/* what stays behind while a copy is carried */}
           <g id="stays">{board(s.a, lined(s))}</g>
@@ -268,7 +268,7 @@ function draw(s: S, ui: Ui): Svgx {
         <path d="M-7 -7L7 7M-7 7L7 -7" stroke={C.ink} strokeWidth={3.5} strokeLinecap="round" />
       </g>
       {s.b === undefined
-        ? <g id="slotB">{slot({ x: h.b, y: 3, w: h.bw, h: 48 })}</g>
+        ? <g id="slotB">{wanted({ x: h.b, y: 3, w: h.bw, h: 48 })}</g>
         : [...s.b].map((d, k) => (
           <g id={`bt${k}`} transform={translate(h.b + k * PITCH, 2)}>
             <g id={`bu${k}`}>{stamp(d)}</g>
