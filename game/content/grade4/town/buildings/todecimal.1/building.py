@@ -1,19 +1,29 @@
-"""Fraction to decimal: a ruler standing on end, marked in ten equal floors, with a pointer at the tenth it reaches."""
+"""Fraction to decimal: a ruler standing on end through a low wooden house, six of its ten tenths filled, the pointer reading 0.6."""
+
+YELLOW = "#ffe13a"
+Z0, T = 2.2, .8   # the ruler's zero, and one tenth
 
 
 def draw(k):
-    k.box("lightwood", 0, 0, 0, 6.4, 3.6, 2.7)
-    k.box("cream", 0, -.1, 2.7, 6.7, 3.8, .28)
-    k.door(-1.9, 0, w=1.3, h=1.8, mat="blue")
-    k.window(1.9, 0, .75, 1.2, 1.1)
-    k.box("yellow", 0, -.35, 0, 1.8, 2.4, 11)
-    for i in range(1, 11):
-        long = i % 5 == 0
-        k.box("darkwood", -.9 + (.55 if long else .35), -.4, i * 1.02, 1.1 if long else .7, .06, .15)
-    # what it has reached: three tenths of it filled in
-    k.box("red", .55, -.42, .12, .45, .08, 2.95)
-    # the pointer that slides up it
-    k.box("red", .1, -.75, 7, 2.6, .35, .5)
-    k.pyramid("red", -1.5, -.75, 7, .5, .35, .5)
-    k.box("black", 1.5, -.7, 5.4, .1, .1, 1.7)
-    k.cyl("metal", 1.5, -.65, 4.6, .4, .9)
+    for s in (-1, 1):
+        x = s * 2.9
+        k.box("lightwood", x, 0, 0, 2.6, 2.0, 2.4)
+        k.box("wood", x, -.08, 2.4, 2.7, 2.1, .22)
+        k.window(x, 0, .55, .7, .75)
+
+    # the ruler, standing through the middle of the house
+    top = Z0 + 10 * T + .2
+    k.box("yellow", 0, -.45, 0, 3.2, 1.2, top, colour=YELLOW)
+    k.box("wood", 0, -.55, top, 3.3, 1.4, .25)
+    k.door(0, -.45, w=1.3, h=1.7, mat="blue")
+    # ten tenths in their channel: six filled red, four still empty
+    k.box("darkwood", .7, -.5, Z0 - .08, 1.4, .1, 10 * T + .16)
+    for i in range(10):
+        k.box("red" if i < 6 else "white", .7, -.54, Z0 + i * T + .1, 1.1, .08, T - .2)
+    for i in (0, 5, 10):
+        k.box("darkwood", -1.55 + .45, -.52, Z0 + i * T - .07, .9, .08, .15)
+
+    # the pointer at the top of the sixth tenth, and what it reads
+    z = Z0 + 6 * T + .2
+    k.box("red", .05, -.8, z, 3.5, .25, .35)
+    k.sign("0.6", -2.9, -.75, 6.1, 2.4, 1.65, mat="white", letter=2)
