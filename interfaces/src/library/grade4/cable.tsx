@@ -1,14 +1,14 @@
-// "Cable": a cable has to reach across m spans, all of one length. On the reel lie links of one size. The player pulls the
-// cable's end out to as many as they reckon; a row of the reel holds ten. A full row is a coil, and squeezing the coils
-// closes each into one link of the next size, which waits beside that size's reel. A pull there takes the waiting links
-// first, so it has to be reckoned with them. Links that fill no row stay behind and are what hangs at that size; coils
-// left on a reel do not hang. The lens on the cable below says which size lies on the reel. The screen works nothing out:
+// "Cable": a cable has to reach across m spans, all of one length. It winds round a dial, ten links of one size to a turn.
+// The player pulls its end straight to as many as they reckon, and the cable follows round. Squeezing the full turns
+// closes each into one link of the next size, which waits beside that size's dial. A pull there takes the waiting links
+// first, so it has to be reckoned with them. Links that fill no turn stay behind and are what hangs at that size; coils
+// left on a dial do not hang. The lens on the cable below says which size lies on the dial. The screen works nothing out:
 // how far to pull is the player's, and coils go nowhere by themselves.
-// The spans' digits may be given, or be sockets: for one of the loose digits beside the reel, or for the number of links
+// The spans' digits may be given, or be sockets: for one of the loose digits beside the dial, or for the number of links
 // that hang at one size of the cable itself, so that what is made becomes what has to be reckoned with next. The number
-// of spans may be a socket too. The cable may be finished, in part or whole: at a finished size the reel has a line down
-// it where a pull must end to leave as many links as hang there, so a digit can be tried by pulling out what it makes.
-// Beside the reel stands something of the world as big as the links on it, true to size; a squeeze takes the view ten
+// of spans may be a socket too. The cable may be finished, in part or whole: at a finished size the dial has a line out
+// to where a pull must end to leave as many links as hang there, so a digit can be tried by pulling out what it makes.
+// Beside the dial stands something of the world as big as the links on it, true to size; a squeeze takes the view ten
 // times farther off, and what stood there is a speck beside the next.
 // Once handed in, the cable is hung over the spans and the picture dives to its end, ten times closer each time, until
 // the end is seen to meet the last pylon or not.
@@ -27,17 +27,16 @@ type S = {
   laid: Record<string, number>;
   /** The links of each size that are finished and stay as they are. */
   done: (number | null)[];
-  /** The links pulled out on each size's reel, ones first; null where nothing has been pulled. */
+  /** The links pulled out on each size's dial, ones first; null where nothing has been pulled. */
   n: (number | null)[];
   /** The links each size got from the coils of the size below, and how many of them a pull has taken. */
   came: number[];
   took: number[];
-  /** The size on the reel. */
+  /** The size on the dial. */
   at: number;
   /** Once handed in: how many ticks have played. */
   ran?: number;
 };
-const MOST = 99;
 const sizes = (a?: string) => Math.max(5, (a?.length ?? 0) + 1);
 const loose = (n: number) => n % 10, coils = (n: number) => Math.floor(n / 10);
 const lies = (s: S, k: number) => s.done[k] ?? s.n[k] ?? s.came[k] ?? 0;
@@ -58,16 +57,23 @@ const span = (s: S) => Number(digitsOf(s).map((d) => d ?? "0").join("") || "0");
 // ---- where things are ----------------------------------------------------------------------------------------------
 const W = 980, H = 656;
 const SKY = { h: 148, ground: 104, ring: 18 };
-const PITCH = 48, ROW = 36, FIVE = 14;
-const REEL: Rect = { x: 214, y: 158, w: 10 * PITCH + FIVE + 40 + 46, h: 10 * ROW + 20 };
-const ROWS = 10 * PITCH + FIVE + 28;
-const cell = (i: number) => ({ x: REEL.x + 24 + (i % 10) * PITCH + (i % 10 >= 5 ? FIVE : 0) + PITCH / 2, y: REEL.y + 10 + Math.floor(i / 10) * ROW + ROW / 2 });
-/** Where the cable's end is with `n` links out: at the last of them, so that a full row ends with its row. */
-const endAt = (n: number) => (n ? { x: cell(n - 1).x + PITCH / 2 + 18, y: cell(n - 1).y } : { x: cell(0).x - PITCH / 2 + 4, y: cell(0).y });
+const PITCH = 48;
+/** The dial the cable winds round: ten links to a turn, from the top. */
+const DIAL = { x: 456, y: 361, r: 204, out: 180 };
+/** With m spans no size can take more than 10m - 1 links, so the dial has a turn for every span. */
+const turns = (s: S) => (typeof s.m === "number" ? s.m : 9);
+const most = (s: S) => 10 * turns(s) - 1;
+const gap = (s: S) => Math.min(30, 136 / turns(s));
+/** Where the cable is, from the middle of the dial, with `n` links out. */
+function round(s: S, n: number) {
+  const r = DIAL.out - gap(s) * (turns(s) - n / 10), t = (n / 5 - 0.5) * Math.PI;
+  return { x: r * Math.cos(t), y: r * Math.sin(t) };
+}
 /** Where the links wait that came from the size below. */
-const WAIT: Rect = { x: 812, y: 158, w: 160, h: 142 };
-const VIEW: Rect = { x: 812, y: 310, w: 160, h: 228 };
-const waiting = (i: number) => ({ x: WAIT.x + 45 + (i % 2) * 70, y: WAIT.y + 23 + Math.floor(i / 2) * 32 });
+const WAIT: Rect = { x: 712, y: 158, w: 260, h: 100 };
+const VIEW: Rect = { x: 712, y: 270, w: 260, h: 282 };
+const waiting = (i: number) => ({ x: WAIT.x + 37 + (i % 4) * 62, y: WAIT.y + 29 + Math.floor(i / 4) * 42 });
+const AROUND: Rect = { x: DIAL.x - DIAL.r, y: DIAL.y - DIAL.r, w: 2 * DIAL.r, h: 2 * DIAL.r };
 const LINE = { y: 572, h: 80 };
 /** The cable below: nine links' room for each size, which grow to the left. */
 const SMALL = [9, 12, 15.5, 19.5, 24];
@@ -103,14 +109,35 @@ function links(k: number, w: number, xs: number[]): Svgx {
       <path d={k > 0 ? xs.map((x) => ten(x, w)).join("") : "M0 0"} fill="none" stroke={DARK[(k + 5) % 6]} strokeWidth={w * 0.085} strokeLinecap="round" />
     </g>);
 }
-const across = (n: number) => Array.from({ length: n }, (_, i) => cell(i).x - cell(0).x);
+/** Links `from` to `to` of size `k` as they lie on the dial: each a tenth of a turn long. */
+function wound(s: S, k: number, from: number, to: number): Svgx {
+  const g = gap(s), ry = Math.min(11, g * 0.34), d: string[] = [], beads: string[] = [];
+  for (let i = from; i < to; i++) {
+    const a = round(s, i), b = round(s, i + 1), mid = round(s, i + 0.5), len = Math.hypot(b.x - a.x, b.y - a.y), t = Math.atan2(b.y - a.y, b.x - a.x);
+    const rx = len * 0.55, ux = Math.cos(t) * rx, uy = Math.sin(t) * rx, deg = n2((t * 180) / Math.PI), e = `a${n2(rx)} ${n2(ry)} ${deg} 1 0 `;
+    d.push(`M${n2(mid.x - ux)} ${n2(mid.y - uy)}${e}${n2(2 * ux)} ${n2(2 * uy)}${e}${n2(-2 * ux)} ${n2(-2 * uy)}`);
+    if (k > 0) for (let j = 0; j < 10; j++) {
+      const p = rx * Math.cos((j / 5) * Math.PI), q = ry * Math.sin((j / 5) * Math.PI);
+      beads.push(`M${n2(mid.x + p * Math.cos(t) - q * Math.sin(t))} ${n2(mid.y + p * Math.sin(t) + q * Math.cos(t))}h.01`);
+    }
+  }
+  const w = Math.min(6.5, g * 0.22);
+  return (
+    <g fill="none">
+      <path d={d.join("")} stroke={DARK[k % 6]} strokeWidth={w * 1.5} />
+      <path d={d.join("")} stroke={METAL[k % 6]} strokeWidth={w} />
+      <path d={beads.join("") || "M0 0"} stroke={DARK[(k + 5) % 6]} strokeWidth={w * 0.75} strokeLinecap="round" />
+    </g>);
+}
+/** The track of the cable from `from` to `to` links. */
+const track = (s: S, from: number, to: number) => `M${Array.from({ length: (to - from) * 4 + 1 }, (_, i) => { const p = round(s, from + i / 4); return `${n2(p.x)} ${n2(p.y)}`; }).join("L")}`;
 /** The cable's end: what the player holds, and what has to meet the last pylon. */
 const hook = (r: number, fill = C.accent, told?: number): Svgx => (
   <g>
-    <path d={`M${-2 * r} 0H0`} stroke={fill} strokeWidth={r * 0.45} strokeLinecap="round" />
+    <path d={`M${-2 * r} 0H0`} stroke={fill} opacity={told === undefined ? 1 : 0} strokeWidth={r * 0.45} strokeLinecap="round" />
     <circle r={r} fill={fill} stroke="#fff" strokeWidth={r * 0.23} />
     <path d={`M${-r * 0.3} ${-r * 0.4}L${r * 0.15} 0L${-r * 0.3} ${r * 0.4}`} fill="none" stroke="#fff" strokeWidth={r * 0.24} strokeLinecap="round" strokeLinejoin="round" opacity={told ? 0 : 1} />
-    <text transform={translate(0, r * 0.4)} textAnchor="middle" fontSize={16} fontWeight={700} fill="#fff">{told ? String(told) : ""}</text>
+    <text transform={translate(0, r * 0.4)} textAnchor="middle" fontSize={14} fontWeight={700} fill="#fff">{told ? String(told) : ""}</text>
   </g>);
 
 // ---- drops ---------------------------------------------------------------------------------------------------------
@@ -131,7 +158,7 @@ function drops(s: S): Drop<S>[] {
   s.n.forEach((_, i) => {
     if (i === k) return;
     out.push({ piece: "lens", step: "move", to: { ...s, at: i } });
-    out.push({ piece: `hung${i}`, step: "move", zone: REEL, to: { ...s, at: i } });
+    out.push({ piece: `hung${i}`, step: "move", zone: AROUND, to: { ...s, at: i } });
   });
   s.tiles.forEach((_, t) => {
     const from = Object.keys(s.laid).find((x) => s.laid[x] === t);
@@ -141,7 +168,7 @@ function drops(s: S): Drop<S>[] {
       if (from !== undefined) out.push({ piece: `loose${t}.${i}`, step: "move", zone: RACK, to: lay(s, t) });
     }
   });
-  for (let v = 0; v <= MOST; v++) if (v !== here) out.push({ piece: "end", step, to: { ...s, n: at(s.n, k, v), took: at(s.took, k, Math.min(v, s.came[k])) } });
+  for (let v = 0; v <= most(s); v++) if (v !== here) out.push({ piece: "end", step, to: { ...s, n: at(s.n, k, v), took: at(s.took, k, Math.min(v, s.came[k])) } });
   const c = coils(here), up = k + 1;
   if (c && up < s.n.length) {
     const to: S = { ...s, at: up, n: at(at(s.n, k, loose(here)), up, null), took: at(at(s.took, k, Math.min(s.took[k], loose(here))), up, 0), came: at(s.came, up, c) };
@@ -227,51 +254,60 @@ function beside(s: S, ui: Ui): Svgx[] {
 
 /** Which of the things of the world a table shows: it goes by the numbers, so that others turn up with others. */
 const which = (s: S) => [...(s.a ?? ""), ...s.tiles, String(s.m ?? 0)].reduce((t, c) => t + c.charCodeAt(0), 0);
-/** Something as big as the links on the reel, and at its foot what stood there before, ten times smaller. */
+/** Something as big as the links on the dial, and at its foot what stood there before, ten times smaller. */
 function view(s: S): Svgx {
   return (
     <g id="view" transform={translate(VIEW.x, VIEW.y)} opacity={s.ran === undefined ? 1 : 0}>
       <defs><clipPath id="porthole"><rect width={VIEW.w} height={VIEW.h} rx={16} /></clipPath></defs>
       <g clipPath="url(#porthole)">
         <rect width={VIEW.w} height={VIEW.h} fill={NIGHT} />
-        <g>{Array.from({ length: 9 }, (_, i) => <circle transform={translate((i * 67 + 13) % VIEW.w, (i * 41 + 9) % 120)} r={1.2} fill="#cbd5e1" opacity={0.6} />)}</g>
-        <rect transform={translate(0, 182)} width={VIEW.w} height={VIEW.h - 182} fill="#0f172a" />
+        <g>{Array.from({ length: 9 }, (_, i) => <circle transform={translate((i * 67 + 13) % VIEW.w, (i * 41 + 9) % 170)} r={1.2} fill="#cbd5e1" opacity={0.6} />)}</g>
+        <rect transform={translate(0, 232)} width={VIEW.w} height={VIEW.h - 232} fill="#0f172a" />
         <g>{s.n.map((_, k) => {
           const f = 10 ** Math.max(-2, Math.min(1, k - s.at));
-          return <g transform={`translate(${k < s.at ? 10 : 80}, 182)scale(${f})`} opacity={k === s.at || k === s.at - 1 ? 1 : 0}>{thing(k, which(s) + k)}</g>;
+          return <g transform={`translate(${k < s.at ? 34 : 130}, 232)scale(${f * 1.35})`} opacity={k === s.at || k === s.at - 1 ? 1 : 0}>{thing(k, which(s) + k)}</g>;
         })}</g>
-        <g transform={translate(80, 206)}>{links(s.at, PITCH, [0])}</g>
+        <g transform={`translate(130, 257)scale(1.3)`}>{links(s.at, PITCH, [0])}</g>
       </g>
     </g>);
 }
 
 function reel(s: S, ui: Ui): Svgx[] {
-  const k = s.at, fixed = s.done[k] !== null, n = s.n[k] ?? 0, full = coils(n), rest = loose(n), e = endAt(n), o = cell(0), l = station(s, k);
-  const strip = (id: string, x: number, y: number, sx: number, sy: number, size: number, on: boolean, props: Record<string, unknown>) => (
-    <g {...props} id={id} transform={`translate(${x}, ${y})scale(${sx}, ${sy})`} opacity={on ? 1 : 0} pointerEvents={on ? undefined : "none"}>
-      <rect transform={translate(-PITCH / 2 - 7, -ROW / 2 + 2)} width={ROWS} height={ROW - 4} rx={16} fill={PALE[(size + 1) % 6]} stroke={DARK[(size + 1) % 6]} strokeWidth={2.5} />
-      {links(size, PITCH, across(10))}
-    </g>);
-  const end = ui.piece("end"), grip = { ...end, dragologyZIndex: (end.dragologyZIndex as string | false) || 1 }; // over the last coil, whose row it may end
+  const k = s.at, fixed = s.done[k] !== null, n = s.n[k] ?? 0, full = coils(n), rest = loose(n), e = round(s, n), l = station(s, k), g = gap(s), all = turns(s);
+  /** One full turn, at its place or squeezed into the link it closes into. */
+  const turn = (id: string, t: number, size: number, on: boolean, props: Record<string, unknown>) => {
+    const p = on ? DIAL : waiting(t), r = DIAL.out - g * (all - t - 0.5);
+    return (
+      <g {...props} id={id} transform={`translate(${p.x}, ${p.y})scale(${on ? 1 : n2((RX * PITCH) / r)}, ${on ? 1 : n2((RY * PITCH) / r)})`} opacity={on ? 1 : 0} pointerEvents={on ? undefined : "none"}>
+        <path d={track(s, 10 * t, 10 * t + 10)} fill="none" stroke={DARK[(size + 1) % 6]} strokeWidth={g - 1} />
+        <path d={track(s, 10 * t, 10 * t + 10)} fill="none" stroke={PALE[(size + 1) % 6]} strokeWidth={g - 4} />
+        {wound(s, size, 10 * t, 10 * t + 10)}
+      </g>);
+  };
+  const end = ui.piece("end"), grip = { ...end, dragologyZIndex: (end.dragologyZIndex as string | false) || 1 }; // over the last turn, which it may end
   return [
-    <g id="beam"><path d={`M${n2(l.x + 6)} ${LINE.y}L${REEL.x + 20} ${REEL.y + REEL.h}H${REEL.x + REEL.w - 20}L${n2(l.x + l.w - 6)} ${LINE.y}z`} fill="#dbeafe" /></g>,
-    <g id="reel" transform={translate(REEL.x, REEL.y)}>
-      <rect width={REEL.w} height={REEL.h} rx={16} fill="#eef2f7" stroke={C.accent} strokeWidth={3} />
-      <g>{Array.from({ length: 10 }, (_, r) => (
-        <g transform={translate(12, 12 + r * ROW)}>
-          <rect width={ROWS} height={ROW - 4} rx={16} fill="#dfe6ef" />
-          <text transform={translate(ROWS + 27, 22)} textAnchor="middle" fontSize={16} fontWeight={600} fill={C.muted}>{String(10 * (r + 1))}</text>
-        </g>))}</g>
-      <g opacity={fixed ? 1 : 0} transform={translate(endAt(((s.done[k] ?? 0) + 9) % 10 + 1).x - REEL.x, 8)}>
-        <rect transform={translate(-19, 0)} width={38} height={REEL.h - 16} rx={19} fill={METAL[k % 6]} opacity={0.5} />
-        <path d={`M0 10V${REEL.h - 26}`} stroke={DARK[k % 6]} strokeWidth={2.5} strokeDasharray="2 7" strokeLinecap="round" />
+    <g id="beam"><path d={`M${n2(l.x + 6)} ${LINE.y}L${DIAL.x - 150} ${DIAL.y + 130}H${DIAL.x + 150}L${n2(l.x + l.w - 6)} ${LINE.y}z`} fill="#dbeafe" /></g>,
+    <g id="reel" transform={translate(DIAL.x, DIAL.y)}>
+      <circle r={DIAL.r} fill="#eef2f7" stroke={C.accent} strokeWidth={3} />
+      <path d={track(s, 0, 10 * all)} fill="none" stroke="#dbe3ed" strokeWidth={g - 3} />
+      <g>{Array.from({ length: 10 }, (_, d) => {
+        const x = Math.cos((d / 5 - 0.5) * Math.PI), y = Math.sin((d / 5 - 0.5) * Math.PI);
+        return (
+          <g>
+            <path d={`M${n2(x * 34)} ${n2(y * 34)}L${n2(x * 184)} ${n2(y * 184)}`} stroke="#fff" strokeWidth={2.5} />
+            <text transform={translate(x * 193, y * 193 + 6)} textAnchor="middle" fontSize={17} fontWeight={700} fill={C.muted}>{String(d)}</text>
+          </g>);
+      })}</g>
+      <g opacity={fixed ? 1 : 0} transform={`rotate(${loose(s.done[k] ?? 0) * 36})`}>
+        <path d="M0 -40V-186" stroke={METAL[k % 6]} strokeWidth={30} strokeLinecap="round" opacity={0.5} />
+        <path d="M0 -40V-186" stroke={DARK[k % 6]} strokeWidth={2.5} strokeDasharray="2 7" strokeLinecap="round" />
       </g>
     </g>,
     <g id="wait" opacity={k > 0 ? 1 : 0}>
       <rect transform={translate(WAIT.x, WAIT.y)} width={WAIT.w} height={WAIT.h} rx={16} fill="#eef2f7" stroke={C.line} strokeWidth={2} strokeDasharray="7 6" />
     </g>,
     // the coils a squeeze has closed lie, squeezed, where the links wait that they closed into
-    <g id="squeezed">{Array.from({ length: k > 0 ? s.came[k] : 0 }, (_, r) => strip(`coil${k - 1}.${r}`, waiting(r).x - 23, waiting(r).y, 0.1, 0.9, k - 1, false, {}))}</g>,
+    <g id="squeezed">{Array.from({ length: k > 0 ? s.came[k] : 0 }, (_, r) => turn(`coil${k - 1}.${r}`, r, k - 1, false, {}))}</g>,
     // one that a pull has taken leaves its place empty
     <g id="waits">{Array.from({ length: s.came[k] }, (_, r) => (
       <g id={`wait${k}.${r}`} transform={translate(waiting(r).x, waiting(r).y)}>
@@ -279,11 +315,12 @@ function reel(s: S, ui: Ui): Svgx[] {
         <path d={ring(0, PITCH)} fill="none" stroke={METAL[k % 6]} strokeWidth={2} strokeDasharray="4 5" opacity={r < s.took[k] ? 1 : 0} />
       </g>))}</g>,
     view(s),
-    <g id="coils">{Array.from({ length: full }, (_, r) => strip(`coil${k}.${r}`, o.x, cell(r * 10).y, 1, 1, k, true, ui.piece(`coil${k}.${r}`)))}</g>,
-    <g id="rests">{rest ? <g id={`rest${k}.${rest}`} transform={translate(o.x, cell(full * 10).y)}>{links(k, PITCH, across(rest))}</g> : null}</g>,
-    <g {...grip} transform={translate(e.x, e.y)}>
-      <rect transform={translate(-30, -ROW / 2)} width={54} height={ROW} fill="transparent" />
-      {hook(15, C.accent, n)}
+    <g id="coils">{Array.from({ length: full }, (_, r) => turn(`coil${k}.${r}`, r, k, true, ui.piece(`coil${k}.${r}`)))}</g>,
+    <g id="rests">{rest ? <g id={`rest${k}.${rest}`} transform={translate(DIAL.x, DIAL.y)}>{wound(s, k, 10 * full, n)}</g> : null}</g>,
+    <g id="told" transform={translate(DIAL.x, DIAL.y + 11)} pointerEvents="none"><text textAnchor="middle" fontSize={32} fontWeight={700} fill={C.ink}>{n ? String(n) : ""}</text></g>,
+    <g {...grip} transform={translate(DIAL.x + e.x, DIAL.y + e.y)}>
+      <circle r={22} fill="transparent" />
+      {hook(13, C.accent, n)}
     </g>];
 }
 
@@ -343,7 +380,7 @@ function dive(s: S): Svgx {
         <g opacity={shown ? 1 : 0}>{links(k, each, xs)}</g>
       </g>);
   });
-  const p = 0.45 + 1.1 * (1 - z / t.far), h = REEL.h + 24;
+  const p = 0.45 + 1.1 * (1 - z / t.far), h = 404;
   return (
     <g id="dive" transform={translate(0, SKY.h + 6)} opacity={on ? 1 : 0}>
       <defs><clipPath id="window"><rect width={W} height={h} rx={14} /></clipPath></defs>
