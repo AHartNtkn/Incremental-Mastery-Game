@@ -11,6 +11,8 @@ type S = {
   /** The number was carried in, not given: until a digit is taken down, another may be carried in its stead. */
   carried?: boolean;
   mark?: number[];
+  /** The whole number is to be taken apart, so that carrying down a further digit is a step of that skill. */
+  apart?: boolean;
   /** The 0s laid behind each digit that has been taken down, by the digit's place in the writing. */
   z: Record<number, number>;
 };
@@ -93,8 +95,8 @@ function drops(s: S): Drop<S>[] {
     };
     const home = { x: centre(k, digits.length) - 30, y: 0, w: 60, h: 48 };
     if (z === undefined) {
-      // taking a further digit down, with one already there, is going on to the next part
-      out.push({ piece: `digit${k}`, step: { skill: Object.keys(s.z).length ? "apart.2" : "worth.1" }, to: to(0), zone: plot(k, digits.length) });
+      // where the whole number is being taken apart, taking a further digit down is going on to the next part
+      out.push({ piece: `digit${k}`, step: { skill: s.apart && Object.keys(s.z).length ? "apart.2" : "worth.1" }, to: to(0), zone: plot(k, digits.length) });
       return;
     }
     if (z < MOST) out.push({ piece: "coin", step: { skill: "worth.1" }, to: to(z + 1), zone: plot(k, digits.length) });
@@ -168,11 +170,11 @@ export const placeValue: Kind<S> = {
   name: "What digits are worth",
   skills: {
     "worth.1": "Carry a digit to the ground and lay 0s behind it, one for each step its cubes must grow.",
-    "apart.2": "With one digit on the ground, carry down a further one.",
+    "apart.2": "Taking the whole number apart, with one digit on the ground, carry down a further one.",
   },
   start: (g) => {
     const n = read(g.n), mark = marks(g.mark, n);
-    return { n, z: {}, ...(mark ? { mark } : {}) };
+    return { n, z: {}, ...(mark ? { mark } : {}), ...(g.apart ? { apart: true } : {}) };
   },
   size: () => ({ w: W, h: H }),
   draw,
@@ -180,5 +182,5 @@ export const placeValue: Kind<S> = {
   outlets: (s): Outlet[] => [...(s.n ?? "")].flatMap((d, k) => (k in s.z ? [{ piece: `part${k}`, type: "number", value: part(d, s.z[k]) }] : [])),
   inlets,
   card: (s) => s.n ?? "?",
-  samples: [{ n: "37" }, { n: "10" }, { n: "99" }, { n: "407" }, { n: "3052" }, { n: "90407" }, { n: "99999" }, { n: "10000" }, { n: "7377", mark: "0,2" }, {}],
+  samples: [{ n: "37" }, { n: "407", apart: "yes" }, { n: "10" }, { n: "99" }, { n: "407" }, { n: "3052" }, { n: "90407" }, { n: "99999" }, { n: "10000" }, { n: "7377", mark: "0,2" }, {}],
 };

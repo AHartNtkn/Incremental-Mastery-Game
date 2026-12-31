@@ -21,7 +21,9 @@ const worth = (k: number, z: number) => [down(k), ...Array.from({ length: z }, (
 describe("What digits are worth", () => {
   it("makes each digit's worth from 0s the player lays", () => {
     expect(parts(play(start("37"), ...worth(0, 1), ...worth(1, 0)))).toEqual(["30", "7"]);
-    expect(steps(start("37"), ...worth(0, 1), ...worth(1, 0))).toEqual(["worth.1", "worth.1", "apart.2"]);
+    expect(steps(start("37"), ...worth(0, 1), ...worth(1, 0))).toEqual(["worth.1", "worth.1", "worth.1"]);
+    // only where the whole number is being taken apart is going on to the next digit that skill's step
+    expect(steps(placeValue.start({ n: "37", apart: "yes" }), ...worth(0, 1), ...worth(1, 0))).toEqual(["worth.1", "worth.1", "apart.2"]);
     expect(parts(play(start("90407"), ...worth(0, 4), ...worth(2, 2), ...worth(4, 0)))).toEqual(["90000", "400", "7"]);
   });
   it("lays two 0s at once from the pile of pairs, as far as the most there can be", () => {
