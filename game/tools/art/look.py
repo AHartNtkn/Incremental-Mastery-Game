@@ -140,7 +140,7 @@ def pattern(kind, u, v, face, X, Y, size):
     elif kind == "notepaper":
         over += [(line(Y, 1.7), "#b0d3db"), (np.abs(u - 1.1) < px / 2, "#e88b8b")]
     elif kind == "spokes":
-        light[(np.arctan2(Y - size[4], X - size[3]) * 18 / math.pi) % 1 < .12] -= .05
+        light[(np.arctan2(Y - size[4], X - size[3]) * 18 / math.pi) % 1 < .12] -= .085
     elif kind == "cork":
         tall, wide = 1.3, 1.95
         row = np.floor(Y / tall)
@@ -206,8 +206,8 @@ def _written(p, u, v, size):
 
 
 def _land(land, q):
-    """The colours at points q of a solid whose top is a map: `land` is (which style each point has, the styles as (material, colour or None))."""
-    which, styles = land[0](q), land[1]
+    """The colours at points q of a solid whose top is a map: `land` gives which style each point has and how much lighter it is, and lists the styles as (material, colour or None)."""
+    (which, lighter), styles = land[0](q), land[1]
     c, l = np.zeros((len(q), 3)), np.zeros(len(q))
     for i in np.unique(which):
         k, (mat, own) = which == i, styles[i]
@@ -218,7 +218,7 @@ def _land(land, q):
             for where, h in over:
                 part[where] = colour(h)
         c[k] = part
-    return c, l
+    return c, l + lighter
 
 
 # Light from all round the sky: ten directions, over even heights.
