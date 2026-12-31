@@ -155,8 +155,13 @@ const lay = (s: S, t: number, name?: string): S => {
 function drops(s: S): Drop<S>[] {
   if (s.ran !== undefined || s.a === undefined || s.m === undefined) return [];
   const out: Drop<S>[] = [], k = s.at, here = s.n[k] ?? 0;
+  const c = coils(here), up = k + 1;
+  /** With every full turn squeezed. What was pulled at the next size stays until it is pulled anew. */
+  const squeezed: S | undefined = c && up < s.n.length
+    ? { ...s, at: up, n: at(s.n, k, loose(here)), took: at(at(s.took, k, Math.min(s.took[k], loose(here))), up, 0), came: at(s.came, up, c) } : undefined;
   s.n.forEach((_, i) => {
     if (i === k) return;
+    if (i === up && squeezed) return void out.push({ piece: "lens", step, to: squeezed }, { piece: `hung${i}`, step, zone: AROUND, to: squeezed });
     out.push({ piece: "lens", step: "move", to: { ...s, at: i } });
     out.push({ piece: `hung${i}`, step: "move", zone: AROUND, to: { ...s, at: i } });
   });
@@ -169,17 +174,21 @@ function drops(s: S): Drop<S>[] {
     }
   });
   for (let v = 0; v <= most(s); v++) if (v !== here) out.push({ piece: "end", step, to: { ...s, n: at(s.n, k, v), took: at(s.took, k, Math.min(v, s.came[k])) } });
-  const c = coils(here), up = k + 1;
-  if (c && up < s.n.length) {
-    const to: S = { ...s, at: up, n: at(at(s.n, k, loose(here)), up, null), took: at(at(s.took, k, Math.min(s.took[k], loose(here))), up, 0), came: at(s.came, up, c) };
-    for (let r = 0; r < c; r++) out.push({ piece: `coil${k}.${r}`, step, blend: true, to });
-  }
+  if (squeezed) for (let r = 0; r < c; r++) out.push({ piece: `coil${k}.${r}`, step, blend: true, to: squeezed });
   return out;
 }
 
 // ---- the drawing ---------------------------------------------------------------------------------------------------
 const NIGHT = "#1e2a4a", IRON = "#8fa3c8", LAMP = "#fde68a";
 const pylon = (): Svgx => <path d="M-9 86L-3 0h6L9 86M-7 60L5 34M7 60L-5 34" fill="none" stroke={IRON} strokeWidth={3} strokeLinejoin="round" />;
+/** Once the picture has shown that the cable misses: the first size, from the ones up, that hangs wrong. */
+function wrong(s: S): number {
+  if (s.ran === undefined) return -1;
+  const t = timing(s), need = String(span(s) * (spans(s) ?? 1));
+  return !t.meets && s.ran >= t.fly + t.dive ? s.n.findIndex((_, k) => loose(lies(s, k)) !== Number(need[need.length - 1 - k] ?? 0)) : -1;
+}
+/** Whether the player put a digit in the place of the span that made size `k` hang wrong: then the mark goes there. */
+const mine = (s: S, k: number) => s.done[k] !== null && s.a?.[s.a.length - 1 - k] === "?";
 /** The hung cable's line, up to `q` spans: always the same number of points, so that it grows smoothly. */
 function sag(m: number, q: number): string {
   const f = (W - 68) / m, out: string[] = [];
@@ -234,7 +243,7 @@ function sky(s: S): Svgx {
 
 /** The number of spans, and the loose digits. */
 function beside(s: S, ui: Ui): Svgx[] {
-  const lost = s.tiles.length > 0;
+  const lost = s.tiles.length > 0, off = wrong(s), bad = off >= 0 && mine(s, off) ? String(s.a!.length - 1 - off) : undefined;
   return [
     <g id="sign" opacity={s.ran === undefined ? 1 : 0}>
       <rect transform={translate(10, SKY.h + 10)} width={190} height={66} rx={12} fill="#f1f5f9" stroke={C.line} strokeWidth={1.5} />
@@ -248,7 +257,8 @@ function beside(s: S, ui: Ui): Svgx[] {
     ...s.tiles.flatMap((d, t) => {
       const from = Object.keys(s.laid).find((x) => s.laid[x] === t), places = from === undefined ? [inRack(t)] : seen(s, from);
       const on = s.ran === undefined || (from !== undefined && from !== "m");
-      return places.map((r, i) => <g {...ui.piece(`loose${t}.${i}`)} opacity={on ? 1 : 0} transform={translate(r.x, r.y)}>{big(d, r, true)}</g>);
+      return places.map((r, i) => <g {...ui.piece(`loose${t}.${i}`)} opacity={on ? 1 : 0} transform={translate(r.x, r.y)}>{big(d, r, true)}
+        <rect transform={translate(-1, -1)} width={r.w + 2} height={r.h + 2} rx={8} fill="none" stroke="#dc2626" strokeWidth={4} strokeDasharray="7 4" opacity={bad !== undefined && from === bad ? 1 : 0} /></g>);
     })];
 }
 
@@ -279,6 +289,7 @@ function reel(s: S, ui: Ui): Svgx[] {
     const p = on ? DIAL : waiting(t), r = DIAL.out - g * (all - t - 0.5);
     return (
       <g {...props} id={id} transform={`translate(${p.x}, ${p.y})scale(${on ? 1 : n2((RX * PITCH) / r)}, ${on ? 1 : n2((RY * PITCH) / r)})`} opacity={on ? 1 : 0} pointerEvents={on ? undefined : "none"}>
+        <circle r={t ? 0 : r} fill="transparent" />
         <path d={track(s, 10 * t, 10 * t + 10)} fill="none" stroke={DARK[(size + 1) % 6]} strokeWidth={g - 1} />
         <path d={track(s, 10 * t, 10 * t + 10)} fill="none" stroke={PALE[(size + 1) % 6]} strokeWidth={g - 4} />
         {wound(s, size, 10 * t, 10 * t + 10)}
@@ -318,6 +329,11 @@ function reel(s: S, ui: Ui): Svgx[] {
     <g id="coils">{Array.from({ length: full }, (_, r) => turn(`coil${k}.${r}`, r, k, true, ui.piece(`coil${k}.${r}`)))}</g>,
     <g id="rests">{rest ? <g id={`rest${k}.${rest}`} transform={translate(DIAL.x, DIAL.y)}>{wound(s, k, 10 * full, n)}</g> : null}</g>,
     <g id="told" transform={translate(DIAL.x, DIAL.y + 11)} pointerEvents="none"><text textAnchor="middle" fontSize={32} fontWeight={700} fill={C.ink}>{n ? String(n) : ""}</text></g>,
+    <g id="tens" dragologyZIndex={1} transform={translate(DIAL.x, DIAL.y)} pointerEvents="none">{Array.from({ length: all - 1 }, (_, t) => (
+      <g transform={translate(0, round(s, 10 * t + 10).y)}>
+        <rect transform={translate(-11, -7)} width={22} height={14} rx={7} fill={t < full ? C.ink : "#fff"} opacity={t < full ? 1 : 0.8} />
+        <text transform={translate(0, 4.5)} textAnchor="middle" fontSize={12} fontWeight={700} fill={t < full ? "#fff" : C.muted}>{String(10 * t + 10)}</text>
+      </g>))}</g>,
     <g {...grip} transform={translate(DIAL.x + e.x, DIAL.y + e.y)}>
       <circle r={22} fill="transparent" />
       {hook(13, C.accent, n)}
@@ -326,9 +342,7 @@ function reel(s: S, ui: Ui): Svgx[] {
 
 function hung(s: S, ui: Ui): Svgx[] {
   const l = station(s, s.at), playing = s.ran !== undefined;
-  // once the picture has shown that the cable misses, the first size, from the ones up, that hangs wrong
-  const t = playing ? timing(s) : undefined, need = String(span(s) * (spans(s) ?? 1));
-  const off = t && !t.meets && s.ran! >= t.fly + t.dive ? s.n.findIndex((_, k) => loose(lies(s, k)) !== Number(need[need.length - 1 - k] ?? 0)) : -1;
+  const off = wrong(s);
   return [
     <g id="line">
       {s.n.map((_, k) => {
@@ -339,7 +353,7 @@ function hung(s: S, ui: Ui): Svgx[] {
             <g>{n ? <g id={`hang${k}.${n}`} pointerEvents="none" transform={translate(r.w - 9 - w * (n - 0.5), 24)}>{links(k, w, Array.from({ length: n }, (_, i) => i * w))}</g> : null}</g>
             <text transform={translate(r.w / 2, 66)} textAnchor="middle" fontSize={26} fontWeight={700} fill={C.ink}>{touched(s, k) ? String(n) : ""}</text>
             <g>{Array.from({ length: 9 }, (_, i) => <rect transform={translate(10 + (i % 3) * 8, 42 + Math.floor(i / 3) * 11)} width={6} height={9} rx={3} fill={METAL[(k + 1) % 6]} stroke={DARK[(k + 1) % 6]} opacity={i < coils(s.n[k] ?? 0) ? 1 : 0} />)}</g>
-            <rect transform={translate(4, 2)} width={r.w - 8} height={r.h - 4} rx={11} fill="none" stroke="#dc2626" strokeWidth={5} strokeDasharray="10 6" opacity={k === off ? 1 : 0} />
+            <rect transform={translate(4, 2)} width={r.w - 8} height={r.h - 4} rx={11} fill="none" stroke="#dc2626" strokeWidth={5} strokeDasharray="10 6" opacity={k === off && !mine(s, k) ? 1 : 0} />
           </g>);
       })}
     </g>,

@@ -47,6 +47,12 @@ describe("Cable", () => {
     const s = pull(cable.start({ a: "BA7", b: "4" }), 0, 28);
     expect(result(pull(squeeze(s, 0), 1, 34)).line).toBe("48");
   });
+  it("squeezes with the window too, and leaves what was pulled at the next size until it is pulled anew", () => {
+    let s = pull(cable.start({ a: "47", b: "6", made: "242" }), 0, 42);
+    s = look(s, 1);
+    expect([s.n[0], s.n[1], s.came[1]]).toEqual([2, 4, 4]);
+    expect(result(s)).toEqual({ line: "242" });
+  });
   it("plays out what was handed in without a move left in it", () => {
     for (const s of [solve("9999", 9), pull(cable.start({ a: "47", b: "6" }), 0, 3)]) {
       const film = cable.submitted!(s);
