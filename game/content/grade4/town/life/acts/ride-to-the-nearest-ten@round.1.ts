@@ -1,12 +1,13 @@
 /** Ride to the nearest ten: each pushes a little coaster car up the track, one to 32 and one to 37, hops in and they let
- *  go together, arms up: 32 rolls back to 30 and 37 on to 40. Then the one from 40 tries to stop at 35, pushes up to the
- *  very top, wobbles there, this way and that, and is carried off to 40 while the other points and laughs. */
+ *  go together, arms up: 32 rolls back to 30 and 37 on to 40. Then the one at 40 tries to stop at 35: turns the car's number
+ *  card over from 37 to 35, pushes up to the very top, wobbles there, this way and that, and is carried off to 40 while the
+ *  other points and laughs. At last the card is turned back to 37. */
 import type { Dot, Solids } from "../../../../../src/life/draw";
 import type { Act, Arm, Face, Pose } from "../../../../../src/life/figure";
 import { span, swing } from "../../../../../src/life/motion";
 import { C45 } from "../../../../../src/life/pixels";
 
-const LOOP = 336;
+const LOOP = 384;
 const ease = (k: number, a: number, b: number) => swing(span(k, a, b));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const PIXEL = .1414;
@@ -24,7 +25,9 @@ const SIDE = [-1, 1];
 const PARK = [-4.1, 4.1], START = [-2.76, 1.95];
 const GO = 118, ROLL = [30, 40];
 // The second try, from 40 to the very top.
-const UP = 190, TOPPED = 244, IN = 260, TIP = 290, DOWN = 316;
+const UP = 214, TOPPED = 268, IN = 284, TIP = 314, DOWN = 340;
+/** When the number card of car 37 is turned over, to 35 and, at the end, back again. */
+const FLIPS = [[190, 206], [364, 380]];
 
 /** Where the wobble at the top leaves the car at frame t of it: rocking toward 30 and toward 40, wider each time. */
 const rock = (t: number) => .34 * Math.sin(2 * Math.PI * t / 20) * swing(t / 16);
@@ -92,6 +95,13 @@ function push(i: number, k: number, from: number, to: number, blink: boolean): P
   return onTrack(i, at, h, { face, blink, arms: on < .7 ? HANG : PUSH, step: walking ? Math.floor(k / 4) % 4 : undefined, lean: 0 });
 }
 
+/** At the car, on tiptoe, turning its card over from frame a to frame b; a step aside first, so as not to hide it. */
+function turnCard(k: number, [a, b]: number[], blink: boolean): Pose {
+  const near = ease(k, a - 4, a) - ease(k, b - 2, b + 2), reach = ease(k, a - 3, a + 2) - ease(k, b - 4, b), turn = ease(k, a, b);
+  const up = mix(-.32, .22 + .2 * Math.sin(Math.PI * turn), reach);
+  return { face: 3, blink, dx: .25 * near, hop: .25 * reach, arms: [[-1, .06, .42 * reach, up], [1, .06, .42 * reach, up]] };
+}
+
 /** Little strokes of laughter beside the head, now to one side, now higher. */
 const ha = (n: number): Pose["hold"] => (_s, body) => {
   const c = n ? -8 : -6, r = Math.round(((body.eyeline ?? 1.1) + .5) * C45 * 10) + n * 2;
@@ -99,7 +109,7 @@ const ha = (n: number): Pose["hold"] => (_s, body) => {
 };
 
 function pose(i: number, k: number): Pose {
-  const blink = (i ? [10, 11, 88, 89, 176, 177, 232, 233, 330, 331] : [6, 7, 68, 69, 92, 93, 204, 205, 252, 253, 327, 328]).includes(k);
+  const blink = (i ? [10, 11, 88, 89, 176, 177, 256, 257, 360, 361] : [6, 7, 68, 69, 92, 93, 204, 205, 276, 277, 351, 352]).includes(k);
   const home: Pose = { face: SEATS[i].face, arms: HANG, blink };
   const arrive = i ? 78 : 62, landed = GO + ROLL[i];
 
@@ -116,31 +126,32 @@ function pose(i: number, k: number): Pose {
 
   // Round two: one tries to stop at 35, the other watches.
   if (i === 0) {
-    if (k < 262) return home;
-    if (k < 282) return { face: 1, arms: [[-1, .06, 0, -.32], [1, .05, .4, .12]], blink };   // look at that
-    if (k < 322) {   // points and laughs, shaking
-      const beat = Math.floor((k - 282) / 4) % 2;
-      return { face: 0, lean: beat ? .07 : .03, hop: beat ? .1 : 0, blink: k >= 292, arms: [[-1, -.08, .2, beat ? -.16 : -.22], [1, .48, .05, beat ? .22 : .16]], hold: ha(Math.floor((k - 282) / 8) % 2) };
+    if (k < 286) return home;
+    if (k < 306) return { face: 1, arms: [[-1, .06, 0, -.32], [1, .05, .4, .12]], blink };   // look at that
+    if (k < 346) {   // points and laughs, shaking
+      const beat = Math.floor((k - 306) / 4) % 2;
+      return { face: 0, lean: beat ? .07 : .03, hop: beat ? .1 : 0, blink: k >= 316, arms: [[-1, -.08, .2, beat ? -.16 : -.22], [1, .48, .05, beat ? .22 : .16]], hold: ha(Math.floor((k - 306) / 8) % 2) };
     }
     return home;
   }
+  if (k < UP - 8) return turnCard(k, FLIPS[0], blink);
   if (k < TOPPED + 2) return push(1, k, UP, TOPPED, blink);
   if (k < IN) return hopIn(1, 0, span(k, TOPPED + 2, IN));
   if (k < TIP) {   // arms out, one up and one down, against the rocking
     const x = car(1, k), tip = x / .34, on = swing((k - IN) / 8);
     return riding(1, x, { lean: -.13 * tip, arms: [[-1, .42, 0, .1 + .26 * tip * on], [1, .42, 0, .1 - .26 * tip * on]], blink: k === IN + 6 });
   }
-  if (k < 320) {   // and off it goes
+  if (k < 344) {   // and off it goes
     const t = ease(k, TIP, TIP + 8);
     return riding(1, car(1, k), { arms: [[-1, mix(.42, .32, t), .05, mix(.1, .44, t)], [1, mix(.42, .32, t), .05, mix(.1, .44, t)]], blink: k >= DOWN });
   }
-  if (k < 334) return hopOut(1, PARK[1], k, 320, 334, home);
-  return home;
+  if (k < 358) return hopOut(1, PARK[1], k, 344, 358, home);
+  return turnCard(k, FLIPS[1], blink);
 }
 
 // ---- the cars, pixel by pixel so that they tilt with the track and their numbers stay crisp
-const DIGIT: Record<string, string> = { "2": "111 001 111 100 111", "3": "111 001 111 001 111", "7": "111 001 010 010 010" };
-const INK = "#10142b", PATCH = "#faf3e0", RED = "#c34a48", DEEPRED = "#7c2938", TYRE = "#230820", HUB = "#e6e3e3";
+const DIGIT: Record<string, string> = { "2": "111 001 111 100 111", "3": "111 001 111 001 111", "5": "111 100 111 001 111", "7": "111 001 010 010 010" };
+const INK = "#10142b", PATCH = "#faf3e0", HALFWAY = "#f9cc69", RED = "#c34a48", DEEPRED = "#7c2938", TYRE = "#230820", HUB = "#e6e3e3";
 /** Car 32 is blue and car 37 purple, so that neither is taken for the yellow ones standing behind: outline, body, shine. */
 const PAINT = [["#1e3986", "#3d6db5", "#7bb4e0"], ["#4d2b73", "#745f99", "#ac98c4"]];
 
@@ -157,7 +168,7 @@ function body(u: number, v: number, [, mid, light]: string[]): string | undefine
 }
 
 /** Car i with its middle on the track at x, in its piece's picture. */
-function drawCar(number: string, x: number, paint: string[]): Dot[] {
+function drawCar(number: string, x: number, paint: string[], half = 3): Dot[] {
   const a = Math.atan(slope(x) * C45), c = Math.cos(a), s = Math.sin(a);
   // The canvas pixel of the track under it, from the piece's own.
   const left = x * 10 - Math.round(x * 10), top = Math.round((-.38 + FOOT) * C45 * 10) - track(x) * C45 * 10;
@@ -173,10 +184,17 @@ function drawCar(number: string, x: number, paint: string[]): Dot[] {
     const rim = !at(i - 1, j) || !at(i + 1, j) || !at(i, j - 1) || !at(i, j + 1);
     put(i, j, rim && q !== TYRE && q !== HUB ? (q === RED || q === DEEPRED ? TYRE : paint[0]) : q);
   }
-  // Its number, upright, on a white patch.
-  for (let j = -3; j <= 3; j++) for (let i = -4; i <= 4; i++) put(mi + i, mj + j, PATCH);
-  [...number].forEach((n, d) => DIGIT[n].split(" ").forEach((row, j) => [...row].forEach((bit, i) => { if (bit === "1") put(mi - 3 + d * 4 + i, mj - 2 + j, INK); })));
+  // Its number, upright, on a card: white, or for 35 the yellow of the halfway sign. A card being turned over is seen
+  // `half` pixels high each way from its middle.
+  for (let j = -half; j <= half; j++) for (let i = -4; i <= 4; i++) put(mi + i, mj + j, number === "35" ? HALFWAY : PATCH);
+  if (half >= 2) [...number].forEach((n, d) => DIGIT[n].split(" ").forEach((row, j) => [...row].forEach((bit, i) => { if (bit === "1") put(mi - 3 + d * 4 + i, mj - 2 + j, INK); })));
   return dots;
+}
+/** What car i says at frame k, and how much of its card is seen: a turn shows its edge halfway through. */
+function card(i: number, k: number): [string, number] {
+  if (!i) return ["32", 3];
+  const [out, back] = FLIPS.map(([a, b]) => ease(k, a, b));
+  return [out >= .5 && back < .5 ? "35" : "37", Math.round(3 * Math.abs(Math.cos(Math.PI * (out + back))))];
 }
 const nowhere = (s: Solids) => { s.floor = [99, 99, 99, 99]; };
 
@@ -199,9 +217,9 @@ export default {
   least: 2,
   pose,
   stand: [
-    ...["32", "37"].map((number, i) => ({
+    ...[0, 1].map((i) => ({
       x: (k: number) => Math.round(car(i, k) * 10) / 10, y: -.38,
-      draw: (s: Solids, k: number) => { nowhere(s); return drawCar(number, car(i, k), PAINT[i]); },
+      draw: (s: Solids, k: number) => { nowhere(s); const [number, half] = card(i, k); return drawCar(number, car(i, k), PAINT[i], half); },
     })),
     ...posts,
   ],

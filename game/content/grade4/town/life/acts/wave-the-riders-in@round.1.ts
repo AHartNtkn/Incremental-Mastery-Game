@@ -20,7 +20,10 @@ const GAP = APART - IN[WAVER] + IN[FRIEND];
 /** The frames at which things happen. */
 const CAR = 48, OFF = 62, CAUGHT = 84, ON = 100, BACK = 150, HOME = 170, ROLL = 176, GONE = 228;
 /** The height over the platform to which the cap flies. */
-const APEX = 3.55;
+const APEX = 2.2;
+/** The highest a worn cap may reach under the eave: the taller ones stand a little lower (hop), as if nearer the edge. */
+const EAVE = 2.5;
+function duck(p: Body, z: number) { return Math.min(0, EAVE - (z + .45)); }
 
 // ---- The cap. ----
 
@@ -37,8 +40,8 @@ function seated(s: Solids, p: Body): number {
   const top = Math.max(...s.list.filter((q) => !(q.kind === "ball" && q.r === .075)).map((q) => q.hi[2]));
   return Math.max(top - .1, (p.eyeline ?? top - .4) + .27);
 }
-/** The arc's half on one side of the apex: `u` 0 at the apex and 1 at the end at height z. */
-const arc = (z: number, u: number) => z + (APEX - z) * (1 - u * u);
+/** The arc's half on one side of the apex: `u` 0 at the apex and 1 at the end at height z, both in the holder's measure. */
+const arc = (z: number, apex: number, u: number) => z + (apex - z) * (1 - u * u);
 /** The cap's flight, 0 on the waver's side to 1 on the friend's. */
 const flight = (k: number) => (k < BACK ? span(k, OFF, CAUGHT) : 1 - span(k, BACK + 4, HOME));
 
@@ -46,7 +49,8 @@ const flight = (k: number) => (k < BACK ? span(k, OFF, CAUGHT) : 1 - span(k, BAC
 const circling = (k: number) => ((k - 22) / 16) * 2 * Math.PI;
 
 const waverHold = (k: number): Hold => (s, p, hands) => {
-  const z = seated(s, p), t = flight(k);
+  const z = seated(s, p), t = flight(k), low = duck(p, z);
+  p.pose.hop = (p.pose.hop ?? 0) + low;
   // The station's round bat, carried on past the hand, so that the circles are big ones.
   const bat: Dot[] = [];
   if (hands[0] && k >= 24 && k < CAUGHT + 4) {
@@ -59,7 +63,7 @@ const waverHold = (k: number): Hold => (s, p, hands) => {
     }
   }
   if (k < OFF || k >= HOME) return [...bat, ...cap(s, p.at(z)[0], 0, z + p.up, p.face)];
-  if (t < .5) return [...bat, ...cap(s, GAP * t, -.05, arc(z, 2 * t), t < .25 ? p.face : 3)];
+  if (t < .5) return [...bat, ...cap(s, GAP * t, -.05, arc(z, APEX - low, 2 * t), t < .25 ? p.face : 3)];
   return bat;
 };
 
@@ -67,7 +71,7 @@ const waverHold = (k: number): Hold => (s, p, hands) => {
 const DIGITS: Record<string, string[]> = { "3": ["###", "..#", "###", "..#", "###"], "8": ["###", "#.#", "###", "#.#", "###"] };
 function bubble(z: number): Dot[] {
   const INK = "#2b2140", PAPER = "#faf3e0", m: Dot[] = [];
-  const put = (i: number, j: number, c: string) => m.push([(i + .5) / 10, -.4, z + (j + .5) / 7.07, c]);
+  const put = (i: number, j: number, c: string) => m.push([(i + .5) / 10, 0, z + (j + .5) / 7.07, c]);
   for (let i = -6; i <= 6; i++) for (let j = 3; j <= 11; j++) {
     const side = Math.abs(i) === 6, end = j === 3 || j === 11;
     if (!(side && end)) put(i, j, side || end ? INK : PAPER);
@@ -78,19 +82,19 @@ function bubble(z: number): Dot[] {
 }
 
 const friendHold = (k: number): Hold => (s, p, hands) => {
-  const z = seated(s, p), t = flight(k), head: V3 = [p.at(z)[0], 0, z + p.up], dots: Dot[] = [];
-  if (k >= CAR + 6 && k < CAR + 34) dots.push(...bubble(Math.max(2.5, z + .35)));
+  const z = seated(s, p), t = flight(k), head: V3 = [p.at(z)[0], 0, z + p.up], dots: Dot[] = [], low = duck(p, z);
+  p.pose.hop = (p.pose.hop ?? 0) + low;
   // The hand that catches it: the one on the waver's side.
   const hand = hands[0];
   if (k >= OFF && k < HOME && t >= .5) {
     if (k < BACK) {
       const to: V3 = hand ?? head, at: V3 = [to[0], to[1] - .1, to[2] + .05];
-      if (k < CAUGHT) dots.push(...cap(s, mix(-GAP / 2, at[0], 2 * t - 1), at[1], arc(at[2], 2 - 2 * t), 3));
+      if (k < CAUGHT) dots.push(...cap(s, mix(-GAP / 2, at[0], 2 * t - 1), at[1], arc(at[2], APEX - low, 2 - 2 * t), 3));
       else {
         const on = ease(k, ON - 10, ON);
         dots.push(...cap(s, mix(at[0], head[0], on), mix(at[1], 0, on), mix(at[2], head[2], on) + .3 * Math.sin(Math.PI * on), on > .5 ? p.face : 3));
       }
-    } else dots.push(...cap(s, mix(-GAP / 2, head[0], 2 * t - 1), 0, arc(head[2], 2 - 2 * t), 3));
+    } else dots.push(...cap(s, mix(-GAP / 2, head[0], 2 * t - 1), 0, arc(head[2], APEX - low, 2 - 2 * t), 3));
   } else if (k >= CAUGHT && k < BACK + 4) dots.push(...cap(s, head[0], 0, head[2], p.face));
   return dots;
 };
@@ -168,10 +172,10 @@ const HALF = 3.8, LOW = 2.75, HIGH = 5.9, YELLOW = "#ffd414";
 const bump = (x: number) => (1 + Math.cos(Math.PI * Math.min(1, Math.abs(x) / HALF))) / 2;
 const rail = (x: number) => LOW + (HIGH - LOW) * bump(x);
 /** Where car 37 stands, behind which this one waits, and where it pulls up. */
-const HID = .8, STOP = 2.4;
+const HID = .8, STOP = 1.95;
 function along(k: number): number {
-  if (k < CAR + 16) return mix(HID, STOP + .22, Math.pow(span(k, CAR, CAR + 16), 1.5));
-  if (k < ROLL) return mix(STOP + .22, STOP, ease(k, CAR + 16, CAR + 26));
+  if (k < CAR + 16) return mix(HID, STOP + .12, Math.pow(span(k, CAR, CAR + 16), 1.5));
+  if (k < ROLL) return mix(STOP + .12, STOP, ease(k, CAR + 16, CAR + 26));
   return mix(STOP, HID, ease(k, ROLL, GONE));
 }
 const out = (k: number) => k > CAR && k < GONE - 2;
@@ -184,30 +188,23 @@ function car(s: Solids, k: number): Dot[] | void {
   const at = along(k), slope = (rail(at + .05) - rail(at - .05)) / .1, c = 1 / Math.hypot(slope, 1), sn = slope * c;
   const on = (a: number, up: number): [number, number] => [at + a * c - up * sn, rail(at) + a * sn + up * c];
   const X = (x: number) => x - 5 - CX, Y = (y: number) => y + .45 - CY, Z = (z: number) => z - 2.3, lift = (y: number) => -.22 - y;
-  const disc = (m: string, x: number, y: number, z: number, r: number, d: number) => s.disc(m, X(x), Y(y), Z(z + lift(y)), r, d);
-  let [x, z] = on(-.72, 2.3);
-  disc("yellow", x, -.5, z, .46, .3);
-  for (const a of [-.25, 0, .25]) { [x, z] = on(a, 1.75); s.disc(YELLOW, X(x), Y(-.58), Z(z + lift(-.58)), .9, .4); }
-  [x, z] = on(0, 1.75);
-  const sx = x, sz = z + lift(-.75);
-  s.box(YELLOW, X(sx), Y(-.75), Z(sz) - .73, 1.46, .1, 1.46);
-  const [x0, z0] = on(-.9, .9), [x1, z1] = on(.9, .9);
-  for (let i = 0; i <= 24; i++) s.ball("red", X(mix(x0, x1, i / 24)), Y(-.63), Z(mix(z0, z1, i / 24) + lift(-.63)) + .12, .18);
-  for (const a of [-.62, .62]) {
-    const [wx, wz] = on(a, .45);
-    disc("black", wx, -.9, wz, .4, .3);
-    s.disc("cream", X(wx), Y(-.96), Z(wz + lift(-.9)), .15, .08);
+  const ball = (m: string, a: number, up: number, y: number, r: number) => { const [x, z] = on(a, up); s.ball(m, X(x), Y(y), Z(z + lift(y)), r); };
+  // A small low tub with its number straight on it, so that whoever waits for it stays in view.
+  const [bx, bz] = on(-.6, 1.05), [tx, tz] = on(0, .95);
+  s.disc("yellow", X(bx), Y(-.5), Z(bz + lift(-.5)), .34, .2);
+  s.disc(YELLOW, X(tx), Y(-.75), Z(tz + lift(-.75)), .66, .3);
+  for (let i = 0; i <= 20; i++) ball("red", mix(-.8, .8, i / 20), .42, -.85, .15);
+  for (const a of [-.55, .55]) {
+    const [wx, wz] = on(a, .25);
+    s.disc("black", X(wx), Y(-.95), Z(wz + lift(-.95)), .28, .15);
+    s.disc("white", X(wx), Y(-1.01), Z(wz + lift(-.95)), .12, .06);
   }
-  // Its number, level, as on car 37.
-  const m: Dot[] = [];
-  for (const [n, d] of ["3", "8"].entries()) DIGITS[d].forEach((row, j) => [...row].forEach((ch, i) => {
-    if (ch !== "#") return;
-    for (let u = 0; u < 2; u++) for (let v = 0; v < 2; v++) m.push([X(sx) + (-7 + n * 8 + 2 * i + u + .5) / 10, Y(-.97), Z(sz) + (5 - 2 * j - v - .5) / 7.07, "#10142b"]);
-  }));
+  const m: Dot[] = [], nz = tz + lift(-.99) + .06;
+  for (const [n, d] of ["3", "8"].entries()) DIGITS[d].forEach((row, j) => [...row].forEach((ch, i) => ch === "#" && m.push([X(tx) + (-3 + n * 4 + i + .5) / 10, Y(-.99), Z(nz) + (2 - j + .5) / 7.07, "#10142b"])));
   // Lines of speed up the track behind it, while it is fast.
   if (k >= CAR + 8 && k < CAR + 20) {
     const fade = span(k, CAR + 14, CAR + 20);
-    for (const [up, from, long] of [[.8, 1.25, .9], [1.7, 1.45, 1.1], [2.5, 1.2, .7]]) for (let d = from + fade * long * .6; d < from + long; d += .07) {
+    for (const [up, from, long] of [[.35, 1, .8], [.85, 1.15, 1], [1.35, .95, .6]]) for (let d = from + fade * long * .6; d < from + long; d += .07) {
       const [lx, lz] = on(-d, up);
       m.push([X(lx), Y(-.97), Z(lz + lift(-.97)), "#faf3e0"]);
     }
@@ -234,6 +231,31 @@ function car37(_s: Solids, k: number): Dot[] | void {
     c === "." ? [] : [[(px + i + .5 - 140) / 10 - 5 - MX, 0, (108 - py - .5 - LIFT) / (10 * Math.SQRT1_2), INKS[c.charCodeAt(0) - 97]]]));
 }
 
+/** The front of station 40's shelter, copied pixel for pixel from roof-40.png as car 37 is: its roof and eave whole, and
+ *  its two front posts. The people and car 38 are under it. */
+const ROOF_INKS = ["#8b5846", "#8d7165", "#724f40", "#f9cc69", "#e3b347", "#6f0f32", "#e16052", "#c39d63", "#a57c5f", "#9e3443", "#4e0632", "#7c2938", "#c34a48", "#926e83", "#a48976", "#745f99", "#c8c1c8", "#230820", "#4e2c2f", "#30151b", "#3a2532"];
+const ROOF: [number, number, string][] = [
+  [53, 172, "............abac............"], [54, 172, "............bddc............"], [55, 172, "...........cdddec..........."], [56, 172, "............ceec............"],
+  [57, 172, "...........fghijk..........."], [58, 172, "........fflgmggljkkk........"], [59, 172, "....flffgmgmggggljljkkkk...."], [60, 172, "nllfgggggmmgggggglljjjjjkkkn"],
+  [61, 172, "nmmggggggmgggggggjljjjjjjlln"], [62, 172, "ngggggggmmgggggggglljjjjjjjn"], [63, 172, "ngggggmmgmggggggggmmlljjjjjn"], [64, 172, "nggggmggmmmmmmmmmmmmjjljjjjn"],
+  [65, 172, "ngggmggggmggggggggmgjjjljjjn"], [66, 172, "nggmgggggmggggggggmggjjjljjn"], [67, 172, "ngmggggggmggggggggmgggjjjljn"], [68, 172, "nmgggggggmggggggggmgggjjjjln"],
+  [69, 172, "nggggggggmggggggggmggggjjjjn"], [70, 172, "nggggggggmggggggggmgggggjjjn"], [71, 172, "nggggggggmggggggggmggggggjjn"], [72, 172, "nggggggggmggggggggmggggggjjn"],
+  [73, 172, "nggggggggmggggggggmgggggggjn"], [74, 172, "nmmmmmmmmmmmmmmmmmmmmmmmmmmn"], [75, 172, "ommmmmmmmmmmmmmmmmmmmmmmmmmn"], [76, 172, "ppqqppppppppppppppppppppqqpp"],
+  [77, 174, "rr"], [77, 196, "rr"], [78, 174, "rr"], [78, 196, "rr"],
+  [79, 174, "rr"], [79, 196, "rr"], [80, 174, "rr"], [80, 196, "rr"],
+  [81, 174, "rr"], [81, 196, "rr"], [82, 174, "rr"], [82, 196, "rr"],
+  [83, 174, "rr"], [83, 196, "rr"], [84, 174, "rr"], [84, 196, "rr"],
+  [85, 174, "sr"], [85, 196, "rr"], [86, 174, "tt"], [86, 196, "tr"],
+  [87, 174, "ts"], [87, 196, "tr"], [88, 174, "ts"], [88, 196, "tr"],
+  [89, 174, "ts"], [89, 196, "tr"], [90, 174, "ts"], [90, 196, "tr"],
+  [91, 174, "ts"], [91, 196, "ts"], [92, 174, "tu"], [92, 196, "tu"],
+  [93, 174, "tt"], [93, 196, "tt"],];
+const RY = -.2, ROOF_LIFT = Math.round((RY + 1.85) * 10 * Math.SQRT1_2);
+function roof(): Dot[] {
+  return ROOF.flatMap(([py, px, row]) => [...row].flatMap((c, i): Dot[] =>
+    c === "." ? [] : [[(px + i + .5 - 140) / 10 - 5, 0, (108 - py - .5 - ROOF_LIFT) / (10 * Math.SQRT1_2), ROOF_INKS[c.charCodeAt(0) - 97]]]));
+}
+
 export default {
   loop: LOOP,
   when: ["morning", "lunch", "evening"],
@@ -243,5 +265,8 @@ export default {
   stand: [
     { x: CX, y: CY, draw: car },
     { x: MX, y: MY, draw: car37 },
+    { needs: "roof-40", x: 0, y: RY, draw: roof },
+    // "38!", called out over the eave.
+    { x: IN[FRIEND] + .15, y: -.3, draw: (_s: Solids, k: number) => (k >= CAR + 6 && k < CAR + 34 ? bubble(2.75) : []) },
   ],
 } satisfies Act;
