@@ -17,6 +17,7 @@
 // - A component can also hold another inside its own picture (`within`).
 
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { dots } from "./look";
 import { renderStateReadOnly, translate, type Draggable, type DragSpecBuilder, type Svgx } from "dragology";
 
 export type Value = unknown;
@@ -120,7 +121,9 @@ export const BENCH: Size = { w: CANVAS.w - RAIL - SIDE - 2 * GAP, h: CANVAS.h - 
 
 type Frame = { x: number; y: number };
 type Layout = { frames: Record<string, Frame>; cards: { id: string; x: number; y: number }[]; rail: { kind: string; x: number; y: number }[]; bench?: Rect };
-const CARD = { w: SIDE - GAP, h: 62 }, ICON = { w: RAIL - GAP, h: 58 };
+/** The strip at the left of a card or a tool that has the dots to take it by. */
+const HOLD = 20;
+const CARD = { w: SIDE - GAP }, ICON = { w: RAIL - GAP, h: 58 };
 
 export function layout(kinds: Kinds, t: Table): Layout {
   const scenes = t.parts.filter((p) => kinds[p.kind].scene), rest = t.parts.filter((p) => !kinds[p.kind].scene);
@@ -140,10 +143,14 @@ export function layout(kinds: Kinds, t: Table): Layout {
     frames[open.id] = { x: bench.x + (bench.w - z.w) / 2, y: bench.y + Math.max(0, (bench.h - z.h) / 2) };
   }
   const away = rest.filter((p) => p.id !== t.open);
-  const step = Math.min(CARD.h + 8, (CANVAS.h - 2 * GAP - CARD.h) / Math.max(1, away.length - 1));
+  // each card is as tall as what it still gives; when they don't all fit, they lie over one another evenly
+  const tall = away.map((p) => cardChips(kinds[p.kind], p).h + 8);
+  const over = away.slice(0, -1).reduce((a, _, i) => a + tall[i], 0), last = tall.length ? tall[tall.length - 1] - 8 : 0;
+  const squeeze = Math.min(1, (CANVAS.h - 2 * GAP - last) / Math.max(1, over));
+  const cardY = away.map((_, i) => GAP + squeeze * tall.slice(0, i).reduce((a, h) => a + h, 0));
   return {
     frames, rail: t.tools.map((kind, i) => ({ kind, x: GAP, y: GAP + 24 + i * (ICON.h + 8) })),
-    cards: away.map((p, i) => ({ id: p.id, x: CANVAS.w - SIDE, y: GAP + i * step })),
+    cards: away.map((p, i) => ({ id: p.id, x: CANVAS.w - SIDE, y: cardY[i] })),
     ...(busy ? { bench } : {}),
   };
 }
@@ -156,6 +163,20 @@ const swap = (t: Table, id: string, s: object, more: Partial<Part> = {}): Part[]
 
 /** What a put-away component still offers: the pieces it can give, until one is carried off. */
 const cardOutlets = (k: AnyKind, p: Part): Outlet[] => (k.outlets?.(p.s) ?? []).filter((o) => !p.taken?.includes(o.piece));
+
+/** The written values on a put-away card, in rows, and the height of the card that holds them. */
+function cardChips(k: AnyKind, p: Part) {
+  const chips: { o: Outlet; x: number; y: number; w: number }[] = [];
+  let x = HOLD, y = 26;
+  for (const o of cardOutlets(k, p)) {
+    if (typeof o.value !== "string") continue;
+    const w = Math.max(26, 12 + o.value.length * 10);
+    if (x > HOLD && x + w > CARD.w - 4) { x = HOLD; y += 30; }
+    chips.push({ o, x, y, w });
+    x += w + 4;
+  }
+  return { chips, h: y + 34 };
+}
 
 export function tableDrops(kinds: Kinds, t: Table): TableDrop[] {
   const lay = layout(kinds, t), out: TableDrop[] = [];
@@ -226,6 +247,15 @@ const INK = "#0f172a", MUTED = "#64748b", LINE = "#cbd5e1";
 /** The typeface of the table. Dragology lifts pieces out of their groups, so it is set on what holds the drawing. */
 export const FONT = "Nunito, 'Segoe UI', Helvetica, Arial, sans-serif";
 
+/** What a tool on the rail and a put-away component lie on, alike because both are carried to the bench: it stands
+ *  proud of the table and has dots down its left edge, HOLD wide, to take it by. */
+const plate = (w: number, h: number, fill = "#ffffff"): Svgx => (
+  <g>
+    <rect transform={translate(1, 3)} width={w} height={h} rx={10} fill={INK} opacity={0.18} />
+    <rect width={w} height={h} rx={10} fill={fill} stroke={MUTED} strokeWidth={1.5} />
+    <g transform={translate(10, h / 2)}>{dots(1, 4, MUTED)}</g>
+  </g>);
+
 /** The table as a dragology drawing. */
 export function tableDraggable(kinds: Kinds): Draggable<Table> {
   return ({ state: t, d, draggedId }) => {
@@ -239,7 +269,7 @@ export function tableDraggable(kinds: Kinds): Draggable<Table> {
     });
     const els: ReactNode[] = [];
     if (lay.bench) els.push(<rect id="bench" transform={translate(lay.bench.x, lay.bench.y)} width={lay.bench.w} height={lay.bench.h} rx={14} fill="#f8fafc" stroke={LINE} strokeDasharray={t.open ? undefined : "7 6"} />);
-    if (lay.bench && !t.open && t.tools.length) els.push(<text id="bench-hint" transform={translate(lay.bench.x + lay.bench.w / 2, lay.bench.y + lay.bench.h / 2)} textAnchor="middle" fontSize={16} fill={MUTED}>Drag a tool here.</text>);
+    if (lay.bench && !t.open && (t.tools.length || lay.cards.length)) els.push(<text id="bench-hint" transform={translate(lay.bench.x + lay.bench.w / 2, lay.bench.y + lay.bench.h / 2)} textAnchor="middle" fontSize={16} fill={MUTED}>Drag a tool here.</text>);
     for (const p of t.parts) {
       const f = lay.frames[p.id];
       if (!f) continue;
@@ -248,26 +278,19 @@ export function tableDraggable(kinds: Kinds): Draggable<Table> {
     }
     for (const r of lay.rail) els.push(
       <g {...grab(`tool-${r.kind}`)} transform={translate(r.x, r.y)}>
-        <rect width={ICON.w} height={ICON.h} rx={10} fill="#ffffff" stroke={MUTED} strokeWidth={1.5} />
-        {lines(kinds[r.kind].name, 12, ICON.w / 2, ICON.h / 2, INK, 13)}
+        {plate(ICON.w, ICON.h)}
+        {lines(kinds[r.kind].name, 11, (ICON.w + HOLD) / 2, ICON.h / 2, INK, 13)}
       </g>);
     for (const c of lay.cards) {
       const p = t.parts.find((q) => q.id === c.id)!, k = kinds[p.kind];
-      const gives = cardOutlets(k, p).filter((o) => typeof o.value === "string");
-      const chip = (o: Outlet) => Math.max(26, 12 + String(o.value).length * 10);
-      let x = 8, y = 26;
-      const at = gives.map((o) => {
-        if (x > 8 && x + chip(o) > CARD.w - 4) { x = 8; y += 28; }
-        x += chip(o) + 4;
-        return { x: x - chip(o) - 4, y };
-      });
+      const { chips, h } = cardChips(k, p);
       els.push(
         <g {...grab(`card-${c.id}`)} transform={translate(c.x, c.y)}>
-          <rect width={CARD.w} height={y + 34} rx={10} fill={p.taken?.length && !gives.length ? "#f1f5f9" : "#ffffff"} stroke={LINE} strokeWidth={1.5} />
-          <text transform={translate(10, 19)} fontSize={12} fill={MUTED}>{k.card(p.s)}</text>
-          {gives.map((o, i) => (
-            <g {...grab(`card-${p.id}.${o.piece}`)} transform={translate(at[i].x, at[i].y)}>
-              <rect width={chip(o)} height={26} rx={6} fill="#fef3c7" stroke="#b45309" />
+          {plate(CARD.w, h, p.taken?.length && !chips.length ? "#f1f5f9" : undefined)}
+          <text transform={translate(HOLD, 19)} fontSize={12} fill={MUTED}>{k.card(p.s)}</text>
+          {chips.map(({ o, x, y, w }) => (
+            <g {...grab(`card-${p.id}.${o.piece}`)} transform={translate(x, y)}>
+              <rect width={w} height={26} rx={6} fill="#fef3c7" stroke="#b45309" />
               <text transform={translate(6, 19)} fontSize={16} fill={INK}>{String(o.value)}</text>
             </g>))}
         </g>);

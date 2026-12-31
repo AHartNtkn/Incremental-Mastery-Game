@@ -44,5 +44,81 @@ export function number(n: string, size = DIGIT): Svgx {
       {n.includes(".") ? <circle transform={translate(n.indexOf(".") * size.w + POINT / 2, size.h - 7)} r={3.5} fill={C.ink} /> : null}
     </g>);
 }
-/** An empty place that waits for something to be put in it. */
+/** An empty place that waits for something to be put in it. A place for a number that is missing is `wanted`. */
 export const slot = (r: Rect): Svgx => <rect transform={translate(r.x, r.y)} width={r.w} height={r.h} rx={9} fill={C.slot} stroke={C.muted} strokeWidth={1.5} strokeDasharray="6 5" />;
+/** The place of a number, or another value, that is missing and can be carried in. */
+export function wanted(r: Rect): Svgx {
+  const size = Math.min(28, r.h * 0.6);
+  return <g>{slot(r)}<text transform={translate(r.x + r.w / 2, r.y + r.h / 2 + size * 0.36)} textAnchor="middle" fontSize={size} fontWeight={700} fill={C.muted}>?</text></g>;
+}
+
+// ---- what the hand can do ------------------------------------------------------------------------------------------
+// The same signs everywhere. A blue tile is something to choose: a digit, a word (digits.tsx). Dots are where to take
+// hold. Gold is a result that can be carried into another component, drawn only while there is one to carry it to
+// (`ui.can`). A thick blue ring marks what a problem asks about, and does nothing.
+/** The wood of racks and trays. */
+export const WOOD = { face: "#f6e7c8", edge: "#b08650", floor: "#fbf2de" };
+
+/** A choice as a tile, its top-left corner at (0, 0): a digit from a rack, or a word. `up`: it can be taken up now. */
+export const TILE = { w: 34, h: 38 };
+export function tile(text: string | number, size = TILE, up = true, font = 24): Svgx {
+  return (
+    <g>
+      <rect transform={translate(1, 3)} width={size.w} height={size.h} rx={7} fill={C.ink} opacity={up ? 0.22 : 0} />
+      <rect width={size.w} height={size.h} rx={7} fill="#dbeafe" stroke={C.accent} strokeWidth={1.6} />
+      <text transform={translate(size.w / 2, size.h / 2 + font * 0.36)} textAnchor="middle" fontSize={font} fontWeight={700} fill={C.ink}>{String(text)}</text>
+    </g>);
+}
+
+/** Dots to take hold by, `across` by `down` of them, centred on (0, 0). */
+export const dots = (across: number, down: number, fill: string): Svgx => (
+  <g>
+    {Array.from({ length: across * down }, (_, k) => (
+      <circle transform={translate(((k % across) - (across - 1) / 2) * 8, (Math.floor(k / across) - (down - 1) / 2) * 8)} r={2.2} fill={fill} />))}
+  </g>);
+
+/** The gold frame round a result that is carried off as it lies; `on` is `ui.can` of its piece. */
+export const carryFrame = (r: Rect, on: boolean): Svgx => (
+  <rect transform={translate(r.x, r.y)} width={r.w} height={r.h} rx={10} fill={C.warmFill} stroke={C.warm} strokeWidth={1.6} opacity={on ? 1 : 0} pointerEvents={on ? undefined : "none"} />);
+/** The gold grip of a result that can't be taken by its own pieces, because they are moved by themselves. Its top-left
+ *  corner is at (0, 0); lying down it is as wide as it is otherwise high. */
+export const GRIP = { w: 24, h: 40 };
+export function carryGrip(lying = false): Svgx {
+  const w = lying ? GRIP.h : GRIP.w, h = lying ? GRIP.w : GRIP.h;
+  return (
+    <g>
+      <rect transform={translate(1, 3)} width={w} height={h} rx={8} fill={C.ink} opacity={0.18} />
+      <rect width={w} height={h} rx={8} fill={C.warmFill} stroke={C.warm} strokeWidth={1.6} />
+      <g transform={translate(w / 2, h / 2)}>{dots(lying ? 3 : 2, lying ? 2 : 3, C.warm)}</g>
+    </g>);
+}
+
+/** The ring round what a problem asks about: `r` is the thing itself, the ring stands clear of it. */
+export const mark = (r: Rect): Svgx => (
+  <rect transform={translate(r.x - 6, r.y - 5)} width={r.w + 12} height={r.h + 10} rx={13} fill="none" stroke={C.accent} strokeWidth={3.5} pointerEvents="none" />);
+
+/** "One more", because a ten was used before: a piece to be set on a column, centred on (0, 0). */
+export const ONE_MORE = { w: 40, h: 24, fill: "#9a4f2c" };
+export const oneMore = (): Svgx => (
+  <g>
+    <rect transform={translate(-19, -9)} width={ONE_MORE.w} height={ONE_MORE.h} rx={12} fill={C.ink} opacity={0.18} />
+    <rect transform={translate(-20, -12)} width={ONE_MORE.w} height={ONE_MORE.h} rx={12} fill={ONE_MORE.fill} />
+    <text transform={translate(0, 5.5)} textAnchor="middle" fontSize={16} fontWeight={700} fill={C.paper}>+1</text>
+  </g>);
+
+/** A bead that is counted, centred on (0, 0). */
+export const bead = (fill: string): Svgx => (
+  <g>
+    <circle r={9} fill={fill} />
+    <circle transform={translate(-3, -3.2)} r={2.6} fill={C.paper} opacity={0.55} />
+  </g>);
+
+/** A marble that fills a well of a picture, centred on (0, 0). */
+export const marble = (r: number): Svgx => (
+  <g>
+    <circle transform={translate(r * 0.1, r * 0.18)} r={r} fill="#3f2a10" fillOpacity={0.25} />
+    <circle r={r} fill="#134e4a" />
+    <circle transform={translate(-r * 0.08, -r * 0.1)} r={r * 0.84} fill="#0f766e" />
+    <circle transform={translate(-r * 0.18, -r * 0.22)} r={r * 0.56} fill="#14b8a6" />
+    <circle transform={translate(-r * 0.36, -r * 0.4)} r={r * 0.2} fill="#f0fdfa" />
+  </g>);
