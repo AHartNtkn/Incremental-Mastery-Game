@@ -244,7 +244,7 @@ ROADS = [       # each with half its width; those that go on from an avenue begi
     *((bank, 5) for bank in _banks),
 ]
 # where the paving of an avenue wears away and a road goes on
-WORN = [ROADS[0][0][0], ROADS[1][0][0], ROADS[2][0][0], ROADS[3][0][0], ROADS[4][0][0], ROADS[6][0][0], ROADS[7][0][0]]
+WORN = [ROADS[i] for i in (0, 1, 2, 3, 4, 6, 7)]
 
 
 def city(m, hoods, s, paths):
@@ -308,6 +308,10 @@ def pave(m, hoods):
     ways += [plan.clip(n, plan.QUARTERS[q][4], plan.QUARTERS[q][5]) for q, n in (("board", "board foot"), ("blocks", "blocks foot"), ("science", "science foot"), ("art", "art top"), ("supplies", "supplies foot"), ("measure", "measure foot"), ("lunch", "lunch foot"))]
     ways.append([(plan.x_at(plan.DOWN["west avenue"], 63), 63), (plan.x_at(plan.WEST_BANK, 63), 63)])
     ways.append([(0, 60), (0, plan.y_at(plan.ACROSS["art top"], 0))])
+    for road, half in WORN:
+        near = [p for p in road if math.hypot(*(p - road[0])) < 62]
+        m.way(near, half + 1, "sand", "#c39d63")
+        m.way(near, half, "sand", "#e4bd83")
     before = m.marks
     m.way(quay, plan.RIVER + 8, "cork")
     for w in ways:
@@ -316,19 +320,22 @@ def pave(m, hoods):
     # at the city's ends the paving wears away, stone by stone, and leaves the road
     rows, cols = np.indices(paved.shape)
     stones = np.random.default_rng(8).uniform(0, 1, (paved.shape[0] // 5 + 1, paved.shape[1] // 8 + 2))[rows // 5, (cols + rows // 5 % 2 * 4) // 8]
-    for x, y in [*WORN, *((plan.x_at(b, y), y) for b in (plan.WEST_BANK, plan.EAST_BANK) for y in (y0, y1))]:
-        out = np.hypot(cols - (x - X0), (rows - (y - Y0)) * 1.2)
-        near = out < 60
-        far_side = (1 - (out / 46)).clip(0, 1)
-        gone = near & paved & (stones < far_side ** .7 * 1.15) & (blurred(~paved, 6) + far_side > .62)
-        paved &= ~gone
+    ends = [(road[0], road[min(8, len(road) - 1)] - road[0]) for road, _ in WORN]
+    ends += [((plan.x_at(b, y), y), (0, way)) for b in (plan.WEST_BANK, plan.EAST_BANK) for y, way in ((y0 + 14, -1), (y1 - 14, 1))]
+    wearing = np.zeros_like(paved)
+    for (x, y), (ox, oy) in ends:
+        size = math.hypot(ox, oy)
+        right, down = cols - (x - X0), rows - (y - Y0)
+        along, across = (right * ox + down * oy) / size, (right * oy - down * ox) / size
+        wearing |= (np.abs(across) < 24) & (along > -16) & (along < 70)
+        paved &= ~((np.abs(across) < 24) & (along > -12) & (along < 70) & (stones < (along + 12) / 38))
     marks = np.where(paved, m.marks, before)
     # a kerb of pale stones, laid end to end, with the ground a little lower beyond it
     outside = ~paved & ~np.isin(marks, [m.style("water")])
     upright = around(moved(outside, 0, 1) | moved(outside, 0, -1), 0) & ~(moved(outside, 1) | moved(outside, -1))
     kerb = paved & around(outside, 2)
     joint = np.where(upright, rows % 8 == 0, cols % 9 == 0)
-    kept = blurred(paved, 9) > .3      # only where the paving is whole
+    kept = ~wearing
     marks[kerb & kept] = m.style("cream", "#d9cab2")
     marks[kerb & kept & joint] = m.style("cream", "#b09078")
     m.light[around(kerb & kept, 1) & outside] -= .08
@@ -510,8 +517,8 @@ def growing(k, m, hoods):
                 k.ball("leaf", (x + 7) / PER, back(y + 2, z), z + .2, r * .65)
         else:
             for i in range(3):
-                k.ball("leaf", (x + i * 4 - 4) / PER, back(y, z), z + .1, .24)
-                k.ball(pick.choice(("white", "yellow", "pink", "purple")), (x + i * 4 - 4) / PER, back(y + 1, z), z + .38, .15)
+                k.ball("leaf", (x + i * 4 - 4) / PER, back(y + i % 2 * 4, z), z + .1, .27)
+                k.ball(pick.choice(("white", "yellow", "pink", "purple")), (x + i * 4 - 4) / PER, back(y + 1 + i % 2 * 4, z), z + .4, .16)
     for q, h in hoods.items():
         z = RISE if q == "board" else 0
         run = 0
