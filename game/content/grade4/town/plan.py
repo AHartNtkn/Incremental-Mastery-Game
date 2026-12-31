@@ -173,10 +173,10 @@ def widths():
     return {q: sorted((p["width"] for p in plots.values() if p["neighborhood"] == q), reverse=True) + [10] for q in QUARTERS}
 
 
-def arrange(q, room, need, tries=4000, most=80000):
+def arrange(q, room, need, over, tries=20000, most=80000):
     """What stands along each lane of a neighborhood, left to right: [(kind, middle, width in pixels)]. Kinds are spot, square,
     green, mark (the landmark), path (up to the next lane) and gap. Of many tries it keeps the one whose doors are hidden least by the buildings
-    before them, whose widest buildings have the most open ground before them, and whose rows are least alike."""
+    before them, whose widest buildings have the most open ground before them, and whose rows are least alike. `over` is what stands along the street above it, on the far side."""
     pick, best = random.Random(f"spots {q}"), None
     ends = [(l[0, 0] + 15, l[-1, 0] - 15) for l in room]
     first = QUARTERS[q][2] not in AVENUES
@@ -222,11 +222,11 @@ def arrange(q, room, need, tries=4000, most=80000):
         for row, (lo, hi) in zip(placed, ends):      # nobody lives far from a way to the next street
             ways = [lo, hi, *(x for kind, x, _ in row if kind == "path")]
             score += sum(max(0, min(abs(x - o) for o in ways) - 130) * 3 for kind, x, _ in row if kind == "spot")
-        for behind, before in zip(placed, placed[1:]):
+        for behind, before in zip([over, *placed], placed):
             for ka, a, wa in behind:
                 for kb, b, w in before:
                     if ka == "mark" and kb == "spot":      # a landmark is to be seen, and what hides in it found
-                        score += max(0, (wa + w) / 2 - abs(a - b)) * 4
+                        score += max(0, (wa + w) / 2 - abs(a - b)) * 8
                     if ka == kb == "spot":
                         score += max(0, w / 6 + 9 - abs(a - b)) * 2
                         if wa == WIDEST:
@@ -295,9 +295,12 @@ class Streets:
 def city():
     """Everything that is planned: each neighborhood's lanes and what stands on them, the footpaths, and the streets."""
     need, hoods, paths = widths(), {}, []
-    for q, spec in QUARTERS.items():
+    last = {}       # what stands along the street below each neighborhood
+    for q, spec in sorted(QUARTERS.items(), key=lambda t: line(t[1][2])[:, 1].mean()):
         rows = lanes(q)
-        score, placed, left = arrange(q, rows, need[q])
+        over = [t for a, row in last.items() if QUARTERS[a][3] == spec[2] and a != "board" for t in row]
+        score, placed, left = arrange(q, rows, need[q], over)
+        last[q] = placed[-1]
         hoods[q] = {"lanes": rows, "spots": [], "greens": [], "square": None, "slack": left, "score": round(score)}
         for r, row in enumerate(placed):
             if not r and spec[2] not in AVENUES:
@@ -326,7 +329,7 @@ def city():
                     hoods[q]["square"] = {**at, "y": round(edge - 12 - FRONT)}
                 else:
                     hoods[q]["greens"].append({"x": x, "y": round(edge - 3 - GREEN[1] / 2), "w": GREEN[0], "h": GREEN[1], "neighborhood": q})
-    return hoods, paths
+    return {q: hoods[q] for q in QUARTERS}, paths
 
 
 def part(path, a, b):
