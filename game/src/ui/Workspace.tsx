@@ -9,13 +9,19 @@
 //   piece to drag and where it goes are marked, with the solution's line where it has one, and only that drop is kept.
 //   Steps that use skills the player already has are left to them. Done is offered once every step is made.
 // - `play`: a puzzle. Done is offered once the table is a solution.
+//
+// Where a component plays something out once its table is submitted (table.tsx `Kind.submitted`), Done shows that first
+// and "Next" goes on. The table handed in is the one the player left.
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { DraggableRenderer } from "dragology";
-import { skillOfLast, type SolutionDrop } from "../../../interfaces/src/library/problems";
+import { playedOut, skillOfLast, type SolutionDrop } from "../../../interfaces/src/library/problems";
 import { CANVAS, FONT, layout, tableDraggable, type Kinds, type Rect, type Table } from "../../../interfaces/src/library/table";
 import type { TimedDrop } from "../core/pace";
 import { showStretch, spelledOut, stepTo, type Place } from "../core/walk";
+
+/** Milliseconds each table of what plays out is shown, as in the maker's view (interfaces/src/library/view.tsx). */
+const FRAME = 110;
 
 /** What a run hands on: the table it ended with, and each drop it made with its time (undone ones included). */
 export type Run = { end: Table; drops: TimedDrop[] };
@@ -32,6 +38,8 @@ export function Workspace(props: {
   /** Practice only: reopen the worked example. Never passed to a scored problem (interfaces/README.md "The
    *  example uses the same tools"). */
   onLookBack?: () => void;
+  /** The table was submitted and is playing something out (true), or that is over (false). */
+  onPlaying?: (on: boolean) => void;
   onDone: (r: Run) => void;
 }) {
   const { kinds, mode, walk } = props;
@@ -44,12 +52,31 @@ export function Workspace(props: {
   const last = useRef(Date.now());
   useEffect(() => { last.current = Date.now(); }, []);
 
+  // once submitted: what plays out, and how far it has come
+  const [played, setPlayed] = useState<{ frames: Table[]; at: number }>();
+  useEffect(() => {
+    if (!played || played.at + 1 >= played.frames.length) return;
+    const timer = setTimeout(() => setPlayed({ ...played, at: played.at + 1 }), FRAME);
+    return () => clearTimeout(timer);
+  }, [played]);
+  const finish = () => {
+    props.onPlaying?.(false);
+    props.onDone({ end: now, drops: drops.current });
+  };
+  const submit = () => {
+    const frames = playedOut(kinds, now);
+    if (!frames.length) return finish();
+    setMsg(null);
+    props.onPlaying?.(true);
+    setPlayed({ frames, at: 0 });
+  };
+
   const step = walk?.steps[place.at];
   const told = !!walk && spelledOut(walk.steps, walk.skill, place);
   const walked = !!walk && !step;
 
   const onDrop = (t: Table) => {
-    if (t === now) return;
+    if (t === now || played) return;
     const at = Date.now();
     drops.current.push({ skill: skillOfLast(t), ms: at - last.current });
     last.current = at;
@@ -77,16 +104,17 @@ export function Workspace(props: {
       <div className="canvas" ref={fit.box}>
         <div className="view" style={{ width: view.w * fit.k, height: view.h * fit.k }}>
           <div className="table" ref={fit.table} style={{ width: CANVAS.w, height: CANVAS.h, transform: `scale(${fit.k}) translate(${-view.x}px, ${-view.y}px)`, fontFamily: FONT }}>
-            <DraggableRenderer key={refused} draggable={drawing} state={now} onDropState={onDrop} width={CANVAS.w} height={CANVAS.h} />
+            <DraggableRenderer key={refused} draggable={drawing} state={played ? played.frames[played.at] : now} onDropState={onDrop} width={CANVAS.w} height={CANVAS.h} />
             {told && <Pointer key={`${place.at}/${refused}`} kinds={kinds} step={step!} root={fit.table} />}
           </div>
         </div>
       </div>
       {msg && <p className="say">{msg}</p>}
       <div className="actions">
-        {history.length > 1 && <button className="ghost" aria-label="Undo" title="Undo" onClick={undo}>↶</button>}
-        {props.onLookBack && <button className="ghost" onClick={props.onLookBack}>See the example</button>}
-        <button className="primary" onClick={() => props.onDone({ end: now, drops: drops.current })} disabled={!offered}>{props.submitLabel ?? "Done"}</button>
+        {history.length > 1 && !played && <button className="ghost" aria-label="Undo" title="Undo" onClick={undo}>↶</button>}
+        {props.onLookBack && !played && <button className="ghost" onClick={props.onLookBack}>See the example</button>}
+        {played ? <button className="primary" onClick={finish}>Next</button>
+          : <button className="primary" onClick={submit} disabled={!offered}>{props.submitLabel ?? "Done"}</button>}
       </div>
     </div>
   );

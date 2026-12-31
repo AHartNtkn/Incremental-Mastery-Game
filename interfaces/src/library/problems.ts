@@ -96,6 +96,14 @@ export function deadlocked(waits: Record<string, string[]>): string[] {
   return Object.keys(waits).filter((id) => !free.has(id));
 }
 
+/** What plays out on a table once it is submitted (table.tsx `Kind.submitted`), all its components together, one table
+ *  after another; empty where none of them plays anything. */
+export function playedOut(kinds: Kinds, t: Table): Table[] {
+  const runs = t.parts.map((p) => (kinds[p.kind].submitted?.(p.s) ?? []) as object[]);
+  return Array.from({ length: Math.max(0, ...runs.map((r) => r.length)) }, (_, k) =>
+    ({ ...t, parts: t.parts.map((p, i) => (runs[i].length ? { ...p, s: runs[i][Math.min(k, runs[i].length - 1)] } : p)) }));
+}
+
 /** Whether a submitted state passes. */
 export function passes(kinds: Kinds, p: Problem, t: Table): boolean {
   if (p.only && p.answer.some(({ part: i }) => {

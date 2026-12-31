@@ -70,6 +70,8 @@ export function Card(props: {
   // Practice may reopen the worked example; the practice problem stays as the player left it. Scored problems have
   // no such button (interfaces/README.md "The example uses the same tools").
   const [peek, setPeek] = useState(0);
+  // a submitted answer is being played out: it counts, so there is no skipping past it
+  const [playing, setPlaying] = useState(false);
   // the problem a miss is walked through on
   const [missed, setMissed] = useState<Problem | undefined>();
   const test = () => { setCounts([pose([])]); setStage("count"); };
@@ -128,7 +130,7 @@ export function Card(props: {
   const busy = stage === "walk" || stage === "try" || stage === "fix" || stage === "count";
   // A player who already holds the skill may skip the worked example and practice and go straight to the scored
   // problems (design.md "Mastery learning").
-  const skippable = kind === "build" && (stage === "walk" || stage === "try");
+  const skippable = kind === "build" && !playing && (stage === "walk" || stage === "try");
   const left = LESSON_WRONG_ANSWERS - wrong;
   const caption = stage === "walk" ? "Follow the steps."
     : stage === "try" ? `Your turn: ${tries} of ${set.practice.length}. ${left === 1 ? "One more wrong answer ends" : `${left} ${wrong ? "more " : ""}wrong answers end`} it for today.`
@@ -136,7 +138,7 @@ export function Card(props: {
     : stage === "count" ? (counts.length > LESSON_AGREEING_SCORED ? "One more test problem." : kind === "build" ? `Now the test: ${counts.length} of ${LESSON_AGREEING_SCORED}.` : "")
     : stage === "show" ? "Here's how it goes." : "";
   const space = (p: Problem, mode: "free" | "walk", key: string, label: string, done: (r: Run) => void, lookBack?: () => void) => (
-    <Posed key={key} kinds={kinds} problem={p} skill={node.id} mode={mode} label={label} onLookBack={lookBack} onDone={done} />
+    <Posed key={key} kinds={kinds} problem={p} skill={node.id} mode={mode} label={label} onLookBack={lookBack} onPlaying={setPlaying} onDone={done} />
   );
 
   return (
@@ -178,14 +180,14 @@ export function Card(props: {
 }
 
 /** One problem of `skill` on its table: free, or its solution walked. */
-function Posed(props: { kinds: Kinds; problem: Problem; skill: string; mode: "free" | "walk"; label: string; onLookBack?: () => void; onDone: (r: Run) => void }) {
+function Posed(props: { kinds: Kinds; problem: Problem; skill: string; mode: "free" | "walk"; label: string; onLookBack?: () => void; onPlaying: (on: boolean) => void; onDone: (r: Run) => void }) {
   const { kinds, problem, skill, mode } = props;
   const start = useMemo(() => startOf(kinds, problem), [kinds, problem]);
   const walk = useMemo(() => (mode === "walk" ? { steps: solutionDrops(kinds, problem), skill } : undefined), [kinds, problem, skill, mode]);
   return (
     <div className="problem">
       {problem.prompt && <p className="prompt">{problem.prompt}</p>}
-      <Workspace kinds={kinds} start={start} mode={mode} walk={walk} submitLabel={props.label} onLookBack={props.onLookBack} onDone={props.onDone} />
+      <Workspace kinds={kinds} start={start} mode={mode} walk={walk} submitLabel={props.label} onLookBack={props.onLookBack} onPlaying={props.onPlaying} onDone={props.onDone} />
     </div>
   );
 }
