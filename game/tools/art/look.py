@@ -180,6 +180,8 @@ def _written(p, u, v, size):
     bits = bitmap(p["text"])
     rows, cols = bits.shape
     dot = p.get("letter") or max(1, round(min(size[0] * .82 / cols, size[2] * .62 * UP / rows) * PER))
+    if dot * cols > size[0] * PER + 1e-6 or dot * rows > size[2] * UP * PER + 1e-6:
+        raise SystemExit(f"\"{p['text']}\" at letter={dot} needs a front {dot * cols / PER:.1f} wide and {dot * rows / UP / PER:.2f} tall; it has {size[0]:.1f} by {size[2]:.2f}")
     a = np.floor((u * PER - (size[0] * PER - dot * cols) / 2) / dot + 1e-6).astype(int)
     b = rows - 1 - np.floor((v * UP * PER - (size[2] * UP * PER - dot * rows) / 2) / dot + 1e-6).astype(int)
     on = np.zeros(len(u), bool)
