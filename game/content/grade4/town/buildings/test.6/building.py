@@ -18,7 +18,8 @@ def draw(k):
     k.at(0, .5)
     z = 7.25
     k.ball("orange", 0, .45, z + .62, .82, .85)
-    k.ball("cream", 0, .02, z + .45, .5, .75)
+    k.ball("bread", 0, .02, z + .45, .5, .75)
+    k.box("darkwood", 0, -.52, z + .8, .6, .01, .1)   # its smile
     for s in (-1, 1):
         k.ball("orange", .48 * s, .2, z + 1.3, .45)
         k.ball("white", .48 * s, -.16, z + 1.36, .3)
