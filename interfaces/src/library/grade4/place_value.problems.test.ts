@@ -13,30 +13,29 @@ const WRONG: Record<string, (n: string, k: number) => number> = {
   "0s in the number not counted": (n, k) => [...n.slice(k + 1)].filter((d) => d !== "0").length,
   "only the 0s in the number counted": (n, k) => [...n.slice(k + 1)].filter((d) => d === "0").length,
 };
-const read = (p: (typeof set.pool)[number]) => {
-  const g = p.parts[0].givens;
-  return { n: g.n, marks: g.mark.split(",").map(Number) };
-};
+/** Every ringed digit of a problem, over all its numbers. */
+const read = (p: (typeof set.pool)[number]) => p.parts.map(({ givens: g }) => ({ n: g.n, marks: g.mark.split(",").map(Number) }));
 
 describe("What a digit is worth: the hard problems", () => {
   it("are passed by no wrong way", () => {
-    for (const p of set.pool) {
-      const { n, marks } = read(p);
+    for (const p of set.pool)
       for (const [name, zeros] of Object.entries(WRONG))
-        expect(marks.some((k) => n[k] + "0".repeat(zeros(n, k)) !== n[k] + "0".repeat(n.length - 1 - k)), `${p.id}: ${name}`).toBe(true);
-    }
+        expect(read(p).some(({ n, marks }) => marks.some((k) => zeros(n, k) !== n.length - 1 - k)), `${p.id}: ${name}`).toBe(true);
   });
-  it("ask for two or three digits, never a 0 and never every part of the number", () => {
+  it("ask for two digits or more, never a 0 and never every part of a number", () => {
     for (const p of set.pool) {
-      const { n, marks } = read(p);
-      expect(marks.length, p.id).toBeGreaterThanOrEqual(2);
-      expect(marks.every((k) => n[k] !== "0"), p.id).toBe(true);
-      // asking for every digit that is not 0 would be taking the number apart, a later skill
-      expect(marks.length, p.id).toBeLessThan([...n].filter((d) => d !== "0").length);
+      expect(read(p).flatMap((x) => x.marks).length, p.id).toBeGreaterThanOrEqual(2);
+      for (const { n, marks } of read(p)) {
+        expect(marks.every((k) => n[k] !== "0"), p.id).toBe(true);
+        // asking for every digit that is not 0 would be taking the number apart, a later skill
+        expect(marks.length, p.id).toBeLessThan([...n].filter((d) => d !== "0").length);
+      }
     }
   });
-  it("use no number twice", () => {
-    const all = [set.example, ...set.practice, ...set.pool].map((p) => read(p).n);
-    expect(new Set(all).size).toBe(all.length);
+  it("give every problem an idea of its own, and no number twice", () => {
+    const all = [set.example, ...set.practice, ...set.pool];
+    expect(new Set(all.map((p) => p.why)).size).toBe(all.length);
+    const numbers = all.flatMap((p) => read(p).map((x) => x.n));
+    expect(new Set(numbers).size).toBe(numbers.length);
   });
 });
