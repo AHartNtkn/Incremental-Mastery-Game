@@ -17,6 +17,17 @@ const file = (plots: Layout["plots"] = {}, extra: TownFiles & { hall?: Layout["h
   return { layout: { plots: { ...every, ...plots }, hall }, ...rest };
 };
 
+describe("something hidden", () => {
+  it("is on the nearest of the scenery it is part of, wherever that stands, and nowhere when the plan has none", () => {
+    const fish = { on: "pond", x: 1, y: 2, wide: 5, tap: { x: 0, y: 0, w: 5, h: 5 }, play: [0, 1], sound: "bubbles" };
+    const at = (props: { art: string; x: number; y: number }[], width = 10) =>
+      townOf(nodes, { layout: { plots: every, props }, hidden: { fish }, art: { "scenery/pond": png("pond"), "hidden/fish": png("fish", width, 5) } }).hidden.map((h) => [h.at.x, h.at.y]);
+    expect(at([{ art: "pond", x: 90, y: 0 }, { art: "pond", x: 0, y: -40 }])).toEqual([[0, -40]]);
+    expect(at([])).toEqual([]);
+    expect(() => at([], 5)).toThrow(/too few drawings/);
+  });
+});
+
 describe("the town is read from the town file (design.md, the player's screen: the layout is ours)", () => {
   it("draws the stub from its authored town file: every node placed there", () => {
     const t = townOf(nodes, STUB.town);

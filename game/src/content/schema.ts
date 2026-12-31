@@ -77,10 +77,11 @@ export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
 export type TownFiles = { hidden?: Record<string, HiddenFile>; layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite> };
 
 /** hidden.json, by name: something in the town that does a little turn when it happens to be tapped, and that nothing points
- *  out. Its drawings are side by side in hidden/<name>.png, each `wide` pixels; its middle is at (x, y); `foot` is the
- *  y it stands at, just past what it is part of, so that it is drawn over it; `tap` is the part of a drawing that answers; `play` is the drawing to show at each tenth of a
+ *  out. Its drawings are side by side in hidden/<name>.png, each `wide` pixels; it is part of the scenery `on`,
+ *  the hall or whichever of the props drawn with that sprite stands nearest it, so it goes wherever that does, and its middle
+ *  is at (x, y) from there; `tap` is the part of a drawing that answers; `play` is the drawing to show at each tenth of a
  *  second; and `sound` is one of the town's (src/ui/sound.ts). */
-export type HiddenFile = Point & { wide: number; foot: number; tap: Point & { w: number; h: number }; play: number[]; sound: string };
+export type HiddenFile = Point & { wide: number; on: string; tap: Point & { w: number; h: number }; play: number[]; sound: string };
 
 /** A monument and its one puzzle (note 88 §4c), named by id. The puzzle is a chosen input (note 76 §4 item 5),
  *  written as a module of the subject (interfaces/src/<subject>/puzzles.ts) that names the skills its moves use.

@@ -33,8 +33,10 @@ from look import CONTACT_ALPHA, SHADOW, SHADOW_ALPHA, hexed, paint, save_flat   
 ROOT = HERE.parents[2]
 # Every building's canvas: its middle is the plot, and the middle of the building's front stands FOOT pixels below that.
 # It is wide enough for the longest shadow.
-WIDTH, HEIGHT, FOOT = 240, 136, 40
-WIDEST = 9.4   # units a building and its upgrades may span, so that the street beside it stays open
+WIDTH, HEIGHT, FOOT = 280, 136, 40
+YARD = 2     # units of ground before the front wall that belong to the plot; the street begins after them
+WIDE = 8     # a plot's width, in units, where layout.json gives it none
+LOW = 8      # units: above this only the middle third of the plot's width may rise, so that the doors behind stay in view
 
 
 def kit(seed):
@@ -69,14 +71,21 @@ def changes(before, after, own):
     return own | (moved & (crowd >= 3))
 
 
+def foldername(skill):
+    """The folder of a skill's building: its id, with a dash for a colon, which some systems refuse in a path."""
+    return skill.replace(":", "-")
+
+
 def load(subject, skill):
-    folder = ROOT / "game/content" / subject / "town/buildings" / skill
+    folder = ROOT / "game/content" / subject / "town/buildings" / foldername(skill)
+    layout = folder.parents[1] / "layout.json"
+    width = (json.loads(layout.read_text())["plots"].get(skill, {}) if layout.exists() else {}).get("width", WIDE)
     upgrades = json.loads((folder / "building.json").read_text())["upgrades"] if (folder / "building.json").exists() else []
-    return folder, upgrades
+    return folder, upgrades, width
 
 
-def pieces(folder, skill, upgrades, wanted=None):
-    """Draws the pieces wanted (all that have a drawing, if None): {name: RGBA}, and the upgrades' pixels."""
+def pieces(folder, skill, upgrades, width, wanted=None):
+    """Draws the pieces wanted (all that have a drawing, if None) on a plot `width` units wide: {name: RGBA}."""
     def scene(*names):
         k = kit(skill)
         for name in names:
@@ -88,14 +97,14 @@ def pieces(folder, skill, upgrades, wanted=None):
     alone = scene("building")
     before, stands, lies = layers(alone)
     out, where = {"building": stands, "ground": lies}, {}
-    check("building", alone, stands[..., 3] > 0)
+    check("building", alone, stands[..., 3] > 0, width)
     for id in drawn:
         solids = scene("building", id)
         after, above, below = layers(solids)
         own = after.tag == id
         if not own.any():
             raise SystemExit(f"{id}: nothing of it can be seen")
-        check(id, [s for s in solids if s["tag"] == id], own)
+        check(id, [s for s in solids if s["tag"] == id], own, width)
         changed = changes(before, after, own)
         out[id] = np.where(changed[..., None], np.where(above[..., 3:] > 0, above, below), 0).astype("uint8")
         for other, theirs in where.items():
@@ -131,14 +140,19 @@ def scenery(folder, names=()):
         print(source.with_suffix(".png").relative_to(ROOT))
 
 
-def check(name, solids, own):
+def check(name, solids, own, width):
     edges = own[0].any() or own[-1].any() or own[:, 0].any() or own[:, -1].any()
     solid = [s for s in solids if s["mat"] != "air" and s["tag"] != "ground"]
     left, right = min(s["lo"][0] for s in solid), max(s["hi"][0] for s in solid)
     if edges:
         raise SystemExit(f"{name}: it reaches the edge of the {WIDTH} by {HEIGHT} canvas")
-    if left < -WIDEST / 2 or right > WIDEST / 2:
-        raise SystemExit(f"{name}: it spans {left:.1f} to {right:.1f}; it must stay within {-WIDEST / 2:.1f} and {WIDEST / 2:.1f}, so the street stays open")
+    if left < -width / 2 or right > width / 2:
+        raise SystemExit(f"{name}: it spans {left:.1f} to {right:.1f}; its plot is {width} wide, from {-width / 2:.1f} to {width / 2:.1f}")
+    if min(s["lo"][1] for s in solid) < -YARD:
+        raise SystemExit(f"{name}: it stands {-min(s['lo'][1] for s in solid):.1f} before the front wall; the street begins at {YARD}")
+    high = [s for s in solid if s["lo"][2] >= LOW]
+    if high and (min(s["lo"][0] for s in high) < -width / 6 or max(s["hi"][0] for s in high) > width / 6):
+        print(f"{name}: above {LOW} units it is wider than the middle third of its plot, and may hide a door behind it")
 
 
 SHOWN = 160
@@ -155,7 +169,7 @@ def street(subject, skill, across, down, neighbors=False):
     left, top = here["x"] - across // 2, here["y"] - down // 2
     base.paste(Image.open(town / "scenery/ground.png").convert("RGBA"), (layout["ground"]["x"] - left, layout["ground"]["y"] - top))
     if neighbors:
-        stand = [(p, town / "buildings" / i) for i, p in layout["plots"].items() if i != skill and (town / "buildings" / i / "building.png").exists()]
+        stand = [(p, town / "buildings" / foldername(i)) for i, p in layout["plots"].items() if i != skill and (town / "buildings" / foldername(i) / "building.png").exists()]
         for name in ("ground", "building"):
             for p, folder in sorted(stand, key=lambda s: s[0]["y"]):
                 lay(base, Image.open(folder / f"{name}.png").convert("RGBA"), p["x"] - left, p["y"] - top)
@@ -197,18 +211,19 @@ def preview(out, art, subject, skill, zoom=4):
 
 
 def brief(subject, skill, upgrade=None):
-    folder, upgrades = load(subject, skill)
+    folder, upgrades, width = load(subject, skill)
     town = folder.parents[1]
     node = next((n for n in json.loads((ROOT / "content" / subject / "dag.json").read_text())["nodes"] if n["id"] == skill), None)
     if node is None:
         raise SystemExit(f"{skill} is not a skill of {subject}")
     plots = json.loads((town / "layout.json").read_text())["plots"]
     place = plots[skill]["neighborhood"]
-    beside = [i for i, p in plots.items() if i != skill and p["neighborhood"] == place and (town / "buildings" / i / "building.png").exists()]
+    beside = [i for i, p in plots.items() if i != skill and p["neighborhood"] == place and (town / "buildings" / foldername(i) / "building.png").exists()]
     what = next(u for u in upgrades if u["id"] == upgrade)["name"] if upgrade else "the building"
     print(f"Draw {what} for the skill \"{node['title']}\" ({skill}), in {place}.\nIts rule: {node['rule']}\n")
     print(f"Read {HERE.relative_to(ROOT) / 'LOOK.md'}, {(town / 'NEIGHBORHOODS.md').relative_to(ROOT)} (the paragraph on {place}) and kit.py.")
-    print("Standing in this neighborhood already, to be unlike: " + (", ".join(str((town / "buildings" / i).relative_to(ROOT)) for i in beside) or "nothing yet"))
+    print(f"Its plot is {width} units wide for the building and all its upgrades; the building alone is about {width - 3}.")
+    print("Standing in this neighborhood already, to be unlike: " + (", ".join(str((town / "buildings" / foldername(i)).relative_to(ROOT)) for i in beside) or "nothing yet"))
     if upgrades:
         print("The building's upgrades: " + "; ".join(f"{u['name']} ({u['id']}{', drawn' if (folder / (u['id'] + '.png')).exists() else ''})" for u in upgrades))
     print(f"Write {(folder / ((upgrade or 'building') + '.py')).relative_to(ROOT)}, then run draw.py {subject} {skill} preview <out.png> and look at it.")
@@ -223,10 +238,10 @@ def main(args):
         return scenery(content / subject if subject == "town-defaults" else content / subject / "town", rest)
     if rest[:1] == ["brief"]:
         return brief(subject, skill, *rest[1:])
-    folder, upgrades = load(subject, skill)
+    folder, upgrades, width = load(subject, skill)
     if rest[:1] == ["preview"]:
-        return preview(rest[1], pieces(folder, skill, upgrades), subject, skill)
-    art = pieces(folder, skill, upgrades, rest or None)
+        return preview(rest[1], pieces(folder, skill, upgrades, width), subject, skill)
+    art = pieces(folder, skill, upgrades, width, rest or None)
     for name in rest or art:
         Image.fromarray(art[name]).save(folder / f"{name}.png", optimize=True)
         if name == "building":

@@ -2,907 +2,437 @@
  "skill": "along.1",
  "example": {
   "id": "example",
+  "prompt": "Make a cable that just reaches the last pylon.",
   "parts": [
    {
-    "kind": "multiplication",
+    "kind": "cable",
     "givens": {
-     "a": "37",
-     "b": "6"
+     "a": "317",
+     "b": "4"
     }
    }
   ],
   "answer": [
    {
     "part": 0,
-    "piece": "product0",
-    "value": "222"
+    "piece": "line",
+    "value": "1268"
    }
   ],
   "solution": [
    {
-    "piece": "p0.n4.0",
-    "at": [
-     809,
-     368
-    ],
-    "say": "Six sevens are 42. First the 4,"
+    "piece": "p0.end",
+    "slide": 27,
+    "say": "4 spans, each with 7 small links: 4 × 7 = 28. Pull the end out to 28."
    },
    {
-    "piece": "p0.n2.0",
-    "at": [
-     870,
-     368
-    ],
-    "say": "then the 2."
+    "piece": "p0.coil0.0",
+    "slide": 0,
+    "say": "Rows of ten are full. Squeeze them to the right: ten links close into one bigger link."
    },
    {
-    "piece": "p0.d0.0.1",
-    "at": [
-     711,
-     368
-    ],
-    "say": "The 4 goes on to the tens."
+    "piece": "p0.end",
+    "slide": 5,
+    "say": "4 × 1 = 4 of these, and 2 wait on the right. That makes 6. Pull out to 6."
    },
    {
-    "piece": "p0.n1.0",
-    "at": [
-     681,
-     368
-    ],
-    "say": "Six threes are 18. First the 1,"
+    "piece": "p0.lens",
+    "slide": 1,
+    "say": "No row is full. Slide the blue window to the next size."
    },
    {
-    "piece": "p0.n8.0",
-    "at": [
-     742,
-     368
-    ],
-    "say": "then the 8, beside the 4."
+    "piece": "p0.end",
+    "slide": 11,
+    "say": "4 × 3 = 12, and nothing waits. Pull out to 12."
    },
    {
-    "piece": "p0.d0.1.1",
-    "at": [
-     583,
-     368
-    ],
-    "say": "The tens hold 22. Their left 2 goes on."
+    "piece": "p0.coil2.0",
+    "slide": 0,
+    "say": "Squeeze the full row. What is left, 1 2 6 8, is the cable."
    }
   ],
-  "idea": "A carried number can take the next place past one more ten."
+  "idea": "Ten links close into one bigger link; the rest stay."
  },
  "practice": [
   {
    "id": "practice-1",
+   "prompt": "Make a cable that just reaches the last pylon.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "27",
-      "b": "3"
+      "a": "36",
+      "b": "4"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "81"
+     "piece": "line",
+     "value": "144"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n2.0",
-     "at": [
-      809,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 23,
+     "say": "4 × 6 = 24."
     },
     {
-     "piece": "p0.n1.0",
-     "at": [
-      870,
-      368
-     ]
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 13,
+     "say": "4 × 3 = 12. With the 2 that wait, 14."
     },
     {
-     "piece": "p0.n6.0",
-     "at": [
-      742,
-      368
-     ]
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "The digit that stays can be one that neither times fact holds: the 6 and the 2 carried make 8."
+   "idea": "The waiting links are part of what is pulled out."
   },
   {
    "id": "practice-2",
+   "prompt": "Part of the cable is finished. Put digits on the spans, and make the rest of the cable, so that it just reaches the last pylon.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "15",
-      "b": "6"
+      "a": "??",
+      "b": "7",
+      "tiles": "3468",
+      "cable": "_22"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "90"
+     "piece": "sky",
+     "value": "46"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "322"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n3.0",
+     "piece": "p0.loose2.0",
      "at": [
-      809,
-      368
-     ]
+      146,
+      148
+     ],
+     "say": "7 × 6 = 42. That leaves 2, as it should."
     },
     {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 41,
+     "say": "7 × 6 = 42."
     },
     {
-     "piece": "p0.n6.0",
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose1.0",
      "at": [
-      742,
-      368
-     ]
+      112,
+      148
+     ],
+     "say": "7 × 4 = 28. With the 4 that wait, 32. That leaves 2, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 31,
+     "say": "7 × 4 = 28. With the 4 that wait, 32."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "A place can send everything on and be left with 0."
+   "idea": "What a digit leaves behind can tell which digit it was."
   },
   {
    "id": "practice-3",
+   "prompt": "Each ringed place takes its digit from your cable, where the ring is the same colour. Make a cable that just reaches.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "58",
-      "b": "7"
+      "a": "BA7",
+      "b": "4"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "406"
+     "piece": "line",
+     "value": "1948"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n5.0",
-     "at": [
-      809,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 27,
+     "say": "4 × 7 = 28."
     },
     {
-     "piece": "p0.n6.0",
-     "at": [
-      870,
-      368
-     ]
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 33,
+     "say": "4 × 8 = 32. With the 2 that wait, 34."
     },
     {
-     "piece": "p0.n3.0",
-     "at": [
-      681,
-      368
-     ]
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n5.1",
-     "at": [
-      742,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 18,
+     "say": "4 × 4 = 16. With the 3 that wait, 19."
     },
     {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "The answer can have a 0 in the middle though neither number has one."
+   "idea": "What stays at one size can be the very digit to reckon with next."
   },
   {
    "id": "practice-4",
+   "prompt": "This cable misses the last pylon. Mend it.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "305",
-      "b": "7"
+      "a": "47",
+      "b": "6",
+      "made": "242"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "2135"
+     "piece": "line",
+     "value": "282"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n3.0",
-     "at": [
-      809,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 41,
+     "say": "6 × 7 = 42."
     },
     {
-     "piece": "p0.n5.0",
-     "at": [
-      870,
-      368
-     ]
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 27,
+     "say": "6 × 4 = 24. With the 4 that wait, 28."
     },
     {
-     "piece": "p0.n2.0",
-     "at": [
-      553,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n1.0",
-     "at": [
-      614,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "A 0 in the number need not give a 0 in the answer."
+   "idea": "A cable that forgot what came over is short by just that many bigger links."
   },
   {
    "id": "practice-5",
+   "prompt": "Part of the cable is finished. Put digits on the spans, and make the rest of the cable, so that it just reaches the last pylon.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "4560",
-      "b": "7"
+      "a": "???",
+      "b": "6",
+      "tiles": "23578",
+      "cable": "_192"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "31920"
+     "piece": "sky",
+     "value": "532"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "3192"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n4.0",
+     "piece": "p0.loose0.0",
      "at": [
-      681,
-      368
-     ]
+      174,
+      148
+     ],
+     "say": "6 × 2 = 12. That leaves 2, as it should."
     },
     {
-     "piece": "p0.n2.0",
-     "at": [
-      742,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 11,
+     "say": "6 × 2 = 12."
     },
     {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n3.0",
+     "piece": "p0.loose1.0",
      "at": [
-      553,
-      368
-     ]
+      140,
+      148
+     ],
+     "say": "6 × 3 = 18. With the 1 that waits, 19. That leaves 9, as it should."
     },
     {
-     "piece": "p0.n5.0",
-     "at": [
-      614,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 18,
+     "say": "6 × 3 = 18. With the 1 that waits, 19."
     },
     {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n2.2",
+     "piece": "p0.loose2.0",
      "at": [
-      425,
-      368
-     ]
+      106,
+      148
+     ],
+     "say": "6 × 5 = 30. With the 1 that waits, 31. That leaves 1, as it should."
     },
     {
-     "piece": "p0.n8.0",
-     "at": [
-      486,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 30,
+     "say": "6 × 5 = 30. With the 1 that waits, 31."
     },
     {
-     "piece": "p0.d0.3.1",
-     "at": [
-      327,
-      368
-     ]
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "A 0 at the end stays at the end, however much is carried above it."
+   "idea": "Two digits can both leave the right small links; what they send on tells them apart."
+  },
+  {
+   "id": "practice-6",
+   "prompt": "Part of the cable is finished. Put a digit in every empty place, and make the rest of the cable, so that it just reaches.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "??",
+      "b": "?",
+      "tiles": "346",
+      "cable": "_58"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "43"
+    },
+    {
+     "part": 0,
+     "piece": "sign",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "258"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.loose2.0",
+     "at": [
+      170,
+      213
+     ],
+     "say": "Try 6 spans."
+    },
+    {
+     "piece": "p0.loose0.0",
+     "at": [
+      157,
+      148
+     ],
+     "say": "6 × 3 = 18. That leaves 8, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 17,
+     "say": "6 × 3 = 18."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose1.0",
+     "at": [
+      123,
+      148
+     ],
+     "say": "6 × 4 = 24. With the 1 that waits, 25. That leaves 5, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 24,
+     "say": "6 × 4 = 24. With the 1 that waits, 25."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    }
+   ],
+   "idea": "The number of spans and a digit can trade places and leave the same small links."
   }
  ],
  "pool": [
   {
    "id": "h01",
+   "prompt": "Each ringed place takes its digit from your cable, where the ring is the same colour. Make a cable that just reaches.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "3334",
-      "b": "3"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "10002"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.n1.0",
-     "at": [
-      809,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n2.0",
-     "at": [
-      870,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n9.0",
-     "at": [
-      742,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n9.3",
-     "at": [
-      614,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n9.4",
-     "at": [
-      486,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.3.1",
-     "at": [
-      327,
-      368
-     ]
-    }
-   ],
-   "idea": "One ten, carried on and on, can run through every place."
-  },
-  {
-   "id": "h02",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "2469",
-      "b": "5"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "12345"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.n4.0",
-     "at": [
-      809,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n5.0",
-     "at": [
-      870,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n3.0",
-     "at": [
-      681,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n2.0",
-     "at": [
-      553,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n1.0",
-     "at": [
-      425,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.3.1",
-     "at": [
-      327,
-      368
-     ]
-    }
-   ],
-   "idea": "Carrying can set the digits of the answer in counting order."
-  },
-  {
-   "id": "h03",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "1089",
-      "b": "9"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "9801"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.n8.0",
-     "at": [
-      809,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n1.0",
-     "at": [
-      870,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n7.0",
-     "at": [
-      681,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n2.0",
-     "at": [
-      742,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n9.0",
-     "at": [
-      486,
-      368
-     ]
-    }
-   ],
-   "idea": "Nine times a number can be the number written backwards."
-  },
-  {
-   "id": "h04",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "125",
-      "b": "8"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "1000"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.n4.0",
-     "at": [
-      809,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n1.0",
-     "at": [
-      681,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n6.0",
-     "at": [
-      742,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n8.0",
-     "at": [
-      614,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
-    }
-   ],
-   "idea": "A number with no 0 in it can come out a round thousand."
-  },
-  {
-   "id": "h05",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "6173",
-      "b": "9"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "55557"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.n2.0",
-     "at": [
-      809,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n7.0",
-     "at": [
-      870,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n6.0",
-     "at": [
-      681,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n3.0",
-     "at": [
-      742,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n9.0",
-     "at": [
-      614,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n5.0",
-     "at": [
-      425,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n4.0",
-     "at": [
-      486,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.3.1",
-     "at": [
-      327,
-      368
-     ]
-    }
-   ],
-   "idea": "Unlike digits can come out as one digit over and over."
-  },
-  {
-   "id": "h06",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "7777",
-      "b": "4"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "31108"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.n2.0",
-     "at": [
-      809,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n8.0",
-     "at": [
-      870,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n2.1",
-     "at": [
-      681,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n8.2",
-     "at": [
-      742,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n2.3",
-     "at": [
-      553,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n8.4",
-     "at": [
-      614,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n2.5",
-     "at": [
-      425,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n8.6",
-     "at": [
-      486,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.3.1",
-     "at": [
-      327,
-      368
-     ]
-    }
-   ],
-   "idea": "One digit repeated in the number does not come out as one digit repeated."
-  },
-  {
-   "id": "h07",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "9999",
+      "a": "CBA3",
       "b": "7"
      }
     }
@@ -910,424 +440,427 @@
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "69993"
+     "piece": "line",
+     "value": "27391"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n6.0",
-     "at": [
-      809,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 20,
+     "say": "7 × 3 = 21."
     },
     {
-     "piece": "p0.n3.0",
-     "at": [
-      870,
-      368
-     ]
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 8,
+     "say": "7 × 1 = 7. With the 2 that wait, 9."
     },
     {
-     "piece": "p0.n6.1",
-     "at": [
-      681,
-      368
-     ]
+     "piece": "p0.lens",
+     "slide": 1,
+     "say": "Nothing fills a row. Slide the window on to the next size."
     },
     {
-     "piece": "p0.n3.2",
-     "at": [
-      742,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 62,
+     "say": "7 × 9 = 63."
     },
     {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n6.3",
-     "at": [
-      553,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 26,
+     "say": "7 × 3 = 21. With the 6 that wait, 27."
     },
     {
-     "piece": "p0.n3.4",
-     "at": [
-      614,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n6.5",
-     "at": [
-      425,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n3.6",
-     "at": [
-      486,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.3.1",
-     "at": [
-      327,
-      368
-     ]
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "All nines keep their nines in the middle and change only at the ends."
+   "idea": "A cable can carry its span's digits along one place: 3913 and 27391."
+  },
+  {
+   "id": "h02",
+   "prompt": "Part of the cable is finished. Put digits on the spans, and make the rest of the cable, so that it just reaches the last pylon.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "????",
+      "b": "4",
+      "tiles": "1278",
+      "cable": "_712"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "2178"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "8712"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.loose3.0",
+     "at": [
+      229,
+      148
+     ],
+     "say": "4 × 8 = 32. That leaves 2, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 31,
+     "say": "4 × 8 = 32."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose2.0",
+     "at": [
+      195,
+      148
+     ],
+     "say": "4 × 7 = 28. With the 3 that wait, 31. That leaves 1, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 30,
+     "say": "4 × 7 = 28. With the 3 that wait, 31."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose0.0",
+     "at": [
+      161,
+      148
+     ],
+     "say": "4 × 1 = 4. With the 3 that wait, 7. That leaves 7, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 6,
+     "say": "4 × 1 = 4. With the 3 that wait, 7."
+    },
+    {
+     "piece": "p0.loose1.0",
+     "at": [
+      127,
+      148
+     ],
+     "say": "Try 2 here."
+    },
+    {
+     "piece": "p0.lens",
+     "slide": 2,
+     "say": "Nothing fills a row. Slide the window on to the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 7,
+     "say": "4 × 2 = 8."
+    }
+   ],
+   "idea": "Four times a number can be the same number read backwards."
+  },
+  {
+   "id": "h04",
+   "prompt": "This cable misses the last pylon. Mend it.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "3334",
+      "b": "3",
+      "made": "9992"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "10002"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.end",
+     "slide": 11,
+     "say": "3 × 4 = 12."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 9,
+     "say": "3 × 3 = 9. With the 1 that waits, 10."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 9,
+     "say": "3 × 3 = 9. With the 1 that waits, 10."
+    },
+    {
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 9,
+     "say": "3 × 3 = 9. With the 1 that waits, 10."
+    },
+    {
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    }
+   ],
+   "idea": "One forgotten coil at the start changes every size after it."
+  },
+  {
+   "id": "h05",
+   "prompt": "Part of the cable is finished. Put a digit in every empty place, and make the rest of the cable, so that it just reaches.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "????",
+      "b": "?",
+      "tiles": "13478",
+      "cable": "_952"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "1738"
+    },
+    {
+     "part": 0,
+     "piece": "sign",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "6952"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.loose2.0",
+     "at": [
+      170,
+      213
+     ],
+     "say": "Try 4 spans."
+    },
+    {
+     "piece": "p0.loose4.0",
+     "at": [
+      229,
+      148
+     ],
+     "say": "4 × 8 = 32. That leaves 2, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 31,
+     "say": "4 × 8 = 32."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose1.0",
+     "at": [
+      195,
+      148
+     ],
+     "say": "4 × 3 = 12. With the 3 that wait, 15. That leaves 5, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 14,
+     "say": "4 × 3 = 12. With the 3 that wait, 15."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose3.0",
+     "at": [
+      161,
+      148
+     ],
+     "say": "4 × 7 = 28. With the 1 that waits, 29. That leaves 9, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 28,
+     "say": "4 × 7 = 28. With the 1 that waits, 29."
+    },
+    {
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose0.0",
+     "at": [
+      127,
+      148
+     ],
+     "say": "Try 1 here."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 5,
+     "say": "4 × 1 = 4. With the 2 that wait, 6."
+    }
+   ],
+   "idea": "The digits 1 to 9 can all be used once in one multiplication."
   },
   {
    "id": "h08",
+   "prompt": "Part of the cable is finished. Put digits on the spans, and make the rest of the cable, so that it just reaches the last pylon.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "899",
-      "b": "9"
+      "a": "??7?",
+      "b": "8",
+      "tiles": "1268",
+      "cable": "_3__8"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "8091"
+     "piece": "sky",
+     "value": "2876"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "23008"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n8.0",
+     "piece": "p0.loose2.0",
      "at": [
-      809,
-      368
-     ]
+      160,
+      148
+     ],
+     "say": "8 × 6 = 48. That leaves 8, as it should."
     },
     {
-     "piece": "p0.n1.0",
-     "at": [
-      870,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 47,
+     "say": "8 × 6 = 48."
     },
     {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n8.1",
-     "at": [
-      681,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 59,
+     "say": "8 × 7 = 56. With the 4 that wait, 60."
     },
     {
-     "piece": "p0.n1.2",
-     "at": [
-      742,
-      368
-     ]
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.1.1",
+     "piece": "p0.loose3.0",
      "at": [
-      583,
-      368
-     ]
+      108,
+      148
+     ],
+     "say": "Try 8 here."
     },
     {
-     "piece": "p0.n7.0",
-     "at": [
-      553,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 69,
+     "say": "8 × 8 = 64. With the 6 that wait, 70."
     },
     {
-     "piece": "p0.n2.0",
-     "at": [
-      614,
-      368
-     ]
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.2.1",
+     "piece": "p0.loose1.0",
      "at": [
-      455,
-      368
-     ]
+      82,
+      148
+     ],
+     "say": "8 × 2 = 16. With the 7 that wait, 23. That leaves 3, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 22,
+     "say": "8 × 2 = 16. With the 7 that wait, 23."
+    },
+    {
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "The largest carry there is, 8, comes from nine times nine."
+   "idea": "A size can come out empty twice running and still send links on."
   },
   {
    "id": "h09",
+   "prompt": "Each ringed place takes its digit from your cable, where the ring is the same colour. Make a cable that just reaches.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "4999",
-      "b": "2"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "9998"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.n1.0",
-     "at": [
-      809,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n8.0",
-     "at": [
-      870,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n1.1",
-     "at": [
-      681,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n8.2",
-     "at": [
-      742,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n1.3",
-     "at": [
-      553,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n8.4",
-     "at": [
-      614,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n8.6",
-     "at": [
-      486,
-      368
-     ]
-    }
-   ],
-   "idea": "Doubling never carries more than 1."
-  },
-  {
-   "id": "h10",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "6347",
-      "b": "5"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "31735"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.n3.0",
-     "at": [
-      809,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n5.0",
-     "at": [
-      870,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n2.0",
-     "at": [
-      681,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n1.0",
-     "at": [
-      553,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n5.2",
-     "at": [
-      614,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n3.1",
-     "at": [
-      425,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.3.1",
-     "at": [
-      327,
-      368
-     ]
-    }
-   ],
-   "idea": "Times 5 a place's own product ends in 0 or 5, so the other digits all come from what was carried."
-  },
-  {
-   "id": "h11",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "1502",
-      "b": "4"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "6008"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.n8.0",
-     "at": [
-      870,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n2.0",
-     "at": [
-      553,
-      368
-     ]
-    },
-    {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
-    },
-    {
-     "piece": "p0.n4.0",
-     "at": [
-      486,
-      368
-     ]
-    }
-   ],
-   "idea": "A 0 in the answer can come from a product ending in 0 or from a 0 that nothing was carried to."
-  },
-  {
-   "id": "h12",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "8075",
+      "a": "CBA9",
       "b": "8"
      }
     }
@@ -1335,388 +868,608 @@
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "64600"
+     "piece": "line",
+     "value": "50632"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n4.0",
-     "at": [
-      809,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 71,
+     "say": "8 × 9 = 72."
     },
     {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n5.0",
-     "at": [
-      681,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 22,
+     "say": "8 × 2 = 16. With the 7 that wait, 23."
     },
     {
-     "piece": "p0.n6.0",
-     "at": [
-      742,
-      368
-     ]
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 25,
+     "say": "8 × 3 = 24. With the 2 that wait, 26."
     },
     {
-     "piece": "p0.n6.3",
-     "at": [
-      425,
-      368
-     ]
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n4.1",
-     "at": [
-      486,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 49,
+     "say": "8 × 6 = 48. With the 2 that wait, 50."
     },
     {
-     "piece": "p0.d0.3.1",
-     "at": [
-      327,
-      368
-     ]
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "A carry that lands on a 0 goes no further."
+   "idea": "The largest wait there can be with 8 spans is 7, and it turns 16 into 23."
   },
   {
-   "id": "h13",
+   "id": "h10",
+   "prompt": "Each ringed place takes its digit from your cable, where the ring is the same colour. Make a cable that just reaches.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "407",
-      "b": "3"
+      "a": "A7A6",
+      "b": "8"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "1221"
+     "piece": "line",
+     "value": "70288"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n2.0",
-     "at": [
-      809,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 47,
+     "say": "8 × 6 = 48."
     },
     {
-     "piece": "p0.n1.0",
-     "at": [
-      870,
-      368
-     ]
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 67,
+     "say": "8 × 8 = 64. With the 4 that wait, 68."
     },
     {
-     "piece": "p0.n1.2",
-     "at": [
-      553,
-      368
-     ]
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n2.1",
-     "at": [
-      614,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 61,
+     "say": "8 × 7 = 56. With the 6 that wait, 62."
     },
     {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 69,
+     "say": "8 × 8 = 64. With the 6 that wait, 70."
+    },
+    {
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "The answer can read the same both ways though the number does not."
+   "idea": "The same digit can be copied to two places and not do the same there."
   },
   {
-   "id": "h14",
+   "id": "h11",
+   "prompt": "This cable misses the last pylon. Mend it.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "1782",
-      "b": "4"
+      "a": "4876",
+      "b": "7",
+      "made": "33632"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
+     "piece": "line",
+     "value": "34132"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.end",
+     "slide": 41,
+     "say": "7 × 6 = 42."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 52,
+     "say": "7 × 7 = 49. With the 4 that wait, 53."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 60,
+     "say": "7 × 8 = 56. With the 5 that wait, 61."
+    },
+    {
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 33,
+     "say": "7 × 4 = 28. With the 6 that wait, 34."
+    },
+    {
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    }
+   ],
+   "idea": "A middle size that forgot what waited is wrong itself and can spoil the next."
+  },
+  {
+   "id": "h12",
+   "prompt": "Part of the cable is finished. Put a digit in every empty place, and make the rest of the cable, so that it just reaches.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "???",
+      "b": "?",
+      "tiles": "12458",
+      "cable": "_000"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "125"
+    },
+    {
+     "part": 0,
+     "piece": "sign",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "1000"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.loose4.0",
+     "at": [
+      170,
+      213
+     ],
+     "say": "Try 8 spans."
+    },
+    {
+     "piece": "p0.loose3.0",
+     "at": [
+      155,
+      148
+     ],
+     "say": "8 × 5 = 40. That leaves 0, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 39,
+     "say": "8 × 5 = 40."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose1.0",
+     "at": [
+      121,
+      148
+     ],
+     "say": "8 × 2 = 16. With the 4 that wait, 20. That leaves 0, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 19,
+     "say": "8 × 2 = 16. With the 4 that wait, 20."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.loose0.0",
+     "at": [
+      87,
+      148
+     ],
+     "say": "8 × 1 = 8. With the 2 that wait, 10. That leaves 0, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 9,
+     "say": "8 × 1 = 8. With the 2 that wait, 10."
+    },
+    {
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    }
+   ],
+   "idea": "A single big link can be made of small links with nothing left over at any size."
+  },
+  {
+   "id": "h16",
+   "prompt": "Put digits in the empty places. Each ringed place takes its digit from the cable. Make the rest of it so that it just reaches.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "CBA?",
+      "b": "6",
+      "tiles": "2358",
+      "cable": "4___8"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "7288"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "43728"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.loose3.0",
+     "at": [
+      191,
+      148
+     ],
+     "say": "6 × 8 = 48. That leaves 8, as it should."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 47,
+     "say": "6 × 8 = 48."
+    },
+    {
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 51,
+     "say": "6 × 8 = 48. With the 4 that wait, 52."
+    },
+    {
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 16,
+     "say": "6 × 2 = 12. With the 5 that wait, 17."
+    },
+    {
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 42,
+     "say": "6 × 7 = 42. With the 1 that waits, 43."
+    },
+    {
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    }
+   ],
+   "idea": "Two starts leave the same links, and only the last size tells them apart."
+  },
+  {
+   "id": "h17",
+   "prompt": "Put digits in the empty places. Each ringed place takes its digit from the cable. Make the rest of it so that it just reaches.",
+   "parts": [
+    {
+     "kind": "cable",
+     "givens": {
+      "a": "C?A?",
+      "b": "4",
+      "tiles": "2578",
+      "cable": "7__8"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "sky",
+     "value": "1782"
+    },
+    {
+     "part": 0,
+     "piece": "line",
      "value": "7128"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n8.0",
+     "piece": "p0.loose0.0",
      "at": [
-      870,
-      368
-     ]
+      229,
+      148
+     ],
+     "say": "4 × 2 = 8. That leaves 8, as it should."
     },
     {
-     "piece": "p0.n3.0",
-     "at": [
-      681,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 7,
+     "say": "4 × 2 = 8."
     },
     {
-     "piece": "p0.n2.0",
-     "at": [
-      742,
-      368
-     ]
+     "piece": "p0.lens",
+     "slide": 0,
+     "say": "Nothing fills a row. Slide the window on to the next size."
     },
     {
-     "piece": "p0.d0.1.1",
-     "at": [
-      583,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 31,
+     "say": "4 × 8 = 32."
     },
     {
-     "piece": "p0.n2.3",
-     "at": [
-      553,
-      368
-     ]
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n8.1",
+     "piece": "p0.loose2.0",
      "at": [
-      614,
-      368
-     ]
+      161,
+      148
+     ],
+     "say": "Try 7 here."
     },
     {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 30,
+     "say": "4 × 7 = 28. With the 3 that wait, 31."
     },
     {
-     "piece": "p0.n4.0",
-     "at": [
-      486,
-      368
-     ]
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
+    },
+    {
+     "piece": "p0.end",
+     "slide": 6,
+     "say": "4 × 1 = 4. With the 3 that wait, 7."
     }
    ],
-   "idea": "The answer can be the number's own digits in another order."
+   "idea": "Four times 1782 has the same four digits in another order."
   },
   {
-   "id": "h15",
+   "id": "h18",
+   "prompt": "Put digits in the empty places. Each ringed place takes its digit from the cable. Make the rest of it so that it just reaches.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "625",
-      "b": "9"
+      "a": "B?A?",
+      "b": "8",
+      "tiles": "2789",
+      "cable": "2___6"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "5625"
+     "piece": "sky",
+     "value": "3267"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "26136"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n4.0",
+     "piece": "p0.loose1.0",
      "at": [
-      809,
-      368
-     ]
+      160,
+      148
+     ],
+     "say": "8 × 7 = 56. That leaves 6, as it should."
     },
     {
-     "piece": "p0.n5.0",
-     "at": [
-      870,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 55,
+     "say": "8 × 7 = 56."
     },
     {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n1.0",
-     "at": [
-      681,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 52,
+     "say": "8 × 6 = 48. With the 5 that wait, 53."
     },
     {
-     "piece": "p0.n8.0",
-     "at": [
-      742,
-      368
-     ]
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.1.1",
+     "piece": "p0.loose0.0",
      "at": [
-      583,
-      368
-     ]
+      108,
+      148
+     ],
+     "say": "Try 2 here."
     },
     {
-     "piece": "p0.n5.2",
-     "at": [
-      553,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 20,
+     "say": "8 × 2 = 16. With the 5 that wait, 21."
     },
     {
-     "piece": "p0.n4.1",
-     "at": [
-      614,
-      368
-     ]
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 25,
+     "say": "8 × 3 = 24. With the 2 that wait, 26."
+    },
+    {
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "The number itself can turn up at the end of the answer."
+   "idea": "The largest links say what must have been sent on to them."
   },
   {
-   "id": "h16",
+   "id": "h19",
+   "prompt": "Put digits in the empty places. Each ringed place takes its digit from the cable. Make the rest of it so that it just reaches.",
    "parts": [
     {
-     "kind": "multiplication",
+     "kind": "cable",
      "givens": {
-      "a": "1999",
-      "b": "5"
+      "a": "B?A?",
+      "b": "6",
+      "tiles": "3568",
+      "cable": "__1_8"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "product0",
-     "value": "9995"
+     "piece": "sky",
+     "value": "2688"
+    },
+    {
+     "part": 0,
+     "piece": "line",
+     "value": "16128"
     }
    ],
    "solution": [
     {
-     "piece": "p0.n4.0",
+     "piece": "p0.loose3.0",
      "at": [
-      809,
-      368
-     ]
+      191,
+      148
+     ],
+     "say": "6 × 8 = 48. That leaves 8, as it should."
     },
     {
-     "piece": "p0.n5.0",
-     "at": [
-      870,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 47,
+     "say": "6 × 8 = 48."
     },
     {
-     "piece": "p0.d0.0.1",
-     "at": [
-      711,
-      368
-     ]
+     "piece": "p0.coil0.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.n4.1",
-     "at": [
-      681,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 51,
+     "say": "6 × 8 = 48. With the 4 that wait, 52."
     },
     {
-     "piece": "p0.n5.2",
-     "at": [
-      742,
-      368
-     ]
+     "piece": "p0.coil1.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.1.1",
+     "piece": "p0.loose2.0",
      "at": [
-      583,
-      368
-     ]
+      123,
+      148
+     ],
+     "say": "6 × 6 = 36. With the 5 that wait, 41. That leaves 1, as it should."
     },
     {
-     "piece": "p0.n4.3",
-     "at": [
-      553,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 40,
+     "say": "6 × 6 = 36. With the 5 that wait, 41."
     },
     {
-     "piece": "p0.n5.4",
-     "at": [
-      614,
-      368
-     ]
+     "piece": "p0.coil2.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     },
     {
-     "piece": "p0.d0.2.1",
-     "at": [
-      455,
-      368
-     ]
+     "piece": "p0.end",
+     "slide": 15,
+     "say": "6 × 2 = 12. With the 4 that wait, 16."
     },
     {
-     "piece": "p0.n5.6",
-     "at": [
-      486,
-      368
-     ]
+     "piece": "p0.coil3.0",
+     "slide": 0,
+     "say": "Squeeze the full rows. They wait at the next size."
     }
    ],
-   "idea": "The answer is not always a place longer than the number."
+   "idea": "One finished size in the middle can settle what lies on both sides of it."
   }
  ]
 }

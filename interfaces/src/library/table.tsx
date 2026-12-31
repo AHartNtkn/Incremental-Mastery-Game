@@ -40,6 +40,8 @@ export type Drop<S> = {
    *  zone is a slide: the piece moves along the places it has in the drawings of its slides' `to` states, and those
    *  drawings show live while it is held. Use slides only where the live picture works nothing out for the player. */
   zone?: Rect;
+  /** A slide between just two states, whose drawings blend into one another under the hand, rather than snap. */
+  blend?: boolean;
 };
 
 /** A piece whose value can be carried into another component. It is one of the drawing's pieces. */
@@ -160,7 +162,7 @@ export function layout(kinds: Kinds, t: Table): Layout {
 
 // ---- every drop on the table --------------------------------------------------------------------------------------
 /** A drop on the table: the piece's full id, what it leaves, and where it is let go, in canvas coordinates. */
-export type TableDrop = { piece: string; to: Table; zone?: Rect };
+export type TableDrop = { piece: string; to: Table; zone?: Rect; blend?: boolean };
 const at = (r: Rect, f: Frame): Rect => ({ x: r.x + f.x, y: r.y + f.y, w: r.w, h: r.h });
 const swap = (t: Table, id: string, s: object, more: Partial<Part> = {}): Part[] => t.parts.map((p) => (p.id === id ? { ...p, ...more, s } : p));
 
@@ -194,7 +196,7 @@ export function tableDrops(kinds: Kinds, t: Table): TableDrop[] {
   for (const p of t.parts) {
     const k = kinds[p.kind], f = lay.frames[p.id];
     if (f) for (const d of k.drops(p.s)) {
-      out.push({ piece: `${p.id}.${d.piece}`, to: { ...t, parts: swap(t, p.id, d.to), log: log(p, d.piece, d.step) }, ...(d.zone ? { zone: at(d.zone, f) } : {}) });
+      out.push({ piece: `${p.id}.${d.piece}`, to: { ...t, parts: swap(t, p.id, d.to), log: log(p, d.piece, d.step) }, ...(d.zone ? { zone: at(d.zone, f) } : {}), ...(d.blend ? { blend: true } : {}) });
     }
     for (const o of f ? (k.outlets?.(p.s) ?? []) : cardOutlets(k, p)) for (const q of t.parts) {
       if (q.id === p.id) continue;
@@ -243,7 +245,7 @@ export function zoneAt(zones: Rect[], x: number, y: number): number {
 /** The drag of a piece, from its drops. */
 function drag(d: DragSpecBuilder<Table>, t: Table, drops: TableDrop[]) {
   const slides = drops.filter((x) => !x.zone);
-  if (slides.length) return d.closest([t, ...slides.map((x) => x.to)]);
+  if (slides.length) { const all = [t, ...slides.map((x) => x.to)]; return slides.some((x) => x.blend) ? d.between(all) : d.closest(all); }
   const zones = drops.map((x) => x.zone!);
   return d.custom((ctx) => (frame) => {
     const over = zoneAt(zones, frame.pointer.x, frame.pointer.y);
@@ -355,7 +357,7 @@ export function within<S, I extends object>(k: Kind<I>, inner: I, key: string, w
       <g id={key} transform={translate(where.x, where.y)}>
         {prefix(k.draw(inner, { piece: (id) => ({ ...ui.piece(`${key}.${id}`), id }), can: (id) => ui.can(`${key}.${id}`) }), `${key}.`)}
       </g>),
-    drops: k.drops(inner).map((d): Drop<S> => ({ piece: `${key}.${d.piece}`, to: put(d.to), step: d.step, ...(d.zone ? { zone: at(d.zone, where) } : {}) })),
+    drops: k.drops(inner).map((d): Drop<S> => ({ piece: `${key}.${d.piece}`, to: put(d.to), step: d.step, ...(d.zone ? { zone: at(d.zone, where) } : {}), ...(d.blend ? { blend: true } : {}) })),
     outlets: (k.outlets?.(inner) ?? []).map((o): Outlet => ({ ...o, piece: `${key}.${o.piece}` })),
     inlets: (k.inlets?.(inner) ?? []).map((n): Inlet<S> => ({ ...n, zone: at(n.zone, where), put: (v) => put(n.put(v)) })),
   };

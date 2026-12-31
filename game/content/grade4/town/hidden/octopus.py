@@ -10,7 +10,6 @@ from sprites import look, patch, rgb, save
 
 W, H = 46, 36
 BASE, (X, Y) = patch("lot-fountain", 15, 46, W, H)
-PARK = (0, -112)  # where the park's fountain stands (layout.json)
 C = dict(d="#4a3178", p="#7b5bb0", l="#a98bd6", w="#faf3e0", k="#2b2140", c="#ee9aa6", y="#fbca67", o="#e0ab3e", n="#2b2140", b="#7cb3e0", s="#afd3dd", m="#4a3178")
 yy, xx = np.mgrid[:H, :W]
 WATER = (((xx + .5 - 23) / 19) ** 2 + ((yy + .5 - 16) / 13) ** 2 <= 1) & (BASE[..., 2] > BASE[..., 0].astype(int) + 40)
@@ -94,4 +93,4 @@ def frame(t):
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         look(frame, [.1, .5, 1.0, 1.3, 1.9, 2.3, 2.7, 3.0, 3.3, 4.0, 4.3, 5.3, 5.6, 6.0, 6.4, 6.9], sys.argv[1])
-    save("octopus", frame, BASE, 74, PARK[0] + X, PARK[1] + Y, PARK[1] + .01, (4, 3, 38, 30), "bubbles")
+    save("octopus", frame, BASE, 74, "lot-fountain", X, Y, (4, 3, 38, 30), "bubbles")
