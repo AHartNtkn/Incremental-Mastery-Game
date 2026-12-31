@@ -13,11 +13,12 @@ export type Pose = {
   /** Sideways sway, -.15 to .15. */ lean?: number;
   /** Sitting, legs out in front. */ sit?: boolean;
   /** Off the ground, in units. */ hop?: number;
+  /** How much of it, from its feet up, in units, is out of sight below the line it stands on: behind a wall, in water, at a window. */ sunk?: number;
   /** The walking step, 0 to 3. */ step?: number;
   blink?: boolean;
   /** Turned from, and moved from, the seat's own. */ face?: Face; dx?: number; dy?: number;
   arms?: Arm[];
-  /** Draws what is in the hands. */ hold?: Hold;
+  /** Draws what is in the hands. Knowing how tall this one is (`p.eyeline`), it may still change `p.pose.hop`. */ hold?: Hold;
 };
 /** How a resident looks: its kind, its own colour if it has one, and what it wears. */
 export type Look = { kind: string; colour?: string; wears?: string };
@@ -86,9 +87,11 @@ export class Body {
 
 /** The size of a resident's picture. */
 export const SIZE = { w: 44, h: 48, foot: 38 };
+/** Pixels to a unit of height. */
+const PER_UP = 10 * Math.SQRT1_2;
 
 export function figure(kind: Kind, colour: string | undefined, worn: Worn | undefined, face: Face, pose: Pose): Picture {
-  return draw((s) => {
+  const down = Math.round((pose.sunk ?? 0) * PER_UP), whole = draw((s) => {
     const p = new Body(face, pose), dots = [...kind.build(s, p, colour)], hands: V3[] = [];
     if (worn) dots.push(...(worn(s, p, [...p.at(kind.top), kind.top + p.up], kind.brow) ?? []));
     const [x, y] = p.at(kind.shoulder);
@@ -103,14 +106,25 @@ export function figure(kind: Kind, colour: string | undefined, worn: Worn | unde
     const hop = pose.hop ?? 0;
     s.lift(hop);
     return dots.map(([a, b, c, d]): Dot => [a, b, c + hop, d]);
-  }, SIZE.w, SIZE.h, SIZE.foot);
+  }, SIZE.w, SIZE.h + down, SIZE.foot);
+  if (!down) return whole;
+  // Lowered, and cut off at the line; its shadow, which falls on the ground, is out of sight with its feet.
+  const { w, foot } = SIZE, data = new Uint8ClampedArray(w * SIZE.h * 4);
+  for (let y = down; y < foot; y++) data.set(whole.data.subarray((y - down) * w * 4, (y - down + 1) * w * 4), y * w * 4);
+  for (let i = 3; i < data.length; i += 4) if (data[i] < 255) data[i] = 0;
+  return { ...whole, h: SIZE.h, data };
 }
 
-/** An activity as a file of .../life/acts/ gives it (src/life/life.ts Activity says who does it and when). */
+/** An activity as a file of .../life/acts/ gives it (src/life/life.ts Activity says who does it and when). A creature that
+ *  lives at a building is one with no seats: it is there all day. */
 export type Act = {
   /** Frames in its loop, 12 a second. */
   loop: number;
+  /** The parts of the day it belongs to; none for a creature or a small life, which are not planned by the day. */
   when: string[];
+  /** The creature it draws itself (another act, one with no seats), which is not shown meanwhile. It begins as the
+   *  creature's loop does. A small life that meets a creature has a loop as long as the creature's, or some times as long. */
+  instead?: string;
   /** Where each is, from the activity's middle, and which way they face. The first `least` must come for it to happen. */
   seats: { x: number; y: number; face: Face }[];
   least: number;

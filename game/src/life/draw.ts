@@ -21,6 +21,8 @@ type Solid = { colour: string; lo: V3; hi: V3 } & (
 
 export class Solids {
   list: Solid[] = [];
+  /** Where there is a floor for its shadow to fall on, [left, right, near, far]; without it, everywhere. */
+  floor?: [number, number, number, number];
   private poly(mat: string, planes: [V3, number][], lo: V3, hi: V3) { this.list.push({ kind: "poly", colour: colourOf(mat), planes, lo, hi }); }
   /** x is its middle, y its front, z its foot. A material is a name from look.ts or a "#rrggbb". */
   box(mat: string, x: number, y: number, z: number, w: number, d: number, h: number) {
@@ -177,7 +179,8 @@ export function draw(build: (s: Solids) => Dot[] | void, w: number, h: number, f
     }
     const at = j * w + i;
     if (!hit) {
-      if (dark(x, up / ROOT, 0)) { data.set(SHADOW, at * 4); data[at * 4 + 3] = 92; }
+      const f = s.floor, y = up / ROOT;
+      if ((!f || (x >= f[0] && x <= f[1] && y >= f[2] && y <= f[3])) && dark(x, y, 0)) { data.set(SHADOW, at * 4); data[at * 4 + 3] = 92; }
       continue;
     }
     what[at] = hit;

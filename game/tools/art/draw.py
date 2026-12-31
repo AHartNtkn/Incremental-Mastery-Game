@@ -13,7 +13,8 @@
 
 A piece's drawing is a file beside the images it makes, game/content/<subject>/town/buildings/<skill>/: building.py, or
 <upgrade id>.py. It defines draw(k), k being the kit (kit.py): (0, 0, 0) is the middle of the building's front at the
-ground. The images are building.png, ground.png (its doorstep and the shadows on the ground, drawn under everything that
+ground. The images are building.png, arriving.png (the building with the creatures that live there,
+if it has any, for its pop-up book), ground.png (its doorstep and the shadows on the ground, drawn under everything that
 stands) and <upgrade id>.png, all layers of one canvas. An upgrade's image is every pixel it changes, shadows included, so
 upgrades may be bought in any order; two that would cover the same pixels are refused.
 
@@ -25,6 +26,7 @@ import json
 import runpy
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -205,6 +207,22 @@ def over(ground, *images):
     return base.crop((WIDTH // 2 - SHOWN // 2, 0, WIDTH // 2 + SHOWN // 2, HEIGHT))
 
 
+def creatures(folder, subject, skill, bought):
+    """The building's living creatures (building.json `lives`, `creature`) as they rest, one layer, for those whose upgrades
+    are bought. The game draws them, so no piece may; what is judged by eye needs them."""
+    lives = json.loads((folder / "building.json").read_text()).get("lives", []) if (folder / "building.json").exists() else []
+    here = [life for life in lives if life.get("creature") and set(life.get("needs", [])) <= set(bought)]
+    layer = Image.new("RGBA", (WIDTH, HEIGHT))
+    if here:
+        with tempfile.TemporaryDirectory() as to:
+            subprocess.run(["npx", "tsx", "tools/life/preview.ts", subject, "creatures", skill, to], cwd=ROOT / "game", check=True)
+            for life in here:
+                drawn = Path(to) / ("-".join(life["does"].lower().split()) + ".rgba")
+                if drawn.exists():
+                    layer.alpha_composite(Image.frombytes("RGBA", (WIDTH, HEIGHT), drawn.read_bytes()))
+    return np.array(layer)
+
+
 def people(folder, skill, names, spots):
     """The whole building with a plain figure, 1 wide and 2 tall, at each spot where an upgrade's life has somebody stand."""
     k = kit(skill)
@@ -228,13 +246,17 @@ def preview(out, art, subject, skill, zoom=4):
     if len(names) > 1:
         for some in (names[::2], names[1::2], names):   # two halves, as if bought in different orders, and all of them
             views.append([art["ground"], art["building"], *(art[n] for n in some)])
-    shown = [over(ground, *v).resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST) for v in views]
     folder, upgrades, _ = load(subject, skill)
+    always, whole = creatures(folder, subject, skill, []), creatures(folder, subject, skill, names)
+    for v in views:
+        v.append(always)
+    views[-1][-1] = whole
+    shown = [over(ground, *v).resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST) for v in views]
     spots = [u["life"]["at"] for u in upgrades if u["id"] in names and "at" in (u.get("life") or {})]
     if spots:
         shown.append(over(ground, art["ground"], people(folder, skill, names, spots)).resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST))
     place = street(subject, skill, SHOWN * zoom // 2, HEIGHT * zoom // 2, True)
-    for a in [art["ground"], art["building"], *(art[n] for n in names)]:
+    for a in [art["ground"], art["building"], *(art[n] for n in names), whole]:
         lay(place, Image.fromarray(a), place.width // 2, place.height // 2)
     shown.append(place.resize((SHOWN * zoom, HEIGHT * zoom), Image.NEAREST))
     across = min(4, len(shown))
@@ -302,6 +324,11 @@ def main(args):
         Image.fromarray(art[name]).save(folder / f"{name}.png", optimize=True)
         if name == "building":
             Image.fromarray(art["ground"]).save(folder / "ground.png", optimize=True)
+            alive = creatures(folder, subject, skill, [])
+            if alive.any():   # as it stands up out of its book, before the game brings its creatures to life
+                both = Image.fromarray(art[name])
+                both.alpha_composite(Image.fromarray(alive))
+                both.save(folder / "arriving.png", optimize=True)
     print(f"{folder.relative_to(ROOT)}: drew {', '.join(rest or art)}")
 
 

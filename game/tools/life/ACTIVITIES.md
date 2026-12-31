@@ -7,7 +7,7 @@ Read `src/life/figure.ts` first (`Act`, `Pose`, `Thing`: what your file exports 
 **Space.** One unit is 10 pixels. x runs right, y away from us, z up, and (0, 0) is the middle of the activity. The camera looks 45 degrees down, so a unit of height or of depth is 7 pixels on screen.
 
 **What it needs**
-- `loop`: frames, 12 a second, 24 to 192, long enough for a small story. The last leads into the first without a jump.
+- `loop`: frames, 12 a second, 24 to 192 (up to 480 for a creature, a small moment or a long story on a building), long enough for a small story. The last leads into the first without a jump.
 - `seats`: at least 1.5 apart. The first `least` must come for it to happen. Nothing may depend on the later ones, who join as company.
 - `when`: as your task gives it. The parts of the day are morning, recess, lunch, clubs and evening.
 - `pose(seat, k)`: what each one is doing at frame k. A hand is given from its shoulder; arms are about .4 long and never more than .55.
@@ -24,6 +24,12 @@ Read `src/life/figure.ts` first (`Act`, `Pose`, `Thing`: what your file exports 
 
 **Traps.** In a side view the far arm shows above the head when raised, so keep arms low and forward there. A shadow falls to the right and back.
 
-**Looking at it.** `npx tsx tools/life/preview.ts <subject> act <name> <out.png> [kinds, comma separated, one per seat]` shows six moments. Add `--frames 0,8,16` to choose the moments, `--seats 1` for how it looks before company comes, and `--thing` to see it with a stand-in for a building's own thing. Look at the picture as critically as an art director would, with tall and short kinds. Fix what isn't clear or lovely, and look again. `npx tsc --noEmit | grep acts/<name>` must print nothing. When you think it's done, ask whether any part of it is something you aren't proud of. If so, it isn't done.
+**On a building.** Some activities belong to one building, and are written in the `lives` of its `building.json`: `at` is where seat 0 stands, in the building's own units, and `how` is the story to tell. Everything else is placed from there, so take the places of walls, beds and edges from the building's drawings (`building.py` and `<upgrade>.py`, whose (0, 0, 0) is the middle of its front at the ground) and make your pictures meet them exactly. The building is one picture behind yours: nothing of it can cover what you draw, so `sunk` (`Pose`) hides the part of someone that a wall, a sill or water would. Move people with `dx` and `dy`. A `stand` piece may be anywhere, but its own picture reaches only 5 units to each side of it.
+
+**A creature** is an activity with no seats and no `when`: it is there all day. Its file also exports the function that draws it in any pose, so that the activities that meet it draw the very same creature. Such an activity names it in `instead`, and is then the only one drawing it: it begins and ends with the creature as it is at its own frame 0.
+
+**A small moment** has no `when`. Someone near does it once and goes back to what they were doing, so it is one short story, 5 to 20 seconds, that begins and ends with them standing where they came in.
+
+**Looking at it.** `npx tsx tools/life/preview.ts <subject> act <name> <out.png> [kinds, comma separated, one per seat]` shows six moments. Add `--frames 0,8,16` to choose the moments, `--seats 1` for how it looks before company comes, `--on <building>` to see it where it happens (do, for anything that belongs to a building; without it you see nothing of whether it fits), and `--thing` to see it with a stand-in for a building's own thing. Look at the picture as critically as an art director would, with tall and short kinds. Fix what isn't clear or lovely, and look again. `npx tsc --noEmit | grep acts/<name>` must print nothing. When you think it's done, ask whether any part of it is something you aren't proud of. If so, it isn't done.
 
 Write only your own file. Put scratch files and pictures in a new folder from `mktemp -d`. If a tool here is wrong, say so in your report instead of changing it.

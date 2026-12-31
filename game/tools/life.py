@@ -11,7 +11,9 @@ building.json, beside its upgrades and before any is drawn:
     "lives": [
       {"does": "tennis", "needs": ["court-lines", "net"], "at": [2.1, -0.4, 0], "face": "left", "with": "...", "how": "...", "own": true},
       {"does": "ball", "needs": [], "out": true, "with": "a marble as big as a melon"},
-      {"joins": "dance", "needs": ["drum"], "with": "a tin drum"}]
+      {"joins": "dance", "needs": ["drum"], "with": "a tin drum"},
+      {"does": "peek", "small": true, "needs": ["battlements"], "at": [2.1, -0.2, 3], "face": "front", "how": "ducks behind a tooth, pops up at the next"},
+      {"does": "moat crocodile", "creature": true, "needs": ["moat"], "at": [3.4, -1.3, 0.1], "how": "..."}]
 
 needs: the upgrades that must all be bought, in whatever order, before it starts; none when it is there from the first day.
     An upgrade that no life needs is there for how the place looks, and that is as good a reason.
@@ -20,6 +22,9 @@ at, face: where the first resident's feet go, in the building's drawing space, a
 out: residents carry it to open ground nearby instead.
 with: the building's own thing that it is done with. how: what residents do, a small story with a turn in it.
 own: this one is found nowhere else in the city, and comes from what the building's skill does. Every building has one.
+small: a moment of a few seconds that the finished picture invites. Now and then someone near does it once. It needs no own or with,
+    and may repeat between buildings.
+creature: something alive that is there all day, and that small lives can meet. The game draws it, so the building's picture must not.
 joins: instead of starting something, it adds a part to an activity the neighborhood already has.
 
 The building's own entry says who lives there: "resident": {"kind": "pencil", "colour": "blue", "wears": "a conductor's cap"}.
@@ -57,7 +62,7 @@ def faults(town, only=None):
         if who:
             looks[look_of(who)].append(skill)
         for l in lives:
-            if l.get("does"):
+            if l.get("does") and not l.get("small") and not l.get("creature"):
                 does[words(l["does"])].add(skill)
                 pairs[words(l["does"]), words(l.get("with"))].append(skill)
     for skill, (hood, who, lives, upgrades) in town.items():
@@ -83,8 +88,12 @@ def faults(town, only=None):
                 if not l.get("with"):
                     bad(f"it joins {what} without saying with what")
                 continue
-            if not l.get("out") and not (len(l.get("at", [])) == 3 and l.get("face") in FACES):
+            if not l.get("out") and not (len(l.get("at", [])) == 3 and (l.get("face") in FACES or l.get("creature"))):
                 bad(f"{what} needs at [x, y, z] and face (front, back, left or right), or out")
+            if l.get("small") or l.get("creature"):
+                if not l.get("how"):
+                    bad(f"{what} doesn't say how it goes (how)")
+                continue
             others = does[words(what)] - {skill}
             if l.get("own"):
                 if others:
@@ -109,7 +118,7 @@ def near(subject, skill):
         if s == skill:
             continue
         for l in lives:
-            if not l.get("does"):
+            if not l.get("does") or l.get("small") or l.get("creature"):
                 continue
             verb = words(l["does"])
             city[verb] += 1
@@ -119,7 +128,7 @@ def near(subject, skill):
                 here[verb].append(l.get("with") or l.get("how") or "")
     print("Residents' life. How to write it: game/tools/life.py. Take what is used least, near you first.")
     print(f"In this neighborhood, which yours may join: {'; '.join(f'{v} (with {', '.join(x for x in w if x) or 'nothing named'})' for v, w in sorted(here.items())) or 'nothing yet'}")
-    shared = sorted((city[v], v) for v in {*acts, *city} - set(own))
+    shared = sorted((city[v], v) for v in {*(a for a in acts if a.isalpha()), *city} - set(own))
     print(f"Free to share, with the number of buildings that have each: {', '.join(f'{v} {n}' for n, v in shared if v not in here) or 'none'}")
     print(f"Taken for good: {', '.join(sorted(own)) or 'none'}")
     print(f"Residents so far: {'; '.join(' '.join(str(w.get(k)) for k in ('colour', 'kind')) + (', ' + w['wears'] if w.get('wears') else '') for _, w, _, _ in town.values() if w) or 'none'}")
@@ -148,7 +157,8 @@ if __name__ == "__main__":
         town, acts, _ = read(args[0])
         for skill, (_, _, lives, _) in town.items():
             for l in lives:
-                if l.get("does") and words(l["does"]) not in acts:
-                    print(f"{l['does']}: {skill}" + (f", with {l['with']}" if l.get("with") else "") + (f". {l['how']}" if l.get("how") else ""))
+                name = words(l.get("does")).replace(" ", "-")
+                if name and name not in acts and f"{name}@{skill.replace(':', '-')}" not in acts:
+                    print(f"{l['does']}: {skill}" + (" (small)" if l.get("small") else " (creature)" if l.get("creature") else "") + (f", with {l['with']}" if l.get("with") else "") + (f". {l['how']}" if l.get("how") else ""))
     else:
         raise SystemExit(__doc__)

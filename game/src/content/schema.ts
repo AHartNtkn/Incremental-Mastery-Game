@@ -41,7 +41,7 @@ export type DagFile = {
  *  (buildings/<node>/<id>.png), and its icon and name in the shop. */
 export type Flourish = { id: string; icon: string; name: string };
 /** Something residents do at a building once every upgrade it needs is bought (game/tools/life.py says how it is written). */
-export type BuildingLife = { does?: string; joins?: string; needs?: string[]; at?: number[]; face?: string; out?: boolean; own?: boolean; with?: string; how?: string };
+export type BuildingLife = { does?: string; joins?: string; needs?: string[]; at?: number[]; face?: string; out?: boolean; own?: boolean; small?: boolean; creature?: boolean; with?: string; how?: string };
 export type Point = { x: number; y: number };
 
 /** A sprite: one PNG image (its URL) and its width and height in pixels, which are town units, drawn with its centre at
