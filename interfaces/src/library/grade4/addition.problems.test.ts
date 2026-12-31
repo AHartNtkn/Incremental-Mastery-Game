@@ -13,13 +13,12 @@ const wrong: Record<string, Way> = {
   "keeps the ten and sends the ones": (n) => (n < 10 ? [n, 0] : [10, n - 10]),
 };
 const digit = (n: string, p: number) => Number(n[n.length - 1 - p] ?? 0);
-/** Whether doing the asked columns this way passes; `shifted`: the numbers lined up from the left. */
-function passes(p: (typeof set.pool)[number], way: Way, shifted = false) {
+/** Whether doing the asked columns this way passes. */
+function passes(p: (typeof set.pool)[number], way: Way) {
   const { a, b, ask, carried } = p.parts[0].givens as { a: string; b: string; ask: number[]; carried?: number[] };
-  const lower = !shifted ? b : a.length > b.length ? b.padEnd(a.length, "0") : b.slice(0, a.length);
   const trays = Array.from({ length: 6 }, (_, q) => digit(a, q));
   for (const q of ask) {
-    const m = digit(a, q) + digit(lower, q);
+    const m = digit(a, q) + digit(b, q);
     const [stay, go] = way(m + (carried?.includes(q) ? 1 : 0), m);
     trays[q] = stay;
     trays[q + 1] += go;
@@ -32,7 +31,6 @@ describe("Add one column: hard problems", () => {
     for (const p of set.pool) {
       expect(passes(p, right), p.id).toBe(true);
       for (const [name, way] of Object.entries(wrong)) expect(passes(p, way), `${p.id}: ${name}`).toBe(false);
-      expect(passes(p, right, true), `${p.id}: lines the numbers up from the left`).toBe(false);
     }
   });
 });

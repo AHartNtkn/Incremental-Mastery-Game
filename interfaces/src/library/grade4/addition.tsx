@@ -4,7 +4,8 @@
 // tray: a full one arrives as one bead, a part-filled one as the beads it holds. A ten already carried waits as a
 // bead above its column until it is put in. The sum is how many each tray holds, read off in a row. Where only some
 // columns are asked for, no figures are written under the trays: the beads alone show what is there, and each tray's
-// count is what the problem reads.
+// count is what the problem reads. Asked columns of whole numbers are set out as a written sum, each bag in its own
+// column under the digit it is added to: the column is what is asked about, so lining the numbers up is not.
 import { translate, type Svgx } from "dragology";
 import { C, DIGIT, digit, place, places, slot } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Rect, Ui } from "../table";
@@ -59,7 +60,7 @@ const BAG = { w: 40, h: 56, pitch: 44 }, PLUS = 26, DOT = 34, ROW = 20;
 /** Where the empty ten frames are kept, at the right end of the shelf. */
 const stock = (t: Trays): Rect => ({ x: t.width - FRAME.w - 6, y: 4, w: FRAME.w + 6, h: FRAME.h + 6 });
 /** Where a given carried ten waits above its column. */
-const ledge = (t: Trays, p: number): Rect => ({ x: t.x(p) + t.w / 2 - 54, y: FIRST_Y + 6, w: 32, h: 32 });
+const ledge = (s: S, t: Trays, p: number): Rect => ({ x: t.x(p) + t.w / 2 - 54, y: firstY(s) + 6, w: 32, h: 32 });
 
 /** The trays: always six for whole numbers, or three places before the point and two after, so that their number does
  *  not say whether a digit in front will come; more only for longer numbers. */
@@ -77,6 +78,17 @@ type Trays = ReturnType<typeof trays>;
 const trayRect = (t: Trays, p: number): Rect => ({ x: t.x(p), y: TRAY_Y, w: t.w, h: TRAY_H });
 /** The gap in the row of the sum between the figure of place g and that of the next one down. */
 const gapRect = (t: Trays, g: number): Rect => ({ x: t.x(g) + t.w / 2 + 18, y: SUM_Y, w: t.w + GAP - 36, h: H - SUM_Y });
+
+/** Whether the two numbers stand in columns, as a written sum. */
+const stacked = (s: S) => s.ask.length > 0 && !needsPoint(s);
+const firstY = (s: S) => (stacked(s) ? 6 : FIRST_Y);
+/** Where the empty ten frames are kept: the shelf's right end, or above the first tray where the shelf is in columns. */
+const stockAt = (s: S, t: Trays): Rect => (stacked(s) ? { ...stock(t), x: Math.max(0, (t.w - FRAME.w - 6) / 2) } : stock(t));
+/** A bag's place before it is poured. */
+function bagAt(s: S, k: number): Rect {
+  const t = trays(s), b = bags(s)[k];
+  return stacked(s) ? { x: t.x(b.i) + (t.w - BAG.w) / 2, y: 52, w: BAG.w, h: BAG.h } : { x: shelf(s).at[k], y: 0, w: BAG.w, h: BAG.h };
+}
 
 /** The second number as it stands on the shelf: its bags, and the point between them where it is written. */
 function shelf(s: S) {
@@ -147,7 +159,7 @@ function drops(s: S): Drop<S>[] {
     const left = { ...s.beads, [from]: without(s, from, mine) };
     for (const p of t.list) if (p !== from) out.push({ piece, step: work, zone: trayRect(t, p), to: { ...s, beads: put(s, p, mine, left), poured: { ...s.poured, [k]: p }, touched: touch(s, from, p) } });
     const { [k]: _, ...rest } = s.poured;
-    out.push({ piece, step: "move", zone: home, to: { ...s, beads: left, poured: rest } });
+    out.push({ piece, step: "move", zone: stacked(s) ? bagAt(s, k) : home, to: { ...s, beads: left, poured: rest } });
   });
   for (const p of s.carried) {
     if (!waits(s, p)) continue;
@@ -175,13 +187,13 @@ function drops(s: S): Drop<S>[] {
     for (const f of frames(s, p)) {
       const held = here.filter((x) => x.frame === f);
       move(`f${f}`, held, held.length === 10);
-      out.push({ piece: `f${f}`, step: "move", zone: stock(t), to: { ...s, beads: { ...s.beads, [p]: here.map((x) => (x.frame === f ? bare(x) : x)) } } });
+      out.push({ piece: `f${f}`, step: "move", zone: stockAt(s, t), to: { ...s, beads: { ...s.beads, [p]: here.map((x) => (x.frame === f ? bare(x) : x)) } } });
     }
     if (free.length > 1 || (free.length === 1 && !free[0].ten)) move(`l${p}`, free, false);
     // a carried bead can also be taken up by itself
     for (const x of free) if (x.ten) {
       move(x.id, [x], false);
-      if (x.given !== undefined) out.push({ piece: x.id, step: "move", zone: ledge(t, x.given), to: { ...s, beads: { ...s.beads, [p]: without(s, p, [x]) } } });
+      if (x.given !== undefined) out.push({ piece: x.id, step: "move", zone: ledge(s, t, x.given), to: { ...s, beads: { ...s.beads, [p]: without(s, p, [x]) } } });
     }
   }
   if (needsPoint(s)) {
@@ -277,6 +289,9 @@ function movable(down: boolean): Svgx {
     </g>);
 }
 
+/** The plus stands before the second number. */
+const plusAt = (s: S) => (stacked(s) ? bagAt(s, 0).x - 24 : 11);
+
 function draw(s: S, ui: Ui): Svgx {
   const t = trays(s), sh = shelf(s), shown = read(s);
   const middle = (p: number) => t.x(p) + t.w / 2;
@@ -284,35 +299,36 @@ function draw(s: S, ui: Ui): Svgx {
   const wide = (p: number) => (figures(p).length > 1 ? 24 + figures(p).length * 12 : DIGIT.w);
   const sumBox = shown.length ? { x: middle(shown[0]) - 30, w: middle(shown[shown.length - 1]) - middle(shown[0]) + 60 } : { x: 0, w: 0 };
   const aSlot = slotA(t);
-  const st = stock(t);
+  const st = stockAt(s, t);
   return (
     <g>
       {s.ask.map((p) => (
-        <rect id={`ask${p}`} transform={translate(t.x(p) - 3, FIRST_Y - 3)} width={t.w + 6} height={TRAY_Y + TRAY_H + 4 - FIRST_Y + 3} rx={14} fill={C.warmFill} stroke={C.warm} strokeWidth={2.5} />))}
+        <rect id={`ask${p}`} transform={translate(t.x(p) - 3, firstY(s) - 4)} width={t.w + 6} height={TRAY_Y + TRAY_H + 8 - firstY(s)} rx={14} fill={C.warmFill} stroke={C.warm} strokeWidth={2.5} />))}
       <g {...ui.piece("stock")} transform={translate(st.x + 3, st.y + 3)}>
         <g transform={translate(3, -3)}>{frame([], 0, ui)}</g>
         <g>{frame([], 0, ui)}</g>
       </g>
       {s.carried.map((p) => {
-        const l = ledge(t, p);
+        const l = ledge(s, t, p);
         return (
           <g id={`ledge${p}`}>
             <rect transform={translate(l.x, l.y)} width={l.w} height={l.h} rx={9} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
             {waits(s, p) ? <g transform={`${translate(l.x, l.y)} scale(1)`}><g {...ui.piece(`g${p}`)} transform={translate(16, 16)}>{bead({ id: "", ten: [] }, p)}</g></g> : null}
           </g>);
       })}
-      <rect id="plank" transform={translate(0, SHELF - 2)} width={sh.zone.w} height={3} rx={1.5} fill={WOOD.edge} />
-      <g id="plus" transform={translate(11, 32)}>
+      {stacked(s) ? null : <rect id="plank" transform={translate(0, SHELF - 2)} width={sh.zone.w} height={3} rx={1.5} fill={WOOD.edge} />}
+      <g id="plus" transform={translate(plusAt(s), stacked(s) ? 82 : 32)}>
         <path d="M-8 0H8M0 -8V8" stroke={C.ink} strokeWidth={3.5} strokeLinecap="round" />
       </g>
       {s.b === undefined ? <g id="slotB">{slot({ x: PLUS, y: 2, w: 140, h: 46 })}</g> : null}
       {bags(s).map((b, k) => {
-        if (b.d === "0") return <g id={`bag${k}`} transform={translate(sh.at[k] + 8, 20)}>{digit("0", { w: 24, h: 31 })}</g>;
-        return <g {...ui.piece(`bag${k}`)} transform={translate(sh.at[k], 0)}>{bag(b.d, k in s.poured)}</g>;
+        const at = bagAt(s, k);
+        if (b.d === "0") return <g id={`bag${k}`} transform={translate(at.x + 8, at.y + 20)}>{digit("0", { w: 24, h: 31 })}</g>;
+        return <g {...ui.piece(`bag${k}`)} transform={translate(at.x, at.y)}>{bag(b.d, k in s.poured)}</g>;
       })}
       {s.a === undefined
         ? <g id="slotA">{slot(aSlot)}</g>
-        : places(s.a).map(({ d, i }) => <g id={`a${i}`} transform={translate(middle(i) - DIGIT.w / 2, FIRST_Y)}>{digit(d)}</g>)}
+        : places(s.a).map(({ d, i }) => <g id={`a${i}`} transform={translate(middle(i) - DIGIT.w / 2, firstY(s))}>{digit(d)}</g>)}
       {s.a?.includes(".") ? <g id="apoint" transform={translate(middle(0) + DIGIT.w / 2 + 6, FIRST_Y + DIGIT.h - 7)}>{point(5)}</g> : null}
       {t.list.map((p) => tray(s, t, p, ui))}
       {t.list.map((p) => (shown.includes(p) || s.ask.length ? null : (
