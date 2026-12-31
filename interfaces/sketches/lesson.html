@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Adding on the board</title>
-<meta name="claude:search" content="One playable lesson on a chalkboard: adding long numbers column by column, with a worked example, practice, two problems alone, and a walk through any miss.">
+<meta name="claude:search" content="One playable lesson on a chalkboard: adding long numbers column by column, with a worked example, three problems, a walk through any miss, and two more problems after one.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Patrick+Hand&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -43,33 +43,30 @@ const digit=ss=>{const o=dense(dense(conv(conv(raster(ss),1,28,NET[0],NET[1],10,
 
 // ---- the problems --------------------------------------------------------------------------------------------------
 // ---- the lesson: adding column by column ------------------------------------------------------------------------------
-// Walked first, then worked alone. Beside each, the one thing it is there to show.
+// The example is walked first. Then come three problems, each harder than the last, and a miss in them costs nothing but
+// two more hard ones. Beside each, the one thing it is there to show.
 const EXAMPLE=[386,57];
-const PRACTICE=[
- [462,537],  // every column can be full to nine, and still nothing moves on
- [5030,47],  // the shorter number sits under the ones, not under the front
- [463,537],  // one more than the first, and a ten runs through every column
- [6804,9],   // a new digit can be nothing but the ten that moved on
- [9725,648]];// the last ten opens a place that neither number has
+const EASY=[6804,9];     // a new digit can be nothing but the ten that moved on
+const MEDIUM=[463,537];  // a ten can run through every column and open a new one
 // On each of these, every usual slip gives a wrong answer: losing a ten at any point, always moving a ten, writing a
 // whole column down, lining up the fronts, and working from the left.
-const ALONE=[
+const HARD=[
  [95275,9068], // the tens stop in the middle, then start again
  [99956,72],   // two small digits bring down a row of nines
  [4060,96003], // zeros still hold their places
  [94536,7463], // three nines sit still because nothing reaches them
  [8163,92841], // a column that makes exactly ten leaves a zero behind
  [5386,97250]];// tens come one at a time, with a rest between
-let at='example',n=0,alone=0,won=0,lost=0,wrong=0,saved=null,ended=null,marks=[];
-const NOW=()=>at==='example'?EXAMPLE:at==='practice'?PRACTICE[n]:ALONE[alone%ALONE.length];
+// at: the example, the first three, or the two more. used counts the hard problems already met, so none comes back.
+let at='example',n=0,used=0,saved=null,ended=null,marks=[],more=[];
+const NOW=()=>at==='example'?EXAMPLE:at==='first'&&n<2?[EASY,MEDIUM][n]:HARD[used%HARD.length];
 /** On to what comes after the problem just finished. */
-function next(){if(at==='alone')alone++;
- if(at==='example')at='practice',n=0;
- else if(lost>1||wrong>2)ended='wait';
- else if(at==='practice'){if(++n>=PRACTICE.length)at='alone',n=0}
- else{n++;if(won>1)ended='built'}
+function next(){
+ if(at==='example')at='first',n=0;
+ else if(at==='first'){if(n===2)used++;if(++n===3){n=0;if(marks.includes(0))at='more';else ended='built'}}
+ else{used++;if(!more[n])ended='wait';else if(++n===2)ended='built'}
  start()}
-function again(){at='example';n=won=lost=wrong=0;ended=null;marks=[];start()}
+function again(){at='example';n=0;ended=null;marks=[];more=[];start()}
 
 // ---- the squares: the walk --------------------------------------------------------------------------------------------
 // A walk lays the board out in squares, each empty or holding one sign. The step in hand looks at some squares and is
@@ -294,14 +291,14 @@ function draw(){const g=[];
   :walk?(mine?`${walk.a} + ${walk.c} = ${walk.R.slice().reverse().join('')}. Your answer is underneath, to compare.`:'That is all of it.')
   :laid?(out?(out.ok?'The lamp is green. That is right.':'The lamp is red. That is not it.'):`Drag the green clip onto ${EXAMPLE[0]+EXAMPLE[1]}, then press Answer.`)
   :out?(out.ok?'The lamp is green. That is right.':'The lamp is red. That is not it.')
-  :at==='alone'&&!n?'Two on your own now. Add them.':at==='alone'&&n>1?'One each way. This one decides it.':'Add them.'+(at==='practice'&&!n?' Work any way you like, or just write the answer.':'');
+  :at==='more'?(n?'One left. Add them.':'Two more, on your own. Add them.'):'Add them.'+(n?'':' Work any way you like, or just write the answer.');
  const go=$('go'),label=ended?'Play it again':saved&&!st?'Back to mine':walk&&!st?'Next':'';go.hidden=!label;go.textContent=label;
  const T=(k,l,dis,on)=>`<button data-t="${k}" ${dis?'disabled':''} ${on===undefined?'':`aria-pressed="${on}"`}>${l}</button>`;
- $('tools').innerHTML=(ended?'':saved?(st?T('back','Back to mine'):''):at==='example'?(laid||walk&&walk.i?'':T('skip','I can already do this')):walk||laid?'':T('chalk','Chalk',0,tool==='chalk')+T('rub','Rubber',0,tool==='rub')+T('undo','Undo',!(past.length||S.ink.length)||out)+T('clear','Wipe',out)+(at==='practice'?T('show','Show me'):'')); $('pips').innerHTML=pips();
+ $('tools').innerHTML=(ended?'':saved?(st?T('back','Back to mine'):''):at==='example'?(laid||walk&&walk.i?'':T('skip','I can already do this')):walk||laid?'':T('chalk','Chalk',0,tool==='chalk')+T('rub','Rubber',0,tool==='rub')+T('undo','Undo',!(past.length||S.ink.length)||out)+T('clear','Wipe',out)+(at==='first'?T('show','Show me'):'')); $('pips').innerHTML=pips();
  if(ended)$('comps').innerHTML=ended==='built'?`<image href="data:image/png;base64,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" x="${W/2-117}" y="${Math.max(20,H/2-160)}" width="234" height="240" style="image-rendering:pixelated"/>`:`<path d="M${W/2-90} ${H/2+30}l90 -45l90 45l-90 45z" fill="#7a5a3a" stroke="#b08a5c" stroke-width="3" stroke-dasharray="8 6"/>`}
-/** One mark for each problem: a dot with help at hand, a square alone. */
-function pips(){const total=2+(at==='alone'&&won===1&&lost===1?1:0),all=[['e',at!=='example'&&1,at==='example'],...PRACTICE.map((_,i)=>['p',marks[i],at==='practice'&&n===i]),...Array.from({length:total},(_,i)=>['s',marks[10+i],at==='alone'&&n===i])];
- return `<span role="img" aria-label="${all.filter(z=>z[1]!==undefined&&z[1]!==false).length} of ${all.length} done">`+all.map(([k,m,on])=>{const f=m===1?'#38d27a':m===0?'#ff8a7a':'none',s=`fill="${f}" stroke="${on?'#ffd166':'#b79c84'}" stroke-width="${on?3:2}"`;return `<svg width="${k==='s'?16:12}" height="16">${k==='s'?`<rect x="2" y="2" width="12" height="12" rx="2" ${s}/>`:`<circle cx="6" cy="8" r="4.2" ${s}/>`}</svg>`}).join('')+'</span>'}
+/** One mark for each problem: a dot for the example and the first three, a square for each of the two that a miss adds. */
+function pips(){const all=[['e',at!=='example'&&1,at==='example'],...[0,1,2].map(i=>['p',marks[i],at==='first'&&n===i]),...(marks.includes(0)?[0,1].map(i=>['s',more[i],at==='more'&&n===i]):[])];
+ return `<span role="img" aria-label="${all.filter(z=>z[1]!==undefined&&z[1]!==false).length} of ${all.length} done">`+all.map(([k,m,o])=>{const on=o&&!ended,f=m===1?'#38d27a':m===0?'#ff8a7a':'none',s=`fill="${f}" stroke="${on?'#ffd166':'#b79c84'}" stroke-width="${on?3:2}"`;return `<svg width="${k==='s'?16:12}" height="16">${k==='s'?`<rect x="2" y="2" width="12" height="12" rx="2" ${s}/>`:`<circle cx="6" cy="8" r="4.2" ${s}/>`}</svg>`}).join('')+'</span>'}
 const line=s=>'M'+s.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+(s.length===1?'h.1':'');
 
 // ---- hands ---------------------------------------------------------------------------------------------------------
@@ -327,11 +324,11 @@ b.onpointerup=e=>{const d=drag;drag=null;if(!d)return;const [x,y]=pt(e);
  if(d.w==='ink'){S.ink.push(d.s);$('live').setAttribute('d','');draw();later();return}
  if(d.w==='plug'&&d.go){const c=d.id.split(':')[0],[w,h]=SIZE[c],a=S.c[c];drag=d;const got=read(d.id);drag=null;if(!got||(x>a.x&&x<a.x+w&&y>a.y&&y<a.y+h))delete S.p[d.id];else S.p[d.id]={l:got.l,k:got.k}}
  if(d.w==='cut')for(const id of Object.keys(S.p))if(id.startsWith('tray:')&&!cells().some(q=>'tray:'+q.id===id))delete S.p[id];
- if(d.w==='pull'){const r=read('box:a');if(r&&r.n){const a=NOW()[0]+NOW()[1],c=1;out={ok:r.n[0]*c===a*r.n[1],s:/^\d+$/.test(r.s)?r.s:''};if(!laid){const g=+out.ok;marks[at==='alone'?10+n:n]=g;if(!g)wrong++;if(at==='alone')g?won++:lost++}}}
+ if(d.w==='pull'){const r=read('box:a');if(r&&r.n){const a=NOW()[0]+NOW()[1],c=1;out={ok:r.n[0]*c===a*r.n[1],s:/^\d+$/.test(r.s)?r.s:''};if(!laid){(at==='first'?marks:at==='more'?more:[])[n]=+out.ok}}}
  keep();draw()};
 b.onpointercancel=()=>{if(drag){drag=null;S=JSON.parse(before);$('live').setAttribute('d','');draw()}};
 $('tools').onclick=e=>{const k=e.target.closest('button')?.dataset.t;if(!k)return;
- if(k==='skip'){at='alone';n=0;return start()}
+ if(k==='skip'){at='first';n=0;return start()}
  if(k==='show'){if(S.ink.length)settle();saved={S,past,out};const m=at;at='example';begin(EXAMPLE);at=m;return draw()}
  if(k==='back')return back();
  before=snap();if(out)return;clearTimeout(timer);if(k==='undo'){if(S.ink.length)S.ink.pop();else if(past.length){S=JSON.parse(past.pop());S.K.push(...S.ink);S.ink=[]}if(S.ink.length)later()}
@@ -341,5 +338,5 @@ function back(){clearTimeout(timer);walk=null;({S,past,out}=saved);saved=null;dr
 $('go').onclick=()=>ended?again():saved?back():next();
 let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;size();for(const c in S.c)S.c[c]=place(c);draw()});
 start();document.fonts?.ready.then(()=>draw());
-window.__b={get walk(){return walk},get step(){return step()},get st(){return {at,n,won,lost,wrong,ended,laid}},NOW,get S(){return S},read,signs,settle(){settle();draw()},size:()=>[W,H],HOME,cellsOf,numbers,get out(){return out},text:L=>L.t.map(q=>q.n?`[${q.n.map(z=>z.c).join('')}/${q.d.map(z=>z.c).join('')}]`:q.c).join('')};
+window.__b={get walk(){return walk},get step(){return step()},get st(){return {at,n,ended,laid,marks,more,pips:document.querySelectorAll('#pips svg').length}},NOW,get S(){return S},read,signs,settle(){settle();draw()},size:()=>[W,H],HOME,cellsOf,numbers,get out(){return out},text:L=>L.t.map(q=>q.n?`[${q.n.map(z=>z.c).join('')}/${q.d.map(z=>z.c).join('')}]`:q.c).join('')};
 }</script></body></html>
