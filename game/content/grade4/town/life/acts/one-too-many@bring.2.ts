@@ -4,7 +4,8 @@
 import type { Dot, Solids, V3 } from "../../../../../src/life/draw";
 import type { Act, Body, Face, Pose } from "../../../../../src/life/figure";
 import { span, swing } from "../../../../../src/life/motion";
-import { px, spot, stamp } from "../../../../../src/life/pixels";
+import { px, spot } from "../../../../../src/life/pixels";
+import { ball as theBall, resting } from "./left-over-ball@bring.2";
 
 /** The seat in the building's units (building.json), and the ball on its saucer and the tubs (building.py). */
 const AT = [2.9, -1.7], SAUCER: V3 = [2.2, -1.2, .6], R = .4, TUBS = [-4.45, 0, 4.45];
@@ -14,11 +15,6 @@ const BY = .2, BESIDE = 1.12, BACK = -.45, AISLE = -2;
 const LIFT = 22, DOWN = 306;
 /** An offer: turn and raise the ball, look into the tub, shake, lower it. */
 const OFFER = 42, SHAKE = 16, SHAKEN = 36, LOOKED = 292;
-
-/** The ball, pixel for pixel as building.png has it on its saucer. */
-const BALL = ["...aa...", ".aabbac.", "abbbbddc", "abbbbddc", "abbbbddc", "abbbddec", ".ddddef.", "..eeef.."];
-const REDS = { a: "#6f0f32", b: "#e16052", c: "#4e0632", d: "#c34a48", e: "#9e3443", f: "#7c2938" };
-const ballAt = (v: V3) => { const [c, r] = spot(v); return stamp(BALL, REDS, c - 4, r + 4, v[1]); };
 
 /** Walks, each from a frame to a frame by way of places [dx, dy] from the seat. */
 const at = (x: number, y: number): [number, number] => [x - AT[0], y - AT[1]];
@@ -129,7 +125,8 @@ function pose(_seat: number, k: number): Pose {
       }
       // Up there, its shadow would be painted across the tub and the wall: only the ground about their feet.
       if (offer >= 0) s.floor = [-3, 3, -3, .35];
-      const dots: Dot[] = ball ? ballAt(ball) : [];
+      const at = ball && spot(ball);
+      const dots: Dot[] = at ? theBall([at[0] - 4, at[1] + 4], ball![1]) : [];
       for (const [gx, gy, gz] of grips) {
         const [c, r] = spot([gx, gy, gz]);
         for (const [i, j] of [[-1, 0], [0, 0], [-1, -1], [0, -1]]) dots.push(px(c + i, r + j, "#3a2532", gy));
@@ -143,36 +140,14 @@ function pose(_seat: number, k: number): Pose {
   };
 }
 
-// ---- the empty saucer, over the building's picture while the ball is away ----
-
-/** The pixels that the ball changes, as the building draws them without it (building.py less its last ball, over the
- *  town's ground): on the bare paving, and on the Sock-Skating Planks. A letter a pixel, from column 15 of the building's
- *  middle and the row just below its front's foot. */
-const COLOURS: Record<string, string> = {
-  a: "#b1a9ba", b: "#a096b4", c: "#c39d63", d: "#e3b347", e: "#faf3e0", f: "#c8c1c8", g: "#f9cc69", h: "#d7ae76", i: "#a57c5f", j: "#e4bd83",
-};
-const PAVED = [
-  "......aa..........", "....aabaaa........", "...aaaaaaaa.......", "...accccccaaa.....", "...deeeeeecdaaa...", "aa.eeeeeeeedaaaa..",
-  "...eeeeeeeeddaaff.", "f.deeeeeeeeddffff.", "f.de.eeeeeed..ffff", "f..d...ee.d.......", ".f......g.........",
-];
-const PLANKS = [
-  "......aa..........", "....hihhhh........", "...hhihhhhh.......", "...hcccccchhi.....", "...deeeeeecdihh...", "jj.eeeeeeeedijjj..",
-  "...eeeeeeeeddjjjj.", "j.deeeeeeeeddjjjj.", "j.de.eeeeeed..jjjj", "j..d...ee.d.......", ".j......g.........",
-];
-/** The stand's place: far enough back to be drawn before whoever stands there, its column and row on the building. */
-const STAND = [2, 0];
-const empty = (rows: string[]) => (_s: Solids, k: number): Dot[] => (k < LIFT || k >= DOWN ? [] : rows.flatMap((row, j) =>
-  [...row].flatMap((c, i) => (c in COLOURS ? [px(15 + i - STAND[0] * 10, -1 - j, COLOURS[c])] : []))));
-
-const [x, y] = at(STAND[0], STAND[1]);
+// The ball on its saucer, while it is not in their hands.
+const [x, y] = at(SAUCER[0], SAUCER[1]);
 export default {
   loop: 348,
   when: [],
+  instead: "left-over-ball@bring.2",
   seats: [{ x: 0, y: 0, face: 3 }],
   least: 1,
   pose,
-  stand: [
-    { x, y, draw: empty(PAVED) },
-    { needs: "plank-deck", x, y, draw: empty(PLANKS) },
-  ],
+  stand: [{ x, y, draw: (s, k) => (k < LIFT || k >= DOWN ? resting(s, SAUCER[2]) : []) }],
 } satisfies Act;
