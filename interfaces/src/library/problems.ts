@@ -21,8 +21,11 @@ export type Problem = {
   /** The submitted state passes when every one of these reads so: the value on outlet `piece` of part `part`. */
   answer: { part: number; piece: string; value: string }[];
   solution: Move[];
+  /** The one thing about the skill that this problem is built around and the player notices by solving it, in one
+   *  sentence ("Each problem has its own idea"). No two problems of a skill have the same. Never shown. */
+  idea?: string;
   /** Why this problem is in the set: what it asks, and which wrong ways fail on it. Never shown. */
-  why: string;
+  why?: string;
 };
 
 export type ProblemSet = {

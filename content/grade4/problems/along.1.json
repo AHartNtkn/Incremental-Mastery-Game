@@ -20,18 +20,10 @@
   ],
   "solution": [
    {
-    "piece": "p0.num",
-    "at": [
-     845,
-     364
-    ],
-    "say": "Set the number down."
-   },
-   {
     "piece": "p0.b0",
     "at": [
      845,
-     364
+     368
     ],
     "say": "Six times the ones."
    },
@@ -39,28 +31,28 @@
     "piece": "p0.b0",
     "at": [
      724,
-     364
+     368
     ],
     "say": "Six times the tens."
    },
    {
-    "piece": "p0.r0.0",
+    "piece": "p0.d0.0.1",
     "at": [
      724,
-     364
+     368
     ],
-    "say": "The tens of the ones column go one place left."
+    "say": "The left digit of 42 goes on to the tens."
    },
    {
-    "piece": "p0.r0.1",
+    "piece": "p0.d0.1.1",
     "at": [
      603,
-     364
+     368
     ],
-    "say": "The tens column now has tens of its own to send on."
+    "say": "The tens have a left digit of their own to send on."
    }
   ],
-  "why": "Both places carry, and the 4 taken on turns 18 into 22, so what goes on is 2 and not the 1 the times table gave."
+  "idea": "A carried number can take the next place past one more ten."
  },
  "practice": [
   {
@@ -70,7 +62,7 @@
      "kind": "multiplication",
      "givens": {
       "a": "27",
-      "b": "4"
+      "b": "3"
      }
     }
    ],
@@ -78,50 +70,79 @@
     {
      "part": 0,
      "piece": "product0",
-     "value": "108"
+     "value": "81"
     }
    ],
    "solution": [
     {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
      "piece": "p0.b0",
      "at": [
       845,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       724,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.0",
+     "piece": "p0.d0.0.1",
      "at": [
       724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
+      368
      ]
     }
    ],
-   "why": "Two digits. Taking on 2 makes 8 into 10: the new ten is in neither times fact."
+   "idea": "The digit that stays can be one that neither times fact holds: the 6 and the 2 carried make 8."
   },
   {
    "id": "practice-2",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "15",
+      "b": "6"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "90"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    }
+   ],
+   "idea": "A place can send everything on and be left with 0."
+  },
+  {
+   "id": "practice-3",
    "parts": [
     {
      "kind": "multiplication",
@@ -140,113 +161,35 @@
    ],
    "solution": [
     {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
      "piece": "p0.b0",
      "at": [
       845,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       724,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.0",
+     "piece": "p0.d0.0.1",
      "at": [
       724,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.1",
+     "piece": "p0.d0.1.1",
      "at": [
       603,
-      364
+      368
      ]
     }
    ],
-   "why": "Two digits with large carries: 5 taken onto 35 gives exactly 40."
-  },
-  {
-   "id": "practice-3",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "376",
-      "b": "4"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "1504"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    }
-   ],
-   "why": "Three digits, a carry out of every place, the middle one reaching 30."
+   "idea": "The answer can have a 0 in the middle though neither number has one."
   },
   {
    "id": "practice-4",
@@ -254,8 +197,8 @@
     {
      "kind": "multiplication",
      "givens": {
-      "a": "3067",
-      "b": "6"
+      "a": "305",
+      "b": "7"
      }
     }
    ],
@@ -263,61 +206,40 @@
     {
      "part": 0,
      "piece": "product0",
-     "value": "18402"
+     "value": "2135"
     }
    ],
    "solution": [
     {
-     "piece": "p0.num",
+     "piece": "p0.b0",
      "at": [
       845,
-      364
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
      ]
     },
     {
      "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
      "at": [
       603,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.b0",
+     "piece": "p0.d0.2.1",
      "at": [
       482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
+      368
      ]
     }
    ],
-   "why": "Four digits with a 0 inside: nothing to press there, but the ten carried to it stays in it."
+   "idea": "A 0 in the number need not give a 0 in the answer."
   },
   {
    "id": "practice-5",
@@ -325,7 +247,7 @@
     {
      "kind": "multiplication",
      "givens": {
-      "a": "2748",
+      "a": "4560",
       "b": "7"
      }
     }
@@ -334,1499 +256,59 @@
     {
      "part": 0,
      "piece": "product0",
-     "value": "19236"
+     "value": "31920"
     }
    ],
    "solution": [
     {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
      "piece": "p0.b0",
      "at": [
       724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       603,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.1",
+     "piece": "p0.d0.1.1",
      "at": [
       603,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       482,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.2",
+     "piece": "p0.d0.2.1",
      "at": [
       482,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.3",
+     "piece": "p0.d0.3.1",
      "at": [
       361,
-      364
+      368
      ]
     }
    ],
-   "why": "Four digits, a carry out of every place and two sums that pass a ten."
+   "idea": "A 0 at the end stays at the end, however much is carried above it."
   }
  ],
  "pool": [
   {
    "id": "h01",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "487",
-      "b": "6"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "2922"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    }
-   ],
-   "why": "The middle place goes from 48 to 52: the carry of 5 exists only if the 4 was taken on."
-  },
-  {
-   "id": "h02",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "659",
-      "b": "7"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "4613"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    }
-   ],
-   "why": "Large carries throughout, 6 and then 4; a small slip in either changes every place above."
-  },
-  {
-   "id": "h03",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "8075",
-      "b": "8"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "64600"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "A 0 between two carries: 56 and 4 make 60, the 6 lands on the empty place and goes no further."
-  },
-  {
-   "id": "h04",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "375",
-      "b": "4"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "1500"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    }
-   ],
-   "why": "The answer ends in two zeros although the number does not: both come from carrying."
-  },
-  {
-   "id": "h05",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "4668",
-      "b": "3"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "14004"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "A small multiplier where 18 and 2 make 20 twice running."
-  },
-  {
-   "id": "h06",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "5078",
-      "b": "9"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "45702"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "Times 9 with a 0: carries of 7 across it, and 63 reaching 70."
-  },
-  {
-   "id": "h07",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "1667",
-      "b": "6"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "10002"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "Every sum after the first reaches 40, then 40, then 10: the answer 10002 is nearly all carried."
-  },
-  {
-   "id": "h08",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "738",
-      "b": "9"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "6642"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    }
-   ],
-   "why": "Three digits times 9, 27 and 2 then 63 and 2."
-  },
-  {
-   "id": "h09",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "8067",
-      "b": "6"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "48402"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "A 0 that takes a carry, after 36 has reached 40."
-  },
-  {
-   "id": "h10",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "3875",
-      "b": "8"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "31000"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "Every carry pushes the next place to a round number: 56 and 4, 64 and 6, 24 and 7."
-  },
-  {
-   "id": "h11",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "694",
-      "b": "8"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "5552"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    }
-   ],
-   "why": "Times 8 with carries of 3 and 7; 72 and 3 make 75."
-  },
-  {
-   "id": "h12",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "7058",
-      "b": "7"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "49406"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "A 0 in the hundreds that receives 4 carried from 35 and 5."
-  },
-  {
-   "id": "h13",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "679",
-      "b": "4"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "2716"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    }
-   ],
-   "why": "28 and 3 make 31, so 3 goes on, not 2."
-  },
-  {
-   "id": "h14",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "8630",
-      "b": "7"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "60410"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "Ends in 0, so the first column stays empty; the carrying starts at the tens."
-  },
-  {
-   "id": "h15",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "1429",
-      "b": "7"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "10003"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "A 1 and a 2 that each end in the tens' place only because of what they receive: 10003."
-  },
-  {
-   "id": "h16",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "867",
-      "b": "3"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "2601"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    }
-   ],
-   "why": "21 gives 2, and 18 with it makes 20: the 0 written is the trap."
-  },
-  {
-   "id": "h17",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "4967",
-      "b": "6"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "29802"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "Four carries in a row, the first sum landing on 40."
-  },
-  {
-   "id": "h18",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "289",
-      "b": "7"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "2023"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
-     "at": [
-      482,
-      364
-     ]
-    }
-   ],
-   "why": "Two sums pass a ten in a row, 56 and 6, then 14 and 6."
-  },
-  {
-   "id": "h19",
-   "parts": [
-    {
-     "kind": "multiplication",
-     "givens": {
-      "a": "6089",
-      "b": "9"
-     }
-    }
-   ],
-   "answer": [
-    {
-     "part": 0,
-     "piece": "product0",
-     "value": "54801"
-    }
-   ],
-   "solution": [
-    {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
-     ]
-    }
-   ],
-   "why": "81 and then a 0: the 8 carried twice over, first into 72, then alone into the empty place."
-  },
-  {
-   "id": "h20",
    "parts": [
     {
      "kind": "multiplication",
@@ -1845,78 +327,149 @@
    ],
    "solution": [
     {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
      "piece": "p0.b0",
      "at": [
       845,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       724,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.0",
+     "piece": "p0.d0.0.1",
      "at": [
       724,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       603,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.1",
+     "piece": "p0.d0.1.1",
      "at": [
       603,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       482,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.2",
+     "piece": "p0.d0.2.1",
      "at": [
       482,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.3",
+     "piece": "p0.d0.3.1",
      "at": [
       361,
-      364
+      368
      ]
     }
    ],
-   "why": "Looks like it needs no carrying until the first 4: one ten runs through every place."
+   "idea": "One ten, carried on and on, can run through every place."
   },
   {
-   "id": "h21",
+   "id": "h02",
    "parts": [
     {
      "kind": "multiplication",
      "givens": {
-      "a": "768",
+      "a": "2469",
+      "b": "5"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "12345"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      482,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.2.1",
+     "at": [
+      482,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.3.1",
+     "at": [
+      361,
+      368
+     ]
+    }
+   ],
+   "idea": "Carrying can set the digits of the answer in counting order."
+  },
+  {
+   "id": "h03",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "1089",
       "b": "9"
      }
     }
@@ -1925,69 +478,197 @@
     {
      "part": 0,
      "piece": "product0",
-     "value": "6912"
+     "value": "9801"
     }
    ],
    "solution": [
     {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
      "piece": "p0.b0",
      "at": [
       845,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       724,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.0",
+     "piece": "p0.d0.0.1",
      "at": [
       724,
-      364
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
      ]
     },
     {
      "piece": "p0.b0",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.2",
      "at": [
       482,
-      364
+      368
      ]
     }
    ],
-   "why": "The largest carries, 7 and 6."
+   "idea": "Nine times a number can be the number written backwards."
   },
   {
-   "id": "h22",
+   "id": "h04",
    "parts": [
     {
      "kind": "multiplication",
      "givens": {
-      "a": "5286",
+      "a": "125",
+      "b": "8"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "1000"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.2.1",
+     "at": [
+      482,
+      368
+     ]
+    }
+   ],
+   "idea": "A number with no 0 in it can come out a round thousand."
+  },
+  {
+   "id": "h05",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "6173",
+      "b": "9"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "55557"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      482,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.2.1",
+     "at": [
+      482,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.3.1",
+     "at": [
+      361,
+      368
+     ]
+    }
+   ],
+   "idea": "Unlike digits can come out as one digit over and over."
+  },
+  {
+   "id": "h06",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "7777",
       "b": "4"
      }
     }
@@ -1996,78 +677,284 @@
     {
      "part": 0,
      "piece": "product0",
-     "value": "21144"
+     "value": "31108"
     }
    ],
    "solution": [
     {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
      "piece": "p0.b0",
      "at": [
       845,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       724,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.0",
+     "piece": "p0.d0.0.1",
      "at": [
       724,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       603,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.1",
+     "piece": "p0.d0.1.1",
      "at": [
       603,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       482,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.2",
+     "piece": "p0.d0.2.1",
      "at": [
       482,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.3",
+     "piece": "p0.d0.3.1",
      "at": [
       361,
-      364
+      368
      ]
     }
    ],
-   "why": "A carry from every place, one sum passing a ten."
+   "idea": "One digit repeated in the number does not come out as one digit repeated."
   },
   {
-   "id": "h23",
+   "id": "h07",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "9999",
+      "b": "7"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "69993"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      482,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.2.1",
+     "at": [
+      482,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.3.1",
+     "at": [
+      361,
+      368
+     ]
+    }
+   ],
+   "idea": "All nines keep their nines in the middle and change only at the ends."
+  },
+  {
+   "id": "h08",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "899",
+      "b": "9"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "8091"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.2.1",
+     "at": [
+      482,
+      368
+     ]
+    }
+   ],
+   "idea": "The largest carry there is, 8, comes from nine times nine."
+  },
+  {
+   "id": "h09",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "4999",
+      "b": "2"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "9998"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      482,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.2.1",
+     "at": [
+      482,
+      368
+     ]
+    }
+   ],
+   "idea": "Doubling never carries more than 1."
+  },
+  {
+   "id": "h10",
    "parts": [
     {
      "kind": "multiplication",
@@ -2086,79 +973,72 @@
    ],
    "solution": [
     {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
      "piece": "p0.b0",
      "at": [
       845,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       724,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.0",
+     "piece": "p0.d0.0.1",
      "at": [
       724,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       603,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.1",
+     "piece": "p0.d0.1.1",
      "at": [
       603,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       482,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.2",
+     "piece": "p0.d0.2.1",
      "at": [
       482,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.3",
+     "piece": "p0.d0.3.1",
      "at": [
       361,
-      364
+      368
      ]
     }
    ],
-   "why": "Times 5: every product ends in 0 or 5, so each written digit is mostly the carried one."
+   "idea": "Times 5 a place's own product ends in 0 or 5, so the other digits all come from what was carried."
   },
   {
-   "id": "h24",
+   "id": "h11",
    "parts": [
     {
      "kind": "multiplication",
      "givens": {
-      "a": "9857",
-      "b": "2"
+      "a": "1502",
+      "b": "4"
      }
     }
    ],
@@ -2166,75 +1046,353 @@
     {
      "part": 0,
      "piece": "product0",
-     "value": "19714"
+     "value": "6008"
     }
    ],
    "solution": [
     {
-     "piece": "p0.num",
-     "at": [
-      845,
-      364
-     ]
-    },
-    {
      "piece": "p0.b0",
      "at": [
       845,
-      364
-     ]
-    },
-    {
-     "piece": "p0.b0",
-     "at": [
-      724,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.0",
-     "at": [
-      724,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       603,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.1",
-     "at": [
-      603,
-      364
+      368
      ]
     },
     {
      "piece": "p0.b0",
      "at": [
       482,
-      364
+      368
      ]
     },
     {
-     "piece": "p0.r0.2",
+     "piece": "p0.d0.2.1",
      "at": [
       482,
-      364
-     ]
-    },
-    {
-     "piece": "p0.r0.3",
-     "at": [
-      361,
-      364
+      368
      ]
     }
    ],
-   "why": "Times 2, where no sum can pass a ten: the carry is only 1, easy to drop."
+   "idea": "A 0 in the answer can come from a product ending in 0 or from a 0 that nothing was carried to."
+  },
+  {
+   "id": "h12",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "8075",
+      "b": "8"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "64600"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      482,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.3.1",
+     "at": [
+      361,
+      368
+     ]
+    }
+   ],
+   "idea": "A carry that lands on a 0 goes no further."
+  },
+  {
+   "id": "h13",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "407",
+      "b": "3"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "1221"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.2.1",
+     "at": [
+      482,
+      368
+     ]
+    }
+   ],
+   "idea": "The answer can read the same both ways though the number does not."
+  },
+  {
+   "id": "h14",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "1782",
+      "b": "4"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "7128"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      482,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.2.1",
+     "at": [
+      482,
+      368
+     ]
+    }
+   ],
+   "idea": "The answer can be the number's own digits in another order."
+  },
+  {
+   "id": "h15",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "625",
+      "b": "9"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "5625"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.2.1",
+     "at": [
+      482,
+      368
+     ]
+    }
+   ],
+   "idea": "The number itself can turn up at the end of the answer."
+  },
+  {
+   "id": "h16",
+   "parts": [
+    {
+     "kind": "multiplication",
+     "givens": {
+      "a": "1999",
+      "b": "5"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "product0",
+     "value": "9995"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.b0",
+     "at": [
+      845,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.0.1",
+     "at": [
+      724,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.1.1",
+     "at": [
+      603,
+      368
+     ]
+    },
+    {
+     "piece": "p0.b0",
+     "at": [
+      482,
+      368
+     ]
+    },
+    {
+     "piece": "p0.d0.2.1",
+     "at": [
+      482,
+      368
+     ]
+    }
+   ],
+   "idea": "The answer is not always a place longer than the number."
   }
  ]
 }

@@ -17,6 +17,10 @@ describe("every skill's problems", () => {
         expect(nodes.map((n) => n.id)).toContain(set.skill);
         expect(new Set(all.map((p) => p.id)).size).toBe(all.length);
       });
+      it("gives no two problems the same idea", () => {
+        const ideas = all.flatMap((p) => (p.idea ? [p.idea] : []));
+        expect(new Set(ideas).size).toBe(ideas.length);
+      });
       it("can each be solved as written, by moves that take the skill, and none starts solved", () => {
         const kinds = KINDS[subject];
         for (const p of all) {
