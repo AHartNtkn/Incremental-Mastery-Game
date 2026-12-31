@@ -65,6 +65,20 @@ describe("life", () => {
     }
     expect(spells).toBeGreaterThan(3);
   });
+  it("tells what goes on up on a building to its end, before the next thing there begins", () => {
+    const long = { ...rules, activities: { ...rules.activities, march: { when: ["morning", "recess"], least: 1, lasts: 25, seats: [{ x: 0, y: 0, face: 0 }] } } };
+    const life = new Life({ ...city, places: [{ id: "roof", does: "march", x: 0, y: 10, home: "a", up: true, ground: "a" }] }, long), told: number[] = [];
+    let at = -1;
+    for (let t = 0; t < 600; t += .25) {
+      const on = life.at(t).filter((r) => r.doing);
+      expect(on.length).toBeLessThan(2);
+      const now = on[0]?.doing!.for ?? -1;
+      if (at >= 0 && now < at) told.push(at);
+      at = now;
+    }
+    expect(told.length).toBeGreaterThan(3);
+    for (const x of told.slice(1)) expect(Math.abs(x / 25 - Math.round(x / 25))).toBeLessThan(.03);
+  });
   it("never has the same thing going on twice within sight", () => {
     const two = { ...city, places: [{ id: "one", does: "sweep", x: 10, y: 0 }, { id: "two", does: "sweep", x: 90, y: 0 }] };
     const going = (apart: number) => [...plan(two, { ...rules, apart }, 0, 0).values()].filter((o) => o.place).length;
