@@ -2,12 +2,12 @@
 // second is a bag that pours into whatever tray it is let go over. Poured beads lie loose. The player makes a ten by
 // laying an empty ten frame on a heap: it takes ten beads, or all there are if fewer. A frame can be carried to any
 // tray: a full one arrives as one bead, a part-filled one as the beads it holds. A ten already carried waits as a
-// bead above its column until it is put in. The sum is how many each tray holds, read off in a row. Where only some
-// columns are asked for, no figures are written under the trays: the beads alone show what is there, and each tray's
+// "+1" above its column until it is put in. The sum is how many each tray holds, read off in a row. Where only some
+// columns are asked for, they are ringed, no figures are written under the trays: the beads alone show what is there, and each tray's
 // count is what the problem reads. Asked columns of whole numbers are set out as a written sum, each bag in its own
 // column under the digit it is added to: the column is what is asked about, so lining the numbers up is not.
 import { translate, type Svgx } from "dragology";
-import { C, DIGIT, digit, place, places, slot } from "../look";
+import { bead, C, DIGIT, digit, mark, oneMore, ONE_MORE, place, places, slot, WOOD } from "../look";
 import type { Drop, Inlet, Kind, Outlet, Rect, Ui } from "../table";
 
 /** A bead. A carried one stands for a ten: the one in `ten`, which came from place `from`, or, for one that was
@@ -60,7 +60,7 @@ const BAG = { w: 40, h: 56, pitch: 44 }, PLUS = 26, DOT = 34, ROW = 20;
 /** Where the empty ten frames are kept, at the right end of the shelf. */
 const stock = (t: Trays): Rect => ({ x: t.width - FRAME.w - 6, y: 4, w: FRAME.w + 6, h: FRAME.h + 6 });
 /** Where a given carried ten waits above its column. */
-const ledge = (s: S, t: Trays, p: number): Rect => ({ x: t.x(p) + t.w / 2 - 54, y: firstY(s) + 6, w: 32, h: 32 });
+const ledge = (s: S, t: Trays, p: number): Rect => ({ x: t.x(p) + t.w / 2 - 59, y: firstY(s) + 8, w: ONE_MORE.w, h: ONE_MORE.h });
 
 /** The trays: always six for whole numbers, or three places before the point and two after, so that their number does
  *  not say whether a digit in front will come; more only for longer numbers. */
@@ -163,7 +163,7 @@ function drops(s: S): Drop<S>[] {
   });
   for (const p of s.carried) {
     if (!waits(s, p)) continue;
-    const ten: Bead = { id: `g${p}`, ten: [], given: p };
+    const ten: Bead = { id: `t${p}`, ten: [], given: p };
     for (const q of t.list) out.push({ piece: `g${p}`, step: work, zone: trayRect(t, q), to: { ...s, beads: put(s, q, [ten]), touched: touch(s, q) } });
   }
   for (const p of t.list) {
@@ -204,20 +204,18 @@ function drops(s: S): Drop<S>[] {
 }
 
 // ---- the drawing ---------------------------------------------------------------------------------------------------
-const WOOD = { face: "#f6e7c8", edge: "#b08650", floor: "#fbf2de" };
 const CLOTH = { face: "#e3c38b", edge: "#8a6530" };
 
-function bead(x: Bead, p: number): Svgx {
-  const c = place(p);
-  return (
-    <g>
-      <circle r={x.ten ? 10 : 9} fill={c.line} />
-      {x.ten
-        ? <g><circle r={15} fill={C.paper} opacity={0.01} /><circle r={6} fill="none" stroke={C.paper} strokeWidth={2.2} /><circle r={9} fill="none" stroke={C.ink} strokeWidth={1.5} /></g>
-        : <circle transform={translate(-3, -3.2)} r={2.6} fill={C.paper} opacity={0.55} />}
-    </g>);
-}
-
+/** A bead; a carried ten has a ring. */
+const pearl = (x: Bead, p: number): Svgx => (
+  <g>
+    {bead(place(p).line)}
+    <g opacity={x.ten ? 1 : 0}>
+      <circle r={15} fill={C.paper} opacity={0.01} />
+      <circle r={6} fill="none" stroke={C.paper} strokeWidth={2.2} />
+      <circle r={9.5} fill="none" stroke={C.ink} strokeWidth={1.5} />
+    </g>
+  </g>);
 const hole = (j: number, stroke: string): Svgx => <circle transform={translate((j % 5) * 20 + 10, j < 5 ? 30 : 10)} r={6.5} fill="none" stroke={stroke} strokeWidth={1.2} />;
 /** A ten frame, with the beads it holds, from its top left. */
 function frame(held: Bead[], p: number, ui: Ui): Svgx {
@@ -227,7 +225,7 @@ function frame(held: Bead[], p: number, ui: Ui): Svgx {
       <rect width={FRAME.w} height={FRAME.h} rx={8} fill={C.paper} stroke={WOOD.edge} strokeWidth={held.length === 10 ? 2.5 : 1.5} />
       <g>{Array.from({ length: 10 - held.length }, (_, n) => hole(held.length + n, C.line))}</g>
       {held.map((x, j) => (
-        <g id={x.id} {...(ui.can(x.id) ? ui.piece(x.id) : { pointerEvents: "none" })} transform={translate((j % 5) * 20 + 10, j < 5 ? 30 : 10)}>{bead(x, p)}</g>))}
+        <g id={x.id} {...(ui.can(x.id) ? ui.piece(x.id) : { pointerEvents: "none" })} transform={translate((j % 5) * 20 + 10, j < 5 ? 30 : 10)}>{pearl(x, p)}</g>))}
     </g>);
 }
 
@@ -249,7 +247,7 @@ function tray(s: S, t: Trays, p: number, ui: Ui): Svgx {
           <rect width={FRAME.w} height={rows * pitch} rx={9} fill={C.paper} opacity={0.01} />
           {free.map((x, j) => (
             <g id={x.id} {...(x.ten && ui.can(x.id) ? ui.piece(x.id) : {})}
-              transform={translate((j % 5) * 20 + 10, rows * pitch - (Math.floor(j / 5) + 0.5) * pitch)}>{bead(x, p)}</g>))}
+              transform={translate((j % 5) * 20 + 10, rows * pitch - (Math.floor(j / 5) + 0.5) * pitch)}>{pearl(x, p)}</g>))}
         </g>) : null}
     </g>);
 }
@@ -302,8 +300,7 @@ function draw(s: S, ui: Ui): Svgx {
   const st = stockAt(s, t);
   return (
     <g>
-      {s.ask.map((p) => (
-        <rect id={`ask${p}`} transform={translate(t.x(p) - 3, firstY(s) - 4)} width={t.w + 6} height={TRAY_Y + TRAY_H + 8 - firstY(s)} rx={14} fill={C.warmFill} stroke={C.warm} strokeWidth={2.5} />))}
+      {s.ask.map((p) => <g id={`ask${p}`}>{mark({ x: t.x(p) + 2, y: firstY(s), w: t.w - 4, h: TRAY_Y + TRAY_H - firstY(s) })}</g>)}
       <g {...ui.piece("stock")} transform={translate(st.x + 3, st.y + 3)}>
         <g transform={translate(3, -3)}>{frame([], 0, ui)}</g>
         <g>{frame([], 0, ui)}</g>
@@ -311,9 +308,9 @@ function draw(s: S, ui: Ui): Svgx {
       {s.carried.map((p) => {
         const l = ledge(s, t, p);
         return (
-          <g id={`ledge${p}`}>
-            <rect transform={translate(l.x, l.y)} width={l.w} height={l.h} rx={9} fill={WOOD.face} stroke={WOOD.edge} strokeWidth={1.5} />
-            {waits(s, p) ? <g transform={`${translate(l.x, l.y)} scale(1)`}><g {...ui.piece(`g${p}`)} transform={translate(16, 16)}>{bead({ id: "", ten: [] }, p)}</g></g> : null}
+          <g id={`ledge${p}`} transform={translate(l.x + l.w / 2, l.y + l.h / 2)}>
+            <rect transform={translate(-l.w / 2, -l.h / 2)} width={l.w} height={l.h} rx={l.h / 2} fill="none" stroke={C.line} strokeDasharray="4 4" />
+            {waits(s, p) ? <g {...ui.piece(`g${p}`)}>{oneMore()}</g> : null}
           </g>);
       })}
       {stacked(s) ? null : <rect id="plank" transform={translate(0, SHELF - 2)} width={sh.zone.w} height={3} rx={1.5} fill={WOOD.edge} />}

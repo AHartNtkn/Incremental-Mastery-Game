@@ -47,7 +47,7 @@ describe("Add", () => {
     let s = addition.start({ a: "4725", b: "3168", ask: [1], carried: [1] });
     s = go(go(s, "bag2", 1), "g1", 1);
     expect([count(s, 1), count(s, 2)]).toEqual([9, 7]);
-    s = go(s, "g1", "home");
+    s = go(s, "t1", "home");
     expect(count(s, 1)).toBe(8);
   });
   it("adds nothing for a 0 and offers its bag nowhere", () => {
