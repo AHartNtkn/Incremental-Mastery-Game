@@ -76,12 +76,16 @@ function again(){at='example';n=0;ended=null;marks=[];more=[];start()}
 // player's to work out.
 let walk=null;
 function begin([a,c],mine){const A=[...`${a}`].reverse(),R=[...`${a*c}`].reverse(),M=mine?[...mine].reverse():[];
- const cols=Math.max(R.length,M.length),w=Math.min(W>720?60:44,(W-70)/cols),h=w*1.09,x1=Math.max(24+cols*w,Math.min(W/2,200)+cols*w/2),y0=26,q={},sq=(k,i,row)=>q[k+i]={x:x1-(i+1)*w,y:y0+[0,.8,1.8,2.95,4.1][row]*h,w,h:row?h:h*.8,c:'',row};
+ const cols=Math.max(R.length,M.length),w=Math.min(W>720?60:44,(W-70)/cols),h=w*1.09,x1=Math.max(24+cols*w,Math.min(W/2,200)+cols*w/2),y0=26,q={},sq=(k,i,row)=>q[k+i]={x:x1-(i+1)*w,y:y0+[0,.8,1.8,2.95,4.1,M.length?5.3:4.3][row]*h,w,h:row?h:h*.8,c:'',row};
  for(let i=0;i<cols;i++){for(const [k,row] of [['k',0],['a',1],['c',2],['r',3]])sq(k,i,row);if(M.length)sq('m',i,4).c=M[i]??'';q['a'+i].c=A[i]??''}q.c0.c=`${c}`;q.c1.c='×'
- const steps=[];
- let k=0;for(let i=0;i<R.length;i++){const d=A[i],s=d===undefined?k:d*c+k,t=d===undefined?0:Math.floor(s/10),open=[['r'+i,R[i]]];if(t)open.push(['k'+(i+1),`${t}`]);
-  const say=d===undefined?`Only the ${k} on top is left. Write it below the line.`:`${i?'':'Start at the ones: '}${c} times ${d}${k?`, then add the ${k} on top`:''}. ${t?'Last digit below the line, tens on top of the next column.':'Write it below the line.'}`;
-  steps.push({open,look:['k'+i,'a'+i,'c0'],col:i,t,say});k=t}
+ for(const i of [0,1])sq('p',i,5);
+ // each digit: multiply, then add what was carried. The product has squares of its own whenever there is something to add
+ const steps=[],put=t=>t?'Last digit below the line, tens on top of the next column.':'Write it below the line.';
+ let k=0;for(let i=0;i<R.length;i++){const d=A[i],s=d===undefined?k:d*c+k,t=d===undefined?0:Math.floor(s/10),open=[['r'+i,R[i]]],times=`${i?'':'Start at the ones: '}${c} times ${d}.`;if(t)open.push(['k'+(i+1),`${t}`]);
+  if(d!==undefined&&k){const p=[...`${d*c}`].reverse();steps.push({open:p.map((v,j)=>['p'+j,v]),look:['a'+i,'c0'],col:i,side:`${c}×${d}`,fresh:1,say:`${times} Write it in the squares underneath.`});
+   steps.push({open,look:['p0','p1','k'+i],col:i,side:`${c}×${d}`,say:`Now add the ${k} on top. ${put(t)}`})}
+  else steps.push({open,look:d===undefined?['k'+i]:['a'+i,'c0'],col:i,say:d===undefined?`Only the ${k} on top is left. Write it below the line.`:`${times} ${put(t)}`});
+  k=t}
  walk={q,steps,i:0,a,c,R,mine,cols,x1,w,h,y0};S={L:[],K:[],ink:[],c:{},p:{},d:{},id:1};past=[];out=null}
 const step=()=>walk&&walk.steps[walk.i];
 /** Puts settled ink into the open square nearest to it. The walk goes on once every open square holds its right sign. A
@@ -92,21 +96,22 @@ function fill(g){const st=step();if(!st)return;const done=Object.entries(walk.q)
   if(!best||bd>walk.w*1.1)continue;const [q,v]=best,d=digit(z.ss),n=q.miss??0;
   // a digit that could well be the right one is taken as it, more readily after a few tries
   if(d.all[+v]>(n>1?.02:.12))q.c=v;else if(d.no<=.8)q.c=String(d.d),q.miss=n+1}
- while(step()&&step().open.every(([k,v])=>walk.q[k].c===v))walk.i++;
+ while(step()&&step().open.every(([k,v])=>walk.q[k].c===v)){walk.i++;if(step()?.fresh)for(const p of ['p0','p1'])walk.q[p].c='',walk.q[p].miss=0}
  if(!step()&&at==='example'&&!saved&&!walk.mine)lay()}
 /** The example ends on the ordinary board, with the total ready to be handed in. */
 function lay(){const {q,a,c,R,w,cols}=walk,z=w/CELL,row=(t,k)=>addLine([...`${t}`].map(c=>({c})),q[k+0].x+w-`${t}`.length*w,q[k+0].y+q[k+0].h/2,z);
  row(a,'a').fixed=1;row(`×${c}`,'c').fixed=1;row(R.slice().reverse().join(''),'r').fixed=1;for(let i=0;i<cols;i++)if(q['k'+i].c)addLine([{c:q['k'+i].c}],q['k'+i].x+(w-26*CELL)/2,q['k'+i].y+q['k'+i].h/2,26).fixed=1;
  const y=q.r0.y-4;S.K.push([[q['a'+(cols-1)].x-6,y],[q.a0.x+w+6,y]]);walk=null;S.c.box=place('box');if(S.c.box.x<q.a0.x+w+20)S.c.box.y=Math.min(H-120,q.r0.y+w*2.2);laid=1}
 let laid=0;
-const squares=()=>{const st=step(),{q,x1,w,y0,cols}=walk,open=new Map(st?st.open:[]),look=new Set(st?st.look:[]);let o='';
+const squares=()=>{const st=step(),{q,x1,w,h,cols}=walk,open=new Map(st?st.open:[]),look=new Set(st?st.look:[]);let o='';
  if(st&&st.col!==undefined){const p=q['k'+st.col];o+=rc(p.x-3,p.y-3,w+6,q.r0.y+q.r0.h-p.y+6,'#ffd166',10,'opacity=".13"')}
- for(const [k,z] of Object.entries(q)){const v=open.get(k),want=v!==undefined&&z.c!==v,no=want&&z.c,mine=k[0]==='m',ld=look.has(k)&&z.c;
+ for(const [k,z] of Object.entries(q)){if(k[0]==='p'&&!st?.side)continue;const v=open.get(k),want=v!==undefined&&z.c!==v,no=want&&z.c,mine=k[0]==='m',ld=look.has(k)&&z.c;
   o+=rc(z.x+1.5,z.y+1.5,z.w-3,z.h-3,want?'#ffffff1f':ld?'#ffd16633':'none',5,no?'stroke="#ff8a7a" stroke-width="3"':want?'stroke="#ffd166" stroke-width="2.5"':`stroke="#cfe3d8" stroke-width="1" opacity="${mine?.18:.32}"`);
   if(z.c)o+=`<text class="chalk" x="${z.x+z.w/2}" y="${z.y+z.h*(z.row?.83:.8)}" font-size="${z.h*(z.row?.96:.83)}" text-anchor="middle" fill="${no?'#ff8a7a':mine?'#a9c0b5':k[0]==='a'||k[0]==='c'?'#ffe9a8':'#f4f1e6'}">${z.c}</text>`}
  o+=`<path d="M${x1-cols*w-6} ${q.r0.y-4}H${x1+6}" stroke="#f4f1e6" stroke-width="4" stroke-linecap="round"/>`;
+ if(st?.side)o+=`<text class="chalk" x="${x1-2*w-8}" y="${q.p0.y+h*.8}" font-size="${h*.8}" text-anchor="end" fill="#a9c0b5">${st.side}=</text>`;
  const bad=st&&st.open.map(([k,v])=>[walk.q[k],v]).find(([q,v])=>q.c&&q.c!==v);
- if(bad){const [q,v]=bad,b=(walk.mine?walk.q.m0:walk.q.r0),y=b.y+b.h+34;o+=tx(x1-cols*w,y,`I read ${q.c}. That is not it.`,17,'#ffb3a7','start')+tx(x1-cols*w,y+24,q.miss>2?`Write ${v} over it.`:'Write over it.',17,'#ffb3a7','start')}
+ if(bad){const [q,v]=bad,b=(st.side?walk.q.p0:walk.mine?walk.q.m0:walk.q.r0),y=b.y+b.h+34;o+=tx(x1-cols*w,y,`I read ${q.c}. That is not it.`,17,'#ffb3a7','start')+tx(x1-cols*w,y+24,q.miss>2?`Write ${v} over it.`:'Write over it.',17,'#ffb3a7','start')}
  if(walk.mine)o+=tx(x1+8,q.m0.y+q.m0.h/2+5,'yours',14,'#a9c0b5','start');return o};
 const SOCK={frame:['b'],tray:['00','01','10','11'],glass:['1','2'],balance:['w'],box:['a']};
 const SIZE={frame:[300,214],tray:[300,250],glass:[290,190],balance:[250,176],box:[128,118]};
@@ -177,7 +182,7 @@ function name(q){if(q.dot)return '';if(q.flat)return '−';if(bh(q.B)>120||bw(q.
  const d=digit(q.ss);q.maybe=d;return d.no>.35||d.p<.4?'':String(d.d)}
 const stamp=q=>{const [x0,y0]=q.B;return q.ss.map(s=>s.map(([x,y])=>[(x-x0)/bw(q.B),(y-y0)/bh(q.B)]))};
 /** Turns the ink that has settled into type, or into a change of the type it was written on. */
-function settle(){clearTimeout(timer);if(!S.ink.length)return;if(walk){const {q,x1,w,cols}=walk,low=(q.m0??q.r0),on=z=>cx(z.B)>x1-cols*w-w*.6&&cx(z.B)<x1+w*.6&&cy(z.B)<low.y+low.h*1.4,g=signs(S.ink);
+function settle(){clearTimeout(timer);if(!S.ink.length)return;if(walk){const {q,x1,w,cols}=walk,low=step()?.side?q.p0:q.m0??q.r0,on=z=>cx(z.B)>x1-cols*w-w*.6&&cx(z.B)<x1+w*.6&&cy(z.B)<low.y+low.h*1.4,g=signs(S.ink);
   // rough work beside the squares stays on the board
   S.ink=g.filter(z=>!on(z)).flatMap(z=>z.ss);fill(g.filter(on));if(!S.ink.length)return}const was=snap(),now=Date.now(),g=signs(S.ink).sort((a,c)=>a.B[0]-c.B[0]),frac=P().frac,rest=[],gone=new Set();S.ink=[];
  const keepInk=q=>S.K.push(...q.ss),typed=S.L.filter(L=>!L.fixed).flatMap(cellsOf),tok=q=>({c:q.c,ink:stamp(q),at:now,b:[bw(q.B),bh(q.B)]});
