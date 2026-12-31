@@ -41,6 +41,8 @@ export class Body {
   /** How far its body is raised by its step, or lowered by sitting. */
   up: number;
   lean: number;
+  /** The height of its eyes once they are drawn, for what is held up to them; a kind that draws its own has none. */
+  eyeline?: number;
   private stride: number;
   constructor(readonly face: Face, readonly pose: Pose) {
     [this.fx, this.fy] = ([[0, -1], [1, 0], [0, 1], [-1, 0]] as const)[face];
@@ -70,6 +72,7 @@ export class Body {
   /** Two eyes, each two pixels high and shut one, on a front `front` nearer us than the middle x. In a side view they are
    *  at the two distances `side` toward the way it faces. */
   eyes(x: number, front: number, z: number, half = .17, side: [number, number] = [.02, .24]): Dot[] {
+    this.eyeline = z;
     if (this.face === 2) return [];
     const c = this.pose.blink ? SHUT : INK, at = this.face === 0 ? [-half, half] : side.map((e) => e * this.fx);
     return at.flatMap((e): Dot[] => [[x + e, -front, z, c], ...(this.pose.blink ? [] : [[x + e, -front, z + .142, c] as Dot])]);

@@ -27,32 +27,80 @@ export function wayAlong(corners: XY[]): Way {
   return { at, far, length: far[far.length - 1] };
 }
 
+/** Every point's neighbors and how far each is; the streets don't change, so it is worked out once. */
+const joined = new WeakMap<Streets, [number, number][][]>();
+function neighbors(s: Streets): [number, number][][] {
+  let all = joined.get(s);
+  if (!all) {
+    joined.set(s, (all = s.points.map(() => [])));
+    for (const [i, j] of s.links) { const d = gap(s.points[i], s.points[j]); all[i].push([j, d]); all[j].push([i, d]); }
+  }
+  return all;
+}
+/** How far every point of the streets is from a spot on one of their joins, and the point before it on the way there. */
+function spread(s: Streets, from: { join: number; at: XY }): { dist: number[]; back: number[] } {
+  const next = neighbors(s), dist = s.points.map(() => Infinity), back = s.points.map(() => -1);
+  // a heap of points to go on from, the nearest first
+  const heap: [number, number][] = [];
+  const push = (d: number, i: number) => {
+    let k = heap.push([d, i]) - 1;
+    for (let up = (k - 1) >> 1; k > 0 && heap[up][0] > heap[k][0]; k = up, up = (k - 1) >> 1) [heap[k], heap[up]] = [heap[up], heap[k]];
+  };
+  const pop = () => {
+    const top = heap[0], last = heap.pop()!;
+    if (heap.length) {
+      heap[0] = last;
+      for (let k = 0; ;) {
+        let c = 2 * k + 1;
+        if (c + 1 < heap.length && heap[c + 1][0] < heap[c][0]) c++;
+        if (c >= heap.length || heap[c][0] >= heap[k][0]) break;
+        [heap[k], heap[c]] = [heap[c], heap[k]]; k = c;
+      }
+    }
+    return top;
+  };
+  for (const i of s.links[from.join]) { dist[i] = gap(from.at, s.points[i]); push(dist[i], i); }
+  while (heap.length) {
+    const [d, u] = pop();
+    if (d > dist[u]) continue;
+    for (const [v, far] of next[u]) if (d + far < dist[v]) { dist[v] = d + far; back[v] = u; push(dist[v], v); }
+  }
+  return { dist, back };
+}
+/** The end of a join by which it is shorter to reach a spot on it. */
+const nearer = (s: Streets, dist: number[], b: { join: number; at: XY }) => {
+  const [i, j] = s.links[b.join];
+  return dist[i] + gap(s.points[i], b.at) <= dist[j] + gap(s.points[j], b.at) ? i : j;
+};
+
 /** The shortest way from one spot to another along the streets; undefined when no street joins them. */
 export function way(s: Streets, from: XY, to: XY): Way | undefined {
   if (gap(from, to) < 1e-9) return wayAlong([from]);
   const a = onto(s, from), b = onto(s, to);
   if (a.join < 0) return undefined;
   if (a.join === b.join) return wayAlong([from, a.at, b.at, to]);
-  const dist = s.points.map(() => Infinity), back = s.points.map(() => -1), done = new Set<number>();
-  for (const i of s.links[a.join]) dist[i] = gap(a.at, s.points[i]);
-  for (;;) {
-    let u = -1;
-    s.points.forEach((_, i) => { if (!done.has(i) && dist[i] < Infinity && (u < 0 || dist[i] < dist[u])) u = i; });
-    if (u < 0) break;
-    done.add(u);
-    for (const [i, j] of s.links) {
-      const v = i === u ? j : j === u ? i : -1;
-      if (v < 0) continue;
-      const d = dist[u] + gap(s.points[u], s.points[v]);
-      if (d < dist[v]) { dist[v] = d; back[v] = u; }
-    }
-  }
-  const [i, j] = s.links[b.join];
-  const end = dist[i] + gap(s.points[i], b.at) <= dist[j] + gap(s.points[j], b.at) ? i : j;
+  const { dist, back } = spread(s, a), end = nearer(s, dist, b);
   if (dist[end] === Infinity) return undefined;
   const mid: XY[] = [];
   for (let u = end; u >= 0; u = back[u]) mid.unshift(s.points[u]);
   return wayAlong([from, a.at, ...mid, b.at, to]);
+}
+
+/** Measures how far it is to walk from one spot to any other, Infinity when no street joins them. */
+export function walks(s: Streets): (from: XY, to: XY) => number {
+  const spots = new Map<string, { join: number; at: XY }>(), known = new Map<string, number[]>();
+  const spot = (p: XY) => { const k = `${p.x},${p.y}`; let o = spots.get(k); if (!o) spots.set(k, (o = onto(s, p))); return o; };
+  return (from, to) => {
+    if (gap(from, to) < 1e-9) return 0;
+    const a = spot(from), b = spot(to), ends = gap(from, a.at) + gap(b.at, to);
+    if (a.join < 0) return Infinity;
+    if (a.join === b.join) return ends + gap(a.at, b.at);
+    const k = `${from.x},${from.y}`;
+    let dist = known.get(k);
+    if (!dist) known.set(k, (dist = spread(s, a).dist));
+    const end = nearer(s, dist, b);
+    return ends + dist[end] + gap(s.points[end], b.at);
+  };
 }
 
 /** Where someone is after walking so far, and which way they face: 0 to us, 1 right, 2 away, 3 left. */

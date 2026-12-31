@@ -9,7 +9,7 @@
 // so every place gets its turn. What an activity looks like is art (one drawing per seat and frame); here it is
 // only its seats and when it is done.
 
-import { along, way, type Streets, type Way, type XY } from "./streets";
+import { along, walks, way, type Streets, type Way, type XY } from "./streets";
 
 /** Something residents do: which parts of the day it belongs to, and its seats, measured from the place. The
  *  first `least` seats must be taken for it to happen; the rest are for whoever else comes. */
@@ -26,7 +26,11 @@ export type Rules = {
   pace: number; reach: number;
   /** Over how many seconds a part's setting-out is spread, so the city never moves all at once. */
   spread: number;
+  /** How far apart two places must be for the same activity to go on at both. */
+  apart: number;
   activities: Record<string, Activity>;
+  /** The activity two people have at a door when one calls on the other, if there is one. */
+  chat?: string;
 };
 /** What someone has for a part of the day: a seat at a place, or home. */
 type Outing = { place?: Place; seat: number; to: XY; face: number; hello?: boolean };
@@ -46,20 +50,18 @@ export function chance(...words: (string | number)[]): number {
 }
 const near = (a: XY, b: XY) => Math.hypot(a.x - b.x, a.y - b.y);
 
-/** How far it is to walk from one spot to another. The streets don't change, so each answer is kept. */
-const walks = new WeakMap<Streets, Map<string, number>>();
+/** How far it is to walk, kept for the streets, which don't change. */
+const measures = new WeakMap<Streets, ReturnType<typeof walks>>();
 function walk(s: Streets, a: XY, b: XY): number {
-  const known = walks.get(s) ?? new Map<string, number>(), key = `${a.x},${a.y}/${b.x},${b.y}`;
-  walks.set(s, known);
-  let d = known.get(key);
-  if (d === undefined) known.set(key, (d = way(s, a, b)?.length ?? Infinity));
-  return d;
+  let far = measures.get(s);
+  if (!far) measures.set(s, (far = walks(s)));
+  return far(a, b);
 }
 
 /** Who goes where in one part of one day. */
 export function plan(city: City, rules: Rules, day: number, part: number): Map<string, Outing> {
   const close = (r: Resident, p: Place) => walk(city.streets, r.home, p) <= rules.reach;
-  const name = rules.day[part], out = new Map<string, Outing>(), used = new Set<string>();
+  const name = rules.day[part], out = new Map<string, Outing>(), used = new Set<string>(), busy: Place[] = [];
   const open = city.places.filter((p) => rules.activities[p.does].when.includes(name));
   const order = [...city.residents].sort((a, b) => chance(a.id, day, part) - chance(b.id, day, part));
   const seat = (r: Resident, place: Place, k: number) => {
@@ -73,14 +75,25 @@ export function plan(city: City, rules: Rules, day: number, part: number): Map<s
     for (let i = 0; i < list.length; i++) {
       const place = list[(i + day) % list.length], does = rules.activities[place.does];
       if (used.has(place.ground ?? place.id)) continue;
+      // The same thing is never done twice within sight at one time.
+      if (busy.some((p) => p.does === place.does && near(p, place) < rules.apart)) continue;
       // Friends first, then whoever lives nearest, each only if it is near enough to them too.
       const company = order.filter((o) => o !== r && !out.has(o.id) && close(o, place))
         .sort((a, b) => Number(r.friends.includes(b.id)) - Number(r.friends.includes(a.id)) || near(a.home, place) - near(b.home, place));
       if (company.length + 1 < does.least) continue;
       used.add(place.ground ?? place.id);
+      busy.push(place);
       [r, ...company].slice(0, does.seats.length).forEach((o, k) => seat(o, place, k));
       break;
     }
+  }
+  // Whoever has nothing on may be called on at home by a friend, or else by a neighbor, for a chat at the door.
+  const chat = rules.chat, two = chat ? rules.activities[chat] : undefined;
+  if (chat && two) for (const r of order) {
+    if (out.has(r.id) || chance(r.id, day, part, "calls") > .6) continue;
+    const at = order.filter((o) => o !== r && !out.has(o.id) && close(r, { ...o.home, id: "", does: chat }))
+      .sort((a, b) => Number(r.friends.includes(b.id)) - Number(r.friends.includes(a.id)) || near(a.home, r.home) - near(b.home, r.home))[0];
+    if (at) [at, r].forEach((o, k) => seat(o, { id: `${at.id}/door`, does: chat, home: at.id, ...at.home }, k));
   }
   for (const r of order) if (!out.has(r.id)) out.set(r.id, { seat: 0, to: r.home, face: 0 });
   return out;
@@ -113,8 +126,8 @@ export class Life {
       const next = plan(this.city, this.rules, Math.floor(all / day.length), all % day.length);
       for (const r of this.city.residents) {
         const o = next.get(r.id)!;
-        // Opening the game finds everyone already at what they were doing.
-        if (first) this.trips.set(r.id, { leaves: 0, arrives: 0, outing: o });
+        // Opening the game finds everyone already at what they were doing, each place at a moment of its own.
+        if (first) { const since = o.place ? -600 * chance(o.place.id) : 0; this.trips.set(r.id, { leaves: since, arrives: since, outing: o }); }
         else this.set(r, o, this.where(r, t), start + spread * chance(r.id, all, "leaves"));
       }
       if (first) for (const p of this.city.places) this.known.add(p.id);
