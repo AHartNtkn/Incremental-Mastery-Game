@@ -2,9 +2,12 @@
 import math
 
 TALL = 2 ** .5          # a unit of height is shorter on screen than one of width: this makes a circle look round
-CZ = 6.6                # the canvas's middle
+CZ = 6.15               # the canvas's middle
 CANVAS = "#ffffff"      # the palest white, for the canvas
-R = 3.05                # the canvas's edge, and the outer edge of its wooden hoop
+R = 2.75                # the canvas's edge, and the outer edge of its wooden hoop
+
+
+FWD = .566              # the house stands this far forward: nearer to us is lower on the picture, clear of the door behind
 
 
 def at(r, a):

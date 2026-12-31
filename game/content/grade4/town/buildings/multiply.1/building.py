@@ -8,18 +8,20 @@ P = run_path(str(Path(__file__).with_name("parts.py")))
 
 
 def draw(k):
-    # two low frames of earth, edged with boards, with a furrow for every row
+    # two frames of dug earth inside a low board edge, a furrow for every row and the first few seedlings up
     for x0, x1 in ((-4.4, .15), (3.15, 4.65)):
         mid, w = (x0 + x1) / 2, x1 - x0
-        k.box("terracotta", mid, -1.15, 0, w, 1.15, .32, no_shadow=True)
-        back = P["Z0"] - .3 + 58 / P["PER"]
-        k.box("wood", mid, 0, 0, w, back, .28, no_shadow=True)
-        k.box("card", mid, .2, 0, w - .4, back - .4, .3, no_shadow=True)
+        back = P["Z0"] - .3 + 44 / P["PER"]
+        k.box("lightwood", mid, -.5, 0, w, back + .5, .28, no_shadow=True)
+        k.box("soil", mid, -.3, 0, w - .4, back + .1, .3, no_shadow=True)
     for x0, x1 in (P["TEN"], P["ONE"]):
-        for p0, lines in ((3, 10), (45, 2)):
+        for p0, lines in ((P["LOW_ROWS"][0], 10), (P["HIGH_ROWS"][0], 2)):
             for r in range(lines):
-                P["flat"](k, "wood", x0, x1, p0 + r * 4 + 2, p0 + r * 4 + 3, .31)
-        P["flat"](k, "white", x0 - .1, x1 + .1, 43, 45, .33)
+                P["flat"](k, "wood", x0, x1, p0 + r * P["PITCH"], p0 + r * P["PITCH"] + 1, .31)
+        P["flat"](k, "white", x0 - .1, x1 + .1, P["LOW_ROWS"][1], P["HIGH_ROWS"][0], .33)
+        for n, (column, row) in enumerate(((1, 1), (6, 1), (3, 3), (8, 4), (0, 6), (5, 6), (2, 8), (7, 9), (4, 11), (9, 11))):
+            x, p = x0 + .4 * (column % round((x1 - x0) / .4)) + .1, P["LOW_ROWS"][0] + row * P["PITCH"] - (row > 9) * 2
+            P["flat"](k, "lightleaf", x, x + .2, p, p + 2, .34)
 
     x = P["HOUSE"]
     k.box("terracotta", x, -.6, 0, 2.7, 2.1, .45)

@@ -3,7 +3,7 @@ on the same pixels either way, so a flower bed is an open bed on the ground and,
 Heights "up the slope" are counted in pixels above the wings' eaves."""
 import math
 
-D, H, Z0 = 3.5, 4.3, 2.0                      # the wings' front slope: run, rise, eaves
+D, H, Z0 = 2.6, 3.2, 11.14 / 7.071                      # the wings' front slope: run, rise, eaves
 S = (D + H) * 7.071                           # its height on screen, in pixels
 L = math.hypot(D, H)
 N = (0, -H / L, D / L)
@@ -11,7 +11,8 @@ U = (0, D / L, H / L)
 PER = 7.071                                   # pixels of screen for a unit of depth or of height
 TEN, ONE = (-4.0, 0.0), (3.3, 4.5)         # ten columns and three, four pixels each
 HOUSE = 1.65                                  # the middle of the porch house
-LOW_ROWS, HIGH_ROWS = (3, 44), (45, 54)       # ten rows, and two
+PITCH = 3                                     # pixels from one row of plants to the next
+LOW_ROWS, HIGH_ROWS = (2, 32), (33, 39)       # ten rows, and two
 
 
 def flat(k, mat, x0, x1, p0, p1, top, **kw):
@@ -45,7 +46,7 @@ def wing(k, x0, x1, bed, hip, side):
     for a, b, p0, p1 in ((x0, b0, 0, S), (b1, x1, 0, S), (b0, b1, 0, LOW_ROWS[0]), (b0, b1, LOW_ROWS[1], HIGH_ROWS[0]), (b0, b1, HIGH_ROWS[1], S)):
         if b > a and p1 > p0:
             pane(k, "greenhouse", a, b, p0, p1, slope)
-    for a, b, p0, p1 in ((b0, b1, 0, 3), (b0, b1, 44, 45)):
+    for a, b, p0, p1 in ((b0, b1, 0, LOW_ROWS[0]), (b0, b1, LOW_ROWS[1], HIGH_ROWS[0])):
         pane(k, "white", a, b, p0, p1, lift=.08)
     for a, b in ((b0 - .14, b0), (b1, b1 + .14)):
         pane(k, "white", max(a, x0), min(b, x1), 0, S, slope, lift=.1)
@@ -58,14 +59,15 @@ def wing(k, x0, x1, bed, hip, side):
 
 
 def bed(k, x0, x1, rows, lines, colour):
-    """A block of planting: leaves, and a line of flowers for every row, four pixels apart."""
+    """A block of planting: leaves, and a line of flowers for every row."""
     p0, p1 = rows
     flat(k, "leaf", x0, x1, p0, p1, .36)
     for r in range(lines):
-        flat(k, colour, x0 + .05, x1 - .05, p0 + r * 4 + 1, p0 + r * 4 + 2, .4)
+        p = p0 + r * PITCH
+        flat(k, colour, x0 + .05, x1 - .05, p, p + 1, .4)
         for c in range(round((x1 - x0) / .4)):
             x = x0 + .4 * c + (.05 if r % 2 else .15)
-            flat(k, colour, x, x + .2, p0 + r * 4 + 2, p0 + r * 4 + 3, .4)
+            flat(k, colour, x, x + .2, p + 1, p + 2, .4)
 
 
 def trough(k, x, w, n):

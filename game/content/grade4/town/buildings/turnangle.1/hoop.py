@@ -6,6 +6,7 @@ H = runpy.run_path(str(Path(__file__).with_name("shapes.py")))
 
 
 def draw(k):
-    H["ring"](k, "wood", 2.78, H["R"], 0, 360, -.381, d=.381)
+    k.at(0, -H["FWD"])
+    H["ring"](k, "wood", 2.48, H["R"], 0, 360, -.381, d=.381)
     # its brass screw, at the top
-    k.box("brass", 0, -.55, H["CZ"] + 2.83 * H["TALL"], .5, .12, .28)
+    k.box("brass", 0, -.55, H["CZ"] + 2.55 * H["TALL"], .5, .12, .28)

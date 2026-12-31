@@ -5,15 +5,15 @@ import math
 
 import numpy as np
 
-W, D, H = 6.6, 4.5, 2.8                  # the shop
-CW, RD = 1.5, 1.34                       # one twelfth of the cake
+W, D, H = 6.6, 3.7, 2.8                  # the shop
+CW, RD = 1.4, 1.05                       # one twelfth of the cake
 TOP = H + .34                            # where the cake stands
 FRONT = .25                              # the cake's front face
 XS = [(c - 1.5) * CW for c in range(4)]  # the middles of its four columns
-HAVE = [(x, FRONT) for x in XS] + [(XS[0], FRONT + RD)]   # the five pieces that are there
+HAVE = [(x, FRONT) for x in XS] + [(XS[3], FRONT + RD)]   # the five pieces that are there
 WX, MID = 2.14, 1.25                     # the windows' middles, and half the stem's width
 ICE = "#ffc0cc"
-TALL = 1.1                                # how high the sponge stands
+TALL = 1.0                                # how high the sponge stands
 
 
 def sponge(k, x, y, z, w, d):

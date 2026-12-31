@@ -1,9 +1,8 @@
-"""The oven's striped chimney, puffing sweet-smelling steam."""
+"""The oven's striped chimney, on the back corner of the roof, puffing sweet-smelling steam."""
 
 
 def draw(k):
-    k.box("terracotta", -2.6, 4.55, 0, 1.2, .8, 6.6)
-    for z in (5.4, 6.6):
-        k.box("white", -2.6, 4.45, z, 1.45, 1.0, .35)
-    for x, z, r in ((-2.6, 7.5, .42), (-2.0, 8.25, .56)):
-        k.ball("white", x, 4.95, z, r, no_shadow=True)
+    k.box("terracotta", 3.22, 3.1, 3.31, .6, .55, 1.3)
+    k.box("white", 3.22, 3.02, 4.45, .74, .7, .3)
+    for x, z, r in ((3.22, 5.05, .27), (3.45, 5.45, .32)):
+        k.ball("white", x, 3.35, z, r, no_shadow=True)

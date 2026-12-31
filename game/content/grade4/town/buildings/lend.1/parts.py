@@ -2,10 +2,10 @@
 import math
 
 H = 3.1                      # half the house's width
-ROOF_Y, TOP = 1.8, 4.05      # where the pizzas on the roof lie
-R = 1.38
-PADDLE_Z = 7.1
-CX, CY = -.3, 3.0            # the paddle's middle
+ROOF_Y, TOP = 1.45, 4.05      # where the pizzas on the roof lie
+R = 1.2
+PADDLE_Z = 6.18
+CX, CY = -.3, 2.45            # the paddle's middle
 
 
 def slab(k, mat, x, y, z, r, h, a0=0, a1=360, **kw):
@@ -24,9 +24,9 @@ def slab(k, mat, x, y, z, r, h, a0=0, a1=360, **kw):
 def pizzas():
     """Each quarter of pizza in the picture, as (its corner x, y, z, its first angle). On the roof: a whole and two quarters.
     On the paddle: the whole and the one quarter taken away."""
-    out = [(-1.48, ROOF_Y, TOP, q) for q in range(4)] + [(1.48 - .04, ROOF_Y, TOP, q) for q in (1, 2)]
+    out = [(-1.4, ROOF_Y, TOP, q) for q in range(4)] + [(1.4 - .04, ROOF_Y, TOP, q) for q in (1, 2)]
     z = PADDLE_Z + .3
-    out += [(CX - 1.3, CY, z, q) for q in range(4)] + [(CX + .45, CY - .7, z, 0)]
+    out += [(CX - 1.25, CY, z, q) for q in range(4)] + [(CX + .4, CY - .6, z, 0)]
     return [(x, y, z, q * 90) for x, y, z, q in out]
 
 
@@ -49,7 +49,7 @@ def topping(k, mat, far, turn, size, lift):
 
 def paddle(k, mat, grow, z, h):
     """The baker's paddle: round at the far end, drawn in to the handle at the right."""
-    left, mid, right, half = CX - 1.1, CX + 1.4, CX + 2.75, 1.65 + grow
+    left, mid, right, half = CX - 1.2, CX + 1.3, CX + 2.65, 1.28 + grow
     pts = [(left + half * math.cos(math.radians(t)), CY + half * math.sin(math.radians(t))) for t in range(90, 271, 15)]
     pts += [(mid, CY - half), (right + grow, CY - .4 - grow), (right + grow, CY + .4 + grow), (mid, CY + half)]
     planes = []

@@ -8,8 +8,8 @@ import numpy as np
 B = runpy.run_path(str(Path(__file__).with_name("building.py")))
 I = runpy.run_path(str(Path(__file__).with_name("pink-icing.py")))
 CW, RD, TOP, FRONT = (B[n] for n in ("CW", "RD", "TOP", "FRONT"))
-ANGLE = math.radians(14)
-LEFT, LOW, Y = -1.2, TOP + 2.0, FRONT + RD + .65     # the blade's left end, how high that is, and the row it came from
+ANGLE = math.radians(8)
+LEFT, LOW, Y = -3.3, TOP + 2.1, FRONT + RD     # the blade's left end, how high that is, and the row it came from
 END = LEFT + 3 * CW + .1                        # the blade's right end, before it is tipped
 
 
@@ -48,4 +48,4 @@ def draw(k):
     c, s = math.cos(ANGLE), math.sin(ANGLE)
     x, z = LEFT + (END - LEFT) * c, LOW + (END - LEFT) * s - .15
     k.leaning("metal", x - .1, z, x + .2, z + .5, Y - .2, .3, .4)
-    k.leaning("red", x + .1, z + .35, x + .42, z + 1.75, Y - .25, .55, .5)
+    k.leaning("red", x + .1, z + .35, x + .42, z + 1.2, Y - .25, .55, .5)

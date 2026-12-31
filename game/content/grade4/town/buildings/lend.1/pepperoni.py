@@ -6,4 +6,4 @@ P = runpy.run_path(str(Path(__file__).with_name("parts.py")))
 
 
 def draw(k):
-    P["topping"](k, "red", .55, 45, .24, .28)
+    P["topping"](k, "red", .53, 45, .2, .28)

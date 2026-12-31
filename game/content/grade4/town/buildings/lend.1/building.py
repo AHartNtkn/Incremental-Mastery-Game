@@ -7,9 +7,9 @@ P = runpy.run_path(str(Path(__file__).with_name("parts.py")))
 
 def draw(k):
     H = P["H"]
-    k.box("green", 0, 0, 0, 2 * H, 4, 1.25)
-    k.box("lightwood", 0, 0, 1.25, 2 * H, 4, 2.35)
-    k.box("card", 0, -.1, 3.6, 6.3, 4.2, .25)
+    k.box("green", 0, 0, 0, 2 * H, 3.05, 1.25)
+    k.box("lightwood", 0, 0, 1.25, 2 * H, 3.05, 2.35)
+    k.box("card", 0, -.1, 3.6, 6.3, 3.25, .25)
     for x in (-2.0, 2.0):
         k.window(x, 0, 1.3, 1.3, .9)
     k.door(0, 0, 0, 1.2, 1.8, mat="darkwood")
@@ -23,9 +23,9 @@ def draw(k):
     k.box("orange", -3.6, -.02, .3, .38, .04, .38, no_shadow=True)
     k.box("yellow", -3.6, -.06, .3, .18, .04, .26, no_shadow=True)
     # the plates, the pizzas, and the paddle carrying its share away
-    for x in (-1.48, 1.48):
-        P["slab"](k, "white", x, P["ROOF_Y"], 3.9, 1.45, .15)
+    for x in (-1.4, 1.4):
+        P["slab"](k, "white", x, P["ROOF_Y"], 3.9, 1.29, .15)
     z = P["PADDLE_Z"]
-    k.leaning("wood", 3.0, 3.9, 2.3, z + .1, 2.9, .45, .35, no_shadow=True)
+    k.leaning("wood", 3.0, 3.9, 2.2, z + .1, 2.4, .45, .35, no_shadow=True)
     P["paddle"](k, "lightwood", 0, z, .3)
     P["dough"](k)
