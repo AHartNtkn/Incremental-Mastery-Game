@@ -1,6 +1,15 @@
 // A problem done on the board, and the walk through its solution. Subject-free: a subject's own generator writes these
 // (for grade 4, content/grade4/methods/lessons.py) into content/<subject>/problems/<skill id>.json.
 
+/** Something drawn on the board: lines, and words or signs. Its measures are its own, and it is drawn as large as fits. */
+export type Figure = {
+  w: number;
+  h: number;
+  marks: ({ path: [number, number][]; close?: boolean; thin?: boolean; dash?: boolean } | { text: string; at: [number, number]; size: number })[];
+  /** Places that a tap rings or, with `x`, puts a × in. Tapping a place in a column fills it from its foot up to there. */
+  taps?: { id: string; box: [number, number, number, number]; x?: boolean; col?: number }[];
+};
+
 /** One row of squares in a walk. Squares are named by their row's id and their column, counted from the right: "r0". */
 export type Row = {
   id: string;
@@ -39,6 +48,7 @@ export type WalkStep = {
 export type Walk = {
   cols: number;
   rows: Row[];
+  figure?: Figure;
   /** Words over columns: which column, and what it holds. */
   heads?: [number, string][];
   /** What the squares hold at the start. */
@@ -51,14 +61,16 @@ export type Walk = {
 };
 
 /** A problem as it is posed. */
-export type Posed = Pick<BoardProblem, "board" | "ring" | "spare" | "signs">;
+export type Posed = Pick<BoardProblem, "board" | "figure" | "ring" | "spare" | "signs">;
 
 export type BoardProblem = {
   id: string;
   /** The lines written on the board. {3/4} is a fraction, one over the other. A run of ▢ is a slot to write in, as wide
    *  as the run, and where there are slots they are what is handed in. */
   board: string[];
-  /** The numbers on the board can be ringed, and the ringed ones are what is handed in. */
+  /** Drawn over the lines, and over the squares of the walk. */
+  figure?: Figure;
+  /** The numbers on the board, or the places its figure has for it, can be ringed, and the ringed ones are what is handed in. */
   ring?: boolean;
   /** Some slots may stay empty. */
   spare?: boolean;

@@ -157,7 +157,7 @@ export function lessonChoices(g: GameState, nodes: Node[], model: Model): string
   const today = latticeDay(nowMs(g));
   const failed = new Set(g.events.filter((e) => e.kind === "lesson" && e.ok === false && latticeDay(e.t * DAY_MS) === today).map((e) => e.node));
   const order = frontier(model, st);
-  return order.map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built" && !failed.has(id));
+  return order.filter((i) => nodes[i].facts.every((c) => g.cards[c])).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built" && !failed.has(id));
 }
 
 /** The next skill's price now: P₁·r^n after n bought, the first free. */

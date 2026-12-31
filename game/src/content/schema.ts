@@ -164,6 +164,8 @@ export type Node = {
   taught: boolean;
   /** The skills beyond its prerequisites that must also be learned before its lesson opens (Lesson.after). */
   after: string[];
+  /** The cards whose facts it looks up and no skill works out: they are learned before its lesson opens. */
+  facts: string[];
   /** The skill's lesson and review in standard minutes, once it has problems: what skill prices are computed from
    *  (core/economy.ts). */
   minutes?: { lesson: number; review: number };
@@ -174,7 +176,7 @@ export function normalize(pkg: ContentPackage): Node[] {
     const lesson = pkg.lessons[n.id];
     return {
       id: n.id, title: n.title, unit: n.newUnit, prereqs: n.prereqs ?? [], components: n.components?.length ? n.components : [n.newUnit],
-      taught: !!lesson, after: lesson?.after ?? [], ...(lesson ? { minutes: lesson.minutes } : {}),
+      taught: !!lesson, after: lesson?.after ?? [], facts: (pkg.dag.cards ?? []).filter((c) => !c.worked && c.skills.includes(n.id)).map((c) => c.id), ...(lesson ? { minutes: lesson.minutes } : {}),
     };
   });
   const ids = new Set(nodes.map((n) => n.id));

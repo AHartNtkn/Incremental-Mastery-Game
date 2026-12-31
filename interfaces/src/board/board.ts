@@ -9,7 +9,7 @@
 //
 // It draws itself into one <svg> and says when anything changed; whatever is around it (Board.tsx) shows the rest.
 import { ASKED, bh, both, box as boxOf, bw, cx, cy, digit, len, signs, straight, type Box, type Point, type Sign, type Stroke } from "./read";
-import type { Posed, Row, Walk } from "./problem";
+import type { Figure, Posed, Row, Walk } from "./problem";
 
 /** One sign of type. The strokes it was read from are kept for a moment, since a late stroke may finish it. */
 type Tok = { c: string; at?: number; ink?: Stroke[]; size?: [number, number] };
@@ -177,9 +177,10 @@ export class Board {
   /** Whether what is handed in stands in the problem itself. */
   private get own() { return !!this.posed.ring || this.posed.board.some((t) => t.includes(SLOT)); }
   private get plate() { return this.own ? PLATE : BOX; }
-  private boxPlace = (): Spot => (this.own ? { x: this.w - PLATE.w - 8, y: this.h - PLATE.h - 8 } : { x: this.w - BOX.w - 8, y: 8 });
+  private boxPlace = (): Spot => (this.posed.figure && !this.own ? { x: this.w - BOX.w - 8, y: this.h - BOX.h - 8 } : this.own ? { x: this.w - PLATE.w - 8, y: this.h - PLATE.h - 8 } : { x: this.w - BOX.w - 8, y: 8 });
   private writeProblem() {
-    let y = 34;
+    const { figure } = this.posed, free = this.own || !!figure;
+    let y = 34 + (figure ? figure.h * this.scaleOf(figure) : 0);
     this.slots = [];
     this.bars = [];
     for (const text of this.posed.board) {
@@ -187,8 +188,8 @@ export class Board {
       const wide = parts.reduce((a, p) => a + Math.max(...p.map((t) => t.length)) + (p.length > 1 ? 0.4 : 0), 0) * CELL * Z;
       // beside the answer box while it fits there at a readable size, and under it otherwise
       const beside = this.w - BOX.w - 24;
-      if (!this.own && y < BOX.h + 20 && wide > (beside - 16) * 1.4) y = BOX.h + 44;
-      const z = Z * Math.min(1, ((!this.own && y < BOX.h + 20 ? beside : this.w - 8) - 16) / wide), c = z * CELL;
+      if (!free && y < BOX.h + 20 && wide > (beside - 16) * 1.4) y = BOX.h + 44;
+      const z = Z * Math.min(1, ((!free && y < BOX.h + 20 ? beside : this.w - 8) - 16) / wide), c = z * CELL;
       if (tall) y += z * 0.42;
       let x = 16;
       for (const p of parts) {
@@ -200,6 +201,13 @@ export class Board {
       }
       y += z * (tall ? 2 : this.own ? 1.4 : 1.25);
     }
+  }
+  /** A figure takes the board's width, and leaves nearly half its height for writing. */
+  private readonly scaleOf = (f: Figure) => Math.min((this.w - 20) / f.w, (this.h * 0.52) / f.h);
+  private drawFigure(f: Figure): string {
+    const k = this.scaleOf(f), at = ([x, y]: [number, number]) => `${(10 + x * k).toFixed(1)} ${(8 + y * k).toFixed(1)}`;
+    return f.marks.map((m) => ("text" in m ? type(10 + m.at[0] * k, 8 + m.at[1] * k + m.size * k * 0.33, m.text, m.size * k, GIVEN)
+      : `<path d="M${m.path.map(at).join("L")}${m.close ? "Z" : ""}" fill="none" stroke="${GIVEN}" stroke-width="${m.thin ? 1.2 : 3}" stroke-linecap="round" stroke-linejoin="round"${m.dash ? ' stroke-dasharray="7 7"' : ""}${m.thin ? ' opacity=".6"' : ""}/>`)).join("");
   }
   private given(text: string, x: number, y: number, z: number) {
     const L = this.addLine([...text].map((c) => ({ c: c === SLOT ? " " : c })), x, y, z), c = z * CELL;
@@ -230,7 +238,10 @@ export class Board {
   private readonly slotOf = (L: Line) => (L.fixed ? -1 : this.windowAt(L.x + width(L) / 2, L.y));
   private readonly inWindow = (L: Line) => this.slotOf(L) >= 0;
   /** The problem's numbers, which can be ringed. */
-  private targets = (): Num[] => (this.posed.ring ? this.m.lines.filter((L) => L.fixed).flatMap(this.nums) : []);
+  private targets = (): Num[] => (this.posed.figure?.taps ? this.posed.figure.taps.map(({ id, box: B }, k): Num => {
+    const z = this.scaleOf(this.posed.figure!);
+    return { s: id, B: [10 + B[0] * z, 8 + B[1] * z, 10 + B[2] * z, 8 + B[3] * z], l: 0, k };
+  }) : this.posed.ring ? this.m.lines.filter((L) => L.fixed).flatMap(this.nums) : []);
   /** What would be handed in now, if anything. */
   private answer(): string | undefined {
     if (this.posed.ring) { const n = this.targets(); return this.m.rings?.length ? this.m.rings.map((i) => n[i].s).join("|") : undefined; }
@@ -402,11 +413,11 @@ export class Board {
   private layout(walk: Walk, mine?: string): Pick<Walking, "q" | "x1" | "w" | "h"> {
     const under = mine !== undefined && walk.answer ? { id: "mine", gap: 0.15, label: "yours" } : undefined;
     const rows: Row[] = walk.rows.flatMap((r) => (r.id === walk.answer && under ? [r, under] : [r])), cols = Math.max(walk.cols, under ? mine!.length : 0);
-    const tall = rows.reduce((a, r) => a + (r.gap ?? 0) + (r.small ? SMALL : 1), 0), words = [...walk.rows.map((r) => r.label ?? ""), ...walk.steps.flatMap((s) => Object.values(s.show ?? {}))];
-    const side = Math.max(...words.map((s) => s.length)) * LETTER + 14, right = under ? 52 : 16;
-    const w = Math.min(this.w > 720 ? 60 : 44, (this.w - right - side) / cols, (this.h - 96 - (walk.heads ? 14 : 0)) / (tall * SQUARE)), h = w * SQUARE;
+    const high = walk.figure ? walk.figure.h * this.scaleOf(walk.figure) : 0, tall = rows.reduce((a, r) => a + (r.gap ?? 0) + (r.small ? SMALL : 1), 0), words = [...walk.rows.map((r) => r.label ?? ""), ...walk.steps.flatMap((s) => Object.values(s.show ?? {}))];
+    const side = Math.max(0, ...words.map((s) => s.length)) * LETTER + 14, right = under ? 52 : 16;
+    const w = Math.min(this.w > 720 ? 60 : 44, (this.w - right - side) / cols, (this.h - 96 - (walk.heads ? 14 : 0) - high) / (tall * SQUARE)), h = w * SQUARE;
     const x1 = Math.min(this.w - right, Math.max(side + cols * w, Math.min(this.w / 2, 200) + (cols * w) / 2)), q: Record<string, Square> = {};
-    let y = walk.heads ? 36 : 22;
+    let y = (walk.heads ? 36 : 22) + high;
     for (const row of rows) {
       y += (row.gap ?? 0) * h;
       const tall = row.small ? h * SMALL : h;
@@ -470,13 +481,16 @@ export class Board {
     const signsOf = (L: Line) => cellsOf(L).filter((z) => z.c !== " ").map((z) => type(cx(z.B), cy(z.B) + z.z * 0.33, z.c, z.z, L.fixed ? GIVEN : CHALK, "middle", z.q.at && now - z.q.at < 250 ? " new" : "")).join("");
     const inside = new Set(m.lines.filter(this.inWindow));
     this.svg.innerHTML = this.slots.map((B, k) => rect(B[0] + 1, B[1], B[2] - B[0] - 2, B[3] - B[1], "#10201b", 6, `data-k="slot" stroke="${this.result ? (this.result.ok ? "#38d27a" : "#ff5a4d") : "#d9b45a"}" stroke-width="2"`)).join("")
-      + this.bars.map((B) => rect(B[0], B[1], B[2] - B[0], B[3] - B[1], GIVEN, 1)).join("") + this.drawRings() + m.drawn.map((s) => chalkOf(s, CHALK)).join("") + m.lines.filter((L) => !inside.has(L)).map(signsOf).join("")
+      + (this.posed.figure ? this.drawFigure(this.posed.figure) : "") + this.bars.map((B) => rect(B[0], B[1], B[2] - B[0], B[3] - B[1], GIVEN, 1)).join("") + this.drawRings() + m.drawn.map((s) => chalkOf(s, CHALK)).join("") + m.lines.filter((L) => !inside.has(L)).map(signsOf).join("")
       + (this.going ? this.drawWalk() : "") + (m.box ? this.drawBox() : "") + [...inside].map(signsOf).join("") + (m.box && !this.own ? this.drawClip() : "")
       + m.ink.map((s) => chalkOf(s, "#bfe3ff")).join("") + `<g data-live="">${live ? chalkOf(live, CHALK) : ""}</g>`;
   }
   private drawRings(): string {
     const n = this.targets();
-    return (this.m.rings ?? []).map((i) => { const B = n[i].B; return `<ellipse cx="${cx(B)}" cy="${cy(B)}" rx="${bw(B) / 2 + 9}" ry="${bh(B) / 2 + 3}" fill="none" stroke="${this.result ? (this.result.ok ? "#38d27a" : "#ff5a4d") : "#7fe0a7"}" stroke-width="4"/>`; }).join("");
+    return (this.m.rings ?? []).map((i) => {
+      const B = n[i].B;
+      if (this.posed.figure?.taps?.[i].x) return type(cx(B), cy(B) + bh(B) * 0.33, "×", bh(B), this.result ? (this.result.ok ? "#38d27a" : "#ff5a4d") : "#7fe0a7");
+      return `<ellipse cx="${cx(B)}" cy="${cy(B)}" rx="${bw(B) / 2 + 9}" ry="${bh(B) / 2 + 3}" fill="none" stroke="${this.result ? (this.result.ok ? "#38d27a" : "#ff5a4d") : "#7fe0a7"}" stroke-width="4"/>`; }).join("");
   }
   private drawPlate(): string {
     const at = this.m.box!, r = this.result;
@@ -501,7 +515,7 @@ export class Board {
   private drawWalk(): string {
     const { q, x1, w, h, walk } = this.going!, st = this.step, open = new Map(st?.open), look = new Set(st?.look);
     const shown = Object.entries(q).filter(([, z]) => this.visible(z.row)), low = this.bottom(), left = Math.min(...Object.values(q).map((z) => z.x));
-    let o = "";
+    let o = walk.figure ? this.drawFigure(walk.figure) : "";
     if (st?.col !== undefined) {
       const col = shown.filter(([k, z]) => k === z.row.id + st.col && !z.mine && !walk.steps.some((s) => s.show?.[z.row.id] !== undefined)).map(([, z]) => z);
       const top = Math.min(...col.map((z) => z.y)), end = Math.max(...col.map((z) => z.y + z.h));
@@ -520,7 +534,7 @@ export class Board {
       if (text && a.mine) o += label(x1 + 8, a.y + a.h / 2 + 5, text, 14, PALE, "start");
       else if (text) o += type(edge - 8, a.y + a.h * 0.78, text, Math.min(28, h * 0.62), PALE, "end");
     }
-    for (const [i, text] of walk.heads ?? []) o += label(x1 - (i + 0.5) * w, 26, text, 14, PALE);
+    for (const [i, text] of walk.heads ?? []) o += label(x1 - (i + 0.5) * w, 26 + (walk.figure ? walk.figure.h * this.scaleOf(walk.figure) : 0), text, 14, PALE);
     const bad = st?.open.map(([k, v]) => ({ z: q[k], v })).find(({ z, v }) => z.c && z.c !== v);
     if (bad) o += label(left, low + 30, `I read ${bad.z.c}. That is not it.`, 17, "#ffb3a7", "start") + label(left, low + 54, bad.z.miss > 2 ? `Write ${bad.v} over it.` : "Write over it.", 17, "#ffb3a7", "start");
     return o;
@@ -574,8 +588,14 @@ export class Board {
     const B = boxOf(s), a = s[0], z = s[s.length - 1], size = Math.max(B[2] - B[0], B[3] - B[1]), tap = size < 12;
     if (!tap && Math.hypot(z[0] - a[0], z[1] - a[1]) > size * 0.45) return false;
     const on = this.targets().flatMap((n, i) => ((tap ? far(n.B, cx(B), cy(B)) < 8 : cx(n.B) > B[0] && cx(n.B) < B[2] && cy(n.B) > B[1] && cy(n.B) < B[3] && size > bw(n.B) * 0.7) ? [i] : []));
+    if (tap && on.length > 1) { const all = this.targets(), d = (i: number) => Math.hypot(cx(all[i].B) - cx(B), cy(all[i].B) - cy(B)); on.sort((i, j) => d(i) - d(j)).length = 1; }
     if (on.length !== 1) return false;
-    const had = this.m.rings ?? [];
+    const had = this.m.rings ?? [], taps = this.posed.figure?.taps, col = taps?.[on[0]].col;
+    if (taps && col !== undefined) {
+      const up = taps.flatMap((t, i) => (t.col === col && t.box[1] >= taps[on[0]].box[1] ? [i] : [])), same = had.filter((i) => taps[i].col === col).length === up.length;
+      this.m.rings = [...had.filter((i) => taps[i].col !== col), ...(same ? up.filter((i) => i !== on[0]) : up)].sort((x, y) => x - y);
+      return true;
+    }
     this.m.rings = had.includes(on[0]) ? had.filter((i) => i !== on[0]) : [...had, on[0]].sort((x, y) => x - y);
     return true;
   }

@@ -454,7 +454,7 @@ def skill_set(skills, skill):
     out = dict(skill=skill, example=make(*example), easy=make(*easy), medium=make(*medium), pool=[make(*h) for h in hard])
     every = [out["example"], out["easy"], out["medium"], *out["pool"]]
     names = ["example", "easy", "medium", *(f"hard{i + 1}" for i in range(len(hard)))]
-    if len({json.dumps([p["board"], p["ask"]]) for p in every}) < len(every):
+    if len({json.dumps([p["board"], p["ask"], p.get("figure")]) for p in every}) < len(every):
         raise ValueError(f"{skill}: a problem is there twice")
     for h, p in zip(hard, out["pool"]):
         passes = [how for how, got in wrong(*h).items() if str(got) == p["answer"]]
@@ -462,12 +462,13 @@ def skill_set(skills, skill):
             raise ValueError(f"{skill} {p['board']}: this wrong way passes: {', '.join(passes)}")
     for name, p in zip(names, every):
         p["id"] = name
-    return out
+    from lessons_numbers import AFTER
+    return {**out, **({"after": AFTER[skill]} if skill in AFTER else {})}
 
 
 def main():
-    import lessons_digits, lessons_products
-    skills = {**SKILLS, **lessons_digits.SKILLS, **lessons_products.SKILLS}
+    import lessons_digits, lessons_figures, lessons_numbers, lessons_products
+    skills = {**SKILLS, **lessons_digits.SKILLS, **lessons_products.SKILLS, **lessons_numbers.SKILLS, **lessons_figures.SKILLS}
     if sys.argv[1:2] == ["show"]:
         s = skill_set(skills, sys.argv[2])
         for p in [s["example"], s["easy"], s["medium"], *s["pool"]][:int((sys.argv[3:] or [99])[0])]:
