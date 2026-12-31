@@ -57,7 +57,7 @@ function Turn({ of, done }: { of: TownLayout["hidden"][number]; done: () => void
   useEffect(() => { if (over) done(); }, [over]); // eslint-disable-line react-hooks/exhaustive-deps
   if (over) return null;
   const { width, height, src } = of.art;
-  return <svg x={-of.wide / 2} y={of.y - of.foot - height / 2} width={of.wide} height={height} viewBox={`${of.play[i] * of.wide} 0 ${of.wide} ${height}`}><image href={src} width={width} height={height} /></svg>;
+  return <svg x={of.x - of.wide / 2} y={of.y - height / 2} width={of.wide} height={height} viewBox={`${of.play[i] * of.wide} 0 ${of.wide} ${height}`}><image href={src} width={width} height={height} /></svg>;
 }
 
 /** Something standing in the town: its art, the upgrades laid over it, and the layer under it; or a book, which draws itself. */
@@ -139,7 +139,7 @@ export function Town(props: {
   const [found, setFound] = useState<TownLayout["hidden"][number]>();
   const turning = !props.still && !coming ? found : undefined;
   useEffect(() => { if (props.still || coming) setFound(undefined); }, [props.still, coming]);
-  if (turning) stands.push({ key: `hidden:${turning.name}`, x: turning.x, y: turning.foot, moving: <Turn of={turning} done={() => setFound(undefined)} /> });
+  if (turning) stands.push({ key: `hidden:${turning.name}`, x: turning.at.x, y: turning.at.y + 0.01, moving: <Turn of={turning} done={() => setFound(undefined)} /> });
 
   // Everything with a bubble that is out of view, at the edge toward it; those that would overlap are one mark, which goes
   // to the nearest.
@@ -168,7 +168,7 @@ export function Town(props: {
           {props.hall && <g transform={`translate(0,-44) scale(${k})`}><BubbleMark b={props.hall} onClick={() => props.onBubble("hall")} /></g>}
         </g>
         {props.town.hidden.map((h) => (
-          <rect key={h.name} className="hit" x={h.x - h.wide / 2 + h.tap.x} y={h.y - h.art.height / 2 + h.tap.y} width={h.tap.w} height={h.tap.h}
+          <rect key={h.name} className="hit" x={h.at.x + h.x - h.wide / 2 + h.tap.x} y={h.at.y + h.y - h.art.height / 2 + h.tap.y} width={h.tap.w} height={h.tap.h}
             onClick={(e) => { e.stopPropagation(); if (!found && !coming) { play(h.sound as keyof typeof SOUNDS); setFound(h); } }} />
         ))}
         {views.map((p) => {

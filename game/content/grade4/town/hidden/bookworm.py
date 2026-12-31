@@ -63,4 +63,4 @@ def frame(t):
 if __name__ == "__main__":
     if len(sys.argv) > 1:
         look(frame, [.05, .25, .6, .7, .9, 1.3, 1.7, 2.1, 2.8, 3.25, 3.8, 5.5], sys.argv[1])
-    save("bookworm", frame, im0, 58, X, Y, .01, (14, 4, 28, 26), "knock")
+    save("bookworm", frame, im0, 58, "hall", X, Y, (14, 4, 28, 26), "knock")

@@ -26,9 +26,9 @@ def put(a, colours, rows, x, y, clip=None):
                 a[y + j, x + i] = rgb(colours[c])
 
 
-def save(name, frame, base, tenths, x, y, foot, tap, sound):
+def save(name, frame, base, tenths, on, x, y, tap, sound):
     """Writes hidden/<name>.png, its different drawings side by side, only where they differ from the town's own art, and
-    its entry in hidden.json. `frame(t)` is the patch at t seconds."""
+    its entry in hidden.json: it is part of the scenery `on`, its middle (x, y) from that picture's. `frame(t)` is the patch at t seconds."""
     drawings, play = [], []
     for i in range(tenths):
         a = frame(i / 10 + 1e-6)
@@ -41,7 +41,7 @@ def save(name, frame, base, tenths, x, y, foot, tap, sound):
     Image.fromarray(np.concatenate(drawings, 1)).save(HERE / f"{name}.png", optimize=True)
     file = HERE.parent / "hidden.json"
     all = json.loads(file.read_text()) if file.exists() else {}
-    all[name] = {"x": x, "y": y, "foot": foot, "wide": base.shape[1], "tap": dict(zip("xywh", tap)), "play": play, "sound": sound}
+    all[name] = {"on": on, "x": x, "y": y, "wide": base.shape[1], "tap": dict(zip("xywh", tap)), "play": play, "sound": sound}
     file.write_text("{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in all.items()) + "\n}\n")
     print(name, len(drawings), "drawings")
 

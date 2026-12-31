@@ -47,7 +47,7 @@ export type Town = {
   /** Each monument's own art (monuments/<id>.png), or the scenery's monument. */
   monumentArt: Record<string, Standing>;
   /** What does a little turn when tapped, by name, with its drawings. */
-  hidden: (HiddenFile & { name: string; art: Sprite })[];
+  hidden: (HiddenFile & { name: string; art: Sprite; at: Point })[];
   /** The monuments monuments.json places (their puzzles' openings are derived in src/content/monuments.ts). */
   monuments: Monument[];
 };
@@ -94,12 +94,15 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
         throw new Error(`town buildings/${n.id}/${id}.png is ${s.width}×${s.height} pixels, but the images of buildings/${n.id}/ are ${canvas.width}×${canvas.height}: a building's images are layers of one canvas`);
     return { x: at.x, y: at.y, building: drawn ?? stopgap.art, ground: drawn ? art[`buildings/${n.id}/ground`] : stopgap.ground, levels, upgrades: ups, spots: own[n.id]?.spots ?? defaults.building.spots ?? [] };
   };
-  const hidden = Object.entries(files.hidden ?? {}).map(([name, h]) => {
+  const hall = layout.hall ?? { x: 0, y: 0 };
+  const hidden = Object.entries(files.hidden ?? {}).flatMap(([name, h]) => {
     const drawings = art[`hidden/${name}`];
     if (!drawings || (Math.max(...h.play) + 1) * h.wide > drawings.width) throw new Error(`town hidden.json: hidden/${name}.png is missing, or has too few drawings for its play`);
-    return { name, ...h, art: drawings };
+    const from = (p: Point) => Math.hypot(p.x - hall.x, p.y - hall.y);
+    const at = h.on === "hall" ? hall : (layout.props ?? []).filter((p) => p.art === h.on).sort((a, b) => from(a) - from(b))[0];
+    // where a plan has none of what it is part of, it isn't there to be found
+    return at ? [{ name, ...h, art: drawings, at }] : [];
   });
-  const hall = layout.hall ?? { x: 0, y: 0 };
   const plots: Town["plots"] = {};
   // Files for skills that aren't in the graph are ignored: only what the town draws is read (game/TOWN.md).
   for (const n of nodes) plots[n.id] = dress(n, authored[n.id]);
