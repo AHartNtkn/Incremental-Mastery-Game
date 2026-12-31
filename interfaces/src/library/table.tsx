@@ -11,7 +11,7 @@
 // - While a piece is carried, the screen stays as it was, and every place it could go is outlined alike. What the
 //   drop leaves shows only once it is let go.
 // - Components pass values to each other: a piece that is an `outlet` can be carried to any `inlet` of the same type
-//   in another component.
+//   in another component. A component that is put away takes it on its card, whose line then shows it.
 // - `scene` components stay in view at the top. The others are tools: one is open on the bench at a time, at full
 //   size, and the rest are put away as cards that can be brought back. So what a component contains never shrinks.
 // - A component can also hold another inside its own picture (`within`).
@@ -178,6 +178,13 @@ function cardChips(k: AnyKind, p: Part) {
   return { chips, h: y + 34 };
 }
 
+/** Where on a put-away card a value is let go for the `i`th of the `n` places it can go to there: the card is shared out
+ *  among them in the order they are read, so its line says which is which. The card stays put away. */
+function cardPlace(c: { x: number; y: number }, h: number, i: number, n: number): Rect {
+  const across = Math.min(3, n), w = CARD.w / across, tall = h / Math.ceil(n / across);
+  return { x: c.x + (i % across) * w, y: c.y + Math.floor(i / across) * tall, w, h: tall };
+}
+
 export function tableDrops(kinds: Kinds, t: Table): TableDrop[] {
   const lay = layout(kinds, t), out: TableDrop[] = [];
   const log = (part: Part, piece: string, step: Step) => [...t.log, { part: part.id, kind: part.kind, piece, step }];
@@ -187,16 +194,17 @@ export function tableDrops(kinds: Kinds, t: Table): TableDrop[] {
       out.push({ piece: `${p.id}.${d.piece}`, to: { ...t, parts: swap(t, p.id, d.to), log: log(p, d.piece, d.step) }, ...(d.zone ? { zone: at(d.zone, f) } : {}) });
     }
     for (const o of f ? (k.outlets?.(p.s) ?? []) : cardOutlets(k, p)) for (const q of t.parts) {
-      const g = lay.frames[q.id];
-      if (!g || q.id === p.id) continue;
-      for (const n of kinds[q.kind].inlets?.(q.s) ?? []) {
-        if (n.type !== o.type) continue;
+      if (q.id === p.id) continue;
+      const g = lay.frames[q.id], card = lay.cards.find((c) => c.id === q.id);
+      const takes = (kinds[q.kind].inlets?.(q.s) ?? []).filter((n) => n.type === o.type);
+      for (const [i, n] of takes.entries()) {
+        const zone = g ? at(n.zone, g) : cardPlace(card!, cardChips(kinds[q.kind], q).h, i, takes.length);
         const skill = n.skill ?? o.skill;
         let parts = swap(t, q.id, n.put(o.value));
         // a tool whose result goes to a scene has done its work: it is put away by itself
         const done = !k.scene && kinds[q.kind].scene;
         if (!k.scene) parts = parts.map((r) => (r.id === p.id ? { ...r, taken: [...(r.taken ?? []), o.piece] } : r));
-        out.push({ piece: f ? `${p.id}.${o.piece}` : `card-${p.id}.${o.piece}`, zone: at(n.zone, g),
+        out.push({ piece: f ? `${p.id}.${o.piece}` : `card-${p.id}.${o.piece}`, zone,
           to: { ...t, parts, open: done && t.open === p.id ? undefined : t.open, log: log(skill === o.skill && !n.skill ? p : q, o.piece, skill ? { skill } : "move") } });
       }
     }
@@ -287,7 +295,7 @@ export function tableDraggable(kinds: Kinds): Draggable<Table> {
       els.push(
         <g {...grab(`card-${c.id}`)} transform={translate(c.x, c.y)}>
           {plate(CARD.w, h, p.taken?.length && !chips.length ? "#f1f5f9" : undefined)}
-          <text transform={translate(HOLD, 19)} fontSize={12} fill={MUTED}>{k.card(p.s)}</text>
+          <text transform={translate(HOLD, 20)} fontSize={Math.min(16, (CARD.w - HOLD - 4) / (0.56 * Math.max(1, k.card(p.s).length)))} fontWeight={600} fill={INK}>{k.card(p.s)}</text>
           {chips.map(({ o, x, y, w }) => (
             <g {...grab(`card-${p.id}.${o.piece}`)} transform={translate(x, y)}>
               <rect width={w} height={26} rx={6} fill="#fef3c7" stroke="#b45309" />
