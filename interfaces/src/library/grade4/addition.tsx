@@ -82,8 +82,11 @@ const gapRect = (t: Trays, g: number): Rect => ({ x: t.x(g) + t.w / 2 + 18, y: S
 /** Whether the two numbers stand in columns, as a written sum. */
 const stacked = (s: S) => s.ask.length > 0 && !needsPoint(s);
 const firstY = (s: S) => (stacked(s) ? 6 : FIRST_Y);
-/** Where the empty ten frames are kept: the shelf's right end, or above the first tray where the shelf is in columns. */
-const stockAt = (s: S, t: Trays): Rect => (stacked(s) ? { ...stock(t), x: Math.max(0, (t.w - FRAME.w - 6) / 2) } : stock(t));
+/** The empty ten frames on offer: a stock at the shelf's right end; where columns are asked for, one waiting under
+ *  each of them instead, a short way from its beads. */
+const stocks = (s: S, t: Trays): { piece: string; at: Rect }[] => (stacked(s)
+  ? s.ask.map((p) => ({ piece: `stock${p}`, at: { x: t.x(p) + (t.w - FRAME.w - 6) / 2, y: H - FRAME.h - 6, w: FRAME.w + 6, h: FRAME.h + 6 } }))
+  : [{ piece: "stock", at: stock(t) }]);
 /** A bag's place before it is poured. */
 function bagAt(s: S, k: number): Rect {
   const t = trays(s), b = bags(s)[k];
@@ -172,7 +175,7 @@ function drops(s: S): Drop<S>[] {
     if (free.length) {
       const taken = free.slice(0, 10);
       const beads = { ...s.beads, [p]: here.map((x) => (taken.includes(x) ? { ...x, frame: s.carries } : x)) };
-      out.push({ piece: "stock", step: work, zone: trayRect(t, p), to: { ...s, beads, touched: touch(s, p), carries: s.carries + 1 } });
+      for (const { piece } of stocks(s, t)) out.push({ piece, step: work, zone: trayRect(t, p), to: { ...s, beads, touched: touch(s, p), carries: s.carries + 1 } });
     }
     /** Take `gone` out of this tray and set them down in another: `whole`, as the one bead that stands for them. */
     const move = (piece: string, gone: Bead[], whole: boolean) => {
@@ -187,7 +190,7 @@ function drops(s: S): Drop<S>[] {
     for (const f of frames(s, p)) {
       const held = here.filter((x) => x.frame === f);
       move(`f${f}`, held, held.length === 10);
-      out.push({ piece: `f${f}`, step: "move", zone: stockAt(s, t), to: { ...s, beads: { ...s.beads, [p]: here.map((x) => (x.frame === f ? bare(x) : x)) } } });
+      for (const { at } of stocks(s, t)) out.push({ piece: `f${f}`, step: "move", zone: at, to: { ...s, beads: { ...s.beads, [p]: here.map((x) => (x.frame === f ? bare(x) : x)) } } });
     }
     if (free.length > 1 || (free.length === 1 && !free[0].ten)) move(`l${p}`, free, false);
     // a carried bead can also be taken up by itself
@@ -297,14 +300,14 @@ function draw(s: S, ui: Ui): Svgx {
   const wide = (p: number) => (figures(p).length > 1 ? 24 + figures(p).length * 12 : DIGIT.w);
   const sumBox = shown.length ? { x: middle(shown[0]) - 30, w: middle(shown[shown.length - 1]) - middle(shown[0]) + 60 } : { x: 0, w: 0 };
   const aSlot = slotA(t);
-  const st = stockAt(s, t);
   return (
     <g>
       {s.ask.map((p) => <g id={`ask${p}`}>{mark({ x: t.x(p) + 2, y: firstY(s), w: t.w - 4, h: TRAY_Y + TRAY_H - firstY(s) })}</g>)}
-      <g {...ui.piece("stock")} transform={translate(st.x + 3, st.y + 3)}>
-        <g transform={translate(3, -3)}>{frame([], 0, ui)}</g>
-        <g>{frame([], 0, ui)}</g>
-      </g>
+      {stocks(s, t).map(({ piece, at }) => (
+        <g {...ui.piece(piece)} transform={translate(at.x + 3, at.y + 3)}>
+          <g transform={translate(3, -3)}>{frame([], 0, ui)}</g>
+          <g>{frame([], 0, ui)}</g>
+        </g>))}
       {s.carried.map((p) => {
         const l = ledge(s, t, p);
         return (
