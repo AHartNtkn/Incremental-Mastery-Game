@@ -49,8 +49,8 @@ def tub(k, mat, x, z, y, **kw):
     k.box(mat, x, y, z - 2.05, 2.36, .2, .6, **kw)
 
 
-CHICK = (".YYYY.", "YYYYYY", "YKYYKY", "YYOOYY", "YYYYYY", ".YYYY.")     # a face, a letter to a pixel
-INK = {"Y": "#ffeea2", "K": "#30151b", "O": "#ea8a3c"}
+CHICK = ("..YY..", ".YYYY.", "YYOOYY", "YYYYYY", "YYYYYY", ".YYYY.")     # a round chick and its beak, a letter to a pixel
+INK = {"Y": "#ffff50", "O": "#ff7a20"}
 ROW = math.sqrt(2) / 10      # how much height or depth one row of pixels shows
 
 
@@ -62,32 +62,32 @@ def chick(k, column, row, y):
 
 
 def car(k, x, z):
-    roof(k, "lightwood", x, z, CAR - .1)
-    k.box("board", x, CAR + .2, z - 1.65, 2.1, .1, 1.3)
+    roof(k, "cream", x, z, CAR - .1)
+    k.box("blue", x, CAR + .2, z - 1.65, 2.1, .1, 1.3, colour="#7bb4e0")
     for side in (-1.1, 1.1):
-        k.box("wood", x + side, CAR, z - 1.65, .14, .2, 1.3)
-    tub(k, "wood", x, z, CAR - .1)
+        k.box("cream", x + side, CAR, z - 1.65, .14, .2, 1.3)
+    tub(k, "lightwood", x, z, CAR - .1)
     for seat in (-1, 0, 1):                  # three chicks
         chick(k, round(x * 10) + seat * 7 - 3, math.ceil((z - 1.45 + CAR + .1) / ROW), CAR - .36)
 
 
 def draw(k):
     for s in (-1, 1):
-        k.leaning("darkwood", s * 2.0, 0, 0, CZ, Y + .5, .42, .3)
+        k.leaning("lightwood", s * 2.0, 0, 0, CZ, Y + .5, .42, .3)
     for deg in ANGLES:
         x, z = at(deg)
-        k.leaning("wood", 0, CZ, x, z, Y + .15, .24, .2)
-    ring(k, "wood", R, .62, Y + .05, .2)
-    k.box("wood", 0, Y - .05, CZ + TALL * R, .3, .2, .95)          # the knob on top
+        k.leaning("cream", 0, CZ, x, z, Y + .15, .2, .2)
+    ring(k, "cream", R, .38, Y + .05, .2)
+    k.box("cream", 0, Y - .05, CZ + TALL * R, .3, .2, .95)          # the knob on top
 
-    round_face(k, "lightwood", 0, Y - .2, CZ, 1.42)
+    round_face(k, "cream", 0, Y - .2, CZ, 1.42)
     hub_sign(k, Y - .4)
     for x, z in places():
         car(k, x, z)
 
     # the ticket hut
-    k.box("wood", 0, HUT, 0, 2.9, .9, 2.4)
+    k.box("lightwood", 0, HUT, 0, 2.9, .9, 2.4)
     k.door(0, HUT)
     for x in (-1.12, 1.12):
         k.window(x, HUT, .8, .36, .9)
-    k.awning(0, HUT - .02, 2.95, 2.9, "lightwood", "wood", d=.66)
+    k.awning(0, HUT - .02, 2.95, 2.9, "lightwood", "cream", d=.66)
