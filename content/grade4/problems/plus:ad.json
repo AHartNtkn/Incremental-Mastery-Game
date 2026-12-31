@@ -6,41 +6,54 @@
    {
     "kind": "top-up",
     "givens": {
-     "path": "385"
+     "top": "385"
     }
    }
   ],
   "answer": [
    {
     "part": 0,
-    "piece": "socket0.straight",
+    "piece": "read1.0.under",
     "value": "5"
    },
    {
     "part": 0,
-    "piece": "socket1.over",
+    "piece": "read1.1.over",
     "value": "7"
+   },
+   {
+    "part": 0,
+    "piece": "read2.0.under",
+    "value": "2"
    }
   ],
   "solution": [
    {
     "piece": "p0.c5.0",
     "at": [
-     442,
-     348
+     352,
+     294
     ],
-    "say": "3, and 5 more, is 8. So 5 goes straight across."
+    "say": "From 3 to reach 8, add 5. It stays under ten."
    },
    {
-    "piece": "p0.c7.0",
+    "piece": "p0.c17.0",
     "at": [
-     598,
-     240
+     428,
+     294
     ],
-    "say": "No amount takes 8 up to 5. Go past ten, to 15: 8 and 7 more is 15."
+    "say": "Nothing takes 8 up to 5. Go past ten: 8 and 7 is 15."
+   },
+   {
+    "piece": "p0.c2.0",
+    "at": [
+     390,
+     362
+    ],
+    "say": "Now your two cards. From 5 to reach 7, add 2."
    }
   ],
-  "why": "One step of each way. The first stays under ten and the second cannot, so the player handles both arrivals once. The amounts and ways are in no other problem's start, so copying them passes nothing."
+  "why": "Your own cards are digits to go on from. 5 goes straight, 7 goes past ten, and then the player works from 5 to 7, two cards just laid."
  },
  "practice": [
   {
@@ -49,51 +62,87 @@
     {
      "kind": "top-up",
      "givens": {
-      "path": "9052"
+      "top": "9053"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "socket0.over",
+     "piece": "read1.0.over",
      "value": "1"
     },
     {
      "part": 0,
-     "piece": "socket1.straight",
+     "piece": "read1.1.under",
      "value": "5"
     },
     {
      "part": 0,
-     "piece": "socket2.over",
-     "value": "7"
+     "piece": "read1.2.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.over",
+     "value": "9"
     }
    ],
    "solution": [
     {
-     "piece": "p0.c1.0",
+     "piece": "p0.c11.0",
      "at": [
-      364,
-      240
+      314,
+      294
      ]
     },
     {
      "piece": "p0.c5.0",
      "at": [
-      520,
-      348
+      390,
+      294
      ]
     },
     {
-     "piece": "p0.c7.0",
+     "piece": "p0.c18.0",
      "at": [
-      676,
-      240
+      466,
+      294
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      352,
+      362
+     ]
+    },
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      428,
+      362
+     ]
+    },
+    {
+     "piece": "p0.c19.0",
+     "at": [
+      390,
+      430
      ]
     }
    ],
-   "why": "One more than 9 lands on 0: it is one past ten, not nine back. 5 and 7 follow, the second past ten."
+   "why": "One past 9 lands on 0. It is one past ten and not nine back."
   },
   {
    "id": "practice-2",
@@ -101,39 +150,87 @@
     {
      "kind": "top-up",
      "givens": {
-      "path": "441"
+      "top": "7042"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "socket0.straight",
-     "value": "0"
+     "piece": "read1.0.over",
+     "value": "3"
     },
     {
      "part": 0,
-     "piece": "socket1.over",
-     "value": "7"
+     "piece": "read1.1.under",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.under",
+     "value": "3"
     }
    ],
    "solution": [
     {
-     "piece": "p0.c0.0",
+     "piece": "p0.c13.0",
      "at": [
-      442,
-      348
+      314,
+      294
      ]
     },
     {
-     "piece": "p0.c7.0",
+     "piece": "p0.c4.0",
      "at": [
-      598,
-      240
+      390,
+      294
+     ]
+    },
+    {
+     "piece": "p0.c18.0",
+     "at": [
+      466,
+      294
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      352,
+      362
+     ]
+    },
+    {
+     "piece": "p0.c4.2",
+     "at": [
+      428,
+      362
+     ]
+    },
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      390,
+      430
      ]
     }
    ],
-   "why": "Staying on a digit takes nothing, not ten. Then a step down to 1, which takes 7."
+   "why": "Reaching ten takes the digit's partner, and leaving 0 takes the next digit itself. 7 takes 3, then 0 takes 4."
   },
   {
    "id": "practice-3",
@@ -141,51 +238,175 @@
     {
      "kind": "top-up",
      "givens": {
-      "path": "4941"
+      "top": "4413"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "socket0.straight",
-     "value": "5"
+     "piece": "read1.0.under",
+     "value": "0"
     },
     {
      "part": 0,
-     "piece": "socket1.over",
-     "value": "5"
-    },
-    {
-     "part": 0,
-     "piece": "socket2.over",
+     "piece": "read1.1.over",
      "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.over",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.over",
+     "value": "8"
     }
    ],
    "solution": [
     {
-     "piece": "p0.c5.0",
+     "piece": "p0.c0.0",
      "at": [
-      364,
-      348
+      314,
+      294
      ]
     },
     {
-     "piece": "p0.c5.1",
+     "piece": "p0.c17.0",
      "at": [
-      520,
-      240
+      390,
+      294
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      466,
+      294
      ]
     },
     {
      "piece": "p0.c7.0",
      "at": [
-      676,
-      240
+      352,
+      362
+     ]
+    },
+    {
+     "piece": "p0.c15.0",
+     "at": [
+      428,
+      362
+     ]
+    },
+    {
+     "piece": "p0.c18.0",
+     "at": [
+      390,
+      430
      ]
     }
    ],
-   "why": "Digits five apart take 5 in both directions, straight one way and past ten the other. The last step, 4 to 1, shows that this is not so for other gaps."
+   "why": "Staying on a digit takes nothing, not ten. The 0 it leaves is then a digit to go on from."
+  },
+  {
+   "id": "practice-4",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "top": "6262"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "read1.0.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read1.1.under",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.over",
+     "value": "4"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c16.0",
+     "at": [
+      314,
+      294
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      390,
+      294
+     ]
+    },
+    {
+     "piece": "p0.c16.1",
+     "at": [
+      466,
+      294
+     ]
+    },
+    {
+     "piece": "p0.c18.0",
+     "at": [
+      352,
+      362
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      428,
+      362
+     ]
+    },
+    {
+     "piece": "p0.c14.0",
+     "at": [
+      390,
+      430
+     ]
+    }
+   ],
+   "why": "There and back are different amounts that make ten together. The rows below come from those two."
   }
  ],
  "pool": [
@@ -195,63 +416,135 @@
     {
      "kind": "top-up",
      "givens": {
-      "path": "62626"
+      "top": "12486"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "socket0.over",
-     "value": "6"
+     "piece": "read1.0.under",
+     "value": "1"
     },
     {
      "part": 0,
-     "piece": "socket1.straight",
+     "piece": "read1.1.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.under",
      "value": "4"
     },
     {
      "part": 0,
-     "piece": "socket2.over",
-     "value": "6"
+     "piece": "read1.3.over",
+     "value": "8"
     },
     {
      "part": 0,
-     "piece": "socket3.straight",
+     "piece": "read2.0.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.under",
      "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.under",
+     "value": "1"
     }
    ],
    "solution": [
     {
-     "piece": "p0.c6.0",
+     "piece": "p0.c1.0",
      "at": [
-      286,
-      240
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      352,
+      280
      ]
     },
     {
      "piece": "p0.c4.0",
      "at": [
-      442,
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c18.0",
+     "at": [
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c1.1",
+     "at": [
+      314,
       348
      ]
     },
     {
-     "piece": "p0.c6.1",
+     "piece": "p0.c2.2",
      "at": [
-      598,
-      240
+      390,
+      348
      ]
     },
     {
-     "piece": "p0.c4.2",
+     "piece": "p0.c4.3",
      "at": [
-      754,
+      466,
       348
+     ]
+    },
+    {
+     "piece": "p0.c1.5",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c2.6",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c1.8",
+     "at": [
+      390,
+      484
      ]
     }
    ],
-   "why": "There and back are different amounts that make ten together. 6 to 2 takes 6, 2 to 6 takes 4, twice over."
+   "why": "A row that doubles gives itself back, one card shorter each time: 1248, 124, 12, 1."
   },
   {
    "id": "hard-2",
@@ -259,63 +552,135 @@
     {
      "kind": "top-up",
      "givens": {
-      "path": "43218"
+      "top": "25814"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "socket0.over",
-     "value": "9"
+     "piece": "read1.0.under",
+     "value": "3"
     },
     {
      "part": 0,
-     "piece": "socket1.over",
-     "value": "9"
+     "piece": "read1.1.under",
+     "value": "3"
     },
     {
      "part": 0,
-     "piece": "socket2.over",
-     "value": "9"
+     "piece": "read1.2.over",
+     "value": "3"
     },
     {
      "part": 0,
-     "piece": "socket3.straight",
-     "value": "7"
+     "piece": "read1.3.under",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.under",
+     "value": "0"
     }
    ],
    "solution": [
     {
-     "piece": "p0.c9.0",
+     "piece": "p0.c3.0",
      "at": [
-      286,
-      240
+      276,
+      280
      ]
     },
     {
-     "piece": "p0.c9.1",
+     "piece": "p0.c3.1",
      "at": [
-      442,
-      240
+      352,
+      280
      ]
     },
     {
-     "piece": "p0.c9.2",
+     "piece": "p0.c13.0",
      "at": [
-      598,
-      240
+      428,
+      280
      ]
     },
     {
-     "piece": "p0.c7.0",
+     "piece": "p0.c3.2",
      "at": [
-      754,
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      314,
       348
+     ]
+    },
+    {
+     "piece": "p0.c0.5",
+     "at": [
+      390,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c0.6",
+     "at": [
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c0.7",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c0.8",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c0.9",
+     "at": [
+      390,
+      484
      ]
     }
    ],
-   "why": "One less is nine more. Three steps each look like taking one away, then 1 to 8 goes straight."
+   "why": "Equal steps take equal cards, even where the digits pass ten, and equal cards then take nothing."
   },
   {
    "id": "hard-3",
@@ -323,63 +688,135 @@
     {
      "kind": "top-up",
      "givens": {
-      "path": "70482"
+      "top": "43218"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "socket0.over",
-     "value": "3"
+     "piece": "read1.0.over",
+     "value": "9"
     },
     {
      "part": 0,
-     "piece": "socket1.straight",
-     "value": "4"
+     "piece": "read1.1.over",
+     "value": "9"
     },
     {
      "part": 0,
-     "piece": "socket2.straight",
-     "value": "4"
+     "piece": "read1.2.over",
+     "value": "9"
     },
     {
      "part": 0,
-     "piece": "socket3.over",
-     "value": "4"
+     "piece": "read1.3.under",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.under",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.under",
+     "value": "8"
     }
    ],
    "solution": [
     {
-     "piece": "p0.c3.0",
+     "piece": "p0.c19.0",
      "at": [
-      286,
-      240
+      276,
+      280
      ]
     },
     {
-     "piece": "p0.c4.0",
+     "piece": "p0.c19.1",
      "at": [
-      442,
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c19.2",
+     "at": [
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      314,
       348
      ]
     },
     {
-     "piece": "p0.c4.2",
+     "piece": "p0.c0.5",
      "at": [
-      598,
+      390,
       348
      ]
     },
     {
-     "piece": "p0.c4.3",
+     "piece": "p0.c18.0",
      "at": [
-      754,
-      240
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c0.6",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c8.9",
+     "at": [
+      390,
+      484
      ]
     }
    ],
-   "why": "Reaching ten takes the digit's partner, and leaving from 0 takes the next digit itself. 7 takes 3, 0 takes 4."
+   "why": "One less is nine more. The first row is a run of 9s that look like steps of 1."
   },
   {
    "id": "hard-4",
@@ -387,63 +824,135 @@
     {
      "kind": "top-up",
      "givens": {
-      "path": "36248"
+      "top": "01496"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "socket0.straight",
+     "piece": "read1.0.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read1.1.under",
      "value": "3"
     },
     {
      "part": 0,
-     "piece": "socket1.over",
-     "value": "6"
+     "piece": "read1.2.under",
+     "value": "5"
     },
     {
      "part": 0,
-     "piece": "socket2.straight",
+     "piece": "read1.3.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
      "value": "2"
     },
     {
      "part": 0,
-     "piece": "socket3.straight",
-     "value": "4"
+     "piece": "read2.1.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.under",
+     "value": "0"
     }
    ],
    "solution": [
     {
-     "piece": "p0.c3.0",
+     "piece": "p0.c1.0",
      "at": [
-      286,
-      348
+      276,
+      280
      ]
     },
     {
-     "piece": "p0.c6.0",
+     "piece": "p0.c3.0",
      "at": [
-      442,
-      240
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c17.0",
+     "at": [
+      504,
+      280
      ]
     },
     {
      "piece": "p0.c2.0",
      "at": [
-      598,
+      314,
       348
      ]
     },
     {
-     "piece": "p0.c4.0",
+     "piece": "p0.c2.5",
      "at": [
-      754,
+      390,
       348
+     ]
+    },
+    {
+     "piece": "p0.c2.6",
+     "at": [
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c0.8",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c0.9",
+     "at": [
+      390,
+      484
      ]
     }
    ],
-   "why": "Some steps add the very digit they start on, past ten as well. 3, 6, 2 and 4 are each added to themselves."
+   "why": "The last digits of the square numbers climb by the odd numbers, then by 2 every time, then by nothing."
   },
   {
    "id": "hard-5",
@@ -451,63 +960,135 @@
     {
      "kind": "top-up",
      "givens": {
-      "path": "07418"
+      "top": "00100"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "socket0.straight",
+     "piece": "read1.0.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read1.1.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "read1.3.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.over",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.under",
      "value": "7"
     },
     {
      "part": 0,
-     "piece": "socket1.over",
-     "value": "7"
+     "piece": "read3.1.over",
+     "value": "3"
     },
     {
      "part": 0,
-     "piece": "socket2.over",
-     "value": "7"
-    },
-    {
-     "part": 0,
-     "piece": "socket3.straight",
-     "value": "7"
+     "piece": "read4.0.over",
+     "value": "6"
     }
    ],
    "solution": [
     {
+     "piece": "p0.c0.0",
+     "at": [
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c19.0",
+     "at": [
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c0.1",
+     "at": [
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c1.2",
+     "at": [
+      314,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      390,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c11.0",
+     "at": [
+      466,
+      348
+     ]
+    },
+    {
      "piece": "p0.c7.0",
      "at": [
-      286,
-      348
+      352,
+      416
      ]
     },
     {
-     "piece": "p0.c7.1",
+     "piece": "p0.c13.0",
      "at": [
-      442,
-      240
+      428,
+      416
      ]
     },
     {
-     "piece": "p0.c7.2",
+     "piece": "p0.c16.0",
      "at": [
-      598,
-      240
-     ]
-    },
-    {
-     "piece": "p0.c7.3",
-     "at": [
-      754,
-      348
+      390,
+      484
      ]
     }
    ],
-   "why": "One amount can carry you all along, passing ten on some steps and not on others. Every step takes 7."
+   "why": "A single 1 among zeros spreads into every row below it, as 9s, 8s and 7s."
   },
   {
    "id": "hard-6",
@@ -515,63 +1096,135 @@
     {
      "kind": "top-up",
      "givens": {
-      "path": "12471"
+      "top": "42868"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "socket0.straight",
-     "value": "1"
+     "piece": "read1.0.over",
+     "value": "8"
     },
     {
      "part": 0,
-     "piece": "socket1.straight",
+     "piece": "read1.1.under",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read1.3.under",
      "value": "2"
     },
     {
      "part": 0,
-     "piece": "socket2.straight",
-     "value": "3"
+     "piece": "read2.0.over",
+     "value": "8"
     },
     {
      "part": 0,
-     "piece": "socket3.over",
+     "piece": "read2.1.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.over",
      "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.over",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.over",
+     "value": "8"
     }
    ],
    "solution": [
     {
-     "piece": "p0.c1.0",
+     "piece": "p0.c18.0",
      "at": [
-      286,
-      348
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c18.1",
+     "at": [
+      428,
+      280
      ]
     },
     {
      "piece": "p0.c2.0",
      "at": [
-      442,
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c18.3",
+     "at": [
+      314,
       348
      ]
     },
     {
-     "piece": "p0.c3.0",
+     "piece": "p0.c2.4",
      "at": [
-      598,
+      390,
       348
      ]
     },
     {
-     "piece": "p0.c4.0",
+     "piece": "p0.c14.0",
      "at": [
-      754,
-      240
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c14.7",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c2.6",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c18.5",
+     "at": [
+      390,
+      484
      ]
     }
    ],
-   "why": "The amounts can grow by one each step while the digits do not. 1, 2, 3, then 4 past ten."
+   "why": "The first row of cards reads the top row's last four digits backwards."
   },
   {
    "id": "hard-7",
@@ -579,63 +1232,1087 @@
     {
      "kind": "top-up",
      "givens": {
-      "path": "34718"
+      "top": "13808"
      }
     }
    ],
    "answer": [
     {
      "part": 0,
-     "piece": "socket0.straight",
-     "value": "1"
+     "piece": "read1.0.under",
+     "value": "2"
     },
     {
      "part": 0,
-     "piece": "socket1.straight",
+     "piece": "read1.1.under",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.over",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read1.3.under",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
      "value": "3"
     },
     {
      "part": 0,
-     "piece": "socket2.over",
+     "piece": "read2.1.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.under",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.under",
      "value": "4"
     },
     {
      "part": 0,
-     "piece": "socket3.straight",
-     "value": "7"
+     "piece": "read3.1.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.under",
+     "value": "5"
     }
    ],
    "solution": [
     {
-     "piece": "p0.c1.0",
+     "piece": "p0.c2.0",
      "at": [
-      286,
-      348
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c12.0",
+     "at": [
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      504,
+      280
      ]
     },
     {
      "piece": "p0.c3.0",
      "at": [
-      442,
+      314,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c17.0",
+     "at": [
+      390,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      466,
       348
      ]
     },
     {
      "piece": "p0.c4.0",
      "at": [
-      598,
-      240
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c19.0",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c5.2",
+     "at": [
+      390,
+      484
+     ]
+    }
+   ],
+   "why": "The cards down the left side count 1, 2, 3, 4, 5, though the digits above them jump about."
+  },
+  {
+   "id": "hard-8",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "top": "74329"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "read1.0.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read1.1.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "read1.3.under",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.under",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.under",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c17.0",
+     "at": [
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c19.0",
+     "at": [
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c19.2",
+     "at": [
+      428,
+      280
      ]
     },
     {
      "piece": "p0.c7.0",
      "at": [
-      754,
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      314,
       348
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      390,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c18.0",
+     "at": [
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c18.7",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c0.6",
+     "at": [
+      390,
+      484
      ]
     }
    ],
-   "why": "From the second step on, what you add is the digit you stood on just before. 4 takes 3, 7 takes 4, 1 takes 7."
+   "why": "A lopsided row can lay a first row that reads the same both ways."
+  },
+  {
+   "id": "hard-9",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "top": "37088"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "read1.0.under",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read1.1.over",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.under",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read1.3.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.over",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.under",
+     "value": "1"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c13.0",
+     "at": [
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c8.0",
+     "at": [
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c19.0",
+     "at": [
+      314,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c5.0",
+     "at": [
+      390,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c12.0",
+     "at": [
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c16.0",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c17.0",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      390,
+      484
+     ]
+    }
+   ],
+   "why": "The ten cards of the tower are the ten amounts, each used exactly once."
+  },
+  {
+   "id": "hard-10",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "top": "13462"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "read1.0.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read1.1.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read1.3.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.under",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.over",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.under",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.under",
+     "value": "1"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c2.1",
+     "at": [
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c16.0",
+     "at": [
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c19.0",
+     "at": [
+      314,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c1.2",
+     "at": [
+      390,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c12.0",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c1.6",
+     "at": [
+      390,
+      484
+     ]
+    }
+   ],
+   "why": "The cards down the right side climb back up the top row: 2, 6, 4, 3, 1."
+  },
+  {
+   "id": "hard-11",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "top": "34718"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "read1.0.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read1.1.under",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.over",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read1.3.under",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.under",
+     "value": "3"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.over",
+     "value": "9"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.over",
+     "value": "3"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c3.0",
+     "at": [
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c14.0",
+     "at": [
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      314,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c1.1",
+     "at": [
+      390,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c3.2",
+     "at": [
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c19.0",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c2.5",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c13.0",
+     "at": [
+      390,
+      484
+     ]
+    }
+   ],
+   "why": "From the second card on, what you add is the digit you stood on just before."
+  },
+  {
+   "id": "hard-12",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "top": "28064"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "read1.0.under",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read1.1.over",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.under",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read1.3.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "4"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.under",
+     "value": "2"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.under",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c12.0",
+     "at": [
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c6.1",
+     "at": [
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c18.0",
+     "at": [
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c16.0",
+     "at": [
+      314,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c4.0",
+     "at": [
+      390,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c2.0",
+     "at": [
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c18.4",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c18.8",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      390,
+      484
+     ]
+    }
+   ],
+   "why": "Even digits only ever take even amounts, all the way to the tip."
+  },
+  {
+   "id": "hard-13",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "top": "51234"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "read1.0.over",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read1.1.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read1.3.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.over",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.over",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.under",
+     "value": "0"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.over",
+     "value": "5"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c16.0",
+     "at": [
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c1.2",
+     "at": [
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c1.3",
+     "at": [
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c15.0",
+     "at": [
+      314,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      390,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c0.6",
+     "at": [
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c15.5",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c0.7",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c15.8",
+     "at": [
+      390,
+      484
+     ]
+    }
+   ],
+   "why": "The tower ends on the digit it began with, having gone through 6, 1 and 0 on the way."
+  },
+  {
+   "id": "hard-14",
+   "parts": [
+    {
+     "kind": "top-up",
+     "givens": {
+      "top": "63178"
+     }
+    }
+   ],
+   "answer": [
+    {
+     "part": 0,
+     "piece": "read1.0.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read1.1.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read1.2.under",
+     "value": "6"
+    },
+    {
+     "part": 0,
+     "piece": "read1.3.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read2.0.under",
+     "value": "1"
+    },
+    {
+     "part": 0,
+     "piece": "read2.1.over",
+     "value": "8"
+    },
+    {
+     "part": 0,
+     "piece": "read2.2.over",
+     "value": "5"
+    },
+    {
+     "part": 0,
+     "piece": "read3.0.under",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read3.1.over",
+     "value": "7"
+    },
+    {
+     "part": 0,
+     "piece": "read4.0.under",
+     "value": "0"
+    }
+   ],
+   "solution": [
+    {
+     "piece": "p0.c17.0",
+     "at": [
+      276,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c18.0",
+     "at": [
+      352,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c6.0",
+     "at": [
+      428,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c1.0",
+     "at": [
+      504,
+      280
+     ]
+    },
+    {
+     "piece": "p0.c1.4",
+     "at": [
+      314,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c18.2",
+     "at": [
+      390,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c15.0",
+     "at": [
+      466,
+      348
+     ]
+    },
+    {
+     "piece": "p0.c7.0",
+     "at": [
+      352,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c17.1",
+     "at": [
+      428,
+      416
+     ]
+    },
+    {
+     "piece": "p0.c0.0",
+     "at": [
+      390,
+      484
+     ]
+    }
+   ],
+   "why": "Five different digits can still cancel: the last two cards above the tip match, and the tip is nothing."
   }
  ]
 }
