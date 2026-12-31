@@ -1,21 +1,16 @@
-"""Undo multiplying: an eraser tram that rubs out the chalk line it came along."""
+"""Undo multiplying: a little eraser tram with a ÷3 board, ready to rub out the chalk line it came along."""
 
 
 def draw(k):
-    k.box("eraser", 0, 0, 0, 7.4, 3.6, 2.3)
-    k.box("lightwood", 0, .5, 2.3, 6.8, 2.6, .8)
-    k.box("red", 0, .4, 2.65, 7, 2.8, .24)
-    for x in (-3, -.2, 1.2, 2.6):
-        k.disc("black", x, -.12, .32, .42, .3)
-        k.disc("metal", x, -.16, .32, .18, .1)
-    k.door(-2.2, 0, w=1.2, h=1.65, mat="yellow")
-    k.windows((-.2, 1.2, 2.6), 0, .95, .8, .9)
-    k.rod("wood", 0, 1.8, 3.4, .5, 5.4)
-    k.cyl("metal", 0, 1.8, 3.8, .16, 1.6)
-    k.box("metal", 0, 1.6, 5.3, 1.8, .4, .2)
-
-    def line():
-        k.box("chalk", 3.4, -1.25, 0, 1.8, .24, .05)
-        for i, w in enumerate((.6, .35, .2)):
-            k.box("chalk", 1.9 - .95 * i, -1.25, 0, w, .24, .05)
-    k.on_ground(line)
+    for x in (-3.0, 3.0):
+        k.disc("black", x, -.15, .4, .4, .4)
+        k.disc("metal", x, -.22, .4, .16, .1)
+    k.box("eraser", 0, 0, .55, 7.7, 3.2, 2.45)
+    k.box("cream", 0, -.06, 3.0, 7.7, 3.2, .25)
+    k.box("lightwood", 0, 0, 3.25, 7.7, 3.2, .35)
+    k.door(0, 0, .55, w=1.1, h=1.8, step=False)
+    k.box("tape", 0, -.75, 0, 1.8, .65, .3)
+    k.windows((-2.55, 2.55), 0, 1.55, .65, .9)
+    k.sign("\u00f73", 0, .4, 3.65, 1.6, 1.5, mat="board", ink="chalk", letter=2)
+    k.cyl("metal", 0, 1.7, 3.6, .2, 1.7)
+    k.box("metal", 0, 1.55, 5.1, 1.8, .35, .25)

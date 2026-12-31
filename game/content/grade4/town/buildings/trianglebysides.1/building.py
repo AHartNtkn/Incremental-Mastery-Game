@@ -1,23 +1,37 @@
-"""Name a triangle by its sides: three folded paper tents, one with all sides alike, one with two, one with none."""
+"""Name a triangle by its sides: three tents of white paper on plain card halls. Every side of every tent is a fat strip
+of paper tape, and sides of one length have one colour: all alike, two alike, none alike."""
+import runpy
+from pathlib import Path
 
-
-def tent(k, x, y, w, d, h, mat, flap, peak=0.0):
-    """A tent whose front is a triangle with its peak `peak` to the right of its middle."""
-    left, right, top = x - w / 2, x + w / 2, x + peak
-    import math
-    a, b = math.hypot(h, top - left), math.hypot(h, right - top)
-    k.poly(mat, [((-h / a, 0, (top - left) / a), -h * left / a), ((h / b, 0, (right - top) / b), h * right / b), ((0, -1, 0), -y), ((0, 1, 0), y + d), ((0, 0, -1), 0)],
-           (left, y, 0), (right, y + d, h))
-    s = .5
-    k.poly(flap, [((-h / a, 0, (top - left) / a), -h * (top + (left - top) * s) / a), ((h / b, 0, (right - top) / b), h * (top + (right - top) * s) / b), ((0, -1, 0), .08 - y), ((0, 1, 0), y), ((0, 0, -1), 0)],
-           (left, y - .08, 0), (right, y, h * s))
-    k.box("black", top, y + d / 2, h - .2, .12, .12, 1.1)
+T = runpy.run_path(str(Path(__file__).with_name("shapes.py")))
 
 
 def draw(k):
-    tent(k, 0, 1.8, 5.2, 3.2, 4.5 * 1.1, "orange", "darkwood")
-    k.box("yellow", .45, 3.35, 5.45, .9, .08, .55)
-    tent(k, -2.7, 0, 2.8, 2.8, 3.9, "teal", "navy")
-    k.box("cream", -2.3, 1.35, 4.35, .8, .08, .45)
-    tent(k, 2.6, .2, 3.6, 2.8, 2.9, "pink", "purple", .9)
-    k.box("blue", 3.9, 1.55, 3.4, .8, .08, .45)
+    tent, up = T["tent"], T["up"]
+    for side in (-1, 1):
+        wall(k, 3.55 * side, .5, 2.8, 2.3, 2.4)
+    tent(k, "left", [(-4.95, 0), (-2.35, 0), (-3.65, 3.7)], 2.3, .5, 2.0, ("red", "lamp", "lamp"), .38)
+    tent(k, "right", [(2.3, 0), (4.95, 0), (4.5, 3.2)], 2.3, .5, 2.0, ("navy", "red", "lamp"), .36)
+    wall(k, 0, 0, 4.4, 3.1, 2.8, "middle")
+    k.box("wood", 0, -.08, 0, 1.6, .12, 2.0, part="trim")
+    k.box("door", 0, -.16, 0, 1.2, .12, 1.8)
+    k.on_ground(lambda: k.box("tape", 0, -.85, 0, 1.7, .72, .08))
+    for x, y, z, wide, tall in T["WINDOWS"]:
+        k.box("wood", x, y - .06, z - .14, wide + .3, .1, tall + .28, part="trim")
+        k.box("darkwood", x, y - .12, z, wide, .1, tall, part="shutter")   # closed
+        k.box("wood", x, y - .15, z, .1, .06, tall, part="trim")
+        if y:
+            k.box("darkwood", x, y - .3, z - .5, 1.4, .3, .22)
+    k.awning(0, 0, 2.78, 2.4, "card", "tape", .4)
+    for s in k.solids[-8:]:
+        if s["mat"] in ("card", "tape") and s["lo"][2] > 1.5:
+            s["part"] = "awning-" + s["mat"]
+    tent(k, "middle", [(-2.35, 0), (2.35, 0), (0, 4.7 * 3 ** .5 / 2)], 3.1, -.1, 2.2, ("navy", "navy", "navy"), .5, .42)
+    for x, y, z, h in T["POLES"].values():
+        k.box("black", x, y, z, .14, .14, h)
+
+
+def wall(k, x, y, w, h, d, name="wings"):
+    k.box("card", x, y, 0, w, d, h, part="wall-" + name)
+    k.box("wood", x, y - .12, h - .28, w + .1, .2, .28, part="trim")
+    k.box("darkwood", x, y - .1, 0, w + .08, .12, .22)
