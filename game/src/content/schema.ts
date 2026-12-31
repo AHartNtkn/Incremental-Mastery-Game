@@ -46,7 +46,7 @@ export type Sprite = { src: string; width: number; height: number };
 
 /** A place a building can stand: the street point its door opens onto (an index into streets.points), and the sprite of
  *  scenery/ that stands there until a building's plot does. */
-export type Spot = Point & { door?: number; until?: string };
+export type Spot = Point & { door?: number; until?: string; width?: number };
 
 /** One of the town's neighborhoods: its name, the instrument it brings to the town's music (src/ui/music.ts), its colour,
  *  its spots, and its open square, kept for a monument. */
@@ -55,13 +55,16 @@ export type Neighborhood = { name: string; instrument: string; colour?: string; 
 /** layout.json: where the hall and each node's plot stand (plots keyed by node id, each on a spot of its neighborhood); the
  *  corner the ground's image is laid from (without one, the image repeats as a tile); the part of it that is town, which
  *  the view keeps to; the neighborhoods by id; the streets, as points and the pairs of points they join; and what always
- *  stands along them, each a sprite of scenery/. */
+ *  stands along them, each a sprite of scenery/. `greens` are the open places, each a middle and a size, where nothing
+ *  stands and people may gather. A spot's and a plot's `width` is the room a building and its upgrades have, in units of
+ *  ten pixels (game/tools/art/LOOK.md). */
 export type Layout = {
   hall?: Point; ground?: Point; city?: Point & { w: number; h: number };
   neighborhoods?: Record<string, Neighborhood>;
   streets?: { points: [number, number][]; links: [number, number][] };
+  greens?: (Point & { w: number; h: number; neighborhood: string })[];
   props?: (Point & { art: string })[];
-  plots?: Record<string, Point & { neighborhood?: string }>;
+  plots?: Record<string, Point & { neighborhood?: string; width?: number }>;
 };
 
 /** buildings/<node>/building.json: the building's own upgrades (design.md A8: twelve, which the player buys in

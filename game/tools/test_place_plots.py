@@ -54,3 +54,43 @@ def test_the_city_has_a_plot_on_a_spot_for_every_skill_and_streets_to_every_door
             queue.append(n)
     assert seen == set(range(len(town["streets"]["points"])))
     assert all(s["door"] in seen for h in town["neighborhoods"].values() for s in [*h["spots"], h["square"]])
+
+
+def test_a_plot_takes_a_spot_of_its_own_width():
+    town = {"neighborhoods": {"a": {"spots": [{"x": 10, "y": 0, "width": 8}, {"x": 30, "y": 0, "width": 12}]}}, "plots": {"k": {"neighborhood": "a", "width": 12}}}
+    assert P.place(town, {"k": node()})[0]["k"] == {"x": 30, "y": 0, "neighborhood": "a", "width": 12}
+
+
+def test_every_plot_in_the_city_is_as_wide_as_its_spot_and_nothing_stands_on_a_green():
+    town = json.loads(TOWN.read_text())
+    spots = {(s["x"], s["y"]): s["width"] for v in town["neighborhoods"].values() for s in v["spots"]}
+    assert all(spots[p["x"], p["y"]] == p["width"] for p in town["plots"].values())
+    for g in town["greens"]:
+        assert g["w"] >= 80 and g["h"] >= 50
+        for s in [*town["props"], *(s for v in town["neighborhoods"].values() for s in v["spots"])]:   # each stands 40 below its place
+            assert not (abs(s["x"] - g["x"]) < g["w"] / 2 and abs(s["y"] + 40 - g["y"]) < g["h"] / 2), (s, g)
+
+
+def test_neighbors_are_a_short_walk_apart():
+    import heapq
+    town = json.loads(TOWN.read_text())
+    points, beside = town["streets"]["points"], {}
+    for a, b in town["streets"]["links"]:
+        d = ((points[a][0] - points[b][0]) ** 2 + (points[a][1] - points[b][1]) ** 2) ** .5
+        beside.setdefault(a, []).append((b, d))
+        beside.setdefault(b, []).append((a, d))
+    def walk(start):
+        far, queue = {start: 0}, [(0, start)]
+        while queue:
+            d, n = heapq.heappop(queue)
+            for m, e in beside[n]:
+                if d == far[n] and d + e < far.get(m, 1e9):
+                    far[m] = d + e
+                    heapq.heappush(queue, (d + e, m))
+        return far
+    for h in town["neighborhoods"].values():
+        for s in h["spots"]:
+            far = walk(s["door"])
+            for t in h["spots"]:
+                if abs(s["x"] - t["x"]) < 60 and abs(s["y"] - t["y"]) < 100:
+                    assert far[t["door"]] < 420, (s, t, far[t["door"]])

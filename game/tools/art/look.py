@@ -28,9 +28,9 @@ c8c1c8 d57c47 d7ae76 d89898 e16052 e3b347 e4bd83 e6e3e3 e9dabc eeada4 f4964c f9c
 # Each material's colour and surface pattern.
 MATERIALS = {
     # the ground
-    "desk": ("#99694a", "plank3"), "felt": ("#5f86c4", "felt"), "mat": ("#b7a3cf", "felt"), "grass": ("#7fb356", "grass"), "slate": ("#3c5a55", "slate"),
-    "gingham": ("#d9655c", "gingham"), "sheet": ("#efe6d6", "sheet"), "graph": ("#eef2f4", "graph"), "cork": ("#d8b27c", "cork"), "spokes": ("#e7d3a6", "spokes"),
-    "water": ("#3f8fc4", "water"), "shavings": ("#e4c79a", "shavings"),
+    "felt": ("#5f86c4", "felt"), "mat": ("#b7a3cf", "felt"), "grass": ("#7fb356", "grass"), "slate": ("#3c5a55", "slate"),
+    "gingham": ("#d9655c", "gingham"), "sheet": ("#efe6d6", "sheet"), "graph": ("#eef2f4", "graph"), "cork": ("#d8b27c", "cork"), "spokes": ("#d9cab2", "spokes"),
+    "water": ("#3f8fc4", "water"), "meadow": ("#88ba5d", "grass"), "crop": ("#72a759", "crop"), "furrows": ("#b09078", "furrows"), "wheat": ("#e3b347", "wheat"), "sand": ("#e9dabc", "sand"), "shavings": ("#e4c79a", "shavings"),
     "notepaper": ("#f6e3a0", "notepaper"), "lane": ("#e4bd83", "felt"),
     # wood, paper, card
     "wood": ("#a9713f", "plank1"), "darkwood": ("#7c4d2e", "plank1"), "lightwood": ("#d8ab6e", "plank1"), "ruler": ("#f0c95c", "ruler"),
@@ -121,6 +121,18 @@ def pattern(kind, u, v, face, X, Y, size):
             dab = ((X - mx) ** 2 + ((Y - my) * 1.1) ** 2 < r ** 2) & (pick < .42)
             for k, c in enumerate(("#ee9aa6", "#f2bd3a", "#7fb8d8", "#8cc08a")):
                 over.append((dab & (np.floor(pick / .105) == k), c))
+    elif kind == "crop":     # rows of something green
+        light[(v + .12 * np.sin(u * 5)) % .8 < .34] -= .06
+        light[grain(X, Y) > .9] += .05
+    elif kind == "furrows":  # ploughed earth
+        light[v % .7 < .25] -= .06
+        light[grain(X, Y) > .95] += .04
+    elif kind == "wheat":
+        light[(u + .2 * np.sin(v * 3)) % .6 < .2] -= .045
+        light[grain(X, Y) > .88] += .05
+    elif kind == "sand":
+        light[grain(X, Y) > .95] -= .04
+        light[grain(X, Y) < .03] += .03
     elif kind == "graph":
         over.append((line(u, .6) | line(v, .85), "#a9c6dd"))
     elif kind == "lined":
@@ -140,9 +152,10 @@ def pattern(kind, u, v, face, X, Y, size):
         curl = np.sin(X * 2.1 + np.sin(Y * 1.7) * 2.2) * np.sin(Y * 2.6 + X * .6)
         over += [(np.abs(curl - .62) < .05, "#f4964c"), (np.abs(curl + .7) < .04, "#c39d63")]
     elif kind == "water":
-        ripple = np.sin(np.floor(X / (px * 3)) * 1.7 + np.floor(Y / (px * 2)) * 2.9) * np.sin(Y * 2.1 + X)
-        light[ripple > .62] += .11
-        light[ripple < -.75] -= .05
+        row = np.floor(Y / (px * 2))
+        ripple = _scatter(np.floor((X + 7 * _scatter(row)) / (px * 6)), row) + .12 * np.sin(X * .23 + Y * .31)
+        light[ripple > .93] += .11
+        light[ripple < .05] -= .05
     elif kind == "ruler":
         over.append((line(u, .5) & (v < np.where(u % 2.5 < px, .95, .5)), "#6b4330"))
     elif kind == "leaf":
@@ -180,12 +193,32 @@ def _written(p, u, v, size):
     bits = bitmap(p["text"])
     rows, cols = bits.shape
     dot = p.get("letter") or max(1, round(min(size[0] * .82 / cols, size[2] * .62 * UP / rows) * PER))
+    lit = np.argwhere(bits)   # what is written must not run over the edge
+    tall, wide = (2 * np.abs(lit + .5 - (rows / 2, cols / 2)).max(0) + 1) * dot
+    if wide > size[0] * PER + .5 or tall > size[2] * UP * PER + .5:
+        raise SystemExit(f"\"{p['text']}\" at letter={dot} needs a front {wide / PER:.1f} wide and {tall / UP / PER:.1f} tall; it has {size[0]:.1f} by {size[2]:.1f}")
     a = np.floor((u * PER - (size[0] * PER - dot * cols) / 2) / dot + 1e-6).astype(int)
     b = rows - 1 - np.floor((v * UP * PER - (size[2] * UP * PER - dot * rows) / 2) / dot + 1e-6).astype(int)
     on = np.zeros(len(u), bool)
     ok = (a >= 0) & (a < cols) & (b >= 0) & (b < rows)
     on[ok] = bits[b[ok], a[ok]] > 0
     return on
+
+
+def _land(land, q):
+    """The colours at points q of a solid whose top is a map: `land` is (which style each point has, the styles as (material, colour or None))."""
+    which, styles = land[0](q), land[1]
+    c, l = np.zeros((len(q), 3)), np.zeros(len(q))
+    for i in np.unique(which):
+        k, (mat, own) = which == i, styles[i]
+        X, Y = q[k, 0], q[k, 1]
+        part = np.tile(colour(own or MATERIALS[mat][0]), (len(X), 1))
+        if MATERIALS[mat][1]:
+            l[k], over = pattern(MATERIALS[mat][1], X, Y, 0, X, Y, (FAR, FAR, 1, 0, 0))
+            for where, h in over:
+                part[where] = colour(h)
+        c[k] = part
+    return c, l
 
 
 # Light from all round the sky: ten directions, over even heights.
@@ -250,6 +283,8 @@ def paint(solids, width, height, left, base):
             if p.get("text") and face == 1:
                 part[_written(p, u, v, size)] = colour(MATERIALS[p.get("ink", "black")][0])
             c[k] = part
+        if "land" in p:
+            c, l = _land(p["land"], q)
         C[window][here], tint[window][here] = c, l
 
     level = np.digitize(AMBIENT * (sky * .75 + .25) + DIRECT * direct, [s[0] for s in STEPS[1:]])

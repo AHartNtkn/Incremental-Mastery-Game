@@ -1,86 +1,75 @@
-"""Long division: a stock rack whose goods lift brings down one crate at a time to the packing room, where it is shared into
-tubs until the shelves are empty, and what will not go round is left over."""
+"""Long division: a packing house with a tall thin stock rack. Its lift brings down the next lot, which is shared equally into
+three tubs, two balls each, and the one that will not go round waits on its own saucer."""
 
 
-def crate(k, x, y, z, w=1.15, h=1.15, d=1.1):
+def crate(k, x, y, z, w=1.4, h=1.2, d=1.1):
     k.box("card", x, y, z, w, d, h)
-    k.box("cream", x, y - .04, z + h * .3, w * .46, .08, h * .34)
+    k.box("cream", x, y - .04, z + h * .25, w * .46, .08, h * .34)
     k.box("tape", x, y - .02, z + h - .02, .26, d + .04, .06)
 
 
 def cat(k, x, y, z):
     """Sitting up there, watching, its tail hung over the edge."""
-    k.ball("orange", x, y + .15, z + .45, .6)
-    k.ball("cream", x, y - .3, z + .42, .3)
-    k.ball("orange", x, y - .2, z + 1.25, .5)
+    k.ball("orange", x, y + .15, z + .42, .56)
+    k.ball("cream", x, y - .28, z + .38, .28)
+    k.ball("orange", x, y - .2, z + 1.12, .48)
     for side in (-1, 1):
-        k.cone("orange", x + side * .32, y - .1, z + 1.55, .25, 0, .85)
-        k.box("black", x + side * .22, y - .76, z + 1.27, .12, .1, .16)
-        k.ball("cream", x + side * .24, y - .55, z + .12, .17)
-    k.ball("cream", x, y - .65, z + 1.06, .18)
-    k.box("orange", x + .55, y - .55, z - 1.2, .24, .2, 1.45)
-    k.ball("cream", x + .55, y - .45, z - 1.2, .17)
+        k.cone("orange", x + side * .32, y - .1, z + 1.4, .25, 0, .7)
+        k.box("black", x + side * .22, y - .74, z + 1.14, .12, .1, .16)
+        k.ball("cream", x + side * .24, y - .52, z + .1, .17)
+    k.ball("cream", x, y - .62, z + .93, .17)
+    k.box("orange", x + .55, y - .55, z - 1.0, .24, .2, 1.25)
+    k.ball("cream", x + .55, y - .45, z - 1.0, .17)
 
 
-def tub(k, x, y, z, mat):
-    k.cyl(mat, x, y, z, .68, .95)
-    k.cyl("cream", x, y, z + .8, .74, .2)
-    k.cyl("black", x, y, z + 1.0, .56, .05)
-    for dx, dy in ((-.26, -.18), (.26, -.18), (0, .24)):
-        k.ball("yellow", x + dx, y + dy, z + 1.15, .22)
-
-
-def division(k, x, y, z):
-    """The sign over the way in."""
-    k.box("darkwood", x, y - .1, z, 1.64, .12, 1.45)
-    k.box("cream", x, y - .16, z + .12, 1.4, .12, 1.2)
-    k.box("black", x, y - .2, z + .62, .9, .1, .18)
-    for dz in (.2, 1.02):
-        k.box("black", x, y - .2, z + dz, .3, .1, .2)
+def tub(k, x, y):
+    """One share: two balls, like the next."""
+    k.cyl("cream", x, y, 0, .43, .8)
+    k.cyl("purple", x, y, .22, .46, .28)
+    k.cyl("white", x, y, .8, .48, .14)
+    for side in (-1, 1):
+        k.ball("red", x + side * .21, y - .05, 1.12, .24)
 
 
 def draw(k):
-    # the rack: shelves of lots still waiting their turn
-    for y in (0, 1.6):
-        for x in (-4.25, -1.05):
-            k.box("teal", x, y, 0, .35, .3, 9.9)
-    for z in (3.6, 6.15, 8.7):
-        k.box("purple", -2.65, -.05, z, 3.6, 1.95, .35)
-    for z, xs in ((3.95, (-3.4, -1.9)), (6.5, (-3.4, -1.9)), (9.05, (-3.4,))):
-        for x in xs:
-            crate(k, x, .25, z)
-    cat(k, -1.95, .2, 9.05)
-    # its ground floor: the way in
-    k.box("teal", -2.65, .15, 0, 3.0, 1.6, 3.6)
-    k.door(-2.65, .15)
-    division(k, -2.65, 0, 2.08)
-
-    # the lift, bringing the next one down
-    for x in (-.55, 1.25):
-        k.box("teal", x, .5, 0, .3, .3, 10.6)
-    k.box("teal", .35, .5, 10.6, 2.1, .3, .4)
-    k.disc("yellow", .35, .25, 10.85, .68, .25)
-    k.disc("black", .35, .2, 10.85, .2, .1)
-    for x in (-.15, .85):
-        k.box("black", x, .5, 6.0, .12, .12, 4.7)
-        k.leaning("black", x, 6.0, .35, 7.0, .45, .12, .12)
-    k.box("yellow", .35, -.15, 4.1, 1.65, 1.4, .35)
-    k.box("card", .35, .05, 4.45, 1.3, 1.15, .9)
-    k.box("cream", .35, .01, 4.65, .6, .08, .4)
-    k.box("black", .35, .15, 5.35, 1.1, .95, .04)
-    for dx, dy, dz in ((-.3, .35, 0), (.3, .35, 0), (-.3, .8, 0), (.3, .8, 0), (0, .55, .28)):
-        k.ball("yellow", .35 + dx, dy, 5.45 + dz, .24)
-
-    # the packing house, a tub for each share
-    k.box("purple", 2.9, .2, 0, 3.1, 2.7, 3.2)
-    k.box("cream", 2.9, .14, 2.95, 3.2, .1, .25)
-    k.box("lightwood", 2.9, .05, 3.2, 3.4, 3.0, .35)
-    k.windows((2.15, 3.65), .2, .9, .8, 1.2)
-    tub(k, 2.9, 2.35, 3.55, "blue")
-    tub(k, 2.1, .85, 3.55, "red")
-    tub(k, 3.7, .85, 3.55, "yellow")
-
-    # and the one that would not go round
-    k.cyl("teal", .35, -.5, 0, .55, .18)
-    k.cyl("cream", .35, -.5, .18, .45, .05)
-    k.ball("yellow", .35, -.5, .46, .32)
+    # the packing house, its flat roof waiting for things
+    k.box("teal", -1.45, 0, 0, 4.1, 3.4, 3.4)
+    k.box("cream", -1.45, -.06, 3.15, 4.16, .1, .25)
+    k.box("lightwood", -1.45, -.15, 3.4, 4.3, 3.65, .3)
+    for y in (-.15, 3.3):
+        k.box("cream", -1.45, y, 3.7, 4.3, .2, .16)
+    for x in (-3.5, .6):
+        k.box("cream", x, -.15, 3.7, .2, 3.65, .16)
+    k.door(-1.4, 0)
+    k.window(-2.85, 0, 1.0, .7, 1.1)
+    k.window(0.0, 0, 1.0, .7, 1.1)
+    # the rack: lots still waiting their turn
+    for x in (.7, 3.1):
+        k.box("purple", x, .7, 0, .3, .3, 8.6)
+        k.box("purple", x, 1.9, 0, .3, .3, 10.0)
+    k.box("teal", 1.9, 2.05, 0, 2.3, .1, 2.6)
+    for z in (4.5, 6.7):
+        k.box("purple", 1.9, .65, z, 2.7, 1.1, .25)
+    k.box("purple", 1.9, 1.85, 9.8, 2.7, .3, .35)
+    crate(k, 1.9, .7, 4.75, 1.7)
+    crate(k, 1.9, .7, 6.95, 1.7)
+    cat(k, 1.75, 1.05, 8.15)
+    # the lift, bringing the next lot down
+    k.disc("yellow", 1.9, 1.7, 9.95, .45, .2)
+    k.disc("black", 1.9, 1.65, 9.95, .14, .1)
+    for x in (.98, 2.82):
+        k.box("black", x, .15, 2.7, .1, .1, 1.5)
+        k.leaning("black", x, 4.2, 1.9, 4.75, .15, .1, .1)
+    k.box("yellow", 1.9, -.25, 2.3, 2.2, 1.1, .4)
+    k.box("card", 1.9, -.1, 2.7, 1.7, .9, .75)
+    k.box("cream", 1.9, -.14, 2.85, .6, .08, .35)
+    k.box("darkwood", 1.9, 0, 3.45, 1.5, .7, .04)
+    for dx, dy, dz in ((-.48, .45, .05), (0, .45, .05), (.48, .45, .05), (-.26, .15, 0), (.26, .15, 0)):
+        k.ball("red", 1.9 + dx, dy, 3.55 + dz, .24)
+    # a tub for each share
+    for x in (.75, 1.93, 3.11):
+        tub(k, x, -.55)
+    # and the one that will not go round
+    k.cyl("brass", -.3, -.75, 0, .42, .14)
+    k.cyl("cream", -.3, -.75, .14, .32, .06)
+    k.ball("red", -.3, -.75, .46, .3)
