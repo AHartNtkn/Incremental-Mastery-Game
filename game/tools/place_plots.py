@@ -5,7 +5,7 @@
 The town's plan is already there (game/content/<subject>/town/layout.json): neighborhoods, each with its spots. A plot is one
 spot given to one skill. This never moves a plot that stands. A new skill joins the neighborhood its plot already names, or
 else the one where most of the skills it contains (dag.json `components`, then `prereqs`) have theirs, and takes that
-neighborhood's free spot nearest the hall. When there are several to place, the ones a player can reach soonest choose first,
+neighborhood's free spot nearest the hall (one of its own `width`, if its plot names one). When there are several to place, the ones a player can reach soonest choose first,
 so each neighborhood fills outward from the middle of the town. A full neighborhood stops it: its plan needs more spots.
 """
 import json
@@ -46,13 +46,14 @@ def place(layout, nodes):
         for kin in ("components", "prereqs"):
             homes = Counter(plots[c]["neighborhood"] for c in nodes[i].get(kin, []) if c != i and "neighborhood" in plots.get(c, {}))
             home = home or (homes.most_common(1)[0][0] if homes else None)
-        free = [s for h in ([home] if home else hoods) for s in hoods[h]["spots"] if (s["x"], s["y"]) not in taken]
+        width = plots.get(i, {}).get("width")
+        free = [s for h in ([home] if home else hoods) for s in hoods[h]["spots"] if (s["x"], s["y"]) not in taken and width in (None, s.get("width"))]
         if not free:
-            raise SystemExit(f"{i}: {home or 'the town'} has no free spot; add some to its plan")
+            raise SystemExit(f"{i}: {home or 'the town'} has no free spot{f" {width} wide" if width else ""}; add some to its plan")
         spot = min(free, key=lambda s: (math.hypot(s["x"], s["y"]), s["x"]))
         home = home or next(h for h in hoods if spot in hoods[h]["spots"])
         taken.add((spot["x"], spot["y"]))
-        plots[i] = {"x": spot["x"], "y": spot["y"], "neighborhood": home}
+        plots[i] = {"x": spot["x"], "y": spot["y"], "neighborhood": home, **({"width": spot["width"]} if "width" in spot else {})}
     return plots, new, dropped
 
 

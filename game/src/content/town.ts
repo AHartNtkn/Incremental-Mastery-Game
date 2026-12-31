@@ -6,7 +6,7 @@
 //
 // Every skill must have a plot in layout.json (game/tools/place_plots.py places new ones); a skill without one
 // stops the game from loading. Art the folder doesn't have is a placeholder: a node with no building.png gets
-// one of the defaults' stopgap houses, by a hash of its id; an upgrade with no image
+// one of the defaults' stopgap houses as wide as its plot, by a hash of its id; an upgrade with no image
 // shows its icon at the next spot; the hall stands at the origin; a town with no plan has no streets and a plain ground. Files for anything the town doesn't draw
 // are ignored. A building's images are layers of one canvas (src/content/art.ts), so an upgrade image whose
 // size differs from its building's stops the game from loading, naming the file.
@@ -87,10 +87,12 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
     return s as Standing & { art: Sprite };
   };
   const stopgaps = Object.keys(defaults.art).filter((k) => k.startsWith("stopgap/") && !k.endsWith("-ground")).sort();
-  const dress = (n: Node, at: Point): Building => {
+  const dress = (n: Node, at: Point & { width?: number }): Building => {
     const folder = folderOf(n.id);
     const drawn = art[`buildings/${folder}/building`];
-    const stopgap = stopgaps.length ? standing(stopgaps[hash(n.id) % stopgaps.length]) : {};
+    const fitting = stopgaps.filter((k) => k.startsWith(`stopgap/house-${at.width}-`));
+    const houses = fitting.length ? fitting : stopgaps;
+    const stopgap = houses.length ? standing(houses[hash(n.id) % houses.length]) : {};
     const levels = upgradesOf(n.id);
     const ups = Object.fromEntries(levels.flatMap((u) => (art[`buildings/${folder}/${u.id}`] ? [[u.id, art[`buildings/${folder}/${u.id}`]]] : [])));
     const canvas = drawn ?? Object.values(ups)[0];

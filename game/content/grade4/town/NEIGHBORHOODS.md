@@ -1,6 +1,8 @@
 # The classroom city
 
-Grade 4's town is a classroom that is a city. It stands on a desk. The hall is the teacher's desk, and each neighborhood is one part of the room. Every building is something a city has, made of what is found in its part of the room.
+Grade 4's town is a classroom that is a city. It is a real place: a river comes down from green hills, runs through the city and out into a bay, and fields, woods and roads lie around it. The hall is the teacher's desk, and each neighborhood is one part of the room. Every building is something a city has, made of what is found in its part of the room.
+
+**The town is whole from the start.** Its streets, parks and neighborhoods are all there on the first day. Where a building will come later there is something ordinary, such as trees, a fountain or a market stall, and nothing says a building is coming. When a skill can be built, a closed pop-up book appears on its plot, and learning the skill opens the book into the building. So the town fills in as the player learns, and each new building is a surprise. This is grade 4's town only.
 
 Each neighborhood holds the skills that do one kind of work, and its part of the room is where that work happens. Materials are the names in `game/tools/art/look.py`.
 

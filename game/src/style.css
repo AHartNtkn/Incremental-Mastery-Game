@@ -4,7 +4,7 @@
   --ink: #2b2f26; --muted: #6a7060; --paper: #fbfcf7; --line: #d7dccb; --well: #eef1e6;
   --accent: #3d7a52; --accent-ink: #fff; --gold: #c8901f; --research: #e0a428; --build: #3d7a52;
   --bad: #a3442f; --hall: #e9dcc4; --hall-roof: #8e5a3c; --canvas: #fffefa; --grid: #e2e5da; --accent-soft: rgba(61, 122, 82, .14); --chip-x: #e4efe0;
-  --desk: #a57c5f; /* the ground's own colour at its edge */
+  --beyond: #98ca6c; /* the country past the edge of the ground's picture */
   --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
@@ -38,7 +38,7 @@ input.wide { width: 14em; }
 .screen { position: relative; height: 100%; overflow: hidden; }
 .town { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; }
 .town:active { cursor: grabbing; }
-.ground { fill: var(--desk); }
+.ground { fill: var(--beyond); }
 .city { pointer-events: none; } .city image, .plot image { image-rendering: pixelated; }
 .hit { fill: transparent; }
 .plot { cursor: pointer; }
