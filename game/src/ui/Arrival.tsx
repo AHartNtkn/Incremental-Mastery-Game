@@ -2,7 +2,7 @@
 // when the skill can be started (ShutBook). Once it is learned the view glides there and the book opens, and its pages
 // pull the building up out of flat folded paper (paper.ts). What it adds floats up, the page dissolves into the ground,
 // and the view glides back. It comes only after the lesson's card
-// has closed, and a tap anywhere ends it.
+// has closed, and a tap anywhere ends it; the view can be moved meanwhile.
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Sprite } from "../content/schema";

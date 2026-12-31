@@ -77,9 +77,10 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const deck = useMemo(() => deckOf(pkg), [pkg]);
   const [recalling, setRecalling] = useState(false);
   const [playing, setPlaying] = useState<string | null>(null);
-  // the building or upgrade arriving now; it starts once its card is closed, and a tap ends it
+  // the building or upgrade arriving now; it starts once its card is closed, and a tap ends it, but moving the view doesn't
   const [arriving, setArriving] = useState<Arriving | undefined>();
   const waiting = !!open;
+  const endArrival = () => { if (arriving && !open) setArriving(undefined); };
   useEffect(() => {
     if (!arriving || waiting) return;
     const h = setTimeout(() => setArriving(undefined), lessMotion() ? 0 : lasts(arriving));
@@ -216,7 +217,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     : "Not quite. Trying again is free on a later day.";
 
   return (
-    <main className="screen" onPointerDownCapture={() => arriving && !open && setArriving(undefined)}>
+    <main className="screen" onPointerDownCapture={(e) => { if (!(e.target as Element).closest(".town")) endArrival(); }}>
       <Town
         plots={plots}
         town={town}
@@ -230,6 +231,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           const bought = g.coins.monuments.includes(m.id);
           return { id: m.id, open, bubble: label ? { kind: bought ? "research" : "build", label, dim: !bought && !canBuyMonument(g.coins, m.id, open) } : undefined };
         })}
+        onTap={endArrival}
         onBubble={onBubble}
         onBuilding={(id) => { setNote(null); setPeek(peek?.id === id ? null : { id, x: 0, y: 0 }); }}
         onGround={() => { setPeek(null); setNote(null); setMonument(null); }}

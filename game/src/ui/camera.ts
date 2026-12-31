@@ -46,14 +46,19 @@ export function opening(home: Point, offers: Point[], s: Screen): Point {
   return { x: home.x + along(near.x - home.x, s.w / 2 / css, 120), y: home.y + along(near.y - home.y, s.h / 2 / css, 90) };
 }
 
-/** The view of a city, starting at `home`, with `offers` what there is to do then: what it shows, whether it should glide there, and the hands that move it. */
-export function useCamera(svg: RefObject<SVGSVGElement | null>, city: Frame, home: Point, offers: Point[]) {
+/** The view of a city, starting at `home`, with `offers` what there is to do then and `onTap` told of every tap on it, before what was tapped: what it shows, whether it should glide there, and the hands that move it. */
+export function useCamera(svg: RefObject<SVGSVGElement | null>, city: Frame, home: Point, offers: Point[], onTap: () => void) {
   const [screen, setScreen] = useState(screenNow);
   const [look, setLook] = useState<Look>(() => ({ ...opening(home, offers, screenNow()), zoom: openingZoom(screenNow()) }));
   const [glides, setGlides] = useState(false);
   const frame = frameOf(look, screen, city), css = look.zoom / screen.dpr;
   const now = useRef({ look, screen, frame, css });
   now.current = { look, screen, frame, css };
+  /** What is on the screen now: partway through a glide, not yet the frame it is going to. */
+  const seen = (): Frame => {
+    const v = svg.current?.viewBox.baseVal;
+    return v ? { x: v.x, y: v.y, w: v.width, h: v.height } : now.current.frame;
+  };
 
   useEffect(() => {
     const on = () => { const s = screenNow(); setGlides(false); setScreen(s); setLook((l) => (s.dpr === now.current.screen.dpr ? l : { ...l, zoom: openingZoom(s) })); };
@@ -63,7 +68,7 @@ export function useCamera(svg: RefObject<SVGSVGElement | null>, city: Frame, hom
 
   /** Steps the zoom, the town staying put under the screen's point (px, py). */
   const zoomTo = (zoom: number, px: number, py: number) => {
-    const { look, screen, frame, css } = now.current;
+    const { look, screen, css } = now.current, frame = seen();
     const z = Math.min(2 * openingZoom(screen), Math.max(leastZoom(screen, city), zoom));
     if (z === look.zoom) return;
     const next = z / screen.dpr, at = { x: frame.x + px / css, y: frame.y + py / css };
@@ -108,14 +113,14 @@ export function useCamera(svg: RefObject<SVGSVGElement | null>, city: Frame, hom
       const two = [...down.current.values()];
       if (pinch.current && two.length === 2)
         return zoomTo(Math.round((pinch.current.zoom * Math.hypot(two[0].x - two[1].x, two[0].y - two[1].y)) / Math.max(1, pinch.current.gap)), (two[0].x + two[1].x) / 2, (two[0].y + two[1].y) / 2);
-      const { frame, css } = now.current, c = middle(frame);
+      const { css } = now.current, c = middle(seen());
       setGlides(false);
       setLook((l) => ({ ...l, x: c.x - (at.x - was.x) / css, y: c.y - (at.y - was.y) / css }));
     },
     onPointerUp: (e: PointerEvent) => { down.current.delete(e.pointerId); pinch.current = undefined; },
     onPointerCancel: (e: PointerEvent) => { down.current.delete(e.pointerId); pinch.current = undefined; },
     /** The click that ends a drag is no tap. */
-    onClickCapture: (e: { stopPropagation: () => void }) => { if (moved.current) { moved.current = false; e.stopPropagation(); } },
+    onClickCapture: (e: { stopPropagation: () => void }) => { if (moved.current) { moved.current = false; e.stopPropagation(); } else onTap(); },
   };
   return {
     screen, frame, css, glides,

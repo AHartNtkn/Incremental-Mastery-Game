@@ -101,6 +101,8 @@ export function Town(props: {
   onBubble: (id: string | "hall") => void;
   onBuilding: (id: string, at: { x: number; y: number }) => void;
   onGround: () => void;
+  /** Any tap on the town, whatever is there; moving the view is none. */
+  onTap?: () => void;
 }) {
   const { hall, plots, scenery, city } = props.town;
   const placeOf = new Map(props.town.monuments.map((m) => [m.id, m]));
@@ -113,7 +115,7 @@ export function Town(props: {
   useEffect(() => { if (!coming) drawn.current = new Set(props.plots.map((p) => p.node.id)); });
 
   const svg = useRef<SVGSVGElement>(null);
-  const camera = useCamera(svg, city, hall, views.filter((p) => p.bubble).map((p) => plots[p.node.id]));
+  const camera = useCamera(svg, city, hall, views.filter((p) => p.bubble).map((p) => plots[p.node.id]), () => props.onTap?.());
   const spot = coming && plots[coming.id];
   // Where the building arrives is where the player looks from then on, unless it was in view already.
   useEffect(() => { if (spot && !inside(camera.frame, spot, 90)) camera.goTo(spot); }, [coming?.k]); // eslint-disable-line react-hooks/exhaustive-deps
