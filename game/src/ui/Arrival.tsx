@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Sprite } from "../content/schema";
 import { stretch, useProgress } from "./motion";
-import { atItsOwnPixels, creasesOf, draw, dust, pieces, scene, sheetOf, speck, type Pixels } from "./paper";
+import { LOOK, SIN, atItsOwnPixels, creasesOf, draw, dust, pieces, scene, sheetOf, speck, type Pixels } from "./paper";
 import type { SOUNDS } from "./sound";
 
 export type Arriving = {
@@ -54,24 +54,27 @@ function usePixels(src?: string, hue?: number): Pixels | undefined {
   return got;
 }
 
-/** The book itself, drawn at the art's pixels: `t` is its milliseconds. */
-export function Book({ sprite, hue, t }: { sprite: Sprite; hue?: number; t: number }) {
+/** The book itself, drawn at the art's pixels: `t` is its milliseconds. `ground` is a picture of the ground around the
+ *  plot, in the same pixels, and the town point at its corner: the page is printed with it. */
+export function Book({ sprite, hue, t, ground }: { sprite: Sprite; hue?: number; t: number; ground?: Sprite & { x: number; y: number } }) {
+  const land = usePixels(ground?.src);
   const pic = usePixels(sprite.src, hue), canvas = useRef<HTMLCanvasElement>(null);
   const [set, setSet] = useState<{ px: number; x: number; y: number; w: number; h: number; paint: (t: number) => void }>();
   useEffect(() => {
     const c = pic && creasesOf(pic);
-    if (!pic || !c) return;
+    if (!pic || !c || (ground && !land)) return;
     const per = pic.width / sprite.width, px = Math.max(1, Math.round(per)), sheet = sheetOf(c, px), middle = (c.wallL + c.wallR) / 2;
     // the picture's pixel (0, 0) stands at (left, over) of the drawing
-    const left = Math.ceil(sheet.half + 14 * px - Math.min(middle, sheet.half)), over = Math.ceil(Math.max(0, sheet.deep - (c.bottom - c.top)) + 22 * px);
-    const s = scene(Math.ceil(left + middle + sheet.half + 14 * px), Math.ceil(over + c.bottom + sheet.deep / 2 + 10 * px), { x: left + middle, y: over + c.bottom - sheet.foot / 2 });
+    const left = Math.ceil(sheet.half + 14 * px - Math.min(middle, sheet.half)), over = Math.ceil(Math.max(0, (sheet.deep - (c.bottom - c.top) * 0.8)) + 24 * px);
+    const s = scene(Math.ceil(left + middle + sheet.half + 14 * px), Math.ceil(over + c.bottom + sheet.deep * SIN + 10 * px), { x: left + middle, y: over + c.bottom - Math.round(sheet.foot * SIN) });
     const drop = 26 * px;
+    const under = ground && land && { width: land.width, height: land.height, data: land.data, x: (-sprite.width / 2 - ground.x) * per + middle, y: (-sprite.height / 2 - ground.y) * per + c.bottom - Math.round(sheet.foot * SIN) };
     const paint = (t: number) => {
       const g = canvas.current?.getContext("2d");
       if (!g) return;
       const down = stretch(t, SET_DOWN[0], SET_DOWN[1]), page = 180 * stretch(t, OPEN[0], OPEN[1]);
       const since = (t - OPEN[1]) / SWAY, sway = since > 0 && since < 1 ? 3 * Math.sin(since * 3 * Math.PI) * (1 - since) ** 2 : 0;
-      const ps = pieces(pic, c, sheet, page, sway);
+      const ps = pieces(pic, c, sheet, page, sway, under);
       draw(s, ps, Math.round((1 - down) * drop), stretch(t, FADE[0], FADE[1]), px);
       if (down < 0.5) for (let y = 0; y < s.height; y++) for (let x = 0; x < s.width; x++) if (speck(Math.floor(x / px), Math.floor(y / px)) > 2 * down) s.rgba[4 * (y * s.width + x) + 3] = 0;
       dust(s, ps, sheet, -1, (t - SET_DOWN[1]) / 500, 0.6);
@@ -79,7 +82,7 @@ export function Book({ sprite, hue, t }: { sprite: Sprite; hue?: number; t: numb
       g.putImageData(new ImageData(s.rgba, s.width, s.height), 0, 0);
     };
     setSet({ px: per, x: -sprite.width / 2 - left / per, y: -sprite.height / 2 - over / per, w: s.width, h: s.height, paint });
-  }, [pic, sprite.width, sprite.height]);
+  }, [pic, land, sprite.width, sprite.height, ground?.x, ground?.y]);
   useEffect(() => set?.paint(t), [set, t]);
   if (!set) return null;
   return (
@@ -110,8 +113,8 @@ export function PopUp({ sprite, hue, scale, before, after, label }: {
 /** An upgrade standing up in its place on the building: a flat piece hinged at its foot, turning up from lying toward
  *  us, at its full size throughout. `children` is its art. */
 export function PopUpgrade({ children, at = { x: 0, y: BASE } }: { children: ReactNode; at?: { x: number; y: number } }) {
-  const t = useProgress(0, UPGRADE), turn = (30 + 60 * stretch(t, 0, 0.75)) * (Math.PI / 180);
-  // seen from 30 degrees above, as in paper.ts: edge on at the start, square to us when it stands
-  const tall = Math.sin(turn - Math.PI / 6) / Math.cos(Math.PI / 6);
+  const t = useProgress(0, UPGRADE), turn = LOOK + (Math.PI / 2 - LOOK) * stretch(t, 0, 0.75);
+  // seen from where paper.ts looks: edge on at the start, square to us when it stands
+  const tall = Math.sin(turn - LOOK) / Math.cos(LOOK);
   return <g opacity={t > 0 ? 1 : 0} transform={`translate(${at.x},${at.y}) scale(1,${Math.max(0.001, tall)}) translate(${-at.x},${-at.y})`}>{children}</g>;
 }

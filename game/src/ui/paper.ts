@@ -14,9 +14,9 @@
 export type Pixels = { width: number; height: number; data: Uint8ClampedArray };
 type V = [number, number, number];
 const RAD = Math.PI / 180;
-/** How far above the ground's level we look down from. */
-const LOOK = 30 * RAD;
-const [COS, SIN] = [Math.cos(LOOK), Math.sin(LOOK)];
+/** How far above the ground's level we look down from: the town's art is drawn from there. */
+export const LOOK = 45 * RAD;
+export const [COS, SIN] = [Math.cos(LOOK), Math.sin(LOOK)];
 /** How far back the finished roof leans. */
 const LEAN = 40;
 
@@ -28,7 +28,8 @@ const unit = (a: V): V => { const n = Math.sqrt(dot(a, a)); return [a[0] / n, a[
 const at = (deg: number): V => [0, -Math.cos(deg * RAD), Math.sin(deg * RAD)];
 /** How long a line at `deg` must be for us to see it one pixel long. */
 const seen = (deg: number) => 1 / Math.sin(deg * RAD - LOOK);
-const LIGHT = unit([-0.5, -0.45, 1]);
+/** Where the town's sun stands. */
+const LIGHT = unit([-0.62, -0.5, 0.85]);
 
 /** Where a building's picture is creased, in its own pixels (rows down from the top; right and bottom are past the end). */
 export type Creases = { left: number; right: number; top: number; bottom: number; eave: number; crest: number; wallL: number; wallR: number };
@@ -66,6 +67,8 @@ export type Piece = {
 };
 
 const rgb = (r: number, g: number, b: number) => (r << 16) | (g << 8) | b;
+/** The cut edge of the paper. */
+const RIM = rgb(138, 116, 140);
 const CREAM = rgb(246, 239, 220), PULP = rgb(233, 223, 198), LAWN = rgb(190, 214, 156), LAWN2 = rgb(176, 203, 141);
 const COVER = rgb(74, 96, 128), COVER2 = rgb(92, 117, 150), SPINE = rgb(148, 72, 62);
 const scatter = (x: number, y: number) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -76,16 +79,18 @@ const during = (page: number, from: number, to: number, a: number, b: number) =>
   return a + (b - a) * (t * t * (3 - 2 * t));
 };
 
+/** The ground around a plot, and the pixel in it where the middle of the page's fold will lie. */
+export type Ground = Pixels & { x: number; y: number };
 export type Sheet = { half: number; deep: number; foot: number; px: number };
 /** The page a building needs: wide enough for it, and deep enough that shut, nothing sticks out. */
 export function sheetOf(c: Creases, px: number): Sheet {
   const middle = (c.wallL + c.wallR) / 2;
-  const foot = 6 * px; // a whole number of pixels as we see it
+  const foot = (4 * px) / SIN; // a whole number of pixels as we see it
   return { half: Math.ceil(Math.max(middle - c.left, c.right - middle) + 7 * px), deep: Math.ceil(foot + Math.max(c.bottom - c.eave, c.eave - c.crest) / COS + 6 * px), foot, px };
 }
 
 /** Every piece of paper with the page open by `page` degrees; `sway` leans the loose parts a little, in degrees. */
-export function pieces(pic: Pixels, c: Creases, s: Sheet, page: number, sway = 0): Piece[] {
+export function pieces(pic: Pixels, c: Creases, s: Sheet, page: number, sway = 0, ground?: Ground): Piece[] {
   const { half, deep, foot, px } = s, out: Piece[] = [];
   const middle = (c.wallL + c.wallR) / 2, X: V = [1, 0, 0];
   const paint = (x0: number, foot0: number) => (x: number, y: number, back: boolean) => {
@@ -95,8 +100,16 @@ export function pieces(pic: Pixels, c: Creases, s: Sheet, page: number, sway = 0
   };
   const card = () => PULP;
   // the two leaves, lawn inside and a notebook's cover outside
-  const inside = (x: number, y: number) => {
+  // or, inside, the very ground the page will lie on
+  const inside = (x: number, y: number, side: 1 | -1) => {
     const edge = 2 * px;
+    if (x < px || x >= 2 * half - px || y >= deep - px / SIN) return RIM;
+    if (ground) {
+      const rim = 3 * px;
+      if (x < rim || x >= 2 * half - rim || y >= deep - rim / SIN) return CREAM;
+      const gx = Math.floor(ground.x - half + x + 0.5), gy = Math.floor(ground.y - side * (y + 0.5) * SIN);
+      if (gx >= 0 && gy >= 0 && gx < ground.width && gy < ground.height) { const i = 4 * (gy * ground.width + gx); return rgb(ground.data[i], ground.data[i + 1], ground.data[i + 2]); }
+    }
     if (x < edge || x >= 2 * half - edge || y >= deep - edge) return CREAM;
     const g = scatter(Math.floor(x / (2 * px)), Math.floor(y / (2 * px)));
     return g > 0.86 ? LAWN2 : LAWN;
@@ -109,15 +122,15 @@ export function pieces(pic: Pixels, c: Creases, s: Sheet, page: number, sway = 0
   };
   const leaf = at(page), wall = page / 2;
   const up: V = [0, 0, 1];
-  out.push({ name: "front leaf", o: [-half, 0, 0], u: X, v: at(0), w: 2 * half, h: deep, rest: up, face: (x, y) => inside(x, y) });
-  out.push({ name: "back leaf", o: [-half, 0, 2 * px * (1 - page / 180)], u: X, v: leaf, w: 2 * half, h: deep, rest: up, face: (x, y, back) => (back ? cover(x, y) : inside(x, y)) });
+  out.push({ name: "front leaf", o: [-half, 0, 0], u: X, v: at(0), w: 2 * half, h: deep, rest: up, face: (x, y) => inside(x, y, -1) });
+  out.push({ name: "back leaf", o: [-half, 0, 2 * px * (1 - page / 180)], u: X, v: leaf, w: 2 * half, h: deep, rest: up, face: (x, y, back) => (back ? cover(x, y) : inside(x, y, 1)) });
   // the wall and its struts: post in the fold, foot on the front leaf, foot on the back leaf, and the strips across
   const stand = at(wall), out1 = at(wall - 90);
   const strut = Math.round((c.bottom - c.eave) * 0.55 / COS), wide = Math.round((c.wallR - c.wallL) * 0.3), up1 = add([0, 0, 0], stand, strut);
   for (const side of [-1, 1]) {
     const x0 = side < 0 ? -wide - 3 * px : 3 * px, shift = (o: V): V => [o[0] + x0, o[1], o[2]];
     out.push({ name: "post", o: shift([0, 0, 0]), u: X, v: stand, w: wide, h: strut, rest: at(0), face: card });
-    out.push({ name: "strip", o: shift(up1), u: X, v: at(0), w: wide, h: foot, rest: up, face: card });
+    out.push({ name: "strip", o: shift(up1), u: X, v: at(0), w: wide, h: foot - px, rest: up, face: card });
     out.push({ name: "strip", o: shift(up1), u: X, v: leaf, w: wide, h: foot, rest: up, face: card });
     out.push({ name: "far foot", o: shift(add([0, 0, 0], leaf, foot)), u: X, v: stand, w: wide, h: strut, rest: at(0), face: card });
   }
@@ -126,7 +139,7 @@ export function pieces(pic: Pixels, c: Creases, s: Sheet, page: number, sway = 0
   const stood = V1(wall, 90), O = add([0, 0, 0.05], at(0), foot), front: V = at(0);
   piece("wall", add(O, X, c.wallL - middle), X, stood, c.wallL, c.wallR - c.wallL, c.bottom, tall, front);
   // the sides of the wall, folded in over its middle and opening like shutters
-  const side = during(page, 118, 180, 180, 0) + (page < 180 ? 0 : 2.2 * sway);
+  const side = during(page, 118, 180, 180, 0) + (page < 180 ? 0 : 2.2 * Math.abs(sway));
   const [cs, sn] = [Math.cos(side * RAD), Math.sin(side * RAD)];
   const swung = (dir: 1 | -1): V => [dir * cs, sn * out1[1], sn * out1[2]];
   const lift = (k: number, fold: number) => add([0, 0, 0], out1, k * px * 0.5 * (fold / 180));
@@ -152,8 +165,9 @@ export function scene(width: number, height: number, fold: { x: number; y: numbe
   return { width, height, rgba: new Uint8ClampedArray(width * height * 4), far: new Float32Array(width * height), id: new Int16Array(width * height), fold };
 }
 
-/** The few shades a painter would use. */
+/** The few shades a painter would use: the darker, the more violet, as the town's shadows are. */
 const SHADES = [0.6, 0.74, 0.87, 1, 1.08];
+const VIOLET = (tone: number, c: number) => (tone >= 1 ? tone : 1 - (1 - tone) * [1.06, 1.12, 0.62][c]);
 const shade = (x: number) => SHADES.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a));
 /** An even scatter of thresholds, for things that come and go pixel by pixel. */
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((x) => (x + 0.5) / 16);
@@ -204,7 +218,7 @@ export function draw(s: Scene, ps: Piece[], lift: number, gone: number, cell: nu
       if (c === undefined) continue;
       const m = isPage(p) && shaded(q) ? dusk : tone;
       far[i] = d; id[i] = k;
-      rgba[4 * i] = ((c >> 16) & 255) * m; rgba[4 * i + 1] = ((c >> 8) & 255) * m; rgba[4 * i + 2] = (c & 255) * m; rgba[4 * i + 3] = 255;
+      rgba[4 * i] = ((c >> 16) & 255) * VIOLET(m, 0); rgba[4 * i + 1] = ((c >> 8) & 255) * VIOLET(m, 1); rgba[4 * i + 2] = (c & 255) * VIOLET(m, 2); rgba[4 * i + 3] = 255;
     }
   });
   // a darker line where a piece passes behind the edge of a nearer one, so each sheet of paper reads as its own
@@ -213,7 +227,7 @@ export function draw(s: Scene, ps: Piece[], lift: number, gone: number, cell: nu
     if (id[i] < 0) continue;
     const near = (j: number, ok: boolean) => ok && id[j] >= 0 && id[j] !== id[i] && far[i] - far[j] > 1.2 * cell;
     if (near(i - 1, x > 0) || near(i + 1, x < W - 1) || near(i - W, y > 0) || near(i + W, y < H - 1))
-      for (let c = 0; c < 3; c++) rgba[4 * i + c] *= 0.72;
+      for (let c = 0; c < 3; c++) rgba[4 * i + c] *= VIOLET(0.66, c);
   }
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { atItsOwnPixels, creasesOf, draw, pieces, scene, sheetOf, type Pixels } from "./paper";
+import { SIN, atItsOwnPixels, creasesOf, draw, pieces, scene, sheetOf, type Pixels } from "./paper";
 
 // A small house: a roof 20 wide over a wall 12 wide, every pixel its own colour.
 const house: Pixels = (() => {
@@ -40,7 +40,7 @@ describe("the pop-up page", () => {
     }
   });
   it("open, is exactly the building's picture once the page has gone", () => {
-    const s = scene(120, 120, { x: 48 + 12, y: 60 + c.bottom - sheet.foot / 2 });
+    const s = scene(120, 120, { x: 48 + 12, y: 60 + c.bottom - Math.round(sheet.foot * SIN) });
     draw(s, pieces(house, c, sheet, 180), 0, 1, 1);
     for (let y = 0; y < 24; y++) for (let x = 0; x < 24; x++)
       expect([...s.rgba.subarray(4 * ((y + 60) * 120 + x + 48), 4 * ((y + 60) * 120 + x + 48) + 4)], `${x},${y}`).toEqual([...house.data.subarray(4 * (y * 24 + x), 4 * (y * 24 + x) + 4)]);
