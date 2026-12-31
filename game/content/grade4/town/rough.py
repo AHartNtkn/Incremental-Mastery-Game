@@ -1,25 +1,29 @@
-"""A rough of a roomier classroom city, in plain shapes, to agree on before plan.py and the game's map change.
+"""A rough of the classroom city as a small town that grew, in plain shapes, to agree on before the game's map changes.
 
-    python3 game/content/grade4/town/rough.py <picture.png>
+    python3 game/content/grade4/town/rough.py <picture.png> [<how it grew.png>]
 
-Its one rule: a building's lot is all of the picture that the building covers, roof to doorstep. Lots never overlap one
-another, a street or a path, so nothing that stands can hide a building or anyone out walking. The town is seen from the
-front, so a lot is as deep as its building is tall. Everything is measured off the art there is: how wide and how tall each
-building is with all its upgrades. Skills are put in the order that keeps each near the ones it builds on.
+The land comes first: a river, a hill and the country roads that meet at the crossing, where the hall stands on its green. Then
+the buildings come one at a time, in the order skills are learned. Each takes the best free place beside a road: near the
+buildings it builds on, near its own kind, not far from the hall. When no place is good enough, someone treads a new lane out
+from the streets there are. Where neighbors would have to go a long way round, a footpath cuts across, over the river too.
+
+A building's lot is all of the picture that it covers, roof to doorstep, and no lot overlaps another, a street or a path. So
+nothing hides a building or anyone out walking.
 """
+import heapq
 import json
 import math
 import random
 import sys
-import zlib
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
-STREET, ALLEY, SIDE, BACK, FRONT = 20, 16, 7, 8, 8      # a street, a way through between lots, and the room beside, behind and before a lot's building
-SWAY = 7                                                # how far a street bends up and down
+sys.path[:0] = [str(HERE), str(HERE.parents[2] / "tools")]
+from place_plots import soonest   # noqa: E402
+from plan import curve            # noqa: E402
 
 GROUND = {"board": "#4d7a68", "blocks": "#8db4e2", "garden": "#a9d884", "science": "#e4eef2", "art": "#f6efdf", "sharpen": "#ecd9b4",
           "supplies": "#cdc3dc", "measure": "#f8e9a0", "lunch": "#f3bdb4"}
@@ -27,19 +31,40 @@ BLOCK = {"board": "#23443c", "blocks": "#3d6db5", "garden": "#54924f", "science"
          "supplies": "#745f99", "measure": "#c99a2e", "lunch": "#c34a48"}
 NAMES = {"board": "Blackboard Heights", "blocks": "Blocktown", "garden": "The Window Garden", "science": "The Science Table", "art": "The Art Table",
          "sharpen": "Sharpener Yard", "supplies": "The Supply Shelves", "measure": "Measuring Corner", "lunch": "Lunchbox Row"}
-# How many rows of lots each has, top to bottom in its column.
-COLUMNS = {"west": {"board": 3, "blocks": 5, "garden": 3}, "middle": {"science": 5, "park": 0, "art": 4}, "east": {"supplies": 3, "measure": 2, "lunch": 4, "sharpen": 3}}
-ACROSS = {"west": (-1070, -268), "middle": (-234, 370), "east": (478, 1240)}       # left and right of each column's lots, before its sides bend
-
 # The first steps of counting, adding and taking away belong with the blocks, of multiplying with the garden, of dividing with the shelves.
 MOVED = {**{i: "blocks" for i in ("onto.2", "onto.3", "sumof.1", "gap.2", "toten.2", "way.1", "way.2", "missing.1")}, "group19.1": "garden", "group52.1": "garden", "group33.1": "supplies"}
 # Buildings that are something, not a box: they stand alone with open ground on both sides.
 ALONE = set("symmetric.1 trianglebysides.1 trianglebyangles.1 mirror.1 missingangle.1 flip.2 climb.2 take.1 missing.1 round.1 judged.1 apart.2 value.1 whole.1 gone.1 undo.3 grow.2 perimeter.1 "
             "repeating.1 trend.2 multiply.1 lend.2 toimproper.1 addmixed.1 settle.1 howmany.1 tosmaller.1 todecimal.1 test.7 test.3 pair.3 run.1 multiple.1 prime.2 lowest.2 cancel.2 lcm.1 bring.2 bring.1 cut.1".split())
-BY_WATER = {"trianglebyangles.1", "mirror.1", "test.7"}         # the boat, the crab and the octopus: at the river's end of their row
-BY_ORCHARD = {"sumof.1", "group52.1"}                           # whose cards are the trees: at the west end
+BY_WATER = {"trianglebyangles.1": (480, 470), "mirror.1": (330, 640), "test.7": (230, -560)}      # the boat, the crab and the octopus, and where on the river they would like to be
 CARDS = {"foursides.1": 5, "trianglebysides.1": 3, "anglekind.1": 3, "missingangle.1": 3}      # shape cards: signposts and clipped hedges beside the building
-OPEN = {"square": (108, 62), "green": (92, 56), "mark": (38, 46), "pond": (120, 60)}
+OPEN = {"square": (108, 62), "green": (96, 60), "mark": (38, 46), "pond": (124, 66)}
+
+# The land. The hall is at 0, 0; its front is 40 below.
+X0, Y0, X1, Y1, G = -1560, -1240, 1560, 1260, 5
+RIVER = curve((760, -1330), (640, -1080), (420, -930), (330, -730), (470, -540), (540, -340), (360, -180), (262, 20), (330, 230), (560, 350), (650, 540), (500, 740), (270, 850), (170, 1040), (250, 1330))
+WET = 25
+ROADS = [       # the old country roads, oldest first
+    curve((-1600, -190), (-1180, -40), (-900, -110), (-610, 60), (-330, 40), (-150, 112), (20, 92), (150, 76), (268, 70), (400, 96), (610, 20), (860, 70), (1120, -40), (1600, -150)),
+    curve((-120, 104), (-196, -60), (-130, -260), (-226, -470), (-120, -720), (-250, -950), (-200, -1300)),
+    curve((60, 88), (130, 260), (30, 450), (110, 640), (-60, 840), (-20, 1300)),
+    curve((610, 20), (700, -210), (690, -450), (830, -660), (740, -900), (900, -1300)),
+    curve((500, 62), (690, 210), (900, 330), (850, 560), (1010, 760), (960, 1300)),
+    curve((-610, 60), (-720, 240), (-640, 450), (-790, 680), (-700, 900), (-900, 1300)),
+    curve((-900, -110), (-800, -290), (-900, -470), (-760, -660), (-840, -860), (-1100, -1300)),
+]
+# The later ways over the river: after how many arrivals each is made, and its line.
+CROSSINGS = [
+    (14, curve((90, 330), (210, 268), (345, 226), (520, 180), (668, 190))),
+    (26, curve((-190, -790), (20, -850), (200, -800), (350, -790), (560, -730), (790, -700))),
+    (40, curve((40, 800), (190, 760), (400, 795), (640, 790), (850, 700), (985, 730))),
+    (52, curve((-150, -300), (60, -380), (270, -420), (505, -430), (690, -400))),
+]
+MAIN, LANE, PATH = 11, 8, 5     # half as wide as each
+# Where the first building of each kind would settle, and why.
+SEEDS = {"blocks": (-330, 40), "garden": (-600, 480), "board": (-800, -430), "science": (-60, -500), "art": (120, 520), "supplies": (770, -480),
+         "measure": (480, 40), "lunch": (880, 150), "sharpen": (900, 660)}
+HILL = (-800, -560)
 
 
 def seen(i, width):
@@ -73,311 +98,438 @@ def seen(i, width):
     return a.crop(a.getbbox())
 
 
-def things(nodes, plots):
-    """What each neighborhood has to find room for: {neighborhood: [thing]}; w and h are the lot's, h from its back to its street."""
-    out = {q: [] for q in GROUND}
+def side(x, y):
+    """Which side of the river it is on: along the line east from it, the river is crossed or it is not."""
+    n = int(np.argmin(np.hypot(RIVER[:, 0] - x, RIVER[:, 1] - y)))
+    a, b = RIVER[max(0, n - 2)], RIVER[min(len(RIVER) - 1, n + 2)]
+    return (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]) > 0
+
+
+class Town:
+    """What stands and what is trodden, on a raster of G units."""
+
+    def __init__(self, seed):
+        self.pick = random.Random(seed)
+        w, h = (X1 - X0) // G, (Y1 - Y0) // G
+        self.full, self.wet, self.road, self.kept = (np.zeros((h, w), bool) for _ in range(4))
+        self.roads, self.lots, self.bridges, self.log = [], [], [], []
+        self.gx, self.gy = np.meshgrid(np.arange(w) * G + X0, np.arange(h) * G + Y0)
+        for x, y in RIVER:
+            self.disc(self.wet, x, y, WET + 6)
+        for r in ROADS:
+            self.tread(r, MAIN)
+        for _, line in CROSSINGS:       # a track to the water before it has its bridge, which nobody builds on
+            for x, y in line:
+                self.disc(self.kept, x, y, MAIN + 6)
+        self.block(-160, -140, 160, 74)          # the hall and its green
+        self.fields = []
+
+    def cell(self, x, y):
+        return int((x - X0) // G), int((y - Y0) // G)
+
+    def disc(self, on, x, y, r):
+        a, b = self.cell(x, y)
+        n = int(r // G) + 1
+        i, j = max(0, a - n), max(0, b - n)
+        part = np.s_[j:b + n + 1, i:a + n + 1]
+        on[part] |= (self.gx[part] + G / 2 - x) ** 2 + (self.gy[part] + G / 2 - y) ** 2 <= r * r
+
+    def box(self, x0, y0, x1, y1):
+        a, b = self.cell(x0, y0)
+        c, d = self.cell(x1 - .01, y1 - .01)
+        return np.s_[max(0, b):d + 1, max(0, a):c + 1]
+
+    def free(self, x0, y0, x1, y1):
+        if x0 < X0 + 60 or y0 < Y0 + 60 or x1 > X1 - 60 or y1 > Y1 - 60:
+            return False
+        s = self.box(x0, y0, x1, y1)
+        return not (self.full[s].any() or self.wet[s].any() or self.road[s].any() or self.kept[s].any())
+
+    def block(self, x0, y0, x1, y1):
+        self.full[self.box(x0, y0, x1, y1)] = True
+
+    def tread(self, line, half):
+        line = [(float(x), float(y)) for x, y in line]
+        dense = []
+        for (a, b), (c, d) in zip(line, line[1:]):
+            n = max(1, round(math.hypot(c - a, d - b) / 5))
+            dense += [(a + (c - a) * t / n, b + (d - b) * t / n) for t in range(n)]
+        for x, y in dense:
+            self.disc(self.road, x, y, half + 2)
+        self.roads.append((dense + [line[-1]], half, len(self.lots)))
+
+    def untread(self):
+        """Takes back the last road."""
+        self.roads.pop()
+        self.road[:] = False
+        for line, half, _ in self.roads:
+            for x, y in line:
+                self.disc(self.road, x, y, half + 2)
+
+    def trim(self):
+        """Lets the grass have the ends of lanes that lead nowhere."""
+        for n, (line, half, born) in enumerate(self.roads):
+            if half != LANE:
+                continue
+            ends = [p for m, (l, k, _) in enumerate(self.roads) if m != n for p in ((l[0], l[-1]) if k != LANE or m > n else (l[0], l[-1]))]
+            used = [i for i, p in enumerate(line) if any(abs(p[0] - e[0]) < 26 and abs(p[1] - e[1]) < 26 for e in ends)]
+            tip = line[-1]
+            meets = any(math.dist(tip, q) < k + 16 for m, (l, k, _) in enumerate(self.roads) if m != n for q in l[::2])
+            if not meets:
+                self.roads[n] = (line[:max(used, default=0) + 6], half, born)
+
+    def sites(self, w, h, near, reach, roads=None):
+        """Free places for a lot beside the roads: (middle, foot, where its path meets the road)."""
+        for line, half, _ in roads or self.roads:
+            if half <= PATH:
+                continue
+            for x, y in line[self.pick.randrange(4)::4]:
+                if abs(x - near[0]) > reach + 150 or abs(y - near[1]) > reach + 150:
+                    continue
+                back = half + self.pick.choice((5, 9, 14, 22, 34))
+                shift = self.pick.uniform(-.3, .3) * w
+                if self.free(x + shift - w / 2, y - back - h, x + shift + w / 2, y - back):
+                    yield x + shift, y - back, (x + shift, y)
+                for side in (-1, 1):
+                    m, foot = x + side * (back + w / 2), y - 6 - self.pick.uniform(0, 8)
+                    if self.free(m - w / 2, foot - h, m + w / 2, foot) and self.free(m - 4, foot, m + 4, foot + 12):
+                        yield m, foot, (x, y)
+
+    def lane(self, near, reach, w=112, h=112):
+        """Treads the lane that opens the most new places near there."""
+        starts = [(x, y, line, i) for line, half, _ in self.roads if half > PATH for i, (x, y) in enumerate(line) if i % 6 == 0 and math.hypot(x - near[0], y - near[1]) < reach and side(x, y) == side(*near)]
+        best = None
+        for _ in range(150 if starts else 0):
+            x, y, line, i = self.pick.choice(starts)
+            p, q = line[max(0, i - 3)], line[min(len(line) - 1, i + 3)]
+            head = math.atan2(q[1] - p[1], q[0] - p[0]) + self.pick.choice((-1, 1)) * self.pick.uniform(.9, 2.2)
+            bend, far, way, met = self.pick.uniform(-.05, .05), self.pick.uniform(170, 460), [(x, y)], False
+            for step in range(int(far / 10)):
+                bend = max(-.09, min(.09, bend + self.pick.uniform(-.035, .035)))
+                head += bend
+                x, y = x + 10 * math.cos(head), y + 10 * math.sin(head)
+                if not (X0 + 160 < x < X1 - 160 and Y0 + 160 < y < Y1 - 160):
+                    break
+                s = self.box(x - LANE - 6, y - LANE - 6, x + LANE + 6, y + LANE + 6)
+                if self.full[s].any() or self.wet[s].any():
+                    break
+                way.append((x, y))
+                if step > 3 and self.road[s].any():
+                    met = True
+                    break
+            if len(way) < 14:
+                continue
+            close = sum(self.road[self.box(a - 62, b - 62, a + 62, b + 62)].any() for a, b in way[8:-6 if met else None]) / len(way)
+            room = 0
+            for a, b in way[4::9]:
+                room += self.free(a - w / 2, b - 14 - h, a + w / 2, b - 14)
+                room += self.free(a + 14, b - 8 - h, a + 14 + w, b - 8) + self.free(a - 14 - w, b - 8 - h, a - 14, b - 8)
+            off = math.hypot(way[-1][0] - near[0], way[-1][1] - near[1])
+            if not room:
+                continue
+            worth = min(room, 9) * 14 - close * 130 - off * .2 + met * 45
+            if best is None or worth > best[0]:
+                best = worth, way
+        if best is None:
+            return False
+        self.tread(best[1], LANE)
+        return True
+
+    def way(self, a, b, wade=9):
+        """The easiest way on foot between two points: roads are easy, the river is not, lots can't be crossed."""
+        lo = min(a[0], b[0]) - 170, min(a[1], b[1]) - 170
+        hi = max(a[0], b[0]) + 170, max(a[1], b[1]) + 170
+        s, t = self.cell(*a), self.cell(*b)
+        lo, hi = self.cell(max(X0, lo[0]), max(Y0, lo[1])), self.cell(min(X1 - G, hi[0]), min(Y1 - G, hi[1]))
+        cost, back, queue = {s: 0}, {}, [(0, s)]
+        while queue:
+            c, p = heapq.heappop(queue)
+            if p == t:
+                break
+            if c > cost[p]:
+                continue
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    q = p[0] + i, p[1] + j
+                    if (i or j) and lo[0] <= q[0] < hi[0] and lo[1] <= q[1] < hi[1]:
+                        if self.full[max(0, q[1] - 1):q[1] + 2, max(0, q[0] - 1):q[0] + 2].any() and not self.road[q[1], q[0]] and q != t:
+                            continue
+                        e = c + math.hypot(i, j) * (wade if self.wet[q[1], q[0]] and not self.road[q[1], q[0]] else .55 if self.road[q[1], q[0]] else 1)
+                        if e < cost.get(q, 1e9):
+                            cost[q], back[q] = e, p
+                            heapq.heappush(queue, (e, q))
+        if t not in cost:
+            return None
+        out = [t]
+        while out[-1] != s:
+            out.append(back[out[-1]])
+        return out[::-1]
+
+    def short_cut(self, a, b):
+        """A footpath over open ground, where the way between two buildings leaves the roads."""
+        cells = self.way(a, b, 9 if len(self.bridges) < 0 else 1e6)
+        if not cells:
+            return
+        run = []
+        for c in [*cells, None]:
+            if c and not self.road[c[1], c[0]]:
+                run.append((c[0] * G + X0 + G / 2, c[1] * G + Y0 + G / 2))
+                continue
+            if len(run) > 9:
+                wets = [p for p in run if self.wet[self.cell(*p)[::-1]]]
+                if wets:
+                    self.bridges.append(wets[len(wets) // 2])
+                k = 7
+                soft = [(sum(q[0] for q in run[max(0, i - k):i + k + 1]) / len(run[max(0, i - k):i + k + 1]), sum(q[1] for q in run[max(0, i - k):i + k + 1]) / len(run[max(0, i - k):i + k + 1])) for i in range(len(run))]
+                safe = [q if not self.full[self.box(q[0] - 7, q[1] - 7, q[0] + 7, q[1] + 7)].any() else p for p, q in zip(run, soft)]
+                self.tread([run[0], *safe[1:-1], run[-1]], PATH)
+            run = []
+
+
+def grow(nodes, plots, seed=15):
+    """The whole town, one arrival after another."""
+    town, when = Town(seed), soonest({n["id"]: n for n in nodes})
+    pick, at = town.pick, {}
+    after = {}
     for n in nodes:
-        i, p = n["id"], plots[n["id"]]
-        q, mask = MOVED.get(i, p["neighborhood"]), seen(i, p["width"])
+        for p in n["prereqs"]:
+            after.setdefault(p, []).append(n["id"])
+    # the orchards are fields older than most of the town: one on the hill's sunny foot, one beyond the garden
+    for name, x, y in (("Sums orchard", -1120, 330), ("Products orchard", -1180, 880)):
+        town.fields.append((name, x, y))
+        town.block(x - 185, y - 225, x + 185, y + 175)
+        gate = x + 194, y + 20
+        end = min(ROADS[5], key=lambda p: math.dist(p, (gate[0] + 200, gate[1] - 20)))
+        town.tread(curve(gate, ((gate[0] + end[0]) / 2, (gate[1] + end[1]) / 2 + 24), end), LANE)
+    count = {}
+    for turn, n in enumerate(sorted(nodes, key=lambda n: (when[n["id"]], n["id"]))):
+        i = n["id"]
+        for born, line in CROSSINGS:
+            if born == turn:
+                town.tread(line, MAIN - 1)
+        q, mask = MOVED.get(i, plots[i]["neighborhood"]), seen(i, plots[i]["width"])
         signs = 18 * CARDS.get(i, 0)
-        out[q].append({"id": i, "title": n["title"], "kind": "lot", "mask": mask, "signs": signs, "w": mask.width + 2 * SIDE + (36 if i in ALONE else 0) + signs, "h": mask.height + BACK + FRONT})
-    for q, all_ in out.items():
-        for kind in ("square", "green", "green", "mark"):
-            all_.append({"id": f"{q}/{kind}{len(all_)}", "kind": kind, "w": OPEN[kind][0], "h": OPEN[kind][1]})
-    out["blocks"].append({"id": "blocks/pond", "kind": "pond", "w": OPEN["pond"][0], "h": OPEN["pond"][1]})
-    return out
-
-
-def arrange(all_, links, tries):
-    """The rows of every neighborhood, by trying swaps: near what they build on, no row too long, tall buildings together."""
-    pick = random.Random(5)
-    rows, column = {}, {}
-    for c, hoods in COLUMNS.items():
-        for q, n in hoods.items():
-            if n:
-                column[q] = c
-                rows[q] = [all_[q][k::n] for k in range(n)]
-    tall = lambda row: max([96, *(t["h"] for t in row)]) + STREET + 2 * SWAY
-    where, of = {}, {t["id"]: t for q in all_ for t in all_[q]}
-    beside = {}
-    for a, b in links:
-        beside.setdefault(a, []).append(b)
-        beside.setdefault(b, []).append(a)
-    for a in ("climb.2", "take.1"):       # the crocodile and the beaver share a pond
-        beside.setdefault(a, []).extend(["blocks/pond"] * 4)
-        beside.setdefault("blocks/pond", []).extend([a] * 4)
-
-    def lay(c):
-        """Where everything in a column is, and what is wrong with it."""
-        (x0, x1), y, bad = ACROSS[c], 0, 0
-        for q, n in COLUMNS[c].items():
-            if q == "park":
-                y += 420
+        own = [t for t in town.lots if t["q"] == q]
+        count[q] = count.get(q, 0) + 1
+        todo = [{"id": i, "title": n["title"], "kind": "lot", "mask": mask, "signs": signs, "w": mask.width + 14 + (40 if i in ALONE else 0) + signs, "h": mask.height + 14 + (10 if i in ALONE else 0)}]
+        extra = {1: "mark", 3: "green", 6: "square", 8: "green"}.get(count[q])
+        if extra:
+            todo.append({"id": f"{q}/{extra}{count[q]}", "title": "", "kind": extra, "w": OPEN[extra][0], "h": OPEN[extra][1]})
+        if i == "climb.2":
+            todo.append({"id": "pond", "title": "", "kind": "pond", "w": OPEN["pond"][0], "h": OPEN["pond"][1]})
+        for t in todo:
+            home = np.mean([(o["x"], o["foot"] - 50) for o in own] + [SEEDS[q]] * 2, 0) if own else np.array(SEEDS[q])
+            kin = [at[p] for p in n["prereqs"] if p in at]
+            if t["kind"] != "lot":
+                kin = [at[i]] if t["kind"] == "pond" else []
+            if i in BY_WATER and t["kind"] == "lot":
+                home = np.array(BY_WATER[i])
+            reach = 150 + 62 * math.sqrt(len(own) + 1) * 1.25
+            for attempt in range(60):
+                best = None
+                if attempt and not town.lane(home, reach, t["w"], t["h"]):
+                    reach += 40
+                    continue
+                for x, foot, door in town.sites(t["w"], t["h"], home, reach, town.roads[-1:] if attempt else None):
+                    m = x, foot - t["h"] / 2
+                    if side(*m) != side(*SEEDS[q]):
+                        continue
+                    off = math.dist(m, home)
+                    cost = 1.5 * off + .3 * math.hypot(*m) + pick.uniform(0, 70)
+                    cost += .45 * sum(min(500, math.dist(m, k)) for k in kin) / max(1, len(kin))
+                    if i in BY_WATER and t["kind"] == "lot":
+                        cost += 4 * float(np.min(np.hypot(RIVER[:, 0] - x, RIVER[:, 1] - m[1])))
+                    if len(own) > 2:       # with its own kind
+                        cost += 1.2 * max(0, sum(sorted(math.dist(m, (o["x"], o["foot"] - 50)) for o in own)[:2]) / 2 - 170)
+                    for o in town.lots:
+                        d = abs(o["x"] - x) + abs(o["foot"] - foot)
+                        if d < 300:
+                            cost += 45 * (abs(o["foot"] - foot) < 12) + 30 * (abs(o["x"] - x) < 14) + (60 if o["q"] != q and d < 200 else -25 if o["q"] == q and d < 200 else 0)
+                    if off < reach and (best is None or cost < best[0]):
+                        best = cost, x, foot, door
+                if best:
+                    break
+                if attempt:
+                    town.untread()
+                    reach += 25
+            if not best:
+                print("no room for", t["id"])
                 continue
-            for row in rows[q]:
-                used = sum(t["w"] for t in row) + 6 * len(row) + 2 * ALLEY
-                gap, x, h = max(0, x1 - x0 - used) / (len(row) + 1), x0, tall(row)
-                bad += max(0, used - (x1 - x0)) * 40 + max(0, (x1 - x0) * .86 - used) * 3 + h * 6
-                y += h
-                for k, t in enumerate(row):
-                    x += gap + 6
-                    where[t["id"]] = x + t["w"] / 2, y
-                    x += t["w"]
-                    bad += 900 * (t["id"] in BY_WATER) * (k < len(row) - 1) + 900 * (t["id"] in BY_ORCHARD) * (k > 0)
-                bad += 500 * (sum(t["kind"] in ("green", "square", "pond") for t in row) > 2)
-                bad += sum(250 for a, b in zip(row, row[1:]) if a["kind"] == b["kind"] != "lot")
-            y += 50 if q == "board" else 8
-        return bad
-
-    wrong = {c: lay(c) for c in COLUMNS}
-    far = lambda: sum(math.hypot(where[a][0] - where[b][0], (where[a][1] - where[b][1]) * 1.2) ** 1.0 * .5 for a in beside for b in beside[a]) / 2
-    now = sum(wrong.values()) + far()
-    best = now, {q: [list(r) for r in v] for q, v in rows.items()}
-    hoods = [q for q in rows for _ in all_[q]]
-    for n in range(tries):
-        q = pick.choice(hoods)
-        a, b = pick.choice(rows[q]), pick.choice(rows[q])
-        if not a:
-            continue
-        i = pick.randrange(len(a))
-        old = [list(r) for r in rows[q]]
-        if pick.random() < .5 and b:
-            j = pick.randrange(len(b))
-            a[i], b[j] = b[j], a[i]
-        else:
-            t = a.pop(i)
-            b.insert(pick.randint(0, len(b)), t)
-        c = column[q]
-        was, wrong[c] = wrong[c], lay(c)
-        then = sum(wrong.values()) + far()
-        if then < now or pick.random() < math.exp((now - then) / (900 * (1 - n / tries) ** 2 + 1)):
-            now = then
-            if now < best[0]:
-                best = now, {q: [list(r) for r in v] for q, v in rows.items()}
-        else:
-            rows[q] = old
-            lay(c)
-            wrong[c] = was
-    return best[1]
+            _, x, foot, door = best
+            town.block(x - t["w"] / 2, foot - t["h"], x + t["w"] / 2, foot)
+            step = (x, foot + 7)
+            if t["kind"] == "lot":
+                sag = 5 if abs(door[0] - x) > 24 else 0
+                path = [(x + (door[0] - x) * k / 8, foot + 7 + (door[1] - foot - 7) * max(0, k / 8 * 2 - 1) ** 2 + sag * math.sin(math.pi * k / 8)) for k in range(9)]
+                town.tread(path, 3)
+                at[i] = (x, foot - 50)
+            town.lots.append({**t, "q": q, "x": x, "foot": foot, "turn": turn, "door": step})
+        # neighbors tread the short way between their doors
+        me = town.lots[-1] if town.lots[-1]["kind"] == "lot" else next(t for t in reversed(town.lots) if t["kind"] == "lot")
+        for p in n["prereqs"]:
+            o = next((t for t in town.lots if t["id"] == p), None)
+            if o and math.dist(o["door"], me["door"]) < 330:
+                town.short_cut(me["door"], o["door"])
+        town.log.append((len(town.lots), len(town.roads), len(town.bridges)))
+    return town
 
 
-SIDES = {      # how far the side of a column bends out of line, at a height
-    "west edge": lambda y: 46 * math.sin(y / 330 + .6) + 14 * math.sin(y / 130), "west avenue": lambda y: 20 * math.sin(y / 260 + 1),
-    "river": lambda y: 34 * math.sin(y / 250 + 2.2) + 10 * math.sin(y / 110), "east edge": lambda y: 40 * math.sin(y / 300 + 2) + 12 * math.sin(y / 120),
-}
-LEFT = {"west": "west edge", "middle": "west avenue", "east": "river"}
-RIGHT = {"west": "west avenue", "middle": "river", "east": "east edge"}
+def check(town):
+    """The rule, tested on every lot."""
+    lots = town.lots
+    for n, a in enumerate(lots):
+        for b in lots[n + 1:]:
+            if abs(a["x"] - b["x"]) < (a["w"] + b["w"]) / 2 - G and min(a["foot"], b["foot"]) - max(a["foot"] - a["h"], b["foot"] - b["h"]) > G:
+                print("lots overlap:", a["id"], b["id"])
+        s = town.box(a["x"] - a["w"] / 2 + G, a["foot"] - a["h"] + G, a["x"] + a["w"] / 2 - G, a["foot"] - G)
+        if town.road[s].any() or town.wet[s].any():
+            print("something under", a["id"], int(town.road[s].sum()), int(town.wet[s].sum()))
 
 
-def place(rows):
-    """Lots, streets and ways through, in the picture's own measure. Every column comes out equally tall."""
-    lots, streets, alleys, hoods, park = [], [], [], {}, None
-    tall = {q: [max([96, *(t["h"] for t in r)]) + STREET + 2 * SWAY for r in v] for q, v in rows.items()}
-    need = {c: sum(sum(tall[q]) + (50 if q == "board" else 8) for q in v if q != "park") for c, v in COLUMNS.items()}
-    whole = max(need["west"], need["east"], need["middle"] + 400)
-    for c, qs in COLUMNS.items():
-        y = 0
-        spare = (whole - need[c]) / sum(COLUMNS[c].values()) if c != "middle" else 0
-        for q, n in qs.items():
-            if not n:
-                park = y, y + whole - need[c]
-                y = park[1]
-                continue
-            top = y
-            for r, row in enumerate(rows[q]):
-                h = tall[q][r] + spare
-                y += h
-                xs = np.linspace(y - h, y, 9)
-                x0, x1 = max(ACROSS[c][0] + SIDES[LEFT[c]](v) for v in xs), min(ACROSS[c][1] + SIDES[RIGHT[c]](v) for v in xs)
-                wave = zlib.crc32(f"{q}{r}".encode()) % 628 / 100
-                street = lambda x, y=y, wave=wave: y - STREET / 2 - SWAY + SWAY * math.sin(x / 120 + wave)
-                streets.append((c, q, [(x, street(x)) for x in np.arange(ACROSS[c][0] - 60, ACROSS[c][1] + 61, 10)]))
-                used = sum(t["w"] for t in row)
-                # two ways up to the street above, spread along the row
-                ways = {round((len(row) + 1) * f) for f in ((.3, .72) if r % 2 else (.42, .85))}
-                gap = (x1 - x0 - used - ALLEY * len(ways)) / (len(row) + 1)
-                x = x0
-                for k, t in enumerate(row):
-                    if k in ways and 0 < k:
-                        alleys.append((x + gap / 2 + ALLEY / 2, y - h - STREET / 2 - SWAY if r or q in ("blocks", "garden", "measure", "lunch", "sharpen", "art") else None, y - STREET / 2 - SWAY))
-                        x += ALLEY
-                    x += gap
-                    foot = min(street(v) for v in np.linspace(x, x + t["w"], 5)) - STREET / 2
-                    lots.append({**t, "q": q, "x": x, "foot": foot, "room": foot - (y - h) + 0})
-                    x += t["w"]
-                if gap < 2:
-                    print(f"{q} row {r}: only {gap:.0f} between lots")
-            hoods[q] = c, top, y
-            y += 50 if q == "board" else 8
-    return lots, streets, alleys, hoods, park, whole
+def joined(town):
+    """Whether everyone can walk from their door to the hall's along what is trodden."""
+    seen_, queue = np.zeros_like(town.road), [town.cell(20, 92)]
+    while queue:
+        i, j = queue.pop()
+        if 0 <= j < seen_.shape[0] and 0 <= i < seen_.shape[1] and town.road[j, i] and not seen_[j, i]:
+            seen_[j, i] = True
+            queue += [(i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)]
+    for t in town.lots:
+        if t["kind"] == "lot" and not seen_[town.cell(*t["door"])[::-1]]:
+            print("no way to", t["id"])
 
 
-def trees(d, x, y, name, colour, font, on):
-    """An orchard: a row of trees for each number of the table, the first number's own column first."""
-    for r in range(2, 10):
-        d.text((x - 12, y + (r - 2) * 36 + 10), str(r), fill="#3b5e35", font=font, anchor="mm")
-        for c in range(r, 10):
-            cx, cy = x + (c - 2) * 30 + 12, y + (r - 2) * 36 + 10
-            d.ellipse([cx - 11, cy - 13, cx + 11, cy + 9], fill="#4f9a4a", outline="#2f6a3a")
-            d.rectangle([cx - 2, cy + 9, cx + 2, cy + 14], fill="#7a5236")
-            for a, b in ((-5, -5), (4, -2), (-2, 3)):
-                d.ellipse([cx + a - 2, cy + b - 2, cx + a + 2, cy + b + 2], fill=colour)
-            on.append((cx, cy))
-    d.text((x + 6, y + 8 * 36 - 60), name, fill="#26472a", font=ImageFont.load_default(17))
+def hexed(c):
+    return np.array([int(c[k:k + 2], 16) for k in (1, 3, 5)], float)
 
 
-def main(out):
-    layout = json.loads((HERE / "layout.json").read_text())
-    dag = json.loads((HERE.parents[3] / "content/grade4/dag.json").read_text())
-    links = [(p, n["id"]) for n in dag["nodes"] for p in n["prereqs"]]
-    all_ = things(dag["nodes"], layout["plots"])
-    for c, qs in COLUMNS.items():
-        for q, n in qs.items():
-            if n:
-                print(q, len([t for t in all_[q] if t["kind"] == "lot"]), "rows wanted %.1f of %d" % (sum(t["w"] + 6 for t in all_[q]) / (ACROSS[c][1] - ACROSS[c][0] - 60), n))
-    rows = arrange(all_, links, int(sys.argv[2]) if len(sys.argv) > 2 else 30000)
-    lots, streets, alleys, hoods, park, whole = place(rows)
-    check(lots, streets, alleys)
-    for t in lots:       # the avenues over the park's foot and under the wall of books
-        if t["q"] == "art" and t["foot"] - t["h"] < park[1] - 1 or t["q"] == "blocks" and t["foot"] - t["h"] < hoods["board"][2] + 38:
-            print("avenue over", t["id"], round(t["foot"] - t["h"] - park[1]))
-    picture(out, dag, lots, streets, alleys, hoods, park, whole)
-
-
-def check(lots, streets, alleys):
-    """The rule, tested on every pair."""
-    boxes = [(t["x"], t["foot"] - t["h"], t["x"] + t["w"], t["foot"], t["id"]) for t in lots]
-    for n, a in enumerate(boxes):
-        for b in boxes[n + 1:]:
-            if min(a[2], b[2]) - max(a[0], b[0]) > .5 and min(a[3], b[3]) - max(a[1], b[1]) > .5:
-                print("lots overlap:", a[4], b[4])
-        for _, q, line in streets:
-            if any(a[0] < x < a[2] and a[1] < y + STREET / 2 - .5 and y - STREET / 2 + .5 < a[3] for x, y in line if (x < 0) == (a[0] < 0) or True) and lots[n]["q"] == q:
-                print("street under", a[4])
-        for x, top, foot in alleys:
-            if top is not None and a[0] < x + ALLEY / 2 and x - ALLEY / 2 < a[2] and top < a[1] and a[3] < foot + 2 and foot - a[3] < 30:
-                print("way under", a[4])
-
-
-def picture(out, dag, lots, streets, alleys, hoods, park, whole):
-    left, top, right, foot = -1500, -90, 1350, round(whole) + 90
-    im = Image.new("RGB", (right - left, foot - top), "#98ca6c")
+def picture(town, turns=None, names=True):
+    """The town after so many arrivals."""
+    nl, nr, nb = town.log[turns - 1] if turns else (len(town.lots), len(town.roads), len(town.bridges))
+    lots, roads, bridges = town.lots[:nl], town.roads[:nr], town.bridges[:nb]
+    pick = np.random.default_rng(4)
+    # each kind's ground lies around what it has built, wearing off into the grass
+    x, y = town.gx + G / 2, town.gy + G / 2
+    wob = sum(a * np.sin(x / b + c) * np.cos(y / d + e) for a, b, c, d, e in ((16, 61, 1, 47, 2), (10, 23, 4, 31, 0), (6, 11, 2, 13, 5)))
+    near, whose = np.full(x.shape, 1e9), np.zeros(x.shape, int)
+    hoods = list(GROUND)
+    for t in lots:
+        d = np.hypot(np.maximum(0, np.abs(x - t["x"]) - t["w"] / 2 + 20), np.maximum(0, np.abs(y - t["foot"] + t["h"] / 2) - t["h"] / 2 + 20)) + wob
+        won = d < near
+        near[won], whose[won] = d[won], hoods.index(t["q"])
+    ground = np.empty((*x.shape, 3))
+    ground[:] = hexed("#98ca6c")
+    ground += (wob / 5)[..., None]
+    hill = np.hypot((x - HILL[0]) / 1.25, y - HILL[1]) + wob
+    for r in (430, 370):
+        ground[(hill < r)] += 7
+    for k, q in enumerate(hoods):
+        ground[(near < 62) & (whose == k)] = hexed(GROUND[q])
+    im = Image.fromarray(np.clip(ground, 0, 255).astype("uint8")).resize((X1 - X0, Y1 - Y0), Image.NEAREST)
     d = ImageDraw.Draw(im)
-    small, mid, big = (ImageFont.load_default(s) for s in (10, 14, 24))
-    o = lambda x, y: (x - left, y - top)
-    side = lambda c, name, y, k: ACROSS[c][k] + SIDES[name](y)
-    ys = np.arange(top, foot + 1, 6)
-    # the ground of each neighborhood
-    for q, (c, a, b) in hoods.items():
-        v = np.linspace(a - 4, b, 40)
-        d.polygon([o(side(c, LEFT[c], y, 0) - 10, y) for y in v] + [o(side(c, RIGHT[c], y, 1) + 10, y) for y in v[::-1]], fill=GROUND[q])
-    c, (a, b) = "middle", park
-    v = np.linspace(a, b, 30)
-    d.polygon([o(side(c, LEFT[c], y, 0) - 10, y) for y in v] + [o(side(c, RIGHT[c], y, 1) + 10, y) for y in v[::-1]], fill="#8cc55f")
-    # lots, in their neighborhood's colour but paler
+    small, mid, big = (ImageFont.load_default(s) for s in (11, 15, 27))
+    o = lambda a, b: (a - X0, b - Y0)
+    for colour, r in (("#f3e7c6", WET + 6), ("#5a9bd0", WET)):
+        for a, b in RIVER:
+            d.ellipse([*o(a - r, b - r), *o(a + r, b + r)], fill=colour)
+    d.ellipse([*o(-170, -110), *o(170, 130)], fill="#8cc55f")
+    for colour, more in (("#c9a467", 2), ("#e4c48f", 0)):
+        for line, half, _ in roads:
+            for a, b in line:
+                r = half + more
+                d.ellipse([*o(a - r, b - r), *o(a + r, b + r)], fill=colour)
+    crossed = [p for r in [*ROADS, *(l for t, l in CROSSINGS if not turns or t < turns)] for p in r if np.min(np.hypot(*(RIVER - p).T)) < 5]
+    spans = []
+    for p in [*crossed, *bridges]:
+        if all(math.dist(p, s) > 60 for s in spans):
+            spans.append(tuple(p))
+            d.rounded_rectangle([*o(p[0] - 38, p[1] - 13), *o(p[0] + 38, p[1] + 13)], 5, fill="#b98555", outline="#6e4a30", width=3)
+    d.rounded_rectangle([*o(-68, -72), *o(68, 44)], 5, fill="#b98555", outline="#6e4a30", width=3)
+    d.text(o(0, -14), "The hall", fill="white", font=mid, anchor="mm")
+    taken = town.full | town.road | town.wet
+    for n in range(520):        # woods and trees where nobody has built
+        a, b = pick.uniform(X0 + 20, X1 - 20), pick.uniform(Y0 + 20, Y1 - 20)
+        i, j = town.cell(a, b)
+        if near[j, i] > 100 + 110 * math.sin(a / 170) * math.cos(b / 140) and not taken[max(0, j - 4):j + 5, max(0, i - 4):i + 5].any():
+            d.ellipse([*o(a - 14, b - 15), *o(a + 14, b + 12)], fill="#5aa552", outline="#2f6a3a")
+    for name, a, b in town.fields:
+        d.ellipse([*o(a - 178, b - 182), *o(a + 178, b + 172)], fill="#b5dd87", outline="#8a9a4c", width=2)
+        for row in range(2, 10):        # the twos row is the outermost and longest, the nines a single tree
+            r = 34 + (9 - row) * 36
+            for c in range(row, 10):
+                turned = math.radians(-90) + (c - (row + 9) / 2) * min(.62, 33 / r)
+                cx, cy = o(a + r * math.cos(turned) * 1.0, b + 150 + r * math.sin(turned) * 1.0)
+                d.ellipse([cx - 13, cy - 15, cx + 13, cy + 10], fill="#4f9a4a", outline="#2f6a3a")
+                for u, v in ((-6, -5), (4, -3), (-1, 3)):
+                    d.ellipse([cx + u - 2, cy + v - 2, cx + u + 3, cy + v + 3], fill="#e2483d" if name[0] == "S" else "#ffb02e")
+        d.text(o(a, b - 196), name, fill="#26472a", font=big, anchor="mm", stroke_width=3, stroke_fill="#f3f9e6")
     for t in lots:
-        pale = tuple(round(.45 * v + .55 * 255) for v in Image.new("RGB", (1, 1), GROUND[t["q"]]).getpixel((0, 0)))
-        if t["kind"] == "lot":
-            d.rounded_rectangle([*o(t["x"], t["foot"] - t["h"]), *o(t["x"] + t["w"], t["foot"])], 6, fill=pale)
-    paving, kerb = "#e4c48f", "#c9a467"
-    road = lambda pts, w: (d.line([o(*p) for p in pts], kerb, w + 3, joint="curve"), d.line([o(*p) for p in pts], paving, w, joint="curve"))
-    inside = lambda c, line: [(x, y) for x, y in line if side(c, LEFT[c], y, 0) - 14 <= x <= side(c, RIGHT[c], y, 1) + 14]
-    for x, t, b in alleys:
-        if t is not None:
-            road([(x, t), (x, b)], ALLEY - 5)
-    for c, q, line in streets:
-        road(inside(c, line), STREET - 4)
-    wall = hoods["board"][2]
-    for c, a, b in (("west", wall + 25, 0), ("middle", park[0] + 4, 0), ("middle", park[1] - 14, 0)):
-        road([(side(c, LEFT[c], a, 0) - 14, a), (side(c, RIGHT[c], a, 1) + 14, a)], 24)
-    # the avenues and the river
-    mid_x = lambda y: (ACROSS["middle"][1] + ACROSS["east"][0]) / 2 + SIDES["river"](y)
-    for f in (lambda y: ACROSS["west"][0] - 14 + SIDES["west edge"](y), lambda y: ACROSS["east"][1] + 14 + SIDES["east edge"](y)):
-        road([(f(y), y) for y in np.arange(0, whole, 6)], 16)
-    def band(at, wide, colour):
-        for y in range(top, foot):
-            d.line([o(at(y) - wide / 2, y), o(at(y) + wide / 2, y)], colour)
-    road([((ACROSS["west"][1] + ACROSS["middle"][0]) / 2 + SIDES["west avenue"](y), y) for y in np.arange(-40, whole + 30, 6)], 26)
-    band(mid_x, 96, paving)
-    band(mid_x, 50, "#fbf3e0")
-    band(mid_x, 44, "#5a9bd0")
-    for n, y in enumerate((park[0] + 4, park[0] + (park[1] - park[0]) * .62, park[1] - 4, park[1] + (whole - park[1]) * .45, park[1] + (whole - park[1]) * .82)):
-        x = mid_x(y)
-        d.rounded_rectangle([*o(x - 34, y - 11), *o(x + 34, y + 11)], 4, fill="#b98555", outline="#6e4a30", width=2)
-    # the book wall below the Heights
-    for x in np.arange(ACROSS["west"][0] - 4, ACROSS["west"][1] + 4, 9):
-        d.rectangle([*o(x, wall - 4), *o(x + 7, wall + 12)], fill=("#7a5236", "#3d6db5", "#c34a48", "#368e90")[int(x // 9) % 4])
-    # the park: the hall and its plaza, trees, the fountain
-    x, y = (ACROSS["middle"][0] + ACROSS["middle"][1]) / 2, park[0] + (park[1] - park[0]) * .62
-    road([(side("middle", LEFT["middle"], y, 0) - 14, y), (side("middle", RIGHT["middle"], y, 1) + 14, y)], 16)
-    road([(x, y), (x, park[1])], 16)
-    d.ellipse([*o(x - 135, y - 80), *o(x + 135, y + 80)], fill="#f0e2c4", outline="#fbf3e0", width=5)
-    d.rounded_rectangle([*o(x - 68, y - 72), *o(x + 68, y + 14)], 5, fill="#b98555", outline="#6e4a30", width=2)
-    d.text(o(x, y - 30), "The hall", fill="white", font=mid, anchor="mm")
-    pick = random.Random(3)
-    for _ in range(46):
-        a, b = pick.uniform(ACROSS["middle"][0] + 26, ACROSS["middle"][1] - 26), pick.uniform(park[0] + 30, park[1] - 34)
-        if (abs(a - x) > 150 or b < y - 130) and abs(b - y) > 26 and abs(a - x) > 60:
-            d.ellipse([*o(a - 11, b - 12), *o(a + 11, b + 10)], fill="#4f9a4a", outline="#2f6a3a")
-    # what stands on the lots
-    signs = 0
-    for t in lots:
-        x, y, w, h = t["x"], t["foot"], t["w"], t["h"]
+        a, b, w, h = t["x"], t["foot"], t["w"], t["h"]
         if t["kind"] == "lot":
             m, colour = t["mask"], BLOCK[t["q"]]
-            at = round(x + (w - t["signs"] - m.width) / 2) - left, round(y - FRONT - m.height) - top
-            im.paste(Image.new("RGB", m.size, colour), at, m)
-            words, lines = t["title"].split(), [""]
-            for word in words:
-                if d.textlength(f"{lines[-1]} {word}", font=small) > m.width - 8 and lines[-1]:
-                    lines.append("")
-                lines[-1] = f"{lines[-1]} {word}".strip()
-            d.multiline_text((at[0] + m.width / 2, at[1] + m.height * .62), "\n".join(lines), fill="white", font=small, anchor="mm", align="center", spacing=1, stroke_width=1, stroke_fill=colour)
+            c, e = o(a - (t["signs"] + m.width) / 2, b - 6 - m.height)
+            im.paste(Image.new("RGB", m.size, colour), (round(c), round(e)), m)
+            if names:
+                lines = [""]
+                for word in t["title"].split():
+                    if d.textlength(f"{lines[-1]} {word}", font=small) > m.width - 8 and lines[-1]:
+                        lines.append("")
+                    lines[-1] = f"{lines[-1]} {word}".strip()
+                d.multiline_text((c + m.width / 2, e + m.height * .62), "\n".join(lines), fill="white", font=small, anchor="mm", align="center", spacing=1, stroke_width=1, stroke_fill=colour)
             for n in range(CARDS.get(t["id"], 0)):
-                a, b = o(x + w - t["signs"] + 5 + n * 17, y - 12)
-                d.rectangle([a + 5, b - 14, a + 7, b], fill="#7a5236")
-                d.rectangle([a, b - 24, a + 13, b - 13], fill="#fffdf4", outline="#7a5236")
-                signs += 1
-        elif t["kind"] in ("green", "square"):
-            d.ellipse([*o(x, y - h), *o(x + w, y)], fill="#93cf66" if t["kind"] == "green" else "#fbf6e8", outline="#6fae4c" if t["kind"] == "green" else "#c9a467", width=2)
-            d.text(o(x + w / 2, y - h / 2), "green" if t["kind"] == "green" else "monument", fill="#4d4536", font=small, anchor="mm")
-        elif t["kind"] == "pond":
-            d.ellipse([*o(x, y - h), *o(x + w, y)], fill="#5a9bd0", outline="#fbf3e0", width=3)
+                u, v = o(a + w / 2 - t["signs"] + 3 + n * 17, b - 6)
+                d.rectangle([u + 5, v - 14, u + 7, v], fill="#7a5236")
+                d.rectangle([u, v - 24, u + 13, v - 13], fill="#fffdf4", outline="#7a5236")
+        elif t["kind"] == "mark":
+            d.polygon([o(a, b - h), o(a + w / 2 - 8, b - 4), o(a - w / 2 + 8, b - 4)], fill="#ffcf4d", outline="#8a6a1c")
         else:
-            d.polygon([o(x + w / 2, y - h), o(x + w - 8, y - 4), o(x + 8, y - 4)], fill="#ffcf4d", outline="#8a6a1c")
-    # the orchards, in the fields beyond the first adding and multiplying
-    trees_, spot = [], {t["id"]: t for t in lots}
-    for i, name, colour in (("sumof.1", "Sums orchard", "#e2483d"), ("group52.1", "Products orchard", "#ffb02e")):
-        t = spot[i]
-        x = left + 60
-        y = min(max(t["foot"] - 200, 20), whole - 330)
-        a, b = o(x - 26, y - 14), o(x + 262, y + 296)
-        d.rounded_rectangle([*a, *b], 10, fill="#b5dd87", outline="#7a5236", width=2)
-        edge = side("west", LEFT["west"], t["foot"], 0) - 14
-        road([(x + 262, t["foot"] - 0), (edge, t["foot"] + 4)], 14)
-        trees(d, o(x, y)[0], o(x, y)[1], name, colour, mid, trees_)
-    # milestones, along the avenue and the streets of Measuring Corner
-    stones, (c, a, b) = 0, hoods["measure"]
-    for n in range(10):
-        y = a + 12 + n * (b - a - 24) / 9
-        x = mid_x(y) + 43
-        stones += 1
-        d.rounded_rectangle([*o(x - 4, y - 12), *o(x + 5, y)], 3, fill="#ffffff", outline="#4d4536")
-    x0, x1 = side("east", "river", b, 0), side("east", "east edge", b, 1)
-    lane = [l for c, q, l in streets if q == "measure"][-1]
-    for n in range(9):
-        x = x0 + 40 + n * (x1 - x0 - 80) / 8
-        y = np.interp(x, *zip(*lane)) + STREET / 2 + 2
-        stones += 1
-        d.rounded_rectangle([*o(x - 4, y - 10), *o(x + 5, y + 2)], 3, fill="#ffffff", outline="#4d4536")
-    for q, (c, a, b) in hoods.items():
-        x = side(c, LEFT[c], a + 8, 0) + 4
-        w = d.textlength(NAMES[q], font=big)
-        d.rounded_rectangle([*o(x - 6, a - 17), *o(x + w + 8, a + 12)], 6, fill="#fffdf4", outline=BLOCK[q], width=2)
-        d.text(o(x, a - 3), NAMES[q], fill=BLOCK[q], font=big, anchor="lm")
-    print(im.size, "trees", len(trees_), "signs", signs, "milestones", stones, "lots", sum(t["kind"] == "lot" for t in lots))
-    im.save(out)
+            fill, line = {"green": ("#93cf66", "#6fae4c"), "square": ("#fbf6e8", "#c9a467"), "pond": ("#5a9bd0", "#f3e7c6")}[t["kind"]]
+            k = [(a + w / 2 * math.cos(z) * (1 + .07 * math.sin(3 * z + a)), b - h / 2 + h / 2 * math.sin(z) * (1 + .07 * math.cos(2 * z + b))) for z in np.linspace(0, 2 * math.pi, 40)]
+            d.polygon([o(*p) for p in k], fill=fill, outline=line)
+    # milestones, on the old roads out from the hall
+    stones = 0
+    for r, n in ((ROADS[0], 7), (ROADS[1], 3), (ROADS[2], 3), (ROADS[3], 3), (ROADS[4], 3)):
+        spots = [p for p in r if math.hypot(*p) < 1000 and math.hypot(*p) > 170]
+        for k in range(n):
+            a, b = spots[int((k + .5) * len(spots) / n)]
+            stones += 1
+            d.rounded_rectangle([*o(a + 8, b - 13), *o(a + 18, b + 2)], 4, fill="#ffffff", outline="#4d4536")
+    if names:
+        for q in GROUND:
+            own = [t for t in lots if t["q"] == q]
+            if own:
+                c = np.median([(t["x"], t["foot"]) for t in own], 0)
+                own = [t for t in own if abs(t["x"] - c[0]) < 230 and abs(t["foot"] - c[1]) < 420]
+                t = min(own, key=lambda t: t["foot"] - t["h"])
+                p = o(t["x"], t["foot"] - t["h"] - 24)
+                d.text(p, NAMES[q], fill=BLOCK[q], font=big, anchor="mm", stroke_width=4, stroke_fill="#fffdf4")
+    print("lots", sum(t["kind"] == "lot" for t in lots), "bridges", len(spans), "milestones", stones)
+    return im
+
+
+def main(out, story=None):
+    layout = json.loads((HERE / "layout.json").read_text())
+    nodes = json.loads((HERE.parents[3] / "content/grade4/dag.json").read_text())["nodes"]
+    town = grow(nodes, layout["plots"])
+    town.trim()
+    town.road[:] = False
+    for line, half, _ in town.roads:
+        for x, y in line:
+            town.disc(town.road, x, y, half + 2)
+    check(town)
+    joined(town)
+    print(len(town.roads), "roads and paths")
+    whole = picture(town)
+    whole.save(out)
+    if story:
+        size = whole.width // 3, whole.height // 3
+        sheet = Image.new("RGB", (size[0] * 2 + 10, size[1] * 2 + 10), "white")
+        for k, n in enumerate((12, 40, 75, len(nodes))):
+            part = picture(town, n, False).resize(size, Image.LANCZOS)
+            ImageDraw.Draw(part).text((16, 12), f"{n} skills learned", fill="#26472a", font=ImageFont.load_default(30), stroke_width=4, stroke_fill="#fffdf4")
+            sheet.paste(part, (k % 2 * (size[0] + 10), k // 2 * (size[1] + 10)))
+        sheet.save(story)
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])
