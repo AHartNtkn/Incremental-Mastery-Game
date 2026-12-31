@@ -1,8 +1,9 @@
 // "Multiply": two numbers, a rack of digits, and a tray for each digit of the second number, with a place for every
-// column. The component multiplies nothing: each times fact is the player's, put down as digits from the rack, each in
-// the column where it belongs. A digit put on a column is added to what stands there. A number of two figures stands as
-// two digit tiles on one plate, and either tile can be taken to another column, where it is added in turn, or thrown
-// back into the rack. Nothing is carried by itself. With a second number of several digits, a tray has a socket for the
+// column. The component multiplies nothing: each times fact is the player's, put down on a column as digits from the
+// rack, its left figure on the left half and its right figure on the right. A number of two figures stands as two digit
+// tiles on one plate, and either tile can be taken to another column, where it is added to what stands there, or thrown
+// back into the rack. Nothing is carried by itself. A column takes one times fact, takes in one carried digit and gives
+// one away, so that a product can't be got by adding a digit over and over. With a second number of several digits, a tray has a socket for the
 // digit its line is for, and a 0 of the second number set in a column takes that column, what lay there and above moving
 // one up. A tray taken by its grip is emptied into another.
 import { translate, type Svgx } from "dragology";
@@ -12,7 +13,11 @@ import type { Drop, Inlet, Kind, Outlet, Rect, Step, Ui } from "../table";
 
 /** What stands in one column: the number as written there, "" where nothing does. `key` stays with it when it is moved
  *  up, so that it is seen to slide. */
-type Col = { v: string; key: number };
+type Col = {
+  v: string; key: number;
+  /** What it has had: the left and the right figure of its times fact, a digit carried in, a digit carried off. */
+  hi?: boolean; lo?: boolean; got?: boolean; sent?: boolean;
+};
 type Tray = {
   /** The digit of the second number in the socket, by its index as written. */
   m?: number;
@@ -113,19 +118,21 @@ function drops(s: S): Drop<S>[] {
   const f = frame(s), out: Drop<S>[] = [], home = head(s).bZone;
   const all = s.trays.map((_, t) => t);
   if (s.a === undefined || s.b === undefined) return out;
-  // a digit from the rack, added to what stands in a column
-  const places: (DigitPlace & { t: number; i: number })[] = all.flatMap((t) => Array.from({ length: f.n }, (_, i) => {
-    const tray = s.trays[t];
+  // a digit of a times fact, from the rack to the left or the right half of a column
+  const places: (DigitPlace & { t: number; i: number; left: boolean })[] = all.flatMap((t) => Array.from({ length: f.n }, (_, i) => i).flatMap((i) => {
+    const tray = s.trays[t], c = tray.cols[i], r = colRect(f, t, i);
     // the first digit put on a line settles where the line starts
     const skill = tray.got ? "total.1" : lined(s) && empty(tray) ? "line.2" : "along.1";
-    return { t, i, name: `${t}.${i}`, zone: colRect(f, t, i), step: () => ({ skill }) };
+    return [true, false].filter((left) => !c.sent && !(left ? c.hi : c.lo)).map((left) => (
+      { t, i, left, name: `${t}.${i}.${left ? 1 : 0}`, zone: { ...r, x: r.x + (left ? 0 : r.w / 2), w: r.w / 2 }, step: () => ({ skill }) }));
   }));
   out.push(...digitDrops<S>(s.digits, places, RACK, (digits, m) => {
     const p = places.find((x) => x.name === m.to);
     const next = { ...s, digits: { ...digits, laid: {} } };
     if (!p) return next;
-    const v = sum(s.trays[p.t].cols[p.i].v, String(m.d));
-    return set(next, p.t, put(s.trays[p.t], { [p.i]: v }));
+    const c = s.trays[p.t].cols[p.i];
+    const col: Col = { ...c, v: sum(c.v, String(p.left ? m.d * 10 : m.d)), ...(p.left ? { hi: true } : { lo: true }) };
+    return set(next, p.t, { ...s.trays[p.t], cols: s.trays[p.t].cols.map((x, k) => (k === p.i ? col : x)) });
   }));
   // the digits of a second number of several digits: into a socket, and a 0 into a column
   if (lined(s)) [...s.b].forEach((d, k) => {
@@ -147,10 +154,9 @@ function drops(s: S): Drop<S>[] {
         const at = c.v.length - 1 - r, rest = c.v.slice(0, at) + c.v.slice(at + 1);
         out.push({ piece: tile(t, c, r), step: "move", zone: RACK, to: set(s, t, put(tray, { [i]: rest })) });
         for (let j = 0; j < f.n; j++) {
-          if (j === i) continue;
-          const to = sum(tray.cols[j].v, c.v[at]);
-          if (to.length > 4) continue;
-          out.push({ piece: tile(t, c, r), step: carry, zone: colRect(f, t, j), to: set(s, t, put(tray, { [i]: rest, [j]: to })) });
+          if (j === i || c.sent || tray.cols[j].got) continue;
+          const cols = tray.cols.map((x, k) => (k === i ? { ...x, v: rest, sent: true } : k === j ? { ...x, v: sum(x.v, c.v[at]), got: true } : x));
+          out.push({ piece: tile(t, c, r), step: carry, zone: colRect(f, t, j), to: set(s, t, { ...tray, cols }) });
         }
       }
     });
@@ -165,7 +171,7 @@ function drops(s: S): Drop<S>[] {
       for (const u of all) {
         if (u === t) continue;
         const into = s.trays[u];
-        const added: Tray = { ...into, got: true, cols: into.cols.map((c, i) => ({ ...c, v: sum(c.v, tray.cols[i].v) })) };
+        const added: Tray = { ...into, got: true, cols: into.cols.map((c, i) => ({ v: sum(c.v, tray.cols[i].v), key: c.key, hi: c.hi, lo: c.lo })) };
         const left: Tray = { ...(tray.m === undefined ? {} : { m: tray.m }), cols: fresh(f.n), zeros: [] };
         out.push({ piece: `grip${t}`, step: { skill: "total.1" }, zone: trayRect(f, u), to: set(set(s, u, added), t, left) });
       }
@@ -277,7 +283,7 @@ export const multiplication: Kind<S> = {
   kind: "multiplication",
   name: "Multiply",
   skills: {
-    "along.1": "Put a digit from the rack on a column, or take one digit of what stands in a column to another column.",
+    "along.1": "Put a figure of a times fact from the rack on a column, or take one figure of what stands in a column to another.",
     "line.2": "With a second number of several digits, put the first digit of a line in the column where that line starts.",
     "total.1": "Take a tray by its grip and empty it into another tray (and carry in the tray that took it).",
     "multiply.1": "Set a digit of the second number in a tray's socket.",

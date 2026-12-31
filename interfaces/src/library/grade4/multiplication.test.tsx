@@ -16,8 +16,11 @@ function find(s: S, piece: string, want: (t: S) => boolean) {
 type Move = (s: S) => ReturnType<typeof find>;
 const v = (s: S, t: number, i: number) => s.trays[t].cols[i].v;
 const cols = (s: S, t: number) => s.trays[t].cols.map((c) => c.v);
-/** Digit `d` from the rack put on column `i` of tray `t`. */
-const put = (d: number, i: number, t = 0): Move => (s) => find(s, s.digits.ids[d], (x) => v(x, t, i) !== v(s, t, i));
+/** Digit `d` from the rack put on the right half of column `i` of tray `t`, or with `left` on its left. */
+const put = (d: number, i: number, t = 0, left = false): Move => (s) =>
+  find(s, s.digits.ids[d], (x) => v(x, t, i) !== v(s, t, i) && !!x.trays[t].cols[i][left ? "hi" : "lo"] && !s.trays[t].cols[i][left ? "hi" : "lo"]);
+/** A times fact put on column `i`. */
+const fact = (n: number, i: number, t = 0): Move[] => [...(n >= 10 ? [put(Math.floor(n / 10), i, t, true)] : []), ...(n % 10 ? [put(n % 10, i, t)] : [])];
 /** The tile `r` places from the right in column `i`, to column `j`: by default its tens, to the next column. */
 const carry = (t: number, i: number, j = i + 1, r = 1): Move => (s) =>
   find(s, `d${t}.${s.trays[t].cols[i].key}.${r}`, (x) => v(x, t, j) !== v(s, t, j));
@@ -35,18 +38,27 @@ describe("Multiply", () => {
     expect(cols(start("407", "3"), 0).join("")).toBe("");
     expect(multiplication.outlets!(start("407", "3"))).toEqual([]);
   });
-  // 37 × 6: 42, then 18 on the 4 makes 12, whose ten goes on
-  it("multiplies by one digit: the facts are the player's, what stands together is added", () => {
-    const moves = [put(2, 0), put(4, 1), put(8, 1), put(1, 2), carry(0, 1)];
+  // 37 × 6: 42, its 4 on to 18, and the 2 of 22 on
+  it("multiplies by one digit: the facts are the player's, a carried figure is added", () => {
+    const moves = [...fact(42, 0), carry(0, 0), ...fact(18, 1), carry(0, 1)];
     expect(value(play(start("37", "6"), ...moves))).toBe("222");
-    expect(stepsOf(start("37", "6"), ...moves)).toEqual(Array(5).fill("along.1"));
+    expect(stepsOf(start("37", "6"), ...moves)).toEqual(Array(6).fill("along.1"));
   });
-  it("along.1: a wrong fact, a carry forgotten, a ten left standing or the ones carried carries on to the end", () => {
-    const facts = [put(2, 0), put(4, 1), put(8, 1), put(1, 2)];
-    expect(value(play(start("37", "6"), ...facts))).toBe("1122");
-    expect(value(play(start("37", "6"), put(2, 0), put(8, 1), put(1, 2)))).toBe("182");
-    expect(value(play(start("37", "6"), put(2, 0), put(4, 1), put(4, 1), put(1, 2)))).toBe("182");
-    expect(value(play(start("37", "6"), ...facts, carry(0, 1, 2, 0)))).toBe("312");
+  it("along.1: a wrong fact, a carry forgotten or the ones carried carries on to the end", () => {
+    expect(value(play(start("37", "6"), ...fact(42, 0), ...fact(18, 1)))).toBe("1842");
+    expect(value(play(start("37", "6"), ...fact(48, 0), carry(0, 0), ...fact(18, 1), carry(0, 1)))).toBe("228");
+    expect(value(play(start("37", "6"), ...fact(42, 0), carry(0, 0, 1, 0), ...fact(18, 1), carry(0, 1)))).toBe("204");
+  });
+  it("gives no way to add a digit over and over", () => {
+    const has = (s: S, piece: string) => multiplication.drops(s).filter((d) => d.piece === piece && d.step !== "move");
+    // a column takes one right figure
+    const s = play(start("15", "6"), put(5, 0));
+    expect(has(s, s.digits.ids[5]).every((d) => d.to.trays[0].cols[0].v === "5" || d.to.trays[0].cols[0].v === "55")).toBe(true);
+    // and once it has given a figure away takes no more, while the one it went to takes no second
+    const gone = play(s, carry(0, 0, 1, 0));
+    expect(has(gone, gone.digits.ids[5]).every((d) => d.to.trays[0].cols[0].v === "")).toBe(true);
+    const two = play(gone, put(5, 2));
+    expect(has(two, `d0.${two.trays[0].cols[2].key}.0`).every((d) => d.to.trays[0].cols[1].v === "5")).toBe(true);
   });
   it("lets a digit be thrown back", () => {
     const s = play(start("12", "4"), put(8, 0));
