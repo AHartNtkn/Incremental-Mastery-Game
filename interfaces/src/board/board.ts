@@ -320,7 +320,7 @@ export class Board {
       const more = this.m.lines.filter((M) => M !== L && this.slotOf(M) === k);
       L.t = [L, ...more].sort((a, b) => a.x - b.x).flatMap((M) => M.t).filter((q) => q.c !== " ");
       this.m.lines = this.m.lines.filter((M) => !more.includes(M));
-    }
+    } else if (this.nums({ ...L, t: L.t.filter((q) => q.c !== " ") }).length === 1) L.t = L.t.filter((q) => q.c !== " "); // narrow 1s leave gaps, and it holds one number
     L.z = Math.min(this.own ? (W[3] - W[1]) / 0.96 : Z, (W[2] - W[0] - (this.own ? 2 : 12)) / (L.t.length * CELL));
     L.x = (W[0] + W[2] - width(L)) / 2;
     L.y = (W[1] + W[3]) / 2;

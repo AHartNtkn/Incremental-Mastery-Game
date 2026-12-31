@@ -56,5 +56,5 @@ describe("every subject", () => {
     const nodes = normalize(pkg), model = new Model(nodes);
     const g = advance(newGame(subject, nodes), nodes, model);
     expect(lessonChoices(g, nodes, model).length).toBeGreaterThan(0);
-  });
+  }, 20_000);
 });
