@@ -127,6 +127,7 @@ Report, at most 350 words:
 2. What you could not read, reach or make sense of, each with the picture's path and coordinates, worst first.
 3. Whether the screen gives something away, or does for you what the skill is.
 4. What was good to handle.
-5. A score out of 10 for how it is to play, and what would most raise it.""")
+5. Would a player enjoy it even if nothing were being tested? Answer yes or no first, then why. Working without faults is not a reason for yes.
+6. A score out of 10 for how it is to play, and what would most raise it.""")
 else:
     sys.exit(__doc__)

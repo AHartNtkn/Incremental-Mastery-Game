@@ -8,6 +8,8 @@
 
 **Components and problems are made together.** A skill's components and its problems are designed, built and revised at the same time, by makers who work together. Making the problems shows what is wrong with the components, and changing the components changes which problems are possible. So neither is finished first and handed over to the other. Both may be revised many times, and neither is final until they work well together.
 
+**Working isn't enough.** A component or problem is kept only when a playtester says a player would enjoy it even if nothing were being tested. Fixing every fault a playtester lists doesn't make a dull piece good. When a piece works but is dull, its maker starts again from a different idea instead of polishing the one it has. If the new idea is no better, the better of the two is kept and reported as falling short. This is on trial: it's dropped if the first ten pieces remade this way come out no better.
+
 ## Components
 
 **Components.** A component is something on the screen that the player moves or changes to do a skill. Every skill gets one or more components. They are kept in a shared library, `interfaces/`, so that different problems and skills can use the same ones. A component is not a problem: it has no goal or answer of its own. It follows these rules:
