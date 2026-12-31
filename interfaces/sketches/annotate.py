@@ -1,55 +1,166 @@
-"""Walkthrough text from a trace of a subject's CHR program. The part above WORDS knows nothing about the subject."""
-import sys
-from pathlib import Path
-ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'procedure'))
-from chr.language import parse
-from chr.run import Board
-from collections import defaultdict
-prog=parse((ROOT/'content/grade4/methods/program.chr').read_text());b=Board(prog)
+"""Walkthrough text made from a trace of a subject's CHR program.
 
-def facts(b):
-    """Every fact used, grouped by the rule use that asked for it: (rule's mark, [(name, args, squares it filled)])"""
-    asked,out={},defaultdict(list); filled=defaultdict(list); order=[]
-    for (par,piece,ch),sq in zip(b.links,b.wrote):
-        if b.pieces[piece][0]=='rule' and ch is not None and b.marks[ch][0] in b.facts: asked[ch]=par[0]; order.append(ch)
-        if b.pieces[piece][0]=='fact': filled[par[0]].append(sq)
-    for m in order: out[asked[m]].append((b.marks[m][0],b.marks[m][1],filled[m]))
+Every number or digit counts some unit. The givens' units are declared, and one entry for each kind of step says what it
+does to the units and how to put it in words. The engine carries the units along the trace, and refuses a step that puts
+together two counts of different units. The engine knows nothing about the subject.
+"""
+import sys
+from collections import defaultdict
+from fractions import Fraction
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "procedure"))
+from chr.language import parse   # noqa: E402
+from chr.run import Board        # noqa: E402
+
+PROGRAM = (ROOT / "content/grade4/methods/program.chr").read_text()
+
+
+# ---- the engine -------------------------------------------------------------------------------------------------------
+
+class Step:
+    """One mark of a trace, as an entry sees it."""
+    def __init__(self, b, unit, args, asker):
+        self.b, self.unit, self.args, self.asker = b, unit, args, asker
+
+    def value(self, k):
+        a = self.args[k]
+        if type(a) is tuple and (a in self.b.signs or a not in self.b.lines):
+            return self.b.known(a)
+        line = self.b.lines.get(a)
+        return a if line is None else int("".join(str(line[i]) for i in sorted(line, reverse=True) if line[i] != "_"))
+
+    def of(self, k):
+        return self.unit.get(self.args[k])
+
+    def gives(self, k, unit):
+        """Argument k counts this unit. If its unit is known already, the two have to agree."""
+        a = self.args[k]
+        if type(a) is int:
+            return
+        if self.unit.setdefault(a, unit) != unit and self.value(k):
+            raise ValueError(f"{self.value(k)} would count {unit}, and counts {self.unit[a]}")
+
+    def alike(self, j, k):
+        """The two have to count the same unit."""
+        if self.of(j) != self.of(k):
+            raise ValueError(f"{self.value(j)} counts {self.of(j)}, and {self.value(k)} counts {self.of(k)}")
+
+
+def explain(program, start, signs, unit, entries):
+    """Yields the text of each step. An entry is found by the step's name, or by who asked for it and its name. An entry
+    marked whole is not looked into: it is a skill the player has."""
+    b = Board(parse(program))
+    b.run([start, ("right", (0,))], signs)
+    kids = defaultdict(list)
+    for (par, _, child) in b.links:
+        if par and child is not None:
+            kids[par[0]].append(child)
+    def visit(m):
+        said, after = [], []
+        for k in kids[m]:
+            name, args = b.marks[k]
+            e = entries.get((b.marks[m][0], name)) or entries.get(name)
+            if e:
+                text = e["say"](Step(b, unit, args, b.marks[m]))
+                if text:
+                    said.append(text)
+            if not (e and e.get("whole")):
+                after.append(k)
+        if said:
+            yield " ".join(said)
+        for k in after:
+            yield from visit(k)
+    yield from visit(0)
+
+
+def digits(**numbers):
+    return [s for n, v in numbers.items() for s in [*(((n, i), int(c)) for i, c in enumerate(str(v)[::-1])), ((n, len(str(v))), "_")]]
+
+
+# ---- digits: a digit counts ones, tens, hundreds ------------------------------------------------------------------------
+
+PLACE = {1: "one", 10: "ten", 100: "hundred", 1000: "thousand", 10000: "ten thousand", 100000: "hundred thousand"}
+TOP, LOW = {"C"}, {"R"}
+
+def some(v, u):
+    return f"{v} {PLACE[u]}{'' if v == 1 else 's'}"
+
+def put(s, *ks):
+    out = []
+    for k in ks:
+        a, v = s.args[k], s.value(k)
+        if a[0] in LOW or a[0] in TOP and v:
+            out.append(f"Write {v} {'below the line' if a[0] in LOW else 'on top'}, with the {PLACE[s.of(k)]}s.")
     return out
 
-def explain(b,W,unit):
-    """unit: what one in each given square is worth. The worth of every other square is carried along by W's fact entries."""
-    for mark,use in facts(b).items():
-        said=[]
-        for name,args,new in use:
-            w=W[name]; val=[b.known(a) for a in args]; ins=[(a,v) for a,v in zip(args,val) if a not in new]
-            base=next(unit[args[i]] for i in w['base'] if type(args[i]) is tuple and args[i] in unit)
-            for a,rel in zip(args,w['worth']):
-                if rel and type(a) is tuple and a not in unit: unit[a]=base*rel
-                elif rel and type(a) is tuple: assert unit[a]==base*rel or val[args.index(a)]==0,(a,unit[a],base*rel)   # the parts must fit
-            places=[(b.known(s),s,unit.get(s)) for s in new if type(s[0]) is str]
-            idle=w.get('idle') and val[1]==0      # adding nothing is not said
-            if not idle and 'say' in w: said.append(w['say'](*[(v,a) for v,a in zip(val,args)],unit,base))
-            for v,s,u in places:
-                if s[0] in TOP|LOW and (v!=0 or s[0] in LOW): said.append(W['put'](v,s,u))
-        yield ' '.join(said)
+def times(s):
+    u, all_ = s.of(0), 10 * s.value(2) + s.value(3)
+    s.gives(2, 10 * u), s.gives(3, u)
+    return f"{s.value(1)} times {some(s.value(0), u)} is {some(all_, u)}" + (f": {some(s.value(2), 10 * u)} and {some(s.value(3), u)}." if s.value(2) else ".")
 
-# ---- all that is about this subject
-N={1:'ones',10:'tens',100:'hundreds',1000:'thousands',10000:'ten thousands',100000:'hundred thousands'}
-TOP,LOW={'C','K'},{'R','Z'}
-def of(v,u): return f"{v} {N[u][:-1] if v==1 else N[u]}"
-on=lambda a:' on top' if type(a) is tuple and a[0] in TOP else ''
-WORDS=dict(
- times=dict(worth=(1,0,10,1),base=(0,),say=lambda x,y,t,o,U,base:f"{y[0]} times {of(x[0],base)} is {of(10*t[0]+o[0],base)}"+(f": {of(t[0],10*base)} and {of(o[0],base)}." if t[0] else '.')),
- plus=dict(worth=(1,1,10,1),base=(0,1),idle=1,say=lambda a,c,t,o,U,base:f"Add the {c[0]}{on(c[1])} to the {a[0]}: {of(10*t[0]+o[0],base)}."),
- same=dict(worth=(1,1),base=(0,),say=lambda a,c,U,base:f"Only the {a[0]}{on(a[1])} is left."),
- filled=dict(worth=(1,1),base=(0,)),either=dict(worth=(1,1,1),base=(0,1)),
- put=lambda v,s,u:f"Write {v} "+("below the line" if s[0] in LOW else "on top")+f", with the {N[u]}.")
-for x,y in ((283,6),(4070,8),(19068,6)):
-    d=str(x)[::-1]; b.run([("along",("X",y,"C","R",0,0))],[(("X",i),int(c)) for i,c in enumerate(d)]+[(("X",len(d)),"_"),(("C",0),0)])
-    print(f"\n{x} × {y}")
-    for k,line in enumerate(explain(b,WORDS,{**{("X",i):10**i for i in range(len(d))},("C",0):1}),1): print(k,line)
+def plus(s):
+    u = s.of(0)
+    s.gives(1, u), s.gives(2, 10 * u), s.gives(3, u)
+    top = " on top" if s.args[1][0] in TOP else ""
+    say = [f"Add the {s.value(1)}{top} to the {s.value(0)}: {some(10 * s.value(2) + s.value(3), u)}."] if s.value(1) else []
+    return " ".join(say + put(s, 3))
 
-x,y=386,57; X,Y=str(x)[::-1],str(y)[::-1]
-b.run([("sum",("X","Y","K","Z",0))],[(("X",i),int(c)) for i,c in enumerate(X)]+[(("Y",i),int(c)) for i,c in enumerate(Y)]+[(("X",len(X)),"_"),(("Y",len(Y)),"_"),(("K",0),0)])
-print(f"\n{x} + {y}")
-for k,line in enumerate(explain(b,WORDS,{**{(l,i):10**i for l in "XY" for i in range(6)},("K",0):1}),1): print(k,line)
+def same(s):
+    s.gives(1, s.of(0))
+    return " ".join([f"Only the {s.value(0)} on top is left.", *put(s, 1)]) if s.args[0][0] in TOP else ""
+
+DIGITS = {"times": dict(say=times), "plus": dict(say=plus), "same": dict(say=same)}
+
+
+# ---- fractions: a top counts parts, and the bottom says how many of them make a whole -----------------------------------
+
+PART = {2: "half", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth", 10: "tenth", 28: "twenty-eighth", 49: "forty-ninth"}
+
+def parts(v, u):
+    n = PART[u.denominator]
+    return f"{v} {n if v == 1 else 'halves' if n == 'half' else n + 's'}"
+
+def look(s):
+    """Tops of different parts compare only how many, and bottoms compare how big: the more parts in a whole, the smaller."""
+    r, x, y = s.value(2), s.value(0), s.value(1)
+    if s.of(0) is None:
+        return "" if r == "=" else f"A {PART[x]} is {'bigger' if r == '<' else 'smaller'} than a {PART[y]}."
+    return f"{parts(x, s.of(0))} and {parts(y, s.of(1))}: the first has {dict(zip('<=>', ('fewer', 'as many', 'more')))[r]} parts."
+
+def decide(s):
+    """How many settles it once both count the same parts."""
+    s.alike(0, 1)
+    r = s.value(2)
+    return f"Now both count {parts(2, s.of(0))[2:]}: {s.value(0)} is {dict(zip('<=>', ('less than', 'the same as', 'more than')))[r]} {s.value(1)}, so {dict(zip('<=>', ('the second is bigger', 'they are the same', 'the first is bigger')))[r]}."
+
+def judge(s):
+    return f"More parts and bigger parts both count for the same one, so the {'first' if s.value(2) == '>' else 'second'} is bigger."
+
+def recount(s):
+    """Cutting every part into n makes n times as many, each n times smaller."""
+    u, n = s.of(0), s.value(1)
+    s.gives(2, u / n)
+    return f"Cut each {PART[u.denominator]} into {n}: {parts(s.value(0), u)} is {parts(s.value(2), u / n)}."
+
+FRACTIONS = {"compare": dict(say=look, whole=1), ("settle", "compare"): dict(say=decide, whole=1), "judge": dict(say=judge), ("settle", "multiply"): dict(say=recount, whole=1)}
+
+
+# ---- trying it ----------------------------------------------------------------------------------------------------------
+
+def multiply(x, y):
+    signs = digits(X=x) + [(("C", 0), 0)]
+    return PROGRAM, ("along", ("X", y, "C", "R", 0, 0)), signs, {**{("X", i): 10 ** i for i in range(9)}, ("C", 0): 1}, DIGITS
+
+def compare(a, b, c, d, program=PROGRAM):
+    return program, ("comparefractions", ("A", "B", "C", "D", ("r", 0))), digits(A=a, B=b, C=c, D=d), {"A": Fraction(1, b), "C": Fraction(1, d)}, FRACTIONS
+
+if __name__ == "__main__":
+    for title, job in [("283 × 6", multiply(283, 6)), ("4070 × 8", multiply(4070, 8)), ("3/4 and 5/7", compare(3, 4, 5, 7)), ("3/4 and 2/5", compare(3, 4, 2, 5)),
+                       ("3/4 and 5/7, with a wrong step put into the program", compare(3, 4, 5, 7, PROGRAM.replace("multiply(C, B, F), compare(E, F, r)", "multiply(C, D, F), compare(E, F, r)")))]:
+        print(f"\n{title}")
+        try:
+            for k, text in enumerate(explain(*job), 1):
+                print(k, text)
+        except (ValueError, KeyError) as e:
+            print("refused:", type(e).__name__, e)
