@@ -29,6 +29,16 @@ describe("the whole of grade 4's city", () => {
     expect(Object.keys(life.acts).length).toBe(readdirSync(`${folder}/life/acts`).length);
     expect(city.residents.length).toBe(ids.length);
   });
+  it("has people crossing every bridge", () => {
+    const ends = layout.props.filter((p: { art: string }) => p.art.startsWith("bridge-")) as { art: string; x: number; y: number }[];
+    const life = new Life(city, rules), left = new Set(ends.map((p) => p.art.split("-")[1]));
+    expect(left.size).toBe(5);
+    for (let t = 0; left.size && t < 15 * 300; t++) for (const r of life.at(t)) if (r.step) for (const name of left) {
+      const [a, b] = ends.filter((p) => p.art.split("-")[1] === name), x = (a.x + b.x) / 2, y = (a.y + b.y) / 2 + FOOT - 14;
+      if (Math.hypot(r.x - x, r.y - y) < 12) left.delete(name);
+    }
+    expect([...left]).toEqual([]);
+  });
   it("gives every resident a look of their own", () => {
     expect(new Set(Object.values(looksOf(town)).map((l) => `${l.kind}/${l.colour}`)).size).toBe(ids.length);
   });

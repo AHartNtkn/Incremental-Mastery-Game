@@ -95,12 +95,12 @@ def main():
     open_meadow = lambda wide, up, down: lambda x, y: whole(meadow, x, y, wide, wide, up, down) and not under_tree(x, y, wide, up)
     afloat = lambda wide, up, down: lambda x, y: whole(water, x, y, wide, wide, up, down)
     out_at_sea = lambda x, y: y > np.interp(x, ground.COAST[:, 0], ground.COAST[:, 1]) + 40 and whole(water, x, y, 46, 46, 30, 12)
-    clear_of_bridges = lambda y: all(abs(y - b) > 34 for b in plan.BRIDGES)      # fish would be drawn over them
+    clear_of_bridges = lambda y: all(not -46 < y - b.y < 30 for b in plan.BRIDGES.values())      # fish would be drawn over them
     on_river = lambda wide, up, down: lambda x, y: clear_of_bridges(y) and abs(x - plan.x_at(plan.WATER, y)) < plan.RIVER and y < 660 and afloat(wide, up, down)(x, y)
 
     scatter("dolphin", 5, 1, (0, 0), out_at_sea, 140)
     scatter("duck", 4, 3, (8, 34), on_river(12, 18, 16), 150)
-    scatter("fish", 7, 1, (0, 0), on_river(11, 18, 16), 80)
+    scatter("fish", 7, 1, (0, 0), on_river(11, 18, 16), 68)
     scatter("fish", 6, 1, (0, 0), lambda x, y: out_at_sea(x, y), 80)
     scatter("deer", 7, 3, (50, 26), open_meadow(34, 26, 10), 220)
     scatter("songbird", 12, 3, (34, 16), open_meadow(30, 34, 6), 150)

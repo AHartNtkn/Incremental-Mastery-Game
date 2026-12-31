@@ -95,9 +95,49 @@ COLOURS = {   # each neighborhood's own colour, from the palette
     "board": "#2d514a", "blocks": "#3d6db5", "garden": "#54924f", "science": "#368e90", "art": "#b47a8f", "sharpen": "#d57c47",
     "supplies": "#745f99", "measure": "#e3b347", "lunch": "#c34a48",
 }
-BRIDGES = (-206, 48, 150, 418, 556)       # how far down the river each bridge is
 STAIRS = (-560, -330)                     # up to Blackboard Heights
 SQUARE, GREEN = (104, 58), (80, 50)       # room for a monument, and for people to play in
+
+
+class Bridge:
+    """A crossing: the point of the river it is over, how it is turned (radians, as seen from above), half its width, half its
+    length from end to end and how high it climbs, in units."""
+
+    def __init__(self, y, turn, half, long, rise):
+        self.x, self.y, self.turn, self.half, self.long, self.rise = x_at(WATER, y), y, turn, half, long, rise
+
+    def top(self, a):
+        """How high its boards are, `a` from its middle."""
+        return self.rise * max(0, 1 - (a / self.long) ** 2)
+
+    def place(self, a, b=0.0, z=0.0):
+        """Where in the picture a point of it is: `a` along it, `b` across it, z up."""
+        c, s = math.cos(self.turn), math.sin(self.turn)
+        flat, tall = 10 * math.sqrt(.5), 10 * math.sqrt(.5)
+        return self.x + 10 * (a * c - b * s), self.y - flat * (a * s + b * c) - tall * z
+
+    def path(self):
+        """The way over it, from the street on one bank to the street on the other, up and down with its boards."""
+        def out(side, bank):
+            a = side * self.long
+            while side * (self.place(a)[0] - x_at(bank, self.place(a)[1])) < 0:
+                a += side * .05
+            return self.place(a)
+        over = [self.place(self.long * i / 4, 0, self.top(self.long * i / 4)) for i in range(-4, 5)]
+        return [out(-1, WEST_BANK), *over, out(1, EAST_BANK)]
+
+
+# Room to do things together before the hall, for those who live nearest on either side: over a bridge, from the east.
+PLAZA = [{"x": x, "y": 88, "w": 80, "h": 50, "neighborhood": q} for x, q in ((-62, "blocks"), (62, "lunch"))]
+
+# Each bridge (bridges.py draws them) crosses straight over the river, where a street comes down to it on either side.
+BRIDGES = {
+    "bands": Bridge(-206, 0, 1.35, 3.3, .75),
+    "protractor": Bridge(56, 0, 1.9, 3.3, 1.55),
+    "brushes": Bridge(150, .2, 1.4, 3.4, 1.35),
+    "pencils": Bridge(382, -.44, 1.5, 3.9, 1.2),
+    "squares": Bridge(570, -.44, 1.4, 3.9, .9),
+}
 
 
 def line(name):
@@ -295,8 +335,8 @@ def network(hoods, paths):
         s.add(clip(name, "west avenue", "west bank"))
     s.add(part(DOWN["west edge"], hoods["board"]["lanes"][0][0][1], hoods["garden"]["lanes"][-1][0][1]))
     s.add(part(DOWN["east edge"], hoods["supplies"]["lanes"][0][-1][1], hoods["sharpen"]["lanes"][-1][-1][1]))
-    for y in BRIDGES:
-        s.add([(x_at(WEST_BANK, y), y), (x_at(EAST_BANK, y), y)])
+    for b in BRIDGES.values():
+        s.add(b.path())
     foot = ACROSS["board foot"]
     for x in STAIRS:
         s.add([(x, y_at(hoods["board"]["lanes"][-1], x)), (x, y_at(foot, x))])
@@ -323,7 +363,7 @@ def network(hoods, paths):
     for q, h in hoods.items():
         for spot in [*h["spots"], h["square"]]:
             doors[spot["x"], spot["y"]] = s.on((spot["x"], y_at(h["lanes"][spot["lane"]], spot["x"])))
-    at = s.finish(set(doors.values()) | set(joins))
+    at = s.finish(set(doors.values()) | set(joins) | {p for b in BRIDGES.values() for p in b.path()})
     return s, {k: at(p) for k, p in doors.items()}
 
 
@@ -347,6 +387,9 @@ def taken(hoods, s):
     o = lambda x, y: (x - x0, y - y0)
     for a, b in s.links:
         d.line([o(*s.points[a]), o(*s.points[b])], 1, 2 * LANE + 2)
+    for b in BRIDGES.values():      # and nothing before its near side
+        ends = [b.place(a) for a in (-b.long - .6, b.long + .6)]
+        d.polygon([o(*ends[0]), o(*ends[1]), o(ends[1][0], ends[1][1] + 34), o(ends[0][0], ends[0][1] + 34)], 1)
     d.line([o(*p) for p in WATER], 1, 2 * RIVER + 12, joint="curve")
     for h in hoods.values():
         for p in h["spots"]:
@@ -366,6 +409,16 @@ TREES = {"board": ("fir", "fir", "round"), "blocks": ("round", "tall"), "garden"
 
 
 ANYWHERE = ("lot-pines", "lot-orchard", "lot-stump", "lot-flowers", "lot-pond", "lot-grove", "lot-bench", "lot-hedge")     # scenery for any spot
+
+
+def bridge_sides():
+    """The near side of each bridge, a half to a sprite (bridges.py): (sprite, x, y) as for all that stands."""
+    out = []
+    for name, b in BRIDGES.items():
+        for end, half in ((-1, "west"), (1, "east")):
+            x, y = b.place(end * b.long / 2, -b.half)
+            out.append((f"bridge-{name}-{half}", round(x), round(y) - FRONT))
+    return out
 
 
 def props(hoods, s):
@@ -421,7 +474,7 @@ def props(hoods, s):
                 if not x_at(line(QUARTERS[q][4]), y) + 14 < x < x_at(line(QUARTERS[q][5]), y) - 14:
                     continue
                 put(pick.choice(names), x, y, w, d)
-    return out
+    return out + bridge_sides()
 
 
 def main():
@@ -452,7 +505,7 @@ def main():
         "ground": {"x": EDGE[0], "y": EDGE[1]},
         "city": {"x": x, "y": y, "w": w, "h": h},
         "neighborhoods": hoods,
-        "greens": [g for q in planned for g in planned[q]["greens"]],
+        "greens": [*(g for q in planned for g in planned[q]["greens"]), *PLAZA],
         "streets": {"points": s.points, "links": s.links},
         "props": [{"art": a, "x": x, "y": y} for a, x, y in props(planned, s)],
         "plots": old["plots"],

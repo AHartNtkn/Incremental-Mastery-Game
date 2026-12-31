@@ -45,7 +45,7 @@ export const actOf = (acts: Record<string, Act>, does: string, home: string) => 
 };
 
 export const rulesOf = (acts: Record<string, Act>): Rules => ({
-  day: DAY, part: 60, pace: 10.5, reach: 260, spread: 8, apart: 500, small: { every: 12, chance: .5, reach: 260 }, chat: CHAT in acts ? CHAT : undefined, about: ABOUT,
+  day: DAY, part: 60, pace: 10.5, reach: 400, spread: 8, apart: 500, small: { every: 12, chance: .5, reach: 260 }, chat: CHAT in acts ? CHAT : undefined, about: ABOUT,
   activities: { [ABOUT]: { when: DAY, least: 1, seats: [{ x: 0, y: 0, face: 0 }] }, ...Object.fromEntries(Object.entries(acts).map(([name, a]): [string, Activity] => [name, { lasts: a.loop / FRAMES, beat: a.instead && acts[a.instead] ? acts[a.instead].loop / FRAMES : undefined, when: a.when, least: a.least, seats: a.seats.map((s) => ({ x: s.x * ACROSS, y: -s.y * AWAY, face: s.face })) }])) },
 });
 

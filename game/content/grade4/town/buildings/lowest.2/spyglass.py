@@ -1,12 +1,9 @@
-"""Sharp Spyglass: a brass one on three pencil legs, for looking over the yard."""
-
-LIFE = dict(does="stargaze", at=(1.2, 1.5, 6.76), face="right")
+"""A long brass spyglass on its stand, on the roof."""
 
 
 def draw(k):
-    x, y, z = 1.82, 2.0, 6.76
-    for a, b in ((x - .35, x), (x + .35, x)):
-        k.leaning("yellow", a, z, b, z + .8, y, .14, .16)
-    k.box("black", x, y + .3, z, .12, .12, .8)
-    k.leaning("brass", x - .5, z + .75, x + .35, z + 1.35, y - .1, .34, .34)
-    k.leaning("teal", x + .3, z + 1.3, x + .55, z + 1.5, y - .14, .46, .42)
+    for x in (-2.05, -1.8, -1.5):
+        k.leaning("black", x, 6.82, -1.8, 7.3, 1.75, .12, .12)
+    k.leaning("yellow", -1.45, 7.15, -2.05, 7.75, 1.65, .26, .3, colour="#ffee50")
+    k.leaning("cream", -1.98, 7.6, -2.05, 7.75, 1.6, .42, .4)
+    k.leaning("black", -1.38, 7.09, -1.47, 7.17, 1.62, .2, .34)
