@@ -9,6 +9,11 @@ from the streets there are. Where neighbors would have to go a long way round, a
 
 A building's lot is all of the picture that it covers, roof to doorstep, and no lot overlaps another, a street or a path. So
 nothing hides a building or anyone out walking.
+
+The finished town is only where things go. What a player sees depends on what they have learned, in whatever order (Shown):
+a stretch of road is there once someone who lives there needs it, to reach the hall or a neighbor whose skill theirs builds on,
+and gets wider the more use it; a bridge is there once a road in use crosses the river; a green, a pond, a landmark or a
+monument's place once the buildings beside it stand; the woods stand wherever nothing has been made yet.
 """
 import heapq
 import json
@@ -112,7 +117,7 @@ class Town:
         self.pick = random.Random(seed)
         w, h = (X1 - X0) // G, (Y1 - Y0) // G
         self.full, self.wet, self.road, self.kept = (np.zeros((h, w), bool) for _ in range(4))
-        self.roads, self.lots, self.bridges, self.log = [], [], [], []
+        self.roads, self.lots, self.bridges = [], [], []
         self.gx, self.gy = np.meshgrid(np.arange(w) * G + X0, np.arange(h) * G + Y0)
         for x, y in RIVER:
             self.disc(self.wet, x, y, WET + 6)
@@ -376,7 +381,6 @@ def grow(nodes, plots, seed=15):
             o = next((t for t in town.lots if t["id"] == p), None)
             if o and math.dist(o["door"], me["door"]) < 330:
                 town.short_cut(me["door"], o["door"])
-        town.log.append((len(town.lots), len(town.roads), len(town.bridges)))
     return town
 
 
@@ -390,6 +394,102 @@ def check(town):
         s = town.box(a["x"] - a["w"] / 2 + G, a["foot"] - a["h"] + G, a["x"] + a["w"] / 2 - G, a["foot"] - G)
         if town.road[s].any() or town.wet[s].any():
             print("something under", a["id"], int(town.road[s].sum()), int(town.wet[s].sum()))
+
+
+class Shown:
+    """What there is to see for a player who has learned certain skills. The order they learned them in makes no difference."""
+
+    def __init__(self, town, nodes):
+        self.town = town
+        self.points, near, grid = [], [], {}
+        first = []
+        for line, half, _ in town.roads:
+            first.append(len(self.points))
+            for k, p in enumerate(line):
+                self.points.append(p)
+                near.append([])
+                if k:
+                    self.tie(near, len(self.points) - 2, len(self.points) - 1)
+        for i, (x, y) in enumerate(self.points):
+            grid.setdefault((int(x // 26), int(y // 26)), []).append(i)
+        self.road = np.repeat(np.arange(len(town.roads)), [len(l) for l, _, _ in town.roads])
+        def around(i, far):
+            x, y = self.points[i]
+            return [j for a in (-1, 0, 1) for b in (-1, 0, 1) for j in grid.get((int(x // 26) + a, int(y // 26) + b), []) if self.road[j] != self.road[i] and math.dist(self.points[j], (x, y)) < far]
+        for i in range(len(self.points)):       # where roads meet: at the end of one, or where they cross
+            n = self.road[i]
+            tip = i in (first[n], first[n] + len(town.roads[n][0]) - 1)
+            for j in around(i, 26 if tip else 5):
+                self.tie(near, i, j)
+        self.near = near
+        doors = {t["id"]: min(range(len(self.points)), key=lambda i: math.dist(self.points[i], t["door"])) for t in town.lots if t["kind"] == "lot"}
+        hall = min(range(len(self.points)), key=lambda i: math.dist(self.points[i], (20, 92)))
+        self.ways = []        # (the skills it takes, the points of the way)
+        back = self.spread(hall)
+        for i, d in doors.items():
+            if d != hall and d not in back:
+                print("no way to", i)
+            self.ways.append(({i}, self.trace(back, d)))
+        for n in nodes:
+            if n["prereqs"]:
+                back = self.spread(doors[n["id"]])
+                self.ways += [({n["id"], p}, self.trace(back, doors[p])) for p in n["prereqs"]]
+        homes = [t for t in town.lots if t["kind"] == "lot"]
+        back = self.spread(hall)
+        for (_, x, y), skill in zip(town.fields, ("sumof.1", "group52.1")):       # to each orchard's gate
+            self.ways.append(({skill}, self.trace(back, min(range(len(self.points)), key=lambda i: math.dist(self.points[i], (x + 194, y + 20))))))
+        for n, (line, _, _) in enumerate(town.roads):       # straight over the river, for those who live by it on both sides
+            mid = next((p for p in line if np.min(np.hypot(RIVER[:, 0] - p[0], RIVER[:, 1] - p[1])) < 5), None)
+            if mid:
+                homes.sort(key=lambda t: math.dist((t["x"], t["foot"]), mid))
+                need = {t["id"] for bank in (True, False) for t in [t for t in homes if side(t["x"], t["foot"]) == bank][:3]}
+                self.ways.append((need, list(range(first[n], first[n] + len(line)))))
+        self.after = {}
+        for t in town.lots:
+            if t["kind"] != "lot":
+                own = [o for o in homes if t["kind"] not in ("mark",) or o["q"] == t["q"]]
+                own.sort(key=lambda o: math.dist((o["x"], o["foot"]), (t["x"], t["foot"])))
+                self.after[t["id"]] = {o["id"] for o in own[:1 if t["kind"] == "mark" else 2 if t["kind"] == "pond" else 3]}
+
+    def tie(self, near, i, j):
+        d = math.dist(self.points[i], self.points[j]) + .01
+        near[i].append((j, d))
+        near[j].append((i, d))
+
+    def spread(self, start):
+        far, back, queue = {start: 0}, {}, [(0, start)]
+        while queue:
+            d, i = heapq.heappop(queue)
+            if d == far[i]:
+                for j, e in self.near[i]:
+                    if d + e < far.get(j, 1e9):
+                        far[j], back[j] = d + e, i
+                        heapq.heappush(queue, (d + e, j))
+        return back
+
+    @staticmethod
+    def trace(back, i):
+        out = [i]
+        while out[-1] in back:
+            out.append(back[out[-1]])
+        return out
+
+    def after_learning(self, known):
+        """The lots there are, how much each point of the roads is used, and the points of the one old track there always is."""
+        use = np.zeros(len(self.points), int)
+        for need, way in self.ways:
+            if need <= known:
+                use[way] += 1
+        old = self.road == 0
+        self.joins = [(a, b) for need, way in self.ways if need <= known for a, b in zip(way, way[1:]) if self.road[a] != self.road[b]]
+        lots = [t for t in self.town.lots if (t["id"] in known if t["kind"] == "lot" else self.after[t["id"]] <= known)]
+        # a country road goes on out of the town once enough people use it
+        for n in range(1, len(ROADS)):
+            on = np.flatnonzero(self.road == n)
+            busy = np.flatnonzero(use[on] >= 9)
+            if len(busy):
+                use[on[busy[0]:]] = np.maximum(use[on[busy[0]:]], 1)
+        return lots, use, old
 
 
 def joined(town):
@@ -409,10 +509,9 @@ def hexed(c):
     return np.array([int(c[k:k + 2], 16) for k in (1, 3, 5)], float)
 
 
-def picture(town, turns=None, names=True):
-    """The town after so many arrivals."""
-    nl, nr, nb = town.log[turns - 1] if turns else (len(town.lots), len(town.roads), len(town.bridges))
-    lots, roads, bridges = town.lots[:nl], town.roads[:nr], town.bridges[:nb]
+def picture(town, shown, known, names=True):
+    """The town of a player who has learned these."""
+    lots, use, old = shown.after_learning(known)
     pick = np.random.default_rng(4)
     # each kind's ground lies around what it has built, wearing off into the grass
     x, y = town.gx + G / 2, town.gy + G / 2
@@ -439,30 +538,51 @@ def picture(town, turns=None, names=True):
         for a, b in RIVER:
             d.ellipse([*o(a - r, b - r), *o(a + r, b + r)], fill=colour)
     d.ellipse([*o(-170, -110), *o(170, 130)], fill="#8cc55f")
-    for colour, more in (("#c9a467", 2), ("#e4c48f", 0)):
-        for line, half, _ in roads:
-            for a, b in line:
-                r = half + more
-                d.ellipse([*o(a - r, b - r), *o(a + r, b + r)], fill=colour)
-    crossed = [p for r in [*ROADS, *(l for t, l in CROSSINGS if not turns or t < turns)] for p in r if np.min(np.hypot(*(RIVER - p).T)) < 5]
+    # a track where few go, a lane where more do, a paved street where many do
+    most = np.array([h for _, h, _ in town.roads])[shown.road]
+    wide = np.where(use == 0, 0, np.minimum(most, np.where(use < 3, 5, np.where(use < 8, 8, 11))))
+    wide = np.where(old, np.maximum(wide, 5), wide)
+    trodden = np.zeros_like(town.road)
+    dots = list(zip(shown.points, wide, use))
+    for a, b in set(shown.joins):       # from the end of one road on to the next
+        (x0, y0), (x1, y1) = shown.points[a], shown.points[b]
+        dots += [((x0 + (x1 - x0) * k / 6, y0 + (y1 - y0) * k / 6), min(wide[a], wide[b]), min(use[a], use[b])) for k in range(7)]
+    for edge in (2, 0):
+        for (a, b), w, n in dots:
+            if w:
+                e = w + edge
+                d.ellipse([*o(a - e, b - e), *o(a + e, b + e)], fill=("#c9a467" if n >= 3 else "#b3a35c") if edge else "#e4c48f" if n >= 3 else "#d0bb74")
+                if edge:
+                    town.disc(trodden, a, b, w + 3)
     spans = []
-    for p in [*crossed, *bridges]:
-        if all(math.dist(p, s) > 60 for s in spans):
-            spans.append(tuple(p))
-            d.rounded_rectangle([*o(p[0] - 38, p[1] - 13), *o(p[0] + 38, p[1] + 13)], 5, fill="#b98555", outline="#6e4a30", width=3)
+    for (a, b), w, n in zip(shown.points, wide, use):
+        if w and np.min(np.hypot(RIVER[:, 0] - a, RIVER[:, 1] - b)) < 5 and all(math.dist((a, b), q) > 60 for q in spans):
+            spans.append((a, b))
+            if n < 3:       # stepping stones, until enough people cross
+                for k in range(-2, 3):
+                    d.ellipse([*o(a + k * 12 - 5, b - 4), *o(a + k * 12 + 5, b + 4)], fill="#d9d3c4", outline="#6b7d88")
+            else:
+                d.rounded_rectangle([*o(a - 38, b - 13), *o(a + 38, b + 13)], 5, fill="#b98555", outline="#6e4a30", width=3)
     d.rounded_rectangle([*o(-68, -72), *o(68, 44)], 5, fill="#b98555", outline="#6e4a30", width=3)
     d.text(o(0, -14), "The hall", fill="white", font=mid, anchor="mm")
-    taken = town.full | town.road | town.wet
-    for n in range(520):        # woods and trees where nobody has built
+    taken = town.wet | trodden
+    for t in lots:
+        taken[town.box(t["x"] - t["w"] / 2, t["foot"] - t["h"], t["x"] + t["w"] / 2, t["foot"])] = True
+    fields = [f for f, skill in zip(town.fields, ("sumof.1", "group52.1")) if skill in known]
+    taken[town.box(-160, -120, 160, 120)] = True
+    for _, a, b in fields:
+        taken[town.box(a - 185, b - 190, a + 185, b + 175)] = True
+    for n in range(2600):        # woods and trees where nobody has built
         a, b = pick.uniform(X0 + 20, X1 - 20), pick.uniform(Y0 + 20, Y1 - 20)
         i, j = town.cell(a, b)
-        if near[j, i] > 100 + 110 * math.sin(a / 170) * math.cos(b / 140) and not taken[max(0, j - 4):j + 5, max(0, i - 4):i + 5].any():
+        if near[j, i] > 80 and math.sin(a / 210 + 1) + math.cos(b / 180) + .7 * math.sin((a + b) / 95) > pick.uniform(-.6, 2.2) and not taken[max(0, j - 4):j + 5, max(0, i - 4):i + 5].any():
             d.ellipse([*o(a - 14, b - 15), *o(a + 14, b + 12)], fill="#5aa552", outline="#2f6a3a")
-    for name, a, b in town.fields:
+    for name, a, b in fields:
+        planted = 2 + (len(known) - 12) // 5       # in the game a tree is planted with each fact learned; here, about as fast as skills
         d.ellipse([*o(a - 178, b - 182), *o(a + 178, b + 172)], fill="#b5dd87", outline="#8a9a4c", width=2)
         for row in range(2, 10):        # the twos row is the outermost and longest, the nines a single tree
             r = 34 + (9 - row) * 36
-            for c in range(row, 10):
+            for c in range(row, 10 if row < planted + 1 else row):
                 turned = math.radians(-90) + (c - (row + 9) / 2) * min(.62, 33 / r)
                 cx, cy = o(a + r * math.cos(turned) * 1.0, b + 150 + r * math.sin(turned) * 1.0)
                 d.ellipse([cx - 13, cy - 15, cx + 13, cy + 10], fill="#4f9a4a", outline="#2f6a3a")
@@ -492,12 +612,12 @@ def picture(town, turns=None, names=True):
             fill, line = {"green": ("#93cf66", "#6fae4c"), "square": ("#fbf6e8", "#c9a467"), "pond": ("#5a9bd0", "#f3e7c6")}[t["kind"]]
             k = [(a + w / 2 * math.cos(z) * (1 + .07 * math.sin(3 * z + a)), b - h / 2 + h / 2 * math.sin(z) * (1 + .07 * math.cos(2 * z + b))) for z in np.linspace(0, 2 * math.pi, 40)]
             d.polygon([o(*p) for p in k], fill=fill, outline=line)
-    # milestones, on the old roads out from the hall
+    # milestones, on the old roads out from the hall, once lengths and weights are being learned
     stones = 0
-    for r, n in ((ROADS[0], 7), (ROADS[1], 3), (ROADS[2], 3), (ROADS[3], 3), (ROADS[4], 3)):
-        spots = [p for p in r if math.hypot(*p) < 1000 and math.hypot(*p) > 170]
-        for k in range(n):
-            a, b = spots[int((k + .5) * len(spots) / n)]
+    for r, n in ((0, 7), (1, 3), (2, 3), (3, 3), (4, 3)) if known & {"tosmaller.1", "tolarger.1", "joinunits.1"} else ():
+        on = [p for p, w, k in zip(shown.points, wide, shown.road) if k == r and w and 170 < math.hypot(*p) < 1000]
+        for k in range(n if on else 0):
+            a, b = on[int((k + .5) * len(on) / n)]
             stones += 1
             d.rounded_rectangle([*o(a + 8, b - 13), *o(a + 18, b + 2)], 4, fill="#ffffff", outline="#4d4536")
     if names:
@@ -513,6 +633,17 @@ def picture(town, turns=None, names=True):
     return im
 
 
+def another_order(nodes, seed=3):
+    """A player who follows one thing as deep as it goes before starting another."""
+    pick, waiting, out = random.Random(seed), {n["id"]: n for n in nodes}, []
+    while waiting:
+        can = [i for i, n in waiting.items() if all(p in out for p in n["prereqs"])]
+        deep = {i: max([out.index(p) for p in waiting[i]["prereqs"]], default=-1) for i in can}
+        out.append(max(can, key=lambda i: (deep[i], pick.random())))
+        waiting.pop(out[-1])
+    return out
+
+
 def main(out, story=None):
     layout = json.loads((HERE / "layout.json").read_text())
     nodes = json.loads((HERE.parents[3] / "content/grade4/dag.json").read_text())["nodes"]
@@ -524,16 +655,17 @@ def main(out, story=None):
             town.disc(town.road, x, y, half + 2)
     check(town)
     joined(town)
-    print(len(town.roads), "roads and paths")
-    whole = picture(town)
-    whole.save(out)
+    shown = Shown(town, nodes)
+    usual, other = [t["id"] for t in town.lots if t["kind"] == "lot"], another_order(nodes)
+    picture(town, shown, set(usual)).save(out)
     if story:
-        size = whole.width // 3, whole.height // 3
-        sheet = Image.new("RGB", (size[0] * 2 + 10, size[1] * 2 + 10), "white")
-        for k, n in enumerate((12, 40, 75, len(nodes))):
-            part = picture(town, n, False).resize(size, Image.LANCZOS)
-            ImageDraw.Draw(part).text((16, 12), f"{n} skills learned", fill="#26472a", font=ImageFont.load_default(30), stroke_width=4, stroke_fill="#fffdf4")
-            sheet.paste(part, (k % 2 * (size[0] + 10), k // 2 * (size[1] + 10)))
+        parts = [("The first day", usual, 0), ("12 skills", usual, 12), ("40 skills", usual, 40), ("75 skills", usual, 75), ("All 119 skills", usual, 119), ("40 skills, learned in another order", other, 40)]
+        w, h = (X1 - X0) // 3, (Y1 - Y0) // 3
+        sheet = Image.new("RGB", (w * 2 + 10, h * 3 + 20), "white")
+        for k, (name, order, n) in enumerate(parts):
+            part = picture(town, shown, set(order[:n]), False).resize((w, h), Image.LANCZOS)
+            ImageDraw.Draw(part).text((16, 12), name, fill="#26472a", font=ImageFont.load_default(30), stroke_width=4, stroke_fill="#fffdf4")
+            sheet.paste(part, (k % 2 * (w + 10), k // 2 * (h + 10)))
         sheet.save(story)
 
 
