@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avalanche, a rough multiplying game</title>
+<meta name="claude:search" content="A rough, playable sketch of a game about multiplying by one digit. Crates of blocks drop onto shelves, every ten blocks jump to the next shelf as one, and the player says beforehand how many will be left on each shelf.">
+<style>
+body{margin:0;min-height:100vh;background:#8fd3f0;color:#2b2118;font:18px/1.45 Nunito,ui-rounded,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}main{max-width:820px;margin:auto;padding:18px 14px 30px}
+h1{font-size:30px;line-height:1.05;margin:0 0 8px}p{margin:0 0 12px;font-size:20px;font-weight:700;min-height:3em}
+button{font:inherit;font-weight:800;min-height:52px;padding:8px 28px;border:0;border-radius:26px;background:#c2410c;color:#fff;cursor:pointer}
+button:disabled{opacity:.35}button:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+svg{display:block;width:100%;height:auto;border-radius:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+svg text{font-weight:800;text-anchor:middle;pointer-events:none}.grab{cursor:grab}
+</style></head><body><main><h1>Avalanche</h1><p id="ask" aria-live="polite"></p>
+<svg id="b" viewBox="0 0 720 600" role="img" aria-label="Shelves, crates and number tiles"></svg>
+<footer><span id="level"></span><button id="go"></button></footer></main>
+<script>{
+const $=i=>document.getElementById(i),svg=$('b'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const HUE=['#fb923c','#60a5fa','#34d399','#facc15','#c084fc'],DEEP=['#9a3412','#1d4ed8','#047857','#854d0e','#6b21a8'];
+const T=(x,y,s,t,f='#2b2118')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}">${t}</text>`;
+const R=(x,y,w,h,r,f,m='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${m}/>`;
+const pick=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+// each level: how many digits, and how to make a number and a crate count for it; `show` is only watched
+const LEVELS=[{show:1,x:()=>[4,3]},{x:()=>[pick(3,9),pick(4,9)]},{x:()=>[pick(13,49),pick(3,7)]},{x:()=>[pick(26,98),pick(6,9)]},{x:()=>[pick(123,989),pick(4,9)]},{x:()=>[[3334,3],[1667,6],[1429,7],[1112,9]][pick(0,3)]}];
+let lv=0,X,m,n,laid={},held=null,run=null,phase='set',last='';
+const dig=k=>+String(X).padStart(6,'0')[5-k];
+const x0=k=>720-(k+.5)*(720/n),SW=()=>Math.min(170,720/n-16),SH=356,RK=d=>[43+d*70.5,556];
+const slot=k=>[x0(k),440];
+function fresh(){const o=X;let t=0;do{[X,m]=LEVELS[lv].x()}while((String(X*m)[0]==='0'||X===o||(lv>1&&lv<5&&dig(0)*m<10))&&t++<50);n=String(X*m).length;if(LEVELS[lv].show)n=2;laid={};run=null;phase='set';held=null}
+function tile(x,y,c,o=''){return`<g ${o}>${R(x-29,y-33,58,66,12,'#dbeafe','stroke="#2b2118" stroke-width="3"')}${T(x,y+13,36,c)}</g>`}
+function draw(){
+ const show=LEVELS[lv].show;let h=R(0,0,720,600,0,'#bfe8fa')+R(0,380,720,220,0,'#7cc36a')+(show?'':R(0,508,720,92,0,'#b98258'));
+ for(let k=0;k<n;k++){const x=x0(k),w=SW(),d=dig(k),left=run?run.crates[k]:m;
+  if(d)for(let j=0;j<left;j++){const y=20+j*24;h+=R(x-34,y,68,22,4,'#d9a05b','stroke="#5b3a1e" stroke-width="2.5"')+T(x,y+17,17,d)}
+  h+=R(x-w/2,SH,w,16,6,'#a16207','stroke="#5b3a1e" stroke-width="3"');
+  const p=run?run.pile[k]:0,bw=(w-10)/10;
+  for(let i=0;i<p;i++)h+=R(x-w/2+5+(i%10)*bw,SH-14-Math.floor(i/10)*14,bw-1.5,12.5,2,HUE[k],`stroke="${DEEP[k]}"`);
+  if(run&&run.now===k)h+=T(x,SH-22-Math.max(1,Math.ceil(p/10))*14,30,p);
+  if(!show){const[sx,sy]=slot(k),t=laid[k],end=run&&run.done>k,ok=end&&t===p;
+   if(end)h+=R(sx-40,sy-44,80,88,16,ok?'#15803d':'#dc2626');
+   h+=t===undefined?R(sx-29,sy-33,58,66,12,'#ffffffaa','stroke="#2b2118" stroke-width="3" stroke-dasharray="7 6"')+T(sx,sy+13,34,'?','#6b7280'):tile(sx,sy,t,phase==='set'?`class="grab" data-s="${k}" data-d="${t}" opacity="${held&&held.from===k?.25:1}"`:'');
+  }}
+ if(run&&run.fly)h+=run.fly;
+ if(!show)for(let d=0;d<10;d++)h+=tile(...RK(d),d,phase==='set'?`class="grab" data-d="${d}"`:'opacity=".5"');
+ if(held)h+=tile(held.x,held.y,held.d);
+ svg.innerHTML=h;
+ $('level').textContent=show?'First, watch':`Level ${lv} of ${LEVELS.length-1}`;
+ const g=$('go');g.disabled=phase==='run'||(phase==='set'&&!show&&Object.keys(laid).length<n);
+ g.textContent=phase==='won'?(lv===LEVELS.length-1?'Play again':'Next'):phase==='lost'?'Try another':'Drop the crates';
+ $('ask').textContent=phase==='run'?last:phase==='set'?(show?'Each crate holds 4 blocks. A shelf can hold 9 blocks, never ten. Drop the crates and watch.':
+  lv===1?`${m} crates of ${X} blocks will drop. How many blocks will be left on each shelf? Drag a number under each one.`:'How many blocks will be left on each shelf? Put a number under every shelf, then drop the crates.'):last;
+}
+async function go(){
+ if(phase==='won'){lv=(lv+1)%LEVELS.length;fresh();return draw()}
+ if(phase==='lost'){fresh();return draw()}
+ const show=LEVELS[lv].show,slow=show?2.2:1;phase='run';last=show?'3 crates of 4 blocks…':'Here they come…';run={pile:Array(n+1).fill(0),crates:Array(n).fill(m),now:0,done:0};
+ for(let k=0;k<n;k++){run.now=k;const d=dig(k);draw();await wait(300);
+  if(d)for(let j=0;j<m;j++){run.crates[k]--;run.pile[k]+=d;draw();await wait(240*slow)}
+  if(show&&k===0){last='12 blocks. That is too many for one shelf…';draw();await wait(1800)}
+  while(run.pile[k]>9){run.pile[k]-=10;const a=x0(k),b=x0(k+1);
+   if(show){last='Ten orange blocks turn into 1 blue block on the next shelf. 2 stay.'}
+   for(let f=1;f<=8;f++){const u=f/8;run.fly=R(a+(b-a)*u-13,SH-60-150*u*(1-u)+30*u,26,24,5,HUE[k+1],`stroke="${DEEP[k+1]}" stroke-width="3"`)+T(a+(b-a)*u,SH-43-150*u*(1-u)+30*u,14,k?'':'10');draw();await wait(34*slow)}
+   run.fly='';run.pile[k+1]++;draw();await wait(120*slow)}
+  if(show&&k===0)await wait(1800);
+  run.done=k+1;draw();await wait(350)}
+ run.now=-1;const bad=[...Array(n).keys()].filter(k=>laid[k]!==run.pile[k]).length,shown=[...Array(n).keys()].reverse().map(k=>run.pile[k]).join(' ');
+ phase=show||!bad?'won':'lost';
+ last=show?'3 crates of 4 are 12: 1 blue block worth ten, and 2 orange ones. In the next one, you say what will be left before they drop.':bad?`The shelves were left with ${shown}. The red ones are not what you said. Here is a new one to try.`:`Exactly as you said: ${m} times ${X} is ${X*m}.`;
+ draw();
+}
+$('go').onclick=go;
+const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+svg.onpointerdown=e=>{const t=e.target.closest('[data-d]');if(!t||phase!=='set')return;const[x,y]=at(e);held={d:+t.dataset.d,x,y,from:t.dataset.s===undefined?undefined:+t.dataset.s};svg.setPointerCapture(e.pointerId);draw()};
+svg.onpointermove=e=>{if(held){[held.x,held.y]=at(e);draw()}};
+svg.onpointerup=()=>{if(!held)return;if(held.from!==undefined)delete laid[held.from];if(held.y>300&&held.y<505)for(let k=0;k<n;k++)if(Math.abs(held.x-x0(k))<360/n)laid[k]=held.d;held=null;draw()};
+svg.onpointercancel=()=>{held=null;draw()};
+fresh();draw();
+}</script></body></html>
