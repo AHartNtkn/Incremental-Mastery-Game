@@ -78,6 +78,11 @@ export const SOUNDS = {
   },
   /** An upgrade standing up in its place. */
   upgrade: (o: Out, at: number) => { breath(o, at, 1100, 0.18, 0.5); tone(o, at + 0.75, 130, 0.25, 0.015, 0.3, 90); bar(o, at + 0.85, G4, 0.12); },
+  /** A knuckle on a small door, and the door coming open: something hidden has been found. */
+  knock: (o: Out, at: number) => {
+    for (const [t, k] of [[0, 1], [0.17, 0.75]]) { tone(o, at + t, 300, 0.3 * k, 0.004, 0.13, 215); tone(o, at + t, 710, 0.07 * k, 0.003, 0.06); }
+    breath(o, at + 0.5, 900, 0.09, 0.35); bar(o, at + 0.85, E4, 0.07); bar(o, at + 1.02, A4, 0.07);
+  },
   /** The town's income collected. */
   collect: (o: Out, at: number) => { bar(o, at, G3, 0.1); bar(o, at + 0.09, C5, 0.13); bar(o, at + 0.24, A4, 0.1); },
 } as const;
