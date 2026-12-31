@@ -74,7 +74,13 @@ export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
  *  (scenery/<name>, buildings/<node>/building, buildings/<node>/ground for what lies under it, buildings/<node>/<upgrade id>, monuments/<id>). Art it leaves out comes from game/content/town-defaults/;
  *  every skill needs a plot in layout.json (game/tools/place_plots.py). Chosen inputs, the town's art (design.md "The town is
  *  the screen": the layout and the art are ours), never derived from learner data. */
-export type TownFiles = { layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite> };
+export type TownFiles = { hidden?: Record<string, HiddenFile>; layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite> };
+
+/** hidden.json, by name: something in the town that does a little turn when it happens to be tapped, and that nothing points
+ *  out. Its drawings are side by side in hidden/<name>.png, each `wide` pixels; its middle is at (x, y); `foot` is the
+ *  y it stands at, just past what it is part of, so that it is drawn over it; `tap` is the part of a drawing that answers; `play` is the drawing to show at each tenth of a
+ *  second; and `sound` is one of the town's (src/ui/sound.ts). */
+export type HiddenFile = Point & { wide: number; foot: number; tap: Point & { w: number; h: number }; play: number[]; sound: string };
 
 /** A monument and its one puzzle (note 88 §4c), named by id. The puzzle is a chosen input (note 76 §4 item 5),
  *  written as a module of the subject (interfaces/src/<subject>/puzzles.ts) that names the skills its moves use.

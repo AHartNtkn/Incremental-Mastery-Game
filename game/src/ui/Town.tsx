@@ -9,12 +9,13 @@
 // the mark of what appears when it fills (the bubble's own icon), so the player can always tell that it is moving and what
 // comes next.
 
-import { memo, useEffect, useRef, type ReactNode } from "react";
+import { memo, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Flourish, Node, Point, Sprite } from "../content/schema";
 import type { Standing, Town as TownLayout } from "../content/town";
 import { GLIDE, PopUp, PopUpgrade, ShutBook, type Arriving, type Under } from "./Arrival";
 import { inside, middle, useCamera } from "./camera";
 import { useGlide, type Frame } from "./motion";
+import { play, type SOUNDS } from "./sound";
 
 export type Bubble = { kind: "build" | "research" | "harvest" | "more"; label: string; dim?: boolean };
 
@@ -48,6 +49,16 @@ function BubbleMark({ b, onClick }: { b: Bubble; onClick: () => void }) {
 /** One image of the town's art, its centre at (x, y). */
 const Art = ({ sprite, x = 0, y = 0 }: { sprite?: Sprite; x?: number; y?: number }) =>
   sprite ? <image href={sprite.src} x={x - sprite.width / 2} y={y - sprite.height / 2} width={sprite.width} height={sprite.height} /> : null;
+
+/** Something hidden doing its turn, once. */
+function Turn({ of, done }: { of: TownLayout["hidden"][number]; done: () => void }) {
+  const [i, setI] = useState(0), over = i >= of.play.length;
+  useEffect(() => { const h = setInterval(() => setI((n) => n + 1), 100); return () => clearInterval(h); }, []);
+  useEffect(() => { if (over) done(); }, [over]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (over) return null;
+  const { width, height, src } = of.art;
+  return <svg x={-of.wide / 2} y={of.y - of.foot - height / 2} width={of.wide} height={height} viewBox={`${of.play[i] * of.wide} 0 ${of.wide} ${height}`}><image href={src} width={width} height={height} /></svg>;
+}
 
 /** Something standing in the town: its art, the upgrades laid over it, and the layer under it; or a book, which draws itself. */
 type Stands = Point & Standing & { key: string; over?: Sprite[]; fresh?: boolean; moving?: ReactNode };
@@ -124,6 +135,12 @@ export function Town(props: {
     }),
   ];
 
+  // What is hidden does its turn when tapped, one at a time, and never while something else has the player's eye.
+  const [found, setFound] = useState<TownLayout["hidden"][number]>();
+  const turning = !props.still && !coming ? found : undefined;
+  useEffect(() => { if (props.still || coming) setFound(undefined); }, [props.still, coming]);
+  if (turning) stands.push({ key: `hidden:${turning.name}`, x: turning.x, y: turning.foot, moving: <Turn of={turning} done={() => setFound(undefined)} /> });
+
   // Everything with a bubble that is out of view, at the edge toward it; those that would overlap are one mark, which goes
   // to the nearest.
   const f = camera.frame, c = middle(f), k = camera.marks;
@@ -150,6 +167,10 @@ export function Town(props: {
           <rect className="hit" x={-68} y={-60} width={136} height={104} />
           {props.hall && <g transform={`translate(0,-44) scale(${k})`}><BubbleMark b={props.hall} onClick={() => props.onBubble("hall")} /></g>}
         </g>
+        {props.town.hidden.map((h) => (
+          <rect key={h.name} className="hit" x={h.x - h.wide / 2 + h.tap.x} y={h.y - h.art.height / 2 + h.tap.y} width={h.tap.w} height={h.tap.h}
+            onClick={(e) => { e.stopPropagation(); if (!found && !coming) { play(h.sound as keyof typeof SOUNDS); setFound(h); } }} />
+        ))}
         {views.map((p) => {
           const at = plots[p.node.id];
           const here = props.arriving?.id === p.node.id ? props.arriving : undefined;
