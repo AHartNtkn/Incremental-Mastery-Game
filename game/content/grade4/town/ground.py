@@ -4,6 +4,7 @@ the middle of them the city's streets, neighborhoods and plaza, with the shadows
     python3 game/content/grade4/town/ground.py
 
 makes scenery/ground.png. Run it after plan.py, and after changing the drawing of anything plan.py's props use.
+Then run wildlife.py, which finds the animals' homes on it.
 
 What lies flat is painted on a map first, one mark for each pixel of the picture, so any shape can have any edge. The map
 then covers the land, the hills and the terrace, and light and shadow fall on it as on everything else.
