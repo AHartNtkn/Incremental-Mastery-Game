@@ -5,6 +5,7 @@
 
 import type { ReactNode } from "react";
 import type { Sprite } from "../content/schema";
+import type { SOUNDS } from "./sound";
 import { stretch, useProgress } from "./motion";
 
 export type Arriving = {
@@ -20,6 +21,10 @@ export type Arriving = {
 /** Milliseconds: the view's glide, the unfolding, and the quiet look at the finished building. */
 export const GLIDE = 1500, UNFOLD = 2600, LOOK = 1900, UPGRADE = 1500;
 export const lasts = (a: Arriving) => (a.upgrade ? UPGRADE : GLIDE + UNFOLD + LOOK);
+
+/** The sounds of it, each with the milliseconds after its start: the paper as it opens, and the building as it sets down. */
+export const soundsOf = (a: Arriving): [keyof typeof SOUNDS, number][] =>
+  a.upgrade ? [["upgrade", 0]] : [["paper", GLIDE * 0.8 + UNFOLD * 0.18], ["land", GLIDE * 0.8 + UNFOLD * 0.9]];
 
 /** Where a building's art meets the ground, in town units below its plot (tools/art/art.ts, "its base near y = 20"). */
 const BASE = 20;

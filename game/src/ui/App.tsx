@@ -8,7 +8,8 @@ import {
   DAY_MS, advance, buildReward, learnedCount, nowDays, perDayOf, settle, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
-import { lasts, type Arriving } from "./Arrival";
+import { lasts, soundsOf, type Arriving } from "./Arrival";
+import { isQuiet, play, setQuiet } from "./sound";
 import { lessMotion } from "./motion";
 import { Town, type Bubble, type PlotView } from "./Town";
 import { townOf } from "../content/town";
@@ -71,6 +72,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [gain, setGain] = useState<{ text: string; k: number } | null>(null);
   const [note, setNote] = useState<{ title: string; text: string } | null>(null);
   const [monument, setMonument] = useState<string | null>(null);
+  const [hushed, setHushed] = useState(isQuiet);
   const [playing, setPlaying] = useState<string | null>(null);
   // the building or upgrade arriving now; it starts once its card is closed, and a tap ends it
   const [arriving, setArriving] = useState<Arriving | undefined>();
@@ -78,7 +80,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   useEffect(() => {
     if (!arriving || waiting) return;
     const h = setTimeout(() => setArriving(undefined), lessMotion() ? 0 : lasts(arriving));
-    return () => clearTimeout(h);
+    const calls = lessMotion() ? [] : soundsOf(arriving).map(([name, at]) => play(name, at));
+    return () => { clearTimeout(h); calls.forEach((off) => off()); };
   }, [arriving, waiting]);
 
   useEffect(() => {
@@ -111,7 +114,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const ripe = g.purse.center;
   const perDay = perDayOf(g, nodes);
   const untilFull = daysUntilFull(g.purse, perDay);
-  const collectAll = () => { setGain({ text: `+${inspiration(ripe)}`, k: Date.now() }); setG((x) => { const y = settle(x, nodes); return { ...y, purse: collect(y.purse) }; }); };
+  const collectAll = () => { play("collect"); setGain({ text: `+${inspiration(ripe)}`, k: Date.now() }); setG((x) => { const y = settle(x, nodes); return { ...y, purse: collect(y.purse) }; }); };
   const day = dayBar(g);
   // When each building's research next comes (core/game.ts researchForecast): replayed one
   // day per slice whenever the state the planner reads changes; the last answer stays up meanwhile.
@@ -299,8 +302,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           onClose={() => setOpen(null)}
         />
       )}
+      <button className="corner mute" aria-pressed={hushed} aria-label="Sound off" title={hushed ? "Sound on" : "Sound off"} onClick={() => { setQuiet(!hushed); setHushed(!hushed); }}>{hushed ? "🔇" : "🔉"}</button>
       {/* Prototype only: move the clock on a day, to see what the town does over time. */}
-      <button className="ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model))}>⏩</button>
+      <button className="corner ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model))}>⏩</button>
       {dev && <DevTools g={g} setG={setG} pkg={pkg} nodes={nodes} onArrive={() => {
         const last = g.events.filter((e) => e.kind === "lesson" && e.ok && e.node && byId.has(e.node)).at(-1);
         if (last) setArriving({ id: last.node!, label: `${ICON.harvest} +${inspiration(last.perDay ?? 0)} a day`, k: Date.now() });

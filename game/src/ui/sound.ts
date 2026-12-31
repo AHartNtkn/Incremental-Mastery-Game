@@ -1,0 +1,93 @@
+// The town's sounds: soft, short and low, made here from a few plain tones, so there is no sound file to load. They
+// never ask for attention, and there are none while a problem is open. The browser lets a page make sound only once
+// the player has touched it, so the first sound waits for that.
+
+const KEY = "mastery-town:quiet";
+let quiet = (() => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } })();
+export const isQuiet = () => quiet;
+export function setQuiet(on: boolean) {
+  quiet = on;
+  try { localStorage.setItem(KEY, on ? "1" : "0"); } catch { /* it still holds until the page closes */ }
+  if (live) live.out.gain.setTargetAtTime(on ? 0 : LEVEL, live.ctx.currentTime, 0.05);
+}
+
+/** How loud the whole of it is. */
+const LEVEL = 0.5;
+type Out = { ctx: BaseAudioContext; out: GainNode };
+let live: (Out & { ctx: AudioContext }) | undefined;
+
+/** Where every sound goes: a low-pass that takes off any edge, then the volume. */
+export function outOf<C extends BaseAudioContext>(ctx: C): { ctx: C; out: GainNode } {
+  const out = ctx.createGain(), soft = ctx.createBiquadFilter();
+  out.gain.value = LEVEL;
+  soft.type = "lowpass";
+  soft.frequency.value = 2600;
+  out.connect(soft).connect(ctx.destination);
+  return { ctx, out };
+}
+
+/** One struck tone that swells in over `rise` seconds and dies away over about `fall`. */
+function tone({ ctx, out }: Out, at: number, hz: number, loud: number, rise: number, fall: number, to = hz) {
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.frequency.setValueAtTime(hz, at);
+  if (to !== hz) o.frequency.exponentialRampToValueAtTime(to, at + fall * 0.4);
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(loud, at + rise);
+  g.gain.setTargetAtTime(0, at + rise, fall / 5);
+  o.connect(g).connect(out);
+  o.start(at);
+  o.stop(at + rise + fall * 1.6);
+}
+/** A wooden bar struck with a soft mallet: its note, and the faint fourth harmonic that dies first. */
+function bar(o: Out, at: number, hz: number, loud: number) {
+  tone(o, at, hz, loud, 0.012, 1.5);
+  tone(o, at, 4 * hz, loud * 0.1, 0.008, 0.35);
+}
+/** Paper or dust: a breath of noise around one pitch. */
+function breath({ ctx, out }: Out, at: number, hz: number, loud: number, lasts: number) {
+  const n = Math.ceil(ctx.sampleRate * lasts), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  const src = ctx.createBufferSource(), band = ctx.createBiquadFilter(), g = ctx.createGain();
+  src.buffer = buf;
+  band.type = "bandpass";
+  band.frequency.value = hz;
+  band.Q.value = 0.8;
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(loud, at + lasts * 0.35);
+  g.gain.linearRampToValueAtTime(0, at + lasts);
+  src.connect(band).connect(g).connect(out);
+  src.start(at);
+}
+
+// Every note is one of C D E G A, so any that meet sound well together.
+const C4 = 261.63, E4 = 329.63, G4 = 392, A4 = 440, C5 = 523.25, G3 = 196;
+
+/** Each sound, laid down from time `at` (seconds). */
+export const SOUNDS = {
+  /** The sheet of paper opening. */
+  paper: (o: Out, at: number) => { breath(o, at, 1300, 0.26, 0.7); breath(o, at + 0.45, 1000, 0.18, 0.8); },
+  /** The building setting down, and the notes of what it adds. */
+  land: (o: Out, at: number) => {
+    // the thump, and the same an octave up for speakers too small for it
+    tone(o, at, 105, 0.42, 0.02, 0.5, 62); tone(o, at, 210, 0.14, 0.02, 0.35, 124);
+    breath(o, at, 380, 0.2, 0.9);
+    bar(o, at + 0.35, C4, 0.16); bar(o, at + 0.6, E4, 0.14); bar(o, at + 0.85, G4, 0.13);
+  },
+  /** An upgrade standing up in its place. */
+  upgrade: (o: Out, at: number) => { breath(o, at, 1100, 0.18, 0.5); tone(o, at + 0.75, 130, 0.25, 0.015, 0.3, 90); bar(o, at + 0.85, G4, 0.12); },
+  /** The town's income collected. */
+  collect: (o: Out, at: number) => { bar(o, at, G3, 0.1); bar(o, at + 0.09, C5, 0.13); bar(o, at + 0.24, A4, 0.1); },
+} as const;
+
+/** Play a sound, `wait` milliseconds from now. Returns how to call it off. */
+export function play(name: keyof typeof SOUNDS, wait = 0): () => void {
+  const h = setTimeout(() => {
+    if (quiet || typeof AudioContext === "undefined") return;
+    live ??= outOf(new AudioContext());
+    const o = live;
+    const go = () => SOUNDS[name](o, o.ctx.currentTime + 0.02);
+    if (o.ctx.state === "running") go();
+    else o.ctx.resume().then(go, () => {});
+  }, wait);
+  return () => clearTimeout(h);
+}
