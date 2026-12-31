@@ -10,6 +10,8 @@
 - *The game estimates how well the player remembers each skill*, and uses those estimates to choose each day's reviews.
 - *Lessons have limits.* A retry gives a new problem, not the same one. After a set number of failed tries the lesson ends, and the player has to wait before taking it again. A failed lesson earns no inspiration.
 
+**Walkthroughs.** A walkthrough leads the player through a problem's intended solution, one step at a time. Each step tells the player which move to make, and the player makes it. Nothing plays by itself. Walkthroughs appear in two places: as the worked example that opens a lesson, and after a wrong submitted answer, whether in practice, a scored problem or a review. A wrong submitted answer is the only kind of miss there is.
+
 ## The game loop
 
 - *The game is built around the learning.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
