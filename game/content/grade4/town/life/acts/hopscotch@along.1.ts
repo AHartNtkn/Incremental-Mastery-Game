@@ -1,5 +1,6 @@
-/** Counting in threes along the front bricks of the Patchwork Terrace (buildings/along.1/paving.py): a hop takes three
- *  bricks, which light up, and calls their number: 3, 6, 9 and, arms thrown up, "10"! The friend says no, shows how it
+/** Counting in threes on the bricks of the Patchwork Terrace (buildings/along.1/paving.py): a hop takes three bricks,
+ *  which light up, and calls their number. Along the back row and home along the front one, all on the right of the
+ *  terrace, where no neighbor's roof stands in the way: 3, 6, 9 and, arms thrown up, "10"! The friend says no, shows how it
  *  is done, with great dignity: 3, 6, 9... 10. A silence, a fit of laughing, and they do it hand in hand: 3, 6, 9, 12. */
 import type { Dot, Solids, V3 } from "../../../../../src/life/draw";
 import type { Act, Arm, Body, Face, Pose } from "../../../../../src/life/figure";
@@ -7,15 +8,18 @@ import { span, swing } from "../../../../../src/life/motion";
 import { C45 } from "../../../../../src/life/pixels";
 
 /** Where seat 0 stands in the building (building.json). */
-const AT = { x: -4.3, y: -1.45 };
-/** The middle of the j-th brick of paving.py's front row, from seat 0; one starts on brick 0 and counts from brick 1. */
-const brick = (j: number) => -4.55 + .7 * j - AT.x;
-/** The middle of that row, to hop along, and a place behind the bricks, to stand and watch. */
-const ROW = -1.71 - AT.y, BACK = -.8 - AT.y;
-/** Where one is after n hops of three bricks each. */
-const land = (n: number) => (n ? brick(3 * n) : 0);
-/** The friend's seat, and where the first one watches from. */
-const SEAT = { x: 6.5, y: BACK }, ASIDE = 3;
+const AT = { x: 1.35, y: -.75 };
+type Spot = { x: number; y: number };
+/** A place in the building's units, from seat 0. */
+const at = (x: number, y: number): Spot => ({ x: x - AT.x, y: y - AT.y });
+/** The middles of paving.py's two rows of bricks, to hop on. */
+const FRONT = -1.71, REAR = -1.21;
+/** Where one starts, behind the bricks, and lands after each hop: three bricks further every time. */
+const PATH = [at(AT.x, AT.y), at(2.1, REAR), at(4.2, REAR), at(3.15, FRONT), at(1.4, FRONT)];
+/** The same for the middle of the two hand in hand, who need more room on the left. */
+const BOTH = [at(1.9, AT.y), at(2.1, REAR), at(4.1, REAR), at(3.15, FRONT), at(1.9, FRONT)];
+/** The friend's seat, and where the first one watches from, both behind the bricks. */
+const SEAT = at(3.1, -.6), ASIDE = at(3.9, -.65);
 /** Half the distance between the two hand in hand. */
 const APART = .6;
 
@@ -30,7 +34,6 @@ const TWELVE = RUN3 + 3 * HOP + DOWN, HOME = 528;
 
 const within = (k: number, a: number, b: number) => k >= a && k < b;
 const part = (k: number, a: number, b: number) => Math.min(1, Math.max(0, span(k, a, b)));
-type Spot = { x: number; y: number };
 
 /** Hands hanging. */
 const rest: Arm[] = [[-1, .12, .06, -.34], [1, .12, .06, -.34]];
@@ -46,11 +49,14 @@ const hopping = (k: number, a: number): [number, number] => { const n = Math.min
 const flight = (t: number) => part(t, UP, DOWN);
 /** Crouch, fly and give at the knees on landing. */
 const bounce = (t: number) => (within(t, UP, DOWN) ? .6 * Math.sin(Math.PI * flight(t)) : within(t, 1, UP) || within(t, DOWN, DOWN + 2) ? -.14 : 0);
-const along = (k: number, a: number) => { const [n, t] = hopping(k, a); return land(n) + (land(n + 1) - land(n)) * swing(flight(t)); };
-/** One hopping on their own, to the right: a hand ahead and a hand behind, both low. */
+const along = (k: number, a: number, path = PATH): Spot => {
+  const [n, t] = hopping(k, a), from = path[n], to = path[Math.min(4, n + 1)], u = swing(flight(t));
+  return { x: from.x + (to.x - from.x) * u, y: from.y + (to.y - from.y) * u };
+};
+/** One hopping on their own: a hand ahead and a hand behind, both low. */
 const hopper = (k: number, a: number): Spot & Pose => {
-  const [, t] = hopping(k, a), air = bounce(t);
-  return { x: along(k, a), y: ROW, face: 1, hop: air, arms: [[1, .1, .42, -.26 + .2 * Math.max(0, air)], [-1, .1, -.42, -.1 + .2 * Math.max(0, air)]] };
+  const [n, t] = hopping(k, a), air = bounce(t), face: Face = n < 2 ? 1 : 3, ahead = n < 2 ? 1 : -1, up = .2 * Math.max(0, air);
+  return { ...along(k, a), face, hop: air, arms: [[ahead, .1, .42, -.26 + up], [ahead === 1 ? -1 : 1, .1, -.42, -.1 + up]] };
 };
 
 const triumph = (k: number): Pose => ({ face: 0, hop: .26 * Math.abs(Math.sin((k - TEN1) * Math.PI / 10)), arms: [[-1, .3, 0, .46], [1, .3, 0, .46]], blink: true });
@@ -65,53 +71,51 @@ const laugh = (k: number, late: number): Pose => {
 };
 /** Side by side, facing us: the outer hand swings up with each hop, the inner one is in the other's (drawn as a stand). */
 const pair = (k: number, side: -1 | 1): Spot & Pose => {
-  const [, t] = hopping(k, RUN3), air = bounce(t), done = k >= TWELVE + 4;
+  const [, t] = hopping(k, RUN3), air = bounce(t), done = k >= TWELVE + 4, c = along(k, RUN3, BOTH);
   return {
-    x: along(k, RUN3) + side * APART, y: ROW, face: 0,
+    x: c.x + side * APART, y: c.y, face: 0,
     hop: done ? .24 * Math.abs(Math.sin((k - TWELVE - 4) * Math.PI / 10)) : air,
     arms: [[side, .28, 0, done ? .46 : -.1 + .4 * Math.max(0, air)]], blink: done,
   };
 };
+/** Where one of the pair is at its start or its end. */
+const beside = (p: Spot, side: -1 | 1): Spot => ({ x: p.x + side * APART, y: p.y });
 
-const START: Spot = { x: 0, y: 0 };
-const JOINING: Spot = { x: land(4) - 1.6, y: ROW };
+const START = PATH[0], END = PATH[4];
+/** Where the first one comes up to the friend, to hear the same "10". */
+const JOINING = at(3.05, FRONT);
 
 function first(k: number): Spot & Pose {
-  if (k < RUN1) return { ...START, ...go(k, 2, RUN1, START, { x: 0, y: ROW }, stand(1, within(k, 6, 8))) };
+  if (k < RUN1) return { ...START, ...stand(1, within(k, 6, 8)) };
   if (k < TEN1) return hopper(k, RUN1);
-  const end = { x: land(4), y: ROW };
-  if (k < NO + 12) return { ...end, ...triumph(k) };
+  if (k < NO + 12) return { ...END, ...triumph(k) };
   // The finger and the cross: the arms sink, and they turn to look.
-  if (k < SULK) return { ...end, face: 3, arms: rest, blink: within(k, SULK - 8, SULK - 6) };
-  if (k < TRUDGE) return { ...end, face: 3, ...droop(k) };
-  if (k < THERE) return go(k, TRUDGE, THERE, end, { x: ASIDE, y: BACK }, { ...droop(k), face: 3, step: Math.floor(k / 5) % 4 });
-  const aside = { x: ASIDE, y: BACK };
+  if (k < SULK) return { ...END, face: 1, arms: rest, blink: within(k, SULK - 8, SULK - 6) };
+  if (k < TRUDGE) return { ...END, face: 1, ...droop(k) };
+  if (k < THERE) return go(k, TRUDGE, THERE, END, ASIDE, { ...droop(k), face: 1, step: Math.floor(k / 5) % 4 });
   // Still low when the friend begins, then up to watch.
-  if (k < JOIN) return { ...aside, ...stand(within(k, THERE, THERE + 6) ? 0 : k < RUN2 ? 3 : 1, k % 47 < 2), hop: -.16 * (1 - swing(part(k, RUN2 + 6, RUN2 + 16))) };
-  if (k < JOINED) return go(k, JOIN, JOINED, aside, JOINING, walk(k, 1));
-  if (k < LAUGH) return { ...JOINING, ...stand(1, within(k, HUSH + 14, HUSH + 16)) };
+  if (k < JOIN) return { ...ASIDE, ...stand(within(k, THERE, THERE + 6) ? 0 : 3, k % 47 < 2), hop: -.16 * (1 - swing(part(k, RUN2 + 6, RUN2 + 16))) };
+  if (k < JOINED) return go(k, JOIN, JOINED, ASIDE, JOINING, walk(k, 3));
+  if (k < LAUGH) return { ...JOINING, ...stand(3, within(k, HUSH + 14, HUSH + 16)) };
   if (k < BACKUP) return { ...JOINING, ...laugh(k, 0) };
-  if (k < RUN3) return go(k, BACKUP, RUN3 - 6, JOINING, { x: -APART, y: ROW }, k < RUN3 - 6 ? walk(k, 3) : { face: 0, arms: rest });
+  if (k < RUN3) return go(k, BACKUP, RUN3 - 6, JOINING, beside(BOTH[0], -1), k < RUN3 - 6 ? walk(k, 3) : { face: 0, arms: rest });
   if (k < HOME) return pair(k, -1);
-  return go(k, HOME, LOOP - 4, { x: land(4) - APART, y: ROW }, START, k < LOOP - 4 ? walk(k, 3) : stand(1));
+  return go(k, HOME, LOOP - 14, beside(BOTH[4], -1), START, k < LOOP - 14 ? walk(k, 0) : stand(1));
 }
 
-/** Where the friend steps out to from behind, to count. */
-const FRONT: Spot = { x: 0, y: ROW };
 function friend(k: number): Spot & Pose {
   if (k < NO) return { ...SEAT, ...stand(3, k % 53 < 2), hop: k >= TEN1 + 4 ? 0 : -.05 * Math.max(0, Math.sin(Math.PI * part((k - RUN1) % HOP, DOWN, HOP))) };
-  const end = { x: land(4), y: ROW };
   if (k < SULK + 8) return { ...SEAT, face: 0, lean: -.04, arms: [[-1, .4, .05, .22 + .06 * Math.sin(k * Math.PI / 5)], [1, .12, .06, -.34]], hold: finger };
-  if (k < TRUDGE + 34) return go(k, SULK + 8, TRUDGE + 34, SEAT, { x: 0, y: BACK }, walk(k, 3));
-  if (k < RUN2) return go(k, TRUDGE + 34, RUN2 - 4, { x: 0, y: BACK }, FRONT, k < RUN2 - 4 ? walk(k, 0) : stand(1));
+  if (k < TRUDGE + 8) return { ...SEAT, ...stand(3) };
+  if (k < RUN2) return go(k, TRUDGE + 8, RUN2 - 8, SEAT, START, k < RUN2 - 8 ? walk(k, 3) : stand(1));
   if (k < TEN2) return hopper(k, RUN2);
-  if (k < HUSH) return { ...end, ...proud, blink: within(k, TEN2 + 22, TEN2 + 24) };
+  if (k < HUSH) return { ...END, ...proud, blink: within(k, TEN2 + 22, TEN2 + 24) };
   // Slowly it dawns: down off the toes, and a look at the other one.
-  if (k < LAUGH) return { ...end, ...(k < HUSH + 8 ? proud : stand(3, within(k, HUSH + 18, HUSH + 20))) };
-  if (k < BACKUP) return { ...end, ...laugh(k, 3) };
-  if (k < RUN3) return go(k, BACKUP, RUN3 - 6, end, { x: APART, y: ROW }, k < RUN3 - 6 ? walk(k, 3) : { face: 0, arms: rest });
+  if (k < LAUGH) return { ...END, ...(k < HUSH + 8 ? proud : stand(1, within(k, HUSH + 18, HUSH + 20))) };
+  if (k < BACKUP) return { ...END, ...laugh(k, 3) };
+  if (k < RUN3) return go(k, BACKUP, RUN3 - 6, END, beside(BOTH[0], 1), k < RUN3 - 6 ? walk(k, 1) : { face: 0, arms: rest });
   if (k < HOME) return pair(k, 1);
-  return go(k, HOME, HOME + 30, { x: land(4) + APART, y: ROW }, SEAT, k < HOME + 30 ? walk(k, 3) : stand(3));
+  return go(k, HOME, HOME + 30, beside(BOTH[4], 1), SEAT, k < HOME + 30 ? walk(k, 1) : stand(3));
 }
 
 const INK = "#2b2140", PAPER = "#faf3e0", RED = "#c34a48", BLUE = "#1e3986";
@@ -130,22 +134,21 @@ function pose(seat: number, k: number): Pose {
 
 /** When the lights of each count go out. */
 const COUNTS = [[RUN1, TRUDGE], [RUN2, BACKUP], [RUN3, HOME + 30]];
-const lit = (k: number, j: number) => COUNTS.some(([a, off]) => {
-  const g = Math.floor((j - 1) / 3), i = (j - 1) % 3;
-  return within(k, a + g * HOP + UP + 3 * (i + 1), off);
-});
+/** The twelve in the order they are counted: the back row left to right, then the front row right to left. */
+const BRICKS = [
+  ...[7, 8, 9, 10, 11, 12].map((i) => at(-4.2 + .7 * i, REAR)),
+  ...[13, 12, 11, 10, 9, 8].map((j) => at(-4.55 + .7 * j, FRONT)),
+];
+const lit = (k: number, n: number) => COUNTS.some(([a, off]) => within(k, a + Math.floor(n / 3) * HOP + UP + 3 * (n % 3 + 1), off));
 /** Each three in a colour of their own, so that they can be counted. */
 const THREES = ["#f4964c", "#e16052"];
-const lights = Array.from({ length: 12 }, (_, n) => {
-  const j = n + 1;
-  return {
-    x: brick(j), y: 1.5,
-    draw: (s: Solids, k: number) => {
-      s.floor = [0, 0, 0, 0];
-      if (lit(k, j)) s.box(THREES[Math.floor(n / 3) % 2], 0, -1.93 - AT.y - 1.5, 0, .6, .42, .1);
-    },
-  };
-});
+const lights = BRICKS.map((b, n) => ({
+  x: b.x, y: 1.5,
+  draw: (s: Solids, k: number) => {
+    s.floor = [0, 0, 0, 0];
+    if (lit(k, n)) s.box(THREES[Math.floor(n / 3) % 2], 0, b.y - .22 - 1.5, 0, .6, .42, .1);
+  },
+}));
 
 // What they call out.
 
@@ -180,7 +183,7 @@ const called = (k: number, a: number, until: number): string | undefined => {
 /** Who says what, and where. */
 function said(k: number, who: 0 | 1): [string, Spot] | undefined {
   // Nothing to say.
-  if (who === 1 && within(k, HUSH + 2, LAUGH - 2)) return ["...", { x: land(4) - .8, y: ROW }];
+  if (who === 1 && within(k, HUSH + 2, LAUGH - 2)) return ["...", { x: (END.x + JOINING.x) / 2, y: END.y }];
   // Ha, ha: turn and turn about.
   if (within(k, LAUGH + 2, BACKUP - 2) && (k - LAUGH + who * 9) % 18 < 11) return ["ha", who ? friend(k) : first(k)];
   if (who === 0) {
@@ -193,7 +196,7 @@ function said(k: number, who: 0 | 1): [string, Spot] | undefined {
     // Hand in hand they call it together, from between them.
     if (within(k, RUN3, HOME)) {
       const [n, at] = hopping(k, RUN3);
-      if (at >= DOWN || (n === 3 && k >= TWELVE)) return [String(3 * (n + 1)), { x: along(k, RUN3), y: ROW }];
+      if (at >= DOWN || (n === 3 && k >= TWELVE)) return [String(3 * (n + 1)), along(k, RUN3, BOTH)];
     }
   }
   return undefined;
@@ -212,7 +215,7 @@ const speech = (who: 0 | 1) => ({
 // Their hands, joined, across the gap between them.
 const HELD: [number, number] = [RUN3 - 6, HOME];
 const hands = {
-  x: (k: number) => (within(k, ...HELD) ? along(Math.max(k, RUN3), RUN3) : 0), y: ROW - .05,
+  x: (k: number) => along(Math.max(k, RUN3), RUN3, BOTH).x, y: (k: number) => along(Math.max(k, RUN3), RUN3, BOTH).y - .05,
   draw: (s: Solids, k: number) => {
     if (!within(k, ...HELD)) return;
     s.floor = [0, 0, 0, 0];
@@ -226,14 +229,14 @@ const hands = {
 // Confetti over the twelve.
 const BITS = ["#e16052", "#f9cc69", "#5596c4", "#98ca6c", "#eeada4", "#ac98c4"];
 const confetti = {
-  x: land(4), y: NEAR + .1,
+  x: BOTH[4].x, y: NEAR + .1,
   draw: (s: Solids, k: number): Dot[] => {
     s.floor = [0, 0, 0, 0];
     return Array.from({ length: 46 }, (_, i) => {
       const t = k - TWELVE - (i * 7) % 13, z = 2.5 - t * .065 + (i * 17 % 29) * .08;
       if (t < 0 || z < .1 || z > 3.6 || k >= LOOP - 6) return [];
       const x = ((i * 29 % 46) / 45 - .5) * 3.8 + .1 * Math.sin((t + i * 5) / 4);
-      const at = (dx: number, dz: number): Dot => [x + dx, 0, z + dz + ROW - (NEAR + .1), BITS[i % BITS.length]];
+      const at = (dx: number, dz: number): Dot => [x + dx, 0, z + dz + BOTH[4].y - (NEAR + .1), BITS[i % BITS.length]];
       return [at(0, 0), at(.1, 0), ...(i % 2 ? [at(0, .14), at(.1, .14)] : [])];
     }).flat();
   },

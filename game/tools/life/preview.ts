@@ -3,7 +3,7 @@
 //         --frames 0,8,16    these moments instead, three to a row
 //         --seats 1          only this many of its seats taken
 //         --on perimeter.1   at that building with all its upgrades, where its building.json puts it, and with its creatures;
-//                            --bare leaves the upgrades out that it doesn't need
+//                            and the finished neighbors that stand before it in the city; --bare leaves the upgrades out that it doesn't need
 //         --thing            with a red box standing in for the building's own thing
 //     npx tsx tools/life/preview.ts <subject> wild <name> <out.png>           eighteen moments of an animal (src/life/wild.ts), the
 //         --frames 0,8,16    these moments instead, six to a row         cross marking its home
@@ -82,6 +82,15 @@ if (what === "creatures") {
   const slug = (t?: string) => (t ?? "").toLowerCase().trim().replace(/\s+/g, "-"), file = (l: Entry) => `${slug(l.does)}@${option.on?.replaceAll(":", "-")}`, here = plan?.lives.find((l) => slug(l.does) === name.split("@")[0]);
   if (plan && !here) throw new Error(`${option.on} has no life called ${name}`);
   const at = `${folder}/../buildings/${option.on?.replaceAll(":", "-")}`, layers = plan ? ["ground", "building", ...plan.upgrades.map((u) => u.id).filter((u) => !option.bare || here!.needs?.includes(u))].map((n) => `${at}/${n}.png`).filter(existsSync).map(layer) : [];
+  // The finished buildings that stand nearer us in the city and cover part of this one, from the farthest to the nearest.
+  type Plot = { x: number; y: number };
+  const plots = plan ? (JSON.parse(readFileSync(`${folder}/../layout.json`, "utf8")) as { plots: Record<string, Plot> }).plots : {}, own = plots[option.on ?? ""];
+  const before = Object.entries(plots).filter(([, p]) => p.y > own.y && p.y < own.y + 136 && Math.abs(p.x - own.x) < 200).sort(([, a], [, b]) => a.y - b.y).flatMap(([id, p]) => {
+    const dir = `${folder}/../buildings/${id.replaceAll(":", "-")}`;
+    if (!existsSync(`${dir}/building.json`)) return [];
+    const { upgrades = [] } = JSON.parse(readFileSync(`${dir}/building.json`, "utf8")) as { upgrades?: { id: string }[] };
+    return ["building", ...upgrades.map((u) => u.id)].map((n) => `${dir}/${n}.png`).filter(existsSync).map((f) => ({ picture: layer(f), x: p.x - own.x, y: p.y - own.y }));
+  });
   const creatures = await Promise.all((plan?.lives ?? []).filter((l) => l.creature && l !== here && file(l) !== act.instead && existsSync(`${folder}/acts/${file(l)}.ts`)).map(async (l) => ({ act: await load<Act>("acts", file(l)), at: l.at })));
   const w = plan ? 190 : 130, h = plan ? 146 : 100, cx = plan ? 90 : 65, cy = plan ? 120 : 62, rows = Math.ceil(frames.length / 3);
   const all = new Sheet(w * 3 + 4, (h + 2) * rows - 2, "#ffffff"), num = (v: number | ((k: number) => number), k: number) => (typeof v === "number" ? v : v(k));
@@ -98,10 +107,17 @@ if (what === "creatures") {
     for (const c of creatures) show(c.act, c.at, []);
     show(act, here?.at ?? [act.seats[0]?.x ?? 0, act.seats[0]?.y ?? 0, 0], kinds);
     for (const u of up.sort((a, b) => b.y - a.y)) s.put(u.p(), Math.round(cx + u.x * 10), Math.round(cy - (u.y + u.z) * 7.07));
+    for (const b of before) s.put(b.picture, cx + b.x, cy + b.y);
     all.sheet(s, (n % 3) * (w + 2), Math.floor(n / 3) * (h + 2));
   }
   all.save(out, 5);
   console.log(`${out}: frames ${frames.join(", ")} of ${act.loop}`);
+  // A picture that can't be drawn stops the whole city: every moment is tried, and says which one it was.
+  for (let k = 0; k < act.loop; k++) try {
+    for (const f of act.flat ?? []) draw((o) => f(o, k), THING.w, THING.h, THING.foot);
+    for (const t of act.stand ?? []) { num(t.x, k); num(t.y, k); draw((o) => t.draw(o, k), THING.w, THING.h, THING.foot); }
+    act.seats.forEach((seat, i) => { const pose = act.pose(i, k); figure(kinds[(k + i) % kinds.length], undefined, undefined, pose.face ?? seat.face, pose); });
+  } catch (e) { console.error(`${name}: frame ${k} can't be drawn: ${(e as Error).stack}`); process.exit(1); }
 } else if (what === "wild") {
   const [name, out] = rest, animal = await load<Animal>("wild", name);
   const frames = option.frames?.split(",").map(Number) ?? Array.from({ length: 18 }, (_, n) => Math.floor((animal.loop * n) / 18));
