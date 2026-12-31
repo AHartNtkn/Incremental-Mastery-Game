@@ -313,7 +313,7 @@ function hung(s: S, ui: Ui): Svgx[] {
 }
 
 // ---- hung ----------------------------------------------------------------------------------------------------------
-const FLY = 12, CLOSER = 0.125, NEAR = 46, END = { x: 640, y: 150 };
+const FLY = 8, CLOSER = 0.25, NEAR = 46, END = { x: 640, y: 150 };
 /** How long each part plays: the cable flies over the spans, then the picture closes in on its end, up to where its
  *  end is seen to miss the last pylon, or to the smallest links. */
 function timing(s: S) {

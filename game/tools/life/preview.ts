@@ -3,6 +3,9 @@
 //         --frames 0,8,16    these moments instead, three to a row
 //         --seats 1          only this many of its seats taken
 //         --thing            with a red box standing in for the building's own thing
+//     npx tsx tools/life/preview.ts <subject> wild <name> <out.png>           eighteen moments of an animal (src/life/wild.ts), the
+//         --frames 0,8,16    these moments instead, six to a row         cross marking its home
+//         --ground "#3f8fc4" on this colour instead of meadow
 //     npx tsx tools/life/preview.ts <subject> kinds <out.png> [kinds]         each kind standing, walking, sitting, from every side
 import { deflateSync } from "node:zlib";
 import { readdirSync, writeFileSync } from "node:fs";
@@ -10,8 +13,9 @@ import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { draw, rgbOf, type Picture } from "../../src/life/draw";
 import { figure, SIZE, THING, type Act, type Face, type Kind, type Pose, type Thing } from "../../src/life/figure";
+import { picture, type Animal } from "../../src/life/wild";
 
-const { positionals, values: option } = parseArgs({ allowPositionals: true, options: { frames: { type: "string" }, seats: { type: "string" }, thing: { type: "boolean" } } });
+const { positionals, values: option } = parseArgs({ allowPositionals: true, options: { frames: { type: "string" }, seats: { type: "string" }, thing: { type: "boolean" }, ground: { type: "string" } } });
 const [subject, what, ...rest] = positionals;
 const folder = resolve(import.meta.dirname, "../../content", subject, "town/life");
 const load = async <T>(part: string, name: string): Promise<T> => (await import(`${folder}/${part}/${name}.ts`)).default;
@@ -57,10 +61,23 @@ if (what === "act") {
   }
   all.save(out, 5);
   console.log(`${out}: frames ${frames.join(", ")} of ${act.loop}`);
+} else if (what === "wild") {
+  const [name, out] = rest, animal = await load<Animal>("wild", name);
+  const frames = option.frames?.split(",").map(Number) ?? Array.from({ length: 18 }, (_, n) => Math.floor((animal.loop * n) / 18));
+  const w = 2 * animal.reach.x + animal.size.w, h = 2 * animal.reach.y + animal.size.h, rows = Math.ceil(frames.length / 6);
+  const all = new Sheet(w * 6 + 10, (h + 2) * rows - 2, "#ffffff");
+  for (const [i, k] of frames.entries()) {
+    const s = new Sheet(w, h, option.ground ?? "#88ba5d"), home = { x: w >> 1, y: animal.reach.y + animal.size.foot }, step = animal.step(k, 0);
+    for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) s.data.set([60, 40, 90, 255], ((home.y + dy) * w + home.x + dx) * 4);
+    if (step) s.put(picture(animal, step.key), home.x + (step.x ?? 0), home.y + (step.y ?? 0));
+    all.sheet(s, (i % 6) * (w + 2), Math.floor(i / 6) * (h + 2));
+  }
+  all.save(out, 5);
+  console.log(`${out}: frames ${frames.join(", ")} of ${animal.loop}`);
 } else if (what === "kinds") {
   const [out, list] = rest, wanted = list?.split(",") ?? names;
   const poses: [Face, Pose][] = [[0, {}], [1, {}], [2, {}], [3, { step: 1 }], [1, { step: 3 }], [0, { step: 1 }], [0, { sit: true }], [1, { sit: true }], [0, { blink: true, arms: [[-1, .35, 0, .3], [1, .35, 0, .3]] }], [1, { arms: [[-1, 0, .35, -.05], [1, 0, .35, -.05]] }]];
   const all = new Sheet(34 * poses.length, 34 * wanted.length, "#d8b27c");
   for (const [j, n] of wanted.entries()) { const kind = await load<Kind>("kinds", n); poses.forEach(([f, p], i) => all.put(figure(kind, undefined, undefined, f, p), 34 * i + 14, 34 * j + 29)); }
   all.save(out, 4);
-} else throw new Error("say what to show: act or kinds");
+} else throw new Error("say what to show: act, wild or kinds");

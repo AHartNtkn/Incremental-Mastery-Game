@@ -1,5 +1,6 @@
 // The component library (interfaces/README.md, "One shared library", "The library is kept apart from the skill graph"):
-// each subject's components, by name. Which component does a skill is said by the component (table.tsx `Kind.skills`).
+// each subject's components, by name. Which skills a component does is said by the component (table.tsx `Kind.skills`);
+// several may do the same one.
 import { addition } from "./grade4/addition";
 import { cable } from "./grade4/cable";
 import { compareNumbers } from "./grade4/compare_numbers";
@@ -27,7 +28,3 @@ export const KINDS: Record<string, Kinds> = { grade4: by(
   addition, cable, topUp, compareNumbers, foldCheck, multiplication, shortDivision, subtraction, cutZeros, rounding, placeValue, pile, decimalFraction, longDivision, multipleTest,
   fourSides, linePlot, mirrorPicture, triangleSides,
 ) };
-
-/** The component that does a skill. */
-export const componentOf = (subject: string, skill: string): AnyKind | undefined =>
-  Object.values(KINDS[subject] ?? {}).find((k) => skill in k.skills);

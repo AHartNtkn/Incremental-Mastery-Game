@@ -5,8 +5,14 @@
 // Drawing takes time, so a sheet is made a little at a time between frames, what is in view first, and is kept while
 // it is in use. All of it stands outside React: the town's own elements never change because something walked past them.
 
+import { useEffect, useRef, type RefObject } from "react";
 import type { Picture } from "../life/draw";
-import type { Frame } from "./motion";
+import { lessMotion, type Frame } from "./motion";
+
+/** Drawings a second. */
+export const RATE = 12;
+/** Something that puts figures in the town: lets so many seconds pass, and says what there is to see then. */
+export type Mover = { pass: (seconds: number) => Figure[] };
 
 /** Drawings that belong together, such as a loop's frames. The same key is always the same drawings. */
 export type Strip = { key: string; w: number; h: number; foot: number; n: number; draw: (k: number) => Picture };
@@ -97,7 +103,7 @@ class Sheets {
 
 type Shown = { el: SVGSVGElement; image: SVGImageElement; sheet?: string; now: string };
 
-export class Moving {
+class Moving {
   private sheets = new Sheets();
   private shown = new Map<string, Shown>();
   /** `layer` holds what stands in the town, each with its depth in data-depth, in order. */
@@ -153,4 +159,24 @@ export class Moving {
   }
 
   close() { for (const s of this.shown.values()) s.el.remove(); this.shown.clear(); this.sheets.close(); }
+}
+
+/** Shows all that these put in the town, among what stands in `layer`. Time passes for them only while the town is watched
+ *  and isn't still; for a player whose system asks for less motion it never does. */
+export function useMoving(layer: RefObject<SVGGElement | null>, movers: (Mover | undefined)[], view: Frame, still: boolean) {
+  const now = useRef({ movers, view, still });
+  now.current = { movers, view, still };
+  useEffect(() => {
+    if (!layer.current) return;
+    const moving = new Moving(layer.current), calm = lessMotion();
+    let last = performance.now();
+    const tick = () => {
+      const at = performance.now(), gone = Math.min(.25, (at - last) / 1000), n = now.current;
+      last = at;
+      if (!n.still && !document.hidden) moving.show(n.movers.flatMap((m) => m?.pass(calm ? 0 : gone) ?? []), n.view);
+    };
+    tick();
+    const h = setInterval(tick, 1000 / RATE);
+    return () => { clearInterval(h); moving.close(); };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 }

@@ -2,18 +2,17 @@
 // shows each of them, with what they have around them. The day goes on from where the player left it, only while the town
 // is being watched and nothing else has the player's eye.
 
-import { useEffect, useRef, type RefObject } from "react";
+import { useEffect, useRef } from "react";
 import type { Flourish, Node } from "../content/schema";
 import type { Town } from "../content/town";
 import { draw } from "../life/draw";
 import { figure, SIZE, THING, type Act, type Face, type Look, type Pose } from "../life/figure";
 import { chance, Life, type Now } from "../life/life";
 import { ACROSS, AWAY, cityOf, FOOT, looksOf, rulesOf, type Spot } from "../life/town";
-import { lessMotion, type Frame } from "./motion";
-import { Moving, type Figure, type Strip } from "./moving";
+import { RATE, type Figure, type Mover, type Strip } from "./moving";
 
-/** Drawings a second, and the pixels walked for each quarter of a stride. */
-const RATE = 12, STRIDE = 3;
+/** The pixels walked for each quarter of a stride. */
+const STRIDE = 3;
 /** Seconds between two writings of the time of day. */
 const WRITE = 10;
 
@@ -25,21 +24,17 @@ const BLINK = 20, SIT = 21, WAVE = 23;
 
 const nameOf = (l: Look) => `${l.kind}/${l.colour ?? ""}/${l.wears ?? ""}`;
 
-class Folk {
+class Folk implements Mover {
   private life: Life;
-  private moving: Moving;
   private spots: Record<string, Spot> = {};
   private strips = new Map<string, Strip>();
   private looks: Record<string, Look>;
   private signature = "";
   private written: number;
-  view: Frame;
 
-  constructor(layer: SVGGElement, private town: Town, built: Parameters<typeof cityOf>[1], view: Frame, private time: number) {
+  constructor(private town: Town, built: Parameters<typeof cityOf>[1], private time: number, private keep?: string) {
     this.looks = looksOf(town);
-    this.view = view;
     this.written = time;
-    this.moving = new Moving(layer);
     const { city, spots } = cityOf(town, built);
     this.life = new Life(city, rulesOf(town.life!.acts));
     this.spots = spots;
@@ -53,12 +48,12 @@ class Folk {
     this.life.change(city);
   }
   /** Lets so many seconds pass. */
-  pass(seconds: number, keep?: string) {
+  pass(seconds: number): Figure[] {
+    const keep = this.keep;
     this.time += seconds;
     if (keep && this.time - this.written >= WRITE) { this.written = this.time; try { localStorage.setItem(keep, String(Math.floor(this.time))); } catch { /* the day starts over next time */ } }
-    this.show();
+    return this.show();
   }
-  close() { this.moving.close(); }
 
   private strip(key: string, make: () => Omit<Strip, "key">): Strip {
     let s = this.strips.get(key);
@@ -71,7 +66,7 @@ class Folk {
   }
   private alone = (look: Look) => this.person(look, "alone", 20 + ALONE.length, (k) => (k < 20 ? [Math.floor(k / 5) as Face, k % 5 < 4 ? { step: k % 5 } : {}] : [0, ALONE[k - 20]]));
 
-  private show() {
+  private show(): Figure[] {
     const t = this.time, tick = Math.floor(t * RATE), all: Figure[] = [], about = new Map<string, number>();
     for (const r of this.life.at(t)) {
       const look = this.looks[r.id];
@@ -103,7 +98,7 @@ class Folk {
         all.push({ id: `${id}:stand${i}`, x: at.at.x + num(o.x) * ACROSS, y, depth: depthOf(at, y, i), k, strip: thing(`stand${i}`, o.draw) });
       });
     }
-    this.moving.show(all, this.view);
+    return all;
   }
 
   /** Someone who is walking, waiting for the others, or at their own door. */
@@ -121,26 +116,14 @@ class Folk {
 const depthOf = (at: Spot, y: number, i: number) => (at.depth === undefined ? y - FOOT : at.depth + (y - at.at.y) * 1e-3 + i * 1e-6);
 const sign = (built: { node: Node; upgrades: Flourish[] }[]) => built.map((b) => `${b.node.id}:${b.upgrades.map((u) => u.id)}`).join("|");
 
-/** The residents of the buildings that stand, living in the layer among them. */
-export function useFolk(layer: RefObject<SVGGElement | null>, town: Town, built: { node: Node; upgrades: Flourish[] }[], view: Frame, still: boolean, keep?: string) {
-  const folk = useRef<Folk>(undefined), now = useRef({ still, view });
-  now.current = { still, view };
-  useEffect(() => {
-    if (!layer.current || !town.life || !town.streets) return;
+/** The residents of the buildings that stand, for the moving layer (moving.ts); none in a town with no life of its own. */
+export function useFolk(town: Town, built: { node: Node; upgrades: Flourish[] }[], keep?: string): Mover | undefined {
+  const folk = useRef<{ town: Town; of: Folk }>(undefined);
+  if (typeof window !== "undefined" && town.life && town.streets && folk.current?.town !== town) {
     let from = 0;
     try { from = Number(keep && localStorage.getItem(keep)) || 0; } catch { /* the day starts over */ }
-    const f = (folk.current = new Folk(layer.current, town, built, view, from)), calm = lessMotion();
-    let last = performance.now();
-    const tick = () => {
-      const at = performance.now(), gone = Math.min(.25, (at - last) / 1000);
-      last = at;
-      if (now.current.still || document.hidden) return;
-      f.view = now.current.view;
-      f.pass(calm ? 0 : gone, keep);
-    };
-    tick();
-    const h = setInterval(tick, 1000 / RATE);
-    return () => { clearInterval(h); f.close(); folk.current = undefined; };
-  }, [town, keep]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => folk.current?.change(built));
+    folk.current = { town, of: new Folk(town, built, from, keep) };
+  }
+  useEffect(() => folk.current?.of.change(built));
+  return folk.current?.of;
 }

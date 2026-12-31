@@ -4,6 +4,7 @@ the middle of them the city's streets, neighborhoods and plaza, with the shadows
     python3 game/content/grade4/town/ground.py
 
 makes scenery/ground.png. Run it after plan.py, and after changing the drawing of anything plan.py's props use.
+Then run wildlife.py, which finds the animals' homes on it.
 
 What lies flat is painted on a map first, one mark for each pixel of the picture, so any shape can have any edge. The map
 then covers the land, the hills and the terrace, and light and shadow fall on it as on everything else.
@@ -16,7 +17,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2] / "tools/art")]
@@ -37,12 +38,61 @@ def back(y, z=0.0):
     return -y / FLAT - z * TALL / FLAT
 
 
+def noise(seed, period):
+    """An uneven surface over the whole picture, -1..1, whose bumps are about `period` pixels apart."""
+    w, h = X1 - X0, Y1 - Y0
+    rough = np.random.default_rng(seed).uniform(0, 255, (h // period + 3, w // period + 3)).astype("uint8")
+    whole = Image.fromarray(rough).resize((rough.shape[1] * period, rough.shape[0] * period), Image.BICUBIC)
+    return np.asarray(whole, float)[:h, :w] / 127.5 - 1
+
+
+def blurred(mask, radius):
+    """How much of the ground around each pixel is in the mask, 0..1."""
+    return np.asarray(Image.fromarray((mask * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(radius)), float) / 255
+
+
+def moved(a, down, right=0):
+    """The picture moved, with nothing where nothing came from."""
+    out = np.roll(a, (down, right), (0, 1))
+    if down:
+        out[slice(0, down) if down > 0 else slice(down, None)] = 0
+    if right:
+        out[:, slice(0, right) if right > 0 else slice(right, None)] = 0
+    return out
+
+
+def around(mask, reach):
+    """The mask and all within `reach` pixels of it."""
+    return np.asarray(Image.fromarray(mask).convert("L").filter(ImageFilter.MaxFilter(2 * reach + 1))) > 0
+
+
+def filled(points):
+    """The ground inside an outline, its corners rounded off."""
+    im = Image.new("1", (X1 - X0, Y1 - Y0))
+    ImageDraw.Draw(im).polygon([(round(float(x) - X0), round(float(y) - Y0)) for x, y in points], 1)
+    return blurred(np.array(im), 9) > .5
+
+
 class Map:
     """The flat of the land, as seen: which style of ground each pixel of the picture has."""
 
     def __init__(self):
         self.styles, self.image = [], Image.new("L", (X1 - X0, Y1 - Y0))
         self.draw = ImageDraw.Draw(self.image)
+        self.light = np.zeros((Y1 - Y0, X1 - X0))      # how much lighter than its style each pixel is
+
+    @property
+    def marks(self):
+        return np.array(self.image)
+
+    @marks.setter
+    def marks(self, marks):
+        self.image = Image.fromarray(marks)
+        self.draw = ImageDraw.Draw(self.image)
+
+    def of(self, *mats):
+        """Where the ground is of one of these materials."""
+        return np.isin(np.array(self.image), [i for i, (mat, _) in enumerate(self.styles) if mat in mats])
 
     def style(self, mat, colour=None):
         if (mat, colour) not in self.styles:
@@ -93,7 +143,8 @@ class Map:
         marks = np.array(self.image)
         def which(q):
             x, y = np.floor(q[:, 0] * PER - X0 + 1e-6), np.floor(-q[:, 1] * FLAT - q[:, 2] * TALL - Y0 + 1e-6)
-            return marks[y.astype(int).clip(0, marks.shape[0] - 1), x.astype(int).clip(0, marks.shape[1] - 1)]
+            at = y.astype(int).clip(0, marks.shape[0] - 1), x.astype(int).clip(0, marks.shape[1] - 1)
+            return marks[at], self.light[at]
         return which, self.styles
 
 
@@ -133,21 +184,35 @@ def country(m):
         m.area([(x + 4 * np.sign(mx - x), y + 4 * np.sign(my - y)) for x, y in edge], mat, colour)
     for corners, mat, *c in FIELDS:
         field(corners, mat, *c)
-    # the river between its own banks
-    wide = lambda p: plan.RIVER + 3 + max(0, abs(p[1] - 40) - 700) * .05
-    for p, q in zip(plan.WATER, plan.WATER[1:]):
-        m.way([p, q], wide(p) + 6, "sand", "#c39d63")
-    for p, q in zip(plan.WATER, plan.WATER[1:]):
-        m.way([p, q], wide(p), "water")
-    # the bay
-    m.area([(x, y - 26 - 8 * math.sin(x * .02)) for x, y in COAST] + [(X1, Y1), (X0, Y1)], "sand")
-    m.area([*COAST, (X1 + 200, Y1), (X0 - 200, Y1)], "water", "#7bb4e0")
-    m.area([(x, y + 7 + 3 * math.sin(x * .05)) for x, y in COAST] + [(X1 + 200, Y1), (X0 - 200, Y1)], "water", "#5596c4")
-    m.area([(x, y + 46 + 14 * math.sin(x * .013)) for x, y in COAST] + [(X1 + 200, Y1), (X0 - 200, Y1)], "water")
-    # roads to other towns
-    for road in ROADS:
-        m.way(road, 9, "sand", "#c39d63")
-        m.way(road, 7, "sand", "#e4bd83")
+    # the bay: sand, shallows, and the deep
+    bay = lambda out: [(x, y + out(x)) for x, y in COAST] + [(X1 + 200, Y1), (X0 - 200, Y1)]
+    m.area(bay(lambda x: -26 - 8 * math.sin(x * .02)), "sand")
+    m.area(bay(lambda x: -7 - 3 * math.sin(x * .031)), "sand", "#d7ae76")
+    m.area(bay(lambda x: 0), "water", "#7bb4e0")
+    m.area(bay(lambda x: 13 + 5 * math.sin(x * .05)), "water", "#5596c4")
+    m.area(bay(lambda x: 50 + 14 * math.sin(x * .013)), "water")
+    # the river, spreading as it nears the bay and cutting a deeper way through the shallows
+    shore = 836
+    wide = lambda y: plan.RIVER + 1 + max(0, -y - 660) * .03 + max(0, y - 690) * .12 + max(0, min(y, shore + 8) - 770) ** 1.5 * .035 - max(0, y - shore - 8) * .95
+    low = [p for p in plan.WATER if p[1] < shore + 62]
+    for grow, style in ((lambda x, y: 5 + 4 * math.sin(y * .045 + x * .02), ("sand", "#c39d63")), (lambda x, y: 0, ("water", "#5596c4")), (lambda x, y: -5 - 2 * math.sin(y * .06), ("water",))):
+        for p, q in zip(low, low[1:]):
+            if style[0] == "sand" and p[1] > shore - 6:
+                continue
+            m.way([p, q], wide(p[1]) + grow(*p), *style)
+    rows, cols = np.indices((Y1 - Y0, X1 - X0))
+    beyond = rows + Y0 > np.interp(cols + X0, COAST[:, 0], COAST[:, 1]) - 3      # no sand of the river's is left out in the bay
+    marks = m.marks
+    marks[beyond & m.of("sand") & (np.abs(cols + X0 - plan.x_at(plan.WATER, shore)) < 120)] = m.style("water", "#7bb4e0")
+    m.marks = marks
+    # roads to other towns, and tracks along the river
+    for road, half in ROADS:
+        m.way(road, half + 1, "sand", "#c39d63")
+        m.way(road, half, "sand", "#e4bd83")
+        if half > 6:         # grass grows between the wheels
+            for i, (p, q) in enumerate(zip(road, road[1:])):
+                if math.sin(i * .37) + math.sin(i * 1.13) > .35:
+                    m.way([p, q], 1, "meadow")
 
 
 FIELDS = [
@@ -166,13 +231,21 @@ FIELDS = [
     (((900, 286), (1072, 256), (1100, 400), (890, 420)), "crop", "#98ca6c"),
     (((1056, 96), (1130, 90), (1130, 250), (1086, 240)), "furrows"),
 ]
-_west, _east = (plan.x_at(plan.DOWN["west edge"], 116), 112), (plan.x_at(plan.DOWN["east edge"], 42), 42)
-ROADS = [
-    plan.curve(_west, (-800, 150), (-880, 210), (-980, 200), (-1100, 236)),
-    plan.curve(_east, (820, 30), (900, 50), (990, 20), (1140, 40)),
-    plan.curve((-560, -480), (-640, -600), (-610, -720), (-700, -830), (-660, -1020)),
-    plan.curve((690, -460), (780, -560), (770, -680), (850, -800), (820, -1020)),
+edge = lambda name, y: (plan.x_at(plan.DOWN[name], y), y)
+_banks = [plan.part(plan.beside(plan.WATER, side * (plan.RIVER + plan.AVENUE + 4)), a, b) for side in (-1, 1) for a, b in ((-1090, -520), (600, 796))]
+ROADS = [       # each with half its width; those that go on from an avenue begin a little inside it
+    (plan.curve((plan.x_at(plan.DOWN["west edge"], 116) + 34, 122), edge("west edge", 116), (-800, 150), (-880, 210), (-980, 200), (-1100, 236)), 8),
+    (plan.curve((plan.x_at(plan.DOWN["east edge"], 42) - 34, 40), edge("east edge", 42), (820, 30), (900, 50), (990, 20), (1140, 40)), 8),
+    (plan.curve((-664, -236), (-706, -232), (-772, -300), (-752, -450), (-690, -640), (-640, -740), (-720, -850), (-660, -1020)), 8),
+    (plan.curve((668, -256), (706, -260), (790, -236), (900, -216), (1010, -238), (1140, -210)), 7),
+    (plan.curve((676, 408), (712, 402), (790, 440), (884, 446), (1000, 436), (1140, 474)), 7),
+    (plan.curve(edge("east edge", -460), (780, -560), (770, -680), (850, -800), (820, -1020)), 6),
+    (plan.curve((-196, -556), (-196, -610), (-238, -700), (-170, -820), (-216, -1020)), 7),
+    (plan.curve((-166, 540), (-152, 590), (-190, 660), (-172, 700), (-184, 730)), 6),
+    *((bank, 5) for bank in _banks),
 ]
+# where the paving of an avenue wears away and a road goes on
+WORN = [ROADS[i] for i in (0, 1, 2, 3, 4, 6, 7)]
 
 
 def city(m, hoods, s, paths):
@@ -180,10 +253,7 @@ def city(m, hoods, s, paths):
     outline = {q: ground_of(q, hoods[q]["lanes"]) for q in plan.QUARTERS}
     m.area([*plan.clip("science foot", "west avenue", "west bank"), *plan.part(plan.WEST_BANK, -204, 152), *plan.clip("art top", "west avenue", "west bank")[::-1]], "grass")
     for q, spec in plan.QUARTERS.items():
-        m.area(outline[q], spec[7])
-        if spec[7] in ("felt", "mat"):       # hemmed cloths
-            mx, my = np.mean(outline[q], 0)
-            m.dashes([(x - 17 * np.tanh((x - mx) / 60), y - 15 * np.tanh((y - my) / 60)) for x, y in outline[q]], 1, "cream", "#f4e8cc")
+        m.marks = np.where(filled(outline[q]), m.style(spec[7]), m.marks).astype("uint8")
     for q, h in hoods.items():
         _, _, _, _, left, right, _, _ = plan.QUARTERS[q]
         for _, p in [p for p in paths if p[0] == q]:
@@ -194,36 +264,144 @@ def city(m, hoods, s, paths):
             if name not in plan.AVENUES:
                 top = h["lanes"][0][end][1] if plan.QUARTERS[q][2] not in plan.AVENUES else (plan.clip(plan.QUARTERS[q][2], left, right)[end][1])
                 m.way(plan.part(plan.DOWN[name], top, h["lanes"][-1][end][1]), plan.LANE, "lane", LANES[q])
+    settle(m, outline)
+    before = m.marks
+    for q, h in hoods.items():
         for i, g in enumerate(h["greens"]):
             open_ground(m, q, i, g["x"], g["y"])
         square(m, q, h["square"]["x"], h["square"]["y"] + plan.FRONT - 20)
-    # the river's quays, and the avenues over everything
-    y0, y1 = hoods["supplies"]["lanes"][0][0][1] - 60, hoods["sharpen"]["lanes"][-1][0][1] + 6
+    # none of it reaches past the neighborhood it is in
+    within = Image.new("1", m.image.size)
+    for points in outline.values():
+        ImageDraw.Draw(within).polygon(m.at(points), 1)
+    m.marks = np.where(blurred(np.array(within), 4) > .8, m.marks, before)
+    pave(m, hoods)
+    fringe(m)
+
+
+def settle(m, outline):
+    """Lets the ground of the country and of the city grow into one another: edges wander, and grass takes hold of the city's
+    outermost ground in patches. Well inside the city everything keeps its place."""
+    inner = Image.new("1", m.image.size)
+    d = ImageDraw.Draw(inner)
+    for points in outline.values():
+        d.polygon(m.at(points), 1)
+    d.polygon(m.at([*plan.part(plan.WEST_BANK, -560, 560), *plan.part(plan.EAST_BANK, -560, 640)[::-1]]), 1)
+    town = np.array(inner)
+    loose = 1 - ((blurred(town, 9) - .5) * 2.4).clip(0, .86)
+    marks = m.marks
+    dx, dy = ((6 * noise(a, 17) + 2.6 * noise(a + 1, 6) + 1.2 * noise(a + 2, 3)) * loose for a in (40, 50))
+    rows, cols = np.indices(marks.shape)
+    marks = marks[(rows + dy).round().astype(int).clip(0, marks.shape[0] - 1), (cols + dx).round().astype(int).clip(0, marks.shape[1] - 1)]
+    m.marks = marks
+    grass = m.of("meadow", "grass", "leaf")
+    grounds = m.of(*(spec[7] for spec in plan.QUARTERS.values() if spec[7] != "grass"))
+    taken = grounds & (blurred(grass, 11) + .2 * noise(60, 11) + .16 * noise(61, 4) > .5)
+    marks[taken] = m.style("meadow")
+    m.marks = marks
+
+
+def pave(m, hoods):
+    """The avenues with their kerbs, and the river's stone quay."""
+    y0, y1 = hoods["supplies"]["lanes"][0][0][1] - 46, hoods["sharpen"]["lanes"][-1][0][1] + 6
     quay = plan.part(plan.WATER, y0, y1)
-    ways = [plan.part(plan.DOWN["west avenue"], hoods["science"]["lanes"][0][0][1], hoods["art"]["lanes"][-1][0][1]),
-            plan.part(plan.WEST_BANK, hoods["science"]["lanes"][0][-1][1], hoods["art"]["lanes"][-1][-1][1]),
-            plan.part(plan.EAST_BANK, hoods["supplies"]["lanes"][0][0][1], hoods["sharpen"]["lanes"][-1][0][1])]
+    ways = [plan.part(plan.DOWN["west avenue"], -566, 560), plan.part(plan.WEST_BANK, y0, y1), plan.part(plan.EAST_BANK, y0, y1)]
     ways += [plan.clip(n, plan.QUARTERS[q][4], plan.QUARTERS[q][5]) for q, n in (("board", "board foot"), ("blocks", "blocks foot"), ("science", "science foot"), ("art", "art top"), ("supplies", "supplies foot"), ("measure", "measure foot"), ("lunch", "lunch foot"))]
     ways.append([(plan.x_at(plan.DOWN["west avenue"], 63), 63), (plan.x_at(plan.WEST_BANK, 63), 63)])
     ways.append([(0, 60), (0, plan.y_at(plan.ACROSS["art top"], 0))])
-    m.way(quay, plan.RIVER + 6, "cork", "#d7ae76")
+    for road, half in WORN:
+        near = [p for p in road if math.hypot(*(p - road[0])) < 62]
+        m.way(near, half + 1, "sand", "#c39d63")
+        m.way(near, half, "sand", "#e4bd83")
+    before = m.marks
+    m.way(quay, plan.RIVER + 8, "cork")
     for w in ways:
-        m.way(w, plan.AVENUE + 1, "cork", "#c39d63")
-    for w in ways:
-        m.way(w, plan.AVENUE, "cork")
+        m.way(w, plan.AVENUE + 1, "cork")
+    paved = m.of("cork")
+    # at the city's ends the paving wears away, stone by stone, and leaves the road
+    rows, cols = np.indices(paved.shape)
+    stones = np.random.default_rng(8).uniform(0, 1, (paved.shape[0] // 5 + 1, paved.shape[1] // 8 + 2))[rows // 5, (cols + rows // 5 % 2 * 4) // 8]
+    ends = [(road[0], road[min(8, len(road) - 1)] - road[0]) for road, _ in WORN]
+    ends += [((plan.x_at(b, y), y), (0, way)) for b in (plan.WEST_BANK, plan.EAST_BANK) for y, way in ((y0 + 14, -1), (y1 - 14, 1))]
+    wearing = np.zeros_like(paved)
+    for (x, y), (ox, oy) in ends:
+        size = math.hypot(ox, oy)
+        right, down = cols - (x - X0), rows - (y - Y0)
+        along, across = (right * ox + down * oy) / size, (right * oy - down * ox) / size
+        wearing |= (np.abs(across) < 24) & (along > -16) & (along < 70)
+        paved &= ~((np.abs(across) < 24) & (along > -12) & (along < 70) & (stones < (along + 12) / 38))
+    marks = np.where(paved, m.marks, before)
+    # a kerb of pale stones, laid end to end, with the ground a little lower beyond it
+    outside = ~paved & ~np.isin(marks, [m.style("water")])
+    upright = around(moved(outside, 0, 1) | moved(outside, 0, -1), 0) & ~(moved(outside, 1) | moved(outside, -1))
+    kerb = paved & around(outside, 2)
+    joint = np.where(upright, rows % 8 == 0, cols % 9 == 0)
+    kept = ~wearing
+    marks[kerb & kept] = m.style("cream", "#d9cab2")
+    marks[kerb & kept & joint] = m.style("cream", "#b09078")
+    m.light[around(kerb & kept, 1) & outside] -= .08
+    m.light[paved & ~kerb & around(kerb & kept, 1)] -= .06
+    m.light[moved(kerb & kept, 2) & outside] -= .05
+    m.marks = marks
+    # the quay: a coping of cut stone, and its wall seen on the far side of the water
     m.way(quay, plan.RIVER + 3, "cream")
-    m.way(plan.part(plan.WATER, y0 - 40, y1 + 40), plan.RIVER, "water")
-    # the wall of the quay is seen on the far side of the water
-    marks = np.array(m.image)
+    m.way(plan.part(plan.WATER, y0 - 30, y1 + 30), plan.RIVER + 1, "water")
+    marks = m.marks
+    coping = np.isin(marks, [m.style("cream")]) & around(marks == m.style("water"), 4)
+    marks[coping & (rows % 11 == 0)] = m.style("cream", "#c8c1c8")
     wet = marks == m.style("water")
-    for down, style in ((5, ("cork", "#b09078")), (1, ("cork", "#8d7165"))):
+    for down, style in ((6, ("cork", "#b09078")), (1, ("cork", "#8d7165"))):
         near = np.zeros_like(wet)
         for i in range(1, down + 1):
-            near[i:] |= ~wet[:-i]
-        near[:round(y0 - Y0)] = near[round(y1 - Y0):] = False
+            near |= moved(coping, i)
         marks[wet & near] = m.style(*style)
-    m.image = Image.fromarray(marks)
-    m.draw = ImageDraw.Draw(m.image)
+    m.marks = marks
+
+
+def fringe(m):
+    """Every edge where grass meets something else: the turf is a little higher, so it shades what lies below it, its own edge
+    is darker, and blades stand up over what lies behind. Water has a bank, a pale edge and, at the bay, foam."""
+    marks, pick = m.marks, np.random.default_rng(5)
+    grass, water = m.of("meadow", "grass"), m.of("water")
+    crops = m.of("crop", "wheat", "furrows", "leaf")
+    other = ~grass & ~water & ~crops
+    chance = pick.uniform(0, 1, marks.shape)
+    # turf above, ground below: a lip of earth and a line of shade
+    m.light[grass & moved(other, -1)] -= .13
+    m.light[grass & moved(other, -2)] -= .07
+    m.light[other & moved(grass, 1)] -= .09
+    m.light[grass & (moved(other, 0, 1) | moved(other, 0, -1))] -= .06
+    # ground above, turf below: blades of uneven height
+    foot = grass & moved(other | water, 1)
+    tall = np.where(foot, np.digitize(chance, (.38, .62, .8, .92)), 0)
+    for up in range(1, 5):
+        here = moved((tall >= up).astype("uint8"), -up) > 0
+        here &= other | water
+        marks[here] = m.style("grass", "#72a759" if up % 2 else "#88ba5d")
+    m.light[foot] -= .05
+    # a lane is a little worn down: its edge is in shade
+    lane = m.of("lane")
+    m.light[lane & (moved(~lane, 1) | moved(~lane, 0, 1))] -= .06
+    # tufts that have taken root in the ground nearby
+    near = other & (blurred(grass, 8) > .16) & ~m.of("cork", "lane", "cream", "chalk", "white", "board")
+    seeds = near & (chance > .987)
+    for dy, dx, c in ((0, 0, "#568559"), (-1, 0, "#72a759"), (-1, -1, "#72a759"), (-1, 1, "#88ba5d"), (-2, -1, "#88ba5d"), (-2, 1, "#98ca6c"), (0, 1, "#568559")):
+        marks[(moved(seeds.astype("uint8"), dy, dx) > 0) & other] = m.style("grass", c)
+    # water: a bank of earth under the far side, a pale edge all round
+    natural = (grass | m.of("sand"))
+    bank = np.zeros_like(water)
+    for i in (1, 2, 3):
+        bank |= water & moved(natural, i)
+    pale = water & around(natural, 5) & ~bank
+    marks[pale & (noise(70, 7) > -.45)] = m.style("water", "#7bb4e0")
+    marks[pale & around(natural, 1) & (noise(71, 9) > .1)] = m.style("cream", "#b0d3db")
+    rows, _ = np.indices(marks.shape)
+    river = rows < 770 - Y0
+    marks[bank & river] = m.style("soil", "#8d7165")
+    marks[bank & river & moved(natural, 1)] = m.style("soil", "#724f40")
+    foam = water & ~river & (moved(m.of("sand"), 1) | moved(m.of("sand"), 2)) & (noise(72, 13) > -.5)
+    marks[foam] = m.style("white")
+    m.marks = marks
 
 
 def open_ground(m, q, i, x, y):
@@ -322,10 +500,73 @@ def hills(k):
             x += r * PER * pick.uniform(.8, 1.5)
 
 
+def growing(k, m, hoods):
+    """What grows and lies along the edges: stones, low bushes and flowers where the city meets the country, hedges round the
+    fields, reeds by the river."""
+    pick, grass = random.Random(33), m.of("meadow", "grass")
+    fits = lambda x, y, r: grass[max(0, round(y - Y0) - r // 2):round(y - Y0) + r // 2 + 1, max(0, round(x - X0) - r):round(x - X0) + r + 1].mean() > .8
+    stone = lambda x, y, z, r: k.ball("metal", x / PER, back(y, z), z + r * .25, r, .75, colour=pick.choice(("#e6e3e3", "#e9dabc", "#d8ccb0")))
+    def bit(x, y, z=0.0):
+        what = pick.random()
+        if what < .36:
+            for i in range(pick.choice((1, 2, 2, 3))):
+                stone(x + i * 5 - 4, y + pick.uniform(-2, 2), z, pick.uniform(.22, .48))
+        elif what < .7:
+            r = pick.uniform(.35, .62)
+            k.ball(pick.choice(("leaf", "lightleaf")), x / PER, back(y, z), z + r * .5, r)
+            if what < .5:
+                k.ball("leaf", (x + 7) / PER, back(y + 2, z), z + .2, r * .65)
+        else:
+            for i in range(3):
+                k.ball("leaf", (x + i * 4 - 4) / PER, back(y + i % 2 * 4, z), z + .1, .27)
+                k.ball(pick.choice(("white", "yellow", "pink", "purple")), (x + i * 4 - 4) / PER, back(y + 1 + i % 2 * 4, z), z + .4, .16)
+    for q, h in hoods.items():
+        z = RISE if q == "board" else 0
+        run = 0
+        points = ground_of(q, h["lanes"])
+        for (ax, ay), (bx, by) in zip(points, points[1:]):
+            run += math.hypot(bx - ax, by - ay)
+            if run > 13:
+                run = pick.uniform(-16, 6)
+                x, y = ax + pick.uniform(-7, 7), ay + pick.uniform(-6, 6)
+                if fits(x, y, 5):
+                    bit(x, y, z)
+            if q == "board" and ax < -660 and pick.random() < .5 and fits(ax - 4, ay, 4):       # the side of the Heights is a rocky bank
+                stone(ax - pick.uniform(0, 6), ay + 8, 0, pick.uniform(.5, .95))
+    corner = hoods["board"]["lanes"][-1][0]        # and it ends against its wall of books
+    for dx, dy, size in ((-24, 6, .9), (-27, 14, .7), (-22, 20, 1.1), (-25, -6, .8), (-20, -12, .55), (-30, 22, .5)):
+        stone(corner[0] + dx, corner[1] + dy + 14, 0, size)
+    for corners, *_ in FIELDS:
+        for (ax, ay), (bx, by) in zip(corners, [*corners[1:], corners[0]]):
+            n = int(math.hypot(bx - ax, by - ay) / 11)
+            gate = pick.randrange(1, max(2, n - 1))
+            for i in range(n):
+                if abs(i - gate) > 1:
+                    t, r = i / n, pick.uniform(.5, .85)
+                    k.ball("leaf", (ax + (bx - ax) * t) / PER, back(ay + (by - ay) * t - 3 * math.sin(t * math.pi)), r * .5, r, .9, colour=pick.choice(("#568559", "#5a9c48", "#629265")))
+    wet = m.of("water")
+    for x, y in plan.WATER:
+        if -900 < y < -590 or 662 < y < 815:
+            for side in (-1, 1):
+                if pick.random() < .3:
+                    row, col = round(y - Y0), round(x - X0)
+                    while 0 < col < wet.shape[1] - 1 and wet[row, col]:
+                        col += side
+                    a = col + X0 + side * pick.uniform(-2, 4)
+                    if pick.random() < .45:
+                        stone(a, y, 0, pick.uniform(.4, .8))
+                        stone(a + side * 6, y + 3, 0, pick.uniform(.25, .4))
+                    else:
+                        for i in range(pick.randint(3, 6)):
+                            tall = pick.uniform(.9, 1.9)
+                            k.cyl("leaf", a / PER + i * .22 - .5, back(y + pick.uniform(-3, 3)), 0, .08, tall)
+                            if i % 2:
+                                k.cyl("wood", a / PER + i * .22 - .5, back(y), tall - .1, .12, .4)
+
+
 def woods(k, m, hoods):
     """Trees outside the city: in woods, along the hedges and here and there. They keep clear of all that is not meadow."""
-    pick, marks = random.Random(21), np.array(m.image)
-    grassy = np.isin(marks, [i for i, (mat, _) in enumerate(m.styles) if mat in ("meadow", "grass")])
+    pick, marks, grassy = random.Random(21), m.marks, m.of("meadow", "grass")
     near = Image.new("1", m.image.size)       # the city, and room before its walls for the tops of trees
     d = ImageDraw.Draw(near)
     for q in plan.QUARTERS:
@@ -335,7 +576,7 @@ def woods(k, m, hoods):
     stood = []
     def tree(x, y, size, kinds, gap):
         a, b = round(x) - X0, round(y) - Y0
-        if not (20 < a < marks.shape[1] - 20 and 20 < b < marks.shape[0] - 6) or not grassy[b - 6:b + 6, a - 9:a + 9].all() or town[max(0, b - 46):b + 14, a - 16:a + 16].any():
+        if not (20 < a < marks.shape[1] - 20 and 20 < b < marks.shape[0] - 6) or not grassy[b - 6:b + 6, a - 9:a + 9].mean() > .97 or town[max(0, b - 46):b + 14, a - 16:a + 16].any():
             return
         if any(abs(x - u) < gap and abs(y - v) < gap * .7 for u, v in stood):
             return
@@ -358,24 +599,23 @@ def terrace(k, hoods, land):
     """Blackboard Heights, held up by a wall of books, with steps up to it."""
     outline = np.array(ground_of("board", hoods["board"]["lanes"]))
     lane, pick = hoods["board"]["lanes"][-1], random.Random(7)
-    spots = [p for p in outline]
     x, x1 = lane[0][0] - 20, lane[-1][0] + 2
-    top = Image.new("1", (X1 - X0, Y1 - Y0))
-    ImageDraw.Draw(top).polygon([(round(a - X0), round(b - Y0)) for a, b in spots], 1)
+    top = Image.fromarray(filled(outline))
     ImageDraw.Draw(top).line([(round(a - X0), round(b - Y0)) for a, b in plan.DOWN["west avenue"]], 0, 2 * plan.AVENUE + 2)
     top = np.array(top)
+    for at in range(0, top.shape[1], 2):
+        column = np.flatnonzero(top[:, at])
+        for run in np.split(column, np.flatnonzero(np.diff(column) > 1) + 1) if len(column) else ():      # each stretch of it that is on the Heights
+            foot, end = plan.y_at(lane, at + X0 + 1) + 17, run[-1] + 1 + Y0
+            near = back(foot if end > foot - 30 else end, RISE)
+            k.box("slate", (at + X0 + 1) / PER, near, 0, .2, back(run[0] + Y0, RISE) - near, RISE, land=land)
     while x < x1 - 3:
         w = min(pick.choice((7, 9, 11, 13)), x1 - x)
         mid = x + w / 2
-        column = np.flatnonzero(top[:, round(mid) - X0])
         foot = plan.y_at(lane, mid) + 17
-        if len(column):
+        if top[:, round(mid) - X0].any():
             wall = back(foot, RISE)
             step = any(abs(mid - s) < 19 for s in plan.STAIRS)
-            for run in np.split(column, np.flatnonzero(np.diff(column) > 1) + 1):      # each stretch of it that is on the Heights
-                end = run[-1] + 1 + Y0
-                near = back(foot if end > foot - 30 else end, RISE)
-                k.box("slate", mid / PER, near, 0, w / PER, back(run[0] + Y0, RISE) - near, RISE, land=land)
             if not step:
                 h = RISE + pick.choice((0, 0, .15, .3))
                 k.box(pick.choice(("red", "blue", "green", "purple", "orange", "teal", "darkwood", "yellow")), mid / PER, wall - .7, 0, w / PER - .04, .7, h)
@@ -404,7 +644,7 @@ def bridges(k):
 def squares(k, hoods):
     """The plaza before the hall."""
     for mat, r, h in (("cream", 12.6, .1), ("spokes", 11.8, .14), ("cream", 8.6, .18), ("spokes", 8, .22)):
-        k.cyl(mat, 0, back(44), 0, r, h)
+        k.cyl(mat, 0, back(44), 0, r, h, no_shadow=True)
 
 
 def shadows(k, layout, board):
@@ -438,6 +678,7 @@ def main():
     k.box("meadow", (X0 + X1) / 2 / PER, back(Y1 + 60), -1, (X1 - X0) / PER + 40, (Y1 - Y0 + 400) / FLAT, 1, land=land)
     hills(k)
     woods(k, m, hoods)
+    growing(k, m, hoods)
     terrace(k, hoods, land)
     bridges(k)
     squares(k, hoods)

@@ -29,15 +29,23 @@ This is for whoever draws a building, an upgrade or a piece of scenery. The look
 - It has a door on the ground, facing us, at the same size as everyone's, and usually windows. They make a pencil sharpener read as a house.
 - It uses two or three main colours and one bright accent. Its walls should stand out from its neighborhood's ground.
 - It fits its plot. Plots are 8, 10 or 12 units wide, and the building with all its upgrades stays inside. The building alone is about 3 narrower. It is 3 to 4.5 deep, with 2 units of front yard for upgrades. It can be 11 tall, but above 8 only the middle third of the plot rises, so that the doors behind stay in view.
-- One maker designs the building and all twelve of its upgrades together, before drawing either.
+- One maker designs the building and all twelve of its upgrades together, as below.
 - A number or a sum on a sign must be right, and big enough to read from the street: `letter=2`.
 - A line drawn in the air, such as a chalk outline, is at least .3 thick and has `no_shadow=True`.
 
-## A good upgrade
+## A building and its twelve upgrades
 
-- It is something added to this building, made of the same neighborhood's things. It is easy to see at once that something is new.
-- It has a place of its own, planned with the building. The upgrades can be bought in any order, so the tool refuses one that covers another. The places are the roof, the walls, each side of the building and the front yard.
-- It still leaves the building's idea clear when all twelve are there.
+They are one place, seen growing. So the finished place comes first, and the upgrades are what it is divided into.
+
+1. Say in one sentence what place this becomes: who comes here, and for what.
+2. Draw the finished place as one picture, in one scratch file, and look at it with `draw.py <subject> <skill> finished <drawing.py> <out.png>`. Someone who has never seen it should know at once what it is. It has one thing the eye goes to first, and everything else is quieter and leads there. It keeps to the building's two or three colours and one accent. It has calm stretches of plain wall, roof and ground. Go no further until it is right.
+3. Take the building out of it: what stands on the first day, complete by itself.
+4. Divide the rest into twelve steps. A step may be a large part of the building, such as another floor, a wing, a porch or a tower. It may make what is there more beautiful, such as a mural, a tiled roof, shutters or a hedge along the whole front. Or it may be one part of something that several steps build up, such as a court's surface, then its lines, its net and its seats. Things that belong together touch, line up or repeat.
+5. Residents get the few activities this place is for, and no more. One may need several upgrades before it starts, and most upgrades need none.
+
+- Never twelve separate objects standing about. If a step could stand beside any other building just as well, it doesn't belong.
+- Upgrades are bought in any order. So each looks right with any of the others missing, and the tool refuses one that covers another: they may touch, but not overlap.
+- It is easy to see at once that something is new, though not always that it is large.
 
 ## To learn from
 

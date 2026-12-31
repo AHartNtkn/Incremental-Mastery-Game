@@ -12,7 +12,7 @@
 // size differs from its building's stops the game from loading, naming the file.
 
 import type { Look } from "../life/figure";
-import type { BuildingLife, HiddenFile, Flourish, Layout, LifeFiles, Monument, Neighborhood, Node, Point, Sprite, TownFiles } from "./schema";
+import type { BuildingLife, Home, HiddenFile, Flourish, Layout, LifeFiles, Monument, Neighborhood, Node, Point, Sprite, TownFiles } from "./schema";
 import { TOWN_DEFAULTS, type TownDefaults } from "./art";
 
 /** Something that stands in the town, and the layer under it: its doorstep and the shadows it casts. */
@@ -55,6 +55,8 @@ export type Town = {
   monumentArt: Record<string, Standing>;
   /** What does a little turn when tapped, by name, with its drawings. */
   hidden: (HiddenFile & { name: string; art: Sprite; at: Point })[];
+  /** Where the animals live. */
+  wildlife: Home[];
   /** The monuments monuments.json places (their puzzles' openings are derived in src/content/monuments.ts). */
   monuments: Monument[];
 };
@@ -150,5 +152,6 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
     monumentArt: Object.fromEntries(monuments.map((m) => [m.id, art[`monuments/${m.id}`] ? standing(`monuments/${m.id}`) : scenery.monument])),
     monuments,
     hidden,
+    wildlife: files.wildlife ?? [],
   };
 }

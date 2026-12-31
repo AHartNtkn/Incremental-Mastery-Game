@@ -80,10 +80,13 @@ export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[]; resident?: 
  *  (scenery/<name>, buildings/<node>/building, buildings/<node>/ground for what lies under it, buildings/<node>/<upgrade id>, monuments/<id>). Art it leaves out comes from game/content/town-defaults/;
  *  every skill needs a plot in layout.json (game/tools/place_plots.py). Chosen inputs, the town's art (design.md "The town is
  *  the screen": the layout and the art are ours), never derived from learner data. */
-export type TownFiles = { hidden?: Record<string, HiddenFile>; layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite>; life?: LifeFiles };
+export type TownFiles = { hidden?: Record<string, HiddenFile>; layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite>; life?: LifeFiles; wildlife?: Home[] };
 
 /** What residents can be and do, by name: the modules of the subject's town/life/kinds/ and town/life/acts/. */
 export type LifeFiles = { kinds: Record<string, Kind>; acts: Record<string, Act> };
+
+/** wildlife.json: where each animal lives. Its kind is a file of life/wild/ (src/life/wild.ts); n tells those of a kind apart. */
+export type Home = Point & { kind: string; n: number };
 
 /** hidden.json, by name: something in the town that does a little turn when it happens to be tapped, and that nothing points
  *  out. Its drawings are side by side in hidden/<name>.png, each `wide` pixels; it is part of the scenery `on`,
