@@ -48,9 +48,10 @@ class Kit(Scene):
         self.box("black", x, y, z, .12, .12, h)
         self.box(mat, x + .5, y, z + h - .6, .9, .08, .55)
 
-    def sign(self, text, x, y, z, w, h, mat="white", ink="black"):
+    def sign(self, text, x, y, z, w, h, mat="white", ink="black", letter=None):
+        """A board with writing on it as large as fits, or `letter` pixels to a dot. Writing people should read from the street needs 2."""
         self.box("darkwood", x, y - .1, z, w + .24, .12, h + .28)
-        self.box(mat, x, y - .16, z + .14, w, .12, h, text=text, ink=ink)
+        self.box(mat, x, y - .16, z + .14, w, .12, h, text=text, ink=ink, letter=letter)
 
     def block(self, mat, x, y, z, w, d, h):
         """A sound square block standing on another, joined to it by a cream line."""

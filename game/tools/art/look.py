@@ -47,7 +47,7 @@ MATERIALS = {
     "globe": ("#4b96cf", "globe"), "felttip": ("#3a9c97", "ribs"),
     # food
     "bread": ("#e5b36e", ""), "crust": ("#b97a3e", ""), "cheese": ("#f6c945", ""), "lettuce": ("#7cbf4e", "leaf"), "ham": ("#e88b8b", ""),
-    "filling": ("#b8324a", "lattice"), "apple": ("#d63c3c", ""), "chocolate": ("#6b4330", "chocolate"),
+    "filling": ("#b8324a", "lattice"), "apple": ("#d63c3c", ""), "chocolate": ("#6b4330", "chocolate"), "cocoa": ("#8b5846", ""),
     # what every building has
     "door": ("#6b4330", "door"), "window": ("#7fc0dc", "window"), "lamp": ("#ffe28a", ""),
 }
@@ -204,13 +204,14 @@ class Picture:
 
 def paint(solids, width, height, left, base):
     """The solids as `width` by `height` pixels, the ground's point (0, 0) being `left` pixels in and `base` down. Solids of
-    the material "air" are never seen but show where shadows fall; those with cast_only are only their shadow in the sun."""
+    the material "air" are never seen but show where shadows fall; those with cast_only are only their shadow in the sun,
+    and those with no_shadow cast none."""
     view = View((1, 0, 0), (0, AWAY, UP), (0, UP, -AWAY), -left / PER, base / PER, width, height, PER)
     seen = [p for p in solids if not p.get("cast_only")]
     Z, I, N, windows = trace(seen, view)
     x, y = view.x0 + (np.arange(width) + .5) / PER, view.y0 - (np.arange(height) + .5) / PER
     P = x[None, :, None] * view.r + y[:, None, None] * view.u + np.where(Z < FAR, Z, 0)[..., None] * view.v
-    casts = [p for p in solids if p["mat"] != "air"]
+    casts = [p for p in solids if p["mat"] != "air" and not p.get("no_shadow")]
     sun = np.array(SUN) / np.linalg.norm(SUN)
     from_sun = View.from_light(sun, casts, 12)
     sunlit = reaches(P, N, from_sun, trace(casts, from_sun, False)[0], .12)

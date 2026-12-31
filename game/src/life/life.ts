@@ -1,0 +1,164 @@
+// The residents' lives. Nothing here knows any particular building, upgrade or resident: a building brings the
+// resident who lives there, an upgrade brings a place where something can be done, and this file works out from
+// those who does what, when, with whom, and how they walk there.
+//
+// The town keeps its own clock (seconds of the town being watched), so its day goes on from where the player
+// left it, and every player sees all of it whatever the hour they play at. A day is a list of parts. In each
+// part everyone who can has one outing: a place whose activity belongs to that part of the day, near enough to
+// walk to, with friends when it takes more than one. Each resident goes round the places near them day by day,
+// so every place gets its turn. What an activity looks like is art (one drawing per seat and frame); here it is
+// only its seats and when it is done.
+
+import { along, way, type Streets, type Way, type XY } from "./streets";
+
+/** Something residents do: which parts of the day it belongs to, and its seats, measured from the place. The
+ *  first `least` seats must be taken for it to happen; the rest are for whoever else comes. */
+export type Activity = { when: string[]; seats: (XY & { face: number })[]; least: number };
+/** Somewhere to do it, and the building it belongs to (none for the city's own). `ground`: the open ground it is
+ *  brought out to, such as a neighborhood's square, which holds one thing at a time. */
+export type Place = XY & { id: string; does: string; home?: string; ground?: string };
+export type Resident = { id: string; kind: string; home: XY; friends: string[] };
+export type City = { streets: Streets; residents: Resident[]; places: Place[] };
+export type Rules = {
+  /** The parts of the day in order, and how many seconds each lasts. */
+  day: string[]; part: number;
+  /** Units walked a second, and the furthest anyone walks from home for an outing. */
+  pace: number; reach: number;
+  /** Over how many seconds a part's setting-out is spread, so the city never moves all at once. */
+  spread: number;
+  activities: Record<string, Activity>;
+};
+/** What someone has for a part of the day: a seat at a place, or home. */
+type Outing = { place?: Place; seat: number; to: XY; face: number; hello?: boolean };
+type Trip = { way?: Way; leaves: number; arrives: number; outing: Outing };
+/** One resident as they are now. `step`: how far they have walked, when walking. `doing`: the activity, their
+ *  seat and the seconds since everyone was there; absent while they only stand and wait.
+ *  `there`: the place they have reached, so what the activity needs can be set out. `hello`: just moved in, and
+ *  greeting the street from the doorstep. */
+export type Now = XY & { id: string; kind: string; face: number; step?: number; home?: boolean; hello?: boolean; there?: string; doing?: { what: string; at: string; seat: number; for: number } };
+
+/** An even number in [0, 1) from words: the same words always give the same number. */
+export function chance(...words: (string | number)[]): number {
+  let h = 2166136261;
+  for (const c of words.join("/")) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13;
+  return (h >>> 0) / 4294967296;
+}
+const near = (a: XY, b: XY) => Math.hypot(a.x - b.x, a.y - b.y);
+
+/** How far it is to walk from one spot to another. The streets don't change, so each answer is kept. */
+const walks = new WeakMap<Streets, Map<string, number>>();
+function walk(s: Streets, a: XY, b: XY): number {
+  const known = walks.get(s) ?? new Map<string, number>(), key = `${a.x},${a.y}/${b.x},${b.y}`;
+  walks.set(s, known);
+  let d = known.get(key);
+  if (d === undefined) known.set(key, (d = way(s, a, b)?.length ?? Infinity));
+  return d;
+}
+
+/** Who goes where in one part of one day. */
+export function plan(city: City, rules: Rules, day: number, part: number): Map<string, Outing> {
+  const close = (r: Resident, p: Place) => walk(city.streets, r.home, p) <= rules.reach;
+  const name = rules.day[part], out = new Map<string, Outing>(), used = new Set<string>();
+  const open = city.places.filter((p) => rules.activities[p.does].when.includes(name));
+  const order = [...city.residents].sort((a, b) => chance(a.id, day, part) - chance(b.id, day, part));
+  const seat = (r: Resident, place: Place, k: number) => {
+    const s = rules.activities[place.does].seats[k];
+    out.set(r.id, { place, seat: k, to: { x: place.x + s.x, y: place.y + s.y }, face: s.face });
+  };
+  for (const r of order) {
+    if (out.has(r.id)) continue;
+    // What is near, in an order that is this resident's own, taken up one further each day.
+    const list = open.filter((p) => close(r, p)).sort((a, b) => chance(r.id, a.id) - chance(r.id, b.id));
+    for (let i = 0; i < list.length; i++) {
+      const place = list[(i + day) % list.length], does = rules.activities[place.does];
+      if (used.has(place.ground ?? place.id)) continue;
+      // Friends first, then whoever lives nearest, each only if it is near enough to them too.
+      const company = order.filter((o) => o !== r && !out.has(o.id) && close(o, place))
+        .sort((a, b) => Number(r.friends.includes(b.id)) - Number(r.friends.includes(a.id)) || near(a.home, place) - near(b.home, place));
+      if (company.length + 1 < does.least) continue;
+      used.add(place.ground ?? place.id);
+      [r, ...company].slice(0, does.seats.length).forEach((o, k) => seat(o, place, k));
+      break;
+    }
+  }
+  for (const r of order) if (!out.has(r.id)) out.set(r.id, { seat: 0, to: r.home, face: 0 });
+  return out;
+}
+
+/** The city living: ask it for the residents at a town time that never goes back. */
+export class Life {
+  private trips = new Map<string, Trip>();
+  private known = new Set<string>();
+  private part = -1;
+  constructor(private city: City, private rules: Rules) {}
+
+  /** The city has changed: a building or an upgrade was added. */
+  change(city: City) { this.city = city; }
+
+  private set(r: Resident, o: Outing, from: XY, leaves: number) {
+    const w = way(this.city.streets, from, o.to);
+    this.trips.set(r.id, { way: w, leaves, arrives: leaves + (w?.length ?? 0) / this.rules.pace, outing: o });
+  }
+  private where(r: Resident, t: number): XY {
+    const trip = this.trips.get(r.id);
+    if (!trip) return r.home;
+    return trip.way && t < trip.arrives ? along(trip.way, Math.max(0, t - trip.leaves) * this.rules.pace) : trip.outing.to;
+  }
+
+  at(t: number): Now[] {
+    const { part, day, spread, activities, pace } = this.rules, all = Math.floor(t / part);
+    if (all !== this.part) {
+      const first = this.part < 0, start = all * part;
+      const next = plan(this.city, this.rules, Math.floor(all / day.length), all % day.length);
+      for (const r of this.city.residents) {
+        const o = next.get(r.id)!;
+        // Opening the game finds everyone already at what they were doing.
+        if (first) this.trips.set(r.id, { leaves: 0, arrives: 0, outing: o });
+        else this.set(r, o, this.where(r, t), start + spread * chance(r.id, all, "leaves"));
+      }
+      if (first) for (const p of this.city.places) this.known.add(p.id);
+      this.part = all;
+    }
+    // Someone who has just moved in steps out to say hello. Something just made: its own resident goes to try it at once, whatever
+    // the part of the day, and takes along friends with nothing on.
+    for (const r of this.city.residents) if (!this.trips.has(r.id)) this.set(r, { seat: 0, to: r.home, face: 0, hello: true }, r.home, t);
+    for (const p of this.city.places) {
+      if (this.known.has(p.id)) continue;
+      this.known.add(p.id);
+      const owner = this.city.residents.find((r) => r.id === p.home);
+      if (!owner) continue;
+      // Ground that is in use is left to those using it: the new thing has its turn in a later part.
+      if (p.ground && [...this.trips.values()].some((x) => x.outing.place?.ground === p.ground)) continue;
+      const does = activities[p.does];
+      const free = this.city.residents.filter((r) => r !== owner && !this.trips.get(r.id)!.outing.place)
+        .sort((a, b) => near(a.home, p) - near(b.home, p));
+      if (free.length + 1 < does.least) continue;
+      [owner, ...free].slice(0, does.seats.length).forEach((r, k) => {
+        const s = does.seats[k];
+        this.set(r, { place: p, seat: k, to: { x: p.x + s.x, y: p.y + s.y }, face: s.face }, this.where(r, t), t + k);
+      });
+    }
+    // An activity begins when everyone it needs is there.
+    // If one of them was called away, the others stand about until the next part of the day.
+    const begins = new Map<string, number>(), there = new Map<string, number>();
+    for (const { outing: o, arrives } of this.trips.values())
+      if (o.place && o.seat < activities[o.place.does].least) {
+        begins.set(o.place.id, Math.max(begins.get(o.place.id) ?? 0, arrives));
+        there.set(o.place.id, (there.get(o.place.id) ?? 0) + 1);
+      }
+    const on = (p: Place) => there.get(p.id) === activities[p.does].least;
+    return this.city.residents.map((r) => {
+      const trip = this.trips.get(r.id)!, o = trip.outing;
+      if (trip.way && t < trip.arrives) {
+        const far = Math.max(0, t - trip.leaves) * pace, p = along(trip.way, far);
+        return t < trip.leaves ? { id: r.id, kind: r.kind, x: p.x, y: p.y, face: 0 } : { id: r.id, kind: r.kind, ...p, step: far };
+      }
+      const now: Now = { id: r.id, kind: r.kind, ...o.to, face: o.face };
+      if (!o.place) return o.hello ? { ...now, hello: true } : { ...now, home: true };
+      now.there = o.place.id;
+      const since = on(o.place) ? t - begins.get(o.place.id)! : -1;
+      return since < 0 ? now : { ...now, doing: { what: o.place.does, at: o.place.id, seat: o.seat, for: since } };
+    });
+  }
+}
