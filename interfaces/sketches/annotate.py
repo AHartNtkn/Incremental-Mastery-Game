@@ -4,6 +4,7 @@ Every number or digit counts some unit. The givens' units are declared, and one 
 does to the units and how to put it in words. The engine carries the units along the trace, and refuses a step that puts
 together two counts of different units. The engine knows nothing about the subject.
 """
+import json
 import sys
 from collections import defaultdict
 from fractions import Fraction
@@ -68,7 +69,7 @@ def explain(program, start, signs, unit, entries):
             if not (e and e.get("whole")):
                 after.append(k)
         if said:
-            yield " ".join(said)
+            yield said if type(said[0]) is dict else " ".join(said)
         for k in after:
             yield from visit(k)
     yield from visit(0)
@@ -109,6 +110,50 @@ def plus(s):
 def same(s):
     s.gives(1, s.of(0))
     return " ".join([f"Only the {s.value(0)} on top is left.", *put(s, 1)]) if s.args[0][0] in TOP else ""
+
+# The same steps as a lesson walks them: which squares each opens, and what to do there, with the results left to the player.
+# k is a square on top, a a digit of the number, c the multiplier, p the squares a product is worked out in, r below the line.
+
+def square(a):
+    return {"X": "a", "C": "k", "R": "r"}[a[0]] + str(a[1])
+
+def walk_times(s):
+    u, (t, o) = s.of(0), (s.value(2), s.value(3))
+    s.gives(2, 10 * u), s.gives(3, u)
+    x, y, col = s.value(0), s.value(1), s.args[0][1]
+    return dict(does=f"{y} times {some(x, u)}.", unit=u, col=col, look=[square(s.args[0]), "c0"], side=f"{y}×{x}",
+                open=[["p0", str(o)], *([["p1", str(t)]] if t else [])], say=f"Write how many {PLACE[u]}s in the squares underneath.")
+
+def walk_plus(s):
+    u = s.of(0)
+    s.gives(1, u), s.gives(2, 10 * u), s.gives(3, u)
+    return dict(adds=s.value(1), top=s.args[1][0] in TOP and square(s.args[1]), unit=u,
+                puts=[[square(a), str(s.value(3))] for a in [s.args[3]] if a[0] in LOW or a[0] in TOP and s.value(3)])
+
+def walk_same(s):
+    s.gives(1, s.of(0))
+    if s.args[0][0] in TOP:
+        return dict(last=1, open=[[square(s.args[1]), str(s.value(1))]], look=[square(s.args[0])], col=s.args[1][1],
+                    say=f"Only the {some(s.value(0), s.of(0))} on top {'is' if s.value(0) == 1 else 'are'} left. Write {'it' if s.value(0) == 1 else 'them'} below the line.")
+
+WALK = {"times": dict(say=walk_times), "plus": dict(say=walk_plus), "same": dict(say=walk_same)}
+
+def walk(x, y):
+    """A lesson's steps. A product has squares of its own only when there is something to add to it."""
+    out = []
+    for said in explain(*multiply(x, y)[:4], WALK):
+        if said[0].get("last"):
+            out.append({k: said[0][k] for k in ("open", "look", "col", "say")})
+            continue
+        t, low, high = said
+        u, opens = t["unit"], low["puts"] + high["puts"]
+        where = f"{PLACE[u].capitalize()}s below the line, {PLACE[10 * u]}s on top." if high["puts"] else f"Write the {PLACE[u]}s below the line."
+        if low["adds"]:
+            out.append(dict(open=t["open"], look=t["look"], col=t["col"], side=t["side"], fresh=1, say=f"{t['does']} {t['say']}"))
+            out.append(dict(open=opens, look=["p0", "p1", low["top"]], col=t["col"], side=t["side"], say=f"Add the {some(low['adds'], u)} on top. {where}"))
+        else:
+            out.append(dict(open=opens, look=t["look"], col=t["col"], say=f"{t['does']} {where}"))
+    return out
 
 DIGITS = {"times": dict(say=times), "plus": dict(say=plus), "same": dict(say=same)}
 
@@ -156,6 +201,9 @@ def compare(a, b, c, d, program=PROGRAM):
     return program, ("comparefractions", ("A", "B", "C", "D", ("r", 0))), digits(A=a, B=b, C=c, D=d), {"A": Fraction(1, b), "C": Fraction(1, d)}, FRACTIONS
 
 if __name__ == "__main__":
+    if sys.argv[1:]:                                    # python3 annotate.py 283×6 126×3: the walks for multiply.html
+        print(json.dumps({q: walk(*map(int, q.split("×"))) for q in sys.argv[1:]}, ensure_ascii=False, separators=(",", ":")))
+        sys.exit()
     for title, job in [("283 × 6", multiply(283, 6)), ("4070 × 8", multiply(4070, 8)), ("3/4 and 5/7", compare(3, 4, 5, 7)), ("3/4 and 2/5", compare(3, 4, 2, 5)),
                        ("3/4 and 5/7, with a wrong step put into the program", compare(3, 4, 5, 7, PROGRAM.replace("multiply(C, B, F), compare(E, F, r)", "multiply(C, D, F), compare(E, F, r)")))]:
         print(f"\n{title}")
