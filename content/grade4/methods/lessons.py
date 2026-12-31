@@ -2,7 +2,8 @@
 """The problems done on the board, each with the walk through its solution, written to content/grade4/problems/.
 
     python3 content/grade4/methods/lessons.py            write every skill's file
-    python3 content/grade4/methods/lessons.py show ID    print a skill's problems and what their walks say
+    python3 content/grade4/methods/lessons.py ID ...     write only these
+    python3 content/grade4/methods/lessons.py show ID N  print a skill's first N problems and what their walks say
 
 A walk is made from a trace of the subject's program solving the problem (procedure/chr/explain.py). What is here is what
 the trace doesn't have: which numbers each skill's problems use, how the squares are laid out, and how to say each kind
@@ -10,6 +11,7 @@ of step. The format is interfaces/src/board/problem.ts. Every hard problem is ch
 doing its skill: on each, a wrong way has to give a wrong answer.
 """
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -39,6 +41,26 @@ def step(say, *open_, **more):
 def number(row, v):
     """A number's digits in a row's squares."""
     return [(f"{row}{i}", c) for i, c in enumerate(str(v)[::-1])]
+
+
+def slots(board, ask, parts, walk, **more):
+    """A problem with slots of its own, and what each has to hold."""
+    if len(parts) > 1:
+        walk = {k: v for k, v in walk.items() if k != "answer"}
+    return dict(problem(board, ask, "|".join(map(str, parts)), walk), **more)
+
+
+def work(board, ask, answer, rows, end, given=()):
+    """A walk whose steps each use a skill the player has: a row for each result, written whole. rows: (label, value, say)."""
+    each = [(f"g{k}n", lab, v, None) for k, (lab, v) in enumerate(given)] + [(f"w{k}n", lab, v, say) for k, (lab, v, say) in enumerate(rows)]
+    out = [dict(id=i, **(dict(label=lab) if lab else {}), **(dict(given=True) if say is None else {}), **(dict(line=True, gap=.15) if given and i == "w0n" else {})) for i, lab, _, say in each]
+    last = dict(answer=each[-1][0]) if str(each[-1][2]) == str(answer) else {}
+    return problem(board, ask, answer, dict(cols=max(len(str(v)) for _, _, v, _ in each), rows=out, given=dict(x for i, _, v, say in each if say is None for x in number(i, v)),
+                   steps=[step(say, *number(i, v)[::-1]) for i, _, v, say in each if say], end=end, **last))
+
+
+def say_list(vs):
+    return f"{', '.join(map(str, vs[:-1]))} and {vs[-1]}"
 
 
 def problem(board, ask, answer, walk):
@@ -405,8 +427,30 @@ SKILLS = {
 }
 
 
-def skill_set(skill):
-    make, example, easy, medium, hard, wrong = SKILLS[skill]
+# How many hard problems are drawn where a skill gives a way to draw them, as many as the longest lists above have.
+POOL = 10
+
+
+def drawn(skill, draw, wrong, make, before):
+    """Hard problems drawn at random, the same each time, keeping those on which every usual wrong way gives a wrong answer."""
+    r, out, seen = random.Random(skill), [], {repr(tuple(b)) for b in before}
+    for _ in range(20000):
+        h = draw(r)
+        if h is None or repr(tuple(h)) in seen:
+            continue
+        seen.add(repr(tuple(h)))
+        p = make(*h)
+        if p["answer"] not in map(str, wrong(*h).values()):
+            out.append(h)
+        if len(out) == POOL:
+            return out
+    raise ValueError(f"{skill}: only {len(out)} hard problems")
+
+
+def skill_set(skills, skill):
+    make, example, easy, medium, hard, wrong = skills[skill]
+    if callable(hard):
+        hard = drawn(skill, hard, wrong, make, (example, easy, medium))
     out = dict(skill=skill, example=make(*example), easy=make(*easy), medium=make(*medium), pool=[make(*h) for h in hard])
     every = [out["example"], out["easy"], out["medium"], *out["pool"]]
     names = ["example", "easy", "medium", *(f"hard{i + 1}" for i in range(len(hard)))]
@@ -422,16 +466,18 @@ def skill_set(skill):
 
 
 def main():
+    import lessons_digits, lessons_products
+    skills = {**SKILLS, **lessons_digits.SKILLS, **lessons_products.SKILLS}
     if sys.argv[1:2] == ["show"]:
-        s = skill_set(sys.argv[2])
-        for p in [s["example"], s["easy"], s["medium"], *s["pool"]]:
+        s = skill_set(skills, sys.argv[2])
+        for p in [s["example"], s["easy"], s["medium"], *s["pool"]][:int((sys.argv[3:] or [99])[0])]:
             print(f"\n{' / '.join(p['board'])}   {p['ask']}   = {p['answer']}")
             for w in p["walk"]["steps"]:
-                print("   ", w["say"], w["open"])
+                print("   ", w["say"], *(f"{k}={v}" for k, v in w["open"]))
             print("   ", p["walk"]["end"])
         return
-    for skill in SKILLS:
-        (OUT / f"{skill}.json").write_text(json.dumps(skill_set(skill), ensure_ascii=False, separators=(",", ":")) + "\n")
+    for skill in sys.argv[1:] or skills:
+        (OUT / f"{skill}.json").write_text(json.dumps(skill_set(skills, skill), ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":

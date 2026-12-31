@@ -39,6 +39,8 @@ export type WalkStep = {
 export type Walk = {
   cols: number;
   rows: Row[];
+  /** Words over columns: which column, and what it holds. */
+  heads?: [number, string][];
   /** What the squares hold at the start. */
   given: Record<string, string>;
   steps: WalkStep[];
@@ -48,13 +50,32 @@ export type Walk = {
   answer?: string;
 };
 
+/** A problem as it is posed. */
+export type Posed = Pick<BoardProblem, "board" | "ring" | "spare" | "signs">;
+
 export type BoardProblem = {
   id: string;
-  /** The lines written on the board. */
+  /** The lines written on the board. {3/4} is a fraction, one over the other. A run of ▢ is a slot to write in, as wide
+   *  as the run, and where there are slots they are what is handed in. */
   board: string[];
+  /** The numbers on the board can be ringed, and the ringed ones are what is handed in. */
+  ring?: boolean;
+  /** Some slots may stay empty. */
+  spare?: boolean;
+  /** Signs an answer may have besides digits, such as < or a decimal point. */
+  signs?: string;
   /** What to do, in a short sentence. */
   ask: string;
-  /** The number to hand in. */
+  /** What to hand in: a number, or what each slot holds, or the ringed numbers, in the board's order, with | between. */
   answer: string;
+  /** Other right answers, written the same way. */
+  also?: string[];
   walk: Walk;
 };
+
+/** Whether what was handed in is right. 05 is as good as 5, and .50 as 0.5. Where some slots may stay empty, it doesn't
+ *  matter which of them were used. */
+export function isRight(p: BoardProblem, text: string): boolean {
+  const plain = (t: string) => { const a = t.split("|").map((v) => (/^\d*\.?\d+$/.test(v) ? String(Number(v)) : v)); return (p.spare ? a.sort() : a).join("|"); };
+  return [p.answer, ...(p.also ?? [])].some((a) => plain(a) === plain(text));
+}

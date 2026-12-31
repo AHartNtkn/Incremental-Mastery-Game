@@ -98,8 +98,21 @@ const LARGEST = 190;
  *  stops the player, and a drawing that is read can be undone. */
 const DRAWN = .8;
 
-/** Strokes that belong together, and what sign each group is: c is the sign, or '' for something drawn. */
-export function signs(ink: Stroke[]): Sign[] {
+/** Signs read only where they are asked for, since each could also be a slip of a digit: < > ✓ and a decimal point. */
+export const ASKED = "<>✓.";
+/** The sign two straight legs make: < and > point sideways, and ✓ points down. */
+function corner(s: Stroke): string {
+  const a = s[0], z = s[s.length - 1], X = z[0] - a[0], Y = z[1] - a[1], off = (p: Point) => Math.abs((p[0] - a[0]) * Y - (p[1] - a[1]) * X);
+  let k = 0;
+  s.forEach((p, i) => { if (off(p) > off(s[k])) k = i; });
+  const legs = [s.slice(0, k + 1), s.slice(k)], dx = s[k][0] - (a[0] + z[0]) / 2, dy = s[k][1] - (a[1] + z[1]) / 2;
+  if (!legs.every(l => { const u = l[0], v = l[l.length - 1], d = Math.hypot(v[0] - u[0], v[1] - u[1]); return d > 5 && len(l) < d * 1.25; }) || Math.hypot(dx, dy) < Math.hypot(X, Y) * .25) return "";
+  return Math.abs(dy) < Math.abs(dx) * .7 ? (dx < 0 ? "<" : ">") : dy > Math.abs(dx) ? "✓" : "";
+}
+
+/** Strokes that belong together, and what sign each group is: c is the sign, or '' for something drawn. `asked` holds
+ *  those of ASKED that can be meant. */
+export function signs(ink: Stroke[], asked = ""): Sign[] {
   const g: Sign[] = ink.map(s => { const B = box(s), w = B[2] - B[0], h = B[3] - B[1]; return { ss: [s], B, flat: w > 12 && h < w * .33 && straight(s), dot: w < 9 && h < 9, c: "?" }; });
   const merge = (joins: (a: Sign, c: Sign) => boolean) => {
     for (let again = true; again;) {
@@ -136,7 +149,10 @@ export function signs(ink: Stroke[]): Sign[] {
     const o = g.find(z => !z.dot && !z.flat && z.c === "?" && cx(q.B) >= z.B[0] && cx(q.B) <= z.B[2] && gapY(q.B, z.B) < bh(z.B) * .2);
     if (o) { g.splice(g.indexOf(q), 1); o.ss.push(...q.ss); o.B = both([o.B, q.B]); }
   }
-  for (const q of g) if (q.c === "?") q.c = name(q);
+  for (const q of g) if (q.c === "?") {
+    const c = !asked || q.ss.length > 1 ? "" : q.dot ? "." : q.flat ? "" : corner(q.ss[0]);
+    q.c = c && asked.includes(c) ? c : name(q);
+  }
   // in a row with other signs, and as tall as them, a doubtful mark is a digit
   for (const q of g) if (q.c === "" && q.maybe && g.some(z => z !== q && isD(z.c) && Math.abs(cy(z.B) - cy(q.B)) < bh(z.B) * .4 && bh(q.B) < bh(z.B) * 1.5 && bh(q.B) > bh(z.B) * .6 && gapX(z.B, q.B) < bh(z.B) * 1.2)) q.c = String(q.maybe.d);
   // whatever lies on something drawn is part of the drawing, and a loop around other writing is drawn

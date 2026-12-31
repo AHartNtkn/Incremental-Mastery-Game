@@ -6,9 +6,23 @@ does to the units and how to put it in words. The engine carries the units along
 together two counts of different units. The engine knows nothing about the subject.
 """
 from collections import defaultdict
+from copy import copy
+from functools import lru_cache
 
 from .language import parse
 from .run import Board
+
+
+@lru_cache(maxsize=4)
+def compiled(program):
+    return Board(parse(program))
+
+
+def ran(program, start, signs):
+    """The board after the program's work. Compiling takes most of the time, and is done once."""
+    b = copy(compiled(program))
+    b.run([start, ("right", (0,))], signs)
+    return b
 
 
 class Step:
@@ -43,8 +57,7 @@ class Step:
 def explain(program, start, signs, unit, entries):
     """Yields the text of each step. An entry is found by the step's name, or by who asked for it and its name. An entry
     marked whole is not looked into: it is a skill the player has."""
-    b = Board(parse(program))
-    b.run([start, ("right", (0,))], signs)
+    b = ran(program, start, signs)
     kids = defaultdict(list)
     for (par, piece, child), wrote in zip(b.links, b.wrote):
         if child is not None:
@@ -71,8 +84,7 @@ def explain(program, start, signs, unit, entries):
 
 def steps(program, start, signs):
     """Every step of a trace, from the first one down, each with what it asked for right after it: (name, Step)."""
-    b = Board(parse(program))
-    b.run([start, ("right", (0,))], signs)
+    b = ran(program, start, signs)
     kids = defaultdict(list)
     for par, _, child in b.links:
         if child is not None:

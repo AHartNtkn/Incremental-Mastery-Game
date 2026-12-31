@@ -2,12 +2,12 @@
 // walk to lead (board.ts).
 import { useEffect, useReducer, useRef } from "react";
 import { Board, type Tool } from "./board";
-import type { Walk } from "./problem";
+import type { Posed, Walk } from "./problem";
 import "./board.css";
 
 /** One problem to solve. `judge` says whether what is handed in is right; `onDone` is called when the player goes on. */
-export function PosedBoard(props: { lines: string[]; ask: string; judge: (text: string) => boolean; onDone: (text: string, ok: boolean) => void; onShow?: () => void }) {
-  const [svg, board] = useBoard((b) => b.pose(props.lines), (text) => now.current.judge(text), () => { const r = board.current!.result!; now.current.onDone(r.text, r.ok); });
+export function PosedBoard(props: { posed: Posed; ask: string; judge: (text: string) => boolean; onDone: (text: string, ok: boolean) => void; onShow?: () => void }) {
+  const [svg, board] = useBoard((b) => b.pose(props.posed), (text) => now.current.judge(text), () => { const r = board.current!.result!; now.current.onDone(r.text, r.ok); });
   const now = useRef(props);
   now.current = props;
   const b = board.current, tool = (t: Tool, name: string) => <button className="ghost" aria-pressed={b?.tool === t} onClick={() => b?.take(t)}>{name}</button>;
@@ -32,7 +32,7 @@ export function WalkedBoard(props: { walk: Walk; mine?: string; label: string; o
   const b = board.current, step = b ? b.step : walk.steps[0];
   return (
     <div className="board">
-      <p className="board-ask" aria-live="polite">{step ? step.say : `${walk.end}${mine === undefined ? "" : walk.answer ? " Your answer is underneath, to compare." : ` You wrote ${mine}.`}`}</p>
+      <p className="board-ask" aria-live="polite">{step ? step.say : `${walk.end}${mine === undefined ? "" : walk.answer ? " Your answer is underneath, to compare." : ` Your answer was ${mine.split("|").join(", ")}.`}`}</p>
       <svg ref={svg} role="application" aria-label="Board" />
       <div className="actions">{!step && <button className="primary" onClick={props.onDone}>{props.label}</button>}</div>
     </div>

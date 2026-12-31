@@ -10,7 +10,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { passes, solutionDrops, startOf, type Problem as TableProblem } from "../../../interfaces/src/library/problems";
 import { PosedBoard, WalkedBoard } from "../../../interfaces/src/board/Board";
-import type { BoardProblem } from "../../../interfaces/src/board/problem";
+import { isRight, type BoardProblem } from "../../../interfaces/src/board/problem";
 import type { Kinds } from "../../../interfaces/src/library/table";
 import type { ContentPackage, Node } from "../content/schema";
 import { Workspace, type Run } from "./Workspace";
@@ -148,8 +148,8 @@ export function Card(props: {
 function BoardProblemView(props: { problem: BoardProblem; onShow?: () => void; onDone: (ok: boolean, minutes: number, text: string) => void }) {
   const { problem } = props, since = useRef(0), took = useRef(0);
   useEffect(() => { since.current = Date.now(); }, []);
-  const judge = (text: string) => { took.current = Date.now() - since.current; return text === problem.answer; };
-  return <PosedBoard lines={problem.board} ask={problem.ask} judge={judge} onShow={props.onShow} onDone={(text, ok) => props.onDone(ok, took.current / MS_PER_MINUTE, text)} />;
+  const judge = (text: string) => { took.current = Date.now() - since.current; return isRight(problem, text); };
+  return <PosedBoard posed={problem} ask={problem.ask} judge={judge} onShow={props.onShow} onDone={(text, ok) => props.onDone(ok, took.current / MS_PER_MINUTE, text)} />;
 }
 
 /** One problem of `skill` on its table: free, or its solution walked. */

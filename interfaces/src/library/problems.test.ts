@@ -33,7 +33,7 @@ describe("every skill's problems", () => {
             for (const [k, v] of s.open) {
               expect(there, `${p.id}: ${k}`).toContain(k);
               expect(at[k], `${p.id}: ${k} before "${s.say}"`).toBeUndefined();
-              expect(v).toMatch(/^\d$/);
+              expect(v).toMatch(/^[\d<>=✓×.]$/);
               at[k] = v;
             }
             for (const k of s.look ?? []) expect(there, `${p.id} looks at ${k}`).toContain(k);

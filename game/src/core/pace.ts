@@ -65,11 +65,11 @@ type Timed = { prompt?: string; solution: { say?: string }[] };
 /** The standard minutes of a problem done on the board, from its first sight to pressing Answer. Writing a sign is the
  *  same act as a drag: decide, point, press, move, let go. Each square of its walk is one written sign, or one act of
  *  the mind where its row is kept in the head. An answer that stands on the board already is handed in with one drag of
- *  the clip; any other is written in the answer box. */
+ *  the clip; any other is written where it goes. A number is ringed with one tap. */
 export function boardMinutes(p: BoardProblem, wordsPerMinute: number): number {
   const head = new Set(p.walk.rows.filter((r) => r.held).map((r) => r.id));
   const squares = p.walk.steps.flatMap((s) => s.open).reduce((a, [k]) => a + (head.has(k.replace(/\d+$/, "")) ? THINK_MINUTES : DROP_MINUTES), 0);
-  return readMinutes(p.ask, wordsPerMinute) + squares + (p.walk.answer ? 1 : p.answer.length) * DROP_MINUTES + DONE_MINUTES;
+  return readMinutes(p.ask, wordsPerMinute) + squares + (p.walk.answer ? 1 : p.ring ? p.answer.split("|").length : p.answer.replaceAll("|", "").length) * DROP_MINUTES + DONE_MINUTES;
 }
 
 /** The expected minutes the typical player spends on a skill's lesson and on one review of it (note 166 §4), as the

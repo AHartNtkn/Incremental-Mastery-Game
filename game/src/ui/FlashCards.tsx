@@ -67,7 +67,7 @@ export function FlashCards(props: {
             <div className="actions"><button className="primary" autoFocus onClick={() => next()}>Next</button></div>
           </>
         ) : writesNumber(turn.card) ? (
-          <PosedBoard key={turns.length + turn.card.id} {...onBoard(turn.ask)} judge={judge} onDone={(_, ok) => submit(ok)} />
+          <PosedBoard key={turns.length + turn.card.id} ask={onBoard(turn.ask).ask} posed={{ board: onBoard(turn.ask).lines }} judge={judge} onDone={(_, ok) => submit(ok)} />
         ) : (
           <form onSubmit={(e) => { e.preventDefault(); if (text.trim()) submit(judge(text)); }}>
             <p className="flash">
