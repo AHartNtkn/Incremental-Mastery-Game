@@ -83,6 +83,10 @@ export const SOUNDS = {
     for (const [t, k] of [[0, 1], [0.17, 0.75]]) { tone(o, at + t, 300, 0.3 * k, 0.004, 0.13, 215); tone(o, at + t, 710, 0.07 * k, 0.003, 0.06); }
     breath(o, at + 0.5, 900, 0.09, 0.35); bar(o, at + 0.85, E4, 0.07); bar(o, at + 1.02, A4, 0.07);
   },
+  /** Bubbles rising, and, when what made them has gone down again, one more. */
+  bubbles: (o: Out, at: number) => {
+    for (const [t, hz, loud] of [[0, 330, 0.12], [0.2, 415, 0.1], [0.37, 370, 0.09], [0.52, 494, 0.08], [5.6, 294, 0.1]]) tone(o, at + t, hz, loud, 0.02, 0.16, hz * 1.7);
+  },
   /** The town's income collected. */
   collect: (o: Out, at: number) => { bar(o, at, G3, 0.1); bar(o, at + 0.09, C5, 0.13); bar(o, at + 0.24, A4, 0.1); },
 } as const;

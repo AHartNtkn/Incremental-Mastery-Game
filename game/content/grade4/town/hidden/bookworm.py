@@ -2,17 +2,15 @@
 opens on it, reading. frame(t) is the apple at t seconds, drawn over the hall's own picture.
 
     python3 bookworm.py     writes bookworm.png, its different drawings side by side, and its entry in hidden.json"""
-import json
-from pathlib import Path
+import sys
 
 import numpy as np
-from PIL import Image
 
-HERE = Path(__file__).parent
-HALL = np.array(Image.open(HERE.parent / "scenery/hall.png").convert("RGBA"))
-hx = lambda s: np.array([int(s[i:i + 2], 16) / 255 for i in (1, 3, 5)])
-im0 = HALL[..., :3]
-X0,Y0,W,H=41,20,47,34
+from sprites import look, patch, rgb, save
+
+X0, Y0, W, H = 41, 20, 47, 34
+im0, (X, Y) = patch("hall", X0, Y0, W, H)
+hx = lambda s: rgb(s) / 255
 P={'.':None,'h':'#2d514a','k':'#30151b','d':'#4e2c2f','l':'#c39d63','m':'#724f40','g':'#98ca6c','G':'#72a759','w':'#faf3e0','c':'#e4bd83','b':'#3d6fb5','B':'#2c4f94','y':'#fbca67','n':'#2b2140','p':'#4e0632','r':'#9e3443','R':'#6f0f32','f':'#f3e3b8','F':'#d7ae76','s':'#c34a48'}
 def put(a,rows,x,y,clip=None):
     for j,r in enumerate(rows):
@@ -32,7 +30,7 @@ def worm(a,look,blink,smile,dy,page,clip):
     pg=[['wwwwcwwww','wccwcwccw','wwwwcwwww'],['wwwfcwwww','wccfcwccw','wwwfcwwww'],['wwwwwcwww','wccwfcccw','wwwwwcwww']][page]
     put(a,['b'+r+'b' for r in pg]+['bbbbbBbbbbb'],17,21,clip)
 def frame(t):
-    a=im0[Y0:Y0+H,X0:X0+W].copy()
+    a=im0.copy()
     if t<0: return a
     if t<.5: # a knock, and the apple stirs
         k=int(t*10+1e-6);s=[1,0,-1,0,0][k]
@@ -57,27 +55,12 @@ def frame(t):
     # the door: a round piece of the apple's skin, hinged on the left, its pale inside showing once it is past half way
     c=np.cos(o*2.2);w=abs(c)*2*RX;x0=CX-RX if c>0 else CX-RX-w
     d=disc(x0+w/2,max(w/2,.8))
-    if c>0: a[d]=im0[Y0:Y0+H,X0:X0+W][d];a[d&~disc(x0+w/2-1,max(w/2,.8))]=hx('#6f0f32')*255
+    if c>0: a[d]=im0[d];a[d&~disc(x0+w/2-1,max(w/2,.8))]=hx('#6f0f32')*255
     else: a[d]=hx(P['r'])*255;i=disc(x0+w/2+.6,max(w/2-.7,.5),RY-1);a[i]=hx(P['f'])*255;a[i&(yy>CY+3)]=hx(P['F'])*255
     return a
 
 
 if __name__ == "__main__":
-    base = frame(-1)
-    drawings, play = [], []
-    for i in range(58):
-        a = frame(i / 10 + 1e-6)
-        rgba = np.dstack([a, np.where((a != base).any(2), 255, 0).astype("uint8")])
-        rgba[rgba[..., 3] == 0] = 0
-        k = next((k for k, d in enumerate(drawings) if (d == rgba).all()), len(drawings))
-        if k == len(drawings):
-            drawings.append(rgba)
-        play.append(k)
-    Image.fromarray(np.concatenate(drawings, 1)).save(HERE / "bookworm.png", optimize=True)
-    file = HERE.parent / "hidden.json"
-    all = json.loads(file.read_text()) if file.exists() else {}
-    # the hall stands at the origin, its picture's middle there; the part to tap is the apple itself
-    all["bookworm"] = {"x": X0 + W / 2 - HALL.shape[1] / 2, "y": Y0 + H / 2 - HALL.shape[0] / 2, "foot": 0.01, "wide": W,
-                       "tap": {"x": 14, "y": 4, "w": 28, "h": 26}, "play": play, "sound": "knock"}
-    file.write_text("{\n" + ",\n".join(f"  {json.dumps(k)}: {json.dumps(v)}" for k, v in all.items()) + "\n}\n")
-    print(len(drawings), "drawings")
+    if len(sys.argv) > 1:
+        look(frame, [.05, .25, .6, .7, .9, 1.3, 1.7, 2.1, 2.8, 3.25, 3.8, 5.5], sys.argv[1])
+    save("bookworm", frame, im0, 58, X, Y, .01, (14, 4, 28, 26), "knock")
