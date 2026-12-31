@@ -23,7 +23,7 @@ export type Building = Point & { building?: Sprite; ground?: Sprite; levels: Flo
 
 /** The parts of the town every town has besides its buildings and its ground, each a sprite of scenery/ with its layer
  *  underneath, <name>-ground. */
-export const SCENERY = ["site", "site-laid", "hall", "monument"] as const;
+export const SCENERY = ["hall", "monument"] as const;
 
 /** The town as drawn: every node placed, every sprite chosen. */
 export type Town = {

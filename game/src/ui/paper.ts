@@ -70,15 +70,17 @@ const rgb = (r: number, g: number, b: number) => (r << 16) | (g << 8) | b;
 /** The cut edge of the paper. */
 const RIM = rgb(138, 116, 140);
 const CREAM = rgb(246, 239, 220), PULP = rgb(233, 223, 198), LAWN = rgb(190, 214, 156), LAWN2 = rgb(176, 203, 141);
-/** A cover's binding: its cloth, lighter and darker, and the gold on it. */
-export type Cloth = { cloth: number; light: number; dark: number };
+/** A cover's binding: its cloth, lighter and darker, and what the house is stamped on it in. */
+export type Cloth = { cloth: number; light: number; dark: number; stamp: number };
 const GOLD = rgb(242, 193, 78), GOLD2 = rgb(205, 145, 60);
 export function clothOf(hex: string): Cloth {
   const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255];
   const to = (k: number, t: number[]) => { const [a, b, d] = c.map((v, i) => Math.round(v + (t[i] - v) * k)); return rgb(a, b, d); };
-  return { cloth: n, light: to(0.22, [255, 236, 200]), dark: to(0.42, [58, 40, 100]) };
+  // gold, except on cloth so near gold that it wouldn't show
+  const plain = Math.hypot(c[0] - 242, c[1] - 193, c[2] - 78) > 90;
+  return { cloth: n, stamp: plain ? GOLD : to(0.75, [58, 40, 100]), light: to(0.22, [255, 236, 200]), dark: to(0.42, [58, 40, 100]) };
 }
-/** What is stamped in gold on every cover: a house, since that is what is inside. */
+/** What is stamped on every cover: a house, since that is what is inside. */
 const STAMP = [
   ".........#.........",
   "........###..##....",
@@ -142,14 +144,14 @@ export function pieces(pic: Pixels, c: Creases, s: Sheet, page: number, sway = 0
     const g = scatter(Math.floor(x / (2 * px)), Math.floor(y / (2 * px)));
     return g > 0.86 ? LAWN2 : LAWN;
   };
-  const across = Math.floor((2 * half) / px), down = Math.floor((deep * SIN) / px), { cloth, light, dark } = binding;
+  const across = Math.floor((2 * half) / px), down = Math.floor((deep * SIN) / px), { cloth, light, dark, stamp } = binding;
   const cover = (x: number, y: number) => {
     const a = Math.floor(x / px), b = Math.min(down - 1, Math.floor((y * SIN) / px)), ea = Math.min(a, across - 1 - a), eb = Math.min(b, down - 1 - b);
     if (ea + eb < 5) return ea + eb === 4 ? GOLD2 : GOLD;
     if (b === 0 || ea === 0) return light;
     if ((ea === 3 && eb >= 3) || (eb === 3 && ea >= 3)) return dark;
     const sx = a - Math.floor((across - STAMP[0].length) / 2), sy = b - Math.floor((down - STAMP.length) / 2);
-    if (STAMP[sy]?.[sx] === "#") return GOLD;
+    if (STAMP[sy]?.[sx] === "#") return stamp;
     return STAMP[sy - 1]?.[sx] === "#" || STAMP[sy]?.[sx - 1] === "#" ? dark : cloth;
   };
   // the edge of a half of the book: its leaves, and the board they are bound in on the outside, a little proud of them

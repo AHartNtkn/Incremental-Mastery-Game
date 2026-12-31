@@ -3,16 +3,16 @@
 // sprites it is given and decides no look.
 //
 // The whole place is there from the first day. A spot whose skill has no plot yet holds a bit of scenery, with nothing to
-// say that a building will come. It is drawn in layers: the ground; what lies on it (doorsteps, shadows); everything that
+// say that a building will come; once the skill can be started, a shut pop-up book lies there instead. It is drawn in layers: the ground; what lies on it (doorsteps, shadows); everything that
 // stands, the furthest first; and over it all the marks. Bubbles float above whatever has something to do; tapping one is
 // the only way into a task, and what has one out of view is shown at the screen's edge. Every bar carries its countdown and
 // the mark of what appears when it fills (the bubble's own icon), so the player can always tell that it is moving and what
 // comes next.
 
-import { memo, useEffect, useRef } from "react";
+import { memo, useEffect, useRef, type ReactNode } from "react";
 import type { Flourish, Node, Point, Sprite } from "../content/schema";
 import type { Standing, Town as TownLayout } from "../content/town";
-import { GLIDE, PopUp, PopUpgrade, type Arriving } from "./Arrival";
+import { GLIDE, PopUp, PopUpgrade, ShutBook, type Arriving, type Under } from "./Arrival";
 import { inside, middle, useCamera } from "./camera";
 import { useGlide, type Frame } from "./motion";
 
@@ -49,8 +49,8 @@ function BubbleMark({ b, onClick }: { b: Bubble; onClick: () => void }) {
 const Art = ({ sprite, x = 0, y = 0 }: { sprite?: Sprite; x?: number; y?: number }) =>
   sprite ? <image href={sprite.src} x={x - sprite.width / 2} y={y - sprite.height / 2} width={sprite.width} height={sprite.height} /> : null;
 
-/** Something standing in the town: its art, the upgrades laid over it, and the layer under it. */
-type Stands = Point & Standing & { key: string; over?: Sprite[]; fresh?: boolean };
+/** Something standing in the town: its art, the upgrades laid over it, and the layer under it; or a book, which draws itself. */
+type Stands = Point & Standing & { key: string; over?: Sprite[]; fresh?: boolean; moving?: ReactNode };
 
 /** The town without its marks. It changes only when something in it does, so a passing second redraws none of it. */
 const City = memo(function City({ stands, ground, city }: { stands: Stands[]; ground: TownLayout["ground"]; city: Frame }) {
@@ -61,7 +61,7 @@ const City = memo(function City({ stands, ground, city }: { stands: Stands[]; gr
       <rect x={city.x - 4000} y={city.y - 4000} width={city.w + 8000} height={city.h + 8000} className="ground" fill={g && !at ? "url(#town-ground)" : undefined} />
       {g && at && <image href={g.src} x={at.x} y={at.y} width={g.width} height={g.height} />}
       {sorted.map((s) => s.ground && <g key={s.key} className={s.fresh ? "fresh" : undefined}><Art sprite={s.ground} x={s.x} y={s.y} /></g>)}
-      {sorted.map((s) => <g key={s.key} className={s.fresh ? "fresh" : undefined}><Art sprite={s.art} x={s.x} y={s.y} />{s.over?.map((u) => <Art key={u.src} sprite={u} x={s.x} y={s.y} />)}</g>)}
+      {sorted.map((s) => <g key={s.key} className={s.fresh ? "fresh" : undefined}><Art sprite={s.art} x={s.x} y={s.y} />{s.over?.map((u) => <Art key={u.src} sprite={u} x={s.x} y={s.y} />)}{s.moving && <g transform={`translate(${s.x},${s.y})`}>{s.moving}</g>}</g>)}
     </g>
   );
 }, (a, b) => a.ground === b.ground && a.city === b.city && signature(a.stands) === signature(b.stands));
@@ -102,6 +102,9 @@ export function Town(props: {
   useEffect(() => { if (spot && !inside(camera.frame, spot, 90)) camera.goTo(spot); }, [coming?.k]); // eslint-disable-line react-hooks/exhaustive-deps
   const viewBox = useGlide(svg, camera.frame, camera.glides ? GLIDE : 0);
 
+  const land = props.town.ground;
+  const under = (p: Point): Under | undefined => land && { src: land.sprite.src, x: p.x - (land.at?.x ?? 0), y: p.y - (land.at?.y ?? 0), tile: !land.at };
+
   // What stands where: a plot takes the place of the scenery on its spot.
   const taken = new Set([...views.map((p) => plots[p.node.id]), ...shown].map((p) => `${p.x},${p.y}`));
   const stands: Stands[] = [
@@ -109,11 +112,15 @@ export function Town(props: {
     ...props.town.props.map((p, i) => ({ key: `prop${i}`, ...p })),
     ...props.town.until.filter((s) => !taken.has(`${s.x},${s.y}`)).map((s) => ({ key: `until${s.x},${s.y}`, ...s })),
     ...shown.map((m) => ({ key: `monument:${m.id}`, x: m.x, y: m.y, ...props.town.monumentArt[m.id], fresh: true })),
-    ...views.filter((p) => p.node.id !== coming?.id).map((p): Stands => {
-      const at = plots[p.node.id], base = { key: `${p.node.id}:${p.state}`, x: at.x, y: at.y, fresh: p.state !== "built" };
-      if (p.state !== "built") return { ...base, ...scenery[p.state === "laid" ? "site-laid" : "site"] };
+    ...views.map((p): Stands => {
+      const id = p.node.id, at = plots[id], cover = props.town.neighborhoodOf[id]?.colour, base = { x: at.x, y: at.y };
+      if (id === coming?.id) return { ...base, key: `${id}:arriving${coming.k}`, moving: <PopUp sprite={at.building} cover={cover} ground={under(at)} label={coming.label} after={<Art sprite={at.ground} />} /> };
+      if (p.state !== "built") {
+        const was = props.town.until.find((s) => s.x === at.x && s.y === at.y);
+        return { ...base, key: `${id}:book`, moving: at.building && <ShutBook sprite={at.building} cover={cover} fresh={drawn.current.size > 0 && !drawn.current.has(id)} before={<><Art sprite={was?.ground} /><Art sprite={was?.art} /></>} /> };
+      }
       // an upgrade that is arriving is drawn by itself, over the rest
-      return { ...base, art: at.building, ground: at.ground, over: p.flourishes?.flatMap((f) => (at.upgrades[f.id] && !(props.arriving?.id === p.node.id && props.arriving.upgrade === f.id) ? [at.upgrades[f.id]] : [])) };
+      return { ...base, key: `${id}:built`, art: at.building, ground: at.ground, over: p.flourishes?.flatMap((f) => (at.upgrades[f.id] && !(props.arriving?.id === p.node.id && props.arriving.upgrade === f.id) ? [at.upgrades[f.id]] : [])) };
     }),
   ];
 
@@ -151,7 +158,6 @@ export function Town(props: {
             <g key={p.node.id} className={`plot ${p.state}`} transform={`translate(${at.x},${at.y})`}
               onClick={(e) => { e.stopPropagation(); p.bubble ? props.onBubble(p.node.id) : props.onBuilding(p.node.id, at); }}>
               <rect className="hit" x={-44} y={-36} width={88} height={84} />
-              {rising && <PopUp key={here.k} sprite={at.building} scale={1} label={here.label} before={<><Art sprite={scenery["site-laid"].ground} /><Art sprite={scenery["site-laid"].art} /></>} after={<Art sprite={at.ground} />} />}
               {here?.upgrade && at.upgrades[here.upgrade] && <PopUpgrade key={`${here.upgrade}/${here.k}`}><Art sprite={at.upgrades[here.upgrade]} /></PopUpgrade>}
               {p.state === "built" && !rising && at.spots.length > 0 && p.flourishes?.filter((f) => !at.upgrades[f.id]).map((f, i) => {
                 const s = at.spots[i % at.spots.length], icon = <text key={f.id} x={s.x} y={s.y} textAnchor="middle" className="flourish">{f.icon}</text>;
@@ -164,7 +170,7 @@ export function Town(props: {
                 </g>
               )}
               {p.state === "built" && !rising && p.buyable && !p.bubble && <g transform={`translate(30,-26) scale(${k})`}><text textAnchor="middle" className="buyable">🪙</text></g>}
-              {p.bubble && inside(f, at) && <g transform={`translate(0,${p.state === "built" ? -26 : 14}) scale(${k})`}><BubbleMark b={p.bubble} onClick={() => props.onBubble(p.node.id)} /></g>}
+              {p.bubble && inside(f, at) && <g transform={`translate(0,${p.state === "built" ? -26 : 30}) scale(${k})`}><BubbleMark b={p.bubble} onClick={() => props.onBubble(p.node.id)} /></g>}
             </g>
           );
         })}

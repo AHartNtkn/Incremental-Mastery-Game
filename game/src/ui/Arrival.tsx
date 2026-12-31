@@ -38,32 +38,42 @@ const BASE = 40;
 /** The cover's cloth where the town gives it none. */
 const COVER = "#d9655c";
 
-/** An image's pixels, once it has loaded, turned to `hue` if it is a placeholder. */
-function usePixels(src?: string, hue?: number): Pixels | undefined {
+/** The ground's image around a plot: where in it the plot's middle is, and whether the image repeats. */
+export type Under = { src: string; x: number; y: number; tile: boolean };
+/** How far around a plot the ground is read: past the largest page. */
+const AROUND = 160;
+
+/** An image's pixels, once it has loaded; of the ground's, only those around the plot. */
+function usePixels(src?: string, around?: Under): Pixels | undefined {
   const [got, setGot] = useState<Pixels>();
+  const { x, y, tile } = around ?? {};
   useEffect(() => {
     if (!src) return;
     let on = true;
     const img = new Image();
     img.onload = () => {
       const c = document.createElement("canvas"), g = c.getContext("2d", { willReadFrequently: true })!;
-      c.width = img.naturalWidth; c.height = img.naturalHeight;
-      if (hue !== undefined) g.filter = `hue-rotate(${hue}deg)`;
-      g.drawImage(img, 0, 0);
-      if (on) setGot(atItsOwnPixels(g.getImageData(0, 0, c.width, c.height)));
+      c.width = x === undefined ? img.naturalWidth : 2 * AROUND; c.height = x === undefined ? img.naturalHeight : 2 * AROUND;
+      if (x !== undefined && y !== undefined) {
+        g.translate(AROUND - x, AROUND - y);
+        g.fillStyle = g.createPattern(img, tile ? "repeat" : "no-repeat")!;
+        g.fillRect(x - AROUND, y - AROUND, 2 * AROUND, 2 * AROUND);
+      } else g.drawImage(img, 0, 0);
+      const all = g.getImageData(0, 0, c.width, c.height);
+      if (on) setGot(x === undefined ? atItsOwnPixels(all) : all);
     };
     img.src = src;
     return () => { on = false; };
-  }, [src, hue]);
+  }, [src, x, y, tile]);
   return got;
 }
 
 /** The book itself, drawn at the art's pixels: `t` is its milliseconds from when it starts to open, and `down` how far
- *  it has been set down (0 to 1). `cover` is its cloth's colour. `ground` is a picture of the ground around the
- *  plot, in the same pixels, and the town point at its corner: the page is printed with it. */
-export function Book({ sprite, hue, t, down = 1, settle = 1, cover = COVER, ground }: { sprite: Sprite; hue?: number; t: number; down?: number; settle?: number; cover?: string; ground?: Sprite & { x: number; y: number } }) {
-  const land = usePixels(ground?.src);
-  const pic = usePixels(sprite.src, hue), canvas = useRef<HTMLCanvasElement>(null);
+ *  it has been set down (0 to 1). `cover` is its cloth's colour. The page is printed with the
+ *  `ground` it lies on. */
+export function Book({ sprite, t, down = 1, settle = 1, cover = COVER, ground }: { sprite: Sprite; t: number; down?: number; settle?: number; cover?: string; ground?: Under }) {
+  const land = usePixels(ground?.src, ground);
+  const pic = usePixels(sprite.src), canvas = useRef<HTMLCanvasElement>(null);
   const [set, setSet] = useState<{ px: number; x: number; y: number; w: number; h: number; paint: (t: number, down: number, settle: number) => void }>();
   useEffect(() => {
     const c = pic && creasesOf(pic);
@@ -73,7 +83,7 @@ export function Book({ sprite, hue, t, down = 1, settle = 1, cover = COVER, grou
     const left = Math.ceil(sheet.half + 14 * px - Math.min(middle, sheet.half)), over = Math.ceil(Math.max(0, (sheet.deep - (c.bottom - c.top) * 0.8)) + 24 * px);
     const s = scene(Math.ceil(left + middle + sheet.half + 14 * px), Math.ceil(over + c.bottom + sheet.deep * SIN + 10 * px), { x: left + middle, y: over + c.bottom - Math.round(sheet.foot * SIN) });
     const drop = 26 * px;
-    const under = ground && land && { width: land.width, height: land.height, data: land.data, x: (-sprite.width / 2 - ground.x) * per + middle, y: (-sprite.height / 2 - ground.y) * per + c.bottom - Math.round(sheet.foot * SIN) };
+    const under = ground && land && { width: land.width, height: land.height, data: land.data, x: AROUND - (sprite.width / 2) * per + middle, y: AROUND - (sprite.height / 2) * per + c.bottom - Math.round(sheet.foot * SIN) };
     const cloth = clothOf(cover);
     const paint = (t: number, down: number, settle: number) => {
       const g = canvas.current?.getContext("2d");
@@ -89,7 +99,7 @@ export function Book({ sprite, hue, t, down = 1, settle = 1, cover = COVER, grou
       g.putImageData(new ImageData(s.rgba, s.width, s.height), 0, 0);
     };
     setSet({ px: per, x: -sprite.width / 2 - left / per, y: -sprite.height / 2 - over / per, w: s.width, h: s.height, paint });
-  }, [pic, land, sprite.width, sprite.height, ground?.x, ground?.y, cover]);
+  }, [pic, land, sprite.width, sprite.height, cover]);
   useEffect(() => set?.paint(t, down, settle), [set, t, down, settle]);
   if (!set) return null;
   return (
@@ -101,25 +111,27 @@ export function Book({ sprite, hue, t, down = 1, settle = 1, cover = COVER, grou
 
 const drawn = (ms: number) => Math.floor((ms * RATE) / 1000) * (1000 / RATE);
 
-/** The shut book on the plot of a skill that can be started. `fresh`, it is set down there after `wait` milliseconds. */
-export function ShutBook({ sprite, scale, cover, fresh, wait = 0 }: { sprite: Sprite; scale: number; cover?: string; fresh?: boolean; wait?: number }) {
-  const ms = drawn(useProgress(wait, SET_DOWN + 500) * (SET_DOWN + 500));
-  if (fresh && !ms) return null;
-  return <g className="shut" transform={`scale(${scale})`}><Book sprite={sprite} cover={cover} t={0} down={fresh ? stretch(ms, 0, SET_DOWN) : 1} settle={fresh ? (ms - SET_DOWN) / 500 : 1} /></g>;
+/** The shut book on the plot of a skill that can be started. `fresh`, it is only now set down there, and `before`, what
+ *  was on the spot, gives way to it. */
+export function ShutBook({ sprite, cover, fresh, before }: { sprite: Sprite; cover?: string; fresh?: boolean; before?: ReactNode }) {
+  const [lands] = useState(fresh);
+  const ms = drawn(useProgress(0, SET_DOWN + 1000) * (SET_DOWN + 1000)), t = ms - 500;
+  if (!lands) return <Book sprite={sprite} cover={cover} t={0} />;
+  return <>{ms < 500 && <g opacity={1 - stretch(ms, 0, 500)}>{before}</g>}{t > 0 && <Book sprite={sprite} cover={cover} t={0} down={stretch(t, 0, SET_DOWN)} settle={(t - SET_DOWN) / 500} />}</>;
 }
 
-/** A building arriving in its book. `scale` is the size it stands at. */
-export function PopUp({ sprite, hue, scale, cover, after, label }: {
-  sprite?: Sprite; hue?: number; scale: number; cover?: string;
+/** A building arriving out of its book. */
+export function PopUp({ sprite, cover, ground, after, label }: {
+  sprite?: Sprite; cover?: string; ground?: Under;
   /** What the building will stand on. */
   after: ReactNode;
   label?: string;
 }) {
-  const ms = useProgress(START, BOOK) * BOOK, t = drawn(ms);
+  const ms = useProgress(START, BOOK) * BOOK;
   return (
     <g className="popup">
       <g opacity={stretch(ms, FADE[0], FADE[1])}>{after}</g>
-      {sprite && <g transform={`scale(${scale})`}><Book sprite={sprite} hue={hue} cover={cover} t={t} /></g>}
+      {sprite && <Book sprite={sprite} cover={cover} ground={ground} t={drawn(ms)} />}
       {label && <text className="adds" y={-46 - 10 * stretch(ms, SAYS[0], SAYS[1])} textAnchor="middle" opacity={stretch(ms, SAYS[0], SAYS[0] + 400) * (1 - stretch(ms, SAYS[1] - 500, SAYS[1]))}>{label}</text>}
     </g>
   );
