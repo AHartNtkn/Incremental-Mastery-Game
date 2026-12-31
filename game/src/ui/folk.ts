@@ -29,6 +29,8 @@ class Folk implements Mover {
   private spots: Record<string, Spot> = {};
   private strips = new Map<string, Strip>();
   private looks: Record<string, Look>;
+  /** Everyone as last shown, for whoever goes in or out of a building: they fade where they were. */
+  private last = new Map<string, Figure>();
   private signature = "";
   private written: number;
 
@@ -71,6 +73,8 @@ class Folk implements Mover {
     for (const r of this.life.at(t)) {
       const look = this.looks[r.id];
       if (!look) continue;
+      const before = this.last.get(r.id);
+      if (r.inside && before) { all.push({ ...before, gone: true }); if (r.there) about.set(r.there, Math.max(about.get(r.there) ?? -1, -1)); continue; }
       const alone = this.alone(look), at = r.there ? this.spots[r.there] : undefined;
       if (r.there) about.set(r.there, Math.max(about.get(r.there) ?? -1, r.doing?.for ?? -1));
       if (at && r.doing) {
@@ -85,6 +89,7 @@ class Folk implements Mover {
       }
       all.push({ id: r.id, strip: alone, ...this.waiting(r, at, tick) });
     }
+    this.last = new Map(all.map((f) => [f.id, f]));
     // Creatures are there all day, but for one that an activity going on there draws itself.
     const acts = this.town.life!.acts, drawn = new Set([...about].flatMap(([id, since]) => (since >= 0 && this.spots[id] ? [`${this.spots[id].home}/${acts[this.spots[id].does].instead}`] : [])));
     for (const [id, s] of Object.entries(this.spots)) if (s.creature && !drawn.has(`${s.home}/${s.does}`)) about.set(id, t);
