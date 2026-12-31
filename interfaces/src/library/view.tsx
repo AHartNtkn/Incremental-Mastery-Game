@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { DraggableRenderer } from "dragology";
 import { createRoot } from "react-dom/client";
 import { CANVAS, FONT, table, tableDraggable, type AnyKind, type Kinds, type Table } from "./table";
+import { playedOut } from "./problems";
 
 const q = new URLSearchParams(location.search);
 const files = import.meta.glob(["./*/*.tsx", "!./*/*.test.tsx"], { eager: true }) as Record<string, Record<string, unknown>>;
@@ -26,11 +27,8 @@ function View() {
     return () => clearTimeout(timer);
   }, [played]);
   const submit = () => {
-    const last = past[past.length - 1];
-    const runs = last.parts.map((p) => kinds[p.kind].submitted?.(p.s) ?? []);
-    const count = Math.max(1, ...runs.map((r) => r.length));
-    const frames = Array.from({ length: count }, (_, k) => ({ ...last, parts: last.parts.map((p, i) => (runs[i].length ? { ...p, s: runs[i][Math.min(k, runs[i].length - 1)] } : p)) }));
-    setPlayed({ frames, at: 0 });
+    const last = past[past.length - 1], frames = playedOut(kinds, last);
+    setPlayed({ frames: frames.length ? frames : [last], at: 0 });
   };
   (window as unknown as { __TABLE__: Table }).__TABLE__ = now;
   return (
