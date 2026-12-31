@@ -1,4 +1,4 @@
-"""Squares painted on the ground to queue on, in threes: twelve places."""
+"""A pavement of twelve big squares to queue on, three of one colour and then three of the next."""
 import runpy
 from pathlib import Path
 
@@ -7,7 +7,7 @@ W = runpy.run_path(str(Path(__file__).with_name("building.py")))
 
 def draw(k):
     def squares():
-        for group, mat in zip((-2.85, -1.55, 1.55, 2.85), ("yellow", "pink", "pink", "yellow")):
-            for i in (-1, 0, 1):
-                k.box(mat, group + i * .4, -1.85, 0, .3, .75, .1)
+        k.box("cream", 0, -1.95, 0, 7.3, 1.05, .08)
+        for i in range(12):
+            k.box(("yellow", "pink")[i // 3 % 2], -3.3 + .6 * i, -1.95, 0, .5, 1.05, .1)
     k.on_ground(squares)
