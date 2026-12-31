@@ -27,6 +27,12 @@ def test_a_new_skill_joins_its_kin_and_nothing_moves():
     assert (placed, dropped) == (["new"], ["gone"])
 
 
+def test_a_skill_whose_kin_live_in_a_full_neighborhood_goes_to_the_nearest_free_spot():
+    old = {"k": {"x": -20, "y": 0, "neighborhood": "b"}, "l": {"x": -40, "y": 0, "neighborhood": "b"}}
+    plots, _, _ = P.place(layout(old), {"k": node(), "l": node(), "new": node("k")})
+    assert plots["new"] == {"x": 10, "y": 0, "neighborhood": "a"}
+
+
 def test_a_full_neighborhood_is_refused():
     full = {i: {"neighborhood": "a"} for i in "xyz"}
     try:

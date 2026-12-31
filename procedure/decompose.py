@@ -11,18 +11,22 @@ the skill graph.
             another, an input that shows it, or that there is none
 2. unfold   replace every mark that only names a group of steps by the steps (chr/share.py)
 3. share    give a name again to steps that occur together, where that leaves less to learn (chr/share.py)
-4. split    a piece is one rule, or one direction of one fact table
+4. split    a piece is one rule, or one direction of one fact table. The facts are cards, not skills
 5. prune    drop what problems.py prunes with a reason, rules that write only constants or use only what is pruned, and
             queries that are nothing but one skill, which give that skill their name
 6. order    A comes before B when everything that can need B can also need A
 """
+import ast
 import importlib.util
+import itertools
 import json
 import multiprocessing
 import os
 import random
+import re
 import sys
 from collections import Counter, defaultdict
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -60,8 +64,9 @@ def fact_id(name, given):
 
 # doing the queries ----------------------------------------------------------------
 
-def study(b, ids, queries):
-    """Answer every query. Returns what every use of every piece took."""
+def study(b, ids, queries, worked={}):
+    """Answer every query. Returns what every use of every piece took. `worked`: (a fact's id, what it was given) -> the
+    pieces that working it out takes, which are written with ~ in front."""
     pieces = b.pieces
     uses = set()
     for task, start, squares, check in queries:
@@ -73,7 +78,8 @@ def study(b, ids, queries):
         for parents, n, child in b.links:
             p = pieces[n]
             if p[0] == "fact":
-                fills[parents[0]] = fact_id(p[1], p[2])
+                f, m = fact_id(p[1], p[2]), parents[0]
+                fills[m] = {f} | worked.get((f, tuple(b.known(b.marks[m][1][i]) for i in p[2])), frozenset())
             elif child is not None:
                 use[parents, p[1]].add(child)
             else:
@@ -84,8 +90,8 @@ def study(b, ids, queries):
                 of[parents[0]].append((ids[n], kids))
         took = [frozenset()] * len(b.marks)
         for m in reversed(range(len(b.marks))):
-            took[m] = frozenset({fills[m]} if m in fills else ()).union(*({n}.union(*(took[k] for k in kids)) for n, kids in of[m]))
-        uses |= {(n, frozenset([n])) for n in fills.values()}
+            took[m] = frozenset(fills.get(m, ())).union(*({n}.union(*(took[k] for k in kids)) for n, kids in of[m]))
+        uses |= {(n, frozenset([n])) for t in fills.values() for n in t if n[0] != "~"}
         uses |= {(ids[n], frozenset([ids[n]]).union(*(took[k] for k in kids))) for (_, n), kids in use.items()}
     return uses
 
@@ -158,7 +164,7 @@ def answer(q, uses, count, as_written=True):
         wrong = check(SHARED.board.run(start, squares))
         assert wrong is None, f"wrong answer: {wrong}"
     count[task] += 1
-    new = study(SHARED.pieces, SHARED.ids, [q])
+    new = study(SHARED.pieces, SHARED.ids, [q], SHARED.worked)
     uses |= new
     return new
 
@@ -177,7 +183,7 @@ def search(part):
     left = SHARED.left                        # this process's own copy, which keeps what earlier parts showed
     d, all_ = inputs(squares, takes)
     for x in ways(SHARED.tracing, marks, squares, d, all_, left, LIMIT, SMALL):
-        left.saw(answer((task, marks, filled(squares, x), check), uses, count))
+        left.saw(shown(answer((task, marks, filled(squares, x), check), uses, count)))
     rest, left.rest = left.rest, []
     return count, uses, left.undecided, [(part, could, xs[k:k + 100]) for could, xs in rest for k in range(0, len(xs), 100)]
 
@@ -189,7 +195,7 @@ def each(job):
     count, uses, left = Counter(), set(), SHARED.left
     for x in xs:
         if could & (left.open | left.free):
-            left.saw(answer((task, marks, filled(squares, x), check), uses, count, as_written=False))
+            left.saw(shown(answer((task, marks, filled(squares, x), check), uses, count, as_written=False)))
     return count, uses, set(), []
 
 
@@ -204,6 +210,7 @@ def answer_all(source, prog, domain):
     SHARED.board = Board(source)
     find_square_args(prog)
     SHARED.pieces, SHARED.tracing, SHARED.left = Board(prog), Tracing(prog), Uses(prog, SHARED.ids, [(s[1], s[2]) for s in starts])
+    SHARED.worked = work_out(SHARED.pieces, SHARED.ids, prog, getattr(domain, "WORKED", {}))
     count, uses, undecided, rest = Counter(), set(), set(), []
     for job in draw, search, each:
         with multiprocessing.get_context("fork").Pool(cores) as pool:     # fork: the checks can't be sent
@@ -212,8 +219,61 @@ def answer_all(source, prog, domain):
                 uses |= u
                 undecided |= x
                 rest += more
-        SHARED.left.saw(uses)
+        SHARED.left.saw(shown(uses))
     return count, uses, undecided & (SHARED.left.open | SHARED.left.free)
+
+
+def work_out(b, ids, prog, worked):
+    """What working out each fact takes, for study: the task that does it, on each of its facts. `worked`: fact id -> task."""
+    out, todo = {}, dict(worked)
+    below = {f: {task} for f, task in worked.items()}
+    for f, seen in below.items():
+        while more := {i.rel for r in prog.rules if r.head[0].rel in seen for i in r.body} - seen:
+            seen |= more
+    while todo:
+        # a fact whose work looks up another comes after it
+        f = next((f for f in todo if not any(g != f and g.split(":")[0] in below[f] for g in todo)), None)
+        assert f, f"these facts are worked out from each other: {sorted(todo)}"
+        task, (name, by) = todo.pop(f), f.split(":")
+        squares = [(("fact", k), 0) for k in range(len(prog.facts[name][0]))]
+        for given in {tuple(row["abcdefgh".index(x)] for x in by) for row in prog.facts[name]}:
+            uses = study(b, ids, [(None, [(task, tuple(squares))], list(zip(squares, given)), lambda b: None)], out)
+            out[f, given] = frozenset("~" + a.lstrip("~") for _, t in uses for a in t if a not in worked)
+    return out
+
+
+def shown(uses):
+    """The uses as the rules alone allow them."""
+    return {(b, frozenset(a for a in t if a[0] != "~")) for b, t in uses}
+
+
+# the names of shared steps --------------------------------------------------------
+
+def keep_names(prog, before):
+    """Give each group of shared steps the name that the same group has in the DAG built before this one, so that a change
+    elsewhere in the program doesn't rename skills that stayed as they were. `before`: the rules' text in that DAG. Two
+    groups are the same if they do the same steps, however their variables are called."""
+    def shape(g, groups):
+        return tuple(sorted(repr(shape(x, groups)) if x in groups else x for x in groups[g]))
+    is_group = re.compile(r"group\d+$").match
+    new = {r.head[0].rel: [f"= {i.args[1]!r}" if i.rel == "=" else i.rel for i in r.body] for r in prog.rules if is_group(r.head[0].rel)}
+    old = {}
+    for text in before:
+        m = re.match(r"(group\d+)\(.*? <=> (.*)$", text)
+        if m:
+            old[m[1]] = [f"= {ast.literal_eval(x[1])!r}" if x[1] else x[2] for x in re.finditer(r"(?:\] = |\b\w+(?:~\d+)? = )('[^']*'|-?\d+)|(\w+)\(", m[2])]
+    by = defaultdict(lambda: ([], []))
+    for k, groups in enumerate((old, new)):
+        for g in groups:
+            by[shape(g, groups)][k].append(g)
+    name = {b[0]: a[0] for a, b in by.values() if len(a) == len(b) == 1}
+    fresh = itertools.count(max((int(g[5:]) for g in (*old, *new)), default=-1) + 1)
+    for g in new:
+        if g not in name:
+            name[g] = g if g not in old and g not in name.values() else f"group{next(fresh)}"
+    def put_name(i):
+        return replace(i, rel=name.get(i.rel, i.rel))
+    return replace(prog, rules=[replace(r, head=[*map(put_name, r.head)], body=[*map(put_name, r.body)]) for r in prog.rules])
 
 
 # the whole ------------------------------------------------------------------------
@@ -224,7 +284,10 @@ def build(folder):
     spec.loader.exec_module(domain)
     source = parse((folder / "program.chr").read_text())
     assert set(source.asks) == set(domain.TASKS), "the queries and the tasks' names differ"
-    prog = share(unfold(source))
+    prog, last = share(unfold(source)), folder.parent / "dag.json"
+    if last.exists():
+        was = json.loads(last.read_text())
+        prog = keep_names(prog, [*was["pruned"].values(), *(n["rule"] for n in was["nodes"])])
     count, uses, undecided = answer_all(source, prog, domain)
     assert set(count) == set(domain.TASKS), f"no problems for {set(domain.TASKS) - set(count)}"
     ids = rule_ids(prog)
@@ -236,9 +299,18 @@ def build(folder):
     of = lambda rel: {n for n in rule if n.split(".")[0] == rel}
     known = {u for u, _ in uses if u in domain.PRUNE or u.split(":")[0].split(".")[0] in domain.PRUNE}
     keep = getattr(domain, "KEEP", ())
+    # A fact that the program can also work out stands for the skills that do it, and is none itself.
+    worked = {f: set() for f in getattr(domain, "WORKED", {})}
+    for (f, _), t in SHARED.worked.items():
+        worked[f] |= {a[1:] for a in t}
+    # Whatever looks such a fact up needs the whole of working them out. Within that work, each use needs what that one fact takes.
+    inner = set().union(*worked.values())
+    uses = {(b, frozenset(a.lstrip("~") for a in t).union(*(worked[f] for f in worked if f in t and b not in inner)) - set(worked))
+            for b, t in uses if b not in worked}
+    looked = {u.split(":")[0] for u in worked}
     while True:
         done = {x for x in {n.split(".")[0] for n in rule} if of(x) <= known} | {"=", "entry"}
-        done |= {f for f in prog.facts if {u for u, _ in uses if u.split(":")[0] == f} <= known}
+        done |= {f for f in prog.facts if {u for u, _ in uses if u.split(":")[0] == f} <= known} - looked
         more = {n for n, rs in rule.items() if n not in known and n not in keep and all(i.rel in done for x in rs for i in x.body)}
         more = {n for n in more if n.split(".")[0] not in domain.TASKS or of(n.split(".")[0]) - known - more}   # a task stays
         if not more:
@@ -260,6 +332,19 @@ def build(folder):
     for b, later in getattr(domain, "LATER", {}).items():             # a skill that would have too few problems waits
         first[b] |= set(later)
     up = close(first)
+    # A fact is a card and no skill. It belongs with the skills that work it out, or else with the first ones that use it.
+    prereqs, cards = near(up), []
+    for u in sorted({f for f in up if ":" in f} | {f for f in worked if f in getattr(domain, "CARDS", {})}):
+        f, given = u.split(":")
+        given = ["abcdefgh".index(x) for x in given]
+        does = worked.get(u, set()) & set(up)
+        home = {b for b in does if not any(b in up[c] for c in does)} or {b for b in up if u in prereqs[b]}
+        wanted = getattr(domain, "CARDS", {}).get(u, lambda *row: True)
+        for row in dict.fromkeys(map(tuple, prog.facts[f])):
+            if wanted(*row):
+                cards.append(dict(id=f"{f}:{','.join(str(row[i]) for i in given)}", fact=f, given=[row[i] for i in given],
+                                  answer=[x for i, x in enumerate(row) if i not in given], skills=sorted(home)))
+    up = {b: {a for a in t if ":" not in a} for b, t in up.items() if ":" not in b}
     text = {n: show(rs[0]) if len(rs) == 1 else " or ".join(", ".join(map(show, x.head + x.guard)) for x in rs)
             + (" <=> " if rs[0].drop else " ==> ") + ", ".join(map(show, rs[0].body)) for n, rs in rule.items()}
     for u, _ in uses:
@@ -267,7 +352,7 @@ def build(folder):
             f, given = u.split(":")
             args = "abcdefgh"[:len(prog.facts[f][0])]
             text[u] = f"{f}({', '.join(args)}), to find {', '.join(x for x in args if x not in given)}"
-    return dict(domain=domain, prog=prog, up=up, both=both, also=also, count=count, text=text, undecided=undecided,
+    return dict(cards=cards, domain=domain, prog=prog, up=up, both=both, also=also, count=count, text=text, undecided=undecided,
                 pruned=sorted(known), rules=len(source.rules))
 
 
@@ -292,8 +377,9 @@ def main(folder):
     nodes = [dict(id=b, title=names[b], newUnit=b, composite=bool(up[b]), prereqs=prereqs[b], components=sorted(up[b] | {b}),
                   rule=W["text"][b], level=level[b], tasks=[tasks[t] for t in dict.fromkeys(does[b])]) for b in ordered]
     dump = lambda path, x: path.write_text(json.dumps(x, indent=1, ensure_ascii=False) + "\n")
+    cards = [dict(c, skills=[b for b in ordered if b in c["skills"]]) for c in W["cards"]]
     dump(folder.parent / "dag.json", dict(schema="mastery-dag/4", subject=folder.parent.name, build="procedure/decompose.py",
-                                          pruned={b: W["text"].get(b, b) for b in W["pruned"]}, nodes=nodes))
+                                          pruned={b: W["text"].get(b, b) for b in W["pruned"]}, nodes=nodes, cards=cards))
 
 
 if __name__ == "__main__":

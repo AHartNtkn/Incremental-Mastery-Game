@@ -1,4 +1,4 @@
-# Grade 4 math on a grid of squares, as a CHR program (procedure/chr/language.py).
+# Math up to 4th grade on a grid of squares, as a CHR program (procedure/chr/language.py).
 #
 # A square is empty, '_', or holds one symbol: a digit, '.', a sign, a bracket, a unit, a name, or y for yes and n for no. The grid knows nothing
 # about numbers. This program writes a number one digit to a square along a line, with nothing in front of it. Place 0 is
@@ -10,6 +10,7 @@ facts either(a, b, k) for (a, b) in [(0, 0), (0, 1), (1, 0)] where k = a + b
 facts times(x, y, t, o) for x in 0..9, y in 0..9 where t = x * y // 10; o = x * y % 10
 facts fits(r, x, d, q) for (r, x, d) in [(r, x, d) for d in range(1, 10) for r in range(d) for x in range(10)] where q = (10 * r + x) // d
 facts order(a, b, s) for (a, b) in [('.', '.')] + [(a, b) for a in range(10) for b in range(10)] where s = '=' if a == b else '<' if a < b else '>'
+facts twice(h, y) for h in 1..4 where y = 2 * h
 facts next(a, b) for a in 0..8 where b = a + 1
 facts nextprime(a, b) for (a, b) in [(2, 3), (3, 5), (5, 7)]
 facts even(x, a) for x in 0..9 where a = 'n' if x % 2 else 'y'
@@ -21,10 +22,13 @@ facts judge(a, b, r) for (a, b, r) in [('<', '=', '<'), ('=', '=', '='), ('>', '
 facts kind(a, b) for a in [*range(10), '+', '-', '*', '/', '(', ')', '_'] where b = 'n' if a in range(10) else a
 facts unit(u, v, e, a, b, c, d) for (u, v, k) in [('km', 'm', 1000), ('m', 'cm', 100), ('m', 'mm', 1000), ('cm', 'mm', 10), ('kg', 'g', 1000), ('L', 'mL', 1000), ('ft', 'in', 12), ('yd', 'ft', 3), ('yd', 'in', 36), ('lb', 'oz', 16), ('T', 'lb', 2000), ('gal', 'qt', 4), ('qt', 'pt', 2), ('pt', 'c', 2), ('h', 'min', 60), ('min', 's', 60), ('day', 'h', 24), ('week', 'day', 7), ('year', 'month', 12)] for (e, a, b, c, d) in [tuple(int(x) if x != '_' else x for x in str(k).rjust(5, '_'))]
 facts turn(t, e, a, b, c) for (t, e, a, b, c) in [('right', '_', '_', 9, 0), ('straight', '_', 1, 8, 0), ('full', '_', 3, 6, 0)]
-facts sides(x, y, z, r) for (x, y, z) in [(x, y, z) for x in '<=>' for y in '<=>' for z in '<=>'] where r = 'scalene' if (x + y + z).count('=') == 0 else 'isosceles' if (x + y + z).count('=') == 1 else 'equilateral'
+facts equals(x, y, z, n) for (x, y, z) in [(x, y, z) for x in '<=>' for y in '<=>' for z in '<=>'] where n = (x + y + z).count('=')
+facts sidename(n, r) for (n, r) in [(0, 'scalene'), (1, 'isosceles'), (3, 'equilateral')]
+facts anglename(c, k) for (c, k) in [('<', 'a'), ('=', 'r'), ('>', 'o')]
 facts widest(x, y, z, r) for (x, y, z) in [(x, y, z) for x in 'aro' for y in 'aro' for z in 'aro'] where r = 'o' if 'o' in x + y + z else 'r' if 'r' in x + y + z else 'a'
 facts alike(x, y, a) for (x, y) in [(x, y) for x in ['-', 'x', 'xx'] for y in ['-', 'x', 'xx']] where a = 'y' if x == y != '-' else 'n'
-facts shape(p, q, e, c, r) for (p, q, e, c) in [(p, q, e, c) for p in 'yn' for q in 'yn' for e in 'yn' for c in 'x-'] where r = 'other' if p == q == 'n' else 'trapezoid' if p != q else {'yx': 'square', 'y-': 'rhombus', 'nx': 'rectangle', 'n-': 'parallelogram'}[e + c]
+facts features(p, q, e, c, f) for (p, q, e, c) in [(p, q, e, c) for p in 'yn' for q in 'yn' for e in 'yn' for c in 'x-'] where f = 'no pair' if p == q == 'n' else 'one pair' if p != q else 'two pairs' + (', equal sides' if e == 'y' else '') + (', right corners' if c == 'x' else '')
+facts shapename(f, r) for (f, r) in [('no pair', 'other'), ('one pair', 'trapezoid'), ('two pairs', 'parallelogram'), ('two pairs, equal sides', 'rhombus'), ('two pairs, right corners', 'rectangle'), ('two pairs, equal sides, right corners', 'square')]
 facts match(x, y, a) for (x, y) in [(x, y) for x in 'ox' for y in 'ox'] where a = 'y' if x == y else 'n'
 facts every(a, b, c, d, r) for (a, b, c, d) in [(a, b, c, d) for a in 'yn' for b in 'yn' for c in 'yn' for d in 'yn'] where r = 'n' if 'n' in a + b + c + d else 'y'
 facts half(x, c) for x in 0..9 where c = int(x >= 5)
@@ -299,15 +303,12 @@ between(X, Y, Z, c), c = '<' ==> subtract(Y, X, Z).
 between(X, Y, Z, c), c != '<' ==> subtract(X, Y, Z).
 missingangle(t, A, B, C) ==> turn(t, W[3], W[2], W[1], W[0]), add(A, B, S), subtract(W, S, C).
 turnangle(A, B, Z) ==> F[3] = '_', F[2] = 3, F[1] = 6, F[0] = 0, divide(F, B, Q, R), multiply(Q, A, Z).
-anglekind(A, k) ==> N[2] = '_', N[1] = 9, N[0] = 0, compare(A, N, c), beside(A, k, c).
-beside(A, k, c), c = '<' ==> k = 'a'.
-beside(A, k, c), c = '=' ==> k = 'r'.
-beside(A, k, c), c = '>' ==> k = 'o'.
+anglekind(A, k) ==> N[2] = '_', N[1] = 9, N[0] = 0, compare(A, N, c), anglename(c, k).
 
 # Shapes. A four-sided shape has a mark on each side for the sides it is parallel to (P) and as long as (T), and on a right corner (C).
-trianglebysides(A, B, C, r) ==> compare(A, B, x), compare(B, C, y), compare(A, C, z), sides(x, y, z, r).
+trianglebysides(A, B, C, r) ==> compare(A, B, x), compare(B, C, y), compare(A, C, z), equals(x, y, z, n), sidename(n, r).
 trianglebyangles(A, B, C, r) ==> anglekind(A, x), anglekind(B, y), anglekind(C, z), widest(x, y, z, r).
-foursides(P, T, C, r) ==> alike(P[0], P[2], p), alike(P[1], P[3], q), alike(T[0], T[1], e), shape(p, q, e, C[0], r).
+foursides(P, T, C, r) ==> alike(P[0], P[2], p), alike(P[1], P[3], q), alike(T[0], T[1], e), features(p, q, e, C[0], f), shapename(f, r).
 
 # A picture is four rows of squares, x or o, with the fold between places -1 and 0.
 symmetric(A, B, C, D, r) ==> fold(A, a, 0, -1), fold(B, b, 0, -1), fold(C, c, 0, -1), fold(D, d, 0, -1), every(a, b, c, d, r).
@@ -363,6 +364,47 @@ whole(G, i, j, A), G[j+1] = '-', term(G, j+2, k, B) ==> subtract(A, B, C), whole
 whole(G, i, j, A), G[i-1] = '(', G[j+1] = ')' ==> single(G, i-1, j+1, A).
 whole(G, i, j, A), G[i-1] = '_', G[j+1] = '_', value(T, V) ==> copy(A, V, 0).
 
+# The facts about one digit and another, worked out. The rest of the program looks them up.
+# Adding: count on from the larger. At ten, what is left to count is the ones.
+sumof(a, b, t, o) ==> order(a, b, s), larger(a, b, t, o, s).
+larger(a, b, t, o, s), s = '<' ==> onto(b, a, t, o).
+larger(a, b, t, o, s), s != '<' ==> onto(a, b, t, o).
+onto(a, n, t, o), n = 0 ==> t = 0, same(a, o).
+onto(a, n, t, o), n != 0, a != 9 ==> next(a, b), next(m, n), onto(b, m, t, o).
+onto(a, n, t, o), n != 0, a = 9 ==> t = 1, next(o, n).
+# What must be added to w to reach a number that ends in x? Count up to it, or to ten and then x more.
+missing(w, x, d, t) ==> order(w, x, s), way(w, x, d, t, s).
+way(w, x, d, t, s), s != '>' ==> t = 0, c = 0, gap(w, x, c, d, s).
+way(w, x, d, t, s), s = '>' ==> t = 1, c = 0, toten(w, c, k), plus(k, x, z, d).
+gap(w, x, c, d, s), s = '=' ==> same(c, d).
+gap(w, x, c, d, s), s = '<' ==> next(w, v), next(c, e), order(v, x, r), gap(v, x, e, d, r).
+toten(w, c, k), w = 9 ==> next(c, k).
+toten(w, c, k), w != 9 ==> next(w, v), next(c, e), toten(v, e, k).
+# Multiplying: an even number of them is half as many, doubled. An odd number is one fewer, and one more.
+timesof(x, y, t, o), y = 0 ==> t = 0, o = 0.
+timesof(x, y, t, o), y = 1 ==> t = 0, same(x, o).
+timesof(x, y, t, o), y = 2 ==> twice(h, y), timesof(x, h, u, v), double(u, v, t, o).
+timesof(x, y, t, o), y = 4 ==> twice(h, y), timesof(x, h, u, v), double(u, v, t, o).
+timesof(x, y, t, o), y = 6 ==> twice(h, y), timesof(x, h, u, v), double(u, v, t, o).
+timesof(x, y, t, o), y = 8 ==> twice(h, y), timesof(x, h, u, v), double(u, v, t, o).
+timesof(x, y, t, o), y = 3 ==> next(h, y), timesof(x, h, u, v), another(u, v, x, t, o).
+timesof(x, y, t, o), y = 5 ==> next(h, y), timesof(x, h, u, v), another(u, v, x, t, o).
+timesof(x, y, t, o), y = 7 ==> next(h, y), timesof(x, h, u, v), another(u, v, x, t, o).
+timesof(x, y, t, o), y = 9 ==> next(h, y), timesof(x, h, u, v), another(u, v, x, t, o).
+double(u, v, t, o) ==> plus(v, v, s, o), plus(u, u, z, w), plus(w, s, y, t).
+another(u, v, x, t, o) ==> plus(v, x, s, o), plus(u, s, z, t).
+# How many times d fits: keep adding d until it is too many. e and f are what it comes to with one more.
+fitsin(r, x, d, q) ==> a = 0, b = 0, c = 0, onemorefits(r, x, d, a, b, c, q).
+onemorefits(r, x, d, a, b, c, q) ==> another(a, b, d, e, f), order(e, r, s), order(f, x, u), room(r, x, d, e, f, c, q, s, u).
+room(r, x, d, a, b, c, q, s, u), s = '<' ==> next(c, g), onemorefits(r, x, d, a, b, g, q).
+room(r, x, d, a, b, c, q, s, u), s = '=', u != '>' ==> next(c, g), onemorefits(r, x, d, a, b, g, q).
+room(r, x, d, a, b, c, q, s, u), s = '=', u = '>' ==> same(c, q).
+room(r, x, d, a, b, c, q, s, u), s = '>' ==> same(c, q).
+
+ask sumof(a, b -> t, o)
+ask missing(w, x -> d, t)
+ask timesof(x, y -> t, o)
+ask fitsin(r, x, d -> q)
 ask worth(X, i -> Z)
 ask value(T -> V)
 ask gcd(X, Y -> G)

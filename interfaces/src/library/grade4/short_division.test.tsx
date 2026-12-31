@@ -59,9 +59,9 @@ describe("Divide by one digit", () => {
   it("records the step of each skill", () => {
     let s = start("52", "4");
     const steps = solve("52", 4).map((m) => { const x = find(s, m); s = x.to; return x.step === "move" ? "move" : x.step.skill; });
-    expect(steps).toEqual(["fits:abc", "bring.1", "bring.2", "fits:abc"]);
+    expect(steps).toEqual(["room.1", "bring.1", "bring.2", "room.1"]);
   });
-  it("fits:abc: too few or too many rows are left as pulled", () => {
+  it("room.1: too few or too many rows are left as pulled", () => {
     expect(result(play("52", "4", [["pull", 0, 2]]))).toEqual(["2", "0"]);
     expect(result(play("8", "9", [["pull", 0, 9]]))).toEqual(["9", "0"]);
   });

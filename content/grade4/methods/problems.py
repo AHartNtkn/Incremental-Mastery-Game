@@ -7,6 +7,8 @@ from math import gcd, lcm
 from chr.cover import Free, inputs
 
 TASKS = {
+    "sumof": "add two digits", "missing": "what must be added to reach a number?", "timesof": "multiply two digits",
+    "fitsin": "how many times does it fit?",
     "add": "add", "subtract": "subtract", "compare": "compare two numbers", "round": "round to a place",
     "multiply": "multiply", "divide": "divide, with what is left over", "multiple": "is it a multiple?",
     "factors": "find every factor pair", "prime": "is it prime?", "perimeter": "perimeter of a rectangle",
@@ -30,16 +32,16 @@ TASKS = {
 }
 # Facts and rules that are no skills, each with the reason.
 PRUNE = {
-    "times": "base: the times tables", "plus:ab": "base: adding two digits", "same": "handling: copying a square",
-    "filled": "handling: an empty square counts as zero", "either": "seen at a glance", "order": "seen at a glance",
+    "twice": "seen at a glance: 2, 4, 6 and 8 as two equal parts", "same": "handling: copying a square",
+    "filled": "handling: an empty square counts as zero", "either": "seen at a glance", "order": "assumed: which of two digits is larger",
     "half": "seen at a glance", "copy": "handling: copying a line", "rest": "handling: copying a line",
     "begin": "seen at a glance: where a number starts", "climb.1": "seen at a glance: where a number starts",
     "zeros": "handling: writing zeros", "lead": "handling: no zeros in front of a number",
     "before": "handling: copying part of a line", "after": "handling: copying part of a line",
     "lift": "handling: copying part of a line", "end": "seen at a glance: where a number ends",
-    "shorter": "handling: crossing out a zero", "next": "base: counting on", "nextprime": "the order of trying, seen at a glance",
-    "even": "base: the times tables", "five": "base: the times tables", "three": "base: the times tables",
-    "nine": "base: the times tables", "judge": "seen at a glance", "smallprime": "seen at a glance",
+    "shorter": "handling: crossing out a zero", "next": "assumed: counting", "nextprime": "the order of trying, seen at a glance",
+    "even": "seen at a glance: multiples up to 9", "five": "seen at a glance: multiples up to 9", "three": "seen at a glance: multiples up to 9",
+    "nine": "seen at a glance: multiples up to 9", "judge": "seen at a glance", "smallprime": "seen at a glance",
     "kind": "seen at a glance", "scan": "seen at a glance: where the numbers and signs are",
     "number": "seen at a glance: where the numbers and signs are", "pick": "handling: copying part of a line",
     "single": "handling: going on to the next step", "product.3": "handling: going on to the next step",
@@ -53,15 +55,21 @@ PRUNE = {
     "tally.3": "handling: going on to the next step", "apart.1": "handling: going on to the next step",
     "every": "seen at a glance", "onemore": "handling: going on to the next step",
     "folded.1": "handling: going on to the next step",
-    "shape": "what the name means: all that is left of foursides", "tens": "seen at a glance: what the number is", "outward": "seen at a glance: where a number starts",
-    "sides": "seen at a glance", "widest": "seen at a glance", "alike": "seen at a glance", "match": "seen at a glance",
+    "features": "seen at a glance", "tens": "seen at a glance: what the number is", "outward": "seen at a glance: where a number starts",
+    "equals": "seen at a glance", "widest": "seen at a glance", "alike": "seen at a glance", "match": "seen at a glance",
     "leftmost": "seen at a glance: the first mark", "rightmost": "seen at a glance: the last mark",
-    "down": "seen at a glance: the last mark", "turn": "base: the right angle, the straight angle and the full turn",
+    "down": "seen at a glance: the last mark", "larger": "seen at a glance", "room.2": "seen at a glance",
 }
 # Tasks that leave marks and no answer line.
 SETS = {"factors", "expanded", "mirror"}
 # Rules that are skills although all they lead to is pruned: knowing where to look is the skill.
-KEEP = {"test.1", "test.2", "settle.1", "lowest.1", "multiply.3", "cut.1", "fold.1", "howmany.1", "repeating.1"}
+KEEP = {"onto.3", "test.1", "test.2", "settle.1", "lowest.1", "multiply.3", "cut.1", "fold.1", "howmany.1", "repeating.1"}
+
+# Facts the program looks up and can also work out: the task that does. Whatever uses the fact builds on that task's skills.
+WORKED = {"plus:ab": "sumof", "plus:ad": "missing", "times:ab": "timesof", "fits:abc": "fitsin"}
+# A fact that can't be worked out is a card, unless it is left out here. A fact that can be is a card only if it is let in here:
+# the sums and products a person knows at once. Adding 0 or 1 is counting, times 0 or 1 is nothing to know, and 3 + 5 is 5 + 3.
+CARDS = {"plus:ab": lambda a, b, *_: 2 <= a <= b, "times:ab": lambda x, y, *_: 2 <= x <= y, "shapename:a": lambda f, r: r != "other"}
 
 
 # What a task is given. An int or a Fraction is that number, as it is written. The others:
@@ -399,8 +407,23 @@ def kinds():
             yield "plottotal", (ticks, Line([Free(tuple(range(4)))] * b), b), some
 
 
+def digits(task, args, right, takes=()):
+    """A start for a task on single digits, some of them given. right(*given) -> the others."""
+    marks = [(task, tuple((a, 0) for a in args))]
+    n = right.__code__.co_argcount
+    def check(b):
+        given, got = ([b.signs[a, 0] for a in part] for part in (args[:n], args[n:]))
+        want = list(right(*given))
+        return None if got == want else (task, given, want, got)
+    return task, marks, [((a, 0), Free(tuple(range(10)))) for a in args[:n]], list(takes), check
+
+
 def starts():
     """The marks and squares each kind of input starts with, the conditions on it, and check(board) -> None or what went wrong."""
+    yield digits("sumof", "abto", lambda a, b: divmod(a + b, 10))
+    yield digits("missing", "wxdt", lambda w, x: ((x - w) % 10, int(w > x)))
+    yield digits("timesof", "xyto", lambda x, y: divmod(x * y, 10))
+    yield digits("fitsin", "rxdq", lambda r, x, d: [(10 * r + x) // d], [({("r", 0): 1, ("d", 0): -1}, 0, "<")])
     for task, givens, takes in kinds():
         one = start(task, givens, [t(givens) for t in takes])
         if inputs(*one[2:4])[1] is not False:          # with some numbers of digits, no input fits

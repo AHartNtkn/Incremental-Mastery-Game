@@ -57,7 +57,7 @@ const lower = (s: S, i: number) => at(s.b, i) ?? 0;
 // ---- drops ---------------------------------------------------------------------------------------------------------
 function drops(s: S): Drop<S>[] {
   const list = places(s), more = { skill: "take.1" };
-  const out = digitDrops(s.digits, list.map((i) => ({ name: String(i), zone: colRect(s, i), step: () => ({ skill: "plus:ad" }) })), side(s), (digits) => ({ ...s, digits }));
+  const out = digitDrops(s.digits, list.map((i) => ({ name: String(i), zone: colRect(s, i), step: () => ({ skill: "missing.1" }) })), side(s), (digits) => ({ ...s, digits }));
   /** The columns that can take the single bead: a column holds one. */
   const free = list.filter((i) => s.ones[i] === undefined);
   for (const i of free) out.push({ piece: s.spare, step: more, zone: colRect(s, i), to: { ...s, ones: { ...s.ones, [i]: s.spare }, spare: `one.${s.next}`, next: s.next + 1 } });
@@ -159,7 +159,7 @@ export const subtraction: Kind<S> = {
   kind: "subtraction",
   name: "Subtract",
   skills: {
-    "plus:ad": "Lay a digit under a column.",
+    "missing.1": "Lay a digit under a column.",
     "take.1": "Set one more bead on a column.",
   },
   start: (g) => ({

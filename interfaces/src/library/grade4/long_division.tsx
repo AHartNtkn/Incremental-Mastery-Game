@@ -155,7 +155,7 @@ function drops(s: S): Drop<S>[] {
   if (s.d !== undefined) at.push({ name: tried, zone: socket(l, c), step: (d, from) => (from ? undefined : tryStep(s, d)) });
   if (s.stamp) for (const j of l.places.filter((j) => j <= top(s.work))) {
     // the first figure laid says the try is kept and taken away
-    at.push({ name: `l${j}`, zone: leftCol(l, j), step: (_, from) => (from === tried ? undefined : { skill: from || anyLaid(s) ? "plus:ad" : "judged.1" }) });
+    at.push({ name: `l${j}`, zone: leftCol(l, j), step: (_, from) => (from === tried ? undefined : { skill: from || anyLaid(s) ? "missing.1" : "judged.1" }) });
   }
   const settled = keys(quot(s)).filter((k) => k !== c).map((k) => `q${k}`);
   out.push(...digitDrops(s.digits, at, side(l), (digits, m): S => {

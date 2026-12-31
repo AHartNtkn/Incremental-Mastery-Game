@@ -6,7 +6,8 @@ The town's plan is already there (game/content/<subject>/town/layout.json): neig
 spot given to one skill. This never moves a plot that stands. A new skill joins the neighborhood its plot already names, or
 else the one where most of the skills it contains (dag.json `components`, then `prereqs`) have theirs, and takes that
 neighborhood's free spot nearest the hall (one of its own `width`, if its plot names one). When there are several to place, the ones a player can reach soonest choose first,
-so each neighborhood fills outward from the middle of the town. A full neighborhood stops it: its plan needs more spots.
+so each neighborhood fills outward from the middle of the town. When that neighborhood is full, the skill takes the free spot
+nearest the buildings of the skills it contains. A full neighborhood that its plot names stops it: its plan needs more spots.
 """
 import json
 import math
@@ -42,15 +43,22 @@ def place(layout, nodes):
     new = [i for i in nodes if "x" not in plots.get(i, {})]
     when = soonest(nodes) if new else {}
     for i in sorted(new, key=lambda i: (when[i], i)):
-        home = plots.get(i, {}).get("neighborhood")
+        home, near = plots.get(i, {}).get("neighborhood"), None
+        named = home
         for kin in ("components", "prereqs"):
             homes = Counter(plots[c]["neighborhood"] for c in nodes[i].get(kin, []) if c != i and "neighborhood" in plots.get(c, {}))
             home = home or (homes.most_common(1)[0][0] if homes else None)
+            kins = [plots[c] for c in nodes[i].get(kin, []) if c != i and "x" in plots.get(c, {})]
+            near = near or kins and (sum(p["x"] for p in kins) / len(kins), sum(p["y"] for p in kins) / len(kins))
         width = plots.get(i, {}).get("width")
-        free = [s for h in ([home] if home else hoods) for s in hoods[h]["spots"] if (s["x"], s["y"]) not in taken and width in (None, s.get("width"))]
+        def spots(hs):
+            return [s for h in hs for s in hoods[h]["spots"] if (s["x"], s["y"]) not in taken and width in (None, s.get("width"))]
+        free, middle = spots([home] if home else hoods), (0, 0)
+        if not free and not named:
+            free, home, middle = spots(hoods), None, near or (0, 0)
         if not free:
             raise SystemExit(f"{i}: {home or 'the town'} has no free spot{f" {width} wide" if width else ""}; add some to its plan")
-        spot = min(free, key=lambda s: (math.hypot(s["x"], s["y"]), s["x"]))
+        spot = min(free, key=lambda s: (math.hypot(s["x"] - middle[0], s["y"] - middle[1]), s["x"]))
         home = home or next(h for h in hoods if spot in hoods[h]["spots"])
         taken.add((spot["x"], spot["y"]))
         plots[i] = {"x": spot["x"], "y": spot["y"], "neighborhood": home, **({"width": spot["width"]} if "width" in spot else {})}

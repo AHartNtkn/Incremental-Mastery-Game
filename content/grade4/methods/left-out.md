@@ -1,4 +1,6 @@
-# What grade 4 leaves out, and why
+# What math up to 4th grade leaves out, and why
+
+The subject is math up to 4th grade. A player is assumed to be able to read and write the digits, to count up and down by ones, and to see which of two digits is larger. The basics of adding, subtracting, multiplying and dividing with single digits are tasks. This starting point is a working assumption of ours.
 
 The tasks in `program.chr` come from comparing what five grade 4 courses teach: Illustrative Mathematics, Reveal Math, Bridges, Everyday Mathematics and Targeting Maths (South Africa). A topic that most of them teach is a task unless it is listed here.
 
@@ -22,3 +24,9 @@ The tasks in `program.chr` come from comparing what five grade 4 courses teach: 
 ## Taught in only one or two of the five courses
 
 Chance, percents, rates, volume, map positions, tilings, telling time and time between two clock times, bar graphs, and subtracting, multiplying or dividing decimals. These aren't generally taken to be part of grade 4.
+
+## Facts that aren't cards
+
+- **Adding 0 or 1, and multiplying by 0 or 1.** Adding 1 is counting on once, and the others leave nothing to remember.
+- **The same sum or product turned around.** 3 + 5 and 5 + 3 share one card.
+- **Missing numbers and how many times a number fits.** They are worked out each time, and the sums and products behind them have cards.

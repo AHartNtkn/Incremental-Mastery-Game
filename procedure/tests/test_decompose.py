@@ -41,7 +41,8 @@ def subject(tmp_path, program=PROGRAM):
 
 def test_small_subject(tmp_path):
     W = D.build(subject(tmp_path))
-    assert W["up"] == {"next:a": set(), "next:b": set(), "twice.1": {"next:a"}}
+    assert W["up"] == {"twice.1": set()}                                    # a fact is a card, not a skill
+    assert [c["given"] + c["answer"] for c in W["cards"] if c["skills"]] == [[a, a + 1] for a in range(9)]
     assert W["also"] == {"next:a": ["count"], "next:b": ["back"]}          # a task that is one skill gives it its name
 
 
@@ -130,8 +131,46 @@ def test_the_stored_graph_is_current(folder):
 
 def test_a_skill_can_be_told_to_wait(tmp_path):
     folder = subject(tmp_path)
-    (folder / "problems.py").write_text(PROBLEMS + 'LATER = {"next:b": ["next:a"]}\n')
-    assert D.build(folder)["up"]["next:b"] == {"next:a"}
+    (folder / "program.chr").write_text(PROGRAM.replace("back(X, Z), cell(i) ==> next(Z[i], X[i]).", "back(X, Z), cell(i) ==> next(Y[i], X[i]), next(V[i], Y[i]), next(Y[i], W[i]), next(V[i], Z[i])."))
+    (folder / "problems.py").write_text(PROBLEMS.replace("range(1, 8)", "range(2, 8)") + 'LATER = {"twice.1": ["back.1"]}\n')
+    assert D.build(folder)["up"]["twice.1"] == {"back.1"}
+
+
+WORKED = """
+facts next(a, b) for a in 0..8 where b = a + 1
+facts two(a, b) for a in 0..7 where b = a + 2
+addtwo(a, b) ==> next(a, c), next(c, b).
+four(X, Z), cell(i) ==> two(X[i], Y[i]), two(Y[i], Z[i]).
+ask addtwo(a -> b)
+ask four(X -> Z)
+"""
+
+
+def test_a_fact_that_can_be_worked_out_stands_for_the_skill_that_does(tmp_path):
+    (tmp_path / "program.chr").write_text(WORKED)
+    (tmp_path / "problems.py").write_text("""
+TASKS, PRUNE, KEEP = {"addtwo": "add two", "four": "add four"}, {"next": "assumed"}, {"addtwo.1"}
+WORKED, CARDS = {"two:a": "addtwo"}, {"two:a": lambda a, b: a > 0}
+def starts():
+    for n in range(5):
+        yield "addtwo", [("addtwo", (("in", 0), ("out", 0)))], [(("in", 0), n)], [], lambda b, n=n: None if b.signs["out", 0] == n + 2 else n
+        yield "four", [("cell", (0,)), ("four", ("in", "out"))], [(("in", 0), n)], [], lambda b, n=n: None if b.signs["out", 0] == n + 4 else n
+""")
+    W = D.build(tmp_path)
+    assert W["up"] == {"addtwo.1": set(), "four.1": {"addtwo.1"}}
+    assert [(c["given"], c["skills"]) for c in W["cards"]] == [([a], ["addtwo.1"]) for a in range(1, 8)]
+
+
+def test_shared_steps_keep_their_names():
+    prog = D.parse("""
+group3(X, Y) <=> f(X, Z), g(Z, Y).
+group1(X) <=> h(X, r), X[1] = 0.
+group2(X) <=> f(X, Z), group1(Z).
+a(X, Y) ==> group3(X, Y), group2(X).
+""")
+    kept = D.keep_names(prog, ["group7(v0, v1) <=> g(v2, v1), f(v0, v2)", "group3(v0) <=> group9(v1), f(v0, v1)", "group9(v0) <=> v0[1] = 0, h(v0, v1)"])
+    assert [r.head[0].rel for r in kept.rules] == ["group7", "group9", "group3", "a"]
+    assert [i.rel for i in kept.rules[3].body] == ["group7", "group3"]
 
 
 # the inputs that cover a program ----------------------------------------------------

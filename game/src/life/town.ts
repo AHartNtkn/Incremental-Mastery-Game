@@ -13,7 +13,7 @@ export const FOOT = 40, STEP = 6;
 /** Frames of an activity in a second. */
 export const FRAMES = 12;
 /** The colours of residents whose building doesn't say yet. */
-const COLOURS = ["blue", "red", "green", "yellow", "purple", "orange", "teal", "pink", "leaf", "navy"];
+const COLOURS = ["blue", "red", "green", "yellow", "purple", "orange", "teal", "pink", "leaf", "navy", "soil"];
 
 /** What two people do at a door when one calls on the other. It is no building's own, so no building plans it. */
 const CHAT = "chat";
