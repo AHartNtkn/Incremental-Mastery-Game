@@ -11,16 +11,13 @@ def draw(k):
         for dx in (.9, 1.54):
             k.ball("orange", dx * s, -.85, z + .14, .2)
     k.ball("orange", 0, .25, z + 1.2, 1.3, .92)
-    k.ball("cream", 0, -.55, z + .5, .62, .7)
+    k.ball("cream", 0, -.62, z + .65, .72, .75)   # the pale throat
     for s in (-1, 1):
-        k.ball("orange", .76 * s, -.2, z + 2.3, .72)
-        k.ball("white", .76 * s, -.72, z + 2.4, .5)
-        k.ball("black", .7 * s, -1.17, z + 2.37, .24)
-        k.ball("red", 1.0 * s, -.95, z + 1.4, .18)
-        k.ball("orange", .42 * s, -.85, z + .3, .22, 1.5)   # the front legs
-        k.ball("orange", .45 * s, -1.05, z + .1, .22)
-    k.box("darkwood", 0, -1.4, z + 1.28, 1.5, .05, .14)   # a wide mouth, turned up at its corners
+        k.ball("orange", .76 * s, -.2, z + 2.25, .66)
+        k.ball("white", .76 * s, -.7, z + 2.32, .4)
+        k.ball("black", .72 * s, -1.08, z + 2.3, .19)
+    k.box("darkwood", 0, -1.45, z + 1.3, 1.3, .05, .15)   # one wide smile
     for s in (-1, 1):
-        k.box("darkwood", .8 * s, -1.4, z + 1.42, .16, .05, .14)
-        k.ball("darkwood", .18 * s, -1.3, z + 1.8, .08)
+        k.box("darkwood", .75 * s, -1.45, z + 1.45, .2, .05, .15)
+        k.box("darkwood", .95 * s, -1.45, z + 1.6, .2, .05, .15)
     k.at(0, 0)
