@@ -177,6 +177,12 @@ class Town:
             meets = any(math.dist(tip, q) < k + 16 for m, (l, k, _) in enumerate(self.roads) if m != n for q in l[::2])
             if not meets:
                 self.roads[n] = (line[:max(used, default=0) + 6], half, born)
+        for n, (line, half, born) in enumerate(self.roads):      # a doorstep path just past a lane's end goes on to it
+            if half < PATH:
+                tip = line[-1]
+                near = min((q for l, k, _ in self.roads if k >= PATH for q in l), key=lambda q: math.dist(q, tip))
+                if 14 < math.dist(near, tip) < 45:
+                    self.roads[n] = (line + [(tip[0] + (near[0] - tip[0]) * k / 9, tip[1] + (near[1] - tip[1]) * k / 9) for k in range(1, 10)], half, born)
 
     def sites(self, w, h, near, reach, roads=None):
         """Free places for a lot beside the roads: (middle, foot, where its path meets the road)."""
