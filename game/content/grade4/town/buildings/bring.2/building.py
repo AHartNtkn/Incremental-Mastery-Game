@@ -82,4 +82,4 @@ def draw(k):
     # and the one that will not go round
     k.cyl("brass", 2.2, -1.2, 0, .6, .18)
     k.cyl("cream", 2.2, -1.2, .18, .45, .07)
-    k.ball("red", 2.2, -1.2, .6, .4)
+    # the left-over ball on it can be picked up, so the game draws it (life/acts/left-over-ball@bring.2.ts)
