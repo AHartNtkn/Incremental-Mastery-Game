@@ -12,6 +12,8 @@
 
 **Walkthroughs.** A walkthrough leads the player through a problem's intended solution, one step at a time. Each step tells the player which move to make, and the player makes it. Nothing plays by itself. Walkthroughs appear in two places: as the worked example that opens a lesson, and after a wrong submitted answer, whether in practice, a scored problem or a review. A wrong submitted answer is the only kind of miss there is.
 
+**How often a skill's lesson is met.** The player takes a skill's lesson until they pass it, and never again after that. If they fail it, they can retake it on a later day. A retake is experienced the same as the first time: the whole lesson runs again from the worked example, with new scored problems. Once it's passed, the skill comes back only in reviews, apart from its use in other skills' problems and in puzzles. A review is one problem, with no worked example or practice before it. A failed review leads to another review, never back to the lesson.
+
 ## The game loop
 
 - *The game is built around the learning.* Buying a skill starts its lesson. Reviews keep the town's income up, and forgetting lowers it. Nothing in the game rewards a choice that is worse for learning.
