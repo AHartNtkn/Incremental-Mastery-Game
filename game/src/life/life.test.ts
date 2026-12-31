@@ -3,7 +3,7 @@ import { Life, plan, type City, type Rules } from "./life";
 import { way } from "./streets";
 
 const rules: Rules = {
-  day: ["morning", "recess"], part: 60, pace: 10, reach: 200, spread: 10,
+  day: ["morning", "recess"], part: 60, pace: 10, reach: 200, spread: 10, apart: 0,
   activities: {
     sweep: { when: ["morning"], least: 1, seats: [{ x: 0, y: 0, face: 0 }] },
     catch: { when: ["recess"], least: 2, seats: [{ x: -10, y: 0, face: 1 }, { x: 10, y: 0, face: 3 }] },
@@ -45,6 +45,18 @@ describe("life", () => {
   it("puts one thing at a time on a square", () => {
     const both = { ...city, places: ["one", "two"].map((id) => ({ id, does: "sweep", x: 40, y: 0, ground: "square" })) };
     for (let day = 0; day < 20; day++) expect([...plan(both, rules, day, 0).values()].filter((o) => o.place).length).toBe(1);
+  });
+  it("has those with nothing on call on each other, two at a door, the one at home first", () => {
+    const quiet = { ...city, places: [] }, chat = { ...rules, chat: "chat", activities: { ...rules.activities, chat: { when: [], least: 2, seats: [{ x: -9, y: 0, face: 1 }, { x: 9, y: 0, face: 3 }] } } };
+    let calls = 0;
+    for (let day = 0; day < 10; day++) for (const [id, o] of plan(quiet, chat, day, 0)) if (o.place) { calls++; expect(o.place.home === id).toBe(o.seat === 0); }
+    expect(calls).toBeGreaterThan(4);
+  });
+  it("never has the same thing going on twice within sight", () => {
+    const two = { ...city, places: [{ id: "one", does: "sweep", x: 10, y: 0 }, { id: "two", does: "sweep", x: 90, y: 0 }] };
+    const going = (apart: number) => [...plan(two, { ...rules, apart }, 0, 0).values()].filter((o) => o.place).length;
+    expect(going(50)).toBe(2);
+    expect(going(100)).toBe(1);
   });
   it("moves nobody faster than their pace, from one part of the day into the next", () => {
     const life = new Life(city, rules);

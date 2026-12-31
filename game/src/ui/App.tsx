@@ -217,6 +217,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         town={town}
         arriving={open ? undefined : arriving}
         still={!!open || !!playing}
+        keep={`mastery-town-day:${pkg.dag.subject}`}
         hall={ripe >= 0.5 ? { kind: "harvest", label: `${ICON.harvest} +${inspiration(ripe)}` } : undefined}
         monuments={town.monuments.map((m) => {
           const open = monumentOpen(monumentNeedsById.get(m.id) ?? [], builtOn, latticeDay(nowMs(g)));

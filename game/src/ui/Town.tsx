@@ -9,11 +9,12 @@
 // the mark of what appears when it fills (the bubble's own icon), so the player can always tell that it is moving and what
 // comes next.
 
-import { memo, useEffect, useRef, useState, type ReactNode } from "react";
+import { memo, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import type { Flourish, Node, Point, Sprite } from "../content/schema";
 import type { Standing, Town as TownLayout } from "../content/town";
 import { GLIDE, PopUp, PopUpgrade, ShutBook, type Arriving, type Under } from "./Arrival";
 import { inside, middle, useCamera } from "./camera";
+import { useFolk } from "./folk";
 import { useGlide, type Frame } from "./motion";
 import { play, type SOUNDS } from "./sound";
 
@@ -64,15 +65,15 @@ function Turn({ of, done }: { of: TownLayout["hidden"][number]; done: () => void
 type Stands = Point & Standing & { key: string; over?: Sprite[]; fresh?: boolean; moving?: ReactNode };
 
 /** The town without its marks. It changes only when something in it does, so a passing second redraws none of it. */
-const City = memo(function City({ stands, ground, city }: { stands: Stands[]; ground: TownLayout["ground"]; city: Frame }) {
+const City = memo(function City({ stands, ground, city, layer }: { layer: RefObject<SVGGElement | null>; stands: Stands[]; ground: TownLayout["ground"]; city: Frame }) {
   const sorted = [...stands].sort((a, b) => a.y - b.y || a.x - b.x), g = ground?.sprite, at = ground?.at;
   return (
-    <g className="city">
+    <g className="city" ref={layer}>
       {g && !at && <defs><pattern id="town-ground" patternUnits="userSpaceOnUse" width={g.width} height={g.height}><image href={g.src} width={g.width} height={g.height} /></pattern></defs>}
       <rect x={city.x - 4000} y={city.y - 4000} width={city.w + 8000} height={city.h + 8000} className="ground" fill={g && !at ? "url(#town-ground)" : undefined} />
       {g && at && <image href={g.src} x={at.x} y={at.y} width={g.width} height={g.height} />}
       {sorted.map((s) => s.ground && <g key={s.key} className={s.fresh ? "fresh" : undefined}><Art sprite={s.ground} x={s.x} y={s.y} /></g>)}
-      {sorted.map((s) => <g key={s.key} className={s.fresh ? "fresh" : undefined}><Art sprite={s.art} x={s.x} y={s.y} />{s.over?.map((u) => <Art key={u.src} sprite={u} x={s.x} y={s.y} />)}{s.moving && <g transform={`translate(${s.x},${s.y})`}>{s.moving}</g>}</g>)}
+      {sorted.map((s) => <g key={s.key} data-depth={s.y} className={s.fresh ? "fresh" : undefined}><Art sprite={s.art} x={s.x} y={s.y} />{s.over?.map((u) => <Art key={u.src} sprite={u} x={s.x} y={s.y} />)}{s.moving && <g transform={`translate(${s.x},${s.y})`}>{s.moving}</g>}</g>)}
     </g>
   );
 }, (a, b) => a.ground === b.ground && a.city === b.city && signature(a.stands) === signature(b.stands));
@@ -90,6 +91,8 @@ export function Town(props: {
   hall?: Bubble;
   /** What is arriving now (Arrival.tsx). While a building arrives, the plots it opened and every bubble wait. */
   arriving?: Arriving;
+  /** What the residents' day is kept under between visits; without it, it starts over. */
+  keep?: string;
   /** Whether a card is open over the town: nothing in the town moves then. */
   still?: boolean;
   onBubble: (id: string | "hall") => void;
@@ -112,6 +115,11 @@ export function Town(props: {
   // Where the building arrives is where the player looks from then on, unless it was in view already.
   useEffect(() => { if (spot && !inside(camera.frame, spot, 90)) camera.goTo(spot); }, [coming?.k]); // eslint-disable-line react-hooks/exhaustive-deps
   const viewBox = useGlide(svg, camera.frame, camera.glides ? GLIDE : 0);
+
+  // The residents live among what stands, and hold still whenever something else has the player's eye.
+  const layer = useRef<SVGGElement>(null);
+  useFolk(layer, props.town, views.filter((p) => p.state === "built" && p.node.id !== coming?.id)
+    .map((p) => ({ node: p.node, upgrades: (p.flourishes ?? []).filter((f) => !(props.arriving?.id === p.node.id && props.arriving.upgrade === f.id)) })), camera.frame, !!props.still || !!props.arriving, props.keep);
 
   const land = props.town.ground;
   const under = (p: Point): Under | undefined => land && { src: land.sprite.src, x: p.x - (land.at?.x ?? 0), y: p.y - (land.at?.y ?? 0), tile: !land.at };
@@ -162,7 +170,7 @@ export function Town(props: {
   return (
     <>
       <svg ref={svg} className={`town${coming ? " arriving" : ""}${props.still ? " still" : ""}`} viewBox={viewBox} preserveAspectRatio="xMinYMin meet" onClick={props.onGround} {...camera.hands}>
-        <City stands={stands} ground={props.town.ground} city={city} />
+        <City layer={layer} stands={stands} ground={props.town.ground} city={city} />
         <g className="hall" transform={`translate(${hall.x},${hall.y})`} onClick={(e) => { e.stopPropagation(); props.onBubble("hall"); }}>
           <rect className="hit" x={-68} y={-60} width={136} height={104} />
           {props.hall && <g transform={`translate(0,-44) scale(${k})`}><BubbleMark b={props.hall} onClick={() => props.onBubble("hall")} /></g>}

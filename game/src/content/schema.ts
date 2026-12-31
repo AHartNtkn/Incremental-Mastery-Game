@@ -6,6 +6,7 @@ import type { ProblemSet } from "../../../interfaces/src/library/problems";
 import type { Puzzle } from "../../../interfaces/src/library/puzzle";
 import type { Kinds } from "../../../interfaces/src/library/table";
 import type { CoinSchedule } from "../core/coin-schedule";
+import type { Act, Kind, Look } from "../life/figure";
 
 export type UnitDecl = { title: string; role?: string };
 
@@ -38,6 +39,8 @@ export type DagFile = {
 /** One of a building's upgrades (buildings/<node>/building.json): its id, which names its image beside it
  *  (buildings/<node>/<id>.png), and its icon and name in the shop. */
 export type Flourish = { id: string; icon: string; name: string };
+/** Something residents do at a building once every upgrade it needs is bought (game/tools/life.py says how it is written). */
+export type BuildingLife = { does?: string; joins?: string; needs?: string[]; at?: number[]; face?: string; out?: boolean; own?: boolean; with?: string; how?: string };
 export type Point = { x: number; y: number };
 
 /** A sprite: one PNG image (its URL) and its width and height in pixels, which are town units, drawn with its centre at
@@ -69,15 +72,18 @@ export type Layout = {
 
 /** buildings/<node>/building.json: the building's own upgrades (design.md A8: twelve, which the player buys in
  *  any order; every building has the same number), and where an upgrade with no image shows its icon, in the
- *  order bought. */
-export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[] };
+ *  order bought; who lives there; and what residents do there. */
+export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[]; resident?: Look; lives?: BuildingLife[] };
 
 /** A subject's town (game/TOWN.md): layout.json, monuments.json and each building's building.json (by node id)
  *  from game/content/<subject>/town/, each optional, and its PNG images by path under town/ without ".png"
  *  (scenery/<name>, buildings/<node>/building, buildings/<node>/ground for what lies under it, buildings/<node>/<upgrade id>, monuments/<id>). Art it leaves out comes from game/content/town-defaults/;
  *  every skill needs a plot in layout.json (game/tools/place_plots.py). Chosen inputs, the town's art (design.md "The town is
  *  the screen": the layout and the art are ours), never derived from learner data. */
-export type TownFiles = { hidden?: Record<string, HiddenFile>; layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite> };
+export type TownFiles = { hidden?: Record<string, HiddenFile>; layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite>; life?: LifeFiles };
+
+/** What residents can be and do, by name: the modules of the subject's town/life/kinds/ and town/life/acts/. */
+export type LifeFiles = { kinds: Record<string, Kind>; acts: Record<string, Act> };
 
 /** hidden.json, by name: something in the town that does a little turn when it happens to be tapped, and that nothing points
  *  out. Its drawings are side by side in hidden/<name>.png, each `wide` pixels; it is part of the scenery `on`,

@@ -7,10 +7,11 @@ Read `src/life/figure.ts` first (`Act`, `Pose`, `Thing`: what your file exports 
 **Space.** One unit is 10 pixels. x runs right, y away from us, z up, and (0, 0) is the middle of the activity. The camera looks 45 degrees down, so a unit of height or of depth is 7 pixels on screen.
 
 **What it needs**
-- `loop`: frames, 12 a second, 24 to 96. The last leads into the first without a jump.
+- `loop`: frames, 12 a second, 24 to 192, long enough for a small story. The last leads into the first without a jump.
 - `seats`: at least 1.5 apart. The first `least` must come for it to happen. Nothing may depend on the later ones, who join as company.
 - `when`: as your task gives it. The parts of the day are morning, recess, lunch, clubs and evening.
 - `pose(seat, k)`: what each one is doing at frame k. A hand is given from its shoulder; arms are about .4 long and never more than .55.
+- What is held up to the eyes goes at `p.eyeline` (`Hold` in figure.ts).
 - `flat` is drawn on the ground under everyone. `stand` is sorted with the residents by y.
 - Something thinner than a tenth of a unit needs `Dot`s, single pixels placed exactly.
 - When it is done with a thing of the upgrade's own, `pose`, `flat` and `stand` are given `thing`. Draw that where your own would be, and your own when it isn't given.
