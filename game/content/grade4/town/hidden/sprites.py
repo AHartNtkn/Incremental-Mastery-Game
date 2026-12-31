@@ -12,10 +12,21 @@ def rgb(s):
     return np.array([int(s[i:i + 2], 16) for i in (1, 3, 5)], "uint8")
 
 
+AIR = rgb("#ff00ff")  # where the town's picture has nothing, and whatever stands behind it shows
+
+
 def patch(name, x, y, w, h):
-    """The part of scenery/<name>.png a hidden thing plays on, and its middle seen from the picture's."""
-    a = np.array(Image.open(HERE.parent / f"scenery/{name}.png").convert("RGBA"))
-    return a[y:y + h, x:x + w, :3], (x + w / 2 - a.shape[1] / 2, y + h / 2 - a.shape[0] / 2)
+    """The part of scenery/<name>.png a hidden thing plays on, which may reach past the picture's edges, and its middle seen
+    from the picture's."""
+    im = Image.open(HERE.parent / f"scenery/{name}.png").convert("RGBA")
+    a = np.array(im.crop((x, y, x + w, y + h)))
+    a[a[..., 3] == 0, :3] = AIR
+    return a[..., :3], (x + w / 2 - im.width / 2, y + h / 2 - im.height / 2)
+
+
+def solid(base):
+    """Where the town's picture is, for what goes behind it."""
+    return (base != AIR).any(2)
 
 
 def put(a, colours, rows, x, y, clip=None):
@@ -48,9 +59,21 @@ def save(name, frame, base, tenths, on, x, y, tap, sound):
 
 def look(frame, times, out, zoom=9, wide=4):
     """A sheet of the frames at these seconds, to look at."""
-    ims = [Image.fromarray(frame(t)) for t in times]
+    def seen(a):
+        a = a.copy()
+        a[~solid(a)] = rgb("#d7ae76")
+        return Image.fromarray(a)
+    ims = [seen(frame(t)) for t in times]
     w, h = ims[0].width * zoom, ims[0].height * zoom
     o = Image.new("RGB", (w * wide, h * -(-len(ims) // wide)))
     for i, im in enumerate(ims):
         o.paste(im.resize((w, h), 0), (i % wide * w, i // wide * h))
     o.save(out)
+
+
+def main(name, frame, base, middle, tenths, on, tap, sound, times):
+    """Saves it; and with a path given, a sheet of it at those seconds."""
+    import sys
+    if len(sys.argv) > 1:
+        look(frame, times, sys.argv[1])
+    save(name, frame, base, tenths, on, *middle, tap, sound)
