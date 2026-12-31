@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[2] / "tools/art")]
+import bridges                   # noqa: E402
 import plan                      # noqa: E402
 from kit import Kit              # noqa: E402
 from look import AWAY, PER, UP, paint, save_flat   # noqa: E402
@@ -277,6 +278,7 @@ def city(m, hoods, s, paths):
     m.marks = np.where(blurred(np.array(within), 4) > .8, m.marks, before)
     pave(m, hoods)
     fringe(m)
+    reflections(m)
 
 
 def settle(m, outline):
@@ -628,17 +630,37 @@ def terrace(k, hoods, land):
             k.box("chalk" if i % 2 else "cream", s / PER, wall - .3 * (6 - i), 0, 3.4, .3 * (6 - i) + .3, RISE * (i + 1) / 6)
 
 
-def bridges(k):
-    for y in plan.BRIDGES:
-        a, b = plan.x_at(plan.WEST_BANK, y) + 8, plan.x_at(plan.EAST_BANK, y) - 8
-        mid, wide = (a + b) / 2 / PER, (b - a) / PER
-        half = 14 if y == 48 else 10
-        near, far = back(y + half), back(y - half)
-        k.box("ruler", mid, near, .3, wide, far - near, .16)
-        for edge in (near - .1, far - .06):
-            k.box("lightwood", mid, edge, .46, wide, .16, .4)
-            for i in range(4):
-                k.box("red", mid + (i / 3 - .5) * (wide - .4), edge - .04, .3, .28, .24, .9)
+def crossings(k):
+    """The bridges, all but their near sides, which are scenery."""
+    for name, b in plan.BRIDGES.items():
+        k.base = (b.x / PER, back(b.y), 0)
+        k.at(0, 0)
+        bridges.draw(k, name)
+    k.base = (0, 0, 0)
+    k.at(0, 0)
+
+
+def reflections(m):
+    """Each bridge in the water before it, broken up by the ripples."""
+    marks, (rows, cols) = m.marks, np.indices((Y1 - Y0, X1 - X0))
+    water = m.of("water")
+    shake = np.random.default_rng(14).integers(-2, 3, rows.shape[0] // 2 + 1)
+    gap = np.random.default_rng(15).uniform(0, 1, (rows.shape[0] // 2 + 1, cols.shape[1] // 5 + 2))
+    for name, b in plan.BRIDGES.items():
+        left, right = b.place(-b.long, -b.half), b.place(b.long, -b.half)
+        x = cols + X0
+        edge = left[1] + (right[1] - left[1]) * (x - left[0]) / (right[0] - left[0])
+        down = rows + Y0 - edge
+        here = water & (x > left[0]) & (x < right[0])
+        m.light[here & (down > -6) & (down < 6)] -= .08
+        m.light[here & (down >= 6) & (down < 13) & (rows % 4 < 2)] -= .06
+        ripple = shake[rows // 2]
+        marks[here & (np.abs(down) < 1.5) & (gap[rows // 2, cols // 5] > .35)] = m.style("water", "#7bb4e0")      # where the water laps at it
+        for a, wide, colour in bridges.REFLECTED[name]:
+            at = b.place(a)[0]
+            streak = here & (np.abs(x + ripple - at) < wide * 5) & (down > 0) & (down < 15) & (gap[rows // 2, (cols + ripple) // 5] > .3 + down / 24)
+            marks[streak] = m.style("water", colour)
+    m.marks = marks
 
 
 def squares(k, hoods):
@@ -680,7 +702,7 @@ def main():
     woods(k, m, hoods)
     growing(k, m, hoods)
     terrace(k, hoods, land)
-    bridges(k)
+    crossings(k)
     squares(k, hoods)
     shadows(k, json.loads((HERE / "layout.json").read_text()), ground_of("board", hoods["board"]["lanes"]))
     print(len(k.solids), "solids")

@@ -22,7 +22,7 @@ const CHAT = "chat";
 export type Spot = { does: string; at: Point; depth?: number; face?: number };
 
 export const rulesOf = (acts: Record<string, Act>): Rules => ({
-  day: ["morning", "recess", "lunch", "clubs", "evening"], part: 60, pace: 10.5, reach: 260, spread: 8, apart: 500, chat: CHAT in acts ? CHAT : undefined,
+  day: ["morning", "recess", "lunch", "clubs", "evening"], part: 60, pace: 10.5, reach: 400, spread: 8, apart: 500, chat: CHAT in acts ? CHAT : undefined,
   activities: Object.fromEntries(Object.entries(acts).map(([name, a]): [string, Activity] => [name, { when: a.when, least: a.least, seats: a.seats.map((s) => ({ x: s.x * ACROSS, y: -s.y * AWAY, face: s.face })) }])),
 });
 
