@@ -10,20 +10,40 @@ import { chance, type Activity, type City, type Place, type Resident, type Rules
 export const ACROSS = 10, AWAY = 10 * Math.SQRT1_2;
 /** How far below its plot's middle a building's front stands (tools/art/draw.py FOOT), and how far below that its resident's doorstep is. */
 export const FOOT = 40, STEP = 6;
-const FACES: Record<string, number> = { front: 0, right: 1, back: 2, left: 3 };
+/** Frames of an activity in a second. */
+export const FRAMES = 12;
 /** The colours of residents whose building doesn't say yet. */
 const COLOURS = ["blue", "red", "green", "yellow", "purple", "orange", "teal", "pink", "leaf", "navy"];
 
 /** What two people do at a door when one calls on the other. It is no building's own, so no building plans it. */
 const CHAT = "chat";
+/** An activity any building can borrow has a name of one word. */
+const SHARED = /^[a-z]+$/;
 
 /** Somewhere to do something, as drawn: the act's middle, and what it is sorted by when it isn't out on open ground. A
  *  spot up on a building is reached by its door, which is where its place in the city is. */
-export type Spot = { does: string; at: Point; depth?: number; face?: number };
+export type Spot = {
+  does: string; at: Point;
+  /** For one that belongs to a building: the front of that building, and how high up the spot is, in the town's pixels. */
+  on?: { front: number; up: number };
+  /** The building, and whether it is a creature's, which is there all day. */
+  home?: string; creature?: boolean;
+};
+/** What a spot's figure with its foot at y is sorted by: on a building, just after it, the nearer the later; else where it stands. */
+export function depthAt(s: Spot, y: number): number {
+  if (!s.on) return y - FOOT;
+  const nearer = y + s.on.up - s.on.front;
+  return s.on.front - FOOT + 1 + (nearer > 0 ? nearer : nearer / 100);
+}
+/** The file of an activity: the building's own way of doing it if there is one, or the one everybody has. */
+export const actOf = (acts: Record<string, Act>, does: string, home: string) => {
+  const name = does.trim().toLowerCase().replace(/\s+/g, "-"), own = `${name}@${home.replaceAll(":", "-")}`;
+  return acts[own] ? own : acts[name] ? name : undefined;
+};
 
 export const rulesOf = (acts: Record<string, Act>): Rules => ({
-  day: ["morning", "recess", "lunch", "clubs", "evening"], part: 60, pace: 10.5, reach: 400, spread: 8, apart: 500, chat: CHAT in acts ? CHAT : undefined,
-  activities: Object.fromEntries(Object.entries(acts).map(([name, a]): [string, Activity] => [name, { when: a.when, least: a.least, seats: a.seats.map((s) => ({ x: s.x * ACROSS, y: -s.y * AWAY, face: s.face })) }])),
+  day: ["morning", "recess", "lunch", "clubs", "evening"], part: 60, pace: 10.5, reach: 400, spread: 8, apart: 500, small: { every: 20, chance: .4, reach: 160 }, chat: CHAT in acts ? CHAT : undefined,
+  activities: Object.fromEntries(Object.entries(acts).map(([name, a]): [string, Activity] => [name, { lasts: a.loop / FRAMES, beat: a.instead && acts[a.instead] ? acts[a.instead].loop / FRAMES : undefined, when: a.when, least: a.least, seats: a.seats.map((s) => ({ x: s.x * ACROSS, y: -s.y * AWAY, face: s.face })) }])),
 });
 
 /** How each building's resident looks: as its building says, or else one that nobody else looks like. */
@@ -38,7 +58,7 @@ export function looksOf(town: Town): Record<string, Look> {
 
 /** The city with these buildings, each with the upgrades bought there. */
 export function cityOf(town: Town, built: { node: Node; upgrades: Flourish[] }[]): { city: City; spots: Record<string, Spot> } {
-  const acts = town.life!.acts, names = Object.keys(acts).filter((a) => a !== CHAT).sort(), spots: Record<string, Spot> = {}, places: Place[] = [];
+  const acts = town.life!.acts, names = Object.keys(acts).filter((a) => a !== CHAT && acts[a].when.length && SHARED.test(a)).sort(), spots: Record<string, Spot> = {}, places: Place[] = [];
   const here = new Set(built.map((b) => b.node.id));
   // friends are those whose skills build on each other
   const friends = new Map<string, string[]>(built.map((b) => [b.node.id, []]));
@@ -54,15 +74,16 @@ export function cityOf(town: Town, built: { node: Node; upgrades: Flourish[] }[]
     // Until a building has planned its life, it brings a few of the activities there are, one with every fourth upgrade.
     const lives: BuildingLife[] = town.lives[node.id] ?? [0, 1, 2].slice(0, Math.ceil(upgrades.length / 4)).map((i) => ({ does: names[(first + i * 5) % names.length], out: true }));
     for (const life of lives) {
-      const does = life.does, id = `${node.id}/${does}`;
-      if (!does || !acts[does] || !(life.needs ?? []).every((u) => has.has(u))) continue;
+      const does = life.does && actOf(acts, life.does, node.id), id = `${node.id}/${does}`;
+      if (!does || !(life.needs ?? []).every((u) => has.has(u))) continue;
       if (life.at && !life.out) {
-        const [x, y, z] = life.at, at = { x: plot.x + x * ACROSS, y: plot.y + FOOT - (y + z) * AWAY }, seat = acts[does].seats[0];
-        // `at` is where the first of them stands
+        const [x, y, z] = life.at, at = { x: plot.x + x * ACROSS, y: plot.y + FOOT - (y + z) * AWAY }, seat = acts[does].seats[0] ?? { x: 0, y: 0 };
+        // `at` is where the first of them stands, or a creature's middle
         const middle = { x: at.x - seat.x * ACROSS, y: at.y + seat.y * AWAY };
-        const up = z > 0;
-        spots[id] = { does, at: middle, depth: plot.y + Math.max(.01, -y * AWAY) };
-        places.push({ id, does, home: node.id, ...(up ? door(node.id) : middle) });
+        // what is up on it, or behind its front, is reached through the door
+        const up = z > .5 || y > 0;
+        spots[id] = { does, at: middle, on: { front: plot.y + FOOT, up: z * AWAY }, home: node.id, creature: !acts[does].seats.length };
+        if (acts[does].seats.length) places.push({ id, does, home: node.id, small: life.small, up, ...(up ? door(node.id) : middle) });
       } else if (greens.length) {
         const g = greens[Math.floor(chance(id, "green") * greens.length)];
         spots[id] = { does, at: { x: g.x, y: g.y } };
