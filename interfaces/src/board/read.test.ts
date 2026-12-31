@@ -10,6 +10,13 @@ describe("reading what is written", () => {
     expect(digit([seven(0)]).d).toBe(7);
     expect(signs([one(0), seven(20)]).map((s) => s.c)).toEqual(["1", "7"]);
   });
+  it("reads a 0 however wide, tall, short of closing or run past its start", () => {
+    const round = (w: number, h: number, turns: number): Stroke => Array.from({ length: 41 }, (_, i) => [100 + w / 2 * Math.sin(-i / 40 * turns * 2 * Math.PI), 100 - h / 2 * Math.cos(i / 40 * turns * 2 * Math.PI)]);
+    for (const h of [30, 55, 150]) for (const w of [.55, .8, 1.05]) for (const turns of [.93, 1, 1.1]) expect(signs([round(w * h, h, turns)]).map((s) => s.c), `${w} by ${h}, ${turns} turns`).toEqual(["0"]);
+  });
+  it("reads a 5 whose bar floats clear of it", () => {
+    expect(signs([line([10, 12], [8, 30], [22, 28], [32, 36], [30, 48], [20, 55], [6, 52]), line([16, 2], [40, 0])]).map((s) => s.c)).toEqual(["5"]);
+  });
   it("reads + × − = from their strokes", () => {
     const level = (y: number, x = 0) => line([x, y], [x + 10, y], [x + 20, y]);
     expect(signs([level(20), line([10, 10], [10, 30])]).map((s) => s.c)).toEqual(["+"]);

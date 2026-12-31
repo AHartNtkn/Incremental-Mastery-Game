@@ -1,167 +1,159 @@
-// Reading handwriting: strokes in, signs out. The board (board.ts) knows nothing of how it is done, so this file can be
-// replaced by a better reader that exports the same things.
-//
-// Digits are read by a small network (read.net.json) trained by interfaces/sketches/board_digits_train.py on MNIST,
-// UCI's recorded pen strokes and Quick, Draw! drawings. Its eleventh answer is "not a digit".
-import WEIGHTS from "./read.net.json";
+// Reads what is written on the board. It is handed strokes and says which belong together and what sign each group is.
+// It knows nothing of lines, problems or lessons.
+import { NET } from "./net";
 
-/** A point in board pixels, a stroke of the chalk, and a box [left, top, right, bottom]. */
 export type Point = [number, number];
 export type Stroke = Point[];
+/** Left, top, right, bottom. */
 export type Box = [number, number, number, number];
-/** One reading of a digit: the likeliest, its share, the share of "not a digit", and every digit's share among digits. */
-export type Reading = { d: number; p: number; no: number; all: number[] };
-/** Strokes that belong together. `c` is the sign they make, "" for something drawn; `maybe` how they read as a digit. */
-export type Sign = { ss: Stroke[]; B: Box; c: string; maybe?: Reading; flat?: boolean; dot?: boolean };
+/** d: the likeliest digit, and p its chance. no: the chance that it is no digit at all. all: each digit's chance, given
+ *  that it is one. */
+export interface Reading { d: number; p: number; no: number; all: number[] }
+/** Strokes that belong together. c: their sign, or '' for something drawn. maybe: what the network made of them. */
+export interface Sign { ss: Stroke[]; B: Box; flat: boolean; dot: boolean; c: string; maybe?: Reading }
 
-// ---- boxes and strokes
-export function box(ps: readonly (readonly number[])[]): Box {
-  let a: Box = [1e9, 1e9, -1e9, -1e9];
-  for (const [x, y] of ps) a = [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)];
-  return a;
-}
-export const both = (bs: readonly Box[]): Box => box(bs.flatMap((B) => [[B[0], B[1]], [B[2], B[3]]]));
-export const len = (s: Stroke) => s.reduce((a, p, i) => (i ? a + Math.hypot(p[0] - s[i - 1][0], p[1] - s[i - 1][1]) : 0), 0);
-export const straight = (s: Stroke) => {
-  const a = s[0], z = s[s.length - 1], d = Math.hypot(z[0] - a[0], z[1] - a[1]);
-  return d > 8 && len(s) < d * 1.12;
-};
+// ---- measuring strokes ---------------------------------------------------------------------------------------------
+export const box = (ps: readonly (readonly number[])[]): Box => ps.reduce<Box>((a, [x, y]) => [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x), Math.max(a[3], y)], [1e9, 1e9, -1e9, -1e9]);
+export const both = (bs: readonly Box[]): Box => box(bs.flatMap((B): Point[] => [[B[0], B[1]], [B[2], B[3]]]));
+export const len = (s: Stroke) => s.reduce((a, p, i) => i ? a + Math.hypot(p[0] - s[i - 1][0], p[1] - s[i - 1][1]) : 0, 0);
+export const straight = (s: Stroke) => { const a = s[0], z = s[s.length - 1], d = Math.hypot(z[0] - a[0], z[1] - a[1]); return d > 8 && len(s) < d * 1.12; };
 export const bw = (B: Box) => Math.max(8, B[2] - B[0]);
 export const bh = (B: Box) => Math.max(8, B[3] - B[1]);
 export const cx = (B: Box) => (B[0] + B[2]) / 2;
 export const cy = (B: Box) => (B[1] + B[3]) / 2;
 const gapOf = (a: number, z: number) => Math.max(0, z - a);
-const isDigit = (c: string) => c.length === 1 && c >= "0" && c <= "9";
+const gapX = (a: Box, c: Box) => Math.max(gapOf(a[2], c[0]), gapOf(c[2], a[0]));
+const gapY = (a: Box, c: Box) => Math.max(gapOf(a[3], c[1]), gapOf(c[3], a[1]));
 
-// ---- digits
-const NET = (WEIGHTS as [number, string][]).map(([s, d]) => Float32Array.from(Int8Array.from(atob(d), (c) => c.charCodeAt(0)), (x) => x * s));
-
-/** The strokes as a 28 by 28 picture, sized and centred as MNIST's are. */
-function raster(ss: Stroke[]): Float32Array {
-  const [x0, y0, x1, y1] = box(ss.flat());
-  const k = 20 / Math.max(x1 - x0, y1 - y0, 0.001), mx = (x0 + x1) / 2, my = (y0 + y1) / 2, o = new Float32Array(784).fill(9);
-  for (let s of ss) {
-    if (s.length > 26) { const all = s; s = Array.from({ length: 26 }, (_, i) => all[Math.round((i * (all.length - 1)) / 25)]); }
-    if (s.length === 1) s = [s[0], s[0]];
-    const p = s.map(([x, y]) => [(x - mx) * k + 13.5, (y - my) * k + 13.5]);
-    for (let i = 1; i < p.length; i++) {
-      const [ax, ay] = p[i - 1], vx = p[i][0] - ax, vy = p[i][1] - ay, L = vx * vx + vy * vy + 1e-6;
-      for (let q = 0; q < 784; q++) {
-        const gx = (q % 28) - ax, gy = Math.floor(q / 28) - ay, t = Math.max(0, Math.min(1, (gx * vx + gy * vy) / L));
-        o[q] = Math.min(o[q], Math.hypot(gx - t * vx, gy - t * vy));
-      }
-    }
-  }
-  return o.map((d) => Math.max(0, Math.min(1, 1.9 - d)));
-}
-
-/** A layer of `co` filters `f` wide over `ci` pictures `n` wide, every other place, with what is below 0 cut off. */
-function conv(x: Float32Array, ci: number, n: number, W: Float32Array, B: Float32Array, co: number, f: number): Float32Array {
-  const m = Math.floor((n - f) / 2) + 1, o = new Float32Array(co * m * m);
-  for (let c = 0; c < co; c++) for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) {
-    let a = B[c];
-    for (let d = 0; d < ci; d++) for (let u = 0; u < f; u++) for (let v = 0; v < f; v++)
-      a += W[((c * ci + d) * f + u) * f + v] * x[(d * n + i * 2 + u) * n + j * 2 + v];
-    o[(c * m + i) * m + j] = Math.max(0, a);
-  }
-  return o;
-}
-const dense = (x: Float32Array, W: Float32Array, B: Float32Array, cut: boolean) => Float32Array.from(B, (a, i) => {
-  for (let j = 0; j < x.length; j++) a += W[i * x.length + j] * x[j];
-  return cut ? Math.max(0, a) : a;
-});
-
-export function digit(ss: Stroke[]): Reading {
-  const o = dense(dense(conv(conv(raster(ss), 1, 28, NET[0], NET[1], 10, 5), 10, 12, NET[2], NET[3], 20, 3), NET[4], NET[5], true), NET[6], NET[7], false);
-  const top = Math.max(...o), e = Array.from(o, (v) => Math.exp(v - top)), sum = e.reduce((a, v) => a + v, 0);
-  const d = e.slice(0, 10), i = d.indexOf(Math.max(...d));
-  return { d: i, p: d[i] / sum, no: e[10] / sum, all: d.map((v) => v / (sum - e[10])) };
-}
-
-// ---- signs
-const finer = (s: Stroke): Stroke => s.flatMap((p, i): Stroke => {
-  if (!i) return [p];
-  const a = s[i - 1], n = Math.ceil(Math.hypot(p[0] - a[0], p[1] - a[1]) / 3) || 1;
-  return Array.from({ length: n }, (_, k): Point => [a[0] + ((p[0] - a[0]) * (k + 1)) / n, a[1] + ((p[1] - a[1]) * (k + 1)) / n]);
-});
-/** The least distance between two groups of strokes. */
-function nearest(A: Stroke[], C: Stroke[]): number {
-  A = A.map(finer); C = C.map(finer);
+/** How near two sets of strokes come to each other. */
+function nearest(A: Stroke[], C: Stroke[]) {
+  const finer = (s: Stroke): Stroke => s.flatMap((p, i) => { if (!i) return [p]; const a = s[i - 1], n = Math.ceil(Math.hypot(p[0] - a[0], p[1] - a[1]) / 3) || 1; return Array.from({ length: n }, (_, k): Point => [a[0] + (p[0] - a[0]) * (k + 1) / n, a[1] + (p[1] - a[1]) * (k + 1) / n]); });
+  const a = A.flatMap(finer), c = C.flatMap(finer);
   let m = 1e9;
-  const go = (p: Point, s: Stroke) => {
-    for (let i = 0; i < s.length; i++) {
-      const a = s[Math.max(0, i - 1)], vx = s[i][0] - a[0], vy = s[i][1] - a[1];
-      const t = Math.max(0, Math.min(1, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / (vx * vx + vy * vy + 1e-6)));
-      m = Math.min(m, Math.hypot(p[0] - a[0] - t * vx, p[1] - a[1] - t * vy));
-    }
-  };
-  for (const s of A) for (const q of C) { for (const p of s) go(p, q); for (const p of q) go(p, s); }
+  for (const p of a) for (const q of c) m = Math.min(m, Math.hypot(p[0] - q[0], p[1] - q[1]));
   return m;
 }
 
-/** Strokes that belong together, and what sign each group is. */
-export function signs(ink: Stroke[]): Sign[] {
-  const g: (Omit<Sign, "c"> & { c?: string })[] = ink.map((s) => {
-    const B = box(s), w = B[2] - B[0], h = B[3] - B[1];
-    return { ss: [s], B, flat: w > 12 && h < w * 0.33 && straight(s), dot: w < 9 && h < 9 };
-  });
-  const joined = (a: (typeof g)[number], c: (typeof g)[number]) => {
-    if (a.dot || c.dot || (a.flat && c.flat)) return false;
-    const ox = Math.min(a.B[2], c.B[2]) - Math.max(a.B[0], c.B[0]);
-    const gy = Math.max(gapOf(a.B[3], c.B[1]), gapOf(c.B[3], a.B[1])), gx = Math.max(gapOf(a.B[2], c.B[0]), gapOf(c.B[2], a.B[0]));
-    const big = Math.max(bh(a.B), bh(c.B)), f = a.flat ? a : c.flat ? c : undefined, o = f === a ? c : a;
-    if (f) return gx < big * 0.16 && gy < bh(o.B) * 0.14
-      && bw(f.B) < Math.max(bw(o.B), bh(o.B) * 0.55) * (nearest(a.ss, c.ss) < 2 && f.B[0] < cx(o.B) && f.B[2] > cx(o.B) ? 2.3 : 1.5);
-    return gy < big * 0.12 && (ox > 0.45 * Math.min(bw(a.B), bw(c.B)) || (gx < big * 0.1 && nearest(a.ss, c.ss) < big * 0.09));
-  };
-  for (let again = true; again; ) {
-    again = false;
-    for (let i = 0; i < g.length && !again; i++) for (let j = i + 1; j < g.length; j++) if (joined(g[i], g[j])) {
-      g[i] = { ss: [...g[i].ss, ...g[j].ss], B: both([g[i].B, g[j].B]) };
-      g.splice(j, 1);
-      again = true;
-      break;
-    }
+// ---- one digit -----------------------------------------------------------------------------------------------------
+// A small network, made by train.py beside this file: three convolutions of 3 by 3, each halved, then one dense layer.
+// Its input is the strokes drawn again at one size, so neither the pen nor the size of the writing matters.
+const SIDE = 28;
+const weights = NET.map(([k, s]) => Float32Array.from(atob(s), c => ((c.charCodeAt(0) << 24) >> 24) * k));
+
+/** A stroke as points evenly spaced along it. */
+function even(s: Stroke, n = 40): Stroke {
+  const L = len(s);
+  if (s.length === 1 || L < 1e-6) return [s[0], s[0]];
+  const o: Stroke = [];
+  let i = 1, gone = 0;
+  for (let k = 0; k < n; k++) {
+    const t = L * k / (n - 1);
+    let d = Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]);
+    while (gone + d < t && i < s.length - 1) { gone += d; i++; d = Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]); }
+    const f = d ? Math.min(1, (t - gone) / d) : 0;
+    o.push([s[i - 1][0] + (s[i][0] - s[i - 1][0]) * f, s[i - 1][1] + (s[i][1] - s[i - 1][1]) * f]);
   }
-  // two level strokes are =, a level stroke between two dots is ÷
-  for (const a of g.filter((q) => q.flat)) {
-    if (!g.includes(a)) continue;
-    const c = g.find((q) => q !== a && q.flat && Math.min(a.B[2], q.B[2]) - Math.max(a.B[0], q.B[0]) > 0.5 * Math.min(bw(a.B), bw(q.B))
-      && Math.abs(cy(a.B) - cy(q.B)) < Math.max(bw(a.B), bw(q.B)) * 0.9 && bw(a.B) < bw(q.B) * 2 && bw(q.B) < bw(a.B) * 2);
-    if (c) {
-      g.splice(g.indexOf(c), 1);
-      Object.assign(a, { ss: [...a.ss, ...c.ss], B: both([a.B, c.B]), flat: false, c: "=" });
-      continue;
-    }
-    const d = g.filter((q) => q.dot && cx(q.B) > a.B[0] && cx(q.B) < a.B[2] && Math.abs(cy(q.B) - cy(a.B)) < bw(a.B));
-    if (d.length === 2) {
-      for (const q of d) g.splice(g.indexOf(q), 1);
-      Object.assign(a, { ss: [a.ss[0], ...d.flatMap((q) => q.ss)], B: both([a.B, ...d.map((q) => q.B)]), flat: false, c: "÷" });
-    }
+  return o;
+}
+function raster(ss: Stroke[]) {
+  const P = ss.map(s => even(s)), B = box(P.flat()), k = 22 / Math.max(B[2] - B[0], B[3] - B[1], .001), o = new Float32Array(SIDE * SIDE).fill(1e9);
+  for (const s of P) for (let i = 1; i < s.length; i++) {
+    const ax = (s[i - 1][0] - cx(B)) * k + 13.5, ay = (s[i - 1][1] - cy(B)) * k + 13.5, vx = (s[i][0] - s[i - 1][0]) * k, vy = (s[i][1] - s[i - 1][1]) * k, L = vx * vx + vy * vy + 1e-6;
+    // ink reaches no further than two dots from the pen
+    for (let y = Math.max(0, Math.floor(Math.min(ay, ay + vy) - 2)); y <= Math.min(SIDE - 1, Math.max(ay, ay + vy) + 2); y++)
+      for (let x = Math.max(0, Math.floor(Math.min(ax, ax + vx) - 2)); x <= Math.min(SIDE - 1, Math.max(ax, ax + vx) + 2); x++) {
+        const t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / L)), d = (x - ax - t * vx) ** 2 + (y - ay - t * vy) ** 2;
+        if (d < o[y * SIDE + x]) o[y * SIDE + x] = d;
+      }
   }
-  const out = g.map((q): Sign => ({ ...q, ...(q.c === undefined ? name(q) : { c: q.c }) }));
-  // in a row with other signs, and as tall as them, a doubtful mark is a digit
-  for (const q of out) if (q.c === "" && q.maybe && out.some((z) => z !== q && isDigit(z.c) && Math.abs(cy(z.B) - cy(q.B)) < bh(z.B) * 0.4
-    && bh(q.B) < bh(z.B) * 1.5 && bh(q.B) > bh(z.B) * 0.6 && gapOf(z.B[2], q.B[0]) + gapOf(q.B[2], z.B[0]) < bh(z.B) * 1.2)) q.c = String(q.maybe.d);
-  // whatever lies on something drawn is part of the drawing
-  for (const q of out) if (q.c === "" && !q.dot) for (const z of out)
-    if (z !== q && cx(z.B) > q.B[0] && cx(z.B) < q.B[2] && cy(z.B) > q.B[1] && cy(z.B) < q.B[3]) z.c = "";
-  return out;
+  return o.map(d => Math.max(0, Math.min(1, 1.9 - Math.sqrt(d))));
+}
+/** A 3 by 3 convolution with a border of nothing, cut off at zero, then the largest of every 2 by 2. */
+function layer(x: Float32Array, n: number, W: Float32Array, bias: Float32Array) {
+  const from = x.length / (n * n), to = bias.length, m = n >> 1, o = new Float32Array(to * m * m), a = new Float32Array(n * n);
+  for (let c = 0; c < to; c++) {
+    a.fill(bias[c]);
+    for (let d = 0; d < from; d++) for (let u = 0; u < 3; u++) for (let v = 0; v < 3; v++) {
+      const w = W[((c * from + d) * 3 + u) * 3 + v];
+      for (let i = Math.max(0, 1 - u); i < Math.min(n, n + 1 - u); i++) for (let j = Math.max(0, 1 - v); j < Math.min(n, n + 1 - v); j++) a[i * n + j] += w * x[(d * n + i + u - 1) * n + j + v - 1];
+    }
+    for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) { const q = 2 * i * n + 2 * j; o[(c * m + i) * m + j] = Math.max(0, a[q], a[q + 1], a[q + n], a[q + n + 1]); }
+  }
+  return o;
+}
+/** What digit some strokes make, taken together. */
+export function digit(ss: Stroke[]): Reading {
+  let x: Float32Array = raster(ss), n = SIDE;
+  for (let i = 0; i < 6; i += 2) { x = layer(x, n, weights[i], weights[i + 1]); n >>= 1; }
+  const o = Array.from(weights[7], (a, i) => { for (let j = 0; j < x.length; j++) a += weights[6][i * x.length + j] * x[j]; return a; });
+  const top = Math.max(...o), e = o.map(v => Math.exp(v - top)), u = e.reduce((a, v) => a + v), all = e.slice(0, 10), d = all.indexOf(Math.max(...all));
+  return { d, p: all[d] / u, no: e[10] / u, all: all.map(v => v / (u - e[10])) };
 }
 
-function name(q: Omit<Sign, "c">): { c: string; maybe?: Reading } {
-  if (q.dot) return { c: "" };
-  if (q.flat) return { c: "−" };
-  if (bh(q.B) > 120 || bw(q.B) > 120) return { c: "" };
+// ---- signs ---------------------------------------------------------------------------------------------------------
+const isD = (c: string) => c.length === 1 && c >= "0" && c <= "9";
+/** Writing no taller or wider than this can be a digit. A finger writes large, and a board is about twice this wide. */
+const LARGEST = 190;
+/** What is drawn on the board is kept as a drawing only when the network is this sure, because a digit that isn't read
+ *  stops the player, and a drawing that is read can be undone. */
+const DRAWN = .8;
+
+/** Strokes that belong together, and what sign each group is: c is the sign, or '' for something drawn. */
+export function signs(ink: Stroke[]): Sign[] {
+  const g: Sign[] = ink.map(s => { const B = box(s), w = B[2] - B[0], h = B[3] - B[1]; return { ss: [s], B, flat: w > 12 && h < w * .33 && straight(s), dot: w < 9 && h < 9, c: "?" }; });
+  const merge = (joins: (a: Sign, c: Sign) => boolean) => {
+    for (let again = true; again;) {
+      again = false;
+      for (let i = 0; i < g.length && !again; i++) for (let j = i + 1; j < g.length; j++) if (joins(g[i], g[j])) {
+        g[i] = { ss: [...g[i].ss, ...g[j].ss], B: both([g[i].B, g[j].B]), flat: false, dot: false, c: "?" }; g.splice(j, 1); again = true; break;
+      }
+    }
+  };
+  merge((a, c) => {
+    if (a.dot || c.dot || (a.flat && c.flat)) return false;
+    const ox = Math.min(a.B[2], c.B[2]) - Math.max(a.B[0], c.B[0]), gy = gapY(a.B, c.B), gx = gapX(a.B, c.B), big = Math.max(bh(a.B), bh(c.B)), f = a.flat ? a : c.flat ? c : null, o = f === a ? c : a;
+    return f ? gx < big * .16 && gy < bh(o.B) * .14 && bw(f.B) < Math.max(bw(o.B), bh(o.B) * .55) * (nearest(a.ss, c.ss) < Math.max(2, bh(o.B) * .08) && f.B[0] < cx(o.B) && f.B[2] > cx(o.B) ? 2.3 : 1.5)
+      : gy < big * .12 && (ox > .45 * Math.min(bw(a.B), bw(c.B)) || (gx < big * .1 && nearest(a.ss, c.ss) < big * .09));
+  });
+  // the bar of a 5 often floats clear of the rest: a short stroke level with its top, that makes a
+  // 5 of it. With something written over the bar it is the line of a fraction
+  merge((a, c) => {
+    const [t, o] = bh(a.B) < bh(c.B) ? [a, c] : [c, a], h = bh(o.B);
+    return t.ss.length === 1 && !t.dot && !o.flat && h > 16 && bh(t.B) < h * .45 && bw(t.B) < h * 1.1 && cy(t.B) < o.B[1] + h * .2 && gapX(t.B, o.B) < h * .3 && gapY(t.B, o.B) < h * .4 && cx(t.B) > o.B[0]
+      && !g.some(q => q !== t && q !== o && cx(q.B) > t.B[0] && cx(q.B) < t.B[2] && cy(q.B) < t.B[1] && t.B[1] - q.B[3] < h * .8)
+      && (q => q.d === 5 && q.p > .9)(digit([...o.ss, ...t.ss]));
+  });
+  // two level strokes are =, a level stroke between two dots is ÷
+  for (const a of g.filter(q => q.flat)) {
+    if (!g.includes(a)) continue;
+    const c = g.find(q => q !== a && q.flat && Math.min(a.B[2], q.B[2]) - Math.max(a.B[0], q.B[0]) > .5 * Math.min(bw(a.B), bw(q.B)) && Math.abs(cy(a.B) - cy(q.B)) < Math.max(bw(a.B), bw(q.B)) * .9 && bw(a.B) < bw(q.B) * 2 && bw(q.B) < bw(a.B) * 2);
+    if (c) { g.splice(g.indexOf(c), 1); Object.assign(a, { ss: [...a.ss, ...c.ss], B: both([a.B, c.B]), flat: false, c: "=" }); continue; }
+    const d = g.filter(q => q.dot && cx(q.B) > a.B[0] && cx(q.B) < a.B[2] && Math.abs(cy(q.B) - cy(a.B)) < bw(a.B));
+    if (d.length === 2) { for (const q of d) g.splice(g.indexOf(q), 1); Object.assign(a, { ss: [a.ss[0], ...d.flatMap(q => q.ss)], B: both([a.B, ...d.map(q => q.B)]), flat: false, c: "÷" }); }
+  }
+  // a touch of the finger on a digit, or just over or under it, is part of it
+  for (const q of g.filter(q => q.dot)) {
+    const o = g.find(z => !z.dot && !z.flat && z.c === "?" && cx(q.B) >= z.B[0] && cx(q.B) <= z.B[2] && gapY(q.B, z.B) < bh(z.B) * .2);
+    if (o) { g.splice(g.indexOf(q), 1); o.ss.push(...q.ss); o.B = both([o.B, q.B]); }
+  }
+  for (const q of g) if (q.c === "?") q.c = name(q);
+  // in a row with other signs, and as tall as them, a doubtful mark is a digit
+  for (const q of g) if (q.c === "" && q.maybe && g.some(z => z !== q && isD(z.c) && Math.abs(cy(z.B) - cy(q.B)) < bh(z.B) * .4 && bh(q.B) < bh(z.B) * 1.5 && bh(q.B) > bh(z.B) * .6 && gapX(z.B, q.B) < bh(z.B) * 1.2)) q.c = String(q.maybe.d);
+  // whatever lies on something drawn is part of the drawing, and a loop around other writing is drawn
+  const inside = (z: Sign, q: Sign) => z !== q && cx(z.B) > q.B[0] && cx(z.B) < q.B[2] && cy(z.B) > q.B[1] && cy(z.B) < q.B[3];
+  for (const q of g) if (q.c === "0" && g.some(z => inside(z, q) && isD(z.c))) q.c = "";
+  for (const q of g) if (q.c === "" && !q.dot) for (const z of g) if (inside(z, q)) z.c = "";
+  return g;
+}
+function name(q: Sign) {
+  if (q.dot) return "";
+  if (q.flat) return "−";
+  if (bh(q.B) > LARGEST || bw(q.B) > LARGEST) return "";
   if (q.ss.length === 2 && q.ss.every(straight)) {
-    const [u, v] = q.ss.map((s) => [(s[0][0] + s[s.length - 1][0]) / 2, (s[0][1] + s[s.length - 1][1]) / 2]);
-    if (Math.hypot(u[0] - v[0], u[1] - v[1]) < Math.max(bw(q.B), bh(q.B)) * 0.24)
-      return { c: q.ss.some((s) => { const B = box(s); return B[3] - B[1] < (B[2] - B[0]) * 0.4; }) ? "+" : "×" };
+    const [u, v] = q.ss.map(s => [(s[0][0] + s[s.length - 1][0]) / 2, (s[0][1] + s[s.length - 1][1]) / 2]);
+    if (Math.hypot(u[0] - v[0], u[1] - v[1]) < Math.max(bw(q.B), bh(q.B)) * .24) return q.ss.some(s => { const B = box(s); return B[3] - B[1] < (B[2] - B[0]) * .4; }) ? "+" : "×";
   }
-  if (q.ss.length === 1 && straight(q.ss[0])) {
-    const s = q.ss[0], a = s[0], z = s[s.length - 1], [t, l] = a[1] < z[1] ? [a, z] : [z, a];
-    if ((t[0] - l[0]) / Math.max(1, l[1] - t[1]) > 0.5) return { c: "/" };
-  }
-  const d = digit(q.ss);
-  return { c: d.no > 0.35 || d.p < 0.4 ? "" : String(d.d), maybe: d };
+  if (q.ss.length === 1 && straight(q.ss[0])) { const s = q.ss[0], a = s[0], z = s[s.length - 1], [t, l] = a[1] < z[1] ? [a, z] : [z, a]; if ((t[0] - l[0]) / Math.max(1, l[1] - t[1]) > .5) return "/"; }
+  const d = q.maybe = digit(q.ss);
+  return d.no > DRAWN ? "" : String(d.d);
 }
