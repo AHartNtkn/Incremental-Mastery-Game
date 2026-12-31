@@ -1,22 +1,38 @@
-"""Long multiplication: a greenhouse of rows by columns, a bed of seedlings for each line, the panes ruled off in squares."""
+"""Long multiplication: a little glass porch house between two cold frames of bare earth, marked out ten rows and two,
+ten columns beside three."""
+
+from pathlib import Path
+from runpy import run_path
+
+P = run_path(str(Path(__file__).with_name("parts.py")))
 
 
 def draw(k):
-    k.box("lightwood", 0, 0, 0, 7, 4, .6)
-    k.box("greenhouse", 0, .1, .6, 6.8, 3.8, 2.4)
-    k.gable("greenhouse", 0, .1, 3, 6.8, 3.8, 2.2)
-    for x in (-3.4, -1.7, 1.7, 3.4):
-        k.box("white", x, 0, .6, .16, .14, 2.4 + (1 if abs(x) < 2 else 0))
-    k.box("white", 0, 0, 2.95, 7, .14, .16)
-    k.gable("white", 0, -.05, 3, 7.2, .18, 2.3)
-    k.gable("greenhouse", 0, -.1, 3.05, 6.4, .1, 2.05)
-    k.box("white", 0, -.14, 3, .16, .1, 1.9)
-    k.box("white", 0, .1, 5.12, .2, 3.8, .15)
-    k.door(0, .05, w=1.3, h=2.1, mat="green")
-    # one tray of seedlings a side, in rows and columns
-    for side in (-1, 1):
-        k.box("terracotta", side * 2.4, -1, 0, 2.2, .9, .5)
-        k.box("soil", side * 2.4, -.9, .4, 2, .7, .14)
-        for i in range(4):
-            for j in range(2):
-                k.ball("lightleaf" if (i + j) % 2 else "leaf", side * 2.4 - .72 + i * .48, -.72 + j * .36, .72, .2, 1.3)
+    # two low frames of earth, edged with boards, with a furrow for every row
+    for x0, x1 in ((-4.4, .15), (3.15, 4.65)):
+        mid, w = (x0 + x1) / 2, x1 - x0
+        k.box("terracotta", mid, -1.15, 0, w, 1.15, .32, no_shadow=True)
+        back = P["Z0"] - .3 + 58 / P["PER"]
+        k.box("wood", mid, 0, 0, w, back, .28, no_shadow=True)
+        k.box("card", mid, .2, 0, w - .4, back - .4, .3, no_shadow=True)
+    for x0, x1 in (P["TEN"], P["ONE"]):
+        for p0, lines in ((3, 10), (45, 2)):
+            for r in range(lines):
+                P["flat"](k, "wood", x0, x1, p0 + r * 4 + 2, p0 + r * 4 + 3, .31)
+        P["flat"](k, "white", x0 - .1, x1 + .1, 43, 45, .33)
+
+    x = P["HOUSE"]
+    k.box("terracotta", x, -.6, 0, 2.7, 2.1, .45)
+    before = len(k.solids)
+    k.box("greenhouse", x, -.45, .45, 2.6, 1.9, 1.95)
+    k.gable("greenhouse", x, -.45, 2.4, 2.6, 1.9, 1.6)
+    k.gable("white", x, -.55, 2.4, 2.8, .16, 1.8)
+    k.gable("greenhouse", x, -.6, 2.5, 2.3, .1, 1.35)
+    k.box("white", x, -.65, 2.45, .14, .1, 1.3)
+    k.box("white", x, -.55, 2.35, 2.7, .14, .18)
+    for dx in (-1.26, -.82, .82, 1.26):
+        k.box("white", x + dx, -.55, .45, .16, .12, 1.95)
+    k.box("white", x, -.6, .45, 1.6, .12, 1.95)
+    k.door(x, -.65, w=1.3, h=1.9, mat="green")
+    for solid in k.solids[before:]:
+        solid["no_shadow"] = True

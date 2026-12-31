@@ -24,7 +24,8 @@ def window(k, x, y, z, w=.8, h=1.0):
 def upper(k, s):
     """The upper floor of one side room, under its own little pediment."""
     x = s * ROOMS
-    k.box("chalk", x, .7, 2.45, 1.6, 2.4, 1.85)
+    k.box("chalk", x, .7, 2.0, 1.6, 2.4, 2.3)
+    k.box("pinkchalk", x, .55, 2.0, 1.7, .2, .25)
     k.box("pinkchalk", x, .55, 4.3, 1.7, 2.7, .35)
     k.gable("chalk", x, .6, 4.65, 1.7, 2.5, 1.35)
     k.gable("bluechalk", x, .52, 4.82, 1.0, .1, .7)
