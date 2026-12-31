@@ -17,7 +17,7 @@ const COLOURS = ["blue", "red", "green", "yellow", "purple", "orange", "teal", "
 
 /** What two people do at a door when one calls on the other. It is no building's own, so no building plans it. */
 const CHAT = "chat";
-/** Being about at a building that has small moments: no file draws it, they just stand there between two of them. */
+/** Being about at a building that has small moments: no file draws it, they just look on from its left corner between two of them. */
 const ABOUT = "about";
 /** How near, in the town's pixels, a small moment may be to those who are in the middle of something, or between them. */
 const ELBOW = 22;
@@ -49,7 +49,7 @@ export const actOf = (acts: Record<string, Act>, does: string, home: string) => 
 
 export const rulesOf = (acts: Record<string, Act>): Rules => ({
   day: DAY, part: 60, pace: 10.5, reach: 400, spread: 8, apart: 500, small: { every: 12, chance: .5, reach: 260 }, chat: CHAT in acts ? CHAT : undefined, about: ABOUT,
-  activities: { [ABOUT]: { when: DAY, least: 1, seats: [{ x: 0, y: 0, face: 0 }] }, ...Object.fromEntries(Object.entries(acts).map(([name, a]): [string, Activity] => [name, { lasts: a.loop / FRAMES, beat: a.instead && acts[a.instead] ? acts[a.instead].loop / FRAMES : undefined, when: a.when, least: a.least, seats: a.seats.map((s) => ({ x: s.x * ACROSS, y: -s.y * AWAY, face: s.face })) }])) },
+  activities: { [ABOUT]: { when: DAY, least: 1, seats: [{ x: 0, y: 0, face: 1 }] }, ...Object.fromEntries(Object.entries(acts).map(([name, a]): [string, Activity] => [name, { lasts: a.loop / FRAMES, beat: a.instead && acts[a.instead] ? acts[a.instead].loop / FRAMES : undefined, when: a.when, least: a.least, seats: a.seats.map((s) => ({ x: s.x * ACROSS, y: -s.y * AWAY, face: s.face })) }])) },
 });
 
 /** How each building's resident looks: as its building says, or else one that nobody else looks like. */
@@ -107,7 +107,7 @@ export function cityOf(town: Town, built: { node: Node; upgrades: Flourish[] }[]
     // A small moment keeps out of the way of what goes on in the same corner of the building.
     const mine = places.filter((p) => p.home === node.id && spots[p.id]?.home), seats = (p: Place) => acts[p.does].seats.map((s) => ({ x: spots[p.id].at.x + s.x * ACROSS, y: spots[p.id].at.y - s.y * AWAY }));
     for (const p of mine) if (p.small) p.crowds = mine.filter((q) => !q.small && seats(q).some((a, i, all) => all.slice(i).some((c) => seats(p).some((b) => off(b, a, c) < ELBOW)))).map((q) => q.id);
-    if (places.some((p) => p.small && p.home === node.id)) places.push({ id: `${node.id}/${ABOUT}`, does: ABOUT, home: node.id, ...door(node.id) });
+    if (places.some((p) => p.small && p.home === node.id)) places.push({ id: `${node.id}/${ABOUT}`, does: ABOUT, home: node.id, x: plot.x - (plot.width / 2 + .7) * ACROSS, y: plot.y + FOOT + STEP });
   }
   const streets = { points: town.streets!.points.map(([x, y]) => ({ x, y })), links: town.streets!.links };
   return { city: { streets, residents, places }, spots };
