@@ -10,8 +10,11 @@
 // appears when it fills (the bubble's own icon), so the player can always
 // tell that it is moving and what comes next.
 
+import { useEffect, useRef } from "react";
 import type { Flourish, Node, Sprite } from "../content/schema";
 import type { Town as TownLayout } from "../content/town";
+import { GLIDE, PopUp, PopUpgrade, type Arriving } from "./Arrival";
+import { useGlide, type Frame } from "./motion";
 
 export type Bubble = { kind: "build" | "research" | "harvest" | "more"; label: string; dim?: boolean };
 
@@ -60,6 +63,10 @@ export function Town(props: {
    *  with their bubble (its price, or what its puzzle adds) when there is one. */
   monuments: { id: string; open: boolean; bubble?: Bubble }[];
   hall?: Bubble;
+  /** What is arriving now (Arrival.tsx). While a building arrives, the plots it opened and every bubble wait. */
+  arriving?: Arriving;
+  /** Whether a card is open over the town: nothing in the town moves then. */
+  still?: boolean;
   onBubble: (id: string | "hall") => void;
   onBuilding: (id: string, at: { x: number; y: number }) => void;
   onGround: () => void;
@@ -69,7 +76,12 @@ export function Town(props: {
   const placeOf = new Map(props.town.monuments.map((m) => [m.id, m]));
   const bubbleOf = new Map(props.monuments.map((m) => [m.id, m.bubble]));
   const shown = props.monuments.filter((m) => m.open && placeOf.has(m.id)).map((m) => placeOf.get(m.id)!);
-  const pts = [hall, ...props.plots.map((p) => plots[p.node.id]), ...shown];
+  // A building arrives alone: the plots it opened come once it stands.
+  const coming = props.arriving && !props.arriving.upgrade ? props.arriving : undefined;
+  const drawn = useRef(new Set<string>());
+  const views = coming ? props.plots.filter((p) => p.node.id === coming.id || drawn.current.has(p.node.id)) : props.plots;
+  useEffect(() => { if (!coming) drawn.current = new Set(props.plots.map((p) => p.node.id)); });
+  const pts = [hall, ...views.map((p) => plots[p.node.id]), ...shown];
   const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
   let x0 = Math.min(...xs) - 110, x1 = Math.max(...xs) + 110, y0 = Math.min(...ys) - 120, y1 = Math.max(...ys) + 80;
   // A phone held upright gets a narrower frame, so the town isn't drawn tiny.
@@ -77,8 +89,16 @@ export function Town(props: {
   const minW = portrait ? 340 : 640, minH = portrait ? 540 : 440;
   if (x1 - x0 < minW) { const c = (x0 + x1) / 2; x0 = c - minW / 2; x1 = c + minW / 2; }
   if (y1 - y0 < minH) { const c = (y0 + y1) / 2; y0 = c - minH / 2; y1 = c + minH / 2; }
+  const whole: Frame = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  const spot = coming && plots[coming.id];
+  // Close enough to watch it, never further out than the town already is.
+  const near = Math.min(1, (portrait ? 230 : 400) / whole.w);
+  const frame = spot ? { x: spot.x - (whole.w * near) / 2, y: spot.y - 10 - (whole.h * near) / 2, w: whole.w * near, h: whole.h * near } : whole;
+  const svg = useRef<SVGSVGElement>(null);
+  const viewBox = useGlide(svg, frame, GLIDE);
   return (
-    <svg className="town" viewBox={`${x0} ${y0} ${x1 - x0} ${y1 - y0}`} preserveAspectRatio="xMidYMid meet" onClick={props.onGround}>
+    <svg ref={svg} className={`town${coming ? " arriving" : ""}${props.still ? " still" : ""}`} viewBox={viewBox} preserveAspectRatio="xMidYMid meet" onClick={props.onGround}>
+      <defs><radialGradient id="chalk"><stop offset="0" stopColor="#fffef8" /><stop offset=".55" stopColor="#fffef8" stopOpacity=".7" /><stop offset="1" stopColor="#fffef8" stopOpacity="0" /></radialGradient></defs>
       {ground && (
         <defs><pattern id="town-ground" patternUnits="userSpaceOnUse" width={ground.width} height={ground.height}><Art sprite={ground} tile /></pattern></defs>
       )}
@@ -87,26 +107,33 @@ export function Town(props: {
         <Art sprite={scenery.hall} />
         {props.hall && <g transform="translate(0,-36)"><BubbleMark b={props.hall} onClick={() => props.onBubble("hall")} /></g>}
       </g>
-      {props.plots.map((p) => {
+      {views.map((p) => {
         const at = plots[p.node.id];
+        const scale = growth.base + growth.step * p.growth;
+        const here = props.arriving?.id === p.node.id ? props.arriving : undefined;
+        const rising = here && !here.upgrade;
         return (
           <g key={p.node.id} className={`plot ${p.state}`} transform={`translate(${at.x},${at.y})`}
             onClick={(e) => { e.stopPropagation(); p.bubble ? props.onBubble(p.node.id) : props.onBuilding(p.node.id, at); }}>
-            {p.state === "built" ? <>
+            {rising ? <PopUp key={here.k} sprite={at.building} hue={at.hue} scale={scale} label={here.label} before={<Art sprite={scenery["site-laid"]} />} after={<Art sprite={scenery.foundation} />} />
+            : p.state === "built" ? <>
               <Art sprite={scenery.foundation} />
-              <g transform={`scale(${growth.base + growth.step * p.growth})`}>
+              <g transform={`scale(${scale})`}>
                 <Art sprite={at.building} hue={at.hue} />
-                {p.flourishes?.map((f) => at.upgrades[f.id] && <Art key={f.id} sprite={at.upgrades[f.id]} />)}
+                {p.flourishes?.map((f) => at.upgrades[f.id] && (here?.upgrade === f.id
+                  ? <PopUpgrade key={`${f.id}/${here.k}`}><Art sprite={at.upgrades[f.id]} /></PopUpgrade>
+                  : <Art key={f.id} sprite={at.upgrades[f.id]} />))}
               </g>
             </> : <Art sprite={p.state === "laid" ? scenery["site-laid"] : scenery.site} />}
-            {p.state === "built" && (
+            {p.state === "built" && !rising && (
               <g transform="translate(-18,28)" className="bar"><rect width={36} height={4} rx={2} className="bar-bg" /><rect width={36 * p.fill} height={4} rx={2} className="bar-fg" /></g>
             )}
-            {p.state === "built" && at.spots.length > 0 && p.flourishes?.filter((f) => !at.upgrades[f.id]).map((f, k) => (
-              <text key={f.id} x={at.spots[k % at.spots.length].x} y={at.spots[k % at.spots.length].y} textAnchor="middle" className="flourish">{f.icon}</text>
-            ))}
-            {p.state === "built" && p.buyable && !p.bubble && <text x={24} y={-14 - 3 * p.growth} textAnchor="middle" className="buyable">🪙</text>}
-            {p.state === "built" && p.barLabel && <text y={44} textAnchor="middle" className="count">{p.barLabel}</text>}
+            {p.state === "built" && !rising && at.spots.length > 0 && p.flourishes?.filter((f) => !at.upgrades[f.id]).map((f, k) => {
+              const s = at.spots[k % at.spots.length], icon = <text key={f.id} x={s.x} y={s.y} textAnchor="middle" className="flourish">{f.icon}</text>;
+              return here?.upgrade === f.id ? <PopUpgrade key={`${f.id}/${here.k}`} at={s}>{icon}</PopUpgrade> : icon;
+            })}
+            {p.state === "built" && !rising && p.buyable && !p.bubble && <text x={24} y={-14 - 3 * p.growth} textAnchor="middle" className="buyable">🪙</text>}
+            {p.state === "built" && !rising && p.barLabel && <text y={44} textAnchor="middle" className="count">{p.barLabel}</text>}
             {p.bubble && <g transform={p.state === "built" ? `translate(0,${-26 - 3 * p.growth})` : undefined}><BubbleMark b={p.bubble} onClick={() => props.onBubble(p.node.id)} /></g>}
           </g>
         );

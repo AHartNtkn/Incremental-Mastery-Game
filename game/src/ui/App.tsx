@@ -8,6 +8,8 @@ import {
   DAY_MS, advance, buildReward, learnedCount, nowDays, perDayOf, settle, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
+import { lasts, type Arriving } from "./Arrival";
+import { lessMotion } from "./motion";
 import { Town, type Bubble, type PlotView } from "./Town";
 import { townOf } from "../content/town";
 import { builtDays, monumentNeeds, monumentOpen } from "../content/monuments";
@@ -70,6 +72,14 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [note, setNote] = useState<{ title: string; text: string } | null>(null);
   const [monument, setMonument] = useState<string | null>(null);
   const [playing, setPlaying] = useState<string | null>(null);
+  // the building or upgrade arriving now; it starts once its card is closed, and a tap ends it
+  const [arriving, setArriving] = useState<Arriving | undefined>();
+  const waiting = !!open;
+  useEffect(() => {
+    if (!arriving || waiting) return;
+    const h = setTimeout(() => setArriving(undefined), lessMotion() ? 0 : lasts(arriving));
+    return () => clearTimeout(h);
+  }, [arriving, waiting]);
 
   useEffect(() => {
     const h = setInterval(() => setG((x) => advance(x, nodes, model)), 1000);
@@ -175,7 +185,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
 
   const buyCoin = (item: CoinItem) => {
     setG((x) => buyCoins(x, nodes, item));
-    setGain({ text: lookOf(item.node, item.look ?? 0).icon, k: Date.now() });
+    setArriving({ id: item.node, upgrade: lookOf(item.node, item.look ?? 0).id, k: Date.now() });
   };
 
   const peekText = (id: string) => {
@@ -195,10 +205,12 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     : "Not quite. Trying again is free on a later day.";
 
   return (
-    <main className="screen">
+    <main className="screen" onPointerDownCapture={() => arriving && !open && setArriving(undefined)}>
       <Town
         plots={plots}
         town={town}
+        arriving={open ? undefined : arriving}
+        still={!!open || !!playing}
         hall={ripe >= 0.5 ? { kind: "harvest", label: `${ICON.harvest} +${inspiration(ripe)}` } : undefined}
         monuments={town.monuments.map((m) => {
           const open = monumentOpen(monumentNeedsById.get(m.id) ?? [], builtOn, latticeDay(nowMs(g)));
@@ -276,7 +288,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
             if (open.kind === "build" && !Array.isArray(out)) {
               const res = finishLesson(g, card, out, nodes);
               setG((x) => finishLesson(x, card, out, nodes).g);
-              flash(res.perDay);
+              if (out.pass && lessMotion()) flash(res.perDay);
+              else if (out.pass) setArriving({ id: card.id, label: `${ICON.harvest} +${inspiration(res.perDay)} a day`, k: Date.now() });
             } else {
               const res = finishReview(g, card, out, nodes);
               setG((x) => finishReview(x, card, out, nodes).g);
@@ -288,13 +301,16 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       )}
       {/* Prototype only: move the clock on a day, to see what the town does over time. */}
       <button className="ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model))}>⏩</button>
-      {dev && <DevTools g={g} setG={setG} pkg={pkg} nodes={nodes} />}
+      {dev && <DevTools g={g} setG={setG} pkg={pkg} nodes={nodes} onArrive={() => {
+        const last = g.events.filter((e) => e.kind === "lesson" && e.ok && e.node && byId.has(e.node)).at(-1);
+        if (last) setArriving({ id: last.node!, label: `${ICON.harvest} +${inspiration(last.perDay ?? 0)} a day`, k: Date.now() });
+      }} />}
     </main>
   );
 }
 
 /** Developer tools: only with ?dev in the address. Clock, saves, a new town. */
-function DevTools({ g, setG, pkg, nodes }: { g: GameState; setG: (f: (x: GameState) => GameState) => void; pkg: ContentPackage; nodes: Node[] }) {
+function DevTools({ g, setG, pkg, nodes, onArrive }: { onArrive: () => void; g: GameState; setG: (f: (x: GameState) => GameState) => void; pkg: ContentPackage; nodes: Node[] }) {
   const [openPanel, setOpenPanel] = useState(false);
   const [armed, setArmed] = useState(false);
   const jump = (ms: number) => setG((x) => ({ ...x, offsetMs: x.offsetMs + ms }));
@@ -306,6 +322,7 @@ function DevTools({ g, setG, pkg, nodes }: { g: GameState; setG: (f: (x: GameSta
         <button onClick={() => jump(DAY_MS / 4)}>+6 h</button>
         <button onClick={() => jump(DAY_MS)}>+1 day</button>
         <button onClick={() => jump(7 * DAY_MS)}>+1 week</button>
+        <button onClick={onArrive}>Replay the last building's arrival</button>
       </div>
       <div className="row">
         <button onClick={() => {

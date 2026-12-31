@@ -35,4 +35,15 @@ describe("the town draws the town file's monuments", () => {
     expect(plot(2)).toMatch(/href="h0\.png".*href="mill\.png"/);
     expect(plot(2)).toContain("🌳");
   });
+  it("draws a building that is arriving out of its paper, with no bar until it stands, and an arriving upgrade in its place", () => {
+    const id = nodes[0].id, bought = town.plots[id].levels.slice(0, 2);
+    const arrive = (upgrade?: string) => renderToStaticMarkup(createElement(Town, {
+      plots: [{ node: nodes[0], state: "built", fill: 0, growth: 0, barLabel: "soon", flourishes: bought }], town, monuments: [], arriving: { id, upgrade, k: 1 },
+      onBubble: () => {}, onBuilding: () => {}, onGround: () => {},
+    }));
+    expect(arrive()).toContain('class="popup"');
+    expect(arrive()).not.toContain("soon");
+    expect(arrive(bought[1].id)).not.toContain('class="popup"');
+    expect(arrive(bought[1].id)).toContain("soon");
+  });
 });
