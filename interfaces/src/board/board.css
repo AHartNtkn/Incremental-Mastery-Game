@@ -1,0 +1,17 @@
+.board { display: grid; gap: 8px; }
+.board svg { display: block; width: 100%; height: clamp(300px, 100dvh - 250px, 540px); background: #23423a; border: 6px solid #8a6238; border-radius: 10px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.board svg text { pointer-events: none; }
+.board svg [data-k="clip"], .board svg [data-k="box"] { cursor: grab; }
+.board svg [data-k="answer"] { cursor: pointer; }
+.board svg [data-k="window"] { cursor: crosshair; }
+.board-ask { margin: 0; font-size: 17px; font-weight: 700; min-height: 2.6em; display: flex; align-items: center; }
+.board-tools { display: flex; gap: 6px; overflow-x: auto; }
+.board-tools button { flex: none; min-height: 40px; }
+.board .actions { min-height: 42px; }
+@media (max-width: 600px) { .board-tools { gap: 2px; } .board-tools button { padding: 0 10px; font-size: 15px; } }
+.board-tools button[aria-pressed="true"] { background: #ffd166; color: #241a10; }
+.board-label { font-family: var(--font, system-ui, sans-serif); font-weight: 700; }
+.board-type { font-family: "Patrick Hand", "Comic Sans MS", cursive; white-space: pre; }
+.board-type.new { animation: board-in 0.25s; }
+@keyframes board-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .board-type.new { animation: none; } }

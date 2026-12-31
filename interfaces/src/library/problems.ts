@@ -3,6 +3,7 @@
 //
 // A problem is a table (table.tsx) with a starting state, what the submitted state must read, and one right way there.
 // The player may take any other way: only the end is judged.
+import type { BoardProblem } from "../board/problem";
 import { table, tableDrops, zoneAt, type Givens, type Kinds, type Table, type TableDrop } from "./table";
 
 /** One drop of a solution. `piece` is the piece's full id on the table ("p0.num": part 0's piece "num"). A carried
@@ -31,20 +32,24 @@ export type Problem = {
   why?: string;
 };
 
-export type ProblemSet = {
+export type SetOf<P> = {
   skill: string;
   /** Skills that must be learned too before this one is unlocked, because problems here need them
    *  (procedure/content-creation.md "Enough problems"). A skill that a solution's drops are recorded under is found
    *  without being named here; name one that no drop shows. */
   after?: string[];
   /** The worked example, walked with the player's own hands. */
-  example: Problem;
+  example: P;
   /** The lesson's easy problem and its medium one. */
-  easy: Problem;
-  medium: Problem;
+  easy: P;
+  medium: P;
   /** The hard problems, for the rest of the lesson and all reviews. Each exercises the whole skill. */
-  pool: Problem[];
+  pool: P[];
 };
+/** A skill's problems are done on a table, or on the board (../board/problem.ts). */
+export type ProblemSet = SetOf<Problem>;
+export type BoardSet = SetOf<BoardProblem>;
+export const onBoard = (set: ProblemSet | BoardSet): set is BoardSet => "walk" in set.example;
 
 export const startOf = (kinds: Kinds, p: Problem): Table => table(kinds, p.parts, p.tools);
 
@@ -83,7 +88,7 @@ export function skillOfLast(t: Table): string | undefined {
 export const replay = (kinds: Kinds, p: Problem): Table => solutionDrops(kinds, p).at(-1)?.drop.to ?? startOf(kinds, p);
 
 /** Every problem of a set. */
-export const problemsOf = (set: ProblemSet): Problem[] => [set.example, set.easy, set.medium, ...set.pool];
+export const problemsOf = <P,>(set: SetOf<P>): P[] => [set.example, set.easy, set.medium, ...set.pool];
 
 /** Every skill a set's problems need: those its solutions' drops are steps of, and those it names in `after`. */
 export const skillsTaken = (kinds: Kinds, set: ProblemSet): string[] =>

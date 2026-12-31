@@ -219,6 +219,8 @@ def derive(v, kind):
     put("DONE_MINUTES", (v["KLM_MENTAL"] + v["KLM_POINT"] + 2 * v["KLM_BUTTON"]) / 60,
         "note 155 §4: one press of Done, in minutes: decide, point at it, press, release",
         ["KLM_MENTAL", "KLM_POINT", "KLM_BUTTON"])
+    put("THINK_MINUTES", v["KLM_MENTAL"] / 60,
+        "note 155 §2: one act of the mind, in minutes", ["KLM_MENTAL"])
     put("S0_AGAIN", v["W"][0], "FSRS-6 first-Again stability w0", ["W"])
     put("S0_HARD", v["W"][1], "FSRS-6 first-Hard stability w1", ["W"])
     put("S0_GOOD", v["W"][2], "FSRS-6 first-Good stability w2", ["W"])

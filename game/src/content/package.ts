@@ -6,7 +6,7 @@
 
 import type { CoinSchedule } from "../core/coin-schedule";
 import { minutesOf } from "../core/pace";
-import { deadlocked, skillsTaken, type ProblemSet } from "../../../interfaces/src/library/problems";
+import { deadlocked, onBoard, skillsTaken, type BoardSet, type ProblemSet } from "../../../interfaces/src/library/problems";
 import type { Puzzle } from "../../../interfaces/src/library/puzzle";
 import type { Kinds } from "../../../interfaces/src/library/table";
 import type { CardWords, ContentPackage, DagFile, Lesson, Players, TownFiles } from "./schema";
@@ -18,7 +18,7 @@ import { deckOf } from "../core/cards";
 /** What a subject brings besides its DAG and town. */
 export type SubjectParts = {
   /** Its skills' problems, one set a skill. */
-  problems?: ProblemSet[];
+  problems?: (ProblemSet | BoardSet)[];
   kinds?: Kinds;
   players?: Players;
   cards?: CardWords;
@@ -38,7 +38,7 @@ export function lessonsOf(dag: DagFile, parts: SubjectParts): Record<string, Les
     if (!set.pool.length) throw new Error(`${set.skill}: it has no hard problems, so it can't be tested`);
     if (!parts.players) throw new Error(`${dag.subject}: its players.json is missing, so no problem's time can be predicted (game/README.md)`);
     const known = before(set.skill).add(set.skill);
-    out[set.skill] = { set, after: skillsTaken(kinds, set).filter((s) => !known.has(s)), minutes: minutesOf(set, parts.players.wordsPerMinute) };
+    out[set.skill] = { set, after: (onBoard(set) ? set.after ?? [] : skillsTaken(kinds, set)).filter((s) => !known.has(s)), minutes: minutesOf(set, parts.players.wordsPerMinute) };
   }
   return out;
 }

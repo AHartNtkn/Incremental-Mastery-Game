@@ -2,7 +2,7 @@
 // hand-made problems (content/<subject>/problems/<skill id>.json; interfaces/src/library/problems.ts), the components they
 // are played on (interfaces/src/library/index.ts) and its town. The game hard-codes no subject content.
 
-import type { ProblemSet } from "../../../interfaces/src/library/problems";
+import type { BoardSet, ProblemSet } from "../../../interfaces/src/library/problems";
 import type { Puzzle } from "../../../interfaces/src/library/puzzle";
 import type { Kinds } from "../../../interfaces/src/library/table";
 import type { CoinSchedule } from "../core/coin-schedule";
@@ -120,7 +120,7 @@ export type Monument = Point & { id: string; puzzle: string };
 
 /** One skill's problems, ready to play, with what the game works out from them. */
 export type Lesson = {
-  set: ProblemSet;
+  set: ProblemSet | BoardSet;
   /** The skills its problems need that don't come before it in the DAG: the game waits to unlock the skill until these
    *  are learned too (procedure/content-creation.md "Enough problems"). */
   after: string[];

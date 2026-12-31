@@ -1,0 +1,536 @@
+// The chalkboard. What is written on it turns into type, and is changed by writing on it: over a sign, between two, or
+// through one to remove it. The board does no working out. It has two uses:
+//
+// - `pose` writes a problem on it and puts the answer box there, a component that hands in one number: one written inside
+//   it, or one its clip is dragged onto. Everything else on the board is the player's own, and is never judged.
+// - `walk` lays out the squares of a problem's solution (problem.ts). The step in hand opens some of them, and the walk
+//   goes on once each holds its right sign.
+//
+// It draws itself into one <svg> and says when anything changed; whatever is around it (Board.tsx) shows the rest.
+import { bh, both, box as boxOf, bw, cx, cy, digit, len, signs, straight, type Box, type Point, type Sign, type Stroke } from "./read";
+import type { Row, Walk } from "./problem";
+
+/** One sign of type. The strokes it was read from are kept for a moment, since a late stroke may finish it. */
+type Tok = { c: string; at?: number; ink?: Stroke[]; size?: [number, number] };
+/** A row of signs in cells of one width, so that rows under each other keep their columns. */
+type Line = { id: number; t: Tok[]; x: number; y: number; z: number; fixed?: boolean };
+type Cell = { L: Line; i: number; q: Tok; c: string; z: number; B: Box };
+type Num = { s: string; B: Box; l: number; k: number };
+type Spot = { x: number; y: number };
+/** Where the answer box's clip is: on the k-th number of line l, or lying somewhere. */
+type Clip = { l: number; k: number } | Spot;
+type Marks = { lines: Line[]; drawn: Stroke[]; ink: Stroke[]; box?: Spot; clip?: Clip; next: number };
+type Square = { x: number; y: number; w: number; h: number; c: string; row: Row; mine?: boolean; miss: number };
+type Walking = { walk: Walk; q: Record<string, Square>; at: number; mine?: string; x1: number; w: number; h: number };
+type Drag = { kind: "ink"; s: Stroke } | { kind: "rub" } | { kind: "clip"; from: Point; lift: number; moved: boolean } | { kind: "box"; off: Point } | { kind: "answer" };
+
+export type Tool = "chalk" | "rubber";
+
+/** Type size, and a cell's width in it. */
+const Z = 44, CELL = 0.62;
+/** How long the hand rests before ink is read, and how long a sign can still be finished by a late stroke. */
+const REST = 1100, LATE = 4500;
+const BOX = { w: 190, h: 132 }, WINDOW = { x: 12, y: 12, w: 166, h: 62 }, HOME = { x: 28, y: 103 }, PRESS = { x: 52, y: 82, w: 126, h: 42 };
+const SQUARE = 1.09, SMALL = 0.8;
+/** Room for a letter of what is written beside the squares. */
+const LETTER = 11;
+const CHALK = "#f4f1e6", GIVEN = "#ffe9a8", PALE = "#a9c0b5", WRONG = "#ff8a7a";
+
+const isDigit = (c: string) => c.length === 1 && c >= "0" && c <= "9";
+const apart = (a: number, z: number) => Math.max(0, z - a);
+const far = (B: Box, x: number, y: number) => Math.hypot(Math.max(B[0] - x, 0, x - B[2]), Math.max(B[1] - y, 0, y - B[3]));
+const width = (L: Line) => L.t.length * L.z * CELL;
+const cellsOf = (L: Line): Cell[] => L.t.map((q, i) => {
+  const c = L.z * CELL, x = L.x + i * c;
+  return { L, i, q, c: q.c, z: L.z, B: [x, L.y - L.z * 0.42, x + c, L.y + L.z * 0.42] };
+});
+/** The numbers of a line, in order. */
+function numbers(L: Line): Num[] {
+  const out: Num[] = [];
+  let run: Cell[] = [];
+  const end = () => {
+    if (run.length) out.push({ s: run.map((z) => z.c).join(""), B: both(run.map((z) => z.B)), l: L.id, k: out.length });
+    run = [];
+  };
+  for (const z of cellsOf(L)) isDigit(z.c) ? run.push(z) : end();
+  end();
+  return out;
+}
+
+const safe = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const path = (s: Stroke) => "M" + s.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L") + (s.length === 1 ? "h.1" : "");
+const chalkOf = (s: Stroke, colour: string) => `<path d="${path(s)}" fill="none" stroke="${colour}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+const rect = (x: number, y: number, w: number, h: number, fill: string, r = 6, more = "") => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" rx="${r}" fill="${fill}" ${more}/>`;
+const label = (x: number, y: number, s: string, size = 15, fill = "#fff", anchor = "middle") => `<text class="board-label" x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${safe(s)}</text>`;
+const type = (x: number, y: number, s: string, size: number, fill: string, anchor = "middle", more = "") => `<text class="board-type${more}" x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}">${safe(s)}</text>`;
+
+export class Board {
+  tool: Tool = "chalk";
+  /** What was handed in, once Answer is pressed, and how it turned out. The board is still from then on. */
+  result?: { text: string; ok: boolean };
+  private w = 390;
+  private h = 480;
+  private m: Marks = { lines: [], drawn: [], ink: [], next: 1 };
+  private past: string[] = [];
+  private before = "";
+  private going?: Walking;
+  private posed: string[] = [];
+  private drag?: Drag;
+  private timer?: ReturnType<typeof setTimeout>;
+  private readonly seen: ResizeObserver;
+  private readonly off = new AbortController();
+
+  /** `onAnswer` hands over the number in the answer box when Answer is pressed; what it returns lights the lamp. */
+  constructor(private readonly svg: SVGSVGElement, private readonly onChange: () => void, private readonly onAnswer: (text: string) => boolean) {
+    const on = { signal: this.off.signal };
+    svg.addEventListener("pointerdown", (e) => this.down(e), on);
+    svg.addEventListener("pointermove", (e) => this.move(e), on);
+    svg.addEventListener("pointerup", (e) => this.up(e), on);
+    svg.addEventListener("pointercancel", () => this.cancel(), on);
+    this.seen = new ResizeObserver(() => this.resize());
+    this.seen.observe(svg);
+  }
+  close() { clearTimeout(this.timer); this.off.abort(); this.seen.disconnect(); }
+
+  // ---- its two uses
+  pose(lines: string[]) {
+    this.size();
+    this.posed = lines;
+    this.going = undefined;
+    this.result = undefined;
+    this.past = [];
+    this.m = { lines: [], drawn: [], ink: [], next: 1, box: this.boxPlace() };
+    this.writeProblem();
+    this.changed();
+  }
+  walk(walk: Walk, mine?: string) {
+    this.size();
+    this.m = { lines: [], drawn: [], ink: [], next: 1 };
+    this.past = [];
+    this.going = { walk, ...this.layout(walk, mine), at: 0, mine };
+    this.enter();
+    this.changed();
+  }
+
+  /** The walk's step in hand; undefined once every one is made. */
+  get step() { return this.going && this.going.walk.steps[this.going.at]; }
+  get first() { return this.going?.at === 0; }
+  get canUndo() { return !this.result && (this.past.length > 0 || this.m.ink.length > 0); }
+  undo() {
+    if (this.result) return;
+    clearTimeout(this.timer);
+    if (this.m.ink.length) this.m.ink.pop();
+    else if (this.past.length) this.m = JSON.parse(this.past.pop()!) as Marks;
+    if (this.m.ink.length) this.later();
+    this.changed();
+  }
+  wipe() {
+    if (this.result) return;
+    clearTimeout(this.timer);
+    this.before = this.snap();
+    this.m.lines = this.m.lines.filter((L) => L.fixed);
+    this.m.drawn = [];
+    this.m.ink = [];
+    this.m.clip = undefined;
+    this.keep();
+    this.changed();
+  }
+  take(tool: Tool) { this.settle(); this.tool = tool; this.changed(); }
+
+  private changed() { this.draw(); this.onChange(); }
+  private snap() { return JSON.stringify(this.m); }
+  private keep() { if (this.snap() !== this.before) this.past.push(this.before); }
+
+  // ---- its size
+  private size() {
+    if (this.svg.clientWidth) { this.w = this.svg.clientWidth; this.h = this.svg.clientHeight; }
+    this.svg.setAttribute("viewBox", `0 0 ${this.w} ${this.h}`);
+  }
+  private resize() {
+    const w = this.w, h = this.h;
+    this.size();
+    if (this.w === w && this.h === h) return;
+    if (this.going) {
+      const { walk, q: old, mine } = this.going;
+      Object.assign(this.going, this.layout(walk, mine));
+      for (const [k, z] of Object.entries(this.going.q)) if (old[k]) { z.c = old[k].c; z.miss = old[k].miss; }
+    } else {
+      if (this.m.box) this.m.box = this.boxPlace();
+      this.m.lines = this.m.lines.filter((L) => !L.fixed);
+      this.writeProblem();
+      for (const L of this.m.lines) if (!L.fixed) this.fit(L, this.w - 8);
+    }
+    this.draw();
+  }
+  private boxPlace = (): Spot => ({ x: this.w - BOX.w - 8, y: 8 });
+  private writeProblem() {
+    let y = 34;
+    for (const text of this.posed) {
+      const L = this.addLine([...text].map((c) => ({ c })), 16, y, Z);
+      L.fixed = true;
+      // beside the answer box while it fits there at a readable size, and under it otherwise
+      const beside = this.w - BOX.w - 24;
+      if (y < BOX.h + 20 && width(L) > (beside - L.x) * 1.4) L.y = y = BOX.h + 44;
+      this.fit(L, y < BOX.h + 20 ? beside : this.w - 8);
+      y += L.z * 1.25;
+    }
+  }
+
+  // ---- type
+  private addLine(t: Tok[], x: number, y: number, z: number): Line {
+    const L: Line = { id: this.m.next++, t, x, y, z };
+    this.m.lines.push(L);
+    return L;
+  }
+  /** A line too long for the board moves left, and then gets smaller. */
+  private fit(L: Line, right: number) {
+    if (L.x + width(L) > right) L.x = Math.max(10, right - width(L));
+    if (L.x < 10) L.x = 10;
+    if (L.x + width(L) > right) L.z *= (right - L.x) / width(L);
+  }
+  private window(): Box {
+    const at = this.m.box!;
+    return [at.x + WINDOW.x, at.y + WINDOW.y, at.x + WINDOW.x + WINDOW.w, at.y + WINDOW.y + WINDOW.h];
+  }
+  private readonly inWindow = (L: Line) => !!this.m.box && !L.fixed && far(this.window(), L.x + width(L) / 2, L.y) < 1;
+  /** The number the answer box holds: the one its clip is on, or else the one written in it. */
+  private held(): Num | undefined {
+    const c = this.m.clip;
+    if (c) {
+      if ("l" in c) { const L = this.m.lines.find((L) => L.id === c.l); return L && numbers(L)[c.k]; }
+      return this.numberAt(c.x, c.y);
+    }
+    const inside = this.m.lines.filter(this.inWindow).flatMap(numbers);
+    return inside.length === 1 ? inside[0] : undefined;
+  }
+  private numberAt(x: number, y: number): Num | undefined {
+    let best: Num | undefined, least = 34;
+    for (const n of this.m.lines.flatMap(numbers)) { const d = far(n.B, x, y); if (d < least) { least = d; best = n; } }
+    return best;
+  }
+
+  // ---- from ink to type
+  private later() {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => { if (this.drag) return this.later(); this.settle(); this.changed(); }, REST);
+  }
+  /** Turns the ink that has settled into type, or into a change of the type it was written on. */
+  settle() {
+    clearTimeout(this.timer);
+    const { m } = this;
+    if (!m.ink.length) return;
+    if (this.going && this.settleWalk()) return;
+    const was = this.snap(), now = Date.now(), gone = new Set<Tok>(), rest: Sign[] = [], rules: Sign[] = [];
+    const tok = (q: Sign): Tok => ({
+      c: q.c, at: now, size: [bw(q.B), bh(q.B)],
+      ink: q.ss.map((s) => s.map(([x, y]): Point => [(x - q.B[0]) / bw(q.B), (y - q.B[1]) / bh(q.B)])),
+    });
+    const found = signs(m.ink).sort((a, c) => a.B[0] - c.B[0]);
+    m.ink = [];
+    const typed = m.lines.filter((L) => !L.fixed).flatMap(cellsOf).filter((z) => z.c !== " ");
+    for (const q of found) if (!this.onType(q, typed, gone, tok, now)) {
+      // a long level stroke, or one right under type, is a line drawn under a sum
+      const under = m.lines.flatMap(cellsOf).some((z) => z.c !== " " && cx(z.B) > q.B[0] - 8 && cx(z.B) < q.B[2] + 8 && q.B[1] - z.B[3] > -8 && q.B[1] - z.B[3] < 34);
+      const level = [...typed.map((z) => z.B), ...found.filter((z) => z !== q && z.c).map((z) => z.B)].some((B) => Math.abs(cy(B) - cy(q.B)) < 16 && apart(B[2], q.B[0]) + apart(q.B[2], B[0]) < 60);
+      if (q.c === "−" && (bw(q.B) > 62 || (under && !level))) { m.drawn.push(...q.ss); rules.push(q); }
+      else if (q.c) rest.push(q);
+      else m.drawn.push(...q.ss);
+    }
+    this.newLines(this.intoLines(rest, tok), tok);
+    for (const L of m.lines) {
+      L.t = L.t.filter((q) => !gone.has(q));
+      while (L.t.length && L.t[L.t.length - 1].c === " ") L.t.pop();
+      while (L.t[0]?.c === " ") { L.t.shift(); L.x += L.z * CELL; }
+    }
+    m.lines = m.lines.filter((L) => L.t.length);
+    for (const L of m.lines) if (!L.fixed) {
+      if (this.inWindow(L)) this.seat(L);
+      else this.fit(L, this.w - 8);
+    }
+    // a line drawn under a row goes just under its type
+    for (const q of rules) {
+      const L = m.lines.filter((L) => L.y < cy(q.B) && cy(q.B) - L.y < Z * 0.9 && L.x < q.B[2] && L.x + width(L) > q.B[0]).sort((a, c) => c.y - a.y)[0];
+      if (L) { const down = Math.max(0, L.y + L.z * 0.45 - cy(q.B)); for (const p of q.ss.flat()) p[1] += down; }
+    }
+    if (this.snap() !== was) this.past.push(was);
+  }
+  /** What is written in the answer box sits in the middle of its window. */
+  private seat(L: Line) {
+    const W = this.window();
+    L.z = Math.min(Z, (W[2] - W[0] - 12) / (L.t.length * CELL));
+    L.x = (W[0] + W[2] - width(L)) / 2;
+    L.y = (W[1] + W[3]) / 2;
+  }
+  /** A sign written on type changes it: finishes it, strikes it out or takes its place. */
+  private onType(q: Sign, typed: Cell[], gone: Set<Tok>, tok: (q: Sign) => Tok, now: number): boolean {
+    const on = typed.filter((z) => !gone.has(z.q) && cx(z.B) > q.B[0] - 3 && cx(z.B) < q.B[2] + 3 && cy(z.B) > q.B[1] - z.z * 0.2 && cy(z.B) < q.B[3] + z.z * 0.2);
+    if (!on.length) return false;
+    const s = q.ss[0], one = q.ss.length === 1, line = one && straight(s);
+    if (on.length === 1) {
+      const a = on[0], fresh = !!a.q.at && now - a.q.at < LATE;
+      if (a.c === "−" && q.flat && Math.abs(cy(q.B) - cy(a.B)) < a.z * 0.4) { a.q.c = "="; return true; }
+      if ((a.c === "−" && line) || (a.c === "1" && q.flat && fresh)) { a.q.c = "+"; return true; }
+      // a late second stroke finishes the digit it was written on
+      if (one && fresh && a.q.ink && a.q.size && isDigit(a.c) && bw(q.B) < a.z && (line || q.c === "")) {
+        const [w, h] = a.q.size, k = (a.z * 0.72) / h, X = cx(a.B) - (w * k) / 2, Y = cy(a.B) - (h * k) / 2;
+        const d = digit([...a.q.ink.map((s) => s.map(([x, y]): Point => [X + x * w * k, Y + y * h * k])), s]);
+        if (d.p > 0.7 && String(d.d) !== a.c && ["4", "5", "7"].includes(String(d.d))) { a.q.c = String(d.d); return true; }
+      }
+    }
+    if ((one && len(s) > Math.hypot(bw(q.B), bh(q.B)) * 3.6) || (line && len(s) > on[0].z * 0.5 && q.c !== "1") || (line && on.length > 1)) {
+      for (const z of on) gone.add(z.q);
+      return true;
+    }
+    if (!q.c) return false;
+    const z = on.sort((u, v) => Math.abs(cx(u.B) - cx(q.B)) - Math.abs(cx(v.B) - cx(q.B)))[0];
+    // something much larger than the sign, such as a ring around it, is not a sign in its place
+    if (Math.abs(cx(z.B) - cx(q.B)) >= z.z * 0.3 || bh(q.B) > z.z * 1.6) return false;
+    Object.assign(z.q, tok(q));
+    return true;
+  }
+  /** Signs written before, between or after what a line already holds join it. Returns the others. */
+  private intoLines(found: Sign[], tok: (q: Sign) => Tok): Sign[] {
+    const plan: { q: Sign; L: Line }[] = [], fresh: Sign[] = [], inside = (B: Box) => !!this.m.box && far(this.window(), cx(B), cy(B)) < 1;
+    for (const q of found) {
+      let best: Line | undefined, least = 1e9;
+      for (const L of this.m.lines) if (!L.fixed && this.inWindow(L) === inside(q.B) && (bh(q.B) > (L.z > 30 ? 20 : 0) || "−=+×÷".includes(q.c))) {
+        const c = L.z * CELL, x0 = L.x, x1 = L.x + width(L), d = Math.max(x0 - q.B[2], q.B[0] - x1, 0);
+        if (Math.abs(cy(q.B) - L.y) < L.z * 0.6 && q.B[2] > x0 - c * 1.6 && q.B[0] < x1 + c * 3.4 && d < least) { least = d; best = L; }
+      }
+      const p = plan[plan.length - 1];
+      if (best) plan.push({ q, L: best });
+      else if (p && this.inWindow(p.L) === inside(q.B) && Math.abs(cy(q.B) - p.L.y) < p.L.z * 0.6 && q.B[0] - p.q.B[2] < 50) plan.push({ q, L: p.L });
+      else fresh.push(q);
+    }
+    for (const L of new Set(plan.map((p) => p.L))) {
+      const at = cellsOf(L).map((z) => cx(z.B)), mine = plan.filter((p) => p.L === L), t: Tok[] = [];
+      let k = 0, front = 0;
+      L.t.forEach((q, i) => {
+        while (k < mine.length && cx(mine[k].q.B) < at[i]) { if (!i) front++; t.push(tok(mine[k++].q)); }
+        t.push(q);
+      });
+      while (k < mine.length) t.push(tok(mine[k++].q));
+      L.t = t;
+      L.x -= front * L.z * CELL;
+    }
+    return fresh;
+  }
+  private newLines(fresh: Sign[], tok: (q: Sign) => Tok) {
+    const { m } = this, rows: Sign[][] = [];
+    for (const q of fresh) {
+      const row = rows.find((w) => { const l = w[w.length - 1]; return Math.abs(cy(l.B) - cy(q.B)) < Math.max(bh(l.B), bh(q.B), 26) * 0.55 && q.B[0] - l.B[2] < Math.max(bh(l.B), 30) * 1.7; });
+      row ? row.push(q) : rows.push([q]);
+    }
+    const middle = (a: number[]) => a.sort((x, y) => x - y)[a.length >> 1];
+    for (const w of rows) {
+      const h = middle(w.filter((q) => isDigit(q.c)).map((q) => bh(q.B))) ?? 34, y0 = cy(both(w.map((q) => q.B)));
+      const gap = middle(w.slice(1).map((q, i) => cx(q.B) - cx(w[i].B))), own = Math.max(30, Math.min(58, gap === undefined ? h * 1.4 : gap / CELL));
+      const near = m.lines.filter((L) => Math.abs(L.y - y0) < Z * 2.1 && L.z > 28).sort((a, b) => Math.abs(a.y - y0) - Math.abs(b.y - y0))[0];
+      const z = h < 21 ? 24 : near && Math.abs(near.z - own) < near.z * 0.35 ? near.z : own, c = z * CELL, f = Math.min(1.1, (z * 0.72) / h), t: Tok[] = [];
+      let off = 0;
+      w.forEach((q, i) => {
+        if (i) for (let j = Math.round(((q.B[0] - w[i - 1].B[2]) * f) / c - 0.75); j > 0; j--) t.push({ c: " " });
+        off += cx(q.B) - (t.length + 0.5) * c;
+        t.push(tok(q));
+      });
+      let x = w[0].B[0], y = y0;
+      // under or over another line, signs fall into its columns
+      const mean = off / w.length, beside = m.lines.filter((L) => !this.inWindow(L) && Math.abs(L.y - y) < Z * 2.1 && mean < L.x + width(L) + c * 1.5 && mean + t.length * c > L.x - c * 1.5).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y))[0];
+      if (beside && !(m.box && far(this.window(), cx(both(w.map((q) => q.B))), y0) < 1)) {
+        const C = beside.z * CELL, least = ((z + beside.z) / 2) * 0.92;
+        x = z === beside.z ? beside.x + Math.round((mean - beside.x) / C) * C : beside.x + (Math.round((mean + c / 2 - beside.x) / C - 0.5) + 0.5) * C - c / 2;
+        if (Math.abs(y - beside.y) < least) y = beside.y + Math.sign(y - beside.y || 1) * least;
+      }
+      this.addLine(t, x, y, z);
+    }
+  }
+
+  // ---- the walk
+  private layout(walk: Walk, mine?: string): Pick<Walking, "q" | "x1" | "w" | "h"> {
+    const under = mine !== undefined && walk.answer ? { id: "mine", gap: 0.15, label: "yours" } : undefined;
+    const rows: Row[] = walk.rows.flatMap((r) => (r.id === walk.answer && under ? [r, under] : [r])), cols = Math.max(walk.cols, under ? mine!.length : 0);
+    const tall = rows.reduce((a, r) => a + (r.gap ?? 0) + (r.small ? SMALL : 1), 0), words = [...walk.rows.map((r) => r.label ?? ""), ...walk.steps.flatMap((s) => Object.values(s.show ?? {}))];
+    const side = Math.max(...words.map((s) => s.length)) * LETTER + 14, right = under ? 52 : 16;
+    const w = Math.min(this.w > 720 ? 60 : 44, (this.w - right - side) / cols, (this.h - 96) / (tall * SQUARE)), h = w * SQUARE;
+    const x1 = Math.min(this.w - right, Math.max(side + cols * w, Math.min(this.w / 2, 200) + (cols * w) / 2)), q: Record<string, Square> = {};
+    let y = 22;
+    for (const row of rows) {
+      y += (row.gap ?? 0) * h;
+      const tall = row.small ? h * SMALL : h;
+      for (let i = 0; i < cols; i++) if (!row.only || row.only.includes(i)) {
+        const k = row.id + i;
+        q[k] = { x: x1 - (i + 1) * w, y, w, h: tall, c: (row === under ? [...mine!].reverse()[i] : walk.given[k]) ?? "", row, mine: row === under, miss: 0 };
+      }
+      y += tall;
+    }
+    return { q, x1, w, h };
+  }
+  /** What a step empties and gives, before it is begun. */
+  private enter() {
+    const { q } = this.going!, st = this.step;
+    for (const [k, z] of Object.entries(q)) if (st?.clear?.some((r) => z.row.id === r)) { z.c = st.set?.[k] ?? ""; z.miss = 0; }
+    for (const [k, c] of Object.entries(st?.set ?? {})) if (q[k]) q[k].c = c;
+  }
+  private bottom() {
+    const { q } = this.going!, st = this.step;
+    return Math.max(...Object.values(q).filter((z) => this.visible(z.row, st)).map((z) => z.y + z.h));
+  }
+  private readonly visible = (r: Row, st = this.step) => !this.going!.walk.steps.some((s) => s.show?.[r.id] !== undefined) || st?.show?.[r.id] !== undefined;
+  /** Whether everything written went into the squares. Rough work beside them is left for the board. */
+  private settleWalk(): boolean {
+    const { x1, w, walk, q } = this.going!, cols = Object.values(q).reduce((a, z) => Math.max(a, (x1 - z.x) / w), walk.cols), low = this.bottom() + this.going!.h * 0.4;
+    const on = (z: Sign) => cx(z.B) > x1 - cols * w - w * 0.6 && cx(z.B) < x1 + w * 0.6 && cy(z.B) < low, found = signs(this.m.ink);
+    this.m.ink = found.filter((z) => !on(z)).flatMap((z) => z.ss);
+    this.fill(found.filter(on));
+    return !this.m.ink.length;
+  }
+  /** Puts signs into the open squares nearest to them. The walk goes on once every open square holds its right sign. A
+   *  wrong one stays, in type, so the player sees what was read and can write over it. It counts for nothing else. */
+  private fill(found: Sign[]) {
+    const g = this.going!, st = this.step;
+    if (!st) return;
+    const open = new Map(st.open), done = Object.entries(g.q).filter(([k, z]) => z.c && !(open.has(k) && z.c !== open.get(k))).map(([, z]) => z);
+    for (const s of found) {
+      const X = cx(s.B), Y = cy(s.B);
+      if (done.some((z) => X > z.x && X < z.x + z.w && Y > z.y && Y < z.y + z.h)) continue;
+      let best: { z: Square; v: string } | undefined, least = g.w * 1.1;
+      for (const [k, v] of open) { const z = g.q[k], d = Math.hypot(X - z.x - z.w / 2, Y - z.y - z.h / 2); if (z.c !== v && d <= least) { least = d; best = { z, v }; } }
+      if (!best) continue;
+      const { z, v } = best, d = digit(s.ss);
+      // a digit that could well be the right one is taken as it, more readily after a few tries
+      if (d.all[+v] > (z.miss > 1 ? 0.02 : 0.12)) z.c = v;
+      else if (d.no <= 0.8) { z.c = String(d.d); z.miss++; }
+    }
+    while (this.step?.open.every(([k, v]) => g.q[k].c === v)) { g.at++; this.enter(); }
+  }
+
+  // ---- drawing
+  private draw() {
+    const { m } = this, now = Date.now(), live = this.drag?.kind === "ink" ? this.drag.s : undefined;
+    const signsOf = (L: Line) => cellsOf(L).filter((z) => z.c !== " ").map((z) => type(cx(z.B), cy(z.B) + z.z * 0.33, z.c, z.z, L.fixed ? GIVEN : CHALK, "middle", z.q.at && now - z.q.at < 250 ? " new" : "")).join("");
+    const inside = new Set(m.lines.filter(this.inWindow));
+    this.svg.innerHTML = m.drawn.map((s) => chalkOf(s, CHALK)).join("") + m.lines.filter((L) => !inside.has(L)).map(signsOf).join("")
+      + (this.going ? this.drawWalk() : "") + (m.box ? this.drawBox() : "") + [...inside].map(signsOf).join("") + (m.box ? this.drawClip() : "")
+      + m.ink.map((s) => chalkOf(s, "#bfe3ff")).join("") + `<g data-live="">${live ? chalkOf(live, CHALK) : ""}</g>`;
+  }
+  private drawBox(): string {
+    const at = this.m.box!, held = this.held(), r = this.result, shown = held && this.m.clip ? held.s : "";
+    return `<g data-k="box" transform="translate(${at.x} ${at.y})">`
+      + rect(0, 0, BOX.w, BOX.h, "#8d5a2b", 12, 'stroke="#d9b45a" stroke-width="4"')
+      + rect(WINDOW.x, WINDOW.y, WINDOW.w, WINDOW.h, "#10201b", 6, `data-k="window" stroke="${r ? (r.ok ? "#38d27a" : "#ff5a4d") : "#d9b45a"}" stroke-width="${r ? 5 : 2}"`)
+      + (shown ? type(WINDOW.x + WINDOW.w / 2, WINDOW.y + 45, shown, Math.min(Z, (WINDOW.w - 12) / (shown.length * 0.5)), GIVEN) : held ? "" : label(WINDOW.x + WINDOW.w / 2, WINDOW.y + 36, "write it here", 14, "#6f8a7e"))
+      + `<g data-k="answer">${rect(PRESS.x, PRESS.y, PRESS.w, PRESS.h, r ? "#2f7df6" : held ? "#d63a2f" : "#7b6a5b", 10, 'stroke="#fff" stroke-width="2"')}${label(PRESS.x + PRESS.w / 2, PRESS.y + 27, r ? (r.ok ? "Next" : "See how") : "Answer", 16)}</g></g>`;
+  }
+  private drawClip(): string {
+    const at = this.m.box!, home = { x: at.x + HOME.x, y: at.y + HOME.y }, c = this.m.clip, on = c && this.held(), hue = "#7fe0a7";
+    const p = !c ? home : on && "l" in c ? { x: on.B[2] + 4, y: on.B[1] + 2 } : "x" in c ? c : home;
+    return (c ? `<g pointer-events="none"><circle cx="${home.x}" cy="${home.y}" r="6" fill="#1c1c1c" stroke="${hue}" stroke-width="3"/><path d="M${home.x} ${home.y}C${home.x} ${home.y + (p.y > home.y ? -20 : 20)} ${p.x + 14} ${p.y + 60} ${p.x} ${p.y}" fill="none" stroke="${hue}" stroke-width="4" stroke-linecap="round" opacity=".85"/>${on ? rect(on.B[0] - 3, on.B[1] - 2, on.B[2] - on.B[0] + 6, on.B[3] - on.B[1] + 4, "none", 8, `stroke="${hue}" stroke-width="2.5" stroke-dasharray="5 4"`) : ""}</g>` : "")
+      + `<g data-k="clip"><circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="${on ? 9 : 13}" fill="${hue}" stroke="#fff" stroke-width="3"/><circle cx="${p.x}" cy="${p.y}" r="4" fill="#1c1c1c"/></g>`;
+  }
+  private drawWalk(): string {
+    const { q, x1, w, h, walk } = this.going!, st = this.step, open = new Map(st?.open), look = new Set(st?.look);
+    const shown = Object.entries(q).filter(([, z]) => this.visible(z.row)), low = this.bottom(), left = Math.min(...Object.values(q).map((z) => z.x));
+    let o = "";
+    if (st?.col !== undefined) {
+      const col = shown.filter(([k, z]) => k === z.row.id + st.col && !z.mine && !walk.steps.some((s) => s.show?.[z.row.id] !== undefined)).map(([, z]) => z);
+      const top = Math.min(...col.map((z) => z.y)), end = Math.max(...col.map((z) => z.y + z.h));
+      o += rect(x1 - (st.col + 1) * w - 3, top - 3, w + 6, end - top + 6, "#ffd166", 10, 'opacity=".13"');
+    }
+    for (const [k, z] of shown) {
+      const v = open.get(k), want = v !== undefined && z.c !== v, no = want && !!z.c;
+      o += rect(z.x + 1.5, z.y + 1.5, z.w - 3, z.h - 3, want ? "#ffffff1f" : look.has(k) && z.c ? "#ffd16633" : "none", 5,
+        no ? `stroke="${WRONG}" stroke-width="3"` : want ? 'stroke="#ffd166" stroke-width="2.5"' : `stroke="#cfe3d8" stroke-width="1" opacity="${z.mine ? 0.18 : 0.32}"`);
+      if (z.c) o += type(z.x + z.w / 2, z.y + z.h * (z.row.small ? 0.8 : 0.83), z.c, (z.h * (z.row.small ? 0.83 : 0.96)) / Math.max(1, z.c.length * 0.62), no ? WRONG : z.mine ? PALE : z.row.given || walk.given[k] ? GIVEN : CHALK);
+    }
+    const rows = [...new Set(shown.map(([, z]) => z.row))];
+    for (const r of rows) {
+      const mine = shown.filter(([, z]) => z.row === r).map(([, z]) => z), a = mine[0], text = st?.show?.[r.id] ?? r.label, edge = Math.min(...mine.map((z) => z.x));
+      if (r.line) o += `<path d="M${left - 6} ${a.y - 4}H${x1 + 6}" stroke="${CHALK}" stroke-width="4" stroke-linecap="round"/>`;
+      if (text && a.mine) o += label(x1 + 8, a.y + a.h / 2 + 5, text, 14, PALE, "start");
+      else if (text) o += type(edge - 8, a.y + a.h * 0.78, text, Math.min(28, h * 0.62), PALE, "end");
+    }
+    const bad = st?.open.map(([k, v]) => ({ z: q[k], v })).find(({ z, v }) => z.c && z.c !== v);
+    if (bad) o += label(left, low + 30, `I read ${bad.z.c}. That is not it.`, 17, "#ffb3a7", "start") + label(left, low + 54, bad.z.miss > 2 ? `Write ${bad.v} over it.` : "Write over it.", 17, "#ffb3a7", "start");
+    return o;
+  }
+
+  // ---- hands
+  private at(e: PointerEvent): Point {
+    const m = this.svg.getScreenCTM()!;
+    return [(e.clientX - m.e) / m.a, (e.clientY - m.f) / m.d];
+  }
+  private down(e: PointerEvent) {
+    if (this.drag) return;
+    const [x, y] = this.at(e), k = (e.target as Element).closest?.("[data-k]")?.getAttribute("data-k");
+    if (this.result || (this.going && !this.step)) { if (this.result && k === "answer") this.onNext?.(); return; }
+    e.preventDefault();
+    this.svg.setPointerCapture(e.pointerId);
+    clearTimeout(this.timer);
+    const writes = !k || k === "window";
+    if ((!writes || this.tool === "rubber") && this.m.ink.length) { this.settle(); this.changed(); }
+    this.before = this.snap();
+    // on a touch screen the clip is held above the finger, so that the finger doesn't hide what it is on
+    if (k === "clip") this.drag = { kind: "clip", from: [x, y], lift: e.pointerType === "touch" ? 30 : 0, moved: false };
+    else if (k === "answer") this.drag = { kind: "answer" };
+    else if (k === "box") this.drag = { kind: "box", off: [x - this.m.box!.x, y - this.m.box!.y] };
+    else if (this.tool === "rubber" && !this.going) this.drag = { kind: "rub" };
+    else { this.drag = { kind: "ink", s: [[x, y]] }; this.live(this.drag.s); }
+  }
+  /** Called when the button is pressed again after an answer. */
+  onNext?: () => void;
+  private live(s: Stroke) { const g = this.svg.querySelector("[data-live]"); if (g) g.innerHTML = chalkOf(s, CHALK); }
+  private move(e: PointerEvent) {
+    const d = this.drag, { m } = this;
+    if (!d) return;
+    const [x, y] = this.at(e);
+    if (d.kind === "ink") {
+      const all = e.getCoalescedEvents?.() ?? [];
+      for (const q of all.length ? all : [e]) { const p = this.at(q), l = d.s[d.s.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 1.8) d.s.push(p); }
+      this.live(d.s);
+    } else if (d.kind === "rub") { if (this.rub(x, y)) this.draw(); }
+    else if (d.kind === "clip") {
+      if (d.moved || Math.hypot(x - d.from[0], y - d.from[1]) > 5) { d.moved = true; m.clip = { x, y: y - d.lift }; this.draw(); }
+    } else if (d.kind === "box") {
+      const to = { x: Math.max(0, Math.min(this.w - BOX.w, x - d.off[0])), y: Math.max(0, Math.min(this.h - BOX.h, y - d.off[1])) }, from = m.box!;
+      for (const L of m.lines.filter(this.inWindow)) { L.x += to.x - from.x; L.y += to.y - from.y; }
+      m.box = to;
+      this.draw();
+    }
+  }
+  private rub(x: number, y: number): boolean {
+    const { m } = this, n = m.drawn.length;
+    m.drawn = m.drawn.filter((s) => !s.some((p) => Math.hypot(p[0] - x, p[1] - y) < 15));
+    let hit = m.drawn.length !== n;
+    for (const L of m.lines) if (!L.fixed) {
+      const z = cellsOf(L).find((z) => z.c !== " " && far(z.B, x, y) < 1);
+      if (!z) continue;
+      hit = true;
+      if (!z.i) { L.t.shift(); L.x += L.z * CELL; } else L.t.splice(z.i, 1, ...(z.i < L.t.length - 1 ? [{ c: " " }] : []));
+    }
+    if (hit) m.lines = m.lines.filter((L) => L.t.some((q) => q.c !== " "));
+    return hit;
+  }
+  private up(e: PointerEvent) {
+    const d = this.drag, { m } = this;
+    this.drag = undefined;
+    if (!d) return;
+    if (d.kind === "ink") { m.ink.push(d.s); this.changed(); this.later(); return; }
+    if (d.kind === "clip" && d.moved) {
+      const [x, y] = this.at(e), on = this.held(), home = m.box!;
+      m.clip = !on || (x > home.x && x < home.x + BOX.w && y > home.y && y < home.y + BOX.h) ? undefined : { l: on.l, k: on.k };
+    }
+    if (d.kind === "answer") {
+      const held = this.held(), k = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-k]")?.getAttribute("data-k");
+      if (held && k === "answer") this.result = { text: held.s, ok: this.onAnswer(held.s) };
+    }
+    if (m.clip && !this.held()) m.clip = undefined;
+    this.keep();
+    this.changed();
+  }
+  private cancel() {
+    if (!this.drag) return;
+    this.drag = undefined;
+    this.m = JSON.parse(this.before) as Marks;
+    this.changed();
+  }
+}

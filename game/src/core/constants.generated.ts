@@ -96,6 +96,9 @@ export const DROP_MINUTES = 0.0625;
 /** derived: note 155 §4: one press of Done, in minutes: decide, point at it, press, release. From KLM_MENTAL, KLM_POINT, KLM_BUTTON. */
 export const DONE_MINUTES = 53 / 1200;
 
+/** derived: note 155 §2: one act of the mind, in minutes. From KLM_MENTAL. */
+export const THINK_MINUTES = 0.0225;
+
 /** derived: FSRS-6 first-Again stability w0. From W. */
 export const S0_AGAIN = 0.212;
 

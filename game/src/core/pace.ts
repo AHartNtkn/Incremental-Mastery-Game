@@ -13,7 +13,9 @@
 // error-free run stays within with probability 0.9 and 0.99 (game/tools/constants.py). A skill with no par is Good.
 
 import type { Grade } from "./memory";
-import { DONE_MINUTES, DROP_MINUTES, PACE_EASY, PACE_GOOD, TARGET } from "./constants.generated";
+import type { BoardProblem } from "../../../interfaces/src/board/problem";
+import type { BoardSet, ProblemSet } from "../../../interfaces/src/library/problems";
+import { DONE_MINUTES, DROP_MINUTES, PACE_EASY, PACE_GOOD, TARGET, THINK_MINUTES } from "./constants.generated";
 
 /** Minutes a skill took, and its par on the posed problem. */
 export type Pace = { minutes: number; par: number };
@@ -57,16 +59,28 @@ export function sumPaces(ps: (Paces | undefined)[]): Paces | undefined {
   return out;
 }
 
-/** What a problem's standard time is made of: its prompt, and its solution's drops with the line said at each. */
+/** What a table problem's standard time is made of: its prompt, and its solution's drops with the line said at each. */
 type Timed = { prompt?: string; solution: { say?: string }[] };
+
+/** The standard minutes of a problem done on the board, from its first sight to pressing Answer. Writing a sign is the
+ *  same act as a drag: decide, point, press, move, let go. Each square of its walk is one written sign, or one act of
+ *  the mind where its row is kept in the head. An answer that stands on the board already is handed in with one drag of
+ *  the clip; any other is written in the answer box. */
+export function boardMinutes(p: BoardProblem, wordsPerMinute: number): number {
+  const head = new Set(p.walk.rows.filter((r) => r.held).map((r) => r.id));
+  const squares = p.walk.steps.flatMap((s) => s.open).reduce((a, [k]) => a + (head.has(k.replace(/\d+$/, "")) ? THINK_MINUTES : DROP_MINUTES), 0);
+  return readMinutes(p.ask, wordsPerMinute) + squares + (p.walk.answer ? 1 : p.answer.length) * DROP_MINUTES + DONE_MINUTES;
+}
 
 /** The expected minutes the typical player spends on a skill's lesson and on one review of it (note 166 §4), as the
  *  game runs them (ui/Card.tsx): the lesson is the worked example and the three problems that pass it; a review is one
  *  hard problem, and, as often as a due skill is forgotten, the walk through its solution. */
-export function minutesOf(set: { example: Timed; easy: Timed; medium: Timed; pool: Timed[] }, wordsPerMinute: number): { lesson: number; review: number } {
-  const time = (p: Timed) => readMinutes(p.prompt, wordsPerMinute) + p.solution.length * DROP_MINUTES + DONE_MINUTES;
-  const walk = (p: Timed) => time(p) + p.solution.reduce((a, m) => a + readMinutes(m.say, wordsPerMinute), 0);
-  const mean = (f: (p: Timed) => number) => set.pool.reduce((a, p) => a + f(p), 0) / set.pool.length;
+export function minutesOf(set: ProblemSet | BoardSet | { example: Timed; easy: Timed; medium: Timed; pool: Timed[] }, wordsPerMinute: number): { lesson: number; review: number } {
+  type P = Timed | BoardProblem;
+  const said = (p: P) => ("walk" in p ? p.walk.steps : p.solution).reduce((a, m) => a + readMinutes(m.say, wordsPerMinute), 0);
+  const time = (p: P) => ("walk" in p ? boardMinutes(p, wordsPerMinute) : readMinutes(p.prompt, wordsPerMinute) + p.solution.length * DROP_MINUTES + DONE_MINUTES);
+  const walk = (p: P) => time(p) + said(p);
+  const pool: P[] = set.pool, mean = (f: (p: P) => number) => pool.reduce((a, p) => a + f(p), 0) / pool.length;
   return {
     lesson: walk(set.example) + time(set.easy) + time(set.medium) + mean(time),
     review: mean(time) + (1 - TARGET) * mean(walk),
