@@ -17,6 +17,14 @@ describe("reading what is written", () => {
   it("reads a 5 whose bar floats clear of it", () => {
     expect(signs([line([10, 12], [8, 30], [22, 28], [32, 36], [30, 48], [20, 55], [6, 52]), line([16, 2], [40, 0])]).map((s) => s.c)).toEqual(["5"]);
   });
+  it("tells an open 9 from a 4 by how the hand moves", () => {
+    // the same outline: a 9 goes left first and round, a 4 goes down first
+    const nine = line([30, 4], [22, 1], [12, 5], [6, 14], [8, 23], [17, 26], [26, 20], [32, 8], [32, 20], [31, 35], [30, 50]);
+    const four = [line([8, 0], [6, 12], [5, 24], [18, 24], [34, 23]), line([26, 6], [26, 25], [25, 50])];
+    expect(signs([nine]).map((s) => s.c)).toEqual(["9"]);
+    expect(signs(four).map((s) => s.c)).toEqual(["4"]);
+    expect(signs([[...four[0], ...four[1]]]).map((s) => s.c)).toEqual(["4"]);
+  });
   it("reads + × − = from their strokes", () => {
     const level = (y: number, x = 0) => line([x, y], [x + 10, y], [x + 20, y]);
     expect(signs([level(20), line([10, 10], [10, 30])]).map((s) => s.c)).toEqual(["+"]);
