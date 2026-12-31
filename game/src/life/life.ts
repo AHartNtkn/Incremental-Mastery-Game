@@ -258,9 +258,9 @@ export class Life {
         const { place, seat, face, to } = still.outing;
         return { id: r.id, kind: r.kind, ...to, face, there: place.id, doing: { what: place.does, at: place.id, seat, for: t - still.from } };
       }
+      if (trip.door && t >= trip.leaves && t < trip.leaves + INSIDE) return { id: r.id, kind: r.kind, ...this.where(r, t), face: 0, inside: true };
       if (trip.way && t < trip.arrives) {
         const far = Math.max(0, t - trip.leaves) * pace, p = along(trip.way, far);
-        if (trip.door && t < trip.leaves + INSIDE) return { id: r.id, kind: r.kind, ...p, inside: true };
         return t < trip.leaves ? { id: r.id, kind: r.kind, x: p.x, y: p.y, face: 0 } : { id: r.id, kind: r.kind, ...p, step: far };
       }
       const now: Now = { id: r.id, kind: r.kind, ...o.to, face: o.face };
