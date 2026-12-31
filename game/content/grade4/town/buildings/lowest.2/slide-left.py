@@ -2,7 +2,7 @@
 import math
 
 S = -1
-TOP = 6.3
+TOP = 6.79
 
 
 def at(f):
@@ -39,9 +39,9 @@ def draw(k):
         k.ball("red", x + S * .62, y, z + .08, .2, no_shadow=True)
 
     # where a rider gets on: a landing and a little hatch out of the tower
-    k.box("bread", S * 3.22, 1.5, TOP - .14, 1.12, .9, .16)
-    k.box("cream", S * 3.2, 2.2, TOP, 1.0, .2, 1.05)
-    k.box("black", S * 3.2, 2.14, TOP, .66, .1, .85)
-    k.gable("red", S * 3.2, 2.05, TOP + 1.05, 1.16, .4, .55)
+    k.box("bread", S * 3.115, 1.5, TOP - .14, 1.33, .9, .16)   # it runs right up to the roof
+    k.box("cream", S * 3.05, 2.2, TOP, 1.0, .2, .8)
+    k.box("black", S * 3.05, 2.14, TOP, .66, .1, .64)
+    k.gable("red", S * 3.05, 2.05, TOP + .8, 1.1, .4, .4)
 
     k.on_ground(lambda: k.box("blue", S * 3.75, -2.0, 0, 2.3, .8, .14))

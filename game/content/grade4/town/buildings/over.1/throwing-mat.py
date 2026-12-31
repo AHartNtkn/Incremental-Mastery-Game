@@ -1,10 +1,12 @@
-"""The mat to throw from: a blue runner with a cream hem and a star in the middle of each place to stand."""
+"""The mat to throw from: blue, with a thick red throwing line and three pairs of footprints behind it."""
 
 
 def draw(k):
     def mat():
-        k.box("cream", 0, -1.95, 0, 7.6, 1.15, .04)
-        k.box("blue", 0, -1.8, 0, 7.25, .85, .07)
+        k.box("blue", 0, -1.98, 0, 7.6, 1.33, .05)
+        k.box("red", 0, -.98, 0, 7.6, .29, .09)
         for x in (-2.4, 0, 2.4):
-            k.cyl("cream", x, -1.38, 0, .28, .09)
+            for s in (-1, 1):
+                k.box("cream", x + s * .3, -1.57, 0, .3, .43, .08)        # sole
+                k.box("cream", x + s * .3, -1.93, 0, .2, .22, .08)        # heel
     k.on_ground(mat)

@@ -1,4 +1,4 @@
-"""Two round spots, one each side of the fold, where the mirror dancers stand."""
+"""Two big round spots, one each side of the fold, where the mirror dancers stand."""
 import runpy
 from pathlib import Path
 
@@ -9,6 +9,7 @@ def draw(k):
     def spots():
         cx, cy, a, b = W["SPOT"]
         for side in (-1, 1):
-            W["flat"](k, "orange", W["oval"](side * cx, cy, a, b, n=32), 0, .1)
-            W["flat"](k, "teal", W["oval"](side * cx, cy, a * .6, b * .56, n=24), .1, .03)
+            W["flat"](k, "orange", W["oval"](side * cx, cy, a, b, n=40), 0, .09)
+            W["flat"](k, "cream", W["oval"](side * cx, cy, a * .72, b * .68, n=32), .09, .02)
+            W["flat"](k, "teal", W["oval"](side * cx, cy, a * .42, b * .4, n=24), .11, .02)
     k.on_ground(spots)

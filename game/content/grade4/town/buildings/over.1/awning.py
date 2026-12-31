@@ -2,4 +2,4 @@
 
 
 def draw(k):
-    k.awning(0, 0, 3.3, 8.8, "red", "white", d=.6)
+    k.awning(0, 0, 3.0, 8.8, "red", "white", d=.6)

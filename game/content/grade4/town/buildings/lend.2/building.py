@@ -35,7 +35,7 @@ def draw(k):
     # the wrapper round its foot
     k.box("blue", 0, 0, 0, 5.2, 2.4, 3.45)
     k.door(0, -.02, w=1.2, h=1.8, mat="red")
-    piece(k, 0, 1.22, Q, Q, y=-.3, d=.14, bevel=.18, **LIT)              # the fourth quarter, set in the door
+    piece(k, 0, 1.0, Q, Q, y=-.3, d=.14, bevel=.18, **LIT)              # the fourth quarter, set in the door
     k.windows((-1.65, 1.65), 0, .65, .95, 1.0)
     k.box("metal", 0, -.06, 3.32, 5.0, .5, .2, **FOIL)                   # the wrapper's mouth, torn into foil teeth
     for i in range(9):

@@ -91,8 +91,8 @@ def car(k, side, text):
 
 def crest(k):
     """The halfway mark."""
-    k.box("darkwood", 0, .6, TOP, .24, .2, HIGH + .6 - TOP, no_shadow=True)
-    board(k, "35", 0, .55, HIGH + .5, "yellow", colour=YELLOW)
+    k.box("darkwood", 0, .6, TOP, .24, .2, HIGH + 1.9 - TOP, no_shadow=True)
+    board(k, "35", 0, .55, HIGH + 1.8, "yellow", colour=YELLOW)
 
 
 def fittings(k):
@@ -102,8 +102,8 @@ def fittings(k):
         k.box("wood", x, -.16, .55, .9, .1, 1.1, no_shadow=True)
         k.box("darkwood", x, -.18, .55, .1, .06, 1.1, no_shadow=True)
     k.box("card", 0, -.1, 1.9, 1.6, .1, .8, no_shadow=True)
-    k.disc("darkwood", 0, -.1, 3.33, .62, .1, no_shadow=True)      # a round window under the crest
-    k.disc("window", 0, -.13, 3.33, .42, .03, no_shadow=True)
+    k.disc("darkwood", 0, -.1, 3.45, .86, .1, no_shadow=True)      # a round window under the crest
+    k.disc("window", 0, -.13, 3.45, .7, .03, no_shadow=True)
 
 
 def draw(k):

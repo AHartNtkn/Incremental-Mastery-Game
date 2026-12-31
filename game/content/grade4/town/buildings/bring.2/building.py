@@ -8,6 +8,7 @@ SLIDES = ((-1.5, -4.45), (0, 0), (1.5, 4.45))  # each slide's x at the landing a
 TOP, FOOT, END = 4.6, 1.2, 1.5                 # the line every slide follows, from z to z, and where it stops
 LEAN = math.sin(math.pi / 4)                   # a unit of height, as seen
 DOOR = -2.2
+TUB_R, TUB_Y = .85, -.85                        # the big tubs, which the deck is cut to fit
 WINDOW = 1.9
 
 
@@ -74,16 +75,16 @@ def draw(k):
         k.box("purple", x, 2.2, 0, .3, .3, 9.4)
     k.box("purple", 0, 2.2, 9.1, 3.2, .3, .35)
     k.box("purple", 0, 1.0, 5.75, 3.2, 1.5, .25)
-    cat(k, .4, 1.25, 6.0)
+    cat(k, .72, 1.25, 6.0)
     # the lift's landing with the next lot, and the plain chute that shares it
     k.box("purple", 0, -.1, 4.45, 3.3, 1.5, .35)
     for x in (-1.15, 1.15):
         k.box("metal", x, .9, 4.8, .12, .1, 4.4)
     lot(k, 1.6, .55, ((.8, .15, 2), (1.2, .15, 1)))
     for (a, b), side in zip(SLIDES, (-1, 0, 1)):
-        band(k, "lightwood", a, b, -.17, .34, clip=side, foot=END, top=4.4)
+        band(k, "lightwood", a, b, -.17, .34, clip=side, foot=1.0, top=4.4)
         for rail in (-.4, .4):
-            band(k, "darkwood", a, b, -.19, .09, off=rail, clip=side, foot=END, top=4.4)
+            band(k, "darkwood", a, b, -.19, .09, off=rail, clip=side, foot=1.0, top=4.4)
     # a small tub for each share
     for x in TUBS:
         k.cyl("cream", x, -.65, 0, .55, .95)

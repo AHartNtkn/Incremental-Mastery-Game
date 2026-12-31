@@ -1,4 +1,4 @@
-"""Is the fold a line of symmetry: a butterfly house, smiling over its door, its two new wings still unpainted: whatever
+"""Is the fold a line of symmetry: a butterfly house, smiling over its door, its two new wings still blank white paper: whatever
 goes on one of them goes on the other, as far from the fold."""
 import math
 import runpy
@@ -58,7 +58,7 @@ def draw(k):
     for side in (-1, 1):
         for edge, inside, t in ((W["LOWER_EDGE"], W["LOWER"], 0), (W["UPPER_EDGE"], W["UPPER"], .02)):
             W["cut"](k, "purple", edge, -.3, t, side)
-            W["cut"](k, "lined", inside, 0, .06 + t, side)
+            W["cut"](k, "white", inside, 0, .06 + t, side)
     W["cut"](k, "purple", [(-.28, .9), (.28, .9), (-.28, 4.9), (.28, 4.9)], -.25, .09)
     # body: the house
     k.cyl("cream", 0, .9, 0, 1.35, .2)

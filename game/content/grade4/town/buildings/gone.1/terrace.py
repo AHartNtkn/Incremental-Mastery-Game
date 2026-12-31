@@ -1,22 +1,21 @@
-"""A slate terrace along the whole front, with hopscotch chalked on it."""
+"""A slate terrace along the whole front, with a great hopscotch chalked on it."""
 
 
 def draw(k):
     def slate():
-        k.box("board", 0, -1.95, 0, 9.8, 1.25, .06)
-        mark = dict(no_shadow=True)
-        for i in range(14):                                   # its edge, chalked in dashes
-            k.box("chalk", -4.55 + i * .7, -1.95, .02, .45, .15, .05, colour="#b4abc2", **mark)
+        k.box("board", 0, -1.97, 0, 9.8, 1.3, .06)
 
-        def square(x, y, d, colour):
-            for bx, by, bw, bd in ((x, y, .7, .15), (x, y + d - .15, .7, .15), (x - .28, y, .14, d), (x + .28, y, .14, d)):
-                k.box("chalk", bx, by, .03, bw, bd, .05, colour=colour, **mark)
+        def square(x, y, d, colour, w=1.2):
+            mark = dict(colour=colour, no_shadow=True)
+            for foot in (y, y + d - .17):
+                k.box("chalk", x, foot, .03, w, .17, .05, **mark)
+            for side in (-1, 1):
+                k.box("chalk", x + side * (w - .2) / 2, y, .03, .2, d, .05, **mark)
 
-        yellow, pink, blue = "#ffeea2", "#eeada4", "#b0d3db"
-        square(1.65, -1.86, 1.0, yellow)
-        square(2.35, -1.86, 1.0, pink)
-        square(3.05, -1.95, .64, blue)
-        square(3.05, -1.31, .62, blue)
-        square(3.75, -1.86, 1.0, yellow)
-        square(4.45, -1.86, 1.0, pink)
+        white, yellow, pink = "#ffffff", "#ffeea2", "#eeada4"
+        for x, colour in ((-4.1, white), (-3.0, yellow), (-.8, white), (.3, pink), (2.5, white), (3.6, yellow)):
+            square(x, -1.9, 1.15, colour)
+        for x, colour in ((-1.9, pink), (1.4, yellow)):      # the pairs, for both feet
+            square(x, -1.96, .68, colour)
+            square(x, -1.33, .68, colour)
     k.on_ground(slate)

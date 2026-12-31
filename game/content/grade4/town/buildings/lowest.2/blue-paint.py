@@ -1,6 +1,5 @@
-"""The wooden ground floor painted bright blue. The door keeps its wooden surround."""
+"""The whole wooden ground floor painted bright blue, round the door and windows."""
 
 
 def draw(k):
-    for s in (-1, 1):
-        k.box("blue", s * 1.835, -.02, 0, 1.57, .05, 1.66)
+    k.box("blue", 0, -.02, 0, 5.34, .05, 1.9)

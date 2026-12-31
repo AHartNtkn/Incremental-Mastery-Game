@@ -1,9 +1,14 @@
-"""Fairground bulbs running up both sides of the roof."""
+"""A string of coloured bulbs pinned along the foot of the number line, over the throwing wall."""
+
+ROW = 2 ** .5 / 10      # one pixel of height
+Y = -.23                # just in front of the numbers' board
+COLOURS = ("#e16052", "#ffff60", "#5596c4")
 
 
 def draw(k):
-    for x in (-4.15, 4.15):
-        for i in range(3):
-            y = .8 + i * 1.15
-            k.cyl("darkwood", x, y, 5.1, .26, .05, no_shadow=True)
-            k.ball("lamp", x, y, 5.22, .2, no_shadow=True)
+    z = 22 * ROW - Y        # on the pixels, just clear of where the awning goes
+    k.box("black", 0, Y + .02, z + 2 * ROW, 8.2, .02, ROW, no_shadow=True)       # the string
+    for i in range(17):
+        x = -4 + i * .5
+        for w, row in ((.2, 0), (.4, 1), (.4, 2), (.2, 3)):
+            k.box("yellow", x, Y - .01, z + row * ROW, w, .03, ROW, colour=COLOURS[i % 3], no_shadow=True)

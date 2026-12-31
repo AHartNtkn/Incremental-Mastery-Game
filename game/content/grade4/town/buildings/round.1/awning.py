@@ -11,5 +11,5 @@ def draw(k):
         mat = "white" if i % 2 else "yellow"
         kw = {} if i % 2 else {"colour": B["YELLOW"]}
         k.box(mat, x, -.62, 2.0, .4, .4, .24, no_shadow=True, **kw)
-        k.box(mat, x, -.3, 2.24, .4, .3, .45, no_shadow=True, **kw)
+        k.box(mat, x, -.3, 2.24, .4, .3, .3, no_shadow=True, **kw)
         k.disc(mat, x, -.66, 2.02, .2, .08, no_shadow=True, **kw)

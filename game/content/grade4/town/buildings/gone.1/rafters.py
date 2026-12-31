@@ -8,6 +8,6 @@ B = runpy.run_path(str(Path(__file__).with_name("building.py")))
 
 def draw(k):
     far = B["HALF"] + B["OVER"]
-    B["line"](k, 0, B["PEAK"] + .1, far, B["LOW"], 2.3, .28)
-    for i in range(3):
-        B["stroke"](k, far - .1, .35 + i * .9, B["LOW"] - .1, .24, .2, .55)
+    B["line"](k, 0, B["PEAK"] + .1, far, B["LOW"], 2.3, .38)
+    for x in (1.66, far - .14):                              # rafters, from the front line to the back one
+        B["stroke"](k, x, .05, B["roof_z"](x) - .1, .24, .22, 2.2)

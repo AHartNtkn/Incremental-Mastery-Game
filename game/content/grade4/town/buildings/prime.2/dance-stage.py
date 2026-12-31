@@ -1,7 +1,7 @@
-"""A teal wooden stage across the front, with room in the middle for the carpet."""
+"""One teal stage across the front, wrapping round the doorstep."""
 
 
 def draw(k):
-    for s in (-1, 1):
-        k.box("lightwood", s * 2.45, -1.9, 0, 3.0, 1.9, .2, colour="#54a89f")
-        k.box("cream", s * 2.45, -1.94, .06, 3.0, .06, .14)
+    for x, d, w in ((-2.45, 1.9, 3.0), (0, .45, 1.9), (2.45, 1.9, 3.0)):
+        k.box("teal", x, -1.9, 0, w, d, .2, colour="#54a89f")
+    k.box("cream", 0, -1.94, .04, 7.9, .06, .16)

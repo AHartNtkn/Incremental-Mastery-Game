@@ -1,12 +1,11 @@
-"""Red banners with a gold mark at the ends of the wings' walls."""
+"""A red banner with a gold mark near the end of each wing's wall."""
 
 
 def draw(k):
     for s in (-1, 1):
-        for dx in (-.71, .71):
-            x = s * 2.9 + dx
-            k.box("red", x, .3, .5, .38, .1, 1.35)
-            for side in (-.12, .12):   # its swallow tail
-                k.box("red", x + side, .3, .22, .14, .1, .28)
-            k.box("yellow", x, .24, 1.2, .18, .06, .32)
-            k.box("yellow", x, .24, 1.75, .38, .06, .14)
+        x = s * 3.47
+        k.box("red", x, .3, .22, .58, .1, 1.34)
+        for side in (-.19, .19):   # its swallow tail
+            k.box("red", x + side, .3, 0, .2, .1, .24)
+        k.box("yellow", x, .24, .84, .26, .06, .46)
+        k.box("yellow", x, .24, 1.42, .6, .06, .14)

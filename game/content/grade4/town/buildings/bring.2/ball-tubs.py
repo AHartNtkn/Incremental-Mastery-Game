@@ -6,7 +6,7 @@ B = runpy.run_path(str(Path(__file__).with_name("building.py")))
 
 
 def draw(k):
-    r, y = .95, -.95
+    r, y = B["TUB_R"], B["TUB_Y"]
     for x in B["TUBS"]:
         k.cyl("cream", x, y, 0, r - .08, 1.05)
         k.cyl("purple", x, y, .3, r - .05, .42)

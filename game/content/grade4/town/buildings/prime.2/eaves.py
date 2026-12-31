@@ -1,9 +1,12 @@
-"""Whipped cream eaves, scalloped, along the whole front of the roof."""
+"""A deep drip of whipped cream along the whole front of the roof."""
 
 
 def draw(k):
-    for x, y, z, w in ((0, -.18, 2.76, 4.34), (-2.95, .22, 2.14, 1.9), (2.95, .22, 2.14, 1.9)):
-        k.box("cream", x, y, z + .08, w, .1, .26)
-        n = round(w / .48)
-        for i in range(n):
-            k.disc("cream", x - w / 2 + (i + .5) * w / n, y, z + .08, .15, .1)
+    # middle, front, foot, height, width, drips (where, how far down)
+    for x, y, z, h, w, drips in ((0, -.18, 2.58, .48, 4.34, ((-1.6, .14), (-.55, .06), (.55, .06), (1.6, .14))),
+                                 (-2.95, .22, 2.12, .42, 1.9, ((-.45, .08), (.45, .02))),
+                                 (2.95, .22, 2.12, .42, 1.9, ((-.45, .02), (.45, .08)))):
+        k.box("cream", x, y, z, w, .1, h)
+        for dx, down in drips:
+            k.box("cream", x + dx, y, z - down, .5, .1, down)
+            k.disc("cream", x + dx, y, z - down, .22, .1)

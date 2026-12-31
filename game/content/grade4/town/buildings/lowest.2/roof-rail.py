@@ -1,13 +1,12 @@
-"""A cream rail with red knobs round the back of the roof."""
+"""A red railing round the sides and back of the roof."""
 
 
 def draw(k):
-    for x in (-1.93, 1.93):
-        k.box("cream", x, 3.45, 7.35, 1.14, .16, .24)
-    for x in (-2.42, 2.42):
-        k.box("cream", x, 1.65, 7.35, .24, 1.85, .2)
-        for y in (1.65, 2.55, 3.45):
-            k.box("cream", x, y, 6.79, .22, .16, .6)
-            k.ball("red", x, y + .06, 7.66, .19, no_shadow=True)
-    for x in (-1.55, 1.55):
-        k.box("cream", x, 3.45, 6.79, .22, .16, .6)
+    for s in (-1, 1):
+        k.box("red", s * 1.89, 3.42, 7.5, 1.1, .18, .24)
+        for i in range(3):
+            k.box("red", s * (1.5 + .36 * i), 3.45, 6.79, .14, .12, .75)
+        k.box("red", s * 2.39, 1.6, 7.5, .16, 2.0, .2)
+        for y in (1.6, 2.2, 2.8, 3.45):
+            k.box("red", s * 2.39, y, 6.79, .16, .14, .75)
+            k.ball("cream", s * 2.39, y + .06, 7.84, .15, no_shadow=True)

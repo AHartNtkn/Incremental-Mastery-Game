@@ -1,7 +1,7 @@
-"""A red carpet with gold edges from the door to the street."""
+"""A red carpet with gold edges from the door down the step."""
 
 
 def draw(k):
-    k.box("red", 0, -1.98, 0, 1.9, 1.86, .09)
+    k.box("red", 0, -1.24, 0, 1.9, 1.12, .09)
     for x in (-.82, .82):
-        k.box("yellow", x, -1.98, .09, .16, 1.86, .02)
+        k.box("yellow", x, -1.24, .09, .16, 1.12, .02)

@@ -1,4 +1,4 @@
-"""A wafer floor between the baths, leaving the step before the door its place."""
+"""A wafer floor across the whole front between the baths, leaving the step before the door its place."""
 import runpy
 from pathlib import Path
 

@@ -64,16 +64,18 @@ small = lambda pts: [(ROOT[0] + GROWN * (x - ROOT[0]), ROOT[1] + GROWN * (v - RO
 # The colour of each wing as it is on the first day (unpainted), and the edges round it.
 UPPER = hull(small(oval(3.15, 5.35, 2.0, 1.33, .45) + [(.5, 3.4), (.5, 4.9)]))
 LOWER = hull(small(oval(2.7, 2.05, 1.65, 1.17, -.4) + [(.5, 3.4), (.5, 1.3)]))
-UPPER_EDGE = hull(small(oval(3.15, 5.35, 2.25, 1.56, .45) + [(.25, 3.2), (.25, 5.1)]))
-LOWER_EDGE = hull(small(oval(2.7, 2.05, 1.9, 1.4, -.4) + [(.25, 3.5), (.25, 1.0)]))
+UPPER_EDGE = hull(small(oval(3.15, 5.35, 2.3, 1.61, .45) + [(.25, 3.15), (.25, 5.15)]))
+LOWER_EDGE = hull(small(oval(2.7, 2.05, 1.95, 1.45, -.4) + [(.25, 3.55), (.25, .95)]))
 # Where later steps go, which the paint leaves bare.
 EYE = (3.0, 5.15, .8)
-DOTS = ((1.85, 4.7, .34), (2.42, 4.0, .3), (3.0, 3.02, .17), (3.02, 1.66, .2))
+DOTS = ((1.85, 4.7, .34), (2.42, 4.0, .3), (3.2, 2.45, .28), (3.0, 1.62, .28))
 EYESPOT = oval(EYE[0], EYE[1], EYE[2], EYE[2], n=24)
-ROUND = (2.35, 2.42, .76)
+ROUND = (2.22, 2.42, .68)
 WINDOW = oval(ROUND[0], ROUND[1], ROUND[2], ROUND[2], n=24)
 DOT_SHAPES = [oval(x, v, r, r, n=20) for x, v, r in DOTS]
 HOLES = [EYESPOT, WINDOW, *DOT_SHAPES]
+RING = .13   # the purple outline the paint leaves round each bare place, so that it reads as a white marking
+RINGS = [oval(x, v, r + RING, r + RING, n=24) for x, v, r in (EYE, ROUND, *DOTS)]
 STEP = .025   # the height of the strips; the paint and what fills its holes share them, so they meet without a gap
 
 
@@ -91,19 +93,36 @@ def strips(k, mat, lo, hi, across):
                 cut(k, mat, [(a, i * STEP), (b, i * STEP), (b, (i + 1) * STEP), (a, (i + 1) * STEP)], FRONT - .005, FRONT, side)
 
 
+def less(parts, hole, v):
+    """The stretches, without what the hole takes of them at height v."""
+    h = span(hole, v)
+    return [p for a, b in parts for p in ((a, min(b, h[0])), (max(a, h[1]), b)) if p[1] - p[0] > .005] if h else parts
+
+
 def paint(k, mat, shape, lo, hi):
-    """Paints both wings' shape between v=lo and v=hi, round every hole."""
-    def across(v):
-        whole = span(shape, v)
-        if not whole:
-            return []
-        parts = [(whole[0] - .04, whole[1] + .04)]
-        for hole in HOLES:
-            h = span(hole, v)
-            if h:
-                parts = [p for a, b in parts for p in ((a, min(b, h[0])), (max(a, h[1]), b)) if p[1] - p[0] > .005]
+    """Paints both wings' shape between v=lo and v=hi, round every hole, and outlines each in purple."""
+    def whole(v):
+        w = span(shape, v)
+        return [(w[0] - .04, w[1] + .04)] if w else []
+
+    def colour(v):
+        parts = whole(v)
+        for ring in RINGS:
+            parts = less(parts, ring, v)
         return parts
-    strips(k, mat, lo, hi, across)
+
+    def outline(v):
+        parts = []
+        for a, b in whole(v):
+            for ring in RINGS:
+                r = span(ring, v)
+                if r and min(b, r[1]) > max(a, r[0]):
+                    parts.append((max(a, r[0]), min(b, r[1])))
+        for hole in HOLES:
+            parts = less(parts, hole, v)
+        return parts
+    strips(k, mat, lo, hi, colour)
+    strips(k, "purple", lo, hi, outline)
 
 
 def fill(k, mat, hole):
@@ -111,10 +130,9 @@ def fill(k, mat, hole):
     strips(k, mat, 0, 8, lambda v: [span(hole, v)] if span(hole, v) else [])
 
 
-# The dance floor, its right half: the painted edge's corners and the boards' corners, in the same order.
-OUTER = ((0, -2.0), (3.9, -2.0), (4.5, -1.55), (4.5, -.55), (3.9, -.1), (0, -.1))
-INNER = ((0, -1.63), (3.78, -1.63), (4.25, -1.33), (4.25, -.62), (3.8, -.28), (0, -.28))
-SPOT = (2.4, -.95, .72, .46)   # where a dancer stands: across, away, and the two half widths
+# The dance floor: a deck in the middle, and a big round spot at each end of it where a dancer stands.
+DECK = (2.4, -.96, .34)            # half its width, its near and far edges
+SPOT = (3.35, -.31, .95, .64)      # a dancer's place: across, away, and the two half widths
 
 
 def flat(k, mat, pts, z, h, **kw):
