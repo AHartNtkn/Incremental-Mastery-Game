@@ -17,6 +17,9 @@ const COLOURS = ["blue", "red", "green", "yellow", "purple", "orange", "teal", "
 
 /** What two people do at a door when one calls on the other. It is no building's own, so no building plans it. */
 const CHAT = "chat";
+/** Being about at a building that has small moments: no file draws it, they just stand there between two of them. */
+const ABOUT = "about";
+const DAY = ["morning", "recess", "lunch", "clubs", "evening"];
 /** An activity any building can borrow has a name of one word. */
 const SHARED = /^[a-z]+$/;
 
@@ -42,8 +45,8 @@ export const actOf = (acts: Record<string, Act>, does: string, home: string) => 
 };
 
 export const rulesOf = (acts: Record<string, Act>): Rules => ({
-  day: ["morning", "recess", "lunch", "clubs", "evening"], part: 60, pace: 10.5, reach: 400, spread: 8, apart: 500, small: { every: 20, chance: .4, reach: 160 }, chat: CHAT in acts ? CHAT : undefined,
-  activities: Object.fromEntries(Object.entries(acts).map(([name, a]): [string, Activity] => [name, { lasts: a.loop / FRAMES, beat: a.instead && acts[a.instead] ? acts[a.instead].loop / FRAMES : undefined, when: a.when, least: a.least, seats: a.seats.map((s) => ({ x: s.x * ACROSS, y: -s.y * AWAY, face: s.face })) }])),
+  day: DAY, part: 60, pace: 10.5, reach: 400, spread: 8, apart: 500, small: { every: 12, chance: .5, reach: 260 }, chat: CHAT in acts ? CHAT : undefined, about: ABOUT,
+  activities: { [ABOUT]: { when: DAY, least: 1, seats: [{ x: 0, y: 0, face: 0 }] }, ...Object.fromEntries(Object.entries(acts).map(([name, a]): [string, Activity] => [name, { lasts: a.loop / FRAMES, beat: a.instead && acts[a.instead] ? acts[a.instead].loop / FRAMES : undefined, when: a.when, least: a.least, seats: a.seats.map((s) => ({ x: s.x * ACROSS, y: -s.y * AWAY, face: s.face })) }])) },
 });
 
 /** How each building's resident looks: as its building says, or else one that nobody else looks like. */
@@ -83,13 +86,16 @@ export function cityOf(town: Town, built: { node: Node; upgrades: Flourish[] }[]
         // what is up on it, or behind its front, is reached through the door
         const up = z > .5 || y > 0;
         spots[id] = { does, at: middle, on: { front: plot.y + FOOT, up: z * AWAY }, home: node.id, creature: !acts[does].seats.length };
-        if (acts[does].seats.length) places.push({ id, does, home: node.id, small: life.small, up, ...(up ? door(node.id) : middle) });
+        // one activity at a time up on a building: they share its floor, and often its creature
+        const instead = acts[does].instead;
+        if (acts[does].seats.length) places.push({ id, does, home: node.id, small: life.small, up, ground: up && !life.small ? node.id : undefined, meets: instead && `${node.id}/${instead}`, ...(up ? door(node.id) : middle) });
       } else if (greens.length) {
         const g = greens[Math.floor(chance(id, "green") * greens.length)];
         spots[id] = { does, at: { x: g.x, y: g.y } };
         places.push({ id, does, home: node.id, x: g.x, y: g.y, ground: `${g.x},${g.y}` });
       }
     }
+    if (places.some((p) => p.small && p.home === node.id)) places.push({ id: `${node.id}/${ABOUT}`, does: ABOUT, home: node.id, ...door(node.id) });
   }
   const streets = { points: town.streets!.points.map(([x, y]) => ({ x, y })), links: town.streets!.links };
   return { city: { streets, residents, places }, spots };

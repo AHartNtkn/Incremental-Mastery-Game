@@ -22,8 +22,9 @@ export type Activity = {
 };
 /** Somewhere to do it, and the building it belongs to (none for the city's own). `ground`: the open ground it is
  *  brought out to, such as a neighborhood's square, which holds one thing at a time. `small`: a little moment, gone
- *  through once now and then by whoever is near. `up`: reached by going in at the door, which is where it is here. */
-export type Place = XY & { id: string; does: string; home?: string; ground?: string; small?: boolean; up?: boolean };
+ *  through once now and then by whoever is near. `up`: reached by going in at the door, which is where it is here. `meets`: a creature
+ *  it needs to itself. */
+export type Place = XY & { id: string; does: string; home?: string; ground?: string; small?: boolean; up?: boolean; meets?: string };
 export type Resident = { id: string; kind: string; home: XY; friends: string[] };
 export type City = { streets: Streets; residents: Resident[]; places: Place[] };
 export type Rules = {
@@ -35,6 +36,8 @@ export type Rules = {
   spread: number;
   /** How often a building may have a small moment, in seconds, how likely it then is, and how far anyone comes for it. */
   small?: { every: number; chance: number; reach: number };
+  /** The activity of being about at a building that has small moments, doing one after another. */
+  about?: string;
   /** How far apart two places must be for the same activity to go on at both. */
   apart: number;
   activities: Record<string, Activity>;
@@ -43,7 +46,8 @@ export type Rules = {
 };
 /** What someone has for a part of the day: a seat at a place, or home. */
 type Outing = { place?: Place; seat: number; to: XY; face: number; hello?: boolean };
-type Trip = { way?: Way; leaves: number; arrives: number; outing: Outing; /** What they left for a small moment and go back to. */ back?: Outing; /** They come out of a door. */ door?: boolean };
+type Trip = { way?: Way; leaves: number; arrives: number; outing: Outing; /** What they left for a small moment and go back to. */ back?: Outing; /** They come out of a door. */ door?: boolean;
+  /** Until they leave they are still at this, which began then. */ still?: { outing: Outing; from: number } };
 /** One resident as they are now. `step`: how far they have walked, when walking. `doing`: the activity, their
  *  seat and the seconds since everyone was there; absent while they only stand and wait.
  *  `there`: the place they have reached, so what the activity needs can be set out. `hello`: just moved in, and
@@ -57,6 +61,10 @@ export function chance(...words: (string | number)[]): number {
   h ^= h >>> 15; h = Math.imul(h, 2246822507); h ^= h >>> 13;
   return (h >>> 0) / 4294967296;
 }
+/** Where one goes to take a seat: to the door, if it is reached by one. */
+const seatAt = (p: Place, s: XY): XY => (p.up ? { x: p.x, y: p.y } : { x: p.x + s.x, y: p.y + s.y });
+/** Seconds a small moment may run into the next part of the day. */
+const LATE = 20;
 /** Seconds between going in at a door and being seen again. */
 const INSIDE = .8;
 const near = (a: XY, b: XY) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -77,7 +85,7 @@ export function plan(city: City, rules: Rules, day: number, part: number): Map<s
   const order = [...city.residents].sort((a, b) => chance(a.id, day, part) - chance(b.id, day, part));
   const seat = (r: Resident, place: Place, k: number) => {
     const s = rules.activities[place.does].seats[k];
-    out.set(r.id, { place, seat: k, to: { x: place.x + s.x, y: place.y + s.y }, face: s.face });
+    out.set(r.id, { place, seat: k, to: seatAt(place, s), face: s.face });
   };
   for (const r of order) {
     if (out.has(r.id)) continue;
@@ -87,7 +95,7 @@ export function plan(city: City, rules: Rules, day: number, part: number): Map<s
       const place = list[(i + day) % list.length], does = rules.activities[place.does];
       if (used.has(place.ground ?? place.id)) continue;
       // The same thing is never done twice within sight at one time.
-      if (busy.some((p) => p.does === place.does && near(p, place) < rules.apart)) continue;
+      if (place.does !== rules.about && busy.some((p) => p.does === place.does && near(p, place) < rules.apart)) continue;
       // Friends first, then whoever lives nearest, each only if it is near enough to them too.
       const company = order.filter((o) => o !== r && !out.has(o.id) && close(o, place))
         .sort((a, b) => Number(r.friends.includes(b.id)) - Number(r.friends.includes(a.id)) || near(a.home, place) - near(b.home, place));
@@ -116,6 +124,8 @@ export class Life {
   private known = new Set<string>();
   private part = -1;
   private turn = -1;
+  /** The small moment each building had last. */
+  private had = new Map<string, string>();
   constructor(private city: City, private rules: Rules) {}
 
   /** The city has changed: a building or an upgrade was added. */
@@ -124,6 +134,15 @@ export class Life {
   private set(r: Resident, o: Outing, from: XY, leaves: number, back?: Outing) {
     const w = way(this.city.streets, from, o.to), was = this.trips.get(r.id);
     this.trips.set(r.id, { way: w, leaves, arrives: leaves + (w?.length ?? 0) / this.rules.pace, outing: o, back, door: was?.outing.place?.up && was.arrives <= leaves });
+  }
+  /** When a place is free of those who are still finishing something there, or on the same ground, or with the same creature. */
+  private free(p: Place): number {
+    let at = -Infinity;
+    for (const { still, leaves } of this.trips.values()) {
+      const q = still?.outing.place;
+      if (q && (q.id === p.id || (p.ground && q.ground === p.ground) || (p.meets && q.meets === p.meets))) at = Math.max(at, leaves);
+    }
+    return at;
   }
   /** When what goes on at each place began, for those where everyone needed has come. */
   private begun(): Map<string, number> {
@@ -135,7 +154,7 @@ export class Life {
         there.set(o.place.id, (there.get(o.place.id) ?? 0) + 1);
       }
     return new Map([...at].flatMap(([id, p]): [string, number][] => {
-      const { least, beat } = this.rules.activities[p.does], from = last.get(id)! + (p.up ? INSIDE : 0);
+      const { least, beat } = this.rules.activities[p.does], from = Math.max(last.get(id)! + (p.up ? INSIDE : 0), this.free(p));
       return there.get(id) === least ? [[id, beat ? Math.ceil(from / beat - 1e-6) * beat : from]] : [];
     }));
   }
@@ -158,19 +177,27 @@ export class Life {
     const by = new Map<string, Place[]>();
     for (const p of this.city.places) if (p.small && p.home) by.set(p.home, [...(by.get(p.home) ?? []), p]);
     for (const [home, all] of by) {
-      if (chance(home, turn, "moment") >= s.chance) continue;
-      const p = all[Math.floor(chance(home, turn, "which") * all.length)], does = this.rules.activities[p.does];
-      if ([...this.trips.values()].some((x) => x.outing.place?.id === p.id)) continue;
+      const about = (at?: Place) => at?.home === home && at.does === this.rules.about;
+      if (chance(home, turn, "moment") >= s.chance && ![...this.trips.values()].some((x) => about(x.outing.place))) continue;
+      const fresh = all.filter((p) => all.length === 1 || p.id !== this.had.get(home));
+      const p = fresh[Math.floor(chance(home, turn, "which") * fresh.length)], does = this.rules.activities[p.does];
+      const now = [...this.trips.values()].flatMap((x) => (x.outing.place ? [x.outing.place] : []));
+      if (now.some((q) => (q.small && q.home === home) || (p.meets && q.meets === p.meets)) || t < this.free(p)) continue;
+      // When someone who sets out at once is there, and how long they first wait so as to be there when the creature's own story comes round.
+      const there = (r: Resident) => t + walk(this.city.streets, this.trips.get(r.id)!.outing.to, p) / this.rules.pace + (p.up ? INSIDE : 0) + .5;
+      const wait = (r: Resident) => (does.beat ? Math.ceil(there(r) / does.beat) * does.beat - there(r) : 0);
       const free = this.city.residents.filter((r) => {
         const x = this.trips.get(r.id)!, at = x.outing.place;
         if (t < x.arrives || x.outing.hello) return false;
-        if (at ? at.small || at.home !== home || x.outing.seat < this.rules.activities[at.does].least : walk(this.city.streets, r.home, p) > s.reach) return false;
-        return t + walk(this.city.streets, x.outing.to, p) / this.rules.pace + (does.lasts ?? 0) + (does.beat ?? 0) + 3 < ends;
+        if (about(at) ? false : at ? at.small || at.home !== home || x.outing.seat < this.rules.activities[at.does].least : walk(this.city.streets, r.home, p) > s.reach) return false;
+        // It may run a little over into the next part of the day.
+        return there(r) + wait(r) + (does.lasts ?? 0) < ends + LATE;
       }).sort((a, b) => near(this.trips.get(a.id)!.outing.to, p) - near(this.trips.get(b.id)!.outing.to, p));
       if (free.length < does.least) continue;
+      this.had.set(home, p.id);
       free.slice(0, does.seats.length).forEach((r, k) => {
         const x = this.trips.get(r.id)!, q = does.seats[k];
-        this.set(r, { place: p, seat: k, to: p.up ? { x: p.x, y: p.y } : { x: p.x + q.x, y: p.y + q.y }, face: q.face }, x.outing.to, t, x.outing);
+        this.set(r, { place: p, seat: k, to: seatAt(p, q), face: q.face }, x.outing.to, t + wait(r), x.outing);
       });
     }
   }
@@ -184,12 +211,20 @@ export class Life {
     const { part, day, spread, activities, pace } = this.rules, all = Math.floor(t / part);
     if (all !== this.part) {
       const first = this.part < 0, start = all * part;
+      // What goes on up on a building is a story, and is told to its end; so is a small moment.
+      const begun = first ? new Map<string, number>() : this.begun();
       const next = plan(this.city, this.rules, Math.floor(all / day.length), all % day.length);
       for (const r of this.city.residents) {
         const o = next.get(r.id)!;
         // Opening the game finds everyone already at what they were doing, each place at a moment of its own.
         if (first) { const since = o.place ? -600 * chance(o.place.id) : 0; this.trips.set(r.id, { leaves: since, arrives: since, outing: o }); }
-        else this.set(r, o, this.where(r, t), start + spread * chance(r.id, all, "leaves"));
+        else {
+          const was = this.trips.get(r.id), p = was?.outing.place, from = p && begun.get(p.id), lasts = p && activities[p.does].lasts;
+          if (was && p?.small) { was.back = o; continue; }
+          const going = was && p?.up && lasts && from !== undefined && from < t ? { outing: was.outing, from } : undefined;
+          this.set(r, o, this.where(r, t), going ? going.from + Math.ceil((t - going.from) / lasts!) * lasts! : start + spread * chance(r.id, all, "leaves"));
+          if (going) this.trips.get(r.id)!.still = going;
+        }
       }
       if (first) for (const p of this.city.places) this.known.add(p.id);
       this.part = all;
@@ -203,14 +238,14 @@ export class Life {
       const owner = this.city.residents.find((r) => r.id === p.home);
       if (!owner) continue;
       // Ground that is in use is left to those using it: the new thing has its turn in a later part.
-      if (p.ground && [...this.trips.values()].some((x) => x.outing.place?.ground === p.ground)) continue;
+      if ([...this.trips.values()].some((x) => (p.ground && x.outing.place?.ground === p.ground) || (p.meets && x.outing.place?.meets === p.meets))) continue;
       const does = activities[p.does];
       const free = this.city.residents.filter((r) => r !== owner && !this.trips.get(r.id)!.outing.place)
         .sort((a, b) => near(a.home, p) - near(b.home, p));
       if (free.length + 1 < does.least) continue;
       [owner, ...free].slice(0, does.seats.length).forEach((r, k) => {
         const s = does.seats[k];
-        this.set(r, { place: p, seat: k, to: { x: p.x + s.x, y: p.y + s.y }, face: s.face }, this.where(r, t), t + k);
+        this.set(r, { place: p, seat: k, to: seatAt(p, s), face: s.face }, this.where(r, t), t + k);
       });
     }
     this.moments(t);
@@ -218,7 +253,11 @@ export class Life {
     // If one of them was called away, the others stand about until the next part of the day.
     const begun = this.begun();
     return this.city.residents.map((r) => {
-      const trip = this.trips.get(r.id)!, o = trip.outing;
+      const trip = this.trips.get(r.id)!, o = trip.outing, still = trip.still;
+      if (still?.outing.place && t < trip.leaves) {
+        const { place, seat, face, to } = still.outing;
+        return { id: r.id, kind: r.kind, ...to, face, there: place.id, doing: { what: place.does, at: place.id, seat, for: t - still.from } };
+      }
       if (trip.way && t < trip.arrives) {
         const far = Math.max(0, t - trip.leaves) * pace, p = along(trip.way, far);
         if (trip.door && t < trip.leaves + INSIDE) return { id: r.id, kind: r.kind, ...p, inside: true };
