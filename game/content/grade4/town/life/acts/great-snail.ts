@@ -28,6 +28,7 @@ const S = 1.34;
 export function snail(s: Solids, pose: SnailPose, from: V3 = [0, 0, 0]): Dot[] {
   const { eyes = [{}, {}], stretch = 0, low = 0, mouth = 0, breath = 0, shine = 0 } = pose;
   const [X, Y, Z] = from, dots: Dot[] = [];
+  s.floor = [X - 3.75, X + 5.35, Y - 5.4, Y + .45];   // the roof it is on
   // Places in the small snail's measure, S times as large here.
   const at = (x: number, y: number, z: number): V3 => [X + S * x, Y + S * y, Z + S * z];
   const ball = (mat: string, x: number, y: number, z: number, r: number, tall = 1) => s.ball(mat, ...at(x, y, z), S * r, tall);

@@ -18,7 +18,7 @@ export type Pose = {
   blink?: boolean;
   /** Turned from, and moved from, the seat's own. */ face?: Face; dx?: number; dy?: number;
   arms?: Arm[];
-  /** Draws what is in the hands. */ hold?: Hold;
+  /** Draws what is in the hands. Knowing how tall this one is (`p.eyeline`), it may still change `p.pose.hop`. */ hold?: Hold;
 };
 /** How a resident looks: its kind, its own colour if it has one, and what it wears. */
 export type Look = { kind: string; colour?: string; wears?: string };

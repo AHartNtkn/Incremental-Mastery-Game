@@ -8,6 +8,8 @@
 //     npx tsx tools/life/preview.ts <subject> wild <name> <out.png>           eighteen moments of an animal (src/life/wild.ts), the
 //         --frames 0,8,16    these moments instead, six to a row         cross marking its home
 //         --ground "#3f8fc4" on this colour instead of meadow
+//     npx tsx tools/life/preview.ts <subject> creatures <building> <folder>   for draw.py: each creature of a building at rest, as
+//                            <name>.rgba, a layer of the building's canvas (280 by 136)
 //     npx tsx tools/life/preview.ts <subject> kinds <out.png> [kinds]         each kind standing, walking, sitting, from every side
 import { deflateSync, inflateSync } from "node:zlib";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -58,7 +60,19 @@ function layer(path: string): Picture {
 }
 function crc(b: Buffer) { let c = -1; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0); } return ~c >>> 0; }
 
-if (what === "act") {
+if (what === "creatures") {
+  const [home, to] = rest, { lives = [] } = JSON.parse(readFileSync(`${folder}/../buildings/${home.replaceAll(":", "-")}/building.json`, "utf8")) as { lives?: { does?: string; creature?: boolean; at: number[] }[] };
+  for (const l of lives.filter((l) => l.creature)) {
+    const name = l.does!.toLowerCase().trim().replace(/\s+/g, "-"), w = 280, h = 136, data = new Uint8ClampedArray(w * h * 4);
+    if (!existsSync(`${folder}/acts/${name}.ts`)) continue;
+    const act = await load<Act>("acts", name), num = (v: number | ((k: number) => number)) => (typeof v === "number" ? v : v(0));
+    for (const t of [...(act.flat ?? []).map((draw) => ({ x: 0, y: 0, draw })), ...(act.stand ?? [])]) {
+      const p = draw((s) => t.draw(s, 0), THING.w, THING.h, THING.foot), left = Math.round(w / 2 + (l.at[0] + num(t.x)) * 10) - p.left, top = Math.round(h / 2 + 40 - (l.at[1] + num(t.y) + l.at[2]) * 7.07) - p.foot;
+      for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) if (p.data[(y * p.w + x) * 4 + 3] && x + left >= 0 && x + left < w && y + top >= 0 && y + top < h) data.set(p.data.subarray((y * p.w + x) * 4, (y * p.w + x) * 4 + 4), ((y + top) * w + x + left) * 4);
+    }
+    writeFileSync(`${to}/${name}.rgba`, data);
+  }
+} else if (what === "act") {
   const [name, out, list] = rest, act = await load<Act>("acts", name), kinds = await Promise.all((list?.split(",") ?? ["pencil", "brick", "chalk", "pot", "milk", "crayon", "eraser"]).map((n) => load<Kind>("kinds", n)));
   const frames = option.frames?.split(",").map(Number) ?? [0, 1, 2, 3, 4, 5].map((n) => Math.floor((act.loop * n) / 6));
   const thing: Thing | undefined = option.thing ? (q, x, y, z) => void q.box("red", x, y - .3, z, .6, .6, .6) : undefined;

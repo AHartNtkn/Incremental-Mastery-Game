@@ -137,10 +137,10 @@ export function Town(props: {
     ...shown.map((m) => ({ key: `monument:${m.id}`, x: m.x, y: m.y, ...props.town.monumentArt[m.id], fresh: true })),
     ...views.map((p): Stands => {
       const id = p.node.id, at = plots[id], cover = props.town.neighborhoodOf[id]?.colour, base = { x: at.x, y: at.y };
-      if (id === coming?.id) return { ...base, key: `${id}:arriving${coming.k}`, moving: <PopUp sprite={at.building} cover={cover} ground={under(at)} label={coming.label} after={<Art sprite={at.ground} />} /> };
+      if (id === coming?.id) return { ...base, key: `${id}:arriving${coming.k}`, moving: <PopUp sprite={at.arriving} cover={cover} ground={under(at)} label={coming.label} after={<Art sprite={at.ground} />} /> };
       if (p.state !== "built") {
         const was = props.town.until.find((s) => s.x === at.x && s.y === at.y);
-        return { ...base, key: `${id}:book`, moving: at.building && <ShutBook sprite={at.building} cover={cover} fresh={drawn.current.size > 0 && !drawn.current.has(id)} before={<><Art sprite={was?.ground} /><Art sprite={was?.art} /></>} /> };
+        return { ...base, key: `${id}:book`, moving: at.arriving && <ShutBook sprite={at.arriving} cover={cover} fresh={drawn.current.size > 0 && !drawn.current.has(id)} before={<><Art sprite={was?.ground} /><Art sprite={was?.art} /></>} /> };
       }
       // an upgrade that is arriving is drawn by itself, over the rest
       return { ...base, key: `${id}:built`, art: at.building, ground: at.ground, over: p.flourishes?.flatMap((f) => (at.upgrades[f.id] && !(props.arriving?.id === p.node.id && props.arriving.upgrade === f.id) ? [at.upgrades[f.id]] : [])) };
