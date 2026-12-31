@@ -8,7 +8,7 @@ import type { Town } from "../content/town";
 import { draw } from "../life/draw";
 import { figure, SIZE, THING, type Act, type Face, type Look, type Pose } from "../life/figure";
 import { chance, Life, type Now } from "../life/life";
-import { ACROSS, AWAY, cityOf, FOOT, looksOf, rulesOf, type Spot } from "../life/town";
+import { ACROSS, AWAY, cityOf, depthAt, FOOT, looksOf, rulesOf, type Spot } from "../life/town";
 import { RATE, type Figure, type Mover, type Strip } from "./moving";
 
 /** The pixels walked for each quarter of a stride. */
@@ -77,7 +77,7 @@ class Folk implements Mover {
         const act = this.town.life!.acts[at.does], seat = act.seats[r.doing.seat], k = Math.floor(r.doing.for * RATE) % act.loop, pose = act.pose(r.doing.seat, k);
         const x = at.at.x + (seat.x + (pose.dx ?? 0)) * ACROSS, y = at.at.y - (seat.y + (pose.dy ?? 0)) * AWAY;
         all.push({
-          id: r.id, x, y, depth: depthOf(at, y, r.doing.seat), k,
+          id: r.id, x, y, depth: depthAt(at, y), k,
           strip: this.person(look, `${at.does}:${r.doing.seat}`, act.loop, (i) => { const p = act.pose(r.doing!.seat, i); return [p.face ?? seat.face, p]; }),
           until: { strip: alone, k: (pose.face ?? seat.face) * 5 + 4 },
         });
@@ -85,6 +85,9 @@ class Folk implements Mover {
       }
       all.push({ id: r.id, strip: alone, ...this.waiting(r, at, tick) });
     }
+    // Creatures are there all day, but for one that an activity going on there draws itself.
+    const acts = this.town.life!.acts, drawn = new Set([...about].flatMap(([id, since]) => (since >= 0 && this.spots[id] ? [`${this.spots[id].home}/${acts[this.spots[id].does].instead}`] : [])));
+    for (const [id, s] of Object.entries(this.spots)) if (s.creature && !drawn.has(`${s.home}/${s.does}`)) about.set(id, t);
     // What an activity needs is set out as soon as someone has come for it.
     for (const [id, since] of about) {
       const at = this.spots[id];
@@ -92,10 +95,10 @@ class Folk implements Mover {
       const act = this.town.life!.acts[at.does], k = since < 0 ? 0 : Math.floor(since * RATE) % act.loop;
       const thing = (part: string, make: (s: Parameters<Parameters<typeof draw>[0]>[0], i: number) => ReturnType<Parameters<typeof draw>[0]>) =>
         this.strip(`${at.does}:${part}`, () => ({ w: THING.w, h: THING.h, foot: THING.foot, n: act.loop, draw: (i) => draw((s) => make(s, i), THING.w, THING.h, THING.foot) }));
-      act.flat?.forEach((f, i) => all.push({ id: `${id}:flat${i}`, x: at.at.x, y: at.at.y, depth: at.depth === undefined ? 0 : at.depth, ground: at.depth === undefined, k, strip: thing(`flat${i}`, f) }));
+      act.flat?.forEach((f, i) => all.push({ id: `${id}:flat${i}`, x: at.at.x, y: at.at.y, depth: at.on ? at.on.front - FOOT + .5 : 0, ground: !at.on, k, strip: thing(`flat${i}`, f) }));
       act.stand?.forEach((o, i) => {
         const num = (v: number | ((k: number) => number)) => (typeof v === "number" ? v : v(k)), y = at.at.y - num(o.y) * AWAY;
-        all.push({ id: `${id}:stand${i}`, x: at.at.x + num(o.x) * ACROSS, y, depth: depthOf(at, y, i), k, strip: thing(`stand${i}`, o.draw) });
+        all.push({ id: `${id}:stand${i}`, x: at.at.x + num(o.x) * ACROSS, y, depth: depthAt(at, y), k, strip: thing(`stand${i}`, o.draw) });
       });
     }
     return all;
@@ -103,7 +106,8 @@ class Folk implements Mover {
 
   /** Someone who is walking, waiting for the others, or at their own door. */
   private waiting(r: Now, at: Spot | undefined, tick: number): { x: number; y: number; depth: number; k: number; gone?: boolean } {
-    const blink = (tick + Math.floor(chance(r.id) * 40)) % 40 < 2, face = r.face, here = { x: r.x, y: r.y, depth: at?.depth ?? r.y - FOOT };
+    const blink = (tick + Math.floor(chance(r.id) * 40)) % 40 < 2, face = r.face, here = { x: r.x, y: r.y, depth: r.y - FOOT };
+    if (r.inside) return { ...here, k: 4, gone: true };
     if (r.step !== undefined) return { ...here, k: face * 5 + (Math.floor(r.step / STRIDE) % 4) };
     if (r.hello) return { ...here, k: tick % 60 < 28 ? WAVE + (Math.floor(tick / 3) % WAVES.length) : blink ? BLINK : 4 };
     if (!r.home) return { ...here, k: blink && face === 0 ? BLINK : face * 5 + 4 };
@@ -112,8 +116,6 @@ class Folk implements Mover {
     return { ...here, k: sits ? (blink ? SIT + 1 : SIT) : blink ? BLINK : 4, gone: !out };
   }
 }
-/** What stands on a building is sorted just after it; the rest by where it stands. */
-const depthOf = (at: Spot, y: number, i: number) => (at.depth === undefined ? y - FOOT : at.depth + (y - at.at.y) * 1e-3 + i * 1e-6);
 const sign = (built: { node: Node; upgrades: Flourish[] }[]) => built.map((b) => `${b.node.id}:${b.upgrades.map((u) => u.id)}`).join("|");
 
 /** The residents of the buildings that stand, for the moving layer (moving.ts); none in a town with no life of its own. */

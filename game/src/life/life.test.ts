@@ -52,6 +52,19 @@ describe("life", () => {
     for (let day = 0; day < 10; day++) for (const [id, o] of plan(quiet, chat, day, 0)) if (o.place) { calls++; expect(o.place.home === id).toBe(o.seat === 0); }
     expect(calls).toBeGreaterThan(4);
   });
+  it("has someone near a small moment go to it, do it once, and go back", () => {
+    const small = { ...rules, small: { every: 10, chance: 1, reach: 80 }, activities: { ...rules.activities, peek: { when: [], least: 1, lasts: 5, seats: [{ x: 0, y: 0, face: 0 }] } } };
+    const life = new Life({ ...city, places: [{ id: "wall", does: "peek", x: 20, y: 5, home: "a", small: true }] }, small);
+    let spells = 0, was = false;
+    for (let t = 0; t < 240; t += .25) {
+      const at = life.at(t).filter((r) => r.there === "wall" && r.doing), is = at.length > 0;
+      expect(at.length).toBeLessThan(2);
+      if (is) expect(at[0].doing!.for).toBeLessThanOrEqual(5.25);
+      if (is && !was) spells++;
+      was = is;
+    }
+    expect(spells).toBeGreaterThan(3);
+  });
   it("never has the same thing going on twice within sight", () => {
     const two = { ...city, places: [{ id: "one", does: "sweep", x: 10, y: 0 }, { id: "two", does: "sweep", x: 90, y: 0 }] };
     const going = (apart: number) => [...plan(two, { ...rules, apart }, 0, 0).values()].filter((o) => o.place).length;
