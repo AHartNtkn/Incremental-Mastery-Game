@@ -20,9 +20,9 @@ const path = (k: number, points: [number, number][]) => {
 // Places are the building's own (building.json), across and back; heights are over the cocoa, at z 1.73. The mug's cocoa
 // is a round 2.24 across about (-3.87, -.25), and the ladder stands over its front right.
 const SEAT: [number, number] = [-4.25, -.3];
-const LEFT = -4.88, RIGHT = -3.28, BACK = .34, RAFT: [number, number] = [-4.18, -.4];
+const LEFT = -4.48, RIGHT = -3.17, BACK = -.32, RAFT: [number, number] = [-4.23, -.62];
 /** The marshmallow's radius, and the height of its top over the cocoa. */
-const R = .7, TOP = .38;
+const R = .47, TOP = .34;
 
 /** The frames at which things happen. */
 const ON = 30, PEEP = 84, GRAB = 128, TIP = 146, OFF = 156, CLIMB = 182, UPON = 196, AGAIN = 222, GRAB2 = 250, TIP2 = 266, OFF2 = 276, BOTH = 296, DIVE = 348;
@@ -33,8 +33,8 @@ const tilt = (k: number) => .06 * Math.sin((k / LOOP) * Math.PI * 24)
     [CLIMB, 0], [CLIMB + 6, .2], [UPON + 6, 0], [GRAB2, 0], [GRAB2 + 8, .16], [TIP2, .1], [OFF2, -.55], [OFF2 + 8, .2], [OFF2 + 16, -.1], [OFF2 + 24, 0]]);
 const bobbing = (k: number) => .04 * Math.sin((k / LOOP) * Math.PI * 32);
 // Before anyone is on it, and when all is over, it waits to the right and behind, clear of whoever stands at their seat.
-const raftX = (k: number) => RAFT[0] + path(k, [[ON - 22, .6], [ON - 4, 0], [OFF - 8, 0], [OFF + 10, .14], [CLIMB, .14], [UPON + 8, 0], [OFF2 - 8, 0], [OFF2 + 10, -.12], [BOTH, -.12], [BOTH + 30, .02], [DIVE, 0], [LOOP - 10, .6]]);
-const raftY = (k: number) => path(k, [[ON - 22, .3], [ON - 4, RAFT[1]], [DIVE + 8, RAFT[1]], [LOOP - 6, .3]]);
+const raftX = (k: number) => RAFT[0] + path(k, [[ON - 22, .6], [ON - 4, 0], [OFF - 8, 0], [OFF + 10, .1], [CLIMB, .1], [UPON + 8, 0], [OFF2 - 8, 0], [OFF2 + 10, .1], [BOTH + 14, .42], [DIVE, .42], [LOOP - 10, .6]]);
+const raftY = (k: number) => path(k, [[ON - 22, .15], [ON - 4, RAFT[1]], [DIVE + 8, RAFT[1]], [LOOP - 6, .15]]);
 
 type Swimmer = {
   x: number; y: number;
@@ -48,19 +48,19 @@ const UNDER = -3;
 function first(k: number): Swimmer {
   return {
     x: path(k, [[ON - 16, SEAT[0]], [ON, RAFT[0]], [TIP, RAFT[0]], [OFF + 4, LEFT - .05], [AGAIN, LEFT], [GRAB2, LEFT], [TIP2, LEFT], [OFF2, LEFT], [DIVE + 4, LEFT], [LOOP - 4, SEAT[0]]]),
-    y: path(k, [[ON - 12, SEAT[1]], [ON, RAFT[1] + .15], [TIP, RAFT[1] + .15], [OFF, BACK], [DIVE + 4, BACK], [LOOP - 4, SEAT[1]]]),
+    y: path(k, [[ON - 12, SEAT[1]], [ON, RAFT[1] + .06], [TIP, RAFT[1] + .06], [OFF, BACK], [DIVE + 4, BACK], [LOOP - 4, SEAT[1]]]),
     on: path(k, [[ON - 10, 0], [ON + 2, 1], [TIP + 2, 1], [OFF + 4, 0]]),
-    eyes: path(k, [[0, .28], [TIP + 4, .28], [OFF + 6, UNDER], [CLIMB, UNDER], [CLIMB + 14, .4], [CLIMB + 24, .24], [AGAIN, .28], [GRAB2, .34], [OFF2, .34], [BOTH, .4]]) + (k > CLIMB + 14 || k < ON ? .035 * Math.sin(k / LOOP * Math.PI * 40) : 0),
+    eyes: path(k, [[0, .15], [TIP + 4, .15], [OFF + 6, UNDER], [CLIMB, UNDER], [CLIMB + 14, .2], [CLIMB + 24, .13], [AGAIN, .15], [OFF2, .15], [BOTH, .15]]) + (k > CLIMB + 14 || k < ON ? .025 * Math.sin(k / LOOP * Math.PI * 40) : 0),
   };
 }
 /** The friend. */
 function friend(k: number): Swimmer {
   return {
     x: path(k, [[CLIMB, RIGHT], [UPON, RAFT[0]], [TIP2, RAFT[0]], [OFF2 + 4, RIGHT]]),
-    y: path(k, [[CLIMB, BACK], [UPON, RAFT[1] + .15], [TIP2, RAFT[1] + .15], [OFF2, BACK]]),
+    y: path(k, [[CLIMB, BACK], [UPON, RAFT[1] + .06], [TIP2, RAFT[1] + .06], [OFF2, BACK]]),
     on: path(k, [[CLIMB + 2, 0], [UPON + 2, 1], [TIP2 + 2, 1], [OFF2 + 4, 0]]),
-    eyes: path(k, [[PEEP, UNDER], [PEEP + 16, .1], [PEEP + 26, .1], [PEEP + 36, .34], [OFF2, .34], [OFF2 + 6, UNDER], [BOTH - 4, UNDER], [BOTH + 14, .4], [DIVE, .4], [DIVE + 18, UNDER]])
-      + (k > PEEP + 36 && k < DIVE ? .035 * Math.sin(k / LOOP * Math.PI * 40 + 2) : 0),
+    eyes: path(k, [[PEEP, UNDER], [PEEP + 16, .03], [PEEP + 26, .03], [PEEP + 36, .15], [OFF2, .15], [OFF2 + 6, UNDER], [BOTH - 4, UNDER], [BOTH + 14, .15], [DIVE, .15], [DIVE + 18, UNDER]])
+      + (k > PEEP + 36 && k < DIVE ? .025 * Math.sin(k / LOOP * Math.PI * 40 + 2) : 0),
   };
 }
 
@@ -119,10 +119,10 @@ function pose(seat: number, k: number): Pose {
   }
   let face: Face = 0, blink = false;
   if (!seat) {
-    face = at(AGAIN, AGAIN + 20) || at(GRAB2 - 6, OFF2) || at(BOTH + 22, BOTH + 44) ? 1 : 0;
+    face = at(AGAIN, AGAIN + 20) || at(GRAB2 - 6, OFF2) ? 1 : 0;
     blink = at(8, 10) || at(CLIMB + 14, CLIMB + 17) || at(CLIMB + 20, CLIMB + 22) || at(BOTH + 8, BOTH + 10) || at(BOTH + 46, BOTH + 58) || at(LOOP - 24, LOOP - 22);
   } else {
-    face = at(PEEP + 18, PEEP + 26) ? 1 : at(PEEP + 28, OFF) || at(BOTH + 24, BOTH + 44) ? 3 : 0;
+    face = at(PEEP + 18, PEEP + 26) ? 1 : at(PEEP + 28, OFF) ? 3 : 0;
     blink = at(PEEP + 14, PEEP + 16) || at(OFF + 12, OFF + 18) || at(BOTH + 16, BOTH + 19) || at(BOTH + 46, BOTH + 58);
   }
   return { ...p, face, blink, lean: .04 * Math.sin((k / LOOP) * Math.PI * 12 + seat * 2) };
@@ -133,7 +133,7 @@ function pose(seat: number, k: number): Pose {
 /** A marshmallow of one's own, big enough to lie on: slices side by side, each as high as its tilt puts it. */
 function raft(s: Solids, k: number) {
   s.floor = [0, 0, 0, 0];
-  const t = tilt(k), n = 14, w = 2 * R / n;
+  const t = tilt(k), n = 10, w = 2 * R / n;
   for (let i = 0; i < n; i++) {
     const x = -R + (i + .5) * w, d = Math.sqrt(R * R - x * x), z = bobbing(k) - x * t * .8;
     const low = Math.max(0, z - .06), high = Math.max(low + .06, z + TOP - (Math.abs(x) > R - w ? .05 : 0));
@@ -147,7 +147,7 @@ function hands(who: (k: number) => Swimmer, side: -1 | 1, times: [number, number
     s.floor = [0, 0, 0, 0];
     if (!times.some(([a, b]) => k >= a && k < b) || who(k).on > .5) return;
     const t = tilt(k), [a] = times.find(([a, b]) => k >= a && k < b)!;
-    const reach = ease(k, a, a + 6), edge = side * (R - .14);
+    const reach = ease(k, a, a + 6), edge = side * (R - .12);
     for (const q of [0, 1]) {
       const x = edge - side * q * .2, z = TOP + bobbing(k) - x * t * .8, y = -q * .22;
       const hx = mix(side * (R + .1), x, reach);
