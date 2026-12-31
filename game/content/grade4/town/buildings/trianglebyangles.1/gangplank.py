@@ -2,7 +2,7 @@
 
 
 def draw(k):
-    k.on_ground(lambda: k.box("lightwood", 0, -1.5, 0, 1.7, 1.28, .18))
+    k.on_ground(lambda: k.box("lightwood", 0, -1.2, 0, 2.4, 1.06, .18))
     for x in (-.96, .96):
-        k.cyl("darkwood", x, -1.45, 0, .22, .8)
-        k.cyl("yellow", x, -1.45, .8, .27, .2)
+        k.cyl("darkwood", x, -.95, 0, .22, .5)
+        k.cyl("yellow", x, -.95, .5, .27, .2)

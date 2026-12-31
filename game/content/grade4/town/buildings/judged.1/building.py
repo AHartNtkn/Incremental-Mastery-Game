@@ -29,10 +29,11 @@ def draw(k):
     k.disc("black", -.8, .05, 3.85, .5, .2)
     k.disc("black", .9, -.05, 8.3, .45, .2)
     k.disc("black", 3.9, -.05, 6.7, .34, .2)
-    # fifteen blocks on a flat shovel
+    # fifteen blocks in a plain little tray on the end of the arm
     cubes(k, LEFT, -.3, 3.3, 5, 3)
-    k.box("metal", 3.02, -.55, 3.05, 3.9, .8, .25)
-    k.box("metal", 4.89, -.45, 3.3, .18, .6, 2.3)
+    k.box("metal", 2.95, -.6, 2.85, 4.06, .8, .45, colour="#777078")
+    k.box("metal", .99, -.5, 3.3, .18, .65, .8, colour="#777078")
+    k.box("metal", 4.89, -.5, 3.3, .18, .65, 2.4, colour="#777078")
     # and the two that are left
     for x in (1.7, 4.2):
         k.box("red", x, -1.45, .06, .96, .8, .96)
