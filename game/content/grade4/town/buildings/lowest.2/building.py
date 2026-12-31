@@ -1,42 +1,35 @@
-"""Lowest terms: a pencil castle of three floors, 8 of 12 red, then 4 of 6, then 2 of 3, which nothing more comes off."""
-import math
+"""Lowest terms: a pencil tower whose storeys are 8 of 12, 4 of 6 and 2 of 3 red pencils, the same share each time, with one point left on top."""
+
+# a pencil's three faces toward us: lit, plain, shaded
+FACES = {"red": ("#ffc0a8", "#ff8a60", "#ff6a50"), "yellow": ("#ffff80", "#ffdd00", "#ffb000")}
 
 
 def draw(k):
-    def shaving(mat, x, y, z, r, start, sweep, upright=False):
-        """Off a sharpener: a thin fan of wood, open on one side, its pencil's paint scalloped round the edge."""
-        def dab(colour, q, a, size, lift):
-            u, v = q * math.cos(a), q * math.sin(a)
-            if upright:
-                k.ball(colour, x + u, y - lift, z + v, size)
-            else:
-                k.ball(colour, x + u, y + v, z + lift, size)
+    k.box("blue", 0, 0, 0, 5.3, 3.8, 2.3)
+    k.box("cream", 0, -.1, 2.1, 5.5, .5, .24)
+    k.door(0, 0, w=1.3, h=1.7, mat="red")
+    k.solids[-2]["colour"] = "#ff7a62"
+    k.windows((-1.75, 1.75), 0, .65, .9, 1.0)
 
-        for i in range(41):
-            a = math.radians(start + sweep * i / 40)
-            for j, q in enumerate((.3, .5, .7)):
-                dab("lightwood" if i % 8 < 2 else "bread", q * r, a, .17 * r, .04 + .02 * j)
-        for i in range(8):
-            for t in (.25, .5, .75):
-                dab(mat, r * (.86 + .09 * math.sin(math.pi * t)), math.radians(start + sweep * (i + t) / 8), .14 * r, .14)
+    def pencil(mat, left, y, z, w):
+        lit, plain, shade = FACES[mat]
+        side = max(.1, round(w * 2.2) / 10)
+        for colour, a, b in ((lit, 0, side), (plain, side, w - side), (shade, w - side, w)):
+            k.box(mat, left + (a + b) / 2, y, z, b - a, .2, 1.0, colour=colour, no_shadow=True)
+        k.gable("bread", left + w / 2, y, z + 1.0, w, .2, .55)
+        k.gable("black", left + w / 2, y - .02, z + 1.3, w * .45, .2, .27)
 
-    def crown(red, all_, y, z):
-        for i in range(all_):
-            k.pencil((i - (all_ - 1) / 2) * .74, y, z, 2.3, "red" if i < red else "yellow", .31)
+    # three storeys of standing pencils, each set back from the one below; on every one the left two thirds are red
+    for level, n in enumerate((12, 6, 3)):
+        y, z = .2 + .55 * level, 2.34 + 1.45 * level
+        k.box("blue", 0, y, z, 5.0, 3.6 - y, 1.45)
+        k.box("cream", 0, y - .03, z + 1.3, 5.1, 3.62 - y, .18)
+        w = 4.8 / n
+        for i in range(n):
+            pencil("red" if i < n * 2 // 3 else "yellow", -2.4 + i * w, y - .15, z, w - .1)
 
-    def floor(w, y, z, h):
-        k.box("blue", 0, y, z, w, 4.2 - y, h)
-        k.box("cream", 0, y - .1, z + h - .25, w + .2, 4.3 - y, .25)
-
-    floor(9.1, 0, 0, 2.6)
-    floor(5.0, 1.5, 2.6, 2.4)
-    floor(2.8, 2.9, 5.0, 2.2)
-    crown(8, 12, .5, 2.6)
-    crown(4, 6, 2.0, 5.0)
-    crown(2, 3, 3.4, 7.2)
-    k.door(0, 0, w=1.3, h=1.8, mat="red")
-    k.windows((-3.1, -1.7, 1.7, 3.1), 0, .7, .8, 1.1)
-    shaving("red", 0, -.22, 2.02, .98, 0, 180, True)
-    shaving("red", -3.45, 2.6, 2.75, 1.05, 60, 285)
-    shaving("yellow", 3.5, 2.6, 2.8, 1.05, -165, 285)
-    k.flag(0, 3.9, 7.2, "red", 3.3)
+    k.box("blue", 0, 1.55, 6.69, 4.6, 1.85, .07)
+    # the point: what is left when nothing more comes off
+    k.cone("yellow", 0, 2.6, 6.69, 1.15, 1.15, .35)
+    k.cone("bread", 0, 2.6, 7.04, 1.15, .34, 2.2)
+    k.cone("black", 0, 2.6, 9.24, .34, 0, .65)
