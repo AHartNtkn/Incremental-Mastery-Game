@@ -125,7 +125,7 @@ function tryStep(s: S, q: number): Step {
   const old = quot(s)[current(s)];
   if (old) return old.d === q ? "move" : { skill: "judged.2" };
   const there = value(s.work), divisor = Number(s.d);
-  if (there <= divisor) return { skill: "group39.1" };
+  if (there <= divisor) return { skill: "tooshort.1" };
   const a = String(there);
   return { skill: a.length > s.d!.length && a[0] >= s.d![0] ? "estimate.2" : "estimate.1" };
 }
@@ -139,7 +139,7 @@ function drops(s: S): Drop<S>[] {
     const work: Record<number, Tile> = { 0: { d: Number(ch), id: `x${i}` } };
     for (const j of keys(from)) work[j + 1] = from[j];
     out.push({
-      piece: `x${i}`, zone: workRow(l), step: { skill: keys(quot(s)).length ? "more.1" : "divide.2" },
+      piece: `x${i}`, zone: workRow(l), step: { skill: keys(quot(s)).length ? "bring.2" : "divide.2" },
       to: { ...s, ...cleared, work, digits: leftCleared(s, true), pulled: [...s.pulled, i], before: { work: s.work, stamp: s.stamp, left: left(s), beads: s.beads } },
     });
   });
@@ -155,7 +155,7 @@ function drops(s: S): Drop<S>[] {
   if (s.d !== undefined) at.push({ name: tried, zone: socket(l, c), step: (d, from) => (from ? undefined : tryStep(s, d)) });
   if (s.stamp) for (const j of l.places.filter((j) => j <= top(s.work))) {
     // the first figure laid says the try is kept and taken away
-    at.push({ name: `l${j}`, zone: leftCol(l, j), step: (_, from) => (from === tried ? undefined : { skill: from || anyLaid(s) ? "missing.1" : "judged.1" }) });
+    at.push({ name: `l${j}`, zone: leftCol(l, j), step: (_, from) => (from === tried ? undefined : { skill: from || anyLaid(s) ? "gap.2" : "take.1" }) });
   }
   const settled = keys(quot(s)).filter((k) => k !== c).map((k) => `q${k}`);
   out.push(...digitDrops(s.digits, at, side(l), (digits, m): S => {
@@ -303,12 +303,11 @@ export const longDivision: Kind<S> = {
   name: "Divide by a longer number",
   skills: {
     "divide.2": "Bring a digit of the number down, before any digit is tried.",
-    "more.1": "Bring the next digit down to what is left.",
-    "group39.1": "Try the first digit in a column when what is there is no larger than the divisor: 0 or 1.",
+    "bring.2": "Bring the next digit down to what is left.",
+    "tooshort.1": "Try the first digit in a column when what is there is no larger than the divisor: 0 or 1.",
     "estimate.1": "Try the first digit in a column: a guess from the first digits.",
     "estimate.2": "Try the first digit in a column when the first digit of what is there is as large as the divisor's, one place higher: 9.",
     "group22.1": "Add a marble thrown by the press to a place.",
-    "judged.1": "Lay the first figure of what is left under the stamp: the try is kept and taken away.",
     "judged.2": "Try another digit in place of the one tried.",
   },
   start: (g) => ({

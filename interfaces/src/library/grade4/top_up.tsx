@@ -70,7 +70,7 @@ function drops(s: S): Drop<S>[] {
     // every length of either line, and back to rest: a slide, so the beads come out as they are pulled
     for (const way of WAYS) for (let k = 0; k <= 9; k++) {
       if (now?.way === way && now.k === k) continue;
-      out.push({ piece: `pull${p.key}`, step: { skill: "missing.1" }, to: { ...s, made: { ...s.made, [p.key]: { k, way } } } });
+      out.push({ piece: `pull${p.key}`, step: { skill: "gap.2" }, to: { ...s, made: { ...s.made, [p.key]: { k, way } } } });
     }
     if (now) {
       const made = { ...s.made };
@@ -186,7 +186,7 @@ function inlets(s: S): Inlet<S>[] {
 export const topUp: Kind<S> = {
   kind: "top-up",
   name: "What must be added?",
-  skills: { "missing.1": "Pull beads out on one of the two lines between two numbers." },
+  skills: { "gap.2": "Pull beads out on one of the two lines between two numbers." },
   start,
   size: (s) => ({ w: width(s), h: height(s) }),
   draw,

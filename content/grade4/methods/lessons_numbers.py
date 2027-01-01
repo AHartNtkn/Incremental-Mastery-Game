@@ -2,9 +2,7 @@
 lessons.py says. A step that uses a skill the player has says why it is taken and leaves the doing to them."""
 from math import gcd, lcm
 
-from lessons import slots, work
-from lessons_digits import digit, taken, undo_adding, undo_taking
-from lessons_products import shared_by, undo_sharing, undo_times
+from lessons import digit, slots, work
 
 
 def joined(vs):
@@ -62,12 +60,6 @@ def wrong_once(n, d):
     return {"the first guess": f"{g}|{abs(n - g * d)}", "one too few": f"{q - 1}|{left + d}", "nothing left": f"{q}|0"}
 
 
-def good_guess(n, d):
-    q, left = divmod(n, d)
-    return slots([f"{n}÷{d}", f"{d}×{q}={q * d}", "=▢▢ left ▢▢▢▢"], f"{q} times fits, and one more would be too many. How much is left?", [q, left],
-                 shown([("times", q, f"{q * d} isn't past {n}, so {q} is how many times it fits."), ("left", left, f"Take {q * d} from {n}. What is left is less than {d}, so no more fit.")], f"{n} is {q} times {d}, and {left} more."))
-
-
 def too_big(n, d):
     q, left = divmod(n, d)
     return slots([f"{n}÷{d}", f"{d}×{q + 1}={(q + 1) * d}", "=▢▢ left ▢▢▢▢"], f"Someone tried {q + 1}. How many times does it fit, and how much is left?", [q, left],
@@ -97,32 +89,6 @@ def two_tries(r):
     return (d, *out) if out[0][0] != out[1][0] else None
 
 
-def bring_down(d, *vx):
-    rows, got, board = [], [], [f"÷{d}"]
-    for v, x in vx:
-        n = 10 * v + x
-        q, left = divmod(n, d)
-        rows.append(("now", n, f"{v} is left. Bring the {x} down beside it: that makes {n}."))
-        rows += attempts(n, d, tries(n, d)) if q else [("times", 0, f"{n} is less than {d}, so it doesn't fit even once: write 0."), ("left", left, "Then all of it is left.")]
-        got += [q, left]
-        board += [f"{v} left, then {x}:", "▢▢ left ▢▢▢"]
-    return slots(board, f"Bring the digit down beside what is left. How many {d}s fit now, and how much is left?", got, shown(rows, "Every digit brought down gets one digit of the answer, even if it is 0."))
-
-
-def wrong_bring(d, *vx):
-    return {"forgets the digit": joined(y for v, x in vx for y in divmod(v, d)), "adds the digit": joined(y for v, x in vx for y in divmod(v + x, d)), "swaps": joined(y for v, x in vx for y in divmod(10 * v + x, d)[::-1])}
-
-
-def two_downs(r):
-    d = r.randrange(23, 99)
-    if d % 10 == 0:
-        return None
-    low, high = r.randrange(1, d // 10), r.randrange(d // 10 + 1, d)
-    out = [(low, r.randrange(10)), (high, r.randrange(10))]
-    r.shuffle(out)
-    return (d, *out)
-
-
 def long_rows(n, d, skip=0):
     """A row for each number the work meets: what is brought down, the guess, what it comes to, and what is left."""
     s, left, rows, q = str(n), 0, [], ""
@@ -150,12 +116,6 @@ def divide_long(n, d):
     return slots([f"{n}÷{d}", "=▢▢▢▢ left ▢▢▢"], "Divide. How much is left?", [q, left], shown(long_rows(n, d), f"{n} is {q} times {d}, and {left} more."))
 
 
-def go_on(n, d):
-    q, left = divmod(n, d)
-    a = n // 10
-    return slots([f"{n}÷{d}", f"{a}: {a // d} left {a % d}", "=▢▢▢▢ left ▢▢▢"], "All but the last digit is done. Finish it.", [q, left], shown(long_rows(n, d, len(str(q)) - 1), f"{n} is {q} times {d}, and {left} more."))
-
-
 def wrong_long(n, d):
     q, left = divmod(n, d)
     return {"stops early": f"{n // 10 // d}|{n // 10 % d}", "loses a 0": f"{str(q).replace('0', '')}|{left}", "one too few": f"{q - 1}|{left + d}", "nothing left": f"{q}|0"}
@@ -169,30 +129,6 @@ def to_divide_long(r):
 
 
 # ---- factors and primes -----------------------------------------------------------------------------------------------------------
-
-def try_factor(*nk):
-    rows, got = [], []
-    for n, k in nk:
-        far, ok = k * k > n, n % k == 0
-        mark = ">" if far else "✓" if ok else "×"
-        rows.append((f"{k}×{k}", k * k, f"{k} in {n}: first see if {k} is worth trying, by finding {k} times {k}."))
-        rows.append(("so", mark, f"{k * k} is past {n}, so a partner of {k} would be smaller than {k}, and would have come up before. Stop: write >." if far else f"{k * k} isn't past {n}, so test {k}: {n} is {'' if ok else 'not '}a multiple of {k}."))
-        got += [k * k, mark]
-    return slots([x for n, k in nk for x in (f"{k} in {n}:", f"{k}×{k}=▢▢▢  ▢▢")], "Multiply. Then write > if that is past the number, and otherwise ✓ for a factor or × for none.", got, shown(rows, "Past the square there is nothing new to find."), signs="✓×>")
-
-
-def wrong_factor(*nk):
-    return {"never stops": joined(x for n, k in nk for x in (k * k, "✓" if n % k == 0 else "×")), "doubles": joined(x for n, k in nk for x in (2 * k, "✓" if n % k == 0 else "×")), "all": joined(x for n, k in nk for x in (k * k, "✓"))}
-
-
-def three_factors(r):
-    ks = r.sample((3, 5, 7, 8, 9), 3)
-    out = [(ks[0] * r.randrange(ks[0], 100 // ks[0] + 1), ks[0]), (r.randrange(ks[1] ** 2 + 1, 100), ks[1]), (r.randrange(2, ks[2]) * ks[2], ks[2])]
-    if out[1][0] % ks[1] == 0:
-        return None
-    r.shuffle(out)
-    return out
-
 
 def next_factor(n, k):
     return next(j for j in range(k + 1, n + 1) if n % j == 0)
@@ -270,30 +206,44 @@ def wrong_pairs(n):
     return {"forgets 1": joined(x for p in ps[1:] for x in p), "stops at 5": joined(x for p in ps if p[0] <= 5 for x in p), "misses the last": joined(x for p in ps[:-1] for x in p)}
 
 
-def first_prime(*nk):
-    """Which of the primes after k, up to 7, is the first to divide n; 0 where none does."""
+def divided_by(*ns):
+    """Numbers that aren't prime: the smallest of 2, 3, 5 and 7 that shows it."""
     rows, got = [], []
-    for n, k in nk:
-        go = [p for p in (3, 5, 7) if p > k]
-        f = next((p for p in go if n % p == 0), 0)
-        no = [p for p in go if n % p and (not f or p < f)]
-        said = f"{' and '.join(map(str, no))} do{'es' if len(no) == 1 else ''}n't go into it" if no else ""
-        rows.append((f"{n}:", f, f"{k} doesn't go into {n}, so try the next prime, {go[0]}{' and so on' if len(go) > 1 else ''}. " + (f"{said}, but {f} does." if f and no else f"{f} goes into it." if f else f"{said}: write 0.")))
+    for n in ns:
+        f = next(p for p in (2, 3, 5, 7) if n % p == 0)
+        no = [p for p in (2, 3, 5) if p < f]
+        rows.append((f"{n}", f, (f"{' and '.join(map(str, no)) if len(no) < 3 else '2, 3 and 5'} do{'es' if len(no) == 1 else ''}n't go into {n}, but {f} does." if no else f"{n} is even, so 2 goes into it.") + " So it isn't prime."))
         got.append(f)
-    return slots([f"{n}: not {k}, ▢▢" for n, k in nk], "Try the primes after it, up to 7. Which is the first that divides the number? Write 0 if none does.", got, shown(rows, "Only primes need trying: a multiple of one that failed fails too."))
+    return slots([f"{n}: ▢▢" for n in ns], "None of these is prime. Which is the smallest prime that goes into each?", got, shown(rows, "One that goes into it is enough to see that a number isn't prime."))
 
 
-def wrong_first(*nk):
-    def j(f): return joined(f(n, k) for n, k in nk)
-    return {"the next prime": j(lambda n, k: {2: 3, 3: 5, 5: 7}[k]), "the last one": j(lambda n, k: next((p for p in (7, 5, 3) if p > k and n % p == 0), 0)), "none": j(lambda n, k: 0), "the last digit": j(lambda n, k: next((p for p in (3, 5, 7) if p > k and n % 10 % p == 0), 0))}
+def wrong_divided_by(*ns):
+    def j(f): return joined(f(n) for n in ns)
+    return {"always 3": j(lambda n: 3), "the last digit": j(lambda n: n % 10), "the largest": j(lambda n: max(p for p in (2, 3, 5, 7) if n % p == 0)), "the partner": j(lambda n: n // next(p for p in (2, 3, 5, 7) if n % p == 0))}
 
 
-def after_prime(r):
-    out = [(r.randrange(101, 1000), r.choice((2, 2, 3))) for _ in range(3)]
-    if any(n % k == 0 for n, k in out):
-        return None
-    got = [next((p for p in (3, 5, 7) if p > k and n % p == 0), 0) for n, k in out]
-    return out if 0 in got and 7 in got and len(set(got)) == 3 else None
+def four_not_prime(r):
+    def one(f): return r.choice([n for n in range(21, 1000) if next((p for p in (2, 3, 5, 7) if n % p == 0), 0) == f])
+    out = [one(f) for f in (3, 7, 7, r.choice((2, 5)))]
+    r.shuffle(out)
+    return out if len(set(out)) == 4 and sum(n % 7 == 0 for n in out) > 2 else None
+
+
+def digit_primes(*ns):
+    say = {1: "1 isn't prime: it has only one factor.", 2: "2 is prime, the only even one.", 4: "4 is 2 times 2.", 6: "6 is 2 times 3.", 8: "8 is 2 times 4.", 9: "9 is 3 times 3."}
+    rows = [(str(n), "✓" if is_prime(n) else "×", say.get(n, f"Only 1 and {n} go into {n}, so it is prime.")) for n in ns]
+    return dict(slots([f"{a}   {b}" for a, b in zip(ns[::2], ns[1::2])], "Tap every prime number, to ring it.", [n for n in ns if is_prime(n)], shown(rows, "A prime has exactly two factors, 1 and itself.")), ring=True)
+
+
+def wrong_digit_primes(*ns):
+    def by(f): return joined(n for n in ns if f(n))
+    return {"every odd one": by(lambda n: n % 2), "with 1": by(lambda n: n == 1 or is_prime(n)), "without 2": by(lambda n: n > 2 and is_prime(n)), "with 9": by(lambda n: n == 9 or is_prime(n)), "all": by(lambda n: 1)}
+
+
+def six_digits(r):
+    out = [1, 2, 9, *r.sample((3, 4, 5, 6, 7, 8), 3)]
+    r.shuffle(out)
+    return out
 
 
 def is_prime(n):
@@ -319,6 +269,30 @@ def six_for_primes(r):
     out = [*p, r.choice((49, 77, 91)), r.choice([n for n in range(21, 100, 6) if n % 5]), *r.sample([n for n in range(11, 100) if not is_prime(n)], 4 - len(p))]
     r.shuffle(out)
     return out if len(set(out)) == 6 else None
+
+
+def one_in_other(*pairs):
+    rows, got = [], []
+    for x, y in pairs:
+        a, b = max(x, y), min(x, y)
+        rows += [(f"{a}÷{b}", a // b, f"{b} can't have a divisor larger than itself. See if it goes into {a}: it does, {a // b} times."), ("largest", b, f"So {b} goes into both, and nothing larger goes into {b}.")]
+        got.append(b)
+    return slots([f"{x} and {y}: ▢▢▢" for x, y in pairs], "What is the largest number that goes into both?", got, shown(rows, "When one number goes into the other, it is the answer itself."))
+
+
+def wrong_one_in_other(*pairs):
+    def j(f): return joined(f(max(p), min(p)) for p in pairs)
+    return {"how often": j(lambda a, b: a // b), "the larger": j(lambda a, b: a), "one": j(lambda a, b: 1), "the difference": j(lambda a, b: a - b), "half of it": j(lambda a, b: next(k for k in range(b - 1, 0, -1) if b % k == 0))}
+
+
+def two_in_other(r):
+    out = []
+    for _ in range(2):
+        b, k = r.randrange(12, 99), r.randint(3, 9)
+        p = [b, b * k]
+        r.shuffle(p)
+        out.append(tuple(p))
+    return out
 
 
 # ---- the greatest common divisor and the least common multiple ---------------------------------------------------------------------
@@ -442,10 +416,31 @@ def with_zeros(r):
     return (n * t, m * t) if a < b and gcd(a, b) == 1 and (n % 10 or m % 10) and n * t < 1000 and m * t < 10000 else None
 
 
-def by_the_largest(a, b):
-    g = gcd(a, b)
-    return slots([F(a, b), f"{g} goes into both", "={▢▢▢/▢▢▢}"], f"{g} is their greatest common divisor. Write the fraction with the smallest numbers.", [a // g, b // g],
-                 shown([("top", a // g, f"Divide the top by {g}."), ("bottom", b // g, f"Divide the bottom by {g} too, so the amount stays the same.")], f"{a}/{b} = {a // g}/{b // g}. Nothing larger went into both, so nothing is left to divide by."))
+def already(*fs):
+    """Fractions that 2, 3, 5 and 7 don't make smaller: is there something larger?"""
+    rows, marks = [], []
+    for a, b in fs:
+        more, g = gcd_rows(b, a)
+        rows += more + [(f"{a}/{b}", "✓" if g == 1 else "×", "Only 1 goes into both, so these are the smallest numbers: write ✓." if g == 1 else f"{g} goes into both, so it can still be made smaller: write ×.")]
+        marks.append("✓" if g == 1 else "×")
+    return slots([f"{F(a, b)} ▢▢" for a, b in fs], "2, 3, 5 and 7 don't go into both. Are these the smallest numbers? Write ✓ or ×.", marks, shown(rows, "Their greatest common divisor settles it."), signs="✓×")
+
+
+def wrong_already(*fs):
+    def j(f): return joined("✓" if f(a, b) else "×" for a, b in fs)
+    return {"all": j(lambda a, b: 1), "none": j(lambda a, b: 0), "both prime": j(lambda a, b: is_prime(a) and is_prime(b)), "one is prime": j(lambda a, b: is_prime(a) or is_prime(b)), "turned round": j(lambda a, b: gcd(a, b) > 1)}
+
+
+def three_already(r):
+    def ok(a, b): return a < b < 1000 and a > 10 and all(a % p or b % p for p in (2, 3, 5, 7))
+    out = []
+    while len(out) < 3:
+        g = r.choice((1, 11, 13, 17)) if len(out) != 1 else 1
+        a, b = g * r.randrange(2, 90 // g + 2), g * r.randrange(3, 300 // g + 3)
+        if ok(a, b) and (gcd(a, b) > 1) == (g > 1):
+            out.append((a, b))
+    r.shuffle(out)
+    return out
 
 
 def no_small(a, b):
@@ -508,22 +503,6 @@ def four_tops(r):
         out.append((a, r.randrange(20, 300)))
     r.shuffle(out)
     return out
-
-
-def as_often(k, a, b):
-    return lowest_problem(F(a, b), f"Divide the top and the bottom by {k}, as often as it goes into both.", a, b, only=k)
-
-
-def wrong_often(k, a, b):
-    return {"once": f"{a // k}|{b // k}", "too often on top": f"{a}|{b}", "all the way": joined((a // gcd(a, b), b // gcd(a, b)))}
-
-
-def for_often(r):
-    k = r.choice((2, 3, 5, 7)) if r.random() < .7 else 3
-    m = {2: 3, 3: r.choice((2, 3)), 5: 2, 7: 2}[k]
-    a, b, x = r.randrange(1, 9), r.randrange(2, 12), r.choice([p for p in (2, 3, 5, 7) if p != k])
-    n, d = a * x * k ** m, b * x * k ** m
-    return (k, n, d) if a < b and d < 1000 and gcd(a * x, b * x) % k and gcd(a, b) == 1 and k != 2 else None
 
 
 def next_for_both(*fs):
@@ -593,17 +572,6 @@ def two_bottoms(sign):
         a, c = r.randrange(1, b), r.randrange(1, d)
         n = a * d + c * b if sign == "+" else a * d - c * b
         return (sign, (a, b, c, d)) if b != d and n > 1 and gcd(n, b * d) in range(2, 13) and n % (b * d) and gcd(a, b) == gcd(c, d) == 1 else None
-    return pick
-
-
-def one_of_each(sign):
-    def pick(r):
-        x, y = equal_bottoms(sign)(r), two_bottoms(sign)(r)
-        if not x or not y or x[1][1] > 30:
-            return None
-        out = [x[1], y[1]]
-        r.shuffle(out)
-        return (sign, *out)
     return pick
 
 
@@ -733,36 +701,6 @@ def any_expression(r):
     return (text,)
 
 
-# ---- a missing number, of any kind --------------------------------------------------------------------------------------------------------
-
-def missing_any(*kinds):
-    """Several equations, each with its missing number in another place or under another sign."""
-    make = {"a+": lambda x, y: undo_adding(y, x + y), "+b": lambda x, y: undo_adding(y, x + y, False), "a−": lambda x, y: undo_taking(y, x), "−b": lambda x, y: taken(x + y, y), "a×": lambda x, y: undo_times(y, x), "a÷": lambda x, y: undo_sharing(y, x), "÷b": lambda x, y: shared_by(x, y)}
-    rows, got, board = [], [], []
-    for k, x, y in kinds:
-        p = make[k](x, y)
-        s = p["walk"]["steps"]
-        v = int(p["answer"])
-        board.append(p["board"][0].replace("?", "▢▢▢▢"))
-        rows.append((p["board"][0].split("=")[0], v, s[0]["say"]))
-        got.append(v)
-    return slots(board, "What is missing in each?", got, shown(rows, "Put each one back and see that it is right."))
-
-
-def wrong_missing(*kinds):
-    """The sign as it is written, or always its opposite."""
-    def as_is(k, x, y): return {"a+": x + 2 * y, "+b": x + 2 * y, "a−": abs(x - y), "−b": x + 2 * y, "a×": x * y * y, "a÷": x // y, "÷b": x * y * y}[k]
-    def opposite(k, x, y): return {"a+": x, "+b": x, "a−": x + y, "−b": x + 2 * y, "a×": x, "a÷": x * y, "÷b": x * y * y}[k]
-    return {"the sign as written": joined(as_is(*k) for k in kinds), "always the opposite": joined(opposite(*k) for k in kinds)}
-
-
-def four_missing(r):
-    ks = [r.choice(("a+", "+b")), "a−", r.choice(("a×", "a÷")), "−b", "÷b"]
-    ks.remove(r.choice(ks[:3]))
-    r.shuffle(ks)
-    return [(k, r.randrange(102, 400), r.randint(3, 9)) if k in ("a×", "a÷", "÷b") else (k, r.randrange(120, 900), r.randrange(120, 900)) for k in ks]
-
-
 # ---- patterns --------------------------------------------------------------------------------------------------------------------------------
 
 def next_rows(a, b, c, tell=True):
@@ -790,11 +728,6 @@ def wrong_patterns(*ps):
     return {"always adds": joined(c + b - a for a, b, c in ps), "adds the last gap": joined(c + c - b for a, b, c in ps), "always multiplies": joined(c * b // a for a, b, c in ps), "adds the first": joined(a + c for a, b, c in ps)}
 
 
-def times_each(a, m):
-    rows, v = next_rows(a, a * m, a * m * m, tell=False)
-    return work([f"{a}, {a * m}, {a * m * m}, ?"], "It is multiplied by the same number each time. What comes next?", v, rows, f"{a}, {a * m}, {a * m * m}, {v}.")
-
-
 def grows(r):
     a, k = r.randrange(11, 300), r.randrange(12, 300)
     return (a, a + k, a + 2 * k)
@@ -803,12 +736,6 @@ def grows(r):
 def multiplies(r):
     a, m = r.randint(3, 12), r.randint(3, 9)
     return (a, a * m, a * m * m)
-
-
-def falls(r):
-    k = r.randrange(12, 200)
-    a = r.randrange(3 * k + 10, 900)
-    return (a, a - k, a - 2 * k)
 
 
 def mixed_patterns(*kinds):
@@ -889,51 +816,51 @@ def side_from(p, x):
 
 
 SKILLS = {
-    "judged.1": (good_guess, (1234, 187), (95, 28), (700, 156), lambda r: (lambda d, q: (d * q + r.randrange(1, d), d))(r.randrange(112, 999), r.randint(3, 9)), lambda n, d: {"the difference to the next": f"{n // d}|{d - n % d}", "one more": f"{n // d + 1}|{n % d}", "the smaller from the larger": f"{n // d}|{''.join(str(abs(int(a) - int(b))) for a, b in zip(str(n), str(n // d * d).rjust(len(str(n)), '0'))).lstrip('0')}"}),
     "group22.1": (try_guess, (187, (6, 1234), (7, 1240)), (28, (3, 95), (4, 100)), (156, (5, 700), (4, 700)), two_tries, wrong_try),
     "judged.2": (too_big, (1234, 187), (95, 28), (700, 156), lambda r: (lambda d, q: (d * q + r.randrange(1, d), d))(r.randrange(112, 999), r.randint(2, 8)), lambda n, d: {"keeps it": f"{n // d + 1}|{(n // d + 1) * d - n}", "takes what is over": f"{n // d}|{(n // d + 1) * d - n}", "nothing left": f"{n // d}|0"}),
     "estimate.1": (once, (1234, 387), (95, 28), (170, 36), lambda r: (lambda d, q: (lambda n: (n, d) if n // 10 ** len(str(d)) and n // 10 ** len(str(d)) < int(str(d)[0]) and len(tries(n, d)) in (2, 3) else None)(d * q + r.randrange(1, d)))(r.randrange(23, 999), r.randint(3, 9)), wrong_once),
     "estimate.2": (once, (1234, 187), (130, 18), (214, 27), lambda r: (lambda d, q: (lambda n: (n, d) if n // 10 ** len(str(d)) >= int(str(d)[0]) and len(tries(n, d)) in (2, 3) else None)(d * q + r.randrange(1, d)))(r.randrange(13, 499), r.randint(6, 9)), wrong_once),
-    "group39.1": (bring_down, (47, (12, 5), (3, 8)), (28, (9, 1), (1, 6)), (36, (2, 9), (20, 4)), two_downs, wrong_bring),
-    "more.1": (go_on, (3021, 47), (361, 28), (929, 36), lambda r: (lambda d, q: (d * q + r.randrange(1, d), d) if d % 10 else None)(r.randrange(23, 99), r.randrange(12, 99)), wrong_long),
     "divide.2": (divide_long, (9649, 47), (361, 28), (4929, 36), to_divide_long, wrong_long),
-    "group23.1": (try_factor, [(72, 7), (40, 5), (30, 8)], [(27, 3), (20, 5)], [(65, 7), (56, 9)], three_factors, wrong_factor),
     "pair.1": (go_past, [(35, 3), (44, 3)], [(21, 2), (54, 4)], [(63, 4), (65, 3)], two_past, wrong_past),
     "pair.3": (next_pair, [(84, 4), (45, 3)], [(12, 2), (30, 2)], [(70, 2), (54, 3)], two_pairs, lambda *nk: {"the next number": joined(x for n, k in nk for x in (k + 1, n // (k + 1))), "swapped": joined(x for n, k in nk for x in (n // next_factor(n, k), next_factor(n, k))), "the same one": joined(x for n, k in nk for x in (n // k, k))}),
-    "factors.1": (factor_pairs, (42,), (15,), (28,), lambda r: (lambda n: (n,) if len(pairs_of(n)) >= 4 or n in (64, 81, 63, 98, 45, 50, 52, 68, 75, 76, 92, 99) else None)(r.randrange(40, 100)), wrong_pairs),
-    "verdict.3": (first_prime, [(145, 2), (133, 3)], [(21, 2), (35, 2)], [(121, 2), (91, 3)], after_prime, wrong_first),
+    "factors.1": (factor_pairs, (42,), (15,), (28,), lambda r: (lambda n: (n,) if len(pairs_of(n)) >= 4 or n in (64, 63, 45, 50, 52, 68, 75, 76) else None)(r.randrange(40, 81)), wrong_pairs),
     "prime.2": (primes, (51, 37, 77, 83), (15, 13, 22, 21), (27, 41, 49, 29), six_for_primes, wrong_primes),
     "gcd.1": (common_divisor, (84, 36), (24, 9), (90, 70), two_for_gcd, wrong_gcd),
     "lcm.1": (common_multiple, (84, 36), (9, 6), (20, 15), two_for_lcm, wrong_lcm),
-    "finish.2": (by_the_largest, (52, 91), (22, 33), (51, 85), to_find_large, lambda a, b: {"top only": f"{a // gcd(a, b)}|{b}", "bottom only": f"{a}|{b // gcd(a, b)}", "takes it away": f"{a - gcd(a, b)}|{b - gcd(a, b)}"}),
     "onward.2": (no_small, (52, 91), (22, 33), (51, 85), to_find_large, lambda a, b: {"unchanged": f"{a}|{b}", "the difference": f"1|{b - a}", "top only": f"{a // gcd(a, b)}|{b}"}),
     "both.2": (goes_into_both, (3, (42, 81), (45, 70), (28, 57), (111, 48)), (5, (15, 40), (20, 33), (12, 35), (18, 21)), (7, (21, 35), (28, 45), (30, 49), (63, 84)), four_for_both, wrong_both),
     "common.2": (worth_trying, [(77, 30), (45, 28), (22, 63), (95, 21)], [(6, 35), (10, 21), (14, 15), (8, 9)], [(35, 66), (27, 70), (44, 75), (49, 90)], four_tops, wrong_worth_trying),
-    "cancel.2": (as_often, (3, 36, 90), (2, 12, 20), (5, 75, 200), for_often, wrong_often),
-    "onward.3": (next_for_both, [(35, 60), (21, 91), (27, 75), (22, 45)], [(9, 15), (10, 35), (14, 21), (8, 9)], [(33, 45), (35, 63), (55, 80), (34, 57)], four_for_next, lambda *fs: wrong_worth_trying(*fs) | {"tests the top": joined(next((p for p in (3, 5, 7) if a % p == 0), 0) for a, b in fs), "both at once": ""}),
     "lowest.2": (lowest, (156, 260), (12, 18), (45, 105), to_lower, wrong_lowest),
     "lowest.1": (lowest_zeros, (120, 210), (30, 70), (400, 600), with_zeros, wrong_zeros),
     "plusparts.1": (join_parts, ("+", (7, 30, 11, 30)), ("+", (1, 8, 3, 8)), ("+", (7, 12, 1, 12)), equal_bottoms("+"), wrong_join),
     "minusparts.1": (join_parts, ("−", (23, 30, 11, 30)), ("−", (7, 8, 3, 8)), ("−", (11, 12, 1, 12)), equal_bottoms("−"), wrong_join),
     "plusparts.2": (join_parts, ("+", (1, 6, 3, 4)), ("+", (1, 2, 1, 3)), ("+", (3, 10, 1, 5)), two_bottoms("+"), wrong_join),
     "minusparts.2": (join_parts, ("−", (5, 6, 1, 4)), ("−", (1, 2, 1, 3)), ("−", (7, 10, 1, 5)), two_bottoms("−"), wrong_join),
-    "addfractions.1": (join_parts, ("+", (7, 30, 11, 30), (1, 6, 3, 4)), ("+", (1, 8, 3, 8), (1, 2, 1, 3)), ("+", (3, 10, 1, 5), (7, 12, 1, 12)), one_of_each("+"), wrong_join),
-    "subtractfractions.1": (join_parts, ("−", (23, 30, 11, 30), (5, 6, 1, 4)), ("−", (7, 8, 3, 8), (1, 2, 1, 3)), ("−", (7, 10, 1, 5), (11, 12, 1, 12)), one_of_each("−"), wrong_join),
     "product.1": (first_part, ("90+26×4−38",), ("8+3×5",), ("70−4×12+9",), expression("×"), wrong_first_part),
     "product.2": (first_part, ("90+76÷4−38",), ("8+15÷3",), ("70−48÷4+9",), expression("÷"), wrong_first_part),
     "whole.1": (first_part, ("(48+27)×6−90",), ("(8+4)×5",), ("3×(12+9)−7",), expression("+"), wrong_first_part),
     "whole.2": (first_part, ("(90−38)×4+7",), ("(9−4)×5",), ("50−12+9−6",), expression("−"), wrong_first_part),
     "value.1": (value, ("200−(12+18)×4+60÷5",), ("20−2×(3+4)",), ("(50−4×8)÷6+7",), any_expression, wrong_value),
-    "unknown.1": (missing_any, [("a+", 329, 57), ("−b", 143, 86), ("a÷", 208, 7), ("÷b", 104, 6)], [("+b", 23, 45), ("a−", 38, 17)], [("a×", 34, 5), ("−b", 27, 48), ("a−", 65, 90)], four_missing, wrong_missing),
-    "grow.2": (times_each, (4, 6), (2, 3), (5, 4), lambda r: (r.randint(3, 15), r.randint(3, 9)), lambda a, m: {"adds the last gap": 2 * a * m * m - a * m, "adds the first gap": a * m * m + a * m - a, "by the first": a * m * m * a if a != m else 0, "twice": 2 * a * m * m}),
-    "trend.2": (patterns, [(4, 24, 144), (17, 45, 73)], [(2, 6, 10), (3, 6, 12)], [(5, 15, 45), (8, 20, 32)], mixed_patterns(grows, multiplies), wrong_patterns),
-    "pattern.1": (patterns, [(410, 353, 296), (4, 24, 144), (17, 45, 73)], [(20, 17, 14), (3, 6, 12)], [(5, 15, 45), (90, 78, 66), (8, 20, 32)], mixed_patterns(grows, multiplies, falls), wrong_patterns),
+    "grow.2": (patterns, [(4, 24, 144), (17, 45, 73)], [(2, 6, 10), (3, 6, 12)], [(5, 15, 45), (8, 20, 32)], mixed_patterns(grows, multiplies), wrong_patterns),
     "tosmaller.1": (smaller_unit, [(14, "ft", "in"), (23, "kg", "g")], [(3, "week", "days"), (5, "m", "cm")], [(15, "h", "min"), (8, "gal", "qt")], two_units, wrong_smaller_unit),
     "joinunits.1": (join_unit, (14, 7, "ft", "in"), (3, 2, "week", "days"), (5, 40, "h", "min"), odd_unit(12, 60), wrong_join_unit),
     "tolarger.1": (larger_unit, (14, 7, "ft", "in"), (3, 2, "week", "days"), (5, 40, "h", "min"), odd_unit(4, 40), wrong_larger_unit),
-    "turnangle.1": (part_turn, (5, 12), (1, 10), (7, 20), some_turn, lambda a, b: {"one part": 360 // b, "the bottom only": 360 - b, "of a half turn": 180 // b * a, "of 100": 100 * a // b, "the rest": 360 - 360 // b * a}),
     "sidefromperimeter.1": (side_from, (186, 38), (20, 6), (94, 29), lambda r: (lambda x, y: (2 * (x + y), x))(r.randrange(103, 999), r.randrange(103, 999)), lambda p, x: {"takes it once": p - x, "takes it twice": p - 2 * x, "half": p // 2, "a quarter": p // 4}),
+    "factors.2": (factor_pairs, (96,), (85,), (92,), [(n,) for n in (84, 88, 90, 91, 98, 99, 81, 95, 93, 94)], lambda n: {k: v for k, v in wrong_pairs(n).items() if k != "stops at 5"}),
+    "smallprime.1": (digit_primes, (2, 9, 7, 1), (3, 4, 5, 6), (1, 2, 8, 3), six_digits, wrong_digit_primes),
+    "notprime.1": (divided_by, (51, 77, 65), (21, 35), (91, 57, 38), four_not_prime, wrong_divided_by),
+    "dividesother.1": (one_in_other, [(84, 12), (17, 51)], [(30, 15), (11, 44)], [(96, 24), (13, 91)], two_in_other, wrong_one_in_other),
+    "nosmall.1": (next_for_both, [(35, 60), (21, 91), (27, 75), (22, 45)], [(9, 15), (10, 35), (14, 21), (8, 9)], [(33, 45), (35, 63), (55, 80), (34, 57)], four_for_next, lambda *fs: wrong_worth_trying(*fs) | {"tests the top": joined(next((p for p in (3, 5, 7) if a % p == 0), 0) for a, b in fs), "both at once": ""}),
+    "lowestcheck.1": (already, [(33, 52), (26, 91)], [(22, 33), (13, 20)], [(51, 85), (34, 57)], three_already, wrong_already),
+    "turnangle.1": (part_turn, (5, 12), (1, 10), (7, 20), some_turn, lambda a, b: {"one part": 360 // b, "the bottom only": 360 - b, "of a half turn": 180 // b * a, "of 100": 100 * a // b, "the rest": 360 - 360 // b * a}),
 }
 
+# Skills that a skill's problems need although it doesn't come after them: the game waits until they are learned.
+AFTER = {
+    "borrow.1": ["take.1"], "round.1": ["up.2"], "testsix.1": ["test.1"], "addwholes.1": ["climb.2", "group40.1"], "addmixed.1": ["group40.1"],
+    "lend.1": ["climb.2"], "subtractmixed.1": ["climb.2"], "test.7": ["bring.2"], "pair.1": ["test.4"], "multiply.1": ["multiply.3"],
+    "estimate.1": ["along.1", "borrow.1"], "judged.2": ["borrow.1"], "estimate.2": ["judged.2"], "divide.2": ["borrow.1", "bring.2", "estimate.2"],
+    "grow.2": ["grow.1"], "repeating.2": ["repeating.1"], "tally.2": ["bring.2"], "joinunits.1": ["tosmaller.1"], "lowest.1": ["lowest.2"],
+    "value.1": ["product.1", "product.2", "whole.1", "whole.2"]}
+
 # Skills that one of these uses without being built on them.
-AFTER = {"pair.1": ["test.1", "test.6"], "pair.3": ["test.1", "test.6"]}

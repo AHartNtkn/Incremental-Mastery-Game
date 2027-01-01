@@ -1,19 +1,10 @@
 """Problems about digits and places: comparing, rounding, decimals, multiples, subtracting, patterns, and finding a missing
 number by undoing. Made as lessons.py says."""
-from lessons import PLACE, PROGRAM, columns, digits, number, problem, slots, step, steps, work, wrong_sums
-
-
-def run(name, args, signs):
-    return [(n, s) for n, s in steps(PROGRAM, (name, args), signs)]
+from lessons import PLACE, columns, digit, number, problem, slots, step, work, wrong_sums
 
 
 def name_of(i):
     return PLACE[10 ** i]
-
-
-def digit(n, i):
-    s = str(n)[::-1]
-    return int(s[i]) if i < len(s) else 0
 
 
 # ---- comparing: the sign between the two digits of each place, from the left -----------------------------------------------
@@ -22,8 +13,13 @@ def compare(*pairs):
     walk, cols, signs = [], max(len(str(v)) for p in pairs for v in p), []
     cols = max(cols, len(pairs))
     for k, (x, y) in enumerate(pairs):
-        found = [[s.value(0), s.value(1), s.value(2)] for n, s in run("compare", ("X", "Y", ("r", 0)), digits(X=x, Y=y)) if n == "order"]
         top = max(len(str(x)), len(str(y))) - 1
+        found = []
+        for i in range(top, -1, -1):
+            a, b = digit(x, i), digit(y, i)
+            found.append((a, b, sign(a, b) if len(str(x)) == len(str(y)) else sign(x, y)))
+            if found[-1][2] != "=":
+                break
         for j, (a, b, s) in enumerate(found):
             i, last = top - j, j == len(found) - 1
             uneven = not j and len(str(x)) != len(str(y))
@@ -54,15 +50,14 @@ def wrong_compare(*pairs):
             "turned round": "|".join(sign(y, x) for x, y in pairs)}
 
 
-def first_digits(r):
-    """Pairs whose first places settle them: two of different lengths, two of the same."""
-    n = [r.randint(3, 5) for _ in range(4)]
-    out = [(r.randrange(10 ** (n[0] - 1), 10 ** n[0]), r.randrange(10 ** (n[0] - 2), 10 ** (n[0] - 1))), (r.randrange(10 ** (n[1] - 2), 10 ** (n[1] - 1)), r.randrange(10 ** (n[1] - 1), 10 ** n[1]))]
-    for m in n[2:]:
-        a, b = r.sample(range(1, 10), 2)
-        out.append((a * 10 ** (m - 1) + r.randrange(10 ** (m - 1)), b * 10 ** (m - 1) + r.randrange(10 ** (m - 1))))
-    r.shuffle(out)
-    return out
+def other_lengths(r):
+    """Pairs of numbers that aren't equally long."""
+    out = []
+    for _ in range(4):
+        n = r.randint(2, 4)
+        out.append([r.randrange(10 ** (n - 1), 10 ** n), r.randrange(10 ** n, 10 ** (n + 1))])
+        r.shuffle(out[-1])
+    return [tuple(p) for p in out]
 
 
 def same_start(r):
@@ -79,12 +74,63 @@ def same_start(r):
     return out
 
 
-def any_pairs(r):
-    out = [first_digits(r)[0], *[p for p in same_start(r) if p[0] != p[1]][:2]]
-    v = r.randrange(1000, 100000)
-    out.append((v, v))
-    r.shuffle(out)
-    return out
+def but(wrong, *right):
+    """The usual wrong ways, without those that are right for these problems."""
+    return lambda *given: {how: v for how, v in wrong(*given).items() if how not in right}
+
+
+# ---- comparing decimals ---------------------------------------------------------------------------------------------------------
+
+def compare_points(*pairs):
+    rows, signs = [], []
+    for k, (x, y) in enumerate(pairs):
+        (a, b), (c, d) = x.split("."), y.split(".")
+        n = max(len(b), len(d))
+        p, q = b.ljust(n, "0"), d.ljust(n, "0")
+        s = sign((int(a), p), (int(c), q))
+        if a != c:
+            say = f"{a} wholes against {c}. That settles it, whatever comes after the point."
+        else:
+            zero = "" if len(b) == len(d) else f"Write 0s behind the shorter one, so that both have {n} places: {a}.{p} and {c}.{q}. "
+            i = next((i for i in range(n) if p[i] != q[i]), None)
+            say = f"The wholes are the same. {zero}" + ("Now every digit is the same: they are equal." if i is None else f"Go right from the point. The first digits that differ are {p[i]} and {q[i]}, and they settle it.")
+        rows.append((f"{x}, {y}", s, say))
+        signs.append(s)
+    return slots([f"{x}▢▢{y}" for x, y in pairs], "Write <, > or = between each pair.", signs, work("", "", "", rows, "A digit further left counts more than everything after it.")["walk"], signs="<>=")
+
+
+def wrong_compare_points(*pairs):
+    def by(f): return "|".join(sign(f(x), f(y)) for x, y in pairs)
+    return {"without the point": by(lambda v: int(v.replace(".", ""))), "the longer one": by(len), "the shorter one": by(lambda v: -len(v)), "after the point as a number": by(lambda v: int(v.split(".")[1])), "only the wholes": by(lambda v: int(v.split(".")[0])),
+            "the last digit": by(lambda v: v[-1]), "turned round": "|".join(sign(float(y), float(x)) for x, y in pairs)}
+
+
+def decimal_pairs(kind):
+    def part(r, n):
+        return "".join(str(r.randrange(10)) for _ in range(n))
+    def pick(r):
+        out = []
+        for k in range(4):
+            a, n, m = r.randrange(1, 100), r.randint(1, 2), r.randint(1, 2)
+            if kind == "wholes":
+                b = r.randrange(1, 100)
+                x, y = f"{a}.{part(r, n)}", f"{b}.{part(r, m)}"
+                if a == b:
+                    return None
+            elif kind == "past":
+                head = part(r, 1)
+                x, y = (f"{a}.{head}{part(r, 1)}", f"{a}.{head}{part(r, 1)}") if k % 2 else (f"{a}.{part(r, 2)}", f"{a}.{part(r, 2)}")
+                if x == y:
+                    return None
+            else:
+                d = str(r.randrange(1, 10))
+                x, y = f"{a}.{d}", f"{a}.{d}0" if k == 0 else f"{a}.{d if k == 1 else part(r, 1)}{r.randrange(1, 10)}"
+                if r.random() < .5:
+                    x, y = y, x
+            out.append((x, y))
+        r.shuffle(out)
+        return out
+    return pick
 
 
 # ---- what a digit is worth ------------------------------------------------------------------------------------------------------
@@ -155,15 +201,40 @@ def to_cut(r):
     return (n, d) if 0 < n % d < d // 10 else None
 
 
+def too_short(*pairs):
+    rows, got = [], []
+    for n, d in pairs:
+        rows += [(f"{n}÷{d}", 0, f"{n} is less than {d}, so {d} doesn't fit into it even once: write 0."), ("left", n, f"Nothing was taken away, so all of {n} is left.")]
+        got += [0, n]
+    return slots([f"{n}÷{d}=▢▢ left ▢▢▢" for n, d in pairs], "How many times does it fit, and how much is left?", got, work("", "", "", rows, "A number is less than what it is divided by exactly when it fits no times.")["walk"])
+
+
+def wrong_too_short(*pairs):
+    def j(f): return "|".join("|".join(map(str, f(n, d))) for n, d in pairs)
+    return {"turned round": j(lambda n, d: (d // n, d % n)), "nothing left": j(lambda n, d: (0, 0)), "what is missing": j(lambda n, d: (0, d - n)), "once": j(lambda n, d: (1, d - n)), "swapped": j(lambda n, d: (n, 0))}
+
+
+def short_ones(r):
+    out = []
+    for n in (1, 2, 3):
+        out.append(tuple(sorted(r.sample(range(10 ** (n - 1), 10 ** n), 2))))
+    r.shuffle(out)
+    return out
+
+
 # ---- multiples: ring them ------------------------------------------------------------------------------------------------------
 
 def digit_root(v):
-    """The totals on the way when the digits of v are added from the right, keeping one digit, as the program does."""
-    return [s.value(1) for n, s in run("digits", ("X", ("s", 0)), digits(X=v)) if n == "run"]
+    """The totals on the way when the digits of v are added from the right, keeping one digit."""
+    out = [v % 10]
+    for i in range(1, len(str(v))):
+        t = out[-1] + digit(v, i)
+        out.append(t if t < 10 else t - 9)
+    return out
 
 
 def is_multiple(v, d):
-    return next(s.value(2) for n, s in run("multiple", ("X", "D", ("r", 0)), digits(X=v, D=d)) if n == "multiple") == "y"
+    return v % d == 0
 
 
 WHY = {2: "10 is a multiple of 2, so only the last digit matters. ", 5: "10 is a multiple of 5, so only the last digit matters. ", 3: "10 is 9 and 1 more, and 100 is 99 and 1 more: without the 9s, only the digits are left to add. ",
@@ -197,7 +268,7 @@ def ring(d, *vs):
         say, n, ok = judge(v, d)
         rows.append(dict(id=f"s{k}n", only=[0, *([1] if show else []), *range(at, at + wide)]))
         given.update({f"s{k}n{at + i}": c for i, c in enumerate(str(v)[::-1])})
-        walk.append(step((WHY[d] if not k else "") + say, *([(f"s{k}n1", n)] if show else []), (f"s{k}n0", "✓" if ok else "×")))
+        walk.append(step((WHY[d] if not k else "") + say, *([(f"s{k}n1", n)] if show and n is not None else []), (f"s{k}n0", "✓" if ok else "×")))
     right = [v for v in vs if is_multiple(v, d)]
     out = problem([f"{a}  {b}" for a, b in zip(vs[::2], vs[1::2])], f"Tap every multiple of {d}, to ring it.", "|".join(map(str, right)),
                   dict(cols=wide + at, rows=rows, given=given, steps=walk, end=f"The ones with a ✓ are multiples of {d}."))
@@ -211,6 +282,8 @@ def wrong_ring(d, *vs):
     if d not in (3, 9):
         out["digits added up"] = by(lambda v: sum(map(int, str(v))) % d == 0)
     if d == 9:
+        out["multiples of 3"] = by(lambda v: v % 3 == 0)
+    if d == 6:
         out["multiples of 3"] = by(lambda v: v % 3 == 0)
     if d in (4, 8, 6):
         out["even"] = by(lambda v: v % 2 == 0)
@@ -228,6 +301,13 @@ def six_numbers(*ds, low=1000, high=10000):
         r.shuffle(out)
         return (d, *out) if len(set(out)) == 6 else None
     return pick
+
+
+def six_for_six(r):
+    """Two multiples of 6, two odd multiples of 3, and two even numbers that are no multiple of 3."""
+    out = [*(6 * r.randrange(167, 1666) for _ in range(2)), *(6 * r.randrange(167, 1666) + 3 for _ in range(2)), *(6 * r.randrange(167, 1666) + r.choice((2, 4)) for _ in range(2))]
+    r.shuffle(out)
+    return (6, *out) if len(set(out)) == 6 else None
 
 
 def add_digits(*vs):
@@ -248,32 +328,6 @@ def add_digits(*vs):
 def wrong_digits(*vs):
     def j(f): return "|".join(str(f(sum(map(int, str(v))), v)) for v in vs)
     return {"stops at two digits": j(lambda s, v: s), "keeps the last digit": j(lambda s, v: s % 10), "the largest digit": j(lambda s, v: max(str(v))), "one off": j(lambda s, v: s % 9 + 1)}
-
-
-def checks(*rows):
-    walk, out, marks = [], [], []
-    for k, (d, v) in enumerate(rows):
-        say, n, ok = judge(v, d)
-        mark = "✓" if ok else "×"
-        walk.append(step(f"{v} and {d}: {say}" if d in (3, 6, 9) else WHY[d] + say, (f"s{k}m0", mark)))
-        out.append(dict(id=f"s{k}m", label=f"{v} by {d}", only=[0]))
-        marks.append(mark)
-    return slots([f"{v} by {d} ▢▢" for d, v in rows], "Is the first number a multiple of the second? Write ✓ or ×.", marks, dict(cols=1, rows=out, given={}, steps=walk, end="Each kind of number has its own quick test."), signs="✓×")
-
-
-def wrong_checks(*rows):
-    def j(f): return "|".join("✓" if f(d, v) else "×" for d, v in rows)
-    return {"last digit": j(lambda d, v: v % 10 % d == 0), "digits added up": j(lambda d, v: sum(map(int, str(v))) % d == 0), "all": j(lambda d, v: 1), "none": j(lambda d, v: 0), "6 as 3": j(lambda d, v: v % (3 if d == 6 else d) == 0),
-            "6 as 2": j(lambda d, v: v % (2 if d == 6 else d) == 0), **({"9 as 3": j(lambda d, v: v % (3 if d == 9 else d) == 0)} if any(d == 9 and v % 3 == 0 and v % 9 for d, v in rows) else {})}
-
-
-def mixed_checks(r):
-    """Three for 6, one that is a multiple and one lacking each of 2 and 3, and three others."""
-    out = [(6, 6 * r.randrange(17, 166)), (6, 3 * (2 * r.randrange(17, 166) + 1)), (6, 2 * (3 * r.randrange(17, 166) + 1))]
-    for d in r.sample((2, 3, 4, 5, 7, 8, 9), 3):
-        out.append((d, d * r.randrange(100 // d + 1, 1000 // d) if r.random() < .5 else r.randrange(100, 1000)))
-    r.shuffle(out)
-    return out
 
 
 # ---- decimals and fractions ------------------------------------------------------------------------------------------------------
@@ -332,6 +386,13 @@ def wrong_from_decimal(*ds):
     return {"loses the wholes": j(lambda w, a: (int(a), 10 ** len(a))), "always tenths": j(lambda w, a: (int(w + a), 10)), "always hundredths": j(lambda w, a: (int(w + a), 100)), "one over the other": j(lambda w, a: (w, a)), "loses the 0": j(lambda w, a: (int(w + a.lstrip("0")), 10 ** len(a.lstrip("0"))))}
 
 
+def tens_and_hundreds(r):
+    """One in tenths and one in hundredths with a 0 to keep, both with enough digits."""
+    out = [(r.randrange(11, 1000), 10), (r.randrange(1, 10) * 100 + r.randrange(1, 10), 100)]
+    r.shuffle(out)
+    return out if out[0][0] % 10 and out[1][0] % 10 else None
+
+
 def tenth_and_hundredth(r):
     """One in tenths and one in hundredths, with a 0 to keep."""
     a, b = r.randrange(11, 1000), r.randrange(1, 10)
@@ -350,8 +411,8 @@ def with_point(r):
 def glance(*pairs):
     walk, signs = [], []
     for k, ((a, b), (c, d)) in enumerate(pairs):
-        t = run("comparefractions", ("A", "B", "C", "D", ("r", 0)), digits(A=a, B=b, C=c, D=d))
-        s, u, r = next([x.value(5), x.value(6), x.value(4)] for n, x in t if n == "settle")
+        s, u = sign(a, c), sign(b, d)
+        r = sign(a * d, c * b)
         which = "the first" if r == ">" else "the second"
         why = ("Equal bottoms: the parts are the same size, so more of them is more." if u == "=" else
                f"Equal tops: as many parts on each side. A smaller bottom means larger parts, so {which} is more." if s == "=" else
@@ -368,6 +429,17 @@ def wrong_glance(*pairs):
     def by(f): return "|".join(sign(f(*x), f(*y)) for x, y in pairs)
     return {"the tops": by(lambda a, b: a), "the bottoms": by(lambda a, b: b), "added": by(lambda a, b: a + b), "the larger number": by(lambda a, b: max(a, b)), "smaller bottoms, else larger tops": "|".join("=" for _ in pairs),
             "top first, then bottom as numbers": by(lambda a, b: (a, b)), "bottom first, then top as numbers": by(lambda a, b: (b, a))}
+
+
+def four_pairs(equal):
+    """Pairs with equal bottoms, or with equal tops."""
+    def pick(r):
+        out = []
+        for _ in range(4):
+            e, (x, y) = r.randint(4, 9), r.sample(range(1, 10) if equal == "bottoms" else range(2, 10), 2)
+            out.append(((x, e), (y, e)) if equal == "bottoms" else ((e, x), (e, y)))
+        return out if len(set(out)) == 4 else None
+    return pick
 
 
 def four_kinds(r):
@@ -410,34 +482,28 @@ def two_lists(r):
 # ---- subtracting: what must be added? ----------------------------------------------------------------------------------------------
 
 def take_steps(x, y):
-    """The program's columns: y's digit and what is on top, and what must be added to them to end in x's digit."""
-    t = run("subtract", ("X", "Y", "Z"), digits(X=x, Y=y))
-    out, col = [], None
-    d_all, seen = str(x - y), []
-    for n, s in t:
-        if n == "take":
-            col, seen = s.args[-1], []
-        elif n == "plus" and col is not None:
-            seen.append((s.value(0), s.value(1), s.value(2), s.value(3)))
-            if len(seen) == 2:
-                (a, k, _, w), (_, d, over, c) = seen
-                i, goal = col, c + 10 * (over)
-                total = a + k
-                have = total % 10
-                start = f"{a} and the 1 on top make {total}" if k and a else "There is only the 1 on top" if k else ""
-                if total == 10:
-                    say = f"{start}: put that ten on top of the next place. " + (f"Then {c} is still needed." if c else "Nothing more is needed here.")
-                elif over:
-                    say = (f"{start}, which" if k else f"{have}") + f" can't go up to {c}. Go up to {goal} instead, {d} more, and put its ten on top as 1."
-                elif not have:
-                    say = f"Nothing is taken here, so all {c} are left." if c else "0 from 0 leaves 0."
-                else:
-                    say = (f"{start}. " if k else "") + f"From {have} up to {c} is {d}."
-                carry = int(total == 10 or over)
-                if i < len(d_all):
-                    out.append(step(say, (f"r{i}", d), *([(f"k{i + 1}", 1)] if carry else []), look=[f"a{i}", f"c{i}", f"k{i}"], col=i))
-                elif len(d_all) == i:
-                    out[-1]["say"] += " The places in front are used up."
+    """Column by column: what must be added to y's digit, and to the 1 on top, to end in x's digit."""
+    out, k, long = [], 0, len(str(x - y))
+    for i in range(len(str(x))):
+        a, c = digit(y, i), digit(x, i)
+        total = a + k
+        have = total % 10
+        over = have > c
+        d, goal = (c - have) % 10, c + 10 * over
+        start = f"{a} and the 1 on top make {total}" if k and a else "There is only the 1 on top" if k else ""
+        if total == 10:
+            say = f"{start}: put that ten on top of the next place. " + (f"Then {c} is still needed." if c else "Nothing more is needed here.")
+        elif over:
+            say = (f"{start}, which" if k else f"{have}") + f" can't go up to {c}. Go up to {goal} instead, {d} more, and put its ten on top as 1."
+        elif not have:
+            say = f"Nothing is taken here, so all {c} are left." if c else "0 from 0 leaves 0."
+        else:
+            say = (f"{start}. " if k else "") + f"From {have} up to {c} is {d}."
+        k = int(total == 10 or over)
+        if i < long:
+            out.append(step(say, (f"r{i}", d), *([(f"k{i + 1}", 1)] if k else []), look=[f"a{i}", f"c{i}", f"k{i}"], col=i))
+        elif i == long:
+            out[-1]["say"] += " The places in front are used up."
     return out
 
 
@@ -463,6 +529,18 @@ def to_take(r):
     return (x, y) if x - y > 9 and "0" in str(x)[1:-1] and sum(int(str(x)[::-1][i]) < digit(y, i) for i in range(len(str(x)))) >= 2 else None
 
 
+def to_take_plain(r):
+    """Every lower digit is at most the one above it, one of them is as large, and the lower number is shorter."""
+    x = r.randrange(10000, 100000)
+    y = int("".join(str(r.randint(0, int(c))) for c in str(x)[1:]))
+    return (x, y) if y > 99 and "0" in str(x - y) and len(set(str(y))) > 2 else None
+
+
+def wrong_take_plain(x, y):
+    w = wrong_take(x, y)
+    return {k: w[k] for k in ("always a 1 on top", "lines up the front", "adds")} | {"forgets the places in front": int(str(x - y)[-len(str(y)):]), "writes the lower digits": y}
+
+
 def undone(board, a, sign_, b, v, why, end):
     """Finding a missing number: why another operation brings it back, and then that operation, which the player has."""
     return work(board, "What is missing?", v, [(sign_, b, why), ("=", v, {"+": "Add them.", "−": "Subtract.", "×": "Multiply.", "÷": "Divide."}[sign_])], end, given=[("", a)])
@@ -482,20 +560,34 @@ def taken(x, z):
 
 # ---- the same amount each time ----------------------------------------------------------------------------------------------------------
 
-def keep_going(x, k, up):
-    sign_, vs = "+" if up else "−", [x]
-    for _ in range(3):
-        vs.append(vs[-1] + k if up else vs[-1] - k)
-    say = [f"{'Add' if up else 'Take'} {k} {'to' if up else 'from'} {vs[0]}.", f"The same amount again: {'add' if up else 'take'} {k} {'to' if up else 'from'} {vs[1]}.", f"And once more, {'to' if up else 'from'} {vs[2]}."]
-    return work([f"{x}, ?, ?, ?"], f"It goes {'up' if up else 'down'} by {k} each time. What is the last number?", vs[3], [(f"{sign_}{k}", v, s) for v, s in zip(vs[1:], say)], f"{', '.join(map(str, vs))}.", given=[("", x)])
+def falling(a, b, c):
+    k = a - b
+    return work([f"{a}, {b}, {c}, ?"], "It goes on the same way. What comes next?", c - k, [("step", k, f"{b} is less than {a}, so it goes down. By how much?"), ("next", c - k, f"Take the same {k} from {c}.")], f"{a}, {b}, {c}, {c - k}: down by {k} each time.")
 
 
-def wrong_going(x, k, up):
-    f = 1 if up else -1
-    return {"one time": x + f * k, "two times": x + 2 * f * k, "four times": x + 4 * f * k, "the other way": x - 3 * f * k, "the amount": 3 * k, "without carrying": wrong_sums(x, 3 * k)["carries nothing"] if up else wrong_take(x, 3 * k)["forgets the 1 on top"]}
+def rising(a, b, c):
+    k = b - a
+    return work([f"{a}, {b}, {c}, ?"], "It goes on the same way. What comes next?", c + k, [("step", k, f"{b} is more than {a}, so it goes up. By how much?"), ("then", c, f"See if adding fits: {b} and {k} more is {c}, and that is what stands there."), ("next", c + k, f"So add {k} to {c} too.")], f"{a}, {b}, {c}, {c + k}: up by {k} each time.")
+
+
+def rise(r):
+    a, k = r.randrange(100, 2000), r.randrange(67, 900)
+    return a, a + k, a + 2 * k
+
+
+def fall(r):
+    k = r.randrange(67, 900)
+    a = r.randrange(3 * k + 100, 5000)
+    return a, a - k, a - 2 * k
 
 
 # ---- adding past the point ----------------------------------------------------------------------------------------------------------------
+
+def equal_places(r):
+    n = r.choice((1, 2))
+    a, b = (r.randrange(10 ** n + 1, 10 ** (n + 2)) for _ in range(2))
+    return [f"{v // 10 ** n}.{v % 10 ** n:0{n}}" for v in (a, b)] if a % 10 and b % 10 and a % 10 ** n + b % 10 ** n >= 10 ** n else None
+
 
 def add_points(p, q):
     dp, dq = len(p.split(".")[1]) if "." in p else 0, len(q.split(".")[1]) if "." in q else 0
@@ -600,9 +692,8 @@ def to_round(r):
 
 
 SKILLS = {
-    "climb.2": (compare, [(83, 95), (120, 47)], [(9, 14), (61, 58), (203, 98)], [(702, 1340), (560, 390), (88, 101)], first_digits, wrong_compare),
-    "decide.4": (compare, [(4715, 4752), (306, 306)], [(54, 57), (81, 81), (32, 30)], [(618, 641), (990, 990), (7052, 7049)], same_start, wrong_compare),
-    "compare.1": (compare, [(985, 4070), (6231, 6213)], [(75, 72), (140, 96), (33, 33)], [(5108, 5180), (999, 1000), (420, 420)], any_pairs, wrong_compare),
+    "climb.2": (compare, [(83, 120), (1047, 985)], [(9, 14), (203, 98)], [(702, 1340), (560, 90), (88, 101)], other_lengths, but(wrong_compare, "how long they are")),
+    "decide.4": (compare, [(4715, 4752), (306, 306)], [(54, 57), (81, 78), (32, 30)], [(618, 641), (990, 990), (7052, 7049)], same_start, wrong_compare),
     "worth.1": (worth, (4752, 7), (38, 3), (6094, 6), one_digit, wrong_worth),
     "apart.2": (apart, (4070,), (386,), (7205,), lambda r: (r.randrange(10000, 100000),), wrong_apart),
     "cut.1": (cut, (4725, 100), (683, 10), (5046, 100), to_cut, wrong_cut),
@@ -614,17 +705,27 @@ SKILLS = {
     "test.4": (ring, (9, 4716, 2089, 378, 6432), (9, 45, 39, 90, 53), (9, 216, 639, 846, 129), six_numbers(9), wrong_ring),
     "test.6": (ring, (4, 4716, 2086, 342, 6432), (4, 36, 54, 72, 50), (4, 316, 634, 848, 126), six_numbers(4), wrong_ring),
     "test.7": (ring, (7, 371, 286, 462, 517), (8, 96, 84, 72, 60), (7, 315, 427, 536, 603), six_numbers(7, 8, low=100, high=1000), wrong_ring),
-    "multiple.1": (checks, [(6, 474), (4, 318), (9, 738)], [(6, 84), (5, 92), (2, 76)], [(6, 393), (3, 471), (8, 184), (6, 258)], mixed_checks, wrong_checks),
-    "todecimal.1": (to_decimal, [(347, 100), (5, 10)], [(7, 10), (31, 100)], [(52, 10), (206, 100)], tenth_and_hundredth, wrong_to_decimal),
+    "todecimal.1": (to_decimal, [(347, 100), (52, 10)], [(7, 10), (31, 100)], [(618, 10), (206, 100)], tens_and_hundreds, wrong_to_decimal),
     "fromdecimal.1": (from_decimal, ["3.47", "0.5"], ["0.7", "0.31"], ["5.2", "2.06"], with_point, wrong_from_decimal),
     "settle.1": (glance, [((3, 8), (5, 8)), ((2, 3), (2, 5)), ((4, 7), (3, 9)), ((1, 9), (5, 6))], [((4, 5), (2, 5)), ((1, 3), (2, 3)), ((3, 4), (3, 8)), ((5, 9), (5, 7))], [((3, 5), (2, 6)), ((4, 9), (4, 6)), ((1, 8), (6, 8)), ((2, 9), (7, 8))], four_kinds, wrong_glance),
-    "take.1": (take, (4253, 1871), (68, 25), (503, 47), to_take, wrong_take),
-    "undo.1": (undo_adding, (1871, 4253), (25, 68), (47, 503, False), lambda r: (lambda p: p and (p[1], p[0], r.random() < .5))(to_take(r)), lambda y, z, front: wrong_take(z, y)),
+    "take.1": (take, (4785, 1362), (68, 25), (597, 47), to_take_plain, wrong_take_plain),
+    "undo.1": (undo_adding, (1871, 4253), (25, 68), (47, 503), lambda r: (lambda p: p and (p[1], p[0]))(to_take(r)), lambda y, z: wrong_take(z, y)),
     "undo.2": (undo_taking, (57, 386), (25, 43), (178, 654), lambda r: (r.randrange(1000, 100000), r.randrange(1000, 100000)), lambda y, z: dict(wrong_sums(z, y), takes=abs(z - y))),
     "gone.1": (taken, (4253, 1871), (68, 25), (503, 47), to_take, wrong_take),
-    "grow.1": (lambda x, k: keep_going(x, k, True), (348, 57), (30, 14), (185, 60), lambda r: (r.randrange(1000, 9000), r.randrange(100, 1000)), lambda x, k: wrong_going(x, k, True)),
-    "trend.1": (lambda x, k: keep_going(x, k, False), (548, 57), (90, 14), (485, 60), lambda r: (r.randrange(3100, 9900), r.randrange(100, 1000)), lambda x, k: wrong_going(x, k, False)),
-    "sum.2": (add_points, ("12.8", "3.47"), ("2.5", "1.3"), ("4.65", "3.7"), point_sum, wrong_points),
+    "trend.1": (falling, (548, 491, 434), (90, 76, 62), (485, 425, 365), fall, lambda a, b, c: {"goes up": c + a - b, "stays": c, "takes the last number": a - c, "two times": c - 2 * (a - b), "the step": a - b, "adds the first": a - c + c}),
+    "sum.2": (add_points, ("12.87", "3.45"), ("2.5", "1.8"), ("4.65", "3.72"), equal_places, but(wrong_points, "ones under ones as written")),
     "up.2": (up, (2, 4963, 7138), (1, 437, 82), (2, 2380, 914), to_round_up, wrong_up),
     "round.1": (round_, (2, 4963, 7138), (1, 47, 82), (2, 350, 2649), to_round, wrong_round),
+    "wholes.1": (compare_points, [("9.87", "12.5"), ("6.2", "5.94")], [("3.5", "7.1"), ("10.4", "9.6")], [("21.3", "12.95"), ("8.05", "11.2"), ("40.1", "39.99")], decimal_pairs("wholes"), but(wrong_compare_points, "only the wholes")),
+    "pastpoint.1": (compare_points, [("3.47", "3.74"), ("12.08", "12.05")], [("2.5", "2.8"), ("7.31", "7.13")], [("6.42", "6.47"), ("15.9", "15.3"), ("0.06", "0.60")], decimal_pairs("past"), but(wrong_compare_points, "without the point", "after the point as a number", "the longer one", "the shorter one")),
+    "padcompare.1": (compare_points, [("3.4", "3.47"), ("2.5", "2.50")], [("1.3", "1.29"), ("6.8", "6.81")], [("4.1", "4.09"), ("7.20", "7.2"), ("5.63", "5.7")], decimal_pairs("pad"), wrong_compare_points),
+    "tooshort.1": (too_short, [(37, 52), (5, 8)], [(3, 7), (4, 9)], [(61, 84), (209, 350)], short_ones, wrong_too_short),
+    "testsix.1": (ring, (6, 474, 393, 258, 620), (6, 42, 51, 90, 64), (6, 216, 633, 846, 130), six_for_six, wrong_ring),
+    "hundredths.1": (to_decimal, [(5, 100), (8, 100)], [(3, 100), (1, 100)], [(9, 100), (4, 100)], lambda r: [(n, 100) for n in r.sample(range(1, 10), 2)], but(wrong_to_decimal, "always two")),
+    "sameparts.1": (glance, [((3, 8), (5, 8)), ((6, 7), (4, 7)), ((2, 9), (7, 9)), ((5, 6), (1, 6))], [((4, 5), (2, 5)), ((1, 3), (2, 3)), ((3, 4), (1, 4)), ((2, 7), (5, 7))], [((3, 5), (4, 5)), ((8, 9), (4, 9)), ((1, 8), (6, 8)), ((5, 7), (2, 7))], four_pairs("bottoms"), lambda *pairs: {"fewer is more": "|".join(sign(y[0], x[0]) for x, y in pairs), "only the bottoms": "|".join("=" for _ in pairs), "the first": "|".join(">" for _ in pairs), "the second": "|".join("<" for _ in pairs)}),
+    "samecount.1": (glance, [((2, 3), (2, 5)), ((4, 9), (4, 6)), ((5, 8), (5, 9)), ((3, 7), (3, 4))], [((1, 2), (1, 3)), ((3, 8), (3, 4)), ((2, 9), (2, 5)), ((5, 6), (5, 7))], [((4, 7), (4, 5)), ((6, 8), (6, 9)), ((1, 5), (1, 4)), ((3, 6), (3, 5))], four_pairs("tops"), lambda *pairs: {"the larger bottom": "|".join(sign(x[1], y[1]) for x, y in pairs), "only the tops": "|".join("=" for _ in pairs), "the first": "|".join(">" for _ in pairs), "the second": "|".join("<" for _ in pairs)}),
+    "borrow.1": (take, (4253, 1871), (62, 25), (503, 47), to_take, wrong_take),
+    "addend.1": (lambda y, z: undo_adding(y, z, False), (2684, 6351), (34, 79), (58, 604), lambda r: (lambda p: p and (p[1], p[0]))(to_take(r)), lambda y, z: wrong_take(z, y)),
+    "grow.1": (rising, (348, 405, 462), (30, 44, 58), (185, 245, 305), rise, lambda a, b, c: {"goes down": c - b + a, "two times": c + 2 * (b - a), "the step": b - a, "adds the last two": b + c, "all the steps again": c + c - a, "carries nothing": wrong_sums(c, b - a)["carries nothing"]}),
+    "padpoint.1": (add_points, ("12.8", "3.47"), ("2.5", "1.35"), ("4.65", "3.7"), point_sum, wrong_points),
 }

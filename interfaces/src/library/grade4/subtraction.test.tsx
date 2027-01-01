@@ -47,9 +47,9 @@ describe("Subtract", () => {
     expect(value(go(start("9"), R(5, 0)))).toBeUndefined();
   });
 
-  it("missing.1: taking the upper from the lower gives a wrong digit, left as it is", () => {
+  it("gap.2: taking the upper from the lower gives a wrong digit, left as it is", () => {
     const s = start("52", "7");
-    expect(find(s, R(3, 0)).step).toEqual({ skill: "missing.1" });
+    expect(find(s, R(3, 0)).step).toEqual({ skill: "gap.2" });
     expect(value(play("52", "7", [R(3, 0), O(1), R(4, 1)]))).toBe("43");
   });
   it("take.1: the bead forgotten", () => {

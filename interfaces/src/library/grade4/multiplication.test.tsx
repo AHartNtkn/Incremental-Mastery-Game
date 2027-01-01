@@ -70,10 +70,10 @@ describe("Multiply", () => {
     const moves = [socket(1, 1), put(6, 0, 1), put(3, 1, 1), socket(0, 0), put(4, 1, 0), put(2, 2, 0)];
     const s = play(start("12", "23"), ...moves);
     expect([value(s, 0), value(s, 1)]).toEqual(["240", "36"]);
-    expect(stepsOf(start("12", "23"), ...moves).slice(0, 3)).toEqual(["multiply.1", "line.2", "along.1"]);
+    expect(stepsOf(start("12", "23"), ...moves).slice(0, 3)).toEqual(["multiply.1", "digitproduct.1", "along.1"]);
     expect(value(play(s, tip(0, 1)))).toBe("276");
     expect(value(play(s, tip(1, 0)), 0)).toBe("276");
-    expect(stepsOf(s, tip(0, 1))).toEqual(["total.1"]);
+    expect(stepsOf(s, tip(0, 1))).toEqual(["multiply.1"]);
   });
   it("puts a 0 in the column the player chooses", () => {
     const s = play(start("12", "30"), socket(0, 1), put(6, 0, 1), put(3, 1, 1));

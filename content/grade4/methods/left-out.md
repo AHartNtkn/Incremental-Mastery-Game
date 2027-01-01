@@ -2,7 +2,7 @@
 
 The subject is math up to 4th grade. A player is assumed to be able to read and write the digits, to count up and down by ones, and to see which of two digits is larger. The basics of adding, subtracting, multiplying and dividing with single digits are tasks. This starting point is a working assumption of ours.
 
-The tasks in `program.chr` come from comparing what five grade 4 courses teach: Illustrative Mathematics, Reveal Math, Bridges, Everyday Mathematics and Targeting Maths (South Africa). A topic that most of them teach is a task unless it is listed here.
+The tasks in `arithmetic.page` come from comparing what five grade 4 courses teach: Illustrative Mathematics, Reveal Math, Bridges, Everyday Mathematics and Targeting Maths (South Africa). A topic that most of them teach is a task unless it is listed here.
 
 ## Left out for a reason that comes from the game
 

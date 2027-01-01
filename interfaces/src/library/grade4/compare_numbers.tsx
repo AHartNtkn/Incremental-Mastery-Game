@@ -129,7 +129,6 @@ export const compareNumbers: Kind<State> = {
   kind: "compare-numbers",
   name: "Compare",
   skills: {
-    "compare.1": "Slide the lower number from the tray, or along its rail, to where it is to stand.",
     "climb.2": "Carry the key from its holder to the column to start at.",
     "decide.4": "Move the key from the column it is in to another one.",
   },
@@ -203,7 +202,7 @@ export const compareNumbers: Kind<State> = {
     const { lb, cols } = board(s), out: Drop<State>[] = [];
     // While the key is through the rails it pins the strip: it comes out before the strip can slide again.
     if (s.b !== undefined && s.key === null) {
-      for (let at = 0; at <= cols - lb; at++) if (at !== s.at) out.push({ piece: "b", to: { ...s, at }, step: { skill: "compare.1" } });
+      for (let at = 0; at <= cols - lb; at++) if (at !== s.at) out.push({ piece: "b", to: { ...s, at }, step: "move" });
       if (s.at !== null) out.push({ piece: "b", to: { ...s, at: null }, step: "move" });
     }
     if (s.a === undefined || s.b === undefined || s.at === null) return out;

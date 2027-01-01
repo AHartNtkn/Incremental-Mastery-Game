@@ -45,7 +45,7 @@ Read `src/life/figure.ts` first (`Act`, `Pose`, `Thing`: what your file exports 
 
 **A small moment** has no `when`, and one seat unless its story needs two. Someone near does it once and goes back to what they were doing, so it is one short story, 5 to 25 seconds, that begins and ends with them standing where they came in.
 
-The castle's (`*@perimeter.1.ts`), the pencil shop's (`*@lowest.2.ts`) and the cocoa baths' (`*@lend.2.ts`) are the measure of what is good. Look in the list of files for one that does something like yours (a window, a door, a slide, water, someone sitting high up) and read how.
+The castle's (`*@perimeter.1.ts`), the pencil shop's (`*@lowest.2.ts`) and the cocoa baths' (`*@tomixed.1.ts`) are the measure of what is good. Look in the list of files for one that does something like yours (a window, a door, a slide, water, someone sitting high up) and read how.
 
 **Looking at it.** `npx tsx tools/life/preview.ts <subject> act <name> <out.png> [kinds, comma separated, one per seat]` shows six moments. Add `--frames 0,8,16` to choose the moments, `--seats 1` for how it looks before company comes, `--on <building>` to see it where it happens (do, for anything that belongs to a building; without it you see nothing of whether it fits), and `--thing` to see it with a stand-in for a building's own thing. Look at the picture as critically as an art director would, with tall and short kinds. Fix what isn't clear or lovely, and look again. `npx tsc --noEmit | grep acts/<name>` must print nothing. When you think it's done, ask whether any part of it is something you aren't proud of. If so, it isn't done.
 

@@ -69,9 +69,9 @@ const untouched = (s: S) => !s.wheel && !s.load.length && !s.shed.length && !s.p
 // ---- whose step ----------------------------------------------------------------------------------------------------
 /** The step of judging: of a digit or digits, of the sum, or of what the division left. */
 function judged(s: S, what: Parked["what"]): Step {
-  if (what === "quot" || what === "rem") return { skill: "group7.1" };
+  if (what === "quot" || what === "rem") return { skill: "test.7" };
   const d = s.d;
-  return { skill: d === "2" ? "test.1" : d === "5" ? "test.2" : d === "3" ? "test.3" : d === "9" ? "test.4" : d === "6" ? (what === "total" ? "test.3" : "test.1") : "group7.1" };
+  return { skill: d === "2" ? "test.1" : d === "5" ? "test.2" : d === "3" ? "test.3" : d === "9" ? "test.4" : d === "6" ? (what === "total" ? "test.3" : "test.1") : "test.7" };
 }
 /** The step of taking cars in to be divided. */
 function taken(s: S): Step {
@@ -99,7 +99,7 @@ function drops(s: S): Drop<S>[] {
   if (s.d !== undefined) {
     // the wheel; what was in a works goes back to the track when the wheel leaves it
     const left: S = { ...s, load: [], sum: freshDigits(), shed: [], div: undefined };
-    for (const w of WORKS) if (w !== s.wheel) out.push({ piece: "wheel", step: { skill: "multiple.1" }, zone: station(w), to: { ...left, wheel: w } });
+    for (const w of WORKS) if (w !== s.wheel) out.push({ piece: "wheel", step: "move", zone: station(w), to: { ...left, wheel: w } });
     if (s.wheel) out.push({ piece: "wheel", step: "move", zone: { x: HOME.x - 36, y: HOME.y - 36, w: 72, h: 72 }, to: { ...left, wheel: undefined } });
   }
   const park = (piece: string, side: Side, p: Parked, step: Step) => {
@@ -426,15 +426,13 @@ export const multipleTest: Kind<S> = {
   kind: "multiple-test",
   name: "Is it a multiple?",
   skills: {
-    "multiple.1": "Fit the divisor's wheel to a works: look, add or divide.",
     "test.1": "Judge a multiple of 2: take the digit that tells to Yes or No.",
     "test.2": "Judge a multiple of 5: take the digit that tells to Yes or No.",
     "run.1": "Shunt cars onto the adding track and lay the digits of their sum.",
     "test.3": "Judge a multiple of 3: take the digit sum to Yes or No.",
     "test.4": "Judge a multiple of 9: take the digit sum to Yes or No.",
-    "group7.1": "Take what the division left, or a number known from the times tables, to Yes or No.",
     "test.6": "For 4, take the cars that count into the division.",
-    "test.7": "For 7, 8 and short numbers by 4, take the number into the division.",
+    "test.7": "For 7, 8 and short numbers by 4, take the number into the division, and what it left, or a number known from the times tables, to Yes or No.",
   },
   start(g) {
     return { n: asNumber(g.n), d: asDivisor(g.d), load: [], sum: freshDigits(), shed: [] };

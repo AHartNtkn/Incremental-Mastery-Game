@@ -15,7 +15,7 @@ sys.path[:0] = [str(ROOT / "procedure"), str(ROOT / "content/grade4/methods")]
 sys.setrecursionlimit(20000)
 import page as G  # noqa: E402
 import problems as P  # noqa: E402
-from chr.cover import filled, inputs  # noqa: E402
+from inputs import filled, inputs  # noqa: E402
 
 PROGRAM = G.Program((ROOT / "content/grade4/methods/arithmetic.page").read_text())
 SIGN = {"add": "+", "subtract": "-", "multiply": "*", "divide": "/", "compare": "<>", "fitsin": "/", "sumof": "+", "timesof": "*",
@@ -136,6 +136,28 @@ def digits():
             yield "missing", ("gap", str(a), str(a + b))
             for d in range(a + 1, 10):
                 yield "fitsin", ("/", str(10 * a + b), str(d))
+
+
+def cards():
+    """The facts worth a card: what is given, the answer, and the rules that use it. Adding 0 or 1 is counting, times 0 or 1 is
+    nothing to know, and 3 + 5 is 5 + 3."""
+    def card(fact, given, answer, by, of=None):
+        return dict(id=f"{fact}:{','.join(map(str, given))}", fact=of or by, given=list(given), answer=list(answer), by=by)
+    for a in range(2, 10):
+        for b in range(a, 10):
+            yield card("plus", (a, b), divmod(a + b, 10), "know +")
+            yield card("times", (a, b), divmod(a * b, 10), "know *")
+    for (u, v), k in P.UNITS.items():
+        yield card("unit", (u, v), ["_"] * (5 - len(str(k))) + [int(c) for c in str(k)], "know unit")
+    for t, k in P.ANGLES.items():
+        yield card("turn", (t,), ["_"] * (4 - len(str(k))) + [int(c) for c in str(k)], "know turn")
+    for s, k in zip("<=>", "aro"):
+        yield card("anglename", (s,), [k], "anglekind.1")
+    for n, name in ((0, "scalene"), (1, "isosceles"), (3, "equilateral")):
+        yield card("sidename", (n,), [name], "trianglebysides.1")
+    for how, name in (("one pair", "trapezoid"), ("two pairs", "parallelogram"), ("two pairs, equal sides", "rhombus"),
+                      ("two pairs, equal sides, right corners", "square"), ("two pairs, right corners", "rectangle")):
+        yield card("shapename", (how,), [name], "shapetwo.1")
 
 
 # Cases that a few random problems can miss: (task, what is given)

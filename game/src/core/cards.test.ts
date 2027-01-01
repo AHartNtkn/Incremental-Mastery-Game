@@ -38,7 +38,7 @@ describe("the cards", () => {
     const fresh = (x: GameState) => new Set(freshCards(x, deck).map((c) => c.id.split(":")[0]));
     expect(fresh({ ...g, sites: {} })).toEqual(new Set());
     expect(fresh(g)).toEqual(new Set(["plus", "shapename"]));
-    expect(fresh({ ...g, sites: { ...g.sites, "multiply.3": "built" } })).toEqual(new Set(["plus", "shapename", "unit"]));
+    expect(fresh({ ...g, sites: { ...g.sites, "multiply.1": "built", "multiply.3": "built" } })).toEqual(new Set(["plus", "shapename", "unit"]));
   });
 
   it("are learned when first recalled, come back by FSRS-6, and are mastered on a later day", () => {

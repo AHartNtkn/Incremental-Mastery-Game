@@ -2,8 +2,8 @@
 
     python3 procedure/skills.py content/<subject>/methods [how many problems of each kind]
 
-The folder holds pages.py, which solves problems of every kind, and skills.json, with the name of each skill, what is left out and
-why, and which facts are cards. Writes the skills to content/<subject>/methods/skills.txt, in an order in which they can be learned.
+The folder holds pages.py, which solves problems of every kind, and skills.json, with the id and name of each skill, what is left
+out and why, and which facts are cards. Writes the skill graph to content/<subject>/dag.json.
 
 A skill is a set of rules that no problem tells apart: a problem that needs one of them needs all of them. So one problem can use
 all of a skill, and a skill can't be divided further by choosing problems. Skill A comes before skill B when whatever uses B uses A
@@ -107,14 +107,24 @@ def main(folder, many):
     level = {}
     for b in sorted(up, key=lambda b: len(up[b])):
         level[b] = 1 + max((level[a] for a in prereqs[b]), default=0)
-    names, lines = spoken["skills"], []
-    for b in sorted(skills, key=lambda b: (level[b], rules.index(b))):
-        lines.append(f"{level[b]:2} {names.get(b, '?')} [{b}]: {' '.join(skills[b][0][1:])}\n     after {'; '.join(names.get(a, a) for a in prereqs[b]) or 'nothing'}")
+    named, ordered = spoken["skills"], sorted(skills, key=lambda b: (level[b], rules.index(b)))
     print(f"{sum(runs.values())} problems of {len(runs)} tasks, all right. {len(skills)} skills, "
           f"{sum(map(len, prereqs.values()))} arrows, {max(level.values())} levels")
-    print("without a name:", [b for b in skills if b not in names], "\nnames no skill:", [b for b in names if b not in skills])
-    (folder / "skills.txt").write_text("\n".join(lines) + "\n")
-    return skills, prereqs
+    assert set(named) == set(skills), f"skills.json names no skill with {set(named) - set(skills)} and lacks {set(skills) - set(named)}"
+    ids = {b: named[b]["id"] for b in skills}
+    assert len(set(ids.values())) == len(ids), "two skills have the same id"
+    # A fact belongs with the skills that work it out, or else with the first ones that look it up.
+    at, cards = {r: b for b, (rs, _) in skills.items() for r in rs}, []
+    for card in pages.cards():
+        does, by = {at[r] for r in worked.get(card["fact"], ()) if r in at and has([spoken["worked out"][card["fact"]]], r)}, card.pop("by")
+        uses = does or {at[r] for r in rules if r in at and (r == by or has([by], r) or by in can[r])}
+        home = {b for b in uses if not any(b in up[c] for c in uses)} if does else {b for b in uses if not up[b] & uses}
+        cards.append(dict(card, fact=card["id"].split(":")[0], skills=[ids[b] for b in ordered if b in home], worked=bool(does)))
+    text = {v: k for k, v in short.items()}
+    nodes = [dict(id=ids[b], title=named[b]["name"], newUnit=ids[b], composite=bool(up[b]), prereqs=[ids[a] for a in prereqs[b]],
+                  components=sorted(ids[a] for a in up[b] | {b}), rule="to " + text[skills[b][0][-1]], level=level[b]) for b in ordered]
+    dag = dict(schema="mastery-dag/5", subject=folder.parent.name, build="procedure/skills.py", nodes=nodes, cards=cards)
+    (folder.parent / "dag.json").write_text(json.dumps(dag, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

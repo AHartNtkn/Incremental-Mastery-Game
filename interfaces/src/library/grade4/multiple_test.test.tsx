@@ -91,18 +91,18 @@ describe("Is it a multiple?", () => {
   });
 
   it("records the step of each skill", () => {
-    expect(play("4718", "2", solve("4718", 2)).steps).toEqual(["multiple.1", "test.1"]);
-    expect(play("40", "5", solve("40", 5)).steps).toEqual(["multiple.1", "test.2"]);
-    expect(play("51", "3", solve("51", 3)).steps).toEqual(["multiple.1", "run.1", "run.1", "test.3"]);
-    expect(play("81", "9", solve("81", 9)).steps).toEqual(["multiple.1", "run.1", "run.1", "test.4"]);
-    expect(play("52", "4", [["wheel", "shed"], ["tail", 0, "floor"], ["judge", "rem", "yes"]]).steps).toEqual(["multiple.1", "test.7", "group7.1"]);
-    expect(play("316", "4", [["wheel", "shed"], ["tail", 1, "floor"]]).steps).toEqual(["multiple.1", "test.6"]);
-    expect(play("56", "7", [["wheel", "shed"], ["tail", 0, "floor"]]).steps).toEqual(["multiple.1", "test.7"]);
-    expect(play("56", "8", [["wheel", "signal"], ["tail", 0, "yes"]]).steps).toEqual(["multiple.1", "group7.1"]);
-    expect(Object.keys(multipleTest.skills).sort()).toEqual(["group7.1", "multiple.1", "run.1", "test.1", "test.2", "test.3", "test.4", "test.6", "test.7"]);
+    expect(play("4718", "2", solve("4718", 2)).steps).toEqual(["move", "test.1"]);
+    expect(play("40", "5", solve("40", 5)).steps).toEqual(["move", "test.2"]);
+    expect(play("51", "3", solve("51", 3)).steps).toEqual(["move", "run.1", "run.1", "test.3"]);
+    expect(play("81", "9", solve("81", 9)).steps).toEqual(["move", "run.1", "run.1", "test.4"]);
+    expect(play("52", "4", [["wheel", "shed"], ["tail", 0, "floor"], ["judge", "rem", "yes"]]).steps).toEqual(["move", "test.7", "test.7"]);
+    expect(play("316", "4", [["wheel", "shed"], ["tail", 1, "floor"]]).steps).toEqual(["move", "test.6"]);
+    expect(play("56", "7", [["wheel", "shed"], ["tail", 0, "floor"]]).steps).toEqual(["move", "test.7"]);
+    expect(play("56", "8", [["wheel", "signal"], ["tail", 0, "yes"]]).steps).toEqual(["move", "test.7"]);
+    expect(Object.keys(multipleTest.skills).sort()).toEqual(["run.1", "test.1", "test.2", "test.3", "test.4", "test.6", "test.7"]);
   });
 
-  it("multiple.1: the wheel on the wrong works is left there", () => {
+  it("the wheel on the wrong works is left there", () => {
     expect(play("51", "3", [["wheel", "signal"], ["car", 1, "no"]]).s).toMatchObject({ wheel: "signal" });
   });
   it("test.1: the wrong car, or the wrong siding", () => {
@@ -129,7 +129,7 @@ describe("Is it a multiple?", () => {
   it("test.7: only a tail goes in", () => {
     expect(verdict(play("174", "7", [["wheel", "shed"], ["tail", 1, "floor"], ...divide("74", 7), ["judge", "rem", "no"]]).s)).toBe("no");
   });
-  it("group7.1: the quotient, or what is left on the wrong siding", () => {
+  it("test.7: the quotient, or what is left on the wrong siding", () => {
     const moves: Move[] = [["wheel", "shed"], ["tail", 0, "floor"], ...divide("50", 7)];
     expect(play("50", "7", [...moves, ["judge", "quot", "yes"]]).s.parked).toEqual({ side: "yes", what: "quot", v: "7" });
     expect(play("50", "7", [...moves, ["judge", "rem", "yes"]]).s.parked).toEqual({ side: "yes", what: "rem", v: "1" });

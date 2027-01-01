@@ -70,7 +70,7 @@ function drops(s: S): Drop<S>[] {
   if (s.d !== undefined) {
     for (const k of columns(s)) {
       for (const r of [null, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) {
-        if (r !== s.rows[k]) out.push({ piece: `bar${k}`, step: r === null ? "move" : { skill: "room.1" }, to: { ...s, rows: s.rows.map((x, i) => (i === k ? r : x)) } });
+        if (r !== s.rows[k]) out.push({ piece: `bar${k}`, step: r === null ? "move" : { skill: "bring.1" }, to: { ...s, rows: s.rows.map((x, i) => (i === k ? r : x)) } });
       }
     }
   }
@@ -211,8 +211,7 @@ export const shortDivision: Kind<S> = {
   kind: "short-division",
   name: "Divide by one digit",
   skills: {
-    "room.1": "Pull a blind's bar down to the number of rows of the divisor that go into the number above it.",
-    "bring.1": "Set a tile under a blind: what is left there.",
+    "bring.1": "Pull a blind's bar down to the number of rows of the divisor that go into the number above it, and set a tile under the blind: what is left there.",
     "bring.2": "Take what is left up in front of a digit, so that the two read as the next number.",
   },
   start(g) {

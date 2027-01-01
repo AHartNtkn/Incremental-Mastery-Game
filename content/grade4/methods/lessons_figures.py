@@ -238,19 +238,21 @@ def wrong_missing(t, a, b):
     return {"forgets one part": w - a, "forgets the other": w - b, "only adds": a + b, "the same as a part": a, **{f"thinks it is {v}": v - a - b for v, _ in TURNS.values() if v != w}, "adds without carrying": w - (a // 10 + b // 10) * 10 - (a + b) % 10 if a % 10 + b % 10 > 9 else -1}
 
 
-def protractor(x, y):
-    """Both sides point at places on the scales. The outer one goes round from the right, the inner one from the left."""
+def protractor(x, y, left=False):
+    """Both sides point at places on the scales. The outer one goes round from the right, the inner one from the left. With
+    `left` only the one from the left is there, and x and y are read on it."""
     ox, oy, R = W / 2, 186, 172
     marks = [arc(ox, oy, R, 0, 180), path((ox - R, oy), (ox + R, oy), thin=True)]
     for d in range(0, 181, 5):
         marks.append(path(polar(ox, oy, R, d), polar(ox, oy, R - (11 if d % 10 == 0 else 6), d), thin=True))
         if d % 10 == 0:
-            marks += [text(d, *polar(ox, oy - (8 if d in (0, 180) else 2), R - 21, d), 12), text(180 - d, *polar(ox, oy - (7 if d in (0, 180) else 2), R - 42, d), 10)]
-    marks += [path((ox, oy), polar(ox, oy, R - 54, d)) for d in (x, y)] + [path(polar(ox, oy, R + 1, d), polar(ox, oy, R + 9, d)) for d in (x, y)]
-    marks.append(arc(ox, oy, 34, x, y, thin=True))
+            marks += [text(180 - d, *polar(ox, oy - (8 if d in (0, 180) else 2), R - 21, d), 12)] if left else [text(d, *polar(ox, oy - (8 if d in (0, 180) else 2), R - 21, d), 12), text(180 - d, *polar(ox, oy - (7 if d in (0, 180) else 2), R - 42, d), 10)]
+    at = [180 - x, 180 - y] if left else [x, y]
+    marks += [path((ox, oy), polar(ox, oy, R - 54, d)) for d in at] + [path(polar(ox, oy, R + 1, d), polar(ox, oy, R + 9, d)) for d in at]
+    marks.append(arc(ox, oy, 34, *at, thin=True))
     fig = figure(196, *marks)
     a, b = max(x, y), min(x, y)
-    walk = {**shown([("one side", b, "Read both sides on the same row of numbers. On the outer row, where does the side nearer 0 point?"), ("the other", a, "Where does the other side point, on that same row?"),
+    walk = {**shown([("one side", b, "This protractor counts from the left. Where does the side nearer 0 point?" if left else "Read both sides on the same row of numbers. On the outer row, where does the side nearer 0 point?"), ("the other", a, "Where does the other side point?" if left else "Where does the other side point, on that same row?"),
                      ("between", a - b, "The angle is what lies between them. How far is it from one to the other?")], f"From {b} to {a} is {a - b} degrees."), "figure": fig}
     return dict(problem([], "How many degrees is the angle between the two lines?", a - b, walk), figure=fig)
 
@@ -265,16 +267,26 @@ def wrong_protractor(x, y):
             "adds": x + y, "rounds to the tens": abs(x // 10 - y // 10) * 10, "the outside": 180 - abs(x - y)}
 
 
-def perimeter(x, y):
+def rectangle(x, y):
     big = max(x, y)
     w, h = 250 * x / big, 250 * y / big
     k = min(1, 150 / h, 270 / w)
     w, h = max(40, w * k), max(34, h * k)
     x0, y0 = (W - w) / 2, 10
-    fig = figure(h + 40, path((x0, y0), (x0 + w, y0), (x0 + w, y0 + h), (x0, y0 + h), close=True), text(x, W / 2, y0 + h + 16, 20), text(y, x0 + w + 30, y0 + h / 2, 20))
+    return figure(h + 40, path((x0, y0), (x0 + w, y0), (x0 + w, y0 + h), (x0, y0 + h), close=True), text(x, W / 2, y0 + h + 16, 20), text(y, x0 + w + 30, y0 + h / 2, 20))
+
+
+def perimeter(x, y):
+    fig = rectangle(x, y)
     walk = {**shown([("halfway", x + y, "Go along one side and the one next to it. How far is that?"), ("around", 2 * (x + y), "The other two sides are just as long, so that is only half the way. Double it.")],
                     f"All the way around is {2 * (x + y)}."), "figure": fig}
     return dict(problem([], "How far is it all the way around this rectangle?", 2 * (x + y), walk), figure=fig)
+
+
+def area(x, y):
+    fig, tens, ones = rectangle(x, y), y // 10 * 10, y % 10
+    rows = [("across", x * ones, f"The area is one side times the one next to it, {x}×{y}. Begin with the ones: {ones} times {x}."), ("tens", x * tens, f"Then the tens: {tens} times {x}."), ("area", x * y, "Put the two together.")]
+    return dict(problem([], "How many squares of size 1 fill this rectangle?", x * y, {**shown(rows, f"{y} rows of {x} are {x * y} squares."), "figure": fig}), figure=fig)
 
 
 # ---- four-sided shapes ------------------------------------------------------------------------------------------------------------
@@ -485,6 +497,31 @@ def pictures(*pics):
                         {**shown(steps, "Every row has to match for the fold to be a line of symmetry."), "figure": fig}), figure=fig, ring=True)
 
 
+def odd_one(*rows):
+    """One figure, in which one row doesn't match."""
+    size, n = 40, len(rows[0]) // 2
+    x, y = (W - 2 * n * size) / 2 + 14, 16
+    bad = next(j for j, w in enumerate(rows) if first_apart(w))
+    taps = [dict(id=str(j + 1), box=[x - 4, y + j * size, x + 2 * n * size + 4, y + (j + 1) * size]) for j in range(len(rows))]
+    fig = figure(y + size * len(rows) + 14, *grid(rows, x, y, size), *(text(j + 1, x - 24, y + (j + .5) * size, 20) for j in range(len(rows))), taps=taps)
+    steps = [(f"row {j + 1}", "✓", f"{'Fold each row along the dashed line. ' if not j else ''}Row {j + 1} matches: write ✓.") for j in range(bad)]
+    steps.append((f"row {bad + 1}", "×", f"In row {bad + 1}, the {NTH[first_apart(rows[bad])]} ones out from the fold differ: write ×. One such row is enough, so stop here."))
+    return dict(problem([], "This figure isn't symmetric. Tap the row that shows it.", str(bad + 1), {**shown(steps, f"Row {bad + 1} doesn't match, so the figure isn't symmetric."), "figure": fig}), figure=fig, ring=True)
+
+
+def draw_odd_one(r):
+    rows = [(lambda a: a + a[::-1])(some_row(r, 3)) for _ in range(5)]
+    j, i = r.randrange(5), r.randrange(6)
+    a = rows[j]
+    rows[j] = a[:i] + ("o" if a[i] == "x" else "x") + a[i + 1:] if r.random() < .6 else a[:3] * 2
+    return rows if sum(map(bool, map(first_apart, rows))) == 1 else None
+
+
+def wrong_odd_one(*rows):
+    def first(ok): return next((j + 1 for j, w in enumerate(rows) if ok(w)), 0)
+    return {"the first row": 1, "the last row": len(rows), "a row that is the same again": first(lambda w: half(w)[0] == half(w)[1] and not first_apart(w)), "an odd one out on the left": first(lambda w: half(w)[0].count("x") != 2 and not first_apart(w)), "one empty at the ends": first(lambda w: w[0] == w[-1] == "o" and not first_apart(w))}
+
+
 def draw_pictures(r):
     pics = []
     for _ in range(4):
@@ -553,6 +590,80 @@ def wrong_plot(low, *data):
             "skips one that comes twice in a row": plot(lambda i, v: runs.count(v)), "moves up over the gap": plot(lambda i, v: data.count(sorted(set(data))[i]) if i < len(set(data)) else 0)}
 
 
+def crosses(low, *counts):
+    """A line plot that is done: an × for each thing, over its number."""
+    gap = min(60, 320 / len(counts))
+    x, size = (W - gap * (len(counts) - 1)) / 2, 24
+    foot = 20 + size * max(counts)
+    marks = [path((x - 20, foot), (x + gap * (len(counts) - 1) + 20, foot))]
+    for i, n in enumerate(counts):
+        cx = x + gap * i
+        marks += [path((cx, foot), (cx, foot + 6)), text(low + i, cx, foot + 20, 18), *(text("×", cx, foot - 14 - size * k, 24) for k in range(n))]
+    return figure(foot + 34, *marks)
+
+
+def over_each(low, counts):
+    return [(low + i, n) for i, n in enumerate(counts) if n]
+
+
+def plot_range(low, *counts):
+    have = [v for v, _ in over_each(low, counts)]
+    a, b = have[-1], have[0]
+    fig = crosses(low, *counts)
+    rows = [("largest", a, "Which is the largest number with an × over it? Numbers without one don't count."), ("smallest", b, "Which is the smallest number with an × over it?"), ("range", a - b, f"The range is how far apart they are. What must be added to {b} to reach {a}?")]
+    return dict(problem([], "What is the range of this line plot?", a - b, {**shown(rows, f"They go from {b} to {a}, a range of {a - b}."), "figure": fig}), figure=fig)
+
+
+def draw_range(r):
+    n = r.randrange(7, 9)
+    counts = [r.choice((0, 1, 1, 2, 3, 4)) for _ in range(n)]
+    counts[r.choice((0, -1))] = 0
+    return (r.randrange(2, 12), *counts) if sum(map(bool, counts)) > 3 else None
+
+
+def wrong_range(low, *counts):
+    have = [v for v, _ in over_each(low, counts)]
+    return {"the whole line": len(counts) - 1, "the largest": have[-1], "how many numbers": len(have), "counts both ends": have[-1] - have[0] + 1, "the heights": max(counts) - min(n for n in counts if n), "the heights with 0": max(counts) - min(counts), "how many marks": sum(counts), "the tallest": max(counts)}
+
+
+def over_ticks(low, *counts):
+    fig, have = crosses(low, *counts), over_each(low, counts)
+    rows = [(f"{n}×{v}", n * v, f"Over {v} there {'is one ×' if n == 1 else f'are {n} ×s'}, each {v} feet long. How long are they together?") for v, n in have]
+    return slots([f"over {v}: ▢▢" for v, _ in have], "Each × is one ribbon, and its length in feet is under it. How long are the ribbons over each number together?", [n * v for v, n in have], shown(rows, "How many there are, times the number under them."), figure=fig)
+
+
+def wrong_over_ticks(low, *counts):
+    have = over_each(low, counts)
+    return {"counts them": joined(n for _, n in have), "the number under them": joined(v for v, _ in have), "adds": joined(n + v for v, n in have), "one too few": joined((n - 1) * v for v, n in have), "one too many": joined((n + 1) * v for v, n in have)}
+
+
+def draw_over_ticks(r):
+    counts = [r.randrange(3, 10) for _ in range(3)]
+    return (r.randrange(4, 8), *counts) if len(set(counts)) == 3 else None
+
+
+def whole_plot(low, *counts):
+    fig, rows, total = crosses(low, *counts), [], 0
+    for v, n in over_each(low, counts):
+        rows.append((f"{n}×{v}", n * v, f"Over {v} there {'is one ×' if n == 1 else f'are {n} ×s'}. How long are they together?"))
+        if total:
+            rows.append(("so far", total + n * v, "Put them with what there was."))
+        total += n * v
+    return dict(problem([], "Each × is one ribbon, and its length in feet is under it. How many feet are they all together?", total, {**shown(rows, f"All the ribbons are {total} feet long."), "figure": fig}), figure=fig)
+
+
+def draw_whole_plot(r):
+    counts = [r.randrange(1, 8) for _ in range(5)]
+    counts[r.randrange(1, 4)] = 0
+    return (r.randrange(3, 6), *counts)
+
+
+def wrong_whole_plot(low, *counts):
+    have = over_each(low, counts)
+    s = sum(v * n for v, n in have)
+    return {"each number once": sum(v for v, _ in have), "every number once": sum(low + i for i in range(len(counts))), "counts them": sum(counts), "an empty one counts": sum((low + i) * (n or 1) for i, n in enumerate(counts)), "forgets the last": s - have[-1][0] * have[-1][1], "forgets the first": s - have[0][0] * have[0][1], "places for numbers": sum((i + 1) * n for i, n in enumerate(counts)), "only the last two": sum(v * n for v, n in have[-2:])}
+
+
 PARTS = {4: "quarters", 8: "eighths", 6: "sixths", 5: "fifths"}
 
 
@@ -604,6 +715,8 @@ SKILLS = {
     "trianglebysides.1": (by_sides, ((7, 5, 7), (6, 6, 6), (8, 5, 7)), ((4, 4, 4), (5, 5, 3), (4, 5, 6)), ((12, 10, 12), (14, 15, 13), (21, 21, 12)), draw_by_sides, wrong_by_sides),
     "missingangle.1": (missing_angle, ("straight", 50, 70), ("right", 30, 20), ("full", 120, 100), draw_missing, wrong_missing),
     "protractor.1": (protractor, (30, 75), (20, 60), (110, 150), draw_protractor, wrong_protractor),
+    "protractor.2": (lambda x, y: protractor(x, y, True), (30, 75), (20, 60), (110, 150), draw_protractor, lambda x, y: {"reads one side": x, "reads the other": y, "counts from the right": 180 - x, "counts from the right for the other": 180 - y, "adds": x + y, "one side from the right": abs(180 - x - y), "rounds to the tens": abs(x // 10 - y // 10) * 10, "the outside": 180 - abs(x - y)}),
+    "area.1": (area, (58, 35), (12, 14), (40, 65), lambda r: (r.choice((r.randrange(101, 999), r.randrange(23, 99))), 10 * r.randrange(2, 10) + r.randrange(2, 10)), lambda x, y: {"halfway around": x + y, "all the way around": 2 * (x + y), "only the ones": x * (y % 10), "the tens as ones": x * (y % 10) + x * (y // 10), "tens with tens, ones with ones": x // 10 * (y // 10) * 100 + x % 10 * (y % 10)}),
     "perimeter.1": (perimeter, (58, 35), (12, 7), (40, 65), lambda r: (r.randrange(150, 999), r.randrange(65, 700)), lambda x, y: {"halfway": x + y, "one side twice": 2 * x + y, "the other twice": x + 2 * y, "multiplies": x * y, "four of one": 4 * x, "carries nothing": 2 * (x + y) - 10}),
     "foursides.1": (four_sides, (("rectangle", 8, 5, 0, 0), ("trapezoid", 10, 0, 3, 0), ("rhombus", 6, 6, 0, 0)), (("square", 5, 5, 0, 0), ("parallelogram", 9, 5, 0, 0), ("trapezoid", 11, 0, 4, 0)), (("rhombus", 7, 7, 0, 30), ("trapezoid", 9, 0, -3, 0), ("square", 6, 6, 0, 45)), draw_shapes, wrong_shapes),
     "flip.2": (mirrored, ("oxoxx",), ("ooxox",), ("xooox",), lambda r: (lambda a: (a,) if a != a[::-1] and a.count("x") < 5 else None)(some_row(r, 5, 2)), wrong_mirror),
@@ -612,6 +725,10 @@ SKILLS = {
     "symmetric.1": (pictures, (("oxxxxo", "xoooox", "oxooxo", "ooxxoo"), ("xoooox", "xxooxx", "ooxxoo", "oxooox"), ("xoooox", "oxxxxo", "xxooxx", "ooxxoo"), ("oxooxo", "xooxoo", "ooxxoo", "xoxxox")),
                     (("ooxxoo", "oxxxxo", "xoxxox", "xoooox"), ("xooooo", "oxooxo", "ooxxoo", "oxooxo"), ("oxooxo", "xxooxx", "xoxxox", "oxoxoo"), ("xxooxx", "xoooox", "oxooxo", "ooxxoo")),
                     (("xoxxox", "ooxxoo", "oxxxxo", "oxxxxx"), ("xoooox", "oxooxo", "xoooox", "xxooxx"), ("oxooxo", "oxooxo", "xoxxoo", "ooxxoo"), ("ooxxoo", "xoxxox", "xxooxx", "oxooxo")), draw_pictures, wrong_pictures),
+    "notsymmetric.1": (odd_one, ("oxxxxo", "xoooox", "oxoxxo", "ooxxoo"), ("oxooxo", "xxooxo", "ooxxoo"), ("xoooox", "oxxxxo", "ooxxoo", "xooxoo"), draw_odd_one, wrong_odd_one),
+    "plotrange.1": (plot_range, (3, 2, 1, 0, 3, 1, 2), (1, 1, 2, 1, 3), (6, 0, 2, 3, 1, 1, 2), draw_range, wrong_range),
+    "marks.1": (over_ticks, (3, 4, 2, 5), (2, 3, 1), (4, 5, 0, 2, 3), draw_over_ticks, wrong_over_ticks),
+    "marksnext.1": (whole_plot, (3, 2, 1, 4), (2, 1, 3), (5, 3, 2, 0, 4), draw_whole_plot, wrong_whole_plot),
     "over.1": (make_plot, (2, 3, 5, 3, 2, 6, 3, 5), (1, 2, 4, 2, 1), (3, 7, 4, 4, 7, 5, 4, 3), draw_plot, wrong_plot),
     "tally.2": (plot_total, (8, 2, 3, 1, 0, 2), (4, 1, 2, 1, 2), (5, 1, 3, 0, 2, 1), draw_total, wrong_total),
 }

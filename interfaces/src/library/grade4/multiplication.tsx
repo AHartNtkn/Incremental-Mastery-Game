@@ -122,7 +122,7 @@ function drops(s: S): Drop<S>[] {
   const places: (DigitPlace & { t: number; i: number; left: boolean })[] = all.flatMap((t) => Array.from({ length: f.n }, (_, i) => i).flatMap((i) => {
     const tray = s.trays[t], c = tray.cols[i], r = colRect(f, t, i);
     // the first digit put on a line settles where the line starts
-    const skill = tray.got ? "total.1" : lined(s) && empty(tray) ? "line.2" : "along.1";
+    const skill = tray.got ? "multiply.1" : lined(s) && empty(tray) ? "digitproduct.1" : "along.1";
     return [true, false].filter((left) => !c.sent && !(left ? c.hi : c.lo)).map((left) => (
       { t, i, left, name: `${t}.${i}.${left ? 1 : 0}`, zone: { ...r, x: r.x + (left ? 0 : r.w / 2), w: r.w / 2 }, step: () => ({ skill }) }));
   }));
@@ -147,7 +147,7 @@ function drops(s: S): Drop<S>[] {
   });
   for (const t of all) {
     const tray = s.trays[t];
-    const carry: Step = { skill: tray.got ? "total.1" : "along.1" };
+    const carry: Step = { skill: tray.got ? "multiply.1" : "along.1" };
     // any one digit of what stands in a column, taken to another: what it shows is added there
     tray.cols.forEach((c, i) => {
       for (let r = 0; r < c.v.length; r++) {
@@ -173,7 +173,7 @@ function drops(s: S): Drop<S>[] {
         const into = s.trays[u];
         const added: Tray = { ...into, got: true, cols: into.cols.map((c, i) => ({ v: sum(c.v, tray.cols[i].v), key: c.key, hi: c.hi, lo: c.lo })) };
         const left: Tray = { ...(tray.m === undefined ? {} : { m: tray.m }), cols: fresh(f.n), zeros: [] };
-        out.push({ piece: `grip${t}`, step: { skill: "total.1" }, zone: trayRect(f, u), to: set(set(s, u, added), t, left) });
+        out.push({ piece: `grip${t}`, step: { skill: "multiply.1" }, zone: trayRect(f, u), to: set(set(s, u, added), t, left) });
       }
     }
   }
@@ -284,9 +284,8 @@ export const multiplication: Kind<S> = {
   name: "Multiply",
   skills: {
     "along.1": "Put a figure of a times fact from the rack on a column, or take one figure of what stands in a column to another.",
-    "line.2": "With a second number of several digits, put the first digit of a line in the column where that line starts.",
-    "total.1": "Take a tray by its grip and empty it into another tray (and carry in the tray that took it).",
-    "multiply.1": "Set a digit of the second number in a tray's socket.",
+    "digitproduct.1": "With a second number of several digits, put the first digit of a line in the column where that line starts.",
+    "multiply.1": "Set a digit of the second number in a tray's socket. Take a tray by its grip and empty it into another tray (and carry in the tray that took it).",
     "multiply.3": "Set a 0 of the second number in a column of a tray: what lies there and above moves one column up.",
   },
   start(g) {

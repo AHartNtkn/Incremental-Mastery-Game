@@ -26,7 +26,7 @@ describe("compare-numbers", () => {
 
   it("plays right solutions", () => {
     expect(solve("7", "12", 0, [0]).sign).toBe("<");
-    expect(solve("40876", "40879", 4, [4, 5, 6, 7, 8])).toMatchObject({ sign: "<", skills: ["compare.1", "climb.2", "decide.4", "decide.4", "decide.4", "decide.4"] });
+    expect(solve("40876", "40879", 4, [4, 5, 6, 7, 8])).toMatchObject({ sign: "<", skills: ["move", "climb.2", "decide.4", "decide.4", "decide.4", "decide.4"] });
     expect(solve("12.30", "12.3", 2, [2, 3, 4, 5]).sign).toBe("=");
     expect(solve("0.45", "0.5", 1, [1, 2]).sign).toBe("<");
     expect(solve("10000", "9999", 4, [3]).sign).toBe(">");
@@ -34,20 +34,20 @@ describe("compare-numbers", () => {
     expect(solve("99.99", "9.9", 4, [3]).sign).toBe(">");
   });
 
-  it("lets the places be lined up wrongly (compare.1)", () => {
+  it("lets the places be lined up wrongly", () => {
     // first digits together: 7 over the 1 of 12
-    expect(solve("7", "12", 1, [1])).toMatchObject({ sign: ">", skills: ["compare.1", "climb.2"] });
+    expect(solve("7", "12", 1, [1])).toMatchObject({ sign: ">", skills: ["move", "climb.2"] });
     // the longer decimal pushed flush right puts its 4 over nothing
     expect(solve("0.45", "0.5", 2, [2]).sign).toBe(">");
   });
 
   it("lets the comparing start at the last digits (climb.2)", () => {
-    expect(solve("91", "19", 1, [2])).toMatchObject({ sign: "<", skills: ["compare.1", "climb.2"] });
+    expect(solve("91", "19", 1, [2])).toMatchObject({ sign: "<", skills: ["move", "climb.2"] });
   });
 
   it("lets equal digits be taken as the answer, or the first difference passed by (decide.4)", () => {
     expect(solve("407", "409", 2, [2]).sign).toBe("=");
-    expect(solve("4719", "4691", 3, [3, 4, 5, 6])).toMatchObject({ sign: ">", skills: ["compare.1", "climb.2", "decide.4", "decide.4", "decide.4"] });
+    expect(solve("4719", "4691", 3, [3, 4, 5, 6])).toMatchObject({ sign: ">", skills: ["move", "climb.2", "decide.4", "decide.4", "decide.4"] });
   });
 
   it("pins the strip while the key is in, and lets both be put back", () => {
@@ -55,7 +55,7 @@ describe("compare-numbers", () => {
     expect(k.drops(s).some((d) => d.piece === "b")).toBe(false);
     const out = play(s, "key", { key: null });
     expect(out.skill).toBe("move");
-    expect(play(out.s, "b", { at: 1 }).skill).toBe("compare.1");
+    expect(play(out.s, "b", { at: 1 }).skill).toBe("move");
     expect(play(out.s, "b", { at: null }).skill).toBe("move");
   });
 

@@ -1,10 +1,10 @@
-"""Which inputs each of grade 4's tasks takes, the right answers, and what of the program is no skill."""
+"""Which inputs each of grade 4's tasks takes, and the right answers."""
 import random
 from fractions import Fraction
 from itertools import product
 from math import gcd, lcm
 
-from chr.cover import Free, inputs
+from inputs import Free
 
 TASKS = {
     "sumof": "add two digits", "missing": "what must be added to reach a number?", "timesof": "multiply two digits",
@@ -30,47 +30,6 @@ TASKS = {
     "mirror": "finish a symmetric picture", "buildplot": "make a line plot",
     "plotrange": "largest minus smallest on a line plot", "plottotal": "the total of a line plot",
 }
-# Facts and rules that are no skills, each with the reason.
-PRUNE = {
-    "twice": "seen at a glance: 2, 4, 6 and 8 as two equal parts", "same": "handling: copying a square",
-    "filled": "handling: an empty square counts as zero", "either": "seen at a glance", "order": "assumed: which of two digits is larger",
-    "half": "seen at a glance", "copy": "handling: copying a line", "rest": "handling: copying a line",
-    "begin": "seen at a glance: where a number starts", "climb.1": "seen at a glance: where a number starts",
-    "zeros": "handling: writing zeros", "lead": "handling: no zeros in front of a number",
-    "before": "handling: copying part of a line", "after": "handling: copying part of a line",
-    "lift": "handling: copying part of a line", "end": "seen at a glance: where a number ends",
-    "shorter": "handling: crossing out a zero", "next": "assumed: counting", "nextprime": "the order of trying, seen at a glance",
-    "even": "seen at a glance: multiples up to 9", "five": "seen at a glance: multiples up to 9", "three": "seen at a glance: multiples up to 9",
-    "nine": "seen at a glance: multiples up to 9", "judge": "seen at a glance", "smallprime": "seen at a glance",
-    "kind": "seen at a glance", "scan": "seen at a glance: where the numbers and signs are",
-    "number": "seen at a glance: where the numbers and signs are", "pick": "handling: copying part of a line",
-    "single": "handling: going on to the next step", "product.3": "handling: going on to the next step",
-    "term": "handling: going on to the next step", "reach": "seen at a glance: where a number starts",
-    "front": "seen at a glance: where a number starts", "push": "handling: copying a line",
-    "pull": "handling: bringing down a digit", "euclid": "handling: going on to the next step",
-    "both.1": "handling: going on to the next step", "cancel.1": "handling: going on to the next step",
-    "pair.4": "handling: going on to the next step", "attempt.1": "handling: going on to the next step", "settle.2": "handling: going on to the next step", "six.2": "handling: going on to the next step",
-    "divide.3": "seen at a glance: what the number is", "seek": "handling: going on to the next step",
-    "spot": "seen at a glance: counting to a place", "between": "handling: going on to the next step", "tally.1": "handling: going on to the next step",
-    "tally.3": "handling: going on to the next step", "apart.1": "handling: going on to the next step",
-    "every": "seen at a glance", "onemore": "handling: going on to the next step",
-    "folded.1": "handling: going on to the next step",
-    "features": "seen at a glance", "tens": "seen at a glance: what the number is", "outward": "seen at a glance: where a number starts",
-    "equals": "seen at a glance", "widest": "seen at a glance", "alike": "seen at a glance", "match": "seen at a glance",
-    "leftmost": "seen at a glance: the first mark", "rightmost": "seen at a glance: the last mark",
-    "down": "seen at a glance: the last mark", "larger": "seen at a glance", "room.2": "seen at a glance",
-}
-# Tasks that leave marks and no answer line.
-SETS = {"factors", "expanded", "mirror"}
-# Rules that are skills although all they lead to is pruned: knowing where to look is the skill.
-KEEP = {"onto.3", "test.1", "test.2", "settle.1", "lowest.1", "multiply.3", "cut.1", "fold.1", "howmany.1", "repeating.1"}
-
-# Facts the program looks up and can also work out: the task that does. Whatever uses the fact builds on that task's skills.
-WORKED = {"plus:ab": "sumof", "plus:ad": "missing", "times:ab": "timesof", "fits:abc": "fitsin"}
-# A fact that can't be worked out is a card, unless it is left out here. A fact that can be is a card only if it is let in here:
-# the sums and products a person knows at once. Adding 0 or 1 is counting, times 0 or 1 is nothing to know, and 3 + 5 is 5 + 3.
-CARDS = {"plus:ab": lambda a, b, *_: 2 <= a <= b, "times:ab": lambda x, y, *_: 2 <= x <= y, "shapename:a": lambda f, r: r != "other"}
-
 
 # What a task is given. An int or a Fraction is that number, as it is written. The others:
 
@@ -237,11 +196,7 @@ ANSWERS = {
     "plotrange": lambda ticks, c: [max(t for t, n in zip(ticks, c) if n) - min(t for t, n in zip(ticks, c) if n)],
     "plottotal": lambda ticks, c, b: list(divmod(sum(t * n for t, n in zip(ticks, c)), b)),
 }
-# The answers of "add" and "fromdecimal" depend on how the decimals are written: see start.
-ONE = {"compare", "multiple", "prime", "comparefractions", "repeating", "anglekind", "trianglebyangles", "trianglebysides",
-       "foursides", "symmetric"}                                    # the answer is one square
-TWO = {"divide", "tomixed", "fromdecimal", "timesfraction", "lowest", "addfractions", "subtractfractions", "addmixed", "subtractmixed",
-       "tolarger", "plottotal"}                                     # the answer is two numbers
+# "add" and "fromdecimal" depend on how the decimals are written.
 
 
 # The inputs
@@ -405,57 +360,3 @@ def kinds():
         yield "plotrange", (ticks, Line([Free(tuple(range(10)))] * b)), some
         if b < 8:
             yield "plottotal", (ticks, Line([Free(tuple(range(4)))] * b), b), some
-
-
-def digits(task, args, right, takes=()):
-    """A start for a task on single digits, some of them given. right(*given) -> the others."""
-    marks = [(task, tuple((a, 0) for a in args))]
-    n = right.__code__.co_argcount
-    def check(b):
-        given, got = ([b.signs[a, 0] for a in part] for part in (args[:n], args[n:]))
-        want = list(right(*given))
-        return None if got == want else (task, given, want, got)
-    return task, marks, [((a, 0), Free(tuple(range(10)))) for a in args[:n]], list(takes), check
-
-
-def starts():
-    """The marks and squares each kind of input starts with, the conditions on it, and check(board) -> None or what went wrong."""
-    yield digits("sumof", "abto", lambda a, b: divmod(a + b, 10))
-    yield digits("missing", "wxdt", lambda w, x: ((x - w) % 10, int(w > x)))
-    yield digits("timesof", "xyto", lambda x, y: divmod(x * y, 10))
-    yield digits("fitsin", "rxdq", lambda r, x, d: [(10 * r + x) // d], [({("r", 0): 1, ("d", 0): -1}, 0, "<")])
-    for task, givens, takes in kinds():
-        one = start(task, givens, [t(givens) for t in takes])
-        if inputs(*one[2:4])[1] is not False:          # with some numbers of digits, no input fits
-            yield one
-
-
-def start(task, givens, takes):
-    names, squares = [], []
-    for k, g in enumerate(givens):
-        names.append(int(g) if isinstance(g, Place) else (f"given{k}", 0) if isinstance(g, Sign) else f"given{k}")
-        squares += [] if isinstance(g, Place) else squares_of(f"given{k}", g)
-    many = 0 if task in SETS else 2 if task in TWO else 1
-    outs = [("answer", 0)] if task in ONE else [f"answer{k}" for k in range(many)]
-    right = min((-1 - g.after for g in givens if isinstance(g, N) and g.after), default=0)
-
-    def check(b):
-        values = [seen(b, f"given{k}", g) for k, g in enumerate(givens)]
-        if task == "fromdecimal":
-            want = [int(values[0] * 10 ** givens[0].after), 10 ** givens[0].after]
-        elif task == "add":
-            want = [point(sum(values), max(g.after for g in givens))]
-        else:
-            want = ANSWERS[task](*values)
-        if task in ONE:
-            got = b.signs.get(outs[0])
-        elif task == "factors":
-            got = sorted((int(read(b, x)), int(read(b, y))) for (x, y), _ in b.index.get("entry", ()))
-        elif task == "expanded":
-            got = sorted(int(read(b, z)) for (_, z), _ in b.index.get("entry", ()))
-        elif task == "mirror":
-            got = [[b.signs[a, -1 - i] for i in range(len(right_side))] for a, right_side in zip(names, want)]
-        else:
-            got, want = [read(b, a) for a in outs], [str(w) for w in want]
-        return None if got == want else (task, values, want, got)
-    return task, [("right", (right,)), (task, (*names, *outs))], squares, takes, check

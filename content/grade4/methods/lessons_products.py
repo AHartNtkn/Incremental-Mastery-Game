@@ -1,7 +1,7 @@
 """Problems about dividing and multiplying, and what is built on them. Made as lessons.py says. Where a step uses a skill
 the player has, the walk says why it is taken and leaves the doing to them."""
-from lessons import PROGRAM, digits, number, problem, slots, step, steps, work
-from lessons_digits import digit, name_of, undone
+from lessons import digit, multiply, number, problem, slots, step, work, wrong_products
+from lessons_digits import name_of, undone
 
 
 # ---- dividing by one digit ----------------------------------------------------------------------------------------------------
@@ -31,10 +31,8 @@ def to_share(r):
 
 def divide_steps(n, d):
     """The program's places, from the left: what is brought down, how often d fits, and what is left."""
-    t = [s for k, s in steps(PROGRAM, ("divide", ("X", "D", "Q", "R")), digits(X=n, D=d)) if k == "bring"]
     q, left, out, lead = str(n // d), 0, [], ""
-    for s in t:
-        i = s.args[5]
+    for i in reversed(range(len(str(n)))):
         x, had = digit(n, i), left
         have = 10 * had + x
         f, left = divmod(have, d)
@@ -93,16 +91,6 @@ def factor(r):
     return (d, q, r.random() < .5) if "0" in str(q) else None
 
 
-def left_over(d, *ns):
-    rows = [(f"{n}", n % d, f"Divide {n} by {d}. It fits {n // d} times, and only what is left matters here: {n % d}.") for n in ns]
-    return work([f"{n} → ▢▢" for n in ns], f"Divide each by {d}. How much is left?", "|".join(str(n % d) for n in ns), rows, f"A number is a multiple of {d} only when nothing is left.")
-
-
-def wrong_left_over(d, *ns):
-    def j(f): return "|".join(str(f(n)) for n in ns)
-    return {"last digit": j(lambda n: n % 10), "last digit divided": j(lambda n: n % 10 % d), "last two divided": j(lambda n: n % 100 % d), "how often": j(lambda n: n // d), "what is missing": j(lambda n: d - n % d), "digits": j(lambda n: sum(map(int, str(n))) % d)}
-
-
 # ---- repeating patterns ----------------------------------------------------------------------------------------------------------
 
 def repeating(p, n):
@@ -121,6 +109,30 @@ def wrong_repeating(p, n):
 def pattern(r):
     k = r.randint(5, 8)
     return ("".join(r.sample("123456789", k)), r.randrange(100, 1000))
+
+
+def places_in(p, *ns):
+    """The sign at several places of one pattern."""
+    k, rows = len(p), []
+    for n in ns:
+        left = n % k
+        rows += [("left", left, f"Place {n}: take away as many {k}s as fit. Divide: how much is left?"), ("place", p[left - 1], f"Nothing is left, so place {n} is the last of a whole one: {p[-1]}." if not left else f"{left} left means {left} into the next one: {p[left - 1]}.")]
+    return slots([" ".join(p + p) + " …", *(f"place {n}: ▢▢" for n in ns)], f"The first {k} digits repeat without end. Which digit is in each place?", [p[n % k - 1] for n in ns], work("", "", "", rows, "When nothing is left, the place is the last one before the pattern starts again.")["walk"])
+
+
+def wrong_places(p, *ns):
+    k = len(p)
+    def j(f): return "|".join(str(f(n)) for n in ns)
+    return {"starts again too early": j(lambda n: p[n % k]), "always the last": j(lambda n: p[-1]), "what is left": j(lambda n: n % k), "one early": j(lambda n: p[n % k - 2]), "the last digit of the place": j(lambda n: p[(n % 10 - 1) % k])}
+
+
+def with_ends(r):
+    """Two places where the pattern ends, and one where it doesn't."""
+    p, _ = pattern(r)
+    k = len(p)
+    ns = [k * r.randrange(100 // k + 1, 1000 // k), k * r.randrange(11 // k + 1, 100 // k), r.randrange(100, 1000)]
+    r.shuffle(ns)
+    return (p, *ns) if sum(n % k == 0 for n in ns) == 2 else None
 
 
 # ---- a line for one digit, and lines added up ---------------------------------------------------------------------------------------
@@ -153,18 +165,6 @@ def lines(x, y, start=0):
 def multiply_all(x, y):
     rows = lines(x, y)
     return work(f"{x}×{y}", "Multiply.", x * y, rows, f"{x} × {y} = {x * y}.")
-
-
-def from_first_line(x, y):
-    rows = lines(x, y)
-    v = parts_of(x, y)[0][0]
-    return work([f"{x}×{y}", f"{x}×{v}={x * v}"], "The first line is done for you. How much is it all?", x * y, [(a, b, (c[:1].upper() + c[1:])) for a, b, c in rows[1:]], f"{x} × {y} = {x * y}.", given=[(f"×{v}", x * v)])
-
-
-def multiply_tens(x, y):
-    zx, zy = len(str(x)) - len(str(x).rstrip("0")), len(str(y)) - len(str(y).rstrip("0"))
-    short = y // 10 ** zy
-    return work(f"{x}×{y}", "Multiply.", x * y, [(f"×{short}", x * short, f"{y} is {short} {name_of(zy)}s. Leave the {'0' if zy == 1 else '0s'} off, and multiply by {short}."), (f"×{y}", x * y, f"Those are {name_of(zy)}s: put the {'0' if zy == 1 else f'{zy} 0s'} back at the end.")], f"{x} × {y} = {x * y}.", given=[("", x)])
 
 
 def wrong_product(x, y, *_):
@@ -215,17 +215,6 @@ def add_wholes_parts(w, a, v, c, b):
     return mixed_walk([f"{mixed(w, a, b)}+{mixed(v, c, b)}", answer_mixed()], "Add them. Keep the bottom, and make a whole if you can.", [s, t, b], b, rows, [("", w, a), ("+", v, c)], f"That is {s} and {t}/{b}.")
 
 
-def make_whole(w, a, b):
-    """The same amount, with a whole made from its parts."""
-    return mixed_walk([mixed(w, a, b), answer_mixed()], "The top is more than the bottom. Make one more whole from the parts.", [w + 1, a - b, b], b,
-                      [("", w + 1, a - b, [(f"The bottom says {b} parts make a whole. Take {b} from the {a}.", [TOP, BOTTOM]), ("Those are one more whole.", [WHOLE])])], [("", w, a)], f"{w} and {a}/{b} is {w + 1} and {a - b}/{b}.")
-
-
-def open_whole(w, a, b):
-    return mixed_walk([mixed(w, a, b), answer_mixed()], "Open one of the wholes into parts, and put them with the others.", [w - 1, a + b, b], b,
-                      [("", w - 1, a + b, [("One whole is opened, so there is one fewer.", [WHOLE]), (f"The bottom says it opens into {b} parts. Put them with the {a}.", [TOP, BOTTOM])])], [("", w, a)], f"{w} and {a}/{b} is {w - 1} and {a + b}/{b}.")
-
-
 def take_wholes_parts(w, a, v, c, b):
     rows, given = [], [("", w, a), ("−", v, c)]
     if a < c:
@@ -248,7 +237,7 @@ def parts(r, more):
     b = r.choice((5, 6, 7, 8, 9, 11, 12, 15))
     a, c = r.randrange(1, b), r.randrange(1, b)
     v = r.randrange(11, 60)
-    return (r.randrange(v + 2, 99), a, v, c, b) if (a + c > b if more == "+" else a < c if more == "open" else a > c) else None
+    return (r.randrange(v + 2, 99), a, v, c, b) if (a + c > b if more == "+" else a + c < b if more == "few" else a < c if more == "open" else a > c) else None
 
 
 def to_improper(w, a, b):
@@ -259,6 +248,17 @@ def to_improper(w, a, b):
 
 def wrong_improper(w, a, b):
     return {"adds": f"{w + a}|{b}", "loses the top": f"{w * b}|{b}", "multiplies the top": f"{w * a}|{b}", "in front": f"{w}{a}|{b}", "wholes with tops": f"{w * a + b}|{b}", "all": f"{w * (a + b)}|{b}"}
+
+
+def to_mixed(n, b):
+    w, left = divmod(n, b)
+    return slots([f"{{{n}/{b}}}", answer_mixed()], "Take the wholes out of it. What is left keeps the same bottom.", [w, left, b],
+                 work("", "", "", [("wholes", w, f"{b} parts make a whole. How often does {b} fit in {n}?"), ("left", left, f"How many parts are left? They stay over {b}.")], f"{n}/{b} is {w} and {left}/{b}.")["walk"])
+
+
+def wrong_to_mixed(n, b):
+    w, left = divmod(n, b)
+    return {"swapped": f"{left}|{w}|{b}", "at 10": f"{n // 10}|{n % 10}|{b}", "one too few": f"{w - 1}|{left + b}|{b}", "turned over": f"{w}|{b}|{left}", "loses the 0": f"{str(w).replace('0', '')}|{left}|{b}"}
 
 
 def times_fraction(k, a, b):
@@ -300,36 +300,45 @@ def wrong_compare_fractions(*pairs):
 def three_fractions(r):
     out = []
     for _ in range(2):
-        (a, b), (c, d) = ((r.randrange(2, 12), r.randrange(5, 20)) for _ in range(2))
+        (a, b), (c, d) = ((r.randrange(1, 9), r.randrange(4, 10)) for _ in range(2))
         if a >= b or c >= d or (a - c) * (b - d) <= 0 or a * d == b * c:
             return None
         out.append(((a, b), (c, d)))
-    k, m = r.sample(range(2, 7), 2)
-    a, b = r.choice(((1, 2), (2, 3), (3, 4), (2, 5), (3, 5), (4, 7), (5, 8)))
-    out.append(((a * k, b * k), (a * m, b * m)))
+    out.append(r.choice((((1, 2), (3, 6)), ((2, 3), (4, 6)), ((3, 4), (6, 8)), ((1, 3), (3, 9)), ((2, 3), (6, 9)), ((1, 4), (2, 8)), ((1, 2), (4, 8)))))
     r.shuffle(out)
     return out
+
+
+def plain_products(r):
+    """Numbers whose digits times y carry only at the front."""
+    y = r.randint(2, 4)
+    x = int(str(r.randint(5, 9)) + "".join(str(r.randint(0, 9 // y)) for _ in range(4)))
+    return (x, y) if "0" in str(x) else None
+
+
+def wrong_plain(x, y):
+    return {"adds": x + y, "a zero counts as one": int("".join(str((int(c) or 1) * y) for c in str(x))), "only the ones": x - x % 10 + x % 10 * y, "only the front": int(str(int(str(x)[0]) * y) + str(x)[1:]), "loses the front": int(str(x * y)[1:])}
 
 
 SKILLS = {
     "bring.1": (one_step, [(47, 6), (31, 4)], [(17, 5), (13, 2)], [(52, 8), (20, 3)], to_share, wrong_one_step),
     "bring.2": (long_division, (4236, 7), (75, 2), (814, 4), to_divide, wrong_long),
-    "gone.2": (shared_by, (7, 208), (3, 24), (6, 135), lambda r: (lambda f: f and f[:2])(factor(r)) and (r.randrange(103, 999), r.randint(3, 9)), lambda d, q: {"multiplies": d * q * q, "subtracts": d * q - q, "adds": d * q + q, "loses the 0": str(d).replace("0", "") if "0" in str(d) else -1}),
-    "undo.3": (undo_times, (6, 408), (3, 24), (7, 135, False), factor, wrong_undo_times),
-    "undo.4": (undo_sharing, (46, 208), (3, 24), (17, 35), lambda r: (r.randrange(13, 99), r.randrange(103, 999)), lambda d, q: {"divides": q // d, "subtracts": q - d, "adds": q + d, **wrong_product(q, d)}),
-    "group7.1": (left_over, (7, 4725, 939), (8, 75, 96), (7, 330, 218), lambda r: (r.choice((7, 8)), r.randrange(1000, 10000), r.randrange(1000, 10000)), wrong_left_over),
-    "repeating.1": (repeating, ("4719", 30), ("382", 13), ("61527", 45), pattern, wrong_repeating),
-    "line.2": (line_for, (283, 4, 1), (42, 3, 1), (309, 6, 2), lambda r: (r.randrange(1001, 9999), r.randint(3, 9), r.randint(1, 3)), wrong_line),
-    "total.1": (from_first_line, (283, 47), (31, 24), (506, 38), lambda r: (r.randrange(101, 999), r.randrange(111, 999)), wrong_product),
+    "gone.2": (shared_by, (208, 7), (24, 3), (135, 6), lambda r: (lambda f: f and (f[1], f[0]))(factor(r)), lambda d, q: {"multiplies": d * q * q, "subtracts": d * q - q, "adds": d * q + q, "loses the 0": str(d).replace("0", "")}),
+    "undo.3": (undo_times, (6, 408), (3, 24), (7, 135), lambda r: (lambda f: f and f[:2])(factor(r)), wrong_undo_times),
+    "undo.4": (undo_sharing, (6, 208), (3, 24), (8, 35), lambda r: (r.randint(3, 9), r.randrange(103, 999)), lambda d, q: {"divides": q // d, "subtracts": q - d, "adds": q + d, "carries nothing": wrong_products(q, d)["carries nothing"]}),
+    "repeating.1": (repeating, ("4719", 30), ("382", 13), ("61527", 43), lambda r: (lambda f: f if f[1] % len(f[0]) else None)(pattern(r)), wrong_repeating),
     "multiply.1": (multiply_all, (283, 407), (31, 24), (506, 38), lambda r: (r.randrange(101, 999), r.randint(1, 9) * 100 + r.randint(1, 9)), wrong_product),
-    "multiply.3": (multiply_tens, (283, 460), (34, 20), (65, 700), lambda r: (r.randrange(101, 999), r.randrange(12, 99) * r.choice((10, 100))), wrong_product),
-    "regroup.2": (make_whole, (3, 9, 7), (2, 6, 5), (12, 13, 8), lambda r: (lambda b: (r.randrange(9, 99), b + r.randrange(1, b), b))(r.choice((5, 6, 7, 8, 9, 11, 12, 15))), lambda w, a, b: {"keeps the top": f"{w + 1}|{a}|{b}", "at 10": f"{w + 1}|{a - 10}|{b}", "forgets the whole": f"{w}|{a - b}|{b}"}),
-    "lend.2": (open_whole, (3, 2, 7), (2, 1, 5), (12, 5, 8), lambda r: (lambda b: (r.randrange(9, 99), r.randrange(1, b), b))(r.choice((5, 6, 7, 8, 9, 11, 12, 15))), lambda w, a, b: {"as 10": f"{w - 1}|{a + 10}|{b}", "as 1": f"{w - 1}|{a + 1}|{b}", "keeps the whole": f"{w}|{a + b}|{b}"}),
+    "multiply.3": (line_for, (283, 4, 1), (42, 3, 1), (309, 6, 2), lambda r: (r.randrange(1001, 9999), r.randint(3, 9), r.randint(1, 3)), wrong_line),
     "lend.1": (take_wholes_parts, (5, 6, 2, 4, 7), (3, 2, 1, 1, 5), (18, 7, 6, 2, 9), lambda r: parts(r, "−"), lambda w, a, v, c, b: {"takes the bottoms": f"{w - v}|{a - c}|0", "adds the parts": f"{w - v}|{a + c}|{b}", "adds the wholes": f"{w + v}|{a - c}|{b}"}),
-    "addmixed.1": (add_wholes_parts, (3, 5, 2, 4, 7), (1, 1, 2, 3, 5), (14, 7, 8, 6, 9), lambda r: parts(r, "+"), wrong_add_mixed),
+    "addmixed.1": (add_wholes_parts, (3, 5, 2, 4, 7), (1, 3, 2, 4, 5), (14, 7, 8, 6, 9), lambda r: parts(r, "+"), wrong_add_mixed),
     "subtractmixed.1": (take_wholes_parts, (5, 2, 2, 4, 7), (3, 1, 1, 2, 5), (18, 2, 6, 7, 9), lambda r: parts(r, "open"), wrong_take_mixed),
-    "toimproper.1": (to_improper, (4, 3, 7), (2, 1, 5), (12, 5, 8), lambda r: (lambda b: (r.randrange(11, 60), r.randrange(1, b), b))(r.randrange(6, 16)), wrong_improper),
+    "toimproper.1": (to_improper, (4, 3, 7), (2, 1, 5), (12, 5, 8), lambda r: (lambda b: (r.randrange(11, 99), r.randrange(1, b), b))(r.randrange(6, 10)), wrong_improper),
     "timesfraction.1": (times_fraction, (5, 3, 7), (4, 2, 5), (13, 5, 8), lambda r: (lambda b, k: (lambda a: (k, a, b) if k * a % b else None)(r.randrange(2, b)))(r.randrange(6, 10), r.randrange(11, 60)), wrong_times_fraction),
     "smallerparts.1": (smaller_parts, (3, 7, 4), (2, 5, 2), (5, 8, 6), lambda r: (lambda b: (r.randrange(2, b), b, r.randrange(6, 40)))(r.randrange(6, 10)), wrong_smaller),
     "comparefractions.1": (compare_fractions, [((3, 5), (5, 8)), ((4, 6), (6, 9))], [((2, 3), (3, 4)), ((1, 2), (2, 5))], [((5, 9), (4, 7)), ((3, 8), (6, 16))], three_fractions, wrong_compare_fractions),
+    "digitproduct.1": (multiply, (5213, 3), (32, 3), (904, 2), plain_products, wrong_plain),
+    "timeswhat.1": (lambda d, q: undo_times(d, q, False), (8, 306), (4, 21), (6, 145), lambda r: (lambda f: f and f[:2])(factor(r)), wrong_undo_times),
+    "repeating.2": (places_in, ("4719", 28, 30), ("382", 12, 13), ("61527", 45, 20), with_ends, wrong_places),
+    "addwholes.1": (add_wholes_parts, (3, 2, 2, 4, 7), (1, 1, 2, 3, 5), (14, 2, 8, 5, 9), lambda r: parts(r, "few"), lambda w, a, v, c, b: {"adds the bottoms": f"{w + v}|{a + c}|{2 * b}", "makes a whole": f"{w + v + 1}|{a + c}|{b}", "multiplies the tops": f"{w + v}|{a * c}|{b}"}),
+    "tomixed.1": (to_mixed, (31, 7), (11, 5), (101, 8), lambda r: (lambda b: (r.randrange(23, 110) * b + r.randrange(1, b), b))(r.randrange(6, 10)), wrong_to_mixed),
 }

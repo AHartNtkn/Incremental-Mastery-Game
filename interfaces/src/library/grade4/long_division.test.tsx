@@ -81,7 +81,7 @@ describe("Divide by a longer number", () => {
   it("each digit tried has the skill of what is there", () => {
     expect(skill(run("84", "21", [P(0), P(1)]), Q(4))).toBe("estimate.1");
     expect(skill(run("2715", "28", [P(0), P(1), P(2)]), Q(9))).toBe("estimate.2");
-    expect(skill(run("84", "84", [P(0), P(1)]), Q(1))).toBe("group39.1");
+    expect(skill(run("84", "84", [P(0), P(1)]), Q(1))).toBe("tooshort.1");
     expect(skill(run("84", "21", [P(0), P(1), Q(5)]), Q(4))).toBe("judged.2");
     expect(skill(run("84", "21", [P(0), P(1), Q(4)]), Q(4))).toBe("move");
   });
@@ -91,12 +91,12 @@ describe("Divide by a longer number", () => {
     expect(skill(s, P(1))).toBe("divide.2");
     expect(out(play(s, [P(1), P(0), Q(2), L(0, 6)]))).toEqual(["2", "6"]);
   });
-  it("more.1: a later digit brought out of order", () => {
+  it("bring.2: a later digit brought out of order", () => {
     const s = run("9072", "28", LONG.slice(0, 10));
-    expect(skill(s, P(3))).toBe("more.1");
+    expect(skill(s, P(3))).toBe("bring.2");
     expect(out(play(s, [P(3)]))).toEqual(["3", "62"]);
   });
-  it("group39.1: no digit where a 0 belongs leaves the 0 out", () => {
+  it("tooshort.1: no digit where a 0 belongs leaves the 0 out", () => {
     const s = run("2142", "21", [P(0), P(1), Q(1), L(0, 0), P(2), P(3), Q(2), L(0, 0)]);
     expect(out(s)).toEqual(["12", "0"]);
   });
@@ -118,9 +118,9 @@ describe("Divide by a longer number", () => {
     expect(stamped(t)).toBe("12");
     expect(t.stamp!.marbles.map((m) => [m.at, m.v])).toEqual([[1, 1]]);
   });
-  it("judged.1: the ten forgotten", () => {
+  it("take.1: the ten forgotten", () => {
     const s = run("9072", "28", [P(0), P(1), Q(3), M(0, 1)]);
-    expect(skill(s, L(0, 6))).toBe("judged.1");
+    expect(skill(s, L(0, 6))).toBe("take.1");
     expect(out(play(s, [L(0, 6), L(1, 1)]))).toEqual(["3", "16"]);
   });
   it("judged.2: a guess too large kept and taken away gives nonsense", () => {

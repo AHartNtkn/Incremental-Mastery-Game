@@ -9,7 +9,7 @@ function pull(s: S, k: number, over: boolean, r: number, i: number) {
     return d.piece === `pull${r}.${i}` && c?.k === k && c.way === (over ? "over" : "under");
   });
   expect(found.length).toBe(1);
-  expect(found[0].step).toEqual({ skill: "missing.1" });
+  expect(found[0].step).toEqual({ skill: "gap.2" });
   return found[0].to;
 }
 
