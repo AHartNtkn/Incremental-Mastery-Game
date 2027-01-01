@@ -88,13 +88,6 @@ export function observeSameDay(m: Memory, u: string, ok: boolean, grade: Grade =
   m[u] = { s: sShortTerm(cur.s, g), d: nextD(cur.d, g), last: cur.last, mastered: ok ? cur.mastered || grade !== "hard" : false };
 }
 
-/** ∫_a^b recall(s, age) d(age): the forgetting curve's antiderivative (recall is 1 at ages ≤ 0). */
-export function recallIntegral(s: number, a: number, b: number): number {
-  const F = (x: number) => (s / (FACT * (DECAY + 1))) * Math.pow(1 + (FACT * x) / s, DECAY + 1);
-  const lo = Math.max(a, 0), hi = Math.max(b, 0);
-  return Math.max(0, Math.min(b, 0) - a) + (hi > lo ? F(hi) - F(lo) : 0);
-}
-
 /** How a problem was met on one posing (note 129 §3): solved, at the grade of its time against par, or
  *  "again" when its solution was shown to the player (worked example, correction) or the attempt failed. */
 export type Exposure = Grade | "again";

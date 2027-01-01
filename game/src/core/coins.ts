@@ -1,14 +1,12 @@
 // Coins: the second currency (design.md "Two currencies, two jobs", A8, A9).
 //
-// - Real time: every built building produces coins all the time, whether or not the player plays. Finishing a
-//   lesson or review never pays coins ("Two currencies, two jobs"). A lesson matters to coins only by adding a
-//   building, and a review only through the memory amplifier.
-// - Building i produces F · φ · c · A_i · m_i(t) coins a day: c the coin unit, A_i = Π_{ℓ ≤ upgrades of i} k_ℓ its
+// - Every built building produces coins while the game is open, with nothing to collect, and none while it is closed.
+//   Finishing a lesson or review never pays coins ("Two currencies, two jobs"). A lesson matters to coins only by
+//   adding a building, and a review only through the memory amplifier.
+// - Building i produces F · c · A_i · m_i(t) coins an hour of play: c the coin unit, A_i = Π_{ℓ ≤ upgrades of i} k_ℓ its
 //   upgrade factor, m_i(t) the memory amplifier of its skill (note 76 Prop. 7: "how well the player remembers
 //   their skills multiplies what coin upgrades produce"), F = 1 + Σ_p B_p over the puzzles of the monuments
-//   bought (A9 "How puzzles pay"), and φ = n / d how fast the player is learning: n skills learned over d, the
-//   days since the town was founded, counting the current one ("Their rate grows with how fast the player is
-//   learning"; docs/theory/161 §5).
+//   bought (A9 "How puzzles pay").
 // - An upgrade costs g^J · b(ℓ), J every purchase so far, monuments included, ℓ the upgrades its building
 //   has (A8 "What coins buy"); a monument costs g^J times its base (A9). Upgrade ℓ needs gate(ℓ) skills learned
 //   (design.md: "some coin upgrades can't be bought until the player has learned ... more").
@@ -18,17 +16,13 @@
 
 import { COIN_BASE_PRODUCTION } from "./constants.generated";
 import { noSchedule, type CoinSchedule } from "./coin-schedule";
-import { TARGET, recall, recallIntegral, type Memory } from "./memory";
+import { TARGET, recall, type Memory } from "./memory";
 import { addSolution, gap, puzzleBonus, type MetricBounds } from "./puzzles";
 import type { Node } from "../content/schema";
 
 export type Coins = {
   /** Coins held. */
   m: number;
-  /** Lattice time up to which production has been added. */
-  t: number;
-  /** Lattice day the town was founded: the days of the learning pace φ are counted from here. */
-  start: number;
   /** Each building's upgrades bought, by node id (absent = 0). */
   levels: Record<string, number>;
   /** Each building's upgrades in the order the player chose them, as indices into its set (only the count
@@ -42,7 +36,7 @@ export type Coins = {
   fronts: Record<string, number[][]>;
 };
 
-export const newCoins = (t: number): Coins => ({ m: 0, t, start: Math.floor(t), levels: {}, looks: {}, bought: 0, monuments: [], fronts: {} });
+export const newCoins = (): Coins => ({ m: 0, levels: {}, looks: {}, bought: 0, monuments: [], fronts: {} });
 
 /** What the coins need of a puzzle: its monument, its metrics' worst and ideal values, the gap of its curated
  *  solutions g_best and its ε (interfaces/src/library/puzzle.ts). */
@@ -97,51 +91,17 @@ export function amplifier(mem: Memory, unit: string, t: number): number {
   return Math.log1p(u.s) * Math.min(1, recall(u.s, t - u.last) / TARGET);
 }
 
-/** ∫ amplifier dt from t0 to t1, on the memory in force over that whole span. */
-export function amplifierDays(mem: Memory, unit: string, t0: number, t1: number): number {
-  const u = mem[unit];
-  if (!u) return 0;
-  const a = t0 - u.last, b = t1 - u.last;
-  const held = Math.max(0, Math.min(b, u.s) - a);
-  const after = b > u.s ? recallIntegral(u.s, Math.max(a, u.s), b) / TARGET : 0;
-  return Math.log1p(u.s) * (held + after);
-}
-
-/** The days counted by the learning pace at t: the days since the town was founded, the current one included. */
-const daysIn = (c: Coins, t: number) => Math.floor(t) - c.start + 1;
-
-/** How fast the player is learning at t, φ = n / d: skills learned over days so far. */
-export function pace(c: Coins, nodes: Node[], built: (id: string) => boolean, t: number): number {
-  return nodes.filter((n) => built(n.id)).length / daysIn(c, t);
-}
-
-/** Building n's coins a day before the learning pace, at t: F · c · A_i · m_i(t), 0 unless built. */
-const own = (c: Coins, mem: Memory, n: Node, built: (id: string) => boolean, t: number) =>
+/** Building n's coins an hour of play at t: F · c · A_i · m_i(t), 0 unless built. */
+export const buildingIncome = (c: Coins, mem: Memory, n: Node, built: (id: string) => boolean, t: number) =>
   built(n.id) ? puzzleFactor(c) * COIN_BASE_PRODUCTION * upgradeFactor(c, n.id) * amplifier(mem, n.unit, t) : 0;
 
-/** Building n's coins a day at t: φ · F · c · A_i · m_i(t). */
-export const buildingIncome = (c: Coins, mem: Memory, nodes: Node[], n: Node, built: (id: string) => boolean, t: number) =>
-  pace(c, nodes, built, t) * own(c, mem, n, built, t);
-
-/** The town's coins a day at t. */
+/** The town's coins an hour of play at t. */
 export const income = (c: Coins, mem: Memory, nodes: Node[], built: (id: string) => boolean, t: number) =>
-  pace(c, nodes, built, t) * nodes.reduce((a, n) => a + own(c, mem, n, built, t), 0);
+  nodes.reduce((a, n) => a + buildingIncome(c, mem, n, built, t), 0);
 
-/** Add the production from c.t to t, day by day since φ changes at each new day. Memory and the buildings built
- *  must be those in force over the whole span. */
-export function accrue(c: Coins, mem: Memory, nodes: Node[], built: (id: string) => boolean, t: number): Coins {
-  if (t <= c.t) return c;
-  const F = puzzleFactor(c);
-  const learned = nodes.filter((n) => built(n.id));
-  let made = 0;
-  for (let a = c.t; a < t; ) {
-    const b = Math.min(t, Math.floor(a) + 1);
-    const phi = learned.length / daysIn(c, a);
-    made += phi * learned.reduce((s, n) => s + F * COIN_BASE_PRODUCTION * upgradeFactor(c, n.id) * amplifierDays(mem, n.unit, a, b), 0);
-    a = b;
-  }
-  return { ...c, m: c.m + made, t };
-}
+/** Add `hours` of play's production at the rate at t. The game adds it every second (game.ts settle). */
+export const produce = (c: Coins, mem: Memory, nodes: Node[], built: (id: string) => boolean, t: number, hours: number): Coins =>
+  ({ ...c, m: c.m + income(c, mem, nodes, built, t) * hours });
 
 /** A monument's base price, or undefined while the schedule prices none. */
 export const monumentBase = (id: string): number | undefined => schedule.monuments[id];
@@ -158,7 +118,7 @@ export function canBuyMonument(c: Coins, id: string, open: boolean): boolean {
   return open && p !== undefined && !c.monuments.includes(id) && c.m >= p;
 }
 
-/** Buy a monument, which opens its puzzle. Production must have been accrued to now first. */
+/** Buy a monument, which opens its puzzle. Production must have been added up to now first. */
 export function buyMonument(c: Coins, id: string, open: boolean): Coins {
   if (!open) throw new Error("not open");
   if (c.monuments.includes(id)) throw new Error("already bought");
@@ -168,8 +128,8 @@ export function buyMonument(c: Coins, id: string, open: boolean): Coins {
   return { ...c, m: c.m - p, bought: c.bought + 1, monuments: [...c.monuments, id] };
 }
 
-/** Record a solution's scores on puzzle p, whose monument must be bought. Production must have been accrued
- *  to now first: the new factor applies from now on. */
+/** Record a solution's scores on puzzle p, whose monument must be bought. Production must have been added
+ *  up to now first: the new factor applies from now on. */
 export function recordSolution(c: Coins, p: string, scores: number[]): Coins {
   const terms = puzzles[p];
   if (!terms) throw new Error(`no puzzle ${p}`);
@@ -197,7 +157,7 @@ export function canBuy(c: Coins, id: string, learned: number): boolean {
   return !!item && unlocked(item, learned) && c.m >= price(item, c);
 }
 
-/** Buy an upgrade, `look` one of the building's upgrades not yet picked. Production must have been accrued first. */
+/** Buy an upgrade, `look` one of the building's upgrades not yet picked. Production must have been added up to now first. */
 export function buyItem(c: Coins, item: CoinItem, built: (id: string) => boolean, learned: number): Coins {
   if (!built(item.node) || item.level !== levelOf(c, item.node) + 1 || item.level > maxLevel()) throw new Error("not open");
   if (!unlocked(item, learned)) throw new Error("locked");
@@ -208,9 +168,9 @@ export function buyItem(c: Coins, item: CoinItem, built: (id: string) => boolean
   return { ...c, m: c.m - p, bought: c.bought + 1, levels: { ...c.levels, [item.node]: item.level }, looks: { ...c.looks, [item.node]: [...had, item.look!] } };
 }
 
-/** What building n's next upgrade adds to its coins a day now: (k_ℓ − 1) times its current production. */
-export function levelGain(c: Coins, mem: Memory, nodes: Node[], n: Node, built: (id: string) => boolean, t: number): number {
+/** What building n's next upgrade adds to its coins an hour now: (k_ℓ − 1) times its current production. */
+export function levelGain(c: Coins, mem: Memory, n: Node, built: (id: string) => boolean, t: number): number {
   const item = nextLevel(c, n.id);
   if (!item) return 0;
-  return (schedule.k[item.level - 1] - 1) * buildingIncome(c, mem, nodes, n, built, t);
+  return (schedule.k[item.level - 1] - 1) * buildingIncome(c, mem, n, built, t);
 }

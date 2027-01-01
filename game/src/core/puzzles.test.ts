@@ -66,7 +66,7 @@ describe("monuments are bought with coins and open their puzzle (note 88 §4c Ru
   it("buys at the schedule's price once open, then pays the puzzle's bonus into F from then on", () => {
     setCoinSchedule({ ...saved, bonuses: { field: 0.5 }, monuments: { m: 100 } });
     setPuzzles(terms);
-    let c = { ...newCoins(0), m: 150 };
+    let c = { ...newCoins(), m: 150 };
     expect(canBuyMonument(c, "m", false)).toBe(false);
     expect(() => buyMonument(c, "m", false)).toThrow(/not open/);
     expect(canBuyMonument(c, "m", true)).toBe(true);
@@ -84,8 +84,8 @@ describe("monuments are bought with coins and open their puzzle (note 88 §4c Ru
   });
   it("is not for sale while the schedule prices no monument", () => {
     setCoinSchedule({ ...saved, monuments: {} });
-    expect(canBuyMonument({ ...newCoins(0), m: 1e9 }, "m", true)).toBe(false);
-    expect(() => buyMonument({ ...newCoins(0), m: 1e9 }, "m", true)).toThrow(/not priced/);
+    expect(canBuyMonument({ ...newCoins(), m: 1e9 }, "m", true)).toBe(false);
+    expect(() => buyMonument({ ...newCoins(), m: 1e9 }, "m", true)).toThrow(/not priced/);
     setCoinSchedule(saved);
   });
 });

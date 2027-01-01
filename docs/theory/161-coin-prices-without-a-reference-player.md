@@ -1,5 +1,9 @@
 # 161. Coin prices without a reference player
 
+**Now (2027-01-01):** coins come in only while the game is open, and the learning pace n/d (§5) is gone: design.md "Two
+currencies, two jobs" no longer asks for equal coins across players. What §§4–7 derive from either, the price ladder
+in lesson time and the wall in days included, has to be worked out again by the hour of play before coins turn on.
+
 **Status:** open (Claude, 2026-12-07; rewritten 2026-12-08). Coin income is real-time production from buildings
 (§2) scaled by the learning pace n/d (§5); targets are about the expected player (§3); puzzle bonuses follow from the wall with no fixed cap on their
 number (§6). Open: the price ladder (§7). Governs:
