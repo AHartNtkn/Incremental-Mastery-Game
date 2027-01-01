@@ -68,7 +68,7 @@
 
 **The interface sits on the town.** The game is shown over the town: a small counter of what the player has, plus the bubbles, bars and cards, with no task list, menu bar or side panel. The screen doesn't have to show the whole town at once. The player may see only part of it at a time.
 
-**Tasks come to the player.** When a building has something to do, a bubble appears over it, and doing the task clears the bubble. The task opens in a card over the town and closes when it's done. The player never decides when a review comes up. It comes up when it's due.
+**Tasks come to the player.** When a building has something to do, it glows and the bar under it turns gold, and doing the task ends the glow. A skill that can be started shows as a book on its plot. The task opens in a card over the town and closes when it's done. The player never decides when a review comes up. It comes up when it's due.
 
 **One tap.** A bubble is the whole offer: it shows what it costs and what it brings, and one tap does it, with no confirming step.
 
