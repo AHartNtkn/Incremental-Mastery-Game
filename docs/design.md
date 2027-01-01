@@ -66,7 +66,7 @@
 
 **The town is the screen.** The player looks at a town they are building up. Each skill they learn becomes a building, and the town gets more varied as it grows, so there is always something new to see. The player doesn't place buildings. The layout and the art are ours.
 
-**The interface sits on the town.** The game is shown over the town: a small counter of what the player has, plus the bubbles, bars and cards, with no task list, menu bar or side panel. The screen doesn't have to show the whole town at once. The player may see only part of it at a time.
+**The interface sits on the town.** The game is shown over the town: a small counter of what the player has, plus the bars, their small text, the cards, and arrows at the screen's edge toward what can be done out of view, with no task list, menu bar or side panel. The screen doesn't have to show the whole town at once. The player may see only part of it at a time.
 
 **Tasks come to the player.** When a building has something to do, it glows and the bar under it turns gold, and doing the task ends the glow. A skill that can be started shows as a book on its plot. The task opens in a card over the town and closes when it's done. The player never decides when a review comes up. It comes up when it's due.
 
