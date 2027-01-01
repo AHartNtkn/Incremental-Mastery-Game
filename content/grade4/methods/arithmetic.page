@@ -304,8 +304,10 @@ rule expanded.none: k at 1..7; s in 0 _
 
 # ==== Is the number in row 1 a multiple of the digit in row 2? 2 and 5 show in the last digit, 3 and 9 in the sum of the digits,
 # 4 in the last two digits, and 6 is 2 and 3 together. 7 and 8 need dividing.
-rule multiple.last: d in 2 5; x in 0..9; a = 'n' if x % d else 'y'
-  multiple (2,7) d (1,7) x ==> (3,0) a
+rule multiple.two: x in 0..9; a = 'n' if x % 2 else 'y'
+  multiple (2,7) 2 (1,7) x ==> (3,0) a
+rule multiple.five: x in 0..9; a = 'n' if x % 5 else 'y'
+  multiple (2,7) 5 (1,7) x ==> (3,0) a
 rule multiple.even: x in 0..9; a = 'n' if x % 2 else 'y'
   multiple (2,7) 6 (1,7) x ==> (4,0) a
 rule multiple.odd:
@@ -324,14 +326,13 @@ rule multiple.three: k at 1..6; d in 3 6; u in 0..9; a = 'n' if u % 3 else 'y'
   multiple (2,7) d (1,k) _ (4,k+1) u ==> (3,0) a
 rule multiple.nine: k at 1..6; u in 0..9; a = 'n' if u % 9 else 'y'
   multiple (2,7) 9 (1,k) _ (4,k+1) u ==> (3,0) a
-rule multiple.two: x in 0..9 _; y in 0..9
+rule multiple.four: x in 0..9 _; y in 0..9
   multiple (2,7) 4 (1,6) x y ==> (13,0) raw _ _ _ _ _ x y (15,0) / _ _ _ _ _ _ 4 _
 rule multiple.left: r in 0..9; a = 'n' if r else 'y'
   multiple (18,7) r ==> (3,0) a
 plan multiple
   when 2,7 4: 14 = 12
-  when 2,7 7: / 15: 1 #7
-  when 2,7 8: / 15: 1 #8
+  when 2,7 7 8: / 15: 1 2
 
 # ==== Factors. The row 1 + k says y if k is one, with k behind it and the other factor in it. Each k has 44 rows: k, its square
 # compared with the number, and then the test. "done" comes when the square is not less than the number, or after 9.
@@ -435,11 +436,11 @@ plan smallerparts
 plan comparefractions
   <> 8: 1 3
   <> 13: 2 4
-  when 9,0 < & 14,0 <: * 18: 1 4
-  when 9,0 < & 14,0 <: * 18+22: 3 2
-  when 9,0 > & 14,0 >: * 18: 1 4
-  when 9,0 > & 14,0 >: * 18+22: 3 2
-  <> 90: 19 19+22
+  when 16,0 how: * 18: 1 4
+  when 16,0 how: * 18+22: 3 2
+  when 16,0 how: <> 90: 19 19+22
+rule comparefractions.unclear: a in < >
+  comparefractions (9,0) a (14,0) a ==> (16,0) how
 rule comparefractions.look: a b in < = >; c = a if b == '=' else '>' if b == '<' else '<'; if a == '=' or b != a
   comparefractions (9,0) a (14,0) b ==> (5,0) c
 rule comparefractions.cross: a in < = >

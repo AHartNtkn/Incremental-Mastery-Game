@@ -186,7 +186,7 @@ def count(program):
 
 
 def solve(program, problem, seed=0):
-    """(the largest filling, the moves made, in a random order)"""
+    """(the largest filling, the moves made, in a random order: the rule, the cells it filled and the cells it looked at)"""
     rnd, page, made, todo = random.Random(seed), {}, [], []
 
     def write(new):
@@ -205,13 +205,13 @@ def solve(program, problem, seed=0):
                     else:
                         env = r.table.get(tuple(env[n] for n in r.names))
                         if env is not None:
-                            todo.append((r.name, {base + o: env.get(s, s) for o, s in writes}))
+                            todo.append((r.name, {base + o: env.get(s, s) for o, s in writes}, [base + o for o, _ in have]))
 
     write({r * ROW + c: s for (r, c), s in problem.items()})
     while todo:
         i = rnd.randrange(len(todo))
         todo[i], todo[-1] = todo[-1], todo[i]
-        name, writes = todo.pop()
+        name, writes, reads = todo.pop()
         new = {}
         for cell, s in writes.items():
             old = page.get(cell)
@@ -222,7 +222,7 @@ def solve(program, problem, seed=0):
             elif old != s:
                 raise Clash(name, divmod(cell, ROW), old, s)
         if new:
-            made.append((name, {divmod(c, ROW): s for c, s in writes.items()}))
+            made.append((name, tuple(new), reads))
             write(new)
     return {divmod(c, ROW): s for c, s in page.items()}, made
 
