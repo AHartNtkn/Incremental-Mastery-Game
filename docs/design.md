@@ -89,9 +89,9 @@
 
 ## Part A. The design
 
-### A3. Where inspiration comes from
+### A3. Where coins come from
 
-**Where inspiration comes from.** Every skill you've learned is a building, and every building adds to the town's income while you play. Nothing comes in while the game is closed. The income gathers at the town center until you collect it. The town center fills in about 10 minutes of play, and stops filling when full until you collect. You never have to do a review to collect. The exact amounts are worked out from the economy's rules, not picked by hand.
+**Where coins come from.** Every skill you've learned is a building, and every building makes coins while you play. Nothing comes in while the game is closed, or once it's been left untouched for about 10 minutes. A building makes more the better you know its skill and the more upgrades it has. When its review comes due, it makes nothing until you do the review. The town's total is multiplied by the puzzle bonuses. The exact amounts are worked out from the economy's rules, not picked by hand.
 
 **Reviews grow income.** The better you know a skill, the more its building adds to the town's income. Each good review raises that, and a failed review lowers it. Every skill counts the same, so reviewing an old skill pays as much as reviewing a new one.
 
@@ -132,8 +132,6 @@
 **Twelve upgrades per building.** Each building has twelve coin upgrades.
 
 **Upgrades weigh as much as puzzles.** When every upgrade is bought, the upgrades together multiply the town's coin income by as much as all the puzzles do when every one is solved as well as it can be. The last few upgrades of a building may add only a little.
-
-**How coins come in.** Every building produces coins while the game is open, and none while it's closed. Its upgrades multiply what it produces, and so does how well you know its skill: the longer until its next review, the more it makes, and it makes less once a review is overdue. The town's total is multiplied by the puzzle bonuses.
 
 ### A9. Monuments and puzzles
 
