@@ -629,7 +629,8 @@ def wrong_range(low, *counts):
 def over_ticks(low, *counts):
     fig, have = crosses(low, *counts), over_each(low, counts)
     rows = [(f"{n}×{v}", n * v, f"Over {v} there {'is one ×' if n == 1 else f'are {n} ×s'}, each {v} feet long. How long are they together?") for v, n in have]
-    return slots([f"over {v}: ▢▢" for v, _ in have], "Each × is one ribbon, and its length in feet is under it. How long are the ribbons over each number together?", [n * v for v, n in have], shown(rows, "How many there are, times the number under them."), figure=fig)
+    each = [f"{v}: ▢▢" for v, _ in have]
+    return drawn_slots(fig, ["  ".join(each[:2]), *each[2:]], "Each × is one ribbon, and its length in feet is under it. How long are the ribbons over each number together?", [n * v for v, n in have], rows, "How many there are, times the number under them.")
 
 
 def wrong_over_ticks(low, *counts):
@@ -653,15 +654,15 @@ def whole_plot(low, *counts):
 
 
 def draw_whole_plot(r):
-    counts = [r.randrange(1, 8) for _ in range(5)]
-    counts[r.randrange(1, 4)] = 0
+    counts = [r.randrange(1, 7) for _ in range(4)]
+    counts[r.randrange(1, 3)] = 0
     return (r.randrange(3, 6), *counts)
 
 
 def wrong_whole_plot(low, *counts):
     have = over_each(low, counts)
     s = sum(v * n for v, n in have)
-    return {"each number once": sum(v for v, _ in have), "every number once": sum(low + i for i in range(len(counts))), "counts them": sum(counts), "an empty one counts": sum((low + i) * (n or 1) for i, n in enumerate(counts)), "forgets the last": s - have[-1][0] * have[-1][1], "forgets the first": s - have[0][0] * have[0][1], "places for numbers": sum((i + 1) * n for i, n in enumerate(counts)), "only the last two": sum(v * n for v, n in have[-2:])}
+    return {"each number once": sum(v for v, _ in have), "every number once": sum(low + i for i in range(len(counts))), "counts them": sum(counts), "an empty one counts": sum((low + i) * (n or 1) for i, n in enumerate(counts)), "forgets the last": s - have[-1][0] * have[-1][1], "forgets the first": s - have[0][0] * have[0][1], "places for numbers": sum((i + 1) * n for i, n in enumerate(counts)), "takes the heights as the numbers": sum(n * n for _, n in have)}
 
 
 PARTS = {4: "quarters", 8: "eighths", 6: "sixths", 5: "fifths"}

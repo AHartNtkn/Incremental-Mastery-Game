@@ -116,8 +116,8 @@ def places_in(p, *ns):
     k, rows = len(p), []
     for n in ns:
         left = n % k
-        rows += [("left", left, f"Place {n}: take away as many {k}s as fit. Divide: how much is left?"), ("place", p[left - 1], f"Nothing is left, so place {n} is the last of a whole one: {p[-1]}." if not left else f"{left} left means {left} into the next one: {p[left - 1]}.")]
-    return slots([" ".join(p + p) + " …", *(f"place {n}: ▢▢" for n in ns)], f"The first {k} digits repeat without end. Which digit is in each place?", [p[n % k - 1] for n in ns], work("", "", "", rows, "When nothing is left, the place is the last one before the pattern starts again.")["walk"])
+        rows += [(f"{n}÷{k} left", left, f"Place {n}: take away as many {k}s as fit. Divide: how much is left?"), ("place", p[left - 1], f"Nothing is left, so place {n} is the last of a whole one: {p[-1]}." if not left else f"{left} left means {left} into the next one: {p[left - 1]}.")]
+    return slots([f"{p}{p}…", *(f"place {n}: ▢▢" for n in ns)], f"The first {k} digits repeat without end. Which digit is in each place?", [p[n % k - 1] for n in ns], work("", "", "", rows, "When nothing is left, the place is the last one before the pattern starts again.", [("signs", p)])["walk"])
 
 
 def wrong_places(p, *ns):

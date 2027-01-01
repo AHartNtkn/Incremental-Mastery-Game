@@ -431,14 +431,16 @@ def wrong_already(*fs):
     return {"all": j(lambda a, b: 1), "none": j(lambda a, b: 0), "both prime": j(lambda a, b: is_prime(a) and is_prime(b)), "one is prime": j(lambda a, b: is_prime(a) or is_prime(b)), "turned round": j(lambda a, b: gcd(a, b) > 1)}
 
 
-def three_already(r):
-    def ok(a, b): return a < b < 1000 and a > 10 and all(a % p or b % p for p in (2, 3, 5, 7))
+def two_already(r):
+    """One that is done and one that isn't, in which not many divisions settle it."""
     out = []
-    while len(out) < 3:
-        g = r.choice((1, 11, 13, 17)) if len(out) != 1 else 1
+    for g in (1, r.choice((11, 13, 17, 19))):
         a, b = g * r.randrange(2, 90 // g + 2), g * r.randrange(3, 300 // g + 3)
-        if ok(a, b) and (gcd(a, b) > 1) == (g > 1):
-            out.append((a, b))
+        if not 10 < a < b or any(a % p == b % p == 0 for p in (2, 3, 5, 7)) or gcd(a, b) != g:
+            return None
+        out.append((a, b))
+    if sum(len(gcd_rows(b, a)[0]) for a, b in out) > 8:
+        return None
     r.shuffle(out)
     return out
 
@@ -851,7 +853,7 @@ SKILLS = {
     "notprime.1": (divided_by, (51, 77, 65), (21, 35), (91, 57, 38), four_not_prime, wrong_divided_by),
     "dividesother.1": (one_in_other, [(84, 12), (17, 51)], [(30, 15), (11, 44)], [(96, 24), (13, 91)], two_in_other, wrong_one_in_other),
     "nosmall.1": (next_for_both, [(35, 60), (21, 91), (27, 75), (22, 45)], [(9, 15), (10, 35), (14, 21), (8, 9)], [(33, 45), (35, 63), (55, 80), (34, 57)], four_for_next, lambda *fs: wrong_worth_trying(*fs) | {"tests the top": joined(next((p for p in (3, 5, 7) if a % p == 0), 0) for a, b in fs), "both at once": ""}),
-    "lowestcheck.1": (already, [(33, 52), (26, 91)], [(22, 33), (13, 20)], [(51, 85), (34, 57)], three_already, wrong_already),
+    "lowestcheck.1": (already, [(33, 52), (26, 91)], [(22, 33), (13, 20)], [(51, 85), (34, 57)], two_already, wrong_already),
     "turnangle.1": (part_turn, (5, 12), (1, 10), (7, 20), some_turn, lambda a, b: {"one part": 360 // b, "the bottom only": 360 - b, "of a half turn": 180 // b * a, "of 100": 100 * a // b, "the rest": 360 - 360 // b * a}),
 }
 
