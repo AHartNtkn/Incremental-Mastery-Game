@@ -28,38 +28,6 @@ def classes(problems, rules):
     return {names[0]: (names, where) for where, names in out.items()}
 
 
-class Uses:
-    """Which rules some solved problems used, and what for"""
-    def __init__(self, task):
-        self.task = task
-        self.problems = set()       # the rules that each problem used
-        self.works = set()          # the same for each part of a problem that starts at a sign or a word of its own
-        self.can = defaultdict(set)         # a rule -> the rules that the work it starts has used
-
-    def add(self, made):
-        self.problems.add(frozenset(name for name, _, _ in made))
-        wrote = {c: i for i, (_, writes, _) in enumerate(made) for c in writes}
-        inside = defaultdict(list)          # where a part starts -> its moves, and those of the parts within it
-        for i, (_, _, reads) in enumerate(made):
-            start = reads[0]
-            while True:
-                inside[start].append(i)
-                if start not in wrote:
-                    break
-                start = made[wrote[start]][2][0]
-        after = defaultdict(list)
-        for i, (_, _, reads) in enumerate(made):
-            for m in {wrote[c] for c in reads if c in wrote}:
-                after[m].append(i)
-        for start, moves in inside.items():
-            self.works.add(frozenset(made[i][0] for i in moves))
-            took = {}
-            for i in reversed(moves):       # a move only builds on earlier ones
-                took[i] = {made[i][0]}.union(*(took[n] for n in after[i] if n in took))
-                if made[i][2][0] == start:
-                    self.can[made[i][0]] |= took[i]
-
-
 def order(skills, works, can, worked):
     """skill -> the skills right before it, and all before it. worked: {a fact: the rules that work it out}"""
     of = {r: b for b, (names, _) in skills.items() for r in names}
@@ -93,33 +61,35 @@ def main(folder, many):
     pages = importlib.util.module_from_spec(spec)
     sys.modules["pages"] = pages
     spec.loader.exec_module(pages)
-    spoken = json.loads((folder / "skills.json").read_text())
-    runs, problems, works, can, worked = Counter(), set(), set(), defaultdict(set), defaultdict(set)
-    for task, done, wrong, used, _ in pages.solve_all(many):
-        assert not wrong, f"wrong answer: {wrong[0]}"
-        runs[task] += done
-        problems |= used.problems
-        works |= used.works
-        for r, t in used.can.items():
-            can[r] |= t
-        for fact, by in spoken["worked out"].items():
-            if by == task:
-                worked[fact] |= set().union(*used.problems)
-    problems, works = list(problems), list(works)
-    rules = [r.name for r in pages.PROGRAM.rules]
-    idle = set(rules) - set().union(*problems)
+    spoken, runs, works, can, worked = json.loads((folder / "skills.json").read_text()), Counter(), set(), defaultdict(set), {}
+    for task, n, _, big, uses in pages.solve_all(many):
+        assert not big, f"no room on the page: {big[0]}"
+        runs[task] += n
+        works |= uses.works
+        for s, t in uses.can.items():
+            can[s] |= t
+    # the steps by short names, in the order of the program: the clause that has the step first, and which step it is
+    short = {n: n for n in pages.PROGRAM.names if n.startswith("know ")}
+    for clause in sorted((c for cs in pages.PROGRAM.clauses.values() for c in cs), key=lambda c: pages.PROGRAM.names.index(c.name)):
+        for k, s in enumerate(clause.steps, 1):
+            short.setdefault(s, f"{clause.name}.{k}")
+    works = [frozenset(short[s] for s in w) for w in works]
+    can = defaultdict(set, {short[s]: {short[x] for x in t} for s, t in can.items()})
+    rules = list(short.values())
+    idle = set(rules) - set().union(*works)
     assert not idle, f"no problem uses {idle}"
-    def has(names, r):                  # "strip" stands for all its rules
-        return r in names or any(r.startswith(n + ".") for n in names)
-    out = [*spoken["left out"], *spoken["cards"]]
-    skills = classes(problems, [r for r in rules if not has(out, r)])
+    def has(names, r):                  # "sum" stands for all of sum.1.1, sum.1.2 and so on
+        return any(r == n or r.startswith(n + ".") for n in names)
+    for fact, name in spoken["worked out"].items():
+        worked[fact] = {r for r in rules if has([name], r)}.union(*(can[r] for r in rules if has([name], r))) - {fact}
+    skills = classes(works, [r for r in rules if not has([*spoken["left out"], *spoken["cards"]], r)])
     prereqs, up = order(skills, works, can, worked)
     level = {}
     for b in sorted(up, key=lambda b: len(up[b])):
         level[b] = 1 + max((level[a] for a in prereqs[b]), default=0)
     names, lines = spoken["skills"], []
     for b in sorted(skills, key=lambda b: (level[b], rules.index(b))):
-        lines.append(f"{level[b]:2} {names.get(b, '?')} [{b}]: {' '.join(skills[b][0][1:])}\n     after {', '.join(names.get(a, a) for a in prereqs[b]) or 'nothing'}")
+        lines.append(f"{level[b]:2} {names.get(b, '?')} [{b}]: {' '.join(skills[b][0][1:])}\n     after {'; '.join(names.get(a, a) for a in prereqs[b]) or 'nothing'}")
     print(f"{sum(runs.values())} problems of {len(runs)} tasks, all right. {len(skills)} skills, "
           f"{sum(map(len, prereqs.values()))} arrows, {max(level.values())} levels")
     print("without a name:", [b for b in skills if b not in names], "\nnames no skill:", [b for b in names if b not in skills])
@@ -128,4 +98,4 @@ def main(folder, many):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).resolve(), int(sys.argv[2]) if len(sys.argv) > 2 else 12)
+    main(Path(sys.argv[1]).resolve(), int(sys.argv[2]) if len(sys.argv) > 2 else 40)
