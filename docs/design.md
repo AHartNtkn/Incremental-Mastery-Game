@@ -42,7 +42,7 @@
 
 **Prices work at any size.** A subject may have hundreds or thousands of skills. The way prices grow is worked out with the subject's size in mind, so prices and income stay numbers the game can show and the player can make sense of, all the way to the end. A price rule that only works for a small subject is wrong.
 
-**The start.** The first lesson is free, and the player starts with enough inspiration for the first few skills. How many is worked out for each subject: the smallest start for which, from then on, one day's income doesn't buy two skills at once for a typical player. So the choice A4 describes, of which skill to build first, matters.
+**The start.** The first lesson is free, and the player starts with enough inspiration for the first few skills. How many is worked out for each subject: as many as a typical player learns while the first harvest fills. So the starting inspiration runs out at about the time the first harvest is ready, and it never buys every skill on offer.
 
 **The scale.** Each subject has an end point: a round, easy-to-read number for one day's harvest once every skill is mastered. It's chosen for that subject with its number of skills in mind, so that every new skill still adds a noticeable amount and the numbers never grow absurdly large. For grade 4 and Book I it's a billion. The first lesson earns 1, and every price and rate in between is worked out to fit that range. The end point is a judgment call, and it can be adjusted subject by subject.
 
