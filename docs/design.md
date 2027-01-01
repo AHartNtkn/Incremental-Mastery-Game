@@ -70,7 +70,7 @@
 
 **Tasks come to the player.** When a building has something to do, it glows and the bar under it turns gold, and doing the task ends the glow. A skill that can be started shows as a book on its plot. The task opens in a card over the town and closes when it's done. The player never decides when a review comes up. It comes up when it's due.
 
-**One tap.** A bubble is the whole offer: it shows what it costs and what it brings, and one tap does it, with no confirming step.
+**One tap.** The small text by a building or book is the whole offer: it shows what the task costs and what it brings, and one tap on the building or book starts it, with no confirming step.
 
 **No system words.** Words like "lesson", "review", "mastery" or "scheduler" never appear on screen. The player sees buildings, bubbles and bars, not the machinery's names for them.
 
