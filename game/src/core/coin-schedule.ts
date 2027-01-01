@@ -4,7 +4,7 @@
 export type CoinSchedule = {
   /** Each puzzle's full-score step B̄_p. */
   bonuses: Record<string, number>;
-  /** Each monument's base price: it costs g^J times this, J the purchases so far. */
+  /** Each monument's price. */
   monuments: Record<string, number>;
   /** Why the course has no schedule. */
   missing: string[];

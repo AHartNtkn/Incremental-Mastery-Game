@@ -88,18 +88,12 @@ export function pay(c: Coins, price: number): Coins {
 }
 export const affords = (c: Coins, price: number) => c.m >= price * (1 - 1e-9);
 
-/** A monument's base price, or undefined while the schedule prices none. */
-export const monumentBase = (id: string): number | undefined => schedule.monuments[id];
-
-/** A monument's price now: g^J times its base. */
-export function monumentPrice(c: Coins, id: string): number | undefined {
-  const b = monumentBase(id);
-  return b === undefined ? undefined : Math.pow(economy().g, c.bought) * b;
-}
+/** A monument's price, or undefined while the schedule prices none. */
+export const monumentPrice = (id: string): number | undefined => schedule.monuments[id];
 
 /** Whether monument `id` can be bought now: open (its puzzle's skills learned), priced, not yet bought, affordable. */
 export function canBuyMonument(c: Coins, id: string, open: boolean): boolean {
-  const p = monumentPrice(c, id);
+  const p = monumentPrice(id);
   return open && p !== undefined && !c.monuments.includes(id) && affords(c, p);
 }
 
@@ -107,7 +101,7 @@ export function canBuyMonument(c: Coins, id: string, open: boolean): boolean {
 export function buyMonument(c: Coins, id: string, open: boolean): Coins {
   if (!open) throw new Error("not open");
   if (c.monuments.includes(id)) throw new Error("already bought");
-  const p = monumentPrice(c, id);
+  const p = monumentPrice(id);
   if (p === undefined) throw new Error("not priced");
   return { ...pay(c, p), bought: c.bought + 1, monuments: [...c.monuments, id] };
 }
@@ -121,7 +115,7 @@ export function recordSolution(c: Coins, p: string, scores: number[]): Coins {
   return { ...c, fronts: { ...c.fronts, [p]: addSolution(c.fronts[p] ?? [], scores, terms.bounds) } };
 }
 
-/** Price of an upgrade now: U·g^J·h^ℓ, ℓ the upgrades its building already has. */
+/** Price of an upgrade now: it rises with every purchase, and with ℓ, the upgrades its building already has. */
 export const price = (item: CoinItem, c: Coins) => upgradePrice(c.bought, item.level - 1);
 
 /** A built building's next upgrade, or undefined once it has all of them. */

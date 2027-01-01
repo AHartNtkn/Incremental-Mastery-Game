@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ContentPackage, Node } from "../content/schema";
 import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
-import { economy, setSkillEconomy, skillEconomy, TUNING } from "../core/economy";
+import { economy, setSkillEconomy, skillEconomy, skillPrice, TUNING } from "../core/economy";
 import {
   DAY_MS, advance, bonusNow, buildReward, find, nowDays, perMinuteOf, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, researchForecast, reviewReward, type GameState,
@@ -34,7 +34,7 @@ function load(pkg: ContentPackage): GameState {
       const ids = new Set(pkg.dag.nodes.map((n) => n.id));
       const sites = Object.fromEntries(Object.entries(g.sites).filter(([id]) => ids.has(id)));
       // a town from before coins were the one currency starts with what the start buys, at its own prices
-      const coins = g.found ? g.coins : { ...newCoins(), m: economy().fund * Math.pow(economy().r, Object.keys(sites).length) };
+      const coins = g.found ? g.coins : { ...newCoins(), m: economy().R * skillPrice(Math.max(1, Object.keys(sites).length)) };
       if (g.content === pkg.dag.subject) return { ...g, cards: g.cards ?? {}, sites, coins, found: g.found ?? [] };
     }
   } catch {

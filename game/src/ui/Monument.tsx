@@ -56,7 +56,7 @@ export function MonumentPanel(props: {
 }) {
   const { g, id, puzzle } = props;
   const bought = g.coins.monuments.includes(id);
-  const price = monumentPrice(g.coins, id);
+  const price = monumentPrice(id);
   const step = currentSchedule().bonuses[puzzle.id];
   const best = g.coins.fronts[puzzle.id] ?? [];
   let text: string;
@@ -125,6 +125,6 @@ export function PuzzleCard(props: { pkg: ContentPackage; puzzle: Puzzle; onSolve
 /** The words under a monument: its price until bought, then what its puzzle adds now. */
 export function monumentLabel(g: GameState, id: string, puzzle: string): string | undefined {
   if (g.coins.monuments.includes(id)) return `🧩 +${percent(puzzleGain(g.coins, puzzle))}`;
-  const p = monumentPrice(g.coins, id);
+  const p = monumentPrice(id);
   return p === undefined ? undefined : coins(p);
 }

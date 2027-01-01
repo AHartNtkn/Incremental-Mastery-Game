@@ -62,14 +62,15 @@ describe("the cards", () => {
 
 describe("what a card is worth (docs/design.md)", () => {
   it("costs its share of a skill's price, and raises later prices by its share", () => {
-    const { P1, r } = economy();
-    expect(cardPrice(3, words.skillSteps)).toBeCloseTo(P1 * r ** 3, 6);
+    // as many cards as a skill is long cost about a skill, between this price and the next
+    expect(cardPrice(3, words.skillSteps)).toBeGreaterThanOrEqual(skillPrice(3) * (1 - 1e-9));
+    expect(cardPrice(3, words.skillSteps)).toBeLessThanOrEqual(skillPrice(4) * (1 + 1e-9));
     const ids = nextGroup(g, deck), price = priceOf(g, ids), before = priceNow(g);
     expect(ids).toHaveLength(GROUP);
     const after = buyCards(g, ids, nodes);
     expect(g.coins.m - after.coins.m).toBeCloseTo(price, 4);
     expect(priceOf(after, ids)).toBe(0);
-    expect(priceNow(after) / before).toBeCloseTo(r ** (GROUP / words.skillSteps), 9);
+    expect(priceNow(after)).toBeCloseTo(skillPrice(1 + GROUP / words.skillSteps), 9);
     expect(before).toBeCloseTo(skillPrice(1), 9);
   });
   it("earns its share of a building and raises the rest by its share", () => {

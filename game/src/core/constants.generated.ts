@@ -21,10 +21,10 @@ export const MAX_INTERVAL = 36500;
 /** sourced: design.md 'Mastery learning': if any of a lesson's first three problems is wrong, two more hard problems follow, and both must be right. Source: docs/design.md. */
 export const LESSON_MORE = 2;
 
-/** sourced: design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a minute of play (theory/174 §2). Source: docs/design.md. */
+/** sourced: design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a minute of play (theory/175 §2). Source: docs/design.md. */
 export const FIRST_LESSON_EARNS = 1;
 
-/** sourced: design.md 'The scale' (economy philosophy): a billion for grade 4 and Book I, here what the town makes in a minute of play once every skill is just mastered and every upgrade bought (theory/174 §2). Source: docs/design.md. */
+/** sourced: design.md 'The scale' (economy philosophy): a billion for grade 4 and Book I, here what the town makes in a minute of play once every skill is just mastered and every upgrade bought (theory/175 §2). Source: docs/design.md. */
 export const END_PLAY_EARNS = 1000000000;
 
 /** sourced: P's locked 'A skill's problems' (plain wording approved 2026-12-07): 'when a problem comes back, the player is unlikely to remember its answer'. Unlikely is less likely than not: the model's recall of the problem below one half. Source: procedure/content-creation.md. */
@@ -106,13 +106,17 @@ export const S0_EASY = 8.2956;
 export const POOL_PROBLEMS = 10;
 
 export const TUNING = {
-  /** sourced: What finding something hidden pays once, as a share of the next skill's price (theory/174 §5). Source: docs/theory/174-one-currency.md. */
+  /** sourced: The pace of a fast player, in standard minutes: twice as fast (theory/175 §4). Source: docs/theory/175-everything-at-the-same-rate.md. */
+  fastPace: 0.5,
+  /** sourced: The longest a fast player waits for a skill, in minutes: design.md 'Who prices are set for' lets one wait a few (theory/175 §4). Source: docs/theory/175-everything-at-the-same-rate.md. */
+  fastWait: 5,
+  /** sourced: What finding something hidden pays once, as a share of the next skill's price (theory/175 §5). Source: docs/theory/175-everything-at-the-same-rate.md. */
   findShare: 0.5,
-  /** sourced: Minutes without a touch, key or pen after which the game no longer counts as played (theory/174 §1). Source: docs/theory/174-one-currency.md. */
+  /** sourced: Minutes without a touch, key or pen after which the game no longer counts as played (theory/175 §1). Source: docs/theory/175-everything-at-the-same-rate.md. */
   idleMinutes: 10,
-  /** sourced: Minutes of play in which a building's first and last upgrades pay for themselves (theory/174 §3). Source: docs/theory/174-one-currency.md. */
-  paysBack: [10, 300],
-  /** sourced: The start buys the skills a typical player takes in this many minutes of play, from design.md 'The start' (theory/174 §4). Source: docs/theory/174-one-currency.md. */
+  /** sourced: How many times a building's first upgrade its twelfth costs, before the rise with every purchase (theory/175 §3). Source: docs/theory/175-everything-at-the-same-rate.md. */
+  lastUpgrade: 10,
+  /** sourced: The start buys the skills a typical player takes in this many minutes of play, from design.md 'The start' (theory/175 §4). Source: docs/theory/175-everything-at-the-same-rate.md. */
   startMinutes: 10,
   /** sourced: design.md 'Twelve upgrades per building'. Source: docs/design.md. */
   upgrades: 12,

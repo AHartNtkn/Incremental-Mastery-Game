@@ -1,5 +1,7 @@
 # 174. One currency
 
+**Now (2027-01-01):** note 175 replaces the prices of §§3 and 4.
+
 **Status:** applied in `game/src/core/economy.ts`, `coins.ts` and `game.ts` (Claude, 2027-01-01). Replaces note 173
 (inspiration), and the upgrade prices, gates and multipliers of note 161. Monument prices and puzzle bonuses stay open
 there. The wording of design.md that still describes two currencies is put to the project lead one paragraph at a time.

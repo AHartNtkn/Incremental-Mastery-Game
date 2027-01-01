@@ -68,7 +68,8 @@ Next free number: **173**.
 | [161](161-coin-prices-without-a-reference-player.md) | Claude's research | Open: building income by the hour of play (§2); the learning pace n/d (§5) is dropped and §§4–7 need reworking for that; expected-player targets (§3); puzzle bonuses and F_max from the wall with no fixed count (§6); end window one return (§6); the price ladder (§7) open | Coin prices, level factors, puzzle steps, gates and monument prices from design.md A8, A9 alone; until settled, the game shows no coin side |
 | [166](166-expectation-not-exactness.md) | Claude's research | Applied (accepted 12-08: "The typical player", A4 "Who prices are set for", "The start") | the economy's targets are about the typical player: audit of every exact, every-stage or every-player requirement; its skill prices (§4) are replaced by notes 173 and 174 |
 | [173](173-inspiration-while-playing.md) | Claude's research | Replaced by note 174 | inspiration comes in only while the game is played; the 10-minute harvest, the start and skill prices (`game/src/core/economy.ts`, `game.ts`) |
-| [174](174-one-currency.md) | Claude's research | Applied | one currency: income, upgrade prices, skill prices and the bonus for things found (`game/src/core/economy.ts`, `coins.ts`, `game.ts`) |
+| [174](174-one-currency.md) | Claude's research | Applied; its prices replaced by note 175 | one currency: income, upgrade prices, skill prices and the bonus for things found (`game/src/core/economy.ts`, `coins.ts`, `game.ts`) |
+| [175](175-everything-at-the-same-rate.md) | Claude's research | Applied | skill and upgrade prices that keep a player's shares of both the same all through the course (`game/src/core/economy.ts`) |
 
 ## Interfaces
 

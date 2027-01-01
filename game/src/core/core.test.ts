@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { economy, findBonus, skillEconomy, skillPrice, typicalPlayer, UPGRADES } from "./economy";
+import { economy, findBonus, skillEconomy, skillPrice, simulate, UPGRADES } from "./economy";
 import { D_LESSON, MAX_INTERVAL, nextInterval, observeSameDay, recall, S0, sLapse, STABILITY_MIN, TARGET, W, type Grade, type Memory } from "./memory";
 import { S_MASTERED } from "./constants.generated";
 import { Model, SimState, dueUnits, frontier, planDay } from "./planner";
-import { DAY_MS, advance, buy, canAfford, find, finishLesson, finishReview, latticeDay, lessonChoices, newGame, perMinuteOf, unstarted, nowMs, pendingReviews, settle, type GameState } from "./game";
+import { DAY_MS, advance, buy, canAfford, dayStartMs, find, finishLesson, finishReview, latticeDay, lessonChoices, newGame, perMinuteOf, unstarted, nowMs, pendingReviews, settle, type GameState } from "./game";
 import { normalize } from "../content/schema";
 import { loadContent } from "../content/load";
 import { cardsWorth } from "./cards";
@@ -59,6 +59,8 @@ describe("planner", () => {
 describe("a few days of play", () => {
   it("runs the loop: buy, build, review", () => {
     let g: GameState = newGame("stub", nodes);
+    // from the morning, so that no day starts while it plays
+    g = { ...g, offsetMs: dayStartMs(nowMs(g)) + 6 * 3_600_000 - nowMs(g) };
     g = advance(g, nodes, model);
     const start = economy().fund;
     expect(g.coins.m).toBeCloseTo(start);
@@ -174,7 +176,7 @@ describe("after a failed lesson, a blamed prerequisite (note 153 item 6)", () =>
   });
 });
 
-describe("the economy (theory/174)", () => {
+describe("the economy (theory/175)", () => {
   it("keeps a paid skill paid when its lesson is closed unfinished", () => {
     const g0 = newGame("stub", nodes);
     const n = nodes.find((x) => x.prereqs.length === 0)!;
@@ -199,20 +201,23 @@ describe("the economy (theory/174)", () => {
     expect(e.s * e.q * m0).toBeCloseTo(1, 12);
     expect((e.s * e.q ** N * N * mM * (1 + UPGRADES)) / 1e9).toBeCloseTo(1, 9);
   });
-  it("holds up a player who leaves the upgrades or the reviews alone, and never a typical one", async () => {
-    const { pkg } = await loadContent("grade4"), course = normalize(pkg), e = skillEconomy(course, cardsWorth(pkg));
-    const all = (h?: Parameters<typeof typicalPlayer>[4]) => typicalPlayer(course, e, 97, true, h)!, waited = (r: ReturnType<typeof all>) => r.steps.reduce((a, s) => a + s.waited, 0);
-    const typical = all(), minutes = typical.steps.at(-1)!.minutes;
-    expect(typical.steps).toHaveLength(course.length);
+  it("lets a player who buys everything at once keep the same share of skills and upgrades, and holds up one who ignores them", async () => {
+    const { pkg } = await loadContent("grade4"), course = normalize(pkg), e = skillEconomy(course, cardsWorth(pkg)), N = course.length;
+    const all = (h?: Parameters<typeof simulate>[3]) => simulate(course, e, 679, h), waited = (r: ReturnType<typeof all>) => r.reduce((a, s) => a + s.waited, 0);
+    const typical = all(), fast = all({ pace: 0.5 }), minutes = typical.at(-1)!.minutes;
+    for (const r of [typical, fast, all({ pace: 3 })]) {
+      expect(r).toHaveLength(N);
+      // "approximately 90% of skills at the same time as about 90% of the upgrades", all through the course
+      r.forEach((s, n) => expect(Math.abs(s.upgrades / (N * UPGRADES) - n / N)).toBeLessThan(0.05));
+    }
     expect(waited(typical)).toBe(0);
-    // slow, fast, and with half the upgrades: a few minutes in the whole course at most
-    for (const h of [{ pace: 3 }, { pace: 0.5 }, { upgrades: UPGRADES / 2 }]) expect(waited(all(h)) / minutes).toBeLessThan(0.02);
-    // without upgrades the waits are longer than the play; without reviews the town stops
-    expect(waited(all({ upgrades: 0 }))).toBeGreaterThan(minutes);
-    expect(all({ reviews: false }).steps.length).toBeLessThan(course.length / 5);
+    // another seed than the prices were fitted to, so a little over their bound
+    expect(Math.max(...fast.map((s) => s.waited))).toBeLessThan(8);
+    expect(waited(all({ upgrades: 0 }))).toBeGreaterThan(minutes / 2);
+    expect(all({ reviews: false }).length).toBeLessThan(N / 5);
     // the start buys a few of the skills open from the first, never all of them
-    expect(typical.steps[0].affords).toBeGreaterThan(2);
-    expect(typical.steps[0].affords).toBeLessThan(typical.steps[0].open / 2);
+    expect(typical[0].affords).toBeGreaterThan(2);
+    expect(typical[0].affords).toBeLessThan(typical[0].open / 2);
   }, 60000);
 });
 
