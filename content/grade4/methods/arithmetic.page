@@ -1,0 +1,121 @@
+# Arithmetic on a page of unit squares, written as procedure/formal-definition.md defines a program.
+# Being moved over from program.chr. Here so far: sums and differences of single digits, adding, subtracting, comparing.
+#
+# A rule with "for" stands for one rule for every choice of the symbols it names. _ is the symbol for a cell that is left
+# empty on purpose. A number has one digit to a cell, with _ on both sides.
+
+symbols 0 1 2 3 4 5 6 7 8 9 . _ + - ? = < >
+
+# How the second cell lies from the first: rows down, columns to the right.
+relation next 0 1
+relation second 0 2
+relation third 0 3
+relation under 1 0
+relation under2 2 0
+relation under3 3 0
+relation under4 4 0
+relation over 0 >0
+relation low1 1 any
+relation low2 2 any
+relation low3 3 any
+
+# ---- Two digits side by side: a + b = t o. Count on from the larger, in the two rows below.
+rule sum.start for a in 0..9, b in 0..9 where p = max(a, b); q = min(a, b):
+  c:+, second(c, e), e:=, next(x, c), x:a, next(c, y), y:b, under(x, u), under(u, v) ==> u:p, v:q
+rule sum.count for p in 0..8, q in 1..9 where r = p + 1; s = q - 1:
+  c:+, second(c, e), e:=, low1(c, u), u:p, under(u, v), v:q, next(u, m), next(v, n) ==> m:r, n:s
+rule sum.ten for q in 1..9 where o = q - 1:
+  c:+, second(c, e), e:=, low1(c, u), u:9, under(u, v), v:q, next(e, t), next(t, z) ==> t:1, z:o
+rule sum.done for p in 0..9:
+  c:+, second(c, e), e:=, low1(c, u), u:p, under(u, v), v:0, next(e, t), next(t, z) ==> t:0, z:p
+
+# ---- What must be added: a + ? = t b, where only the last digit b is given. The answer goes under the ?.
+# Count up to b, or to ten and then b more. The digits counted to are in the third row below, how many in the fourth.
+rule missing.start for a in 0..9:
+  q:?, next(c, q), c:+, next(x, c), x:a, under3(x, u), under(u, v) ==> u:a, v:0
+rule missing.ten for a in 0..9, b in 0..9 where t = int(a > b):
+  q:?, next(c, q), c:+, next(x, c), x:a, third(q, y), y:b, next(z, y) ==> z:t
+rule missing.count for p in 0..8, b in 0..9, k in 0..8 if p != b where r = p + 1; m = k + 1:
+  q:?, third(q, y), y:b, next(z, y), z:0, low3(q, u), u:p, under(u, v), v:k, next(u, e), next(v, f) ==> e:r, f:m
+rule missing.there for p in 0..9, k in 0..9:
+  q:?, third(q, y), y:p, next(z, y), z:0, low3(q, u), u:p, under(u, v), v:k, under(q, d) ==> d:k
+rule missing.toten for p in 0..8, k in 0..8 where r = p + 1; m = k + 1:
+  q:?, third(q, y), next(z, y), z:1, low3(q, u), u:p, under(u, v), v:k, next(u, e), next(v, f) ==> e:r, f:m
+rule missing.more for b in 0..9, k in 0..8 where m = k + 1:
+  q:?, third(q, y), y:b, next(z, y), z:1, low3(q, u), u:9, under(u, v), v:k,
+  under4(q, w), under(w, g), next(f, g), next(h, f), next(g, i) ==> h:m, f:+, g:b, i:=
+rule missing.copy for o in 0..9:
+  q:?, next(z, y), third(q, y), z:1, under4(q, w), under(w, g), third(g, l), l:o, under(q, d) ==> d:o
+
+# ---- Adding: X over + Y. Above X are the carries. Below Y come the tens and the ones of each column's sum, then the answer.
+rule add.start for x in 0..9:
+  c:+, next(c, g), g:_, over(c, y), under(a, y), a:x, next(a, e), e:_, next(y, f), f:_, under(k, a) ==> k:0
+rule add.start2 for y in 0..9:
+  c:+, next(c, g), g:_, over(c, b), b:y, under(a, b), a:_, next(a, e), e:_, next(b, f), f:_, under(k, a) ==> k:0
+rule add.fact for x in 0..9, y in 0..9 where t = (x + y) // 10; o = (x + y) % 10:
+  c:+, next(c, g), g:_, over(c, b), b:y, under(a, b), a:x, under(b, u), under(u, v) ==> u:t, v:o
+rule add.alone1 for x in 0..9:
+  c:+, next(c, g), g:_, over(c, b), b:_, under(a, b), a:x, under(b, u), under(u, v) ==> u:0, v:x
+rule add.alone2 for y in 0..9:
+  c:+, next(c, g), g:_, over(c, b), b:y, under(a, b), a:_, under(b, u), under(u, v) ==> u:0, v:y
+rule add.nocarry for t in 0..1, o in 0..9:
+  c:+, next(c, g), g:_, over(c, b), under2(k, b), k:0, next(l, k), under(b, u), u:t, under(u, v), v:o, under(v, z) ==> z:o, l:t
+rule add.carry for t in 0..1, o in 0..8 where p = o + 1:
+  c:+, next(c, g), g:_, over(c, b), under2(k, b), k:1, next(l, k), under(b, u), u:t, under(u, v), v:o, under(v, z) ==> z:p, l:t
+rule add.ninecarry:
+  c:+, next(c, g), g:_, over(c, b), under2(k, b), k:1, next(l, k), under(b, u), under(u, v), v:9, under(v, z) ==> z:0, l:1
+rule add.point for h in 0..1:
+  c:+, next(c, g), g:_, over(c, b), b:., under2(k, b), k:h, next(l, k), under3(b, z) ==> z:., l:h
+rule add.end0:
+  c:+, next(c, g), g:_, over(c, b), b:_, under(a, b), a:_, under(k, a), k:0, under3(b, z) ==> z:_
+rule add.end1:
+  c:+, next(c, g), g:_, over(c, b), b:_, under(a, b), a:_, under(k, a), k:1, under3(b, z), next(y, z) ==> z:1, y:_
+
+# ---- Subtracting: X over - Y. In each column, what must be added to reach X? Above X are the carries.
+# Below Y come Y with its carry, then the digits of the answer with zeros in front, then the answer.
+rule subtract.start for x in 0..9:
+  c:-, next(c, g), g:_, over(c, y), under(a, y), a:x, next(a, e), e:_, under(k, a) ==> k:0
+rule subtract.nocarry for y in 0..9:
+  c:-, next(c, g), g:_, over(c, b), b:y, under2(k, b), k:0, under(b, w) ==> w:y
+rule subtract.carry for y in 0..8 where z = y + 1:
+  c:-, next(c, g), g:_, over(c, b), b:y, under2(k, b), k:1, under(b, w) ==> w:z
+rule subtract.ninecarry for x in 0..9:
+  c:-, next(c, g), g:_, over(c, b), b:9, under(a, b), a:x, under(k, a), k:1, next(l, k), under2(b, d) ==> d:x, l:1
+rule subtract.alone for x in 0..9, h in 0..1:
+  c:-, next(c, g), g:_, over(c, b), b:_, under(a, b), a:x, under(k, a), k:h, under(b, w) ==> w:h
+rule subtract.fact for x in 0..9, y in 0..9 where r = (x - y) % 10; t = int(y > x):
+  c:-, next(c, g), g:_, over(c, b), under(a, b), a:x, under(k, a), next(l, k), under(b, w), w:y, under(w, d) ==> d:r, l:t
+rule subtract.front:
+  c:-, next(c, g), g:_, over(c, b), b:_, under(a, b), a:_, next(a, e), under(e, f), under2(f, d), d:0, under3(b, z) ==> z:_
+rule subtract.front2 for r in 1..9:
+  c:-, next(c, g), g:_, over(c, b), b:_, under(a, b), a:_, next(a, e), under(e, f), under2(f, d), d:r, under3(b, z) ==> z:_
+rule subtract.zero for x in 0..9:
+  c:-, next(c, g), g:_, over(c, b), next(b, h), under(i, h), i:x, under2(b, d), d:0, under(d, z), next(y, z), y:_ ==> z:_
+rule subtract.last:
+  c:-, next(c, g), g:_, over(c, b), under(a, b), next(a, e), e:_, under2(b, d), d:0, under(d, z), next(y, z), y:_ ==> z:0
+rule subtract.first for r in 1..9:
+  c:-, next(c, g), g:_, over(c, b), under2(b, d), d:r, under(d, z), next(y, z), y:_ ==> z:r
+rule subtract.rest for r in 0..9, s in 0..9:
+  c:-, next(c, g), g:_, over(c, b), under2(b, d), d:r, under(d, z), next(y, z), y:s ==> z:r
+
+# ---- Comparing: X over ? Y. From the left, = under every column that is equal so far. The answer goes under the ?.
+rule compare.front:
+  c:?, next(c, g), g:_, over(c, b), b:_, under(a, b), a:_, under(b, m) ==> m:=
+rule compare.equal for x in 0..9:
+  c:?, next(c, g), g:_, over(c, b), b:x, under(a, b), a:x, under(b, m), next(l, m), l:= ==> m:=
+rule compare.point:
+  c:?, next(c, g), g:_, over(c, b), b:., under(b, m), next(l, m), l:= ==> m:=
+rule compare.zero1:
+  c:?, next(c, g), g:_, over(c, b), b:0, under(a, b), a:_, under(b, m), next(l, m), l:= ==> m:=
+rule compare.zero2:
+  c:?, next(c, g), g:_, over(c, b), b:_, under(a, b), a:0, under(b, m), next(l, m), l:= ==> m:=
+rule compare.differ for x in 0..9, y in 0..9 if x != y where s = '<' if x < y else '>':
+  c:?, next(c, g), g:_, over(c, b), b:y, under(a, b), a:x, under(b, m), next(l, m), l:=, under(c, r) ==> r:s
+rule compare.shorter for y in 1..9:
+  c:?, next(c, g), g:_, over(c, b), b:y, under(a, b), a:_, under(b, m), next(l, m), l:=, under(c, r) ==> r:<
+rule compare.longer for x in 1..9:
+  c:?, next(c, g), g:_, over(c, b), b:_, under(a, b), a:x, under(b, m), next(l, m), l:=, under(c, r) ==> r:>
+rule compare.same1 for x in 0..9:
+  c:?, next(c, g), g:_, over(c, b), under(a, b), a:x, next(a, e), e:_, next(b, f), f:_, under(b, m), m:=, under(c, r) ==> r:=
+rule compare.same2:
+  c:?, next(c, g), g:_, over(c, b), b:0, under(a, b), a:_, next(a, e), e:_, next(b, f), f:_, under(b, m), m:=, under(c, r) ==> r:=
