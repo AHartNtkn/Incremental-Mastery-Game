@@ -26,7 +26,7 @@
 
 ## The economy
 
-**Two currencies, two jobs.** Inspiration comes from learning. The town builds it up from the skills the player has learned, and the player harvests it and spends it on new skills, which are new buildings and new parts of the town. Coins come in steadily while the game is open, with nothing to collect, and are spent on upgrades and monuments, things to do between lessons and reviews. Their rate grows as the player learns more skills. Finishing a lesson or review never awards coins, and coins never buy learning content. Instead, how well the player remembers their skills multiplies what coin upgrades produce, and a building's upgrades become available as soon as its skill is learned.
+**One currency.** Coins come in steadily while the player plays, with nothing to collect, and they buy everything: new skills, upgrades and monuments. Their rate grows with the skills learned, how well they're remembered, and the upgrades bought. Skills cost enough that a player has to keep up with reviews and buy upgrades to afford them. A building's upgrades become available as soon as its skill is learned.
 
 **Learning always comes first.** When a lesson or review is available, nothing coins can buy is worth more to the player than doing it.
 
