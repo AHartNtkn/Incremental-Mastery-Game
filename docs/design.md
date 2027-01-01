@@ -72,7 +72,7 @@
 
 **One tap.** The small text by a building or book is the whole offer: it shows what the task costs and what it brings, and one tap on the building or book starts it, with no confirming step.
 
-**No system words.** Words like "lesson", "review", "mastery" or "scheduler" never appear on screen. The player sees buildings, bubbles and bars, not the machinery's names for them.
+**No system words.** Words like "lesson", "review", "mastery" or "scheduler" never appear on screen. The player sees buildings, books and bars, not the machinery's names for them.
 
 **The town grows outward.** An empty plot appears only once its skill can be built. So the town grows as the player learns, and each new building is a surprise.
 
