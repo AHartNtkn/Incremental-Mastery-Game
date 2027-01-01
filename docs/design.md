@@ -36,7 +36,7 @@
 
 **Everything pays, and it all lands together.** Every skill and every puzzle adds to income, so a player who skips even one can't buy everything without a wait like that. Prices are set so that a player who does everything finishes buying at about the time they have mastered every skill and have decent scores on every puzzle.
 
-**Play time doesn't matter.** These rules hold whether a player studies 15 minutes a day or several hours.
+**Play time doesn't matter.** A player who plays more gets further ahead, by any amount, and nothing in the game is designed to even that out.
 
 **The typical player.** These rules describe what happens for a typical player, on average. A player far from typical, such as one who plays unusually well and ends with coins to spare, doesn't break them, and nothing is built to prevent it.
 
