@@ -169,5 +169,232 @@
   "addcross.1.1": "Add any two fractions",
   "subtractfractions.1.1": "Subtract fractions with equal bottoms",
   "subtractcross.1.1": "Subtract any two fractions"
- }
+ },
+ "never": [
+  {
+   "work": [
+    "multiplefour.1.1",
+    "multipledivide.1.1",
+    "factorslast.1.1",
+    "upto.1.2",
+    "uptono.1.2",
+    "primelong.1.1",
+    "primelong.2.1",
+    "common.1.1",
+    "common.2.1",
+    "tomixed.1.1",
+    "repeating.1.1",
+    "repeating.2.1",
+    "find.4.1",
+    "find.5.1",
+    "findshared.1.1"
+   ],
+   "never uses": [
+    "borrow.1.1",
+    "column-.1.1",
+    "subtract.1.1",
+    "carryproduct.1.1",
+    "multiply.1.1",
+    "divide.cut.1.1",
+    "divide.long.1.1",
+    "guess.1.1",
+    "guessnine.1.1",
+    "most.1.1",
+    "mostless.1.2",
+    "compare.1.1"
+   ],
+   "why": "The divisor is always one digit, and stays as it is when the next digit is added. So nothing of dividing by a longer number comes up, and a number that is less than the divisor is one digit too."
+  },
+  {
+   "work": [
+    "factors.1.1"
+   ],
+   "never uses": [
+    "borrow.1.1",
+    "column-.1.1",
+    "subtract.1.1",
+    "carryproduct.1.1",
+    "multiply.1.1",
+    "divide.cut.1.1",
+    "divide.long.1.1",
+    "guess.1.1",
+    "guessnine.1.1",
+    "most.1.1",
+    "mostless.1.2"
+   ],
+   "why": "The divisor is always one digit, and stays as it is when the next digit is added. So nothing of dividing by a longer number comes up, and a number that is less than the divisor is one digit too."
+  },
+  {
+   "work": [
+    "sidefromperimeter.1.1"
+   ],
+   "never uses": [
+    "carryproduct.1.1",
+    "compare.1.1",
+    "divide.cut.1.1",
+    "divide.long.1.1",
+    "guess.1.1",
+    "guessnine.1.1",
+    "most.1.1",
+    "mostless.1.2",
+    "multiply.1.1"
+   ],
+   "why": "The divisor is always one digit, and stays as it is when the next digit is added. So nothing of dividing by a longer number comes up, and a number that is less than the divisor is one digit too."
+  },
+  {
+   "work": [
+    "timesfraction.1.1",
+    "smallerparts.1.1"
+   ],
+   "never uses": [
+    "borrow.1.1",
+    "column-.1.1",
+    "subtract.1.1",
+    "divide.cut.1.1",
+    "divide.long.1.1",
+    "guess.1.1",
+    "guessnine.1.1",
+    "most.1.1",
+    "mostless.1.2",
+    "compare.1.1"
+   ],
+   "why": "The divisor is always one digit, and stays as it is when the next digit is added. So nothing of dividing by a longer number comes up, and a number that is less than the divisor is one digit too."
+  },
+  {
+   "work": [
+    "plottotal.1.1"
+   ],
+   "never uses": [
+    "compare.1.1"
+   ],
+   "why": "The divisor is always one digit, and stays as it is when the next digit is added. So nothing of dividing by a longer number comes up, and a number that is less than the divisor is one digit too."
+  },
+  {
+   "work": [
+    "guess.1.1"
+   ],
+   "never uses": [
+    "compare.1.1"
+   ],
+   "why": "One digit is divided by one digit, so neither number is longer."
+  },
+  {
+   "work": [
+    "times.4.1",
+    "roundup.1.1",
+    "toimproper.1.1",
+    "addmixed.1.2",
+    "addmixed.2.2"
+   ],
+   "never uses": [
+    "carry.1.1"
+   ],
+   "why": "One of the two numbers that are added is one digit, and carrying into a column with two digits takes two longer numbers."
+  },
+  {
+   "work": [
+    "subtractcross.1.1"
+   ],
+   "never uses": [
+    "carry.1.1"
+   ],
+   "why": "Numbers are added only within a long multiplication, and the only one here is 10 * 12, which carries nothing."
+  },
+  {
+   "work": [
+    "factors.1.1"
+   ],
+   "never uses": [
+    "multiplenine.1.1"
+   ],
+   "why": "The numbers that are tried go up to 8."
+  },
+  {
+   "work": [
+    "gcd.1.1",
+    "turnangle.1.1"
+   ],
+   "never uses": [
+    "borrow.1.1",
+    "guessnine.1.1"
+   ],
+   "why": "By a longer number, nothing is left over from a first part, so equal numbers are subtracted, and the first digits of the two numbers are not the same when one is longer."
+  },
+  {
+   "work": [
+    "lcm.1.1",
+    "valueproduct.1.1",
+    "valueproduct.2.1",
+    "valuesum.1.1",
+    "valuesum.2.1",
+    "valuebracket.1.1"
+   ],
+   "never uses": [
+    "guessnine.1.1"
+   ],
+   "why": "Nothing longer than two digits is divided by two digits, and then the guess is never of this kind."
+  },
+  {
+   "work": [
+    "addfractions.1.1",
+    "addcross.1.1",
+    "subtractfractions.1.1",
+    "subtractcross.1.1",
+    "lowestzeros.1.1"
+   ],
+   "never uses": [
+    "lowestgcd.2.5"
+   ],
+   "why": "The bottom is a product of 2, 3, 5 and 7 alone, or, with zeros at the end of both, a top of two digits would need a bottom of three."
+  },
+  {
+   "work": [
+    "subtractfractions.1.1"
+   ],
+   "never uses": [
+    "divide.cut.1.1"
+   ],
+   "why": "The top is below 100 and no multiple of 2 or 5, and then dividing 100 by it, and again by what is left over, never leaves 10. Checked for each of them."
+  },
+  {
+   "work": [
+    "lowestgcd.2.5"
+   ],
+   "never uses": [
+    "divide.cut.1.1",
+    "divide.less.1.1",
+    "divide.next.1.1",
+    "guessnine.1.1"
+   ],
+   "why": "Two numbers below 100 are divided by a divisor of both with two digits, which has no factor 2 or 5."
+  },
+  {
+   "work": [
+    "valueproduct.2.1"
+   ],
+   "never uses": [
+    "carry.1.1",
+    "long.1.1",
+    "tens.1.1"
+   ],
+   "why": "What was divided gives two digits at most, and the one number that is left is one digit, or the result is one digit."
+  },
+  {
+   "work": [
+    "valuesum.2.1"
+   ],
+   "never uses": [
+    "carry.1.1",
+    "compare.1.1",
+    "divide.cut.1.1",
+    "divide.long.1.1",
+    "guess.1.1",
+    "most.1.1",
+    "mostless.1.2",
+    "long.1.1",
+    "tens.1.1"
+   ],
+   "why": "Only the first of the three numbers can have two digits, so what is left to do is with one digit."
+  }
+ ]
 }

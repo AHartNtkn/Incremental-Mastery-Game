@@ -168,6 +168,7 @@ class Uses:
     def __init__(self):
         self.works = set()                  # the steps of one way to answer one statement, with everything it needs
         self.can = defaultdict(set)         # a step -> what the work it is part of can need
+        self.next = defaultdict(set)        # a step -> the steps that what it asks for can take
 
     def add(self, ask, memo, seen):
         """Every statement that can come up, each answered in every way, and what it needs in the shortest"""
@@ -187,6 +188,7 @@ class Uses:
                     self.works.add(frozenset(used))
                 for s in w.steps:
                     self.can[s] |= used
+                    self.next[s].update(*(memo["way", n] for n in needs))
 
 
 def below(ask, memo):
@@ -200,8 +202,8 @@ def below(ask, memo):
             for need in needs:
                 items |= G.work(PROGRAM, need, memo["page"]) or {("none",) * 999: ()}
             if best is None or G.room(items) < best[0]:
-                best = G.room(items), set(w.steps).union(*(below(n, memo) for n in needs))
-        memo["steps", ask] = frozenset(best[1])
+                best = G.room(items), set(w.steps).union(*(below(n, memo) for n in needs)), w.steps
+        memo["steps", ask], memo["way", ask] = frozenset(best[1]), best[2]
     return memo["steps", ask]
 
 
