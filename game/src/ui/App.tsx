@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ContentPackage, Node } from "../content/schema";
 import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
-import { capOf, collect, minutesUntil, minutesUntilFull, setSkillEconomy, skillEconomy } from "../core/economy";
+import { economy, setSkillEconomy, skillEconomy, TUNING } from "../core/economy";
 import {
-  DAY_MS, advance, buildReward, learnedCount, nowDays, perMinuteOf, settle, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
+  DAY_MS, advance, bonusNow, buildReward, find, nowDays, perMinuteOf, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { lasts, soundsOf, type Arriving } from "./Arrival";
@@ -13,9 +13,9 @@ import { lessMotion } from "./motion";
 import { Town, type Offer, type PlotView } from "./Town";
 import { townOf } from "../content/town";
 import { builtDays, monumentNeeds, monumentOpen } from "../content/monuments";
-import { Card, inspiration } from "./Card";
-import { BuildingCoins, CoinHud, coins, flourishesOf, lookOf, setUpgrades } from "./CoinShop";
-import { canBuy, canBuyMonument, coinsShown, setCoinSchedule, setPuzzles, type CoinItem } from "../core/coins";
+import { Card } from "./Card";
+import { BuildingCoins, coins, flourishesOf, lookOf, setUpgrades } from "./CoinShop";
+import { canBuy, canBuyMonument, newCoins, setCoinSchedule, setPuzzles, type CoinItem } from "../core/coins";
 import { gap } from "../core/puzzles";
 import { MonumentPanel, PuzzleCard, monumentLabel } from "./Monument";
 import { noSchedule } from "../core/coin-schedule";
@@ -32,7 +32,10 @@ function load(pkg: ContentPackage): GameState {
       const g = JSON.parse(raw) as GameState;
       // a building whose skill the graph no longer has is dropped
       const ids = new Set(pkg.dag.nodes.map((n) => n.id));
-      if (g.content === pkg.dag.subject) return { ...g, cards: g.cards ?? {}, sites: Object.fromEntries(Object.entries(g.sites).filter(([id]) => ids.has(id))) };
+      const sites = Object.fromEntries(Object.entries(g.sites).filter(([id]) => ids.has(id)));
+      // a town from before coins were the one currency starts with what the start buys, at its own prices
+      const coins = g.found ? g.coins : { ...newCoins(), m: economy().fund * Math.pow(economy().r, Object.keys(sites).length) };
+      if (g.content === pkg.dag.subject) return { ...g, cards: g.cards ?? {}, sites, coins, found: g.found ?? [] };
     }
   } catch {
     /* a fresh town */
@@ -41,13 +44,11 @@ function load(pkg: ContentPackage): GameState {
 }
 
 // One icon per kind of thing that can happen, used on what is offered and on the bar that leads to it.
-const ICON = { research: "🔬", build: "🔨", day: "☀", harvest: "🌾" } as const;
+const ICON = { research: "🔬", build: "🔨", day: "☀" } as const;
 
 type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
 
 export function App({ pkg }: { pkg: ContentPackage }) {
-  // The coin schedule comes with the package when one is derived (docs/theory/161), before anything reads a
-  // price. Without one, only the openings are offered and the coin side stays hidden.
   const nodes = useMemo(() => normalize(pkg), [pkg]);
   // The town is the subject's town folder, with placeholder art for what it hasn't drawn (src/content/town.ts).
   const town = useMemo(() => townOf(nodes, pkg.town), [nodes, pkg]);
@@ -88,10 +89,13 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     return () => { clearTimeout(h); calls.forEach((off) => off()); };
   }, [arriving, waiting]);
 
+  const touched = useRef(Date.now());
   useEffect(() => {
-    // Only while the page is being looked at: a hidden game is not being played, so its town makes no inspiration.
-    const h = setInterval(() => { if (!document.hidden) setG((x) => advance(x, nodes, model)); }, 1000);
-    return () => clearInterval(h);
+    // Only while the game is being played: a hidden page, or one left alone for a while, makes no coins.
+    const here = () => { touched.current = Date.now(); }, signs = ["pointerdown", "pointermove", "keydown", "wheel"] as const;
+    for (const e of signs) addEventListener(e, here, { capture: true, passive: true });
+    const h = setInterval(() => { if (!document.hidden && Date.now() - touched.current < TUNING.idleMinutes * 60_000) setG((x) => advance(x, nodes, model)); }, 1000);
+    return () => { clearInterval(h); for (const e of signs) removeEventListener(e, here, { capture: true }); };
   }, [nodes, model]);
   useEffect(() => {
     try {
@@ -107,7 +111,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   }, [gain]);
   // A task pays by raising what the buildings make each minute.
   const flash = (perMinute: number) => {
-    if (perMinute >= 0.5) setGain({ text: `${ICON.harvest} +${inspiration(perMinute)} a minute`, k: Date.now() });
+    if (perMinute >= 0.5) setGain({ text: `+${coins(perMinute)} a minute`, k: Date.now() });
   };
 
   const price = priceNow(g);
@@ -122,10 +126,14 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const studying = !!open || !!playing || recalling;
   useEffect(() => { setMusic(!studying); return () => setMusic(false); }, [studying]);
   const cardsDue = dueCards(g, deck).length, cardsNew = freshCards(g, deck).length;
-  const ripe = g.purse.center;
   const perMinute = perMinuteOf(g, nodes);
-  const untilFull = minutesUntilFull(g.purse, perMinute);
-  const collectAll = () => { play("collect"); setGain({ text: `+${inspiration(ripe)}`, k: Date.now() }); setG((x) => { const y = settle(x, nodes); return { ...y, purse: collect(y.purse) }; }); };
+  // The first time something hidden in town is found, it pays a few coins.
+  const onFound = (name: string) => {
+    if (g.found.includes(name)) return;
+    play("collect");
+    setGain({ text: `+${coins(bonusNow(g))}`, k: Date.now() });
+    setG((x) => find(x, nodes, name));
+  };
   const day = dayBar(g);
   // When each building's research next comes (core/game.ts researchForecast): replayed one
   // day per slice whenever the state the planner reads changes; the last answer stays up meanwhile.
@@ -147,11 +155,11 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const plots: PlotView[] = nodes.flatMap((n): PlotView[] => {
     const site = g.sites[n.id];
     let offer: Offer | undefined;
-    if (site === "built" && reviews.includes(n.id)) offer = { kind: "research", label: `${ICON.research} +${inspiration(reviewReward(g, n, nodes).perMinute)} a minute` };
+    if (site === "built" && reviews.includes(n.id)) offer = { kind: "research", label: `${ICON.research} +${coins(reviewReward(g, n, nodes))} a minute` };
     else if (site !== "built" && choices.includes(n.id)) {
       // The whole offer: what it costs and how much more the town then makes each minute. Tapping the book builds.
-      const pays = `+${inspiration(buildReward(g, n, nodes).perMinute)} a minute`;
-      offer = site === "laid" || price === 0 ? { kind: "build", label: `Free\n${pays}` } : { kind: "build", label: `${inspiration(price)}\n${pays}`, dim: !canAfford(g, n) };
+      const pays = `+${coins(buildReward(g, n, nodes))} a minute`;
+      offer = site === "laid" || price === 0 ? { kind: "build", label: `Free\n${pays}` } : { kind: "build", label: `${coins(price)}\n${pays}`, dim: !canAfford(g, n) };
     }
     if (!site && !offer) return [];
     const m = g.mem[n.unit];
@@ -162,7 +170,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", offer,
       fill: researching ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !researching && forecastDone ? `${ICON.research} –` : undefined,
       flourishes: flourishesOf(g.coins, n.id),
-      buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id, learnedCount(g)),
+      buyable: site === "built" && canBuy(g.coins, n.id),
     }];
   });
 
@@ -171,8 +179,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     setNote(null);
     setMonument(null);
     if (id === "hall") {
-      if (ripe >= 0.5) return collectAll();
-      return setNote({ title: "Town center", text: `The town's income gathers here. A new day starts in ${countdown(day.left)}, and that's when the day's research is chosen.` });
+      return setNote({ title: "Town center", text: `A new day starts in ${countdown(day.left)}, and that's when the day's research is chosen.` });
     }
     if (id.startsWith("monument:")) return setMonument(id.slice(9));
     const n = byId.get(id)!;
@@ -181,13 +188,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     if (paid !== undefined && paid !== id)
       return setNote({ title: n.title, text: `First take the lesson you paid for: ${byId.get(paid)!.title}.` });
     if (!canAfford(g, n)) {
-      const wait = minutesUntil(g.purse, perMinute, price - g.purse.store);
-      return setNote({
-        title: n.title,
-        text: wait === 0 ? "Collect at the town center to pay for it."
-          : Number.isFinite(wait) ? `The town center has enough in ${countdown(wait * 60_000)}. Then collect it.`
-          : `It costs ${inspiration(price - g.purse.store - capOf(perMinute))} more than the town center holds. Collect and keep learning: research and new buildings raise the town's income.`,
-      });
+      const short = price - g.coins.m;
+      return setNote({ title: n.title, text: `${coins(short)} to go${perMinute > 0 ? `, ${countdown((short / perMinute) * 60_000)} of play at the town's income now` : ""}. ${reviews.length ? "Research" : "Upgrades"} will raise it.` });
     }
     const first = g.sites[id] !== "laid";
     if (first) setG((x) => buy(x, n));
@@ -204,7 +206,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const peekText = (id: string) => {
     const n = byId.get(id)!, m = g.mem[n.unit];
     if (g.sites[id] === "built") {
-      if (reviews.includes(id)) return "Research is ready.";
+      if (reviews.includes(id)) return "Research is ready. It makes no coins until that is done.";
       const next = nextResearch.get(id);
       if (m && next !== undefined) return `Next research in ${countdown(researchBar(g, m.last, next).left)}.`;
       if (!forecastDone) return "";
@@ -227,28 +229,23 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         keep={`mastery-town-day:${pkg.dag.subject}`}
         monuments={town.monuments.map((m) => {
           const open = monumentOpen(monumentNeedsById.get(m.id) ?? [], builtOn, latticeDay(nowMs(g)));
-          const label = coinsShown() ? monumentLabel(g, m.id, m.puzzle) : undefined;
+          const label = monumentLabel(g, m.id, m.puzzle);
           const bought = g.coins.monuments.includes(m.id);
           return { id: m.id, open, offer: label ? { kind: bought ? "research" : "build", label, dim: !bought && !canBuyMonument(g.coins, m.id, open) } : undefined };
         })}
         onTap={endArrival}
         onOffer={onOffer}
+        onFound={onFound}
         onBuilding={(id) => { setNote(null); setPeek(peek?.id === id ? null : { id, x: 0, y: 0 }); }}
         onGround={() => { setPeek(null); setNote(null); setMonument(null); }}
       />
       <div className="hud">
         <div className="purse" aria-live="polite">
-          {inspiration(g.purse.store)}
-          {ripe >= 0.5 && (
-            <button className="collect" onClick={collectAll}>
-              {`Collect +${inspiration(ripe)}`}
-            </button>
-          )}
+          {coins(g.coins.m)}
         </div>
         <div className="rate">
           {built.length === 0 ? "Each skill you learn becomes a building that adds to the town's income."
-            : untilFull > 0 ? `${ICON.harvest} +${inspiration(perMinute)} a minute. The town center is full in ${countdown(untilFull * 60_000)}`
-            : `${ICON.harvest} +${inspiration(perMinute)} a minute. The town center is full: collect to keep it filling.`}
+            : `+${coins(perMinute)} a minute${reviews.length ? `. Research restarts ${reviews.length} building${reviews.length === 1 ? "" : "s"}` : ""}`}
         </div>
         <div className="daybar" title="A new day brings the day's new plots and research">
           <span className="meter"><i style={{ width: `${100 * day.fill}%` }} /></span>
@@ -259,15 +256,14 @@ export function App({ pkg }: { pkg: ContentPackage }) {
             {`🃏 ${[cardsDue && `${cardsDue} to recall`, cardsNew && `${cardsNew} new`].filter(Boolean).join(", ")}`}
           </button>
         )}
-        {coinsShown() && <CoinHud g={g} nodes={nodes} />}
         {gain && <div key={gain.k} className="gain">{gain.text}</div>}
       </div>
       {peek && byId.get(peek.id) && (
         <div className="peek" role="status">
           <b>{byId.get(peek.id)!.title}</b>
           <span>{peekText(peek.id)}</span>
-          {g.sites[peek.id] === "built" && coinsShown() && (
-            <BuildingCoins g={g} nodes={nodes} n={byId.get(peek.id)!} reviewAdds={reviewReward(g, byId.get(peek.id)!, nodes).coinsPerHour} onBuy={buyCoin} />
+          {g.sites[peek.id] === "built" && (
+            <BuildingCoins g={g} nodes={nodes} n={byId.get(peek.id)!} onBuy={buyCoin} />
           )}
         </div>
       )}
@@ -314,7 +310,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
               const res = finishLesson(g, card, out, nodes);
               setG((x) => finishLesson(x, card, out, nodes).g);
               if (out.pass && lessMotion()) flash(res.perMinute);
-              else if (out.pass) setArriving({ id: card.id, label: `${ICON.harvest} +${inspiration(res.perMinute)} a minute`, k: Date.now() });
+              else if (out.pass) setArriving({ id: card.id, label: `+${coins(res.perMinute)} a minute`, k: Date.now() });
             } else {
               const res = finishReview(g, card, out, nodes);
               setG((x) => finishReview(x, card, out, nodes).g);
@@ -329,7 +325,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       <button className="corner ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model))}>⏩</button>
       {dev && <DevTools g={g} setG={setG} pkg={pkg} nodes={nodes} onArrive={() => {
         const last = g.events.filter((e) => e.kind === "lesson" && e.ok && e.node && byId.has(e.node)).at(-1);
-        if (last) setArriving({ id: last.node!, label: `${ICON.harvest} +${inspiration(last.perMinute ?? 0)} a minute`, k: Date.now() });
+        if (last) setArriving({ id: last.node!, label: `+${coins(last.perMinute ?? 0)} a minute`, k: Date.now() });
       }} />}
     </main>
   );

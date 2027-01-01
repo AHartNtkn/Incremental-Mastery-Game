@@ -18,7 +18,7 @@ it("names today exactly for the buildings whose unit is due, and the day's plan 
       expect(d).toBeGreaterThanOrEqual(0);
       if (d === 0) { expect(covered.has(byId.get(id)!.unit)).toBe(true); checked++; }
     }
-    g = { ...g, purse: { store: 1e9, center: 0 } };
+    g = { ...g, coins: { ...g.coins, m: 1e12 } };
     for (const id of pendingReviews(g)) g = finishReview(g, byId.get(id)!, ok(id), nodes).g;
     for (const id of g.day!.lessons) {
       if (g.sites[id] === "built" || !canAfford(g, byId.get(id)!)) continue;
@@ -31,6 +31,6 @@ it("names today exactly for the buildings whose unit is due, and the day's plan 
 
 it("forecasts while a paid lesson is not taken yet, whichever skill it is", () => {
   const g0 = advance(newGame("stub", nodes), nodes, model);
-  const g = { ...g0, purse: { ...g0.purse, store: 1e9 } };
+  const g = { ...g0, coins: { ...g0.coins, m: 1e9 } };
   for (const n of nodes.filter((n) => g.sites[n.id] !== "built")) expect(() => researchDays(buy(g, n), nodes, model)).not.toThrow();
 });

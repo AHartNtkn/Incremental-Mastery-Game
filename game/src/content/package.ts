@@ -66,6 +66,6 @@ export function assemble(subject: string, dag: DagFile, parts: SubjectParts, tow
   // The game reports how many buildings are still placeholders (game/TOWN.md "Placeholders").
   const placeholders = nodes.filter((n) => !pkg.town?.art?.[`buildings/${n.id}/building`]).length;
   if (placeholders) notes.push(`${placeholders} of ${nodes.length} buildings are still placeholders.`);
-  if (!pkg.schedule) notes.push(`No coin prices are derived for ${subject} yet (docs/theory/161): coins are not offered.`);
+  if (!pkg.schedule) notes.push(`No monument prices are derived for ${subject} yet (docs/theory/161): its monuments are not for sale.`);
   return { pkg, notes };
 }

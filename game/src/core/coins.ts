@@ -1,24 +1,15 @@
-// Coins: the second currency (design.md "Two currencies, two jobs", A8, A9).
+// Coins, the one currency (docs/design.md, economy philosophy, A8, A9; prices and rates in economy.ts).
 //
-// - Every built building produces coins while the game is open, with nothing to collect, and none while it is closed.
-//   Finishing a lesson or review never pays coins ("Two currencies, two jobs"). A lesson matters to coins only by
-//   adding a building, and a review only through the memory amplifier.
-// - Building i produces F · c · A_i · m_i(t) coins an hour of play: c the coin unit, A_i = Π_{ℓ ≤ upgrades of i} k_ℓ its
-//   upgrade factor, m_i(t) the memory amplifier of its skill (note 76 Prop. 7: "how well the player remembers
-//   their skills multiplies what coin upgrades produce"), F = 1 + Σ_p B_p over the puzzles of the monuments
-//   bought (A9 "How puzzles pay").
-// - An upgrade costs g^J · b(ℓ), J every purchase so far, monuments included, ℓ the upgrades its building
-//   has (A8 "What coins buy"); a monument costs g^J times its base (A9). Upgrade ℓ needs gate(ℓ) skills learned
-//   (design.md: "some coin upgrades can't be bought until the player has learned ... more").
-// - Every number of the schedule is calculated from the course (coin-schedule.ts); until it is, a course has
-//   no upgrades and the game shows no coin side.
-// - Nothing here touches inspiration, prices of buildings, memory or the planner.
+// - Every built building makes coins while the game is open, with nothing to collect, and none while it is closed.
+//   Building i makes F · A_i · s·q^b·ln(1 + I) a minute: A_i = 1 + its upgrades, F = 1 + Σ_p B_p over the puzzles of the
+//   monuments bought (A9 "How puzzles pay"). One whose review is due makes nothing until the review is done.
+// - Coins buy skills and flash cards (game.ts, cards.ts), upgrades, and monuments. Upgrades and monuments never change
+//   the price of a skill, and a skill never changes the price of an upgrade.
 
-import { COIN_BASE_PRODUCTION } from "./constants.generated";
 import { noSchedule, type CoinSchedule } from "./coin-schedule";
-import { TARGET, recall, type Memory } from "./memory";
+import { UPGRADES, buildingRate, builtCount, cardsLearned, economy, isDue, upgradePrice, type Cards } from "./economy";
+import type { Memory } from "./memory";
 import { addSolution, gap, puzzleBonus, type MetricBounds } from "./puzzles";
-import type { Node } from "../content/schema";
 
 export type Coins = {
   /** Coins held. */
@@ -28,7 +19,7 @@ export type Coins = {
   /** Each building's upgrades in the order the player chose them, as indices into its set (only the count
    *  matters for income and price; the order is the player's look). */
   looks: Record<string, number[]>;
-  /** J: every purchase so far, monuments included. */
+  /** J: every upgrade and monument bought so far. */
   bought: number;
   /** The monuments bought, by id. */
   monuments: string[];
@@ -57,12 +48,6 @@ export const setCoinSchedule = (s: CoinSchedule) => { schedule = s; };
 
 export const currentSchedule = () => schedule;
 
-/** The upgrades each building has. */
-export const maxLevel = () => schedule.k.length;
-
-/** Whether coins have any use: the course has upgrades to buy. Until then the game shows no coin side. */
-export const coinsShown = () => maxLevel() > 0;
-
 export const levelOf = (c: Coins, id: string) => c.levels[id] ?? 0;
 
 /** Puzzle p's bonus B_p now, 0 until its monument is bought or while the schedule gives it no step. */
@@ -76,32 +61,32 @@ export function puzzleGain(c: Coins, p: string): number {
 /** The puzzle factor F = 1 + Σ_p B_p. */
 export const puzzleFactor = (c: Coins) => Object.keys(puzzles).reduce((f, p) => f + puzzleGain(c, p), 1);
 
-/** Building i's upgrade factor A_i: the product of its bought upgrades' factors. */
-export function upgradeFactor(c: Coins, id: string): number {
-  let a = 1;
-  for (let l = 0; l < Math.min(levelOf(c, id), maxLevel()); l++) a *= schedule.k[l];
-  return a;
+/** Building i's upgrade factor A_i: each upgrade adds as much as the building makes by itself. */
+export const upgradeFactor = (c: Coins, id: string) => 1 + levelOf(c, id);
+
+/** What the town's income depends on. */
+export type Town = { coins: Coins; sites: Record<string, unknown>; mem: Memory; cards: Cards };
+
+/** Each built building's coins a minute of play on day `today`, by node id, and each learned card's, by card id. */
+export function rates(t: Town, nodes: { id: string; unit: string }[], today: number): Record<string, number> {
+  const w = economy().card, b = builtCount(t.sites) + cardsLearned(t.cards) * w, f = puzzleFactor(t.coins), out: Record<string, number> = {};
+  for (const n of nodes) {
+    const m = t.mem[n.unit];
+    if (t.sites[n.id] === "built" && m) out[n.id] = isDue(m, today) ? 0 : f * upgradeFactor(t.coins, n.id) * buildingRate(b, m.s);
+  }
+  for (const [id, m] of Object.entries(t.cards)) if (m) out[id] = isDue(m, today) ? 0 : f * w * buildingRate(b, m.s);
+  return out;
 }
 
-/** The memory amplifier of a unit at lattice time t (note 76 Prop. 7): ln(1 + S), times recall over the target
- *  once the unit is overdue. 0 for a unit not learned. */
-export function amplifier(mem: Memory, unit: string, t: number): number {
-  const u = mem[unit];
-  if (!u) return 0;
-  return Math.log1p(u.s) * Math.min(1, recall(u.s, t - u.last) / TARGET);
+/** The town's coins a minute of play. */
+export const income = (r: Record<string, number>) => Object.values(r).reduce((a, x) => a + x, 0);
+
+/** Pay `price` from the coins held. */
+export function pay(c: Coins, price: number): Coins {
+  if (!affords(c, price)) throw new Error("cannot afford");
+  return { ...c, m: Math.max(0, c.m - price) };
 }
-
-/** Building n's coins an hour of play at t: F · c · A_i · m_i(t), 0 unless built. */
-export const buildingIncome = (c: Coins, mem: Memory, n: Node, built: (id: string) => boolean, t: number) =>
-  built(n.id) ? puzzleFactor(c) * COIN_BASE_PRODUCTION * upgradeFactor(c, n.id) * amplifier(mem, n.unit, t) : 0;
-
-/** The town's coins an hour of play at t. */
-export const income = (c: Coins, mem: Memory, nodes: Node[], built: (id: string) => boolean, t: number) =>
-  nodes.reduce((a, n) => a + buildingIncome(c, mem, n, built, t), 0);
-
-/** Add `hours` of play's production at the rate at t. The game adds it every second (game.ts settle). */
-export const produce = (c: Coins, mem: Memory, nodes: Node[], built: (id: string) => boolean, t: number, hours: number): Coins =>
-  ({ ...c, m: c.m + income(c, mem, nodes, built, t) * hours });
+export const affords = (c: Coins, price: number) => c.m >= price * (1 - 1e-9);
 
 /** A monument's base price, or undefined while the schedule prices none. */
 export const monumentBase = (id: string): number | undefined => schedule.monuments[id];
@@ -109,26 +94,25 @@ export const monumentBase = (id: string): number | undefined => schedule.monumen
 /** A monument's price now: g^J times its base. */
 export function monumentPrice(c: Coins, id: string): number | undefined {
   const b = monumentBase(id);
-  return b === undefined ? undefined : Math.pow(schedule.g, c.bought) * b;
+  return b === undefined ? undefined : Math.pow(economy().g, c.bought) * b;
 }
 
 /** Whether monument `id` can be bought now: open (its puzzle's skills learned), priced, not yet bought, affordable. */
 export function canBuyMonument(c: Coins, id: string, open: boolean): boolean {
   const p = monumentPrice(c, id);
-  return open && p !== undefined && !c.monuments.includes(id) && c.m >= p;
+  return open && p !== undefined && !c.monuments.includes(id) && affords(c, p);
 }
 
-/** Buy a monument, which opens its puzzle. Production must have been added up to now first. */
+/** Buy a monument, which opens its puzzle. Income must have been added up to now first. */
 export function buyMonument(c: Coins, id: string, open: boolean): Coins {
   if (!open) throw new Error("not open");
   if (c.monuments.includes(id)) throw new Error("already bought");
   const p = monumentPrice(c, id);
   if (p === undefined) throw new Error("not priced");
-  if (c.m < p) throw new Error("cannot afford");
-  return { ...c, m: c.m - p, bought: c.bought + 1, monuments: [...c.monuments, id] };
+  return { ...pay(c, p), bought: c.bought + 1, monuments: [...c.monuments, id] };
 }
 
-/** Record a solution's scores on puzzle p, whose monument must be bought. Production must have been added
+/** Record a solution's scores on puzzle p, whose monument must be bought. Income must have been added
  *  up to now first: the new factor applies from now on. */
 export function recordSolution(c: Coins, p: string, scores: number[]): Coins {
   const terms = puzzles[p];
@@ -137,40 +121,25 @@ export function recordSolution(c: Coins, p: string, scores: number[]): Coins {
   return { ...c, fronts: { ...c.fronts, [p]: addSolution(c.fronts[p] ?? [], scores, terms.bounds) } };
 }
 
-/** Price of an upgrade now: g^J · b(ℓ), ℓ the upgrades its building already has. */
-export const price = (item: CoinItem, c: Coins) => Math.pow(schedule.g, c.bought) * schedule.b[item.level - 1];
-
-/** Skills learned that upgrade `level` of any building needs. */
-export const threshold = (item: CoinItem) => schedule.gates[item.level - 1];
-
-export const unlocked = (item: CoinItem, learned: number) => learned >= threshold(item);
+/** Price of an upgrade now: U·g^J·h^ℓ, ℓ the upgrades its building already has. */
+export const price = (item: CoinItem, c: Coins) => upgradePrice(c.bought, item.level - 1);
 
 /** A built building's next upgrade, or undefined once it has all of them. */
 export function nextLevel(c: Coins, id: string): CoinItem | undefined {
   const level = levelOf(c, id) + 1;
-  return level <= maxLevel() ? { node: id, level } : undefined;
+  return level <= UPGRADES ? { node: id, level } : undefined;
 }
 
-/** Whether building `id`'s next upgrade is open and affordable now, with `learned` skills learned. */
-export function canBuy(c: Coins, id: string, learned: number): boolean {
+/** Whether building `id`'s next upgrade is affordable now. */
+export function canBuy(c: Coins, id: string): boolean {
   const item = nextLevel(c, id);
-  return !!item && unlocked(item, learned) && c.m >= price(item, c);
+  return !!item && affords(c, price(item, c));
 }
 
-/** Buy an upgrade, `look` one of the building's upgrades not yet picked. Production must have been added up to now first. */
-export function buyItem(c: Coins, item: CoinItem, built: (id: string) => boolean, learned: number): Coins {
-  if (!built(item.node) || item.level !== levelOf(c, item.node) + 1 || item.level > maxLevel()) throw new Error("not open");
-  if (!unlocked(item, learned)) throw new Error("locked");
-  const p = price(item, c);
-  if (c.m < p) throw new Error("cannot afford");
+/** Buy an upgrade, `look` one of the building's upgrades not yet picked. Income must have been added up to now first. */
+export function buyItem(c: Coins, item: CoinItem, built: (id: string) => boolean): Coins {
+  if (!built(item.node) || item.level !== levelOf(c, item.node) + 1 || item.level > UPGRADES) throw new Error("not open");
   const had = c.looks[item.node] ?? [];
-  if (!(Number.isInteger(item.look) && item.look! >= 0 && item.look! < maxLevel() && !had.includes(item.look!))) throw new Error("no such upgrade");
-  return { ...c, m: c.m - p, bought: c.bought + 1, levels: { ...c.levels, [item.node]: item.level }, looks: { ...c.looks, [item.node]: [...had, item.look!] } };
-}
-
-/** What building n's next upgrade adds to its coins an hour now: (k_ℓ − 1) times its current production. */
-export function levelGain(c: Coins, mem: Memory, n: Node, built: (id: string) => boolean, t: number): number {
-  const item = nextLevel(c, n.id);
-  if (!item) return 0;
-  return (schedule.k[item.level - 1] - 1) * buildingIncome(c, mem, n, built, t);
+  if (!(Number.isInteger(item.look) && item.look! >= 0 && item.look! < UPGRADES && !had.includes(item.look!))) throw new Error("no such upgrade");
+  return { ...pay(c, price(item, c)), bought: c.bought + 1, levels: { ...c.levels, [item.node]: item.level }, looks: { ...c.looks, [item.node]: [...had, item.look!] } };
 }

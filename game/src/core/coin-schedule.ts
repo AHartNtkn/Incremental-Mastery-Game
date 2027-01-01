@@ -1,26 +1,13 @@
-// The shape of a course's coin numbers (coins.ts; docs/theory/161). They are calculated from the course; until
-// that calculation has every input it needs, a course has no schedule: no upgrades, no monument prices, and the
-// game shows no coin side.
+// The shape of a course's monument prices and puzzle bonuses (coins.ts; docs/theory/161). Until they are calculated, a
+// course has none: its monuments are not for sale.
 
 export type CoinSchedule = {
-  /** k_ℓ: upgrade ℓ multiplies its building's production by k[ℓ − 1]; k.length is the upgrades per building. */
-  k: number[];
-  /** b(ℓ): a building's upgrade ℓ costs g^J · b[ℓ − 1]. */
-  b: number[];
-  /** Skills learned before any building's upgrade ℓ can be bought: gates[ℓ − 1]. */
-  gates: number[];
-  /** The price factor of each purchase. */
-  g: number;
   /** Each puzzle's full-score step B̄_p. */
   bonuses: Record<string, number>;
-  /** Each monument's base price: it costs g^J times this. */
+  /** Each monument's base price: it costs g^J times this, J the purchases so far. */
   monuments: Record<string, number>;
   /** Why the course has no schedule. */
   missing: string[];
 };
 
-/** What a course has until its coin numbers are calculated: nothing to buy. */
-export const noSchedule = (): CoinSchedule => ({
-  k: [], b: [], gates: [], g: 1, bonuses: {}, monuments: {},
-  missing: ["the upgrade factors, the price ladder and the monument prices (docs/theory/161)"],
-});
+export const noSchedule = (): CoinSchedule => ({ bonuses: {}, monuments: {}, missing: ["the monument prices (docs/theory/161)"] });

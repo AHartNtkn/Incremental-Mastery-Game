@@ -101,10 +101,12 @@ export function Town(props: {
   keep?: string;
   /** Whether a card is open over the town: nothing in the town moves then. */
   still?: boolean;
-  /** Does what a place offers: a building's or a book's task, a monument's, or collecting at the town center. */
+  /** Does what a place offers: a building's or a book's task, a monument's, or the town center's note. */
   onOffer: (id: string | "hall") => void;
   onBuilding: (id: string, at: { x: number; y: number }) => void;
   onGround: () => void;
+  /** Something hidden was tapped and does its turn. */
+  onFound?: (name: string) => void;
   /** Any tap on the town, whatever is there; moving the view is none. */
   onTap?: () => void;
 }) {
@@ -187,7 +189,7 @@ export function Town(props: {
         </g>
         {props.town.hidden.map((h) => (
           <rect key={h.name} className="hit" x={h.at.x + h.x - h.wide / 2 + h.tap.x} y={h.at.y + h.y - h.art.height / 2 + h.tap.y} width={h.tap.w} height={h.tap.h}
-            onClick={(e) => { e.stopPropagation(); if (!found && !coming) { play(h.sound as keyof typeof SOUNDS); setFound(h); } }} />
+            onClick={(e) => { e.stopPropagation(); if (!found && !coming) { play(h.sound as keyof typeof SOUNDS); setFound(h); props.onFound?.(h.name); } }} />
         ))}
         {views.map((p) => {
           const at = plots[p.node.id];

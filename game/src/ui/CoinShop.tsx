@@ -1,71 +1,42 @@
-// What coins buy, on the screen (design.md A8; coins.ts). Each building has its own upgrades, bought one at a
-// time in any order the player picks; each multiplies the building's coin production. An upgrade's button shows
-// its price, what it adds to the building's coins an hour, and, if it can't be bought yet, what it waits for:
-// skills still to learn, or coins. Nothing here changes the state except through the buy
-// callback.
+// Coins on the screen, and the upgrades they buy (design.md A8; coins.ts). Each building has its own upgrades, bought one
+// at a time in any order the player picks; each adds as much as the building makes by itself. Nothing here changes the
+// state except through the buy callback.
 
-import { learnedCount, learnedIn, nowLattice, type GameState } from "../core/game";
-import { buildingIncome, income, levelGain, maxLevel, nextLevel, price, threshold, unlocked, type CoinItem } from "../core/coins";
+import { ratesOf, type GameState } from "../core/game";
+import { affords, nextLevel, price, upgradeFactor, type CoinItem } from "../core/coins";
+import { UPGRADES } from "../core/economy";
 import type { Flourish, Node } from "../content/schema";
 
-export const coins = (x: number) => `${(Math.round(x) || 0).toLocaleString()} 🪙`;
+const short = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 2 });
+export const coins = (x: number) => `${Math.abs(x) >= 1e6 ? short.format(x) : (Math.round(x) || 0).toLocaleString()} 🪙`;
 
 /** Each building's own upgrades (game/content/<subject>/town/buildings/<node>/building.json, through the town),
  *  picked by the player in any order. Set when a content package loads. */
-let UPGRADES: Record<string, Flourish[]> = {};
-export const setUpgrades = (byNode: Record<string, Flourish[]>) => { UPGRADES = byNode; };
-export const lookOf = (id: string, i: number): Flourish => UPGRADES[id]?.[i] ?? { id: `upgrade-${i + 1}`, icon: "✿", name: `Upgrade ${i + 1}` };
+let LOOKS: Record<string, Flourish[]> = {};
+export const setUpgrades = (byNode: Record<string, Flourish[]>) => { LOOKS = byNode; };
+export const lookOf = (id: string, i: number): Flourish => LOOKS[id]?.[i] ?? { id: `upgrade-${i + 1}`, icon: "✿", name: `Upgrade ${i + 1}` };
 /** A building's upgrades on the town, in the order bought. */
 export const flourishesOf = (c: { looks: Record<string, number[]> }, id: string): Flourish[] => (c.looks[id] ?? []).map((i) => lookOf(id, i));
 
 
-/** A building's next upgrade: a choice of every upgrade not yet picked, all at the one price (only the count
- *  matters; the player picks which). */
-export function LevelButton({ g, nodes, n, item, onBuy }: { g: GameState; nodes: Node[]; n: Node; item: CoinItem; onBuy: (item: CoinItem) => void }) {
-  const cost = price(item, g.coins);
-  const adds = levelGain(g.coins, g.mem, n, learnedIn(g), nowLattice(g));
-  const picks = Array.from({ length: maxLevel() }, (_, i) => i).filter((i) => !(g.coins.looks[n.id] ?? []).includes(i));
-  const label = (look: number) => { const f = lookOf(n.id, look); return `${f.icon} ${f.name}`; };
-  const learned = learnedCount(g);
-  const locked = !unlocked(item, learned);
-  const short = g.coins.m < cost;
-  const head = locked
-    ? `🔒 learn ${threshold(item) - learned} more skill${threshold(item) - learned === 1 ? "" : "s"} first`
-    : `${coins(cost)} · +${coins(adds)} an hour${short ? ` · ${coins(cost - g.coins.m)} to go` : ""}`;
-  return (
-    <div className="levels">
-      <small>{`Next upgrade, pick one: ${head}`}</small>
-      <div className="picks">
-        {picks.map((look) => (
-          <button key={look} className={`buy${locked ? " locked" : ""}`} disabled={locked || short} onClick={() => onBuy({ ...item, look })}>{label(look)}</button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** The coin line of the counter: coins held, and what is arriving now. */
-export function CoinHud({ g, nodes }: { g: GameState; nodes: Node[] }) {
-  if (!nodes.some((n) => g.sites[n.id] === "built")) return null;
-  const y = income(g.coins, g.mem, nodes, learnedIn(g), nowLattice(g));
-  return (
-    <div className="coinhud">
-      <div className="coinrow">
-        <b>{coins(g.coins.m)}</b>
-        <span className="rate">{`+${coins(y)} an hour`}</span>
-      </div>
-    </div>
-  );
-}
-
-/** A building's coin panel: what it produces now, what a review would add, and its next upgrade. */
-export function BuildingCoins({ g, nodes, n, reviewAdds, onBuy }: { g: GameState; nodes: Node[]; n: Node; reviewAdds: number; onBuy: (item: CoinItem) => void }) {
-  const own = buildingIncome(g.coins, g.mem, n, learnedIn(g), nowLattice(g));
-  const next = nextLevel(g.coins, n.id);
+/** A building's panel: what it makes now, and its next upgrade, a choice of every one not yet picked, all at the one
+ *  price (only the count matters; the player picks which). */
+export function BuildingCoins({ g, nodes, n, onBuy }: { g: GameState; nodes: Node[]; n: Node; onBuy: (item: CoinItem) => void }) {
+  const own = ratesOf(g, nodes)[n.id] ?? 0, item = nextLevel(g.coins, n.id);
+  if (!item) return <div className="shop"><span>{`+${coins(own)} a minute. All ${UPGRADES} upgrades built.`}</span></div>;
+  const cost = price(item, g.coins), missing = !affords(g.coins, cost);
+  const picks = Array.from({ length: UPGRADES }, (_, i) => i).filter((i) => !(g.coins.looks[n.id] ?? []).includes(i));
   return (
     <div className="shop">
-      <span>{`🏭 +${coins(own)} an hour${Math.round(reviewAdds) > 0 ? `. A review adds +${coins(reviewAdds)}` : ""}`}</span>
-      {next ? <LevelButton g={g} nodes={nodes} n={n} item={next} onBuy={onBuy} /> : <span>{`All ${maxLevel()} upgrades built.`}</span>}
+      {own > 0 && <span>{`+${coins(own)} a minute`}</span>}
+      <div className="levels">
+        <small>{`Next upgrade, pick one: ${coins(cost)}${own > 0 ? ` · +${coins(own / upgradeFactor(g.coins, n.id))} a minute` : ""}${missing ? ` · ${coins(cost - g.coins.m)} to go` : ""}`}</small>
+        <div className="picks">
+          {picks.map((look) => { const f = lookOf(n.id, look); return (
+            <button key={look} className="buy" disabled={missing} onClick={() => onBuy({ ...item, look })}>{`${f.icon} ${f.name}`}</button>
+          ); })}
+        </div>
+      </div>
     </div>
   );
 }

@@ -5,18 +5,18 @@ import type { ContentPackage, DagFile } from "../content/schema";
 import { normalize } from "../content/schema";
 import { GROUP, answerCard, buyCards, onBoard, writesNumber, cardsReward, cardsWorth, deckOf, dueCards, freshCards, isRight, nextGroup, priceOf } from "./cards";
 import { cardPrice, economy, skillPrice } from "./economy";
-import { DAY_MS, newGame, perMinuteOf, priceNow, type GameState } from "./game";
+import { DAY_MS, newGame, perMinuteOf, practiceDay, priceNow, type GameState } from "./game";
 import { S0 } from "./memory";
 
 const pkg = { dag: dag as unknown as DagFile, cards: words, lessons: {}, kinds: {}, label: "" } as ContentPackage;
 const nodes = normalize(pkg), deck = deckOf(pkg), card = (id: string) => deck.find((c) => c.id === id)!;
 const at = (g: GameState, days: number): GameState => ({ ...g, offsetMs: g.offsetMs + days * DAY_MS });
-const building = { s: S0, d: 5, last: 0, mastered: false };
+const building = () => ({ s: S0, d: 5, last: practiceDay(g).stamp, mastered: false });
 let g: GameState;
 beforeEach(() => {
   g = newGame("grade4", nodes, cardsWorth(pkg));
   const n = nodes.find((x) => x.id === "sumof.1")!;
-  g = { ...g, sites: { "sumof.1": "built" }, mem: { [n.unit]: building }, purse: { store: 1e9, center: 0 } };
+  g = { ...g, sites: { "sumof.1": "built" }, mem: { [n.unit]: building() }, coins: { ...g.coins, m: 1e9 } };
 });
 
 describe("the cards", () => {
@@ -67,7 +67,7 @@ describe("what a card is worth (docs/design.md)", () => {
     const ids = nextGroup(g, deck), price = priceOf(g, ids), before = priceNow(g);
     expect(ids).toHaveLength(GROUP);
     const after = buyCards(g, ids, nodes);
-    expect(g.purse.store - after.purse.store).toBeCloseTo(price, 4);
+    expect(g.coins.m - after.coins.m).toBeCloseTo(price, 4);
     expect(priceOf(after, ids)).toBe(0);
     expect(priceNow(after) / before).toBeCloseTo(r ** (GROUP / words.skillSteps), 9);
     expect(before).toBeCloseTo(skillPrice(1), 9);
@@ -76,9 +76,15 @@ describe("what a card is worth (docs/design.md)", () => {
     const { q, card: w } = economy(), one = perMinuteOf(g, nodes);
     expect(cardsReward(g, ["plus:2,3"], nodes)).toBeCloseTo(one * ((1 + w) * q ** w - 1), 6);
   });
+  it("makes nothing while its review is due, like a building", () => {
+    const x = answerCard(buyCards(g, ["plus:2,3"], nodes), "plus:2,3", true, "good", nodes);
+    expect(perMinuteOf(x, nodes)).toBeGreaterThan(0);
+    expect(perMinuteOf(at(x, 30), nodes)).toBe(0);
+    expect(perMinuteOf(answerCard(at(x, 30), "plus:2,3", true, "good", nodes), nodes)).toBeGreaterThan(0);
+  });
   it("offers only as many new cards as the town can pay for", () => {
     const two = priceOf(g, ["plus:2,2", "plus:2,3"]);
-    expect(nextGroup({ ...g, purse: { store: two, center: 0 } }, deck)).toHaveLength(2);
-    expect(nextGroup({ ...g, purse: { store: 0, center: 0 } }, deck)).toHaveLength(0);
+    expect(nextGroup({ ...g, coins: { ...g.coins, m: two } }, deck)).toHaveLength(2);
+    expect(nextGroup({ ...g, coins: { ...g.coins, m: 0 } }, deck)).toHaveLength(0);
   });
 });

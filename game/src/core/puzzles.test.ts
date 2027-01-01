@@ -5,6 +5,9 @@ import { tableDrops, type Table } from "../../../interfaces/src/library/table";
 import { puzzleSkills } from "../content/monuments";
 import { PUZZLES, STUB_KINDS, type Rect } from "../content/stub";
 import { buyMonument, canBuyMonument, newCoins, puzzleFactor, puzzleGain, recordSolution, setCoinSchedule, setPuzzles, currentSchedule } from "./coins";
+import { setSkillEconomy, skillEconomy } from "./economy";
+import { normalize } from "../content/schema";
+import { STUB } from "../content/stub-package";
 
 const B = [{ worst: 30, ideal: 24 }, { worst: 4, ideal: 1 }];
 
@@ -61,6 +64,7 @@ describe("the puzzle slot is the puzzle's table, played freely (note 76 Prop. 8 
 });
 
 describe("monuments are bought with coins and open their puzzle (note 88 §4c Rule M″)", () => {
+  setSkillEconomy(skillEconomy(normalize(STUB)));
   const saved = currentSchedule();
   const terms = { field: { monument: "m", bounds: PUZZLES.field.metrics.map((x) => ({ worst: x.worst, ideal: x.ideal })), gBest: gap(PUZZLES.field.curated, B), epsilon: PUZZLES.field.epsilon } };
   it("buys at the schedule's price once open, then pays the puzzle's bonus into F from then on", () => {

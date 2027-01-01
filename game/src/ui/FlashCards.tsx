@@ -7,7 +7,7 @@ import type { Node } from "../content/schema";
 import { cardGrade, cardsReward, onBoard, writesNumber, dueCards, freshCards, isRight, nextGroup, priceOf, type FlashCard } from "../core/cards";
 import type { GameState } from "../core/game";
 import type { Grade } from "../core/memory";
-import { inspiration } from "./Card";
+import { coins } from "./CoinShop";
 
 type Turn = { card: FlashCard; ask: string; show: boolean; missed?: boolean };
 
@@ -57,8 +57,8 @@ export function FlashCards(props: {
           <>
             {!due.length && !fresh.length && <p className="stage">No cards for now.</p>}
             {due.length > 0 && <button className="primary" onClick={() => setTurns(due.map(asked))}>{`Recall ${due.length}`}</button>}
-            {group.length > 0 && <button onClick={learn}>{`Learn ${group.length} new: ${inspiration(priceOf(g, group))} → +${inspiration(cardsReward(g, group, nodes))} a minute`}</button>}
-            {fresh.length > 0 && !group.length && <p className="stage">{`A new card costs ${inspiration(priceOf(g, [fresh[0].id]))}.`}</p>}
+            {group.length > 0 && <button onClick={learn}>{`Learn ${group.length} new: ${coins(priceOf(g, group))} → +${coins(cardsReward(g, group, nodes))} a minute`}</button>}
+            {fresh.length > 0 && !group.length && <p className="stage">{`A new card costs ${coins(priceOf(g, [fresh[0].id]))}.`}</p>}
           </>
         ) : turn.show ? (
           <>

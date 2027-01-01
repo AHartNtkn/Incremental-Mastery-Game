@@ -73,22 +73,18 @@ input.wide { width: 14em; }
 
 .hud { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 4px; padding: 10px 14px; border-radius: 16px; background: color-mix(in srgb, var(--paper) 88%, transparent); min-width: 170px; }
 .purse { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.collect { font: inherit; font-size: 14px; font-weight: 800; color: #fff; background: var(--gold); border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer; animation: bob 2.4s ease-in-out infinite; }
 .meter { position: relative; height: 6px; border-radius: 3px; background: var(--well); overflow: hidden; } .meter i, .meter b { position: absolute; left: 0; top: 0; height: 100%; } .meter i { background: var(--gold); } .meter b { background: var(--gold); opacity: .3; }
 .daybar { display: grid; gap: 2px; margin-top: 4px; } .daybar .meter { height: 3px; } .daybar .meter i { background: var(--muted); opacity: .5; }
 .rate { font-size: 13px; color: var(--muted); min-height: 1.2em; }
 .gain { position: absolute; left: calc(100% + 10px); top: 10px; white-space: nowrap; font-size: 20px; font-weight: 800; color: var(--gold); animation: rise 1.8s ease-out forwards; }
 @keyframes rise { from { transform: translateY(14px); opacity: 0; } 15% { opacity: 1; transform: translateY(0); } 70% { opacity: 1; } to { transform: translateY(-10px); opacity: 0; } }
 
-.peek { position: absolute; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: grid; gap: 2px; padding: 10px 18px; border-radius: 16px; background: var(--paper); box-shadow: 0 4px 16px var(--shadow); text-align: center; max-width: calc(100% - 32px); }
+.peek { position: absolute; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: grid; gap: 2px; padding: 10px 18px; border-radius: 16px; background: var(--paper); box-shadow: 0 4px 16px var(--shadow); text-align: center; width: max-content; max-width: min(560px, calc(100% - 24px)); }
 .peek span { color: var(--muted); font-size: 14px; }
-.coinhud { display: grid; gap: 4px; margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); }
-.coinrow { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; } .coinrow b { font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .shop { display: grid; gap: 6px; margin-top: 6px; }
 .buy { display: grid; gap: 1px; text-align: left; padding: 6px 12px; border-radius: 12px; font-variant-numeric: tabular-nums; }
-.buy small { color: var(--muted); font-size: 12px; } .buy.locked { opacity: .6; }
 .levels { display: grid; gap: 4px; } .levels > small { color: var(--muted); font-size: 12px; }
-.picks { display: flex; flex-wrap: wrap; gap: 4px; } .picks .buy { padding: 4px 10px; }
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; } .picks .buy { padding: 4px 10px; font-size: 13px; }
 .flourish { font-size: 13px; pointer-events: none; }
 .buyable { font-size: 14px; pointer-events: none; animation: bob 1.6s ease-in-out infinite; }
 

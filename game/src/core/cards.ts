@@ -9,6 +9,7 @@
 
 import { cardPrice, position } from "./economy";
 import { lessonMemory, perMinuteOf, practiceDay, settle, type GameState } from "./game";
+import { affords, pay } from "./coins";
 import { D_LESSON, S0, nextInterval, observe, observeSameDay, type Grade } from "./memory";
 import { gradeOf, readMinutes } from "./pace";
 import { DONE_MINUTES, DROP_MINUTES } from "./constants.generated";
@@ -62,16 +63,14 @@ export const priceOf = (g: GameState, ids: string[]) => cardPrice(position(g.sit
 /** The next group to learn: as many as the town can pay for. */
 export function nextGroup(g: GameState, deck: FlashCard[]): string[] {
   const ids = freshCards(g, deck).slice(0, GROUP).map((c) => c.id);
-  while (ids.length && priceOf(g, ids) > g.purse.store + 1e-6) ids.pop();
+  while (ids.length && !affords(g.coins, priceOf(g, ids))) ids.pop();
   return ids;
 }
 
 /** Pay for cards; one already paid for stays paid. */
 export function buyCards(g: GameState, ids: string[], nodes: Node[]): GameState {
-  const price = priceOf(g, ids);
-  if (g.purse.store + 1e-6 < price) throw new Error("cannot afford");
   g = settle(g, nodes);
-  return { ...g, purse: { ...g.purse, store: g.purse.store - price }, cards: { ...Object.fromEntries(ids.map((id) => [id, null])), ...g.cards } };
+  return { ...g, coins: pay(g.coins, priceOf(g, ids)), cards: { ...Object.fromEntries(ids.map((id) => [id, null])), ...g.cards } };
 }
 
 /** How much more a minute the town makes once `ids` are learned. */

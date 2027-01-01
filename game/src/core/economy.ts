@@ -1,33 +1,38 @@
-// The inspiration economy (design.md A3, A4 and the economy philosophy; derived in docs/theory/160 §§1–3 and 167):
-// - Every built building adds s·q^b·ln(1 + I) a minute to the town's income while the game is being played, b the
-//   buildings built and I its skill's review interval in days (FSRS-6's scheduled interval). Nothing comes in while
-//   the game is closed. The income gathers at the town center, which is full after fillMinutes of play and stops
-//   filling until it is collected.
-// - The skill bought after n purchases costs P₁·r^n; the first is free.
-// - s and q come from "The scale". r, P₁ and the start from a typical player who does every lesson and review open to
-//   it: prices grow as its income does, and are the highest that never leave it short of the next skill; the start
-//   is the skills it takes while the first harvest fills (theory/173). Nothing here is typed: skillEconomy computes
-//   it from the course when it loads.
+// The economy: one currency, coins (docs/design.md, economy philosophy, A3, A4 and A8; derived in docs/theory/174).
+// - Every built building makes A·s·q^b·ln(1 + I) coins a minute while the game is being played: b the buildings built, I
+//   its skill's review interval in days (FSRS-6's scheduled interval), A = 1 + the upgrades it has, each adding as much
+//   as the building makes by itself. A building whose review is due makes nothing until the review is done.
+// - The skill bought after n purchases costs P₁·r^n; the first is free. An upgrade costs U·g^J·h^ℓ, J the purchases so
+//   far of upgrades and monuments, ℓ the upgrades its building has.
+// - s and q come from "The scale", and U, g and h from how soon an upgrade pays for itself. r, P₁ and the start come from
+//   a typical player who does every lesson and review open to it and buys upgrades with the coins it has to spare:
+//   skill prices grow as its income does, and are the highest that never leave it short of the next skill. So a player
+//   who leaves the reviews or the upgrades alone is held up. Nothing here is typed: skillEconomy computes it from the
+//   course when it loads.
 // - A flash card counts as a fraction of a skill everywhere (design.md "What a card is worth"): with c cards at
 //   fraction w, "n purchases" and "b buildings" above include c·w, so a card's price is its share of the price line
 //   and its income is w of a building's.
 
-import type { Memory, SkillMem } from "./memory";
+import type { SkillMem } from "./memory";
 import { nextInterval, recall, sLapse, sSuccess, nextD } from "./memory";
-import { D_LESSON, END_HARVEST, FIRST_LESSON_EARNS, S0, S_MASTERED, TUNING } from "./constants.generated";
+import { D_LESSON, END_PLAY_EARNS, FIRST_LESSON_EARNS, S0, S_MASTERED, TUNING } from "./constants.generated";
 
 export { TUNING };
 
-/** The skill economy of one course: the rate scale s and income factor q, the price factor r and first price P₁,
- *  the starting fund, and R, the skills the start buys (the free first among them). */
-export type SkillEconomy = { s: number; q: number; r: number; P1: number; fund: number; R: number;
+/** The upgrades a building has (design.md "Twelve upgrades per building"). */
+export const UPGRADES = TUNING.upgrades;
+
+/** The economy of one course: the rate scale s and income factor q; the skills' price factor r and first price P₁, the
+ *  starting coins, and R, the skills the start buys (the free first among them); and the upgrades' first price U, its
+ *  factor g for every purchase and h for every upgrade its building has. */
+export type SkillEconomy = { s: number; q: number; r: number; P1: number; fund: number; R: number; U: number; g: number; h: number;
   /** What one flash card counts for, as a fraction of a skill; 0 without cards. */
   card: number };
 
 type CourseNode = { id: string; prereqs: string[]; after: string[]; minutes?: { lesson: number; review: number } };
 
-/** RUNS sets only the calculation's resolution: how many seeded players the typical one is the mean of. */
-const RUNS = 20;
+/** RUNS sets only the calculation's resolution: how many seeded players prices are held to. */
+const RUNS = 3;
 
 /** Lessons and reviews in standard minutes, for a skill with no problems to time: the mean of those that have them
  *  (nobody can take it, so it sets no price), or one minute each in a course with none. */
@@ -38,70 +43,116 @@ function timed(nodes: CourseNode[]): (CourseNode & { minutes: { lesson: number; 
   return nodes.map((n) => ({ ...n, minutes: n.minutes ?? rest }));
 }
 
-/** When a player who keeps up buys each skill: each day it does every review due, then every lesson open to it. A
- *  skill opens once every skill it builds on is mastered. A review succeeds with FSRS-6's own recall at that age,
- *  rated Good, and lapses otherwise. For purchase n (n skills bought before it): `minutes`, its play so far,
- *  `earned`, what the town made in them, and `perMinute`, what it makes then. Seeded, so the economy is the same
- *  every load. Skills that can never open are left out. */
-export function typicalPlayer(course: CourseNode[], s: number, q: number, seed: number): { minutes: number; earned: number; perMinute: number }[] {
+/** How a simulated player differs from the typical one. */
+export type Habits = { /** times the standard minutes */ pace?: number; reviews?: boolean; /** the most it buys for a building */ upgrades?: number };
+/** One skill bought: the play so far in minutes, what the town makes a minute then, the minutes waited for its price,
+ *  and the skills open and how many of them the coins held would buy. */
+export type Step = { day: number; minutes: number; perMinute: number; waited: number; open: number; affords: number };
+
+/** A player who keeps up, day by day: every review due, then every lesson open to it, a skill opening once every skill
+ *  it builds on is mastered. After each, it buys the upgrades that pay for themselves soonest, as long as it can still
+ *  pay for the next skill, or the upgrade earns its price back within a lesson. A review succeeds with FSRS-6's own
+ *  recall at that age, rated Good, and lapses otherwise. Seeded, so the economy is the same every load. Without
+ *  `waits`, it stops at the first skill it can't pay for and returns undefined. Skills that can never open are left out. */
+export function typicalPlayer(course: CourseNode[], e: Omit<SkillEconomy, "card" | "R">, seed: number, waits = true, habits: Habits = {}): { steps: Step[]; upgrades: number } | undefined {
   let x = seed;
   const rand = () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648);
-  const nodes = timed(course), out: { minutes: number; earned: number; perMinute: number }[] = [];
-  const town = new Map<string, { s: number; d: number; last: number; due: number; review: number; mastered: boolean }>();
-  let minutes = 0, earned = 0;
-  const perMinute = () => s * Math.pow(q, town.size) * [...town.values()].reduce((a, u) => a + Math.log1p(nextInterval(u.s)), 0);
-  const play = (m: number) => { earned += m * perMinute(); minutes += m; };
-  for (let day = 0; town.size < nodes.length; day++) {
-    for (const u of town.values()) if (u.due <= day) {
-      play(u.review);
+  const { pace = 1, reviews = true, upgrades = UPGRADES } = habits;
+  type Built = { s: number; d: number; last: number; due: number; makes: number; review: number; mastered: boolean; level: number };
+  const nodes = timed(course), steps: Step[] = [], town = new Map<string, Built>();
+  const ladder = Array.from({ length: UPGRADES }, (_, l) => Math.pow(e.h, l));
+  const lesson = (pace * nodes.reduce((a, n) => a + n.minutes.lesson, 0)) / nodes.length;
+  const priceOf = (n: number) => (n ? e.P1 * Math.pow(e.r, n) : 0);
+  let coins = e.fund, minutes = 0, day = 0, bought = 0, perMinute = 0, factor = e.s;
+  const count = () => { perMinute = 0; for (const u of town.values()) if (u.due > day) perMinute += factor * (1 + u.level) * u.makes; };
+  const play = (m: number) => { coins += m * perMinute; minutes += m; };
+  const upgrade = () => {
+    for (;;) {
+      let best: Built | undefined, soonest = Infinity;
+      const at = e.U * Math.pow(e.g, bought);
+      for (const u of town.values()) if (u.level < upgrades && u.due > day) {
+        const t = (at * ladder[u.level]) / (factor * u.makes);
+        if (t < soonest) { soonest = t; best = u; }
+      }
+      if (!best) return;
+      const cost = at * ladder[best.level];
+      if (cost > coins || (coins - cost < priceOf(town.size) && soonest > lesson)) return;
+      coins -= cost; bought++; best.level++; perMinute += factor * best.makes;
+    }
+  };
+  const makes = (stab: number) => Math.log1p(nextInterval(stab));
+  for (; town.size < nodes.length; day++) {
+    count();
+    if (reviews) for (const u of town.values()) if (u.due <= day) {
+      play(pace * u.review);
       const r = recall(u.s, day - u.last), ok = rand() < r;
       u.s = ok ? sSuccess(u.s, u.d, r) : sLapse(u.s, u.d, r); u.d = nextD(u.d, ok ? 3 : 1);
-      u.mastered = ok; u.last = day; u.due = day + nextInterval(u.s);
+      u.mastered = ok; u.last = day; u.due = day + nextInterval(u.s); u.makes = makes(u.s);
+      count(); upgrade();
     }
     const open = nodes.filter((n) => !town.has(n.id) && n.prereqs.every((p) => town.get(p)?.mastered) && n.after.every((p) => town.has(p)));
-    if (!open.length && [...town.values()].every((u) => u.mastered)) break;
-    for (const n of open) {
-      out.push({ minutes, earned, perMinute: perMinute() });
-      play(n.minutes.lesson);
-      town.set(n.id, { s: S0, d: D_LESSON, last: day, due: day + nextInterval(S0), review: n.minutes.review, mastered: false });
+    if (!open.length && (!reviews || [...town.values()].every((u) => u.mastered))) break;
+    for (const [i, n] of open.entries()) {
+      const price = priceOf(town.size), before = minutes;
+      if (coins < price - 1e-9 * price) {
+        if (!waits) return undefined;
+        if (perMinute <= 0) break;
+        play((price - coins) / perMinute);
+      }
+      let affords = 0;
+      for (let left = coins - price; left >= -1e-9 * price && affords < open.length - i; left -= priceOf(town.size + affords)) affords++;
+      steps.push({ day, minutes, perMinute, waited: minutes - before, open: open.length - i, affords });
+      coins -= price;
+      upgrade();
+      play(pace * n.minutes.lesson);
+      town.set(n.id, { s: S0, d: D_LESSON, last: day, due: day + nextInterval(S0), makes: makes(S0), review: n.minutes.review, mastered: false, level: 0 });
+      factor = e.s * Math.pow(e.q, town.size);
+      count(); upgrade();
     }
   }
-  return out;
+  return { steps, upgrades: bought };
 }
 
-/** The price line ln π_n = ln P₁ + n·ln r closest, in the largest log-deviation, to ln Y over the points given
- *  (Chebyshev fit; its deviation is convex in ln r, so a ternary search finds it). Returns ln r. */
-function fitSlope(pts: { n: number; lnY: number }[]): number {
-  const spread = (b: number) => { const v = pts.map((p) => p.lnY - b * p.n); return Math.max(...v) - Math.min(...v); };
-  let a = -1, c = 1;
-  for (let i = 0; i < 200; i++) { const m1 = a + (c - a) / 3, m2 = c - (c - a) / 3; if (spread(m1) < spread(m2)) c = m2; else a = m1; }
-  return (a + c) / 2;
-}
-
-/** The course's skill economy (theory/173), with its flash cards: how many, and what each counts for. The player the
- *  prices are fitted to takes no cards. */
+/** The course's economy (theory/174), with its flash cards: how many, and what each counts for. The player the prices
+ *  are fitted to takes no cards. */
 export function skillEconomy(nodes: CourseNode[], cards: { count: number; worth: number } = { count: 0, worth: 0 }): SkillEconomy {
+  const key = JSON.stringify(cards), known = worked.get(nodes) ?? {};
+  worked.set(nodes, known);
+  return (known[key] ??= workOut(nodes, cards));
+}
+/** Worked out once for a course: it takes about half a second. */
+const worked = new WeakMap<CourseNode[], Record<string, SkillEconomy>>();
+
+function workOut(nodes: CourseNode[], cards: { count: number; worth: number }): SkillEconomy {
   const N = nodes.length + cards.count * cards.worth;
   if (nodes.length < 1 + 1) throw new Error("a skill economy needs at least two skills");
   const m0 = Math.log1p(nextInterval(S0)), mM = Math.log1p(nextInterval(S_MASTERED));
-  // The scale: a minute of one building, s·q·m₀ = FIRST_LESSON_EARNS; a harvest of all, s·q^N·N·m_M·fillMinutes = END_HARVEST.
-  const q = Math.pow((END_HARVEST * m0) / (FIRST_LESSON_EARNS * TUNING.fillMinutes * N * mM), 1 / (N - 1));
+  // The scale: a minute of one building, s·q·m₀ = FIRST_LESSON_EARNS; of all with every upgrade, s·q^N·N·m_M·(1 + UPGRADES) = END_PLAY_EARNS.
+  const q = Math.pow((END_PLAY_EARNS * m0) / (FIRST_LESSON_EARNS * N * mM * (1 + UPGRADES)), 1 / (N - 1));
   const s = FIRST_LESSON_EARNS / (q * m0);
-  const runs = Array.from({ length: RUNS }, (_, k) => typicalPlayer(nodes, s, q, 97 * (k + 1)));
-  const count = Math.min(...runs.map((h) => h.length)), mean = (f: (p: { minutes: number; earned: number; perMinute: number }) => number, n: number) => runs.reduce((a, h) => a + f(h[n]), 0) / RUNS;
-  // The start: the skills taken by the time the first harvest is full.
+  // Upgrades: the first pays for itself in TUNING.paysBack[0] minutes and a building's last in [1]. Twelve purchases raise
+  // prices by as much as one more building raises what an upgrade adds, so that holds from the first building to the last.
+  const [soon, late] = TUNING.paysBack;
+  const U = soon * FIRST_LESSON_EARNS, g = Math.pow(q, 1 / UPGRADES), h = Math.pow(late / soon, 1 / (UPGRADES - 1));
+  const seeds = Array.from({ length: RUNS }, (_, k) => 97 * (k + 1));
+  const first = typicalPlayer(nodes, { s, q, U, g, h, r: 1, P1: 0, fund: 0 }, seeds[0])!.steps;
+  // The start: the skills taken in the first TUNING.startMinutes of play.
   let R = 1;
-  while (R < count && mean((p) => p.minutes, R) < TUNING.fillMinutes) R++;
-  // Prices grow as the town's income does, and are the highest that never leave the typical player short: what it has
-  // paid since the start, P₁·(r^R + … + r^n), is at most what it has earned.
-  const pts = Array.from({ length: count }, (_, n) => n).filter((n) => n >= Math.min(R, count - 2) && n > 0).map((n) => ({ n, lnY: mean((p) => Math.log(p.perMinute), n) }));
-  const r = pts.length > 1 ? Math.exp(fitSlope(pts)) : q;
-  let P1 = Infinity, paid = 0;
-  for (let n = R; n < count; n++) { paid += Math.pow(r, n); P1 = Math.min(P1, mean((p) => p.earned, n) / paid); }
-  if (!Number.isFinite(P1)) P1 = FIRST_LESSON_EARNS * TUNING.fillMinutes;
-  let fund = 0;
-  for (let n = 1; n < R; n++) fund += P1 * Math.pow(r, n);
-  return { s, q, r, P1, fund, R, card: cards.worth };
+  while (R < first.length && first[R].minutes < TUNING.startMinutes) R++;
+  // Skill prices: the highest line P₁·r^n, in the mean of its logarithm, that never leaves the typical player short. For a
+  // given r that is the highest P₁; a small r is held down by the first day and a large one by the last skills.
+  const at = (P1: number, r: number) => { let fund = 0; for (let n = 1; n < R; n++) fund += P1 * Math.pow(r, n); return { s, q, r, P1, fund, U, g, h }; };
+  const kept = (P1: number, r: number) => seeds.every((x) => typicalPlayer(nodes, at(P1, r), x, false));
+  const highest = (r: number) => {
+    let low = -20, high = Math.log(FIRST_LESSON_EARNS * TUNING.startMinutes * 10);
+    for (let i = 0; i < 11; i++) { const mid = (low + high) / 2; if (kept(Math.exp(mid), r)) low = mid; else high = mid; }
+    return low;
+  };
+  const height = (lnr: number) => highest(Math.exp(lnr)) + (lnr * (nodes.length - 1)) / 2;
+  let a = Math.log(q), c = 3 * a;
+  while (c - a > 0.004) { const m1 = a + (c - a) / 3, m2 = c - (c - a) / 3; if (height(m1) < height(m2)) a = m1; else c = m2; }
+  const r = Math.exp((a + c) / 2), P1 = Math.exp(highest(r));
+  return { ...at(P1, r), R, card: cards.worth };
 }
 
 let current: SkillEconomy | undefined;
@@ -130,42 +181,15 @@ export const cardPrice = (x: number, k: number) => (economy().P1 * (Math.pow(eco
 /** The next skill's price after n bought; the first is free ("The start"). */
 export const skillPrice = (n: number) => (n === 0 ? 0 : economy().P1 * Math.pow(economy().r, n));
 
-/** A building's inspiration a minute of play with `b` buildings built, its skill's unit at stability `stab`. */
+/** An upgrade's price after `bought` upgrades and monuments, for a building that has `level` upgrades. */
+export const upgradePrice = (bought: number, level: number) => economy().U * Math.pow(economy().g, bought) * Math.pow(economy().h, level);
+
+/** What finding something hidden in town pays, the first time: a share of the next skill's price. */
+export const findBonus = (x: number) => TUNING.findShare * skillPrice(Math.max(1, x));
+
+/** A building's coins a minute of play with `b` buildings built, its skill's unit at stability `stab`, before its
+ *  upgrades. */
 export const buildingRate = (b: number, stab: number) => economy().s * Math.pow(economy().q, b) * Math.log1p(nextInterval(stab));
 
-/** Each built building's rate a minute, by node id, and each learned card's, by card id. */
-export function rates(nodes: { id: string; unit: string }[], sites: Record<string, unknown>, mem: Memory, cards: Cards = {}): Record<string, number> {
-  const b = builtCount(sites) + cardsLearned(cards) * economy().card, out: Record<string, number> = {};
-  for (const n of nodes) if (sites[n.id] === "built" && mem[n.unit]) out[n.id] = buildingRate(b, mem[n.unit].s);
-  for (const [id, m] of Object.entries(cards)) if (m) out[id] = economy().card * buildingRate(b, m.s);
-  return out;
-}
-
-/** The town's inspiration a minute of play: every building's rate. */
-export const townRate = (r: Record<string, number>) => Object.values(r).reduce((a, x) => a + x, 0);
-
-/** store: inspiration to spend. center: what has gathered at the town center, waiting to be collected. */
-export type Purse = { store: number; center: number };
-
-/** The most the town center holds: fillMinutes of income at today's rate. */
-export const capOf = (perMinute: number) => perMinute * TUNING.fillMinutes;
-
-/** Gather `minutes` of play at `perMinute` into the town center, which stops when it is full. A center over the cap
- *  (the rate fell) keeps what it holds. Exact while the rate holds. */
-export function gather(p: Purse, perMinute: number, minutes: number): Purse {
-  const cap = capOf(perMinute);
-  return p.center >= cap ? p : { ...p, center: Math.min(cap, p.center + perMinute * Math.max(0, minutes)) };
-}
-
-/** Collect the town center into the store. */
-export const collect = (p: Purse): Purse => ({ store: p.store + p.center, center: 0 });
-
-/** Minutes of play until the town center holds `need`, at `perMinute`: 0 when it does, Infinity when it can't before it
- *  is full. */
-export function minutesUntil(p: Purse, perMinute: number, need: number): number {
-  if (p.center >= need) return 0;
-  return need <= capOf(perMinute) && perMinute > 0 ? (need - p.center) / perMinute : Infinity;
-}
-
-/** Minutes of play until the town center is full and stops (0 when it is). */
-export const minutesUntilFull = (p: Purse, perMinute: number) => (perMinute > 0 ? Math.max(0, (capOf(perMinute) - p.center) / perMinute) : Infinity);
+/** Whether a unit's or card's review is due on day `today` (planner.ts dueUnits). */
+export const isDue = (m: { s: number; last: number }, today: number) => today >= m.last + nextInterval(m.s);

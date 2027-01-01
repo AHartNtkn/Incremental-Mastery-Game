@@ -25,9 +25,6 @@ import { pickProblem } from "../core/problems";
 type Problem = TableProblem | BoardProblem;
 type Stage = "example" | "solve" | "fix" | "over";
 const MS_PER_MINUTE = 60_000;
-/** An amount of inspiration, the currency learning earns (design.md "Two currencies, two jobs"). */
-export const inspiration = (x: number) => `${(Math.round(x) || 0).toLocaleString()} ✨`;
-
 export function Card(props: {
   pkg: ContentPackage;
   node: Node;

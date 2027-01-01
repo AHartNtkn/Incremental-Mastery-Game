@@ -105,7 +105,7 @@ describe("a subject's package is assembled from data alone", () => {
     const other = { ...noSchedule(), subject: "elsewhere" };
     const { pkg, notes } = assemble("stub", STUB.dag, STUB_PARTS, file(), other);
     expect(pkg.schedule).toBeUndefined();
-    expect(notes.join(" ")).toMatch(/No coin prices/);
+    expect(notes.join(" ")).toMatch(/No monument prices/);
   });
   it("says how many buildings are still placeholders", () => {
     const { notes } = assemble("stub", STUB.dag, STUB_PARTS, { ...file(), art: { [`buildings/${nodes[0].id}/building`]: png("x") } });

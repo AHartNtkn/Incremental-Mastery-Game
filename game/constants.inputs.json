@@ -63,19 +63,46 @@
    "name": "FIRST_LESSON_EARNS",
    "value": 1,
    "source": "docs/design.md",
-   "why": "design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a minute of play (theory/173 §2)."
+   "why": "design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a minute of play (theory/174 §2)."
   },
   {
-   "name": "END_HARVEST",
+   "name": "END_PLAY_EARNS",
    "value": 1000000000,
    "source": "docs/design.md",
-   "why": "design.md 'The scale' (economy philosophy): a harvest once every skill is mastered; 'For grade 4 and Book I it's a billion'. A harvest is a full town center (theory/173 §2)."
+   "why": "design.md 'The scale' (economy philosophy): a billion for grade 4 and Book I, here what the town makes in a minute of play once every skill is just mastered and every upgrade bought (theory/174 §2)."
   },
   {
-   "name": "TUNING.fillMinutes",
+   "name": "TUNING.startMinutes",
    "value": 10,
-   "source": "docs/theory/173-inspiration-while-playing.md",
-   "why": "The minutes of play that fill the town center: the project lead's 'once every 10 or 15 minutes' (2026-12-07), at the end that asks the shorter wait (theory/173 §1)."
+   "source": "docs/theory/174-one-currency.md",
+   "why": "The start buys the skills a typical player takes in this many minutes of play, from design.md 'The start' (theory/174 §4)."
+  },
+  {
+   "name": "TUNING.idleMinutes",
+   "value": 10,
+   "source": "docs/theory/174-one-currency.md",
+   "why": "Minutes without a touch, key or pen after which the game no longer counts as played (theory/174 §1)."
+  },
+  {
+   "name": "TUNING.upgrades",
+   "value": 12,
+   "source": "docs/design.md",
+   "why": "design.md 'Twelve upgrades per building'."
+  },
+  {
+   "name": "TUNING.paysBack",
+   "value": [
+    10,
+    300
+   ],
+   "source": "docs/theory/174-one-currency.md",
+   "why": "Minutes of play in which a building's first and last upgrades pay for themselves (theory/174 §3)."
+  },
+  {
+   "name": "TUNING.findShare",
+   "value": "1/2",
+   "source": "docs/theory/174-one-currency.md",
+   "why": "What finding something hidden pays once, as a share of the next skill's price (theory/174 §5)."
   },
   {
    "name": "REMEMBER_BOUND",
@@ -144,13 +171,5 @@
    "why": "design.md 'How rarely guessing can pass': a player who doesn't have a skill passes a scored test of it at most 1 time in 10, whatever they try."
   }
  ],
- "provisional": [
-  {
-   "name": "COIN_BASE_PRODUCTION",
-   "value": 10,
-   "source": "docs/theory/161-coin-prices-without-a-reference-player.md",
-   "why": "c, the coin unit: a building's coins an hour of play per unit of its memory amplifier, before upgrades and puzzles. Every price scales with it, so it sets only the display scale; its value is fixed with the coin schedule.",
-   "open": "docs/theory/161-coin-prices-without-a-reference-player.md"
-  }
- ]
+ "provisional": []
 }

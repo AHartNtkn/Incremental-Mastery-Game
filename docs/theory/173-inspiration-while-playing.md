@@ -1,5 +1,7 @@
 # 173. Inspiration earned only while playing
 
+**Now (2027-01-01):** replaced by note 174: inspiration is gone.
+
 **Status:** applied in `game/src/core/economy.ts` and `game.ts` (Claude, 2027-01-01). Replaces note 160 §§4–5 (the
 one-day cap, the floor prices) and note 166 §4 (prices across paces). Note 160 §§1–3 stand, with income counted by
 the minute of play instead of the day. The wording of design.md that still says otherwise (A3 "Where inspiration
