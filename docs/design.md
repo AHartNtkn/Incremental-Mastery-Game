@@ -34,7 +34,7 @@
 
 **Waiting is never the best strategy.** Each purchase makes every later purchase more expensive by the same factor, so coins saved up without playing buy little, and a player who stops studying falls behind. Anything can eventually be bought just by waiting, but only after a wait no reasonable player would sit through. How long that is gets worked out by a well-defined method, not picked. Aside from needing a building's skill before buying its upgrades and a monument's skills before buying that monument, that wait is the only barrier: no other progress locks are added.
 
-**Everything pays, and it all lands together.** Every skill and every puzzle adds to income, so a player who skips even one can't buy everything without a wait like that. Prices are set so that a player who does everything finishes buying at about the time they have mastered every skill and have decent scores on every puzzle.
+**Everything is bought at the same rate.** Prices are set for a player who buys everything as soon as they can afford it. All through the game, that player has about the same share of the skills, the upgrades and the puzzles: when they have 90% of the skills, they have about 90% of the upgrades and 90% of the puzzles. How long the lessons and reviews take sets the pace, and prices are worked out from what the town earns in that time.
 
 **Play time doesn't matter.** A player who plays more gets further ahead, by any amount, and nothing in the game is designed to even that out.
 
