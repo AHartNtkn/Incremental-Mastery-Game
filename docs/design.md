@@ -133,7 +133,7 @@
 
 **Upgrades weigh as much as puzzles.** When every upgrade is bought, the upgrades together multiply the town's coin income by as much as all the puzzles do when every one is solved as well as it can be. The last few upgrades of a building may add only a little.
 
-**How coins come in.** Every building produces coins all the time, whether or not you play. Its upgrades multiply what it produces, and so does how well you know its skill: the longer until its next review, the more it makes, and it makes less once a review is overdue. The town's total is multiplied by how fast you're learning, which is the skills you've learned divided by the days since you started, and by the puzzle bonuses.
+**How coins come in.** Every building produces coins while the game is open, and none while it's closed. Its upgrades multiply what it produces, and so does how well you know its skill: the longer until its next review, the more it makes, and it makes less once a review is overdue. The town's total is multiplied by the puzzle bonuses.
 
 ### A9. Monuments and puzzles
 
