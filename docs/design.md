@@ -91,7 +91,7 @@
 
 ### A3. Where inspiration comes from
 
-**Where inspiration comes from.** Every skill you've learned is a building, and every building adds to the town's income all the time, whether or not you play. The income gathers at the town center until you collect it. The town center holds up to one day's income, and stops filling when full until you collect. You never have to do a review to collect. The exact amounts are worked out from the economy's rules, not picked by hand.
+**Where inspiration comes from.** Every skill you've learned is a building, and every building adds to the town's income while you play. Nothing comes in while the game is closed. The income gathers at the town center until you collect it. The town center fills in about 10 minutes of play, and stops filling when full until you collect. You never have to do a review to collect. The exact amounts are worked out from the economy's rules, not picked by hand.
 
 **Reviews grow income.** The better you know a skill, the more its building adds to the town's income. Each good review raises that, and a failed review lowers it. Every skill counts the same, so reviewing an old skill pays as much as reviewing a new one.
 
