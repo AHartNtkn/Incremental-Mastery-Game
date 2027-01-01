@@ -5,7 +5,7 @@ import type { ContentPackage, DagFile } from "../content/schema";
 import { normalize } from "../content/schema";
 import { GROUP, answerCard, buyCards, onBoard, writesNumber, cardsReward, cardsWorth, deckOf, dueCards, freshCards, isRight, nextGroup, priceOf } from "./cards";
 import { cardPrice, economy, skillPrice } from "./economy";
-import { DAY_MS, newGame, perDayOf, priceNow, type GameState } from "./game";
+import { DAY_MS, newGame, perMinuteOf, priceNow, type GameState } from "./game";
 import { S0 } from "./memory";
 
 const pkg = { dag: dag as unknown as DagFile, cards: words, lessons: {}, kinds: {}, label: "" } as ContentPackage;
@@ -73,7 +73,7 @@ describe("what a card is worth (docs/design.md)", () => {
     expect(before).toBeCloseTo(skillPrice(1), 9);
   });
   it("earns its share of a building and raises the rest by its share", () => {
-    const { q, card: w } = economy(), one = perDayOf(g, nodes);
+    const { q, card: w } = economy(), one = perMinuteOf(g, nodes);
     expect(cardsReward(g, ["plus:2,3"], nodes)).toBeCloseTo(one * ((1 + w) * q ** w - 1), 6);
   });
   it("offers only as many new cards as the town can pay for", () => {

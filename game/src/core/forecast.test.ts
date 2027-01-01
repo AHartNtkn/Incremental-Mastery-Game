@@ -3,7 +3,6 @@
 import { expect, it } from "vitest";
 import { Model } from "./planner";
 import { DAY_MS, advance, buy, canAfford, finishLesson, finishReview, newGame, pendingReviews, researchDays, type GameState } from "./game";
-import { collect } from "./economy";
 import { normalize } from "../content/schema";
 import { STUB } from "../content/stub-package";
 
@@ -19,7 +18,7 @@ it("names today exactly for the buildings whose unit is due, and the day's plan 
       expect(d).toBeGreaterThanOrEqual(0);
       if (d === 0) { expect(covered.has(byId.get(id)!.unit)).toBe(true); checked++; }
     }
-    g = { ...g, purse: collect(g.purse) };
+    g = { ...g, purse: { store: 1e9, center: 0 } };
     for (const id of pendingReviews(g)) g = finishReview(g, byId.get(id)!, ok(id), nodes).g;
     for (const id of g.day!.lessons) {
       if (g.sites[id] === "built" || !canAfford(g, byId.get(id)!)) continue;

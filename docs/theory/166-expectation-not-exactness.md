@@ -1,6 +1,6 @@
 # 166. The economy's targets are about the typical player: an audit of exact and every-player requirements
 
-**Status:** answered (Claude, 2026-12-08). Two items need the project lead's acceptance of wording (§4); the
+**Status:** answered (Claude, 2026-12-08); §4's skill prices replaced by note 173 (2027-01-01). Two items need the project lead's acceptance of wording (§4); the
 coin items are carried by the coin-pricing work (note 161). Numbers: [`166-typical-income.ts`](166-typical-income.ts).
 
 **The question.** The project lead, 2026-12-08 15:57: "At no point did I ever say that anything related to the

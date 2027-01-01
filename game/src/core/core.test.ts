@@ -1,15 +1,23 @@
 import { describe, expect, it } from "vitest";
-import { buildingRate, collect, daysUntil, economy, gather, MID_PACE, skillEconomy, skillPrice, steadyLnIncome, TUNING } from "./economy";
+import { collect, minutesUntil, economy, gather, skillEconomy, skillPrice, typicalPlayer, TUNING } from "./economy";
 import { D_LESSON, MAX_INTERVAL, nextInterval, observeSameDay, recall, S0, sLapse, STABILITY_MIN, TARGET, W, type Grade, type Memory } from "./memory";
 import { S_MASTERED } from "./constants.generated";
 import { Model, SimState, dueUnits, frontier, planDay } from "./planner";
-import { DAY_MS, advance, buy, canAfford, finishLesson, finishReview, latticeDay, lessonChoices, newGame, perDayOf, unstarted, nowMs, pendingReviews, type GameState } from "./game";
+import { DAY_MS, advance, buy, canAfford, finishLesson, finishReview, latticeDay, lessonChoices, newGame, perMinuteOf, unstarted, nowMs, pendingReviews, settle, type GameState } from "./game";
 import { normalize } from "../content/schema";
+import { loadContent } from "../content/load";
+import { cardsWorth } from "./cards";
 import { STUB } from "../content/stub-package";
 
 const nodes = normalize(STUB);
 const model = new Model(nodes);
 const byId = new Map(nodes.map((n) => [n.id, n]));
+
+/** Play `minutes` with the game open: the clock moves a second at a time, as the screen ticks. */
+function play(g: GameState, minutes: number): GameState {
+  for (let i = 0; i < minutes * 60; i++) g = settle({ ...g, offsetMs: g.offsetMs + 1000 }, nodes);
+  return g;
+}
 
 describe("memory", () => {
   it("an interval equals the stability at the 90% target", () => {
@@ -18,19 +26,20 @@ describe("memory", () => {
 });
 
 describe("the town center (design.md A3)", () => {
-  it("gathers the town's income and stops when it holds a day's worth", () => {
+  it("gathers the town's income and stops when it is full", () => {
     const p = gather({ store: 0, center: 0 }, 10, 0.5);
     expect(p.center).toBeCloseTo(5);
     const q = gather(p, 10, 30);
-    expect(q.center).toBeCloseTo(10 * TUNING.centerDays);
+    expect(q.center).toBeCloseTo(10 * TUNING.fillMinutes);
     expect(collect(q)).toEqual({ store: q.center, center: 0 });
     // a center over a lower cap keeps what it holds
     expect(gather(q, 1, 1).center).toBeCloseTo(q.center);
   });
   it("says when it will hold an amount, or that it can't", () => {
-    expect(daysUntil({ store: 0, center: 2 }, 10, 7)).toBeCloseTo(0.5);
-    expect(daysUntil({ store: 0, center: 8 }, 10, 7)).toBe(0);
-    expect(daysUntil({ store: 0, center: 0 }, 10, 11)).toBe(Infinity);
+    const full = 10 * TUNING.fillMinutes;
+    expect(minutesUntil({ store: 0, center: 2 }, 10, 7)).toBeCloseTo(0.5);
+    expect(minutesUntil({ store: 0, center: 8 }, 10, 7)).toBe(0);
+    expect(minutesUntil({ store: 0, center: 0 }, 10, full + 1)).toBe(Infinity);
   });
 });
 
@@ -90,22 +99,25 @@ describe("a few days of play", () => {
         built++;
       }
       g = advance({ ...g, offsetMs: g.offsetMs + DAY_MS }, nodes, model);
-      // the town center holds at most a day's income
-      expect(g.purse.center).toBeLessThanOrEqual(perDayOf(g, nodes) * TUNING.centerDays * (1 + 1e-12));
+      g = play(g, TUNING.fillMinutes + 1);
+      // the town center holds at most fillMinutes of income
+      expect(g.purse.center).toBeCloseTo(perMinuteOf(g, nodes) * TUNING.fillMinutes, 6);
       g = { ...g, purse: collect(g.purse) };
     }
     expect(built).toBe(nodes.length);
     expect(reviews).toBeGreaterThan(0);
     expect(g.purse.store).toBeGreaterThan(0);
   });
-  it("pays without a review: a building whose review is overdue still adds to the town center", () => {
+  it("makes nothing while the game is closed, and pays without a review while it is played", () => {
     let g: GameState = advance(newGame("stub", nodes), nodes, model);
     const n = nodes.find((x) => x.prereqs.length === 0)!;
     g = finishLesson(buy(g, n), n, { pass: true, units: { [n.unit]: true } }, nodes).g;
+    const held = g.purse.center;
     g = advance({ ...g, offsetMs: g.offsetMs + 10 * DAY_MS }, nodes, model);
+    expect(g.purse.center).toBe(held);
     expect(pendingReviews(g)).toContain(n.id);
-    // one building at a taught lesson's interval earns 1 a day ("The scale"), and the center holds one day of it
-    expect(g.purse.center).toBeCloseTo(1, 9);
+    // one building at a taught lesson's interval earns 1 a minute ("The scale")
+    expect(play(g, 3).purse.center - held).toBeCloseTo(3, 1);
   }, 30000);
 });
 
@@ -188,46 +200,29 @@ describe("skill economy (theory/160)", () => {
   it("charges nothing for the first skill", () => {
     expect(skillPrice(0)).toBe(0);
   });
-  it("prices for steady players across paces when the course gives minutes (theory/166 §4)", () => {
-    const timed = nodes.map((n) => ({ ...n, minutes: { lesson: 5, review: 3 } }));
-    const e = skillEconomy(timed), N = timed.length;
-    expect(e.basis).toBe("steady");
-    const ly = steadyLnIncome(timed, e.s, e.q);
-    // "The start": from R on, the middle pace's day of income stays below two next prices
-    for (let n = e.R; n < N; n++) expect(ly[MID_PACE][n] - Math.log(e.P1) - n * Math.log(e.r)).toBeLessThan(Math.log(1 + e.r));
-    let cost = 0;
-    for (let n = 1; n < e.R; n++) cost += e.P1 * e.r ** n;
-    expect(e.fund).toBeCloseTo(cost, 9);
-  });
-  it("meets theory/160 on the stub course, which gives no minutes", () => {
-    const e = skillEconomy(nodes);
-    expect(e.basis).toBe("floor");
-    const N = nodes.length, m0 = Math.log1p(nextInterval(S0)), mM = Math.log1p(nextInterval(S_MASTERED));
-    // the first lesson earns 1, and a day's harvest with everything just mastered is a billion
+  it("meets the scale: the first lesson earns 1 a minute, and a harvest with everything just mastered is a billion", () => {
+    const e = skillEconomy(nodes), N = nodes.length, m0 = Math.log1p(nextInterval(S0)), mM = Math.log1p(nextInterval(S_MASTERED));
     expect(e.s * e.q * m0).toBeCloseTo(1, 12);
-    expect((e.s * e.q ** N * N * mM) / 1e9).toBeCloseTo(1, 9);
-    expect(buildingRate(1, S0)).toBeCloseTo(1, 12);
-    // who prices are set for: after the start, a day's income at worst buys the next skill, exactly at both ends,
-    // and never two
-    const rho = (n: number) => (e.s * e.q ** n * n * m0) / (e.P1 * e.r ** n);
-    const worst = (R: number) => { let m = 0; for (let n = R; n < N; n++) m = Math.max(m, rho(n)); return m; };
-    for (let n = e.R; n < N; n++) expect(rho(n)).toBeGreaterThan(1 - 1e-9);
-    expect(rho(e.R)).toBeCloseTo(1, 9);
-    expect(rho(N - 1)).toBeCloseTo(1, 9);
-    expect(worst(e.R)).toBeLessThan(1 + e.r);
-    // the start is the smallest that does this: one skill fewer, priced the same way, lets a day buy two
-    if (e.R > 1) {
-      const R = e.R - 1, r = e.q * ((N - 1) / R) ** (1 / (N - 1 - R));
-      const rhoR = (n: number) => (n * (e.q / r) ** n) / (R * (e.q / r) ** R);
-      let m = 0;
-      for (let n = R; n < N; n++) m = Math.max(m, rhoR(n));
-      expect(m).toBeGreaterThanOrEqual(1 + r);
-    }
-    // the fund buys the start's skills after the free first
-    let cost = 0;
-    for (let n = 1; n < e.R; n++) cost += e.P1 * e.r ** n;
-    expect(e.fund).toBeCloseTo(cost, 9);
+    expect((e.s * e.q ** N * N * mM * TUNING.fillMinutes) / 1e9).toBeCloseTo(1, 9);
   });
+  it("never leaves the typical player short of the next skill, and lets it buy only some of a new town's", async () => {
+    const { pkg } = await loadContent("grade4"), course = normalize(pkg), e = skillEconomy(course, cardsWorth(pkg));
+    const runs = Array.from({ length: 20 }, (_, k) => typicalPlayer(course, e.s, e.q, 97 * (k + 1)));
+    const price = (n: number) => (n ? e.P1 * e.r ** n : 0), open = course.filter((n) => !n.prereqs.length && !n.after.length).length;
+    let paid = 0, least = Infinity;
+    for (let n = 0; n < course.length; n++) {
+      paid += price(n);
+      const left = (e.fund + runs.reduce((a, h) => a + h[n].earned, 0) / runs.length - paid) / price(Math.max(1, n));
+      if (n >= e.R) least = Math.min(least, left);
+      expect(left).toBeGreaterThan(-1e-9);
+    }
+    // the highest such prices: at one point the player has just enough
+    expect(least).toBeCloseTo(0, 6);
+    // the start buys a few of the skills open from the first, never all of them
+    expect(e.R).toBeGreaterThan(1);
+    expect(e.R).toBeLessThan(open / 2);
+    expect(e.fund).toBeLessThan(Array.from({ length: open }, (_, n) => price(n)).reduce((a, x) => a + x, 0));
+  }, 60000);
 });
 
 describe("same-day review (fsrs 6.3.4 Scheduler._short_term_stability)", () => {

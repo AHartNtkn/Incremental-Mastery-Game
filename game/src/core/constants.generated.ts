@@ -21,10 +21,10 @@ export const MAX_INTERVAL = 36500;
 /** sourced: design.md 'Mastery learning': if any of a lesson's first three problems is wrong, two more hard problems follow, and both must be right. Source: docs/design.md. */
 export const LESSON_MORE = 2;
 
-/** sourced: design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a day (theory/160 §3). Source: docs/design.md. */
+/** sourced: design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a minute of play (theory/173 §2). Source: docs/design.md. */
 export const FIRST_LESSON_EARNS = 1;
 
-/** sourced: design.md 'The scale' (economy philosophy): one day's harvest once every skill is mastered; 'For grade 4 and Book I it's a billion' (theory/160 §3). Source: docs/design.md. */
+/** sourced: design.md 'The scale' (economy philosophy): a harvest once every skill is mastered; 'For grade 4 and Book I it's a billion'. A harvest is a full town center (theory/173 §2). Source: docs/design.md. */
 export const END_HARVEST = 1000000000;
 
 /** sourced: P's locked 'A skill's problems' (plain wording approved 2026-12-07): 'when a problem comes back, the player is unlikely to remember its answer'. Unlikely is less likely than not: the model's recall of the problem below one half. Source: procedure/content-creation.md. */
@@ -59,12 +59,6 @@ export const KLM_MODEL_ERROR = 0.21;
 
 /** sourced: design.md 'How rarely guessing can pass': a player who doesn't have a skill passes a scored test of it at most 1 time in 10, whatever they try. Source: docs/design.md. */
 export const MAX_GUESS = 0.1;
-
-/** sourced: design.md A4 'Who prices are set for': a typical player 'at any pace from 15 minutes a day to several hours'. The least daily study time skill prices are set for (theory/166 §4). Source: docs/design.md. */
-export const PACE_LEAST_MINUTES = 15;
-
-/** sourced: design.md A4 'Who prices are set for': '... to several hours', read as three hours, the reading note 161 §4 also uses. The most daily study time skill prices are set for (theory/166 §4). Source: docs/design.md. */
-export const PACE_MOST_MINUTES = 180;
 
 /** provisional: PROVISIONAL (open: docs/theory/161-coin-prices-without-a-reference-player.md). c, the coin unit: a building's coins a day per unit of its memory amplifier, before upgrades and puzzles. Every price scales with it, so it sets only the display scale; its value is fixed with the coin schedule. Source: docs/theory/161-coin-prices-without-a-reference-player.md. */
 export const COIN_BASE_PRODUCTION = 240;
@@ -115,8 +109,8 @@ export const S0_EASY = 8.2956;
 export const POOL_PROBLEMS = 10;
 
 export const TUNING = {
-  /** sourced: design.md A3 'Where inspiration comes from': 'The town center holds up to one day's income' (theory/160 §5). Source: docs/design.md. */
-  centerDays: 1,
+  /** sourced: The minutes of play that fill the town center: the project lead's 'once every 10 or 15 minutes' (2026-12-07), at the end that asks the shorter wait (theory/173 §1). Source: docs/theory/173-inspiration-while-playing.md. */
+  fillMinutes: 10,
 } as const;
 
 /** Every constant marked provisional above. */

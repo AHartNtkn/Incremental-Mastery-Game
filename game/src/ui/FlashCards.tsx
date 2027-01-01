@@ -57,7 +57,7 @@ export function FlashCards(props: {
           <>
             {!due.length && !fresh.length && <p className="stage">No cards for now.</p>}
             {due.length > 0 && <button className="primary" onClick={() => setTurns(due.map(asked))}>{`Recall ${due.length}`}</button>}
-            {group.length > 0 && <button onClick={learn}>{`Learn ${group.length} new: ${inspiration(priceOf(g, group))} → +${inspiration(cardsReward(g, group, nodes))} a day`}</button>}
+            {group.length > 0 && <button onClick={learn}>{`Learn ${group.length} new: ${inspiration(priceOf(g, group))} → +${inspiration(cardsReward(g, group, nodes))} a minute`}</button>}
             {fresh.length > 0 && !group.length && <p className="stage">{`A new card costs ${inspiration(priceOf(g, [fresh[0].id]))}.`}</p>}
           </>
         ) : turn.show ? (

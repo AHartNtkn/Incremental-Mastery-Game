@@ -8,7 +8,7 @@
 // - It is mastered by a right answer in good time on a later day, and a miss takes that away.
 
 import { cardPrice, position } from "./economy";
-import { lessonMemory, perDayOf, practiceDay, settle, type GameState } from "./game";
+import { lessonMemory, perMinuteOf, practiceDay, settle, type GameState } from "./game";
 import { D_LESSON, S0, nextInterval, observe, observeSameDay, type Grade } from "./memory";
 import { gradeOf, readMinutes } from "./pace";
 import { DONE_MINUTES, DROP_MINUTES } from "./constants.generated";
@@ -74,10 +74,10 @@ export function buyCards(g: GameState, ids: string[], nodes: Node[]): GameState 
   return { ...g, purse: { ...g.purse, store: g.purse.store - price }, cards: { ...Object.fromEntries(ids.map((id) => [id, null])), ...g.cards } };
 }
 
-/** How much more a day the town makes once `ids` are learned. */
+/** How much more a minute the town makes once `ids` are learned. */
 export function cardsReward(g: GameState, ids: string[], nodes: Node[]): number {
   const m = { s: S0, d: D_LESSON, last: practiceDay(g).stamp, mastered: false };
-  return perDayOf({ ...g, cards: { ...g.cards, ...Object.fromEntries(ids.map((id) => [id, m])) } }, nodes) - perDayOf(g, nodes);
+  return perMinuteOf({ ...g, cards: { ...g.cards, ...Object.fromEntries(ids.map((id) => [id, m])) } }, nodes) - perMinuteOf(g, nodes);
 }
 
 /** Whether what the player wrote is the answer: case, spaces and the commas of a large number don't matter. */
