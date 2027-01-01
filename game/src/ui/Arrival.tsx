@@ -4,7 +4,7 @@
 // and the view glides back. It comes only after the lesson's card
 // has closed, and a tap anywhere ends it; the view can be moved meanwhile.
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Sprite } from "../content/schema";
 import { stretch, useProgress } from "./motion";
 import { LOOK, SIN, atItsOwnPixels, clothOf, creasesOf, draw, dust, pieces, scene, sheetOf, speck, thick, type Pixels } from "./paper";
@@ -44,7 +44,7 @@ export type Under = { src: string; x: number; y: number; tile: boolean };
 const AROUND = 160;
 
 /** An image's pixels, once it has loaded; of the ground's, only those around the plot. */
-function usePixels(src?: string, around?: Under): Pixels | undefined {
+export function usePixels(src?: string, around?: Under): Pixels | undefined {
   const [got, setGot] = useState<Pixels>();
   const { x, y, tile } = around ?? {};
   useEffect(() => {
@@ -66,6 +66,17 @@ function usePixels(src?: string, around?: Under): Pixels | undefined {
     return () => { on = false; };
   }, [src, x, y, tile]);
   return got;
+}
+
+/** How far below its plot the near edge of a building's shut book lies, in town units. */
+export function useBookEdge(sprite?: Sprite): number | undefined {
+  const pic = usePixels(sprite?.src);
+  return useMemo(() => {
+    const c = pic && creasesOf(pic);
+    if (!pic || !c || !sprite) return;
+    const per = pic.width / sprite.width, px = Math.max(1, Math.round(per)), s = sheetOf(c, px);
+    return (c.bottom - pic.height / 2 + (s.deep - s.foot) * SIN + 2 * thick(s)) / per;
+  }, [pic, sprite]);
 }
 
 /** The book itself, drawn at the art's pixels: `t` is its milliseconds from when it starts to open, and `down` how far

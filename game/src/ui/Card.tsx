@@ -1,4 +1,4 @@
-// A task in a card over the town. Tapping the bubble (which shows the cost and
+// A task in a card over the town. Tapping what is on offer (which shows the cost and
 // reward) opens it straight into the problem; it closes when it's over.
 // Every problem is one of the skill's own, done on the board (interfaces/src/board/) or on a table of components
 // (interfaces/src/library/problems.ts). Either way any valid route passes and undo is free.

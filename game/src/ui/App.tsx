@@ -10,7 +10,7 @@ import {
 import { lasts, soundsOf, type Arriving } from "./Arrival";
 import { isQuiet, play, setInstruments, setMusic, setQuiet } from "./sound";
 import { lessMotion } from "./motion";
-import { Town, type Bubble, type PlotView } from "./Town";
+import { Town, type Offer, type PlotView } from "./Town";
 import { townOf } from "../content/town";
 import { builtDays, monumentNeeds, monumentOpen } from "../content/monuments";
 import { Card, inspiration } from "./Card";
@@ -40,7 +40,7 @@ function load(pkg: ContentPackage): GameState {
   return newGame(pkg.dag.subject, normalize(pkg), cardsWorth(pkg));
 }
 
-// One icon per kind of thing that can happen, used on the bubble and on the bar that leads to it.
+// One icon per kind of thing that can happen, used on what is offered and on the bar that leads to it.
 const ICON = { research: "🔬", build: "🔨", day: "☀", harvest: "🌾" } as const;
 
 type Open = { id: string; kind: "build" | "research"; first: boolean } | null;
@@ -145,27 +145,27 @@ export function App({ pkg }: { pkg: ContentPackage }) {
 
   const plots: PlotView[] = nodes.flatMap((n): PlotView[] => {
     const site = g.sites[n.id];
-    let bubble: Bubble | undefined;
-    if (site === "built" && reviews.includes(n.id)) bubble = { kind: "research", label: `${ICON.research} ${ICON.harvest} +${inspiration(reviewReward(g, n, nodes).perDay)} a day` };
+    let offer: Offer | undefined;
+    if (site === "built" && reviews.includes(n.id)) offer = { kind: "research", label: `${ICON.research} +${inspiration(reviewReward(g, n, nodes).perDay)} a day` };
     else if (site !== "built" && choices.includes(n.id)) {
-      // The bubble is the whole offer: what it costs and how much more the town then makes each day. Tapping it builds.
-      const pays = `${ICON.harvest} +${inspiration(buildReward(g, n, nodes).perDay)} a day`;
-      bubble = site === "laid" || price === 0 ? { kind: "build", label: `${ICON.build} free → ${pays}` } : { kind: "build", label: `${ICON.build} ${inspiration(price)} → ${pays}`, dim: !canAfford(g, n) };
+      // The whole offer: what it costs and how much more the town then makes each day. Tapping the book builds.
+      const pays = `+${inspiration(buildReward(g, n, nodes).perDay)} a day`;
+      offer = site === "laid" || price === 0 ? { kind: "build", label: `Free\n${pays}` } : { kind: "build", label: `${inspiration(price)}\n${pays}`, dim: !canAfford(g, n) };
     }
-    if (!site && !bubble) return [];
+    if (!site && !offer) return [];
     const m = g.mem[n.unit];
-    const researching = bubble?.kind === "research";
+    const researching = offer?.kind === "research";
     const next = site === "built" && !researching ? nextResearch.get(n.id) : undefined;
     const bar = m && next !== undefined ? researchBar(g, m.last, next) : undefined;
     return [{
-      node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", bubble,
+      node: n, state: site === "built" ? "built" : site === "laid" ? "laid" : "plot", offer,
       fill: researching ? 1 : bar?.fill ?? 0, barLabel: bar ? `${ICON.research} ${countdown(bar.left)}` : site === "built" && !researching && forecastDone ? `${ICON.research} –` : undefined,
       flourishes: flourishesOf(g.coins, n.id),
       buyable: coinsShown() && site === "built" && canBuy(g.coins, n.id, learnedCount(g)),
     }];
   });
 
-  const onBubble = (id: string) => {
+  const onOffer = (id: string) => {
     setPeek(null);
     setNote(null);
     setMonument(null);
@@ -224,15 +224,14 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         arriving={open ? undefined : arriving}
         still={studying}
         keep={`mastery-town-day:${pkg.dag.subject}`}
-        hall={ripe >= 0.5 ? { kind: "harvest", label: `${ICON.harvest} +${inspiration(ripe)}` } : undefined}
         monuments={town.monuments.map((m) => {
           const open = monumentOpen(monumentNeedsById.get(m.id) ?? [], builtOn, latticeDay(nowMs(g)));
           const label = coinsShown() ? monumentLabel(g, m.id, m.puzzle) : undefined;
           const bought = g.coins.monuments.includes(m.id);
-          return { id: m.id, open, bubble: label ? { kind: bought ? "research" : "build", label, dim: !bought && !canBuyMonument(g.coins, m.id, open) } : undefined };
+          return { id: m.id, open, offer: label ? { kind: bought ? "research" : "build", label, dim: !bought && !canBuyMonument(g.coins, m.id, open) } : undefined };
         })}
         onTap={endArrival}
-        onBubble={onBubble}
+        onOffer={onOffer}
         onBuilding={(id) => { setNote(null); setPeek(peek?.id === id ? null : { id, x: 0, y: 0 }); }}
         onGround={() => { setPeek(null); setNote(null); setMonument(null); }}
       />

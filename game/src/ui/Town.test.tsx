@@ -10,7 +10,7 @@ const nodes = normalize(STUB);
 const town = townOf(nodes, { ...STUB.town!, monuments: [{ id: "w", x: 300, y: -200, puzzle: "field" }] });
 const draw = (open: boolean) => renderToStaticMarkup(createElement(Town, {
   plots: [], town, monuments: [{ id: "w", open }],
-  onBubble: () => {}, onBuilding: () => {}, onGround: () => {},
+  onOffer: () => {}, onBuilding: () => {}, onGround: () => {},
 }));
 
 describe("the town draws the town file's monuments", () => {
@@ -27,7 +27,7 @@ describe("the town draws the town file's monuments", () => {
       art: { [`buildings/${id}/building`]: { src: "h0.png", width: 20, height: 16 }, [`buildings/${id}/workshop`]: { src: "mill.png", width: 20, height: 16 } } });
     const plot = (bought: number) => renderToStaticMarkup(createElement(Town, {
       plots: [{ node: nodes[0], state: "built", fill: 0, flourishes: t.plots[id].levels.slice(0, bought) }], town: t, monuments: [],
-      onBubble: () => {}, onBuilding: () => {}, onGround: () => {},
+      onOffer: () => {}, onBuilding: () => {}, onGround: () => {},
     }));
     // Each image is centred on the plot; the upgrades bought are laid over the building in the order bought.
     expect(plot(0)).toContain('<image href="h0.png" x="-10" y="-8" width="20" height="16"');
@@ -38,7 +38,7 @@ describe("the town draws the town file's monuments", () => {
   it("lays a book, and no house, on the plot of a skill that can be started, where the scenery was", () => {
     const at = town.plots[nodes[0].id], tree = { src: "tree.png", width: 10, height: 10 };
     const t = { ...town, until: [{ x: at.x, y: at.y, art: tree }] };
-    const drawn = (plots: Parameters<typeof Town>[0]["plots"]) => renderToStaticMarkup(createElement(Town, { plots, town: t, monuments: [], onBubble: () => {}, onBuilding: () => {}, onGround: () => {} }));
+    const drawn = (plots: Parameters<typeof Town>[0]["plots"]) => renderToStaticMarkup(createElement(Town, { plots, town: t, monuments: [], onOffer: () => {}, onBuilding: () => {}, onGround: () => {} }));
     expect(drawn([])).toContain("tree.png");
     const book = drawn([{ node: nodes[0], state: "plot", fill: 0 }]);
     expect(book).not.toContain("tree.png");
@@ -48,11 +48,20 @@ describe("the town draws the town file's monuments", () => {
     const id = nodes[0].id, bought = town.plots[id].levels.slice(0, 2);
     const arrive = (upgrade?: string) => renderToStaticMarkup(createElement(Town, {
       plots: [{ node: nodes[0], state: "built", fill: 0, barLabel: "soon", flourishes: bought }], town, monuments: [], arriving: { id, upgrade, k: 1 },
-      onBubble: () => {}, onBuilding: () => {}, onGround: () => {},
+      onOffer: () => {}, onBuilding: () => {}, onGround: () => {},
     }));
     expect(arrive()).toContain('class="popup"');
     expect(arrive()).not.toContain("soon");
     expect(arrive(bought[1].id)).not.toContain('class="popup"');
     expect(arrive(bought[1].id)).toContain("soon");
+  });
+  it("shows a building with something to do by a full bar with what it brings under it, and no countdown", () => {
+    const drawn = (offer?: { kind: "research"; label: string }) => renderToStaticMarkup(createElement(Town, {
+      plots: [{ node: nodes[0], state: "built", fill: 1, barLabel: "soon", offer }], town, monuments: [],
+      onOffer: () => {}, onBuilding: () => {}, onGround: () => {},
+    }));
+    expect(drawn({ kind: "research", label: "+5 a day" })).toMatch(/class="bar full".*\+5 a day/);
+    expect(drawn({ kind: "research", label: "+5 a day" })).not.toContain("soon");
+    expect(drawn()).not.toContain("bar full");
   });
 });

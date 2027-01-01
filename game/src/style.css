@@ -4,6 +4,7 @@
   --ink: #2b2f26; --muted: #6a7060; --paper: #fbfcf7; --line: #d7dccb; --well: #eef1e6;
   --accent: #3d7a52; --accent-ink: #fff; --gold: #c8901f; --research: #e0a428; --build: #3d7a52;
   --bad: #a3442f; --hall: #e9dcc4; --hall-roof: #8e5a3c; --canvas: #fffefa; --grid: #e2e5da; --accent-soft: rgba(61, 122, 82, .14); --chip-x: #e4efe0;
+  --ready: #ffc933; --filling: #7c93ab; /* a building's bar: full, and on its way */
   --beyond: #98ca6c; /* the country past the edge of the ground's picture */
   --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
@@ -43,38 +44,32 @@ input.wide { width: 14em; }
 .city { pointer-events: none; } .city image, .plot image { image-rendering: pixelated; }
 .hit { fill: transparent; }
 .plot { cursor: pointer; }
-.town .bar-bg { fill: #fbfcf7; stroke: #2b2f26; stroke-width: 1.4; paint-order: stroke; } .bar-fg { fill: var(--research); }
+.town .bar-bg { fill: #fbfcf7; stroke: #2b2f26; stroke-width: 1.4; paint-order: stroke; } .bar-fg { fill: var(--filling); } .bar.full .bar-fg { fill: var(--ready); }
 .count { font: 800 10px var(--font); fill: #2b2f26; stroke: #fbfcf7; stroke-width: 2.5px; stroke-linejoin: round; paint-order: stroke; font-variant-numeric: tabular-nums; pointer-events: none; }
 .hall { cursor: pointer; }
 /* Someone who goes indoors fades (ui/moving.ts). */
 .moving { transition: opacity .5s ease-in-out; }
-/* What comes into the town fades in, and while a building arrives the bubbles wait out of sight (ui/Arrival.tsx). */
+/* What comes into the town fades in, and while a building arrives what is on offer waits out of sight (ui/Arrival.tsx). */
 .fresh { animation: appear .9s ease-in-out; }
 @keyframes appear { from { opacity: 0; } }
-.town .bubble { transition: opacity .6s ease-in-out; }
-.town.arriving .bubble { opacity: 0; pointer-events: none; }
+.town .offer { transition: opacity .6s ease-in-out; }
+.town.arriving .offer { opacity: 0; pointer-events: none; }
 /* Nothing in the town moves while a card is open. */
 .town.still * { animation-play-state: paused !important; }
 .book { display: block; image-rendering: pixelated; }
 .adds { font: 800 9px var(--font); fill: var(--ink); stroke: var(--paper); stroke-width: 2.5px; stroke-linejoin: round; paint-order: stroke; }
 .monument { cursor: pointer; }
 
-.bubble { cursor: pointer; }
-.bubble path { fill: var(--paper); stroke: var(--line); stroke-width: 1.2; filter: drop-shadow(0 2px 3px var(--shadow)); }
-.bubble text { font: 800 13px var(--font); fill: var(--ink); }
-.bubble.research path { stroke: var(--research); stroke-width: 2; }
-.bubble.build path { stroke: var(--build); stroke-width: 2; }
-.bubble.harvest path { stroke: var(--gold); stroke-width: 2; }
-.bubble.more text { fill: var(--muted); }
-/* what waits out of view, at the edge toward it */
-.edge { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border-radius: 50%; border: 2px solid var(--build); font-size: 18px; line-height: 1; }
-.edge.research { border-color: var(--research); } .edge.harvest { border-color: var(--gold); }
-.edge i { position: absolute; inset: 0; } .edge i::after { content: ""; position: absolute; right: -11px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-left: 8px solid currentColor; border-right: 0; }
-.edge small { position: absolute; right: -4px; bottom: -4px; min-width: 18px; padding: 2px 4px; border-radius: 9px; background: var(--ink); color: var(--paper); font-size: 12px; }
-.bubble.dim { opacity: .55; } .bubble.dim path { stroke: var(--line); }
-.bob { animation: bob 2.6s ease-in-out infinite; }
+/* A building with something to do glows (ui/Halo.tsx). */
+.halo { animation: glow 2.8s ease-in-out infinite; }
+@keyframes glow { 50% { opacity: .55; } }
+.offer { pointer-events: auto; } .offer.dim { opacity: .6; }
+/* what can be done out of view: an arrow at the edge toward it, in a finger's room */
+.edge { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; background: none; color: #fbfcf7; display: grid; place-items: center; }
+.edge.research { color: var(--ready); }
+.edge svg { width: 30px; height: 30px; overflow: visible; } .edge path { fill: currentColor; stroke: #2b2f26; stroke-width: 2; stroke-linejoin: round; paint-order: stroke; }
 @keyframes bob { 50% { transform: translateY(-3px); } }
-@media (prefers-reduced-motion: reduce) { .bob, .gain, .goal { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .halo, .gain, .goal { animation: none !important; } }
 
 .hud { position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 4px; padding: 10px 14px; border-radius: 16px; background: color-mix(in srgb, var(--paper) 88%, transparent); min-width: 170px; }
 .purse { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }

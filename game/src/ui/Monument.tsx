@@ -122,7 +122,7 @@ export function PuzzleCard(props: { pkg: ContentPackage; puzzle: Puzzle; onSolve
   );
 }
 
-/** The bubble over a monument: its price until bought, then what its puzzle adds now. */
+/** The words under a monument: its price until bought, then what its puzzle adds now. */
 export function monumentLabel(g: GameState, id: string, puzzle: string): string | undefined {
   if (g.coins.monuments.includes(id)) return `🧩 +${percent(puzzleGain(g.coins, puzzle))}`;
   const p = monumentPrice(g.coins, id);
