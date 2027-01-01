@@ -1,121 +1,831 @@
-# Arithmetic on a page of unit squares, written as procedure/formal-definition.md defines a program.
-# Being moved over from program.chr. Here so far: sums and differences of single digits, adding, subtracting, comparing.
+# Math up to 4th grade, as a program of procedure/formal-definition.md. procedure/page.py says how to read it.
 #
-# A rule with "for" stands for one rule for every choice of the symbols it names. _ is the symbol for a cell that is left
-# empty on purpose. A number has one digit to a cell, with _ on both sides.
+# The grid is made of unit squares. _ is a cell left empty on purpose. A number has its ones in column 7 of its row, counted from
+# the sign or word in front of it, with _ in the columns before its first digit and behind it. A decimal has . in column 8 and its
+# tenths and hundredths behind that.
 
-symbols 0 1 2 3 4 5 6 7 8 9 . _ + - ? = < >
+symbols 0..9 . _ + - * / ? <> = < > ( ) ^ y n x o xx a b c r
+symbols raw zero cut long part F A none up down how num carry end done
+symbols round perimeter area sidefromperimeter toimproper tomixed timesfraction smallerparts comparefractions gcd lcm
+symbols addfractions subtractfractions lowest common addmixed subtractmixed worth expanded value pattern repeating unknown
+symbols tosmaller tolarger joinunits unit protractor missingangle turn turnangle anglekind trianglebysides trianglebyangles
+symbols foursides symmetric mirror buildplot plotrange plottotal multiple factors prime todecimal fromdecimal
+symbols km m cm mm kg g L mL ft in yd lb oz T gal qt pt h min s day week year month right straight full
+symbols scalene isosceles equilateral other trapezoid parallelogram rhombus rectangle square
 
-# How the second cell lies from the first: rows down, columns to the right.
-relation next 0 1
-relation second 0 2
-relation third 0 3
-relation under 1 0
-relation under2 2 0
-relation under3 3 0
-relation under4 4 0
-relation over 0 >0
-relation low1 1 any
-relation low2 2 any
-relation low3 3 any
+# ==== Facts about single digits: a + b = t o, a + ? = t b with the answer under ?, x * y = t o, and r x / d = q.
+rule sum.fact: a b in 0..9; t = (a + b) // 10; o = (a + b) % 10
+  + b = (0,-1) a ==> (0,3) t o
+rule missing.fact: a b in 0..9; t = int(a > b); d = (b - a) % 10
+  + ? = (0,-1) a (0,4) b ==> (0,3) t (1,1) d
+rule times.fact: a b in 0..9; t = a * b // 10; o = a * b % 10
+  * b = (0,-1) a ==> (0,3) t o
+rule fits.fact: r in 0..8; x in 0..9; d in 1..9; if r < d; q = (10 * r + x) // d
+  / d = (0,-2) r x ==> (0,3) q
 
-# ---- Two digits side by side: a + b = t o. Count on from the larger, in the two rows below.
-rule sum.start for a in 0..9, b in 0..9 where p = max(a, b); q = min(a, b):
-  c:+, second(c, e), e:=, next(x, c), x:a, next(c, y), y:b, under(x, u), under(u, v) ==> u:p, v:q
-rule sum.count for p in 0..8, q in 1..9 where r = p + 1; s = q - 1:
-  c:+, second(c, e), e:=, low1(c, u), u:p, under(u, v), v:q, next(u, m), next(v, n) ==> m:r, n:s
-rule sum.ten for q in 1..9 where o = q - 1:
-  c:+, second(c, e), e:=, low1(c, u), u:9, under(u, v), v:q, next(e, t), next(t, z) ==> t:1, z:o
-rule sum.done for p in 0..9:
-  c:+, second(c, e), e:=, low1(c, u), u:p, under(u, v), v:0, next(e, t), next(t, z) ==> t:0, z:p
+# ==== The same, worked out, where the line ends with "how".
+# Count on from the larger. Below stand the number reached, how many were counted, and whether ten was passed.
+rule sum.start: a b in 0..9; m = max(a, b); n = min(a, b)
+  + b = (0,-1) a (0,5) how ==> (1,-1) m (2,-1) 0 (3,-1) 0 (4,-1) n
+rule sum.count: i at 0..8; m x n in 0..9; c in 0 1; if n < m and (c == 0 or x < 9); y = (x + 1) % 10; k = n + 1; d = c + x // 9
+  + (0,2) = (0,5) how (4,-1) m (1,i-1) x (2,i-1) n (3,i-1) c ==> (1,i) y (2,i) k (3,i) d
+rule sum.end: i at 0..9; x n in 0..9; c in 0 1
+  + (0,2) = (0,5) how (4,-1) n (1,i-1) x (2,i-1) n (3,i-1) c ==> (0,3) c x
+# Count from a to the next number that ends in b.
+rule missing.start: a b in 0..9
+  + ? = (0,-1) a (0,4) b how ==> (2,-1) a (3,-1) 0 (4,-1) 0
+rule missing.count: i at 0..8; b x in 0..9; n in 0..8; c in 0 1; if x != b and (c == 0 or x < 9); y = (x + 1) % 10; k = n + 1; d = c + x // 9
+  + ? = (0,4) b how (2,i-1) x (3,i-1) n (4,i-1) c ==> (2,i) y (3,i) k (4,i) d
+rule missing.end: i at 0..9; b n in 0..9; c in 0 1
+  + ? = (0,4) b how (2,i-1) b (3,i-1) n (4,i-1) c ==> (0,3) c (1,1) n
+# An even number of them is half as many, doubled. An odd number is one fewer, and one more.
+rule times.none: a in 0..9
+  * 0 = (0,-1) a (0,5) how ==> (0,3) 0 0
+rule times.one: a in 0..9
+  * 1 = (0,-1) a (0,5) how ==> (0,3) 0 a
+rule times.down: a in 0..9; m in 2..9; n = m - 1 if m % 2 else m // 2
+  * m = (0,-1) a (0,5) how ==> (18,-1) a * n = (18,5) how (3,-1) + (2,0) _ _ _ _ _ (3,0) _ _ _ _ _ (2,7) _ (3,7) _
+rule times.before: m in 2..9; t o in 0..9; u = t or '_'
+  * m = (0,5) how (18,3) t o ==> (2,5) u o
+rule times.double: m in 2 4 6 8; t o in 0..9; u = t or '_'
+  * m = (0,5) how (18,3) t o ==> (3,5) u o
+rule times.another: a in 0..9; m in 3 5 7 9
+  * m = (0,-1) a (0,5) how ==> (3,5) _ a
+rule times.end: m in 2..9; s in 0..9 _; o in 0..9; t = 0 if s == '_' else s
+  * m = (0,5) how (4,5) s o ==> (0,3) t o
+# Add d until it is too much. In front of each sum stands how many there were before.
+rule fits.start: r x in 0..9; d in 1..9; t = r or '_'
+  / d = (0,-2) r x (0,4) how ==> (2,12) 0 (2,-1) _ _ _ _ _ _ 0 _
+rule fits.add: i at 0..9; r x n in 0..9; d in 1..9
+  / d = (0,-2) r x (0,4) how (2+22*i,12) n ==> (3+22*i,-2) + _ _ _ _ _ _ d _ (19+22*i,-2) <> _ _ _ _ _ r x _
+rule fits.compare: i at 0..9; k at 1..8; s in 0..9 _
+  / (0,2) = (0,4) how (4+22*i,k-2) s ==> (18+22*i,k-2) s
+rule fits.more: i at 0..8; c in < =; n in 0..8; m = n + 1
+  / (0,2) = (0,4) how (2+22*i,12) n (20+22*i,-2) c ==> (24+22*i,12) m
+rule fits.again: i at 0..8; k at 1..8; c in < =; s in 0..9 _
+  / (0,2) = (0,4) how (20+22*i,-2) c (4+22*i,k-2) s ==> (24+22*i,k-2) s
+rule fits.end: i at 0..9; n in 0..9
+  / (0,2) = (0,4) how (2+22*i,12) n (20+22*i,-2) > ==> (0,3) n
 
-# ---- What must be added: a + ? = t b, where only the last digit b is given. The answer goes under the ?.
-# Count up to b, or to ten and then b more. The digits counted to are in the third row below, how many in the fourth.
-rule missing.start for a in 0..9:
-  q:?, next(c, q), c:+, next(x, c), x:a, under3(x, u), under(u, v) ==> u:a, v:0
-rule missing.ten for a in 0..9, b in 0..9 where t = int(a > b):
-  q:?, next(c, q), c:+, next(x, c), x:a, third(q, y), y:b, next(z, y) ==> z:t
-rule missing.count for p in 0..8, b in 0..9, k in 0..8 if p != b where r = p + 1; m = k + 1:
-  q:?, third(q, y), y:b, next(z, y), z:0, low3(q, u), u:p, under(u, v), v:k, next(u, e), next(v, f) ==> e:r, f:m
-rule missing.there for p in 0..9, k in 0..9:
-  q:?, third(q, y), y:p, next(z, y), z:0, low3(q, u), u:p, under(u, v), v:k, under(q, d) ==> d:k
-rule missing.toten for p in 0..8, k in 0..8 where r = p + 1; m = k + 1:
-  q:?, third(q, y), next(z, y), z:1, low3(q, u), u:p, under(u, v), v:k, next(u, e), next(v, f) ==> e:r, f:m
-rule missing.more for b in 0..9, k in 0..8 where m = k + 1:
-  q:?, third(q, y), y:b, next(z, y), z:1, low3(q, u), u:9, under(u, v), v:k,
-  under4(q, w), under(w, g), next(f, g), next(h, f), next(g, i) ==> h:m, f:+, g:b, i:=
-rule missing.copy for o in 0..9:
-  q:?, next(z, y), third(q, y), z:1, under4(q, w), under(w, g), third(g, l), l:o, under(q, d) ==> d:o
+# ==== Leaving out the zeros in front: "raw" has a row with its digits, and the number goes in the row above.
+rule strip.start:
+  raw ==> (-1,0) _ (-1,8) _
+rule strip.blank: k at 1..6; s in 0 _
+  raw (-1,k-1) _ (0,k) s ==> (-1,k) _
+rule strip.first: k at 1..7; d in 1..9
+  raw (-1,k-1) _ (0,k) d ==> (-1,k) d
+rule strip.next: k at 2..7; a d in 0..9
+  raw (-1,k-1) a (0,k) d ==> (-1,k) d
+rule strip.ones: s in 0 _
+  raw (-1,6) _ (0,7) s ==> (-1,7) 0
 
-# ---- Adding: X over + Y. Above X are the carries. Below Y come the tens and the ones of each column's sum, then the answer.
-rule add.start for x in 0..9:
-  c:+, next(c, g), g:_, over(c, y), under(a, y), a:x, next(a, e), e:_, next(y, f), f:_, under(k, a) ==> k:0
-rule add.start2 for y in 0..9:
-  c:+, next(c, g), g:_, over(c, b), b:y, under(a, b), a:_, next(a, e), e:_, next(b, f), f:_, under(k, a) ==> k:0
-rule add.fact for x in 0..9, y in 0..9 where t = (x + y) // 10; o = (x + y) % 10:
-  c:+, next(c, g), g:_, over(c, b), b:y, under(a, b), a:x, under(b, u), under(u, v) ==> u:t, v:o
-rule add.alone1 for x in 0..9:
-  c:+, next(c, g), g:_, over(c, b), b:_, under(a, b), a:x, under(b, u), under(u, v) ==> u:0, v:x
-rule add.alone2 for y in 0..9:
-  c:+, next(c, g), g:_, over(c, b), b:y, under(a, b), a:_, under(b, u), under(u, v) ==> u:0, v:y
-rule add.nocarry for t in 0..1, o in 0..9:
-  c:+, next(c, g), g:_, over(c, b), under2(k, b), k:0, next(l, k), under(b, u), u:t, under(u, v), v:o, under(v, z) ==> z:o, l:t
-rule add.carry for t in 0..1, o in 0..8 where p = o + 1:
-  c:+, next(c, g), g:_, over(c, b), under2(k, b), k:1, next(l, k), under(b, u), u:t, under(u, v), v:o, under(v, z) ==> z:p, l:t
-rule add.ninecarry:
-  c:+, next(c, g), g:_, over(c, b), under2(k, b), k:1, next(l, k), under(b, u), under(u, v), v:9, under(v, z) ==> z:0, l:1
-rule add.point for h in 0..1:
-  c:+, next(c, g), g:_, over(c, b), b:., under2(k, b), k:h, next(l, k), under3(b, z) ==> z:., l:h
-rule add.end0:
-  c:+, next(c, g), g:_, over(c, b), b:_, under(a, b), a:_, under(k, a), k:0, under3(b, z) ==> z:_
-rule add.end1:
-  c:+, next(c, g), g:_, over(c, b), b:_, under(a, b), a:_, under(k, a), k:1, under3(b, z), next(y, z) ==> z:1, y:_
+# ==== Adding. X stands over + Y. The answer comes in row 1, the carries in row 2, and the sums of each column below.
+rule add.start:
+  + _ (-1,8) _ (0,8) _ ==> (2,7) 0 (1,8) _
+rule add.startpoint:
+  + _ (-1,8) . (0,8) . ==> (2,10) 0
+rule add.point: c in 0 1
+  + _ (-1,8) . (2,8) c ==> (1,8) . (2,7) c
+rule add.call: k at 1..7 9 10; a b in 0..9
+  + _ (-1,k) a (0,k) b ==> (13-k,0) a + b =
+rule add.upper: k at 1..7 9 10; a in 0..9
+  + _ (-1,k) a (0,k) _ ==> (13-k,4) 0 a
+rule add.lower: k at 1..7 9 10; a in 0..9
+  + _ (-1,k) _ (0,k) a ==> (13-k,4) 0 a
+rule add.sum: k at 1..7 9 10; t in 0 1; o in 0..9
+  + _ (2,k) 0 (13-k,4) t o ==> (1,k) o (2,k-1) t
+rule add.carry: k at 1..7 9 10; o in 0..9
+  + _ (2,k) 1 (13-k,5) o ==> (13-k,7) o + 1 =
+rule add.sum1: k at 1..7 9 10; t u in 0 1; v in 0..9; if t + u < 2; c = t + u
+  + _ (2,k) 1 (13-k,4) t (13-k,11) u v ==> (1,k) v (2,k-1) c
+rule add.none: k at 1..7 9 10
+  + _ (-1,k) _ (0,k) _ (2,k) 0 ==> (1,k) _ (2,k-1) 0
+rule add.last: k at 1..7
+  + _ (-1,k) _ (0,k) _ (2,k) 1 ==> (1,k) 1 (2,k-1) 0
 
-# ---- Subtracting: X over - Y. In each column, what must be added to reach X? Above X are the carries.
-# Below Y come Y with its carry, then the digits of the answer with zeros in front, then the answer.
-rule subtract.start for x in 0..9:
-  c:-, next(c, g), g:_, over(c, y), under(a, y), a:x, next(a, e), e:_, under(k, a) ==> k:0
-rule subtract.nocarry for y in 0..9:
-  c:-, next(c, g), g:_, over(c, b), b:y, under2(k, b), k:0, under(b, w) ==> w:y
-rule subtract.carry for y in 0..8 where z = y + 1:
-  c:-, next(c, g), g:_, over(c, b), b:y, under2(k, b), k:1, under(b, w) ==> w:z
-rule subtract.ninecarry for x in 0..9:
-  c:-, next(c, g), g:_, over(c, b), b:9, under(a, b), a:x, under(k, a), k:1, next(l, k), under2(b, d) ==> d:x, l:1
-rule subtract.alone for x in 0..9, h in 0..1:
-  c:-, next(c, g), g:_, over(c, b), b:_, under(a, b), a:x, under(k, a), k:h, under(b, w) ==> w:h
-rule subtract.fact for x in 0..9, y in 0..9 where r = (x - y) % 10; t = int(y > x):
-  c:-, next(c, g), g:_, over(c, b), under(a, b), a:x, under(k, a), next(l, k), under(b, w), w:y, under(w, d) ==> d:r, l:t
-rule subtract.front:
-  c:-, next(c, g), g:_, over(c, b), b:_, under(a, b), a:_, next(a, e), under(e, f), under2(f, d), d:0, under3(b, z) ==> z:_
-rule subtract.front2 for r in 1..9:
-  c:-, next(c, g), g:_, over(c, b), b:_, under(a, b), a:_, next(a, e), under(e, f), under2(f, d), d:r, under3(b, z) ==> z:_
-rule subtract.zero for x in 0..9:
-  c:-, next(c, g), g:_, over(c, b), next(b, h), under(i, h), i:x, under2(b, d), d:0, under(d, z), next(y, z), y:_ ==> z:_
-rule subtract.last:
-  c:-, next(c, g), g:_, over(c, b), under(a, b), next(a, e), e:_, under2(b, d), d:0, under(d, z), next(y, z), y:_ ==> z:0
-rule subtract.first for r in 1..9:
-  c:-, next(c, g), g:_, over(c, b), under2(b, d), d:r, under(d, z), next(y, z), y:_ ==> z:r
-rule subtract.rest for r in 0..9, s in 0..9:
-  c:-, next(c, g), g:_, over(c, b), under2(b, d), d:r, under(d, z), next(y, z), y:s ==> z:r
+# ==== Subtracting. X stands over - Y. In each column: what must be added to reach the digit of X?
+rule subtract.start:
+  - _ ==> (2,0) raw (3,7) 0
+rule subtract.none: k at 1..7; a in 0..9
+  - _ (-1,k) a (0,k) _ (3,k) 0 ==> (2,k) a (3,k-1) 0
+rule subtract.carried: k at 1..7; a in 0..9
+  - _ (-1,k) a (0,k) _ (3,k) 1 ==> (18-2*k,4) 0 1
+rule subtract.digit: k at 1..7; b in 0..9
+  - _ (0,k) b (3,k) 0 ==> (18-2*k,4) 0 b
+rule subtract.carry: k at 1..7; b in 0..9
+  - _ (0,k) b (3,k) 1 ==> (18-2*k,0) b + 1 =
+rule subtract.call: k at 1..7; a b in 0..9
+  - _ (-1,k) a (18-2*k,5) b ==> (18-2*k,7) b + ? = (18-2*k,12) a
+rule subtract.get: k at 1..7; t u in 0 1; d in 0..9; if t + u < 2; c = t + u
+  - _ (18-2*k,4) t (18-2*k,11) u (19-2*k,9) d ==> (2,k) d (3,k-1) c
+rule subtract.end: k at 1..7
+  - _ (-1,k) _ ==> (2,k) _
 
-# ---- Comparing: X over ? Y. From the left, = under every column that is equal so far. The answer goes under the ?.
-rule compare.front:
-  c:?, next(c, g), g:_, over(c, b), b:_, under(a, b), a:_, under(b, m) ==> m:=
-rule compare.equal for x in 0..9:
-  c:?, next(c, g), g:_, over(c, b), b:x, under(a, b), a:x, under(b, m), next(l, m), l:= ==> m:=
+# ==== Comparing. X stands over <> Y. From the left, until two digits differ. The answer comes under <>.
+rule compare.start:
+  <> _ ==> (2,0) =
+rule compare.digit: k at 1..7 9 10; a b in 0..9 _; x = 0 if a == '_' else a; y = 0 if b == '_' else b; c = '<' if x < y else '>' if x > y else '='
+  <> _ (-1,k) a (0,k) b (2,k-1) = ==> (2,k) c
 rule compare.point:
-  c:?, next(c, g), g:_, over(c, b), b:., under(b, m), next(l, m), l:= ==> m:=
-rule compare.zero1:
-  c:?, next(c, g), g:_, over(c, b), b:0, under(a, b), a:_, under(b, m), next(l, m), l:= ==> m:=
-rule compare.zero2:
-  c:?, next(c, g), g:_, over(c, b), b:_, under(a, b), a:0, under(b, m), next(l, m), l:= ==> m:=
-rule compare.differ for x in 0..9, y in 0..9 if x != y where s = '<' if x < y else '>':
-  c:?, next(c, g), g:_, over(c, b), b:y, under(a, b), a:x, under(b, m), next(l, m), l:=, under(c, r) ==> r:s
-rule compare.shorter for y in 1..9:
-  c:?, next(c, g), g:_, over(c, b), b:y, under(a, b), a:_, under(b, m), next(l, m), l:=, under(c, r) ==> r:<
-rule compare.longer for x in 1..9:
-  c:?, next(c, g), g:_, over(c, b), b:_, under(a, b), a:x, under(b, m), next(l, m), l:=, under(c, r) ==> r:>
-rule compare.same1 for x in 0..9:
-  c:?, next(c, g), g:_, over(c, b), under(a, b), a:x, next(a, e), e:_, next(b, f), f:_, under(b, m), m:=, under(c, r) ==> r:=
-rule compare.same2:
-  c:?, next(c, g), g:_, over(c, b), b:0, under(a, b), a:_, next(a, e), e:_, next(b, f), f:_, under(b, m), m:=, under(c, r) ==> r:=
+  <> _ (-1,8) . (0,8) . (2,7) = ==> (2,8) =
+rule compare.end: k at 1..10; c in < >
+  <> _ (2,k) c ==> (1,0) c
+rule compare.same:
+  <> _ (2,7) = (-1,8) _ (0,8) _ ==> (1,0) =
+rule compare.samepoint:
+  <> _ (2,10) = ==> (1,0) =
+
+# ==== Multiplying. X stands over * Y, and the answer comes in row 1. Each digit of Y has 23 rows: whether there is a sum so far
+# (A) or not (F), that sum, the line for this digit, their sum (and its work), the carries, and the products.
+rule multiply.zero:
+  * _ (-1,6) _ 0 ==> (1,1) _ _ _ _ _ _ 0 _
+rule multiply.start: d in 1..9
+  * _ (-1,7) d ==> (2,0) F
+rule multiply.start0: a in 0..9
+  * _ (-1,6) a 0 ==> (2,0) F
+rule multiply.begin: j at 0..5; t in F A; d in 1..9
+  * _ (0,7-j) d (2+23*j,0) t ==> (17+23*j,7) 0 carry (4+23*j,8) _
+rule multiply.zeros: j at 1..5; i at 1..5; t in F A; d in 1..9; if i <= j
+  * _ (0,7-j) d (2+23*j,0) t ==> (4+23*j,8-i) 0
+rule multiply.call: j at 0..5; k at 1..7; d in 1..9; a in 0..9; if k > j
+  * _ (0,7-j) d (-1,k) a (17+23*j,8) carry ==> (25+23*j-k,0) a * d =
+rule multiply.digit: j at 0..5; k at 1..7; t o in 0..9; if k > j
+  * _ (17+23*j,8) carry (17+23*j,k) 0 (25+23*j-k,4) t o ==> (4+23*j,k-j) o (17+23*j,k-1) t
+rule multiply.carry: j at 0..5; k at 1..7; c in 1..8; o in 0..9; if k > j
+  * _ (17+23*j,8) carry (17+23*j,k) c (25+23*j-k,5) o ==> (25+23*j-k,7) o + c =
+rule multiply.digit0: j at 0..5; k at 1..7; c in 1..8; t v in 0..9; if k > j
+  * _ (17+23*j,8) carry (17+23*j,k) c (25+23*j-k,4) t (25+23*j-k,11) 0 v ==> (4+23*j,k-j) v (17+23*j,k-1) t
+rule multiply.carry1: j at 0..5; k at 1..7; c in 1..8; t v in 0..9; if k > j
+  * _ (17+23*j,8) carry (17+23*j,k) c (25+23*j-k,4) t (25+23*j-k,11) 1 v ==> (4+23*j,k-j) v (25+23*j-k,14) t + 1 =
+rule multiply.digit1: j at 0..5; k at 1..7; u in 0..9; if k > j
+  * _ (17+23*j,8) carry (25+23*j-k,15) + 1 = 0 u ==> (17+23*j,k-1) u
+rule multiply.end: j at 0..5; k at 1..6; a in 0..9; c in 0..8; d in 1..9; r = c or '_'; if k > j
+  * _ (0,7-j) d (-1,k) _ a (17+23*j,k) c ==> (4+23*j,k-j) r
+rule multiply.blank: j at 0..5; k at 1..6; t in F A; d in 1..9; if k > j
+  * _ (0,7-j) d (2+23*j,0) t (-1,k) _ _ ==> (4+23*j,k-j) _
+rule multiply.plus: j at 1..5; d in 1..9
+  * _ (0,7-j) d (2+23*j,0) A ==> (4+23*j,0) +
+rule multiply.next: j at 0..5; t in F A; d in 0..9; s = 'F' if t == 'F' and d == 0 else 'A'
+  * _ (0,7-j) d (2+23*j,0) t ==> (25+23*j,0) s
+rule multiply.first: j at 0..5; k at 1..8; d in 1..9; s in 0..9 _
+  * _ (0,7-j) d (2+23*j,0) F (4+23*j,k) s ==> (26+23*j,k) s
+rule multiply.skip: j at 1..5; k at 1..8; s in 0..9 _
+  * _ (0,7-j) 0 (2+23*j,0) A (3+23*j,k) s ==> (26+23*j,k) s
+rule multiply.add: j at 1..5; k at 1..8; d in 1..9; s in 0..9 _
+  * _ (0,7-j) d (2+23*j,0) A (5+23*j,k) s ==> (26+23*j,k) s
+rule multiply.done: j at 1..6; k at 1..8; s in 0..9 _
+  * _ (0,7-j) _ (2+23*j,0) A (3+23*j,k) s ==> (1,k) s
+rule multiply.none: j at 1..6
+  * _ (0,7-j) _ (2+23*j,0) F ==> (1,1) _ _ _ _ _ _ 0 _
+
+# ==== Dividing. X stands over / D. Row 1 is how many times it goes, row 3 what is left over.
+# By one digit: what is left before each digit stands in row 5.
+rule divide.start: d in 1..9
+  / _ (0,6) _ d ==> (2,0) raw (3,1) _ _ _ _ _ _ (3,8) _
+rule divide.first: k at 2..7; a in 0..9
+  / _ (0,6) _ (-1,k-1) _ a ==> (5,k) 0
+rule divide.blank: k at 1..6
+  / _ (-1,k) _ ==> (2,k) _
+rule divide.fits: k at 2..7; r in 0..8; a in 0..9; d in 1..9
+  / _ (0,6) _ d (-1,k) a (5,k) r ==> (20-2*k,0) r a / d =
+rule divide.times: k at 2..7; q in 0..9; d in 1..9
+  / _ (0,6) _ d (20-2*k,5) q ==> (2,k) q (20-2*k,7) q * d =
+rule divide.missing: k at 2..7; a o in 0..9
+  / _ (0,6) _ (-1,k) a (20-2*k,12) o ==> (20-2*k,14) o + ? = (20-2*k,19) a
+rule divide.left: k at 2..6; r in 0..8
+  / _ (0,6) _ (21-2*k,16) r ==> (5,k+1) r
+rule divide.rest: r in 0..8
+  / _ (0,6) _ (7,16) r ==> (3,7) r
+# What kind of longer number is it? 10, 100 and 1000 cut the number in two.
+rule divide.long1: a in 0..9; d in 1..9
+  / _ (0,6) a d ==> (5,0) long
+rule divide.zero1: a in 0..9
+  / _ (0,6) a 0 ==> (5,7) zero
+rule divide.zero: k at 2..6
+  / _ (0,k) 0 (5,k+1) zero ==> (5,k) zero
+rule divide.long2: k at 2..6; d in 2..9
+  / _ (0,k) d (5,k+1) zero ==> (5,0) long
+rule divide.long3: k at 2..6; a in 0..9
+  / _ (0,k-1) a 1 (5,k+1) zero ==> (5,0) long
+rule divide.cut: k at 2..6
+  / _ (0,k-1) _ 1 (5,k+1) zero ==> (5,k) cut (2,0) raw (4,0) raw
+rule divide.before: k at 2..6; i at 1..7; s in 0..9 _; if i <= k
+  / _ (5,k) cut (-1,i) s ==> (2,i+7-k) s
+rule divide.front: k at 2..6; i at 1..7; if i <= 7 - k
+  / _ (5,k) cut ==> (2,i) _
+rule divide.behind: k at 2..6; i at 1..7; s in 0..9 _; if i > k
+  / _ (5,k) cut (-1,i) s ==> (4,i) s
+rule divide.behindfront: k at 2..6; i at 1..7; if i <= k
+  / _ (5,k) cut ==> (4,i) _
+# By any other number, each digit of X has 58 rows. In row 0 is what there is to divide, over <> D. The word "part" in row 4 has
+# what is left over, and behind that, in row 5, the first digits that give a guess, and the digit in the end.
+rule long.first: k at 2..7; a in 0..9
+  / _ (5,0) long (-1,k-1) _ a ==> (2,0) raw (412-58*k,1) _ _ _ _ _ _ a _ (413-58*k,0) <> (416-58*k,0) part
+rule long.divisor: k at 2..7; i at 1..8; s in 0..9 _
+  / _ (5,0) long (416-58*k,0) part (0,i) s ==> (413-58*k,i) s
+rule long.next: k at 2..6; a in 0..9
+  / _ (5,0) long (416-58*k,0) part (-1,k+1) a ==> (354-58*k,7) a _ (355-58*k,0) <> (358-58*k,0) part
+rule long.shift: k at 2..6; i at 2..6; s in 0..9 _
+  / _ (5,0) long (416-58*k,0) part (416-58*k,i) s ==> (354-58*k,i-1) s
+rule long.ones: k at 2..6; d in 1..9
+  / _ (5,0) long (416-58*k,0) part (416-58*k,7) d ==> (354-58*k,6) d
+rule long.ones0: k at 2..6; a in 0..9
+  / _ (5,0) long (416-58*k,0) part (416-58*k,6) a 0 ==> (354-58*k,6) 0
+rule long.nothing: k at 2..6
+  / _ (5,0) long (416-58*k,0) part (416-58*k,6) _ 0 ==> (354-58*k,6) _
+rule long.digit: k at 2..7; q in 0..9
+  / _ (5,0) long (416-58*k,0) part (417-58*k,8) q ==> (2,k) q
+rule long.rest: i at 1..8; s in 0..9 _
+  / _ (5,0) long (10,0) part (10,i) s ==> (3,i) s
+rule part.less:
+  part (-2,0) < ==> (1,8) 0
+rule part.stays: i at 1..8; s in 0..9 _
+  part (-2,0) < (-4,i) s ==> (0,i) s
+rule part.once:
+  part (-2,0) = ==> (1,8) 1 (0,1) _ _ _ _ _ _ 0 _
+rule part.look: k at 2..6; h in 0..9 _; n in 0..9; d in 1..9; r = 0 if h == '_' else h
+  part (-2,0) > (-3,k-1) _ d (-4,k-1) h n ==> (1,0) r n / d =
+rule part.nine: k at 2..6; d in 1..9
+  part (-2,0) > (-3,k-1) _ d (-4,k-1) d ==> (1,5) 9
+rule part.guess: g in 1..9
+  part (1,5) g ==> (3,0) * _ _ _ _ _ _ g _
+# Each guess stands 22 columns to the right of the one before: D * guess, compared, and taken away if it isn't too much.
+rule guess.divisor: i at 0..6; k at 1..8; s in 0..9 _
+  part (3,22*i) * (-3,k) s ==> (2,22*i+k) s
+rule guess.compare: i at 0..6; k at 1..8; s in 0..9 _
+  part (3,22*i) * (4,22*i+k) s ==> (30,22*i+k) s
+rule guess.sign: i at 0..6
+  part (3,22*i) * ==> (31,22*i) <>
+rule guess.with: i at 0..6; k at 1..8; s in 0..9 _
+  part (3,22*i) * (-4,k) s ==> (31,22*i+k) s
+rule guess.lower: i at 0..5; g in 2..9; f = g - 1
+  part (3,22*i) * (3,22*i+7) g (32,22*i) > ==> (3,22*i+22) * _ _ _ _ _ _ f _
+rule guess.right: i at 0..6; c in < =; g in 1..9
+  part (3,22*i) * (3,22*i+7) g (32,22*i) c ==> (1,8) g (35,22*i) -
+rule guess.from: i at 0..6; k at 1..8; c in < =; s in 0..9 _
+  part (3,22*i) * (32,22*i) c (-4,k) s ==> (34,22*i+k) s
+rule guess.take: i at 0..6; k at 1..8; c in < =; s in 0..9 _
+  part (3,22*i) * (32,22*i) c (4,22*i+k) s ==> (35,22*i+k) s
+rule guess.left: i at 0..6; k at 1..8; s in 0..9 _
+  part (35,22*i) - (36,22*i+k) s ==> (0,k) s
+
+# ==== Rounding: the number in row 1, ^ under the place to round to, the answer in row 3.
+rule round.keep: p at 1..6; i at 1..7; s in 0..9 _; if i <= p
+  round (2,p) ^ (1,i) s ==> (5,i) s
+rule round.zeros: p at 1..6; i at 1..7; if i > p
+  round (2,p) ^ ==> (5,i) 0 (5,8) _
+rule round.half: p at 1..6; d in 0..9; w = 'up' if d >= 5 else 'down'
+  round (2,p) ^ (1,p+1) d ==> (4,0) w
+rule round.one: p at 1..6
+  round (4,0) up (2,p) ^ ==> (6,0) + (6,p) 1 (6,8) _
+rule round.onefront: p at 1..6; i at 1..6; if i < p
+  round (4,0) up (2,p) ^ ==> (6,i) _
+rule round.onezeros: p at 1..6; i at 2..7; if i > p
+  round (4,0) up (2,p) ^ ==> (6,i) 0
+plan round
+  when 4,0 up: 3 = 7
+  when 4,0 down: 3 = 5
+
+# What the digit over ^ is worth, and every part of a number: the row 1 + k for the digit in column k
+rule worth.digit: p at 1..7; d in 0..9
+  worth (2,p) ^ (1,p) d ==> (4,0) raw (4,p) d
+rule worth.front: p at 1..7; i at 1..7; if i < p
+  worth (2,p) ^ ==> (4,i) _
+rule worth.zeros: p at 1..7; i at 1..7; if i > p
+  worth (2,p) ^ ==> (4,i) 0
+rule expanded.digit: k at 1..7; d in 1..9
+  expanded (1,k) d ==> (1+k,k) d (1+k,8) _
+rule expanded.front: k at 1..7; i at 1..7; d in 1..9; if i < k
+  expanded (1,k) d ==> (1+k,i) _
+rule expanded.zeros: k at 1..7; i at 1..7; d in 1..9; if i > k
+  expanded (1,k) d ==> (1+k,i) 0
+rule expanded.none: k at 1..7; s in 0 _
+  expanded (1,k) s ==> (1+k,1) _ _ _ _ _ _ _ _
+
+# ==== Is the number in row 1 a multiple of the digit in row 2? 2 and 5 show in the last digit, 3 and 9 in the sum of the digits,
+# 4 in the last two digits, and 6 is 2 and 3 together. 7 and 8 need dividing.
+rule multiple.last: d in 2 5; x in 0..9; a = 'n' if x % d else 'y'
+  multiple (2,7) d (1,7) x ==> (3,0) a
+rule multiple.even: x in 0..9; a = 'n' if x % 2 else 'y'
+  multiple (2,7) 6 (1,7) x ==> (4,0) a
+rule multiple.odd:
+  multiple (2,7) 6 (4,0) n ==> (3,0) n
+rule multiple.digits: d in 3 9; x in 0..9
+  multiple (2,7) d (1,7) x ==> (4,7) x
+rule multiple.digits6: x in 0..9
+  multiple (2,7) 6 (4,0) y (1,7) x ==> (4,7) x
+rule multiple.add: k at 1..6; t x in 0..9
+  multiple (4,k+1) t (1,k) x ==> (12-k,0) t + x =
+rule multiple.again: k at 1..6; t in 0 1; o in 0..9
+  multiple (12-k,4) t o ==> (12-k,7) t + o =
+rule multiple.keep: k at 1..6; u in 0..9
+  multiple (12-k,8) + (12-k,12) u ==> (4,k) u
+rule multiple.three: k at 1..6; d in 3 6; u in 0..9; a = 'n' if u % 3 else 'y'
+  multiple (2,7) d (1,k) _ (4,k+1) u ==> (3,0) a
+rule multiple.nine: k at 1..6; u in 0..9; a = 'n' if u % 9 else 'y'
+  multiple (2,7) 9 (1,k) _ (4,k+1) u ==> (3,0) a
+rule multiple.two: x in 0..9 _; y in 0..9
+  multiple (2,7) 4 (1,6) x y ==> (13,0) raw _ _ _ _ _ x y (15,0) / _ _ _ _ _ _ 4 _
+rule multiple.left: r in 0..9; a = 'n' if r else 'y'
+  multiple (18,7) r ==> (3,0) a
+plan multiple
+  when 2,7 4: 14 = 12
+  when 2,7 7: / 15: 1 #7
+  when 2,7 8: / 15: 1 #8
+
+# ==== Factors. The row 1 + k says y if k is one, with k behind it and the other factor in it. Each k has 44 rows: k, its square
+# compared with the number, and then the test. "done" comes when the square is not less than the number, or after 9.
+rule factors.one:
+  factors ==> (2,0) y (2,9) 1 (12,0) 2
+rule factors.square: j at 0..7; d in 2..9
+  factors (12+44*j,0) d ==> (13+44*j,0) d * d = (15+44*j,1) _ _ _ _ _ (15+44*j,8) _ (16+44*j,0) <>
+rule factors.squared: j at 0..7; t o in 0..9
+  factors (13+44*j,4) t o ==> (15+44*j,6) t o
+rule factors.with: j at 0..7; k at 1..8; s in 0..9 _
+  factors (12+44*j,0) (16+44*j,0) <> (1,k) s ==> (16+44*j,k) s
+rule factors.test: j at 0..7; c in < =; d in 2..9
+  factors (12+44*j,0) d (17+44*j,0) c ==> (19+44*j,0) multiple (21+44*j,1) _ _ _ _ _ _ d _
+rule factors.testwith: j at 0..7; k at 1..8; s in 0..9 _
+  factors (19+44*j,0) multiple (1,k) s ==> (20+44*j,k) s
+rule factors.verdict: j at 0..7; a in y n; d in 2..9
+  factors (12+44*j,0) d (22+44*j,0) a ==> (3+j,0) a (3+j,9) d
+rule factors.other: j at 0..7; d in 2..9
+  factors (12+44*j,0) d (17+44*j,0) < (3+j,0) y ==> (21+44*j,22) / _ _ _ _ _ _ d _
+rule factors.otherwith: j at 0..7; k at 1..8; s in 0..9 _
+  factors (21+44*j,22) / (1,k) s ==> (20+44*j,22+k) s
+rule factors.pair: j at 0..7; k at 1..8; s in 0..9 _
+  factors (21+44*j,22) / (22+44*j,22+k) s ==> (3+j,k) s
+rule factors.same: j at 0..7; d in 2..9
+  factors (12+44*j,0) d (17+44*j,0) = (3+j,0) y ==> (3+j,1) _ _ _ _ _ _ d _
+rule factors.next: j at 0..6; d in 2..8; a in y n; e = d + 1
+  factors (12+44*j,0) d (17+44*j,0) < (3+j,0) a ==> (56+44*j,0) e
+rule factors.done: j at 0..7; c in = >
+  factors (17+44*j,0) c ==> (1,9) done
+rule factors.last: a in y n
+  factors (10,0) a ==> (1,9) done
+plan factors
+  2 = 1
+
+# ==== Prime: below 100, only 2, 3, 5 and 7 need a test.
+rule prime.small: x in 0..9; a = 'y' if x in (2, 3, 5, 7) else 'n'
+  prime (1,6) _ x ==> (2,0) a
+rule prime.start: x in 0..9
+  prime (1,6) x ==> (4,0) multiple (6,1) _ _ _ _ _ _ 2 _
+rule prime.with: i at 0..3; k at 1..8; s in 0..9 _
+  prime (4,22*i) multiple (1,k) s ==> (5,22*i+k) s
+rule prime.next: i at 0..2; d in 2 3 5; e = {2: 3, 3: 5, 5: 7}[d]
+  prime (6,22*i+7) d (7,22*i) n ==> (4,22*i+22) multiple (6,22*i+23) _ _ _ _ _ _ e _
+rule prime.no: i at 0..3
+  prime (7,22*i) y ==> (2,0) n
+rule prime.yes:
+  prime (7,66) n ==> (2,0) y
+
+# ==== Rectangles
+plan perimeter
+  + 6: 1 2
+  + 21: 7 7
+  3 = 22
+plan area
+  * 6: 1 2
+  3 = 7
+plan sidefromperimeter
+  / 6: 1 #2
+  - 30: 7 2
+  3 = 31
+
+# ==== Decimals: the number over 10 or 100, and as a decimal. The bottom has as many zeros as there are digits after the point.
+rule todecimal.whole: p at 5 6; i at 1..6; a in 0..9; if i <= p
+  todecimal (2,p) 1 (1,i) a ==> (3,i+7-p) a
+rule todecimal.nowhole: p at 5 6
+  todecimal (2,p) 1 (1,p) _ ==> (3,7) 0
+rule todecimal.blank: p at 5 6; i at 1..5; if i < p
+  todecimal (2,p) 1 (1,i) _ ==> (3,i+7-p) _
+rule todecimal.front: p at 5 6; i at 1 2; if i <= 7 - p
+  todecimal (2,p) 1 ==> (3,i) _
+rule todecimal.part: p at 5 6; i at 6 7; s in 0..9 _; a = 0 if s == '_' else s; if i > p
+  todecimal (2,p) 1 (1,i) s ==> (3,8) . (3,8+i-p) a
+rule todecimal.end: p at 5 6
+  todecimal (2,p) 1 ==> (3,16-p) _
+rule fromdecimal.tenths: a in 0..9
+  fromdecimal (1,9) a _ ==> (3,0) raw (3,7) a (3,1) _ (4,1) _ _ _ _ _ 1 0 _
+rule fromdecimal.hundredths: a b in 0..9
+  fromdecimal (1,9) a b ==> (3,0) raw (3,6) a b (3,1) _ _ (4,1) _ _ _ _ 1 0 0 _
+rule fromdecimal.whole: p at 5 6; i at 1..7; s in 0..9 _; if i > 7 - p
+  fromdecimal (4,p) 1 (1,i) s ==> (3,i+p-7) s
+
+# ==== Fractions: the top and the bottom are in rows of their own.
+plan toimproper
+  * 7: 1 3
+  + 60: 8 2
+  4 = 61
+plan tomixed
+  / 7: 1 2
+  3 = 8
+  4 = 10
+plan timesfraction
+  * 8: 1 2
+  / 60: 9 3
+  4 = 61
+  5 = 63
+plan smallerparts
+  / 7: 3 2
+  * 30: 1 8
+  4 = 31
+# With equal tops or equal bottoms, or when one has more parts and bigger parts, a look settles it.
+plan comparefractions
+  <> 8: 1 3
+  <> 13: 2 4
+  when 9,0 < & 14,0 <: * 18: 1 4
+  when 9,0 < & 14,0 <: * 18+22: 3 2
+  when 9,0 > & 14,0 >: * 18: 1 4
+  when 9,0 > & 14,0 >: * 18+22: 3 2
+  <> 90: 19 19+22
+rule comparefractions.look: a b in < = >; c = a if b == '=' else '>' if b == '<' else '<'; if a == '=' or b != a
+  comparefractions (9,0) a (14,0) b ==> (5,0) c
+rule comparefractions.cross: a in < = >
+  comparefractions (91,0) a ==> (5,0) a
+
+# The greatest common divisor stays the same when the larger number is replaced by what is left over.
+plan gcd
+  / 6: 1 2
+rule gcd.done: k at 1..8; s in 0..9 _
+  gcd (9,6) _ 0 (2,k) s ==> (3,k) s
+rule gcd.again: d in 1..9
+  gcd (9,7) d ==> (0,160) gcd
+rule gcd.again0: d in 0..9
+  gcd (9,6) d 0 ==> (0,160) gcd
+rule gcd.first: k at 1..8; s in 0..9 _
+  gcd (0,160) gcd (2,k) s ==> (1,160+k) s
+rule gcd.second: k at 1..8; s in 0..9 _
+  gcd (0,160) gcd (9,k) s ==> (2,160+k) s
+rule gcd.answer: k at 1..8; s in 0..9 _
+  gcd (0,160) gcd (3,160+k) s ==> (3,k) s
+plan lcm
+  gcd 0+160: 1 2
+  / 6: 1 3+160
+  * 260: 7 2
+  3 = 261
+
+# Equal bottoms stay. Otherwise the bottoms are multiplied.
+plan addfractions
+  <> 9: 2 4
+  when 10,0 < >: * 14: 1 4
+  when 10,0 < >: * 14+22: 3 2
+  when 10,0 < >: * 14+44: 2 4
+  when 10,0 =: + 130: 1 3
+  when 10,0 < >: + 130: 15 15+22
+  when 10,0 =: lowest 0+80: 131 2
+  when 10,0 < >: lowest 0+80: 131 15+44
+  5 = 3+80
+  6 = 4+80
+plan subtractfractions
+  <> 9: 2 4
+  when 10,0 < >: * 14: 1 4
+  when 10,0 < >: * 14+22: 3 2
+  when 10,0 < >: * 14+44: 2 4
+  when 10,0 =: - 130: 1 3
+  when 10,0 < >: - 130: 15 15+22
+  when 10,0 =: lowest 0+80: 131 2
+  when 10,0 < >: lowest 0+80: 131 15+44
+  5 = 3+80
+  6 = 4+80
+
+# Lowest terms: cross out zeros at the end of both, then divide both by 2, 3, 5 and 7 as often as they go. "common" has the number
+# to try in row 3.
+rule lowest.zeros: a in 0..9
+  lowest (1,6) a 0 (2,7) 0 ==> (6,0) lowest (7,1) _ (7,8) _ (8,1) _ (8,8) _
+rule lowest.shorter: k at 1..6; r at 1 2; s in 0..9 _
+  lowest (6,0) lowest (r,k) s ==> (6+r,k+1) s
+rule lowest.start: d in 1..9
+  lowest (1,7) d ==> (6,0) common (9,1) _ _ _ _ _ _ 2 _
+rule lowest.start0: a in 0..9; d in 1..9
+  lowest (1,6) a 0 (2,7) d ==> (6,0) common (9,1) _ _ _ _ _ _ 2 _
+rule lowest.nothing:
+  lowest (1,6) _ 0 ==> (3,1) _ _ _ _ _ _ 0 _ (4,1) _ _ _ _ _ _ 1 _
+rule lowest.copy: k at 1..8; r at 1 2; s in 0..9 _
+  lowest (6,0) common (r,k) s ==> (6+r,k) s
+rule lowest.answer: k at 1..8; r at 3 4; s in 0..9 _
+  lowest (6,0) lowest (6+r,k) s ==> (r,k) s
+rule lowest.result: k at 1..8; r at 4 5; s in 0..9 _
+  lowest (6,0) common (6+r,k) s ==> (r-1,k) s
+rule common.one:
+  common (1,6) _ 1 ==> (6,0) done
+rule common.test: d in 2..9
+  common (1,6) _ d ==> (6,0) multiple
+rule common.testlong: a in 0..9
+  common (1,6) a ==> (6,0) multiple
+rule common.seven: a in 1..9
+  common (3,7) 7 (1,6) _ a (6,1) n ==> (6,2) done
+rule common.bottom:
+  common (9,0) y ==> (6,22) multiple
+rule common.divide:
+  common (9,0) y (9,22) y ==> (50,0) / (50,22) / (80,0) common
+rule common.no:
+  common (9,0) n ==> (6,1) n
+rule common.nobottom:
+  common (9,22) n ==> (6,1) n
+rule common.next: d in 2 3 5; e = {2: 3, 3: 5, 5: 7}[d]
+  common (6,1) n (3,7) d ==> (80,0) common (83,1) _ _ _ _ _ _ e _
+rule common.stays: k at 1..8; r at 1 2; s in 0..9 _
+  common (80,0) common (6,1) n (r,k) s ==> (80+r,k) s
+rule common.finish: a in 0..9
+  common (6,1) n (3,7) 7 (1,6) a ==> (0,70) gcd
+rule common.small:
+  common (3,76) _ ==> (6,2) done
+plan common
+  when 6,0 multiple: 7 = 1
+  when 6,0 multiple: 8 = 3
+  when 6,22 multiple: 7+22 = 2
+  when 6,22 multiple: 8+22 = 3
+  when 50,0 /: 49 = 1
+  when 50,0 /: 50 = 3
+  when 50,0 /: 49+22 = 2
+  when 50,0 /: 50+22 = 3
+  when 50,0 /: 81 = 51
+  when 50,0 /: 82 = 51+22
+  when 50,0 /: 83 = 3
+  when 6,0 done: 4 = 1
+  when 6,0 done: 5 = 2
+  when 6,2 done: 4 = 1
+  when 6,2 done: 5 = 2
+  when 80,0 common: 4 = 84
+  when 80,0 common: 5 = 85
+  when 0,70 gcd: 1+70 = 2
+  when 0,70 gcd: 2+70 = 1
+  when 3,76 0..9: / 260: 1 3+70
+  when 3,76 0..9: / 260+160: 2 3+70
+  when 3,76 0..9: 4 = 261
+  when 3,76 0..9: 5 = 261+160
+
+# ==== Mixed numbers with equal bottoms: a whole, a top, a whole, a top, the bottom
+plan addmixed
+  + 10: 1 3
+  + 10+22: 2 4
+  <> 26: 11+22 5
+  when 27,0 <: 6 = 11
+  when 27,0 <: 7 = 11+22
+  when 27,0 = >: + 31: 11 #1
+  when 27,0 = >: - 31+22: 11+22 5
+  when 27,0 = >: 6 = 32
+  when 27,0 = >: 7 = 32+22
+plan subtractmixed
+  <> 10: 2 4
+  when 11,0 = >: - 15: 1 3
+  when 11,0 = >: - 15+22: 2 4
+  when 11,0 = >: 6 = 16
+  when 11,0 = >: 7 = 16+22
+  when 11,0 <: - 15: 1 #1
+  when 11,0 <: + 15+22: 2 5
+  when 11,0 <: - 36: 16 3
+  when 11,0 <: - 36+22: 16+22 4
+  when 11,0 <: 6 = 37
+  when 11,0 <: 7 = 37+22
+
+# ==== Patterns: down by the same amount, up by the same amount, or up by the same number of times
+plan pattern
+  <> 7: 1 2
+  when 8,0 >: - 11: 1 2
+  when 8,0 >: - 11+22: 3 12
+  when 8,0 >: 4 = 12+22
+  when 8,0 <: - 11: 2 1
+  when 8,0 <: + 11+22: 2 12
+  when 8,0 <: <> 32: 12+22 3
+  when 33,0 =: + 36: 3 12
+  when 33,0 =: 4 = 37
+  when 33,0 < >: / 36: 2 1
+  when 33,0 < >: * 60: 3 37
+  when 33,0 < >: 4 = 61
+# A row of signs that repeats without end, from column 1 on, how many there are, and the place asked for. Number the signs.
+plan repeating
+  / 7: 3 2
+rule repeating.number: i at 1..8; z in a b c o x; m in 0..7; n = m + 1
+  repeating (5,i-1) m (1,i) z ==> (5,i) n
+rule repeating.start:
+  repeating ==> (5,0) 0
+rule repeating.left: i at 1..8; z in a b c o x; r in 1..9
+  repeating (10,7) r (5,i) r (1,i) z ==> (4,0) z
+rule repeating.last: i at 1..8; z in a b c o x; d in 1..9
+  repeating (10,7) 0 (2,7) d (5,i) d (1,i) z ==> (4,0) z
+
+# The number that ? stands for in A sign B = C. The sign is in row 1, column 9.
+plan unknown
+  when 1,9 + & 1,7 ?: - 7: 3 2
+  when 1,9 + & 2,7 ?: - 7: 3 1
+  when 1,9 - & 1,7 ?: + 7: 3 2
+  when 1,9 - & 2,7 ?: - 7: 1 3
+  when 1,9 + -: 4 = 8
+  when 1,9 * & 1,7 ?: / 7: 3 2
+  when 1,9 * & 2,7 ?: / 7: 3 1
+  when 1,9 / & 1,7 ?: * 7: 3 2
+  when 1,9 / & 2,7 ?: / 7: 1 3
+  when 1,9 * /: 4 = 8
+
+# ==== Units: "unit" has the larger one in column 9 and the smaller one in column 10, and how many of these it is in its row.
+rule unit.km.m:
+  unit (0,9) km m ==> (0,1) _ _ _ 1 0 0 0 _
+rule unit.m.cm:
+  unit (0,9) m cm ==> (0,1) _ _ _ _ 1 0 0 _
+rule unit.m.mm:
+  unit (0,9) m mm ==> (0,1) _ _ _ 1 0 0 0 _
+rule unit.cm.mm:
+  unit (0,9) cm mm ==> (0,1) _ _ _ _ _ 1 0 _
+rule unit.kg.g:
+  unit (0,9) kg g ==> (0,1) _ _ _ 1 0 0 0 _
+rule unit.L.mL:
+  unit (0,9) L mL ==> (0,1) _ _ _ 1 0 0 0 _
+rule unit.ft.in:
+  unit (0,9) ft in ==> (0,1) _ _ _ _ _ 1 2 _
+rule unit.yd.ft:
+  unit (0,9) yd ft ==> (0,1) _ _ _ _ _ _ 3 _
+rule unit.yd.in:
+  unit (0,9) yd in ==> (0,1) _ _ _ _ _ 3 6 _
+rule unit.lb.oz:
+  unit (0,9) lb oz ==> (0,1) _ _ _ _ _ 1 6 _
+rule unit.T.lb:
+  unit (0,9) T lb ==> (0,1) _ _ _ 2 0 0 0 _
+rule unit.gal.qt:
+  unit (0,9) gal qt ==> (0,1) _ _ _ _ _ _ 4 _
+rule unit.qt.pt:
+  unit (0,9) qt pt ==> (0,1) _ _ _ _ _ _ 2 _
+rule unit.pt.c:
+  unit (0,9) pt c ==> (0,1) _ _ _ _ _ _ 2 _
+rule unit.h.min:
+  unit (0,9) h min ==> (0,1) _ _ _ _ _ 6 0 _
+rule unit.min.s:
+  unit (0,9) min s ==> (0,1) _ _ _ _ _ 6 0 _
+rule unit.day.h:
+  unit (0,9) day h ==> (0,1) _ _ _ _ _ 2 4 _
+rule unit.week.day:
+  unit (0,9) week day ==> (0,1) _ _ _ _ _ _ 7 _
+rule unit.year.month:
+  unit (0,9) year month ==> (0,1) _ _ _ _ _ 1 2 _
+plan tosmaller
+  * 6: 1 2
+  3 = 7
+plan tolarger
+  / 7: 1 2
+  3 = 8
+  4 = 10
+plan joinunits
+  * 7: 1 3
+  + 126: 8 2
+  4 = 127
+
+# ==== Angles, in degrees. On a protractor, both sides of the angle are read on the same scale.
+plan protractor
+  <> 6: 1 2
+  when 7,0 <: - 10: 2 1
+  when 7,0 = >: - 10: 1 2
+  3 = 11
+rule turn.right:
+  turn (0,9) right ==> (0,1) _ _ _ _ _ 9 0 _
+rule turn.straight:
+  turn (0,9) straight ==> (0,1) _ _ _ _ 1 8 0 _
+rule turn.full:
+  turn (0,9) full ==> (0,1) _ _ _ _ 3 6 0 _
+plan missingangle
+  + 7: 2 3
+  - 22: 1 8
+  4 = 23
+plan turnangle
+  / 6: #360 2
+  * 260: 7 1
+  3 = 261
+plan anglekind
+  <> 5: 1 #90
+rule anglekind.name: c in < = >; k = {'<': 'a', '=': 'r', '>': 'o'}[c]
+  anglekind (6,0) c ==> (2,0) k
+
+# ==== Shapes
+plan trianglebysides
+  <> 7: 1 2
+  <> 7+22: 2 3
+  <> 7+44: 1 3
+rule trianglebysides.name: p q s in < = >; n = {0: 'scalene', 1: 'isosceles', 3: 'equilateral'}[(p + q + s).count('=')]; if (p + q + s).count('=') != 2
+  trianglebysides (8,0) p (8,22) q (8,44) s ==> (4,0) n
+plan trianglebyangles
+  anglekind 6: 1
+  anglekind 6+22: 2
+  anglekind 6+44: 3
+rule trianglebyangles.name: p q s in a r o; k = 'o' if 'o' in (p, q, s) else 'r' if 'r' in (p, q, s) else 'a'
+  trianglebyangles (8,0) p (8,22) q (8,44) s ==> (4,0) k
+# A four-sided shape has a mark on each side for the sides it is parallel to (row 1) and as long as (row 2), and on a right
+# corner (row 3).
+rule foursides.parallel: i at 1 2; p q in x xx -; a = 'y' if p == q != '-' else 'n'
+  foursides (1,i) p (1,i+2) q ==> (5,i) a
+rule foursides.long: p q in x xx -; a = 'y' if p == q != '-' else 'n'
+  foursides (2,1) p q ==> (5,3) a
+rule foursides.none:
+  foursides (5,1) n n ==> (4,0) other
+rule foursides.one: p q in y n; if p != q
+  foursides (5,1) p q ==> (4,0) trapezoid
+rule foursides.two: e in y n; c in x -; r = {'yx': 'square', 'nx': 'rectangle', 'y-': 'rhombus', 'n-': 'parallelogram'}[e + c]
+  foursides (5,1) y y e (3,1) c ==> (4,0) r
+# A picture is four rows of squares, x or o, with the fold between columns 4 and 5. Row 5 + r follows row r outward from the fold.
+rule symmetric.start: r at 1..4
+  symmetric ==> (5+r,0) y
+rule symmetric.square: r at 1..4; i at 1..4; p q in x o; a = 'y' if p == q else 'n'
+  symmetric (r,5-i) p (r,4+i) q (5+r,i-1) y ==> (5+r,i) a
+rule symmetric.no: r at 1..4; i at 1..4
+  symmetric (5+r,i) n ==> (5,0) n
+rule symmetric.row: r at 1..4; i at 0..4
+  symmetric (r,4-i) _ (5+r,i) y ==> (5+r,8) y
+rule symmetric.yes:
+  symmetric (6,8) y (7,8) y (8,8) y (9,8) y ==> (5,0) y
+rule mirror.square: r at 1..4; i at 1..5; s in x o _
+  mirror (r,4+i) s ==> (r,5-i) s
+
+# ==== Line plots. Row 1 has what was measured, row 2 the ticks and row 3 how many marks stand over each. Row 4 + i counts for
+# tick i, going along row 1.
+rule buildplot.start: i at 1..8; t in 1..9
+  buildplot (2,i) t ==> (4+i,0) 0
+rule buildplot.mark: i at 1..8; j at 1..9; t in 1..9; n in 0..8; m = n + 1
+  buildplot (2,i) t (1,j) t (4+i,j-1) n ==> (4+i,j) m
+rule buildplot.pass: i at 1..8; j at 1..9; t v in 1..9; n in 0..9; if t != v
+  buildplot (2,i) t (1,j) v (4+i,j-1) n ==> (4+i,j) n
+rule buildplot.total: i at 1..8; j at 1..10; n in 0..9
+  buildplot (1,j) _ (2,i) (4+i,j-1) n ==> (3,i) n
+rule buildplot.end: i at 1..9
+  buildplot (2,i) _ ==> (3,i) _
+# The first tick and the last one that have a mark: 0 in row 7 as long as there was none from the left, in row 8 from the right.
+rule plotrange.start:
+  plotrange ==> (7,0) 0 (4,1) + ? =
+rule plotrange.end: i at 2..9
+  plotrange (2,i) _ ==> (8,i) 0
+rule plotrange.left: i at 1..8
+  plotrange (7,i-1) 0 (2,i) 0 ==> (7,i) 0
+rule plotrange.right: i at 1..8
+  plotrange (8,i+1) 0 (2,i) 0 ==> (8,i) 0
+rule plotrange.first: i at 1..8; n in 1..9; t in 1..9
+  plotrange (7,i-1) 0 (2,i) n (1,i) t ==> (4,0) t
+rule plotrange.last: i at 1..8; n in 1..9; t in 1..9
+  plotrange (8,i+1) 0 (2,i) n (1,i) t ==> (4,5) t
+rule plotrange.answer: d in 0..9
+  plotrange (5,2) d ==> (3,1) _ _ _ _ _ _ d _
+# The ticks times their marks, added up as they come, and divided by how many parts make a whole.
+rule plottotal.start:
+  plottotal ==> (9,1) _ _ _ _ _ _ 0 _
+rule plottotal.none: i at 1..8; k at 1..8; s in 0..9 _
+  plottotal (2,i) 0 (16*i-7,k) s ==> (16*i+9,k) s
+rule plottotal.times: i at 1..8; t n in 1..9
+  plottotal (1,i) t (2,i) n ==> (16*i-6,22) t * n = (16*i-6,0) + _ _ _ _ _ (16*i-6,8) _
+rule plottotal.add: i at 1..8; t o in 0..9; u = t or '_'
+  plottotal (16*i-6,26) t o ==> (16*i-6,6) u o
+rule plottotal.sum: i at 1..8; k at 1..8; s in 0..9 _
+  plottotal (16*i-6,0) + (16*i-5,k) s ==> (16*i+9,k) s
+rule plottotal.end: i at 1..9; k at 1..8; s in 0..9 _
+  plottotal (2,i) _ (16*i-7,k) s ==> (159,k) s
+plan plottotal
+  put (160,0) /
+  160 = 3
+  4 = 161
+  5 = 163
+
+# ==== The value of an expression in row 1, from column 2 on. First each part gets a place of its own, 22 columns wide, with "num"
+# in front of a number. Row 3 says which part a symbol belongs to, and row 4 how many digits come behind it. Then one part after
+# another is worked out, and each time the expression is written again, 400 rows below, until only a number is left.
+rule value.start: s in 0..9 (
+  value (1,2) s ==> (3,2) 1 (6,0) end
+rule value.same: c at 3..10; a b in 0..9; p at 1..8
+  value (1,c-1) a b (3,c-1) p ==> (3,c) p
+rule value.number: c at 3..10; a in + - * / (; b in 0..9; p at 1..8; q = p + 1
+  value (1,c-1) a b (3,c-1) p ==> (3,c) q
+rule value.sign: c at 3..10; a in 0..9 ( ) + - * /; b in + - * / ( ) _; p at 1..8; if (b != '(') == (a in range(10) or a == ')'); q = p + 1
+  value (1,c-1) a b (3,c-1) p ==> (3,c) q
+rule value.digit: c at 2..10; a in 0..9; b in + - * / ) _
+  value (1,c) a b ==> (4,c) 0
+rule value.digits: c at 2..10; a b in 0..9; n in 0..4; m = n + 1
+  value (1,c) a b (4,c+1) n ==> (4,c) m
+rule value.part: c at 2..11; p at 1..8; s in + - * / ( )
+  value (1,c) s (3,c) p ==> (6,22*p) s
+rule value.end: c at 2..11; p at 1..8
+  value (1,c) _ (3,c) p ==> (6,22*p) end
+rule value.write: c at 2..10; p at 1..8; n at 0..6; a in 0..9
+  value (1,c) a (3,c) p (4,c) n ==> (6,22*p) num (6,22*p+7-n) a (6,22*p+8) _
+rule value.front: c at 2..10; i at 1..7; p at 1..8; n at 0..5; a in 0..9; b in _ + - * / (; if i < 7 - n
+  value (1,c-1) b a (3,c) p (4,c) n ==> (6,22*p+i) _
+# A product can be worked out when no product ends where it begins, and a sum when none touches it.
+rule value.product: j at 0..4; p at 2..8; l in end + - (; s in * /
+  value (6+400*j,22*p-44) l (6+400*j,22*p-22) num (6+400*j,22*p) s (6+400*j,22*p+22) num ==> (9+400*j,0) s (4+400*j,22*p-22) y
+rule value.sum: j at 0..4; p at 2..8; l in end (; s in + -; r in end + - )
+  value (6+400*j,22*p-44) l (6+400*j,22*p-22) num (6+400*j,22*p) s (6+400*j,22*p+22) num (6+400*j,22*p+44) r ==> (9+400*j,0) s (4+400*j,22*p-22) y
+rule value.first: j at 0..4; p at 1..8; k at 1..8; s in 0..9 _
+  value (4+400*j,22*p) y (6+400*j,22*p+k) s ==> (8+400*j,k) s
+rule value.second: j at 0..4; p at 1..8; k at 1..8; s in 0..9 _
+  value (4+400*j,22*p) y (6+400*j,22*p+44+k) s ==> (9+400*j,k) s
+rule value.result: j at 0..4; p at 1..8; k at 1..8; s in 0..9 _
+  value (4+400*j,22*p) y (10+400*j,k) s ==> (406+400*j,22*p) num (406+400*j,22*p+k) s
+rule value.bracket: j at 0..4; p at 2..8
+  value (6+400*j,22*p-22) ( (6+400*j,22*p) num (6+400*j,22*p+22) ) ==> (4+400*j,22*p-22) ( (406+400*j,22*p-22) num
+rule value.inside: j at 0..4; p at 1..8; k at 1..8; s in 0..9 _
+  value (4+400*j,22*p) ( (6+400*j,22*p+22+k) s ==> (406+400*j,22*p+k) s
+rule value.before: j at 0..4; p at 1..8; i at 0..7; z in y (; t in num end + - * / ( ); if i < p
+  value (4+400*j,22*p) z (6+400*j,22*i) t ==> (406+400*j,22*i) t
+rule value.beforenumber: j at 0..4; p at 1..8; i at 1..7; k at 1..8; z in y (; s in 0..9 _; if i < p
+  value (4+400*j,22*p) z (6+400*j,22*i+k) s ==> (406+400*j,22*i+k) s
+rule value.after: j at 0..4; p at 1..8; i at 4..9; z in y (; t in num end + - * / ( ); if i > p + 2
+  value (4+400*j,22*p) z (6+400*j,22*i) t ==> (406+400*j,22*i-44) t
+rule value.afternumber: j at 0..4; p at 1..8; i at 4..9; k at 1..8; z in y (; s in 0..9 _; if i > p + 2
+  value (4+400*j,22*p) z (6+400*j,22*i+k) s ==> (406+400*j,22*i-44+k) s
+rule value.done: j at 0..4; k at 1..8; s in 0..9 _
+  value (6+400*j,0) end (6+400*j,22) num (6+400*j,44) end (6+400*j,22+k) s ==> (2,k) s

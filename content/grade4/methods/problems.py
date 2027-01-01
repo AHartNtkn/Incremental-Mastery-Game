@@ -233,7 +233,7 @@ ANSWERS = {
     "foursides": lambda p, t, c: next(n for n, *marks in SHAPES for k in range(4)
                                       if [[*m[k:], *m[:k]] for m in marks] == [p, t, c]),
     "symmetric": lambda *rows: "y" if all(left == right for left, right in rows) else "n",
-    "mirror": lambda *rows: [right for right, in rows], "buildplot": lambda data, ticks: ["".join(str(data.count(t)) for t in reversed(ticks))],
+    "mirror": lambda *rows: [row[-1] for row in rows], "buildplot": lambda data, ticks: ["".join(str(data.count(t)) for t in reversed(ticks))],
     "plotrange": lambda ticks, c: [max(t for t, n in zip(ticks, c) if n) - min(t for t, n in zip(ticks, c) if n)],
     "plottotal": lambda ticks, c, b: list(divmod(sum(t * n for t, n in zip(ticks, c)), b)),
 }
