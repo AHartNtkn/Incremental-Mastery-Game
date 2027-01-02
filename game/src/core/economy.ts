@@ -3,8 +3,8 @@
 //   its skill's review interval in days (FSRS-6's scheduled interval), A = 1 + the upgrades it has, each adding as much
 //   as the building makes by itself. A building whose review is due makes nothing until the review is done.
 // - Prices are set for a player who buys everything as soon as it can, lessons before upgrades, so that its share of the
-//   upgrades on offer is its share of the skills, all through the course (docs/theory/177). How long learning takes sets
-//   the pace: what the town earns meanwhile pays for the next skill, and what is left pays for the upgrades due by then.
+//   upgrades on offer is its share of the skills, all through the course (docs/theory/177). A skill costs half of
+//   what the town makes in an average lesson (docs/theory/178), and what is left pays for the upgrades due by then.
 //   Nothing here is typed: skillEconomy computes it from the course when it loads.
 // - A flash card counts as a fraction of a skill everywhere (design.md "What a card is worth"): with c cards at
 //   fraction w, "n purchases" and "b buildings" above include c·w, so a card's price is its share of the price line
@@ -12,7 +12,7 @@
 
 import type { SkillMem } from "./memory";
 import { nextInterval, recall, sLapse, sSuccess, nextD } from "./memory";
-import { D_LESSON, END_PLAY_EARNS, S0, S_MASTERED, TUNING } from "./constants.generated";
+import { D_LESSON, END_PLAY_EARNS, PACE_EASY, PACE_GOOD, S0, S_MASTERED, TUNING } from "./constants.generated";
 
 export { TUNING };
 
@@ -46,7 +46,7 @@ export const START_COINS = 1;
 
 /** These set only the calculation's resolution: how many seeded players prices are held to, and how many times
  *  prices and earnings are worked out from each other. */
-const RUNS = 3, ROUNDS = 6;
+const RUNS = 3, ROUNDS = 12;
 
 /** Lessons and reviews in standard minutes, for a skill with no problems to time: the mean of those that have them
  *  (nobody can take it, so it sets no price), or one minute each in a course with none. */
@@ -57,8 +57,12 @@ function timed(nodes: CourseNode[]): (CourseNode & { minutes: Minutes })[] {
   return nodes.map((n) => ({ ...n, minutes: n.minutes ?? rest }));
 }
 
+/** How long the typical player takes, in standard minutes: a problem rated Good takes between PACE_EASY and PACE_GOOD of
+ *  them, and this is the middle. One on the standard time is skilled and makes no mistakes, so its pace is 1 / TYPICAL. */
+export const TYPICAL = Math.sqrt(PACE_EASY * PACE_GOOD);
+
 /** How a simulated player differs from the typical one. */
-export type Habits = { /** times the standard minutes */ pace?: number; reviews?: boolean; /** whether it learns cards before a skill looks their fact up */ cards?: boolean; /** the most it buys for a building */ upgrades?: number; /** whether it buys an upgrade even when that leaves too little for the next thing to learn */ greedy?: boolean };
+export type Habits = { /** times the typical player's minutes */ pace?: number; reviews?: boolean; /** whether it learns cards before a skill looks their fact up */ cards?: boolean; /** the most it buys for a building */ upgrades?: number; /** whether it buys an upgrade even when that leaves too little for the next thing to learn */ greedy?: boolean };
 /** One skill bought: what the town earned before it, waits left out; the minutes waited since the last one; the play so
  *  far; the upgrades bought; `spare`, the coins it had had for upgrades; `had` and `perMinute`, its coins and income when it got there; and the skills open, with how many of them the coins held would buy. */
 export type Step = { day: number; earned: number; waited: number; minutes: number; upgrades: number; spare: number; had: number; perMinute: number; cards: number; open: number; affords: number };
@@ -73,7 +77,7 @@ export type Run = { steps: Step[]; waits: { at: number; long: number }[]; earned
 export function simulate(course: CourseNode[], deck: CourseCards, e: SkillEconomy, seed: number, habits: Habits = {}): Run {
   let x = seed;
   const rand = () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648);
-  const { pace = 1, reviews = true, cards: eager = true, upgrades = UPGRADES, greedy = false } = habits;
+  const { pace: of = 1, reviews = true, cards: eager = true, upgrades = UPGRADES, greedy = false } = habits, pace = of * TYPICAL;
   type Known = { s: number; d: number; last: number; due: number; makes: number; review: number; mastered: boolean; level: number; most: number; worth: number };
   const begin = starters(course, deck.list);
   const nodes = timed(course), ids = new Set(nodes.map((n) => n.id)), town = new Map<string, Known>(), run: Run = { steps: [], waits: [], earned: 0, learned: 0 };
@@ -161,6 +165,16 @@ function steadySlopes(y: number[], x = y.map((_, i) => i)): number[] {
   return out;
 }
 
+/** The nearest values to `y` that never fall: each run that falls shares its mean. */
+function rising(y: number[]): number[] {
+  const runs: { sum: number; n: number }[] = [];
+  for (const v of y) {
+    runs.push({ sum: v, n: 1 });
+    for (let b = runs.at(-1)!, a = runs.at(-2); a && a.sum / a.n > b.sum / b.n; b = a, a = runs.at(-2)) { a.sum += b.sum; a.n += b.n; runs.pop(); }
+  }
+  return runs.flatMap((r) => new Array<number>(r.n).fill(r.sum / r.n));
+}
+
 /** The course's economy (theory/175, 176), with its flash cards. */
 export function skillEconomy(nodes: CourseNode[], cards: CourseCards = NO_CARDS): SkillEconomy {
   const known = worked.get(nodes);
@@ -204,27 +218,18 @@ function workOut(nodes: CourseNode[], cards: CourseCards): SkillEconomy {
     const worth = steadySlopes(due.map(at), x);
     return worth.every((w) => w > 0) ? upgrades.map((u, J) => Math.sqrt(u * worth[J])) : upgrades;
   };
-  /** Skill prices lowered wherever one kept a player waiting too long, to what it had by then and what comes in for as
-   *  long as it may wait: seconds for the typical player, minutes for a fast one and for one who leaves the cards alone.
-   *  No price is higher than a later one. */
-  const held = (skill: number[], upgrades: number[]): number[] => {
-    const out = [...skill];
-    for (const [habits, most] of [[{}, TUNING.typicalWait], [{ pace: TUNING.fastPace }, TUNING.fastWait], [{ cards: false }, TUNING.fastWait]] as const) for (const seed of seeds)
-      simulate(nodes, cards, economyOf(skill, upgrades), seed, habits).steps.forEach((p, n) => { if (n && p.waited > most) out[n] = Math.min(out[n], skill[n] * (p.had + most * p.perMinute) / (p.had + p.waited * p.perMinute)); });
-    for (let n = S - 2; n >= 0; n--) out[n] = Math.min(out[n], out[n + 1]);
-    return out;
+  /** A skill costs half of what the town makes in an average lesson at the standard times, at the income the typical player
+   *  has when it gets to that skill: the other half, and what comes in beyond it, is for the rest. No price is higher than a later one: where the income falls, neighbors share their mean. */
+  const lesson = timed(nodes).reduce((a, n) => a + n.minutes.lesson, 0) / S;
+  const charge = (skill: number[], upgrades: number[]): number[] => {
+    const income = mean(seeds.map((seed) => simulate(nodes, cards, economyOf(skill, upgrades), seed)), (r, n) => r.steps[n]?.perMinute ?? 0);
+    const want = rising(income.slice(1, S).map((m) => Math.log((Math.max(m, 1) * lesson) / 2)));
+    return skill.map((p, n) => (n && want[n - 1] !== undefined ? Math.sqrt(p * Math.exp(want[n - 1])) : p));
   };
-  // What is earned depends on the prices, and the prices on what is earned: repeated until they agree. A skill first
-  // costs half of what the fast player earns from the skill before it to this one, and then as much less as it must.
+  // What is earned depends on the prices, and the prices on what is earned: repeated until they agree.
   let skill = Array.from({ length: S }, (_, n) => least * Math.pow(q, n)), upgrades = Array.from({ length: UPGRADES * S }, (_, J) => least * Math.pow(q, due[J + 1]));
-  for (let round = 0; round < ROUNDS; round++) {
-    const earned = mean(seeds.map((seed) => simulate(nodes, cards, economyOf(skill, upgrades), seed, { pace: TUNING.fastPace })), (r, n) => r.steps[n]?.earned ?? r.earned), worth = steadySlopes(earned);
-    if (!worth.length || worth.some((w) => !(w > 0))) break;
-    skill = skill.map((b, n) => Math.sqrt((b * worth[Math.min(worth.length, Math.max(1, n)) - 1]) / 2));
-    upgrades = fit(skill, upgrades);
-  }
-  for (let round = 0; round < ROUNDS; round++) { skill = held(skill, upgrades); upgrades = fit(skill, upgrades); }
-  return economyOf(held(skill, upgrades), upgrades);
+  for (let round = 0; round < ROUNDS; round++) { skill = charge(skill, upgrades); upgrades = fit(skill, upgrades); }
+  return economyOf(skill, upgrades);
 }
 
 let current: SkillEconomy | undefined;

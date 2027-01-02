@@ -103,20 +103,14 @@ export const S0_EASY = 8.2956;
 export const POOL_PROBLEMS = 10;
 
 export const TUNING = {
-  /** sourced: The pace of a fast player, in standard minutes: twice as fast (theory/177 §4). Source: docs/theory/175-everything-at-the-same-rate.md. */
-  fastPace: 0.5,
-  /** sourced: The longest a fast player waits for a skill, in minutes: design.md 'Who prices are set for' lets one wait a few (theory/177 §4). Source: docs/theory/175-everything-at-the-same-rate.md. */
-  fastWait: 5,
-  /** sourced: What finding something hidden pays once, as a share of the next skill's price (theory/175 §5). Source: docs/theory/175-everything-at-the-same-rate.md. */
-  findShare: 0.5,
+  /** sourced: What finding something hidden pays once, as a share of the next skill's price: a small bonus, so that all of them together come to about one skill (theory/178 §4). Source: docs/theory/178-coins-that-run-low.md. */
+  findShare: 0.1,
   /** sourced: Coins a minute the first building makes: one a second, so flash cards can be bought as fast as they are learned (theory/176 §2). Source: docs/theory/176-the-first-minutes.md. */
   firstEarns: 60,
   /** sourced: Minutes without a touch, key or pen after which the game no longer counts as played (theory/175 §1). Source: docs/theory/175-everything-at-the-same-rate.md. */
   idleMinutes: 10,
   /** sourced: How many times a building's first upgrade its twelfth costs, before the rise with every purchase (theory/177 §3). Source: docs/theory/175-everything-at-the-same-rate.md. */
   lastUpgrade: 10,
-  /** sourced: The longest the typical player waits for a skill, in minutes: seconds (theory/176 §3). Source: docs/theory/176-the-first-minutes.md. */
-  typicalWait: 0.25,
   /** sourced: design.md 'Twelve upgrades per building'. Source: docs/design.md. */
   upgrades: 12,
 } as const;

@@ -3,6 +3,8 @@
 **Status:** applied in `game/src/core/economy.ts` (Claude, 2027-01-02). Replaces §§1, 3 and 4 of note 175 and the prices of note
 176 §§3, 4. The income, the scale and the start stand.
 
+**Now:** note 178 replaces the skill prices (§4) and the figures.
+
 **What governs.** The project lead, 2027-01-02, after playing: "upgrades are WAY too cheap. You can afford all of them essentially the
 instant you buy a building. I think, generally, the percentage of upgrade you should be able to afford should be proportional to
 the percentage of skills you've unlocked. Early on, you should only be able to afford a few upgrades." Note 175 counted upgrades

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { economy, findBonus, skillEconomy, skillPrice, simulate, START_COINS, TUNING, UPGRADES } from "./economy";
+import { economy, findBonus, skillEconomy, skillPrice, simulate, START_COINS, TUNING, UPGRADES, TYPICAL } from "./economy";
 import { D_LESSON, MAX_INTERVAL, nextInterval, observeSameDay, recall, S0, sLapse, STABILITY_MIN, TARGET, W, type Grade, type Memory } from "./memory";
 import { S_MASTERED } from "./constants.generated";
 import { Model, SimState, dueUnits, frontier, planDay } from "./planner";
@@ -204,7 +204,7 @@ describe("the economy (theory/175)", () => {
   it("lets a player who buys everything at once have the share of the upgrades on offer that it has of the skills", async () => {
     const { pkg } = await loadContent("grade4"), course = normalize(pkg), e = skillEconomy(course, cardsWorth(pkg)), N = course.length;
     const all = (h?: Parameters<typeof simulate>[4]) => simulate(course, cardsWorth(pkg), e, 679, h), waited = (r: ReturnType<typeof all>) => r.steps.reduce((a, s) => a + s.waited, 0);
-    const typical = all(), fast = all({ pace: 0.5 }), minutes = typical.steps.at(-1)!.minutes;
+    const typical = all(), fast = all({ pace: 1 / TYPICAL }), minutes = typical.steps.at(-1)!.minutes;
     for (const r of [typical, fast, all({ pace: 3 })]) expect(r.steps).toHaveLength(N);
     // with n of the N skills it has about n/N of the upgrades its n buildings offer
     typical.steps.forEach((s, n) => { if (n > 1) expect(Math.abs(s.upgrades / (n * UPGRADES) - n / N), `after ${n}`).toBeLessThan(0.1); });
@@ -212,9 +212,12 @@ describe("the economy (theory/175)", () => {
     expect(typical.steps[10].upgrades).toBeLessThan(15);
     // a wait of a minute or two at most, whether or not it learns cards, and little of it in all
     for (const r of [typical, all({ cards: false })]) { expect(Math.max(...r.steps.map((s) => s.waited))).toBeLessThan(3); expect(waited(r)).toBeLessThan(minutes / 100); }
+    // it runs low: a skilled player gets to the next skill with about its price, and a typical one with a few times that
+    const held = (r: ReturnType<typeof all>) => { const h = r.steps.slice(1).map((s, n) => s.had / e.skills[n + 1]).sort((a, b) => a - b); return h[h.length >> 1]; };
+    expect(held(fast)).toBeLessThan(2); expect(held(typical)).toBeLessThan(4);
     // another seed than the prices were fitted to, so a little over their bound
     expect(Math.max(...fast.steps.map((s) => s.waited))).toBeLessThan(8);
-    expect(waited(all({ upgrades: 0 }))).toBeGreaterThan(minutes / 20);
+    expect(waited(all({ upgrades: 0 }))).toBeGreaterThan(minutes / 5);
     expect(all({ reviews: false }).steps.length).toBeLessThan(N / 5);
   }, 60000);
 });

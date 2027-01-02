@@ -72,6 +72,7 @@ Next free number: **173**.
 | [175](175-everything-at-the-same-rate.md) | Claude's research | Applied | skill and upgrade prices that keep a player's shares of both the same all through the course (`game/src/core/economy.ts`) |
 | [176](176-the-first-minutes.md) | Claude's research | Applied | the tutorial, the first coin, and the first skill it buys (`game/src/core/economy.ts`, `cards.ts`, `game/src/ui/Tutorial.tsx`) |
 | [177](177-upgrades-in-step-with-skills.md) | Claude's research | Applied | upgrade and skill prices: the share of the upgrades on offer follows the share of the skills (`game/src/core/economy.ts`) |
+| [178](178-coins-that-run-low.md) | Claude's research | Applied | skill prices from the income of a lesson, realistic times, and smaller finds (`game/src/core/economy.ts`) |
 
 ## Interfaces
 
