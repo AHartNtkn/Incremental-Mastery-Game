@@ -59,17 +59,12 @@ def tree(k, state, fruit):
 
 
 def stone(k, state):
-    """A milestone: a peg where it will stand, a rough block, the finished stone, one with a gold cap, and one sunk in moss."""
+    """A milestone: a peg where it will stand, a rough block, the finished stone, and one with a gold cap. Due, it only glows (ui/Town.tsx)."""
     if state == "open":
         k.box("lightwood", 0, 0, 0, .26, .2, 1.5)
         k.box("red", .42, -.02, .95, .7, .12, .5)
     elif state == "new":
         k.box("metal", 0, 0, 0, 1, .6, .7)
-    elif state == "due":
-        k.leaning("metal", -.25, 0, .25, 1.4, 0, .95, .5)
-        k.ball("leaf", -.5, -.1, .15, .45)
-        k.ball("lightleaf", .5, -.15, .1, .4)
-        k.ball("leaf", .25, 0, 1.45, .4, .6)
     else:
         k.box("white", 0, 0, 0, 1.05, .6, 1.25)
         k.rod("white", 0, .3, 1.25, .5, 1.05)
@@ -80,15 +75,12 @@ def stone(k, state):
 
 
 def sign(k, state):
-    """A signpost: a peg, the bare post, the sign, one in gold, and a faded one that leans."""
+    """A signpost: a peg, the bare post, the sign, and one in gold. Due, it only glows (ui/Town.tsx)."""
     if state == "open":
         k.box("lightwood", 0, 0, 0, .26, .2, 1.5)
         k.box("blue", .42, -.02, .95, .7, .12, .5)
     elif state == "new":
         k.box("darkwood", 0, 0, 0, .22, .2, 2)
-    elif state == "due":
-        k.leaning("darkwood", -.1, 0, .45, 1.7, 0, .22, .2)
-        k.leaning("tape", -.35, 1.75, 1.15, 1.2, -.12, .8, .14)
     else:
         k.box("darkwood", 0, 0, 0, .22, .2, 2.4)
         k.box("darkwood", 0, -.1, 1.25, 1.5, .1, 1.1)
