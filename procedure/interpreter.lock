@@ -1,0 +1,12 @@
+procedure/interpreter.py is locked, as the project lead asked on 2027-01-02. Nobody changes it unless both of these are true:
+
+1. The project lead has accepted a change to procedure/formal-definition.md, in the exact wording.
+2. The project lead has given permission to change the interpreter to match.
+
+The standing permission to change code and to merge doesn't cover it. That goes for this file and for the test that checks it too,
+procedure/tests/test_interpreter.py. If something can't be written in the language, say so to the project lead instead.
+
+After such a change a line is added below: the date, the message with the permission, and the SHA-256 of both files. The test fails if
+either file differs from the last line, or if the interpreter was changed without the definition.
+
+locked 2027-01-02 cmsg_01Uy7FbGdKCpYuMgNMUbQ1hVXTpF4p7o8iHX9mXDGrh5FQ 115a763bc8653b886f32da4bd3e8b26b32d8c17efb6c57fb689cabbb60e56c74 912f4f1c6cf597637ee3545d382b7dd778f107b2aa777cbb31e5bb4e37247911
