@@ -83,7 +83,7 @@
 **The machinery stays out of sight.** The player never sees the scheduler, the skill graph or their memory estimates. What needs their attention is shown as something to do, not as data about them.
 - *Memory:* the player sees it as each building's bar filling up toward its next review, never as a memory number.
 
-**Honest, never harsh.** A failure is shown plainly and never dressed up as success. Nothing on screen breaks, crumbles or decays to stand for forgetting. Nothing is fake either: no made-up rivals or ranks.
+**Honest, never harsh.** A failure is shown plainly and never dressed up as success. When a review is due, the place it belongs to needs some upkeep, such as sweeping, mowing or washing off graffiti, and doing the review puts it right. Nothing the player has bought is ever damaged or taken away. Nothing is fake either: no made-up rivals or ranks.
 
 ---
 
