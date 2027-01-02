@@ -98,11 +98,11 @@ export type CardState = (typeof CARD_STATES)[number];
 /** buildings/<node>/building.json: the building's own upgrades (design.md A8: twelve, which the player buys in
  *  any order; every building has the same number), and where an upgrade with no image shows its icon, in the
  *  order bought; who lives there; and what residents do there. */
-export type BuildingFile = { upgrades?: Flourish[]; spots?: Point[]; resident?: Look; lives?: BuildingLife[] };
+export type BuildingFile = { /** The kind of upkeep it needs when its review is due, for game/tools/art/upkeep.py. */ upkeep?: string; upgrades?: Flourish[]; spots?: Point[]; resident?: Look; lives?: BuildingLife[] };
 
 /** A subject's town (game/TOWN.md): layout.json, monuments.json and each building's building.json (by node id)
  *  from game/content/<subject>/town/, each optional, and its PNG images by path under town/ without ".png"
- *  (scenery/<name>, buildings/<node>/building, buildings/<node>/ground for what lies under it, buildings/<node>/<upgrade id>, monuments/<id>). Art it leaves out comes from game/content/town-defaults/;
+ *  (scenery/<name>, buildings/<node>/building, buildings/<node>/ground for what lies under it, buildings/<node>/upkeep for what needs tending while its review is due (game/tools/art/upkeep.py), buildings/<node>/<upgrade id>, monuments/<id>). Art it leaves out comes from game/content/town-defaults/;
  *  every skill needs a plot in layout.json (game/tools/place_plots.py). Chosen inputs, the town's art (design.md "The town is
  *  the screen": the layout and the art are ours), never derived from learner data. */
 export type TownFiles = { hidden?: Record<string, HiddenFile>; layout?: Layout; buildings?: Record<string, BuildingFile>; monuments?: Monument[]; art?: Record<string, Sprite>; life?: LifeFiles; wildlife?: Home[] };

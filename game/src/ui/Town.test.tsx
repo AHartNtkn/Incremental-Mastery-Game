@@ -64,6 +64,16 @@ describe("the town draws the town file's monuments", () => {
     expect(drawn({ kind: "research", label: "+5 a day" })).not.toContain("soon");
     expect(drawn()).not.toContain("bar full");
   });
+  it("lays what needs tending over a building and its upgrades while its review is due, and only then", () => {
+    const id = nodes[0].id, size = { width: 20, height: 16 }, mill = [{ id: "mill", icon: "🏭", name: "Mill" }];
+    const t = townOf(nodes, { layout: STUB.town!.layout, buildings: Object.fromEntries(nodes.map((n) => [n.id, { upgrades: mill }])),
+      art: { [`buildings/${id}/building`]: { src: "h0.png", ...size }, [`buildings/${id}/mill`]: { src: "mill.png", ...size }, [`buildings/${id}/upkeep`]: { src: "weeds.png", ...size } } });
+    const drawn = (offer?: { kind: "research"; label: string }) => renderToStaticMarkup(createElement(Town, {
+      plots: [{ node: nodes[0], state: "built", fill: 1, flourishes: mill, offer }], town: t, monuments: [], onOffer: () => {}, onBuilding: () => {}, onGround: () => {},
+    }));
+    expect(drawn({ kind: "research", label: "+5" })).toMatch(/h0\.png.*mill\.png.*weeds\.png/);
+    expect(drawn()).not.toContain("weeds.png");
+  });
 });
 
 describe("the facts in the town", () => {

@@ -5,7 +5,7 @@
 // The whole place is there from the first day. A spot whose skill has no plot yet holds a bit of scenery, with nothing to
 // say that a building will come; once the skill can be started, a shut pop-up book lies there instead. It is drawn in layers: the ground; what lies on it (doorsteps, shadows); everything that
 // stands, the furthest first; and over it all the marks. What has something to do shows it itself: a book lies there, or a
-// building glows and its bar is full and gold. What it costs and brings is written small beneath it, and tapping it does it.
+// building glows, its bar is full and gold, and something about it needs tending (Upkeep.tsx). What it costs and brings is written small beneath it, and tapping it does it.
 // What can be done now and is out of view has an arrow at the screen's edge. Every other bar carries its countdown and the mark
 // of what comes when it fills, so the player can always tell that it is moving and what comes next.
 
@@ -19,6 +19,7 @@ import { arrowsTo, type Box } from "./edges";
 import { Halo } from "./Halo";
 import { useFolk } from "./folk";
 import { useMoving } from "./moving";
+import { Upkeep, useUpkeep } from "./Upkeep";
 import { useWildlife } from "./wildlife";
 import { useGlide, type Frame } from "./motion";
 import { play, type SOUNDS } from "./sound";
@@ -72,10 +73,10 @@ function Turn({ of, done }: { of: TownLayout["hidden"][number]; done: () => void
 }
 
 /** Something standing in the town: its art, the upgrades laid over it, and the layer under it; or a book, which draws itself. */
-type Stands = Point & Standing & { key: string; over?: Sprite[]; fresh?: boolean; glows?: boolean; moving?: ReactNode };
+type Stands = Point & Standing & { key: string; over?: Sprite[]; upkeep?: Sprite; /** Its upkeep is being put right. */ tended?: boolean; fresh?: boolean; glows?: boolean; moving?: ReactNode };
 
 /** The town without its marks. It changes only when something in it does, so a passing second redraws none of it. */
-const City = memo(function City({ stands, ground, city, layer }: { layer: RefObject<SVGGElement | null>; stands: Stands[]; ground: TownLayout["ground"]; city: Frame }) {
+const City = memo(function City({ stands, ground, city, layer, glow }: { /** How many pixels of art wide each ring of a glow is. */ glow: number;  layer: RefObject<SVGGElement | null>; stands: Stands[]; ground: TownLayout["ground"]; city: Frame }) {
   const sorted = [...stands].sort((a, b) => a.y - b.y || a.x - b.x), g = ground?.sprite, at = ground?.at;
   return (
     <g className="city" ref={layer}>
@@ -83,14 +84,17 @@ const City = memo(function City({ stands, ground, city, layer }: { layer: RefObj
       <rect x={city.x - 4000} y={city.y - 4000} width={city.w + 8000} height={city.h + 8000} className="ground" fill={g && !at ? "url(#town-ground)" : undefined} />
       {g && at && <image href={g.src} x={at.x} y={at.y} width={g.width} height={g.height} />}
       {sorted.map((s) => s.ground && <g key={s.key} className={s.fresh ? "fresh" : undefined}><Art sprite={s.ground} x={s.x} y={s.y} /></g>)}
-      {sorted.map((s) => <g key={s.key} data-depth={s.y} className={s.fresh ? "fresh" : undefined}>{s.glows && s.art && <Halo sprite={s.art} x={s.x} y={s.y} />}<Art sprite={s.art} x={s.x} y={s.y} />{s.over?.map((u) => <Art key={u.src} sprite={u} x={s.x} y={s.y} />)}{s.moving && <g transform={`translate(${s.x},${s.y})`}>{s.moving}</g>}</g>)}
+      {sorted.map((s) => <g key={s.key} data-depth={s.y} className={s.fresh ? "fresh" : undefined}>{s.glows && s.art && <Halo sprite={s.art} x={s.x} y={s.y} wide={glow} />}<Art sprite={s.art} x={s.x} y={s.y} />{s.over?.map((u) => <Art key={u.src} sprite={u} x={s.x} y={s.y} />)}{s.upkeep && <Upkeep sprite={s.upkeep} x={s.x} y={s.y} tended={s.tended} />}{s.moving && <g transform={`translate(${s.x},${s.y})`}>{s.moving}</g>}</g>)}
     </g>
   );
-}, (a, b) => a.ground === b.ground && a.city === b.city && signature(a.stands) === signature(b.stands));
-const signature = (all: Stands[]) => all.map((s) => `${s.key}${s.glows ? "*" : ""}@${s.x},${s.y}:${s.art?.src ?? ""}+${s.over?.map((u) => u.src).join("+") ?? ""}`).join("|");
+}, (a, b) => a.ground === b.ground && a.city === b.city && a.glow === b.glow && signature(a.stands) === signature(b.stands));
+const signature = (all: Stands[]) => all.map((s) => `${s.key}${s.glows ? "*" : ""}${s.upkeep ? (s.tended ? "-" : "+") : ""}@${s.x},${s.y}:${s.art?.src ?? ""}+${s.over?.map((u) => u.src).join("+") ?? ""}`).join("|");
 
 /** How far below its place something small meets the ground (game/tools/art/LOOK.md). */
 const FOOT = 40;
+
+/** How many of the art's pixels wide a ring of a glow is, for each time the marks are drawn larger than the town (camera.ts). */
+const GLOW = 1.5;
 
 /** How far past the edge a building's place can be while enough of it is still in view to be seen, in town units. */
 const SEEN = 30;
@@ -157,6 +161,8 @@ export function Town(props: {
   const wild = useWildlife(props.town);
   useMoving(layer, [folk, wild], camera.frame, !!props.still || !!props.arriving);
 
+  const upkeep = useUpkeep(props.plots.filter((p) => p.state === "built" && p.offer?.kind === "research").map((p) => p.node.id), !!props.still);
+
   const land = props.town.ground;
   const under = (p: Point): Under | undefined => land && { src: land.sprite.src, x: p.x - (land.at?.x ?? 0), y: p.y - (land.at?.y ?? 0), tile: !land.at };
 
@@ -178,7 +184,7 @@ export function Town(props: {
         return { ...base, key: `${id}:book`, moving: at.arriving && <ShutBook sprite={at.arriving} cover={cover} fresh={drawn.current.size > 0 && !drawn.current.has(id)} before={<><Art sprite={was?.ground} /><Art sprite={was?.art} /></>} /> };
       }
       // an upgrade that is arriving is drawn by itself, over the rest
-      return { ...base, key: `${id}:built`, glows: !coming && !!p.offer, art: at.building, ground: at.ground, over: p.flourishes?.flatMap((f) => (at.upgrades[f.id] && !(props.arriving?.id === p.node.id && props.arriving.upgrade === f.id) ? [at.upgrades[f.id]] : [])) };
+      return { ...base, key: `${id}:built`, glows: !coming && !!p.offer, upkeep: upkeep.has(id) ? at.upkeep : undefined, tended: upkeep.get(id) === "tended", art: at.building, ground: at.ground, over: p.flourishes?.flatMap((f) => (at.upgrades[f.id] && !(props.arriving?.id === p.node.id && props.arriving.upgrade === f.id) ? [at.upgrades[f.id]] : [])) };
     }),
   ];
 
@@ -214,7 +220,7 @@ export function Town(props: {
   return (
     <>
       <svg ref={svg} className={`town${coming ? " arriving" : ""}${props.still ? " still" : ""}`} viewBox={viewBox} preserveAspectRatio="xMinYMin meet" onClick={props.onGround} {...camera.hands}>
-        <City layer={layer} stands={stands} ground={props.town.ground} city={city} />
+        <City layer={layer} stands={stands} ground={props.town.ground} city={city} glow={Math.max(1, Math.round(k * GLOW))} />
         <g className="hall" transform={`translate(${hall.x},${hall.y})`} onClick={(e) => { e.stopPropagation(); props.onOffer("hall"); }}>
           <rect className="hit" x={-68} y={-60} width={136} height={104} />
         </g>

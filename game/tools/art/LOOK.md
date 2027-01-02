@@ -50,6 +50,10 @@ They are one place, seen growing. So the finished place comes first, and the upg
 - Each step also has to look finished alone: a floor has no holes waiting for its spots, a string of lights hangs on something that was there from the first day, a stage is one stage without its carpet.
 - What fails most often is a step that is there but can't be seen: a mat the colour of the ground, a dark thing on a dark wall, windows at the very edge, a small brass blob that was meant to be a telescope. Give it contrast, or make it larger.
 
+## Its upkeep
+
+While its review is due, a building needs tending: tall grass, fallen leaves, graffiti, cobwebs, mud or litter. Say which suits it with `"upkeep"` in its `building.json`. `upkeep.py` draws it from the building's own picture, each time the building is drawn. Graffiti needs a plain stretch of wall that stays plain with every upgrade.
+
 ## To learn from
 
 Nine buildings with all their upgrades set the standard: `perimeter.1` (a snail's garden house that grows into a flowerpot castle), `round.1`, `bring.2`, `gone.1`, `prime.2`, `lowest.2`, `tomixed.1`, `over.1` and `symmetric.1`. For single buildings, in `game/content/grade4/town/buildings/`: `group40.1` (the crane yard, with three of its upgrades), `wholes.1`, `multiply.1`, `grow.1`, `tooshort.1`, `addend.1`, `undo.3`, `value.1`, `run.1`, `gcd.1`, `addmixed.1`, `todecimal.1` and `trianglebysides.1`. They show how the tool is used and how much detail is right. Don't copy their shapes.

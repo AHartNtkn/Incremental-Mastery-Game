@@ -329,6 +329,7 @@ def main(args):
                 both = Image.fromarray(art[name])
                 both.alpha_composite(Image.fromarray(alive))
                 both.save(folder / "arriving.png", optimize=True)
+    subprocess.run([sys.executable, HERE / "upkeep.py", subject, skill], check=True)     # worked out from the pictures just drawn
     print(f"{folder.relative_to(ROOT)}: drew {', '.join(rest or art)}")
 
 
