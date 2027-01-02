@@ -168,9 +168,13 @@ class Move:
 
 
 class Page:
-    """A page that fills up. Box 0 is the one that the problem stands in. boxes: how many rows each of them has."""
+    """A page that fills up. Box 0 is the one that the problem stands in: the smallest one with enough rows. boxes: how many rows each has, as they are
+    printed on the sheet."""
     def __init__(self, book, op, rows, flags=None, boxes=(8,) * 70, rng=None):
         self.book, self.cells, self.op, self.by, self.moves, self.rng = book, {}, {}, {}, [], rng
+        size = book.ops[op]["size"]
+        self.first = 0 if book.ops[op]["tall"] else min((b for b, n in enumerate(boxes) if n >= size), key=lambda b: boxes[b])
+        boxes = [boxes[self.first if b == 0 else 0 if b == self.first else b] for b in range(len(boxes))]
         self.tasks, self.slots, self.children, self.args, self.boxes = [], set(), defaultdict(list), {}, boxes
         self.queue, self.home, self.free = deque(), {}, list(range(1, len(boxes)))
         self.given = {(0, "0", OP): book.ops[op]["sign"], (0, "0", FOR): "*"}
@@ -313,7 +317,9 @@ class Page:
         return [rows[f"H{j}"] for j in range(1, 10)] if "H1" in rows else []
 
     def number(self, box):
-        return NUMBERS[box] if not self.tall else NUMBERS[box - 1] if box else TALL
+        if self.tall:
+            return NUMBERS[box - 1] if box else TALL
+        return NUMBERS[self.first if box == 0 else 0 if box == self.first else box]
 
     @property
     def tall(self):

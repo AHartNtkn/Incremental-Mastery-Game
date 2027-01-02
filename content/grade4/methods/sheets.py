@@ -9,8 +9,11 @@ import problems as T  # noqa: E402
 from program import UNITS, P  # noqa: E402
 from rules import HALF, NUMBERS, PLACES, TALL, TOP, Page  # noqa: E402
 
-# How many rows the numbered boxes have, from ① on. With the tall box they fill a sheet of 74 x 105 squares: A3 with squares of 4 mm
-BOXES = (8,) * 15 + (7,) * 7 + (6,) * 12 + (5,) * 18 + (4,) * 12 + (3,) * 6
+# How many rows the numbered boxes have, from ① on, in each strip of the sheet: 42 x 59 squares, A4 with squares of 5 mm. Line plots have their own
+# print, which begins with a large box for the drawing
+SHEET = 42, 59
+BOXES = (8,) * 6 + (4,) + (8,) * 5 + (7, 5) + (6,) * 6 + (5, 5, 4)
+PLOT_BOXES = (3,) * 7 + (6,) * 8 + (8,) + (4,) * 7 + (3, 6, 3)
 
 SAME = dict(add="add", subtract="sub", multiply="mult", area="area", divide="div", fitsin="div", tomixed="tomixed", compare="compare", multiple="multiple",
             gcd="gcd", lcm="lcm", perimeter="perimeter", sidefromperimeter="sidefromperimeter", todecimal="todecimal", fromdecimal="fromdecimal",
@@ -179,9 +182,9 @@ def problems(many):
     return [*T.digits(), *((t, T.ask_of(t, g)) for t, g in T.RARE), *((T.KINDS[i][0], a) for i in range(len(T.KINDS)) for a in asks(i, many))]
 
 
-def solve(task, ask, rng=None, boxes=BOXES, both_rows=True):
+def solve(task, ask, rng=None, boxes=None, both_rows=True):
     op, rows = start(task, ask, both_rows)
-    page = Page(P, op, rows, boxes=(0, *boxes) if P.ops[op]["tall"] else boxes, rng=rng)
+    page = Page(P, op, rows, boxes=(0, *(boxes or PLOT_BOXES)) if P.ops[op]["tall"] else boxes or BOXES, rng=rng)
     return page, page.run(reader(op, task, rows))
 
 
@@ -200,12 +203,10 @@ def given():
     return {op: {row: special.get(op, {}).get(row, number) for row in [*P.ops[op]["args"], *special.get(op, {})]} for op in tasks}
 
 
-SHEET = 74, 105
-
-
-def speller(boxes=BOXES):
+def speller():
     from spell import Speller
-    return Speller(P, {TALL: P.ops["plottotal"]["size"], **dict(zip(NUMBERS, boxes))}, given())
+    large = max(info["size"] for info in P.ops.values() if info["tall"])
+    return Speller(P, {False: dict(zip(NUMBERS, BOXES)), True: {TALL: large, **dict(zip(NUMBERS, PLOT_BOXES))}}, given(), SHEET)
 
 
 def main(path):

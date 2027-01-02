@@ -6,16 +6,18 @@ from collections import defaultdict
 
 from rules import BLANK, DIGITS, FOR, FROM, HALF, HOW, HOW1, HOW2, LETTER, NUMBERS, OP, PLACES, ROW1, ROW2, ROWS, SECOND, TALL, TALL_ROWS, TOP, Book, Page
 
-WIDTH, ANY = PLACES + 3, "Z"
+WIDTH, GAP = PLACES + 3, 1
+# The sheet has strips of 13 columns with a free column between them, and every line of a strip is used in the same way: three squares in
+# front and ten behind them. Which lines are the first rows of boxes is only printed on the paper, as the numbers and letters in front.
 SHAPES = dict(
-    at="at{k}(l, v): v is {k} squares from the right end of the row that l is in front of",
-    row="row(l, v): v is one of the ten squares of the row that l is in front of",
-    under="under(n, l): n is the first square of a box, and l is in front of one of the rows below it",
-    left="left{k}(v, w): in one box, v is {k} places further left than w, in any two rows, or for 0 straight above or below",
-    before="before(v, w): in the first row of a box, v is further left than w",
-    upto="upto(v, w): in the first row of a box, v is further left than w, or v is w",
-    together="together(v, u, w): in one row, v is as far left of u as w is from the right end",
-    even="even(v, w): v and w are in the first rows of two boxes, at the same place")
+    at="at{k}(l, v): in one line of a strip, l is the first square and v is {k} squares from the right end",
+    row="row(l, v): in one line of a strip, l is the first square and v is one of the last ten",
+    under="under{k}(n, l): n and l are first squares of lines of one strip, and l is {k} lines below n",
+    left="left{k}(v, w): in one strip, at most 31 lines apart, v is {k} columns further left than w, or for 0 straight above or below",
+    before="before(v, w): in one line of a strip, v is further left than w",
+    upto="upto(v, w): in one line of a strip, v is further left than w, or v is w",
+    together="together(v, u, w): in one line of a strip, v is as far left of u as w is from the right end",
+    even="even(v, w): v and w are in two lines, at the same place of their strips")
 
 
 class Rule:
@@ -50,16 +52,15 @@ class Rule:
             self.says(self.fixed(box, "0", OP), sign)
         return n
 
-    def front(self, box, row, letter=True):
+    def front(self, box, row):
         """The square in front of a row"""
         if row == "0":
             return self.box(box)
         name = f"{box}{row}"
         if name not in self.seen:
             self.var(name, box, row, (), LETTER)
-            self.holds("under", self.box(box), name)
-            if letter:
-                self.says(name, row)
+            self.holds(f"under{TALL_ROWS.index(row) + 1}", self.box(box), name)
+            self.says(name, row)
         return name
 
     def fixed(self, box, row, k):
@@ -111,13 +112,22 @@ def rows_of(size):
 
 
 class Speller:
-    def __init__(self, book: Book, sizes, given):
-        """sizes: {number: how many rows}. given: {op: {row: the symbols a problem may have there}}"""
-        self.book, self.sizes = book, sizes
+    def __init__(self, book: Book, prints, given, sheet):
+        """prints: {is it for a large drawing?: {number: how many rows}}. given: {op: {row: the symbols a problem may have there}}"""
+        self.book, self.prints = book, prints
+        self.corners = {tall: layout(sizes, *sheet) for tall, sizes in prints.items()}
         self.held = self.symbols(given)
 
+    def square(self, tall, number, row, c):
+        x, y = self.corners[tall][number]
+        return named(x + LETTER - c, y + ("0" + TALL_ROWS).index(row))
+
+    def place(self, page, box, row, c):
+        """The name of a square of a page"""
+        return self.square(page.tall, page.number(box), row, c)
+
     def numbers(self, op):
-        return [TALL] if self.book.ops[op]["tall"] else [n for n in self.sizes if n != TALL]
+        return [TALL] if self.book.ops[op]["tall"] else list(dict.fromkeys(n for sizes in self.prints.values() for n in sizes if n != TALL))
 
     # ---- which symbols can stand in which row: only those are copied
 
@@ -126,7 +136,7 @@ class Speller:
         for op, rows in given.items():
             for name, symbols in rows.items():
                 held[op, self.book.ops[op]["rows"][name]] |= set(symbols)
-        calls, results = [], []
+        calls, results, self.blanks, self.stacks = [], [], set(), set()
         for f in self.book.families:
             for env in self.envs(f):
                 for (row, _, _), s in f.writes:
@@ -136,6 +146,8 @@ class Speller:
                 info = self.book.ops[op]
                 for name, (src, how, extra) in zip(info["args"], takes):
                     to = held[op, info["rows"][name]]
+                    self.blanks |= {(info["rows"][name], h) for h in ("ABCDEFGHIJ" if src == "|" else DIGITS if re.fullmatch("[a-z]", how) else [how]) if src == "|" or h in BLANK}
+                    self.stacks |= {info["rows"][name]} if src == "|" else set()
                     if src == "#":
                         to |= {e[x] if x in e else x for e in self.envs(f) for x in extra} | {"_"}
                     else:
@@ -154,9 +166,9 @@ class Speller:
             if sum(map(len, held.values())) == before:
                 break
         self.downs, self.ups = defaultdict(set), defaultdict(set)
-        for (op, src), _, how in calls:
+        for (op, src), (_, to), how in calls:
             for h in DIGITS if re.fullmatch("[a-z]", how) else [how]:
-                self.downs[src, h, self.book.ops[op]["tall"]] |= held[op, src]
+                self.downs[src, to, h, self.book.ops[op]["tall"]] |= held[op, src]
         for r, source, (home, row), how in results:
             hows = DIGITS if re.fullmatch("[a-z]", how) else SECOND.values() if how[0] == "+" else [how]
             for h in hows:
@@ -212,14 +224,14 @@ class Speller:
         r.front("q", rows_of(info["size"])[-1])                        # the box has enough rows
         return r
 
-    def down(self, number, src, how, s):
+    def down(self, number, src, to, how, s):
         """A symbol of a row goes to a row of another box that says that it comes from there"""
         r = Rule()
         r.box("p", number=number)
         r.says(r.fixed("q", "0", FOR), number)
-        v, t = self.across(r, "p", src, "q", ANY, how)
-        r.says(r.fixed("q", ANY, FROM), src)
-        r.says(r.fixed("q", ANY, HOW), how)
+        v, t = self.across(r, "p", src, "q", to, how)
+        r.says(r.fixed("q", to, FROM), src)
+        r.says(r.fixed("q", to, HOW), how)
         r.says(v, s)
         r.body = [(t, s)]
         return r
@@ -244,9 +256,8 @@ class Speller:
         return r
 
     def across(self, r, a, one, b, other, how):
-        """A square v in row `one` of box a, and the one in row `other` of box b that it is copied to. ANY is a row with any letter."""
-        front = lambda box, row: r.front(box, row, letter=row != ANY)
-        front(a, one), front(b, other)
+        """A square v in row `one` of box a, and the one in row `other` of box b that it is copied to."""
+        r.front(a, one), r.front(b, other)
         if how in DIGITS and b == "q":
             return r.fixed(a, one, int(how)), r.fixed(b, other, 0)
         v, h, i = r.some(a, one, "c"), r.some(a, "0", "c"), r.some(b, "0", "c")
@@ -257,25 +268,23 @@ class Speller:
             r.place(a, f"c < {HALF}" if how == "R" else "c < 2")
         return v, t
 
-    def blank(self, how, c):
+    def blank(self, to, how, c):
         """The places that nothing is copied to"""
         r = Rule()
-        r.box("q")
-        r.front("q", ANY, letter=False)
-        r.says(r.fixed("q", ANY, HOW), how)
-        r.body = [(r.fixed("q", ANY, c), "_")]
+        r.says(r.front("q", to), to)
+        r.says(r.fixed("q", to, HOW), how)
+        r.body = [(r.fixed("q", to, c), "_")]
         return r
 
-    def stack(self, row, c, k, s):
+    def stack(self, row, to, c, k, s):
         """A column of a drawing goes to a row, from the bottom"""
         r = Rule()
         r.box("p", number=TALL)
         r.says(r.fixed("q", "0", FOR), TALL)
-        r.front("q", ANY, letter=False)
-        r.says(r.fixed("q", ANY, FROM), "|")
-        r.says(r.fixed("q", ANY, HOW), "ABCDEFGHIJ"[k])
+        r.says(r.fixed("q", to, FROM), "|")
+        r.says(r.fixed("q", to, HOW), "ABCDEFGHIJ"[k])
         r.says(r.fixed("p", row, k), s)
-        r.body = [(r.fixed("q", ANY, c), s)]
+        r.body = [(r.fixed("q", to, c), s)]
         return r
 
     def places(self, family):
@@ -298,21 +307,20 @@ class Speller:
                 for at in spots:
                     for number in self.numbers(f.op) if f.call else [None]:
                         yield f.name, self.spelled(f, env, number, at)
-        for (src, how, tall), symbols in self.downs.items():
+        for (src, to, how, tall), symbols in self.downs.items():
             for n in [TALL] if tall else self.numbers("add"):
                 for s in symbols:
-                    yield "copy down", self.down(n, src, how, s)
+                    yield "copy down", self.down(n, src, to, how, s)
         for (which, row, how, tall), symbols in self.ups.items():
             for n in [TALL] if tall else self.numbers("add"):
                 for s in symbols:
                     yield "copy up", self.up(n, which, row, how, s)
-        for how, first in {**BLANK, **{h: 9 for h in "ABCDEFGHIJ"}}.items():
-            for c in range(first, PLACES):
-                yield "copy blank", self.blank(how, c)
+        for to, how in sorted(self.blanks):
+            for c in range({**BLANK, **{h: 9 for h in "ABCDEFGHIJ"}}[how], PLACES):
+                yield "copy blank", self.blank(to, how, c)
         for c in range(9):
-            for k in range(PLACES):
-                for s in "×_":
-                    yield "copy stack", self.stack(self.pile[c], c, k, s)
+            for k, s, to in itertools.product(range(PLACES), "×_", sorted(self.stacks)):
+                yield "copy stack", self.stack(self.pile[c], to, c, k, s)
 
     @property
     def pile(self):
@@ -323,69 +331,56 @@ class Speller:
 # ---- the sheet -------------------------------------------------------------------------------------------------------------
 
 def layout(sizes, width, height):
-    """{number: the left upper corner}, in columns"""
+    """{number: the left upper corner}, in the order given, from the top of each strip down"""
     corners, x, y = {}, 0, 0
     for n, size in sizes.items():
         if y + size + 1 > height:
-            x, y = x + WIDTH + 2, 0
+            x, y = x + WIDTH + GAP, 0
         assert x + WIDTH <= width, "the sheet is too small"
         corners[n] = x, y
         y += size + 1
     return corners
 
 
-def squares(sizes):
-    """Every square: (number, row, place)"""
-    for n, size in sizes.items():
-        for row in "0" + rows_of(size):
-            for c in range(WIDTH):
-                yield n, row, c
+def named(x, y):
+    return f"{x}.{y}"
 
 
-def named(square):
-    n, row, c = square
-    return f"{n}{row}{c}"
-
-
-def relations(sizes, used):
+def relations(used, width, height):
     """Each relation that is used, with the squares it is true of"""
+    strips = range(0, width - WIDTH + 1, WIDTH + GAP)
+    lines = [(x, y) for x in strips for y in range(height)]
+    at = lambda line, c: (line[0] + LETTER - c, line[1])
     for name in sorted(used):
         kind, k = re.fullmatch(r"([a-z]+)(\d*)", name).groups()
         k = int(k) if k else None
-        out = []
-        for n, size in sizes.items():
-            rows = "0" + rows_of(size)
-            if kind == "at":
-                out += [((n, r, LETTER), (n, r, k)) for r in rows]
-            elif kind == "row":
-                out += [((n, r, LETTER), (n, r, c)) for r in rows for c in range(PLACES)]
-            elif kind == "under":
-                out += [((n, "0", LETTER), (n, r, LETTER)) for r in rows[1:]]
-            elif kind == "left":
-                out += [((n, r, d + k), (n, q, d)) for r in rows for q in rows for d in range(PLACES - k)]
-            elif kind in ("before", "upto"):
-                out += [((n, "0", c), (n, "0", d)) for c in range(PLACES) for d in range(c + (kind == "upto"))]
-            elif kind == "together":
-                out += [((n, r, c + d), (n, r, c), (n, r, d)) for r in rows for c in range(PLACES) for d in range(PLACES - c)]
-            elif kind == "even":
-                out += [((n, "0", c), (m, "0", c)) for m in sizes if m != n for c in range(PLACES)]
+        if kind == "at":
+            out = [(at(n, LETTER), at(n, k)) for n in lines]
+        elif kind == "row":
+            out = [(at(n, LETTER), at(n, c)) for n in lines for c in range(PLACES)]
+        elif kind == "under":
+            out = [(at((x, y), LETTER), at((x, y + k), LETTER)) for x, y in lines if y + k < height]
+        elif kind == "left":
+            out = [(at((x, y), d + k), at((x, z), d)) for x, y in lines for z in range(max(0, y - 31), min(height, y + 32)) for d in range(PLACES - k)]
+        elif kind in ("before", "upto"):
+            out = [(at(n, c), at(n, d)) for n in lines for c in range(PLACES) for d in range(c + (kind == "upto"))]
+        elif kind == "together":
+            out = [(at(n, c + d), at(n, c), at(n, d)) for n in lines for c in range(PLACES) for d in range(PLACES - c)]
+        elif kind == "even":
+            out = [(at(n, c), at(m, c)) for n in lines for m in lines if m != n for c in range(PLACES)]
         yield name, out
 
 
 def write_out(speller, width, height, rules=None):
     """The whole file, or one with only these rules"""
-    sizes, rules = speller.sizes, rules or list(dict.fromkeys(r.text() for _, r in speller.every()))
+    rules = rules or list(dict.fromkeys(r.text() for _, r in speller.every()))
     used = set(re.findall(r"([a-z]+\d*)\(", "\n".join(rules)))
     lines = [f"sheet {width} {height}"]
-    corners = layout(sizes, width, height)
-    for n, row, c in squares(sizes):
-        x, y = corners[n]
-        x, y = x + LETTER - c, y + ("0" + TALL_ROWS).index(row)
-        lines.append(f"cell {named((n, row, c))} {x}.5,{y}.5 : {x},{y} {x + 1},{y} {x + 1},{y + 1} {x},{y + 1}")
-    for name, rows in relations(sizes, used):
+    lines += [f"cell {named(x, y)} {x}.5,{y}.5 : {x},{y} {x + 1},{y} {x + 1},{y + 1} {x},{y + 1}" for y in range(height) for x in range(width)]
+    for name, rows in relations(used, width, height):
         lines.append(f"relation {name} {len(rows[0])}")
-        lines += [f"holds {name} " + " ".join(map(named, cells)) for cells in rows]
-    seen = {s for r in rules for s in re.findall(r" : (\S+?)(?=,\s| =>|$)", r)} | {s for symbols in speller.held.values() for s in symbols} | set("*0" + TALL_ROWS) | set(sizes)
+        lines += [f"holds {name} " + " ".join(named(*c) for c in cells) for cells in rows]
+    seen = {s for r in rules for s in re.findall(r" : (\S+?)(?=,\s| =>|$)", r)} | {s for symbols in speller.held.values() for s in symbols} | set("*0" + TALL_ROWS) | set(speller.numbers("add")) | {TALL}
     return "\n".join([*lines, "symbols " + " ".join(sorted(seen)), *("rule " + r for r in rules)]) + "\n"
 
 
@@ -400,7 +395,6 @@ def steps(speller, page: Page):
             number = page.number(m.box) if m.kind == "call" else None
             rule = speller.spelled(family, env, number, {v: at[v] for v in speller.places(family)})
             boxes = {"p": m.box, "q": m.detail[3] if m.kind == "call" else None}
-            row = None
         else:
             (to, row, c), (src, line, d) = m.writes[0], m.reads[0]
             s = page.cells[to, row, c]
@@ -411,24 +405,22 @@ def steps(speller, page: Page):
                 rule, boxes = speller.up(page.number(to), "ab"[which], *gives[which], s), {"p": to, "q": src}
                 at = {"c": d}
             elif m.kind == "down":
-                rule, boxes, at = speller.down(page.number(src), line, page.cells[to, row, HOW], s), {"p": src, "q": to}, {"c": d}
+                rule, boxes, at = speller.down(page.number(src), line, row, page.cells[to, row, HOW], s), {"p": src, "q": to}, {"c": d}
             elif m.kind == "blank":
-                rule, boxes = speller.blank(page.cells[to, row, HOW], c), {"q": to}
+                rule, boxes = speller.blank(row, page.cells[to, row, HOW], c), {"q": to}
             else:
-                rule, boxes = speller.stack(line, c, d, s), {"p": src, "q": to}
+                rule, boxes = speller.stack(line, row, c, d, s), {"p": src, "q": to}
         theta = {}
         for v, (b, r, columns, off) in rule.seen.items():
-            theta[v] = named((page.number(boxes[b]), row if r == ANY else r, sum(at[x] for x in columns) + off))
+            theta[v] = speller.place(page, boxes[b], r, sum(at[x] for x in columns) + off)
         yield m.name, rule, theta
 
 
 def problem(speller, page):
     """The sheet as it is at the start: what is printed on it, and the problem"""
-    f = {named((n, r, LETTER)): n if r == "0" else r for n, size in speller.sizes.items() for r in "0" + rows_of(size)}
-    f |= {named((page.number(b), r, c)): s for (b, r, c), s in page.given.items()}
-    if not page.tall:
-        f[named((TALL, "0", FOR))] = "*"                  # the tall box isn't used
-    return f
+    sizes = speller.prints[page.tall]
+    f = {speller.square(page.tall, n, r, LETTER): n if r == "0" else r for n, size in sizes.items() for r in "0" + rows_of(size)}
+    return f | {speller.place(page, *at): s for at, s in page.given.items()}
 
 
 def replay(speller, subject, page, rules):
