@@ -15,6 +15,10 @@ export type Figure = {
   taps?: { id: string; box: [number, number, number, number]; x?: boolean; col?: number }[];
 };
 
+/** Which probe for amounts stands at the foot of the board (bench.ts), and the units it knows: the kind of amount each
+ *  measures, and how much one of it is. A number's unit is the word after it. */
+export type Bench = { kind: "strips" | "glasses"; units?: Record<string, [kind: number, size: number]>; /** Each line of the board has a scale of its own. */ rows?: boolean };
+
 /** One row of squares in a walk. Squares are named by their row's id and their column, counted from the right: "r0". */
 export type Row = {
   id: string;
@@ -58,6 +62,8 @@ export type Walk = {
   heads?: [number, string][];
   /** What the squares hold at the start. */
   given: Record<string, string>;
+  /** What its bench shows: amounts that come onto it once so many steps are made, each in the lane or set it says. */
+  bench?: Bench & { lay: { after: number; in: number; v: number; s: string; bottom?: number; kind?: number; mine?: boolean }[] };
   steps: WalkStep[];
   /** What is said once every step is made. */
   end: string;
@@ -66,7 +72,7 @@ export type Walk = {
 };
 
 /** A problem as it is posed. */
-export type Posed = Pick<BoardProblem, "board" | "figure" | "ring" | "spare" | "signs">;
+export type Posed = Pick<BoardProblem, "board" | "figure" | "ring" | "spare" | "signs" | "bench">;
 
 export type BoardProblem = {
   id: string;
@@ -75,6 +81,7 @@ export type BoardProblem = {
   board: string[];
   /** Drawn over the lines, and over the squares of the walk. */
   figure?: Figure;
+  bench?: Bench;
   /** The numbers on the board, or the places its figure has for it, can be ringed, and the ringed ones are what is handed in. */
   ring?: boolean;
   /** Some slots may stay empty. */

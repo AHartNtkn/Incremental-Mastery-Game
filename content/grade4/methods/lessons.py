@@ -262,7 +262,9 @@ def skill_set(skills, skill):
     make, example, easy, medium, hard, wrong = skills[skill]
     if callable(hard):
         hard = drawn(skill, hard, wrong, make, (example, easy, medium))
-    out = dict(skill=skill, example=make(*example), easy=make(*easy), medium=make(*medium), pool=[make(*h) for h in hard])
+    from benches import with_bench
+    made = lambda h: with_bench(skill, h, make(*h))
+    out = dict(skill=skill, example=made(example), easy=made(easy), medium=made(medium), pool=[made(h) for h in hard])
     every = [out["example"], out["easy"], out["medium"], *out["pool"]]
     names = ["example", "easy", "medium", *(f"hard{i + 1}" for i in range(len(hard)))]
     if len({json.dumps([p["board"], p["ask"], p.get("figure")]) for p in every}) < len(every):

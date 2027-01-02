@@ -3,13 +3,15 @@
 //
 // - `pose` writes a problem on it and puts the answer box there, a component that hands in one number: one written inside
 //   it, or one its clip is dragged onto. Where the problem has slots of its own, or numbers to ring, those are handed in
-//   instead. A drawing may bring a second probe, for shapes (probe.ts). Everything else on the board is the player's own, and is never judged.
+//   instead. A drawing may bring a second probe, for shapes (probe.ts), and a problem one for amounts
+//   (bench.ts). Everything else on the board is the player's own, and is never judged.
 // - `walk` lays out the squares of a problem's solution (problem.ts). The step in hand opens some of them, and the walk
 //   goes on once each holds its right sign.
 //
 // It draws itself into one <svg> and says when anything changed; whatever is around it (Board.tsx) shows the rest.
 import { ASKED, bh, both, box as boxOf, bw, cx, cy, digit, len, signs, straight, type Box, type Point, type Sign, type Stroke } from "./read";
 import { ShapeProbe, type At, type Held, type Piece } from "./probe";
+import * as bench from "./bench";
 import type { Figure, Posed, Row, Walk } from "./problem";
 
 /** One sign of type. The strokes it was read from are kept for a moment, since a late stroke may finish it. */
@@ -21,10 +23,12 @@ type Num = { s: string; B: Box; l: number; k: number };
 type Spot = { x: number; y: number };
 /** Where the answer box's clip is: on the k-th number of line l, or lying somewhere. */
 type Clip = { l: number; k: number } | Spot;
-type Marks = { lines: Line[]; drawn: Stroke[]; ink: Stroke[]; box?: Spot; clip?: Clip; rings?: number[]; /** What the shape probe has laid on the drawing. */ pieces?: Piece[]; next: number };
+type Marks = { lines: Line[]; drawn: Stroke[]; ink: Stroke[]; box?: Spot; clip?: Clip; rings?: number[]; /** What the shape probe has laid on the drawing. */ pieces?: Piece[]; /** What is on the bench, and how far above the foot of the board it was put. */ bench?: bench.Groups; up?: number; next: number };
+type Fraction = { top: Num; bottom: Num; whole?: Num };
 type Square = { x: number; y: number; w: number; h: number; c: string; row: Row; mine?: boolean; miss: number };
-type Walking = { walk: Walk; q: Record<string, Square>; at: number; mine?: string; x1: number; w: number; h: number };
-type Drag = { kind: "ink"; s: Stroke } | { kind: "rub" } | { kind: "clip"; from: Point; lift: number; moved: boolean } | { kind: "box"; off: Point } | { kind: "answer" } | { kind: "piece"; held: Held };
+type Walking = { walk: Walk; q: Record<string, Square>; at: number; mine?: string; x1: number; w: number; h: number; /** Where a bench beside the squares starts. */ side?: number };
+type Drag = { kind: "ink"; s: Stroke } | { kind: "rub" } | { kind: "clip"; from: Point; lift: number; moved: boolean } | { kind: "box"; off: Point } | { kind: "answer" } | { kind: "piece"; held: Held }
+  | { kind: "pull"; at: Spot; lift: number } | { kind: "bench"; from: number; up: number } | { kind: "bit"; s: bench.Shown; from: Point; by: Point };
 
 export type Tool = "chalk" | "rubber";
 
@@ -107,9 +111,21 @@ export class Board {
     this.going = undefined;
     this.result = undefined;
     this.past = [];
+    this.svg.style.minHeight = "";
     this.m = { lines: [], drawn: [], ink: [], next: 1, box: this.boxPlace() };
-    this.writeProblem();
+    this.room();
     this.changed();
+  }
+  /** Writes the problem on a board that, where it has a bench, is high enough for three lanes on it to leave it in view. */
+  private room() {
+    let foot = this.writeProblem();
+    for (let n = 0; this.posed.bench && n < 3 && foot + this.under > this.h; n++) {
+      this.svg.style.minHeight = `${Math.ceil(foot + this.under) + 12}px`;
+      this.size();
+      if (this.m.box) this.m.box = this.boxPlace();
+      this.m.lines = this.m.lines.filter((L) => !L.fixed);
+      foot = this.writeProblem();
+    }
   }
   walk(walk: Walk, mine?: string) {
     this.size();
@@ -118,6 +134,7 @@ export class Board {
     this.posed = { board: [] };
     this.slots = [];
     this.bars = [];
+    this.roomy(walk);
     this.going = { walk, ...this.layout(walk, mine), at: 0, mine };
     this.enter();
     this.changed();
@@ -145,6 +162,7 @@ export class Board {
     this.m.clip = undefined;
     this.m.rings = undefined;
     this.m.pieces = undefined;
+    this.m.bench = undefined;
     this.keep();
     this.changed();
   }
@@ -171,7 +189,8 @@ export class Board {
       if (this.m.box) this.m.box = this.boxPlace();
       const mine = this.m.lines.filter((L) => !L.fixed), slot = mine.map(this.slotOf);
       this.m.lines = mine;
-      this.writeProblem();
+      if (this.w !== w) this.svg.style.minHeight = "";
+      this.room();
       mine.forEach((L, i) => (this.slots[slot[i]] ? this.seat(L, slot[i]) : this.fit(L, this.w - 8)));
     }
     this.draw();
@@ -180,7 +199,8 @@ export class Board {
   private get own() { return !!this.posed.ring || this.posed.board.some((t) => t.includes(SLOT)); }
   private get plate() { return this.own ? PLATE : BOX; }
   private boxPlace = (): Spot => (this.posed.figure && !this.own ? { x: this.w - BOX.w - 8, y: this.h - BOX.h - 8 } : this.own ? { x: this.w - PLATE.w - 8, y: this.h - PLATE.h - 8 } : { x: this.w - BOX.w - 8, y: 8 });
-  private writeProblem() {
+  /** Returns how far down it goes. */
+  private writeProblem(): number {
     const { figure } = this.posed, free = this.own || !!figure;
     let y = 34 + (figure ? ShapeProbe.room(figure).h * this.scaleOf(figure) : 0);
     this.slots = [];
@@ -203,6 +223,7 @@ export class Board {
       }
       y += z * (tall ? 2 : this.own ? 1.4 : 1.25);
     }
+    return Math.max(0, ...this.m.lines.filter((L) => L.fixed).map((L) => L.y + L.z / 2));
   }
   /** A figure takes the board's width, and leaves nearly half its height for writing. */
   private readonly scaleOf = (f: Figure) => { const { w, h } = ShapeProbe.room(f); return Math.min((this.w - 20) / w, (this.h * 0.52) / h); };
@@ -227,7 +248,100 @@ export class Board {
   private given(text: string, x: number, y: number, z: number) {
     const L = this.addLine([...text].map((c) => ({ c: c === SLOT ? " " : c })), x, y, z), c = z * CELL;
     L.fixed = true;
+    L.id = -this.m.lines.filter((M) => M.fixed).length; // the same each time the problem is written, for what is tied to it
     for (const m of text.matchAll(new RegExp(`${SLOT}+`, "g"))) this.slots.push([x + m.index * c, y - z * 0.48, x + (m.index + m[0].length) * c, y + z * 0.48]);
+  }
+
+  // ---- the bench
+  /** The room that three lanes on the bench take, with the button under them. */
+  private get under() { return bench.HEAD + 3 * bench.LANE + 24 + (this.own || this.posed.figure ? this.plate.h + 8 : 0); }
+  private get benchOf() { return this.going ? this.going.walk.bench : this.posed.bench; }
+  /** Beside the squares of a walk that is tall and narrow, and across the foot of the board otherwise. */
+  private benchRoom(more = 0): bench.Rect {
+    const g = this.going, { kind } = this.benchOf!, n = this.m.bench?.length ?? 0;
+    if (g?.side) return { x: g.side, y: 44, w: this.w - g.side - 8, h: bench.high(kind, n, this.h * 0.5) };
+    const h = bench.high(kind, n + more, this.h * 0.3), foot = this.h - 8 - (g ? 0 : this.m.up ?? (this.m.box && this.m.box.y > this.h / 2 && n ? this.plate.h + 8 : 0));
+    return { x: 8, y: foot - h, w: this.w - 16, h };
+  }
+  /** The numbers under each other with a line between, and the whole number in front. */
+  private fractions(): Fraction[] {
+    const { m } = this, all = m.lines.flatMap(this.nums), signs = m.lines.flatMap(cellsOf).filter((z) => z.c !== " " && !isDigit(z.c));
+    const free = this.benchOf?.kind === "glasses" ? [...m.drawn.map(boxOf).filter((B) => bw(B) > 12 && bh(B) < 14), ...m.lines.filter((L) => !L.fixed && L.t.every((q) => q.c === "−")).map((L): Box => [L.x, L.y - 2, L.x + width(L), L.y + 2])] : [];
+    const drawn = [...this.bars, ...free].flatMap((B): Fraction[] => {
+      const near = (up: boolean) => all.filter((n) => cx(n.B) > B[0] - 8 && cx(n.B) < B[2] + 8 && (up ? cy(n.B) < cy(B) : cy(n.B) > cy(B)) && Math.abs(cy(n.B) - cy(B)) < bh(n.B) * 1.1).sort((a, b) => Math.abs(cy(a.B) - cy(B)) - Math.abs(cy(b.B) - cy(B)))[0];
+      const top = near(true), bottom = near(false);
+      if (!top || !bottom) return [];
+      const whole = all.filter((n) => n.B[2] <= B[0] + 4 && Math.abs(cy(n.B) - cy(B)) < bh(n.B) * 0.5 && B[0] - n.B[2] < bh(n.B) * 2
+        && !signs.some((z) => cx(z.B) > n.B[2] - 2 && cx(z.B) < B[0] + 2 && Math.abs(cy(z.B) - cy(B)) < z.z * 0.5)).sort((a, b) => b.B[2] - a.B[2])[0];
+      return [{ top, bottom, whole }];
+    });
+    const f = this.figureNumbers();
+    return [...drawn, ...f.flatMap((top) => { const bottom = f.find((n) => Math.abs(cx(n.B) - cx(top.B)) < 1 && n.B[1] > top.B[1] && n.B[1] - top.B[1] < bh(top.B) * 1.6); return bottom ? [{ top, bottom }] : []; })];
+  }
+  private figureNumbers(): Num[] {
+    const f = this.posed.figure, k = f ? this.scaleOf(f) : 1;
+    return (f?.marks ?? []).flatMap((m, i) => {
+      if (!("text" in m) || !/^\d+$/.test(m.text)) return [];
+      const [x, y] = this.placed(f!, m.at), w = (m.text.length * m.size * k) / 3.6, h = (m.size * k) / 2;
+      return [{ s: m.text, B: [x - w, y - h, x + w, y + h], l: 0, k: i }];
+    });
+  }
+  /** Where on the board a strip or glass is tied, if that still holds a number, and the amount there. */
+  private readonly amount = (i: bench.Item): bench.Amount | undefined => {
+    const at = i.at;
+    if (!at) return i.lay;
+    const same = (n?: Num) => n?.l === at.l && n.k === at.k, L = this.m.lines.find((L) => L.id === at.l);
+    const n = at.l ? L && this.nums(L)[at.k] : this.figureNumbers().find(same);
+    if (!n) return undefined;
+    const f = this.fractions().find((f) => same(f.top) || same(f.whole)), mine = !!L && !L.fixed;
+    if (f) {
+      if (!Number(f.bottom.s)) return undefined;
+      const whole = same(f.whole) ? f.whole : undefined;
+      return { v: Number(whole?.s ?? 0) + Number(f.top.s) / Number(f.bottom.s), s: `${whole ? `${whole.s} ` : ""}${f.top.s}/${f.bottom.s}`, bottom: Number(f.bottom.s), mine };
+    }
+    const units = this.posed.bench?.units;
+    if (units) {
+      const names = Object.keys(units), u = names[i.unit ?? names.indexOf(this.unitOf(n, L!))], [kind, size] = units[u];
+      return { v: Number(n.s) * size, s: `${n.s} ${u}`, kind, mine };
+    }
+    const row = this.posed.bench?.rows && this.m.lines.filter((M) => M.fixed).sort((a, b) => Math.abs(a.y - L!.y) - Math.abs(b.y - L!.y))[0].id;
+    return { v: Number(n.s), s: n.s, mine, kind: row || undefined, bottom: n.s.includes(".") ? 10 ** n.s.split(".")[1].length : undefined };
+  };
+  /** The unit a number is in: the word after it, or after its slot. Anywhere else, the smallest one asked about nearby. */
+  private unitOf(n: Num, L: Line): string {
+    const units = this.posed.bench!.units!, k = this.own ? this.slotOf(L) : -1, x = k >= 0 ? this.slots[k][2] : n.B[2];
+    const after = (M: Line, x: number) => cellsOf(M).filter((z) => cx(z.B) > x).map((z) => z.c).join("").match(/^ *([A-Za-z]+)/)?.[1];
+    const said = k >= 0 ? this.m.lines.filter((M) => M.fixed && Math.abs(M.y - cy(this.slots[k])) < 2).map((M) => after(M, x))[0] : L.fixed ? after(L, x) : undefined;
+    if (said && units[said]) return said;
+    const near = this.m.lines.filter((M) => M.fixed).sort((a, b) => Math.abs(a.y - L.y) - Math.abs(b.y - L.y)).flatMap((M) => cellsOf(M).map((z) => z.c).join("").match(/[A-Za-z]+/g) ?? []).find((u) => units[u])!;
+    return Object.keys(units).filter((u) => units[u][0] === units[near][0]).sort((a, b) => units[a][1] - units[b][1])[0];
+  }
+  /** The number a clip lies on, and what of the board it takes in. A fraction's bottom stands for the fraction. */
+  private clippedAt(x: number, y: number): { at: bench.Ref; B: Box } | undefined {
+    const n = this.numberAt(x, y, this.figureNumbers());
+    if (!n) return undefined;
+    const same = (m?: Num) => m?.l === n.l && m.k === n.k, f = this.fractions().find((f) => same(f.top) || same(f.bottom) || same(f.whole));
+    if (!f) return { at: { l: n.l, k: n.k }, B: n.B };
+    const t = same(f.whole) ? f.whole! : f.top, B = both([...(same(f.whole) ? [f.whole!.B] : []), f.top.B, f.bottom.B]);
+    return { at: { l: t.l, k: t.k }, B };
+  }
+  /** What was tied to a number that is gone goes too. */
+  private tidy() {
+    const gs = this.m.bench?.map((g) => g.filter((i) => this.amount(i))).filter((g) => g.length);
+    this.m.bench = gs?.length ? gs : undefined;
+  }
+  private drawBench(): string {
+    const b = this.benchOf;
+    if (!b) return "";
+    const d = this.drag, groups = this.m.bench ?? [], room = this.benchRoom(), lies = groups.length > 0, [first, then] = bench.HOW[b.kind];
+    const held = d?.kind === "bit" ? { s: d.s, by: d.by as [number, number] } : undefined, on = bench.drawn(b.kind, groups, this.amount, room, held);
+    if (this.going) return lies ? rect(room.x, room.y - 8, room.w, room.h + 8, "#182f29", 8) + on : "";
+    const top = room.y - bench.HEAD, home = { x: room.x + 24, y: top + 20 }, hue = "#8ecbff", p = d?.kind === "pull" ? d.at : home, hit = d?.kind === "pull" ? this.clippedAt(p.x, p.y) : undefined;
+    const say = !lies ? first : b.units ? "Tap a strip to change its unit" : then, wide = lies ? room.w : Math.min(room.w, this.w - 16 - (this.m.box && this.m.box.y > this.h / 2 ? this.plate.w + 8 : 0));
+    const cut = say.length * 7.2 > wide - 50 ? say.indexOf(" ", say.length * 0.45) : -1, spare = d?.kind === "bit" && b.kind === "strips" ? bench.LANE : 0;
+    return `<g data-k="bench">${rect(room.x, top, wide, bench.HEAD + room.h + spare, "#182f29", 10, 'stroke="#8d5a2b" stroke-width="3"')}${cut < 0 ? label(room.x + 46, top + 25, say, 13, "#e8dcc0", "start") : label(room.x + 46, top + 17, say.slice(0, cut), 13, "#e8dcc0", "start") + label(room.x + 46, top + 32, say.slice(cut + 1), 13, "#e8dcc0", "start")}</g>` + on
+      + (hit ? rect(hit.B[0] - 3, hit.B[1] - 2, bw(hit.B) + 6, bh(hit.B) + 4, "none", 8, `stroke="${hue}" stroke-width="2.5" stroke-dasharray="5 4" pointer-events="none"`) : "")
+      + (this.result ? "" : `<g data-k="pull"><circle cx="${p.x}" cy="${p.y}" r="22" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="12" fill="${hue}" stroke="#fff" stroke-width="3"/><circle cx="${p.x}" cy="${p.y}" r="4" fill="#1c1c1c"/></g>`);
   }
 
   // ---- type
@@ -276,9 +390,9 @@ export class Board {
     const inside = this.m.lines.filter(this.inWindow).flatMap(this.nums);
     return inside.length === 1 ? inside[0] : undefined;
   }
-  private numberAt(x: number, y: number): Num | undefined {
+  private numberAt(x: number, y: number, more: Num[] = []): Num | undefined {
     let best: Num | undefined, least = 34;
-    for (const n of this.m.lines.flatMap(this.nums)) { const d = far(n.B, x, y); if (d < least) { least = d; best = n; } }
+    for (const n of [...this.m.lines.flatMap(this.nums), ...more]) { const d = far(n.B, x, y); if (d < least) { least = d; best = n; } }
     return best;
   }
 
@@ -326,6 +440,7 @@ export class Board {
       const L = m.lines.filter((L) => L.y < cy(q.B) && cy(q.B) - L.y < Z * 0.9 && L.x < q.B[2] && L.x + width(L) > q.B[0]).sort((a, c) => c.y - a.y)[0];
       if (L) { const down = Math.max(0, L.y + L.z * 0.45 - cy(q.B)); for (const p of q.ss.flat()) p[1] += down; }
     }
+    this.tidy();
     if (this.snap() !== was) this.past.push(was);
   }
   /** What is written in a window sits in the middle of it. */
@@ -425,13 +540,14 @@ export class Board {
   }
 
   // ---- the walk
-  private layout(walk: Walk, mine?: string): Pick<Walking, "q" | "x1" | "w" | "h"> {
+  private layout(walk: Walk, mine?: string): Pick<Walking, "q" | "x1" | "w" | "h" | "side"> {
     const under = mine !== undefined && walk.answer ? { id: "mine", gap: 0.15, label: "yours" } : undefined;
     const rows: Row[] = walk.rows.flatMap((r) => (r.id === walk.answer && under ? [r, under] : [r])), cols = Math.max(walk.cols, under ? mine!.length : 0);
     const high = walk.figure ? ShapeProbe.room(walk.figure).h * this.scaleOf(walk.figure) : 0, tall = rows.reduce((a, r) => a + (r.gap ?? 0) + (r.small ? SMALL : 1), 0), words = [...walk.rows.map((r) => r.label ?? ""), ...walk.steps.flatMap((s) => Object.values(s.show ?? {}))];
     const side = Math.max(0, ...words.map((s) => s.length)) * LETTER + 14, right = under ? 52 : 16;
-    const w = Math.min(this.w > 720 ? 60 : 44, (this.w - right - side) / cols, (this.h - 96 - (walk.heads ? 14 : 0) - high) / (tall * SQUARE)), h = w * SQUARE;
-    const x1 = Math.min(this.w - right, Math.max(side + cols * w, Math.min(this.w / 2, 200) + (cols * w) / 2)), q: Record<string, Square> = {};
+    const lanes = new Set(walk.bench?.lay.map((l) => l.in)).size, beside = !!walk.bench && tall > 5 && cols <= 3, foot = walk.bench && !beside ? bench.high(walk.bench.kind, lanes, this.h * 0.3) + 8 : 0;
+    const w = Math.min(this.w > 720 ? 60 : 44, (this.w - right - side - (beside ? 150 : 0)) / cols, (this.h - 96 - (walk.heads ? 14 : 0) - high - foot) / (tall * SQUARE)), h = w * SQUARE;
+    const x1 = beside ? side + cols * w : Math.min(this.w - right, Math.max(side + cols * w, Math.min(this.w / 2, 200) + (cols * w) / 2)), q: Record<string, Square> = {};
     let y = (walk.heads ? 36 : 22) + high;
     for (const row of rows) {
       y += (row.gap ?? 0) * h;
@@ -442,13 +558,27 @@ export class Board {
       }
       y += tall;
     }
-    return { q, x1, w, h };
+    return { q, x1, w, h, side: beside ? x1 + right + 6 : undefined };
+  }
+  /** With a bench under or beside its squares, a walk is as high as it takes for them to stay easy to write in. */
+  private roomy(walk: Walk) {
+    const f = walk.figure, room = f && ShapeProbe.room(f), tall = walk.rows.reduce((a, r) => a + (r.gap ?? 0) + (r.small ? SMALL : 1), 0), lanes = new Set(walk.bench?.lay.map((l) => l.in)).size;
+    this.svg.style.minHeight = "";
+    if (!walk.bench) return;
+    const under = tall > 5 && walk.cols <= 3 ? 0 : bench.high(walk.bench.kind, lanes, lanes * bench.LANE) + 8;
+    this.svg.style.minHeight = `${Math.ceil(96 + (walk.heads ? 14 : 0) + (room ? ((this.w - 20) * room.h) / room.w : 0) + under + tall * SQUARE * 32)}px`;
+    this.size();
   }
   /** What a step empties and gives, before it is begun. */
   private enter() {
     const { q } = this.going!, st = this.step;
     for (const [k, z] of Object.entries(q)) if (st?.clear?.some((r) => z.row.id === r)) { z.c = st.set?.[k] ?? ""; z.miss = 0; }
     for (const [k, c] of Object.entries(st?.set ?? {})) if (q[k]) q[k].c = c;
+    const { walk, at } = this.going!;
+    for (const { after, in: to, ...lay } of walk.bench?.lay ?? []) if (after === at) {
+      const all = (this.m.bench ??= []), g = all.find((o) => o.some((i) => i.in === to)), next = all.findIndex((o) => o[0].in! > to);
+      g ? g.push({ lay, in: to }) : all.splice(next < 0 ? all.length : next, 0, [{ lay, in: to }]);
+    }
   }
   private bottom() {
     const { q } = this.going!, st = this.step;
@@ -497,7 +627,7 @@ export class Board {
     const inside = new Set(m.lines.filter(this.inWindow));
     this.svg.innerHTML = this.slots.map((B, k) => rect(B[0] + 1, B[1], B[2] - B[0] - 2, B[3] - B[1], "#10201b", 6, `data-k="slot" stroke="${this.result ? (this.result.ok ? "#38d27a" : "#ff5a4d") : "#d9b45a"}" stroke-width="2"`)).join("")
       + (this.posed.figure ? this.drawFigure(this.posed.figure) : "") + this.bars.map((B) => rect(B[0], B[1], B[2] - B[0], B[3] - B[1], GIVEN, 1)).join("") + this.drawRings() + m.drawn.map((s) => chalkOf(s, CHALK)).join("") + m.lines.filter((L) => !inside.has(L)).map(signsOf).join("")
-      + (this.going ? this.drawWalk() : "") + this.drawProbe() + (m.box ? this.drawBox() : "") + [...inside].map(signsOf).join("") + (m.box && !this.own ? this.drawClip() : "")
+      + (this.going ? this.drawWalk() : "") + this.drawProbe() + this.drawBench() + (m.box ? this.drawBox() : "") + [...inside].map(signsOf).join("") + (m.box && !this.own ? this.drawClip() : "")
       + m.ink.map((s) => chalkOf(s, "#bfe3ff")).join("") + `<g data-live="">${live ? chalkOf(live, CHALK) : ""}</g>`;
   }
   private drawRings(): string {
@@ -575,6 +705,13 @@ export class Board {
     if (k === "clip") this.drag = { kind: "clip", from: [x, y], lift: e.pointerType === "touch" ? 30 : 0, moved: false };
     else if (k === "answer") this.drag = { kind: "answer" };
     else if (k === "box") this.drag = { kind: "box", off: [x - this.m.box!.x, y - this.m.box!.y] };
+    else if (k === "pull") this.drag = { kind: "pull", at: { x, y }, lift: e.pointerType === "touch" ? 30 : 0 };
+    else if (k === "bench") this.drag = { kind: "bench", from: y, up: this.h - 8 - this.benchRoom().y - this.benchRoom().h };
+    else if (k?.startsWith("bit:")) {
+      const [g, i] = k.split(":").slice(1).map(Number), b = this.m.bench!;
+      if (this.tool === "rubber" && !this.going) { this.m.bench = b.map((o, n) => (n === g ? o.filter((_, j) => j !== i && this.benchOf!.kind === "strips") : o)); this.tidy(); this.keep(); this.changed(); return; }
+      this.drag = { kind: "bit", s: bench.places(this.benchOf!.kind, b, this.amount, this.benchRoom()).find((s) => s.g === g && s.i === i)!, from: [x, y], by: [0, 0] };
+    }
     else if (!k && held) this.drag = { kind: "piece", held };
     else if (this.tool === "rubber" && !this.going) this.drag = { kind: "rub" };
     else { this.drag = { kind: "ink", s: [[x, y]] }; this.live(this.drag.s); }
@@ -594,6 +731,10 @@ export class Board {
     } else if (d.kind === "rub") { if (this.rub(x, y)) this.draw(); }
     else if (d.kind === "clip") {
       if (d.moved || Math.hypot(x - d.from[0], y - d.from[1]) > 5) { d.moved = true; m.clip = { x, y: y - d.lift }; this.draw(); }
+    } else if (d.kind === "pull") { d.at = { x, y: y - d.lift }; this.draw(); }
+    else if (d.kind === "bit") { d.by = [x - d.from[0], y - d.from[1]]; this.draw(); }
+    else if (d.kind === "bench") {
+      if (Math.abs(y - d.from) > 4 && !this.going) { m.up = Math.max(0, Math.min(this.h - 16 - bench.HEAD - this.benchRoom().h, d.up + d.from - y)); this.draw(); }
     } else if (d.kind === "box") {
       const to = { x: Math.max(0, Math.min(this.w - this.plate.w, x - d.off[0])), y: Math.max(0, Math.min(this.h - this.plate.h, y - d.off[1])) }, from = m.box!;
       if (!this.own) for (const L of m.lines.filter(this.inWindow)) { L.x += to.x - from.x; L.y += to.y - from.y; }
@@ -641,6 +782,15 @@ export class Board {
     if (d.kind === "ink" && this.ring(d.s)) { this.keep(); this.changed(); if (m.ink.length) this.later(); return; }
     if (d.kind === "ink") { m.ink.push(d.s); this.changed(); this.later(); return; }
     if (d.kind === "piece") { const p = this.probing!, left = p.probe.drop(m.pieces ?? [], d.held, p.to(this.at(e))); m.pieces = left.length ? left : undefined; }
+    if (d.kind === "pull") { const on = this.clippedAt(d.at.x, d.at.y); if (on) m.bench = bench.laid(this.benchOf!.kind, m.bench ?? [], this.amount, on.at); }
+    if (d.kind === "bit") {
+      const units = Object.values(this.posed.bench?.units ?? {});
+      if (Math.hypot(...d.by) < 6) { // a tap gives the strip, and those of the same number, the next unit
+        const at = m.bench![d.s.g][d.s.i].at, was = units.findIndex(([kind, size]) => kind === d.s.a.kind && Math.abs(size * parseFloat(d.s.a.s) - d.s.a.v) < 1e-6 * d.s.a.v);
+        if (at && units.length) for (const i of m.bench!.flat()) if (i.at?.l === at.l && i.at.k === at.k) { i.unit = (was + 1) % units.length; i.less = undefined; }
+      } else m.bench = bench.dropped(this.benchOf!.kind, m.bench!, this.amount, this.benchRoom(), d.s, d.by as [number, number], this.at(e), !!this.going);
+    }
+    this.tidy();
     if (d.kind === "clip" && d.moved) {
       const [x, y] = this.at(e), on = this.held(), home = m.box!;
       m.clip = !on || (x > home.x && x < home.x + BOX.w && y > home.y && y < home.y + BOX.h) ? undefined : { l: on.l, k: on.k };
