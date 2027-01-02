@@ -28,6 +28,8 @@
 
 **Components work on any values.** A component applies its rules to whatever values the problem and the player give it, and only the final submission is judged against what the problem asks for, never against a stored solution. Its picture is chosen to stay readable and usable for every value its skill takes, the largest included: a picture that works only for small values is the wrong picture, and shrinking it is no fix. That is what lets one component be composed into fresh problems, accept every valid route, and work alongside other skills or in a puzzle.
 
+**Probes.** A probe is a display or tool that the player attaches to something on the board, such as a number or the side of a shape. The answer panel is one: the player clips it to a number, and it shows that number and hands it in. A probe helps the player reason about what it's attached to, but never does the work the problem asks for. A problem has a probe only where it helps, and the probe works the same way in every problem that has it.
+
 **The library is kept apart from the skill graph.** Each skill in the graph points to its component in the library. A subject isn't finished until every one of its skills has its component in the library.
 
 **Hands, not reading.** Every step is a move on the screen, and the state of the pieces shows what happened. Text explains only what the pieces can't.
