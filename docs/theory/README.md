@@ -71,6 +71,7 @@ Next free number: **173**.
 | [174](174-one-currency.md) | Claude's research | Applied; its prices replaced by note 175 | one currency: income, upgrade prices, skill prices and the bonus for things found (`game/src/core/economy.ts`, `coins.ts`, `game.ts`) |
 | [175](175-everything-at-the-same-rate.md) | Claude's research | Applied | skill and upgrade prices that keep a player's shares of both the same all through the course (`game/src/core/economy.ts`) |
 | [176](176-the-first-minutes.md) | Claude's research | Applied | the tutorial, the first coin, and the first skill it buys (`game/src/core/economy.ts`, `cards.ts`, `game/src/ui/Tutorial.tsx`) |
+| [177](177-upgrades-in-step-with-skills.md) | Claude's research | Applied | upgrade and skill prices: the share of the upgrades on offer follows the share of the skills (`game/src/core/economy.ts`) |
 
 ## Interfaces
 

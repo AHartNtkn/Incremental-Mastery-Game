@@ -3,6 +3,8 @@
 **Status:** applied in `game/src/core/economy.ts`, `cards.ts`, `game.ts` and `game/src/ui/Tutorial.tsx` (Claude, 2027-01-02).
 Replaces the start and the first-lesson end of the scale in note 175. Its pricing rule stands.
 
+**Now:** note 177 replaces the prices of §§3, 4.
+
 **What governs.** The project lead, 2027-01-02: "a short tutorial (the game isn't that complicated, so only explain the minimum
 that's needed to know) and after this short tutorial, the player gets one gold." Then, on a first version whose coin bought a
 flash card: "Minimal doesn't mean extremely dense, we can unpack this to be more accessible"; "I was assuming there were already

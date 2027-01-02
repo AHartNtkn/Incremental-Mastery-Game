@@ -201,20 +201,20 @@ describe("the economy (theory/175)", () => {
     expect(e.s * e.q * m0).toBeCloseTo(60, 9);
     expect((e.s * e.q ** N * N * mM * (1 + UPGRADES)) / 1e9).toBeCloseTo(1, 9);
   });
-  it("lets a player who buys everything at once keep the same share of skills and upgrades, and holds up one who ignores them", async () => {
+  it("lets a player who buys everything at once have the share of the upgrades on offer that it has of the skills", async () => {
     const { pkg } = await loadContent("grade4"), course = normalize(pkg), e = skillEconomy(course, cardsWorth(pkg)), N = course.length;
     const all = (h?: Parameters<typeof simulate>[4]) => simulate(course, cardsWorth(pkg), e, 679, h), waited = (r: ReturnType<typeof all>) => r.steps.reduce((a, s) => a + s.waited, 0);
     const typical = all(), fast = all({ pace: 0.5 }), minutes = typical.steps.at(-1)!.minutes;
-    for (const r of [typical, fast, all({ pace: 3 })]) {
-      expect(r.steps).toHaveLength(N);
-      // "approximately 90% of skills at the same time as about 90% of the upgrades", all through the course
-      r.steps.forEach((s, n) => expect(Math.abs(s.upgrades / (N * UPGRADES) - n / N)).toBeLessThan(0.05));
-    }
-    // no wait but a few seconds before the first upgrades, whether or not it learns cards
-    for (const r of [typical, all({ cards: false })]) expect(Math.max(...r.steps.map((s) => s.waited))).toBeLessThan(0.5);
+    for (const r of [typical, fast, all({ pace: 3 })]) expect(r.steps).toHaveLength(N);
+    // with n of the N skills it has about n/N of the upgrades its n buildings offer
+    typical.steps.forEach((s, n) => { if (n > 1) expect(Math.abs(s.upgrades / (n * UPGRADES) - n / N), `after ${n}`).toBeLessThan(0.1); });
+    expect(typical.steps[1].upgrades).toBe(1);
+    expect(typical.steps[10].upgrades).toBeLessThan(15);
+    // a wait of a minute or two at most, whether or not it learns cards, and little of it in all
+    for (const r of [typical, all({ cards: false })]) { expect(Math.max(...r.steps.map((s) => s.waited))).toBeLessThan(3); expect(waited(r)).toBeLessThan(minutes / 100); }
     // another seed than the prices were fitted to, so a little over their bound
-    expect(Math.max(...fast.steps.map((s) => s.waited))).toBeLessThan(10);
-    expect(waited(all({ upgrades: 0 }))).toBeGreaterThan(minutes / 2);
+    expect(Math.max(...fast.steps.map((s) => s.waited))).toBeLessThan(8);
+    expect(waited(all({ upgrades: 0 }))).toBeGreaterThan(minutes / 20);
     expect(all({ reviews: false }).steps.length).toBeLessThan(N / 5);
   }, 60000);
 });

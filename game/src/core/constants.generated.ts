@@ -103,9 +103,9 @@ export const S0_EASY = 8.2956;
 export const POOL_PROBLEMS = 10;
 
 export const TUNING = {
-  /** sourced: The pace of a fast player, in standard minutes: twice as fast (theory/175 §4). Source: docs/theory/175-everything-at-the-same-rate.md. */
+  /** sourced: The pace of a fast player, in standard minutes: twice as fast (theory/177 §4). Source: docs/theory/175-everything-at-the-same-rate.md. */
   fastPace: 0.5,
-  /** sourced: The longest a fast player waits for a skill, in minutes: design.md 'Who prices are set for' lets one wait a few (theory/175 §4). Source: docs/theory/175-everything-at-the-same-rate.md. */
+  /** sourced: The longest a fast player waits for a skill, in minutes: design.md 'Who prices are set for' lets one wait a few (theory/177 §4). Source: docs/theory/175-everything-at-the-same-rate.md. */
   fastWait: 5,
   /** sourced: What finding something hidden pays once, as a share of the next skill's price (theory/175 §5). Source: docs/theory/175-everything-at-the-same-rate.md. */
   findShare: 0.5,
@@ -113,7 +113,7 @@ export const TUNING = {
   firstEarns: 60,
   /** sourced: Minutes without a touch, key or pen after which the game no longer counts as played (theory/175 §1). Source: docs/theory/175-everything-at-the-same-rate.md. */
   idleMinutes: 10,
-  /** sourced: How many times a building's first upgrade its twelfth costs, before the rise with every purchase (theory/175 §3). Source: docs/theory/175-everything-at-the-same-rate.md. */
+  /** sourced: How many times a building's first upgrade its twelfth costs, before the rise with every purchase (theory/177 §3). Source: docs/theory/175-everything-at-the-same-rate.md. */
   lastUpgrade: 10,
   /** sourced: The longest the typical player waits for a skill, in minutes: seconds (theory/176 §3). Source: docs/theory/176-the-first-minutes.md. */
   typicalWait: 0.25,
