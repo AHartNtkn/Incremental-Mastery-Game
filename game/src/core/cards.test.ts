@@ -5,8 +5,9 @@ import type { ContentPackage, DagFile } from "../content/schema";
 import { normalize } from "../content/schema";
 import { GROUP, answerCard, buyCards, onBoard, writesNumber, cardsReward, cardsWorth, deckOf, dueCards, freshCards, isRight, nextGroup, priceOf } from "./cards";
 import { cardPrice, economy, skillPrice } from "./economy";
-import { DAY_MS, canAfford, endTutorial, newGame, perMinuteOf, practiceDay, priceNow, settle, type GameState } from "./game";
+import { DAY_MS, advance, buy, canAfford, endTutorial, finishLesson, lessonChoices, newGame, perMinuteOf, practiceDay, priceNow, settle, type GameState } from "./game";
 import { S0 } from "./memory";
+import { Model } from "./planner";
 
 const pkg = { dag: dag as unknown as DagFile, cards: words, lessons: {}, kinds: {}, label: "" } as ContentPackage;
 const nodes = normalize(pkg), deck = deckOf(pkg), card = (id: string) => deck.find((c) => c.id === id)!;
@@ -34,10 +35,10 @@ describe("the cards", () => {
     expect(isRight(card("times:6,8"), "84")).toBe(false);
   });
 
-  it("are offered once a skill that uses them could be taught, the first of them to a new player", () => {
+  it("are offered after the skill that works them out, or before the one that looks them up, and none before a building", () => {
     const fresh = (x: GameState) => new Set(freshCards(x, deck).map((c) => c.id.split(":")[0]));
-    expect(fresh({ ...g, sites: {} })).toEqual(new Set(["plus", "shapename"]));
-    expect(freshCards({ ...g, sites: {} }, deck)[0].id).toBe("plus:2,2");
+    expect(fresh({ ...g, sites: {} })).toEqual(new Set());
+    expect(fresh(g)).toEqual(new Set(["plus", "shapename"]));
     expect(fresh({ ...g, sites: { ...g.sites, "multiply.1": "built", "multiply.3": "built" } })).toEqual(new Set(["plus", "shapename", "unit"]));
   });
 
@@ -73,15 +74,19 @@ describe("what a card is worth (docs/design.md)", () => {
     expect(priceNow(after)).toBeCloseTo(skillPrice(1 + GROUP / words.skillSteps), 9);
     expect(before).toBeCloseTo(skillPrice(1), 9);
   });
-  it("comes first: the tutorial's one coin buys exactly one, and the next is affordable within seconds", () => {
-    let x = endTutorial(newGame("grade4", nodes, cardsWorth(pkg)));
-    const ids = nextGroup(x, deck);
-    expect(ids).toEqual(["plus:2,2"]);
-    expect(canAfford(x, nodes[0])).toBe(false);
-    x = answerCard(buyCards(x, ids, nodes), ids[0], true, "good", nodes);
-    expect(x.coins.m).toBeLessThan(0.01);
-    for (let s = 0; s < 7; s++) x = settle({ ...x, offsetMs: x.offsetMs + 1000 }, nodes);
-    expect(nextGroup(x, deck)).toHaveLength(1);
+  it("follows the first skill, and is then affordable within seconds", () => {
+    const first = nodes.find((n) => n.id === pkg.cards!.first)!, model = new Model(nodes);
+    let x = endTutorial(advance(newGame("grade4", nodes, cardsWorth(pkg)), nodes, model));
+    expect(lessonChoices(x, nodes, model, first.id)).toEqual([first.id]);
+    expect(priceNow(x)).toBeCloseTo(x.coins.m, 9);
+    // failing it gives the coin back, for any other skill
+    const failed = finishLesson(buy(x, first), first, { pass: false, units: {} }, nodes).g, others = lessonChoices(failed, nodes, model, first.id);
+    expect(others.length).toBeGreaterThan(5);
+    expect(canAfford(failed, nodes.find((n) => n.id === others[0])!)).toBe(true);
+    x = finishLesson(buy(x, first), first, { pass: true, units: { [first.unit]: true } }, nodes).g;
+    expect(lessonChoices(x, nodes, model, first.id).length).toBeGreaterThan(5);
+    for (let s = 0; s < 30; s++) x = settle({ ...x, offsetMs: x.offsetMs + 1000 }, nodes);
+    expect(nextGroup(x, deck).length).toBeGreaterThan(0);
   });
   it("earns its share of a building and raises the rest by its share", () => {
     const { q, card: w } = economy(), one = perMinuteOf(g, nodes);

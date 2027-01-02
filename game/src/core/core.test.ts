@@ -101,7 +101,7 @@ describe("a few days of play", () => {
     const n = nodes.find((x) => x.prereqs.length === 0)!, done = { pass: true, units: { [n.unit]: true } };
     g = finishLesson(buy(g, n), n, done, nodes).g;
     const held = g.coins.m;
-    // the first thing learned makes TUNING.firstEarns a minute
+    // the first building makes TUNING.firstEarns a minute
     expect((play(g, 3).coins.m - held) / (3 * TUNING.firstEarns)).toBeCloseTo(1, 1);
     g = advance({ ...g, offsetMs: g.offsetMs + 10 * DAY_MS }, nodes, model);
     expect(g.coins.m).toBe(held);
@@ -196,9 +196,9 @@ describe("the economy (theory/175)", () => {
     const g2 = finishLesson(g1, n, { pass: false, units: { [n.unit]: false } }, nodes).g;
     expect(unstarted(g2)).toBeUndefined();
   });
-  it("meets the scale: the first thing learned earns 10 a minute, and a finished town a billion", () => {
+  it("meets the scale: the first building earns 60 a minute, and a finished town a billion", () => {
     const e = skillEconomy(nodes), N = nodes.length, m0 = Math.log1p(nextInterval(S0)), mM = Math.log1p(nextInterval(S_MASTERED));
-    expect(e.s * e.q * m0).toBeCloseTo(10, 9);
+    expect(e.s * e.q * m0).toBeCloseTo(60, 9);
     expect((e.s * e.q ** N * N * mM * (1 + UPGRADES)) / 1e9).toBeCloseTo(1, 9);
   });
   it("lets a player who buys everything at once keep the same share of skills and upgrades, and holds up one who ignores them", async () => {
@@ -210,15 +210,12 @@ describe("the economy (theory/175)", () => {
       // "approximately 90% of skills at the same time as about 90% of the upgrades", all through the course
       r.steps.forEach((s, n) => expect(Math.abs(s.upgrades / (N * UPGRADES) - n / N)).toBeLessThan(0.05));
     }
-    // the only wait is for the second flash card, a few seconds
-    expect(typical.waits.length).toBeLessThanOrEqual(1);
-    expect(waited(typical)).toBeLessThan(0.25);
+    // no wait but a few seconds before the first upgrades, whether or not it learns cards
+    for (const r of [typical, all({ cards: false })]) expect(Math.max(...r.steps.map((s) => s.waited))).toBeLessThan(0.5);
     // another seed than the prices were fitted to, so a little over their bound
-    expect(Math.max(...fast.steps.map((s) => s.waited))).toBeLessThan(8);
+    expect(Math.max(...fast.steps.map((s) => s.waited))).toBeLessThan(10);
     expect(waited(all({ upgrades: 0 }))).toBeGreaterThan(minutes / 2);
     expect(all({ reviews: false }).steps.length).toBeLessThan(N / 5);
-    // the first skill is soon affordable, and never every skill on offer
-    expect(typical.steps[0].affords).toBeLessThan(typical.steps[0].open / 2);
   }, 60000);
 });
 

@@ -42,8 +42,8 @@ export type GameState = {
   coins: Coins;
   /** The hidden things in town found so far, by name; each paid a bonus the first time. */
   found: string[];
-  /** Whether the tutorial is over, which gives the first coin. */
-  taught: boolean;
+  /** The parts of the tutorial read (ui/Tutorial.tsx); the end of the first gives the first coin. */
+  told: string[];
   /** Per skill, the memory of each of its hard problems the player has met, by problem id (note 129 §3;
    *  game/src/core/problems.ts): unmet problems are posed first, then the one least likely recalled. */
   problems: Record<string, Record<string, UnitMem>>;
@@ -94,15 +94,16 @@ export function dayKey(ms: number): string {
 export function newGame(content: string, nodes: Node[], cards?: CourseCards): GameState {
   const g: GameState = {
     content, offsetMs: 0, mem: {}, sites: {}, tick: 0,
-    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(), found: [], taught: false, problems: {}, cards: {},
+    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(), found: [], told: [], problems: {}, cards: {},
   };
   g.tick = nowDays(g);
   setSkillEconomy(skillEconomy(nodes, cards));
   return g;
 }
 
-/** End the tutorial, which pays the first coin. */
-export const endTutorial = (g: GameState): GameState => (g.taught ? g : { ...g, taught: true, coins: { ...g.coins, m: g.coins.m + START_COINS } });
+/** End a part of the tutorial; the end of the first pays the first coin. */
+export const endTutorial = (g: GameState, part = "start"): GameState =>
+  g.told.includes(part) ? g : { ...g, told: [...g.told, part], coins: { ...g.coins, m: g.coins.m + (part === "start" ? START_COINS : 0) } };
 
 /** Record that a hard problem of a skill was met, and how, at game time t in days (GameState.problems). */
 export const recordProblem = (g: GameState, skill: string, id: string, how: Exposure, t: number): GameState =>
@@ -171,17 +172,17 @@ export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r
 /** Plots offered for a lesson now: every skill on the frontier not yet built (design.md A4 "Buying skills":
  *  no limit on how many lessons a day). A lesson failed today waits for a later day ("Philosophy: mastery
  *  learning": a failed lesson ends for the day), while every other one stays on offer. */
-export function lessonChoices(g: GameState, nodes: Node[], model: Model): string[] {
+export function lessonChoices(g: GameState, nodes: Node[], model: Model, first?: string): string[] {
   if (!g.day) return [];
   const st = townState(model, g, practiceDay(g).at);
   const today = latticeDay(nowMs(g));
   const failed = new Set(g.events.filter((e) => e.kind === "lesson" && e.ok === false && latticeDay(e.t * DAY_MS) === today).map((e) => e.node));
   const order = frontier(model, st);
-  return order.filter((i) => nodes[i].facts.every((c) => g.cards[c])).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built" && !failed.has(id));
+  return order.filter((i) => nodes[i].facts.every((c) => g.cards[c])).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built" && !failed.has(id) && (id === first || !first || learnedCount(g) > 0 || failed.has(first)));
 }
 
 /** The next skill's price now: P₁·r^n after n bought, the first free. */
-export const priceNow = (g: GameState) => skillPrice(position(g.sites, g.cards));
+export const priceNow = (g: GameState) => skillPrice(learnedCount(g) ? position(g.sites, g.cards) : 0);
 
 export const canAfford = (g: GameState, n: Node) => g.sites[n.id] === "laid" || affords(g.coins, priceNow(g));
 
@@ -254,6 +255,8 @@ export function finishLesson(g: GameState, n: Node, out: Outcome, nodes: Node[])
   // A passed lesson builds the building, which adds to the income from now on; a failed one builds nothing.
   const sites = { ...g.sites, [n.id]: out.pass ? "built" as const : "laid" as const };
   const next: GameState = { ...g, mem, sites, lessonsDone: g.lessonsDone + 1 };
+  // With no building yet nothing comes in, so a failed first lesson gives its coin back for another skill.
+  if (!learnedCount(next)) next.coins = { ...g.coins, m: Math.max(g.coins.m, START_COINS) };
   const perMinute = perMinuteOf(next, nodes) - perMinuteOf(g, nodes);
   const failedUnits = out.pass ? [] : Object.entries(out.units).filter(([u, ok]) => !ok && u !== n.unit).map(([u]) => u);
   next.events = [...next.events, { t, kind: "lesson", node: n.id, ok: out.pass, perMinute, ...(failedUnits.length ? { failed: failedUnits } : {}) }];

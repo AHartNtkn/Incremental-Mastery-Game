@@ -1,8 +1,8 @@
 // Flash cards: the facts to recall (dag.json `cards`; docs/design.md "What a card is worth"). A placeholder: enough to
 // learn and recall them, before they have a place in town and the board to be written on.
 //
-// - A card is offered as soon as one of the skills that use its fact could be taught. So the first thing a new player
-//   buys is a card (docs/theory/176).
+// - A card whose fact a skill works out is offered once that skill is learned. One that skills only look up is offered as
+//   soon as one of them could be taught, since its problems need the fact. None comes before the first building.
 // - A new card is bought, shown, and then asked for among the others of its group. It is learned when it is first
 //   recalled, which leaves the memory of a lesson that taught it. From then on its reviews come at FSRS-6's intervals.
 // - It is mastered by a right answer in good time on a later day, and a miss takes that away.
@@ -35,7 +35,7 @@ export function deckOf(pkg: ContentPackage): FlashCard[] {
     return {
       id: c.id, asks: [says(c.given), ...flipped],
       answer: digits ? String(Number(c.answer.filter((x) => x !== "_").join(""))) : c.answer.map((x) => word(x)).join(" "),
-      opens: c.skills.map((s) => prereqs.get(s) ?? []),
+      opens: c.skills.map((s) => (c.worked ? [s] : prereqs.get(s) ?? [])),
     };
   });
 }
@@ -43,7 +43,7 @@ export function deckOf(pkg: ContentPackage): FlashCard[] {
 /** The subject's cards as its economy counts them: what each is worth, what opens it, and its expected minutes, a lesson
  *  being the card shown and then asked. */
 export const cardsWorth = (pkg: ContentPackage): CourseCards => ({
-  worth: pkg.cards ? 1 / pkg.cards.skillSteps : 0,
+  worth: pkg.cards ? 1 / pkg.cards.skillSteps : 0, first: pkg.cards?.first,
   list: deckOf(pkg).map((c) => {
     const pace = pkg.players?.wordsPerMinute ?? Infinity, review = parOf(c, pace);
     return { id: c.id, opens: c.opens, minutes: { lesson: readMinutes(c.asks[0], pace) + DONE_MINUTES + review, review } };
@@ -53,6 +53,7 @@ export const cardsWorth = (pkg: ContentPackage): CourseCards => ({
 /** The cards offered to learn: those bought and not yet recalled first. */
 export function freshCards(g: GameState, deck: FlashCard[]): FlashCard[] {
   const built = (id: string) => g.sites[id] === "built";
+  if (!Object.keys(g.sites).some(built)) return [];
   return [...deck.filter((c) => g.cards[c.id] === null), ...deck.filter((c) => g.cards[c.id] === undefined && c.opens.some((s) => s.every(built)))];
 }
 

@@ -87,7 +87,8 @@ input.wide { width: 14em; }
 .picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; } .picks .buy { padding: 4px 10px; font-size: 13px; }
 .flourish { font-size: 13px; pointer-events: none; }
 .hud .first { animation: bob 1.6s ease-in-out infinite; }
-.tutorial p { margin: 0; }
+.tutorial { text-align: center; } .tutorial p, .tutorial h2 { margin: 0; } .tutorial .actions { justify-content: center; }
+.tutorial .picture { height: 110px; display: grid; place-items: center; font-size: 64px; } .tutorial .picture img, .tutorial .picture svg { height: 110px; max-width: 100%; image-rendering: pixelated; }
 .buyable { font-size: 14px; pointer-events: none; animation: bob 1.6s ease-in-out infinite; }
 
 .veil { position: absolute; inset: 0; z-index: 2; background: rgba(20, 30, 15, .28); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }

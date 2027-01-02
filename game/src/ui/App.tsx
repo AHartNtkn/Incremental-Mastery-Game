@@ -35,8 +35,8 @@ function load(pkg: ContentPackage, nodes: Node[]): GameState {
       const ids = new Set(pkg.dag.nodes.map((n) => n.id));
       const sites = Object.fromEntries(Object.entries(g.sites).filter(([id]) => ids.has(id)));
       // a town from before the tutorial starts with enough for a few skills, at its own prices
-      const coins = g.taught !== undefined ? g.coins : { ...(g.found ? g.coins : newCoins()), m: 5 * skillPrice(Object.keys(sites).length) };
-      if (g.content === pkg.dag.subject) return { ...g, cards: g.cards ?? {}, sites, coins, found: g.found ?? [], taught: g.taught ?? Object.keys(sites).length > 0 };
+      const coins = g.told ? g.coins : { ...(g.found ? g.coins : newCoins()), m: 5 * skillPrice(Object.keys(sites).length) };
+      if (g.content === pkg.dag.subject) return { ...g, cards: g.cards ?? {}, sites, coins, found: g.found ?? [], told: g.told ?? (Object.keys(sites).length ? ["start", "built", "review"] : []) };
     }
   } catch {
     /* a fresh town */
@@ -116,22 +116,27 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     if (perMinute >= 0.5) setGain({ text: `+${coins(perMinute)} a minute`, k: Date.now() });
   };
 
-  const price = priceNow(g);
+  const price = priceNow(g), first = pkg.cards?.first;
   // a skill with no problems can't be taught or tested, so nothing is offered on it (src/content/package.ts)
   const reviews = pendingReviews(g).filter((id) => byId.get(id)?.taught);
-  const choices = lessonChoices(g, nodes, model).filter((id) => byId.get(id)?.taught);
+  const choices = lessonChoices(g, nodes, model, first).filter((id) => byId.get(id)?.taught);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const builtOn = builtDays(g.events);
   // The music gains each neighborhood's instrument with its first building, and there is none while a problem is open.
   const instruments = [...new Set(g.events.flatMap((e) => (e.kind === "lesson" && e.ok && e.node && town.neighborhoodOf[e.node] ? [town.neighborhoodOf[e.node].instrument] : [])))].join();
   useEffect(() => setInstruments(instruments ? instruments.split(",") : []), [instruments]);
-  const studying = !!open || !!playing || recalling || !g.taught;
+  // the part of the tutorial to read now, once nothing else has the player's eye
+  const busy = !!open || !!playing || recalling || !!arriving;
+  const part = !g.told.includes("start") ? "start" as const : busy ? undefined
+    : built.length > 0 && !g.told.includes("built") ? "built" as const
+    : (reviews.length > 0 || dueCards(g, deck).length > 0) && !g.told.includes("review") ? "review" as const : undefined;
+  const studying = !!open || !!playing || recalling || !!part;
   useEffect(() => { setMusic(!studying); return () => setMusic(false); }, [studying]);
   const cardsDue = dueCards(g, deck).length, cardsNew = freshCards(g, deck).length;
   const perMinute = perMinuteOf(g, nodes);
   // The first time something hidden in town is found, it pays a few coins.
   const onFound = (name: string) => {
-    if (!g.taught || g.found.includes(name)) return;
+    if (part || g.found.includes(name)) return;
     play("collect");
     setGain({ text: `+${coins(bonusNow(g))}`, k: Date.now() });
     setG((x) => find(x, nodes, name));
@@ -246,7 +251,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           {coins(g.coins.m)}
         </div>
         <div className="rate">
-          {`+${coins(perMinute)} a minute${reviews.length ? `. Research restarts ${reviews.length} building${reviews.length === 1 ? "" : "s"}` : ""}`}
+          {`+${coins(perMinute)} a minute${reviews.length ? `. ${reviews.length === 1 ? "1 building is" : `${reviews.length} buildings are`} waiting for you` : ""}`}
         </div>
         <div className="daybar" title="A new day brings the day's new plots and research">
           <span className="meter"><i style={{ width: `${100 * day.fill}%` }} /></span>
@@ -254,7 +259,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
         </div>
         {(cardsDue > 0 || cardsNew > 0) && (
           <button className={Object.keys(g.cards).length ? undefined : "first"} onClick={() => { setPeek(null); setNote(null); setMonument(null); setRecalling(true); }}>
-            {!Object.keys(g.cards).length ? "🃏 Learn a flash card" : `🃏 ${[cardsDue && `${cardsDue} to recall`, cardsNew && `${cardsNew} new`].filter(Boolean).join(", ")}`}
+            {!Object.keys(g.cards).length ? "🃏 Flash cards" : `🃏 ${[cardsDue && `${cardsDue} to recall`, cardsNew && `${cardsNew} new`].filter(Boolean).join(", ")}`}
           </button>
         )}
         {gain && <div key={gain.k} className="gain">{gain.text}</div>}
@@ -295,7 +300,8 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           onAnswer={(id, ok, grade) => { const next = answerCard(g, id, ok, grade, nodes); setG((x) => answerCard(x, id, ok, grade, nodes)); flash(perMinuteOf(next, nodes) - perMinuteOf(g, nodes)); }}
           onClose={() => setRecalling(false)} />
       )}
-      {!g.taught && <Tutorial onDone={() => { play("collect"); setG(endTutorial); setGain({ text: `+${coins(START_COINS)}`, k: Date.now() }); }} />}
+      {part && <Tutorial key={part} part={part} plot={town.plots[part === "start" && first ? first : built[0]?.id ?? nodes[0].id]}
+        onDone={() => { if (part === "start") { play("collect"); setGain({ text: `+${coins(START_COINS)}`, k: Date.now() }); } setG((x) => endTutorial(x, part)); }} />}
       {card && open && (
         <Card
           key={open.id + open.kind}

@@ -28,11 +28,12 @@ export type SkillEconomy = { s: number; q: number; skills: number[]; upgrades: n
 
 type Minutes = { lesson: number; review: number };
 type CourseNode = { id: string; prereqs: string[]; after: string[]; facts?: string[]; minutes?: Minutes };
-/** A course's flash cards: what each counts for, and each one's minutes and the skills that open it, any one list. */
-export type CourseCards = { worth: number; list: { id: string; opens: string[][]; minutes: Minutes }[] };
+/** A course's flash cards: what each counts for, and each one's minutes and the skills that open it, any one list. None
+ *  opens before the first building. `first`: the skill a new player is offered, on its own. */
+export type CourseCards = { worth: number; first?: string; list: { id: string; opens: string[][]; minutes: Minutes }[] };
 const NO_CARDS: CourseCards = { worth: 0, list: [] };
 
-/** The coins a new player has once the tutorial is over: what the first thing to buy costs. */
+/** The coins a new player has once the tutorial is over: what the first skill costs. */
 export const START_COINS = 1;
 
 /** RUNS sets only the calculation's resolution: how many seeded players prices are held to. */
@@ -48,7 +49,7 @@ function timed(nodes: CourseNode[]): (CourseNode & { minutes: Minutes })[] {
 }
 
 /** How a simulated player differs from the typical one. */
-export type Habits = { /** times the standard minutes */ pace?: number; reviews?: boolean; /** the most it buys for a building */ upgrades?: number };
+export type Habits = { /** times the standard minutes */ pace?: number; reviews?: boolean; /** whether it learns cards before a skill looks their fact up */ cards?: boolean; /** the most it buys for a building */ upgrades?: number };
 /** One skill bought: what the town earned before it, waits left out; the minutes waited since the last one; the play so
  *  far; the upgrades bought; and the skills open, with how many of them the coins held would buy. */
 export type Step = { day: number; earned: number; waited: number; minutes: number; upgrades: number; cards: number; open: number; affords: number };
@@ -63,7 +64,7 @@ export type Run = { steps: Step[]; waits: { at: number; long: number }[]; earned
 export function simulate(course: CourseNode[], deck: CourseCards, e: SkillEconomy, seed: number, habits: Habits = {}): Run {
   let x = seed;
   const rand = () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648);
-  const { pace = 1, reviews = true, upgrades = UPGRADES } = habits;
+  const { pace = 1, reviews = true, cards: eager = true, upgrades = UPGRADES } = habits;
   type Known = { s: number; d: number; last: number; due: number; makes: number; review: number; mastered: boolean; level: number; most: number; worth: number };
   const nodes = timed(course), ids = new Set(nodes.map((n) => n.id)), town = new Map<string, Known>(), run: Run = { steps: [], waits: [], earned: 0 };
   const ladder = Array.from({ length: UPGRADES }, (_, l) => Math.pow(e.h, l)), makes = (stab: number) => Math.log1p(nextInterval(stab));
@@ -106,13 +107,14 @@ export function simulate(course: CourseNode[], deck: CourseCards, e: SkillEconom
     }
     const before = town.size;
     for (;;) {
-      const card = left().find((c) => c.opens.some((l) => l.every((k) => town.has(k))));
+      const ready = (n: CourseNode) => !town.has(n.id) && n.prereqs.every((p) => town.get(p)?.mastered) && n.after.every((p) => town.has(p));
+      const card = built ? left().find((c) => (eager || nodes.some((n) => ready(n) && n.facts?.includes(c.id))) && c.opens.some((l) => l.every((k) => town.has(k)))) : undefined;
       if (card) {
         if (!save(deck.worth * skill())) return run;
         learn(card.id, card.minutes, deck.worth, 0);
         continue;
       }
-      const open = nodes.filter((n) => !town.has(n.id) && n.prereqs.every((p) => town.get(p)?.mastered) && n.after.every((p) => town.has(p)) && (n.facts ?? []).every((f) => town.has(f)));
+      const open = nodes.filter((n) => ready(n) && (n.facts ?? []).every((f) => town.has(f)) && (built > 0 || !deck.first || n.id === deck.first));
       if (!open.length) break;
       const price = skill();
       if (!save(price)) return run;
@@ -161,24 +163,21 @@ function workOut(nodes: CourseNode[], cards: CourseCards): SkillEconomy {
   const N = nodes.length + cards.list.length * cards.worth;
   if (nodes.length < 1 + 1) throw new Error("an economy needs at least two skills");
   const m0 = Math.log1p(nextInterval(S0)), mM = Math.log1p(nextInterval(S_MASTERED));
-  // The first thing bought is a flash card when one is open to a new player, and otherwise a skill. It costs START_COINS.
-  const first = cards.list.some((c) => c.opens.some((l) => !l.length)) ? cards.worth : 1;
-  // The scale: the first thing makes first·s·q^first·m₀ = FIRST_EARNS a minute; all buildings with every upgrade,
+  // The scale: the first building makes s·q·m₀ = TUNING.firstEarns a minute; all of them with every upgrade,
   // s·q^N·N·m_M·(1 + UPGRADES) = END_PLAY_EARNS.
-  const q = Math.pow((END_PLAY_EARNS * m0 * first) / (TUNING.firstEarns * N * mM * (1 + UPGRADES)), 1 / (N - first));
-  const s = TUNING.firstEarns / (first * Math.pow(q, first) * m0);
+  const q = Math.pow((END_PLAY_EARNS * m0) / (TUNING.firstEarns * N * mM * (1 + UPGRADES)), 1 / (N - 1)), s = TUNING.firstEarns / (q * m0);
   const h = Math.pow(TUNING.lastUpgrade, 1 / (UPGRADES - 1)), ladder = Array.from({ length: UPGRADES }, (_, l) => Math.pow(h, l)).reduce((a, x) => a + x, 0);
-  const seeds = Array.from({ length: RUNS }, (_, k) => 97 * (k + 1)), opening = (2 * START_COINS) / first;
-  /** Prices from a budget for each skill and the twelve upgrades that go with it, half for each. The first is fixed by
-   *  what the first thing costs, and none is less. */
+  const seeds = Array.from({ length: RUNS }, (_, k) => 97 * (k + 1)), opening = 2 * START_COINS, least = opening / (cards.worth || 1);
+  /** Prices from a budget for each skill and the twelve upgrades that go with it, half for each. The first skill costs
+   *  START_COINS, and no flash card after it costs less than that. */
   const priced = (budget: number[], k = 1): SkillEconomy => {
-    const own = budget.map((b, n) => (n ? Math.max(opening, b * k) : opening)), last = own.at(-1)!, rise = Math.pow(last / own[0], 1 / (nodes.length - 1));
+    const own = budget.map((b, n) => (n ? Math.max(least, b * k) : opening)), last = own.at(-1)!, rise = Math.pow(last / own[1], 1 / (nodes.length - 1));
     const all = [...own, ...Array.from({ length: Math.ceil(N - nodes.length) + 1 }, (_, i) => last * Math.pow(rise, i + 1))];
     const upgrades = Array.from({ length: UPGRADES * nodes.length }, (_, J) => priceAt(all, J / UPGRADES) / 2 / ladder);
     return { s, q, h, skills: all.map((b) => b / 2), upgrades, card: cards.worth };
   };
   // What is earned depends on the prices, and the prices on what is earned: repeated until they agree.
-  let budget = Array.from({ length: nodes.length }, (_, n) => opening * Math.pow(q, n));
+  let budget = Array.from({ length: nodes.length }, (_, n) => least * Math.pow(q, n));
   for (let round = 0; round < 12; round++) {
     const runs = seeds.map((x) => simulate(nodes, cards, priced(budget), x, { pace: TUNING.fastPace })), count = Math.min(...runs.map((r) => r.steps.length));
     const worth = steadySlopes(Array.from({ length: count + 1 }, (_, n) => runs.reduce((a, r) => a + (r.steps[n]?.earned ?? r.earned), 0) / RUNS));

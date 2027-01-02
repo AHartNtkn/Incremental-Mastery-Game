@@ -4,23 +4,34 @@
 Replaces the start and the first-lesson end of the scale in note 175. Its pricing rule stands.
 
 **What governs.** The project lead, 2027-01-02: "a short tutorial (the game isn't that complicated, so only explain the minimum
-that's needed to know) and after this short tutorial, the player gets one gold. The first flash card/fact unlock could cost
-one gold." Still in force: being unable to do anything after a few simple tasks is not tolerable (2027-01-01).
+that's needed to know) and after this short tutorial, the player gets one gold." Then, on a first version whose coin bought a
+flash card: "Minimal doesn't mean extremely dense, we can unpack this to be more accessible"; "I was assuming there were already
+things to memorize at the beginning? If not, then we can make the first purchase a skill instead. But, conceptually, it makes
+sense for flash cards to be very cheap and rapid to buy early on." Still in force: being unable to do anything after a few simple
+tasks is not tolerable (2027-01-01).
 
-**§1 The order.** A new player has no coins. The tutorial is one page, and ending it pays 1 coin, which buys exactly one
-flash card. So cards have to be open to a new player: a card is offered as soon as a skill that uses its fact could be
-taught, where before, a fact that a skill works out waited for that skill. Grade 4 opens with 41 cards, the sums first.
+**§1 The order.** Nothing needs memorizing at the start of grade 4: its sums are facts that a skill works out, and a card for
+one opens once that skill is learned. So the coin buys a skill. A course names it (`first` in `cards.json`); in grade 4 it is
+"Count on", which works the sums out and so opens 36 of them as cards. It is the only skill on offer until a building
+stands. A player who fails it gets the coin back and chooses among all the open skills, since the lesson can't be taken again
+that day. No card is offered before the first building.
 
-**§2 The first coins.** A card costs its fraction of a skill (1/47), so a first card at 1 coin makes the first skill cost 47.
-The first card makes 10 coins a minute, one every 6 seconds, so the next card is affordable about as soon as the player looks
-for it. This replaces the first building making 1 a minute; a building makes 47 times a card, and the end stays at a billion
-a minute.
+In a subject whose flash cards a beginner can start with, the first purchase is a card (the project lead, 2027-01-02: "for dags
+with flash cards, those should be where the player starts"). No subject has any yet, so the code only starts with a skill. Grade 4's
+five cards that wait for no skill name four-sided shapes in terms of parallel sides, which a beginner may not know.
 
-**§3 What the prices count.** The simulated player of note 175 now learns the cards too, before the skills since they are cheaper,
-and reviews them. In a course with no card open at the start, the first skill costs the coin.
+**§2 The tutorial.** It is read when it is needed. Before the first lesson, three pages: a book is a lesson; a lesson becomes a
+building, which earns coins; here is a coin. Once the first building stands, two: what to buy for it, and flash cards. Once the
+first review is due, one. Each page explains one thing next to its picture.
 
-Grade 4, simulated: the only wait of the typical player in the whole course is the 6 seconds before the second card. A player who
-wants a skill at once can pay for it after about 8 cards, 2 minutes in. One who buys everything in order learns all 41 cards
-first and takes the first skill after 15 minutes. Skills and upgrades keep equal shares all through (10:10, 25:25, 50:50,
-90:90). Twice as fast: 20 minutes of waiting over the course, 6 at most at a time. No upgrades: 1,416. The facts run ahead
-of both, 45% of them by the end of day one, since they are small and most of the sums are open at once.
+**§3 The first coins.** The first skill costs 1 coin and the first building makes 60 a minute, one a second. Later prices follow
+note 175, with a floor that keeps any card from costing less than 1 coin. The second skill costs 927 coins and a card about 20,
+so a card takes 20 seconds of earning without upgrades and under 2 with them.
+
+**§4 What the prices count.** The simulated player of note 175 learns the cards too, before the skills since they are cheaper, and
+reviews them.
+
+Grade 4, simulated: the typical player waits 0.1 minutes in the whole course. After the first skill they learn the 41 open cards and
+take the second skill at 15.8 minutes; one who leaves the cards alone takes it at 5.8, and doesn't wait either. Skills and
+upgrades keep equal shares all through (10:10, 25:25, 50:50, 90:90). Twice as fast: 41 minutes of waiting over the course, 8
+at most at a time. No upgrades: 1,816.
