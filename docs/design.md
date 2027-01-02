@@ -131,7 +131,7 @@
 
 **Twelve upgrades per building.** Each building has twelve coin upgrades.
 
-**Upgrades weigh as much as puzzles.** When every upgrade is bought, the upgrades together multiply the town's coin income by as much as all the puzzles do when every one is solved as well as it can be. The last few upgrades of a building may add only a little.
+**Upgrades weigh as much as puzzles.** When every upgrade is bought, the upgrades together multiply the town's coin income by as much as all the puzzles do when every one is solved as well as it can be. Every upgrade adds the same amount to its building: as much as the building makes with no upgrades. So a building with all twelve makes thirteen times as much as it would with none.
 
 ### A9. Monuments and puzzles
 
