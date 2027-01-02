@@ -127,7 +127,7 @@
 
 ### A8. Coins
 
-**What coins buy.** Each building has its own set of coin upgrades, mostly visual touches like gardens, trees and better roads, and each one raises the town's coin income. You choose which upgrades to buy and in what order. An upgrade's price depends both on how many things you've bought in total, counting each monument bought as one purchase, and on how many upgrades its own building already has. Puzzle scores never affect prices. So a building's 11th upgrade can cost more than a new building's first, and late in the game you may be able to buy a new building's early upgrades relatively cheaply.
+**Buying upgrades.** Each building has its own set of coin upgrades, mostly visual touches like gardens, trees and better roads, and each one raises the town's coin income. You choose which upgrades to buy and in what order. Each upgrade or monument you buy raises the price of every upgrade after it. Buying a skill doesn't. An upgrade also costs more the more upgrades its building already has, so a new building's first upgrade always costs less than another building's 11th. Puzzle scores never affect prices.
 
 **Twelve upgrades per building.** Each building has twelve coin upgrades.
 
