@@ -78,6 +78,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [hushed, setHushed] = useState(isQuiet);
   const deck = useMemo(() => deckOf(pkg), [pkg]);
   const [recalling, setRecalling] = useState(false);
+  const [anew, setAnew] = useState(false);
   const [playing, setPlaying] = useState<string | null>(null);
   // the building or upgrade arriving now; it starts once its card is closed, and a tap ends it, but moving the view doesn't
   const [arriving, setArriving] = useState<Arriving | undefined>();
@@ -324,6 +325,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
       <button className="corner mute" aria-pressed={hushed} aria-label="Sound off" title={hushed ? "Sound on" : "Sound off"} onClick={() => { setQuiet(!hushed); setHushed(!hushed); }}>{hushed ? "🔇" : "🔉"}</button>
       {/* Prototype only: move the clock on a day, to see what the town does over time. */}
       <button className="corner ffwd" aria-label="Skip ahead a day" title="Skip ahead a day" onClick={() => setG((x) => advance({ ...x, offsetMs: x.offsetMs + DAY_MS }, nodes, model))}>⏩</button>
+      {/* Prototype only: a new town from the tutorial on, after a second tap. */}
+      <button className="corner anew" aria-label="Start a new town" title="Start a new town" onBlur={() => setAnew(false)}
+        onClick={() => { if (!anew) return setAnew(true); setAnew(false); setOpen(null); setPeek(null); setNote(null); setG(() => advance(newGame(pkg.dag.subject, nodes, cardsWorth(pkg)), nodes, model)); }}>{anew ? "New town?" : "🌱"}</button>
       {dev && <DevTools g={g} setG={setG} pkg={pkg} nodes={nodes} onArrive={() => {
         const last = g.events.filter((e) => e.kind === "lesson" && e.ok && e.node && byId.has(e.node)).at(-1);
         if (last) setArriving({ id: last.node!, label: `+${coins(last.perMinute ?? 0)} a minute`, k: Date.now() });
