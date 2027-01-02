@@ -32,7 +32,7 @@
 
 **Performance pays.** The town's income grows with how well all its skills are known. A good review, which pushes the next review further off, raises income from then on, and a failed review lowers it. A faster player earns better ratings, so the town earns more, by a factor worked out from the game's other constraints.
 
-**Waiting is never the best strategy.** Each purchase makes every later purchase more expensive by the same factor, so coins saved up without playing buy little, and a player who stops studying falls behind. Anything can eventually be bought just by waiting, but only after a wait no reasonable player would sit through. How long that is gets worked out by a well-defined method, not picked. Aside from needing a building's skill before buying its upgrades and a monument's skills before buying that monument, that wait is the only barrier: no other progress locks are added.
+**Waiting is never the best strategy.** Prices rise about as fast as the town's earnings do, so a player who waits instead of learning can buy little. Buildings also stop earning when their reviews come due, so without reviews the income runs out. Aside from needing a building's skill before buying its upgrades and a monument's skills before buying that monument, price is the only barrier: no other progress locks are added.
 
 **Everything is bought at the same rate.** Prices are set for a player who buys everything as soon as they can afford it. All through the game, that player has about the same share of the skills, the upgrades and the puzzles: when they have 90% of the skills, they have about 90% of the upgrades and 90% of the puzzles. How long the lessons and reviews take sets the pace, and prices are worked out from what the town earns in that time.
 
