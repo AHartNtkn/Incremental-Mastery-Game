@@ -115,7 +115,6 @@ class Speller:
         """sizes: {number: how many rows}. given: {op: {row: the symbols a problem may have there}}"""
         self.book, self.sizes = book, sizes
         self.held = self.symbols(given)
-        self.cache = {}
 
     def numbers(self, op):
         return [TALL] if self.book.ops[op]["tall"] else [n for n in self.sizes if n != TALL]
@@ -340,8 +339,7 @@ def squares(sizes):
     for n, size in sizes.items():
         for row in "0" + rows_of(size):
             for c in range(WIDTH):
-                if c < LETTER or row == "0" or row:
-                    yield n, row, c
+                yield n, row, c
 
 
 def named(square):
@@ -374,9 +372,9 @@ def relations(sizes, used):
         yield name, out
 
 
-def write_out(speller, width, height, symbols=()):
-    """The whole file"""
-    sizes, rules = speller.sizes, list(dict.fromkeys(r.text() for _, r in speller.every()))
+def write_out(speller, width, height, rules=None):
+    """The whole file, or one with only these rules"""
+    sizes, rules = speller.sizes, rules or list(dict.fromkeys(r.text() for _, r in speller.every()))
     used = set(re.findall(r"([a-z]+\d*)\(", "\n".join(rules)))
     lines = [f"sheet {width} {height}"]
     corners = layout(sizes, width, height)
@@ -387,7 +385,7 @@ def write_out(speller, width, height, symbols=()):
     for name, rows in relations(sizes, used):
         lines.append(f"relation {name} {len(rows[0])}")
         lines += [f"holds {name} " + " ".join(map(named, cells)) for cells in rows]
-    seen = {s for r in rules for s in re.findall(r" : (\S+?)(?=,\s| =>|$)", r)} | set(symbols)
+    seen = {s for r in rules for s in re.findall(r" : (\S+?)(?=,\s| =>|$)", r)} | {s for symbols in speller.held.values() for s in symbols} | set("*0" + TALL_ROWS) | set(sizes)
     return "\n".join([*lines, "symbols " + " ".join(sorted(seen)), *("rule " + r for r in rules)]) + "\n"
 
 

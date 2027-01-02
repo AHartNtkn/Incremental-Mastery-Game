@@ -1,4 +1,4 @@
-"""Each task of problems.py as what stands on the page at the start, and how its answer is read off the page."""
+"""Each task as what stands on the page at the start, and how its answer is read off the page."""
 import random
 import sys
 from pathlib import Path
@@ -6,7 +6,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "procedure"), str(ROOT / "content/grade4/methods")]
 import pages as OLD  # noqa: E402
-import problems  # noqa: E402
 from program import UNITS, P  # noqa: E402
 from rules import HALF, NUMBERS, PLACES, TALL, TOP, Page  # noqa: E402
 
@@ -170,6 +169,11 @@ def asks(i, many):
     yield from OLD.draw(i, many)
 
 
+def problems(many):
+    """Every problem with one-digit facts, the rare ones, and many of each other kind"""
+    return [*OLD.digits(), *((t, OLD.ask_of(t, g)) for t, g in OLD.RARE), *((OLD.KINDS[i][0], a) for i in range(len(OLD.KINDS)) for a in asks(i, many))]
+
+
 def solve(task, ask, rng=None, boxes=BOXES, both_rows=True):
     op, rows = start(task, ask, both_rows)
     page = Page(P, op, rows, boxes=(0, *boxes) if P.ops[op]["tall"] else boxes, rng=rng)
@@ -194,9 +198,9 @@ def given():
 SHEET = 74, 105
 
 
-def speller():
+def speller(boxes=BOXES):
     from spell import Speller
-    return Speller(P, {TALL: P.ops["plottotal"]["size"], **dict(zip(NUMBERS, BOXES))}, given())
+    return Speller(P, {TALL: P.ops["plottotal"]["size"], **dict(zip(NUMBERS, boxes))}, given())
 
 
 def main(path):
