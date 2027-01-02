@@ -4,13 +4,13 @@ import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
 import { setSkillEconomy, skillEconomy, skillPrice, START_COINS, TUNING, starters } from "../core/economy";
 import {
-  DAY_MS, advance, bonusNow, buildReward, endTutorial, find, nowDays, perMinuteOf, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
+  DAY_MS, advance, bonusNow, buildReward, endTutorial, find, nowDays, perMinuteOf, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, practiceDay, priceNow,
   pendingReviews, researchForecast, reviewReward, type GameState,
 } from "../core/game";
 import { lasts, soundsOf, type Arriving } from "./Arrival";
 import { isQuiet, play, setInstruments, setMusic, setQuiet } from "./sound";
 import { lessMotion } from "./motion";
-import { Town, type Offer, type PlotView } from "./Town";
+import { Town, type CardsView, type Offer, type PlotView } from "./Town";
 import { townOf } from "../content/town";
 import { builtDays, monumentNeeds, monumentOpen } from "../content/monuments";
 import { Card } from "./Card";
@@ -19,8 +19,9 @@ import { canBuy, canBuyMonument, newCoins, setCoinSchedule, setPuzzles, type Coi
 import { gap } from "../core/puzzles";
 import { MonumentPanel, PuzzleCard, monumentLabel } from "./Monument";
 import { noSchedule } from "../core/coin-schedule";
-import { answerCard, buyCards, cardsWorth, deckOf, dueCards, freshCards } from "../core/cards";
-import { FlashCards } from "./FlashCards";
+import { answerCard, buyCards, cardStates, cardsReward, cardsWorth, deckOf, dueCards, freshCards, nextGroup, priceOf } from "../core/cards";
+import { nextInterval } from "../core/memory";
+import { FlashCards, toLearn, toRecall, type Turn } from "./FlashCards";
 import { Tutorial } from "./Tutorial";
 import { countdown, dayBar, researchBar } from "./clock";
 
@@ -77,7 +78,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const [monument, setMonument] = useState<string | null>(null);
   const [hushed, setHushed] = useState(isQuiet);
   const deck = useMemo(() => deckOf(pkg), [pkg]);
-  const [recalling, setRecalling] = useState(false);
+  const cardById = useMemo(() => new Map(deck.map((c) => [c.id, c])), [deck]);
+  const [recalling, setRecalling] = useState<{ name: string; turns: Turn[] } | null>(null);
+  const [look, setLook] = useState<{ x: number; y: number; k: number }>();
   const [anew, setAnew] = useState(false);
   const [playing, setPlaying] = useState<string | null>(null);
   // the building or upgrade arriving now; it starts once its card is closed, and a tap ends it, but moving the view doesn't
@@ -126,13 +129,12 @@ export function App({ pkg }: { pkg: ContentPackage }) {
   const instruments = [...new Set(g.events.flatMap((e) => (e.kind === "lesson" && e.ok && e.node && town.neighborhoodOf[e.node] ? [town.neighborhoodOf[e.node].instrument] : [])))].join();
   useEffect(() => setInstruments(instruments ? instruments.split(",") : []), [instruments]);
   // the part of the tutorial to read now, once nothing else has the player's eye
-  const busy = !!open || !!playing || recalling || !!arriving;
+  const busy = !!open || !!playing || !!recalling || !!arriving;
   const part = !g.told.includes("start") ? "start" as const : busy ? undefined
     : built.length > 0 && !g.told.includes("built") ? "built" as const
     : (reviews.length > 0 || dueCards(g, deck).length > 0) && !g.told.includes("review") ? "review" as const : undefined;
-  const studying = !!open || !!playing || recalling || !!part;
+  const studying = !!open || !!playing || !!recalling || !!part;
   useEffect(() => { setMusic(!studying); return () => setMusic(false); }, [studying]);
-  const cardsDue = dueCards(g, deck).length, cardsNew = freshCards(g, deck).length;
   const perMinute = perMinuteOf(g, nodes);
   // The first time something hidden in town is found, it pays a few coins.
   const onFound = (name: string) => {
@@ -181,6 +183,35 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     }];
   });
 
+  // The flash cards, by the place in town they stand in: how each looks, and what the place offers. Recalling comes first.
+  const states = cardStates(g, deck);
+  const cardsAt = (place: string) => Object.keys(town.cards[place].at).flatMap((id) => cardById.get(id) ?? []);
+  const cardViews: CardsView[] = Object.keys(town.cards).map((id) => {
+    const here = cardsAt(id), due = here.filter((c) => states.get(c.id) === "due").length, next = freshCards(g, here)[0];
+    let offer: Offer | undefined;
+    if (due) offer = { kind: "research", label: `${due} to recall` };
+    else if (next) {
+      const group = nextGroup(g, here), ids = group.length ? group : [next.id], price = priceOf(g, ids);
+      offer = { kind: "build", label: `${ids.length} new: ${price ? coins(price) : "paid"}\n+${coins(cardsReward(g, ids, nodes))} a minute`, dim: !group.length };
+    }
+    return { id, states: new Map(here.flatMap((c) => { const s = states.get(c.id); return s ? [[c.id, s] as const] : []; })), offer };
+  });
+  const onCard = (place: string, id: string) => {
+    setPeek(null); setNote(null); setMonument(null);
+    const { name } = town.cards[place], here = cardsAt(place), state = states.get(id);
+    const begin = (turns: Turn[]) => setRecalling({ name, turns });
+    if (state === "due") return begin(toRecall(dueCards(g, here).sort((a, b) => Number(b.id === id) - Number(a.id === id))));
+    const m = g.cards[id];
+    // what it asks, without its answer: seeing that now would spoil the next check
+    const days = m ? Math.ceil(m.last + nextInterval(m.s) - practiceDay(g).at) : 0;
+    if (m) return setNote({ title: cardById.get(id)!.asks[0].replace("{a}", "?"), text: `You know this one. It comes up again ${days > 1 ? `in ${days} days` : "tomorrow"}.` });
+    const group = nextGroup(g, here, id);
+    if (!group.length) return setNote({ title: name, text: shortOf(priceOf(g, [id])) });
+    setG((x) => buyCards(x, group, nodes));
+    begin(toLearn(group.map((c) => cardById.get(c)!)));
+  };
+  const shortOf = (price: number) => { const short = price - g.coins.m; return `${coins(short)} to go${perMinute > 0 ? `, ${countdown((short / perMinute) * 60_000)} of play at the town's income now` : ""}.`; };
+
   const onOffer = (id: string) => {
     setPeek(null);
     setNote(null);
@@ -195,8 +226,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     if (paid !== undefined && paid !== id)
       return setNote({ title: n.title, text: `First take the lesson you paid for: ${byId.get(paid)!.title}.` });
     if (!canAfford(g, n)) {
-      const short = price - g.coins.m;
-      return setNote({ title: n.title, text: `${coins(short)} to go${perMinute > 0 ? `, ${countdown((short / perMinute) * 60_000)} of play at the town's income now` : ""}. ${reviews.length ? "Research" : "Upgrades"} will raise it.` });
+      return setNote({ title: n.title, text: `${shortOf(price)} ${reviews.length ? "Research" : "Upgrades"} will raise it.` });
     }
     const first = g.sites[id] !== "laid";
     if (first) setG((x) => buy(x, n));
@@ -240,6 +270,9 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           const bought = g.coins.monuments.includes(m.id);
           return { id: m.id, open, offer: label ? { kind: bought ? "research" : "build", label, dim: !bought && !canBuyMonument(g.coins, m.id, open) } : undefined };
         })}
+        cards={cardViews}
+        look={look}
+        onCard={onCard}
         onTap={endArrival}
         onOffer={onOffer}
         onFound={onFound}
@@ -257,11 +290,6 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           <span className="meter"><i style={{ width: `${100 * day.fill}%` }} /></span>
           <span className="rate">{`${ICON.day} New day in ${countdown(day.left)}`}</span>
         </div>
-        {(cardsDue > 0 || cardsNew > 0) && (
-          <button className={Object.keys(g.cards).length ? undefined : "first"} onClick={() => { setPeek(null); setNote(null); setMonument(null); setRecalling(true); }}>
-            {!Object.keys(g.cards).length ? "🃏 Flash cards" : `🃏 ${[cardsDue && `${cardsDue} to recall`, cardsNew && `${cardsNew} new`].filter(Boolean).join(", ")}`}
-          </button>
-        )}
         {gain && <div key={gain.k} className="gain">{gain.text}</div>}
       </div>
       {peek && byId.get(peek.id) && (
@@ -295,13 +323,16 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           onClose={() => setPlaying(null)} />
       )}
       {recalling && (
-        <FlashCards g={g} deck={deck} nodes={nodes} wordsPerMinute={pkg.players?.wordsPerMinute}
-          onBuy={(ids) => setG((x) => buyCards(x, ids, nodes))}
+        <FlashCards name={recalling.name} turns={recalling.turns} wordsPerMinute={pkg.players?.wordsPerMinute}
           onAnswer={(id, ok, grade) => { const next = answerCard(g, id, ok, grade, nodes); setG((x) => answerCard(x, id, ok, grade, nodes)); flash(perMinuteOf(next, nodes) - perMinuteOf(g, nodes)); }}
-          onClose={() => setRecalling(false)} />
+          onClose={() => setRecalling(null)} />
       )}
-      {part && <Tutorial key={part} part={part} plot={town.plots[part === "start" ? start[0] : built[0]?.id ?? nodes[0].id]}
-        onDone={() => { if (part === "start") { play("collect"); setGain({ text: `+${coins(START_COINS)}`, k: Date.now() }); } setG((x) => endTutorial(x, part)); }} />}
+      {part && <Tutorial key={part} part={part} plot={town.plots[part === "start" ? start[0] : built[0]?.id ?? nodes[0].id]} card={Object.values(town.cards)[0]?.looks.open.art}
+        onDone={() => {
+          // the first cards are the next thing to buy, so they are shown
+          const beds = part === "built" && cardViews.flatMap((v) => Object.entries(town.cards[v.id].at).filter(([id]) => v.states.get(id) === "open").slice(0, 1).map(([, at]) => at))[0];
+          if (beds) setLook({ ...beds, k: Date.now() });
+           if (part === "start") { play("collect"); setGain({ text: `+${coins(START_COINS)}`, k: Date.now() }); } setG((x) => endTutorial(x, part)); }} />}
       {card && open && (
         <Card
           key={open.id + open.kind}

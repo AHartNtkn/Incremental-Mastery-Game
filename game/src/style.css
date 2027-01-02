@@ -43,7 +43,7 @@ input.wide { width: 14em; }
 .ground { fill: var(--beyond); }
 .city { pointer-events: none; } .city image, .plot image { image-rendering: pixelated; }
 .hit { fill: transparent; }
-.plot { cursor: pointer; }
+.plot, .cards { cursor: pointer; }
 .town .bar-bg { fill: #fbfcf7; stroke: #2b2f26; stroke-width: 1.4; paint-order: stroke; } .bar-fg { fill: var(--filling); } .bar.full .bar-fg { fill: var(--ready); }
 .count { font: 800 10px var(--font); fill: #2b2f26; stroke: #fbfcf7; stroke-width: 2.5px; stroke-linejoin: round; paint-order: stroke; font-variant-numeric: tabular-nums; pointer-events: none; }
 .hall { cursor: pointer; }
@@ -86,9 +86,8 @@ input.wide { width: 14em; }
 .levels { display: grid; gap: 4px; } .levels > small { color: var(--muted); font-size: 12px; }
 .picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; } .picks .buy { padding: 4px 10px; font-size: 13px; }
 .flourish { font-size: 13px; pointer-events: none; }
-.hud .first { animation: bob 1.6s ease-in-out infinite; }
 .tutorial { text-align: center; } .tutorial p, .tutorial h2 { margin: 0; } .tutorial .actions { justify-content: center; }
-.tutorial .picture { height: 110px; display: grid; place-items: center; font-size: 64px; } .tutorial .picture img, .tutorial .picture svg { height: 110px; max-width: 100%; image-rendering: pixelated; }
+.tutorial .picture { height: 110px; display: grid; place-items: center; font-size: 64px; } .tutorial .picture image { image-rendering: pixelated; } .tutorial .picture img, .tutorial .picture svg { height: 110px; max-width: 100%; image-rendering: pixelated; }
 .buyable { font-size: 14px; pointer-events: none; animation: bob 1.6s ease-in-out infinite; }
 
 .veil { position: absolute; inset: 0; z-index: 2; background: rgba(20, 30, 15, .28); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
@@ -134,6 +133,6 @@ input.wide { width: 14em; }
 .scorechart .bar-bg { fill: var(--line); } .scorechart .bar-fg { fill: #3d7a4f; }
 .problem { display: grid; gap: 12px; }
 
-/* flash cards, a placeholder (src/ui/FlashCards.tsx) */
+/* flash cards (src/ui/FlashCards.tsx) */
 .flash { margin: 18px 0; font-size: 26px; font-weight: 700; text-align: center; line-height: 1.6; }
 .flash input { font: inherit; width: 5.5em; padding: 2px 8px; text-align: center; color: var(--ink); background: transparent; border: 0; border-bottom: 3px solid var(--accent); }

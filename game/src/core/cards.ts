@@ -1,5 +1,5 @@
-// Flash cards: the facts to recall (dag.json `cards`; docs/design.md "What a card is worth"). A placeholder: enough to
-// learn and recall them, before they have a place in town and the board to be written on.
+// Flash cards: the facts to recall (dag.json `cards`; docs/design.md "What a card is worth"). Each stands in the town as
+// something small, such as a tree (layout.json `cards`), and is bought, learned and recalled by tapping it.
 //
 // - A card whose fact a skill works out is offered once that skill is learned. One that skills only look up is offered as
 //   soon as one of them could be taught, since its problems need the fact. None comes before the first building.
@@ -13,7 +13,7 @@ import { affords, pay } from "./coins";
 import { D_LESSON, S0, nextInterval, observe, observeSameDay, type Grade } from "./memory";
 import { gradeOf, readMinutes } from "./pace";
 import { DONE_MINUTES, DROP_MINUTES } from "./constants.generated";
-import type { ContentPackage, Node } from "../content/schema";
+import type { CardState, ContentPackage, Node } from "../content/schema";
 
 /** A card as the player meets it. `asks` are its sentences, "{a}" where the answer goes: two when it can be asked either way round. */
 export type FlashCard = { id: string; asks: string[]; answer: string; opens: string[][] };
@@ -64,12 +64,23 @@ export function dueCards(g: GameState, deck: FlashCard[]): FlashCard[] {
   return deck.filter((c) => over(c) >= 0).sort((a, b) => over(b) - over(a));
 }
 
+/** How each card offered, bought or learned looks in the town; one that isn't open yet has no look. */
+export function cardStates(g: GameState, deck: FlashCard[]): Map<string, CardState> {
+  const due = new Set(dueCards(g, deck).map((c) => c.id)), fresh = new Set(freshCards(g, deck).map((c) => c.id));
+  return new Map(deck.flatMap((c): [string, CardState][] => {
+    const m = g.cards[c.id];
+    return m ? [[c.id, due.has(c.id) ? "due" : m.mastered ? "mastered" : "learned"]] : fresh.has(c.id) ? [[c.id, m === null ? "new" : "open"]] : [];
+  }));
+}
+
 /** What the cards not yet paid for among `ids` cost together. */
 export const priceOf = (g: GameState, ids: string[]) => cardPrice(position(g.sites, g.cards), ids.filter((id) => g.cards[id] === undefined).length);
 
-/** The next group to learn: as many as the town can pay for. */
-export function nextGroup(g: GameState, deck: FlashCard[]): string[] {
-  const ids = freshCards(g, deck).slice(0, GROUP).map((c) => c.id);
+/** The next group of `deck` to learn, as many as the town can pay for: those bought before, then the one tapped, then the rest in
+ *  order. So a tap anywhere among them costs the same, and the one tapped is asked first where it can be. */
+export function nextGroup(g: GameState, deck: FlashCard[], tapped?: string): string[] {
+  const rank = (c: FlashCard) => (g.cards[c.id] === null ? 0 : 2) + (c.id === tapped ? 0 : 1);
+  const ids = freshCards(g, deck).sort((a, b) => rank(a) - rank(b)).slice(0, GROUP).map((c) => c.id);
   while (ids.length && !affords(g.coins, priceOf(g, ids))) ids.pop();
   return ids;
 }

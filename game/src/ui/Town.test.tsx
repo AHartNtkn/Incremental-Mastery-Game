@@ -65,3 +65,18 @@ describe("the town draws the town file's monuments", () => {
     expect(drawn()).not.toContain("bar full");
   });
 });
+
+describe("the flash cards in the town", () => {
+  const sprite = (src: string) => ({ src, width: 10, height: 90 });
+  const t = townOf(nodes, { ...STUB.town!, layout: { ...STUB.town!.layout, cards: { grove: { name: "Grove", art: "tree", at: { a: { x: 0, y: 0 }, b: { x: 20, y: 0 }, c: { x: 90, y: 0 } } } } },
+    art: { ...STUB.town!.art, ...Object.fromEntries(["open", "new", "learned", "mastered", "due"].map((s) => [`scenery/tree-${s}`, sprite(`${s}.png`)])) } });
+  it("stand where the town file places them, looking as far along as they are, once they are open", () => {
+    const html = renderToStaticMarkup(createElement(Town, { plots: [], town: t, monuments: [], onOffer: () => {}, onBuilding: () => {}, onGround: () => {},
+      cards: [{ id: "grove", states: new Map([["a", "learned"], ["b", "due"]]), offer: { kind: "research", label: "1 to recall" } }] }));
+    expect(html).toContain('href="learned.png" x="-5"');
+    expect(html).toContain('href="due.png" x="15"');
+    expect(html).not.toContain("open.png");
+    expect(html).toMatch(/translate\(20,\d+\).*1 to recall/);
+    expect(t.cards.grove.room).toBe(20);
+  });
+});

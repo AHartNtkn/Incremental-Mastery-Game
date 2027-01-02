@@ -56,7 +56,10 @@ export function assemble(subject: string, dag: DagFile, parts: SubjectParts, tow
   // what is no skill of this subject, refuses here too, before the town is drawn.
   const nodes = normalize(pkg), t = townOf(nodes, pkg.town ?? {});
   for (const m of t.monuments) monumentNeeds(m, pkg.puzzles!, nodes);
-  deckOf(pkg); // refuses a card with no words
+  // deckOf refuses a card with no words; and a card with no place in the town could never be learned
+  const placed = new Set(Object.values(t.cards).flatMap((p) => Object.keys(p.at)));
+  const homeless = deckOf(pkg).filter((c) => !placed.has(c.id)).map((c) => c.id);
+  if (homeless.length) throw new Error(`town layout.json has no place for ${homeless.length} card(s): ${homeless.slice(0, 5).join(", ")}`);
   // A skill with no problems can't be taught yet, and is not offered.
   const taught = nodes.filter((n) => n.taught).length;
   if (taught < nodes.length) notes.push(`${taught} of ${nodes.length} skills have problems so far.`);

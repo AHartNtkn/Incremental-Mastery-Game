@@ -78,8 +78,11 @@ export type Neighborhood = { name: string; instrument: string; colour?: string; 
  *  the view keeps to; the neighborhoods by id; the streets, as points and the pairs of points they join; and what always
  *  stands along them, each a sprite of scenery/. `greens` are the open places, each a middle and a size, where nothing
  *  stands and people may gather. A spot's and a plot's `width` is the room a building and its upgrades have, in units of
- *  ten pixels (game/tools/art/LOOK.md). */
+ *  ten pixels (game/tools/art/LOOK.md). `cards` is where the flash cards stand, by place: each card's own spot by card id, in the
+ *  order they are learned; the sprites scenery/<art>-<state> for each CardState; and where the place's offer is written, or
+ *  without one, under the first of its things that wait. */
 export type Layout = {
+  cards?: Record<string, { name: string; art: string; label?: Point; at: Record<string, Point> }>;
   hall?: Point; ground?: Point; city?: Point & { w: number; h: number };
   neighborhoods?: Record<string, Neighborhood>;
   streets?: { points: [number, number][]; links: [number, number][] };
@@ -87,6 +90,10 @@ export type Layout = {
   props?: (Point & { art: string })[];
   plots?: Record<string, Point & { neighborhood?: string; width?: number }>;
 };
+
+/** How a card's thing in the town looks: on offer, bought and not yet recalled, learned, mastered, or due to be recalled. */
+export const CARD_STATES = ["open", "new", "learned", "mastered", "due"] as const;
+export type CardState = (typeof CARD_STATES)[number];
 
 /** buildings/<node>/building.json: the building's own upgrades (design.md A8: twelve, which the player buys in
  *  any order; every building has the same number), and where an upgrade with no image shows its icon, in the

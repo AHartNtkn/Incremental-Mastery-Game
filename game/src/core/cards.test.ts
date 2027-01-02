@@ -3,7 +3,7 @@ import dag from "../../../content/grade4/dag.json";
 import words from "../../content/grade4/cards.json";
 import type { ContentPackage, DagFile } from "../content/schema";
 import { normalize } from "../content/schema";
-import { GROUP, answerCard, buyCards, onBoard, writesNumber, cardsReward, cardsWorth, deckOf, dueCards, freshCards, isRight, nextGroup, priceOf } from "./cards";
+import { GROUP, answerCard, buyCards, cardStates, onBoard, writesNumber, cardsReward, cardsWorth, deckOf, dueCards, freshCards, isRight, nextGroup, priceOf } from "./cards";
 import { cardPrice, economy, skillPrice } from "./economy";
 import { DAY_MS, advance, buy, canAfford, endTutorial, finishLesson, lessonChoices, newGame, perMinuteOf, practiceDay, priceNow, settle, type GameState } from "./game";
 import { starters } from "./economy";
@@ -59,6 +59,28 @@ describe("the cards", () => {
     g = answerCard(g, id, true, "good", nodes);
     expect(g.cards[id]!.mastered).toBe(true);
     expect(dueCards(g, deck)).toEqual([]);
+  });
+});
+
+describe("a card in the town", () => {
+  it("shows from when it is offered, and looks as far along as it is", () => {
+    const look = (id: string, x = g) => cardStates(x, deck).get(id), id = "plus:2,3";
+    expect([look(id), look("times:2,3")]).toEqual(["open", undefined]);
+    g = buyCards(g, [id], nodes);
+    expect(look(id)).toBe("new");
+    g = answerCard(g, id, true, "good", nodes);
+    expect(look(id)).toBe("learned");
+    g = at(g, 30);
+    expect(look(id)).toBe("due");
+    expect(look(id, answerCard(g, id, true, "good", nodes))).toBe("mastered");
+  });
+  it("is in the group a tap on it learns, which costs what any tap there does", () => {
+    const sums = deck.filter((c) => c.id.startsWith("plus:"));
+    expect(nextGroup(g, sums, "plus:7,8")).toEqual(["plus:7,8", "plus:2,2", "plus:2,3", "plus:2,4"]);
+    g = buyCards(g, ["plus:2,2", "plus:5,5"], nodes);
+    expect(nextGroup(g, sums, "plus:7,8")).toEqual(["plus:2,2", "plus:5,5", "plus:7,8", "plus:2,3"]);
+    expect(nextGroup(g, sums, "plus:5,5")[0]).toBe("plus:5,5");
+    expect(priceOf(g, nextGroup(g, sums, "plus:7,8"))).toBe(priceOf(g, nextGroup(g, sums)));
   });
 });
 

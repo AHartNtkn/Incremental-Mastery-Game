@@ -12,6 +12,7 @@
 // size differs from its building's stops the game from loading, naming the file.
 
 import type { Look } from "../life/figure";
+import { CARD_STATES, type CardState } from "./schema";
 import type { BuildingLife, Home, HiddenFile, Flourish, Layout, LifeFiles, Monument, Neighborhood, Node, Point, Sprite, TownFiles } from "./schema";
 import { TOWN_DEFAULTS, type TownDefaults } from "./art";
 
@@ -38,6 +39,8 @@ export type Town = {
   neighborhoodOf: Record<string, Neighborhood>;
   /** What stands on each spot until a plot does. */
   until: (Point & Standing)[];
+  /** Where the flash cards stand, by place, how each state of one looks, and how far around one a tap is meant for it. */
+  cards: Record<string, { name: string; label?: Point; at: Record<string, Point>; looks: Record<CardState, Standing>; room: number }>;
   /** What always stands along the streets. */
   props: (Point & { art: Sprite })[];
   /** The streets, as points and the pairs of points they join. */
@@ -63,6 +66,9 @@ export type Town = {
 
 /** How far a building's canvas reaches around its plot: what a town with no plan of its own is framed by. */
 const REACH = 120;
+
+/** How wide the part of something small that answers a tap is, in town units, where its neighbors leave room. */
+const FINGER = 34;
 
 /** The folder of a skill's building: its id, with a dash for a colon, which some systems refuse in a path. */
 const folderOf = (id: string) => id.replaceAll(":", "-");
@@ -142,6 +148,10 @@ export function townOf(nodes: Node[], files: TownFiles = {}, defaults: TownDefau
     neighborhoodOf,
     until: Object.values(layout.neighborhoods ?? {}).flatMap((h) => h.spots ?? []).flatMap((s) => (s.until ? [{ x: s.x, y: s.y, ...named(s.until) }] : [])),
     props: (layout.props ?? []).map((p) => ({ x: p.x, y: p.y, art: named(p.art).art })),
+    cards: Object.fromEntries(Object.entries(layout.cards ?? {}).map(([id, { art, ...place }]) => {
+      const all = Object.values(place.at), gaps = all.flatMap((p, i) => all.slice(0, i).map((q) => Math.hypot(p.x - q.x, p.y - q.y)));
+      return [id, { ...place, looks: Object.fromEntries(CARD_STATES.map((s) => [s, named(`${art}-${s}`)])) as Record<CardState, Standing>, room: Math.min(FINGER, ...gaps) }];
+    })),
     streets: layout.streets,
     greens: (layout.greens ?? []).map((g) => ({ x: g.x, y: g.y, neighborhood: layout.neighborhoods?.[g.neighborhood] })),
     life: files.life,

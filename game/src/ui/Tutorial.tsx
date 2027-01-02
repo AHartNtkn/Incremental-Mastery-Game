@@ -3,6 +3,7 @@
 // review is due. Each page explains one thing, next to its picture.
 
 import { useState, type ReactNode } from "react";
+import type { Sprite } from "../content/schema";
 import type { Building } from "../content/town";
 import { ShutBook } from "./Arrival";
 
@@ -20,25 +21,26 @@ export const TUTORIAL: Record<"start" | "built" | "review", { pages: Page[]; don
   built: {
     pages: [
       { title: "Your first building", picture: "building", text: ["It is earning coins now. You can see how many you have at the top of the screen.", "Tap the building to buy something for it, such as a tree or a lantern. Each thing you add makes the building earn more."] },
-      { title: "Flash cards", picture: "card", text: ["A flash card has one small fact to remember, such as 2 + 2 = 4.", "To get cards, tap the button with the 🃏 at the top of the screen. They cost much less than books, and each one you learn earns a few coins too."] },
+      { title: "Flash cards", picture: "card", text: ["A flash card has one small fact to remember, such as 2 + 2 = 4. Each one is something small in town. Every sum, for example, is a tree in the orchard.", "Tap a seedling to buy a few cards and learn them. The price is written beside the orchard. Flash cards cost much less than books, and each one you learn earns a few coins too."] },
     ],
     done: "Keep playing",
   },
   review: {
     pages: [
-      { title: "Do you still remember?", picture: "building", text: ["After a while, the game checks that you still remember what you learned. Until you answer, that building or flash card stops earning.", "Tap a glowing building and solve one problem. For flash cards, tap the 🃏 button. If you get it right, it earns coins again, and the next check comes later."] },
+      { title: "Do you still remember?", picture: "building", text: ["After a while, the game checks that you still remember what you learned. Until you answer, that building or flash card stops earning.", "Tap a glowing building and solve one problem. A flash card glows too, and if it is a tree, it droops. Tap it and give the answer. If you get it right, it earns coins again, and the next check comes later."] },
     ],
     done: "Keep playing",
   },
 };
 
-export function Tutorial({ part, plot, onDone }: { part: keyof typeof TUTORIAL; plot?: Building; onDone: () => void }) {
-  const { pages, done } = TUTORIAL[part];
+export function Tutorial({ part, plot, card, onDone }: { part: keyof typeof TUTORIAL; plot?: Building; /** A flash card as it stands in town before it is bought; without one, the town has none. */ card?: Sprite; onDone: () => void }) {
+  const done = TUTORIAL[part].done, pages = TUTORIAL[part].pages.filter((p) => p.picture !== "card" || card);
   const [at, setAt] = useState(0), page = pages[at], last = at === pages.length - 1;
   const house = plot?.building && <img src={plot.building.src} alt="" />;
   const pictures: Record<Page["picture"], ReactNode> = {
     book: plot?.arriving && <svg viewBox="-75 0 150 95" aria-hidden><ShutBook sprite={plot.arriving} /></svg>,
-    building: house, coin: <span aria-hidden>🪙</span>, card: <span aria-hidden>🃏</span>,
+    building: house, coin: <span aria-hidden>🪙</span>, // small things are drawn on a canvas around their place, their foot 40 below it, so this is the part with something on it
+    card: card && <svg viewBox={`${card.width / 2 - 13} ${card.height / 2 + 20} 26 24`} aria-hidden><image href={card.src} width={card.width} height={card.height} /></svg>,
   };
   return (
     <div className="veil">

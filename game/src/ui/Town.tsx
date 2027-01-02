@@ -10,7 +10,7 @@
 // of what comes when it fills, so the player can always tell that it is moving and what comes next.
 
 import { memo, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
-import type { Flourish, Node, Point, Sprite } from "../content/schema";
+import type { CardState, Flourish, Node, Point, Sprite } from "../content/schema";
 import type { Standing, Town as TownLayout } from "../content/town";
 import { GLIDE, PopUp, PopUpgrade, ShutBook, useBookEdge, type Arriving, type Under } from "./Arrival";
 import { barAt, type Block } from "./bars";
@@ -39,6 +39,9 @@ export type PlotView = {
   /** Its next coin level is open and affordable now (principle 13: a returning player sees what coins buy). */
   buyable?: boolean;
 };
+
+/** One of the places flash cards stand in, such as an orchard: how each card that shows looks, by card id, and what the place offers. */
+export type CardsView = { id: string; states: Map<string, CardState>; offer?: Offer };
 
 /** What a place offers, written small under it. */
 const Words = ({ of, y }: { of: Offer; y: number }) => <text y={y} textAnchor="middle" className={`count offer${of.dim ? " dim" : ""}`}>{of.label}</text>;
@@ -86,6 +89,9 @@ const City = memo(function City({ stands, ground, city, layer }: { layer: RefObj
 }, (a, b) => a.ground === b.ground && a.city === b.city && signature(a.stands) === signature(b.stands));
 const signature = (all: Stands[]) => all.map((s) => `${s.key}${s.glows ? "*" : ""}@${s.x},${s.y}:${s.art?.src ?? ""}+${s.over?.map((u) => u.src).join("+") ?? ""}`).join("|");
 
+/** How far below its place something small meets the ground (game/tools/art/LOOK.md). */
+const FOOT = 40;
+
 /** How far past the edge a building's place can be while enough of it is still in view to be seen, in town units. */
 const SEEN = 30;
 
@@ -95,6 +101,12 @@ export function Town(props: {
   /** Each monument of the town file and whether it is open (its puzzle's units learned); only open ones show,
    *  with what they offer (its price, or what its puzzle adds) when there is something. */
   monuments: { id: string; open: boolean; offer?: Offer }[];
+  /** The places flash cards stand in. */
+  cards?: CardsView[];
+  /** Somewhere to look now; `k` tells one time from the next. */
+  look?: Point & { k: number };
+  /** Something a flash card is was tapped. */
+  onCard?: (place: string, card: string) => void;
   /** What is arriving now (Arrival.tsx). While a building arrives, the plots it opened and everything on offer wait. */
   arriving?: Arriving;
   /** What the residents' day is kept under between visits; without it, it starts over. */
@@ -120,8 +132,19 @@ export function Town(props: {
   const views = coming ? props.plots.filter((p) => p.node.id === coming.id || drawn.current.has(p.node.id)) : props.plots;
   useEffect(() => { if (!coming) drawn.current = new Set(props.plots.map((p) => p.node.id)); });
 
+  // Each place of flash cards, with the first of its things that its offer is about.
+  const beds = (props.cards ?? []).map((v) => {
+    const place = props.town.cards[v.id], all = Object.entries(place.at).flatMap(([id, at]) => { const state = v.states.get(id); return state ? [{ id, at, state }] : []; });
+    const first = (...states: CardState[]) => all.find((c) => states.includes(c.state));
+    return { ...v, place, all, first: v.offer && (v.offer.kind === "research" ? first("due") : first("new") ?? first("open")) };
+  });
+  const looked = useRef(new Map<string, CardState>());
+  const before = looked.current;
+  useEffect(() => { looked.current = new Map(beds.flatMap((b) => b.all.map((c) => [c.id, c.state] as const))); });
+
   const svg = useRef<SVGSVGElement>(null);
-  const camera = useCamera(svg, city, hall, views.filter((p) => p.offer).map((p) => plots[p.node.id]), () => props.onTap?.());
+  const camera = useCamera(svg, city, hall, [...views.filter((p) => p.offer).map((p) => plots[p.node.id]), ...beds.flatMap((b) => b.first?.at ?? [])], () => props.onTap?.());
+  useEffect(() => { if (props.look) camera.goTo({ x: props.look.x, y: props.look.y }); }, [props.look?.k]); // eslint-disable-line react-hooks/exhaustive-deps
   const spot = coming && plots[coming.id];
   // Where the building arrives is where the player looks from then on, unless it was in view already.
   useEffect(() => { if (spot && !inside(camera.frame, spot, 90)) camera.goTo(spot); }, [coming?.k]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -144,6 +167,9 @@ export function Town(props: {
     ...props.town.props.map((p, i) => ({ key: `prop${i}`, ...p })),
     ...props.town.until.filter((s) => !taken.has(`${s.x},${s.y}`)).map((s) => ({ key: `until${s.x},${s.y}`, ...s })),
     ...shown.map((m) => ({ key: `monument:${m.id}`, x: m.x, y: m.y, ...props.town.monumentArt[m.id], fresh: true, glows: !coming && offerOf.get(m.id)?.kind === "build" && !offerOf.get(m.id)!.dim })),
+    ...beds.flatMap((b) => b.all.map((c): Stands => ({
+      key: `card:${c.id}:${c.state}`, x: c.at.x, y: c.at.y, ...b.place.looks[c.state], glows: !coming && c.state === "due", fresh: before.size > 0 && before.get(c.id) !== c.state,
+    }))),
     ...views.map((p): Stands => {
       const id = p.node.id, at = plots[id], cover = props.town.neighborhoodOf[id]?.colour, base = { x: at.x, y: at.y };
       if (id === coming?.id) return { ...base, key: `${id}:arriving${coming.k}`, moving: <PopUp sprite={at.arriving} cover={cover} ground={under(at)} label={coming.label} after={<Art sprite={at.ground} />} /> };
@@ -166,6 +192,7 @@ export function Town(props: {
   // What can be done now and is out of view: an arrow on each side of the screen that has any, clear of what lies over the town.
   const offers = [
     ...views.flatMap((p) => (p.offer && !p.offer.dim ? [{ ...plots[p.node.id], kind: p.offer.kind }] : [])),
+    ...beds.flatMap((b) => (b.first && !b.offer!.dim ? [{ ...b.first.at, kind: b.offer!.kind }] : [])),
     ...shown.flatMap((m) => { const o = offerOf.get(m.id); return o && !o.dim ? [{ x: m.x, y: m.y, kind: o.kind }] : []; }),
   ];
   const [over, setOver] = useState<Box[]>([]);
@@ -177,8 +204,12 @@ export function Town(props: {
     return () => watch.disconnect();
   }, [camera.screen]);
   const arrows = coming || props.still ? [] : arrowsTo(offers.filter((o) => !inside(f, o, -SEEN)), middle(f), camera.screen, over);
-  // the buildings a bar must keep clear of
-  const blocks: Block[] = [{ ...hall, width: 14 }, ...shown.map((m) => ({ x: m.x, y: m.y, width: 10 })), ...views.filter((p) => p.state === "built").map((p) => plots[p.node.id])];
+  // the buildings, and the far edge of each orchard, that a bar must keep clear of
+  const blocks: Block[] = [{ ...hall, width: 14 }, ...beds.flatMap((b) => {
+    if (!b.place.label) return [];
+    const all = Object.values(b.place.at), xs = all.map((p) => p.x), left = Math.min(...xs), right = Math.max(...xs);
+    return [{ x: (left + right) / 2, y: Math.min(...all.map((p) => p.y)), width: (right - left + b.place.room) / 10 }];
+  }), ...shown.map((m) => ({ x: m.x, y: m.y, width: 10 })), ...views.filter((p) => p.state === "built").map((p) => plots[p.node.id])];
 
   return (
     <>
@@ -213,6 +244,23 @@ export function Town(props: {
               )}
               {p.state !== "built" && !rising && p.offer && <BookWords of={p.offer} book={at.arriving} own={at} blocks={blocks} k={k} />}
               {p.state === "built" && !rising && p.buyable && !p.offer && <g transform={`translate(30,-26) scale(${k})`}><text textAnchor="middle" className="buyable">🪙</text></g>}
+            </g>
+          );
+        })}
+        {beds.map((b) => {
+          const wide = b.place.room, at = b.place.label ?? b.first?.at;
+          return (
+            <g key={b.id} className="cards">
+              {b.all.map((c) => {
+                const tap = () => props.onCard?.(b.id, c.id);
+                return (
+                  <rect key={c.id} className="hit" x={c.at.x - wide / 2} y={c.at.y + FOOT + 4 - wide} width={wide} height={wide}
+                    onClick={(e) => { e.stopPropagation(); tap(); }} {...(["due", "new", "open"].includes(c.state) && asButton(`${b.place.name}: ${{ due: "recall", new: "learn", open: "buy" }[c.state as "due"]}`, tap))} />
+                );
+              })}
+              {b.offer && b.first && at && !coming && (
+                <g transform={`translate(${at.x},${at.y + FOOT + 2}) scale(${k})`} onClick={(e) => { e.stopPropagation(); props.onCard?.(b.id, b.first!.id); }}>{b.offer.label.split("\n").map((l, i) => <Words key={i} of={{ ...b.offer!, label: l }} y={10 + 12 * i} />)}</g>
+              )}
             </g>
           );
         })}
