@@ -46,7 +46,7 @@ export const START_COINS = 1;
 
 /** These set only the calculation's resolution: how many seeded players prices are held to, and how many times
  *  prices and earnings are worked out from each other. */
-const RUNS = 3, ROUNDS = 12;
+const RUNS = 5, ROUNDS = 9;
 
 /** Lessons and reviews in standard minutes, for a skill with no problems to time: the mean of those that have them
  *  (nobody can take it, so it sets no price), or one minute each in a course with none. */

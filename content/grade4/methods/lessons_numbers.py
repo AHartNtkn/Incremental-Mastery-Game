@@ -20,66 +20,108 @@ def F(a, b):
 
 # ---- dividing by a longer number --------------------------------------------------------------------------------------------------
 
-def tries(n, d):
-    """The guesses the program makes for how often d fits in n, less than ten times: from the first digits, then one fewer."""
+def first_digits(n, d):
+    """What a guess for how often d fits in n, less than ten times, is made from: d's first two digits, what stands over the first one, and the next digit of n."""
     e = len(str(d)) - 1
-    h, first = n // 10 ** (e + 1), int(str(d)[0])
-    g = (10 * h + digit(n, e)) // first if h < first else 9
-    return list(range(g, n // d - 1, -1))
+    return digit(d, e), digit(d, e - 1), n // 10 ** e, digit(n, e - 1)
 
 
-def first_guess(n, d):
-    e = len(str(d)) - 1
-    front, first = n // 10 ** e, int(str(d)[0])
-    if front // 10 < first:
-        return f"How many {d}s fit in {n}? Guess from the first digits: {first} fits in {front} {front // first} time{'' if front // first == 1 else 's'}."
-    return f"How many {d}s fit in {n}? {first} fits in {front} ten times or more, but one digit goes up to 9: guess 9."
+def leaves(n, d, g):
+    """What is left where d's first digit stands when it is taken g times, with the next digit of n beside it."""
+    y, _, front, x = first_digits(n, d)
+    return 10 * (front - g * y) + x
 
 
-def attempts(n, d, gs, guess=True):
-    rows = []
-    for k, g in enumerate(gs):
-        if k:
-            rows.append(("guess", g, f"{(g + 1) * d} is past {n}, so {g + 1} is too many. Try one fewer."))
-        elif guess:
-            rows.append(("guess", g, first_guess(n, d)))
-        rows.append((f"×{g}", g * d, f"Try it: how much is {g} times {d}?"))
-    g = gs[-1]
-    rows.append(("left", n - g * d, f"{g * d} isn't past {n}, so {g} times fits. Take it from {n} to see what is left."))
-    return rows
+def guesses(n, d):
+    """The program's guesses: how often d's first digit goes, and then one fewer until d's next digit fits as well."""
+    y, z, front, _ = first_digits(n, d)
+    out = [min(9, front // y)]
+    while out[-1] * z > leaves(n, d, out[-1]):
+        out.append(out[-1] - 1)
+    return out
 
 
-def once(*pairs):
-    rows = [r for n, d in pairs for r in attempts(n, d, tries(n, d))[:-1]]
-    return slots([f"{d} in {n}: ▢▢ times" for n, d in pairs], "How many times does it go?", [n // d for n, d in pairs], shown(rows, "The largest guess that isn't past the number is how many times it goes."))
+def guess(*pairs):
+    rows, got = [], []
+    for n, d in pairs:
+        y, z, front, x = first_digits(n, d)
+        g, have = guesses(n, d)[0], leaves(n, d, guesses(n, d)[0])
+        ok = g * z <= have
+        goes = f"How often does {y}, the first digit of {d}, go into {front}?"
+        rows += [("guess", g, f"{goes} One digit goes up to 9, so guess 9." if front >= 10 * y else goes), ("left", have, f"{g} times {y} is {g * y}, so {front - g * y} of the {front} is left. Set the next digit, {x}, beside it."),
+                 (f"{g}×{z}", g * z, f"Now the next digit of {d}: how much is {g} times {z}?"), ("fits?", "✓" if ok else "×", f"{g * z} is {'not ' if ok else ''}past {have}, so {g} {'fits' if ok else 'is too many'}.")]
+        got += [g, "✓" if ok else "×"]
+    return slots([f"{d} in {n}: ▢▢ ▢▢" for n, d in pairs], "Guess how many times it goes from the first digit. Then check with the next digit: write ✓ if it fits, or × if it is too many.", got, shown(rows, "A guess has to leave enough for the next digit."), signs="✓×")
 
 
-def wrong_once(*pairs):
-    return {"the first guess": joined(tries(n, d)[0] for n, d in pairs), "one too few": joined(n // d - 1 for n, d in pairs), "one too many": joined(n // d + 1 for n, d in pairs), "the last digits": joined(n % 10 // (d % 10 or 1) for n, d in pairs)}
+def wrong_guess(*pairs):
+    def j(f): return joined(x for n, d in pairs for x in f(guesses(n, d)[0], len(guesses(n, d)) == 1, *first_digits(n, d)))
+    return {"all fit": j(lambda g, ok, *_: (g, "✓")), "none fit": j(lambda g, ok, *_: (g, "×")), "turned round": j(lambda g, ok, *_: (g, "×" if ok else "✓")), "one fewer": j(lambda g, ok, *_: (g - 1, "✓")), "forgets what is left": j(lambda g, ok, y, z, front, x: (g, "✓" if g * z <= x else "×")), "the first digit only": j(lambda g, ok, y, z, front, x: (int(str(front)[0]) // y, "✓"))}
 
 
 def two_guesses(r):
-    """One where the first digits give a guess, and one where they would give ten or more."""
+    """One that fits and one that is too many, and in one of them ten times or more would go."""
     out = []
-    for nine in (False, True):
-        d = r.randrange(13, 499)
-        n = d * r.randint(3, 9) + r.randrange(1, d)
-        front = n // 10 ** len(str(d)) >= int(str(d)[0])
-        if front != nine or len(tries(n, d)) not in (1, 2) or n // 10 ** len(str(d)) == 0:
+    for fits in (True, False):
+        d = r.randrange(13, 999)
+        n = d * r.randint(2, 9) + r.randrange(1, d)
+        if (len(guesses(n, d)) == 1) != fits or d % 10 ** (len(str(d)) - 1) == 0:
             return None
         out.append((n, d))
-    if sum(len(tries(n, d)) for n, d in out) < 3:
+    if sum(first_digits(n, d)[2] >= 10 * first_digits(n, d)[0] for n, d in out) != 1:
         return None
     r.shuffle(out)
     return out
 
 
-def too_big(n, d, g):
-    """g is a guess that is past n."""
-    q, rows = n // d, []
-    for k in range(g - 1, q - 1, -1):
-        rows += [("guess", k, f"{(k + 1) * d} is past {n}, so {k + 1} is too many. Try one fewer."), (f"×{k}", k * d, f"How much is {k} times {d}?")]
-    return slots([f"{d} in {n}: ▢▢ times", f"{g}×{d}={g * d}"], f"Someone guessed {g}, and that is too many. How many times does it go?", [q], shown(rows, f"{q * d} isn't past {n}, so {q} times is right."))
+def make_smaller(*pairs):
+    """The first guess is too many: one fewer, until it fits the next digit."""
+    rows, got = [], []
+    for n, d in pairs:
+        y, z, front, x = first_digits(n, d)
+        gs = guesses(n, d)
+        g = gs[0]
+        rows.append((f"{g} leaves", leaves(n, d, g), f"{g} times {y} is {g * y}, and that leaves {front - g * y} of the {front}. With the {x} beside it, how much?"))
+        for g in gs[1:]:
+            rows += [(f"{g} leaves", leaves(n, d, g), f"{(g + 1) * z}, {g + 1} times {z}, is past {leaves(n, d, g + 1)}. Try {g}: one fewer leaves {y} more, {front - g * y}. With the {x} beside it, how much?"), (f"{g}×{z}", g * z, f"How much is {g} times {z}?")]
+        got.append(g)
+    return slots([v for n, d in pairs for v in (f"{d} in {n}: not {guesses(n, d)[0]}", "but ▢▢")], f"{'This guess is' if len(pairs) == 1 else 'These guesses are'} too many. Make {'it' if len(pairs) == 1 else 'them'} smaller, one at a time, until the next digit fits too.", got, shown(rows, "That isn't past it, so this guess fits."))
+
+
+def wrong_smaller(*pairs):
+    def j(f): return joined(f(*guesses(*p)) for p in pairs)
+    return {"keeps it": j(lambda *g: g[0]), "one fewer and no more": j(lambda *g: g[1]), "one too few": j(lambda *g: g[-1] - 1), "one too many": j(lambda *g: g[-1] + 1), "one more": j(lambda *g: g[0] + 1)}
+
+
+def two_to_make_smaller(r):
+    out = []
+    for low, high in ((13, 99), (112, 999)):
+        d = r.randrange(low, high)
+        n = d * r.randint(3, 8) + r.randrange(1, d)
+        gs = guesses(n, d)
+        if len(gs) not in (3, 4) or gs[-1] != n // d:
+            return None
+        out.append((n, d))
+    r.shuffle(out)
+    return out
+
+
+def too_big(n, d):
+    """The guess from the first two digits is one too many."""
+    g, (q, left) = guesses(n, d)[-1], divmod(n, d)
+    rows = [(f"{g}×{d}", g * d, f"Check the guess: how much is {g} times {d}?"), ("guess", q, f"{g * d} is past {n}, so {g} is too many. Try one fewer."), (f"{q}×{d}", q * d, f"How much is {q} times {d}?"), ("left", left, f"{q * d} isn't past {n}, so {q} fits. Take it away from {n}.")]
+    return slots([f"{n}÷{d}", f"Is it {g} times?", "▢▢ times, ▢▢▢ left"], "Check the guess, and make it one smaller if it is too many. How much is left?", [q, left], shown(rows, f"{d} goes into {n} {q} time{'' if q == 1 else 's'}, and {left} is left."))
+
+
+def wrong_too_big(n, d):
+    g, (q, left) = guesses(n, d)[-1], divmod(n, d)
+    return {"keeps it": f"{g}|{g * d - n}", "takes the first try away": f"{q}|{g * d - n}", "one too few": f"{q - 1}|{left + d}", "forgets the guess got smaller": f"{g}|{left}", "nothing left": f"{q}|0"}
+
+
+def one_too_big(r):
+    d = r.randrange(112, 999)
+    n = d * r.randint(3, 8) + r.randrange(d * 9 // 10, d)
+    return (n, d) if guesses(n, d)[-1] > n // d else None
 
 
 def what_is_left(n, d):
@@ -123,7 +165,9 @@ def long_rows(n, d, skip=0):
             else:
                 rows.append(("in", have, f"Bring down the {s[i - 1]} beside the {left} left."))
             if f:
-                rows.append((f"×{f}", f * d, f"{d} fits {f} time{'' if f == 1 else 's'} in {have}. How much is that?" if tries(have, d)[0] == f else f"Guess from the first digits, and go one fewer while it is too many: {d} fits {f} time{'' if f == 1 else 's'}. How much is that?"))
+                gs = guesses(have, d)
+                how = f"{d} fits {f} time{'' if f == 1 else 's'}"
+                rows.append((f"×{f}", f * d, (f"{how} in {have}." if gs == [f] else f"Guess from the first digit, and make it smaller until the next one fits too: {how}." if gs[-1] == f else f"The guess {f + 1} comes to {(f + 1) * d}, past {have}, so {how}.") + " How much is that?"))
                 rows.append(("left", after, "Take it away to see what is left."))
             else:
                 rows.append(("times", 0, f"{d} doesn't fit in {have}, so this place gets a 0 and everything is left."))
@@ -273,54 +317,100 @@ def six_for_primes(r):
     return out if len(set(out)) == 6 else None
 
 
-def one_in_other(*pairs):
-    rows, got = [], []
-    for x, y in pairs:
-        a, b = max(x, y), min(x, y)
-        rows += [(f"{a}÷{b}", a // b, f"{b} can't have a divisor larger than itself. See if it goes into {a}: it does, {a // b} times."), ("largest", b, f"So {b} goes into both, and nothing larger goes into {b}.")]
-        got.append(b)
-    return slots([f"{x} and {y}: ▢▢▢" for x, y in pairs], "What is the largest number that goes into both?", got, shown(rows, "When one number goes into the other, it is the answer itself."))
-
-
-def wrong_one_in_other(*pairs):
-    def j(f): return joined(f(max(p), min(p)) for p in pairs)
-    return {"how often": j(lambda a, b: a // b), "the larger": j(lambda a, b: a), "one": j(lambda a, b: 1), "the difference": j(lambda a, b: a - b), "half of it": j(lambda a, b: next(k for k in range(b - 1, 0, -1) if b % k == 0))}
-
-
-def two_in_other(r):
-    out = []
-    for _ in range(2):
-        b, k = r.randrange(12, 99), r.randint(3, 9)
-        p = [b, b * k]
-        r.shuffle(p)
-        out.append(tuple(p))
-    return out
-
-
 # ---- the greatest common divisor and the least common multiple ---------------------------------------------------------------------
 
-def gcd_rows(x, y):
+def smaller_pair(x, y):
+    """One step of the search for what goes into both: the larger of two equally long numbers loses the smaller one, and a longer one is divided by the shorter."""
+    a, b = max(x, y), min(x, y)
+    left = a - b if len(str(a)) == len(str(b)) else a % b
+    return (left, y) if x > y else (x, left)
+
+
+def search(x, y, ends=(1,)):
+    """The program's search for the largest number that goes into both x and y: its rows, the number, and why. In a fraction that 2, 3 and 5 don't help it
+    ends at any digit but 7."""
     rows = []
-    while y:
-        left = x % y
-        rows.append((f"{x}÷{y}", left, f"What goes into {x} and {y} also goes into what is left when {x} is divided by {y}. How much is left?" if not rows else f"Now do the same with {x} and {y}. How much is left?"))
-        x, y = y, left
-    return rows, x
+    while x != y and x and y and not any(v in ends for v in (x, y)):
+        a, b = max(x, y), min(x, y)
+        same = len(str(a)) == len(str(b))
+        x, y = smaller_pair(x, y)
+        why = f"What goes into both {a} and {b} also goes into what is left when " if not rows else f"Now {a} and {b}: "
+        rows.append((f"{a}−{b}" if same else f"{a}÷{b}", a - b if same else a % b, (f"{why}{b} is taken from {a}. How much is that?" if not rows else f"{why}take {b} from {a}.") if same else f"{why}{a} is divided by {b}. How much is left?" if not rows else f"{why}{a} is longer, so divide it by {b}. How much is left?"))
+    if x == y or not x or not y:
+        g = max(x, y)
+        return rows, g, f"Both are {g} now, so {g} goes into both." if x == y else f"Nothing is left, so {g} goes into both."
+    one = next(v for v in (x, y) if v in ends)
+    return rows, 1, "Only 1 goes into 1, so only 1 goes into both." if one == 1 else f"Only 2, 3 and 5 could go into {one}, and they don't go into both. So only 1 does."
 
 
-def common_divisor(x, y):
-    rows, g = gcd_rows(x, y)
-    return work([f"{x}  {y}"], "What is the largest number that goes into both?", g, [*rows, ("largest", g, f"Nothing is left, so {g}, the last number divided by, goes into both.")], f"{g} is the greatest common divisor of {x} and {y}.")
+def next_pair(*pairs):
+    rows, got = [], []
+    for x, y in pairs:
+        row = search(x, y)[0][0]
+        rows.append((row[0], row[1], row[2] if not got else f"{max(x, y)} is the {'larger' if '−' in row[0] else 'longer'} one, so {'take' if '−' in row[0] else 'divide it by'} {min(x, y)}{' from it' if '−' in row[0] else ''}. How much is left?"))
+        got += smaller_pair(x, y)
+    same = "−" in rows[0][0]
+    return slots([v for x, y in pairs for v in (f"{x} and {y}", "▢▢▢ and ▢▢▢")], f"Find smaller numbers that the same numbers go into. {'Take the smaller number from the larger' if same else 'Divide the longer number by the shorter'}, write what is left in its place, and keep the other.", got, shown(rows, f"The {'smaller' if same else 'shorter'} number stays as it is, in its own place."))
 
 
-def wrong_gcd(x, y):
-    g = gcd(x, y)
-    return {"what is left first": x % y, "the difference": x - y, "a smaller one": next(k for k in range(2, x) if g % k == 0), "one": 1, "the smaller": y}
+def wrong_difference(*pairs):
+    def j(f): return joined(v for p in pairs for v in f(*p))
+    def digits(x, y): return int("".join(str(abs(int(a) - int(b))) for a, b in zip(str(x), str(y))))
+    return {"the smaller digit from the larger": j(lambda x, y: (digits(x, y), y) if x > y else (x, digits(x, y))), "keeps the larger": j(lambda x, y: (x, x - y) if x > y else (y - x, y)), "always in the first place": j(lambda x, y: (abs(x - y), min(x, y))), "always in the second place": j(lambda x, y: (min(x, y), abs(x - y))), "adds": j(lambda x, y: (x + y, y) if x > y else (x, x + y))}
 
 
-def two_for_gcd(r):
-    g, a, b = r.randrange(12, 40), r.randrange(5, 20), r.randrange(3, 15)
-    return (g * a, g * b) if a > b and gcd(a, b) == 1 and len(gcd_rows(g * a, g * b)[0]) == 3 else None
+def two_differences(r):
+    """One with the larger number first and one with it second, and one of them leaves fewer digits."""
+    b, c = r.randrange(102, 900), r.randrange(102, 900)
+    one, two = (b + r.randrange(12, 99), b), (c, c + r.randrange(102, 400))
+    return r.sample((one, two), 2) if one[0] < 1000 and two[1] < 1000 else None
+
+
+def wrong_leftover(*pairs):
+    def j(f): return joined(v for p in pairs for v in ((f(*p), p[1]) if p[0] > p[1] else (p[0], f(*p[::-1]))))
+    return {"takes it once": j(lambda a, b: a - b), "how often": j(lambda a, b: a // b), "one too few": j(lambda a, b: a % b + b), "nothing": j(lambda a, b: 0), "puts it in the other place": joined(v for p in pairs for v in ((p[1], p[0] % p[1]) if p[0] > p[1] else (p[1] % p[0], p[0])))}
+
+
+def two_leftovers(r):
+    """One with the longer number first and one with it second."""
+    out = []
+    for first in (True, False):
+        b = r.randrange(12, 99)
+        a = b * r.randint(3, 30) + r.randrange(1, b)
+        if not 100 < a < 1000:
+            return None
+        out.append((a, b) if first else (b, a))
+    return r.sample(out, 2)
+
+
+def common_divisors(*pairs):
+    rows, got, why = [], [], ""
+    for x, y in pairs:
+        more, g, end = search(x, y)
+        if why:
+            more[0] = (*more[0][:2], f"{why} Next, {x} and {y}. {'Take the smaller from the larger' if '−' in more[0][0] else 'Divide the longer by the shorter'}: how much is left?")
+        rows += more
+        got.append(g)
+        why = end
+    return slots([f"{x} and {y}: ▢▢" for x, y in pairs], "What is the largest number that goes into both?", got, shown(rows, why))
+
+
+def wrong_common(*pairs):
+    def j(f): return joined(f(*p) for p in pairs)
+    return {"what is left first": j(lambda x, y: search(x, y)[0][0][1]), "the smaller": j(min), "one": j(lambda x, y: 1), "a smaller one": j(lambda x, y: next(k for k in range(gcd(x, y) - 1, 0, -1) if gcd(x, y) % k == 0) if gcd(x, y) > 1 else 0), "how often": j(lambda x, y: max(x, y) // min(x, y))}
+
+
+def two_in_common(r):
+    """One that ends with two equal numbers and one that ends with nothing left."""
+    out = []
+    for equal in (True, False):
+        g = r.randrange(12, 40)
+        x, y = g * r.randrange(2, 20), g * r.randrange(2, 20)
+        rows, _, why = search(x, y)
+        if x == y or gcd(x, y) != g or why.startswith("Both") != equal or not 2 <= len(rows) <= 5 or not any("÷" in k[0] for k in rows):
+            return None
+        out.append((x, y))
+    return r.sample(out, 2)
 
 
 def common_multiple(x, y):
@@ -339,67 +429,56 @@ def two_for_lcm(r):
 
 # ---- fractions in lowest terms -------------------------------------------------------------------------------------------------------
 
-UP = {2: 3, 3: 5, 5: 7}
+DIGITS = {1, 2, 3, 4, 5, 6, 8, 9}       # where the search ends when 2, 3 and 5 don't go into both
 
 
-def divided(a, b, start=2, only=None):
-    """The program's way to lowest terms: each prime as often as it goes, and then the greatest common divisor. Rows of the top and the bottom."""
-    rows, k = [], start
-    ks = [only] if only else [p for p in (2, 3, 5, 7) if p >= start]
-    for k in ks:
-        while a % k == 0 and b % k == 0 and a > 1:
-            again = rows and rows[-1][2].split()[0] == str(k) or rows and rows[-1][2].startswith("Again")
-            say = f"Again: {k} still goes into both {a} and {b}." if again else f"{k} goes into both {a} and {b}."
-            a, b = a // k, b // k
-            rows += [("top", a, f"{say} Divide the top by {k}."), ("bottom", b, f"Divide the bottom by {k} as well, so the amount stays the same.")]
-    g = gcd(a, b)
-    if g > 1 and not only:
-        rows.append(("both", g, f"2, 3, 5 and 7 don't go into both {a} and {b} now. Something larger still may, so find their greatest common divisor."))
+def divided(a, b):
+    """The program's way to lowest terms: cross out zeros, divide both by 2, 5 and 3 as often as they go, and then look for anything larger. Rows of the top
+    and the bottom, both numbers, and why they are the smallest."""
+    rows, z, last = [], 0, 0
+    while a % 10 == 0 and b % 10 == 0:
+        a, b, z = a // 10, b // 10, z + 1
+    if z:
+        rows += [("top", a, f"Both end in { {1: 'a 0', 2: 'two 0s', 3: 'three 0s'}[z] }, so {10 ** z} goes into both. Cross {'one' if z == 1 else 'them'} off the top."), ("bottom", b, "Cross as many off the bottom.")]
+    while k := next((k for k in (2, 5, 3) if a % k == b % k == 0 and a > 1), 0):
+        say = f"Again: {k} still goes into both {a} and {b}." if k == last else f"{k} goes into both {a} and {b}."
+        a, b, last = a // k, b // k, k
+        rows += [("top", a, f"{say} Divide the top by {k}."), ("bottom", b, f"Divide the bottom by {k} as well, so the amount stays the same.")]
+    if one := next((v for v in (a, b) if v in DIGITS), 0):
+        return rows, a, b, f"{one} has one digit and isn't 7, so there is nothing more to look for." if one > 1 else "Only 1 goes into 1, so there is nothing more to look for."
+    more, g, why = search(a, b, DIGITS)
+    if more:
+        more[0] = (*more[0][:2], f"2, 3 and 5 don't go into both {a} and {b}. Something larger still may. {'Take the smaller from the larger' if '−' in more[0][0] else 'Divide the longer by the shorter'}: how much is left?")
+    rows += more
+    if g > 1:
         a, b = a // g, b // g
-        rows += [("top", a, f"Divide the top by {g}."), ("bottom", b, f"Divide the bottom by {g}.")]
-    return rows, a, b
-
-
-def lowest_problem(board, ask, a, b, rows=(), **k):
-    more, p, q = divided(a, b, **k)
-    return slots([board, "={▢▢▢/▢▢▢}"], ask, [p, q], shown([*rows, *more], f"Nothing but 1 goes into both now: {p}/{q}." if not k.get("only") else f"{k['only']} doesn't go into both any more: {p}/{q}."))
+        rows += [("top", a, f"{why} Divide the top by it."), ("bottom", b, f"Divide the bottom by {g}.")]
+        why = "Nothing larger goes into both."
+    return rows, a, b, why
 
 
 def lowest(a, b):
-    return lowest_problem(F(a, b), "Write it with the smallest numbers it can have.", a, b)
+    rows, p, q, why = divided(a, b)
+    return slots([F(a, b), "={▢▢▢/▢▢▢}"], "Write it with the smallest numbers it can have.", [p, q], shown(rows, f"{why} {a}/{b} = {p}/{q}."))
 
 
 def wrong_lowest(a, b):
     out = {"unchanged": f"{a}|{b}"}
     x, y = a, b
-    for k in (2, 3, 5, 7):
+    for k in (10, 2, 3, 5):
         if x % k == 0 and y % k == 0:
             x, y = x // k, y // k
             if gcd(x, y) > 1:
                 out[f"stops after {k}"] = f"{x}|{y}"
-    x, y = a, b
-    for k in (2, 3, 5, 7):
-        while x % k == 0 and y % k == 0:
-            x, y = x // k, y // k
-    if gcd(x, y) > 1:
-        out["only small primes"] = f"{x}|{y}"
     out["takes the same from both"] = f"1|{b - a + 1}"
+    out["top only"] = f"{a // gcd(a, b)}|{b}"
     return out
 
 
 def to_lower(r):
-    p, q, g = r.choice((2, 3, 5, 7)), r.choice((2, 3, 5, 7)), r.choice((11, 13))
-    a, b = r.randrange(1, 9), r.randrange(2, 14)
-    n, m = a * p * q * g, b * p * q * g
-    return (n, m) if a < b and gcd(a, b) == 1 and p <= q and m < 1000 and (p != 5 or q != 5) and not (n % 10 == 0 and m % 10 == 0) else None
-
-
-def lowest_zeros(a, b):
-    z = 0
-    while a % 10 == 0 and b % 10 == 0:
-        a, b, z = a // 10, b // 10, z + 1
-    t = 10 ** z
-    return lowest_problem(F(a * t, b * t), "Write it with the smallest numbers it can have.", a, b, [("top", a, f"Both end in { {1: 'a 0', 2: 'two 0s', 3: 'three 0s'}[z] }, so {t} goes into both. Cross {'one' if z == 1 else 'them'} off the top."), ("bottom", b, "Cross as many off the bottom.")])
+    """2, 3 and 5 go into both more than once in all, and nothing larger does."""
+    g, a, b = r.choice((4, 6, 8, 9, 12, 15, 18, 24, 25, 27, 36, 45)), r.randrange(1, 30), r.randrange(2, 40)
+    return (a * g, b * g) if a < b and gcd(a, b) == 1 and 100 < b * g < 1000 and (a * g % 10 or b * g % 10) and len(divided(a * g, b * g)[0]) <= 9 else None
 
 
 def wrong_zeros(a, b):
@@ -408,24 +487,24 @@ def wrong_zeros(a, b):
     while x % 10 == 0 and y % 10 == 0:
         x, y = x // 10, y // 10
     out["only the 0s"] = f"{x}|{y}"
-    return {k: v for k, v in out.items() if k != "only small primes" or gcd(x, y) > 1}
+    return out
 
 
 def with_zeros(r):
-    t, p = r.choice((10, 100)), r.choice((2, 3, 6, 7, 9, 12, 14))
-    a, b = r.randrange(1, 9), r.randrange(2, 14)
+    t, p = r.choice((10, 100)), r.choice((2, 3, 4, 6, 9, 12))
+    a, b = r.randrange(1, 12), r.randrange(2, 20)
     n, m = a * p, b * p
-    return (n * t, m * t) if a < b and gcd(a, b) == 1 and (n % 10 or m % 10) and n * t < 1000 and m * t < 10000 else None
+    return (n * t, m * t) if a < b and gcd(a, b) == 1 and (n % 10 or m % 10) and n * t < 1000 and m * t < 10000 and len(divided(n, m)[0]) <= 7 else None
 
 
 def already(*fs):
-    """Fractions that 2, 3, 5 and 7 don't make smaller: is there something larger?"""
+    """Fractions that 2, 3 and 5 don't make smaller: is there something larger?"""
     rows, marks = [], []
     for a, b in fs:
-        more, g = gcd_rows(b, a)
-        rows += more + [(f"{a}/{b}", "✓" if g == 1 else "×", "Only 1 goes into both, so these are the smallest numbers: write ✓." if g == 1 else f"{g} goes into both, so it can still be made smaller: write ×.")]
+        more, g, why = search(a, b, DIGITS)
+        rows += more + [(f"{a}/{b}", "✓" if g == 1 else "×", f"{why} These are the smallest numbers: write ✓." if g == 1 else f"{why} It can still be made smaller: write ×.")]
         marks.append("✓" if g == 1 else "×")
-    return slots([f"{F(a, b)} ▢▢" for a, b in fs], "2, 3, 5 and 7 don't go into both. Are these the smallest numbers? Write ✓ or ×.", marks, shown(rows, "Their greatest common divisor settles it."), signs="✓×")
+    return slots([f"{F(a, b)} ▢▢" for a, b in fs], "2, 3 and 5 don't go into both. Are these the smallest numbers? Write ✓ or ×.", marks, shown(rows, "When nothing larger than 1 goes into both, the numbers can't be made smaller."), signs="✓×")
 
 
 def wrong_already(*fs):
@@ -434,77 +513,56 @@ def wrong_already(*fs):
 
 
 def two_already(r):
-    """One that is done and one that isn't, in which not many divisions settle it."""
+    """One that is done and one that isn't, in which not many steps settle it."""
     out = []
-    for g in (1, r.choice((11, 13, 17, 19))):
+    for g in (1, r.choice((7, 11, 13, 17, 19))):
         a, b = g * r.randrange(2, 90 // g + 2), g * r.randrange(3, 300 // g + 3)
-        if not 10 < a < b or any(a % p == b % p == 0 for p in (2, 3, 5, 7)) or gcd(a, b) != g:
+        if not 10 < a < b or any(a % p == b % p == 0 for p in (2, 3, 5)) or gcd(a, b) != g:
             return None
         out.append((a, b))
-    if sum(len(gcd_rows(b, a)[0]) for a, b in out) > 8:
+    if not 5 <= sum(len(search(a, b, DIGITS)[0]) for a, b in out) <= 8:
         return None
     r.shuffle(out)
     return out
 
 
 def no_small(a, b):
-    g = gcd(a, b)
-    rows, _ = gcd_rows(b, a)
-    return slots([F(a, b), "={▢▢▢/▢▢▢}"], "2, 3, 5 and 7 don't go into both. Something larger does. Write it with the smallest numbers.", [a // g, b // g],
-                 shown([*rows, ("top", a // g, f"Nothing is left, so {g} goes into both. Divide the top by it."), ("bottom", b // g, f"Divide the bottom by {g}.")], f"{a}/{b} = {a // g}/{b // g}."))
+    rows, g, why = search(a, b, DIGITS)
+    return slots([F(a, b), "={▢▢▢/▢▢▢}"], "2, 3 and 5 don't go into both. Something larger does. Write it with the smallest numbers.", [a // g, b // g],
+                 shown([*rows, ("top", a // g, f"{why} Divide the top by it."), ("bottom", b // g, f"Divide the bottom by {g}.")], f"{a}/{b} = {a // g}/{b // g}."))
 
 
 def to_find_large(r):
-    g, a, b = r.choice((11, 13, 17, 19, 23)), r.randrange(2, 12), r.randrange(3, 20)
-    return (g * a, g * b) if a < b and gcd(a, b) == 1 else None
+    g, a, b = r.choice((7, 11, 13, 17, 19, 23)), r.randrange(2, 12), r.randrange(3, 20)
+    return (g * a, g * b) if a < b and gcd(a, b) == 1 and not any(a % p == b % p == 0 for p in (2, 3, 5)) and len(search(g * a, g * b, DIGITS)[0]) <= 6 else None
 
 
-def goes_into_both(k, *fs):
-    rows = [(f"{a}/{b}", "✓" if a % k == 0 and b % k == 0 else "×", f"{k} goes into {a}. " + (f"It goes into {b} too, so both can be divided by it." if b % k == 0 else f"It doesn't go into {b}, so the bottom can't be divided.") if a % k == 0 else f"{k} doesn't go into the top, {a}, so there is no need to look at the bottom.") for a, b in fs]
-    marks = [r[1] for r in rows]
-    f = [f"{F(a, b)} ▢▢" for a, b in fs]
-    return slots([f"{f[0]}  {f[1]}", f"{f[2]}  {f[3]}"], f"Can the top and the bottom both be divided by {k}? Write ✓ or ×.", marks, shown(rows, "It has to go into both, or the amount would change."), signs="✓×")
+def done(a, b):
+    return any(v in DIGITS for v in (a, b))
 
 
-def wrong_both(k, *fs):
-    def j(f): return joined("✓" if f(a, b) else "×" for a, b in fs)
-    return {"the top only": j(lambda a, b: a % k == 0), "the bottom only": j(lambda a, b: b % k == 0), "either": j(lambda a, b: a % k == 0 or b % k == 0), "last digits": j(lambda a, b: a % 10 % k == 0 and b % 10 % k == 0), "all": j(lambda a, b: 1), "none": j(lambda a, b: 0)}
-
-
-def four_for_both(r):
-    k = r.choice((3, 5, 7))
-    def yes(): return k * r.randrange(5, 60)
-    def no():
-        v = r.randrange(20, 300)
-        return v + 1 if v % k == 0 else v
-    out = [(yes(), yes()), (yes(), yes()) if r.random() < .5 else (no(), no()), (yes(), no()), (no(), yes())]
-    r.shuffle(out)
-    return (k, *out)
-
-
-def worth_trying(*fs):
-    rows, got = [], []
+def nothing_more(*fs):
+    """Fractions that 2, 3 and 5 don't make smaller: where a number has one digit, only 7 is left to try."""
+    rows = []
     for a, b in fs:
-        f = next((p for p in (2, 3, 5, 7) if a % p == 0), 0)
-        no = [p for p in (2, 3, 5, 7) if a % p and (not f or p < f)]
-        said = f"{', '.join(map(str, no))} do{'es' if len(no) == 1 else ''}n't go into {a}"
-        rows.append((f"{a}/{b}", f, (f"{said}, so {'it is' if len(no) == 1 else 'they are'} out without a look at the bottom. " if no and f else "") + (f"{f} goes into {a}, so {f} is worth trying on {b}." if f else f"{said}, so none of them can go into both: write 0.")))
-        got.append(f)
+        one = next((v for v in (a, b) if v in DIGITS), 0)
+        rows.append((f"{a}/{b}", "✓" if one else "×", "Nothing but 1 goes into 1, so it is done." if one == 1 else f"{one} has one digit. Nothing but 2, 3 and 5 could go into it, and they don't go into both, so it is done." if one else "7 itself may still go into both, so look further." if 7 in (a, b) else "Both are longer than one digit. Something larger, such as 7 or 11, may go into both, so look further."))
     f = [f"{F(a, b)} ▢▢" for a, b in fs]
-    return slots([f"{f[0]}  {f[1]}", f"{f[2]}  {f[3]}"], "Test the top. Which of 2, 3, 5 and 7 is the first worth trying on the bottom too? Write 0 for none.", got, shown(rows, "A number that doesn't go into the top can't go into both."))
+    return slots([f"{f[0]}  {f[1]}", f"{f[2]}  {f[3]}"], "2, 3 and 5 don't go into both. Is it certain that nothing else does? Write ✓ if it is, or × if you have to look further.", [r[1] for r in rows], shown(rows, "Of the numbers with one digit, only 7 has to be looked at."), signs="✓×")
 
 
-def wrong_worth_trying(*fs):
-    def j(f): return joined(f(a, b) for a, b in fs)
-    def first(*vs): return next((p for p in (2, 3, 5, 7) if all(v % p == 0 for v in vs)), 0)
-    return {"tests the bottom": j(lambda a, b: first(b)), "always 2": j(lambda a, b: 2), "always 3": j(lambda a, b: 3), "last digit": j(lambda a, b: first(a % 10)), "both at once": j(first)}
+def wrong_nothing_more(*fs):
+    def j(f): return joined("✓" if f(a, b) else "×" for a, b in fs)
+    return {"all": j(lambda a, b: 1), "none": j(lambda a, b: 0), "7 as well": j(lambda a, b: min(a, b) < 10), "the top only": j(lambda a, b: a in DIGITS), "the bottom only": j(lambda a, b: b in DIGITS), "both have one digit": j(lambda a, b: max(a, b) < 10), "turned round": j(lambda a, b: not done(a, b))}
 
 
-def four_tops(r):
-    out = []
-    for f in (r.choice((2, 3)), 5, 7, 0):
-        a = next(v for v in iter(lambda: r.randrange(20, 300), None) if next((p for p in (2, 3, 5, 7) if v % p == 0), 0) == f)
-        out.append((a, r.randrange(20, 300)))
+def four_to_look_at(r):
+    """A digit on top, a digit below, a 7 and two longer numbers."""
+    def long(): return r.randrange(11, 100)
+    d = [x for x in DIGITS if x > 1]
+    out = [(r.choice(d), long()), (long(), r.choice(d)), r.choice(((7, long()), (long(), 7))), (long(), long())]
+    if any(a % p == b % p == 0 for a, b in out for p in (2, 3, 5)) or out[3][0] >= out[3][1]:
+        return None
     r.shuffle(out)
     return out
 
@@ -520,11 +578,11 @@ def join_parts(sign, *sums):
         else:
             n, m = op(a * d, c * b), b * d
             rows += [("bottom", m, f"The parts are of two sizes. Cut both into {b} times {d} to a whole, so they match."), (f"{a}×{d}", a * d, f"Each part of {a}/{b} was cut into {d}."), (f"{c}×{b}", c * b, f"Each part of {c}/{d} was cut into {b}."), ("top", n, f"Now the parts are the same size: {word.lower()} the tops.")]
-        more, p, q = divided(n, m)
+        more, p, q, why = divided(n, m)
         rows += more
         got += [p, q]
         board.append(f"{F(a, b)}{sign}{F(c, d)}={{▢▢▢/▢▢▢}}")
-    return slots(board, f"{'Add' if sign == '+' else 'Subtract'}. Write {'it' if len(sums) == 1 else 'each'} with the smallest numbers it can have.", got, shown(rows, " and ".join(f"{got[i]}/{got[i + 1]}" for i in range(0, len(got), 2)) + "."))
+    return slots(board, f"{'Add' if sign == '+' else 'Subtract'}. Write {'it' if len(sums) == 1 else 'each'} with the smallest numbers it can have.", got, shown(rows, (f"{why} " if len(sums) == 1 else "") + " and ".join(f"{got[i]}/{got[i + 1]}" for i in range(0, len(got), 2)) + "."))
 
 
 def wrong_join(sign, *sums):
@@ -820,19 +878,20 @@ def two_to_stop(r):
 
 SKILLS = {
     "group22.1": (try_guess, (187, (6, 1234), (7, 1240)), (28, (3, 95), (4, 100)), (156, (5, 700), (4, 700)), two_tries, wrong_try),
-    "judged.2": (too_big, (1234, 187, 8), (95, 28, 4), (700, 156, 5), lambda r: (lambda d, q: (d * q + r.randrange(1, d), d, q + 2))(r.randrange(112, 999), r.randint(2, 7)), lambda n, d, g: {"keeps it": g, "one fewer and no more": g - 1, "one too few": n // d - 1, "what it is past": g * d - n}),
-    "estimate.1": (once, [(1234, 387), (130, 18)], [(95, 28)], [(170, 36), (214, 27)], two_guesses, wrong_once),
+    "judged.2": (too_big, (1290, 187), (250, 129), (700, 149), one_too_big, wrong_too_big),
+    "estimate.1": (guess, [(130, 18), (950, 312)], [(95, 28)], [(158, 17), (170, 36)], two_guesses, wrong_guess),
+    "fewer.1": (make_smaller, [(130, 18), (2211, 387)], [(95, 28)], [(214, 27)], two_to_make_smaller, wrong_smaller),
     "divide.2": (divide_long, (9649, 47), (361, 28), (4929, 36), to_divide_long, wrong_long),
     "pair.1": (go_past, [(35, 3), (44, 3)], [(21, 2), (54, 4)], [(63, 4), (65, 3)], two_past, wrong_past),
     "pair.3": (factor_pairs, (42,), (15,), (28,), lambda r: (lambda n: (n,) if len(pairs_of(n)) >= 4 or n in (64, 63, 45, 50, 52, 68, 75, 76, 81, 92, 98, 99) else None)(r.randrange(40, 100)), wrong_pairs),
     "factors.1": (first_and_last, (42, 81), (15,), (28, 50), two_to_stop, wrong_first_and_last),
     "prime.2": (primes, (51, 37, 77, 83), (15, 13, 22, 21), (27, 41, 49, 29), six_for_primes, wrong_primes),
-    "gcd.1": (common_divisor, (84, 36), (24, 9), (90, 70), two_for_gcd, wrong_gcd),
+    "difference.1": (next_pair, [(91, 52), (415, 452)], [(68, 24)], [(35, 82)], two_differences, wrong_difference),
+    "gcd.1": (next_pair, [(310, 84), (13, 160)], [(84, 9)], [(25, 190)], two_leftovers, wrong_leftover),
     "lcm.1": (common_multiple, (84, 36), (9, 6), (20, 15), two_for_lcm, wrong_lcm),
-    "onward.2": (no_small, (52, 91), (22, 33), (51, 85), to_find_large, lambda a, b: {"unchanged": f"{a}|{b}", "the difference": f"1|{b - a}", "top only": f"{a // gcd(a, b)}|{b}"}),
-    "both.2": (goes_into_both, (3, (42, 81), (45, 70), (28, 57), (111, 48)), (5, (15, 40), (20, 33), (12, 35), (18, 21)), (7, (21, 35), (28, 45), (30, 49), (63, 84)), four_for_both, wrong_both),
-    "lowest.2": (lowest, (156, 260), (12, 18), (45, 105), to_lower, wrong_lowest),
-    "lowest.1": (lowest_zeros, (120, 210), (30, 70), (400, 600), with_zeros, wrong_zeros),
+    "onward.2": (no_small, (52, 91), (22, 33), (35, 84), to_find_large, lambda a, b: {"unchanged": f"{a}|{b}", "the difference": f"1|{b - a}", "top only": f"{a // gcd(a, b)}|{b}"}),
+    "lowest.2": (lowest, (84, 180), (12, 18), (45, 105), to_lower, wrong_lowest),
+    "lowest.1": (lowest, (120, 210), (30, 70), (400, 600), with_zeros, wrong_zeros),
     "plusparts.1": (join_parts, ("+", (7, 30, 11, 30)), ("+", (1, 8, 3, 8)), ("+", (7, 12, 1, 12)), equal_bottoms("+"), wrong_join),
     "minusparts.1": (join_parts, ("−", (23, 30, 11, 30)), ("−", (7, 8, 3, 8)), ("−", (11, 12, 1, 12)), equal_bottoms("−"), wrong_join),
     "plusparts.2": (join_parts, ("+", (1, 6, 3, 4)), ("−", (1, 2, 1, 3)), ("+", (3, 10, 1, 5)), lambda r: two_bottoms(r.choice("+−"))(r), wrong_join),
@@ -848,8 +907,8 @@ SKILLS = {
     "sidefromperimeter.1": (side_from, (186, 38), (20, 6), (94, 29), lambda r: (lambda x, y: (2 * (x + y), x))(r.randrange(103, 999), r.randrange(103, 999)), lambda p, x: {"takes it once": p - x, "takes it twice": p - 2 * x, "half": p // 2, "a quarter": p // 4}),
     "smallprime.1": (digit_primes, (2, 9, 7, 1), (3, 4, 5, 6), (1, 2, 8, 3), six_digits, wrong_digit_primes),
     "notprime.1": (divided_by, (51, 77, 65), (21, 35), (91, 57, 38), four_not_prime, wrong_divided_by),
-    "dividesother.1": (one_in_other, [(84, 12), (17, 51)], [(30, 15), (11, 44)], [(96, 24), (13, 91)], two_in_other, wrong_one_in_other),
-    "nosmall.1": (worth_trying, [(77, 30), (45, 28), (23, 63), (95, 21)], [(6, 35), (15, 21), (14, 15), (11, 9)], [(35, 66), (27, 70), (47, 75), (49, 90)], four_tops, wrong_worth_trying),
+    "dividesother.1": (common_divisors, [(84, 36), (51, 204)], [(15, 30)], [(104, 24)], two_in_common, wrong_common),
+    "nosmall.1": (nothing_more, [(9, 14), (22, 35), (7, 30), (44, 3)], [(4, 15), (11, 21), (8, 9), (13, 20)], [(7, 12), (25, 6), (33, 70), (5, 48)], four_to_look_at, wrong_nothing_more),
     "lowestcheck.1": (already, [(33, 52), (26, 91)], [(22, 33), (13, 20)], [(51, 85), (34, 57)], two_already, wrong_already),
     "turnangle.1": (part_turn, (5, 12), (1, 10), (7, 20), some_turn, lambda a, b: {"one part": 360 // b, "the bottom only": 360 - b, "of a half turn": 180 // b * a, "of 100": 100 * a // b, "the rest": 360 - 360 // b * a}),
     "takeaway.1": (what_is_left, (1234, 187), (95, 28), (700, 156), lambda r: (lambda d, q: (d * q + r.randrange(d // 2, d), d))(r.randrange(112, 999), r.randint(4, 9)), lambda n, d: {"takes it once": n - d, "the product": n // d * d, "how often": n // d, "adds": n + n // d * d, "the smaller from the larger": int("".join(str(abs(int(a) - int(b))) for a, b in zip(str(n), str(n // d * d).zfill(len(str(n)))))), "one too few": n % d + d}),
@@ -859,8 +918,8 @@ SKILLS = {
 AFTER = {
     "round.1": ["up.2"], "addwholes.1": ["group40.1"], "addmixed.1": ["group40.1"], "lend.1": ["climb.2"],
     "subtractmixed.1": ["climb.2"], "test.6": ["keepplace.1"], "test.7": ["keepplace.1"], "testsix.1": ["test.1"],
-    "group22.1": ["climb.2"], "takeaway.1": ["borrow.1"], "judged.2": ["climb.2"], "divide.2": ["borrow.1", "keepplace.1"],
+    "group22.1": ["climb.2", "along.1"], "takeaway.1": ["borrow.1"], "divide.2": ["keepplace.1", "fewer.1"],
     "repeating.1": ["keepplace.1"], "tomixed.1": ["keepplace.1"], "tooshort.1": ["decide.4"], "plusparts.2": ["minusparts.1"],
-    "dividesother.1": ["estimate.1", "takeaway.1"], "lowestcheck.1": ["divide.2"], "onward.2": ["divide.2"], "lcm.1": ["divide.2"],
+    "gcd.1": ["divide.2"],
     "value.1": ["product.1", "product.2", "whole.1", "whole.2"], "marksnext.1": ["keepplace.1"], "smallerparts.1": ["divide.2"],
     "marks.1": ["along.1"], "settle.1": ["samecount.1"]}

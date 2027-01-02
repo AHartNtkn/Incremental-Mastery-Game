@@ -1,4 +1,4 @@
-"""Test both: the optician's little shop, wearing small wire spectacles over two sleepy eyes, with a test lamp for each."""
+"""Two numbers side by side: the optician's little shop, wearing small wire spectacles over two sleepy eyes, and always asking which of two is larger."""
 import math
 
 H, Z, C = 3.3, 5.0, 1.9      # the roof, the spectacles' middle, and each eye's distance from the middle
