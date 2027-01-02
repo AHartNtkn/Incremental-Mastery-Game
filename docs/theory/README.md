@@ -70,6 +70,7 @@ Next free number: **173**.
 | [173](173-inspiration-while-playing.md) | Claude's research | Replaced by note 174 | inspiration comes in only while the game is played; the 10-minute harvest, the start and skill prices (`game/src/core/economy.ts`, `game.ts`) |
 | [174](174-one-currency.md) | Claude's research | Applied; its prices replaced by note 175 | one currency: income, upgrade prices, skill prices and the bonus for things found (`game/src/core/economy.ts`, `coins.ts`, `game.ts`) |
 | [175](175-everything-at-the-same-rate.md) | Claude's research | Applied | skill and upgrade prices that keep a player's shares of both the same all through the course (`game/src/core/economy.ts`) |
+| [176](176-the-first-minutes.md) | Claude's research | Applied | the tutorial, the first coin, and flash cards open from the start (`game/src/core/economy.ts`, `cards.ts`, `game/src/ui/Tutorial.tsx`) |
 
 ## Interfaces
 

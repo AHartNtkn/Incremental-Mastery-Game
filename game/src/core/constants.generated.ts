@@ -21,9 +21,6 @@ export const MAX_INTERVAL = 36500;
 /** sourced: design.md 'Mastery learning': if any of a lesson's first three problems is wrong, two more hard problems follow, and both must be right. Source: docs/design.md. */
 export const LESSON_MORE = 2;
 
-/** sourced: design.md 'The scale' (economy philosophy): 'The first lesson earns 1': a town of one building, at a taught lesson's interval, makes 1 a minute of play (theory/175 §2). Source: docs/design.md. */
-export const FIRST_LESSON_EARNS = 1;
-
 /** sourced: design.md 'The scale' (economy philosophy): a billion for grade 4 and Book I, here what the town makes in a minute of play once every skill is just mastered and every upgrade bought (theory/175 §2). Source: docs/design.md. */
 export const END_PLAY_EARNS = 1000000000;
 
@@ -112,12 +109,14 @@ export const TUNING = {
   fastWait: 5,
   /** sourced: What finding something hidden pays once, as a share of the next skill's price (theory/175 §5). Source: docs/theory/175-everything-at-the-same-rate.md. */
   findShare: 0.5,
+  /** sourced: Coins a minute the first thing learned makes: one every 6 seconds, so the next flash card is affordable in the time it takes to look up (theory/176 §2). Source: docs/theory/176-the-first-minutes.md. */
+  firstEarns: 10,
   /** sourced: Minutes without a touch, key or pen after which the game no longer counts as played (theory/175 §1). Source: docs/theory/175-everything-at-the-same-rate.md. */
   idleMinutes: 10,
   /** sourced: How many times a building's first upgrade its twelfth costs, before the rise with every purchase (theory/175 §3). Source: docs/theory/175-everything-at-the-same-rate.md. */
   lastUpgrade: 10,
-  /** sourced: The start buys the skills a typical player takes in this many minutes of play, from design.md 'The start' (theory/175 §4). Source: docs/theory/175-everything-at-the-same-rate.md. */
-  startMinutes: 10,
+  /** sourced: The longest the typical player waits for anything, in minutes: the seconds before the second flash card (theory/176 §2). Source: docs/theory/176-the-first-minutes.md. */
+  typicalWait: 0.25,
   /** sourced: design.md 'Twelve upgrades per building'. Source: docs/design.md. */
   upgrades: 12,
 } as const;

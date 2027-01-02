@@ -4,7 +4,7 @@
 import { D_LESSON, S0, d0, expose, firstStability, nextD, observe, observeSameDay, ratingOf, sSameDay, unitRecall, type Exposure, type Grade, type Memory, type UnitMem } from "./memory";
 import { S0_AGAIN } from "./constants.generated";
 import { gradeOf, type Paces } from "./pace";
-import { economy, findBonus, position, setSkillEconomy, skillEconomy, skillPrice, type Cards } from "./economy";
+import { findBonus, position, setSkillEconomy, skillEconomy, skillPrice, START_COINS, type Cards, type CourseCards } from "./economy";
 import { Model, SimState, frontier, nextDueDays, planDay } from "./planner";
 import { affords, buyItem, buyMonument, income, newCoins, pay, rates, recordSolution, type CoinItem, type Coins } from "./coins";
 import type { Node } from "../content/schema";
@@ -42,6 +42,8 @@ export type GameState = {
   coins: Coins;
   /** The hidden things in town found so far, by name; each paid a bonus the first time. */
   found: string[];
+  /** Whether the tutorial is over, which gives the first coin. */
+  taught: boolean;
   /** Per skill, the memory of each of its hard problems the player has met, by problem id (note 129 §3;
    *  game/src/core/problems.ts): unmet problems are posed first, then the one least likely recalled. */
   problems: Record<string, Record<string, UnitMem>>;
@@ -88,17 +90,19 @@ export function dayKey(ms: number): string {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-/** A new town on the course `nodes`, whose skill economy it puts in force and whose starting coins it holds. */
-export function newGame(content: string, nodes: Node[], cards?: { count: number; worth: number }): GameState {
+/** A new town on the course `nodes`, whose skill economy it puts in force and before its tutorial. */
+export function newGame(content: string, nodes: Node[], cards?: CourseCards): GameState {
   const g: GameState = {
     content, offsetMs: 0, mem: {}, sites: {}, tick: 0,
-    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(), found: [], problems: {}, cards: {},
+    doneReviews: [], lessonsDone: 0, events: [], coins: newCoins(), found: [], taught: false, problems: {}, cards: {},
   };
   g.tick = nowDays(g);
   setSkillEconomy(skillEconomy(nodes, cards));
-  g.coins.m = economy().fund;
   return g;
 }
+
+/** End the tutorial, which pays the first coin. */
+export const endTutorial = (g: GameState): GameState => (g.taught ? g : { ...g, taught: true, coins: { ...g.coins, m: g.coins.m + START_COINS } });
 
 /** Record that a hard problem of a skill was met, and how, at game time t in days (GameState.problems). */
 export const recordProblem = (g: GameState, skill: string, id: string, how: Exposure, t: number): GameState =>

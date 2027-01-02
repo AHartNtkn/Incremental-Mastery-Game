@@ -1,13 +1,13 @@
 // Flash cards: the facts to recall (dag.json `cards`; docs/design.md "What a card is worth"). A placeholder: enough to
 // learn and recall them, before they have a place in town and the board to be written on.
 //
-// - A card whose fact a skill works out is offered once that skill is learned. One that skills only look up is offered as
-//   soon as one of them could be taught, since its problems need the fact. None comes before the first building.
+// - A card is offered as soon as one of the skills that use its fact could be taught. So the first thing a new player
+//   buys is a card (docs/theory/176).
 // - A new card is bought, shown, and then asked for among the others of its group. It is learned when it is first
 //   recalled, which leaves the memory of a lesson that taught it. From then on its reviews come at FSRS-6's intervals.
 // - It is mastered by a right answer in good time on a later day, and a miss takes that away.
 
-import { cardPrice, position } from "./economy";
+import { cardPrice, position, type CourseCards } from "./economy";
 import { lessonMemory, perMinuteOf, practiceDay, settle, type GameState } from "./game";
 import { affords, pay } from "./coins";
 import { D_LESSON, S0, nextInterval, observe, observeSameDay, type Grade } from "./memory";
@@ -35,18 +35,24 @@ export function deckOf(pkg: ContentPackage): FlashCard[] {
     return {
       id: c.id, asks: [says(c.given), ...flipped],
       answer: digits ? String(Number(c.answer.filter((x) => x !== "_").join(""))) : c.answer.map((x) => word(x)).join(" "),
-      opens: c.skills.map((s) => (c.worked ? [s] : prereqs.get(s) ?? [])),
+      opens: c.skills.map((s) => prereqs.get(s) ?? []),
     };
   });
 }
 
-/** How many cards the subject has and what each counts for, for its economy. */
-export const cardsWorth = (pkg: ContentPackage) => ({ count: pkg.dag.cards?.length ?? 0, worth: pkg.cards ? 1 / pkg.cards.skillSteps : 0 });
+/** The subject's cards as its economy counts them: what each is worth, what opens it, and its expected minutes, a lesson
+ *  being the card shown and then asked. */
+export const cardsWorth = (pkg: ContentPackage): CourseCards => ({
+  worth: pkg.cards ? 1 / pkg.cards.skillSteps : 0,
+  list: deckOf(pkg).map((c) => {
+    const pace = pkg.players?.wordsPerMinute ?? Infinity, review = parOf(c, pace);
+    return { id: c.id, opens: c.opens, minutes: { lesson: readMinutes(c.asks[0], pace) + DONE_MINUTES + review, review } };
+  }),
+});
 
 /** The cards offered to learn: those bought and not yet recalled first. */
 export function freshCards(g: GameState, deck: FlashCard[]): FlashCard[] {
   const built = (id: string) => g.sites[id] === "built";
-  if (!Object.keys(g.sites).some(built)) return [];
   return [...deck.filter((c) => g.cards[c.id] === null), ...deck.filter((c) => g.cards[c.id] === undefined && c.opens.some((s) => s.every(built)))];
 }
 
@@ -89,10 +95,12 @@ export const writesNumber = (c: FlashCard) => /^\d+$/.test(c.answer);
 export const onBoard = (ask: string): { lines: string[]; ask: string } =>
   /[a-z]/i.test(ask.replace("{a}", "")) ? { lines: [], ask: ask.replace("{a}", "?") } : { lines: [ask.replace(/ = \{a\}$/, "").replace(/\s/g, "")], ask: "Write the answer." };
 
-/** The grade of a right answer from its time: its par is reading the sentence, one standard drop a character, and
- *  handing it in, as for a problem on the board (pace.ts boardMinutes). */
+/** A card's expected minutes: reading the sentence, one standard drop a character, and handing it in, as for a problem on
+ *  the board (pace.ts boardMinutes). */
+const parOf = (c: FlashCard, wordsPerMinute: number) => readMinutes(c.asks[0], wordsPerMinute) + c.answer.length * DROP_MINUTES + DONE_MINUTES;
+/** The grade of a right answer from its time. */
 export const cardGrade = (c: FlashCard, minutes: number, wordsPerMinute: number): Grade =>
-  gradeOf({ minutes, par: readMinutes(c.asks[0], wordsPerMinute) + c.answer.length * DROP_MINUTES + DONE_MINUTES });
+  gradeOf({ minutes, par: parOf(c, wordsPerMinute) });
 
 /** Apply one answer. A card not yet learned stays so until it is recalled. */
 export function answerCard(g: GameState, id: string, ok: boolean, grade: Grade, nodes: Node[]): GameState {

@@ -1,5 +1,8 @@
 # 175. Everything bought at the same rate
 
+**Now (2027-01-02):** note 176 changes the start and the scale, and the simulated player learns flash cards too, so the
+figures of §4 are superseded there.
+
 **Status:** applied in `game/src/core/economy.ts` (Claude, 2027-01-01). Replaces the prices of note 174 (§§3, 4); its
 income, things to find and rule for idle time stand. The wording of design.md that says otherwise is put to the project
 lead one paragraph at a time.

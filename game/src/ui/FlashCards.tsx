@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { PosedBoard } from "../../../interfaces/src/board/Board";
 import type { Node } from "../content/schema";
 import { cardGrade, cardsReward, onBoard, writesNumber, dueCards, freshCards, isRight, nextGroup, priceOf, type FlashCard } from "../core/cards";
-import type { GameState } from "../core/game";
+import { perMinuteOf, type GameState } from "../core/game";
 import type { Grade } from "../core/memory";
 import { coins } from "./CoinShop";
 
@@ -58,7 +58,7 @@ export function FlashCards(props: {
             {!due.length && !fresh.length && <p className="stage">No cards for now.</p>}
             {due.length > 0 && <button className="primary" onClick={() => setTurns(due.map(asked))}>{`Recall ${due.length}`}</button>}
             {group.length > 0 && <button onClick={learn}>{`Learn ${group.length} new: ${coins(priceOf(g, group))} → +${coins(cardsReward(g, group, nodes))} a minute`}</button>}
-            {fresh.length > 0 && !group.length && <p className="stage">{`A new card costs ${coins(priceOf(g, [fresh[0].id]))}.`}</p>}
+            {fresh.length > 0 && !group.length && <p className="stage">{(() => { const price = priceOf(g, [fresh[0].id]), rate = perMinuteOf(g, nodes); return `The next card costs ${coins(price)}.${rate > 0 ? ` You'll have it in ${Math.ceil((60 * (price - g.coins.m)) / rate)} seconds.` : ""}`; })()}</p>}
           </>
         ) : turn.show ? (
           <>
