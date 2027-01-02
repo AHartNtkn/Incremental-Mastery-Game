@@ -33,7 +33,7 @@ def middled(points):
 
 
 def figure(*marks):
-    return dict(w=W, h=H, probe=True, marks=list(marks))
+    return dict(w=W, h=H, probe="beside", marks=list(marks))
 
 
 def shape(points, r):

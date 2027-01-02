@@ -32,6 +32,14 @@ def figure(h, *marks, taps=None):
     return dict(w=W, h=round(h), marks=list(marks), **(dict(taps=taps) if taps else {}))
 
 
+def probed(fig):
+    """With the shape probe (interfaces/src/board/probe.ts): sides and corners can be laid over each other, and a square
+    corner over them. The numbers and marks still decide: among the hard problems that name
+    angles or triangles, each has a difference too small to see. A protractor has no probe, because an angle turned to start
+    at 0 could be read off without the work."""
+    return dict(fig, probe="within")
+
+
 def keyed(h, names, *marks):
     """A figure with the names that can be given, and their numbers, written under it."""
     return figure(h + 22 * len(names), *marks, *(text(line, W / 2, h + 8 + 22 * k, 17) for k, line in enumerate(names)))
@@ -81,7 +89,7 @@ def angle_kinds(*angles):
         foot = (x0 + (14 if a < 90 else 46 if a > 90 else 30), 84)
         marks += [path(polar(*foot, 58 if a < 90 else 50, a), foot, (foot[0] + 40, foot[1])), arc(*foot, 13, 0, a, thin=True), text(f"{'ABCD'[k]} {a}°", x0 + 44, 106)]
     end = "Only the number of degrees matters, not how long the lines are."
-    return drawn_slots(keyed(122, BY_SIZE, *marks), lettered(len(angles)), "Which kind is each angle? Write its number.", [kind(a)[1] for a in angles],
+    return drawn_slots(probed(keyed(122, BY_SIZE, *marks)), lettered(len(angles)), "Which kind is each angle? Write its number.", [kind(a)[1] for a in angles],
                        [("ABCD"[k], kind(a)[1], f"A square corner is 90 degrees, and {a} is {'less' if a < 90 else 'more' if a > 90 else 'just that'}. So {'ABCD'[k]} is {kind(a)[0]}: write {kind(a)[1]}.") for k, a in enumerate(angles)], end)
 
 
@@ -129,7 +137,7 @@ def by_angles(*triangles):
     for k, t in enumerate(triangles):
         big = max(t)
         rows.append(("ABC"[k], kind(big)[1], f"The largest angle of {'ABC'[k]} is {big} degrees, {size_said(big)}. That makes the triangle {kind(big)[0]}: write {kind(big)[1]}."))
-    return drawn_slots(keyed(142, BY_SIZE, *marks), lettered(len(triangles)), "Name each triangle by its angles. Write the number of its kind.", [kind(max(t))[1] for t in triangles], rows,
+    return drawn_slots(probed(keyed(142, BY_SIZE, *marks)), lettered(len(triangles)), "Name each triangle by its angles. Write the number of its kind.", [kind(max(t))[1] for t in triangles], rows,
                        "Every triangle has two acute angles or more, so only the largest one tells.")
 
 
@@ -178,7 +186,7 @@ def by_sides(*triangles):
     for k, t in enumerate(triangles):
         n, (name, v) = equal_pairs(t), SIDES[equal_pairs(t)]
         rows.append(("ABC"[k], v, f"Compare the sides of {'ABC'[k]} two at a time. {['No two are equal', f'Just two are equal, both {max(t, key=t.count)}', '', 'All three are equal'][n]}: {name}, so write {v}."))
-    return drawn_slots(keyed(142, ["1 scalene     2 isosceles     3 equilateral"], *marks), lettered(len(triangles)), "Name each triangle by its sides. Write the number of its kind.", [SIDES[equal_pairs(t)][1] for t in triangles], rows,
+    return drawn_slots(probed(keyed(142, ["1 scalene     2 isosceles     3 equilateral"], *marks)), lettered(len(triangles)), "Name each triangle by its sides. Write the number of its kind.", [SIDES[equal_pairs(t)][1] for t in triangles], rows,
                        "The numbers decide it. A drawing can look equal when it isn't.")
 
 
@@ -219,7 +227,7 @@ def missing_angle(t, a, b):
         marks += [arc(x, y, .2 * R + 4 * k, low, low + v, thin=True), text("?" if k == 2 else f"{v}°", *polar(x, y, far, low + v / 2), 16)]
     if t == "right":
         marks.append(path((x + 14, y), (x + 14, y - 14), (x, y - 14), thin=True))
-    fig = figure(y + (12 if t != "full" else 104), *marks)
+    fig = probed(figure(y + (12 if t != "full" else 104), *marks))
     walk = {**shown([("known", a + b, f"The parts fill a {name}. Put the two known parts together first."), ("whole", whole, f"How many degrees is a {name}?"), ("left", c, "Take the known parts from it. What is left is the missing part.")],
                     f"{a}, {b} and {c} make {whole}."), "figure": fig}
     return dict(problem([], f"The parts fill a {name}. How many degrees is the part marked ?", c, walk), figure=fig)
@@ -281,7 +289,7 @@ def rectangle(x, y):
 
 
 def perimeter(x, y):
-    fig = rectangle(x, y)
+    fig = probed(rectangle(x, y))
     walk = {**shown([("halfway", x + y, "Go along one side and the one next to it. How far is that?"), ("around", 2 * (x + y), "The other two sides are just as long, so that is only half the way. Double it.")],
                     f"All the way around is {2 * (x + y)}."), "figure": fig}
     return dict(problem([], "How far is it all the way around this rectangle?", 2 * (x + y), walk), figure=fig)
@@ -322,7 +330,7 @@ def chevrons(p, q, n):
     for i in range(n):
         d = (i - (n - 1) / 2) * 7
         x, y = (p[0] + q[0]) / 2 + d * cos(a) + 3 * cos(a), (p[1] + q[1]) / 2 + d * sin(a) + 3 * sin(a)
-        out.append(path(*((x + 8 * cos(a + s), y + 8 * sin(a + s)) for s in (pi * .8,)), (x, y), (x + 8 * cos(a - pi * .8), y + 8 * sin(a - pi * .8))))
+        out.append(path(*((x + 8 * cos(a + s), y + 8 * sin(a + s)) for s in (pi * .8,)), (x, y), (x + 8 * cos(a - pi * .8), y + 8 * sin(a - pi * .8)), sign=True))
     return out
 
 
@@ -350,7 +358,7 @@ def four_sides(*shapes):
     say = {"trapezoid": "Only one pair of facing sides has arrows, so only one pair is parallel", "parallelogram": "Both pairs are parallel, but the sides aren't all equal and the corners aren't square",
            "rectangle": "Both pairs are parallel and the corners are square, but the sides aren't all equal", "rhombus": "Both pairs are parallel and all sides are equal, but the corners aren't square",
            "square": "Both pairs are parallel, all sides are equal and the corners are square"}
-    return drawn_slots(keyed(152, ["1 trapezoid     2 parallelogram", "3 rectangle     4 rhombus     5 square"], *marks), lettered(len(shapes)), "Sides with the same arrows are parallel. Write the number of the name that says most about each shape.",
+    return drawn_slots(probed(keyed(152, ["1 trapezoid     2 parallelogram", "3 rectangle     4 rhombus     5 square"], *marks)), lettered(len(shapes)), "Sides with the same arrows are parallel. Write the number of the name that says most about each shape.",
                        [SHAPES[s[0]] for s in shapes], [("ABC"[n], SHAPES[s[0]], f"{say[s[0]]}. {'ABC'[n]} is a {s[0]}: write {SHAPES[s[0]]}.") for n, s in enumerate(shapes)], "The arrows, the lengths and the corners name a shape. How it is turned doesn't.")
 
 

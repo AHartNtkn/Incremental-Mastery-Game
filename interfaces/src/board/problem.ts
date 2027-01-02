@@ -5,10 +5,12 @@
 export type Figure = {
   w: number;
   h: number;
-  marks: ({ path: [number, number][]; close?: boolean; thin?: boolean; dash?: boolean } | { text: string; at: [number, number]; size: number })[];
+  /** A `sign`, such as an arrowhead, says something about a side and is no side itself. */
+  marks: ({ path: [number, number][]; close?: boolean; thin?: boolean; dash?: boolean; sign?: boolean } | { text: string; at: [number, number]; size: number })[];
   /** Whether the shape probe comes with it: its sides, which are its thick lines, and its corners can be lifted and laid
-   *  over it, and so can a square corner (probe.ts). Only for a drawing that is true to measure. */
-  probe?: boolean;
+   *  over it, and so can a square corner (probe.ts), which lies beside the drawing, or for one with several small shapes
+   *  within it, at its bottom left, which has to be free. Only for a drawing whose sides and corners are as it says. */
+  probe?: "beside" | "within";
   /** Places that a tap rings or, with `x`, puts a × in. Tapping a place in a column fills it from its foot up to there. */
   taps?: { id: string; box: [number, number, number, number]; x?: boolean; col?: number }[];
 };

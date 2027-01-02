@@ -36,7 +36,8 @@ export function WalkedBoard(props: { walk: Walk; mine?: string; label: string; o
     <div className="board">
       <p className="board-ask" aria-live="polite">{step ? step.say : `${walk.end}${mine === undefined ? "" : walk.answer ? " Your answer is underneath, to compare." : ` Your answer was ${mine.split("|").join(", ")}.`}`}</p>
       <svg ref={svg} role="application" aria-label="Board" />
-      <div className="actions">{!step && <button className="primary" onClick={props.onDone}>{props.label}</button>}</div>
+      {step && walk.figure?.probe ? <div className="probe-foot"><p>{HOW}</p></div>
+        : <div className="actions">{!step && <button className="primary" onClick={props.onDone}>{props.label}</button>}</div>}
     </div>
   );
 }
