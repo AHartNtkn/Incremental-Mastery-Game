@@ -4,16 +4,17 @@ The interpreter reads only single rules. A subject's rules come in families that
 two digits, so they are written here once per family, and text() writes out every rule of every family. Nothing here decides what is
 allowed: solve() only proposes moves, and replay() has the interpreter make each of them, rule by rule.
 
-The sheet is covered with boxes, 13 squares wide and 9 high, with room between them. The first row of a box holds, from the left: its
+The sheet is covered with boxes, 13 squares wide and up to 9 high, in strips with a free column between them. The first row of a box holds, from the left: its
 number, which is printed on the paper, the number of the box it works for, a sign for what it works out, and where its two results
-go, each as a row of that other box and a sign for how. Below are eight rows. Each has its letter, which is printed, the row of the
-other box that it is copied from, and a sign for how, and then ten squares. Results stand in rows f and g. One box is as high as four,
-for problems with a large drawing.
+go, each as a row of that other box and a sign for how. Below are up to eight rows. Each has its letter, which is printed, the row of the
+other box that it is copied from, and a sign for how, and then ten squares. Results stand in rows f and g. A sheet for problems with a large drawing
+begins with one box as high as four.
 
 In a family, X.c is the square in row X, c places from the right, and X.c+1 the one to the left of it."""
 import os
 import re
 from collections import defaultdict, deque
+from contextlib import contextmanager
 
 NUMBERS = [chr(n) for n in (*range(0x2460, 0x2474), *range(0x3251, 0x3260), *range(0x32B1, 0x32C0), *range(0x3400, 0x3440))]
 TALL = "★"
@@ -36,7 +37,7 @@ class Family:
         self.when, self.places, self.call, self.fact = when, places, call, fact
         self.allowed = eval(f"lambda {', '.join(sorted({v for (_, c, _), _ in [*here, *writes] for v in c}))}: {places}") if places else None
         self.columns = sorted({v for (_, c, _), _ in [*here, *writes] for v in c})
-        self.cache = {}
+        self.cache, self.part = {}, None
 
     def value(self, env):
         """The parameters that are worked out, or None if there is no rule for these"""
@@ -52,7 +53,15 @@ class Book:
     """All families of a subject"""
     def __init__(self):
         self.ops, self.signs, self.families, self.index = {}, {}, [], defaultdict(list)
-        self.ups, self.downs, self.names = set(), set(), {}
+        self.ups, self.downs, self.names, self.within = set(), set(), {}, None
+
+    @contextmanager
+    def part(self, name, by, place=None):
+        """Work that is done inside a box instead of in one of its own, and so counts as if it had one. by: the rule that starts it. place: the
+        column variable that tells several of them apart"""
+        before, self.within = self.within, (name, by, place)
+        yield
+        self.within = before
 
     def op(self, name, sign, args, work="", out="", tall=False):
         """What a box can work out. The arguments stand in rows a, b and so on, and the results in a and b."""
@@ -117,6 +126,7 @@ class Book:
         for (_, s) in family.here:
             assert s in family.of or len(s) == 1, (family.name, s)
         self.families.append(family)
+        family.part = self.within
         if not family.here:
             self.index[family.op, "0"].append((family, None))
         for i, ((row, _, _), _) in enumerate(family.here):
@@ -269,7 +279,9 @@ class Page:
         fits = [b for b in self.free if self.boxes[b] >= self.book.ops[op]["size"]]
         if not fits:
             raise MemoryError("no free box")
-        q = min(fits, key=lambda b: (self.boxes[b], b)) if self.rng is None else self.rng.choice(fits)
+        small = min(self.boxes[b] for b in fits)
+        fits = [b for b in fits if self.boxes[b] == small]
+        q = fits[0] if self.rng is None else self.rng.choice(fits)
         self.free.remove(q)
         writes, sign = dict(own), self.book.ops[op]["sign"]
         writes |= {(q, "0", FOR): self.number(box), (q, "0", OP): sign}

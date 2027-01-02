@@ -50,15 +50,22 @@ def needed(page: Page, out):
 
 def works(page: Page, out):
     """[(the rules in a box, {a rule that calls: the boxes it starts}, all rules that what the box works out takes)], for every box that the
-    answer depends on. "know +" and the like are facts that a rule looks up."""
+    answer depends on. A part of a box counts as a box. "know +" and the like are facts that a rule looks up."""
     own, inside, starts = defaultdict(set), defaultdict(set), defaultdict(lambda: defaultdict(set))
     for i in needed(page, out):
         m = page.moves[i]
         if m.kind in ("rule", "call"):
-            own[m.box] |= {m.name, *([f"know {m.detail[0].fact}"] if m.detail[0].fact else [])}
+            family, at = m.detail[:2]
+            here = box = m.box, None
+            if family.part:
+                name, by, place = family.part
+                here = m.box, (name, at.get(place))
+                inside[box].add(here)
+                starts[box][by].add(here)
+            own[here] |= {m.name, *([f"know {family.fact}"] if family.fact else [])}
             if m.kind == "call":
-                inside[m.box].add(m.detail[3])
-                starts[m.box][m.name].add(m.detail[3])
+                inside[here].add((m.detail[3], None))
+                starts[here][m.name].add((m.detail[3], None))
     memo = {}
     def all_(box):
         if box not in memo:

@@ -49,10 +49,8 @@
   "something is left": "seen at a glance: something is left",
   "nothing divides 1": "seen at a glance: nothing divides 1",
   "it stays as it is": "handling: writing the result",
-  "no zeros to cross out": "seen at a glance: no zeros at the end",
   "and again": "handling: the same with smaller numbers",
   "two longer numbers": "seen at a glance: how long the numbers are",
-  "the top is no multiple": "handling: going on to the next",
   "the bottom stays": "handling: writing the result",
   "what stands before a number": "seen at a glance: the sign beside a number",
   "what stands after a number": "seen at a glance: the sign beside a number",
@@ -76,7 +74,16 @@
   "and the marks below": "handling: the marks below the last one",
   "no mark yet": "seen at a glance: a tick without a mark",
   "the first ones": "handling: the first number to add",
-  "no marks, nothing to add": "handling: no marks, nothing to add"
+  "no marks, nothing to add": "handling: no marks, nothing to add",
+  "one of them is no multiple": "handling: going on to the next",
+  "a 7 and a 7": "seen at a glance: a 7",
+  "a 7 and a longer number": "seen at a glance: a 7",
+  "the smaller number stays": "handling: writing the rest again",
+  "the same with what is left": "handling: the same with what is left",
+  "there is": "handling: writing the result",
+  "guess from the first digits": "handling: writing the numbers out",
+  "both are the same": "seen at a glance: two equal numbers",
+  "look further": "handling: the same with what is left"
  },
  "facts": {
   "not parallel": "the names of four-sided shapes",
@@ -182,9 +189,13 @@
    "id": "tooshort.1",
    "name": "Divide by a larger number"
   },
-  "guess from the first digits": {
+  "how many times the first digit goes": {
    "id": "estimate.1",
    "name": "Guess from the first digits"
+  },
+  "one fewer leaves more": {
+   "id": "fewer.1",
+   "name": "Make the guess one smaller"
   },
   "multiply by the guess": {
    "id": "group22.1",
@@ -346,6 +357,10 @@
    "id": "dividesother.1",
    "name": "When one number divides the other"
   },
+  "take the smaller from the larger": {
+   "id": "difference.1",
+   "name": "Take the smaller number from the larger"
+  },
   "what is left over": {
    "id": "gcd.1",
    "name": "Greatest common divisor"
@@ -360,15 +375,11 @@
   },
   "with one digit it is done": {
    "id": "nosmall.1",
-   "name": "When 2, 3, 5 and 7 don't help"
-  },
-  "does it divide the bottom?": {
-   "id": "both.2",
-   "name": "Do both have this divisor?"
+   "name": "When 2, 3 and 5 don't help"
   },
   "divide both": {
    "id": "lowest.2",
-   "name": "Divide top and bottom by 2, 3, 5 or 7"
+   "name": "Divide top and bottom by 2, 3 or 5"
   },
   "only 1 divides both": {
    "id": "lowestcheck.1",
@@ -566,32 +577,23 @@
  "never": [
   {
    "work": [
-    "add the tops",
-    "subtract the tops",
-    "cut both into smaller parts"
-   ],
-   "never uses": [
-    "divide both by it"
-   ],
-   "why": "The bottom is a product of 2, 3, 5 and 7 alone, so after dividing by these no larger number divides both."
-  },
-  {
-   "work": [
     "cross out zeros"
    ],
    "never uses": [
     "divide both by it"
    ],
-   "why": "Crossing out a zero leaves one digit in a number of two digits, and the larger numbers that come from adding fractions have a bottom that is a product of 2, 3, 5 and 7 alone."
+   "why": "Crossing out a zero leaves one digit in a number of two digits, and no two fractions that are added have bottoms whose product ends in 0 and is a multiple of 7 or a larger prime."
   },
   {
    "work": [
     "the greatest common divisor"
    ],
    "never uses": [
-    "first without the last digit"
+    "first without the last digit",
+    "take it away",
+    "the longer number is larger"
    ],
-   "why": "Both numbers have two digits at most, so nothing longer is ever divided by a number of two digits."
+   "why": "Both numbers have two digits at most, and a longer one is only divided by a number with one digit."
   },
   {
    "work": [
@@ -602,6 +604,26 @@
     "the longer number is larger"
    ],
    "why": "360 is divided by each of its divisors up to 36, and none of them needs it. Checked for each."
+  },
+  {
+   "work": [
+    "add the tops",
+    "subtract the tops",
+    "cut both into smaller parts",
+    "divide both by it",
+    "only 1 divides both",
+    "the greatest common divisor",
+    "what is left over",
+    "how often does it fit?",
+    "one part of the turn",
+    "cross out zeros",
+    "take the smaller from the larger",
+    "with one digit it is done"
+   ],
+   "never uses": [
+    "try one fewer"
+   ],
+   "why": "The first two digits are all of a number with two digits, so a guess that passes them is right. Only dividing by three digits or more can need another try, and that never comes up here. Checked on every fraction, common divisor, unit and turn problem there is."
   }
  ]
 }

@@ -7,7 +7,7 @@ from rules import DIGITS as D, HALF, PLACES, Book  # noqa: E402
 
 N, B, S = D[1:], D + "_", "<=>"                # digits that aren't 0, digits and the blank, signs that compare
 P = Book()
-op, rule, call = P.op, P.rule, P.call
+op, rule, call, part = P.op, P.rule, P.call, P.part
 v = lambda x: x if type(x) is int else 0       # a blank counts as 0
 
 
@@ -136,7 +136,8 @@ call("by the other digits", "h0:m Y.2:'_' => B.0:0", "times", "X= Y.1", "B<")
 rule("multiply by tens", "h0:m Y.0:0 B.c:b => Z.c:b", b=B)
 call("by the last digit", "h0:m Y.0:z => ", "times", "X= Y.0", "A=", z=N)
 rule("add the lines", "h0:m Y.0:z => K.0:0 Z.top:'_'", z=N)
-adding("B", "A", "K", "Z")
+with part("adding", "add the lines"):
+    adding("B", "A", "K", "Z")
 
 
 def product(name, here, X, Y, out, short=("", ""), **names):
@@ -229,9 +230,11 @@ op("try", "?", "N Y G", "T C M", "Q R")                 # N is less than ten tim
 short = f"c < {HALF - 1}"
 rule("multiply by the guess", f"G.0:g => C.0:0 M.{HALF - 1}:'_'", g=N)
 blank_on("M")
-multiplying("Y", "G", f"T.c+{HALF}", "T", "C", "M", places=short)
+with part("multiplying", "multiply by the guess"):
+    multiplying("Y", "G", f"T.c+{HALF}", "T", "C", "M", places=short)
 rule("is that too much?", "G.0:g => C.top:=", g=N)
-comparing("M", "N", "C", HALF, short)
+with part("comparing", "is that too much?"):
+    comparing("M", "N", "C", HALF, short)
 rule("is that too much?", f"C.{HALF}:s => h0:s", s=S)
 rule("the guess fits", "h0:s G.c:g => Q.c:g", s="<=", g=B)
 call("take it away", "h0:s => ", "sub", "N= M=", "R=", s="<=")
@@ -284,10 +287,11 @@ rule("is anything left?", "R.0:r => A.0:a", r=D, a=lambda r: yes(r == 0))
 op("factors", "ƒ", "N", "K A B C M", "T O")              # k stands in place 9 - k. A and B: the digits of its square. T and O: those of its partner
 rule("1 and the number itself", "N.1:n N.0:m => K.8:1 T.8:n O.8:m K.7:2", n=B, m=D)
 rule("is its square past the number?", "K.c:k => A.c:a B.c:b", k=N[1:], fact="*", a=lambda k: k * k // 10 or "_", b=lambda k: k * k % 10)
-rule("the first digits that differ", "K.c:k A.c:x N.1:y => C.c:s", k=N[1:], x=D, y=D, when=lambda k, x, y: x != y, s=lambda k, x, y: "<" if x < y else ">")
-rule("the longer number is larger", "K.c:k A.c:x N.1:y => C.c:s", k=N[1:], x=B, y=B, when=lambda k, x, y: (x == "_") != (y == "_"), s=lambda k, x, y: "<" if x == "_" else ">")
-rule("the first digits that differ", "K.c:k A.c:a N.1:a B.c:x N.0:y => C.c:s", k=N[1:], a=B, x=D, y=D, when=lambda k, a, x, y: x != y, s=lambda k, a, x, y: "<" if x < y else ">")
-rule("the same so far", "K.c:k A.c:a N.1:a B.c:x N.0:x => C.c:=", k=N[1:], a=B, x=D)
+with part("comparing", "is its square past the number?", "c"):
+    rule("the first digits that differ", "K.c:k A.c:x N.1:y => C.c:s", k=N[1:], x=D, y=D, when=lambda k, x, y: x != y, s=lambda k, x, y: "<" if x < y else ">")
+    rule("the longer number is larger", "K.c:k A.c:x N.1:y => C.c:s", k=N[1:], x=B, y=B, when=lambda k, x, y: (x == "_") != (y == "_"), s=lambda k, x, y: "<" if x == "_" else ">")
+    rule("the first digits that differ", "K.c:k A.c:a N.1:a B.c:x N.0:y => C.c:s", k=N[1:], a=B, x=D, y=D, when=lambda k, a, x, y: x != y, s=lambda k, a, x, y: "<" if x < y else ">")
+    rule("the same so far", "K.c:k A.c:a N.1:a B.c:x N.0:x => C.c:=", k=N[1:], a=B, x=D)
 call("does it divide the number?", "K.c:k C.c:s => ", "multiple", "N= 'k", "M.c", k=N[1:], s="<=")
 call("its partner", "K.c:k M.c:y => ", "div", "N= 'k", "O.c T+c", k=N[1:])
 rule("the next number", "K.c:k C.c:s => K.c-1:m", k=N[1:8], s="<=", m=lambda k, s: k + 1)
@@ -365,27 +369,29 @@ for name, sign, ends in (("gcd", "∧", "1"), ("common", "⋀", "12345689")):
         rule("something is left", f"{n}.{U + 1}:'_' {n}.{U}:x {n}.1:y => {go}", x=more, y=D)
         rule("something is left", f"{n}.{U + 1}:'_' {n}.{U}:x {n}.1:'_' {n}.0:y => {go}", x=more, y=more)
         if i == STEPS:
-            call("the same with what is left", "h0:m => ", name, f"{n}=", "Z=")
+            call("the same with what is left" if name == "gcd" else "look further", "h0:m => ", name, f"{n}=", "Z=")
             break
         left, right, sofar, here = f"{n}.c+{U}", f"{n}.c", f"{w}.c+{U + 1}", f"{w}.c+{U}"
         place = dict(places=f"c < {LAST}")
-        rule("the same so far", f"{sofar}:= {left}:x {right}:x => {here}:=", x=B, **place)
-        rule("the first digits that differ", f"{sofar}:= {left}:x {right}:y => {here}:s", x=D, y=D, when=lambda x, y: x != y, s=lambda x, y: "<" if x < y else ">", **place)
+        with part(f"comparing {i}", "something is left"):
+            rule("the same so far", f"{sofar}:= {left}:x {right}:x => {here}:=", x=B, **place)
+            rule("the first digits that differ", f"{sofar}:= {left}:x {right}:y => {here}:s", x=D, y=D, when=lambda x, y: x != y, s=lambda x, y: "<" if x < y else ">", **place)
+            rule("that settles it", f"{sofar}:s {left}:x => {here}:s", s="<>lr", x=B, **place)
         rule("more digits", f"{sofar}:= {left}:x {right}:'_' => {here}:l", x=N, **place)
         rule("more digits", f"{sofar}:= {left}:'_' {right}:x => {here}:r", x=N, **place)
-        rule("that settles it", f"{sofar}:s {left}:x => {here}:s", s="<>lr", x=B, **place)
         rule("both are the same", f"{w}.{U}:= {right}:x => Z.c:x", x=B, places=f"c < {HALF}")
         for a, b, larger, longer, half in ((U, 0, ">", "l", "L"), (0, U, "<", "r", "R")):
             rule("the smaller number stays", f"{w}.{U}:s {n}.c+{b}:x => {to}.c+{b}:x", s=larger + longer, x=B, places=f"c < {HALF}")
             rule("take the smaller from the larger", f"{w}.{U}:{larger} => {k}.0:0")
-            subtracting((n, a), (n, b), k, (w, 0), f"{w}.{U}:{larger}", **place)
-            out, raw = f"{to}.c+{a}", f"{w}.c"
-            at = f"{w}.{U}:{larger}"
-            rule("zeros in front", f"{at} {w}.{LAST - 1}:x => {to}.{a + LAST}:'_'", x=B)
-            rule("zeros in front", f"{at} {out}+1:'_' {raw}:x => {out}:'_'", x="0_", places=f"0 < c < {LAST}")
-            rule("zeros in front", f"{at} {to}.{a + 1}:'_' {w}.0:0 => {to}.{a}:0")
-            rule("zeros in front", f"{at} {out}+1:'_' {raw}:x => {out}:x", x=N, **place)
-            rule("zeros in front", f"{at} {out}+1:y {raw}:x => {out}:x", x=D, y=D, **place)
+            with part(f"subtracting {i}", "take the smaller from the larger"):
+                subtracting((n, a), (n, b), k, (w, 0), f"{w}.{U}:{larger}", **place)
+                out, raw = f"{to}.c+{a}", f"{w}.c"
+                at = f"{w}.{U}:{larger}"
+                rule("zeros in front", f"{at} {w}.{LAST - 1}:x => {to}.{a + LAST}:'_'", x=B)
+                rule("zeros in front", f"{at} {out}+1:'_' {raw}:x => {out}:'_'", x="0_", places=f"0 < c < {LAST}")
+                rule("zeros in front", f"{at} {to}.{a + 1}:'_' {w}.0:0 => {to}.{a}:0")
+                rule("zeros in front", f"{at} {out}+1:'_' {raw}:x => {out}:x", x=N, **place)
+                rule("zeros in front", f"{at} {out}+1:y {raw}:x => {out}:x", x=D, y=D, **place)
             call("what is left over", f"{w}.{U}:{longer} => ", "div", f"{n}:{half} {n}:{'LR'['RL'.index(half)]}", f"- {to}:{half}")
     blank_on("Z")
 op("lcm", "∨", "F", "G Q", "Z")
@@ -403,19 +409,22 @@ rule("cross out zeros", f"F.{U}:0 F.{U + 1}:a F.0:0 => h0:z", a=D)
 for a in (U, 0):
     rule("cross out zeros", f"h0:z F.c+{a + 1}:x => Q.c+{a}:x", x=B, places=f"c < {LAST}")
     rule("cross out zeros", f"h0:z => Q.{a + LAST}:'_'")
-    rule("multiples of 2", f"F.{a}:x => V.{a}:y", x=D, y=lambda x: yes(x % 2 == 0))
-    rule("multiples of 5", f"F.{a}:x => V.{a + 1}:y", x=D, y=lambda x: yes(x % 5 == 0))
+    with part(f"2 {a}", "do both have it?"):
+        rule("multiples of 2", f"F.{a}:x => V.{a}:y", x=D, y=lambda x: yes(x % 2 == 0))
+    with part(f"5 {a}", "do both have it?"):
+        rule("multiples of 5", f"F.{a}:x => V.{a + 1}:y", x=D, y=lambda x: yes(x % 5 == 0))
     rule("one of them is no multiple", f"V.{a}:n => h1:n")
     rule("one of them is no multiple", f"V.{a + 1}:n => h2:n")
-    rule("multiples of 3", f"V.{a + 3}:s => V.{a + 2}:y", s=D, y=lambda s: yes(s % 3 == 0))
+    with part(f"3 {a}", "do both have it?"):
+        call("digits for 3 and 9", "h1:n h2:n => " if a else f"h1:n h2:n V.{U + 2}:y => ", "digits", "F:L" if a else "F:R", f"V.{a + 3}")
+        rule("multiples of 3", f"V.{a + 3}:s => V.{a + 2}:y", s=D, y=lambda s: yes(s % 3 == 0))
     rule("one of them is no multiple", f"h1:n h2:n V.{a + 2}:n => h0:n")
-call("digits for 3 and 9", "h1:n h2:n => ", "digits", "F:L", f"V.{U + 3}")
-call("digits for 3 and 9", f"h1:n h2:n V.{U + 2}:y => ", "digits", "F:R", "V.3")
 for i, k in enumerate("253"):
     rule("do both have it?", f"V.{U + i}:y V.{i}:y => h0:{k}")
 for a in (U, 0):
     rule("divide both", f"h0:y F.{a + LAST}:'_' => P.{a + LAST}:0 Q.{a + LAST}:'_'", y="253")
-    short_division("h0:y", "h0:y", "F", a, "253", f"{a} <= c < {a + LAST}", f"{a} < c < {a + LAST}")
+    with part(f"dividing {a}", "divide both"):
+        short_division("h0:y", "h0:y", "F", a, "253", f"{a} <= c < {a + LAST}", f"{a} < c < {a + LAST}")
 call("and again", "h0:k => ", "lowest", "Q=", "Z=", k="z253")
 for a, b in ((U, 0), (0, U)):
     rule("with one digit it is done", f"h0:n F.{a}:x F.{a + 1}:'_' => V.9:1", x="12345689")

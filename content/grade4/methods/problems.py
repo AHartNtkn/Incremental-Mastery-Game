@@ -477,7 +477,8 @@ def facts():
 
 # Cases that a few random problems can miss: (task, what is given)
 RARE = [("compare", ("3.40", "3.4")), ("compare", ("20.70", "20.7")), ("divide", ("950", "210")), ("lowest", ("11", "33")),
-        ("lowest", ("26", "39")), ("lowest", ("52", "91")), ("lowest", ("77", "100")), ("prime", ("97",)), ("prime", ("49",)),
+        ("lowest", ("26", "39")), ("lowest", ("52", "91")), ("lowest", ("77", "100")), ("addfractions", tuple("3747")),
+        ("addfractions", tuple("8977")), ("prime", ("97",)), ("prime", ("49",)),
         ("factors", ("36",)), ("factors", ("81",)), ("factors", ("72",)), ("factors", ("99",)), ("multiple", ("96", "6")), ("multiply", ("103", "20")),
         ("multiply", ("12", "307")), ("addmixed", tuple("23145")), ("addmixed", tuple("21125")), ("subtractmixed", tuple("52145")),
         ("comparefractions", tuple("2334")), ("comparefractions", tuple("3423")), ("comparefractions", tuple("2436")), ("comparefractions", ("7", "12", "5", "8")),

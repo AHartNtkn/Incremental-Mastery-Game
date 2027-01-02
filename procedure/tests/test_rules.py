@@ -26,36 +26,41 @@ def test_answers():
 
 
 def test_any_order():
-    """Moves in random order never lead to a wrong answer. They can use up the boxes."""
+    """Moves in random order never lead to a wrong answer, and never use up the boxes as long as each work takes the smallest box that is large enough"""
     for n, (task, ask) in enumerate(one_of_each()):
-        try:
-            assert sheets.solve(task, ask, rng=random.Random(n))[1] == sheets.right(task, ask), ask
-        except MemoryError:
-            assert task in ("addfractions", "subtractfractions", "lowest")
+        assert sheets.solve(task, ask, rng=random.Random(n))[1] == sheets.right(task, ask), ask
+
+
+# The problems that take the most boxes of each size, and the longest division
+HARD = [("addfractions", ("8", "10", "9", "100")), ("addfractions", ("7", "9", "7", "7")), ("addfractions", ("3", "10", "27", "100")), ("subtractfractions", ("9", "10", "1", "100")),
+        ("lowest", ("11", "99")), ("lowest", ("89", "100")), ("lcm", ("98", "88")), ("gcd", ("98", "88")), ("factors", ("96",)), ("factors", ("84",)),
+        ("divide", ("9999", "90")), ("divide", ("8643", "19")), ("plottotal", ("12345678", "11111211", "8")), ("buildplot", ("88", "12345678"))]
+
+
+def test_hard_ones_fit():
+    for task, given in HARD:
+        ask = sheets.T.SIGN.get(task, task), *given
+        assert sheets.solve(task, ask)[1] == sheets.right(task, ask), ask
 
 
 def test_interpreter():
-    """On a smaller sheet, with the rules that these problems need"""
-    boxes = (8,) * 12 + (6,) * 8 + (5,) * 8 + (4,) * 6
-    speller, pages, seen = sheets.speller(boxes), {}, set()
+    """On the sheet as it is, with the rules that these problems need"""
+    speller, pages = sheets.speller(), {}
     for task, ask in one_of_each():
-        if task not in pages or len(pages[task].moves) < 300:
-            try:
-                pages[task] = sheets.solve(task, ask, boxes=boxes)[0]
-            except MemoryError:
-                continue
-    for page in pages.values():
-        seen |= {rule.text() for _, rule, _ in steps(speller, page)}
-    assert len(pages) > 45
+        pages.setdefault(task, sheets.solve(task, ask)[0])
+    for task, given in HARD:
+        pages[task, given] = sheets.solve(task, (sheets.T.SIGN.get(task, task), *given))[0]
+    seen = {rule.text() for page in pages.values() for _, rule, _ in steps(speller, page)}
     assert seen <= {rule.text() for _, rule in speller.every()}
-    subject, rules = Subject(write_out(speller, 75, 105, sorted(seen))), {}
+    subject, rules = Subject(write_out(speller, *sheets.SHEET, sorted(seen))), {}
     for task, page in pages.items():
         end = replay(speller, subject, page, rules)
-        assert end == problem(speller, page) | {f"{page.number(b)}{r}{c}": s for (b, r, c), s in page.cells.items()}, task
+        assert end == problem(speller, page) | {speller.place(page, *at): s for at, s in page.cells.items()}, task
 
 
 WIDE = """
 import random, sys
+from math import gcd
 sys.path[:0] = ["content/grade4/methods", "procedure"]
 import rules
 rules.NUMBERS.extend(map(chr, range(0x4E00, 0x6000)))
@@ -67,6 +72,12 @@ for _ in range(3):
     for task, ask, want in (("add", (a, b), a + b), ("subtract", (a, b), a - b), ("compare", (b, a), "<"), ("multiply", (c, d), c * d)):
         assert sheets.solve(task, (task, *map(str, ask)), boxes=(8,) * 2000)[1] == (str(want),), ask
     assert sheets.solve("divide", ("/", str(c), str(d)), boxes=(8,) * 2000)[1] == tuple(map(str, divmod(c, d))), (c, d)
+for _ in range(3):
+    g, a, b = big(3), big(5), big(5)
+    a, b = sorted((a, b))
+    k = gcd(a, b)
+    assert sheets.solve("gcd", ("gcd", str(g * a), str(g * b)), boxes=(8,) * 2000)[1] == (str(g * k),), (g, a, b)
+    assert sheets.solve("lowest", ("lowest", str(g * a), str(g * b)), boxes=(8,) * 2000)[1] == (str(a // k), str(b // k)), (g, a, b)
 """
 
 
