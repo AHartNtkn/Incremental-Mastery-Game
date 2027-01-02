@@ -34,7 +34,7 @@
 
 **Waiting is never the best strategy.** Prices rise about as fast as the town's earnings do, so a player who waits instead of learning can buy little. Buildings also stop earning when their reviews come due, so without reviews the income runs out. Aside from needing a building's skill before buying its upgrades and a monument's skills before buying that monument, price is the only barrier: no other progress locks are added.
 
-**Everything is bought at the same rate.** Prices are set for a player who buys everything as soon as they can afford it. All through the game, that player has about the same share of the skills, the upgrades and the puzzles: when they have 90% of the skills, they have about 90% of the upgrades and 90% of the puzzles. How long the lessons and reviews take sets the pace, and prices are worked out from what the town earns in that time.
+**Everything is bought at the same rate.** Prices are set for a player who buys everything as soon as they can afford it. The share of the skills that player has is also about the share they have of the puzzles, and of the upgrades their buildings offer. With 10% of the skills, they have about 10% of the puzzles, and about 10% of the upgrades on the buildings they have. So early on they can afford only a few upgrades, and by the end they have them all. How long the lessons and reviews take sets the pace, and prices are worked out from what the town earns in that time.
 
 **Play time doesn't matter.** A player who plays more gets further ahead, by any amount, and nothing in the game is designed to even that out.
 
