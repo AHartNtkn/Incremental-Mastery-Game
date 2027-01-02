@@ -1,4 +1,4 @@
-"""A tree of the products orchard, its card due to be recalled (cards.py)."""
+"""A tree of the products orchard, its fact due to be recalled (cards.py)."""
 import sys
 from pathlib import Path
 

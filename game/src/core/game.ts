@@ -47,7 +47,7 @@ export type GameState = {
   /** Per skill, the memory of each of its hard problems the player has met, by problem id (note 129 §3;
    *  game/src/core/problems.ts): unmet problems are posed first, then the one least likely recalled. */
   problems: Record<string, Record<string, UnitMem>>;
-  /** The flash cards bought (cards.ts). */
+  /** The facts bought (cards.ts). */
   cards: Cards;
 };
 
@@ -127,7 +127,7 @@ export function settle(g: GameState, nodes: Node[]): GameState {
   return { ...g, coins: { ...g.coins, m: g.coins.m + (perMinuteOf(g, nodes) * Math.max(0, gap)) / 60_000 }, tick: t };
 }
 
-/** Each building's and card's coins a minute of play now, and the town's. */
+/** Each building's and fact's coins a minute of play now, and the town's. */
 export const ratesOf = (g: GameState, nodes: Node[]) => rates(g, nodes, latticeDay(nowMs(g)));
 export const perMinuteOf = (g: GameState, nodes: Node[]) => income(ratesOf(g, nodes));
 

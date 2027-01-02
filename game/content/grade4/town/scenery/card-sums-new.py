@@ -1,4 +1,4 @@
-"""A tree of the sums orchard, its card bought and not yet recalled (cards.py)."""
+"""A tree of the sums orchard, its fact bought and not yet recalled (cards.py)."""
 import sys
 from pathlib import Path
 

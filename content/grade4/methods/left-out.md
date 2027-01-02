@@ -25,8 +25,8 @@ The tasks in `arithmetic.page` come from comparing what five grade 4 courses tea
 
 Chance, percents, rates, volume, map positions, tilings, telling time and time between two clock times, bar graphs, and subtracting, multiplying or dividing decimals. These aren't generally taken to be part of grade 4.
 
-## Facts that aren't cards
+## Facts that aren't learned by themselves
 
 - **Adding 0 or 1, and multiplying by 0 or 1.** Adding 1 is counting on once, and the others leave nothing to remember.
-- **The same sum or product turned around.** 3 + 5 and 5 + 3 share one card.
-- **Missing numbers and how many times a number fits.** They are worked out each time, and the sums and products behind them have cards.
+- **The same sum or product turned around.** 3 + 5 and 5 + 3 are one fact.
+- **Missing numbers and how many times a number fits.** They are worked out each time, and the sums and products behind them are facts.

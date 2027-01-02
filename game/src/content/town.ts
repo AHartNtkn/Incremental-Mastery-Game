@@ -39,7 +39,7 @@ export type Town = {
   neighborhoodOf: Record<string, Neighborhood>;
   /** What stands on each spot until a plot does. */
   until: (Point & Standing)[];
-  /** Where the flash cards stand, by place, how each state of one looks, and how far around one a tap is meant for it. */
+  /** Where the facts stand, by place, how each state of one looks, and how far around one a tap is meant for it. */
   cards: Record<string, { name: string; label?: Point; at: Record<string, Point>; looks: Record<CardState, Standing>; room: number }>;
   /** What always stands along the streets. */
   props: (Point & { art: Sprite })[];

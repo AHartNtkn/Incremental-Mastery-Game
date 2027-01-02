@@ -3,7 +3,7 @@
 // - Every built building makes coins while the game is open, with nothing to collect, and none while it is closed.
 //   Building i makes F · A_i · s·q^b·ln(1 + I) a minute: A_i = 1 + its upgrades, F = 1 + Σ_p B_p over the puzzles of the
 //   monuments bought (A9 "How puzzles pay"). One whose review is due makes nothing until the review is done.
-// - Coins buy skills and flash cards (game.ts, cards.ts), upgrades, and monuments. Upgrades and monuments never change
+// - Coins buy skills and facts (game.ts, cards.ts), upgrades, and monuments. Upgrades and monuments never change
 //   the price of a skill, and a skill never changes the price of an upgrade.
 
 import { noSchedule, type CoinSchedule } from "./coin-schedule";
@@ -67,7 +67,7 @@ export const upgradeFactor = (c: Coins, id: string) => 1 + levelOf(c, id);
 /** What the town's income depends on. */
 export type Town = { coins: Coins; sites: Record<string, unknown>; mem: Memory; cards: Cards };
 
-/** Each built building's coins a minute of play on day `today`, by node id, and each learned card's, by card id. */
+/** Each built building's coins a minute of play on day `today`, by node id, and each learned fact's, by fact id. */
 export function rates(t: Town, nodes: { id: string; unit: string }[], today: number): Record<string, number> {
   const w = economy().card, b = builtCount(t.sites) + cardsLearned(t.cards) * w, f = puzzleFactor(t.coins), out: Record<string, number> = {};
   for (const n of nodes) {

@@ -42,7 +42,7 @@ MOVED = {**{i: "blocks" for i in ("onto.2", "sumof.1", "gap.2", "padpoint.1", "p
 ALONE = set("symmetric.1 trianglebysides.1 trianglebyangles.1 mirror.1 missingangle.1 flip.2 climb.2 take.1 borrow.1 round.1 pastpoint.1 apart.2 value.1 whole.1 gone.1 undo.3 grow.2 perimeter.1 "
             "repeating.1 timeswhat.1 multiply.1 tomixed.1 toimproper.1 addmixed.1 settle.1 howmany.1 tosmaller.1 todecimal.1 test.7 test.3 pair.3 run.1 testsix.1 prime.2 lowest.2 nosmall.1 lcm.1 bring.2 bring.1 cut.1".split())
 BY_WATER = {"trianglebyangles.1": (480, 470), "mirror.1": (330, 640), "test.7": (230, -560)}      # the boat, the crab and the octopus, and where on the river they would like to be
-CARDS = {"foursides.1": 5, "trianglebysides.1": 3, "anglekind.1": 3, "missingangle.1": 3}      # shape cards: signposts and clipped hedges beside the building
+CARDS = {"foursides.1": 5, "trianglebysides.1": 3, "anglekind.1": 3, "missingangle.1": 3}      # shape facts: signposts and clipped hedges beside the building
 OPEN = {"square": (108, 62), "green": (96, 60), "mark": (38, 46), "pond": (124, 66)}
 
 # The land. The hall is at 0, 0; its front is 40 below.

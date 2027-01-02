@@ -15,7 +15,7 @@ playing; a few skills can be unlocked at the start; being unable to do anything 
 **§1 Income.** With b buildings built, building i makes F · (1 + ℓ_i) · s·q^b·ln(1 + I_i) coins a minute of play: I_i its
 skill's review interval in days, ℓ_i its upgrades, F the puzzles' factor. It makes nothing while its review is due. So a
 day starts with the buildings whose reviews are due stopped, and each review done restarts one at a higher rate. Learned
-flash cards do the same at their fraction of a skill. There is nothing to collect. Play is the page on screen and touched in
+facts do the same at their fraction of a skill. There is nothing to collect. Play is the page on screen and touched in
 the last `TUNING.idleMinutes`.
 
 **§2 The scale.** The first building makes 1 a minute. All of them, each just mastered and with every upgrade, make a

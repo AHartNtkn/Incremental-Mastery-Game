@@ -1,4 +1,4 @@
-"""A milestone, its card mastered (cards.py)."""
+"""A milestone, its fact mastered (cards.py)."""
 import sys
 from pathlib import Path
 

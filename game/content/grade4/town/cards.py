@@ -1,10 +1,10 @@
-"""Where the flash cards stand in the town, and what they look like: two orchards behind the hall, one of sums and one of
-products, with a tree a card and a row a line of the table; a milestone along the roads round the Measuring Corner for each
+"""Where the facts stand in the town, and what they look like: two orchards behind the hall, one of sums and one of
+products, with a tree a fact and a row a line of the table; a milestone along the roads round the Measuring Corner for each
 unit's size; and a signpost for each name by the building that uses it.
 
     python3 game/content/grade4/town/cards.py
 
-writes `cards` in layout.json from the subject's cards (dag.json), clears what stood in the orchards, and paints their ground into
+writes `cards` in layout.json from the subject's facts (dag.json), clears what stood in the orchards, and paints their ground into
 scenery/ground.png. Run it after plan.py, ground.py and place_plots.py. The drawings are scenery/card-*.py, which call draw() here.
 The art is simple on purpose, to be redrawn with the city's.
 """

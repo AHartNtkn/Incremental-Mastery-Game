@@ -62,7 +62,7 @@ describe("a few days of play", () => {
     // from the morning, so that no day starts while it plays
     g = { ...g, offsetMs: dayStartMs(nowMs(g)) + 6 * 3_600_000 - nowMs(g) };
     g = advance(g, nodes, model);
-    // the tutorial's coin buys the first skill, in a course with no cards
+    // the tutorial's coin buys the first skill, in a course with no facts
     expect(g.coins.m).toBe(0);
     g = endTutorial(endTutorial(g));
     expect(g.coins.m).toBe(START_COINS);
@@ -210,7 +210,7 @@ describe("the economy (theory/175)", () => {
     typical.steps.forEach((s, n) => { if (n > 1) expect(Math.abs(s.upgrades / (n * UPGRADES) - n / N), `after ${n}`).toBeLessThan(0.1); });
     expect(typical.steps[1].upgrades).toBe(1);
     expect(typical.steps[10].upgrades).toBeLessThan(15);
-    // a wait of a minute or two at most, whether or not it learns cards, and little of it in all
+    // a wait of a minute or two at most, whether or not it learns facts, and little of it in all
     for (const r of [typical, all({ cards: false })]) { expect(Math.max(...r.steps.map((s) => s.waited))).toBeLessThan(3); expect(waited(r)).toBeLessThan(minutes / 100); }
     // it runs low: a skilled player gets to the next skill with about its price, and a typical one with a few times that
     const held = (r: ReturnType<typeof all>) => { const h = r.steps.slice(1).map((s, n) => s.had / e.skills[n + 1]).sort((a, b) => a - b); return h[h.length >> 1]; };

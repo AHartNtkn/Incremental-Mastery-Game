@@ -1,4 +1,4 @@
-"""A milestone, its card due to be recalled (cards.py)."""
+"""A milestone, its fact due to be recalled (cards.py)."""
 import sys
 from pathlib import Path
 

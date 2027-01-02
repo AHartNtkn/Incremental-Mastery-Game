@@ -30,7 +30,7 @@ Grade 4, simulated. "Holds" is what the player has when it gets to the next skil
 |---|---|---|---|---|
 | skilled | 1.4 | 1,025 | 45 | 5 |
 | typical | 3.0 | 1,784 | 2 | 1 |
-| typical, leaves the cards alone | 2.9 | 1,668 | 2 | 1 |
+| typical, leaves the facts alone | 2.9 | 1,668 | 2 | 1 |
 | typical, no upgrades | 3.0 | 2,224 | 443 | 21 |
 | no reviews | stops at the 19 skills open on day one | | | |
 

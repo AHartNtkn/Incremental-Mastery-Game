@@ -6,8 +6,8 @@
 //   upgrades on offer is its share of the skills, all through the course (docs/theory/177). A skill costs half of
 //   what the town makes in an average lesson (docs/theory/178), and what is left pays for the upgrades due by then.
 //   Nothing here is typed: skillEconomy computes it from the course when it loads.
-// - A flash card counts as a fraction of a skill everywhere (design.md "What a card is worth"): with c cards at
-//   fraction w, "n purchases" and "b buildings" above include c·w, so a card's price is its share of the price line
+// - A fact counts as a fraction of a skill everywhere (design.md "What a fact is worth"): with c facts at
+//   fraction w, "n purchases" and "b buildings" above include c·w, so a fact's price is its share of the price line
 //   and its income is w of a building's.
 
 import type { SkillMem } from "./memory";
@@ -23,17 +23,17 @@ export const UPGRADES = TUNING.upgrades;
  *  `upgrades`, the price of a building's first upgrade after J purchases, and h, its factor for every upgrade the
  *  building has. */
 export type SkillEconomy = { s: number; q: number; skills: number[]; upgrades: number[]; h: number;
-  /** What one flash card counts for, as a fraction of a skill; 0 without cards. */
+  /** What one fact counts for, as a fraction of a skill; 0 without facts. */
   card: number };
 
 type Minutes = { lesson: number; review: number };
 type CourseNode = { id: string; prereqs: string[]; after: string[]; facts?: string[]; minutes?: Minutes };
-/** A course's flash cards: what each counts for, and each one's minutes and the skills that open it, any one list. None
+/** A course's facts: what each counts for, and each one's minutes and the skills that open it, any one list. None
  *  opens before the first building. */
 export type CourseCards = { worth: number; list: { id: string; opens: string[][]; minutes: Minutes }[] };
 const NO_CARDS: CourseCards = { worth: 0, list: [] };
 
-/** The skills a new player is offered: of those that build on nothing, the ones that open flash cards by themselves, so
+/** The skills a new player is offered: of those that build on nothing, the ones that open facts by themselves, so
  *  that there is something cheap to buy at once. All of them in a course where none does. */
 export function starters(nodes: Omit<CourseNode, "minutes">[], cards: { opens: string[][] }[]): string[] {
   const open = nodes.filter((n) => !n.prereqs.length && !n.after.length && !n.facts?.length).map((n) => n.id);
@@ -62,14 +62,14 @@ function timed(nodes: CourseNode[]): (CourseNode & { minutes: Minutes })[] {
 export const TYPICAL = Math.sqrt(PACE_EASY * PACE_GOOD);
 
 /** How a simulated player differs from the typical one. */
-export type Habits = { /** times the typical player's minutes */ pace?: number; reviews?: boolean; /** whether it learns cards before a skill looks their fact up */ cards?: boolean; /** the most it buys for a building */ upgrades?: number; /** whether it buys an upgrade even when that leaves too little for the next thing to learn */ greedy?: boolean };
+export type Habits = { /** times the typical player's minutes */ pace?: number; reviews?: boolean; /** whether it learns facts before a skill looks their fact up */ cards?: boolean; /** the most it buys for a building */ upgrades?: number; /** whether it buys an upgrade even when that leaves too little for the next thing to learn */ greedy?: boolean };
 /** One skill bought: what the town earned before it, waits left out; the minutes waited since the last one; the play so
  *  far; the upgrades bought; `spare`, the coins it had had for upgrades; `had` and `perMinute`, its coins and income when it got there; and the skills open, with how many of them the coins held would buy. */
 export type Step = { day: number; earned: number; waited: number; minutes: number; upgrades: number; spare: number; had: number; perMinute: number; cards: number; open: number; affords: number };
 /** `steps`: each skill bought. `waits`: every wait, for whatever was being saved up for, in minutes, and when it began. */
-export type Run = { steps: Step[]; waits: { at: number; long: number }[]; earned: number; /** what it spent on skills and cards */ learned: number };
+export type Run = { steps: Step[]; waits: { at: number; long: number }[]; earned: number; /** what it spent on skills and facts */ learned: number };
 
-/** A player who buys everything as soon as it can: a flash card, then a skill, and with what is left, upgrades. Each day it
+/** A player who buys everything as soon as it can: a fact, then a skill, and with what is left, upgrades. Each day it
  *  does every review due, then learns everything open to it. A skill opens once every skill it builds on is mastered
  *  and every fact it looks up is bought. When it can't pay for the next thing it waits until it can. A review succeeds
  *  with FSRS-6's own recall at that age, rated Good, and lapses otherwise. Seeded, so the economy is the same every load.
@@ -175,7 +175,7 @@ function rising(y: number[]): number[] {
   return runs.flatMap((r) => new Array<number>(r.n).fill(r.sum / r.n));
 }
 
-/** The course's economy (theory/175, 176), with its flash cards. */
+/** The course's economy (theory/175, 176), with its facts. */
 export function skillEconomy(nodes: CourseNode[], cards: CourseCards = NO_CARDS): SkillEconomy {
   const known = worked.get(nodes);
   if (known?.list === cards.list.length) return known.e;
@@ -195,7 +195,7 @@ function workOut(nodes: CourseNode[], cards: CourseCards): SkillEconomy {
   const q = Math.pow((END_PLAY_EARNS * m0) / (TUNING.firstEarns * N * mM * (1 + UPGRADES)), 1 / (N - 1)), s = TUNING.firstEarns / (q * m0);
   const h = Math.pow(TUNING.lastUpgrade, 1 / (UPGRADES - 1)), S = nodes.length;
   const seeds = Array.from({ length: RUNS }, (_, k) => 97 * (k + 1)), least = START_COINS / (cards.worth || 1);
-  /** The first skill costs START_COINS, and no flash card after it costs less than that. */
+  /** The first skill costs START_COINS, and no fact after it costs less than that. */
   const line = (skill: number[]): number[] => {
     const own = skill.map((b, n) => (n ? Math.max(least, b) : START_COINS)), last = own.at(-1)!, rise = Math.pow(last / own[1], 1 / (S - 1));
     return [...own, ...Array.from({ length: Math.ceil(N - S) + 1 }, (_, i) => last * Math.pow(rise, i + 1))];
@@ -247,14 +247,14 @@ export const bought = (sites: Record<string, unknown>) => Object.keys(sites).len
 /** The buildings built: every lesson passed. */
 export const builtCount = (sites: Record<string, unknown>) => Object.values(sites).filter((s) => s === "built").length;
 
-/** The flash cards bought, by card id: each one's memory, or null until it is first recalled. */
+/** The facts bought, by fact id: each one's memory, or null until it is first recalled. */
 export type Cards = Record<string, SkillMem | null>;
 export const cardsLearned = (cards: Cards) => Object.values(cards).filter(Boolean).length;
-/** How far along the price line the town is: the skills bought, and the cards at their fraction. */
+/** How far along the price line the town is: the skills bought, and the facts at their fraction. */
 export const position = (sites: Record<string, unknown>, cards: Cards) => bought(sites) + Object.keys(cards).length * economy().card;
 /** The skill price after x skills' worth of purchases, between two skills too. */
 export const skillPrice = (x: number) => priceAt(economy().skills, x);
-/** The price of `k` cards from position x: each its share of a skill's. */
+/** The price of `k` facts from position x: each its share of a skill's. */
 export const cardPrice = (x: number, k: number) => Array.from({ length: k }, (_, i) => economy().card * skillPrice(x + i * economy().card)).reduce((a, p) => a + p, 0);
 
 /** An upgrade's price after `bought` upgrades and monuments, for a building that has `level` upgrades. */
@@ -267,5 +267,5 @@ export const findBonus = (x: number) => TUNING.findShare * skillPrice(x);
  *  upgrades. */
 export const buildingRate = (b: number, stab: number) => economy().s * Math.pow(economy().q, b) * Math.log1p(nextInterval(stab));
 
-/** Whether a unit's or card's review is due on day `today` (planner.ts dueUnits). */
+/** Whether a unit's or fact's review is due on day `today` (planner.ts dueUnits). */
 export const isDue = (m: { s: number; last: number }, today: number) => today >= m.last + nextInterval(m.s);

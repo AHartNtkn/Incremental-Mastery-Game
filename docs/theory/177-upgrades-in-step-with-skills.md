@@ -21,7 +21,7 @@ for it and those before it. The prices are the slopes of the greatest convex cur
 so they never fall. A building's twelfth costs 10 times its first, as before.
 
 **§4 Skill prices.** Half of what the fast player earns between two skills, as before. Then each price that keeps a player waiting is
-lowered by itself: 15 seconds for the typical player, 5 minutes for one twice as fast or one who leaves the cards alone. One
+lowered by itself: 15 seconds for the typical player, 5 minutes for one twice as fast or one who leaves the facts alone. One
 scale for the whole course, as in note 175, would let the tightest place late in the course make every skill cheap. All of these
 depend on each other and are computed in turn.
 
@@ -41,7 +41,7 @@ Grade 4, simulated:
 | no upgrades | 1,098 | 117 | 27 |
 | no reviews | stops at the 19 skills open on day one | | |
 
-A card costs about 3 coins at the start, the second skill 147, and the first upgrade 740, after about 12 minutes.
+A fact costs about 3 coins at the start, the second skill 147, and the first upgrade 740, after about 12 minutes.
 
 **§5 What it costs.** With few upgrades early on, a player can't be made to need them early on. One who never buys any waits
 11% of the time, where note 175's prices made it over half.

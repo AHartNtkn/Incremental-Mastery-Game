@@ -35,7 +35,7 @@ export type DagFile = {
   units?: Record<string, UnitDecl>;
   nodes: DagNode[];
   capstone?: unknown;
-  /** The facts to recall, which are flash cards and no skill's. */
+  /** The facts to recall, which are no skill's. */
   cards?: DagCard[];
 };
 
@@ -45,8 +45,8 @@ export type DagCard = { id: string; fact: string; given: (string | number)[]; an
 
 /** How a subject's facts read (game/content/<subject>/cards.json). */
 export type CardWords = {
-  /** The length of an average skill in program steps, on hard problems: a card, one step, is worth 1 / skillSteps of
-   *  a skill (docs/design.md "What a card is worth"). */
+  /** The length of an average skill in program steps, on hard problems: a fact, one step, is worth 1 / skillSteps of
+   *  a skill (docs/design.md "What a fact is worth"). */
   skillSteps: number;
   /** By fact: the sentence, {0} and {1} what it is given and {a} its answer; the words for the program's terms
    *  ("0:cm" for one that reads differently as {0}); and
@@ -78,7 +78,7 @@ export type Neighborhood = { name: string; instrument: string; colour?: string; 
  *  the view keeps to; the neighborhoods by id; the streets, as points and the pairs of points they join; and what always
  *  stands along them, each a sprite of scenery/. `greens` are the open places, each a middle and a size, where nothing
  *  stands and people may gather. A spot's and a plot's `width` is the room a building and its upgrades have, in units of
- *  ten pixels (game/tools/art/LOOK.md). `cards` is where the flash cards stand, by place: each card's own spot by card id, in the
+ *  ten pixels (game/tools/art/LOOK.md). `cards` is where the facts stand, by place: each fact's own spot by fact id, in the
  *  order they are learned; the sprites scenery/<art>-<state> for each CardState; and where the place's offer is written, or
  *  without one, under the first of its things that wait. */
 export type Layout = {
@@ -91,7 +91,7 @@ export type Layout = {
   plots?: Record<string, Point & { neighborhood?: string; width?: number }>;
 };
 
-/** How a card's thing in the town looks: on offer, bought and not yet recalled, learned, mastered, or due to be recalled. */
+/** How a fact's thing in the town looks: on offer, bought and not yet recalled, learned, mastered, or due to be recalled. */
 export const CARD_STATES = ["open", "new", "learned", "mastered", "due"] as const;
 export type CardState = (typeof CARD_STATES)[number];
 
@@ -146,7 +146,7 @@ export type ContentPackage = {
   lessons: Record<string, Lesson>;
   /** The subject's components, by name, that problems and puzzles are played on. */
   kinds: Kinds;
-  /** Present whenever the DAG has cards. */
+  /** Present whenever the DAG has facts. */
   cards?: CardWords;
   /** Present whenever there are problems. */
   players?: Players;
@@ -171,7 +171,7 @@ export type Node = {
   taught: boolean;
   /** The skills beyond its prerequisites that must also be learned before its lesson opens (Lesson.after). */
   after: string[];
-  /** The cards whose facts it looks up and no skill works out: they are learned before its lesson opens. */
+  /** The facts it looks up and no skill works out: they are learned before its lesson opens. */
   facts: string[];
   /** The skill's lesson and review in standard minutes, once it has problems: what skill prices are computed from
    *  (core/economy.ts). */

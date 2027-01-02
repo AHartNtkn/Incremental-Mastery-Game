@@ -21,7 +21,7 @@ import { MonumentPanel, PuzzleCard, monumentLabel } from "./Monument";
 import { noSchedule } from "../core/coin-schedule";
 import { answerCard, buyCards, cardStates, cardsReward, cardsWorth, deckOf, dueCards, freshCards, nextGroup, priceOf } from "../core/cards";
 import { nextInterval } from "../core/memory";
-import { FlashCards, toLearn, toRecall, type Turn } from "./FlashCards";
+import { Facts, toLearn, toRecall, type Turn } from "./Facts";
 import { Tutorial } from "./Tutorial";
 import { countdown, dayBar, researchBar } from "./clock";
 
@@ -183,7 +183,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     }];
   });
 
-  // The flash cards, by the place in town they stand in: how each looks, and what the place offers. Recalling comes first.
+  // The facts, by the place in town they stand in: how each looks, and what the place offers. Recalling comes first.
   const states = cardStates(g, deck);
   const cardsAt = (place: string) => Object.keys(town.cards[place].at).flatMap((id) => cardById.get(id) ?? []);
   const cardViews: CardsView[] = Object.keys(town.cards).map((id) => {
@@ -323,13 +323,13 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           onClose={() => setPlaying(null)} />
       )}
       {recalling && (
-        <FlashCards name={recalling.name} turns={recalling.turns} wordsPerMinute={pkg.players?.wordsPerMinute}
+        <Facts name={recalling.name} turns={recalling.turns} wordsPerMinute={pkg.players?.wordsPerMinute}
           onAnswer={(id, ok, grade) => { const next = answerCard(g, id, ok, grade, nodes); setG((x) => answerCard(x, id, ok, grade, nodes)); flash(perMinuteOf(next, nodes) - perMinuteOf(g, nodes)); }}
           onClose={() => setRecalling(null)} />
       )}
-      {part && <Tutorial key={part} part={part} plot={town.plots[part === "start" ? start[0] : built[0]?.id ?? nodes[0].id]} card={Object.values(town.cards)[0]?.looks.open.art}
+      {part && <Tutorial key={part} part={part} plot={town.plots[part === "start" ? start[0] : built[0]?.id ?? nodes[0].id]} seedling={Object.values(town.cards)[0]?.looks.open.art}
         onDone={() => {
-          // the first cards are the next thing to buy, so they are shown
+          // the first facts are the next thing to buy, so they are shown
           const beds = part === "built" && cardViews.flatMap((v) => Object.entries(town.cards[v.id].at).filter(([id]) => v.states.get(id) === "open").slice(0, 1).map(([, at]) => at))[0];
           if (beds) setLook({ ...beds, k: Date.now() });
            if (part === "start") { play("collect"); setGain({ text: `+${coins(START_COINS)}`, k: Date.now() }); } setG((x) => endTutorial(x, part)); }} />}

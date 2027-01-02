@@ -21,7 +21,7 @@ beforeEach(() => {
   g = { ...g, sites: { "sumof.1": "built" }, mem: { [n.unit]: building() }, coins: { ...g.coins, m: 1e9 } };
 });
 
-describe("the cards", () => {
+describe("the facts", () => {
   it("read as sentences with a written answer", () => {
     expect(deck).toHaveLength(105);
     for (const c of deck) { expect(c.asks[0]).toMatch(/\{a\}/); expect(c.asks[0]).not.toMatch(/\{\d\}|undefined/); }
@@ -62,7 +62,7 @@ describe("the cards", () => {
   });
 });
 
-describe("a card in the town", () => {
+describe("a fact in the town", () => {
   it("shows from when it is offered, and looks as far along as it is", () => {
     const look = (id: string, x = g) => cardStates(x, deck).get(id), id = "plus:2,3";
     expect([look(id), look("times:2,3")]).toEqual(["open", undefined]);
@@ -84,9 +84,9 @@ describe("a card in the town", () => {
   });
 });
 
-describe("what a card is worth (docs/design.md)", () => {
+describe("what a fact is worth (docs/design.md)", () => {
   it("costs its share of a skill's price, and raises later prices by its share", () => {
-    // as many cards as a skill is long cost about a skill, between this price and the next
+    // as many facts as a skill is long cost about a skill, between this price and the next
     expect(cardPrice(3, words.skillSteps)).toBeGreaterThanOrEqual(skillPrice(3) * (1 - 1e-9));
     expect(cardPrice(3, words.skillSteps)).toBeLessThanOrEqual(skillPrice(4) * (1 + 1e-9));
     const ids = nextGroup(g, deck), price = priceOf(g, ids), before = priceNow(g);
@@ -101,7 +101,7 @@ describe("what a card is worth (docs/design.md)", () => {
     const start = starters(nodes, deck), first = nodes.find((n) => n.id === start[0])!, model = new Model(nodes);
     let x = endTutorial(advance(newGame("grade4", nodes, cardsWorth(pkg)), nodes, model));
     expect(lessonChoices(x, nodes, model, start)).toEqual(start);
-    // each of them opens cards by itself
+    // each of them opens facts by itself
     expect(start.length).toBeGreaterThan(0);
     for (const id of start) expect(deck.some((c) => c.opens.some((l) => l.join() === id)), id).toBe(true);
     expect(priceNow(x)).toBeCloseTo(x.coins.m, 9);
@@ -130,7 +130,7 @@ describe("what a card is worth (docs/design.md)", () => {
     expect(perMinuteOf(at(x, 30), nodes)).toBe(0);
     expect(perMinuteOf(answerCard(at(x, 30), "plus:2,3", true, "good", nodes), nodes)).toBeGreaterThan(0);
   });
-  it("offers only as many new cards as the town can pay for", () => {
+  it("offers only as many new facts as the town can pay for", () => {
     const two = priceOf(g, ["plus:2,2", "plus:2,3"]);
     expect(nextGroup({ ...g, coins: { ...g.coins, m: two } }, deck)).toHaveLength(2);
     expect(nextGroup({ ...g, coins: { ...g.coins, m: 0 } }, deck)).toHaveLength(0);

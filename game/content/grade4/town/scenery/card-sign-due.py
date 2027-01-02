@@ -1,4 +1,4 @@
-"""A signpost, its card due to be recalled (cards.py)."""
+"""A signpost, its fact due to be recalled (cards.py)."""
 import sys
 from pathlib import Path
 

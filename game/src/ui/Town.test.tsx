@@ -66,7 +66,7 @@ describe("the town draws the town file's monuments", () => {
   });
 });
 
-describe("the flash cards in the town", () => {
+describe("the facts in the town", () => {
   const sprite = (src: string) => ({ src, width: 10, height: 90 });
   const t = townOf(nodes, { ...STUB.town!, layout: { ...STUB.town!.layout, cards: { grove: { name: "Grove", art: "tree", at: { a: { x: 0, y: 0 }, b: { x: 20, y: 0 }, c: { x: 90, y: 0 } } } } },
     art: { ...STUB.town!.art, ...Object.fromEntries(["open", "new", "learned", "mastered", "due"].map((s) => [`scenery/tree-${s}`, sprite(`${s}.png`)])) } });

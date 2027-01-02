@@ -105,7 +105,7 @@ export const POOL_PROBLEMS = 10;
 export const TUNING = {
   /** sourced: What finding something hidden pays once, as a share of the next skill's price: a small bonus, so that all of them together come to about one skill (theory/178 §4). Source: docs/theory/178-coins-that-run-low.md. */
   findShare: 0.1,
-  /** sourced: Coins a minute the first building makes: one a second, so flash cards can be bought as fast as they are learned (theory/176 §2). Source: docs/theory/176-the-first-minutes.md. */
+  /** sourced: Coins a minute the first building makes: one a second, so facts can be bought as fast as they are learned (theory/176 §2). Source: docs/theory/176-the-first-minutes.md. */
   firstEarns: 60,
   /** sourced: Minutes without a touch, key or pen after which the game no longer counts as played (theory/175 §1). Source: docs/theory/175-everything-at-the-same-rate.md. */
   idleMinutes: 10,

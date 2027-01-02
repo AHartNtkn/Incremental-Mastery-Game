@@ -1,4 +1,4 @@
-"""A tree of the products orchard, its card learned (cards.py)."""
+"""A tree of the products orchard, its fact learned (cards.py)."""
 import sys
 from pathlib import Path
 

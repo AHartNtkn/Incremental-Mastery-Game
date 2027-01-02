@@ -1,4 +1,4 @@
-"""A signpost, its card bought and not yet recalled (cards.py)."""
+"""A signpost, its fact bought and not yet recalled (cards.py)."""
 import sys
 from pathlib import Path
 

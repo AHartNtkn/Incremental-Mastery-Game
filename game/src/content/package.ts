@@ -1,7 +1,7 @@
 // One subject's content package, assembled the same way for every subject, the stub included: its DAG
 // (content/<subject>/dag.json; the stub's is game/test-fixtures/stub/dag.json), its skills' problems
 // (content/<subject>/problems/<skill id>.json), the components they are played on (interfaces/src/library/index.ts), its
-// puzzles (interfaces/src/<subject>/puzzles.ts), its players, its cards' words and its town files (game/content/<subject>/, authored;
+// puzzles (interfaces/src/<subject>/puzzles.ts), its players, its facts' words and its town files (game/content/<subject>/, authored;
 // game/TOWN.md) and its coin schedule (game/content/<subject>/coin-schedule.json). Nothing here names a subject.
 
 import type { CoinSchedule } from "../core/coin-schedule";
@@ -56,7 +56,7 @@ export function assemble(subject: string, dag: DagFile, parts: SubjectParts, tow
   // what is no skill of this subject, refuses here too, before the town is drawn.
   const nodes = normalize(pkg), t = townOf(nodes, pkg.town ?? {});
   for (const m of t.monuments) monumentNeeds(m, pkg.puzzles!, nodes);
-  // deckOf refuses a card with no words; and a card with no place in the town could never be learned
+  // deckOf refuses a fact with no words; and a fact with no place in the town could never be learned
   const placed = new Set(Object.values(t.cards).flatMap((p) => Object.keys(p.at)));
   const homeless = deckOf(pkg).filter((c) => !placed.has(c.id)).map((c) => c.id);
   if (homeless.length) throw new Error(`town layout.json has no place for ${homeless.length} card(s): ${homeless.slice(0, 5).join(", ")}`);

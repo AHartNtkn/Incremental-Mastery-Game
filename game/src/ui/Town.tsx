@@ -40,7 +40,7 @@ export type PlotView = {
   buyable?: boolean;
 };
 
-/** One of the places flash cards stand in, such as an orchard: how each card that shows looks, by card id, and what the place offers. */
+/** One of the places facts stand in, such as an orchard: how each fact that shows looks, by fact id, and what the place offers. */
 export type CardsView = { id: string; states: Map<string, CardState>; offer?: Offer };
 
 /** What a place offers, written small under it. */
@@ -101,11 +101,11 @@ export function Town(props: {
   /** Each monument of the town file and whether it is open (its puzzle's units learned); only open ones show,
    *  with what they offer (its price, or what its puzzle adds) when there is something. */
   monuments: { id: string; open: boolean; offer?: Offer }[];
-  /** The places flash cards stand in. */
+  /** The places facts stand in. */
   cards?: CardsView[];
   /** Somewhere to look now; `k` tells one time from the next. */
   look?: Point & { k: number };
-  /** Something a flash card is was tapped. */
+  /** The thing a fact has in the town was tapped. */
   onCard?: (place: string, card: string) => void;
   /** What is arriving now (Arrival.tsx). While a building arrives, the plots it opened and everything on offer wait. */
   arriving?: Arriving;
@@ -132,7 +132,7 @@ export function Town(props: {
   const views = coming ? props.plots.filter((p) => p.node.id === coming.id || drawn.current.has(p.node.id)) : props.plots;
   useEffect(() => { if (!coming) drawn.current = new Set(props.plots.map((p) => p.node.id)); });
 
-  // Each place of flash cards, with the first of its things that its offer is about.
+  // Each place of facts, with the first of its things that its offer is about.
   const beds = (props.cards ?? []).map((v) => {
     const place = props.town.cards[v.id], all = Object.entries(place.at).flatMap(([id, at]) => { const state = v.states.get(id); return state ? [{ id, at, state }] : []; });
     const first = (...states: CardState[]) => all.find((c) => states.includes(c.state));

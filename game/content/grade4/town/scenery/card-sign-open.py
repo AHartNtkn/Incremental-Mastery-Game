@@ -1,4 +1,4 @@
-"""A signpost, its card on offer (cards.py)."""
+"""A signpost, its fact on offer (cards.py)."""
 import sys
 from pathlib import Path
 
