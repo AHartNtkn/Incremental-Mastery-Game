@@ -99,7 +99,7 @@
 
 ### A4. Buying skills
 
-**Buying skills.** A skill can be bought once every skill it builds on is mastered, and buying it starts its lesson. Skills cost inspiration, so when several are on offer you choose which to build first. There's no limit on how many lessons you take in a day. Prices should be set so that, as closely as possible, a player who keeps up with reviews can afford a new skill soon after one becomes available.
+**Buying skills.** A skill can be bought once every skill it builds on is mastered, and buying it starts its lesson. Skills cost coins, so when several are on offer you choose which to build first. There's no limit on how many lessons you take in a day.
 
 **What a card is worth.** A flash card counts as a fraction of a skill: one divided by the length of an average skill. A skill's length is the number of steps the subject's program takes on one of its hard problems. A fact that has a card is one step, even where the program can also work it out. Steps that are there only because the program has to spell everything out, such as copying a line, aren't counted. The fraction applies everywhere the economy counts a skill: what the card costs, what it earns, how much it raises later prices, and how much it raises the rest of the town's income. So a set of cards whose fractions add up to one costs and earns the same as one skill.
 
