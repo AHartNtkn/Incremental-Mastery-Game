@@ -28,7 +28,7 @@
 
 **One currency.** Coins come in steadily while the player plays, with nothing to collect, and they buy everything: new skills, upgrades and monuments. Their rate grows with the skills learned, how well they're remembered, and the upgrades bought. Skills cost enough that a player has to keep up with reviews and buy upgrades to afford them. A building's upgrades become available as soon as its skill is learned.
 
-**Learning always comes first.** When a lesson or review is available, nothing coins can buy is worth more to the player than doing it.
+**Learning always comes first.** When a lesson or a review is available, it is worth more to the player than any upgrade. A review costs nothing, and it gets its building earning again. A new skill earns back its price sooner than an upgrade does.
 
 **Performance pays.** The town's income grows with how well all its skills are known. A good review, which pushes the next review further off, raises income from then on, and a failed review lowers it. A faster player earns better ratings, so the town earns more, by a factor worked out from the game's other constraints.
 
