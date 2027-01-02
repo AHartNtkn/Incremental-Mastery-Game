@@ -59,7 +59,7 @@ def tree(k, state, fruit):
 
 
 def stone(k, state):
-    """A milestone: a peg where it will stand, a rough block, the finished stone, and one with a gold cap. Due, it only glows (ui/Town.tsx)."""
+    """A milestone: a peg where it will stand, a rough block, the finished stone, one with a gold cap, and, due, one that moss has grown over and wants scrubbing."""
     if state == "open":
         k.box("lightwood", 0, 0, 0, .26, .2, 1.5)
         k.box("red", .42, -.02, .95, .7, .12, .5)
@@ -72,10 +72,13 @@ def stone(k, state):
         k.box("black", 0, -.06, .4, .65, .08, .16)
         if state == "mastered":
             k.box("yellow", 0, -.08, 1.12, 1.2, .8, .6)
+        if state == "due":
+            for x, z, r, mat in ((-.42, .2, .42, "leaf"), (.45, .15, .36, "lightleaf"), (-.3, 1.6, .38, "leaf"), (.2, 1.75, .3, "lightleaf"), (.42, 1, .24, "leaf")):
+                k.ball(mat, x, -.05, z, r, .7)
 
 
 def sign(k, state):
-    """A signpost: a peg, the bare post, the sign, and one in gold. Due, it only glows (ui/Town.tsx)."""
+    """A signpost: a peg, the bare post, the sign, one in gold, and, due, one that is muddy and overgrown and wants wiping."""
     if state == "open":
         k.box("lightwood", 0, 0, 0, .26, .2, 1.5)
         k.box("blue", .42, -.02, .95, .7, .12, .5)
@@ -86,6 +89,11 @@ def sign(k, state):
         k.box("darkwood", 0, -.1, 1.25, 1.5, .1, 1.1)
         k.box("yellow" if state == "mastered" else "white", 0, -.16, 1.37, 1.26, .1, .86)
         k.box("blue", 0, -.22, 1.6, .55, .08, .4)
+        if state == "due":
+            for x, z, r in ((-.5, 1.5, .2), (.35, 2, .24), (.05, 1.45, .16)):
+                k.ball("soil", x, -.2, z, r, .8)
+            for x, z, r, mat in ((-.15, .2, .36, "leaf"), (.25, .15, .3, "lightleaf"), (0, .75, .24, "leaf"), (.6, 2.35, .26, "leaf")):
+                k.ball(mat, x, -.1, z, r)
 
 
 def draw(k, kind, state):

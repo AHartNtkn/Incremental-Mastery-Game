@@ -21,13 +21,13 @@ export const TUTORIAL: Record<"start" | "built" | "review", { pages: Page[]; don
   built: {
     pages: [
       { title: "Your first building", picture: "building", text: ["It is earning coins now. You can see how many you have at the top of the screen.", "Tap the building to buy something for it, such as a tree or a lantern. Each thing you add makes the building earn more."] },
-      { title: "Flash cards", picture: "card", text: ["A flash card has one small fact to remember, such as 2 + 2 = 4. Each one is something small in town. Every sum, for example, is a tree in the orchard.", "Tap a seedling to buy a few cards and learn them. The price is written beside the orchard. Flash cards cost much less than books, and each one you learn earns a few coins too."] },
+      { title: "Flash cards", picture: "card", text: ["A flash card has one small fact to remember, such as 2 + 2 = 4. Each one is a small part of the town, such as a tree, a signpost or a stone by the road.", "The seedlings in the park are flash cards you can buy now. Tap one to buy a few and learn them. The price is written beside them. Flash cards cost much less than books, and each one you learn earns a few coins too."] },
     ],
     done: "Keep playing",
   },
   review: {
     pages: [
-      { title: "Do you still remember?", picture: "building", text: ["After a while, the game checks that you still remember what you learned. Until you answer, that building or flash card stops earning.", "Tap a glowing building and solve one problem. A flash card glows too, and if it is a tree, it droops. Tap it and give the answer. If you get it right, it earns coins again, and the next check comes later."] },
+      { title: "Do you still remember?", picture: "building", text: ["After a while, the game checks that you still remember what you learned. Until you answer, that building or flash card stops earning.", "Tap a glowing building and solve one problem. Flash cards glow too when it is time to check them. Tap one and give the answer. If you get it right, it earns coins again, and the next check comes later."] },
     ],
     done: "Keep playing",
   },
