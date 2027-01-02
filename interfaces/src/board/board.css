@@ -15,15 +15,15 @@
 .board-type.new { animation: board-in 0.25s; }
 @keyframes board-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .board-type.new { animation: none; } }
-.probes { display: grid; gap: 4px; }
-.probes svg { display: block; width: 100%; max-width: 470px; margin: 0 auto; box-sizing: border-box; background: #23423a; border: 6px solid #8a6238; border-radius: 10px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
-.probes path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.probes-side { stroke: #ffe9a8; stroke-width: 3; }
-.probes-thin { stroke: #ffe9a8; stroke-width: 1.2; opacity: 0.6; }
-.probes-words { fill: #ffe9a8; text-anchor: middle; }
-.probes-edge { stroke: #a9c0b5; stroke-width: 1; opacity: 0.35; }
-.probe path { stroke: #7fd0ff; stroke-width: 7; opacity: 0.6; }
-.probe .probe-square { stroke-width: 2; opacity: 0.9; }
-.probe circle { fill: #7fd0ff; }
-.probes-foot { min-height: 42px; display: grid; align-items: center; justify-items: center; }
-.probes-foot p { margin: 0; font-size: 14px; text-align: center; text-wrap: balance; }
+.drawing { display: grid; gap: 4px; }
+.drawing svg { display: block; width: 100%; max-width: 470px; margin: 0 auto; box-sizing: border-box; background: #23423a; border: 6px solid #8a6238; border-radius: 10px; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.drawing path, .probe-piece path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.drawing-side { stroke: #ffe9a8; stroke-width: 3; }
+.drawing-thin { stroke: #ffe9a8; stroke-width: 1.2; opacity: 0.6; }
+.drawing-words { fill: #ffe9a8; text-anchor: middle; }
+.probe-edge { stroke: #a9c0b5; stroke-width: 1; opacity: 0.35; }
+.probe-piece path { stroke: #7fd0ff; stroke-width: 7; opacity: 0.6; }
+.probe-piece .probe-mark { stroke-width: 2; opacity: 0.9; }
+.probe-piece circle { fill: #7fd0ff; }
+.probe-foot { min-height: 42px; display: grid; align-items: center; justify-items: center; }
+.probe-foot p { margin: 0; font-size: 14px; text-align: center; text-wrap: balance; }

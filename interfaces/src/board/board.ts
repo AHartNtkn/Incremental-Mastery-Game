@@ -3,12 +3,13 @@
 //
 // - `pose` writes a problem on it and puts the answer box there, a component that hands in one number: one written inside
 //   it, or one its clip is dragged onto. Where the problem has slots of its own, or numbers to ring, those are handed in
-//   instead. Everything else on the board is the player's own, and is never judged.
+//   instead. A drawing may bring a second probe, for shapes (probe.ts). Everything else on the board is the player's own, and is never judged.
 // - `walk` lays out the squares of a problem's solution (problem.ts). The step in hand opens some of them, and the walk
 //   goes on once each holds its right sign.
 //
 // It draws itself into one <svg> and says when anything changed; whatever is around it (Board.tsx) shows the rest.
 import { ASKED, bh, both, box as boxOf, bw, cx, cy, digit, len, signs, straight, type Box, type Point, type Sign, type Stroke } from "./read";
+import { ShapeProbe, type At, type Held, type Piece } from "./probe";
 import type { Figure, Posed, Row, Walk } from "./problem";
 
 /** One sign of type. The strokes it was read from are kept for a moment, since a late stroke may finish it. */
@@ -20,10 +21,10 @@ type Num = { s: string; B: Box; l: number; k: number };
 type Spot = { x: number; y: number };
 /** Where the answer box's clip is: on the k-th number of line l, or lying somewhere. */
 type Clip = { l: number; k: number } | Spot;
-type Marks = { lines: Line[]; drawn: Stroke[]; ink: Stroke[]; box?: Spot; clip?: Clip; rings?: number[]; next: number };
+type Marks = { lines: Line[]; drawn: Stroke[]; ink: Stroke[]; box?: Spot; clip?: Clip; rings?: number[]; /** What the shape probe has laid on the drawing. */ pieces?: Piece[]; next: number };
 type Square = { x: number; y: number; w: number; h: number; c: string; row: Row; mine?: boolean; miss: number };
 type Walking = { walk: Walk; q: Record<string, Square>; at: number; mine?: string; x1: number; w: number; h: number };
-type Drag = { kind: "ink"; s: Stroke } | { kind: "rub" } | { kind: "clip"; from: Point; lift: number; moved: boolean } | { kind: "box"; off: Point } | { kind: "answer" };
+type Drag = { kind: "ink"; s: Stroke } | { kind: "rub" } | { kind: "clip"; from: Point; lift: number; moved: boolean } | { kind: "box"; off: Point } | { kind: "answer" } | { kind: "piece"; held: Held };
 
 export type Tool = "chalk" | "rubber";
 
@@ -143,6 +144,7 @@ export class Board {
     this.m.ink = [];
     this.m.clip = undefined;
     this.m.rings = undefined;
+    this.m.pieces = undefined;
     this.keep();
     this.changed();
   }
@@ -180,7 +182,7 @@ export class Board {
   private boxPlace = (): Spot => (this.posed.figure && !this.own ? { x: this.w - BOX.w - 8, y: this.h - BOX.h - 8 } : this.own ? { x: this.w - PLATE.w - 8, y: this.h - PLATE.h - 8 } : { x: this.w - BOX.w - 8, y: 8 });
   private writeProblem() {
     const { figure } = this.posed, free = this.own || !!figure;
-    let y = 34 + (figure ? figure.h * this.scaleOf(figure) : 0);
+    let y = 34 + (figure ? ShapeProbe.room(figure).h * this.scaleOf(figure) : 0);
     this.slots = [];
     this.bars = [];
     for (const text of this.posed.board) {
@@ -203,10 +205,23 @@ export class Board {
     }
   }
   /** A figure takes the board's width, and leaves nearly half its height for writing. */
-  private readonly scaleOf = (f: Figure) => Math.min((this.w - 20) / f.w, (this.h * 0.52) / f.h);
+  private readonly scaleOf = (f: Figure) => { const { w, h } = ShapeProbe.room(f); return Math.min((this.w - 20) / w, (this.h * 0.52) / h); };
+  /** Where a place in a figure is on the board. */
+  private readonly placed = (f: Figure, [x, y]: At): Point => { const k = this.scaleOf(f), room = ShapeProbe.room(f); return [10 + (x - room.x) * k, 8 + (y - room.y) * k]; };
+  /** The shape probe, where the drawing on the board comes with it, and where a place on the board is in the drawing. */
+  private get probing() {
+    const f = this.posed.figure ?? this.going?.walk.figure;
+    if (!f?.probe) return undefined;
+    const k = this.scaleOf(f), [x0, y0] = this.placed(f, [0, 0]);
+    return { probe: new ShapeProbe(f), k, x0, y0, to: ([x, y]: Point): At => [(x - x0) / k, (y - y0) / k] };
+  }
+  private drawProbe(): string {
+    const p = this.probing;
+    return p ? `<g transform="translate(${p.x0} ${p.y0}) scale(${p.k})">${p.probe.draw(this.m.pieces ?? [])}</g>` : "";
+  }
   private drawFigure(f: Figure): string {
-    const k = this.scaleOf(f), at = ([x, y]: [number, number]) => `${(10 + x * k).toFixed(1)} ${(8 + y * k).toFixed(1)}`;
-    return f.marks.map((m) => ("text" in m ? type(10 + m.at[0] * k, 8 + m.at[1] * k + m.size * k * 0.33, m.text, m.size * k, GIVEN)
+    const k = this.scaleOf(f), at = (p: At) => this.placed(f, p).map((v) => v.toFixed(1)).join(" ");
+    return f.marks.map((m) => ("text" in m ? type(this.placed(f, m.at)[0], this.placed(f, m.at)[1] + m.size * k * 0.33, m.text, m.size * k, GIVEN)
       : `<path d="M${m.path.map(at).join("L")}${m.close ? "Z" : ""}" fill="none" stroke="${GIVEN}" stroke-width="${m.thin ? 1.2 : 3}" stroke-linecap="round" stroke-linejoin="round"${m.dash ? ' stroke-dasharray="7 7"' : ""}${m.thin ? ' opacity=".6"' : ""}/>`)).join("");
   }
   private given(text: string, x: number, y: number, z: number) {
@@ -239,8 +254,8 @@ export class Board {
   private readonly inWindow = (L: Line) => this.slotOf(L) >= 0;
   /** The problem's numbers, which can be ringed. */
   private targets = (): Num[] => (this.posed.figure?.taps ? this.posed.figure.taps.map(({ id, box: B }, k): Num => {
-    const z = this.scaleOf(this.posed.figure!);
-    return { s: id, B: [10 + B[0] * z, 8 + B[1] * z, 10 + B[2] * z, 8 + B[3] * z], l: 0, k };
+    const f = this.posed.figure!;
+    return { s: id, B: [...this.placed(f, [B[0], B[1]]), ...this.placed(f, [B[2], B[3]])], l: 0, k };
   }) : this.posed.ring ? this.m.lines.filter((L) => L.fixed).flatMap(this.nums) : []);
   /** What would be handed in now, if anything. */
   private answer(): string | undefined {
@@ -413,7 +428,7 @@ export class Board {
   private layout(walk: Walk, mine?: string): Pick<Walking, "q" | "x1" | "w" | "h"> {
     const under = mine !== undefined && walk.answer ? { id: "mine", gap: 0.15, label: "yours" } : undefined;
     const rows: Row[] = walk.rows.flatMap((r) => (r.id === walk.answer && under ? [r, under] : [r])), cols = Math.max(walk.cols, under ? mine!.length : 0);
-    const high = walk.figure ? walk.figure.h * this.scaleOf(walk.figure) : 0, tall = rows.reduce((a, r) => a + (r.gap ?? 0) + (r.small ? SMALL : 1), 0), words = [...walk.rows.map((r) => r.label ?? ""), ...walk.steps.flatMap((s) => Object.values(s.show ?? {}))];
+    const high = walk.figure ? ShapeProbe.room(walk.figure).h * this.scaleOf(walk.figure) : 0, tall = rows.reduce((a, r) => a + (r.gap ?? 0) + (r.small ? SMALL : 1), 0), words = [...walk.rows.map((r) => r.label ?? ""), ...walk.steps.flatMap((s) => Object.values(s.show ?? {}))];
     const side = Math.max(0, ...words.map((s) => s.length)) * LETTER + 14, right = under ? 52 : 16;
     const w = Math.min(this.w > 720 ? 60 : 44, (this.w - right - side) / cols, (this.h - 96 - (walk.heads ? 14 : 0) - high) / (tall * SQUARE)), h = w * SQUARE;
     const x1 = Math.min(this.w - right, Math.max(side + cols * w, Math.min(this.w / 2, 200) + (cols * w) / 2)), q: Record<string, Square> = {};
@@ -482,7 +497,7 @@ export class Board {
     const inside = new Set(m.lines.filter(this.inWindow));
     this.svg.innerHTML = this.slots.map((B, k) => rect(B[0] + 1, B[1], B[2] - B[0] - 2, B[3] - B[1], "#10201b", 6, `data-k="slot" stroke="${this.result ? (this.result.ok ? "#38d27a" : "#ff5a4d") : "#d9b45a"}" stroke-width="2"`)).join("")
       + (this.posed.figure ? this.drawFigure(this.posed.figure) : "") + this.bars.map((B) => rect(B[0], B[1], B[2] - B[0], B[3] - B[1], GIVEN, 1)).join("") + this.drawRings() + m.drawn.map((s) => chalkOf(s, CHALK)).join("") + m.lines.filter((L) => !inside.has(L)).map(signsOf).join("")
-      + (this.going ? this.drawWalk() : "") + (m.box ? this.drawBox() : "") + [...inside].map(signsOf).join("") + (m.box && !this.own ? this.drawClip() : "")
+      + (this.going ? this.drawWalk() : "") + this.drawProbe() + (m.box ? this.drawBox() : "") + [...inside].map(signsOf).join("") + (m.box && !this.own ? this.drawClip() : "")
       + m.ink.map((s) => chalkOf(s, "#bfe3ff")).join("") + `<g data-live="">${live ? chalkOf(live, CHALK) : ""}</g>`;
   }
   private drawRings(): string {
@@ -534,7 +549,7 @@ export class Board {
       if (text && a.mine) o += label(x1 + 8, a.y + a.h / 2 + 5, text, 14, PALE, "start");
       else if (text) o += type(edge - 8, a.y + a.h * 0.78, text, Math.min(28, h * 0.62), PALE, "end");
     }
-    for (const [i, text] of walk.heads ?? []) o += label(x1 - (i + 0.5) * w, 26 + (walk.figure ? walk.figure.h * this.scaleOf(walk.figure) : 0), text, 14, PALE);
+    for (const [i, text] of walk.heads ?? []) o += label(x1 - (i + 0.5) * w, 26 + (walk.figure ? ShapeProbe.room(walk.figure).h * this.scaleOf(walk.figure) : 0), text, 14, PALE);
     const bad = st?.open.map(([k, v]) => ({ z: q[k], v })).find(({ z, v }) => z.c && z.c !== v);
     if (bad) o += label(left, low + 30, `I read ${bad.z.c}. That is not it.`, 17, "#ffb3a7", "start") + label(left, low + 54, bad.z.miss > 2 ? `Write ${bad.v} over it.` : "Write over it.", 17, "#ffb3a7", "start");
     return o;
@@ -555,10 +570,12 @@ export class Board {
     const writes = !k || k === "window" || k === "slot";
     if ((!writes || this.tool === "rubber") && this.m.ink.length) { this.settle(); this.changed(); }
     this.before = this.snap();
+    const probing = this.tool === "chalk" ? this.probing : undefined, held = probing?.probe.grab(this.m.pieces ?? [], probing.to([x, y]));
     // on a touch screen the clip is held above the finger, so that the finger doesn't hide what it is on
     if (k === "clip") this.drag = { kind: "clip", from: [x, y], lift: e.pointerType === "touch" ? 30 : 0, moved: false };
     else if (k === "answer") this.drag = { kind: "answer" };
     else if (k === "box") this.drag = { kind: "box", off: [x - this.m.box!.x, y - this.m.box!.y] };
+    else if (!k && held) this.drag = { kind: "piece", held };
     else if (this.tool === "rubber" && !this.going) this.drag = { kind: "rub" };
     else { this.drag = { kind: "ink", s: [[x, y]] }; this.live(this.drag.s); }
   }
@@ -569,6 +586,7 @@ export class Board {
     const d = this.drag, { m } = this;
     if (!d) return;
     const [x, y] = this.at(e);
+    if (d.kind === "piece") { const p = this.probing!; m.pieces = p.probe.drag(m.pieces ?? [], d.held, p.to([x, y])); this.draw(); return; }
     if (d.kind === "ink") {
       const all = e.getCoalescedEvents?.() ?? [];
       for (const q of all.length ? all : [e]) { const p = this.at(q), l = d.s[d.s.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) > 1.8) d.s.push(p); }
@@ -603,6 +621,8 @@ export class Board {
     const { m } = this, n = m.drawn.length;
     m.drawn = m.drawn.filter((s) => !s.some((p) => Math.hypot(p[0] - x, p[1] - y) < 15));
     let hit = m.drawn.length !== n;
+    const p = this.probing, left = p && m.pieces ? p.probe.without(m.pieces, p.to([x, y])) : undefined;
+    if (left && left.length < m.pieces!.length) { m.pieces = left; hit = true; }
     const ring = this.targets().findIndex((t) => far(t.B, x, y) < 1);
     if (m.rings?.includes(ring)) { m.rings = m.rings.filter((i) => i !== ring); hit = true; }
     for (const L of m.lines) if (!L.fixed) {
@@ -620,6 +640,7 @@ export class Board {
     if (!d) return;
     if (d.kind === "ink" && this.ring(d.s)) { this.keep(); this.changed(); if (m.ink.length) this.later(); return; }
     if (d.kind === "ink") { m.ink.push(d.s); this.changed(); this.later(); return; }
+    if (d.kind === "piece") { const p = this.probing!, left = p.probe.drop(m.pieces ?? [], d.held, p.to(this.at(e))); m.pieces = left.length ? left : undefined; }
     if (d.kind === "clip" && d.moved) {
       const [x, y] = this.at(e), on = this.held(), home = m.box!;
       m.clip = !on || (x > home.x && x < home.x + BOX.w && y > home.y && y < home.y + BOX.h) ? undefined : { l: on.l, k: on.k };

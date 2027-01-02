@@ -1,11 +1,11 @@
 // A sitting with the facts of one place in the town (core/cards.ts): recall those due, or learn a few new ones. A number is
 // written on the board; a name is typed, since the board reads no letters. A fact about something that can be drawn comes
-// with a drawing, another one each time, that the player can probe (interfaces/src/board/Probes.tsx).
+// with a drawing, another one each time, and its shape probe (interfaces/src/board/probe.ts).
 // A missed fact is shown, and asked for again after the rest.
 
 import { useEffect, useRef, useState } from "react";
 import { PosedBoard } from "../../../interfaces/src/board/Board";
-import { Probes } from "../../../interfaces/src/board/Probes";
+import { Drawing } from "../../../interfaces/src/board/Drawing";
 import type { Figure } from "../../../interfaces/src/board/problem";
 import { cardGrade, onBoard, writesNumber, isRight, type Fact } from "../core/cards";
 import type { Grade } from "../core/memory";
@@ -46,24 +46,25 @@ export function Facts(props: {
   };
   // what is remembered is the fact in words; the drawing shows one case of it
   const [before, after] = (turn.show && turn.figure ? turn.card.says : turn.ask).split("{a}");
+  const posed = !turn.show && writesNumber(turn.card); // on the board, which then has the drawing on it too
   const fine = !turn.figure || matchMedia("(pointer: fine)").matches; // a phone's keyboard would cover the drawing
 
   return (
     <div className="veil">
-      <section className={turn.figure ? "card pictured" : !turn.show && writesNumber(turn.card) ? "card wide" : "card"} role="dialog" aria-label={props.name}>
+      <section className={posed ? "card wide" : turn.figure ? "card pictured" : "card"} role="dialog" aria-label={props.name}>
         <header className="cardhead">
           <h2>{props.name}</h2>
           <button className="ghost close" aria-label="Close" onClick={props.onClose}>×</button>
         </header>
         {turn.show && <p className="stage">{turn.missed ? "Not quite. It comes up again in a moment." : "Remember this one. You'll be asked for it in a moment."}</p>}
-        {turn.figure && <Probes key={turns.length} figure={turn.figure} />}
+        {turn.figure && !posed && <Drawing key={turns.length} figure={turn.figure} />}
         {turn.show ? (
           <>
             <p className="fact">{before}<b>{turn.card.answer}</b>{after}</p>
             <div className="actions"><button className="primary" autoFocus onClick={() => next()}>Next</button></div>
           </>
-        ) : writesNumber(turn.card) ? (
-          <PosedBoard key={turns.length + turn.card.id} ask={onBoard(turn.ask).ask} posed={{ board: onBoard(turn.ask).lines }} judge={judge} onDone={(_, ok) => submit(ok)} />
+        ) : posed ? (
+          <PosedBoard key={turns.length + turn.card.id} ask={onBoard(turn.ask).ask} posed={{ board: onBoard(turn.ask).lines, figure: turn.figure }} judge={judge} onDone={(_, ok) => submit(ok)} />
         ) : (
           <form onSubmit={(e) => { e.preventDefault(); if (text.trim()) submit(judge(text)); }}>
             <p className="fact">

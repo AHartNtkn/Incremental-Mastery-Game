@@ -6,6 +6,9 @@ export type Figure = {
   w: number;
   h: number;
   marks: ({ path: [number, number][]; close?: boolean; thin?: boolean; dash?: boolean } | { text: string; at: [number, number]; size: number })[];
+  /** Whether the shape probe comes with it: its sides, which are its thick lines, and its corners can be lifted and laid
+   *  over it, and so can a square corner (probe.ts). Only for a drawing that is true to measure. */
+  probe?: boolean;
   /** Places that a tap rings or, with `x`, puts a × in. Tapping a place in a column fills it from its foot up to there. */
   taps?: { id: string; box: [number, number, number, number]; x?: boolean; col?: number }[];
 };

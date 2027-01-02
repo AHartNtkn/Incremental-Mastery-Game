@@ -3,6 +3,7 @@
 import { useEffect, useReducer, useRef } from "react";
 import { Board, type Tool } from "./board";
 import type { Posed, Walk } from "./problem";
+import { HOW } from "./Drawing";
 import "./board.css";
 
 /** One problem to solve. `judge` says whether what is handed in is right; `onDone` is called when the player goes on. */
@@ -21,6 +22,7 @@ export function PosedBoard(props: { posed: Posed; ask: string; judge: (text: str
         {props.onShow && <button className="ghost" disabled={!!b?.result} onClick={props.onShow}>Show me</button>}
       </div>
       <svg ref={svg} role="application" aria-label="Board" />
+      {props.posed.figure?.probe && <div className="probe-foot"><p>{HOW}</p></div>}
     </div>
   );
 }

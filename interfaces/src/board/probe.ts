@@ -1,18 +1,23 @@
-// What a probe does (Probes.tsx shows them): a copy of a side, or a square corner, that is slid and turned over a
-// drawing. It moves as a stiff thing does: sliding keeps its tilt, and turning keeps its length. Close to a corner of
-// the drawing it settles on it, and close to a side that starts there it turns to lie along it, since a fingertip can't
-// place it so exactly. It settles the same way whether or not it matches, so what that shows is the player's to see.
+// The shape probe. Any drawing with `probe` set has it (problem.ts), on the board beside the answer panel (board.ts) or by
+// itself (Drawing.tsx). The player lifts a copy of a side or a corner off the drawing, or takes a square corner, and slides
+// and turns it over the drawing, to see whether two sides are equally long or run the same way, and whether a corner is
+// equal to another or square. The probe never says what that shows.
+//
+// A piece moves as a stiff thing does: sliding keeps its tilt, and turning keeps its length. Close to a corner of the
+// drawing it settles on it, and close to a side that starts there it turns to lie along it, since a fingertip can't place
+// it so exactly. It settles the same way whether or not it matches, so what that shows is the player's to see.
 
 import type { Figure } from "./problem";
 
 export type At = [number, number];
-/** A side has two points and a square corner three. */
-export type Probe = { id: number; points: At[] };
+/** A side has two points and a corner three. `square` is the square corner, which is no copy. */
+export type Piece = { id: number; points: At[]; square?: boolean };
 export type Side = [At, At];
 
 const SETTLE = 13, LIE = 5;
-/** How long a square corner's arms are. */
-export const ARM = 62;
+/** How long a corner's arms are at most, and the room around a drawing. With the 18 that a drawing leaves free by itself
+ *  (content/grade4/methods/figures.py PAD), an arm laid on any of its corners keeps its end in reach. */
+export const ARM = 44, EDGE = 26;
 
 const gap = (a: At, b: At) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const way = (a: At, b: At) => Math.atan2(b[1] - a[1], b[0] - a[0]);
@@ -22,9 +27,19 @@ const turn = ([x, y]: At, [cx, cy]: At, by: number): At => [cx + (x - cx) * Math
 export const sidesOf = (f: Figure): Side[] => f.marks.flatMap((m) => ("path" in m && !m.thin && !m.dash
   ? [...m.path.slice(1).map((p, i): Side => [m.path[i], p]), ...(m.close ? [[m.path[m.path.length - 1], m.path[0]] as Side] : [])] : []));
 
+/** A drawing's corners, where two sides meet: the corner between two points on them, no farther along than the sides go. */
+export const cornersOf = (f: Figure): At[][] => {
+  const sides = sidesOf(f);
+  return sides.flatMap(([a, b], i) => sides.slice(i + 1).flatMap((other) => [a, b].flatMap((v) => other.flatMap((w, k) => {
+    if (gap(v, w) >= 1) return [];
+    const arm = ([x, y]: At): At => { const r = Math.min(1, ARM / gap(v, [x, y])); return [v[0] + (x - v[0]) * r, v[1] + (y - v[1]) * r]; };
+    return [[arm(v === a ? b : a), v, arm(other[1 - k])]];
+  }))));
+};
+
 export const squareCorner = ([x, y]: At): At[] => [[x, y - ARM], [x, y], [x + ARM, y]];
 
-/** How far a place is from a probe or a side. */
+/** How far a place is from a piece or a side. */
 export const farFrom = (points: At[], p: At) => Math.min(...points.slice(1).map((b, i) => {
   const a = points[i], l = gap(a, b) ** 2, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l));
   return gap(p, [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]);
@@ -44,14 +59,9 @@ export function slid(points: At[], by: At, sides: Side[]): At[] {
 
 const anchors = (points: At[]) => (points.length === 3 ? [points[1]] : points);
 
-/** Put down where the finger left it, or nothing when that is off the drawing and it lies on none of its corners. A
- *  square corner whose ends are out of reach there is turned by quarters until they aren't. */
-export function putDown(points: At[], finger: At, f: Figure): At[] | undefined {
-  const within = ([x, y]: At) => x >= 0 && x <= f.w && y >= 0 && y <= f.h, corners = sidesOf(f).flat();
-  if (!within(finger) && !anchors(points).some((p) => corners.some((c) => gap(p, c) < 1))) return undefined;
-  if (points.length !== 3) return points;
-  const quarters = [0, 1, 2, 3].map((k) => points.map((p) => turn(p, points[1], (k * Math.PI) / 2)));
-  return quarters.find((q) => q.every(within)) ?? points;
+/** Whether a piece stays where the finger left it. Off the drawing it is put away, unless it lies on one of its corners. */
+export function stays(points: At[], [x, y]: At, f: Figure): boolean {
+  return (x >= 0 && x <= f.w + EDGE && y >= -EDGE && y <= f.h + EDGE) || anchors(points).some((p) => sidesOf(f).flat().some((c) => gap(p, c) < 1));
 }
 
 /** Turned so that this end points at a place. */
@@ -65,4 +75,63 @@ export function swung(points: At[], end: number, to: At, sides: Side[]): At[] {
     if (Math.abs(off) < least) { least = Math.abs(off); more = off; }
   }
   return next.map((p) => turn(p, pivot, more));
+}
+
+/** The strip beside the drawing where the square corner lies. */
+const TRAY = 66;
+/** How near a finger has to be to an end, to a line, and to a corner of the drawing. */
+const END = 20, LINE = 16, CORNER = 24;
+/** What a finger holds: a piece as it was when it was taken, and by which end. */
+export type Held = { piece: Piece; from: At; end?: number; fresh: boolean };
+
+/** What is kept is the pieces that lie on the drawing; whoever shows the probe keeps them. Places are the drawing's own. */
+export class ShapeProbe {
+  private readonly sides: Side[];
+  private readonly corners: At[][];
+  private readonly tray: At[];
+  constructor(private readonly figure: Figure) {
+    this.sides = sidesOf(figure);
+    this.corners = cornersOf(figure);
+    this.tray = squareCorner([-TRAY + 12, figure.h + EDGE - 14]);
+  }
+
+  /** The room it takes: the drawing's own, and what is around it. */
+  static room = (f: Figure) => (f.probe ? { x: -TRAY, y: -EDGE, w: TRAY + f.w + EDGE, h: f.h + 2 * EDGE } : { x: 0, y: 0, w: f.w, h: f.h });
+
+  /** What a finger put down here takes hold of, if anything. */
+  grab(pieces: Piece[], from: At): Held | undefined {
+    const nearest = <T,>(all: T[], far: (t: T) => number, within: number) => all.map((t) => ({ t, d: far(t) })).filter((n) => n.d < within).sort((a, b) => a.d - b.d)[0]?.t;
+    const top = [...pieces].reverse(), end = nearest(top.flatMap((piece) => ends(piece.points).map((end) => ({ piece, end }))), (n) => gap(n.piece.points[n.end], from), END);
+    if (end) return { ...end, from, fresh: false };
+    const lying = top.find((p) => farFrom(p.points, from) < LINE);
+    if (lying) return { piece: lying, from, fresh: false };
+    const square = from[0] < 0 && from[1] > this.tray[0][1] - END;
+    const points = square ? this.tray : nearest(this.corners, (c) => gap(c[1], from), CORNER) ?? nearest(this.sides, (s) => farFrom(s, from), LINE);
+    return points && { piece: { id: 1 + Math.max(0, ...pieces.map((p) => p.id)), points, square }, from, fresh: true };
+  }
+  /** The pieces once what is held has been dragged here. A tap lifts nothing. */
+  drag(pieces: Piece[], h: Held, to: At): Piece[] {
+    if (h.fresh && gap(h.from, to) < 5) return pieces;
+    h.fresh = false;
+    const { piece } = h, points = h.end === undefined ? slid(piece.points, [to[0] - h.from[0], to[1] - h.from[1]], this.sides) : swung(piece.points, h.end, to, this.sides);
+    return [...pieces.filter((p) => p.id !== piece.id), { ...piece, points }];
+  }
+  /** And once it is let go here. */
+  drop = (pieces: Piece[], h: Held, at: At) => pieces.filter((p) => p.id !== h.piece.id || h.end !== undefined || stays(p.points, at, this.figure));
+  /** Without the pieces that are here. */
+  without = (pieces: Piece[], at: At) => pieces.filter((p) => farFrom(p.points, at) >= LINE);
+
+  draw(pieces: Piece[]): string {
+    const { y, h } = ShapeProbe.room(this.figure);
+    return `<path class="probe-edge" d="M0 ${y}v${h}"/>` + drawn({ points: this.tray, square: true }, false) + pieces.map((p) => drawn(p, true)).join("");
+  }
+}
+
+const line = (points: At[]) => `M${points.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join("L")}`;
+function drawn({ points, square }: Omit<Piece, "id">, dots: boolean): string {
+  const [a, v, b] = points, out = (p: At, far: number): At => { const k = far / gap(p, v); return [v[0] + (p[0] - v[0]) * k, v[1] + (p[1] - v[1]) * k]; };
+  let mark = "";
+  if (b && square) { const p = out(a, 13), q = out(b, 13); mark = line([p, [p[0] + q[0] - v[0], p[1] + q[1] - v[1]], q]); }
+  else if (b) mark = `${line([out(a, 18)])}A18 18 0 0 ${(a[0] - v[0]) * (b[1] - v[1]) - (a[1] - v[1]) * (b[0] - v[0]) > 0 ? 1 : 0} ${out(b, 18).join(" ")}`;
+  return `<g class="probe-piece"><path d="${line(points)}"/>${mark && `<path class="probe-mark" d="${mark}"/>`}${dots ? ends(points).map((i) => `<circle cx="${points[i][0]}" cy="${points[i][1]}" r="6"/>`).join("") : ""}</g>`;
 }

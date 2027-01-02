@@ -6,7 +6,7 @@
 Each fact gets several, of different sizes and turned different ways, so that what is learned is the kind of shape and
 not one drawing. They are true to measure, and a property that a shape's name denies is missing by enough to see: sides
 that aren't equal differ by an eighth or more, and an angle that isn't right is at least 12 degrees off. The format is
-interfaces/src/board/problem.ts. A thick line is a side, which the player can lift (interfaces/src/board/Probes.tsx).
+interfaces/src/board/problem.ts. A thick line is a side, which the player can lift (interfaces/src/board/probe.ts).
 """
 import json
 import random
@@ -33,7 +33,7 @@ def middled(points):
 
 
 def figure(*marks):
-    return dict(w=W, h=H, marks=list(marks))
+    return dict(w=W, h=H, probe=True, marks=list(marks))
 
 
 def shape(points, r):
