@@ -128,7 +128,7 @@ function drops(s: Mirror): Drop<Mirror>[] {
   if (!s.half) return [];
   const f = frame(s), out: Drop<Mirror>[] = [];
   const bare = Array.from({ length: f.n * 2 * f.k }, (_, i) => i).filter((i) => !f.given(i));
-  const step = { skill: "flip.2", part: true } as const;
+  const step = { skill: "mirror.1", part: true } as const;
   // a square holds one marble: what is set down on a filled one takes its place
   for (const home of marked(s)) {
     const c = spare(s, home);
@@ -158,8 +158,7 @@ export const mirrorPicture: Kind<Mirror> = {
   kind: "mirror-picture",
   name: "Mirror",
   skills: {
-    "flip.2": "lift a copy of each marble of a row and set it in a well on the other side of the fold",
-    "mirror.1": "do that for every row of the half picture; it has no drag of its own",
+    "mirror.1": "lift a copy of each marble of a row and set it in a well on the other side of the fold",
   },
   start: (givens) => read(givens.rows) ?? { side: "left", placed: {} },
   size: (s) => { const f = frame(s); return { w: f.w, h: f.total }; },

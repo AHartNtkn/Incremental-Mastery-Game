@@ -13,11 +13,11 @@ import sheets  # noqa: E402
 from interpreter import Subject  # noqa: E402
 from spell import problem, replay, steps, write_out  # noqa: E402
 
-KINDS = range(len(sheets.OLD.KINDS))
+KINDS = range(len(sheets.T.KINDS))
 
 
 def one_of_each():
-    return [(sheets.OLD.KINDS[i][0], ask) for i in KINDS for ask in sheets.asks(i, 1)]
+    return [(sheets.T.KINDS[i][0], ask) for i in KINDS for ask in sheets.asks(i, 1)]
 
 
 def test_answers():

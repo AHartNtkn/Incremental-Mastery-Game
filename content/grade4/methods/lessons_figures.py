@@ -3,6 +3,7 @@ figure is 370 wide, about the board's width on a phone, so its measures are near
 from math import atan2, cos, degrees, hypot, pi, radians, sin
 
 from lessons import problem, slots, step
+from lessons_digits import but
 from lessons_numbers import joined, shown
 
 W = 370
@@ -238,28 +239,31 @@ def wrong_missing(t, a, b):
     return {"forgets one part": w - a, "forgets the other": w - b, "only adds": a + b, "the same as a part": a, **{f"thinks it is {v}": v - a - b for v, _ in TURNS.values() if v != w}, "adds without carrying": w - (a // 10 + b // 10) * 10 - (a + b) % 10 if a % 10 + b % 10 > 9 else -1}
 
 
-def protractor(x, y, left=False):
-    """Both sides point at places on the scales. The outer one goes round from the right, the inner one from the left. With
-    `left` only the one from the left is there, and x and y are read on it."""
+def protractor(x, y):
+    """Both sides point at places on the scales. The outer one goes round from the right, the inner one from the left."""
     ox, oy, R = W / 2, 186, 172
     marks = [arc(ox, oy, R, 0, 180), path((ox - R, oy), (ox + R, oy), thin=True)]
     for d in range(0, 181, 5):
         marks.append(path(polar(ox, oy, R, d), polar(ox, oy, R - (11 if d % 10 == 0 else 6), d), thin=True))
         if d % 10 == 0:
-            marks += [text(180 - d, *polar(ox, oy - (8 if d in (0, 180) else 2), R - 21, d), 12)] if left else [text(d, *polar(ox, oy - (8 if d in (0, 180) else 2), R - 21, d), 12), text(180 - d, *polar(ox, oy - (7 if d in (0, 180) else 2), R - 42, d), 10)]
-    at = [180 - x, 180 - y] if left else [x, y]
+            marks += [text(d, *polar(ox, oy - (8 if d in (0, 180) else 2), R - 21, d), 12), text(180 - d, *polar(ox, oy - (7 if d in (0, 180) else 2), R - 42, d), 10)]
+    at = [x, y]
     marks += [path((ox, oy), polar(ox, oy, R - 54, d)) for d in at] + [path(polar(ox, oy, R + 1, d), polar(ox, oy, R + 9, d)) for d in at]
     marks.append(arc(ox, oy, 34, *at, thin=True))
     fig = figure(196, *marks)
     a, b = max(x, y), min(x, y)
-    walk = {**shown([("one side", b, "This protractor counts from the left. Where does the side nearer 0 point?" if left else "Read both sides on the same row of numbers. On the outer row, where does the side nearer 0 point?"), ("the other", a, "Where does the other side point?" if left else "Where does the other side point, on that same row?"),
+    def read(v): return f" The mark has no number: it is halfway between {v - 5} and {v + 5}." if v % 10 else ""
+    walk = {**shown([("one side", b, f"Read both sides on the same row of numbers. On the outer row, where does the side nearer 0 point?{read(b)}"), ("the other", a, f"Where does the other side point, on that same row?{read(a)}"),
                      ("between", a - b, "The angle is what lies between them. How far is it from one to the other?")], f"From {b} to {a} is {a - b} degrees."), "figure": fig}
     return dict(problem([], "How many degrees is the angle between the two lines?", a - b, walk), figure=fig)
 
 
-def draw_protractor(r):
-    x, y = sorted(r.sample(range(15, 170, 5), 2))
-    return (x, y) if y - x >= 20 and (x % 10 or y % 10) else None
+def draw_protractor(between):
+    """between: with a mark that has no number"""
+    def draw(r):
+        x, y = sorted(r.sample(range(15, 170, 5) if between else range(10, 180, 10), 2))
+        return (x, y) if y - x >= 20 and bool(x % 10 or y % 10) == between else None
+    return draw
 
 
 def wrong_protractor(x, y):
@@ -628,7 +632,7 @@ def wrong_range(low, *counts):
 
 def over_ticks(low, *counts):
     fig, have = crosses(low, *counts), over_each(low, counts)
-    rows = [(f"{n}×{v}", n * v, f"Over {v} there {'is one ×' if n == 1 else f'are {n} ×s'}, each {v} feet long. How long are they together?") for v, n in have]
+    rows = [(f"{n}×{v}", n * v, f"Count the ×s over {v}: {'one, and it is' if n == 1 else f'{n}, each'} {v} feet long. How long are they together?") for v, n in have]
     each = [f"{v}: ▢▢" for v, _ in have]
     return drawn_slots(fig, ["  ".join(each[:2]), *each[2:]], "Each × is one ribbon, and its length in feet is under it. How long are the ribbons over each number together?", [n * v for v, n in have], rows, "How many there are, times the number under them.")
 
@@ -641,28 +645,6 @@ def wrong_over_ticks(low, *counts):
 def draw_over_ticks(r):
     counts = [r.randrange(3, 10) for _ in range(3)]
     return (r.randrange(4, 8), *counts) if len(set(counts)) == 3 else None
-
-
-def whole_plot(low, *counts):
-    fig, rows, total = crosses(low, *counts), [], 0
-    for v, n in over_each(low, counts):
-        rows.append((f"{n}×{v}", n * v, f"Over {v} there {'is one ×' if n == 1 else f'are {n} ×s'}. How long are they together?"))
-        if total:
-            rows.append(("so far", total + n * v, "Put them with what there was."))
-        total += n * v
-    return dict(problem([], "Each × is one ribbon, and its length in feet is under it. How many feet are they all together?", total, {**shown(rows, f"All the ribbons are {total} feet long."), "figure": fig}), figure=fig)
-
-
-def draw_whole_plot(r):
-    counts = [r.randrange(1, 7) for _ in range(4)]
-    counts[r.randrange(1, 3)] = 0
-    return (r.randrange(3, 6), *counts)
-
-
-def wrong_whole_plot(low, *counts):
-    have = over_each(low, counts)
-    s = sum(v * n for v, n in have)
-    return {"each number once": sum(v for v, _ in have), "every number once": sum(low + i for i in range(len(counts))), "counts them": sum(counts), "an empty one counts": sum((low + i) * (n or 1) for i, n in enumerate(counts)), "forgets the last": s - have[-1][0] * have[-1][1], "forgets the first": s - have[0][0] * have[0][1], "places for numbers": sum((i + 1) * n for i, n in enumerate(counts)), "takes the heights as the numbers": sum(n * n for _, n in have)}
 
 
 PARTS = {4: "quarters", 8: "eighths", 6: "sixths", 5: "fifths"}
@@ -680,7 +662,7 @@ def plot_total(b, first, *counts):
     for v, n in zip(values, counts):
         if not n:
             continue
-        rows.append((f"{n}×{v}", n * v, f"Over {v}/{b} there {'is one ×' if n == 1 else f'are {n} ×s'}. How many {PARTS[b]} is that?"))
+        rows.append((f"{n}×{v}", n * v, f"Count the ×s over {v}/{b}: {'one' if n == 1 else n}. How many {PARTS[b]} is that?"))
         if so_far is not None:
             rows.append(("so far", so_far + n * v, "Put them with what there was."))
         so_far = (so_far or 0) + n * v
@@ -715,12 +697,10 @@ SKILLS = {
     "trianglebyangles.1": (by_angles, ((60, 50, 70), (30, 90, 60), (110, 40, 30)), ((90, 45, 45), (60, 60, 60), (30, 30, 120)), ((25, 35, 120), (80, 40, 60), (35, 55, 90)), draw_by_angles, wrong_by_angles),
     "trianglebysides.1": (by_sides, ((7, 5, 7), (6, 6, 6), (8, 5, 7)), ((4, 4, 4), (5, 5, 3), (4, 5, 6)), ((12, 10, 12), (14, 15, 13), (21, 21, 12)), draw_by_sides, wrong_by_sides),
     "missingangle.1": (missing_angle, ("straight", 50, 70), ("right", 30, 20), ("full", 120, 100), draw_missing, wrong_missing),
-    "protractor.1": (protractor, (30, 75), (20, 60), (110, 150), draw_protractor, wrong_protractor),
-    "protractor.2": (lambda x, y: protractor(x, y, True), (30, 75), (20, 60), (110, 150), draw_protractor, lambda x, y: {"reads one side": x, "reads the other": y, "counts from the right": 180 - x, "counts from the right for the other": 180 - y, "adds": x + y, "one side from the right": abs(180 - x - y), "rounds to the tens": abs(x // 10 - y // 10) * 10, "the outside": 180 - abs(x - y)}),
+    "protractor.1": (protractor, (30, 70), (20, 60), (110, 150), draw_protractor(False), but(wrong_protractor, "rounds to the tens")),
     "area.1": (area, (58, 35), (12, 14), (40, 65), lambda r: (r.choice((r.randrange(101, 999), r.randrange(23, 99))), 10 * r.randrange(2, 10) + r.randrange(2, 10)), lambda x, y: {"halfway around": x + y, "all the way around": 2 * (x + y), "only the ones": x * (y % 10), "the tens as ones": x * (y % 10) + x * (y // 10), "tens with tens, ones with ones": x // 10 * (y // 10) * 100 + x % 10 * (y % 10)}),
     "perimeter.1": (perimeter, (58, 35), (12, 7), (40, 65), lambda r: (r.randrange(150, 999), r.randrange(65, 700)), lambda x, y: {"halfway": x + y, "one side twice": 2 * x + y, "the other twice": x + 2 * y, "multiplies": x * y, "four of one": 4 * x, "carries nothing": 2 * (x + y) - 10}),
     "foursides.1": (four_sides, (("rectangle", 8, 5, 0, 0), ("trapezoid", 10, 0, 3, 0), ("rhombus", 6, 6, 0, 0)), (("square", 5, 5, 0, 0), ("parallelogram", 9, 5, 0, 0), ("trapezoid", 11, 0, 4, 0)), (("rhombus", 7, 7, 0, 30), ("trapezoid", 9, 0, -3, 0), ("square", 6, 6, 0, 45)), draw_shapes, wrong_shapes),
-    "flip.2": (mirrored, ("oxoxx",), ("ooxox",), ("xooox",), lambda r: (lambda a: (a,) if a != a[::-1] and a.count("x") < 5 else None)(some_row(r, 5, 2)), wrong_mirror),
     "mirror.1": (mirrored, ("oxox", "xoox", "ooxx", "xxoo"), ("ooox", "ooxx", "oxxo", "xooo"), ("xoxo", "oxxo", "ooox", "oxox"), lambda r: tuple(some_row(r, 4) for _ in range(4)), wrong_mirror),
     "fold.1": (folds, ("oxxooxxo", "oxooooxx", "xooxxoox", "xoxoxoxo"), ("ooxxxxoo", "xoooooxo", "oxooooxo", "xxooxxoo"), ("xoxxxxox", "xoxxxxoo", "oxoxoxox", "xxooooxx"), draw_folds, wrong_folds),
     "symmetric.1": (pictures, (("oxxxxo", "xoooox", "oxooxo", "ooxxoo"), ("xoooox", "xxooxx", "ooxxoo", "oxooox"), ("xoooox", "oxxxxo", "xxooxx", "ooxxoo"), ("oxooxo", "xooxoo", "ooxxoo", "xoxxox")),
@@ -729,7 +709,7 @@ SKILLS = {
     "notsymmetric.1": (odd_one, ("oxxxxo", "xoooox", "oxoxxo", "ooxxoo"), ("oxooxo", "xxooxo", "ooxxoo"), ("xoooox", "oxxxxo", "ooxxoo", "xooxoo"), draw_odd_one, wrong_odd_one),
     "plotrange.1": (plot_range, (3, 2, 1, 0, 3, 1, 2), (1, 1, 2, 1, 3), (6, 0, 2, 3, 1, 1, 2), draw_range, wrong_range),
     "marks.1": (over_ticks, (3, 4, 2, 5), (2, 3, 1), (4, 5, 0, 2, 3), draw_over_ticks, wrong_over_ticks),
-    "marksnext.1": (whole_plot, (3, 2, 1, 4), (2, 1, 3), (5, 3, 2, 0, 4), draw_whole_plot, wrong_whole_plot),
+    "marksnext.1": (plot_total, (8, 2, 3, 1, 0, 2), (4, 1, 2, 1, 2), (5, 1, 3, 0, 2, 1), draw_total, wrong_total),
     "over.1": (make_plot, (2, 3, 5, 3, 2, 6, 3, 5), (1, 2, 4, 2, 1), (3, 7, 4, 4, 7, 5, 4, 3), draw_plot, wrong_plot),
-    "tally.2": (plot_total, (8, 2, 3, 1, 0, 2), (4, 1, 2, 1, 2), (5, 1, 3, 0, 2, 1), draw_total, wrong_total),
+    "protractor.3": (protractor, (30, 75), (25, 60), (115, 150), draw_protractor(True), wrong_protractor),
 }

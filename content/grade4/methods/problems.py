@@ -4,7 +4,7 @@ from fractions import Fraction
 from itertools import product
 from math import gcd, lcm
 
-from inputs import Free
+from inputs import Free, filled, inputs
 
 TASKS = {
     "sumof": "add two digits", "missing": "what must be added to reach a number?", "timesof": "multiply two digits",
@@ -164,39 +164,26 @@ SHAPES = [("square", ["x", "xx", "x", "xx"], "xxxx", "xxxx"), ("rhombus", ["x", 
           ("other", "----", ["x", "x", "xx", "xx"], "----"), ("other", "----", "----", "x---")]
 
 ANSWERS = {
-    "subtract": lambda a, b: [a - b], "compare": lambda a, b: cmp(a, b),
     "round": lambda a, i: [(a + 5 * 10 ** (i - 1)) // 10 ** i * 10 ** i],
-    "multiply": lambda a, b: [a * b], "area": lambda a, b: [a * b], "divide": lambda a, b: [a // b, a % b],
-    "tomixed": lambda a, b: [a // b, a % b], "multiple": lambda a, b: "n" if a % b else "y",
-    "factors": lambda n: [(k, n // k) for k in range(1, n + 1) if n % k == 0 and k * k <= n],
+    "area": lambda a, b: [a * b],
+    "tomixed": lambda a, b: [a // b, a % b],
     "prime": lambda n: "y" if n > 1 and all(n % k for k in range(2, n)) else "n",
-    "perimeter": lambda a, b: [2 * (a + b)], "sidefromperimeter": lambda p, a: [p // 2 - a],
-    "todecimal": lambda a, p: [point(Fraction(a, p), len(str(p)) - 1)],
-    "toimproper": lambda w, a, b: [w * b + a], "timesfraction": lambda k, a, b: [k * a // b, k * a % b],
-    "smallerparts": lambda a, b, d: [a * d // b], "comparefractions": lambda a, b, c, d: cmp(a * d, c * b),
-    "lowest": lambda a, b: lowest(Fraction(a, b)), "gcd": lambda a, b: [gcd(a, b)], "lcm": lambda a, b: [lcm(a, b)],
+    "perimeter": lambda a, b: [2 * (a + b)],
+    "sidefromperimeter": lambda p, a: [p // 2 - a],
+    "toimproper": lambda w, a, b: [w * b + a],
+    "timesfraction": lambda k, a, b: [k * a // b, k * a % b],
+    "smallerparts": lambda a, b, d: [a * d // b],
+    "comparefractions": lambda a, b, c, d: cmp(a * d, c * b),
     "addfractions": lambda a, b, c, d: lowest(Fraction(a, b) + Fraction(c, d)),
     "subtractfractions": lambda a, b, c, d: lowest(Fraction(a, b) - Fraction(c, d)),
     "addmixed": lambda w, a, v, c, b: list(divmod((w + v) * b + a + c, b)),
     "subtractmixed": lambda w, a, v, c, b: list(divmod((w - v) * b + a - c, b)),
-    "worth": lambda a, i: [a // 10 ** i % 10 * 10 ** i],
-    "expanded": lambda a: sorted(int(c) * 10 ** i for i, c in enumerate(reversed(str(a))) if c != "0"),
-    "value": lambda t: [int(eval("".join(map(str, t)).replace("/", "//")))],
-    "pattern": lambda a, b, c: [comes_next(a, b, c)], "repeating": lambda p, k, n: p[(n - 1) % k],
-    "unknown": lambda a, s, b, c: [missing(a, s, b, c)],
-    "tosmaller": lambda n, u, v: [n * UNITS[u, v]], "tolarger": lambda n, u, v: list(divmod(n, UNITS[u, v])),
-    "joinunits": lambda w, a, u, v: [w * UNITS[u, v] + a], "protractor": lambda a, b: [abs(a - b)],
-    "missingangle": lambda t, a, b: [ANGLES[t] - a - b], "turnangle": lambda a, b: [360 * a // b], "anglekind": kind,
+    "pattern": lambda a, b, c: [comes_next(a, b, c)],
+    "protractor": lambda a, b: [abs(a - b)],
+    "turnangle": lambda a, b: [360 * a // b],
     "trianglebyangles": lambda *abc: max(map(kind, abc), key="aro".index),
     "trianglebysides": lambda *abc: {1: "equilateral", 2: "isosceles", 3: "scalene"}[len(set(abc))],
-    "foursides": lambda p, t, c: next(n for n, *marks in SHAPES for k in range(4)
-                                      if [[*m[k:], *m[:k]] for m in marks] == [p, t, c]),
-    "symmetric": lambda *rows: "y" if all(left == right for left, right in rows) else "n",
-    "mirror": lambda *rows: [row[-1] for row in rows], "buildplot": lambda data, ticks: ["".join(str(data.count(t)) for t in reversed(ticks))],
-    "plotrange": lambda ticks, c: [max(t for t, n in zip(ticks, c) if n) - min(t for t, n in zip(ticks, c) if n)],
-    "plottotal": lambda ticks, c, b: list(divmod(sum(t * n for t, n in zip(ticks, c)), b)),
 }
-# "add" and "fromdecimal" depend on how the decimals are written.
 
 
 # The inputs
@@ -360,3 +347,154 @@ def kinds():
         yield "plotrange", (ticks, Line([Free(tuple(range(10)))] * b)), some
         if b < 8:
             yield "plottotal", (ticks, Line([Free(tuple(range(4)))] * b), b), some
+
+
+SIGN = {"add": "+", "subtract": "-", "multiply": "*", "divide": "/", "compare": "<>", "fitsin": "/", "sumof": "+", "timesof": "*",
+        "worth": "worth", "missing": "gap", "unknown": "find"}
+WORDS = {"c": "cup"}                # c is also a side of a triangle
+
+
+# The right answer of every statement ----------------------------------------------------------------------------
+
+def num(x):
+    return Fraction(x) if "." in x else int(x)
+
+def places(x):
+    return len(x.partition(".")[2])
+
+def plus(x, y):
+    return point(num(x) + num(y), max(places(x), places(y)))
+
+def find(a, s, b, c):
+    first = a == "?"
+    x, c = int(b if first else a), int(c)
+    n = {"+": lambda: c - x, "*": lambda: Fraction(c, x), "-": lambda: c + x if first else x - c, "/": lambda: c * x if first else Fraction(x, c)}[s]()
+    assert n == int(n)
+    return int(n)
+
+def marked(t):
+    a, b = t.split("^")
+    return a, b
+
+def pairs(n):
+    return ",".join(f"{k}*{n // k}" for k in range(1, n + 1) if n % k == 0 and k * k <= n)
+
+def ends(ticks, counts):
+    return [t for t, n in zip(ticks, counts) if n != "0"]
+
+def four(p, t, c):
+    """Which four-sided shape it is, from its definition"""
+    pairs = (p[0] == p[2] != "-") + (p[1] == p[3] != "-")
+    if pairs < 2:
+        return ("other", "trapezoid")[pairs]
+    return {(1, 1): "square", (0, 1): "rectangle", (1, 0): "rhombus", (0, 0): "parallelogram"}[t[0] == t[1] != "-", c == "x"]
+
+I = lambda f: lambda *a: f(*map(int, a))
+TRUE = {
+    "+": plus, "-": I(lambda x, y: x - y), "*": I(lambda x, y: x * y), "/": I(lambda x, y: divmod(x, y)),
+    "<>": lambda x, y: cmp(num(x), num(y)), "find": find, "gap": lambda a, c: num(c) - num(a),
+    "round": lambda t: ANSWERS["round"](int("".join(marked(t))), len(marked(t)[1]))[0],
+    "worth": lambda t: int(marked(t)[0][-1]) * 10 ** len(marked(t)[1]),
+    "expanded": lambda n: "+".join(str(int(c) * 10 ** (len(n) - 1 - i)) for i, c in enumerate(n) if c != "0"),
+    "multiple": I(lambda a, b: "n" if a % b else "y"),
+    "factors": I(pairs),
+    "unit": lambda u, v: UNITS[u, {"cup": "c"}.get(v, v)], "turn": lambda t: ANGLES[t],
+    "gcd": I(gcd), "lcm": I(lcm), "lowest": I(lambda a, b: lowest(Fraction(a, b))),
+    "foursides": four,
+    "symmetric": lambda *rows: "y" if all(r == r[::-1] for r in rows) else "n", "mirror": lambda *rows: [r[::-1] for r in rows],
+    "buildplot": lambda d, t: "".join(str(d.count(x)) for x in t),
+    "plotrange": lambda t, c: int(ends(t, c)[-1]) - int(ends(t, c)[0]),
+    "plottotal": lambda t, c, b: divmod(sum(int(a) * int(b) for a, b in zip(t, c)), int(b)),
+    "fromdecimal": lambda x: (x.replace(".", "").lstrip("0") or "0", 10 ** places(x)),
+    "todecimal": I(lambda a, p: point(Fraction(a, p), len(str(p)) - 1)),
+    "value": lambda t: eval(t.replace("/", "//")), "repeating": lambda p, k, n: p[(int(n) - 1) % int(k)],
+    "trianglebysides": I(ANSWERS["trianglebysides"]), "trianglebyangles": I(ANSWERS["trianglebyangles"]), "anglekind": I(kind),
+    "tosmaller": lambda n, u, v: int(n) * TRUE["unit"](u, v), "tolarger": lambda n, u, v: divmod(int(n), TRUE["unit"](u, v)),
+    "joinunits": lambda w, a, u, v: int(w) * TRUE["unit"](u, v) + int(a), "missingangle": lambda t, a, b: ANGLES[t] - int(a) - int(b),
+}
+for name in ("perimeter", "area", "sidefromperimeter", "toimproper", "tomixed", "timesfraction", "smallerparts", "comparefractions",
+             "addfractions", "subtractfractions", "addmixed", "subtractmixed", "pattern", "protractor", "turnangle", "prime"):
+    TRUE[name] = I(ANSWERS[name])
+
+
+def right(ask):
+    got = TRUE[ask[0]](*ask[1:])
+    return tuple(map(str, got)) if isinstance(got, (tuple, list)) else (str(got),)
+
+
+# Each problem as a statement ---------------------------------------------------------------------------------------------------
+
+def ask_of(task, givens):
+    word = SIGN.get(task, task)
+    if task in ("worth", "round"):
+        n, i = givens
+        n = n.rjust(i + 1, "0")
+        return word, f"{n[:len(n) - i]}^{n[len(n) - i:]}"
+    if task == "symmetric":
+        return word, *("".join([*reversed(left), ":", *right_]) for left, right_ in givens)
+    if task == "foursides":
+        short = {"xx": "X"}
+        p, t, c = ("".join(short.get(x, x) for x in g) for g in givens)
+        return word, p, t, c[0]
+    flat = ["".join(map(str, g)) if isinstance(g, (list, tuple)) else g for g in givens]
+    if task in ("unknown", "missing"):
+        return word, flat[0], flat[1], flat[2], flat[3]
+    return word, *(WORDS.get(x, x) for x in flat)
+
+
+def digits():
+    """The facts, which are known by heart but also worked out"""
+    for a in range(10):
+        for b in range(10):
+            yield "sumof", ("+", str(a), str(b))
+            yield "timesof", ("*", str(a), str(b))
+            yield "missing", ("gap", str(a), str(a + b))
+            for d in range(a + 1, 10):
+                yield "fitsin", ("/", str(10 * a + b), str(d))
+
+
+def facts():
+    """The facts to remember: what is given, the answer, and the rule that looks it up. Adding 0 or 1 is counting, times 0 or 1 is
+    nothing to know, and 3 + 5 is 5 + 3."""
+    def one(fact, given, answer, by):
+        return dict(id=f"{fact}:{','.join(map(str, given))}", fact=fact, given=list(given), answer=list(answer), by=by)
+    for a in range(2, 10):
+        for b in range(a, 10):
+            yield one("plus", (a, b), divmod(a + b, 10), "know +")
+            yield one("times", (a, b), divmod(a * b, 10), "know *")
+    for (u, v), k in UNITS.items():
+        yield one("unit", (u, v), ["_"] * (5 - len(str(k))) + [int(c) for c in str(k)], "know unit")
+    for t, k in ANGLES.items():
+        yield one("turn", (t,), ["_"] * (4 - len(str(k))) + [int(c) for c in str(k)], "know turn")
+    for s, k in zip("<=>", "aro"):
+        yield one("anglename", (s,), [k], "compare with a right angle")
+    for n, name in ((0, "scalene"), (1, "isosceles"), (3, "equilateral")):
+        yield one("sidename", (n,), [name], "compare the sides")
+    for how, name in (("one pair", "trapezoid"), ("two pairs", "parallelogram"), ("two pairs, equal sides", "rhombus"),
+                      ("two pairs, equal sides, right corners", "square"), ("two pairs, right corners", "rectangle")):
+        yield one("shapename", (how,), [name], "two pairs of parallel sides")
+
+
+# Cases that a few random problems can miss: (task, what is given)
+RARE = [("compare", ("3.40", "3.4")), ("compare", ("20.70", "20.7")), ("divide", ("950", "210")), ("lowest", ("11", "33")),
+        ("lowest", ("26", "39")), ("lowest", ("52", "91")), ("lowest", ("77", "100")), ("prime", ("97",)), ("prime", ("49",)),
+        ("factors", ("36",)), ("factors", ("81",)), ("factors", ("72",)), ("factors", ("99",)), ("multiple", ("96", "6")), ("multiply", ("103", "20")),
+        ("multiply", ("12", "307")), ("addmixed", tuple("23145")), ("addmixed", tuple("21125")), ("subtractmixed", tuple("52145")),
+        ("comparefractions", tuple("2334")), ("comparefractions", tuple("3423")), ("comparefractions", tuple("2436")), ("comparefractions", ("7", "12", "5", "8")),
+        ("symmetric", ((("o", "x"), ("o", "x")),) * 4)]
+KINDS = list(kinds())
+
+
+def draw(i, many):
+    """Problems of kind i, as statements"""
+    task, givens, takes = KINDS[i]
+    squares = [s for k, g in enumerate(givens) if not isinstance(g, Place) for s in squares_of(f"given{k}", g)]
+    d, root = inputs(squares, [t(givens) for t in takes])
+    for chosen in [] if root is False else d.sample(root, random.Random(i), many):
+        signs = dict(filled(squares, chosen))
+        page = type("B", (), {"signs": signs})()
+        def text(k):
+            out = [str(signs[f, p]) for f, p in sorted(signs, key=lambda s: -s[1]) if f == f"given{k}"]
+            return "".join(c for c in out if c != "_")
+        shown = [text(k) if isinstance(g, N) else str(g) if type(g) is int else seen(page, f"given{k}", g) for k, g in enumerate(givens)]
+        yield ask_of(task, shown if task != "mirror" else [row for row, in shown])

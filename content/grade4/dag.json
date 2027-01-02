@@ -1,7 +1,7 @@
 {
  "schema": "mastery-dag/5",
  "subject": "grade4",
- "build": "procedure/skills.py",
+ "build": "procedure/decompose.py",
  "nodes": [
   {
    "id": "sumof.1",
@@ -12,7 +12,7 @@
    "components": [
     "sumof.1"
    ],
-   "rule": "to a + b\nif a < b\nb + a = C\n=> C",
+   "rule": "put the larger first",
    "level": 1
   },
   {
@@ -24,7 +24,7 @@
    "components": [
     "onto.2"
    ],
-   "rule": "to a + b\nif a >= b > 0\nc = b - 1\na + c = #n\nm = n + 1\n=> m",
+   "rule": "count on",
    "level": 1
   },
   {
@@ -36,7 +36,19 @@
    "components": [
     "gap.2"
    ],
-   "rule": "to gap #a #c\nif a < c <= a + 9\nb = a + 1\ngap b c = d\ne = d + 1\n=> e",
+   "rule": "count up",
+   "level": 1
+  },
+  {
+   "id": "decide.4",
+   "title": "Compare the first digits that differ",
+   "newUnit": "decide.4",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "decide.4"
+   ],
+   "rule": "the first digits that differ",
    "level": 1
   },
   {
@@ -48,31 +60,7 @@
    "components": [
     "climb.2"
    ],
-   "rule": "to X <> Y\nif len(X) != len(Y)\ns = '<' if len(X) < len(Y) else '>'\n=> s",
-   "level": 1
-  },
-  {
-   "id": "decide.4",
-   "title": "Compare two numbers as long as each other",
-   "newUnit": "decide.4",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "decide.4"
-   ],
-   "rule": "to %P|x|%S <> %P|y|%T\nif x != y and len(S) == len(T)\ns = '<' if x < y else '>'\n=> s",
-   "level": 1
-  },
-  {
-   "id": "pastpoint.1",
-   "title": "Compare digits behind the point",
-   "newUnit": "pastpoint.1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "pastpoint.1"
-   ],
-   "rule": "to X|.|%P|x|%S <> X|.|%P|y|%T\nif x != y and len(S) == len(T)\ns = '<' if x < y else '>'\n=> s",
+   "rule": "the longer number is larger",
    "level": 1
   },
   {
@@ -84,55 +72,43 @@
    "components": [
     "cut.1"
    ],
-   "rule": "to X|S / 1|Z\nif len(S) == len(Z) and Z == zeros(Z)\n=> X , S",
+   "rule": "cut off as many digits as zeros",
    "level": 1
   },
   {
-   "id": "estimate.2",
-   "title": "Guess 9 when the digits start the same",
-   "newUnit": "estimate.2",
+   "id": "cut.2",
+   "title": "What is left after dividing by 10, 100 or 1,000",
+   "newUnit": "cut.2",
    "composite": false,
    "prereqs": [],
    "components": [
-    "estimate.2"
+    "cut.2"
    ],
-   "rule": "to guess d|n|%S d|T\nif len(S) == len(T)\n=> 9",
+   "rule": "what is behind the cut is left",
    "level": 1
   },
   {
-   "id": "round.1",
-   "title": "Round down",
-   "newUnit": "round.1",
+   "id": "tooshort.1",
+   "title": "Divide by a larger number",
+   "newUnit": "tooshort.1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "round.1"
+    "tooshort.1"
    ],
-   "rule": "to round H|^|x|%S\nif x < 5\nZ = zeros(S)\n=> H|0|%Z",
+   "rule": "divide by a longer number",
    "level": 1
   },
   {
-   "id": "worth.1",
-   "title": "What a digit is worth",
-   "newUnit": "worth.1",
+   "id": "zeros.1",
+   "title": "Zeros behind a digit",
+   "newUnit": "zeros.1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "worth.1"
+    "zeros.1"
    ],
-   "rule": "to worth %P|d|^|%S\nif d > 0\nZ = zeros(S)\n=> d|%Z",
-   "level": 1
-  },
-  {
-   "id": "apart.2",
-   "title": "Write a number as a sum of its parts",
-   "newUnit": "apart.2",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "apart.2"
-   ],
-   "rule": "to expanded d|%S\nif S != zeros(S)\nZ = zeros(S)\nexpanded %S = $E\n=> d|%Z|+|$E",
+   "rule": "write zeros",
    "level": 1
   },
   {
@@ -144,7 +120,7 @@
    "components": [
     "test.1"
    ],
-   "rule": "to multiple %X|x 2\na = 'n' if x % 2 else 'y'\n=> a",
+   "rule": "multiples of 2",
    "level": 1
   },
   {
@@ -156,7 +132,7 @@
    "components": [
     "test.2"
    ],
-   "rule": "to multiple %X|x 5\na = 'n' if x % 5 else 'y'\n=> a",
+   "rule": "multiples of 5",
    "level": 1
   },
   {
@@ -168,7 +144,7 @@
    "components": [
     "smallprime.1"
    ],
-   "rule": "to prime x\na = 'y' if x in (2, 3, 5, 7) else 'n'\n=> a",
+   "rule": "primes with one digit",
    "level": 1
   },
   {
@@ -180,19 +156,7 @@
    "components": [
     "todecimal.1"
    ],
-   "rule": "to todecimal %N|%F 1|Z\nif len(F) == len(Z)\n=> 0|%N|.|%F",
-   "level": 1
-  },
-  {
-   "id": "hundredths.1",
-   "title": "Fewer than ten hundredths",
-   "newUnit": "hundredths.1",
-   "composite": false,
-   "prereqs": [],
-   "components": [
-    "hundredths.1"
-   ],
-   "rule": "to todecimal b 100\n=> 0|.|0|b",
+   "rule": "a digit for each zero",
    "level": 1
   },
   {
@@ -204,7 +168,19 @@
    "components": [
     "fromdecimal.1"
    ],
-   "rule": "to fromdecimal N|.|F\nZ = zeros(F)\n=> N|F , 1|%Z",
+   "rule": "a zero for each digit behind the point",
+   "level": 1
+  },
+  {
+   "id": "dividesother.1",
+   "title": "When one number divides the other",
+   "newUnit": "dividesother.1",
+   "composite": false,
+   "prereqs": [],
+   "components": [
+    "dividesother.1"
+   ],
+   "rule": "nothing is left",
    "level": 1
   },
   {
@@ -216,7 +192,7 @@
    "components": [
     "foursides.1"
    ],
-   "rule": "to foursides p|q|p|q a|b|$T c\nif p != '-' and q != '-'\ne = '=' if a == b != '-' else '-'\nw = ('square' if e == '=' else 'rectangle') if c == 'x' else 'rhombus' if e == '=' else 'parallelogram'\n=> w",
+   "rule": "two pairs of parallel sides",
    "level": 1
   },
   {
@@ -228,31 +204,31 @@
    "components": [
     "fold.1"
    ],
-   "rule": "to fold $L|:|$R\na = 'y' if L == rev(R) else 'n'\n=> a",
+   "rule": "go out from the fold",
    "level": 1
   },
   {
-   "id": "flip.2",
-   "title": "Mirror a row",
-   "newUnit": "flip.2",
+   "id": "mirror.1",
+   "title": "Draw the other half",
+   "newUnit": "mirror.1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "flip.2"
+    "mirror.1"
    ],
-   "rule": "to flip $R\nL = rev(R)\n=> $L",
+   "rule": "just as far on the other side",
    "level": 1
   },
   {
-   "id": "howmany.1",
-   "title": "Count the marks over a tick",
-   "newUnit": "howmany.1",
+   "id": "count.1",
+   "title": "Count one at a time",
+   "newUnit": "count.1",
    "composite": false,
    "prereqs": [],
    "components": [
-    "howmany.1"
+    "count.1"
    ],
-   "rule": "to buildplot $D t\nc = count(D, t)\n=> c",
+   "rule": "count one more",
    "level": 1
   },
   {
@@ -261,15 +237,15 @@
    "newUnit": "sum.1",
    "composite": true,
    "prereqs": [
-    "sumof.1",
-    "onto.2"
+    "onto.2",
+    "sumof.1"
    ],
    "components": [
     "onto.2",
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to column+ x y 0\nif x != '_' and y != '_' and x != '.'\nx + y = #n\nz = n % 10\nc = n // 10\n=> z , c",
+   "rule": "add digit by digit",
    "level": 2
   },
   {
@@ -284,69 +260,52 @@
     "gap.2",
     "take.1"
    ],
-   "rule": "to column- x y 0\nif y != '_' and y <= x\ngap y x = z\n=> z , 0",
+   "rule": "subtract digit by digit",
    "level": 2
   },
   {
-   "id": "borrow.1",
-   "title": "Carry while subtracting",
-   "newUnit": "borrow.1",
+   "id": "round.1",
+   "title": "Round down",
+   "newUnit": "round.1",
    "composite": true,
    "prereqs": [
-    "gap.2"
+    "zeros.1"
    ],
    "components": [
-    "borrow.1",
-    "gap.2"
+    "round.1",
+    "zeros.1"
    ],
-   "rule": "to column- x y 1\nif y != 9\nb = 1 if y == '_' else y + 1\nn = x if x >= b else x + 10\nc = n // 10\ngap b n = z\n=> z , c",
+   "rule": "round down",
    "level": 2
   },
   {
-   "id": "wholes.1",
-   "title": "Compare decimals by their whole parts",
-   "newUnit": "wholes.1",
+   "id": "worth.1",
+   "title": "What a digit is worth",
+   "newUnit": "worth.1",
    "composite": true,
    "prereqs": [
-    "climb.2",
-    "decide.4"
+    "zeros.1"
    ],
    "components": [
-    "climb.2",
-    "decide.4",
-    "wholes.1"
+    "worth.1",
+    "zeros.1"
    ],
-   "rule": "to X|.|F <> Y|.|G\nif X != Y\nX <> Y = s\n=> s",
+   "rule": "what a digit is worth",
    "level": 2
   },
   {
-   "id": "padcompare.1",
-   "title": "Compare decimals of different lengths",
-   "newUnit": "padcompare.1",
+   "id": "apart.2",
+   "title": "Write a number as a sum of its parts",
+   "newUnit": "apart.2",
    "composite": true,
    "prereqs": [
-    "pastpoint.1"
+    "zeros.1"
    ],
    "components": [
-    "padcompare.1",
-    "pastpoint.1"
+    "apart.2",
+    "zeros.1"
    ],
-   "rule": "to X|.|F <> X|.|G\nif len(F) != len(G)\nU = pad(F, G)\nV = pad(G, F)\nX|.|F|%U <> X|.|G|%V = s\n=> s",
-   "level": 2
-  },
-  {
-   "id": "tooshort.1",
-   "title": "Divide by a larger number",
-   "newUnit": "tooshort.1",
-   "composite": true,
-   "prereqs": [
-    "decide.4"
-   ],
-   "components": [
-    "decide.4",
-    "tooshort.1"
-   ],
-   "rule": "to X / D\nX <> D = <\n=> 0 , X",
+   "rule": "write a part for each digit",
    "level": 2
   },
   {
@@ -355,15 +314,30 @@
    "newUnit": "run.1",
    "composite": true,
    "prereqs": [
-    "sumof.1",
-    "onto.2"
+    "onto.2",
+    "sumof.1"
    ],
    "components": [
     "onto.2",
     "run.1",
     "sumof.1"
    ],
-   "rule": "to digits X|x\ndigits X = s\ns + x = #n\nu = n if n < 10 else n - 9\n=> u",
+   "rule": "add up the digits",
+   "level": 2
+  },
+  {
+   "id": "nowholes.1",
+   "title": "A decimal below 1",
+   "newUnit": "nowholes.1",
+   "composite": true,
+   "prereqs": [
+    "todecimal.1"
+   ],
+   "components": [
+    "nowholes.1",
+    "todecimal.1"
+   ],
+   "rule": "no wholes",
    "level": 2
   },
   {
@@ -378,37 +352,7 @@
     "decide.4",
     "sameparts.1"
    ],
-   "rule": "to comparefractions A B C B\nA <> C = s\n=> s",
-   "level": 2
-  },
-  {
-   "id": "samecount.1",
-   "title": "Compare fractions with equal tops",
-   "newUnit": "samecount.1",
-   "composite": true,
-   "prereqs": [
-    "decide.4"
-   ],
-   "components": [
-    "decide.4",
-    "samecount.1"
-   ],
-   "rule": "to comparefractions A B A D\nB <> D = s\nr = '>' if s == '<' else '<' if s == '>' else '='\n=> r",
-   "level": 2
-  },
-  {
-   "id": "settle.1",
-   "title": "More parts, and bigger ones",
-   "newUnit": "settle.1",
-   "composite": true,
-   "prereqs": [
-    "decide.4"
-   ],
-   "components": [
-    "decide.4",
-    "settle.1"
-   ],
-   "rule": "to comparefractions A B C D\nA <> C = s\nB <> D = t\nif s != t and s != '=' and t != '='\n=> s",
+   "rule": "equal bottoms",
    "level": 2
   },
   {
@@ -417,15 +361,15 @@
    "newUnit": "anglekind.1",
    "composite": true,
    "prereqs": [
-    "climb.2",
-    "decide.4"
+    "decide.4",
+    "climb.2"
    ],
    "components": [
     "anglekind.1",
     "climb.2",
     "decide.4"
    ],
-   "rule": "to anglekind A\nA <> 90 = s\nk = {'<': 'a', '=': 'r', '>': 'o'}[s]\n=> k",
+   "rule": "compare with a right angle",
    "level": 2
   },
   {
@@ -434,30 +378,15 @@
    "newUnit": "trianglebysides.1",
    "composite": true,
    "prereqs": [
-    "climb.2",
-    "decide.4"
+    "decide.4",
+    "climb.2"
    ],
    "components": [
     "climb.2",
     "decide.4",
     "trianglebysides.1"
    ],
-   "rule": "to trianglebysides A B C\nA <> B = p\nB <> C = q\nA <> C = s\nn = str(p + q + s).count('=')\nw = 'scalene' if n == 0 else 'isosceles' if n == 1 else 'equilateral'\n=> w",
-   "level": 2
-  },
-  {
-   "id": "symmetric.1",
-   "title": "A figure that is symmetric",
-   "newUnit": "symmetric.1",
-   "composite": true,
-   "prereqs": [
-    "fold.1"
-   ],
-   "components": [
-    "fold.1",
-    "symmetric.1"
-   ],
-   "rule": "to symmetric $A $B $C $D\nfold $A = 'y'\nfold $B = 'y'\nfold $C = 'y'\nfold $D = 'y'\n=> 'y'",
+   "rule": "compare the sides",
    "level": 2
   },
   {
@@ -472,22 +401,7 @@
     "fold.1",
     "notsymmetric.1"
    ],
-   "rule": "to symmetric $A $B $C $D\npick R from A B C D\nfold $R = 'n'\n=> 'n'",
-   "level": 2
-  },
-  {
-   "id": "mirror.1",
-   "title": "Draw the other half",
-   "newUnit": "mirror.1",
-   "composite": true,
-   "prereqs": [
-    "flip.2"
-   ],
-   "components": [
-    "flip.2",
-    "mirror.1"
-   ],
-   "rule": "to mirror $A $B $C $D\nflip $A = $E\nflip $B = $F\nflip $C = $G\nflip $D = $H\n=> $E , $F , $G , $H",
+   "rule": "one row that doesn't match",
    "level": 2
   },
   {
@@ -496,13 +410,13 @@
    "newUnit": "over.1",
    "composite": true,
    "prereqs": [
-    "howmany.1"
+    "count.1"
    ],
    "components": [
-    "howmany.1",
+    "count.1",
     "over.1"
    ],
-   "rule": "to buildplot $D $L|t\nif len(L) > 0\nbuildplot $D $L = $C\nc = count(D, t)\n=> $C|c",
+   "rule": "count each number",
    "level": 2
   },
   {
@@ -517,7 +431,7 @@
     "gap.2",
     "plotrange.1"
    ],
-   "rule": "to plotrange $L $C\nfirstmark $L $C = a\nlastmark $L $C = b\ngap a b = d\n=> d",
+   "rule": "the smallest with a mark",
    "level": 2
   },
   {
@@ -534,7 +448,23 @@
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to column+ x y 1\nif x != '_' and y != '_' and x != '.'\nx + y = #n\nz = (n + 1) % 10\nc = (n + 1) // 10\n=> z , c",
+   "rule": "carry",
+   "level": 3
+  },
+  {
+   "id": "borrow.1",
+   "title": "Carry while subtracting",
+   "newUnit": "borrow.1",
+   "composite": true,
+   "prereqs": [
+    "take.1"
+   ],
+   "components": [
+    "borrow.1",
+    "gap.2",
+    "take.1"
+   ],
+   "rule": "go up to ten more",
    "level": 3
   },
   {
@@ -543,21 +473,23 @@
    "newUnit": "up.2",
    "composite": true,
    "prereqs": [
-    "sum.1"
+    "sum.1",
+    "zeros.1"
    ],
    "components": [
     "onto.2",
     "sum.1",
     "sumof.1",
-    "up.2"
+    "up.2",
+    "zeros.1"
    ],
-   "rule": "to round H|^|x|%S\nif x >= 5\nH + 1 = J\nZ = zeros(S)\n=> J|0|%Z",
+   "rule": "round up",
    "level": 3
   },
   {
-   "id": "test.3",
-   "title": "Multiples of 3",
-   "newUnit": "test.3",
+   "id": "run.2",
+   "title": "When the digits add up to more than 9",
+   "newUnit": "run.2",
    "composite": true,
    "prereqs": [
     "run.1"
@@ -565,236 +497,58 @@
    "components": [
     "onto.2",
     "run.1",
-    "sumof.1",
-    "test.3"
-   ],
-   "rule": "to multiple X 3\ndigits X = s\na = 'n' if s % 3 else 'y'\n=> a",
-   "level": 3
-  },
-  {
-   "id": "test.4",
-   "title": "Multiples of 9",
-   "newUnit": "test.4",
-   "composite": true,
-   "prereqs": [
-    "run.1"
-   ],
-   "components": [
-    "onto.2",
-    "run.1",
-    "sumof.1",
-    "test.4"
-   ],
-   "rule": "to multiple X 9\ndigits X = s\na = 'n' if s % 9 else 'y'\n=> a",
-   "level": 3
-  },
-  {
-   "id": "addwholes.1",
-   "title": "Add mixed numbers",
-   "newUnit": "addwholes.1",
-   "composite": true,
-   "prereqs": [
-    "sum.1",
-    "decide.4"
-   ],
-   "components": [
-    "addwholes.1",
-    "decide.4",
-    "onto.2",
-    "sum.1",
+    "run.2",
     "sumof.1"
    ],
-   "rule": "to addmixed W A V C B\nA + C = T\nT <> B = <\nW + V = S\n=> S , T",
+   "rule": "add the two digits up too",
    "level": 3
   },
   {
-   "id": "addmixed.1",
-   "title": "Add mixed numbers that make another whole",
-   "newUnit": "addmixed.1",
+   "id": "hundredths.1",
+   "title": "Fewer than ten hundredths",
+   "newUnit": "hundredths.1",
    "composite": true,
    "prereqs": [
-    "borrow.1",
-    "sum.1",
-    "take.1",
-    "climb.2",
-    "decide.4"
+    "nowholes.1"
    ],
    "components": [
-    "addmixed.1",
-    "borrow.1",
-    "climb.2",
+    "hundredths.1",
+    "nowholes.1",
+    "todecimal.1"
+   ],
+   "rule": "a 0 in the empty place",
+   "level": 3
+  },
+  {
+   "id": "samecount.1",
+   "title": "Compare fractions with equal tops",
+   "newUnit": "samecount.1",
+   "composite": true,
+   "prereqs": [
+    "sameparts.1"
+   ],
+   "components": [
     "decide.4",
-    "gap.2",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "take.1"
+    "samecount.1",
+    "sameparts.1"
    ],
-   "rule": "to addmixed W A V C B\nA + C = T\nT <> B = s\nif s != '<'\nW + V = S\nS + 1 = P\nT - B = Q\n=> P , Q",
+   "rule": "equal tops",
    "level": 3
   },
   {
-   "id": "lend.1",
-   "title": "Subtract mixed numbers",
-   "newUnit": "lend.1",
+   "id": "settle.1",
+   "title": "More parts, and bigger ones",
+   "newUnit": "settle.1",
    "composite": true,
    "prereqs": [
-    "borrow.1",
-    "take.1",
-    "decide.4"
+    "sameparts.1"
    ],
    "components": [
-    "borrow.1",
     "decide.4",
-    "gap.2",
-    "lend.1",
-    "take.1"
+    "sameparts.1",
+    "settle.1"
    ],
-   "rule": "to subtractmixed W A V C B\nA <> C = s\nif s != '<'\nW - V = P\nA - C = Q\n=> P , Q",
-   "level": 3
-  },
-  {
-   "id": "subtractmixed.1",
-   "title": "Subtract mixed numbers by opening a whole",
-   "newUnit": "subtractmixed.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "take.1",
-    "decide.4",
-    "sumof.1",
-    "onto.2"
-   ],
-   "components": [
-    "borrow.1",
-    "decide.4",
-    "gap.2",
-    "onto.2",
-    "subtractmixed.1",
-    "sumof.1",
-    "take.1"
-   ],
-   "rule": "to subtractmixed W A V C B\nA <> C = <\nW - 1 = S\nS - V = P\nA + B = T\nT - C = Q\n=> P , Q",
-   "level": 3
-  },
-  {
-   "id": "trend.1",
-   "title": "Continue a falling pattern",
-   "newUnit": "trend.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "take.1",
-    "climb.2",
-    "decide.4"
-   ],
-   "components": [
-    "borrow.1",
-    "climb.2",
-    "decide.4",
-    "gap.2",
-    "take.1",
-    "trend.1"
-   ],
-   "rule": "to pattern A B C\nA <> B = >\nA - B = K\nC - K = D\n=> D",
-   "level": 3
-  },
-  {
-   "id": "undo.1",
-   "title": "Find the number it was added to",
-   "newUnit": "undo.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "take.1"
-   ],
-   "components": [
-    "borrow.1",
-    "gap.2",
-    "take.1",
-    "undo.1"
-   ],
-   "rule": "to find ? + B C\nC - B = X\n=> X",
-   "level": 3
-  },
-  {
-   "id": "addend.1",
-   "title": "Find the number that was added",
-   "newUnit": "addend.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "take.1"
-   ],
-   "components": [
-    "addend.1",
-    "borrow.1",
-    "gap.2",
-    "take.1"
-   ],
-   "rule": "to find A + ? C\nC - A = X\n=> X",
-   "level": 3
-  },
-  {
-   "id": "gone.1",
-   "title": "Find the number that was taken away",
-   "newUnit": "gone.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "take.1"
-   ],
-   "components": [
-    "borrow.1",
-    "gap.2",
-    "gone.1",
-    "take.1"
-   ],
-   "rule": "to find A - ? C\nA - C = X\n=> X",
-   "level": 3
-  },
-  {
-   "id": "protractor.1",
-   "title": "Read a protractor",
-   "newUnit": "protractor.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "take.1",
-    "climb.2",
-    "decide.4"
-   ],
-   "components": [
-    "borrow.1",
-    "climb.2",
-    "decide.4",
-    "gap.2",
-    "protractor.1",
-    "take.1"
-   ],
-   "rule": "to protractor X Y\nX <> Y = <\nY - X = Z\n=> Z",
-   "level": 3
-  },
-  {
-   "id": "protractor.2",
-   "title": "Read a protractor from the other side",
-   "newUnit": "protractor.2",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "take.1",
-    "climb.2",
-    "decide.4"
-   ],
-   "components": [
-    "borrow.1",
-    "climb.2",
-    "decide.4",
-    "gap.2",
-    "protractor.2",
-    "take.1"
-   ],
-   "rule": "to protractor X Y\nX <> Y = s\nif s != '<'\nX - Y = Z\n=> Z",
+   "rule": "more parts, and bigger ones",
    "level": 3
   },
   {
@@ -811,7 +565,23 @@
     "decide.4",
     "trianglebyangles.1"
    ],
-   "rule": "to trianglebyangles A B C\nanglekind A = p\nanglekind B = q\nanglekind C = s\nk = 'o' if 'o' in (p, q, s) else 'r' if 'r' in (p, q, s) else 'a'\n=> k",
+   "rule": "which kind is each angle?",
+   "level": 3
+  },
+  {
+   "id": "symmetric.1",
+   "title": "A figure that is symmetric",
+   "newUnit": "symmetric.1",
+   "composite": true,
+   "prereqs": [
+    "notsymmetric.1"
+   ],
+   "components": [
+    "fold.1",
+    "notsymmetric.1",
+    "symmetric.1"
+   ],
+   "rule": "every row matches",
    "level": 3
   },
   {
@@ -829,61 +599,47 @@
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to a * b\nif b > 1 and b % 2 == 0\nc = b // 2\na * c = H\nH + H = C\n=> C",
-   "level": 4
-  },
-  {
-   "id": "group52.1",
-   "title": "Multiply from one fewer",
-   "newUnit": "group52.1",
-   "composite": true,
-   "prereqs": [
-    "group40.1"
-   ],
-   "components": [
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1"
-   ],
-   "rule": "to a * b\nif b > 1 and b % 2 == 1\nc = b - 1\na * c = H\nH + a = C\n=> C",
+   "rule": "half as many",
    "level": 4
   },
   {
    "id": "sum.2",
-   "title": "Add decimals",
+   "title": "Write the points under each other",
    "newUnit": "sum.2",
    "composite": true,
    "prereqs": [
-    "group40.1"
+    "group40.1",
+    "decide.4",
+    "climb.2"
    ],
    "components": [
+    "climb.2",
+    "decide.4",
     "group40.1",
     "onto.2",
     "sum.1",
     "sum.2",
     "sumof.1"
    ],
-   "rule": "to X|.|F + Y|.|G\nif len(F) == len(G)\ncolumns + X|.|F Y|.|G = $Z\n=> $Z",
+   "rule": "point under point",
    "level": 4
   },
   {
-   "id": "testsix.1",
-   "title": "Multiples of 6",
-   "newUnit": "testsix.1",
+   "id": "test.3",
+   "title": "Multiples of 3",
+   "newUnit": "test.3",
    "composite": true,
    "prereqs": [
-    "test.3"
+    "run.2"
    ],
    "components": [
     "onto.2",
     "run.1",
+    "run.2",
     "sumof.1",
-    "test.3",
-    "testsix.1"
+    "test.3"
    ],
-   "rule": "to multiple %X|x 6\nif x % 2 == 0\nmultiple %X|x 3 = a\n=> a",
+   "rule": "multiples of 3",
    "level": 4
   },
   {
@@ -901,34 +657,89 @@
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to perimeter X Y\nX + Y = S\nS + S = P\n=> P",
+   "rule": "two sides",
    "level": 4
   },
   {
-   "id": "grow.1",
-   "title": "Continue a pattern that adds",
-   "newUnit": "grow.1",
+   "id": "addwholes.1",
+   "title": "Add mixed numbers",
+   "newUnit": "addwholes.1",
    "composite": true,
    "prereqs": [
+    "sum.1",
     "borrow.1",
-    "group40.1",
-    "take.1",
-    "climb.2",
-    "decide.4"
+    "decide.4",
+    "climb.2"
    ],
    "components": [
+    "addwholes.1",
     "borrow.1",
     "climb.2",
     "decide.4",
     "gap.2",
-    "group40.1",
-    "grow.1",
     "onto.2",
     "sum.1",
     "sumof.1",
     "take.1"
    ],
-   "rule": "to pattern A B C\nA <> B = <\nB - A = K\nB + K = C\nC + K = D\n=> D",
+   "rule": "it isn't",
+   "level": 4
+  },
+  {
+   "id": "lend.1",
+   "title": "Subtract mixed numbers",
+   "newUnit": "lend.1",
+   "composite": true,
+   "prereqs": [
+    "sum.1",
+    "borrow.1",
+    "decide.4"
+   ],
+   "components": [
+    "borrow.1",
+    "decide.4",
+    "gap.2",
+    "lend.1",
+    "onto.2",
+    "sum.1",
+    "sumof.1",
+    "take.1"
+   ],
+   "rule": "subtract the wholes",
+   "level": 4
+  },
+  {
+   "id": "undo.1",
+   "title": "Find the number it was added to",
+   "newUnit": "undo.1",
+   "composite": true,
+   "prereqs": [
+    "borrow.1"
+   ],
+   "components": [
+    "borrow.1",
+    "gap.2",
+    "take.1",
+    "undo.1"
+   ],
+   "rule": "the first number of +",
+   "level": 4
+  },
+  {
+   "id": "addend.1",
+   "title": "Find the number that was added",
+   "newUnit": "addend.1",
+   "composite": true,
+   "prereqs": [
+    "borrow.1"
+   ],
+   "components": [
+    "addend.1",
+    "borrow.1",
+    "gap.2",
+    "take.1"
+   ],
+   "rule": "the second number of +",
    "level": 4
   },
   {
@@ -946,7 +757,45 @@
     "sumof.1",
     "undo.2"
    ],
-   "rule": "to find ? - B C\nC + B = X\n=> X",
+   "rule": "the first number of -",
+   "level": 4
+  },
+  {
+   "id": "gone.1",
+   "title": "Find the number that was taken away",
+   "newUnit": "gone.1",
+   "composite": true,
+   "prereqs": [
+    "borrow.1"
+   ],
+   "components": [
+    "borrow.1",
+    "gap.2",
+    "gone.1",
+    "take.1"
+   ],
+   "rule": "the second number of -",
+   "level": 4
+  },
+  {
+   "id": "protractor.1",
+   "title": "Read a protractor",
+   "newUnit": "protractor.1",
+   "composite": true,
+   "prereqs": [
+    "borrow.1",
+    "decide.4",
+    "climb.2"
+   ],
+   "components": [
+    "borrow.1",
+    "climb.2",
+    "decide.4",
+    "gap.2",
+    "protractor.1",
+    "take.1"
+   ],
+   "rule": "the number at the mark",
    "level": 4
   },
   {
@@ -955,9 +804,8 @@
    "newUnit": "missingangle.1",
    "composite": true,
    "prereqs": [
-    "borrow.1",
     "group40.1",
-    "take.1"
+    "borrow.1"
    ],
    "components": [
     "borrow.1",
@@ -969,18 +817,39 @@
     "sumof.1",
     "take.1"
    ],
-   "rule": "to missingangle t A B\nturn t = W\nA + B = S\nW - S = C\n=> C",
+   "rule": "the parts that are known",
    "level": 4
   },
   {
+   "id": "group52.1",
+   "title": "Multiply from one fewer",
+   "newUnit": "group52.1",
+   "composite": true,
+   "prereqs": [
+    "group19.1"
+   ],
+   "components": [
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "onto.2",
+    "sum.1",
+    "sumof.1"
+   ],
+   "rule": "from one fewer",
+   "level": 5
+  },
+  {
    "id": "padpoint.1",
-   "title": "Add decimals of different lengths",
+   "title": "Write a 0 behind a decimal",
    "newUnit": "padpoint.1",
    "composite": true,
    "prereqs": [
     "sum.2"
    ],
    "components": [
+    "climb.2",
+    "decide.4",
     "group40.1",
     "onto.2",
     "padpoint.1",
@@ -988,7 +857,110 @@
     "sum.2",
     "sumof.1"
    ],
-   "rule": "to X|.|F + Y|.|G\nif len(F) != len(G)\nU = pad(F, G)\nV = pad(G, F)\nX|.|F|%U + Y|.|G|%V = $Z\n=> $Z",
+   "rule": "write a 0 behind",
+   "level": 5
+  },
+  {
+   "id": "test.4",
+   "title": "Multiples of 9",
+   "newUnit": "test.4",
+   "composite": true,
+   "prereqs": [
+    "test.3"
+   ],
+   "components": [
+    "onto.2",
+    "run.1",
+    "run.2",
+    "sumof.1",
+    "test.3",
+    "test.4"
+   ],
+   "rule": "multiples of 9",
+   "level": 5
+  },
+  {
+   "id": "testsix.1",
+   "title": "Multiples of 6",
+   "newUnit": "testsix.1",
+   "composite": true,
+   "prereqs": [
+    "test.3"
+   ],
+   "components": [
+    "onto.2",
+    "run.1",
+    "run.2",
+    "sumof.1",
+    "test.3",
+    "testsix.1"
+   ],
+   "rule": "multiples of 6",
+   "level": 5
+  },
+  {
+   "id": "addmixed.1",
+   "title": "Add mixed numbers that make another whole",
+   "newUnit": "addmixed.1",
+   "composite": true,
+   "prereqs": [
+    "addwholes.1"
+   ],
+   "components": [
+    "addmixed.1",
+    "addwholes.1",
+    "borrow.1",
+    "climb.2",
+    "decide.4",
+    "gap.2",
+    "onto.2",
+    "sum.1",
+    "sumof.1",
+    "take.1"
+   ],
+   "rule": "one whole more",
+   "level": 5
+  },
+  {
+   "id": "subtractmixed.1",
+   "title": "Subtract mixed numbers by opening a whole",
+   "newUnit": "subtractmixed.1",
+   "composite": true,
+   "prereqs": [
+    "lend.1"
+   ],
+   "components": [
+    "borrow.1",
+    "decide.4",
+    "gap.2",
+    "lend.1",
+    "onto.2",
+    "subtractmixed.1",
+    "sum.1",
+    "sumof.1",
+    "take.1"
+   ],
+   "rule": "open a whole",
+   "level": 5
+  },
+  {
+   "id": "protractor.3",
+   "title": "A mark between two numbers",
+   "newUnit": "protractor.3",
+   "composite": true,
+   "prereqs": [
+    "protractor.1"
+   ],
+   "components": [
+    "borrow.1",
+    "climb.2",
+    "decide.4",
+    "gap.2",
+    "protractor.1",
+    "protractor.3",
+    "take.1"
+   ],
+   "rule": "halfway between two numbers",
    "level": 5
   },
   {
@@ -997,7 +969,6 @@
    "newUnit": "digitproduct.1",
    "composite": true,
    "prereqs": [
-    "group19.1",
     "group52.1"
    ],
    "components": [
@@ -1009,17 +980,16 @@
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to column* x y 0\nif x != '_'\nx * y = #n\nz = n % 10\nc = n // 10\n=> z , c",
-   "level": 5
+   "rule": "multiply each digit",
+   "level": 6
   },
   {
    "id": "bring.1",
-   "title": "How many times it goes, and what is left",
+   "title": "How many times it goes",
    "newUnit": "bring.1",
    "composite": true,
    "prereqs": [
     "gap.2",
-    "group19.1",
     "group52.1"
    ],
    "components": [
@@ -1032,54 +1002,8 @@
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to #n / d\nif 0 < d < n < 10 * d\ntry q in 1..9\nq * d = #m\nif m <= n\nu = m % 10\nv = n % 10 if n // 10 == m // 10 else n % 10 + 10\ngap u v = r\nif r < d and n // 10 - m // 10 < 2\n=> q , r",
-   "level": 5
-  },
-  {
-   "id": "comparefractions.1",
-   "title": "Compare any two fractions",
-   "newUnit": "comparefractions.1",
-   "composite": true,
-   "prereqs": [
-    "climb.2",
-    "decide.4",
-    "group19.1",
-    "group52.1"
-   ],
-   "components": [
-    "climb.2",
-    "comparefractions.1",
-    "decide.4",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1"
-   ],
-   "rule": "to comparefractions A B C D\nA * D = E\nC * B = F\nE <> F = s\n=> s",
-   "level": 5
-  },
-  {
-   "id": "marks.1",
-   "title": "What the marks over a tick add up to",
-   "newUnit": "marks.1",
-   "composite": true,
-   "prereqs": [
-    "group19.1",
-    "group52.1"
-   ],
-   "components": [
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "marks.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1"
-   ],
-   "rule": "to marks t c\nt * c = S\n=> S",
-   "level": 5
+   "rule": "how many times it goes",
+   "level": 6
   },
   {
    "id": "along.1",
@@ -1099,102 +1023,30 @@
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to column* x y k\nif x != '_' and k > 0\nx * y = #n\no = n % 10\no + k = #m\nz = m % 10\nc = n // 10 + m // 10\n=> z , c",
-   "level": 6
+   "rule": "carry while multiplying",
+   "level": 7
   },
   {
-   "id": "bring.2",
-   "title": "Take what is left to the next digit",
-   "newUnit": "bring.2",
+   "id": "rest.1",
+   "title": "What is left",
+   "newUnit": "rest.1",
    "composite": true,
    "prereqs": [
-    "bring.1",
-    "tooshort.1"
-   ],
-   "components": [
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "tooshort.1"
-   ],
-   "rule": "to X|x / D\nif D != '0'\nX / D = Q , R\nif Q != '0'\nR|x / D = q , S\n=> Q|q , S",
-   "level": 6
-  },
-  {
-   "id": "estimate.1",
-   "title": "Guess from the first digits",
-   "newUnit": "estimate.1",
-   "composite": true,
-   "prereqs": [
-    "decide.4",
     "bring.1"
    ],
    "components": [
     "bring.1",
-    "decide.4",
-    "estimate.1",
     "gap.2",
     "group19.1",
     "group40.1",
     "group52.1",
     "onto.2",
+    "rest.1",
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to guess #n|%S d|T\nif len(S) == len(T) and n < 10 * d\nn / d = q , R\n=> q",
-   "level": 6
-  },
-  {
-   "id": "test.7",
-   "title": "Multiples of 7 and 8",
-   "newUnit": "test.7",
-   "composite": true,
-   "prereqs": [
-    "decide.4",
-    "bring.1"
-   ],
-   "components": [
-    "bring.1",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "test.7"
-   ],
-   "rule": "to multiple X d\nif d == 7 or d == 8\nX / d = Q , r\na = 'n' if r else 'y'\n=> a",
-   "level": 6
-  },
-  {
-   "id": "marksnext.1",
-   "title": "Add up a line plot",
-   "newUnit": "marksnext.1",
-   "composite": true,
-   "prereqs": [
-    "marks.1"
-   ],
-   "components": [
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "marks.1",
-    "marksnext.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1"
-   ],
-   "rule": "to marks $L|t $C|c\nif c > 0 and len(L) > 0\nmarks $L $C = S\nt * c = M\nS + M = T\n=> T",
-   "level": 6
+   "rule": "what is left",
+   "level": 7
   },
   {
    "id": "multiply.3",
@@ -1215,30 +1067,31 @@
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to X|x * Y|0\nX|x * Y = Z\n=> Z|0",
-   "level": 7
+   "rule": "multiply by tens",
+   "level": 8
   },
   {
-   "id": "multiply.1",
-   "title": "Multiply by a longer number",
-   "newUnit": "multiply.1",
+   "id": "keepplace.1",
+   "title": "A 0 in the answer of a division",
+   "newUnit": "keepplace.1",
    "composite": true,
    "prereqs": [
-    "along.1"
+    "rest.1"
    ],
    "components": [
-    "along.1",
-    "digitproduct.1",
+    "bring.1",
+    "gap.2",
     "group19.1",
     "group40.1",
     "group52.1",
-    "multiply.1",
+    "keepplace.1",
     "onto.2",
+    "rest.1",
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to X|x * Y|y\nif y != 0\nX|x * y = A\nX|x * Y = B\nB|0 + A = C\n=> C",
-   "level": 7
+   "rule": "a 0 keeps the place",
+   "level": 8
   },
   {
    "id": "group22.1",
@@ -1247,24 +1100,25 @@
    "composite": true,
    "prereqs": [
     "along.1",
-    "climb.2",
+    "take.1",
     "decide.4"
    ],
    "components": [
     "along.1",
-    "climb.2",
     "decide.4",
     "digitproduct.1",
+    "gap.2",
     "group19.1",
     "group22.1",
     "group40.1",
     "group52.1",
     "onto.2",
     "sum.1",
-    "sumof.1"
+    "sumof.1",
+    "take.1"
    ],
-   "rule": "to most N D g\ng * D = M\nM <> N = s\nif s != '>'\n=> g",
-   "level": 7
+   "rule": "multiply by the guess",
+   "level": 8
   },
   {
    "id": "test.6",
@@ -1272,121 +1126,45 @@
    "newUnit": "test.6",
    "composite": true,
    "prereqs": [
-    "bring.2"
+    "rest.1"
    ],
    "components": [
     "bring.1",
-    "bring.2",
-    "decide.4",
     "gap.2",
     "group19.1",
     "group40.1",
     "group52.1",
     "onto.2",
+    "rest.1",
     "sum.1",
     "sumof.1",
-    "test.6",
-    "tooshort.1"
+    "test.6"
    ],
-   "rule": "to multiple %X|t|x 4\nt|x / 4 = Q , r\na = 'n' if r else 'y'\n=> a",
-   "level": 7
+   "rule": "multiples of 4",
+   "level": 8
   },
   {
-   "id": "notprime.1",
-   "title": "A number that is not prime",
-   "newUnit": "notprime.1",
+   "id": "test.7",
+   "title": "Multiples of 7 and 8",
+   "newUnit": "test.7",
    "composite": true,
    "prereqs": [
-    "bring.2",
-    "test.1",
-    "test.7",
-    "test.2",
-    "test.3"
+    "rest.1"
    ],
    "components": [
     "bring.1",
-    "bring.2",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "notprime.1",
-    "onto.2",
-    "run.1",
-    "sum.1",
-    "sumof.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.7",
-    "tooshort.1"
-   ],
-   "rule": "to prime x|y\ntry k in 2 3 5 7\nmultiple x|y k = 'y'\n=> 'n'",
-   "level": 7
-  },
-  {
-   "id": "prime.2",
-   "title": "A number that is prime",
-   "newUnit": "prime.2",
-   "composite": true,
-   "prereqs": [
-    "bring.2",
-    "test.1",
-    "test.7",
-    "test.2",
-    "test.3"
-   ],
-   "components": [
-    "bring.1",
-    "bring.2",
-    "decide.4",
     "gap.2",
     "group19.1",
     "group40.1",
     "group52.1",
     "onto.2",
-    "prime.2",
-    "run.1",
+    "rest.1",
     "sum.1",
     "sumof.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.7",
-    "tooshort.1"
+    "test.7"
    ],
-   "rule": "to prime x|z\nmultiple x|z 2 = 'n'\nmultiple x|z 3 = 'n'\nmultiple x|z 5 = 'n'\nmultiple x|z 7 = 'n'\n=> 'y'",
-   "level": 7
-  },
-  {
-   "id": "sidefromperimeter.1",
-   "title": "A side from the perimeter",
-   "newUnit": "sidefromperimeter.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "take.1",
-    "bring.2"
-   ],
-   "components": [
-    "borrow.1",
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sidefromperimeter.1",
-    "sum.1",
-    "sumof.1",
-    "take.1",
-    "tooshort.1"
-   ],
-   "rule": "to sidefromperimeter P X\nP / 2 = H , 0\nH - X = Y\n=> Y",
-   "level": 7
+   "rule": "multiples of 7 and 8",
+   "level": 8
   },
   {
    "id": "toimproper.1",
@@ -1407,8 +1185,8 @@
     "sumof.1",
     "toimproper.1"
    ],
-   "rule": "to toimproper W A B\nW * B = S\nS + A = N\n=> N",
-   "level": 7
+   "rule": "the parts in the wholes",
+   "level": 8
   },
   {
    "id": "tomixed.1",
@@ -1416,175 +1194,83 @@
    "newUnit": "tomixed.1",
    "composite": true,
    "prereqs": [
-    "bring.2"
+    "digitproduct.1",
+    "rest.1"
    ],
    "components": [
     "bring.1",
-    "bring.2",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "tomixed.1",
-    "tooshort.1"
-   ],
-   "rule": "to tomixed N B\nN / B = W , R\n=> W , R",
-   "level": 7
-  },
-  {
-   "id": "timesfraction.1",
-   "title": "Multiply a fraction by a number",
-   "newUnit": "timesfraction.1",
-   "composite": true,
-   "prereqs": [
-    "along.1",
-    "bring.2"
-   ],
-   "components": [
-    "along.1",
-    "bring.1",
-    "bring.2",
-    "decide.4",
     "digitproduct.1",
     "gap.2",
     "group19.1",
     "group40.1",
     "group52.1",
     "onto.2",
+    "rest.1",
     "sum.1",
     "sumof.1",
-    "timesfraction.1",
-    "tooshort.1"
+    "tomixed.1"
    ],
-   "rule": "to timesfraction K A B\nK * A = S\nS / B = W , R\n=> W , R",
-   "level": 7
+   "rule": "how many wholes",
+   "level": 8
   },
   {
-   "id": "smallerparts.1",
-   "title": "Cut a fraction into smaller parts",
-   "newUnit": "smallerparts.1",
+   "id": "comparefractions.1",
+   "title": "Compare any two fractions",
+   "newUnit": "comparefractions.1",
    "composite": true,
    "prereqs": [
     "along.1",
-    "bring.2"
+    "sameparts.1",
+    "climb.2"
    ],
    "components": [
     "along.1",
-    "bring.1",
-    "bring.2",
+    "climb.2",
+    "comparefractions.1",
     "decide.4",
     "digitproduct.1",
-    "gap.2",
     "group19.1",
     "group40.1",
     "group52.1",
     "onto.2",
-    "smallerparts.1",
+    "sameparts.1",
     "sum.1",
-    "sumof.1",
-    "tooshort.1"
+    "sumof.1"
    ],
-   "rule": "to smallerparts A B D\nD / B = K , 0\nA * K = C\n=> C",
-   "level": 7
+   "rule": "the same number of parts",
+   "level": 8
   },
   {
-   "id": "common.2",
-   "title": "The top is no multiple",
-   "newUnit": "common.2",
+   "id": "trend.1",
+   "title": "Continue a falling pattern",
+   "newUnit": "trend.1",
    "composite": true,
    "prereqs": [
-    "test.1",
-    "test.7",
-    "test.2",
-    "test.3"
-   ],
-   "components": [
-    "bring.1",
-    "common.2",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "run.1",
-    "sum.1",
-    "sumof.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.7"
-   ],
-   "rule": "to common A B k\nmultiple A k = 'n'\n=> 'n'",
-   "level": 7
-  },
-  {
-   "id": "both.2",
-   "title": "Do both have this divisor?",
-   "newUnit": "both.2",
-   "composite": true,
-   "prereqs": [
-    "test.1",
-    "test.7",
-    "test.2",
-    "test.3"
-   ],
-   "components": [
-    "both.2",
-    "bring.1",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "run.1",
-    "sum.1",
-    "sumof.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.7"
-   ],
-   "rule": "to common A B k\nmultiple A k = 'y'\nmultiple B k = a\n=> a",
-   "level": 7
-  },
-  {
-   "id": "grow.2",
-   "title": "Continue a pattern that multiplies",
-   "newUnit": "grow.2",
-   "composite": true,
-   "prereqs": [
+    "along.1",
     "borrow.1",
+    "bring.1",
+    "decide.4",
+    "climb.2"
+   ],
+   "components": [
     "along.1",
+    "borrow.1",
+    "bring.1",
+    "climb.2",
+    "decide.4",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "onto.2",
+    "sum.1",
+    "sumof.1",
     "take.1",
-    "climb.2",
-    "decide.4",
-    "bring.1"
+    "trend.1"
    ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "bring.1",
-    "climb.2",
-    "decide.4",
-    "digitproduct.1",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "grow.2",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "take.1"
-   ],
-   "rule": "to pattern A B C\nA <> B = <\nB - A = K\nB + K = T\nif T != C\nB / A = M , 0\nC * M = D\n=> D",
-   "level": 7
+   "rule": "how much down?",
+   "level": 8
   },
   {
    "id": "repeating.1",
@@ -1592,99 +1278,22 @@
    "newUnit": "repeating.1",
    "composite": true,
    "prereqs": [
-    "bring.2"
+    "rest.1"
    ],
    "components": [
     "bring.1",
-    "bring.2",
-    "decide.4",
     "gap.2",
     "group19.1",
     "group40.1",
     "group52.1",
     "onto.2",
     "repeating.1",
+    "rest.1",
     "sum.1",
-    "sumof.1",
-    "tooshort.1"
+    "sumof.1"
    ],
-   "rule": "to repeating $P K N\nN / K = Q , r\nif r != 0\nz = place(P, r)\n=> z",
-   "level": 7
-  },
-  {
-   "id": "repeating.2",
-   "title": "A place where the pattern ends",
-   "newUnit": "repeating.2",
-   "composite": true,
-   "prereqs": [
-    "bring.2"
-   ],
-   "components": [
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "repeating.2",
-    "sum.1",
-    "sumof.1",
-    "tooshort.1"
-   ],
-   "rule": "to repeating $P|z K N\nN / K = Q , 0\n=> z",
-   "level": 7
-  },
-  {
-   "id": "undo.3",
-   "title": "Find the number that was multiplied",
-   "newUnit": "undo.3",
-   "composite": true,
-   "prereqs": [
-    "bring.2"
-   ],
-   "components": [
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "tooshort.1",
-    "undo.3"
-   ],
-   "rule": "to find ? * B C\nC / B = X , 0\n=> X",
-   "level": 7
-  },
-  {
-   "id": "timeswhat.1",
-   "title": "Find the number it was multiplied by",
-   "newUnit": "timeswhat.1",
-   "composite": true,
-   "prereqs": [
-    "bring.2"
-   ],
-   "components": [
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "timeswhat.1",
-    "tooshort.1"
-   ],
-   "rule": "to find A * ? C\nC / A = X , 0\n=> X",
-   "level": 7
+   "rule": "count from the front",
+   "level": 8
   },
   {
    "id": "undo.4",
@@ -1705,221 +1314,57 @@
     "sumof.1",
     "undo.4"
    ],
-   "rule": "to find ? / B C\nC * B = X\n=> X",
-   "level": 7
+   "rule": "the first number of /",
+   "level": 8
   },
   {
-   "id": "gone.2",
-   "title": "Find the number it was divided by",
-   "newUnit": "gone.2",
+   "id": "multiply.1",
+   "title": "Multiply by a longer number",
+   "newUnit": "multiply.1",
    "composite": true,
    "prereqs": [
-    "bring.2"
-   ],
-   "components": [
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "gap.2",
-    "gone.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "tooshort.1"
-   ],
-   "rule": "to find A / ? C\nA / C = X , 0\n=> X",
-   "level": 7
-  },
-  {
-   "id": "tally.2",
-   "title": "The total of a line plot",
-   "newUnit": "tally.2",
-   "composite": true,
-   "prereqs": [
-    "bring.1",
-    "tooshort.1",
-    "marksnext.1"
-   ],
-   "components": [
-    "bring.1",
-    "decide.4",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "marks.1",
-    "marksnext.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "tally.2",
-    "tooshort.1"
-   ],
-   "rule": "to plottotal $L $C B\nmarks $L $C = S\nS / B = W , R\n=> W , R",
-   "level": 7
-  },
-  {
-   "id": "product.1",
-   "title": "Multiply first",
-   "newUnit": "product.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "along.1",
-    "take.1",
-    "bring.2"
+    "multiply.3"
    ],
    "components": [
     "along.1",
-    "borrow.1",
-    "bring.1",
-    "bring.2",
+    "digitproduct.1",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "multiply.1",
+    "multiply.3",
+    "onto.2",
+    "sum.1",
+    "sumof.1"
+   ],
+   "rule": "by the last digit",
+   "level": 9
+  },
+  {
+   "id": "takeaway.1",
+   "title": "What is left after the guess",
+   "newUnit": "takeaway.1",
+   "composite": true,
+   "prereqs": [
+    "group22.1"
+   ],
+   "components": [
+    "along.1",
     "decide.4",
     "digitproduct.1",
     "gap.2",
     "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "product.1",
-    "sum.1",
-    "sumof.1",
-    "take.1",
-    "tooshort.1"
-   ],
-   "rule": "to value $L|A|*|B|$R\nif str(last(L)) in ('', '+', '-', '(') and not str(first(R)).isdigit()\nA * B = C\nvalue $L|C|$R = V\n=> V",
-   "level": 7
-  },
-  {
-   "id": "product.2",
-   "title": "Divide first",
-   "newUnit": "product.2",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "along.1",
-    "take.1",
-    "bring.2"
-   ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "digitproduct.1",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "product.2",
-    "sum.1",
-    "sumof.1",
-    "take.1",
-    "tooshort.1"
-   ],
-   "rule": "to value $L|A|/|B|$R\nif str(last(L)) in ('', '+', '-', '(') and not str(first(R)).isdigit()\nA / B = C , 0\nvalue $L|C|$R = V\n=> V",
-   "level": 7
-  },
-  {
-   "id": "whole.1",
-   "title": "Add from the left",
-   "newUnit": "whole.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "along.1",
-    "take.1",
-    "bring.2"
-   ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "digitproduct.1",
-    "gap.2",
-    "group19.1",
+    "group22.1",
     "group40.1",
     "group52.1",
     "onto.2",
     "sum.1",
     "sumof.1",
     "take.1",
-    "tooshort.1",
-    "whole.1"
+    "takeaway.1"
    ],
-   "rule": "to value $L|A|+|B|$R\nif str(last(L)) in ('', '(') and str(first(R)) in ('', '+', '-', ')')\nA + B = C\nvalue $L|C|$R = V\n=> V",
-   "level": 7
-  },
-  {
-   "id": "whole.2",
-   "title": "Subtract from the left",
-   "newUnit": "whole.2",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "along.1",
-    "take.1",
-    "bring.2"
-   ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "digitproduct.1",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "take.1",
-    "tooshort.1",
-    "whole.2"
-   ],
-   "rule": "to value $L|A|-|B|$R\nif str(last(L)) in ('', '(') and str(first(R)) in ('', '+', '-', ')')\nA - B = C\nvalue $L|C|$R = V\n=> V",
-   "level": 7
-  },
-  {
-   "id": "value.1",
-   "title": "Take off the brackets",
-   "newUnit": "value.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "along.1",
-    "take.1",
-    "bring.2"
-   ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "digitproduct.1",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "take.1",
-    "tooshort.1",
-    "value.1"
-   ],
-   "rule": "to value $L|(|A|)|$R\nvalue $L|A|$R = V\n=> V",
-   "level": 7
+   "rule": "take it away",
+   "level": 9
   },
   {
    "id": "judged.2",
@@ -1931,9 +1376,9 @@
    ],
    "components": [
     "along.1",
-    "climb.2",
     "decide.4",
     "digitproduct.1",
+    "gap.2",
     "group19.1",
     "group22.1",
     "group40.1",
@@ -1941,46 +1386,522 @@
     "judged.2",
     "onto.2",
     "sum.1",
-    "sumof.1"
+    "sumof.1",
+    "take.1"
    ],
-   "rule": "to most N D g\ng * D = M\nM <> N = >\nf = g - 1\nmost N D f = q\n=> q",
-   "level": 8
+   "rule": "try one fewer",
+   "level": 9
   },
   {
-   "id": "pair.3",
-   "title": "A number that is a factor",
-   "newUnit": "pair.3",
+   "id": "factors.1",
+   "title": "Factors: when to stop",
+   "newUnit": "factors.1",
    "composite": true,
    "prereqs": [
+    "keepplace.1",
     "test.1",
-    "test.7",
-    "test.2",
     "test.6",
-    "testsix.1"
+    "test.2",
+    "testsix.1",
+    "test.7",
+    "test.4",
+    "decide.4",
+    "climb.2"
    ],
    "components": [
     "bring.1",
-    "bring.2",
+    "climb.2",
     "decide.4",
+    "factors.1",
     "gap.2",
     "group19.1",
     "group40.1",
     "group52.1",
+    "keepplace.1",
     "onto.2",
-    "pair.3",
+    "rest.1",
     "run.1",
+    "run.2",
     "sum.1",
     "sumof.1",
     "test.1",
     "test.2",
     "test.3",
+    "test.4",
     "test.6",
     "test.7",
-    "testsix.1",
-    "tooshort.1"
+    "testsix.1"
    ],
-   "rule": "to upto N k\nif k > 1\nj = k - 1\nupto N j = $L\nmultiple N k = 'y'\nN / k = Q , 0\n=> $L|,|k|*|Q",
-   "level": 8
+   "rule": "1 and the number itself",
+   "level": 9
+  },
+  {
+   "id": "notprime.1",
+   "title": "A number that is not prime",
+   "newUnit": "notprime.1",
+   "composite": true,
+   "prereqs": [
+    "test.1",
+    "test.3",
+    "test.2",
+    "test.7"
+   ],
+   "components": [
+    "bring.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "notprime.1",
+    "onto.2",
+    "rest.1",
+    "run.1",
+    "run.2",
+    "sum.1",
+    "sumof.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "a number that is not prime",
+   "level": 9
+  },
+  {
+   "id": "sidefromperimeter.1",
+   "title": "A side from the perimeter",
+   "newUnit": "sidefromperimeter.1",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1",
+    "borrow.1"
+   ],
+   "components": [
+    "borrow.1",
+    "bring.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "rest.1",
+    "sidefromperimeter.1",
+    "sum.1",
+    "sumof.1",
+    "take.1"
+   ],
+   "rule": "half the way around",
+   "level": 9
+  },
+  {
+   "id": "timesfraction.1",
+   "title": "Multiply a fraction by a number",
+   "newUnit": "timesfraction.1",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1",
+    "along.1",
+    "tomixed.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "timesfraction.1",
+    "tomixed.1"
+   ],
+   "rule": "so many parts",
+   "level": 9
+  },
+  {
+   "id": "smallerparts.1",
+   "title": "Cut a fraction into smaller parts",
+   "newUnit": "smallerparts.1",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1",
+    "along.1"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "rest.1",
+    "smallerparts.1",
+    "sum.1",
+    "sumof.1"
+   ],
+   "rule": "how many parts each was cut into",
+   "level": 9
+  },
+  {
+   "id": "grow.1",
+   "title": "Continue a pattern that adds",
+   "newUnit": "grow.1",
+   "composite": true,
+   "prereqs": [
+    "trend.1"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "bring.1",
+    "climb.2",
+    "decide.4",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "grow.1",
+    "onto.2",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "trend.1"
+   ],
+   "rule": "add the same",
+   "level": 9
+  },
+  {
+   "id": "repeating.3",
+   "title": "Count on along a repeating pattern",
+   "newUnit": "repeating.3",
+   "composite": true,
+   "prereqs": [
+    "repeating.1"
+   ],
+   "components": [
+    "bring.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "onto.2",
+    "repeating.1",
+    "repeating.3",
+    "rest.1",
+    "sum.1",
+    "sumof.1"
+   ],
+   "rule": "count on along the pattern",
+   "level": 9
+  },
+  {
+   "id": "repeating.2",
+   "title": "A place where the pattern ends",
+   "newUnit": "repeating.2",
+   "composite": true,
+   "prereqs": [
+    "repeating.1"
+   ],
+   "components": [
+    "bring.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "onto.2",
+    "repeating.1",
+    "repeating.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1"
+   ],
+   "rule": "the last one",
+   "level": 9
+  },
+  {
+   "id": "undo.3",
+   "title": "Find the number that was multiplied",
+   "newUnit": "undo.3",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1"
+   ],
+   "components": [
+    "bring.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "undo.3"
+   ],
+   "rule": "the first number of *",
+   "level": 9
+  },
+  {
+   "id": "timeswhat.1",
+   "title": "Find the number it was multiplied by",
+   "newUnit": "timeswhat.1",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1"
+   ],
+   "components": [
+    "bring.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "timeswhat.1"
+   ],
+   "rule": "the second number of *",
+   "level": 9
+  },
+  {
+   "id": "gone.2",
+   "title": "Find the number it was divided by",
+   "newUnit": "gone.2",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1"
+   ],
+   "components": [
+    "bring.1",
+    "gap.2",
+    "gone.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1"
+   ],
+   "rule": "the second number of /",
+   "level": 9
+  },
+  {
+   "id": "marks.1",
+   "title": "What the marks over a tick add up to",
+   "newUnit": "marks.1",
+   "composite": true,
+   "prereqs": [
+    "count.1",
+    "tomixed.1"
+   ],
+   "components": [
+    "bring.1",
+    "count.1",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "marks.1",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "tomixed.1"
+   ],
+   "rule": "count the marks",
+   "level": 9
+  },
+  {
+   "id": "product.1",
+   "title": "Multiply first",
+   "newUnit": "product.1",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1",
+    "along.1",
+    "borrow.1"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "bring.1",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "product.1",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "take.1"
+   ],
+   "rule": "multiply first",
+   "level": 9
+  },
+  {
+   "id": "product.2",
+   "title": "Divide first",
+   "newUnit": "product.2",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1",
+    "along.1",
+    "borrow.1"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "bring.1",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "product.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "take.1"
+   ],
+   "rule": "divide first",
+   "level": 9
+  },
+  {
+   "id": "whole.1",
+   "title": "Add from the left",
+   "newUnit": "whole.1",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1",
+    "along.1",
+    "borrow.1"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "bring.1",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "whole.1"
+   ],
+   "rule": "add from the left",
+   "level": 9
+  },
+  {
+   "id": "whole.2",
+   "title": "Subtract from the left",
+   "newUnit": "whole.2",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1",
+    "along.1",
+    "borrow.1"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "bring.1",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "whole.2"
+   ],
+   "rule": "subtract from the left",
+   "level": 9
+  },
+  {
+   "id": "value.1",
+   "title": "Take off the brackets",
+   "newUnit": "value.1",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1",
+    "along.1",
+    "borrow.1"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "bring.1",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "value.1"
+   ],
+   "rule": "take off the brackets",
+   "level": 9
+  },
+  {
+   "id": "estimate.1",
+   "title": "Guess from the first digits",
+   "newUnit": "estimate.1",
+   "composite": true,
+   "prereqs": [
+    "judged.2"
+   ],
+   "components": [
+    "along.1",
+    "decide.4",
+    "digitproduct.1",
+    "estimate.1",
+    "gap.2",
+    "group19.1",
+    "group22.1",
+    "group40.1",
+    "group52.1",
+    "judged.2",
+    "onto.2",
+    "sum.1",
+    "sumof.1",
+    "take.1"
+   ],
+   "rule": "guess from the first digits",
+   "level": 10
   },
   {
    "id": "pair.1",
@@ -1988,35 +1909,65 @@
    "newUnit": "pair.1",
    "composite": true,
    "prereqs": [
-    "test.1",
-    "test.7",
-    "test.2",
-    "test.6",
-    "testsix.1"
+    "factors.1"
    ],
    "components": [
     "bring.1",
-    "bring.2",
+    "climb.2",
     "decide.4",
+    "factors.1",
     "gap.2",
     "group19.1",
     "group40.1",
     "group52.1",
+    "keepplace.1",
     "onto.2",
     "pair.1",
+    "rest.1",
     "run.1",
+    "run.2",
     "sum.1",
     "sumof.1",
     "test.1",
     "test.2",
     "test.3",
+    "test.4",
     "test.6",
     "test.7",
-    "testsix.1",
-    "tooshort.1"
+    "testsix.1"
    ],
-   "rule": "to upto N k\nif k > 1\nj = k - 1\nupto N j = $L\nmultiple N k = 'n'\n=> $L",
-   "level": 8
+   "rule": "does it divide the number?",
+   "level": 10
+  },
+  {
+   "id": "prime.2",
+   "title": "A number that is prime",
+   "newUnit": "prime.2",
+   "composite": true,
+   "prereqs": [
+    "notprime.1"
+   ],
+   "components": [
+    "bring.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "notprime.1",
+    "onto.2",
+    "prime.2",
+    "rest.1",
+    "run.1",
+    "run.2",
+    "sum.1",
+    "sumof.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "a number that is prime",
+   "level": 10
   },
   {
    "id": "area.1",
@@ -2024,8 +1975,7 @@
    "newUnit": "area.1",
    "composite": true,
    "prereqs": [
-    "multiply.1",
-    "multiply.3"
+    "multiply.1"
    ],
    "components": [
     "along.1",
@@ -2040,8 +1990,38 @@
     "sum.1",
     "sumof.1"
    ],
-   "rule": "to area X Y\nX * Y = P\n=> P",
-   "level": 8
+   "rule": "one side times the other",
+   "level": 10
+  },
+  {
+   "id": "grow.2",
+   "title": "Continue a pattern that multiplies",
+   "newUnit": "grow.2",
+   "composite": true,
+   "prereqs": [
+    "grow.1"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "bring.1",
+    "climb.2",
+    "decide.4",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "grow.1",
+    "grow.2",
+    "onto.2",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "trend.1"
+   ],
+   "rule": "how many times as much?",
+   "level": 10
   },
   {
    "id": "tosmaller.1",
@@ -2049,8 +2029,7 @@
    "newUnit": "tosmaller.1",
    "composite": true,
    "prereqs": [
-    "multiply.1",
-    "multiply.3"
+    "multiply.1"
    ],
    "components": [
     "along.1",
@@ -2065,8 +2044,141 @@
     "sumof.1",
     "tosmaller.1"
    ],
-   "rule": "to tosmaller N u v\nunit u v = K\nN * K = M\n=> M",
-   "level": 8
+   "rule": "so many for each",
+   "level": 10
+  },
+  {
+   "id": "marksnext.1",
+   "title": "Add up a line plot",
+   "newUnit": "marksnext.1",
+   "composite": true,
+   "prereqs": [
+    "marks.1"
+   ],
+   "components": [
+    "bring.1",
+    "count.1",
+    "digitproduct.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "marks.1",
+    "marksnext.1",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "tomixed.1"
+   ],
+   "rule": "put them with the others",
+   "level": 10
+  },
+  {
+   "id": "divide.2",
+   "title": "Divide by a longer number",
+   "newUnit": "divide.2",
+   "composite": true,
+   "prereqs": [
+    "estimate.1",
+    "takeaway.1"
+   ],
+   "components": [
+    "along.1",
+    "decide.4",
+    "digitproduct.1",
+    "divide.2",
+    "estimate.1",
+    "gap.2",
+    "group19.1",
+    "group22.1",
+    "group40.1",
+    "group52.1",
+    "judged.2",
+    "onto.2",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "takeaway.1"
+   ],
+   "rule": "first without the last digit",
+   "level": 11
+  },
+  {
+   "id": "pair.3",
+   "title": "A number that is a factor",
+   "newUnit": "pair.3",
+   "composite": true,
+   "prereqs": [
+    "pair.1"
+   ],
+   "components": [
+    "bring.1",
+    "climb.2",
+    "decide.4",
+    "factors.1",
+    "gap.2",
+    "group19.1",
+    "group40.1",
+    "group52.1",
+    "keepplace.1",
+    "onto.2",
+    "pair.1",
+    "pair.3",
+    "rest.1",
+    "run.1",
+    "run.2",
+    "sum.1",
+    "sumof.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.4",
+    "test.6",
+    "test.7",
+    "testsix.1"
+   ],
+   "rule": "its partner",
+   "level": 11
+  },
+  {
+   "id": "gcd.1",
+   "title": "Greatest common divisor",
+   "newUnit": "gcd.1",
+   "composite": true,
+   "prereqs": [
+    "borrow.1",
+    "estimate.1",
+    "dividesother.1",
+    "takeaway.1",
+    "climb.2",
+    "rest.1"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "bring.1",
+    "climb.2",
+    "decide.4",
+    "digitproduct.1",
+    "dividesother.1",
+    "estimate.1",
+    "gap.2",
+    "gcd.1",
+    "group19.1",
+    "group22.1",
+    "group40.1",
+    "group52.1",
+    "judged.2",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "takeaway.1"
+   ],
+   "rule": "what is left over",
+   "level": 11
   },
   {
    "id": "joinunits.1",
@@ -2074,8 +2186,7 @@
    "newUnit": "joinunits.1",
    "composite": true,
    "prereqs": [
-    "multiply.1",
-    "multiply.3"
+    "tosmaller.1"
    ],
    "components": [
     "along.1",
@@ -2088,260 +2199,10 @@
     "multiply.3",
     "onto.2",
     "sum.1",
-    "sumof.1"
-   ],
-   "rule": "to joinunits W A u v\nunit u v = K\nW * K = S\nS + A = N\n=> N",
-   "level": 8
-  },
-  {
-   "id": "divide.2",
-   "title": "Divide by a longer number",
-   "newUnit": "divide.2",
-   "composite": true,
-   "prereqs": [
-    "take.1",
-    "estimate.1",
-    "judged.2"
-   ],
-   "components": [
-    "along.1",
-    "bring.1",
-    "climb.2",
-    "decide.4",
-    "digitproduct.1",
-    "divide.2",
-    "estimate.1",
-    "gap.2",
-    "group19.1",
-    "group22.1",
-    "group40.1",
-    "group52.1",
-    "judged.2",
-    "onto.2",
-    "sum.1",
     "sumof.1",
-    "take.1"
+    "tosmaller.1"
    ],
-   "rule": "to N / D\nif len(D) > 1\nguess N D = g\nmost N D g = q\nq * D = M\nN - M = R\nR <> D = <\n=> q , R",
-   "level": 9
-  },
-  {
-   "id": "factors.1",
-   "title": "Factors: when to stop",
-   "newUnit": "factors.1",
-   "composite": true,
-   "prereqs": [
-    "climb.2",
-    "pair.3",
-    "pair.1"
-   ],
-   "components": [
-    "bring.1",
-    "bring.2",
-    "climb.2",
-    "decide.4",
-    "factors.1",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "pair.1",
-    "pair.3",
-    "run.1",
-    "sum.1",
-    "sumof.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.6",
-    "test.7",
-    "testsix.1",
-    "tooshort.1"
-   ],
-   "rule": "to factors N\ntry k in 1..8\nm = k + 1\nk * k = S\nS <> N = s\nif s != '>'\nm * m = T\nT <> N = >\nupto N k = $L\n=> $L",
-   "level": 9
-  },
-  {
-   "id": "factors.2",
-   "title": "Factors of a number from 81 on",
-   "newUnit": "factors.2",
-   "composite": true,
-   "prereqs": [
-    "test.4",
-    "pair.3",
-    "pair.1"
-   ],
-   "components": [
-    "bring.1",
-    "bring.2",
-    "decide.4",
-    "factors.2",
-    "gap.2",
-    "group19.1",
-    "group40.1",
-    "group52.1",
-    "onto.2",
-    "pair.1",
-    "pair.3",
-    "run.1",
-    "sum.1",
-    "sumof.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.4",
-    "test.6",
-    "test.7",
-    "testsix.1",
-    "tooshort.1"
-   ],
-   "rule": "to factors N\n9 * 9 = S\nS <> N = s\nif s != '>'\nupto N 9 = $L\n=> $L",
-   "level": 9
-  },
-  {
-   "id": "dividesother.1",
-   "title": "When one number divides the other",
-   "newUnit": "dividesother.1",
-   "composite": true,
-   "prereqs": [
-    "divide.2"
-   ],
-   "components": [
-    "along.1",
-    "bring.1",
-    "climb.2",
-    "decide.4",
-    "digitproduct.1",
-    "divide.2",
-    "dividesother.1",
-    "estimate.1",
-    "gap.2",
-    "group19.1",
-    "group22.1",
-    "group40.1",
-    "group52.1",
-    "judged.2",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "take.1"
-   ],
-   "rule": "to gcd X Y\nX / Y = Q , 0\n=> Y",
-   "level": 10
-  },
-  {
-   "id": "tolarger.1",
-   "title": "Change to a larger unit",
-   "newUnit": "tolarger.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "cut.1",
-    "divide.2",
-    "bring.2",
-    "estimate.2"
-   ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "bring.1",
-    "bring.2",
-    "climb.2",
-    "cut.1",
-    "decide.4",
-    "digitproduct.1",
-    "divide.2",
-    "estimate.1",
-    "estimate.2",
-    "gap.2",
-    "group19.1",
-    "group22.1",
-    "group40.1",
-    "group52.1",
-    "judged.2",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "take.1",
-    "tolarger.1",
-    "tooshort.1"
-   ],
-   "rule": "to tolarger N u v\nunit u v = K\nN / K = W , R\n=> W , R",
-   "level": 10
-  },
-  {
-   "id": "turnangle.1",
-   "title": "The angle of part of a turn",
-   "newUnit": "turnangle.1",
-   "composite": true,
-   "prereqs": [
-    "cut.1",
-    "divide.2",
-    "bring.2",
-    "multiply.1",
-    "multiply.3"
-   ],
-   "components": [
-    "along.1",
-    "bring.1",
-    "bring.2",
-    "climb.2",
-    "cut.1",
-    "decide.4",
-    "digitproduct.1",
-    "divide.2",
-    "estimate.1",
-    "gap.2",
-    "group19.1",
-    "group22.1",
-    "group40.1",
-    "group52.1",
-    "judged.2",
-    "multiply.1",
-    "multiply.3",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "take.1",
-    "tooshort.1",
-    "turnangle.1"
-   ],
-   "rule": "to turnangle A B\n360 / B = Q , 0\nQ * A = Z\n=> Z",
-   "level": 10
-  },
-  {
-   "id": "gcd.1",
-   "title": "Greatest common divisor",
-   "newUnit": "gcd.1",
-   "composite": true,
-   "prereqs": [
-    "borrow.1",
-    "dividesother.1"
-   ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "bring.1",
-    "climb.2",
-    "decide.4",
-    "digitproduct.1",
-    "divide.2",
-    "dividesother.1",
-    "estimate.1",
-    "gap.2",
-    "gcd.1",
-    "group19.1",
-    "group22.1",
-    "group40.1",
-    "group52.1",
-    "judged.2",
-    "onto.2",
-    "sum.1",
-    "sumof.1",
-    "take.1"
-   ],
-   "rule": "to gcd X Y\nX / Y = Q , R\nif R != '0'\ngcd Y R = G\n=> G",
+   "rule": "put the others with them",
    "level": 11
   },
   {
@@ -2350,22 +2211,21 @@
    "newUnit": "lcm.1",
    "composite": true,
    "prereqs": [
-    "cut.1",
-    "bring.2",
-    "gcd.1",
+    "keepplace.1",
     "multiply.1",
-    "multiply.3"
+    "cut.1",
+    "cut.2",
+    "gcd.1"
    ],
    "components": [
     "along.1",
     "borrow.1",
     "bring.1",
-    "bring.2",
     "climb.2",
     "cut.1",
+    "cut.2",
     "decide.4",
     "digitproduct.1",
-    "divide.2",
     "dividesother.1",
     "estimate.1",
     "gap.2",
@@ -2375,16 +2235,18 @@
     "group40.1",
     "group52.1",
     "judged.2",
+    "keepplace.1",
     "lcm.1",
     "multiply.1",
     "multiply.3",
     "onto.2",
+    "rest.1",
     "sum.1",
     "sumof.1",
     "take.1",
-    "tooshort.1"
+    "takeaway.1"
    ],
-   "rule": "to lcm X Y\ngcd X Y = G\nX / G = Q , 0\nQ * Y = L\n=> L",
+   "rule": "the greatest common divisor",
    "level": 12
   },
   {
@@ -2393,20 +2255,19 @@
    "newUnit": "nosmall.1",
    "composite": true,
    "prereqs": [
-    "common.2",
-    "both.2",
+    "test.1",
+    "test.3",
+    "test.2",
+    "test.7",
     "gcd.1"
    ],
    "components": [
     "along.1",
     "borrow.1",
-    "both.2",
     "bring.1",
     "climb.2",
-    "common.2",
     "decide.4",
     "digitproduct.1",
-    "divide.2",
     "dividesother.1",
     "estimate.1",
     "gap.2",
@@ -2418,17 +2279,145 @@
     "judged.2",
     "nosmall.1",
     "onto.2",
+    "rest.1",
     "run.1",
+    "run.2",
     "sum.1",
     "sumof.1",
     "take.1",
+    "takeaway.1",
     "test.1",
     "test.2",
     "test.3",
     "test.7"
    ],
-   "rule": "to lowest A B\ncommon A B 2 = 'n'\ncommon A B 3 = 'n'\ncommon A B 5 = 'n'\ncommon A B 7 = 'n'",
+   "rule": "with one digit it is done",
    "level": 12
+  },
+  {
+   "id": "tolarger.1",
+   "title": "Change to a larger unit",
+   "newUnit": "tolarger.1",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1",
+    "cut.1",
+    "tooshort.1",
+    "divide.2",
+    "borrow.1",
+    "climb.2",
+    "cut.2"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "bring.1",
+    "climb.2",
+    "cut.1",
+    "cut.2",
+    "decide.4",
+    "digitproduct.1",
+    "divide.2",
+    "estimate.1",
+    "gap.2",
+    "group19.1",
+    "group22.1",
+    "group40.1",
+    "group52.1",
+    "judged.2",
+    "keepplace.1",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "takeaway.1",
+    "tolarger.1",
+    "tooshort.1"
+   ],
+   "rule": "how often does it fit?",
+   "level": 12
+  },
+  {
+   "id": "turnangle.1",
+   "title": "The angle of part of a turn",
+   "newUnit": "turnangle.1",
+   "composite": true,
+   "prereqs": [
+    "keepplace.1",
+    "multiply.1",
+    "cut.1",
+    "divide.2"
+   ],
+   "components": [
+    "along.1",
+    "bring.1",
+    "cut.1",
+    "decide.4",
+    "digitproduct.1",
+    "divide.2",
+    "estimate.1",
+    "gap.2",
+    "group19.1",
+    "group22.1",
+    "group40.1",
+    "group52.1",
+    "judged.2",
+    "keepplace.1",
+    "multiply.1",
+    "multiply.3",
+    "onto.2",
+    "rest.1",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "takeaway.1",
+    "turnangle.1"
+   ],
+   "rule": "one part of the turn",
+   "level": 12
+  },
+  {
+   "id": "both.2",
+   "title": "Do both have this divisor?",
+   "newUnit": "both.2",
+   "composite": true,
+   "prereqs": [
+    "nosmall.1"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "both.2",
+    "bring.1",
+    "climb.2",
+    "decide.4",
+    "digitproduct.1",
+    "dividesother.1",
+    "estimate.1",
+    "gap.2",
+    "gcd.1",
+    "group19.1",
+    "group22.1",
+    "group40.1",
+    "group52.1",
+    "judged.2",
+    "nosmall.1",
+    "onto.2",
+    "rest.1",
+    "run.1",
+    "run.2",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "takeaway.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "does it divide the bottom?",
+   "level": 13
   },
   {
    "id": "lowestcheck.1",
@@ -2436,24 +2425,17 @@
    "newUnit": "lowestcheck.1",
    "composite": true,
    "prereqs": [
-    "bring.2",
-    "estimate.2",
     "nosmall.1"
    ],
    "components": [
     "along.1",
     "borrow.1",
-    "both.2",
     "bring.1",
-    "bring.2",
     "climb.2",
-    "common.2",
     "decide.4",
     "digitproduct.1",
-    "divide.2",
     "dividesother.1",
     "estimate.1",
-    "estimate.2",
     "gap.2",
     "gcd.1",
     "group19.1",
@@ -2464,106 +2446,20 @@
     "lowestcheck.1",
     "nosmall.1",
     "onto.2",
+    "rest.1",
     "run.1",
+    "run.2",
     "sum.1",
     "sumof.1",
     "take.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.7",
-    "tooshort.1"
-   ],
-   "rule": "to lowest A B\ncommon A B 2 = 'n'\ncommon A B 3 = 'n'\ncommon A B 5 = 'n'\ncommon A B 7 = 'n'\nif len(A) > 1\ngcd B A = 1\n=> A , B",
-   "level": 13
-  },
-  {
-   "id": "onward.2",
-   "title": "Divide by a larger common divisor",
-   "newUnit": "onward.2",
-   "composite": true,
-   "prereqs": [
-    "nosmall.1"
-   ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "both.2",
-    "bring.1",
-    "climb.2",
-    "common.2",
-    "decide.4",
-    "digitproduct.1",
-    "divide.2",
-    "dividesother.1",
-    "estimate.1",
-    "gap.2",
-    "gcd.1",
-    "group19.1",
-    "group22.1",
-    "group40.1",
-    "group52.1",
-    "judged.2",
-    "nosmall.1",
-    "onto.2",
-    "onward.2",
-    "run.1",
-    "sum.1",
-    "sumof.1",
-    "take.1",
+    "takeaway.1",
     "test.1",
     "test.2",
     "test.3",
     "test.7"
    ],
-   "rule": "to lowest A B\ncommon A B 2 = 'n'\ncommon A B 3 = 'n'\ncommon A B 5 = 'n'\ncommon A B 7 = 'n'\nif len(A) > 1\ngcd B A = G\nif G != '1'\nA / G = P , 0\nB / G = Q , 0\n=> P , Q",
+   "rule": "only 1 divides both",
    "level": 13
-  },
-  {
-   "id": "lowest.1",
-   "title": "Cross out zeros at the end",
-   "newUnit": "lowest.1",
-   "composite": true,
-   "prereqs": [
-    "lowestcheck.1"
-   ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "both.2",
-    "bring.1",
-    "bring.2",
-    "climb.2",
-    "common.2",
-    "decide.4",
-    "digitproduct.1",
-    "divide.2",
-    "dividesother.1",
-    "estimate.1",
-    "estimate.2",
-    "gap.2",
-    "gcd.1",
-    "group19.1",
-    "group22.1",
-    "group40.1",
-    "group52.1",
-    "judged.2",
-    "lowest.1",
-    "lowestcheck.1",
-    "nosmall.1",
-    "onto.2",
-    "run.1",
-    "sum.1",
-    "sumof.1",
-    "take.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.7",
-    "tooshort.1"
-   ],
-   "rule": "to lowest A|0 B|0\nlowest A B = P , Q\n=> P , Q",
-   "level": 14
   },
   {
    "id": "lowest.2",
@@ -2571,6 +2467,58 @@
    "newUnit": "lowest.2",
    "composite": true,
    "prereqs": [
+    "keepplace.1",
+    "both.2",
+    "divide.2",
+    "lowestcheck.1",
+    "cut.2"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "both.2",
+    "bring.1",
+    "climb.2",
+    "cut.2",
+    "decide.4",
+    "digitproduct.1",
+    "divide.2",
+    "dividesother.1",
+    "estimate.1",
+    "gap.2",
+    "gcd.1",
+    "group19.1",
+    "group22.1",
+    "group40.1",
+    "group52.1",
+    "judged.2",
+    "keepplace.1",
+    "lowest.2",
+    "lowestcheck.1",
+    "nosmall.1",
+    "onto.2",
+    "rest.1",
+    "run.1",
+    "run.2",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "takeaway.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "divide both",
+   "level": 14
+  },
+  {
+   "id": "onward.2",
+   "title": "Divide by a larger common divisor",
+   "newUnit": "onward.2",
+   "composite": true,
+   "prereqs": [
+    "both.2",
     "lowestcheck.1"
    ],
    "components": [
@@ -2578,15 +2526,11 @@
     "borrow.1",
     "both.2",
     "bring.1",
-    "bring.2",
     "climb.2",
-    "common.2",
     "decide.4",
     "digitproduct.1",
-    "divide.2",
     "dividesother.1",
     "estimate.1",
-    "estimate.2",
     "gap.2",
     "gcd.1",
     "group19.1",
@@ -2594,22 +2538,72 @@
     "group40.1",
     "group52.1",
     "judged.2",
+    "lowestcheck.1",
+    "nosmall.1",
+    "onto.2",
+    "onward.2",
+    "rest.1",
+    "run.1",
+    "run.2",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "takeaway.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "divide both by it",
+   "level": 14
+  },
+  {
+   "id": "lowest.1",
+   "title": "Cross out zeros at the end",
+   "newUnit": "lowest.1",
+   "composite": true,
+   "prereqs": [
+    "lowest.2"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "both.2",
+    "bring.1",
+    "climb.2",
+    "cut.2",
+    "decide.4",
+    "digitproduct.1",
+    "divide.2",
+    "dividesother.1",
+    "estimate.1",
+    "gap.2",
+    "gcd.1",
+    "group19.1",
+    "group22.1",
+    "group40.1",
+    "group52.1",
+    "judged.2",
+    "keepplace.1",
+    "lowest.1",
     "lowest.2",
     "lowestcheck.1",
     "nosmall.1",
     "onto.2",
+    "rest.1",
     "run.1",
+    "run.2",
     "sum.1",
     "sumof.1",
     "take.1",
+    "takeaway.1",
     "test.1",
     "test.2",
     "test.3",
-    "test.7",
-    "tooshort.1"
+    "test.7"
    ],
-   "rule": "to lowest A B\nif A != '0'\ntry k in 2 3 5 7\ncommon A B k = 'y'\nA / k = C , 0\nB / k = D , 0\nlowest C D = P , Q\n=> P , Q",
-   "level": 14
+   "rule": "cross out zeros",
+   "level": 15
   },
   {
    "id": "plusparts.1",
@@ -2617,78 +2611,22 @@
    "newUnit": "plusparts.1",
    "composite": true,
    "prereqs": [
-    "cut.1",
-    "lowest.2",
-    "lowest.1"
-   ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "both.2",
-    "bring.1",
-    "bring.2",
-    "climb.2",
-    "common.2",
-    "cut.1",
-    "decide.4",
-    "digitproduct.1",
-    "divide.2",
-    "dividesother.1",
-    "estimate.1",
-    "estimate.2",
-    "gap.2",
-    "gcd.1",
-    "group19.1",
-    "group22.1",
-    "group40.1",
-    "group52.1",
-    "judged.2",
-    "lowest.1",
-    "lowest.2",
-    "lowestcheck.1",
-    "nosmall.1",
-    "onto.2",
-    "plusparts.1",
-    "run.1",
-    "sum.1",
-    "sumof.1",
-    "take.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.7",
-    "tooshort.1"
-   ],
-   "rule": "to addfractions A B C B\nA + C = N\nlowest N B = P , Q\n=> P , Q",
-   "level": 15
-  },
-  {
-   "id": "plusparts.2",
-   "title": "Add any two fractions",
-   "newUnit": "plusparts.2",
-   "composite": true,
-   "prereqs": [
-    "cut.1",
     "multiply.1",
-    "lowest.2",
     "lowest.1",
-    "multiply.3"
+    "sameparts.1"
    ],
    "components": [
     "along.1",
     "borrow.1",
     "both.2",
     "bring.1",
-    "bring.2",
     "climb.2",
-    "common.2",
-    "cut.1",
+    "cut.2",
     "decide.4",
     "digitproduct.1",
     "divide.2",
     "dividesother.1",
     "estimate.1",
-    "estimate.2",
     "gap.2",
     "gcd.1",
     "group19.1",
@@ -2696,6 +2634,7 @@
     "group40.1",
     "group52.1",
     "judged.2",
+    "keepplace.1",
     "lowest.1",
     "lowest.2",
     "lowestcheck.1",
@@ -2703,19 +2642,75 @@
     "multiply.3",
     "nosmall.1",
     "onto.2",
-    "plusparts.2",
+    "plusparts.1",
+    "rest.1",
     "run.1",
+    "run.2",
+    "sameparts.1",
     "sum.1",
     "sumof.1",
     "take.1",
+    "takeaway.1",
     "test.1",
     "test.2",
     "test.3",
-    "test.7",
-    "tooshort.1"
+    "test.7"
    ],
-   "rule": "to addfractions A B C D\nif B != D\nA * D = E\nC * B = F\nE + F = N\nB * D = H\nlowest N H = P , Q\n=> P , Q",
-   "level": 15
+   "rule": "add the tops",
+   "level": 16
+  },
+  {
+   "id": "plusparts.2",
+   "title": "Cut two fractions into the same parts",
+   "newUnit": "plusparts.2",
+   "composite": true,
+   "prereqs": [
+    "plusparts.1"
+   ],
+   "components": [
+    "along.1",
+    "borrow.1",
+    "both.2",
+    "bring.1",
+    "climb.2",
+    "cut.2",
+    "decide.4",
+    "digitproduct.1",
+    "divide.2",
+    "dividesother.1",
+    "estimate.1",
+    "gap.2",
+    "gcd.1",
+    "group19.1",
+    "group22.1",
+    "group40.1",
+    "group52.1",
+    "judged.2",
+    "keepplace.1",
+    "lowest.1",
+    "lowest.2",
+    "lowestcheck.1",
+    "multiply.1",
+    "multiply.3",
+    "nosmall.1",
+    "onto.2",
+    "plusparts.1",
+    "plusparts.2",
+    "rest.1",
+    "run.1",
+    "run.2",
+    "sameparts.1",
+    "sum.1",
+    "sumof.1",
+    "take.1",
+    "takeaway.1",
+    "test.1",
+    "test.2",
+    "test.3",
+    "test.7"
+   ],
+   "rule": "cut both into smaller parts",
+   "level": 17
   },
   {
    "id": "minusparts.1",
@@ -2723,23 +2718,20 @@
    "newUnit": "minusparts.1",
    "composite": true,
    "prereqs": [
-    "lowest.2",
-    "lowest.1"
+    "plusparts.1"
    ],
    "components": [
     "along.1",
     "borrow.1",
     "both.2",
     "bring.1",
-    "bring.2",
     "climb.2",
-    "common.2",
+    "cut.2",
     "decide.4",
     "digitproduct.1",
     "divide.2",
     "dividesother.1",
     "estimate.1",
-    "estimate.2",
     "gap.2",
     "gcd.1",
     "group19.1",
@@ -2747,79 +2739,31 @@
     "group40.1",
     "group52.1",
     "judged.2",
+    "keepplace.1",
     "lowest.1",
     "lowest.2",
     "lowestcheck.1",
     "minusparts.1",
-    "nosmall.1",
-    "onto.2",
-    "run.1",
-    "sum.1",
-    "sumof.1",
-    "take.1",
-    "test.1",
-    "test.2",
-    "test.3",
-    "test.7",
-    "tooshort.1"
-   ],
-   "rule": "to subtractfractions A B C B\nA - C = N\nlowest N B = P , Q\n=> P , Q",
-   "level": 15
-  },
-  {
-   "id": "minusparts.2",
-   "title": "Subtract any two fractions",
-   "newUnit": "minusparts.2",
-   "composite": true,
-   "prereqs": [
-    "cut.1",
-    "multiply.1",
-    "lowest.2",
-    "lowest.1",
-    "multiply.3"
-   ],
-   "components": [
-    "along.1",
-    "borrow.1",
-    "both.2",
-    "bring.1",
-    "bring.2",
-    "climb.2",
-    "common.2",
-    "cut.1",
-    "decide.4",
-    "digitproduct.1",
-    "divide.2",
-    "dividesother.1",
-    "estimate.1",
-    "estimate.2",
-    "gap.2",
-    "gcd.1",
-    "group19.1",
-    "group22.1",
-    "group40.1",
-    "group52.1",
-    "judged.2",
-    "lowest.1",
-    "lowest.2",
-    "lowestcheck.1",
-    "minusparts.2",
     "multiply.1",
     "multiply.3",
     "nosmall.1",
     "onto.2",
+    "plusparts.1",
+    "rest.1",
     "run.1",
+    "run.2",
+    "sameparts.1",
     "sum.1",
     "sumof.1",
     "take.1",
+    "takeaway.1",
     "test.1",
     "test.2",
     "test.3",
-    "test.7",
-    "tooshort.1"
+    "test.7"
    ],
-   "rule": "to subtractfractions A B C D\nif B != D\nA * D = E\nC * B = F\nE - F = N\nB * D = H\nlowest N H = P , Q\n=> P , Q",
-   "level": 15
+   "rule": "subtract the tops",
+   "level": 17
   }
  ],
  "cards": [
@@ -2852,7 +2796,6 @@
     4
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -2886,7 +2829,6 @@
     6
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -2920,7 +2862,6 @@
     8
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -2954,7 +2895,6 @@
     0
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -2988,7 +2928,6 @@
     2
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3022,7 +2961,6 @@
     4
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3056,7 +2994,6 @@
     6
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3090,7 +3027,6 @@
     8
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3124,7 +3060,6 @@
     9
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3158,7 +3093,6 @@
     2
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3192,7 +3126,6 @@
     5
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3226,7 +3159,6 @@
     8
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3260,7 +3192,6 @@
     1
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3294,7 +3225,6 @@
     4
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3328,7 +3258,6 @@
     7
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3362,7 +3291,6 @@
     6
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3396,7 +3324,6 @@
     0
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3430,7 +3357,6 @@
     4
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3464,7 +3390,6 @@
     8
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3498,7 +3423,6 @@
     2
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3532,7 +3456,6 @@
     6
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3566,7 +3489,6 @@
     5
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3600,7 +3522,6 @@
     0
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3634,7 +3555,6 @@
     5
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3668,7 +3588,6 @@
     0
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3702,7 +3621,6 @@
     5
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3736,7 +3654,6 @@
     6
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3770,7 +3687,6 @@
     2
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3804,7 +3720,6 @@
     8
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3838,7 +3753,6 @@
     4
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3872,7 +3786,6 @@
     9
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3906,7 +3819,6 @@
     6
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3940,7 +3852,6 @@
     3
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -3974,7 +3885,6 @@
     4
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -4008,7 +3918,6 @@
     2
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -4042,7 +3951,6 @@
     1
    ],
    "skills": [
-    "group19.1",
     "group52.1"
    ],
    "worked": true
@@ -4063,7 +3971,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4084,7 +3991,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4105,7 +4011,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4126,7 +4031,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4147,7 +4051,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4168,7 +4071,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4189,7 +4091,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4210,7 +4111,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4231,7 +4131,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4252,7 +4151,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4273,7 +4171,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4294,7 +4191,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4315,7 +4211,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4336,7 +4231,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4357,7 +4251,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4378,7 +4271,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4399,7 +4291,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4420,7 +4311,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4441,7 +4331,6 @@
    ],
    "skills": [
     "tosmaller.1",
-    "joinunits.1",
     "tolarger.1"
    ],
    "worked": false
@@ -4459,7 +4348,8 @@
     0
    ],
    "skills": [
-    "missingangle.1"
+    "missingangle.1",
+    "turnangle.1"
    ],
    "worked": false
   },
@@ -4476,7 +4366,8 @@
     0
    ],
    "skills": [
-    "missingangle.1"
+    "missingangle.1",
+    "turnangle.1"
    ],
    "worked": false
   },
@@ -4493,7 +4384,8 @@
     0
    ],
    "skills": [
-    "missingangle.1"
+    "missingangle.1",
+    "turnangle.1"
    ],
    "worked": false
   },

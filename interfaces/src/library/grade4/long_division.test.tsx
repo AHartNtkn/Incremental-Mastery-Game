@@ -80,7 +80,7 @@ describe("Divide by a longer number", () => {
 
   it("each digit tried has the skill of what is there", () => {
     expect(skill(run("84", "21", [P(0), P(1)]), Q(4))).toBe("estimate.1");
-    expect(skill(run("2715", "28", [P(0), P(1), P(2)]), Q(9))).toBe("estimate.2");
+    expect(skill(run("2715", "28", [P(0), P(1), P(2)]), Q(9))).toBe("estimate.1");
     expect(skill(run("84", "84", [P(0), P(1)]), Q(1))).toBe("tooshort.1");
     expect(skill(run("84", "21", [P(0), P(1), Q(5)]), Q(4))).toBe("judged.2");
     expect(skill(run("84", "21", [P(0), P(1), Q(4)]), Q(4))).toBe("move");
@@ -91,9 +91,9 @@ describe("Divide by a longer number", () => {
     expect(skill(s, P(1))).toBe("divide.2");
     expect(out(play(s, [P(1), P(0), Q(2), L(0, 6)]))).toEqual(["2", "6"]);
   });
-  it("bring.2: a later digit brought out of order", () => {
+  it("rest.1: a later digit brought out of order", () => {
     const s = run("9072", "28", LONG.slice(0, 10));
-    expect(skill(s, P(3))).toBe("bring.2");
+    expect(skill(s, P(3))).toBe("rest.1");
     expect(out(play(s, [P(3)]))).toEqual(["3", "62"]);
   });
   it("tooshort.1: no digit where a 0 belongs leaves the 0 out", () => {
@@ -103,7 +103,7 @@ describe("Divide by a longer number", () => {
   it("estimate.1: a guess too small leaves too much", () => {
     expect(out(run("84", "21", [P(0), P(1), Q(3), L(1, 2), L(0, 1)]))).toEqual(["3", "21"]);
   });
-  it("estimate.2: 8 where 9 belongs", () => {
+  it("estimate.1: 8 where 9 belongs", () => {
     expect(out(run("2715", "28", [P(0), P(1), P(2), Q(8), M(0, 1), L(0, 7), B(1), L(1, 4)]))).toEqual(["8", "47"]);
   });
   it("group22.1: a marble left behind, or added to the wrong place", () => {

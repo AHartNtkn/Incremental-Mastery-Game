@@ -126,8 +126,7 @@ function tryStep(s: S, q: number): Step {
   if (old) return old.d === q ? "move" : { skill: "judged.2" };
   const there = value(s.work), divisor = Number(s.d);
   if (there <= divisor) return { skill: "tooshort.1" };
-  const a = String(there);
-  return { skill: a.length > s.d!.length && a[0] >= s.d![0] ? "estimate.2" : "estimate.1" };
+  return { skill: "estimate.1" };
 }
 
 function drops(s: S): Drop<S>[] {
@@ -139,7 +138,7 @@ function drops(s: S): Drop<S>[] {
     const work: Record<number, Tile> = { 0: { d: Number(ch), id: `x${i}` } };
     for (const j of keys(from)) work[j + 1] = from[j];
     out.push({
-      piece: `x${i}`, zone: workRow(l), step: { skill: keys(quot(s)).length ? "bring.2" : "divide.2" },
+      piece: `x${i}`, zone: workRow(l), step: { skill: keys(quot(s)).length ? "rest.1" : "divide.2" },
       to: { ...s, ...cleared, work, digits: leftCleared(s, true), pulled: [...s.pulled, i], before: { work: s.work, stamp: s.stamp, left: left(s), beads: s.beads } },
     });
   });
@@ -303,10 +302,9 @@ export const longDivision: Kind<S> = {
   name: "Divide by a longer number",
   skills: {
     "divide.2": "Bring a digit of the number down, before any digit is tried.",
-    "bring.2": "Bring the next digit down to what is left.",
+    "rest.1": "Bring the next digit down to what is left.",
     "tooshort.1": "Try the first digit in a column when what is there is no larger than the divisor: 0 or 1.",
-    "estimate.1": "Try the first digit in a column: a guess from the first digits.",
-    "estimate.2": "Try the first digit in a column when the first digit of what is there is as large as the divisor's, one place higher: 9.",
+    "estimate.1": "Try the first digit in a column: a guess from the first digits, or 9 when that would be ten or more.",
     "group22.1": "Add a marble thrown by the press to a place.",
     "judged.2": "Try another digit in place of the one tried.",
   },

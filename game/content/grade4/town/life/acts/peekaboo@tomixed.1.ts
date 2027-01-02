@@ -7,7 +7,7 @@ import { px } from "../../../../../src/life/pixels";
 // it wins. One end of the towel is left over the sill until somebody hauls it in.
 //
 // Nothing of whoever is inside is drawn as usual: their own body is drawn aside and the part the window shows is put back
-// pixel by pixel (as peekaboo@bring.2.ts does it). Columns are counted from the window's middle, rows upward from the
+// pixel by pixel (as peekaboo@rest.1.ts does it). Columns are counted from the window's middle, rows upward from the
 // seat. The opening is loft-windows.png's, columns 119 to 128 and rows 59 to 65, on the sill in row 66.
 
 /** The window's middle, from the seat. */

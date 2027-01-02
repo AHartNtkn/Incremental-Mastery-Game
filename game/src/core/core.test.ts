@@ -206,8 +206,10 @@ describe("the economy (theory/175)", () => {
     const all = (h?: Parameters<typeof simulate>[4]) => simulate(course, cardsWorth(pkg), e, 679, h), waited = (r: ReturnType<typeof all>) => r.steps.reduce((a, s) => a + s.waited, 0);
     const typical = all(), fast = all({ pace: 1 / TYPICAL }), minutes = typical.steps.at(-1)!.minutes;
     for (const r of [typical, fast, all({ pace: 3 })]) expect(r.steps).toHaveLength(N);
-    // with n of the N skills it has about n/N of the upgrades its n buildings offer
-    typical.steps.forEach((s, n) => { if (n > 1) expect(Math.abs(s.upgrades / (n * UPGRADES) - n / N), `after ${n}`).toBeLessThan(0.1); });
+    // with n of the N skills it has about n/N of the upgrades its n buildings offer, over several players: one alone is a tenth or
+    // two ahead or behind for a while, as the luck of its reviews has it
+    const several = [679, 1, 2, 3, 4, 5, 99, 1234].map((seed) => simulate(course, cardsWorth(pkg), e, seed).steps);
+    for (let n = 2; n < N; n++) expect(Math.abs(several.reduce((a, s) => a + s[n].upgrades, 0) / several.length / (n * UPGRADES) - n / N), `after ${n}`).toBeLessThan(0.1);
     expect(typical.steps[1].upgrades).toBe(1);
     expect(typical.steps[10].upgrades).toBeLessThan(15);
     // a wait of a minute or two at most, whether or not it learns facts, and little of it in all

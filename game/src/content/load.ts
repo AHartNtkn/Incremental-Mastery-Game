@@ -1,4 +1,4 @@
-// Content selection. A subject is any folder content/<subject>/ with a dag.json (procedure/skills.py); its problems are
+// Content selection. A subject is any folder content/<subject>/ with a dag.json (procedure/decompose.py); its problems are
 // the files of content/<subject>/problems/, played on its components in the library (interfaces/src/library/index.ts);
 // its players, its town and its coin schedule are the files of game/content/<subject>/ (src/content/package.ts;
 // game/TOWN.md). Nothing here names a subject: a new subject is picked up when its dag.json exists, and a new skill's
