@@ -2,7 +2,7 @@
 // long or run the same way, and whether a corner is square. It never says what a probe shows (probe.ts).
 import { useRef, useState, type PointerEvent } from "react";
 import type { Figure } from "./problem";
-import { ARM, ends, farFrom, sidesOf, slid, squareCorner, swung, type At, type Probe } from "./probe";
+import { ARM, ends, farFrom, putDown, sidesOf, slid, squareCorner, swung, type At, type Probe } from "./probe";
 import "./board.css";
 
 /** The strip beside the drawing where the square corner lies. */
@@ -43,10 +43,12 @@ export function Probes({ figure }: { figure: Figure }) {
     setProbes((ps) => [...ps.filter((p) => p.id !== h.id), { id: h.id, points }]);
   };
   const up = (e: PointerEvent) => {
-    const h = held.current, [x, y] = at(e);
+    const h = held.current, finger = at(e);
     held.current = undefined;
-    // one slid off the drawing is put away
-    if (h && h.end === undefined && (x < 0 || x > figure.w || y < 0 || y > figure.h)) setProbes((ps) => ps.filter((p) => p.id !== h.id));
+    if (h && h.end === undefined) setProbes((ps) => ps.flatMap((p) => {
+      const points = p.id === h.id ? putDown(p.points, finger, figure) : p.points;
+      return points ? [{ ...p, points }] : [];
+    }));
   };
   return (
     <div className="probes">

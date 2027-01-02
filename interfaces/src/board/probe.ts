@@ -38,8 +38,20 @@ const pivotOf = (points: At[], end: number) => points[points.length === 3 ? 1 : 
 export function slid(points: At[], by: At, sides: Side[]): At[] {
   const to = points.map(([x, y]): At => [x + by[0], y + by[1]]);
   let least = SETTLE, more: At = [0, 0];
-  for (const p of to.length === 3 ? [to[1]] : to) for (const c of sides.flat()) if (gap(p, c) < least) { least = gap(p, c); more = [c[0] - p[0], c[1] - p[1]]; }
+  for (const p of anchors(to)) for (const c of sides.flat()) if (gap(p, c) < least) { least = gap(p, c); more = [c[0] - p[0], c[1] - p[1]]; }
   return to.map(([x, y]): At => [x + more[0], y + more[1]]);
+}
+
+const anchors = (points: At[]) => (points.length === 3 ? [points[1]] : points);
+
+/** Put down where the finger left it, or nothing when that is off the drawing and it lies on none of its corners. A
+ *  square corner whose ends are out of reach there is turned by quarters until they aren't. */
+export function putDown(points: At[], finger: At, f: Figure): At[] | undefined {
+  const within = ([x, y]: At) => x >= 0 && x <= f.w && y >= 0 && y <= f.h, corners = sidesOf(f).flat();
+  if (!within(finger) && !anchors(points).some((p) => corners.some((c) => gap(p, c) < 1))) return undefined;
+  if (points.length !== 3) return points;
+  const quarters = [0, 1, 2, 3].map((k) => points.map((p) => turn(p, points[1], (k * Math.PI) / 2)));
+  return quarters.find((q) => q.every(within)) ?? points;
 }
 
 /** Turned so that this end points at a place. */
