@@ -43,10 +43,9 @@ input.wide { width: 14em; }
 .ground { fill: var(--beyond); }
 .city { pointer-events: none; } .city image, .plot image { image-rendering: pixelated; }
 .hit { fill: transparent; }
-.plot, .cards { cursor: pointer; }
+.plot, .cards, .tap { cursor: pointer; }
 .town .bar-bg { fill: #fbfcf7; stroke: #2b2f26; stroke-width: 1.4; paint-order: stroke; } .bar-fg { fill: var(--filling); } .bar.full .bar-fg { fill: var(--ready); }
 .count { font: 800 10px var(--font); fill: #2b2f26; stroke: #fbfcf7; stroke-width: 2.5px; stroke-linejoin: round; paint-order: stroke; font-variant-numeric: tabular-nums; pointer-events: none; }
-.hall { cursor: pointer; }
 /* Someone who goes indoors fades (ui/moving.ts). */
 .moving { transition: opacity .5s ease-in-out; }
 /* What comes into the town fades in, and while a building arrives what is on offer waits out of sight (ui/Arrival.tsx). */

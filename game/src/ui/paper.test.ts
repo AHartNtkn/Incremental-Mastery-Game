@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SIN, atItsOwnPixels, creasesOf, draw, pieces, scene, sheetOf, type Pixels } from "./paper";
+import { SIN, atItsOwnPixels, creasesOf, draw, pieces, scene, sheetOf, shutBook, type Pixels } from "./paper";
 
 // A small house: a roof 20 wide over a wall 12 wide, every pixel its own colour.
 const house: Pixels = (() => {
@@ -31,6 +31,15 @@ describe("the pop-up page", () => {
       const ps = pieces(house, c, sheet, page), far = ps.find((p) => p.name === "far foot")!, strip = ps.filter((p) => p.name === "strip")[1];
       for (const k of [0, 1, 2]) expect(far.o[k] + far.h * far.v[k]).toBeCloseTo(strip.o[k] + strip.h * strip.v[k]);
     }
+  });
+  it("shut, lies just where shutBook says", () => {
+    const s = scene(80, 80, { x: 40, y: 30 }), px = sheet.px;
+    draw(s, pieces(house, c, sheet, 0), 3 * px, 0, px);
+    const xs: number[] = [], ys: number[] = [];
+    s.id.forEach((id, i) => { if (id >= 0) { xs.push(i % 80); ys.push(Math.floor(i / 80)); } });
+    // the picture's own pixels, from the fold's place in it
+    const b = shutBook(c, sheet), x = 40 - (c.wallL + c.wallR) / 2, y = 30 - (c.bottom - Math.round(sheet.foot * SIN));
+    for (const [seen, said] of [[Math.min(...xs), b.left + x], [Math.max(...xs) + 1, b.right + x], [Math.min(...ys), b.top + y], [Math.max(...ys) + 1, b.bottom + y]]) expect(Math.abs(seen - said)).toBeLessThanOrEqual(1);
   });
   it("shut, keeps every piece of the building between its leaves", () => {
     for (const p of pieces(house, c, sheet, 0)) for (const [a, b] of [[0, 0], [p.w, 0], [0, p.h], [p.w, p.h]]) {

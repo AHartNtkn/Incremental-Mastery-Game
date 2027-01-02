@@ -205,6 +205,13 @@ export function pieces(pic: Pixels, c: Creases, s: Sheet, page: number, sway = 0
   return out;
 }
 
+/** Where the shut book lies, in the pixels of its building's picture, as draw() shows it lying on the ground. */
+export function shutBook(c: Creases, s: Sheet): { left: number; right: number; top: number; bottom: number } {
+  const middle = (c.wallL + c.wallR) / 2, fold = c.bottom - Math.round(s.foot * SIN), high = thick(s);
+  // the cover lies the book's thickness, and the gap its pages are kept apart by, above the ground
+  return { left: middle - s.half, right: middle + s.half, top: fold - 2 * high - 2 * s.px * COS, bottom: fold + s.deep * SIN };
+}
+
 /** The picture being drawn: colours, how far away each pixel is, and which piece it is. `fold` is the pixel where the
  *  middle of the fold is. */
 export type Scene = { width: number; height: number; rgba: Uint8ClampedArray<ArrayBuffer>; far: Float32Array; id: Int16Array; fold: { x: number; y: number } };

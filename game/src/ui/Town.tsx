@@ -9,13 +9,14 @@
 // What can be done now and is out of view has an arrow at the screen's edge. Every other bar carries its countdown and the mark
 // of what comes when it fills, so the player can always tell that it is moving and what comes next.
 
-import { memo, useEffect, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { memo, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import type { CardState, Flourish, Node, Point, Sprite } from "../content/schema";
 import type { Standing, Town as TownLayout } from "../content/town";
 import { GLIDE, PopUp, PopUpgrade, ShutBook, useBookEdge, type Arriving, type Under } from "./Arrival";
 import { barAt, type Block } from "./bars";
 import { inside, middle, useCamera } from "./camera";
 import { arrowsTo, type Box } from "./edges";
+import { Tap, type Target } from "./Tap";
 import { Halo } from "./Halo";
 import { useFolk } from "./folk";
 import { useMoving } from "./moving";
@@ -55,9 +56,6 @@ function BookWords({ of, book, own, blocks, k }: { of: Offer; book?: Sprite; own
   return <g transform={`translate(${at.x},${at.y}) scale(${k})`}>{lines.map((l, i) => <Words key={i} of={{ ...of, label: l }} y={10 + 12 * i} />)}</g>;
 }
 
-const asButton = (label: string, act: () => void) =>
-  ({ role: "button", tabIndex: 0, "aria-label": label.replace("\n", ", "), onKeyDown: (e: KeyboardEvent) => { if (e.key === "Enter") act(); } });
-
 /** One image of the town's art, its centre at (x, y). */
 const Art = ({ sprite, x = 0, y = 0 }: { sprite?: Sprite; x?: number; y?: number }) =>
   sprite ? <image href={sprite.src} x={x - sprite.width / 2} y={y - sprite.height / 2} width={sprite.width} height={sprite.height} /> : null;
@@ -95,6 +93,9 @@ const FOOT = 40;
 
 /** How many of the art's pixels wide a ring of a glow is, for each time the marks are drawn larger than the town (camera.ts). */
 const GLOW = 1.5;
+
+/** What a finger needs across, in CSS pixels, about how wide the smallest buildings are, and half the gap between two lots, in town units. */
+const FINGER = 44, SMALL = 44, BETWEEN = 10;
 
 /** How far past the edge a building's place can be while enough of it is still in view to be seen, in town units. */
 const SEEN = 30;
@@ -217,26 +218,50 @@ export function Town(props: {
     return [{ x: (left + right) / 2, y: Math.min(...all.map((p) => p.y)), width: (right - left + b.place.room) / 10 }];
   }), ...shown.map((m) => ({ x: m.x, y: m.y, width: 10 })), ...views.filter((p) => p.state === "built").map((p) => plots[p.node.id])];
 
+  // What answers a tap is what is drawn there now (Tap.tsx).
+  const sprites = (...all: (Sprite | undefined)[]) => all.filter((a) => a !== undefined);
+  const buildings: Target[] = [
+    { key: "hall", x: hall.x, y: hall.y, art: sprites(scenery.hall.art), tap: () => props.onOffer("hall") },
+    ...shown.map((m): Target => ({ key: `monument:${m.id}`, x: m.x, y: m.y, art: sprites(props.town.monumentArt[m.id]?.art), label: "A monument", tap: () => props.onOffer(`monument:${m.id}`) })),
+    ...views.map((p): Target => {
+      const id = p.node.id, at = plots[id], built = p.state === "built";
+      return {
+        key: id, x: at.x, y: at.y, label: p.offer?.label, tap: () => (p.offer ? props.onOffer(id) : props.onBuilding(id, at)), book: built ? undefined : at.arriving,
+        art: built ? sprites(at.building, ...(p.flourishes ?? []).map((f) => at.upgrades[f.id]), upkeep.has(id) ? at.upkeep : undefined) : [],
+      };
+    }),
+  ];
+  const facts = beds.flatMap((b) => b.all.map((c): Target => ({
+    key: `card:${c.id}`, x: c.at.x, y: c.at.y, art: sprites(b.place.looks[c.state].art), tap: () => props.onCard?.(b.id, c.id),
+    label: c.state === "due" || c.state === "new" || c.state === "open" ? `${b.place.name}: ${{ due: "recall", new: "learn", open: "buy" }[c.state]}` : undefined,
+  })));
+  // seen from far off, a building is smaller than a finger, and the room around it answers too
+  const wider = Math.min(BETWEEN, Math.max(0, (FINGER / camera.css - SMALL) / 2));
+  const tappable = [
+    ...[...buildings, ...facts].map((t) => ({ y: t.y, el: <Tap key={t.key} of={t} /> })),
+    ...props.town.hidden.map((h) => ({ y: h.at.y + 0.01, el: (
+      <rect key={`hidden:${h.name}`} className="hit" x={h.at.x + h.x - h.wide / 2 + h.tap.x} y={h.at.y + h.y - h.art.height / 2 + h.tap.y} width={h.tap.w} height={h.tap.h}
+        onClick={(e) => { e.stopPropagation(); if (!found && !coming) { play(h.sound as keyof typeof SOUNDS); setFound(h); props.onFound?.(h.name); } }} />
+    ) })),
+  ].sort((a, b) => a.y - b.y);
+
   return (
     <>
       <svg ref={svg} className={`town${coming ? " arriving" : ""}${props.still ? " still" : ""}`} viewBox={viewBox} preserveAspectRatio="xMinYMin meet" onClick={props.onGround} {...camera.hands}>
         <City layer={layer} stands={stands} ground={props.town.ground} city={city} glow={Math.max(1, Math.round(k * GLOW))} />
-        <g className="hall" transform={`translate(${hall.x},${hall.y})`} onClick={(e) => { e.stopPropagation(); props.onOffer("hall"); }}>
-          <rect className="hit" x={-68} y={-60} width={136} height={104} />
-        </g>
-        {props.town.hidden.map((h) => (
-          <rect key={h.name} className="hit" x={h.at.x + h.x - h.wide / 2 + h.tap.x} y={h.at.y + h.y - h.art.height / 2 + h.tap.y} width={h.tap.w} height={h.tap.h}
-            onClick={(e) => { e.stopPropagation(); if (!found && !coming) { play(h.sound as keyof typeof SOUNDS); setFound(h); props.onFound?.(h.name); } }} />
-        ))}
+        {wider > 0 && buildings.map((t) => <Tap key={t.key} of={t} wider={wider} />)}
+        {beds.flatMap((b) => b.all.map((c) => (
+          <rect key={c.id} className="hit tap" x={c.at.x - b.place.room / 2} y={c.at.y + FOOT + 4 - b.place.room} width={b.place.room} height={b.place.room} onClick={(e) => { e.stopPropagation(); props.onCard?.(b.id, c.id); }} />
+        )))}
+        {tappable.map((t) => t.el)}
         {views.map((p) => {
           const at = plots[p.node.id];
           const here = props.arriving?.id === p.node.id ? props.arriving : undefined;
-          const rising = here && !here.upgrade, mark = !rising && p.state === "built" ? barAt(at, blocks, k) : undefined, wide = Math.max(88, at.width * 10);
+          const rising = here && !here.upgrade, mark = !rising && p.state === "built" ? barAt(at, blocks, k) : undefined;
           const tap = () => (p.offer ? props.onOffer(p.node.id) : props.onBuilding(p.node.id, at));
           return (
             <g key={p.node.id} className={`plot ${p.state}`} transform={`translate(${at.x},${at.y})`}
-              onClick={(e) => { e.stopPropagation(); tap(); }} {...(p.offer && asButton(p.offer.label, tap))}>
-              <rect className="hit" x={-wide / 2} y={-36} width={wide} height={84} />
+              onClick={(e) => { e.stopPropagation(); tap(); }}>
               {here?.upgrade && at.upgrades[here.upgrade] && <PopUpgrade key={`${here.upgrade}/${here.k}`}><Art sprite={at.upgrades[here.upgrade]} /></PopUpgrade>}
               {p.state === "built" && !rising && at.spots.length > 0 && p.flourishes?.filter((f) => !at.upgrades[f.id]).map((f, i) => {
                 const s = at.spots[i % at.spots.length], icon = <text key={f.id} x={s.x} y={s.y} textAnchor="middle" className="flourish">{f.icon}</text>;
@@ -254,16 +279,9 @@ export function Town(props: {
           );
         })}
         {beds.map((b) => {
-          const wide = b.place.room, at = b.place.label ?? b.first?.at;
+          const at = b.place.label ?? b.first?.at;
           return (
             <g key={b.id} className="cards">
-              {b.all.map((c) => {
-                const tap = () => props.onCard?.(b.id, c.id);
-                return (
-                  <rect key={c.id} className="hit" x={c.at.x - wide / 2} y={c.at.y + FOOT + 4 - wide} width={wide} height={wide}
-                    onClick={(e) => { e.stopPropagation(); tap(); }} {...(["due", "new", "open"].includes(c.state) && asButton(`${b.place.name}: ${{ due: "recall", new: "learn", open: "buy" }[c.state as "due"]}`, tap))} />
-                );
-              })}
               {b.offer && b.first && at && !coming && (
                 <g transform={`translate(${at.x},${at.y + FOOT + 2}) scale(${k})`} onClick={(e) => { e.stopPropagation(); props.onCard?.(b.id, b.first!.id); }}>{b.offer.label.split("\n").map((l, i) => <Words key={i} of={{ ...b.offer!, label: l }} y={10 + 12 * i} />)}</g>
               )}
@@ -271,9 +289,8 @@ export function Town(props: {
           );
         })}
         {shown.map((m) => (
-          <g key={m.id} className="monument" transform={`translate(${m.x},${m.y})`} role="button" aria-label="A monument"
+          <g key={m.id} className="monument" transform={`translate(${m.x},${m.y})`}
             onClick={(e) => { e.stopPropagation(); props.onOffer(`monument:${m.id}`); }}>
-            <rect className="hit" x={-44} y={-36} width={88} height={84} />
             {offerOf.get(m.id) && <g transform={`translate(0,52) scale(${k})`}><Words of={offerOf.get(m.id)!} y={6} /></g>}
           </g>
         ))}
