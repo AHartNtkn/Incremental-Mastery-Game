@@ -42,7 +42,7 @@ A skill can be played as soon as its problem file is there. Until then the game 
 
 | Path | What it holds |
 |---|---|
-| `src/core/` | the rules: memory model, the day's reviews and lessons, inspiration, coins, puzzles, game state |
+| `src/core/` | the rules: memory model, the day's reviews and lessons, coins, puzzles, game state |
 | `src/content/` | reading a subject's files |
 | `src/ui/` | the screen |
 | `tools/` | tools that write data: constants from accepted constraints, plot placement |

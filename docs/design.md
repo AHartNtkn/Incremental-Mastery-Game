@@ -99,6 +99,8 @@
 
 **How much a building adds.** A building adds in proportion to ln(1 + the number of days between its skill's last review and its next). So it keeps growing as a skill is known better, but ever more slowly. A skill reviewed monthly adds about five times as much as one reviewed daily. Each new building makes every building add more, by the same factor.
 
+**Things to find.** The town has small surprises to find by tapping around, such as an octopus in the fountain or a mouse by the board. The first time the player finds one, it pays a small bonus in coins. After that, it still plays its animation but pays nothing. The bonus grows with the price of the next skill, so it stays worth finding later on. It stays small enough that finding all of them pays about as much as one skill costs.
+
 ### A4. Buying skills
 
 **Buying skills.** A skill can be bought once every skill it builds on is mastered, and buying it starts its lesson. Skills cost coins, so when several are on offer you choose which to build first. There's no limit on how many lessons you take in a day.

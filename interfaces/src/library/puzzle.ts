@@ -1,7 +1,7 @@
 // A puzzle: an open-ended problem on a table of the subject's components (table.tsx; docs/design.md "Puzzles": "built
 // from the same components as the skills"; note 76 Prop. 8). Subject-free.
 //
-// - It is not study: nothing in it is judged, and the game records no memory, harvest or planner time for it.
+// - It is not study: nothing in it is judged, and the game records no memory, coins or planner time for it.
 // - A solution is a table `solved` accepts. It is scored on several metrics, each a number with a worst value
 //   counted (the reference point) and a best possible one (the ideal point), so the rate is bounded. The game pays
 //   on the hypervolume all the player's solutions dominate, which no new solution lowers and every non-dominated
