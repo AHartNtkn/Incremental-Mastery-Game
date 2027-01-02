@@ -66,6 +66,8 @@
 
 **The town is the screen.** The player looks at a town they are building up. Each skill they learn becomes a building, and the town gets more varied as it grows, so there is always something new to see. The player doesn't place buildings. The layout and the art are ours.
 
+**Facts are small parts of the town.** Some things to learn are single facts to remember, such as 2 + 2 = 4, a little like flash cards. A fact doesn't get a building. It gets something smaller in the town, such as a stretch of road, a signpost, a milestone or a tree. Each fact has its own, and a subject's facts are spread over different kinds of things, not all gathered in one.
+
 **The interface sits on the town.** The game is shown over the town: a small counter of what the player has, plus the bars, their small text, the cards, and arrows at the screen's edge toward what can be done out of view, with no task list, menu bar or side panel. The screen doesn't have to show the whole town at once. The player may see only part of it at a time.
 
 **Tasks come to the player.** When a building has something to do, it glows and the bar under it turns gold, and doing the task ends the glow. A skill that can be started shows as a book on its plot. The task opens in a card over the town and closes when it's done. The player never decides when a review comes up. It comes up when it's due.
@@ -101,7 +103,7 @@
 
 **Buying skills.** A skill can be bought once every skill it builds on is mastered, and buying it starts its lesson. Skills cost coins, so when several are on offer you choose which to build first. There's no limit on how many lessons you take in a day.
 
-**What a fact is worth.** A fact counts as a fraction of a skill: one divided by the length of an average skill. A skill's length is the number of steps the subject's program takes on one of its hard problems. A fact that has a card is one step, even where the program can also work it out. Steps that are there only because the program has to spell everything out, such as copying a line, aren't counted. The fraction applies everywhere the economy counts a skill: what the fact costs, what it earns, how much it raises later prices, and how much it raises the rest of the town's income. So a set of facts whose fractions add up to one costs and earns the same as one skill.
+**What a fact is worth.** A fact counts as a fraction of a skill: one divided by the length of an average skill. A skill's length is the number of steps the subject's program takes on one of its hard problems. A fact is one step, even where the program can also work it out. Steps that are there only because the program has to spell everything out, such as copying a line, aren't counted. The fraction applies everywhere the economy counts a skill: what the fact costs, what it earns, how much it raises later prices, and how much it raises the rest of the town's income. So a set of facts whose fractions add up to one costs and earns the same as one skill.
 
 **Who prices are set for.** Prices are set for a typical player who keeps up with reviews and buys everything as soon as they can afford it. Buying everything leaves that player short of coins, so they have to choose between the next skill and the next upgrade. But they almost never have to wait for a skill, and one who learns twice as fast never waits more than a few minutes. So early on, when many skills are on offer, the player can't afford them all. A player who learns more slowly may have coins to spare.
 

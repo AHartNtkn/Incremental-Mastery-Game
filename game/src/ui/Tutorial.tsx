@@ -21,13 +21,13 @@ export const TUTORIAL: Record<"start" | "built" | "review", { pages: Page[]; don
   built: {
     pages: [
       { title: "Your first building", picture: "building", text: ["It is earning coins now. You can see how many you have at the top of the screen.", "Tap the building to buy something for it, such as a tree or a lantern. Each thing you add makes the building earn more."] },
-      { title: "Facts to remember", picture: "fact", text: ["Some math is a single fact that is worth knowing by heart, such as 2 + 2 = 4. Each seedling in the park has one of these facts for you to learn.", "Tap a seedling to buy a few facts and learn them. They cost much less than a book, and the price is written beside them. When you remember a fact, its seedling grows into a tree that earns coins."] },
+      { title: "Facts to remember", picture: "fact", text: ["Some things in math are worth knowing by heart, such as 2 + 2 = 4. Each of these facts belongs to something small in the town, such as a tree, a signpost or a stone by the road.", "You can start with the seedlings in the park. Tap one to buy a few facts and learn them. The price is written beside them, and it is much less than a book costs.", "As soon as you learn a fact, the thing it belongs to starts earning coins. If it is a seedling, it also grows into a tree."] },
     ],
     done: "Keep playing",
   },
   review: {
     pages: [
-      { title: "Do you still remember?", picture: "building", text: ["After a while, the game checks that you still remember what you learned. A building or tree that is ready for a check glows, and it earns nothing until you have done the check.", "Tap whatever is glowing and answer the question. If you get it right, it earns coins again, and the next check comes later."] },
+      { title: "Time for a little care", picture: "building", text: ["Everyone forgets things after a while. So now and then, a place you made will glow and need a little care, such as sweeping or mowing. It takes a break from earning coins until then.", "Tap it and answer a question about what you learned there. That puts it right, and it goes back to earning coins. If you don't remember, that's all right. The game will show you."] },
     ],
     done: "Keep playing",
   },
