@@ -55,6 +55,8 @@ def start(task, ask, both_rows=True):
         g = [g[0], g[1]]
     if task in ("addfractions", "subtractfractions"):
         g = [halves(g[0], g[2]), halves(g[1], g[3])]
+    if task in ("gcd", "lcm", "lowest"):
+        g = [halves(*g)]
     if task in ("addmixed", "subtractmixed"):
         g = [halves(g[0], g[2]), halves(g[1], g[3]), g[4]]
     if task in ("tosmaller", "tolarger", "joinunits"):
@@ -135,6 +137,9 @@ def reader(op, task, given):
             return all_of([get(P.ops[op]["out"][0], 0)])
         if op == "plotrange":
             return all_of([get("Z", 0)])
+        if op in ("lowest", "addfractions", "subtractfractions"):
+            row = P.ops[op]["out"][0]
+            return all_of([number(f, row, HALF, TOP), number(f, row, 0, HALF - 1)])
         outs = [r for r in P.ops[op]["out"] if not (op == "pattern" and r == "M")]
         if op in ("tosmaller", "joinunits"):
             outs = ["Z"]
