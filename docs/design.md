@@ -103,7 +103,7 @@
 
 **What a card is worth.** A flash card counts as a fraction of a skill: one divided by the length of an average skill. A skill's length is the number of steps the subject's program takes on one of its hard problems. A fact that has a card is one step, even where the program can also work it out. Steps that are there only because the program has to spell everything out, such as copying a line, aren't counted. The fraction applies everywhere the economy counts a skill: what the card costs, what it earns, how much it raises later prices, and how much it raises the rest of the town's income. So a set of cards whose fractions add up to one costs and earns the same as one skill.
 
-**Who prices are set for.** Prices are set for a typical player who keeps up with reviews and buys everything as soon as they can afford it. They are as high as they can be while that player never has to wait for a skill, and one who learns twice as fast never waits more than a few minutes. So early on, when many skills are on offer, the player can't afford them all. A player who learns more slowly may have coins to spare.
+**Who prices are set for.** Prices are set for a typical player who keeps up with reviews and buys everything as soon as they can afford it. Buying everything leaves that player short of coins, so they have to choose between the next skill and the next upgrade. But they almost never have to wait for a skill, and one who learns twice as fast never waits more than a few minutes. So early on, when many skills are on offer, the player can't afford them all. A player who learns more slowly may have coins to spare.
 
 **A failed lesson isn't paid for twice.** If you fail a skill's lesson, you retake it later without buying the skill again.
 
