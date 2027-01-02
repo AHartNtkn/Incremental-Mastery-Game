@@ -21,8 +21,8 @@ export function PosedBoard(props: { posed: Posed; ask: string; judge: (text: str
         <button className="ghost" disabled={!!b?.result} onClick={() => b?.wipe()}>Wipe</button>
         {props.onShow && <button className="ghost" disabled={!!b?.result} onClick={props.onShow}>Show me</button>}
       </div>
+      {props.posed.figure?.probe && <div className="probe-how"><p>{HOW}</p></div>}
       <svg ref={svg} role="application" aria-label="Board" />
-      {props.posed.figure?.probe && <div className="probe-foot"><p>{HOW}</p></div>}
     </div>
   );
 }
@@ -35,9 +35,9 @@ export function WalkedBoard(props: { walk: Walk; mine?: string; label: string; o
   return (
     <div className="board">
       <p className="board-ask" aria-live="polite">{step ? step.say : `${walk.end}${mine === undefined ? "" : walk.answer ? " Your answer is underneath, to compare." : ` Your answer was ${mine.split("|").join(", ")}.`}`}</p>
+      {walk.figure?.probe && <div className="probe-how"><p>{HOW}</p></div>}
       <svg ref={svg} role="application" aria-label="Board" />
-      {step && walk.figure?.probe ? <div className="probe-foot"><p>{HOW}</p></div>
-        : <div className="actions">{!step && <button className="primary" onClick={props.onDone}>{props.label}</button>}</div>}
+      <div className="actions">{!step && <button className="primary" onClick={props.onDone}>{props.label}</button>}</div>
     </div>
   );
 }

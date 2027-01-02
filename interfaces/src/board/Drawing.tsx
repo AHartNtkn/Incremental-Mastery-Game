@@ -29,7 +29,7 @@ export function Drawing({ figure }: { figure: Figure }) {
           : <path key={i} className={m.thin ? "drawing-thin" : "drawing-side"} d={`M${m.path.map((p) => p.join(" ")).join("L")}${m.close ? "Z" : ""}`} strokeDasharray={m.dash ? "7 7" : undefined} />))}
         {probe && <g dangerouslySetInnerHTML={{ __html: probe.draw(pieces) }} />}
       </svg>
-      {probe && <div className="probe-foot">{pieces.length ? <button className="ghost" onClick={() => setPieces([])}>Clear</button> : <p>{HOW}</p>}</div>}
+      {probe && <div className="probe-how">{pieces.length ? <button className="ghost" onClick={() => setPieces([])}>Clear</button> : <p>{HOW}</p>}</div>}
     </div>
   );
 }
