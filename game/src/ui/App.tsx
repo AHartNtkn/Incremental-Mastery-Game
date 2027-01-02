@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ContentPackage, Node } from "../content/schema";
 import { normalize } from "../content/schema";
 import { Model } from "../core/planner";
-import { setSkillEconomy, skillEconomy, skillPrice, START_COINS, TUNING } from "../core/economy";
+import { setSkillEconomy, skillEconomy, skillPrice, START_COINS, TUNING, starters } from "../core/economy";
 import {
   DAY_MS, advance, bonusNow, buildReward, endTutorial, find, nowDays, perMinuteOf, latticeDay, buy, buyCoins, buyMonumentNow, solvePuzzle, canAfford, unstarted, recordProblem, finishLesson, finishReview, lessonChoices, newGame, nowMs, priceNow,
   pendingReviews, researchForecast, reviewReward, type GameState,
@@ -116,10 +116,10 @@ export function App({ pkg }: { pkg: ContentPackage }) {
     if (perMinute >= 0.5) setGain({ text: `+${coins(perMinute)} a minute`, k: Date.now() });
   };
 
-  const price = priceNow(g), first = pkg.cards?.first;
+  const price = priceNow(g), start = starters(nodes, deck);
   // a skill with no problems can't be taught or tested, so nothing is offered on it (src/content/package.ts)
   const reviews = pendingReviews(g).filter((id) => byId.get(id)?.taught);
-  const choices = lessonChoices(g, nodes, model, first).filter((id) => byId.get(id)?.taught);
+  const choices = lessonChoices(g, nodes, model, start).filter((id) => byId.get(id)?.taught);
   const built = nodes.filter((n) => g.sites[n.id] === "built");
   const builtOn = builtDays(g.events);
   // The music gains each neighborhood's instrument with its first building, and there is none while a problem is open.
@@ -300,7 +300,7 @@ export function App({ pkg }: { pkg: ContentPackage }) {
           onAnswer={(id, ok, grade) => { const next = answerCard(g, id, ok, grade, nodes); setG((x) => answerCard(x, id, ok, grade, nodes)); flash(perMinuteOf(next, nodes) - perMinuteOf(g, nodes)); }}
           onClose={() => setRecalling(false)} />
       )}
-      {part && <Tutorial key={part} part={part} plot={town.plots[part === "start" && first ? first : built[0]?.id ?? nodes[0].id]}
+      {part && <Tutorial key={part} part={part} plot={town.plots[part === "start" ? start[0] : built[0]?.id ?? nodes[0].id]}
         onDone={() => { if (part === "start") { play("collect"); setGain({ text: `+${coins(START_COINS)}`, k: Date.now() }); } setG((x) => endTutorial(x, part)); }} />}
       {card && open && (
         <Card

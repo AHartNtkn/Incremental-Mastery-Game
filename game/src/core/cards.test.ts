@@ -6,6 +6,7 @@ import { normalize } from "../content/schema";
 import { GROUP, answerCard, buyCards, onBoard, writesNumber, cardsReward, cardsWorth, deckOf, dueCards, freshCards, isRight, nextGroup, priceOf } from "./cards";
 import { cardPrice, economy, skillPrice } from "./economy";
 import { DAY_MS, advance, buy, canAfford, endTutorial, finishLesson, lessonChoices, newGame, perMinuteOf, practiceDay, priceNow, settle, type GameState } from "./game";
+import { starters } from "./economy";
 import { S0 } from "./memory";
 import { Model } from "./planner";
 
@@ -75,16 +76,25 @@ describe("what a card is worth (docs/design.md)", () => {
     expect(before).toBeCloseTo(skillPrice(1), 9);
   });
   it("follows the first skill, and is then affordable within seconds", () => {
-    const first = nodes.find((n) => n.id === pkg.cards!.first)!, model = new Model(nodes);
+    const start = starters(nodes, deck), first = nodes.find((n) => n.id === start[0])!, model = new Model(nodes);
     let x = endTutorial(advance(newGame("grade4", nodes, cardsWorth(pkg)), nodes, model));
-    expect(lessonChoices(x, nodes, model, first.id)).toEqual([first.id]);
+    expect(lessonChoices(x, nodes, model, start)).toEqual(start);
+    // each of them opens cards by itself
+    expect(start.length).toBeGreaterThan(0);
+    for (const id of start) expect(deck.some((c) => c.opens.some((l) => l.join() === id)), id).toBe(true);
     expect(priceNow(x)).toBeCloseTo(x.coins.m, 9);
-    // failing it gives the coin back, for any other skill
-    const failed = finishLesson(buy(x, first), first, { pass: false, units: {} }, nodes).g, others = lessonChoices(failed, nodes, model, first.id);
+    // failing one gives the coin back for another of them, and failing them all opens every other skill
+    let failed = x;
+    start.forEach((id, i) => {
+      const n = nodes.find((m) => m.id === id)!;
+      failed = finishLesson(buy(failed, n), n, { pass: false, units: {} }, nodes).g;
+      if (i < start.length - 1) expect(lessonChoices(failed, nodes, model, start)).toEqual(start.slice(i + 1));
+    });
+    const others = lessonChoices(failed, nodes, model, start);
     expect(others.length).toBeGreaterThan(5);
     expect(canAfford(failed, nodes.find((n) => n.id === others[0])!)).toBe(true);
     x = finishLesson(buy(x, first), first, { pass: true, units: { [first.unit]: true } }, nodes).g;
-    expect(lessonChoices(x, nodes, model, first.id).length).toBeGreaterThan(5);
+    expect(lessonChoices(x, nodes, model, start).length).toBeGreaterThan(5);
     for (let s = 0; s < 30; s++) x = settle({ ...x, offsetMs: x.offsetMs + 1000 }, nodes);
     expect(nextGroup(x, deck).length).toBeGreaterThan(0);
   });

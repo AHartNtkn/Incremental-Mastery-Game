@@ -51,8 +51,6 @@ export type CardWords = {
   /** By fact: the sentence, {0} and {1} what it is given and {a} its answer; the words for the program's terms
    *  ("0:cm" for one that reads differently as {0}); and
    *  whether its two givens can be asked either way round. */
-  /** The skill a new player is offered, on its own (docs/theory/176). */
-  first?: string;
   facts: Record<string, { says: string; words?: Record<string, string>; either?: boolean }>;
 };
 

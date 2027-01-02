@@ -171,14 +171,17 @@ export const pendingReviews = (g: GameState) => (g.day?.reviews ?? []).filter((r
 
 /** Plots offered for a lesson now: every skill on the frontier not yet built (design.md A4 "Buying skills":
  *  no limit on how many lessons a day). A lesson failed today waits for a later day ("Philosophy: mastery
- *  learning": a failed lesson ends for the day), while every other one stays on offer. */
-export function lessonChoices(g: GameState, nodes: Node[], model: Model, first?: string): string[] {
+ *  learning": a failed lesson ends for the day), while every other one stays on offer.
+ *  Until the first building stands, only the `start` skills are (economy.ts starters), unless all of them failed today. */
+export function lessonChoices(g: GameState, nodes: Node[], model: Model, start: string[] = []): string[] {
   if (!g.day) return [];
   const st = townState(model, g, practiceDay(g).at);
   const today = latticeDay(nowMs(g));
   const failed = new Set(g.events.filter((e) => e.kind === "lesson" && e.ok === false && latticeDay(e.t * DAY_MS) === today).map((e) => e.node));
   const order = frontier(model, st);
-  return order.filter((i) => nodes[i].facts.every((c) => g.cards[c])).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built" && !failed.has(id) && (id === first || !first || learnedCount(g) > 0 || failed.has(first)));
+  const open = order.filter((i) => nodes[i].facts.every((c) => g.cards[c])).map((i) => nodes[i].id).filter((id) => g.sites[id] !== "built" && !failed.has(id));
+  const begin = learnedCount(g) ? [] : open.filter((id) => start.includes(id));
+  return begin.length ? begin : open;
 }
 
 /** The next skill's price now: P₁·r^n after n bought, the first free. */

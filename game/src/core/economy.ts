@@ -29,9 +29,17 @@ export type SkillEconomy = { s: number; q: number; skills: number[]; upgrades: n
 type Minutes = { lesson: number; review: number };
 type CourseNode = { id: string; prereqs: string[]; after: string[]; facts?: string[]; minutes?: Minutes };
 /** A course's flash cards: what each counts for, and each one's minutes and the skills that open it, any one list. None
- *  opens before the first building. `first`: the skill a new player is offered, on its own. */
-export type CourseCards = { worth: number; first?: string; list: { id: string; opens: string[][]; minutes: Minutes }[] };
+ *  opens before the first building. */
+export type CourseCards = { worth: number; list: { id: string; opens: string[][]; minutes: Minutes }[] };
 const NO_CARDS: CourseCards = { worth: 0, list: [] };
+
+/** The skills a new player is offered: of those that build on nothing, the ones that open flash cards by themselves, so
+ *  that there is something cheap to buy at once. All of them in a course where none does. */
+export function starters(nodes: Omit<CourseNode, "minutes">[], cards: { opens: string[][] }[]): string[] {
+  const open = nodes.filter((n) => !n.prereqs.length && !n.after.length && !n.facts?.length).map((n) => n.id);
+  const opening = open.filter((id) => cards.some((c) => c.opens.some((l) => l.length === 1 && l[0] === id)));
+  return opening.length ? opening : open;
+}
 
 /** The coins a new player has once the tutorial is over: what the first skill costs. */
 export const START_COINS = 1;
@@ -66,6 +74,7 @@ export function simulate(course: CourseNode[], deck: CourseCards, e: SkillEconom
   const rand = () => ((x = (x * 1103515245 + 12345) % 2147483648) / 2147483648);
   const { pace = 1, reviews = true, cards: eager = true, upgrades = UPGRADES } = habits;
   type Known = { s: number; d: number; last: number; due: number; makes: number; review: number; mastered: boolean; level: number; most: number; worth: number };
+  const begin = starters(course, deck.list);
   const nodes = timed(course), ids = new Set(nodes.map((n) => n.id)), town = new Map<string, Known>(), run: Run = { steps: [], waits: [], earned: 0 };
   const ladder = Array.from({ length: UPGRADES }, (_, l) => Math.pow(e.h, l)), makes = (stab: number) => Math.log1p(nextInterval(stab));
   let coins = START_COINS, minutes = 0, waited = 0, day = 0, bought = 0, built = 0, cards = 0, perMinute = 0, factor = e.s;
@@ -114,7 +123,7 @@ export function simulate(course: CourseNode[], deck: CourseCards, e: SkillEconom
         learn(card.id, card.minutes, deck.worth, 0);
         continue;
       }
-      const open = nodes.filter((n) => ready(n) && (n.facts ?? []).every((f) => town.has(f)) && (built > 0 || !deck.first || n.id === deck.first));
+      const open = nodes.filter((n) => ready(n) && (n.facts ?? []).every((f) => town.has(f)) && (built > 0 || begin.includes(n.id)));
       if (!open.length) break;
       const price = skill();
       if (!save(price)) return run;

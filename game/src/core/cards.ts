@@ -43,7 +43,7 @@ export function deckOf(pkg: ContentPackage): FlashCard[] {
 /** The subject's cards as its economy counts them: what each is worth, what opens it, and its expected minutes, a lesson
  *  being the card shown and then asked. */
 export const cardsWorth = (pkg: ContentPackage): CourseCards => ({
-  worth: pkg.cards ? 1 / pkg.cards.skillSteps : 0, first: pkg.cards?.first,
+  worth: pkg.cards ? 1 / pkg.cards.skillSteps : 0,
   list: deckOf(pkg).map((c) => {
     const pace = pkg.players?.wordsPerMinute ?? Infinity, review = parOf(c, pace);
     return { id: c.id, opens: c.opens, minutes: { lesson: readMinutes(c.asks[0], pace) + DONE_MINUTES + review, review } };
