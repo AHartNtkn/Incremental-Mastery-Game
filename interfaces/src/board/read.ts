@@ -114,8 +114,8 @@ export function digit(ss: Stroke[]): Reading {
 
 // ---- signs ---------------------------------------------------------------------------------------------------------
 const isD = (c: string) => c.length === 1 && c >= "0" && c <= "9";
-/** Writing no taller or wider than this can be a digit. A finger writes large, and a board is about twice this wide. */
-const LARGEST = 190;
+/** Writing no taller or wider than this can be a digit. A finger writes large, and a board is about half as wide again. */
+const LARGEST = 240;
 /** What is drawn on the board is kept as a drawing only when the network is this sure, because a digit that isn't read
  *  stops the player, and a drawing that is read can be undone. */
 const DRAWN = .8;

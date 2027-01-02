@@ -477,8 +477,10 @@ export class Board {
     }
     if (!q.c || q.c === ".") return false;
     const z = on.sort((u, v) => Math.abs(cx(u.B) - cx(q.B)) - Math.abs(cx(v.B) - cx(q.B)))[0];
-    // something much larger than the sign, such as a ring around it, is not a sign in its place
-    if (Math.abs(cx(z.B) - cx(q.B)) >= z.z * 0.3 || bh(q.B) > z.z * 1.6) return false;
+    // something much larger than the sign, such as a ring around it, is not a sign in its place. Type is smaller than
+    // most handwriting, so what isn't a ring is measured against how large the sign was written
+    const large = Math.max(z.z * 1.6, q.c === "0" ? 0 : (z.q.size?.[1] ?? 0) * 1.6);
+    if (Math.abs(cx(z.B) - cx(q.B)) >= z.z * 0.3 || bh(q.B) > large) return false;
     Object.assign(z.q, tok(q));
     return true;
   }
