@@ -25,6 +25,15 @@ describe("reading what is written", () => {
     expect(signs(four).map((s) => s.c)).toEqual(["4"]);
     expect(signs([[...four[0], ...four[1]]]).map((s) => s.c)).toEqual(["4"]);
   });
+  it("reads a 9 whose stem rises above a narrow loop that starts past it, in any order of strokes", () => {
+    const loop = line([46, 10], [36, 13], [24, 18], [12, 28], [3, 42], [2, 50], [10, 52], [20, 47], [27, 36], [30, 22]), top: [number, number] = [31, 0];
+    const stem = line(top, [32, 12], [34, 28], [38, 44], [43, 58]);
+    for (const ss of [[[...loop, ...stem]], [[...loop, top], stem], [loop, stem], [stem, loop]]) expect(signs(ss).map((s) => s.c)).toEqual(["9"]);
+    // and a 4 with a closed top is still a 4
+    const four = [line([30, 2], [20, 16], [10, 30], [2, 40], [20, 40], [44, 38]), stem];
+    expect(signs(four).map((s) => s.c)).toEqual(["4"]);
+    expect(signs([stem, four[0]]).map((s) => s.c)).toEqual(["4"]);
+  });
   it("reads + × − = from their strokes", () => {
     const level = (y: number, x = 0) => line([x, y], [x + 10, y], [x + 20, y]);
     expect(signs([level(20), line([10, 10], [10, 30])]).map((s) => s.c)).toEqual(["+"]);

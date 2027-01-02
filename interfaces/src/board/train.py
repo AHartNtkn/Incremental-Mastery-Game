@@ -34,6 +34,23 @@ def draws(rng):
                 s=[list(zip(*q)) for q in d['drawing']];A.append((10,s))
                 if len(s)>3:A.append((10,s[:int(rng.integers(2,len(s)))]))
     return [A[i] for i in rng.permutation(len(A))]
+def curve(P,n=12): # through the points
+    P=np.asarray(P,float);Q=np.r_[P[:1],P,P[-1:]];t=np.linspace(0,1,n,endpoint=False)[:,None];a,b,c,d=(Q[i:len(P)-1+i] for i in range(4))
+    return np.concatenate([.5*(2*b[i]+(c[i]-a[i])*t+(2*a[i]-5*b[i]+4*c[i]-d[i])*t*t+(3*b[i]-a[i]-3*c[i]+d[i])*t**3) for i in range(len(b))]+[P[-1:]])
+def drawn(rng,n): # 9s with a narrow, leaning loop, whose stem rises above the loop's start and is crossed by it, and as many 4s with
+    # a closed top, which look most like them. Few people here write either, and players do. The stem runs from (0,0) to y = 1.
+    r,out=rng,[];J=lambda *p:[(x+r.normal(0,.02),y+r.normal(0,.02)) for x,y in p]
+    for _ in range(n):
+        foot=r.uniform(-.15,.3);up=r.uniform(0,.3);low=up+r.uniform(.3,.6);w=r.uniform(.3,.75);stem=lambda y:(foot*y*y,y)
+        tail=r.uniform(-.05,.45);bow=r.uniform(-.06,.1);left=-w*r.uniform(.85,1)
+        loop=curve(J((tail,up),(-.3*w,up+r.uniform(.05,.2)*(low-up)),(-.72*w-bow/2,up+r.uniform(.35,.55)*(low-up)),(left,low-.12*(low-up)),(-.72*w,low),(-.32*w,low-r.uniform(.1,.3)*(low-up)),(-.06-bow/3,up+r.uniform(.15,.4)*(low-up)),(0,0)))
+        down=curve(J((0,0),stem(.35),stem(.7),stem(1)));u=r.random()
+        out.append((9,[np.concatenate([loop,down[1:]])] if u<.6 else [loop,down] if u<.8 else [loop[:-int(r.integers(8,22))],down] if u<.95 else [down,loop[:-int(r.integers(8,22))]]))
+        bar=r.uniform(.45,.75);top=r.uniform(-.12,.12),r.uniform(-.1,.15);right=r.uniform(.05,.5);k=r.uniform(-.06,.06)
+        side=J(top,(-w*.5+k,(top[1]+bar)/2+k),(-w,bar));across=J((-w,bar),(-w*.3,bar+r.uniform(-.05,.05)),(right,bar+r.uniform(-.12,.08)))
+        side,across=curve(side),curve(across);down=curve(J((0,r.uniform(-.1,.1)),stem(.35),stem(.7),stem(1)));u=r.random();L=np.concatenate([side,across])
+        out.append((4,[L,down] if u<.6 else [np.concatenate([L,down])] if u<.75 else [side,across,down] if u<.85 else [down,L]))
+    return out
 Y,X=np.mgrid[0:28,0:28];MAPS=7
 G=np.stack([X.ravel(),Y.ravel()],1).astype(np.float32)
 def even(s,n=40):
@@ -99,12 +116,12 @@ def fit(XX,YY,sees,E,seed):
     return flat,W
 def main():
     rng=np.random.default_rng(1);t0=time.time();check='check' in sys.argv
-    tr=finger(D+'corr_train.json')+pen(D+'orig.tra')+finger(D+'uji_train.json')*3;N=draws(rng);nq=N[-1500:];N=N[:-1500]
+    tr=finger(D+'corr_train.json')+pen(D+'orig.tra')+finger(D+'uji_train.json')*3;N=draws(rng);nq=N[-1500:];N=N[:-1500];M=drawn(rng,4000)
     own=[q for q in json.load(open(D+'own.json'))] if os.path.exists(D+'own.json') else [];OWN=60
     tests={'finger, new people':finger(D+'corr_test.json'),'pen, new people':finger(D+'uji_test.json')+pen(D+'orig.tes')[::3],'drawings':nq}
     with Pool(4) as pool:
         T=lambda q:torch.tensor(np.stack(pool.map(raster,q,chunksize=100))).view(-1,MAPS,28,28)
-        X=T([(q,i) for i,q in enumerate(tr*3+N)]);Y=torch.tensor([q[0] for q in tr*3+N])
+        X=T([(q,i) for i,q in enumerate(tr*3+N+M)]);Y=torch.tensor([q[0] for q in tr*3+N+M])
         Xt={k:T([(q,None) for q in v]) for k,v in tests.items()}
         if own:Xo=T([((q[0],q[1]),10**7+i) for i,q in enumerate(own*OWN)]);Yo=torch.tensor([q[0] for q in own*OWN]);X1=T([((q[0],q[1]),None) for q in own]);Y1=torch.tensor([q[0] for q in own]);R1=torch.tensor([q[4] for q in own])%2
     print('digits',len(tr),'rows',len(X),'own',len(own),round(time.time()-t0),'s',flush=True)

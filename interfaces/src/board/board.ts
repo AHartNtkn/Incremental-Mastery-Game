@@ -650,7 +650,8 @@ export class Board {
     return `<g data-k="box" transform="translate(${at.x} ${at.y})">`
       + rect(0, 0, BOX.w, BOX.h, "#8d5a2b", 12, 'stroke="#d9b45a" stroke-width="4"')
       + rect(WINDOW.x, WINDOW.y, WINDOW.w, WINDOW.h, "#10201b", 6, `data-k="window" stroke="${r ? (r.ok ? "#38d27a" : "#ff5a4d") : "#d9b45a"}" stroke-width="${r ? 5 : 2}"`)
-      + (shown ? type(WINDOW.x + WINDOW.w / 2, WINDOW.y + 45, shown, Math.min(Z, (WINDOW.w - 12) / (shown.length * 0.5)), GIVEN) : held ? "" : label(WINDOW.x + WINDOW.w / 2, WINDOW.y + 36, "write it here", 14, "#6f8a7e"))
+      // a stroke that starts on these words is writing in the window, like one beside them
+      + `<g pointer-events="none">` + (shown ? type(WINDOW.x + WINDOW.w / 2, WINDOW.y + 45, shown, Math.min(Z, (WINDOW.w - 12) / (shown.length * 0.5)), GIVEN) : held ? "" : label(WINDOW.x + WINDOW.w / 2, WINDOW.y + 36, "write it here", 14, "#6f8a7e")) + "</g>"
       + `<g data-k="answer">${rect(PRESS.x, PRESS.y, PRESS.w, PRESS.h, r ? "#2f7df6" : held ? "#d63a2f" : "#7b6a5b", 10, 'stroke="#fff" stroke-width="2"')}${label(PRESS.x + PRESS.w / 2, PRESS.y + 27, r ? (r.ok ? "Next" : "See how") : "Answer", 16)}</g></g>`;
   }
   private drawClip(): string {
