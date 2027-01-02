@@ -3,6 +3,7 @@
 // are played on (interfaces/src/library/index.ts) and its town. The game hard-codes no subject content.
 
 import type { BoardSet, ProblemSet } from "../../../interfaces/src/library/problems";
+import type { Figure } from "../../../interfaces/src/board/problem";
 import type { Puzzle } from "../../../interfaces/src/library/puzzle";
 import type { Kinds } from "../../../interfaces/src/library/table";
 import type { CoinSchedule } from "../core/coin-schedule";
@@ -50,8 +51,9 @@ export type CardWords = {
   skillSteps: number;
   /** By fact: the sentence, {0} and {1} what it is given and {a} its answer; the words for the program's terms
    *  ("0:cm" for one that reads differently as {0}); and
-   *  whether its two givens can be asked either way round. */
-  facts: Record<string, { says: string; words?: Record<string, string>; either?: boolean }>;
+   *  whether its two givens can be asked either way round. A fact about something that can be drawn is asked with a
+   *  drawing (content/<subject>/figures.json), and `seen` is what it asks then, where the drawing stands for words. */
+  facts: Record<string, { says: string; seen?: string; words?: Record<string, string>; either?: boolean }>;
 };
 
 /** One of a building's upgrades (buildings/<node>/building.json): its id, which names its image beside it
@@ -148,6 +150,8 @@ export type ContentPackage = {
   kinds: Kinds;
   /** Present whenever the DAG has facts. */
   cards?: CardWords;
+  /** The drawings of the facts that are asked with one, by fact id: several each, and one of them is drawn. */
+  figures?: Record<string, Figure[]>;
   /** Present whenever there are problems. */
   players?: Players;
   /** The coin schedule calculated for this content (core/coin-schedule.ts; docs/theory/161). Absent until

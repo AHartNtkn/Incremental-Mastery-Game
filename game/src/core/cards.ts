@@ -13,10 +13,12 @@ import { affords, pay } from "./coins";
 import { D_LESSON, S0, nextInterval, observe, observeSameDay, type Grade } from "./memory";
 import { gradeOf, readMinutes } from "./pace";
 import { DONE_MINUTES, DROP_MINUTES } from "./constants.generated";
+import type { Figure } from "../../../interfaces/src/board/problem";
 import type { CardState, ContentPackage, Node } from "../content/schema";
 
-/** A fact as the player meets it. `asks` are its sentences, "{a}" where the answer goes: two when it can be asked either way round. */
-export type Fact = { id: string; asks: string[]; answer: string; opens: string[][] };
+/** A fact as the player meets it. `says` is it in words, with "{a}" where the answer goes. `asks` are the sentences it is
+ *  asked with: two when it can be asked either way round. `figures` are drawings, one of which is shown with it. */
+export type Fact = { id: string; says: string; asks: string[]; figures?: Figure[]; answer: string; opens: string[][] };
 
 /** New facts are learned a few at a time, so that each is asked for after others. Provisional. */
 export const GROUP = 4;
@@ -27,13 +29,14 @@ export function deckOf(pkg: ContentPackage): Fact[] {
   return (pkg.dag.cards ?? []).map((c) => {
     const f = pkg.cards?.facts[c.fact];
     if (!f) throw new Error(`${c.id}: its fact has no words in the subject's cards.json`);
+    if (f.seen && !pkg.figures?.[c.id]?.length) throw new Error(`${c.id}: it asks about a drawing, and figures.json has none for it`);
     const word = (x: string | number, i?: number) => f.words?.[`${i}:${x}`] ?? f.words?.[x] ?? String(x);
     const says = (given: (string | number)[]) => f.says.replace(/\{(\d)\}/g, (_, i) => word(given[+i], +i));
     const flipped = f.either && c.given[0] !== c.given[1] ? [says([...c.given].reverse())] : [];
     // a number's digits, without the empty places and zeros in front of it; or a word
     const digits = c.answer.every((x) => typeof x === "number" || x === "_");
     return {
-      id: c.id, asks: [says(c.given), ...flipped],
+      id: c.id, says: says(c.given), asks: f.seen ? [f.seen] : [says(c.given), ...flipped], figures: pkg.figures?.[c.id],
       answer: digits ? String(Number(c.answer.filter((x) => x !== "_").join(""))) : c.answer.map((x) => word(x)).join(" "),
       opens: c.skills.map((s) => (c.worked ? [s] : prereqs.get(s) ?? [])),
     };
@@ -46,7 +49,7 @@ export const cardsWorth = (pkg: ContentPackage): CourseCards => ({
   worth: pkg.cards ? 1 / pkg.cards.skillSteps : 0,
   list: deckOf(pkg).map((c) => {
     const pace = pkg.players?.wordsPerMinute ?? Infinity, review = parOf(c, pace);
-    return { id: c.id, opens: c.opens, minutes: { lesson: readMinutes(c.asks[0], pace) + DONE_MINUTES + review, review } };
+    return { id: c.id, opens: c.opens, minutes: { lesson: readMinutes(c.says, pace) + DONE_MINUTES + review, review } };
   }),
 });
 
@@ -107,9 +110,9 @@ export const writesNumber = (c: Fact) => /^\d+$/.test(c.answer);
 export const onBoard = (ask: string): { lines: string[]; ask: string } =>
   /[a-z]/i.test(ask.replace("{a}", "")) ? { lines: [], ask: ask.replace("{a}", "?") } : { lines: [ask.replace(/ = \{a\}$/, "").replace(/\s/g, "")], ask: "Write the answer." };
 
-/** A fact's expected minutes: reading the sentence, one standard drop a character, and handing it in, as for a problem on
+/** A fact's expected minutes: reading the sentence (taking in a drawing counts as reading the words it stands for), one standard drop a character, and handing it in, as for a problem on
  *  the board (pace.ts boardMinutes). */
-const parOf = (c: Fact, wordsPerMinute: number) => readMinutes(c.asks[0], wordsPerMinute) + c.answer.length * DROP_MINUTES + DONE_MINUTES;
+const parOf = (c: Fact, wordsPerMinute: number) => readMinutes(c.says, wordsPerMinute) + c.answer.length * DROP_MINUTES + DONE_MINUTES;
 /** The grade of a right answer from its time. */
 export const cardGrade = (c: Fact, minutes: number, wordsPerMinute: number): Grade =>
   gradeOf({ minutes, par: parOf(c, wordsPerMinute) });

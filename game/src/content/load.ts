@@ -27,6 +27,7 @@ const DAGS: Record<string, Loader> = bySubject(import.meta.glob("../../../conten
 const PUZZLES: Record<string, Loader> = bySubject(import.meta.glob("../../../interfaces/src/*/puzzles.ts"));
 const PLAYERS: Record<string, Loader> = bySubject(import.meta.glob("../../content/*/players.json", { import: "default" }));
 const CARDS: Record<string, Loader> = bySubject(import.meta.glob("../../content/*/cards.json", { import: "default" }));
+const FIGURES: Record<string, Loader> = bySubject(import.meta.glob("../../../content/*/figures.json", { import: "default" }));
 // Each subject's town folder, game/content/<subject>/town/ (game/TOWN.md): its JSON files (layout.json, monuments.json,
 // buildings/<node>/building.json), its PNG images and its residents' life (life/), read only for the subject that runs.
 const TOWN_JSON = import.meta.glob(["../../content/*/town/*.json", "../../content/*/town/buildings/*/building.json"], { import: "default" });
@@ -68,11 +69,11 @@ const joined = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(
 export async function loadContent(want: string | null): Promise<{ pkg: ContentPackage; note?: string }> {
   const { subject, note: chosen } = chooseSubject(want, subjects());
   if (!subject) throw new Error(chosen);
-  const [dag, problems, players, puzzles, town, schedule, cards] = await Promise.all([
-    DAGS[subject](), PROBLEMS[subject]?.().then((m) => m.default), PLAYERS[subject]?.(), PUZZLES[subject]?.(), TOWNS[subject]?.(), SCHEDULES[subject]?.(), CARDS[subject]?.(),
+  const [dag, problems, players, puzzles, town, schedule, cards, figures] = await Promise.all([
+    DAGS[subject](), PROBLEMS[subject]?.().then((m) => m.default), PLAYERS[subject]?.(), PUZZLES[subject]?.(), TOWNS[subject]?.(), SCHEDULES[subject]?.(), CARDS[subject]?.(), FIGURES[subject]?.(),
   ]);
   const parts: SubjectParts = {
-    problems, kinds: KINDS[subject], players: players as Players | undefined, cards: cards as CardWords | undefined,
+    problems, kinds: KINDS[subject], players: players as Players | undefined, cards: cards as CardWords | undefined, figures: figures as SubjectParts["figures"],
     puzzles: (puzzles as { PUZZLES?: SubjectParts["puzzles"] } | undefined)?.PUZZLES,
   };
   const { pkg, notes } = assemble(subject, dag as DagFile, parts, town as TownFiles | undefined, schedule as (CoinSchedule & { subject?: string }) | undefined);

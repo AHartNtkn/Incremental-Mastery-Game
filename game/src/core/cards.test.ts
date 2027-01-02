@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import dag from "../../../content/grade4/dag.json";
+import figures from "../../../content/grade4/figures.json";
 import words from "../../content/grade4/cards.json";
 import type { ContentPackage, DagFile } from "../content/schema";
 import { normalize } from "../content/schema";
@@ -10,7 +11,7 @@ import { starters } from "./economy";
 import { S0 } from "./memory";
 import { Model } from "./planner";
 
-const pkg = { dag: dag as unknown as DagFile, cards: words, lessons: {}, kinds: {}, label: "" } as ContentPackage;
+const pkg = { dag: dag as unknown as DagFile, cards: words, figures, lessons: {}, kinds: {}, label: "" } as unknown as ContentPackage;
 const nodes = normalize(pkg), deck = deckOf(pkg), card = (id: string) => deck.find((c) => c.id === id)!;
 const at = (g: GameState, days: number): GameState => ({ ...g, offsetMs: g.offsetMs + days * DAY_MS });
 const building = () => ({ s: S0, d: 5, last: practiceDay(g).stamp, mastered: false });
@@ -32,6 +33,9 @@ describe("the facts", () => {
     expect(onBoard(card("times:6,8").asks[0])).toEqual({ lines: ["6×8"], ask: "Write the answer." });
     expect(onBoard(card("unit:cm,mm").asks[0])).toEqual({ lines: [], ask: "1 centimeter = ? millimeters" });
     expect(deck.filter((c) => !writesNumber(c)).map((c) => c.id.split(":")[0]).every((f) => ["anglename", "sidename", "shapename"].includes(f))).toBe(true);
+    // what can be drawn is asked with a drawing in place of the words that describe it
+    expect(card("shapename:two pairs, equal sides")).toMatchObject({ asks: ["The most exact name for this shape is {a}."], answer: "rhombus" });
+    expect(deck.filter((c) => c.figures?.length).map((c) => c.id.split(":")[0]).sort()).toEqual([...Array(3).fill("anglename"), ...Array(5).fill("shapename"), ...Array(3).fill("sidename"), ...Array(3).fill("turn")]);
     expect(isRight(card("unit:kg,g"), " 1,000")).toBe(true);
     expect(isRight(card("times:6,8"), "84")).toBe(false);
   });

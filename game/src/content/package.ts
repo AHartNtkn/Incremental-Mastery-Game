@@ -1,7 +1,7 @@
 // One subject's content package, assembled the same way for every subject, the stub included: its DAG
 // (content/<subject>/dag.json; the stub's is game/test-fixtures/stub/dag.json), its skills' problems
 // (content/<subject>/problems/<skill id>.json), the components they are played on (interfaces/src/library/index.ts), its
-// puzzles (interfaces/src/<subject>/puzzles.ts), its players, its facts' words and its town files (game/content/<subject>/, authored;
+// puzzles (interfaces/src/<subject>/puzzles.ts), its players, its facts' words, the drawings some facts are asked with (content/<subject>/figures.json) and its town files (game/content/<subject>/, authored;
 // game/TOWN.md) and its coin schedule (game/content/<subject>/coin-schedule.json). Nothing here names a subject.
 
 import type { CoinSchedule } from "../core/coin-schedule";
@@ -22,6 +22,7 @@ export type SubjectParts = {
   kinds?: Kinds;
   players?: Players;
   cards?: CardWords;
+  figures?: ContentPackage["figures"];
   puzzles?: Record<string, Puzzle>;
 };
 
@@ -45,7 +46,7 @@ export function lessonsOf(dag: DagFile, parts: SubjectParts): Record<string, Les
 
 export function assemble(subject: string, dag: DagFile, parts: SubjectParts, town?: TownFiles, schedule?: CoinSchedule & { subject?: string }, label?: string): { pkg: ContentPackage; notes: string[] } {
   const pkg: ContentPackage = {
-    dag, lessons: lessonsOf(dag, parts), kinds: parts.kinds ?? {}, players: parts.players, cards: parts.cards, puzzles: parts.puzzles ?? {},
+    dag, lessons: lessonsOf(dag, parts), kinds: parts.kinds ?? {}, players: parts.players, cards: parts.cards, figures: parts.figures, puzzles: parts.puzzles ?? {},
     // A schedule built for another DAG's subject is not this one's (game review 19 F2: never computed at load).
     schedule: schedule && schedule.subject === dag.subject ? schedule : undefined,
     town,

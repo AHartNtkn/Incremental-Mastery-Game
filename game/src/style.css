@@ -117,7 +117,7 @@ input.wide { width: 14em; }
 /* A problem on its table: all of it that is used always fits the card, so no piece or place is ever out of sight. The
    components are drawn for a light ground, so the table is light in the dark theme too. */
 .card.wide { width: min(1084px, 100%); }
-@media (max-width: 600px) { .veil:has(.card.wide) { padding-left: 6px; padding-right: 6px; } .card.wide { padding: 14px 8px; } }
+@media (max-width: 600px) { .veil:has(.card:is(.wide, .pictured)) { padding-left: 6px; padding-right: 6px; } .card:is(.wide, .pictured) { padding: 14px 8px; } }
 .canvas { max-width: 100%; overflow: hidden; border-radius: 14px; background: #fffefa; }
 .canvas .view { margin: 0 auto; overflow: hidden; }
 .table { position: relative; transform-origin: 0 0; }
@@ -141,3 +141,5 @@ input.wide { width: 14em; }
 /* facts (src/ui/Facts.tsx) */
 .fact { margin: 18px 0; font-size: 26px; font-weight: 700; text-align: center; line-height: 1.6; }
 .fact input { font: inherit; width: 5.5em; padding: 2px 8px; text-align: center; color: var(--ink); background: transparent; border: 0; border-bottom: 3px solid var(--accent); }
+.pictured .fact { margin: 4px 0; font-size: 20px; line-height: 1.45; text-wrap: balance; }
+.pictured .board svg { height: clamp(210px, 100dvh - 560px, 380px); }
