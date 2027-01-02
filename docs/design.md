@@ -70,7 +70,7 @@
 
 **The interface sits on the town.** The game is shown over the town: a small counter of what the player has, plus the bars, their small text, the cards, and arrows at the screen's edge toward what can be done out of view, with no task list, menu bar or side panel. The screen doesn't have to show the whole town at once. The player may see only part of it at a time.
 
-**Tasks come to the player.** When a building has something to do, it glows and the bar under it turns gold, and doing the task ends the glow. A skill that can be started shows as a book on its plot. The task opens in a card over the town and closes when it's done. The player never decides when a review comes up. It comes up when it's due.
+**Tasks come to the player.** When a building has something to do, it needs some upkeep, it glows gold, and the bar under it turns gold. Upkeep alone is easy to miss, so the glow lets the player find every such building at a glance, without being obnoxious. When the task is done, the glow ends and the player sees the upkeep being done, such as the grass being mowed or the graffiti being washed off. A skill that can be started shows as a book on its plot. The task opens in a card over the town and closes when it's done. The player never decides when a review comes up. It comes up when it's due.
 
 **One tap.** The small text by a building or book is the whole offer: it shows what the task costs and what it brings, and one tap on the building or book starts it, with no confirming step.
 
