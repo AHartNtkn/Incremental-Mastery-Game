@@ -7,26 +7,23 @@ from lessons_digits import name_of, undone
 # ---- dividing by one digit ----------------------------------------------------------------------------------------------------
 
 def one_step(*pairs):
-    rows, got = [], []
-    for n, d in pairs:
-        q, left = divmod(n, d)
-        rows += [("times", q, f"How many {d}s fit in {n}? {q}, because {q} times {d} is {q * d}, and one more {d} is past {n}."), ("left", left, f"From {q * d} up to {n} is {left}, less than another {d}.")]
-        got += [q, left]
-    return work([f"{n}÷{d}=▢▢ left ▢▢" for n, d in pairs], "How many times does it fit, and how much is left?", "|".join(map(str, got)), rows, "What is left is always less than what you divide by.")
+    rows = [(f"{n}÷{d}", n // d, f"How many {d}s fit in {n}? {n // d}, because {n // d} times {d} is {n // d * d}, and one more {d} is past {n}.") for n, d in pairs]
+    return slots([f"{d} in {n}: ▢▢ times" for n, d in pairs], "How many times does it go?", [n // d for n, d in pairs], work("", "", "", rows, "One more would be too many.")["walk"])
 
 
 def wrong_one_step(*pairs):
-    def j(f): return "|".join("|".join(map(str, f(n, d))) for n, d in pairs)
-    return {"one too few": j(lambda n, d: (n // d - 1, n % d + d)), "one too many": j(lambda n, d: (n // d + 1, d - n % d)), "the last digit": j(lambda n, d: (n // d, n % 10)), "swapped": j(lambda n, d: (n % d, n // d)), "nothing left": j(lambda n, d: (n // d, 0))}
+    def j(f): return "|".join(str(f(n, d)) for n, d in pairs)
+    return {"one too few": j(lambda n, d: n // d - 1), "one too many": j(lambda n, d: n // d + 1), "what is left": j(lambda n, d: n % d), "takes it away": j(lambda n, d: n - d), "only the last digit": j(lambda n, d: n % 10 // d)}
 
 
 def to_share(r):
-    out = []
-    for _ in range(2):
-        d = r.randint(3, 9)
-        q, left = r.randint(3, 9), r.randint(1, d - 1)
-        out.append((q * d + left, d))
-    return out if out[0][1] != out[1][1] else None
+    """One that goes evenly, and two that don't."""
+    ds, out = r.sample(range(3, 10), 3), []
+    for k, d in enumerate(ds):
+        q = r.randint(4, 9)
+        out.append((q * d + (r.randint(1, d - 1) if k else 0), d))
+    r.shuffle(out)
+    return out
 
 
 def divide_steps(n, d):
@@ -60,13 +57,16 @@ def wrong_long(n, d):
     q, left = divmod(n, d)
     each = [int(c) // d for c in str(n)]
     lost = str(q).replace("0", "")
-    return {"loses the 0s": f"{lost}|{left}", "each digit alone": f"{int(''.join(map(str, each)))}|{n % 10 % d}", "nothing left": f"{q}|0", "swapped": f"{left}|{q}", "one off": f"{q - 1}|{left + d}"}
+    return {**({"loses the 0s": f"{lost}|{left}"} if lost != str(q) else {}), "each digit alone": f"{int(''.join(map(str, each)))}|{n % 10 % d}", "nothing left": f"{q}|0", "swapped": f"{left}|{q}", "one off": f"{q - 1}|{left + d}"}
 
 
-def to_divide(r):
-    d = r.randint(3, 9)
-    n = r.randrange(10000, 100000)
-    return (n, d) if "0" in str(n // d) and n % d and n // 10000 < d else None
+def to_divide(zero):
+    def draw(r):
+        d = r.randint(3, 9)
+        n = r.randrange(1000, 100000 if zero else 10000)
+        q = str(n // d)
+        return (n, d) if ("0" in q) == zero and n % d and len(q) < len(str(n)) and (zero or sum(int(str(n)[:i]) % d > 0 for i in range(2, len(str(n)))) == len(str(n)) - 2) else None
+    return draw
 
 
 def undo_times(d, q, front=True):
@@ -96,7 +96,7 @@ def factor(r):
 def repeating(p, n):
     k, s = len(p), list(p)
     q, left = divmod(n, k)
-    last = (f"{left} left means {left} sign{'' if left == 1 else 's'} into the next one: the sign is {s[left - 1]}." if left else f"Nothing is left, so place {n} is the last sign of a whole one: {s[-1]}.")
+    last = (f"{left} left means {left} into the next one. Count along: {', '.join(s[:left])}." if left else f"Nothing is left, so place {n} is the last of a whole one: {s[-1]}.")
     show = "".join(s)
     return work([" ".join(s + s) + " …"], f"The first {k} digits repeat without end. Which digit is in place {n}?", s[(n - 1) % k], [("left", left, f"Every {k} places it starts again, so take away as many {k}s as fit in {n}. Divide: how much is left?"), ("place", s[(n - 1) % k], last)], f"Place {n} holds {s[(n - 1) % k]}.", given=[("", int(show))])
 
@@ -320,13 +320,38 @@ def wrong_plain(x, y):
     return {"adds": x + y, "a zero counts as one": int("".join(str((int(c) or 1) * y) for c in str(x))), "only the ones": x - x % 10 + x % 10 * y, "only the front": int(str(int(str(x)[0]) * y) + str(x)[1:]), "loses the front": int(str(x * y)[1:])}
 
 
+# ---- where a pattern starts again -------------------------------------------------------------------------------------------------------
+
+def starts_again(p, *ns):
+    k, rows = len(p), []
+    for n in ns:
+        left = n % k
+        rows.append((f"{n}", "✓" if left == 1 else "×", f"Place {n}: take away as many {k}s as fit. " + ("1 is left, so a new one has just started, with the first digit." if left == 1 else f"{left or 'Nothing'} is left, so this isn't the first digit.")))
+    out = slots([f"{p}{p}…", *(f"{a}   {b}" for a, b in zip(ns[::2], ns[1::2]))], f"The first {k} digits repeat without end. Tap every place that holds the first digit, {p[0]}.", [n for n in ns if n % k == 1], work("", "", "", rows, "The first digit comes back where 1 is left.")["walk"])
+    return dict(out, ring=True)
+
+
+def wrong_starts(p, *ns):
+    k = len(p)
+    def by(f): return "|".join(str(n) for n in ns if f(n))
+    return {"where nothing is left": by(lambda n: n % k == 0), "one late": by(lambda n: n % k == 2), "ends in 1": by(lambda n: n % 10 == 1), "all": by(lambda n: 1), "both ends": by(lambda n: n % k in (0, 1))}
+
+
+def six_starts(r):
+    p, _ = pattern(r)
+    p = p[:r.randint(5, len(p))]
+    k, n = len(p), r.randint(2, 3)
+    ns = [*(k * m + 1 for m in r.sample(range(4, 200 // k), n)), k * r.randrange(4, 200 // k), *(v for v in (r.randrange(20, 200) for _ in range(40)) if v % k > 1)][:6]
+    r.shuffle(ns)
+    return (p, *ns) if len(set(ns)) == 6 else None
+
+
 SKILLS = {
-    "bring.1": (one_step, [(47, 6), (31, 4)], [(17, 5), (13, 2)], [(52, 8), (20, 3)], to_share, wrong_one_step),
-    "bring.2": (long_division, (4236, 7), (75, 2), (814, 4), to_divide, wrong_long),
+    "bring.1": (one_step, [(47, 6), (36, 4)], [(17, 5), (12, 2)], [(52, 8), (21, 3)], to_share, wrong_one_step),
     "gone.2": (shared_by, (208, 7), (24, 3), (135, 6), lambda r: (lambda f: f and (f[1], f[0]))(factor(r)), lambda d, q: {"multiplies": d * q * q, "subtracts": d * q - q, "adds": d * q + q, "loses the 0": str(d).replace("0", "")}),
     "undo.3": (undo_times, (6, 408), (3, 24), (7, 135), lambda r: (lambda f: f and f[:2])(factor(r)), wrong_undo_times),
     "undo.4": (undo_sharing, (6, 208), (3, 24), (8, 35), lambda r: (r.randint(3, 9), r.randrange(103, 999)), lambda d, q: {"divides": q // d, "subtracts": q - d, "adds": q + d, "carries nothing": wrong_products(q, d)["carries nothing"]}),
-    "repeating.1": (repeating, ("4719", 30), ("382", 13), ("61527", 43), lambda r: (lambda f: f if f[1] % len(f[0]) else None)(pattern(r)), wrong_repeating),
+    "repeating.1": (starts_again, ("4719", 29, 30, 24, 33), ("382", 12, 13, 7, 8), ("61527", 46, 41, 50, 33), six_starts, wrong_starts),
     "multiply.1": (multiply_all, (283, 407), (31, 24), (506, 38), lambda r: (r.randrange(101, 999), r.randint(1, 9) * 100 + r.randint(1, 9)), wrong_product),
     "multiply.3": (line_for, (283, 4, 1), (42, 3, 1), (309, 6, 2), lambda r: (r.randrange(1001, 9999), r.randint(3, 9), r.randint(1, 3)), wrong_line),
     "lend.1": (take_wholes_parts, (5, 6, 2, 4, 7), (3, 2, 1, 1, 5), (18, 7, 6, 2, 9), lambda r: parts(r, "−"), lambda w, a, v, c, b: {"takes the bottoms": f"{w - v}|{a - c}|0", "adds the parts": f"{w - v}|{a + c}|{b}", "adds the wholes": f"{w + v}|{a - c}|{b}"}),
@@ -341,4 +366,7 @@ SKILLS = {
     "repeating.2": (places_in, ("4719", 28, 30), ("382", 12, 13), ("61527", 45, 20), with_ends, wrong_places),
     "addwholes.1": (add_wholes_parts, (3, 2, 2, 4, 7), (1, 1, 2, 3, 5), (14, 2, 8, 5, 9), lambda r: parts(r, "few"), lambda w, a, v, c, b: {"adds the bottoms": f"{w + v}|{a + c}|{2 * b}", "makes a whole": f"{w + v + 1}|{a + c}|{b}", "multiplies the tops": f"{w + v}|{a * c}|{b}"}),
     "tomixed.1": (to_mixed, (31, 7), (11, 5), (101, 8), lambda r: (lambda b: (r.randrange(23, 110) * b + r.randrange(1, b), b))(r.randrange(6, 10)), wrong_to_mixed),
+    "rest.1": (long_division, (95, 4), (75, 2), (173, 5), to_divide(False), wrong_long),
+    "keepplace.1": (long_division, (4236, 7), (62, 3), (814, 4), to_divide(True), wrong_long),
+    "repeating.3": (repeating, ("4719", 30), ("382", 14), ("61527", 43), lambda r: (lambda f: f if f[1] % len(f[0]) > 1 else None)(pattern(r)), wrong_repeating),
 }

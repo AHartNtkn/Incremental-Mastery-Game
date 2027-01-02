@@ -445,7 +445,7 @@ for name, sign, work, word in (("addfractions", "⅀", "add", "add"), ("subtract
 
 # Mixed numbers with equal bottoms. W: both wholes, A: both tops, B: the bottom, N: the tops together, and the wholes
 op("addmixed", "⊎", "W A B", "N T", "P Q")
-call("add the tops", "=> ", "add", "A:L A:R", "N:L")
+call("add the other parts", "=> ", "add", "A:L A:R", "N:L")
 call("is that a whole?", "=> ", "compare", "N:L B=", "T.0")
 call("add the wholes", "=> ", "add", "W:L W:R", "N:R")
 rule("it isn't", "T.0:< N.c:n => P.c:n", n=B, places=f"c < {HALF}")
@@ -454,13 +454,13 @@ call("one whole more", "T.0:s => ", "add", "N:R '1", "P=", s="=>")
 call("take the whole from the tops", "T.0:s => ", "sub", "N:L B=", "Q=", s="=>")
 rule("it isn't", "T.0:< N.c:n => P.c:'_' Q.c:'_'", n=B, places=f"c >= {HALF}")
 op("subtractmixed", "⊍", "W A B", "N T", "P Q")
-call("compare the tops", "=> ", "compare", "A:L A:R", "T.0")
+call("is there enough to take away?", "=> ", "compare", "A:L A:R", "T.0")
 call("subtract the wholes", "T.0:s => ", "sub", "W:L W:R", "P=", s="=>")
-call("subtract the tops", "T.0:s => ", "sub", "A:L A:R", "Q=", s="=>")
+call("subtract the other parts", "T.0:s => ", "sub", "A:L A:R", "Q=", s="=>")
 call("open a whole", "T.0:< => ", "sub", "W:L '1", "N:R")
 call("open a whole", "T.0:< => ", "add", "A:L B=", "N:L")
 call("subtract the wholes", "T.0:< => ", "sub", "N:R W:R", "P=")
-call("subtract the tops", "T.0:< => ", "sub", "N:L A:R", "Q=")
+call("subtract the other parts", "T.0:< => ", "sub", "N:L A:R", "Q=")
 
 # ==== Patterns, missing numbers
 

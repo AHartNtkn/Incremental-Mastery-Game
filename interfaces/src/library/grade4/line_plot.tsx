@@ -132,7 +132,7 @@ export const linePlot: Kind<State> = {
   kind: "line-plot",
   name: "Line plot",
   skills: {
-    "howmany.1": "With one mark to count: pull its cap up to as many crosses as the measurements have of it.",
+    "count.1": "With one mark to count: pull its cap up to as many crosses as the measurements have of it.",
     "over.1": "With the whole scale: pull the cap over a mark up to its crosses, one mark after another.",
   },
 
@@ -194,7 +194,7 @@ export const linePlot: Kind<State> = {
   },
 
   drops(s) {
-    const out: Drop<State>[] = [], skill = s.mark === undefined ? "over.1" : "howmany.1";
+    const out: Drop<State>[] = [], skill = s.mark === undefined ? "over.1" : "count.1";
     for (const k of capped(s)) {
       const now = s.counts[String(k)] ?? 0;
       for (let c = 0; c <= MOST; c++) {

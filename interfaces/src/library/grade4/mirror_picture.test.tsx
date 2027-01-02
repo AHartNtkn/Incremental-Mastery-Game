@@ -18,7 +18,7 @@ function carry(s: Mirror, piece: string, to: number) {
 function play(s: Mirror, moves: [number, number, number][]) {
   for (const [r, from, to] of moves) {
     const d = carry(s, copy(s, at(s, r, from)), at(s, r, to));
-    expect(d.step).toEqual({ skill: "flip.2", part: true });
+    expect(d.step).toEqual({ skill: "mirror.1", part: true });
     s = d.to;
   }
   return s;

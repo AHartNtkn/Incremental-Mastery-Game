@@ -36,14 +36,14 @@ describe("line-plot", () => {
     expect(plot(play({ den: "4", data: ["1", "4", "4", "2", "1", "4"] }, [[1, 2], [2, 1], [4, 3]]).s)).toEqual([2, 1, 0, 3]);
   });
 
-  it("counts one mark (howmany.1), with a cap over that mark only", () => {
+  it("counts one mark (count.1), with a cap over that mark only", () => {
     const r = play({ den: "8", data: ["3", "5", "3", "8", "3", "5", "3"], mark: "3" }, [[3, 4]]);
-    expect(r.skills).toEqual(["howmany.1"]);
+    expect(r.skills).toEqual(["count.1"]);
     expect(plot(r.s)).toEqual([0, 0, 4, 0, 0, 0, 0, 0]);
     expect(new Set(k.drops(r.s).filter((d) => d.piece.startsWith("cap-")).map((d) => d.piece))).toEqual(new Set(["cap-3"]));
   });
 
-  it("lets a measurement be missed or counted twice (howmany.1)", () => {
+  it("lets a measurement be missed or counted twice (count.1)", () => {
     const g = { den: "8", data: ["3", "5", "3", "8", "3"], mark: "3" };
     expect(play(g, [[3, 2]]).s.counts[3]).toBe(2);
     expect(play(g, [[3, 4]]).s.counts[3]).toBe(4);

@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path[:0] = [str(ROOT / "procedure"), str(ROOT / "content/grade4/methods")]
-import pages as OLD  # noqa: E402
+import problems as T  # noqa: E402
 from program import UNITS, P  # noqa: E402
 from rules import HALF, NUMBERS, PLACES, TALL, TOP, Page  # noqa: E402
 
@@ -42,7 +42,7 @@ def around(x):
 
 
 def start(task, ask, both_rows=True):
-    """(what it is, {row: what stands in it}) for a statement as pages.py writes it"""
+    """(what it is, {row: what stands in it}) for a statement as problems.py writes it"""
     word, *g = ask
     op = SAME[task]
     rows = list(P.ops[op]["args"])
@@ -154,7 +154,7 @@ def reader(op, task, given):
 def right(task, ask):
     if task == "protractor":
         return (str(abs(int(ask[1]) - int(ask[2]))),)
-    got = OLD.right(ask)
+    got = T.right(ask)
     if task == "foursides":
         return (str(["other", "trapezoid", "parallelogram", "rectangle", "rhombus", "square"].index(got[0])),)
     if task == "trianglebysides":
@@ -164,19 +164,19 @@ def right(task, ask):
 
 def asks(i, many):
     """Problems of kind i. On a protractor only every fifth degree has a mark."""
-    task = OLD.KINDS[i][0]
+    task = T.KINDS[i][0]
     if task == "protractor":
         r = random.Random(i)
         for _ in range(many):
             x, y = r.randrange(0, 181, 5), r.randrange(0, 181, 5)
             yield ("protractor", str(x), str(y))
         return
-    yield from OLD.draw(i, many)
+    yield from T.draw(i, many)
 
 
 def problems(many):
     """Every problem with one-digit facts, the rare ones, and many of each other kind"""
-    return [*OLD.digits(), *((t, OLD.ask_of(t, g)) for t, g in OLD.RARE), *((OLD.KINDS[i][0], a) for i in range(len(OLD.KINDS)) for a in asks(i, many))]
+    return [*T.digits(), *((t, T.ask_of(t, g)) for t, g in T.RARE), *((T.KINDS[i][0], a) for i in range(len(T.KINDS)) for a in asks(i, many))]
 
 
 def solve(task, ask, rng=None, boxes=BOXES, both_rows=True):

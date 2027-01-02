@@ -5,7 +5,7 @@
     python3 content/grade4/methods/lessons.py ID ...     write only these
     python3 content/grade4/methods/lessons.py show ID N  print a skill's first N problems and what their walks say
 
-A walk goes through the steps that the subject's program (arithmetic.page) takes, in its order. What is here is which numbers
+A walk goes through the steps that the subject's program (program.py) takes, in its order. What is here is which numbers
 each skill's problems use, how the squares are laid out, and how to say each kind of step. The format is interfaces/src/board/problem.ts. Every hard problem is checked against the usual wrong ways of
 doing its skill: on each, a wrong way has to give a wrong answer.
 """
@@ -46,10 +46,6 @@ def work(board, ask, answer, rows, end, given=()):
     last = dict(answer=each[-1][0]) if str(each[-1][2]) == str(answer) else {}
     return problem(board, ask, answer, dict(cols=max(len(str(v)) for _, _, v, _ in each), rows=out, given=dict(x for i, _, v, say in each if say is None for x in number(i, v)),
                    steps=[step(say, *number(i, v)[::-1]) for i, _, v, say in each if say], end=end, **last))
-
-
-def say_list(vs):
-    return f"{', '.join(map(str, vs[:-1]))} and {vs[-1]}"
 
 
 def problem(board, ask, answer, walk):

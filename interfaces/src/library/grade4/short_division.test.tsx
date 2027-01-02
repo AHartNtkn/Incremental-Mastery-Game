@@ -53,13 +53,13 @@ describe("Divide by one digit", () => {
   });
   it("sets a rack digit straight in front of a digit", () => {
     const x = find(start("52", "4"), ["tile", 1, "p1"]);
-    expect(x.step).toEqual({ skill: "bring.2" });
+    expect(x.step).toEqual({ skill: "rest.1" });
     expect(x.to.digits.laid).toEqual({ p1: { d: 1, id: "n1.0" } });
   });
   it("records the step of each skill", () => {
     let s = start("52", "4");
     const steps = solve("52", 4).map((m) => { const x = find(s, m); s = x.to; return x.step === "move" ? "move" : x.step.skill; });
-    expect(steps).toEqual(["bring.1", "bring.1", "bring.2", "bring.1"]);
+    expect(steps).toEqual(["bring.1", "bring.1", "rest.1", "bring.1"]);
   });
   it("bring.1: too few or too many rows are left as pulled", () => {
     expect(result(play("52", "4", [["pull", 0, 2]]))).toEqual(["2", "0"]);
@@ -69,10 +69,10 @@ describe("Divide by one digit", () => {
     const s = play("52", "4", [["pull", 0, 1], ["tile", 2, "l0"], ["tile", "l0", "p1"], ["pull", 1, 5], ["tile", 2, "l1"]]);
     expect(result(s)).toEqual(["15", "2"]);
   });
-  it("bring.2: what is left taken before the wrong digit, or not at all", () => {
+  it("rest.1: what is left taken before the wrong digit, or not at all", () => {
     const s = play("932", "4", [["pull", 0, 2], ["tile", 1, "l0"]]);
-    expect(find(s, ["tile", "l0", "p2"]).step).toEqual({ skill: "bring.2" });
-    expect(find(s, ["tile", "l0", "p0"]).step).toEqual({ skill: "bring.2" });
+    expect(find(s, ["tile", "l0", "p2"]).step).toEqual({ skill: "rest.1" });
+    expect(find(s, ["tile", "l0", "p0"]).step).toEqual({ skill: "rest.1" });
     expect(result(play("932", "4", [["pull", 0, 2], ["pull", 1, 0 + 3], ["pull", 2, 8]]))).toEqual(["238", "0"]);
   });
 

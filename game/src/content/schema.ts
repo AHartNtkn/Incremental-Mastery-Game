@@ -1,4 +1,4 @@
-// What the game reads of a subject: its DAG (content/<subject>/dag.json, written by procedure/skills.py), each skill's
+// What the game reads of a subject: its DAG (content/<subject>/dag.json, written by procedure/decompose.py), each skill's
 // hand-made problems (content/<subject>/problems/<skill id>.json; interfaces/src/library/problems.ts), the components they
 // are played on (interfaces/src/library/index.ts) and its town. The game hard-codes no subject content.
 

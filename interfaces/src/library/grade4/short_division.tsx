@@ -79,7 +79,7 @@ function drops(s: S): Drop<S>[] {
   const at = places(s).map((name) => ({
     name, zone: zoneOf(l, name),
     step: (_: number, from?: string): Step =>
-      (name[0] === "p" ? { skill: "bring.2" } : from?.[0] === "p" && name === `l${Number(from.slice(1)) - 1}` ? "move" : { skill: "bring.1" }),
+      (name[0] === "p" ? { skill: "rest.1" } : from?.[0] === "p" && name === `l${Number(from.slice(1)) - 1}` ? "move" : { skill: "bring.1" }),
   }));
   out.push(...digitDrops(s.digits, at, RACK, (digits) => ({ ...s, digits })));
   return out;
@@ -212,7 +212,7 @@ export const shortDivision: Kind<S> = {
   name: "Divide by one digit",
   skills: {
     "bring.1": "Pull a blind's bar down to the number of rows of the divisor that go into the number above it, and set a tile under the blind: what is left there.",
-    "bring.2": "Take what is left up in front of a digit, so that the two read as the next number.",
+    "rest.1": "Take what is left up in front of a digit, so that the two read as the next number.",
   },
   start(g) {
     const n = asNumber(g.n), d = asDivisor(g.d);
